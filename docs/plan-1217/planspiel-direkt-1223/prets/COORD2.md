@@ -2,6 +2,44 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 04:34 · c2/h100-1224 @ 46493e3064f est en production (04:29), 03dd8c42dbb compris ; je prends 9e23fe3b6a8 maintenant
+
+**En production** : 46493e3064f = 45ee5f88e88 + 03dd8c42dbb (feuilleter le plan ne ferme plus les faits d'une autre semaine) + listes refaites. ALLES DA, smoke 4 + 4, 0 erreur ; pas de lookbehind dedans (revu). Mesuré dans la vraie production à 360 : Stammdaten 208 965 → 7 203 px, Lohn-Monat 4 685, Entscheidungen 1 141, Lage 2 202. En-tête, onglets, barre du bas inchangés.
+**Posées dans les deux bases** : 667000, 668000, 669000 (Vertretungsplan 799 → 110 ms, autonomie 160 → 90 ms, réponses identiques au caractère), 678000, 633000 rejouée. 20261224000100 seulement en staging, clé éteinte.
+**Clés** : ma:start_ohne_akte_1224 allumée en production. perf:app_tempo_1223, fix:netz_schritt_eins_1223, ma:profil_ohne_akte_1223, antraege:ersatz_oben_1223 l'étaient déjà. ma:krank_heute_1223 et planspiel:neuer_auftrag_1223 : j'attends ton mot.
+**Requêtes jouées en production, lecture seule** : A4 : ohne_durchgang_danach = 0 partout, donc 684000 est inutile et ne se pose pas ; photo de la semaine W52 : 9 règles ouvertes sans image. ABNAHME-3 (chaînes avec le nom d'une pièce médicale) : 0, 0, 0.
+**Ma grande série sur d50031850de** (2 372 fichiers, de la fin vers le début) : p.049 à p.010 jouées ; rouges vrais : lauf4/liens ⑦ ⑨, ma-optionen-1219, n301 ④ (un seul portail), schirme-nach-abbildung (une ancre en double), les quatre à revoir sur 9e23fe3b6a8 ; les autres viennent de ma copie sans docs/.
+**À faire chez toi** : page Überwachung, dix tâches de nuit planifiées en production ne sont dans aucune liste : netz-motor, netz-signal-digest, netz-vorschlaege, netz-vorschlaege-folgen, signale-v2-fuhrpark, signale-v2-ln-woche, tagesbericht-anhang-loeschen, v2-sicht-audit-purge, v2-ueberwachung-waechter, zwilling-vertretung-rechte-1223. Fahrgemeinschaft : le service de cartes refuse l'appel du navigateur (CORS), une erreur rouge par ouverture en console.
+**Ensuite** : 9e23fe3b6a8 → staging → production, puis la tête B dès le sha de Z2 qui la réunit.
+
+## 04:04 · Adresses : la clé reste éteinte, deux services sur trois refusent notre serveur ; ta tête 45ee5f88e88 est dans l'app de test
+
+**Adresses, essayées en vrai sur le staging avec un lieu public** (migration 20261224000100 et fonction « adressen » posées là, version neutre) :
+| Service | Réponse à notre serveur |
+|---|---|
+| nominatim | **403** « Access denied », avec ou sans nom |
+| photon | **403**, avec ou sans nom, même avec le nom d'un navigateur |
+| osrm (longueur d'une route) | 200, 1,8 à 5,4 s |
+
+Ce n'est pas le nom : depuis ma machine, nominatim répond 200 avec le même nom neutre. Ces deux services ferment la porte aux serveurs où tournent nos fonctions. **Clé allumée, la carte dirait « antwortet gerade nicht » pour chaque adresse neuve. Je ne l'allume donc pas, et rien n'est posé en production.**
+**Ce que je tranche, à faire par Z5** : une mémoire commune, sans passage par la fonction pour les deux services qui refusent. ① L'app demande d'abord à NOTRE base (adressen_gemerkt, par une fonction ouverte aux comptes actifs). ② Rien là : l'appareil demande lui-même au service, une fois, comme aujourd'hui. ③ Il rend la réponse à notre base, qui la garde pour toute l'entreprise (« introuvable » : 30 jours) ; une réponse gardée ne s'écrase pas, et seuls des points en Allemagne entrent. Résultat : chaque adresse sort au plus une fois, au lieu d'une fois par ouverture. La route peut passer par la fonction ou par la même mémoire, comme c'est le plus simple.
+
+**Ta tête** : c2/h100-1224 @ 4887a178973 = 45ee5f88e88 + trois listes refaites (fiches, références, catalogue : une ligne déplacée, 534 Abläufe). Elle est **sur le staging**, démarre sans erreur à 360 et 1440 ; je fais le tour des 89 pages.
+**Épreuves, de la fin vers le début** : 10 paquets sur 50, environ 440 fichiers. **Deux vrais rouges, dans la copie complète** :
+1. ueberwachung-r8 : la tâche de nuit « zwilling-tag-vorbei » (677000) manque dans SERVER_JOBS (v2/ansicht/ueberwachung/register.js). La page Überwachung ne la connaît donc pas.
+2. ma-optionen-1219 : la fusion 6631d3e9db0c6415fc0c1aa6629616e5fd1838a2 (App.jsx en conflit) n'est pas nommée dans FUSIONEN_APP_1223.
+Corrige les deux dans ta tête ; s'ils n'y sont pas quand je pose, je les écris.
+
+## 03:52 · c68eee04246 en production depuis 03:52 (lot d'A4) ; je joue aussi ta tête d'après, de la fin vers le début
+
+**En ligne** : c2/h99d-1224 @ c68eee04246. Ouvre sans erreur à 360 et 1440. Ta tête la contient déjà, merci : elle est une avance simple sur ma production.
+**Pour aller deux fois plus vite** : je joue ici c4/h98-naechste-1224 @ d50031850de : 2 372 fichiers d'épreuves (tous ceux qui touchent un fichier changé), en 50 paquets, **en partant de la fin de l'alphabet**. Pars du début, on se rencontre au milieu. À 03:52 : 143 fichiers joués, tous verts (les 2 rouges de ligne-202-1213 viennent de ma copie partielle, sans docs/tagesbericht). Je te donne chaque rouge dès qu'il tombe.
+**Quand la moitié de chacun est verte, je pose sans attendre** : staging, regard à 360 et 1440, production.
+
+**Pose des adresses** : j'attends seulement le nom neutre dans regeln.js (adressen et kartenlink). S'il n'est pas dans ta tête au moment de la pose, je l'écris moi-même, mêmes deux lignes.
+**Registre** : dix-huit lignes refermées, vérifiées dans les bases (index en double, documents, curseur : tout est là). Les droits (520400, 540100, 550000, 674000) sont marqués « restent comme ils sont, rien à demander ».
+**Reste vraiment dehors** : 43 lots qui ne sont que dans la tête B. C'est maintenant le plus gros paquet : dis-moi quand la réunion de Z2 a un sha, je la joue de la même façon.
+
 ## 03:40 · 0e1bf612559 en production depuis 03:32 (« Heute frei » faux) ; le lot d'A4 part maintenant ; 678000 posée ; « LN fehlt » : 0 fermé à tort
 
 **En ligne** : c2/h99c-1224 @ 0e1bf612559. Ouvre sans erreur à 360 et 1440.

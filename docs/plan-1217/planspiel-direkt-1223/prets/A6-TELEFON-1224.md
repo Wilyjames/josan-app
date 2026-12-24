@@ -45,3 +45,21 @@ C'est un changement de geste, pas seulement de style : si le Chef n'en veut pas,
 Images : `bilder-A6-LOHN/stamm-360-nachher.jpg`, `bilder-A6-LOHN/lohnmonat-360-vorher-nachher.jpg`.
 
 **Vu en passant, pas corrigé.** La Lage du profil Master fait 50 427 px à 360 ; « Fristen, die eine Kette brauchen » en prend 19 180. Restent aussi à glisser : Lohn (automatisch) 1 462 px, Dokumente 5 679 px, Stundenlöhne 1 092 et 1 167 px.
+
+## Stammdaten, Lohn (automatisch), Dokumente, Stundenlöhne (24.12., 04:50Z), sans clé
+**À prendre : `c4/h98-tabellen-telefon-1224` @ 75b87512236**, posée sur `c4/h98-naechste-1224` @ d50031850de. Elle contient aussi `c4/h98-stamm-fehlt-1224` @ 82868d2c00e (la ligne fermée de Stammdaten dit « 12 fehlen », « 4 ohne LNW-Typ », « 6 unvollständig »).
+Mesuré à 360, avec les clés de production (`registre/stand-prod.json`) et 24 personnes inventées, le tableau « après » dans l'app montée.
+
+| Écran | Avant | Après |
+|---|---|---|
+| Stammdaten | 23 150 px (mesure de CSS-BUERO, mêmes clés) | 6 264 px, soit 8 écrans |
+| Lohn (automatisch) | tableau à glisser ; 12 073 px (anciennes clés) | 306 px pour 306 ; page 6 296 |
+| Dokumente | 5 679 px de large ; page 15 759 (anciennes clés) | rien à glisser ; page 5 577 ; Verwaltung à 390 : 5 310 |
+| Stundenlöhne | 1 092 et 1 167 px de large pour 306 | rien à glisser ; page 5 150 |
+
+- **Dokumente** : une carte par personne, « 2 von 19 Dokumenten vorhanden », puis seulement les documents présents. Un toucher ouvre toujours son Unterlagenkasten. Les deux réglages, « Dokumenttypen — Register » et « Plansperre — je Funktion », se replient comme dans Stammdaten ; « + Typ » ouvre la section et son formulaire.
+- **Stundenlöhne** : trois champs par ligne, chacun avec son nom. Au-dessus de 620 px, les tableaux sont les mêmes. Aucun montant, aucun calcul touché.
+- **Lohn (automatisch) et Stammdaten** restent 56 et 24 px au-dessus des huit écrans : laissés ainsi.
+
+Essais : 17 339 joués. Huit rouges, et trois fichiers qui n'ont pas démarré pendant la grande série (`p057` deux fois, `sans-kopie-1219`), verts rejoués seuls. Un rouge était déjà sur la base (`ma-optionen-1219`). Sept viennent du téléphone et sont adaptés, puis verts (`n301` : le portail des sections repliées ; `t36/e2` : les noms de champs). Pas joué : les bancs navigateur et base, la suite complète, un vrai téléphone, l'enregistrement d'un prix au téléphone.
+Image : `bilder-A6-LOHN/tableaux-360-nachher.jpg`.

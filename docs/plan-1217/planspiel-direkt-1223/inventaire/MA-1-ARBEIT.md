@@ -156,3 +156,20 @@ Schicht de la coque à 0,9 s ; Plan à 3,3 à 3,7 s (but 3 s) ; processeur norma
 Remesuré le 24.12. à 00:00 : 2,5 à 2,9 s sans attente réseau ; avec 150 ms par fichier, 2,9 à 3,6 s (les réglages de build de Z4 ne sont pas mesurés ; détail : prets/MA-1-ARBEIT.md).
 **Défaut vu dans les images :** la carte de la Schicht part après 0,8 s. Viennent ensuite un écran blanc « Wird geladen … », puis le logo sombre une deuxième fois, puis le Plan.
 Le remède existe chez Z4 : `perf:ma_heute_sofort_1223` (`c4/app-start-tete-1223`) garde la carte devant l'app. Je n'ai rien changé ; pas essayé par moi. À allumer avec sa tête.
+
+## Une lecture manquée n'est pas « rien » (24.12., 05:30)
+
+Joué au banc à 360, monde inventé, appareil sans copie, lectures en panne (503) ; Plan et cloche aussi refusés (403).
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Heute, Plan, Stunden, Team, plan pas lu | « Heute frei », « keine Einsätze », « 0:00 h » | « konnte gerade nicht geladen werden », « Erneut laden », dernier plan connu avec son heure |
+| Stunden, confirmations ou heures pas lues | « Noch keine Einsätze », « 0:00 h » | « Deine Stunden konnten gerade nicht geladen werden. Sie sind nicht verloren. » |
+| Stunden, Anträge pas lus | « Gutschrift 0:00 h » | « Nicht gelesen », ou « Wird geladen … » en attendant |
+| Team, Gesendet et Für dich | « Gesendet · 0 », « Noch nichts gesendet » | la phrase de panne et le bouton, aucun zéro |
+| Team, un fil pas encore arrivé | « Noch keine Nachrichten » | « Wird geladen … » |
+| Heute, documents de la Schicht | « kein Dokument » | « wurden nicht gelesen » |
+| Cloche | déjà juste : attente, puis « konnten nicht geladen werden » | inchangé |
+| Nachweise et Schulungen (Profil) | déjà juste | inchangé |
+
+MANQUE : une ancienne copie du dossier sur l'appareil dit encore « Alles erledigt » sans dire qu'elle est ancienne. Pas essayé : vrai téléphone, vraie base.

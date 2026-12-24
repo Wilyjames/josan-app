@@ -22,6 +22,23 @@ Le dépôt a 13 277 bancs. L'audit complet, en six parts, tourne sur 425c6f4b61d
 
 **Rouges qui n'existent qu'à cause d'une de nos gardes** : `rueckkehr-1219`, `ma-optionen-1219`, `t34-app-branchement`, `kern-seite`, `audit-schirm-rendu`. Les autres suivent avec l'audit.
 
+## 24.12. · Série entière, parts 1/6 à 3/6, sur `c4/h98-essai-1224` @ 9ed1a0987f6 (S5)
+| Part | Tests | Verts | Rouges | Sautés |
+|---|---|---|---|---|
+| 1/6 | 17 212 | 17 167 | 3 | 42 |
+| 2/6 | 18 374 | 18 335 | 10 | 29 |
+| 3/6 | 16 889 | 16 859 | 1 | 29 |
+
+14 rouges, 12 fichiers. Corrections : `c4/rouges-ganz-1-1224` @ 2c18a66ad306bbfa5821c91dd4f1cd145b5b7a4b, avec `c4/h98-suite-1224` @ abad7f0c93c et 02e8cb0e072 dedans.
+
+**Vrai défaut de l'App (petit)** : `q9-textes-garde` : une taille de police fixe dans `ganzUnten.css`, puis une autre dans `entwurfTelefon.js`. Corrigées. Les sept de `steuerung.css` (l. 37, 51, 52, 95, 108, 124, 130) sont à COORD2.
+
+**Test à mettre à jour (fait)** : table maxAlter ; ancre de `Kpi` ; portails (n301) ; `lot-g2/_welt.js` ; liste NACH, refaite : huit migrations manquaient, une était en trop ; `ma-optionen` : un commit et ses quatre lignes de MaHeute.jsx nommés. Partis avec la réunion : `code-anker-register`, `leser-anker-poser`, `tutorial-seiten`, `band-handeln`.
+
+**Prüfstand** : `parcours-015/garde-p015` demande le lanceur à piège, absent ici. Pas un défaut. `ma-optionen` relit tout l'historique : 4 min 40 seul ; délai porté à 10 minutes.
+
+**Encore rouges sur la tête, hors de mes parts, pas corrigés** : `gesten-an`, `brouillon-et-minute`, `k436-gemeldet`, `audit2-f2-kein-nacktes-lazy`, `faehigkeiten-1213`, `dossier-warum-1219`, `ueberwachung-namen-1219` (vus sur b57a84fab94).
+
 ## P1, grande série UTC sur 507db24decc, parts 0 à 35 sur 57 (24.12., 00:25 Berlin)
 26 fichiers vus rouges, rejoués ensemble sur `c4/app-gardes-1223` @ a22b7c61549 : 22 verts, 4 rouges. Les corrections sont là, à reprendre avant d'en refaire une.
 
@@ -177,3 +194,24 @@ Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs 
 Réparés dans c4/oeffnen-schreibt-1224 @ 90ed6f06a2f : replis-statique (ordre dans main.jsx), gesten-an, brouillon-et-minute, rev-ma-profil, signale (81), kein-nacktes-lazy (3 chargements par faul()), p069-kunde (bundle du banc).
 Verts rejoués seuls : liens-format, waechter-bank-parameter, monat-zu-conf2, registre-1217 (délais, machine chargée) ; gesten-und-lesungen (déjà réparé dans l'essai du jour).
 En plus, sur la tête b57a84fab94 : 14 gardes d'App.jsx et styles.js rouges pour deux lignes d'autres lots non nommées (l'import {ErsatzOben}, la case du coin des tableaux). Nommées ; vertes.
+
+## MA-2, parts 4/6 et 6/6 sur 9ed1a0987f6 : `c4/rouges-ganz-2-1224` @ 4574e038e2e (24.12.)
+**Trouvés 10 fichiers · réparés 7, 3 dus à la machine et verts rejoués à part · restants 0.** 3 725 fichiers joués (part 4 : 1 864, part 6 : 1 861), heure de Berlin : 33 826 tests verts. Test 7 · App 0 · Prüfstand 3. Rejoués sur la branche, pas la série entière.
+
+| Banc | Part | Sorte | Cause | État |
+|---|---|---|---|---|
+| `netz-p6-paie-an` | 4 | Test | compte figé des SQL de paie : 20261223638000 et son inverse, lus | 83 → 85 |
+| `k436-gemeldet-nur-doppelschicht` | 4 | Test | `faelle/auftrag.js` pas nommé (une fonction, pas la colonne) | nommé, même ligne que h99b |
+| `dlohn-banc` (3) | 4 | Test | relevé de lecture de la paie en retard ; les quatre changements lus, aucune formule touchée | recalé |
+| `katalog1217` | 4 | Test | catalogue de la ville pas régénéré | régénéré |
+| `lauf4/liens` (4) | 4 | Test | registre des liens en retard ; texte trop long pour Node | correction de rouges-56 reprise, registre et table refaits |
+| `d2-banc` | 6 | Test | relevé D2 en retard ; les lots gardent maintenant les fichiers inscrits à la main | recalé |
+| `lauf4/kontrollen` | 6 | Test | fichiers de jour en retard | refaits |
+| `c2-fichen/pruefen` | 4 | Prüfstand | délai dépassé | vert rejoué |
+| `d1-premium-1213` (2) | 4 | Prüfstand | délai dépassé | vert rejoué |
+| `profils-1111/verw-c-sondes` | 4 | Prüfstand | demande son lanceur et un build | vert avec les deux |
+
+**À vérifier dans les autres parts** : `lauf4/liens` était écrit « passed » dans le JSON alors qu'aucun de ses 11 essais n'avait tourné (processus tombé). Chercher « Unhandled Errors » dans les journaux et les essais « pending » dans le JSON.
+Rouges aussi sur 9ed1a0987f6, hors de mes parts : `lauf4/code-anker-register` (2) et `planspiel1215/lesen/signale` (1), verts sur `c4/rouges-56-1224` @ 252a83ac0e6 ; `lauf4/leser-anker-poser` (1), encore rouge là-bas. Sur cette même tête 252a83ac0e6, `lauf4/liens` (3) et `lauf4/kontrollen` (1) sont rouges aussi : relevés à refaire une fois, après la dernière réunion.
+`lauf4/waechter-bank-parameter-an-toren` : délai dépassé pendant mon rejeu, pas rejoué seul ; hors de mes parts.
+Ancienne série, part 6/6 sur 162072359a4 : 16 856 verts, 7 rouges (3 relevés, corrigés ; 4 délais, verts dans la série neuve), 12 sautés.

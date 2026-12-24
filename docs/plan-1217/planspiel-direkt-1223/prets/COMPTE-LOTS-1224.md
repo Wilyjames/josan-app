@@ -1,49 +1,42 @@
-# Le compte complet des lots du compte 4 · 24.12.2026, 03:30 (LOTS-RESTES)
+# Le compte complet des lots du compte 4 · état du 24.12.2026, 04:35 (LOTS-RESTES)
 
-Comparé avec : **production** b0fc4a154d0 · **prochaine** c4/h98-naechste-1224 @ 71b7b52f441 (elle contient b57a84fab94, la suite abad7f0c93c et da38884a32d) · **tête B** c4/next-tout-1223 @ fbac7ba922f.
-État de la base : registre, lu le 24.12. à 03:10. Preuve pour chaque branche : ancêtre git ; sinon même correctif, sha nommé dans une réunion, ou lignes présentes.
+Comparé avec : **production** c68eee04246 · **prochaine** c4/h98-naechste-1224 @ 99464d27f90 (contient la production) · **tête B** c4/next-tout-1223 @ c7af9f9dafa.
+État de la base : registre, lu le 24.12. à 03:52. Ce tableau est refait à chaque version.
+Preuve pour chaque branche : ancêtre git ; sinon même correctif, sha nommé dans une réunion, ou lignes présentes.
 
-## 1. Les branches c4/* : 492
+## 1. Les branches c4/* : 521
 
-| Où est la tête | Combien |
-|---|---|
-| En production | 282 |
-| Dans la prochaine | 17 |
-| Dans la tête B seulement | 77 |
-| Dans la source de la page de la ville (3dda4480cec, bâtie en seite-eins 76f942813e7) | 6 |
-| Pas contenue telle quelle | 110 |
-
-Les 110 : la plupart sont déjà là sous une autre forme, remplacées, ou des bancs (§ 3 et § 4). **Il reste 20 branches utiles à réunir, plus la page (§ 2).**
-
-## 2. NULLE PART et utile
-
-« Conflits » : fichiers en conflit avec la prochaine, essai à blanc, rien d'écrit. **c4/h98-oublies-1224 n'est pas encore faite** : l'ordre qui la crée et réunit en bloc a été arrêté par le contrôle des permissions de ma session.
-
-| Branche @ tête | Ce que ça fait | Conflits |
+| Où est la tête | 03:30 | 04:35 |
 |---|---|---|
-| h98-lohn-entscheidungen-1223 @ 4f8ea98dbec | Démarrage : le calcul des LN rend la main à l'écran, mêmes pièces | 0 |
-| h98-lohnmonat-telefon-1224 @ 7016a476a5f | Lohn-Monat au téléphone : une carte par personne, le Brutto visible | 0 |
-| h98-erklaerung-unten-1224 @ 821138bd44d | Personal : les explications en bas (ordre du Chef) | 0 |
-| h98-plan-medizin-1224 @ baafecc3901 | Wochenplan : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit | 0 |
-| h98-k7-1224 @ 2a9bff2f406 | Garde du démarrage | 0 |
-| **a6-freigabe-gefallen-1224** @ 140ef68bf8d | **Paie** : absences pas lues → la Freigabe se ferme aussi (l'export le faisait déjà). La suite ne l'a PAS | 3 (LohnBereich.jsx, 2 bancs) |
-| **lohn-rouges-1224** @ 274cb01913b | **Paie** : serveur en panne pendant le « Ja » → plus de faux « freigegeben » | 1 (liste de migrations) |
-| **zwilling-lohn-1223** @ 83b5ef33cf5 | **Paie** : Personal pas lu ≠ « ohne Satz 0,00 € » ; Stufe manquante dite | 2 (LohnBereich, PruefassistentPanel) |
-| oeffnen-schreibt-1224 @ 90ed6f06a2f | Ouvrir un écran n'écrit plus rien quand une lecture est tombée | 5 (App.jsx et gardes) |
-| h98-listen-1224 @ deb58c3c22d | Listes longues dans leur boîte | 1 (fichier calculé) |
-| h98-listen-stamm-1224 @ 52b0504400f | Stammdaten au téléphone : une ligne par section | 1 (fichier calculé) |
-| h98-listen-ma-1224 @ c7acbe6f8b4 | Photo, choix et Ja/Nein gardés au téléphone (ma:entwurf_bleibt_1224, éteinte) | 2 (entwurfTelefon.js, fichier calculé) |
-| h98-ohne-akte-1224 @ 4e27cdbde20 | Compte sans Akte : dit quoi faire (ma:start_ohne_akte_1224, éteinte) | 1 (fichier calculé) |
-| h98-ueberblick-1224 @ 8edf96d058e | Material : « pas ton droit » n'est plus dit « nicht gelesen » | 1 (liste.js) |
-| rouges-ganz-2-1224 @ b208627ebb6 | Gardes et catalogues recalculés | 6 (fichiers calculés, à refaire) |
-| srv2-platz-1224 @ 4d3569a636d | Base neuve : bon ordre de 651000, 652000, 655000. Sans 666000 | 2 |
-| srv2-dateien-zeiger-1223 @ 4db4ce33b8c | Fichiers hors de la base, copie de nuit (637000, 664000, dateien:zeiger_1223 éteinte) ; rien n'est lancé | 3 |
-| k7-next-aussetzen-1224 @ d87ecf7f6e2 | Corrige zwilling:rechte_geliehen_1223. **Pour la tête B** | bâtie sur B |
-| smart-josan-fragen-1223 @ c2126a22656 | Josan : 20 questions, bonne personne, « Noch einmal » (6 commits). **Pour la tête B** | bâtie sur B |
-| rouges-56-1224 @ 252a83ac0e6 | Trois bancs. **Pour la tête B** | bâtie sur B |
-| seite-eins-1224 @ 76f942813e7 | La page unique de la ville. **Chez LOTS-VILLE et RECETTE**, je n'y touche pas | 0 |
+| En production | 282 | 282 |
+| Dans la prochaine | 17 | 40 |
+| Dans la tête B seulement | 77 | 77 |
+| Dans la source de la page de la ville | 6 | 6 |
+| Pas contenue telle quelle | 110 | 116 |
 
-**Aussi oublié, au compte 2** (registre) : planspiel-team-ansicht et planspiel-tempo (écrits pour l'ancienne ville, à refaire dans la page) ; fix-frist-kunde avec 20261222181000 (serveur écrit, le geste manque). fix-neuladen-nur-fehlende-datei n'est plus oublié : `istDateiFehler` est dans lib/neuladung.js.
+Les 116 : remplacées ou bancs (§ 3 et § 4), en cours dans leurs fenêtres, ou à prendre (§ 2).
+
+## 2. Ce qui n'est nulle part et sert
+
+| État | Branches |
+|---|---|
+| **Chez A5** (la paie, COORD4 l'a donnée à A5, A6 relit) | lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5. Les deux sont aussi réunies dans c4/h98-oublies-1224 @ 61a1b0dba1d : elle sert seulement de comparaison |
+| **PRÊT, à prendre** | **c4/h98-frist-kunde-1224 @ 074f23d5682** (sur 99464d27f90) : une Frist pour un client, clé éteinte, 20261224000200 |
+| **Attend la lecture du Chef** | srv2-dateien-zeiger-1223 4db4ce33b8c : 637000 et 664000 ajoutent des règles d'accès aux fichiers |
+| Repris depuis 03:30 dans la prochaine | h98-lohnmonat-telefon, h98-erklaerung-unten, h98-plan-medizin, h98-k7, oeffnen-schreibt, h98-listen, h98-listen-stamm, h98-listen-ma, h98-ohne-akte, h98-ueberblick, h98-lohn-entscheidungen (ab0a14c494f), srv2-platz, seite-eins, rouges-ganz-2 |
+| Repris depuis 03:30 dans la tête B | k7-next-aussetzen d87ecf7f6e2, smart-josan-fragen c2126a22656, rouges-56 252a83ac0e6 |
+| Remplacée | a6-freigabe-gefallen : 9844c5790fa fait la même chose |
+| En cours, a bougé dans la dernière heure : pas jugé ici | fakten-wieder-offen, feuilleter-tete, h98-chats-zahl, h98-ein-block, h98-eine-zahl, h98-erste-oeffnung, h98-erste-oeffnung-app, h98-josan-ja, h98-ma-gelesen, h98-ma-optionen, h98-panne-ruhig, zwilling-lohn-1224, lauf4-tete-b, seite-1223, seite-app, et la suite de h98-k7, h98-lohn-entscheidungen 9acfde41585, smart-josan-fragen b9d966188d4, seite-eins ba963bcfc7c, rouges-56, rouges-p1 |
+
+### « Oublié au compte 2 » : ce que le Chef y gagnerait aujourd'hui
+
+| Lot | Aujourd'hui dans l'app | Gain | Avis |
+|---|---|---|---|
+| **fix-frist-kunde** (AU-9.6) | Une Frist vaut pour la Firma, une Baustelle ou un profil. Un client avec cinq Baustellen : cinq saisies, et la sixième est oubliée | Une seule saisie par client, les Baustellen neuves suivent | **Écrit** : le geste « Kunde » dans Zwilling-Steuerung, « Fristen ». À allumer après 20261224000200 |
+| **planspiel-team-ansicht** (« Im Team zeigen », AU-8.9) | Rien : sur un grand écran, la ville montre les noms, les clients et « krank » | Montrer la ville à l'équipe sans aucun nom ni motif | **Pour la fin (COORD4)**. Pas réunie : son bouton vit dans l'ancienne ville, la nouvelle est une page à part, et son masque emploie un « lookbehind » que les vieux iPhone refusent. À refaire dans la page |
+| **planspiel-tempo** (« Zeit und Tempo ») | La nouvelle page a déjà « Abspielen » avec vitesse, « Was kommt », le calendrier et « vorhergesagt … eingetroffen » | Il ne manque que la proposition d'un Gesamt-Ziel tirée des mois clos | Rien à porter maintenant |
+
+fix-neuladen-nur-fehlende-datei n'est plus oublié : `istDateiFehler` est dans lib/neuladung.js. 20261222181000 est remplacée par 20261224000200 : l'ancienne réécrivait la fonction entière et aurait effacé la garde des droits de 661000. **Ne jamais la poser.**
 
 ## 3. Pas contenues, mais remplacées
 
@@ -71,39 +64,42 @@ Déjà là par le même correctif, sous un autre sha : 24 autres branches (« h9
 ## 4. Seulement des bancs et des outils, rien pour l'app
 direkt-abnahme2 (15 commits), direkt-abnahme3 (77), ma-recette (29), app-recette (11), direkt-k11 (6), ma2-josan-sieben et smart-josan-abnahme (29), direkt-h96-tempo, direkt-sofort-h96b, fix-autopilot-bank-h96. À garder, pas à poser.
 
-## 5. Les migrations écrites et pas posées en production
+## 5. Les migrations écrites et pas posées en production : avec quelle version
 
-| Migration | État |
+| Migration | Version |
 |---|---|
-| **679000** tag_vorbei_nachholen | Dans la prochaine. À poser avant la nuit (01:23 UTC) |
-| **678000** fix_403_zwei_lesungen | Dans la prochaine. Remplace 666000 |
-| 307000, 530000, 635000 | Tête B : avec elle |
-| 637000, 664000 | Nulle part (srv2-dateien-zeiger, § 2) |
-| 520400, 540100, 550000 | **Attendent la lecture du Chef** |
-| 160000, 160100, 160200 | Remplacées par 661000, 661100, 661200, posées |
-| 630000, 666000, 674000, 420000 | Remplacées, annulée (674000), abandonnée (420000) |
-| 20261223030000 | À ne pas poser |
-| 150700 (droit Sakra) | **Refusée par le Chef. Encore marquée posée en essai** |
-| 20261221090000, 1900000, 1950000, 20261222100000, 110000, 120000, 122000, 123000 | Posées à la main selon COORD2, mais sans ligne au registre de la base : à confirmer |
+| 667000, 668000, 669000 (la ville plus vite) | **La prochaine**, 99464d27f90 |
+| 20261224000200 (Frist pour un client) | **La prochaine ou la suivante**, avec c4/h98-frist-kunde-1224 |
+| 684000 (rouvrir les faits fermés à tort, A4) | **Juste après** la version qui contient 03dd8c42dbb, jamais avant, et seulement si la lecture d'A4 en trouve |
+| 307000, 530000, 635000 | **Tête B**, avec elle |
+| 20261224000100 (adresses) | Pas maintenant : deux services refusent notre serveur, Z5 refait le chemin |
+| 520400, 540100, 550000 | La version qui suit **la lecture du Chef** |
+| 637000, 664000 | La version qui suit **la lecture du Chef** (règles d'accès) |
+| 20261221090000, 1900000, 1950000, 20261222100000, 110000, 120000, 122000, 123000 | Aucune : posées à la main selon COORD2. Il manque seulement leur ligne au registre de la base, à confirmer par COORD2 |
+| 160000, 160100, 160200 | **Jamais** : remplacées par 661000, 661100, 661200, posées |
+| 630000, 666000, 674000, 420000, 20261222181000, 20261223030000 | **Jamais** : remplacées, annulées ou abandonnées |
+| 150700 (droit Sakra) | **Jamais** : refusée par le Chef. Encore marquée posée dans la base d'essai, à vérifier par COORD2 |
 
-160000 à 160200 et 150700 figurent dans la base d'essai : à vérifier par COORD2.
+Posées depuis 03:30 : 500000, 678000, 679000.
 
-## 6. Les clés : 57 du code ne sont pas « an » en production
+## 6. Les clés du code qui ne sont pas « an » en production
+
+**Remplacé par `COMPTE-CLES-1224.md`** (une ligne par clé, trois listes). css:info_unten_1223 est allumée depuis. Le tableau ci-dessous date de 04:35.
 
 | Groupe | Clés |
 |---|---|
-| **BON pour allumer** (code en production) | antraege:ersatz_oben_1223 · baustelle:karte_1223 · koordination:wiederkehr_melden_1223 (toutes trois déjà « an » en essai) |
+| Allumées depuis 03:30 | antraege:ersatz_oben_1223 · baustelle:karte_1223 · koordination:wiederkehr_melden_1223 |
 | « an » en essai, décision de COORD2 | sicherung:ohne_dateien_1223 · verlauf:personendaten_ohne_wert_1223 · planspiel:neuer_auftrag_1223 (RECETTE) |
 | En production, encore à l'épreuve | ma:krank_heute_1223 · css:info_unten_1223 · zwilling:ja_nur_zustaendige_1223 · lohn:vorschuss_neue_faelligkeit_1223 · vernetzung:wirkung_lohn_1217 · ma:entwurf_bleibt_1224 |
-| Avec la prochaine | perf:ma_heute_sofort_1223 · josan:lese_stufen_1223 et josan:zwilling_katalog_1223 (**sans fiche**) |
-| Avec la tête B | ln:kopf_alle_baustellen_1223 (BON de K7, mais son code n'est **que** dans B : l'allumer avant ne fait rien) · ma:platz_1223 · ressourcen:platz_1223 · perf:geraete_versetzt_1223 · zwilling:kontingent_einmal_1223 · zwilling:rechte_geliehen_1223 (d'abord d87ecf7f6e2) |
+| Avec la prochaine | perf:ma_heute_sofort_1223 · ma:start_ohne_akte_1224 · ma:schrift_folgt_1224 · planspiel:vorbereiten_1224 (RECETTE la regarde) · fix:adressen_server_1224 (**reste éteinte**) |
+| Avec la tête B | ln:kopf_alle_baustellen_1223 (BON de K7 ; son code n'est **que** dans B) · ma:platz_1223 · ressourcen:platz_1223 · perf:geraete_versetzt_1223 · zwilling:kontingent_einmal_1223 · zwilling:rechte_geliehen_1223 (corrigée : d87ecf7f6e2 est dans B) |
 | **Attendent le Chef** | lohn:vertrag_anteilig_1223 (avant la clôture de janvier) · fix:rollen_recht_1219 · planung:vertrag_kontingent_sperre_1119 · zwilling:entscheidungen_einsatzleitung_1223 · notifications:purge_gelesen_1216 · planspiel:rechte_pult_1223 |
 | Éteintes exprès | autopilot:geld_1214 · concept:v2_erstes_bild_1219 · concept:v2_events_factures_1219 · fix:ma_suche_ersatz_1218 · hotfix:entlasten_1215 · nav:audit_probe_1223 · nav:mitte_je_profil_1223 · netz:qe_saisie_1202 · netz:testmodus_1201 · planspiel:direkt_vorrat_aus_1223 · rechte:gesundheit_lesen_katalog_1122 |
 | Réglages de construction, pas dans la base | perf:brotli_1221 · css_datei_1223 · css_entfalten_1223 · css_kritisch_1221 · huelle_leitstand_1123 · ma_leicht_1223 · vendor_export_1216 |
-| Pas des interrupteurs, ou anciens noms | autopilot:kommunikation_1214 et :planung_1214 (renommées) · planspiel:innen_1218 et zwilling:zustand_1213 (seulement cités) · concept:geplant_im_band_1214 · projekte:nachtrag_teilbetrag_1204 · zwilling:material_klassement_1213 · pose:c2_draehte_ja_1221 · lohn:zb_team_nur_sakra_1119 · planung:vertrag_kontingent_basis_1122 et _toleranz_1120 (valeurs) · zwilling:aussetzen_1222 (retirée) |
-| Fiches dont le code n'est nulle part ailleurs | dateien:zeiger_1223, ma:start_ohne_akte_1224 (§ 2) · planspiel:personalkosten_summe_1223 (Chef) |
+| Pas des interrupteurs, ou anciens noms | josan:lese_stufen_1223 et josan:zwilling_katalog_1223 (**pas de fiche à écrire** : ce sont des noms de mémoire sur l'appareil, rien à allumer ; la première suit la clé zwilling:nach_planspiel_1223) · autopilot:kommunikation_1214 et :planung_1214 (renommées) · planspiel:innen_1218 et zwilling:zustand_1213 (seulement cités) · concept:geplant_im_band_1214 · projekte:nachtrag_teilbetrag_1204 · zwilling:material_klassement_1213 · pose:c2_draehte_ja_1221 · lohn:zb_team_nur_sakra_1119 · planung:vertrag_kontingent_basis_1122 et _toleranz_1120 (valeurs) · zwilling:aussetzen_1222 (retirée) |
+| Fiche dont le code n'est nulle part | dateien:zeiger_1223 (Chef) · planspiel:personalkosten_summe_1223 (Chef) · fix:frist_kunde_1222 (PRÊT, § 2) |
 
 ## Pas vérifié
-- Les bancs des 20 branches du § 2 : je n'ai fait que l'essai de réunion.
 - Les bases elles-mêmes : j'ai lu le registre de COORD2, pas la base.
-- Les branches qui ont bougé après 03:20.
+- Les branches « en cours » du § 2, et tout ce qui a bougé après 04:35.
+- Sur c4/h98-frist-kunde-1224 : la série entière. Joués : le geste dans un vrai navigateur, la migration avec son inverse, et les bancs voisins.

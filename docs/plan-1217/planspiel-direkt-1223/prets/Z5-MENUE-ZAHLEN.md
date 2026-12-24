@@ -20,3 +20,23 @@ Après cela, les pastilles font la même somme que « Offene Aufgaben » : Fuhrp
 - Stammdaten : le menu dit 4 (clients sans type de Nachweis), mais l'écran qui s'ouvre ne le montre pas. Libre.
 
 Essais : 3 à moi, 1 827 voisins verts. Quatre rouges, les mêmes sur la tête seule : cycles-scenes-1219 (deux, `alarmZentrale` et `nachtragModell`), entete-alle-1058-c, ueberwachung-r8. Pas essayé : vraie base.
+
+## Rejoué le 24.12., 15 profils du bureau, c4/h98-naechste-1224 @ 808d41c8980 (clés de production H96)
+
+Chaque pastille lue, son écran ouvert, le nombre comparé avec ce que l'écran liste. Le nombre ne bouge plus à l'ouverture, chez aucun profil.
+
+| Pastille | Menu | À l'écran | Verdict |
+|---|---|---|---|
+| Stammdaten | 4 | « 4 Kunden ohne LNW-Typ », nommés | juste (réparé dans 0d54ec56111) |
+| Kommunikation | chefin 10, Einsatzleitung 9, Verwaltung 6 | somme de ses lignes : 3 chats + Bestätigungen + Anträge + Abwesenheiten | juste |
+| Anträge | chefin 4 | 2 offen, 1 Tausch, 1 Vorschuss | juste |
+| Bestätigungen, Abwesenheiten, Kraftstoff, Leistungsnachweise | 2, 1, 2, 4 | pareil | juste |
+| **Cockpit** (Lage) | Fuhrpark 14, Material 14, Verwaltung 8, Projektmanager 8, Statistiker 7, LN 5, Unterkunft 5, Lohn 4 | **2, 2, 2, 2, 1, 1, 1, 1** | **faux tant que `fix:netz_schritt_eins_1223` est éteinte** ; allumée, juste chez les huit |
+
+La clé `fix:netz_schritt_eins_1223` a déjà le BON et un oui écrit (CLES-ETEINTES-C4). Elle manque dans la carte H96 ; je ne sais pas si elle a été allumée depuis.
+
+**Peut prêter à confusion** : dans Team, le nombre doré à côté de « Chats » (chefin 18) compte les rubriques repliées, pas les chats : 3 chats, 2 Meldungen, 11 Aufgaben, 2 Anträge. La somme est juste, mais on la lit comme 18 chats. À décider ; je n'ai rien changé.
+
+## Décidé et fait : le nombre à côté de « Chats »
+
+`c4/h98-chats-zahl-1224` @ 02ac62f0c79, clé `fix:team_chats_zahl_1224`, éteinte. Le nombre compte les chats seulement : chefin 18 → 3, vu dans l'app montée à 1440 et 390. Comme les autres rubriques sont repliées à l'ouverture, un petit point sans nombre dit qu'il y reste quelque chose ; il est rouge si une Anforderung est en retard. Dépliées, elles gardent chacune leur nombre.

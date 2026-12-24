@@ -102,6 +102,14 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 95 | Une année de données : Tank 15,9 écrans, Profil 21,5 | 2,7 et 8,0 : la liste défile dans sa boîte, titre et nombre au-dessus | même branche, `welt-ma-gross.mjs` | FAIT |
 | 96 | La croix « Datei entfernen » n'était pas au milieu de son rond | Centrée | même branche | FAIT |
 | 97 | Profil, « Schaden / Unfall » ouvert sur une année de données : 8,9 écrans | Pas touché : c'est un formulaire ouvert, pas une liste | mesure | RESTE |
+| 98 | Écriture à 200 % : la barre du bas sortait de l'écran (Tank et Material), heures coupées, mots l'un sur l'autre | Tout tient à 320, 360 et 390 ; à 100 % rien ne change | `c4/h98-ma-morgen-1224` 2413e93d5db | FAIT |
+| 99 | « Schrift größer » n'agrandissait pas le texte des cartes du Mitarbeiter | Il suit le réglage ; clé `ma:schrift_folgt_1224`, AUS, Empfehlung : an | même branche | FAIT, clé éteinte |
+| 100 | Bautagebuch à 320 et 360 : noms de l'équipe coupés | Le nom prend sa ligne entière | même branche | FAIT |
+| 101 | Bautagebuch : la liste « Zug verspätet » faisait 20 px de haut | 46 px, avec l'aspect d'un bouton | même branche | FAIT |
+| 102 | « Kann nicht », clavier ouvert : le champ du motif presque caché | Les deux boutons côte à côte, le champ se voit | même branche | FAIT |
+| 103 | « Choose Files » en anglais au Fahrzeug-Protokoll et à « Abweichung melden » | « Foto hinzufügen » | même branche | FAIT |
+| 104 | Écriture à 200 % : l'entête coupe « Guten Morgen, … » sur Plan et Profil | Pas touché : l'entête reste comme elle est (Chef) | mesure | OUVERT, à décider |
+| 105 | Après « Abmelden », le texte et la photo d'une Krankmeldung commencée restaient sur le téléphone (MA-RECETTE T1) | Ils partent ; un autre compte ou trois jours les effacent aussi ; une session qui tombe seule n'efface rien | `c4/h98-entwurf-weg-1224` 1ff9a5fe8e3, joué avec le vrai bouton | FAIT |
 
 **Vérifié, pas de défaut** : deux personnes, un Fahrzeug, trois cas (champs différents : les deux gardés ; même champ : « Gleichzeitig geändert », rien d'écrit avant le choix ; même voiture donnée à deux personnes : la première la garde, la seconde lit qui l'a, et son écran se relit en 3 à 4 s avec la clé de la ligne 46) ; deux personnes sur le même jour du Wochenplan (champs différents réunis, même champ montré avec le choix) ; photo de Krankmeldung, Schicht-Tausch, Tag nachmelden, Arbeitsunfall (rechargement compris), PSA, « Wochenplan bestätigen », « Kann nicht », cloche (ouvrir un message, il reste lu), tous sans réseau ; coupures de 8 s (message arrivé 0,26 s après le retour) et de 5 minutes ; pas de message en double ; Vorschuss, Gespräch, Sonstiger Antrag et Panne sans réseau, arrivés au serveur ; mode sombre sur les huit écrans.
 

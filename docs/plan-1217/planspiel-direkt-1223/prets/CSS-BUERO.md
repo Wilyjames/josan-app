@@ -1,5 +1,26 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 26 (Zahlen-Cockpit et Baustellen-Postfach plus courts) : `c4/h98-listen-1224` @ e30e8ca0805
+Base : `c4/h98-naechste-1224` @ d50031850de. Aucune clé, aucune migration, aucun calcul touché.
+
+- **Zahlen-Cockpit** (`GfKette.jsx`) : « Die Kette der Stunde und ihre Ausnahmen » est fermée sur une ligne ; un toucher l'ouvre. Au téléphone et au bureau.
+- **Baustellen-Postfach** (`BaustellenPostfach.jsx`), au téléphone seulement (620 et moins) : huit sections d'information sont fermées sur leur titre, avec leur nombre quand il existe : Kraftstoff, Material, Material vor Ort, Fotos, Ereignisse, Kommunikation, Unterkunft, Fahrgemeinschaften. Rien n'est retiré.
+- **`langeTexte1223.js`** (32dde7fa573) : ma règle de la Auditmappe ne vise plus toute la page ; ma ligne rouge de `css-seitenweit` est partie.
+
+Hauteurs dans le grand monde inventé, avec les clés de `registre/stand-prod.json` :
+
+| | avant (naechste) | après |
+|---|---|---|
+| Zahlen-Cockpit, 360 | 18 786 | 6 619 |
+| Zahlen-Cockpit, 1440 | 12 603 | 4 009 |
+| Baustellen-Postfach, 360 | 10 078 | 6 959 |
+| Lage, 360 (Chef et Master) | 1 888 pour le Master | 1 888 |
+
+**But de 6 240 px** : pas atteint pour ces deux pages, il manque environ un demi-écran et un écran.
+**Lage** : les 35 000 et 50 427 px venaient d'une ancienne table de clés. Avec les clés de la production, elle tient en 2,4 écrans (Teamleiter 2 351, Einsatzleiter 2 284). Rien changé.
+**Tests** : 497 fichiers sur ce sha, 5 551 verts, 1 rouge : `css-seitenweit`, pour une ligne de `telPremium/t3-zentrale.css` (CSS-TELEFON). Les cinq bancs de la fin de `styles.js` (lot1, r311, r35, 474, 507) sont verts. **Pas joué** : la suite entière sur ce sha ; un vrai téléphone.
+Image : `bilder-css-buero/kurz-1224.jpg`.
+
 ## PRÊT, lot 25 (une liste défile dans sa boîte, pas dans la page) : `c4/h98-listen-1224` @ deb58c3c22d
 Base : production `ffbd151726d`. Aucune clé, aucune migration, aucun calcul touché.
 

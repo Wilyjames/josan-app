@@ -141,3 +141,20 @@ M3 (ABNAHME-3) : « Name nicht gelesen » quand les Stammdaten ne sont pas lues 
 
 ## Anciens lots « Zwilling, Netz, Leitwerk, Josan »
 `c4/anciens-zwilling-1223` @ f7750e6c5cd : 13 branches jugées dans `registre/ANCIENS-LOTS-1223.tsv`. 2 reprises (srv2-leitwerk, luecken-statistik en partie), 11 remplacées par du code plus neuf.
+
+## 24.12. (nuit) · tête 9acfde41585, branche `c4/h98-lohn-entscheidungen-1223`
+
+**1. planFolger (4f8ea98dbec).** Un seul chemin de calcul (`planAbleitenSchritte`, `lnwVorbereitenSchritte`), d'un bloc ou en étapes. Avant/après sur les mêmes 26 semaines inventées : fichiers identiques à l'octet. 299 à 398 étapes, la plus longue 15 ms sans ralentissement. Dans l'app (×4, 9 ouvertures), planFolger n'apparaît plus dans aucun bloc relevé ; il reste des blocs de 155 à 271 ms ; ceux lus en détail venaient surtout du calcul Lohn. **À relire par A1** : `src/lib/lnw.js`, `lnwPlanEingaben.js`, `dokument/planFolger.js`.
+
+**2. Boutons Lohn (ab0a14c494f).** « Vertragsstunden eintragen » : la ligne de la personne, déjà choisie. « Stundenlöhne öffnen » : la recherche porte son nom. Vu à 360, 768 et 1440.
+
+**3. « Diesen Weg nehmen » (9acfde41585).** Vrais clics, banc `Z3-DIESEN-WEG-BANK.mjs`, les 8 cas de la chefin (360), 2 à 3 repris en 1440 et par l'Einsatzleitung en 768. Trouvé et corrigé :
+- `geste/uebersetzen.js` : la personne malade de la même Schicht était remplacée à la place de celle que le cas nomme.
+- véhicule au TÜV expiré : jamais rendu, donc échange refusé. Il est rendu d'abord, et « Rückgängig » n'y promet plus rien.
+- « Plan senden » refusé juste après « Ersatz einsetzen » : l'heure du changement suit maintenant la case.
+- la feuille fermée ramène à « Entscheidungen ».
+- `kern/faelle.js` : un calcul de moins de 5 min restait « frais » après une décision ; elle le fait refaire tout de suite.
+- un pas repris, un autre resté : « zum Teil zurückgenommen ».
+
+Reste ouvert après le Ja, à raison : TÜV toujours expiré ; Abwesenheit toujours sans réponse. Vu, pas touché : l'aperçu dit « geht an 1 Person », l'envoi « 2 von 2 » (la personne retirée est aussi prévenue).
+Pas essayé : production ; « Diesen Weg nehmen » en sombre ; QM et Administrator avec ce bouton.

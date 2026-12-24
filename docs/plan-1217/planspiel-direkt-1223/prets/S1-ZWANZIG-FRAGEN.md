@@ -70,3 +70,43 @@ ABNAHME-2 : BON sur c2126a22656. Les deux doigts ont été joués ensuite dans l
   - À nous : l'écran sautait deux fois à chaque question. Il ne saute plus qu'une fois. Le travail de l'app passe de 222 ms à 169 ms au plus, sur 9 questions jouées deux fois.
   - Au conteneur : il dessine l'image sans carte graphique (138 à 314 ms). **Pas prouvé sur un vrai téléphone.** Il faut l'essayer là.
 - **Tests :** dernière série large, 3289 verts et 1 rouge dans les deux fuseaux ; le rouge était un mauvais exemple dans mon propre test. Exemple changé, ce test et ses voisins sont verts en UTC et à Berlin. 87 réponses de Geschäftsführung identiques à avant.
+
+## 7. Les questions qui restaient sans réponse : sha 9550e349057 (un commit sur ec1c85bc348)
+**Une faute grave corrigée :** « Wer kann <nom inconnu> ersetzen? » et « Wer kann für <nom inconnu> einspringen? » donnaient l'Ersatz d'une autre Schicht. Josan dit maintenant que cette personne n'existe pas dans l'app. Avec un nom connu : la même réponse que « Was passiert, wenn … ausfällt? ».
+
+| Question | D'où vient la réponse | Qui la voit |
+|---|---|---|
+| Kilomètres d'un véhicule, les plus hauts, les plus bas | dernier Übergabe-Protokoll valable, avec sa date | qui voit les Protokolle |
+| Quand à la Werkstatt, quand la dernière fois | Wartungen, Pannen, TÜV du Fuhrpark | qui voit Wartung |
+| PSA d'une personne, PSA ausgegeben | Ausgaben de PSA, avec la signature | droit `psa.select` et la vue PSA |
+| Lieferung, « was ist noch bestellt » | commandes de PSA et Kleidung ; le jour de livraison n'existe pas dans l'app, c'est dit | comme avant |
+| LN verschickt | LN-Versand par e-mail ; un envoi raté passe en premier | droit `sonder.ln_mail_senden` |
+| Spesen | ligne « Verpflegung » du Lohn-Monat | Lohn, Geschäftsführung, Administrator |
+| Hat … die Abrechnung bekommen, wem fehlt sie | Abrechnungen déposées ; « ouverte ou non » n'est pas mesuré, c'est dit | les mêmes |
+| Maßnahme sans effet | contrôle de la Wirksamkeit | chacun ce qu'il voit déjà |
+| Kosten et Fahrtkosten d'un mois | Kosten-Inventar ; Fahrtkosten = seulement le Kraftstoff, c'est dit | vue Kosten |
+| Was hat Josan eingespart | la Bilanz, qui dit ce qu'elle ne mesure pas | comme avant |
+| Mitarbeiter : son matériel, sa PSA, ses numéros, les km de sa voiture | ses propres écrans | lui seul |
+
+- **Numéro de l'Einsatzleitung :** l'app du Mitarbeiter n'en a aucun. Josan le dit et montre les numéros qu'elle a : Sakra et Ansprechpartner de sa Schicht, Geschäftsführung.
+- **« Vergleiche November mit Dezember » :** « Dezember hat 165 Std. mehr », au lieu de « Unterschied: −165 Std ».
+- **Clé `josan:zwilling_eins_1223` éteinte :** rien ne change.
+- **Fichiers partagés :** `planspielFassung/josan/antwort.js` et une ligne de `kopf.js` ; `fachsaetze.js`.
+
+**Tests :** 3314 verts, 6 sautés, en UTC et à Berlin (assistant, smart, `planspielFassung/josan`). Un fichier rouge, `integration-josan-reiter-1213-browser` : son navigateur n'est pas installé dans ce conteneur, il ne démarre pas. Ensuite un droit resserré (PSA) et son test : les 578 tests des questions rejoués, verts à Berlin. Dans l'app montée : les 87 réponses de Geschäftsführung identiques à avant ; les nouvelles questions chez Geschäftsführung et Mitarbeiter, 8 d'entre elles chez 7 autres profils.
+**Pas joués :** suite entière ; des kilomètres, PSA, envois et Spesen remplis dans l'app montée (le monde inventé n'en a pas, seuls les tests les remplissent) ; tablette, ordinateur et sombre pour ces cartes.
+**Reste :** « Welche Rechnungen sind offen? » n'a pas le même sens chez Statistiker et Geschäftsführung.
+
+Images : `s1-ersetzen-unbekannt-360.jpg`, `s1-mein-material-360.jpg`.
+
+## 8. Les factures : un mot, un nombre : sha b9d966188d4 (un commit sur 9550e349057)
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Rechnungen sind offen? | Geschäftsführung : 3 pas payées. Statistiker : 1 chantier sans facture. LN-Management : 74 | 3 pas payées, dont 1 en retard, chez Geschäftsführung, Statistiker, LN-Management, QM et Teamleiter |
+| Welche Rechnungen sind überfällig? | « nicht gelesen » chez Statistiker, LN-Management et QM | 1, avec le nombre de jours, chez les mêmes profils |
+| Welche Baustellen haben noch keine Rechnung? | 3, 1 ou 74 selon le profil, avec les mêmes mots | deux nombres, deux phrases : 3 chantiers sans aucune facture ; 74 semaines sans facture, sur 6 chantiers |
+
+- Le Statistiker ne voit que la semaine en cours pour les factures manquantes. La réponse le dit et renvoie au LN-Management.
+- « Offen » compte avec la règle de la maison Finanzen (`rechnungObjekt`), la même que la ville. Aucun montant.
+- Ces trois questions n'attendent plus la lecture de la ville : Josan lit directement le Rechnungsausgang.
+- **Tests :** 3319 verts, 6 sautés, en UTC et à Berlin ; même fichier rouge que plus haut (navigateur absent). Dans l'app montée : 86 réponses de Geschäftsführung sur 87 identiques, la 87e est celle des factures ouvertes, voulue. **Pas joué :** suite entière.
