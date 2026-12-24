@@ -1,5 +1,7 @@
 # C4-LOTS-VILLE : les lots de la ville ramenés
 
+**24.12. : la page et l'app d'aujourd'hui sont dans [LOTS-VILLE-SEITE.md](LOTS-VILLE-SEITE.md).** Ce qui suit est l'état d'avant.
+
 **À prendre : `c4/lots-ville-h97b-1223` @ 96238e0e626.** Elle est posée droit sur `c2/h97b-rouges-1223` @ 2e084c327d2 : h97b contient déjà les lots d'avant (ed6c32b5d78) et la réparation des étiquettes ; il ne manquait que deux commits, « Ausgesetzt » et « Wieder selbst machen lassen ». `seite/` n'est pas touché : un patch, plus bas.
 
 Attention, h98 seule (`reprise/c2-h98-1223` @ dd54a2380d2) ne contient pas les lots de la ville : ils arrivent avec h97b, que COORD2 pose par-dessus.
