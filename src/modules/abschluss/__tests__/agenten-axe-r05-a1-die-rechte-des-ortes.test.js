@@ -161,7 +161,18 @@ describe("R05 A4 — aucune clôture automatique n'existe", () => {
     // faudra dire s'il a un humain devant lui.
     const appelants = quiAppelle(/abschlussRepository\s*\.\s*(schliessen|oeffnen)\s*\(/);
     expect(appelants, "un appelant NEUF du verrou doit être justifié ici")
-      .toEqual(["modules/abschluss/components/MonatsAbschluss.jsx"]);
+      .toEqual([
+        "modules/abschluss/components/MonatsAbschluss.jsx",
+        // Josan « Öffne den November wieder: … » (24.12) : ROUVRIR seulement, jamais fermer. Un humain : la phrase est
+        // tapée ou dite, la carte dit mois et motif, rien ne part sans son « Ja ». Même droit que l'écran (Bereich
+        // « abschluss » au geste, puis `rolleFehler` au dépôt), même motif Pflicht, même question « schon ausgezahlt ».
+        "modules/assistent/voll1224/geldLohnA5.js",
+      ]);
+    const josan = R("modules/assistent/voll1224/geldLohnA5.js");
+    expect(josan, "Josan ne ferme aucun mois").not.toMatch(/abschlussRepository\s*\.\s*schliessen\s*\(/);
+    expect(josan).toMatch(/id: "lohn-monat-auf",[^\n]*recht: \["abschluss"\]/);
+    expect(josan).toMatch(/abschlussRepository\.oeffnen\(\{ monat, grund, akteur: von, rolle: profil, schreibRechte,/);
+    expect(R("modules/assistent/handelnBuero.js"), "l'ordre du bureau attend le « Ja »").toMatch(/buero: \{ id: g\.id,[^\n]*wartetAufJa: true/);
   });
 
   it("le seul chemin d'écriture du verrou est le dépôt, et le dépôt exige un profil", () => {

@@ -17,15 +17,15 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6540 |
-| fonctions qui écrivent | 756 |
-| gestes (atteints par un écran) = Schritte | 454 |
-| tâches du système (aucun écran) | 302 |
-| gestes couverts par un Ablauf | 454 / 454 = 100 % |
+| fichiers lus | 6622 |
+| fonctions qui écrivent | 762 |
+| gestes (atteints par un écran) = Schritte | 453 |
+| tâches du système (aucun écran) | 309 |
+| gestes couverts par un Ablauf | 453 / 453 = 100 % |
 | Abläufe | 135 |
 | Schritte en titre seul (paie) | 1 |
 
-**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 19, écran Administrator 5, module 363, aucun 1.
+**Où le droit a été trouvé** : module de l'écran 1, fichier 26, geste 12, chemin du fichier 27, appelant 29, écran Administrator 5, module 352, aucun 1.
 
 **Schritte par profil**
 
@@ -36,7 +36,7 @@
 | teamleiter | 2 |
 | einsatzleiter | 47 |
 | statistiker | 15 |
-| kraftstoff | 14 |
+| kraftstoff | 24 |
 | fuhrpark | 21 |
 | verwaltung | 92 |
 | lohn | 1 |
@@ -47,7 +47,7 @@
 | fahrgemeinschaft | 21 |
 | qm | 5 |
 | mitarbeiter | 21 |
-| jedes | 104 |
+| jedes | 93 |
 | — | 1 |
 
 ## Module abschluss
@@ -511,17 +511,17 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-| Roh | 1. Anlegen | `src/modules/smart/dossierRepository.js:108` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Roh | 1. Anlegen | `src/modules/smart/dossierRepository.js:108` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
 | Roh | 2. Wochenbild Vormerken | `src/modules/smart/bilanzRepository.js:51` | `src/legacy/App.jsx:4616` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 3. Abgleichen | `src/modules/smart/dossierRepository.js:125` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 4. Aufschieben | `src/modules/smart/dossierRepository.js:148` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 5. Loesung Bestaetigen | `src/modules/smart/dossierRepository.js:201` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 6. Weitergeben | `src/modules/smart/dossierRepository.js:259` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 7. Kette Vermerken | `src/modules/smart/dossierRepository.js:280` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 8. Vorschlagen | `src/modules/smart/woerterbuchRepository.js:82` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 9. Entscheiden | `src/modules/smart/dossierRepository.js:175` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 10. Annehmen | `src/modules/smart/woerterbuchRepository.js:96` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Roh | 11. Ablehnen | `src/modules/smart/woerterbuchRepository.js:116` | `src/legacy/App.jsx:4334` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Roh | 3. Abgleichen | `src/modules/smart/dossierRepository.js:125` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 4. Aufschieben | `src/modules/smart/dossierRepository.js:148` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 5. Loesung Bestaetigen | `src/modules/smart/dossierRepository.js:201` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 6. Weitergeben | `src/modules/smart/dossierRepository.js:259` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 7. Kette Vermerken | `src/modules/smart/dossierRepository.js:280` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 8. Vorschlagen | `src/modules/smart/woerterbuchRepository.js:82` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 9. Entscheiden | `src/modules/smart/dossierRepository.js:175` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 10. Annehmen | `src/modules/smart/woerterbuchRepository.js:96` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
+| Roh | 11. Ablehnen | `src/modules/smart/woerterbuchRepository.js:116` | `src/legacy/App.jsx:4334` | kraftstoff | — | kraftstoff.bearbeiten (appelant, `src/legacy/App.jsx:4355`) |
 
 ## Module stammdaten
 
@@ -553,10 +553,9 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-| Ablauf | 1. Schreiben | `src/modules/tagesbericht/ablaufRepository.js:84` | `src/modules/tagesbericht/components/AblaufVerwaltung.jsx:152` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Ablauf | 1. Schreiben | `src/modules/tagesbericht/ablaufRepository.js:85` | `src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Anhang | 1. Archivieren | `src/modules/tagesbericht/anhangRepository.js:138` | `src/modules/tagesbericht/components/AnhaengeBlock.jsx:92` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Dialog | 1. Lesen | `src/modules/tagesbericht/dialogRepository.js:49` | `src/modules/tagesbericht/components/MeinTagesbericht.jsx:283` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
-| Dialog | 2. Punkte Offen | `src/modules/tagesbericht/dialogRepository.js:93` | `src/modules/tagesbericht/components/NurLesen.jsx:19` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
+| Dialog | 1. Punkte Offen | `src/modules/tagesbericht/dialogRepository.js:101` | `src/modules/tagesbericht/components/NurLesen.jsx:19` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Einstufung | 1. Einstufen | `src/modules/tagesbericht/netzVorschlaege.js:477` | `src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Fristen | 1. Schreiben | `src/modules/tagesbericht/fristenRepository.js:145` | `src/modules/tagesbericht/components/Fristen.jsx:123` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |
 | Fristen | 2. Erledigen | `src/modules/tagesbericht/fristenRepository.js:134` | `src/modules/tagesbericht/components/Fristen.jsx:40` | jedes | — | koordination (module, `src/lib/roles.js:1567`) |

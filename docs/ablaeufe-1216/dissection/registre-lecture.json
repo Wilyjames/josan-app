@@ -7877,12 +7877,12 @@
    ]
   },
   "src/modules/tagesbericht/dialogRepository.js": {
-   "lignes": 124,
+   "lignes": 132,
    "tranches": [
     [
      1,
-     124,
-     "Porte client du dialogue (clé tagesbericht:dialog) : aufruf → {fehler, code} ; kennung clientId pour rejeu sûr ; RPC lesen (:51), rueckmeldung_schreiben (:57), korrigieren (:64), zuruecknehmen (:69), faden_gelesen (:74), gf_punkt_setzen (:79), punkt_zurueckziehen (:85), punkt_erledigen (:90), gf_punkte_offen (:95), weitergabe_anbieten (:100), entscheiden (:106), zurueckziehen (:111) ; collègues via dispoKontenLesen (lecture) ; branche démo demo.js. Les cloches sont posées au serveur (tagesbericht_dialog_glocke)."
+     132,
+     "Porte client du dialogue (clé tagesbericht:dialog) : aufruf → {fehler, code} ; kennung clientId pour rejeu sûr ; RPC lesen (:59), rueckmeldung_schreiben (:65), korrigieren (:72), zuruecknehmen (:77), faden_gelesen (:82), gf_punkt_setzen (:87), punkt_zurueckziehen (:93), punkt_erledigen (:98), gf_punkte_offen (:103), weitergabe_anbieten (:108), entscheiden (:114), zurueckziehen (:119) ; collègues via dispoKontenLesen (lecture) ; branche démo demo.js. Relu 24.12 (e32fc7ac7ab) : panne serveur = sans réponse, et schreiben / punktSetzen / weitergabeAnbieten reprennent la même marque au deuxième appui (lib/gleicheMarke.js) ; aucun geste neuf, lignes réancrées. Les cloches sont posées au serveur (tagesbericht_dialog_glocke)."
     ]
    ]
   },
