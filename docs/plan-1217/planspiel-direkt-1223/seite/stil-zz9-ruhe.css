@@ -7,18 +7,8 @@ html.ruhe #rahmen:not(.voll){--mvb:41px}
 html.ruhe #motoren button{height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 var(--a3);overflow:visible}
 html.ruhe #motoren button+button:before{top:var(--a2);bottom:var(--a2)}
 html.ruhe #motoren .mvn{flex:0 1 auto;min-width:0}
-html.ruhe #motoren .mvn b{font-size:0;line-height:0}
-html.ruhe #motoren .mvn b:after{font-size:13px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
-html.ruhe #motoren button[data-motor="0"] .mvn b:after{content:'Ziel'}
-html.ruhe #motoren button[data-motor="1"] .mvn b:after{content:'Machbar'}
-html.ruhe #motoren button[data-motor="2"] .mvn b:after{content:'Folgen'}
-html.ruhe #motoren button[data-motor="3"] .mvn b:after{content:'Bester Plan'}
-html.ruhe #motoren button[data-motor="4"] .mvn b:after{content:'Belastung'}
-html.ruhe #motoren button[data-motor="5"] .mvn b:after{content:'Was kommt'}
-html.ruhe #motoren button[data-motor="6"] .mvn b:after{content:'Kosten'}
-html.ruhe #motoren button[data-motor="7"] .mvn b:after{content:'Gelernt'}
-html.ruhe #motoren button[data-motor="8"] .mvn b:after{content:'Autopilot'}
-html.ruhe #motoren button:hover .mvn b:after,html.ruhe #motoren button:focus-visible .mvn b:after,html.ruhe #motoren button[aria-current] .mvn b:after{color:var(--txt)}
+html.ruhe #motoren .mvn b{font-size:13px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
+html.ruhe #motoren button:hover .mvn b,html.ruhe #motoren button:focus-visible .mvn b,html.ruhe #motoren button[aria-current] .mvn b{color:var(--txt)}
 html.ruhe #motoren .mvs{display:none}
 html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
 html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{display:none;position:absolute;left:var(--a1);z-index:30;width:232px;box-sizing:border-box;margin:0;background:var(--p2);color:var(--txt2);text-align:left;white-space:normal;pointer-events:none}
@@ -51,5 +41,7 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uz):not(.uebwa):not(.uebto){display:none}
 html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
+/* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
+html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk,html.ruhe #werkzeug>[data-do="glocke"]{display:none}
 }
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
