@@ -13,10 +13,10 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). Une ombre au bas de la boîte, la même partout ;
  *  lib/boxMehr.js pose `data-lb-mehr` tant qu'il reste des lignes, et l'enlève au bout. */
-export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN];
+export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".pjp-raster", ".pjln", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN];
 const SCHATTEN = 'content:"";display:block;position:sticky;bottom:var(--lb-unten,0px);left:0;z-index:3;flex:none;grid-column:1/-1;width:100%;height:0;margin:0;padding:0;border:0;pointer-events:none;box-shadow:0 0 14px 7px var(--lb-schatten),-20px 0 14px 7px var(--lb-schatten),20px 0 14px 7px var(--lb-schatten)';
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
@@ -57,6 +57,6 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .lnp-filter>:is([type=search],.lnp-nur,.lnp-hinweis,.datum-feld,.jw+.jw+.jw){grid-column:1/-1}
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
-/* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
+/* au téléphone seulement : le Kosten-Inventar, la liste d'une carte du Zwilling, et les Projekte (au bureau la boîte coupait les cartes des projets, 24.12.) */
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,.pjp-raster)${LANG}{${BOX}}}
 `;
