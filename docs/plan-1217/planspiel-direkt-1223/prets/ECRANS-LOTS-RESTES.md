@@ -30,3 +30,5 @@ LN sans lnProjekt : ils n'ont jamais quitté ces deux endroits. Les versions du 
 
 Corrigé le 24.12., 09:40 : trois des quatre LN (Arbeitszeit manquante) étaient restés dans « Pflichtangaben nachtragen » ; seul Marktplatz en était tombé. La carte neuve montre les quatre.
 Lots suivants : 66ae8682fd8 (l'heure de « Bearbeiten » ferme le manque), 90d9dd37c00 (liens « → Wochenplan », étiquettes). Heures payées : 811 tables et clés comparées avant et après la saisie, ni plan, ni Ist, ni Lohn ne changent.
+
+24.12., heure du Wochenplan (369099f699f) : joué dans l'app, données inventées, Chefin, 1440 et 390, clés de production : heure prise, rendue, reprise, une ligne prise, signature du bureau, libération ; après la libération, plus aucun geste du plan. Essais : 5155 verts sur 486 fichiers, 2 gardes de texte rouges, mises à jour et revertes. Images : bilder-LOTS-RESTES/plan-neu-*.jpg.
