@@ -24,5 +24,5 @@ it("ce qui manque se dit ; les autres phrases gardent leur chemin", async () => 
   expect(halt(await karte("Sag allen in Hanau am Montag Bescheid: Start um 5 Uhr"))).toContain("keine Woche geladen");
   expect(halt(await karte("Sag allen in Hanau am Donnerstag Bescheid"))).toContain("Es fehlt der Text"); expect(halt(await karte("Sag allen in Hanau am 22.12. Bescheid: Start um 5 Uhr"))).toContain("22.12.2027 ist im Plan keine Woche geladen");   // un jour passé se lit sur l'an prochain, et la carte le dit
   for (const s of ["Sag mir Bescheid, wenn Max Muster krank ist", "Schick dem Team in Hanau eine Nachricht: Hallo", "Erinnere alle, die noch nicht bestätigt haben."]) { const b = bueroBefehl(s, { welt: welt(), kontext: { drole: "einsatzleiter", person: { name: "E" } }, jetzt: JETZT }); expect(b && b.titel).not.toBe("Team benachrichtigen"); }
-  expect(await karte("Sag allen in Hanau am Donnerstag Bescheid: Start um 5 Uhr", { drole: "lohn" }).then((b) => !b || b.blockiert)).toBe(true);   // un profil sans le plan dans son menu n'écrit pas à l'équipe
+  expect(sendet(await karte("Sag allen in Hanau am Donnerstag Bescheid: Start um 5 Uhr", { drole: "lohn" })).length).toBe(2);   // comme « Schick dem Team … eine Nachricht » : tout profil qui a le plan dans son menu
 });
