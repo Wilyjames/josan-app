@@ -1,4 +1,4 @@
-# MA-TELEFON : reprise (24.12.2026, 17:10)
+# MA-TELEFON : reprise (24.12.2026, 18:10)
 
 ## Mission
 Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G, coupures. Coordination et mise en ligne : COORD.
@@ -16,7 +16,9 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ruhe-telefon-1224 | 8ee584e7568 | la ville calme au téléphone, prise par LOTS-VILLE |
 | c4/ma-ruhe-mein-b-1224 | 577dd7a75c4 | dans zug26 : « Mein digitaler Zwilling » calme, clé zwilling:ruhe_1224 |
 | c4/ma-bester-plan-b-1224 | b4d287022b9 | repris par FONCTIONS-1 (5f92d6ed473) : ne plus poser |
-| c4/ma-premium-telefon-1224 | f20d38b26cf | « À poser » : huit écrans refaits au téléphone, sans clé ni migration |
+| c4/ma-premium-telefon-1224 | f20d38b26cf | dans zug28 : huit écrans refaits au téléphone |
+| c4/ma-wily-telefon-1224 | 8c82df28105 | contenu dans la suivante |
+| c4/ma-tasten-telefon-1224 | 1d46a88b613 | « À poser » : Wily au téléphone, micro, « Folgen », Anträge, Neue Baustelle |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -26,8 +28,9 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-1. Juger en image chaque écran neuf avant sa clé (ordre du Chef, 15:45), à 360 et 390, clair et sombre. Tableau : prets/PREMIUM-PRUEFUNG-1224.md, part « Telefon ». Attendus : JUMEAU-3 (« Ab wann geht ein ganzes Team? », refait), FONCTIONS-1 (feuille « Übernehmen » au téléphone).
-2. FONCTIONS-2 envoie le sha de stimmeGeraet.js : brancher alors l'écran du micro.
+1. La ville calme de LOTS-VILLE au téléphone (images chez lui).
+2. Fenêtres et sous-onglets un par un, puis les autres profils du bureau.
+3. Chaque écran neuf avant sa clé (ordre du Chef, 15:45 et 17:33) : tableau prets/PREMIUM-PRUEFUNG-1224.md, part « Telefon ».
 
 ## Pièges
 - Une série de 1 000 essais, le relevé et un build ensemble dépassent la mémoire : « Target crashed », « STACK_TRACE_ERROR ». Rejouer seul avant de croire un rouge.

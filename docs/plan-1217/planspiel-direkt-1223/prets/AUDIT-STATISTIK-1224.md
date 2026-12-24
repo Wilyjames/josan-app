@@ -31,3 +31,18 @@ Question du Chef : « As-tu vérifié que tous les coûts réels remontent réel
 | 21 | **Arbeitgeberanteile (part patronale)** | **nulle part dans l'app** | — | **NON** : le Lohn de la Statistik est le brut, sans la part patronale | — | décision du Chef : quel taux ? |
 | 22 | Fahrgemeinschaft | — | — | n'a pas de coût à elle : une économie estimée | | — |
 | 23 | Factures reçues, Subunternehmer, Mietwagen, Strafen | pas d'écran à eux ; saisis en 3, 6, 8 ou 20 | | oui, par ces portes | | — |
+
+## Mesure Fuhrpark, Kraftstoff, Material (A4, 24.12.) : c4/kosten-voll-1224 @ 0cf24eb8be1, clé `statistik:kosten_voll_1224`
+Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et dans la Rentabilität du mois : 34 cas mesurés, 29 justes, 5 faux.
+| Coût | Avant | Maintenant |
+|---|---|---|
+| Material-Verlust constaté après coup, 100 € | 0 € | 100 € |
+| Pièce cassée puis réparée (rendue cassée, ou cassée sur la Baustelle), 100 € | 100 € pour toujours | 0 € : −100 € le jour de la réparation |
+| Pièce cassée déplacée vers une autre Baustelle, 100 € | 200 € | 100 € |
+| Versicherung sans date, 120 € | 120 € dans CHAQUE mois | 120 € dans le mois de la saisie |
+- **Justes** : Leasing, Steuer, Versicherung, Reparatur, Sonstiges (Mietwagen), Panne, Unfall, Wartung, TÜV, la facture liée à une Panne (une fois), Material sorti, rendu, perdu, cassé, jeté, déplacé, loué ; Kraftstoff : Vorschuss, Beleg plus petit ou plus grand, besondere Fahrt, Rückzahlung.
+- **À l'écran** (app montée, monde inventé) : 8.372 € posés → Rentabilität, Finanzen Überblick et Zahlen-Cockpit bougent de 8.372 €, au centime, pour la Geschäftsführung et l'Administrator. Statistiker : 8.295 €, il manque les 77 € du Mietmaterial ; son profil n'a pas le droit de lire ces prix, l'écran le dit. Droit pas changé.
+- **Überwachung, Kosten je Abteilung** : 4.149 € → 8.377 €. Fuhrpark compte maintenant Pannen et Versicherungen, Material compte Verbrauch et Verlust. L'écart de 5 € est voulu : cette ligne compte le Kraftstoff envoyé (60 €), pas le Beleg (55 €).
+- **Pas de montant dans l'app, donc rien à remonter** : Material commandé (coûte quand il sort), réparation d'une pièce de Material, Mangel sans Ereignis.
+- **À dire au Chef** : une retenue sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) ne baisse pas le coût dans la Statistik ; pour le Kraftstoff, il avait décidé le net.
+- **Laissé à Z2** : lignes 8, 10 et 12 du tableau.

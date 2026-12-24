@@ -145,8 +145,9 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | Lot | Ce que la personne vit | État |
 |---|---|---|
 | 1a | Le calcul : chaque panne d'un jour jouée, plan B gardé, revérifié à la minute de la panne (`zwillingNacht/probe.js`). Même calcul que la ville, prouvé : chaque plan est `optionen[0]` de `rechnen`, mot pour mot | fait, 4b6813eacf, 17 essais verts, rien à l'écran encore |
-| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la Lage, sous « Bei dir », calculée hors du fil de l'écran ; l'appareil garde la phrase et une empreinte, sans nom | fait, a4211e685a, 27 essais verts, vu dans l'app montée ; images en cours |
-| 2 | Une absence est accordée : le plan B, rejoué avec l'état de la minute, s'affiche tout de suite en bas ; « Übernehmen » ouvre la feuille existante (Ja, Rückgängig). Aucun message avant « Ja ». Véhicule en panne et maison qui part : pas encore accrochés | code poussé, 39 essais verts, écran pas encore vu |
+| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la Lage, sous « Bei dir », calculée hors du fil de l'écran ; l'appareil garde la phrase et une empreinte, sans nom | fait, e641669864a, vu dans l'app montée ; images `prets/bilder-ZWILLING-SMART-3/` |
+| 2 | Une absence est accordée : le plan B, rejoué avec l'état de la minute, s'affiche tout de suite en bas ; « Übernehmen » ouvre la feuille existante (Ja, Rückgängig). Aucun message avant « Ja ». Véhicule en panne et maison qui part : pas encore accrochés | fait, baf62e71dde, 40 essais verts ; joué de bout en bout dans l'app montée : Antrag accordé, carte, Übernehmen, Ja, Rückgängig |
+| 2b | Un véhicule tombe (panne signalée, Werkstatt, stillgelegt) : la même carte, « Ersatzplan für Fahrzeug … » | fait, 9cfddd7193a, vu dans l'app montée ; une maison qui part : à faire |
 | 3 | La semaine entière (jusqu'à dimanche, et lundi quand on est dimanche) ; le prévu gardé pour être comparé au réel (T6) | à faire |
 | 4 | La vraie nuit sur le serveur, mesurée au banc ; le plan prêt pour tous les appareils qui en ont le droit | à faire, migration à réserver |
 
@@ -268,3 +269,17 @@ La ville lit **la semaine d'aujourd'hui** (`montagDes(heute)`), jamais celle aff
 - `weltBruecke.js` reste non branchée, et il ne faut pas la brancher telle quelle : dans l'app un véhicule suit une personne (Zuordnung du Fuhrpark) ; le juge des véhicules de la recherche (`kreuzRichter.js`) ne connaît pas l'équipe au moment de juger et refuserait le véhicule de l'équipe elle-même (« belegt »). Le véhicule se juge donc APRÈS la recherche, avec l'équipe du plan : `mittelMitTeam`.
 - `gewinnRechnen` ne dort pas (je l'avais mal compté) : `ansicht/tafelZusatz/gewinnTafel.js` l'appelle.
 Dorment encore : `lektionSchalter.js`, `lernenLn1220.js` (T6), `arbeit11Tor.js`.
+
+## La ville : où entrer dans la page (JUMEAU-1, 24.12., pour ZWILLING-SMART-1 et -4)
+
+Tête de la page : `c4/jumeau1-ruhe-1224` @ 6fe621a9ba0 (série entière 1440 : 97/97). Partez de cette tête, pas d'une plus vieille. Je ne reconstruis pas la page : la réunion reste celle de la mise en ligne.
+
+| Besoin | Où entrer | À savoir |
+|---|---|---|
+| Faire aller la ville à un lieu (T1 n° 2) | `seite/josan.js#ziel(z)` : `{ fall }`, `{ haus, raum? }`, `{ ausfall: { wie, name } }`. L'app envoie `ps-app` avec `art: 'josan-ziel'`, la page répond `josan-ziel-da`. | Un but neuf = une branche de plus dans `ziel`, dans un fichier neuf placé après `josan.js` dans `seite/reihenfolge.txt`. Ne pas changer les trois formes qui existent. |
+| Assombrir autour, éclairer la chaîne | fichier neuf + feuille neuve `stil-zz…css` (l'ordre des feuilles suit le nom) | La ville calme vit sous la clé `zwilling:ruhe_1224` : `seite/ruhe.js` et `seite/stil-zz9-ruhe.css` sont à moi, `ruhe-grund.js`, `ruhe-telefon.js`, `stil-zzc-ruhe-telefon.css`, `stil-zz4-telefon.css` à MA-TELEFON. Dites-moi ce qu'il faut y changer, je le fais. |
+| « Was wäre, wenn … » ouvre la vue riche | `seite/was-waere.js` ; l'état : `S.modus = 2`, `S.sim` | Passer par `act('…')` (les `data-do` qui existent), pas par un clic simulé. |
+| Onglet « Gelernt » (T4 n° 7) | `seite/gelernt.js` : tableau à partir de « die Tafel „Gelernt“ », navigation `gvNav` (`gv:0` … `gv:4`) | Un onglet de plus = une entrée de plus dans `NAV` + `gv:5`. Les droits : `rechte-planspiel.js`, on n'y touche pas ; la page ne montre que ce que la lecture a rendu. |
+| Les données lues | côté app : `src/modules/planspielFassung/direkt/**` (tourne dans un Worker), reçu dans la page par `ZUSATZ.kern`, `DATEN`, `REST.m.<moteur>` | Une donnée de plus = un champ de plus dans la lecture, jamais une lecture directe depuis la page. Pas lu = « nicht gelesen », lu et vide = « nicht eingetragen », jamais un faux 0. |
+
+Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une épreuve par geste neuf dans `seite/abnahme/` ; l'assistant s'appelle Wily dans tout texte neuf.

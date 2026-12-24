@@ -41,8 +41,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 
 | Écran | Lot | Premium ? | Ce qui manquait | État |
 |---|---|---|---|---|
-| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 5f92d6ed473 | **oui**, à 390 clair et sombre | un mot : « +22,5 Std. besetzt » | peut partir ; feuille « Übernehmen » au téléphone et 360 : images demandées |
-| « Ab wann geht ein ganzes Team? » | JUMEAU-3, 39c76953f64 | **non** | boutons pas alignés, phrase grasse de cinq lignes, « Schicht » mêlée au team | à refaire par JUMEAU-3, liste envoyée |
+| « Besserer Plan möglich », au-dessus de « Plan senden » | FONCTIONS-1, 5f92d6ed473 | **oui**, à 390 clair et sombre | un mot : « +22,5 Std. besetzt » | peut partir ; feuille « Übernehmen » : **oui** aussi (0430a689888, puis a02c45d045d), 390 et 360, clair et sombre |
+| « Ab wann geht ein ganzes Team? » | JUMEAU-3, abe0723764d, puis 1d46a88b613 | **oui** | ronds au trait du navigateur | refait : trait de la maison, « − » gris à zéro |
 | Fahrgemeinschaft, « echte Daten » | c4/ma-premium-telefon-1224 @ f20d38b26cf | non | un bloc de texte gras | refait : un chiffre, une note, une ligne par proposition |
 | Heute du Mitarbeiter | idem | non | « Stand » et « Aus deinem echten Plan » en pastilles criardes | refait : texte calme |
 | Verlauf | idem | non | police de machine, auteur en pastille | refait |
@@ -54,4 +54,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Mein digitaler Zwilling, calme | 577dd7a75c4 | oui | | dans zug26 |
 | Ville, calme | 8ee584e7568 | oui | | chez LOTS-VILLE |
 | Zwilling-Steuerung, calme | JUMEAU-3, a6e4669f1a1 | en haut oui | les pages d'hier restent ouvertes dessous, 7 000 px (ordre du Chef) | rien à refaire |
+| Wily, bureau au téléphone et Mitarbeiter | c4/ma-wily-telefon-1224 @ 8c82df28105 | non | deux cadres, onglets sur deux lignes, 36 faits aussi gras, « Ja » peu visible, propositions en escalier | refait |
+| Wily, le micro (`josan:stimme_geraet_1224`) | c4/ma-tasten-telefon-1224 @ 1d46a88b613 | non | « Ich höre zu » avant d'écouter ; pour cent dans le champ ; l'accord disait que la voix part ailleurs | refait, joué avec le vrai moteur (52 MB) |
+| Les suites avant un geste (`zwilling:folgen_vor_geste_1224`) | idem | non | la boîte coupait la réponse, boutons en escalier | refait : « Ansehen » en feuille par-dessus l'écran |
+| `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`, `josan:wily_stimme_1224` | idem | **oui** | rien de neuf à l'écran (une phrase au plus) | peut partir |
 <!-- /Telefon -->
