@@ -80,3 +80,16 @@ Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et da
 - **Pas de montant dans l'app, donc rien à remonter** : Material commandé (coûte quand il sort), réparation d'une pièce de Material, Mangel sans Ereignis.
 - **À dire au Chef** : une retenue sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) ne baisse pas le coût dans la Statistik ; pour le Kraftstoff, il avait décidé le net.
 - **Laissé à Z2** : lignes 8, 10 et 12 du tableau.
+
+## Réparé par Z2 (24.12.) : c4/z2-statistik-audit-1224 @ 1697af61805
+| Point | Maintenant |
+|---|---|
+| Lignes 1, 8, 10, 12, 15 du tableau | elles comptent : Ausgaben (real), Bußgeld sous son nom, location rangée, Tankbeleg sans Baustelle, Kaution gardée |
+| Ligne 21, Arbeitgeberanteile | part légale 2026 : KV 7,3 + Zusatzbeitrag 1,45 + RV 9,3 + AV 1,3 + PV 1,8 = 21,15 %, sans Umlagen ni Berufsgenossenschaft, sans part sur le VMA. Un taux propre dans Lohn › Konditionen la remplace. Aucun salaire ne change |
+| Retenue sur le Lohn | Bußgeld et Selbstbeteiligung comptent nets, au jour de la décision ; brut, retenu et net sont écrits dans Kostenmodell. Material : A4 |
+| Somme du Lohn | refaite par le serveur 10 minutes après un changement et chaque jour ; année = somme des mois ; une vieille page ne l'écrase plus |
+| Ce qui manque | une ligne en haut : Lohnsätze, Material sans prix, semaines de Kraftstoff non calculées, source vide ou non lue ; chaque mot ouvre l'écran |
+| Contre-épreuve | faits : A1, A2, A3 (avis), B1, B3 à B7, C1 (assurance ; le reste est compté et dit), C3, C5, C7, D1, D3, D5, D6 |
+
+**Règles à trancher par le Chef, rien n'est changé** : B2 un seul ticket fait taire l'estimation du mois (décision du 26.10.) ; A4 un Tanken sans Baustelle s'ajoute à l'estimation ; C2 un coût annuel pèse tout sur son mois ; C4 un mois clos bouge quand un coût arrive plus tard ; C6 « pro Kopf & Tag » compte des jours, pas des têtes ; C8 une nuit de fin de mois compte au jour de début.
+
