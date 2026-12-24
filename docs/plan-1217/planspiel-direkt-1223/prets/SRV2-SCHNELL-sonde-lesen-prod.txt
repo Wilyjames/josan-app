@@ -1,0 +1,113 @@
+Failed to run sql query: ERROR:  P0001: SONDE (erreur voulue, tout est annulé)
+22/3	54	GET app_state	
+54/42	2682604	GET app_state	
+93/71	832937	kv_tabellen_lesen 15 clés	
+87/84	2481995	kv_tabellen_lesen 14 clés	
+1/1	7517	GET rechte_katalog	
+1/1	34409	GET role_permissions	
+1/1	34409	GET role_permissions	
+4/1	88	autopilot_stufen_lesen	
+459/388	6305	planspiel_lese_sicht_1223	
+69/46	390	zwilling_mein_zwilling_profil_lesen	
+3/1	758	zwilling_soll_lesen	
+89/73	22149	zwilling_regler_lesen	
+33/25	1889	zwilling_selbststaendigkeit_lesen	
+86/81	477409	zwilling_autonomie_lesen	
+6/5	54100	tagesbericht_ablaeufe_lesen	
+21/17	7728	netz_eskalation_lesen	
+7/6	21987	tagesbericht_draehte_lesen	
+15/14	1971	zwilling_katalog_stand	
+3/1	1422	n3_ereignis_starts_lesen	
+78/69	735779	zwilling_katalog_lesen	
+16/8	11445	netz_profil_verteilung_lesen	
+296/240	47807	netz_zwilling_verlauf	
+2/1	1594	zwilling_kette_woche_spanne	
+1/0	65	zwilling_fristen_wirksam	
+2/1	2	zwilling_ersatz_offene	
+30/29	12873	zwilling_vorausblick_fakten	
+2/2	17164	client_fehler_uebersicht	
+1/1	103038	GET app_config	
+1/1	405	GET plan_wochen	
+15/13	4507	push_erreichbarkeit	
+1/1	116	GET ln_mail_einstellungen	
+14/10	867707	dokumente_koepfe_stand_seit	
+3/2	11058	zwilling_ablauf_stufen_lesen	
+2/1	2	zwilling_auftraege_lesen	
+9/8	83387	zwilling_schutz_regler_lesen	
+1/1	0	app_state_eigen_lesen state:monatsabschluss	
+5/3	3673	netz_schritt_ende_lesen	
+17/9	544	netz_dossier_profil_lesen	
+145/144	1683308	plan_wochen_lesen 15 semaines	
+25/21	41579	tagesbericht_vertretungsplan bis 2027-01-01	
+65/66	5668	app_state_praefix_lesen geo:	
+13/13	637	app_state_praefix_lesen route:	
+14/14	64478	GET app_state	
+2/2	56832	GET unterkunft_entscheidungen	
+3/3	95055	GET unterkunft_kandidaten	
+5/2	182	netz_signal_regler_waechter_tage	
+191/183	33483	tagesbericht_team bis 2026-12-27	
+38/33	405460	plan_wochen_lesen 3 semaines	
+1/0	0	app_state_eigen_lesen state:buero	
+1/1	3226	GET kraftstoff_lexoffice_belege	
+59/51	6295	tagesbericht_stand bis 2026-12-27	
+3/2	2	verbandbuch_lesen	
+16/3	121	app_state_eigen_lesen state:notation	
+69/68	2942	v2_erinnerungen_zurueckgezogen bis 2026-12-24	
+13/12	6635	zwilling_traeger_lesen	
+7/4	676	netz_messung	
+1/1	1762	ma_status_lesen	
+25/21	8171	planspiel_tagesberichte_kurz_1223	
+8/6	26365	dispo_gruppe_lesen	
+1/1	2	smart_vorbereitungen_lesen	
+13/12	62	team_alle_lesen	
+10/5	606	v2_selbst_faelle	
+7/5	1292	netz_leitung_lesen	
+105/102	124790	zwilling_auftraege_lesen	
+144/139	1686439	plan_wochen_lesen 26 semaines	
+1/0	0	app_state_eigen_lesen state:tankbelegzuordnung	
+1/1	5243	GET profiles	
+13/12	2	zwilling_vertretung_bis_lesen	
+1/1	25	v2_sichtbare_baustellen_1220	
+51/49	365522	planspiel_fassung_fakten	
+2/1	1838	zwilling_profilziel_soll_lesen	
+88/78	1015	zwilling_stufe5_lesen	
+4/3	36587	zwilling_dossier_lesen	
+1/1	4636	GET unterkunft_kandidaten	
+5/2	4783	planspiel_regler_zahlen	
+1/1	67	GET app_state	
+1/1	501	GET app_config	
+1/1	1022	GET app_config	
+1/1	4	app_state_lesbar state:unterkunft_entscheidung_regeln	
+1/1	4	app_state_lesbar state:notation	
+1/1	4	app_state_lesbar state:unterkunft_vertraege	
+1/1	103048	GET app_config	
+19/18	32954	zwilling_buero_offen_lesen	
+1/1	6964	GET profiles	
+64/59	88953	tagesbericht_vertretungsplan bis 2027-01-20	
+8/6	63292	tagesbericht_stamm_lesen	
+3/2	1460	tagesbericht_konten_namen	
+15/11	40249	planspiel_gedaechtnis_zahlen	
+122/120	81781	planspiel_kom_lesen	
+2/2	6104	GET n3_prognose_ist	
+3/2	10519	planspiel_prognose_datiert_lesen	
+4/3	5311	planspiel_motoren_lesen_1223	
+67/65	7784	planspiel_signale_zahlen	
+1/1	219	GET unterkunft_entscheidungen	
+135/134	77640	planspiel_zeit_lesen_1223 bis 2026-12-27	
+21/16	71097	verlauf_seite_brut 200	
+11/10	0	GET planspiel_fassung (toute la copie)	
+9/9	14830	verlauf_seite_brut Seite 50	
+15/20	71097	verlauf_seite_brut 7 jours	
+17/19	59173	verlauf_seite_brut domaene plan	
+13/7	0	verlauf_seite_brut ref fremd	
+TOTAL deuxième fois 2828 ms ; temps par fonction lu : f
+--- lese_sicht, table par table (au-dessus de 5 ms) : ms, lignes vues (2001 au plus)
+107	2001	event_log
+9	0	notification_quittungen
+--- kv_zeilen_lesen, clé par clé (au-dessus de 15 ms) : ms, taille
+68	2703538	state:dokumente
+18	440293	state:fuelreq
+38	1633027	state:msgs
+18	466501	state:zeitbefunde
+
+CONTEXT:  PL/pgSQL function inline_code_block line 37 at RAISE

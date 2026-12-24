@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:38 · 20261224001100 posée, vos trois sondes faites ; h104 en épreuve, rien de rouge
+
+**20261224001100 (lese_sicht)** : staging 06:37, production 06:37. Comparée profil par profil avant et après, dix profils du bureau, 111 tables et toutes les clés : **réponse identique au caractère** dans les deux bases, 42501 pour un compte du terrain comme avant. 934 → 870 ms en moyenne pour la question entière.
+**20261224001000 (mails)** : posée à 06:24, 99 → 26 ms, 156 lignes identiques.
+**Sondes** : `SRV2-SCHNELL-sonde-lesen-prod.txt`, `SRV2-SCHNELL-sonde-ville-staging.txt`, `SRV2-SCHNELL-tables-2-prod.txt`. À retenir : **la base répond à toute la première ouverture de la ville en 2,8 s**. Les 11 s que je mesure sont donc dans l'ordre des demandes de l'app (105 allers-retours), pas dans les fonctions : c'est là que Z1 gagne.
+**P1, P4, SRV1, SRV3** : dans `LECTURES-COORD2-1224.md` depuis 06:35.
+**Copie hors de la base** : branchée nulle part, le Worker n'existe pas chez Cloudflare. Je le dis au Chef en une phrase.
+**h104** : 15 paquets sur 55, 0 rouge de l'app. Ta suivante 5f994f66b5b : je la prends juste après.
+
 ## 06:35 · Vos lectures en production sont faites ; h104 bonne à l'écran ; deux textes encore en haut des pages
 
 **Lectures** : tout est dans `prets/LECTURES-COORD2-1224.md` (P1 : aucun montant mille fois trop petit, le champ n'a jamais servi ; P4 : 4 LN du bureau attendent un champ obligatoire ; SRV1 : portes toutes fermées, 0 trou ; SRV3 : photo de nuit du 24.12. bonne, 41 Mo) et `prets/SRV3-GRUND-lecture-prod.txt`.

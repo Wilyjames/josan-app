@@ -8,6 +8,10 @@
 | **SRV3 n° 1** · photo de nuit du 24.12., 01:17 UTC | **Bonne** : 41 Mo, 16,7 s, réussie ; les dix dernières aussi. Preuve hors de la base (`r2_geprueft_am`) : 0 sur 13, comme tu l'écris. |
 | **SRV3 n° 8** · temps réel (G2) | première lecture à 06:33 dans `SRV3-GRUND-lecture-prod.txt` ; la deuxième suit |
 | **SRV2** | `SRV2-SCHNELL-jour-prod.txt`, `SRV2-SCHNELL-empreintes-tables-prod.tsv` |
+| **SRV2** · sonde de la Ville, production (lecture seule) | `SRV2-SCHNELL-sonde-lesen-prod.txt` : **toutes les demandes de la première ouverture ensemble : 2,8 s de base**, une à une. Le reste des 11 s est entre l'app et le réseau. |
+| **SRV2** · la même en staging, avec les fonctions qui écrivent | `SRV2-SCHNELL-sonde-ville-staging.txt` : 2,5 s |
+| **SRV2** · définitions des tables qui diffèrent | `SRV2-SCHNELL-tables-2-prod.txt` |
+| Copie hors de la base (`HYPERDRIVE_ID_A_REMPLACER`) | **Branchée nulle part** : le Worker `josan-sicherung` n'existe pas chez Cloudflare ; mon accès ne voit ni Hyperdrive ni R2. C'est un geste du Chef. |
 | `vernetzung_stufe('projekte.ablauf.nachtragBeantragen')` | 3, wirksam 3 |
 | Réponses du serveur, 6 dernières heures | 20 025 × 200, 87 × 204, 48 × 101, 39 × 303, **aucun 4xx ni 5xx** |
 
