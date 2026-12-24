@@ -40088,7 +40088,7 @@
   {
    "ablauf": "DL.lohn.sonderfallAufheben",
    "nr": 1,
-   "text": "Glocke an MA — Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren.",
+   "text": "Glocke an MA — Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",

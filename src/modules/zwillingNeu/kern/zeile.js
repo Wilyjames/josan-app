@@ -8,8 +8,11 @@ export const kurzGeste = (g) => { const w = s(g), m = ALLEIN.exec(w) || (w.lengt
 export function kurzTag(e) {
   const ohneJahr = (x) => s(x).split(",")[0].replace(/(\d\d\.\d\d\.)\d{4}/g, "$1");
   if (s(e.wann)) return ohneJahr(e.wann);
-  return s(e.bis) ? `${e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
+  const spaet = e.vorbei || (e.seit && e.seit === e.tag);
+  return s(e.bis) ? `${ZUSTAND.test(kurzTitel(e)) ? (spaet ? "überfällig seit" : "zu erledigen bis") : spaet ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
 }
+/** « Führerschein ungültig · bis 04.01. » se lisait « ungültig jusqu'au 04.01. » (ABNAHME-3, 23.12.) : après un état, la Frist se nomme. */
+const ZUSTAND = /ungültig|abgelaufen|gesperrt/i;
 /** Les titres trop longs pour une ligne de téléphone, en court. La feuille garde la phrase entière. */
 const KURZ = Object.freeze({
   "Eine Schicht hat keine Besetzung": "Schicht ohne Besetzung", "Eine Schicht hat ein gemeldetes Problem": "Problem in einer Schicht", "Die Zusage für eine Schicht fehlt": "Zusage fehlt", "Die Einweisung ist nicht unterschrieben": "Einweisung nicht signiert",

@@ -2,7 +2,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { sSet } from "../../../lib/storage.js";
-import { FAHRER_ABWESEND_SCHALTER, fahrerFehltLaut, fahrerNachWiederoeffnen, fahrerAbwesendFolge, fahrerAbwesendGlocken, fahrtenOhneFahrer, ohneAbwesende } from "../fahrerAbwesend1223.js";
+import { FAHRER_ABWESEND_SCHALTER, fahrerFehltLaut, fahrerNachWiederoeffnen, fahrerWiederOffen, fahrerAbwesendFolge, fahrerAbwesendGlocken, fahrtenOhneFahrer, ohneAbwesende } from "../fahrerAbwesend1223.js";
 
 const H = "2026-12-24";
 const fg = (id, datum, plus = {}) => ({ id, datum, baustelle: "Probe Gbf", status: "Bestätigt", abfahrtZeit: "07:00", fahrer: { maId: "p1", name: "Probe Eins" },
@@ -82,4 +82,15 @@ it("une Fahrt saisie au bureau (« Neue Fahrt ») : ses passagers l'apprennent a
   expect(glocke.sende.mock.calls.map(([g]) => g.an)).toEqual(["dispo:fahrgemeinschaft", "ma:p7"]);
   await sSet("state:fahrgemeinschaften", { fahrgemeinschaften: [LISTE[1]] }); glocke.sende.mockClear();
   await fahrerAbwesendFolge("an", KRANK, { glocke }); expect(glocke.sende.mock.calls.map(([g]) => g.an)).toEqual(["dispo:fahrgemeinschaft", "ma:p2", "ma:p3"]);
+});
+it("refusée puis remise « → offen » : qui a lu « fährt doch » lit « Fahrer noch offen » ; qui n'a jamais rien reçu ne reçoit rien", async () => {
+  const nein = { ...KRANK, status: "abgelehnt" }, auf = { ...KRANK, status: "eingereicht" };
+  expect([fahrerWiederOffen(nein, auf), fahrerWiederOffen({ ...KRANK, status: "storniert" }, auf), fahrerWiederOffen(KRANK, auf), fahrerWiederOffen(nein, KRANK), fahrerWiederOffen(auf, auf), fahrerWiederOffen(null, auf), fahrerWiederOffen(nein, null)]).toEqual([true, true, false, false, false, false, false]);
+  uhr(); an(); const da = new Map(), glocke = { sende: vi.fn(async (g) => { da.set(g.id, g); }), zurueckziehenAlle: vi.fn(async (ids) => ({ entfernt: ids.filter((id) => da.delete(id)).length })) };
+  expect(await fahrerAbwesendFolge("frage", auf, { liste: LISTE, glocke })).toEqual({ ersetzt: 0 }); expect(glocke.sende).not.toHaveBeenCalled();
+  await fahrerAbwesendFolge("an", KRANK, { liste: LISTE, glocke }); await fahrerAbwesendFolge("ab", nein, { liste: LISTE, glocke });
+  expect([...da.values()].every((g) => /Der Fahrer fährt doch$/.test(g.titel))).toBe(true); expect(da.size).toBe(4);
+  expect(await fahrerAbwesendFolge("frage", auf, { liste: LISTE, glocke })).toEqual({ ersetzt: 4 });
+  expect(da.size).toBe(4); expect([...da.values()].every((g) => /Fahrer noch offen$/.test(g.titel))).toBe(true);
+  expect(JSON.stringify([...da.values()])).not.toMatch(/krank|urlaub/i);
 });

@@ -34,6 +34,8 @@ export async function lohnMonatLaden(profil) {
   const lauf = LAEUFT = { wer: w, p, alt: false };
   try { const r = await p; if (wer(profil) === w && (LAEUFT === lauf || !LAEUFT)) GEMERKT = { wer: w, ...r, alt: lauf.alt }; return r; } finally { if (LAEUFT === lauf) LAEUFT = null; }
 }
+/** Un autre bloc de la même page veut savoir quand relire ; rend le désabonnement. */
+export function lohnHoeren(f) { hoeren(); HOERER.add(f); return () => HOERER.delete(f); }
 /** Pour un autre bloc de la même page (les Entscheidungen de Z3) : la même lecture, { D, kette, am } ; une seule fois calculée. */
 export function lohnMonatGeteilt(profil) {
   const g = GEMERKT && GEMERKT.wer === wer(profil) && !GEMERKT.alt && Date.now() - GEMERKT.am < FRISCH_MS ? GEMERKT : null;

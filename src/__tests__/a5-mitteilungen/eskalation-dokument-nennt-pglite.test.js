@@ -4,7 +4,7 @@
 // ============================================================
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { basisAufbauen, code, als, KONTEN } from "../droits-fuites/_basis.js";
+import { basisAufbauen, code, als, KONTEN, DROLES } from "../droits-fuites/_basis.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 
 const MIG = "20261223540200_eskalation_dokument_nennt_1223.sql", INVERSE = "supabase/rollback/20261223540200_eskalation_dokument_nennt_1223_inverse.sql";
@@ -19,7 +19,11 @@ const faellig = async (dok, rolle, typ = "dokument_ablauf") => { await q("update
 const zeilen = (typ = "eskalation_dokument_ablauf") => q("select p.drole wer, n.titel, n.text, n.quelle_id, n.daten, n.prioritaet::text p, n.ref_id from public.notifications n join public.profiles p on p.id = n.empfaenger_id where n.typ = $1 order by p.drole, n.created_at", [typ]);
 const eine = async (dok, rolle, wer) => { await faellig(dok, rolle); const l = (await zeilen()).filter((x) => x.wer === wer); expect(l.length).toBe(1); return l[0]; };
 const rollen = async () => Object.fromEntries((await q("select drole, rolle::text r from public.profiles where drole is not null")).map((x) => [x.drole, x.r]));
-let R, VOR;
+const SICHT = ["master", "chefin", "verwaltung", "qm"], NEUTRAL = "Ein Nachweis läuft ab.", GEHEIM = /Ada|Prüfschein|Untersuchung/;   // die vier Konten mit dem Bildschirm Nachweise
+const gestern = (id, titel, text, an = "dispo:verwaltung", typ = "dokument_ablauf") => q("insert into public.notifications (empfaenger_id, an, quelle_id, typ, titel, text, daten) values ($1, $2, $3, $7, $4, $5, $6::jsonb)", [KONTEN.verwaltung.sub, an, id, titel, text, JSON.stringify({ textTeile: [{ v: text }], bleibt: 1 }), typ]);
+const lesen = (w, typ) => als(db, w, () => q("select * from public.glocke_meldungen($1::text[]) order by quelle_id", [[typ]]));
+const koerper = async () => (await q("select md5(pg_get_functiondef('public.glocke_meldungen(text[])'::regprocedure)) m"))[0].m;
+let R, VOR, KOERPER;
 
 beforeAll(async () => {
   db = await basisAufbauen({ ohne: [MIG] });
@@ -31,7 +35,7 @@ beforeAll(async () => {
   await db.exec("set session_replication_role = origin");
   R = await rollen();
   VOR = await probe(async () => { const o = {}; for (const w of ["verwaltung", "qm", "teamleiter"]) o[w] = await eine(DOK.si, R[w], w); return o; });
-  await spielen(db, MIG);
+  KOERPER = await koerper(); await spielen(db, MIG);
 }, 900000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -60,6 +64,39 @@ describe("20261223540200 · die Eskalation nennt Person und Dokument", () => {
     for (const w of ["qm", "teamleiter", "einsatzleiter", "material"]) expect(JSON.stringify(await lies(w))).not.toMatch(/Ada|Untersuchung/);
     const push = (await q("select * from public.push_faellige_beanspruchen(50)")).filter((x) => x.typ === "eskalation_dokument_ablauf"); expect(JSON.stringify(push)).not.toMatch(/Ada|Untersuchung/);
   }));
+  it("alle 15 Profile, beide Glocken « dok-ablauf: », nicht medizinisch : Name und Stück nur mit dem Bildschirm Nachweise; die Glocke selbst bleibt bei allen", async () => probe(async () => {
+    const spiel = async () => { const o = {}; for (const w of DROLES) o[w] = { g: await lesen(w, "dokument_ablauf"), e: await lesen(w, "eskalation_dokument_ablauf") }; return o; };
+    await gestern("dok-ablauf:ed-si:2026-12-30:7", "Dokument läuft ab", "Ada Beispiel · Prüfschein Muster — bis 30.12.2026"); await gestern("dok-ablauf:ed-si:2026-12-01:abgelaufen", "Dokument ABGELAUFEN", "Ada Beispiel · Prüfschein Muster — seit 01.12.2026 abgelaufen");
+    await faellig(DOK.si, R.verwaltung); const nachher = await spiel();
+    await db.exec("savepoint a"); await db.exec(fs.readFileSync(INVERSE, "utf8")); const vorher = await spiel(); await db.exec("rollback to savepoint a");
+    expect(DROLES.length).toBe(15);
+    for (const w of DROLES) {
+      expect(vorher[w].g.length, w).toBe(2); expect(vorher[w].e.length, w).toBe(1); expect(JSON.stringify(vorher[w])).toMatch(GEHEIM);   // der Befund : gestern lasen es alle
+      if (SICHT.includes(w)) { expect(nachher[w], w).toEqual(vorher[w]); continue; }
+      expect(JSON.stringify(nachher[w]), w).not.toMatch(GEHEIM); expect(nachher[w].g.map((x) => x.text), w).toEqual(["Ein Nachweis ist abgelaufen.", NEUTRAL]); expect(nachher[w].e.map((x) => x.text), w).toEqual([NEUTRAL]);
+      const ohne = (l) => l.map(({ text, daten, ...x }) => [x, text === undefined]); for (const k of ["g", "e"]) expect(ohne(nachher[w][k]), w).toEqual(ohne(vorher[w][k])); expect(nachher[w].g[0].daten).toEqual({ bleibt: 1 });
+    }
+  }));
+  it("die Person selbst liest ihren Nachweis weiter mit Namen, den einer anderen nicht; andere Glocken bleiben Zeichen für Zeichen", async () => probe(async () => {
+    await gestern("dok-ablauf:ed-si:2026-12-30:7", "Dokument läuft ab", "Ada Beispiel · Prüfschein Muster — bis 30.12.2026"); await gestern("andere:1", "Hinweis", "Ada Beispiel · bleibt", "dispo:verwaltung", "info");
+    const m = await lesen("material", "info"); expect([m.length, m[0].text, m[0].daten]).toEqual([1, "Ada Beispiel · bleibt", { textTeile: [{ v: "Ada Beispiel · bleibt" }], bleibt: 1 }]);
+    expect((await lesen("material", "dokument_ablauf")).map((x) => x.text)).toEqual([NEUTRAL]);
+    await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.material.sub]); await db.exec("set session_replication_role = origin");
+    expect((await lesen("material", "dokument_ablauf")).map((x) => x.text)[0]).toMatch(/^Ada Beispiel · Prüfschein/); expect((await lesen("lohn", "dokument_ablauf")).map((x) => x.text)[0]).toBe(NEUTRAL);
+  }));
+  it("die Glocke der Person selbst (« dok-ablauf-ma: ») : das Büro ohne Bildschirm Nachweise liest weder Stück noch Adresse, die Person liest alles; ein erneutes Senden schreibt nichts Neues", async () => probe(async () => {
+    await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.ma.sub]); await db.exec("set session_replication_role = origin");
+    const G = { an: "ma:ema", id: "dok-ablauf-ma:ed-si:2026-12-30:7", typ: "dokument_ablauf", titel: "Dein Dokument läuft ab", text: "Prüfschein Muster — gültig bis 30.12.2026", textTeile: [{ v: "Prüfschein Muster" }], ziel: { tab: "profil" } };
+    const senden = (w) => als(db, w, () => q("select public.glocke_senden($1::jsonb)", [JSON.stringify([G])])), zahl = async () => (await q("select count(*)::int n from public.notifications where quelle_id = $1", [G.id]))[0].n;
+    await senden("verwaltung"); expect(await zahl()).toBe(1);
+    for (const w of DROLES) { const l = await lesen(w, "dokument_ablauf"); expect(l.length, w).toBe(1); expect([l[0].titel, l[0].ziel, l[0].quelle_id]).toEqual([G.titel, G.ziel, G.id]);
+      if (SICHT.includes(w)) expect([l[0].an, l[0].text, l[0].daten.textTeile], w).toEqual([G.an, G.text, G.textTeile]); else { expect([l[0].an, l[0].text], w).toEqual([null, NEUTRAL]); expect(JSON.stringify(l[0]), w).not.toMatch(/Prüfschein|ma:ema|Ada/); } }
+    const ich = await lesen("ma", "dokument_ablauf"); expect([ich[0].an, ich[0].text, ich[0].daten.textTeile]).toEqual([G.an, G.text, G.textTeile]);
+    for (const gelesen of [false, true]) { if (gelesen) await q("update public.notifications set gelesen_am = now()"); await senden("teamleiter"); expect(await zahl()).toBe(1); }
+    expect((await q("select count(*)::int n from public.notifications where quelle_id = $1 and gelesen_am is not null", [G.id]))[0].n).toBe(1);
+    await db.exec("set session_replication_role = replica"); await q("update public.profiles set mitarbeiter_uuid = null, mitarbeiter_id = null where id = $1", [KONTEN.ma.sub]); await q("update public.profiles set mitarbeiter_uuid = $1, mitarbeiter_id = 'ema' where id = $2", [U(20), KONTEN.lohn.sub]); await db.exec("set session_replication_role = origin");
+    expect((await lesen("lohn", "dokument_ablauf"))[0].text).toBe(G.text);   // ein Büro-Konto, das selbst diese Person ist
+  }));
   it("dieselbe Glocke, noch ungelesen, kommt nicht zweimal; gelesen: sie kommt wieder; andere Typen unberührt", async () => probe(async () => {
     await faellig(DOK.si, R.verwaltung); await faellig(DOK.si, R.verwaltung); expect((await zeilen()).filter((x) => x.wer === "verwaltung").length).toBe(1);
     await q("update public.notifications set gelesen_am = now()"); await faellig(DOK.si, R.verwaltung); expect((await zeilen()).filter((x) => x.wer === "verwaltung").length).toBe(2);
@@ -69,6 +106,6 @@ describe("20261223540200 · die Eskalation nennt Person und Dokument", () => {
     await db.exec("savepoint a"); expect(await code(als(db, "chefin", () => q("select * from public.eskalation_dokument_sache_1223($1, $2)", [DOK.si, KONTEN.chefin.sub])).catch(async (e) => { throw e; }))).toMatch(/42501|25P02/); await db.exec("rollback to savepoint a; reset role"); await q("select set_config('request.jwt.claims', '', false)");
     await spielen(db, MIG); expect((await eine(DOK.si, R.verwaltung, "verwaltung")).text).toContain(SI); await q("delete from public.notifications");
     await db.exec(fs.readFileSync(INVERSE, "utf8")); expect((await eine(DOK.si, R.verwaltung, "verwaltung")).text).toBe(VOR.verwaltung.text);
-    expect((await q("select count(*)::int n from pg_proc where proname like 'eskalation_dok%1223'"))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc where proname like 'eskalation_dok%1223'"))[0].n).toBe(0); expect(await koerper()).toBe(KOERPER);
   }));
 });

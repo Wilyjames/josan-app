@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
-const code = block("const openAU=async(a)=>{", "setAuVorschau({...f,name:f.name||(\"AU_\"+a.name)});setSeenAU(v=>new Set(v).add(a.id));glockenErledigt([\"au-eingegangen:\"+a.id]);};");
+const code = block("const openAU=async(a)=>{", "setAuVorschau({...f,name:f.name||(\"AU_\"+a.name)});setSeenAU(v=>new Set(v).add(a.id));glockenErledigt([\"au-eingegangen:\"+a.id]);};");   // 01c36446730 (23.12) : la pièce ouverte ferme aussi sa cloche
 async function openAU(a, getFile) {
   let gesehen = new Set(); const toasts = []; const vorschau = []; const glocken = [];
   const fn = ausfuehren(`${code.slice(0, code.indexOf("};", code.indexOf("setAuVorschau(")) + 2)}\nreturn openAU;`, { tt: (x) => x, fehlerKlartext, toast: (t, k) => { toasts.push([t, k]); },

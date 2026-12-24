@@ -81,6 +81,7 @@ NACH_32.push("20261213600400");   // N1 (13.12) : 600400 ajoute la colonne meldu
 NACH_32.push("20261213670100", "20261213696300");   // N1 (13.12) : 670100 (HF2) re-pose eigene_meldungs_kanaele dont la tête est 20261111423130 (dans NACH_32), 696300 la suit — après, comme en Production
 NACH_32.push("20261213650000");   // t6 Q7b (13.12) : 650000 re-pose client_fehler_zaehlen (search_path vide), créée par 20261130040000 et étendue par 600400 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261213200500");   // N3 (13.12) : 200500 redéfinit tankbeleg_einreichen sur le corps de lot L 20261111111200 (dans NACH_32) — après, comme en Production
+NACH_32.push("20261223540200");   // A5 (23.12) : 540200 redéfinit glocke_meldungen (corps de 20261112431240, dans NACH_32) — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

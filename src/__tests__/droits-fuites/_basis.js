@@ -11,7 +11,7 @@ import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, spielenOhne, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 export const DF = {
   B1: "20261106120000_droits_fuites_b1_ma_eigene_zeilen.sql",
@@ -42,7 +42,7 @@ export const KONTEN = Object.fromEntries([
 export async function basisAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f)) { if (!ohne.length) { await spielen(db, f); continue; } await db.exec("begin"); try { await spielen(db, f); await db.exec("commit"); } catch (e) { await db.exec("rollback"); if (!/does not exist/.test(String(e.message || e))) throw e; } }   // INVENTAIRE ZÉRO (A.t32) : dans un monde SANS (ohne), une migration qui exige un objet retiré (ex. 304200 → verlauf_med_verdeckt de DF) n'aurait pas pu être posée : annulée entière, sautée ; toute autre erreur remonte ; monde complet : aucun filet
+  for (const f of migrationsListe()) if (!ohne.includes(f)) await (ohne.length ? spielenOhne : spielen)(db, f);   // INVENTAIRE ZÉRO (A.t32) : dans un monde SANS (ohne), une migration qui exige un objet retiré (ex. 304200 → verlauf_med_verdeckt de DF) n'aurait pas pu être posée : annulée entière, sautée ; toute autre erreur remonte ; monde complet : aucun filet
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));

@@ -1205,7 +1205,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/zustand.js:156"
+    "src/modules/zwillingZustand/zustand.js:157"
    ]
   },
   {
@@ -1337,8 +1337,8 @@
     "src/lib/ketten/repository.js:175",
     "src/lib/ketten/repository.js:723",
     "src/lib/ketten/repository.js:746",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
    ]
   },
   {
@@ -1362,7 +1362,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:269"
    ]
   },
   {
@@ -1391,7 +1391,7 @@
    "wo": [
     "src/lib/ketten/repository.js:566",
     "src/lib/ketten/repository.js:804",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
    ]
   },
   {
@@ -1422,7 +1422,7 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:913",
     "src/lib/ketten/repository.js:945",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:271"
    ]
   },
   {
@@ -1599,7 +1599,7 @@
     "src/lib/ketten/repository.js:1013",
     "src/lib/ketten/repository.js:1022",
     "src/lib/ketten/repository.js:1074",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:273"
    ]
   },
   {
@@ -1673,7 +1673,7 @@
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:96",
     "src/lib/ketten/ersatzAbgelehnt.js:120",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
    ]
   },
   {
