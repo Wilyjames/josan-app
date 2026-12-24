@@ -33,7 +33,7 @@ const ausdruck = (s, debut) => {
 // La tête de Dispo (ce qui suit « function Dispo(props){ » sur sa ligne), la fonction `go`, la balise des Stammdaten.
 const kopfZeile = eine("function Dispo(props){");
 const DISPO_KOPF = kopfZeile.slice(kopfZeile.indexOf("function Dispo(props){") + "function Dispo(props){".length);
-const goVon = APP.findIndex((l) => l.includes("const go=(v,ziel)=>{if(ziel&&ziel.genau&&allow.includes(v)){"));
+const goVon = APP.findIndex((l) => l.includes("const go=(v,ziel)=>{"));
 const goBis = APP.findIndex((l, i) => i >= goVon && l.includes("menueGo.current=go;"));
 const GO = APP.slice(goVon, goBis + 1).join("\n").replace(/menueGo\.current=go;.*$/s, "");
 const stammZeile = eine('{view==="stamm"&&<Stammdaten ');

@@ -277,7 +277,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .v2t-karten .v2e-quellen.v2e-quellen{flex-direction:row;flex-wrap:wrap;align-items:center}
  .shell .content .v2t-karten .v2e-quellen.v2e-quellen>.v2e-chip{display:inline-flex;width:auto}
  .shell .content [data-anker="v2.nicht_zugeordnet"] .v2e-stapel>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}
- .shell .content [data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr]::after{height:2rem;margin-top:-2rem;box-shadow:none;border-radius:0 0 1rem 1rem;background:linear-gradient(transparent,var(--flaeche))}
+ .shell .content [data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr]::after{height:2rem;margin-top:-2rem;border-radius:0 0 1rem 1rem;background:none;box-shadow:inset 0 -1.5rem 1rem -.75rem var(--flaeche)}
  .shell .content .kvl.kvl .kvl-posten.kvl-posten{gap:.5rem;margin-top:.375rem}
  .shell .content .kvl.kvl>.kvl-projekt{gap:1rem}
  .shell .content [data-anker="v2.stammqualitaet"] details.v2e-karte:not([open]){display:block;padding-block:.375rem}
