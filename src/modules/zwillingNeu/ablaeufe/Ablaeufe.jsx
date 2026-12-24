@@ -20,6 +20,7 @@ import "./ablaeufe.css";
 import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { lohnKetteAn } from "./lohnSchalter.js";
 import { useLohnMonat } from "./lohnSicht.js";
+import { lohnBlattWunsch, lohnBlattWunschWeg } from "./lohnBlattWunsch.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 
 const LohnZeile = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnZeile }))), LohnDetail = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnDetail })));
@@ -171,7 +172,7 @@ function Katalog({ einer, setEiner, je = null, onOeffnen = null }) {
  * @param quellen    bancs : les lectures déjà faites (aucune lecture)
  */
 export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ich = {}, darf = false, weiteres = null, quellen = null, lesen = ZUERST, nachlesen = DANACH, hoeren = HOEREN, gesten = null, onVertretung = null, oeffneSchirm = schirmOeffnen, neuer = null, hand = null, handPorten = null, einzeln = null, onSchliessen = null }) {
-  const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(einzeln), [einer, setEiner] = useState(null);
+  const [q, setQ] = useState(quellen), [ansicht, setAnsicht] = useState("laufend"), [filter, setFilter] = useState("alle"), [offen, setOffen] = useState(() => einzeln || (lohnBlattWunsch() ? "lohn" : einzeln)), [einer, setEiner] = useState(null);
   const [alle, setAlle] = useState(false), [meldung, setMeldung] = useState(null), [laeuft, setLaeuft] = useState(false), sperre = useRef(false), wurzel = useRef(null);
   const [uhr] = useState(() => berlinTag(new Date())), heute = heuteVorgabe || uhr;
   const [frueher] = useState(() => (quellen ? null : gemerkt({ ich, profil, heute })));
@@ -192,6 +193,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   const [ja, setJa] = useState(null), e = (offen && s ? s.eintraege.find((x) => x.id === offen) || null : null) || (ja && ja.nein ? beendet(ja) : ja);
   // le mois de paie (zwilling:lohn_kette_1223) : une ligne à part, pour qui a l'écran Lohn dans son menu ; il passe après la liste
   const lohnAn = !einzeln && !quellen && lohnKetteAn() && darfLohnKette(profil), lohn = useLohnMonat(profil, { an: lohnAn, bereit: !!(s && s.gelesen) }), lohnAuf = lohnAn && offen === "lohn" && !!lohn.kette;
+  useEffect(() => { lohnBlattWunschWeg(); }, []);
   const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setJa(null); setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {

@@ -17,7 +17,7 @@
 //  portes de la paie refusent en silence : une date illisible n'est plus un
 //  `continue` muet, elle remonte ici. Voir le bloc « Datum unlesbar » plus bas.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";   // D1 (13.11) : lohn:glocken_nur_lohn
 import { torWache } from "../../lib/torwache.js"; import { sperrLesen, sperreFailClosedAn } from "../../lib/sperrLesung.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -457,7 +457,7 @@ const rolleFehler = async (rolle, schreibRechte, porte) => {
 const monatVerriegelt = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(monat);
-  return zu ? `${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null;
+  return zu ? monatSatz(`${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : null;
 };
 
 const _roh = {

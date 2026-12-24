@@ -22,9 +22,12 @@ describe("Was die Zeile sagt", () => {
   });
   it("Zahl und Dringendstes ; rot zuerst, dann die Karte der Seite", () => {
     const band = { art: "faelle", faelle: [fall({ regel: "ln_fehlt", n: 4 }), fall({ regel: "beleg_fehlt", text: "Beleg fehlt" })] };
-    expect(kopfZeile([band, KARTE])).toMatchObject({ zahl: 3, titel: "3 Punkte warten hier", text: "Zuerst: Testdorf: 2 Leistungsnachweise fehlen" });
+    expect(kopfZeile([band, KARTE])).toMatchObject({ zahl: 3, titel: "Hier wartet: 3 Zeilen · 3 Fälle", text: "Zuerst: Testdorf: 2 Leistungsnachweise fehlen" });
     band.faelle[1].schwere = "rot"; expect(kopfZeile([band, KARTE]).text).toBe("Zuerst: Beleg fehlt");
-    expect(kopfZeile([{ ...KARTE, zahl: 1 }]).titel).toBe("1 Punkt wartet hier");
+    expect(kopfZeile([{ ...KARTE, zahl: 1 }]).titel).toBe("Hier wartet: 1 Zeile · 1 Fall");
+    // des cas, pas des lignes (Wortlaut 294, COORD4 24.12) : une Baustelle avec six semaines sans facture fait six cas
+    expect(kopfZeile([{ ...KARTE, zahl: 1, faelle: 6 }]).titel).toBe("Hier wartet: 1 Zeile · 6 Fälle");
+    expect(kopfZeile([{ art: "faelle", faelle: [{ id: "a", regel: "r", n: 1, faelle: 7, text: "x" }] }, { ...KARTE, zahl: 2 }]).titel).toBe("Hier wartet: 3 Zeilen · 9 Fälle");
   });
   it("die Zeile nennt, was die offene Liste zuerst zeigt : das Rote, auch wenn es hinten kommt (K7, 24.12.)", () => {
     const band = { art: "faelle", faelle: [fall({ regel: "rechnung_fehlt", id: "rechnung_fehlt:a", text: "Rechnung zur Woche fehlt" }), fall({ regel: "ausfall", id: "x:1", schwere: "rot", text: "Schicht ohne Besetzung" })] };
@@ -91,12 +94,12 @@ describe("Auf der Seite (Chromium)", () => {
   }, 240000);
   it("AN : eine geschlossene Zeile, zuletzt ; was wartet vor dem, was gut läuft ; mitten im Schirm bleibt mitten im Schirm ; ein Link hinein öffnet sie", async () => {
     const p = await seite("an=1"), r = await lesen(p);
-    expect(r).toMatchObject({ alt: false, mitte: true, karteAllein: false, quer: 390, block: { offen: false, letzte: true, kopf: "2 Punkte warten hierZuerst: Testdorf fehlt", teile: ["wartet", "gut"] } });
+    expect(r).toMatchObject({ alt: false, mitte: true, karteAllein: false, quer: 390, block: { offen: false, letzte: true, kopf: "Hier wartet: 2 Zeilen · 2 FälleZuerst: Testdorf fehlt", teile: ["wartet", "gut"] } });
     expect(r.block.text).toContain("3 Punkte warten auf anderen Seiten");
     await p.evaluate(() => window.oeffnen("ziel")); expect((await lesen(p)).block.offen).toBe(true); await p.close();
   }, 240000);
   it("ein Satz von Josan, den niemand sonst sagt, steht im Block, zählt, und lässt sich auf später legen", async () => {
-    const p = await seite("an=1&josan=1"); expect((await lesen(p)).block.kopf).toBe("3 Punkte warten hierZuerst: Etwas fehlt");
+    const p = await seite("an=1&josan=1"); expect((await lesen(p)).block.kopf).toBe("Hier wartet: 3 Zeilen · 3 FälleZuerst: Etwas fehlt");
     await p.click('[data-anker="seite.ein-block"] summary'); await p.click('[data-anker="josan-spaeter"]'); expect(await p.evaluate(() => window.spaeter)).toBe(1); await p.close();
   }, 240000);
   it("was css:info_unten_1223 nur nach unten schob, kommt hinein : eine Zeile je Karte, feste Reihenfolge ; ein Link öffnet Block und Zeile ; ohne den Schlüssel bleibt sie stehen", async () => {
@@ -104,6 +107,17 @@ describe("Auf der Seite (Chromium)", () => {
     const p = await seite("an=1&info=1"); expect(await wo(p)).toEqual({ drin: ["Erste40", "Zweite"], offen: 0, block: false, da: 1 });
     await p.evaluate(() => window.oeffnen("tief")); expect(await wo(p)).toMatchObject({ offen: 1, block: true }); await p.close();
     for (const w of ["an=1", ""]) { const q = await seite(w); expect(await wo(q)).toMatchObject({ drin: [], da: 1 }); await q.close(); }
+  }, 240000);
+  it("Planungsqualität warnt : offen unter « Was wartet », jede Ursache zählt, keine geschlossene Zeile (K7, 24.12.)", async () => {
+    const p = await seite("an=1&info=1&warnt=1"), r = await lesen(p); expect(r.block.kopf).toMatch(/^Hier wartet: 4 Zeilen · 10 Fälle/);
+    expect(await p.evaluate(() => { const x = document.querySelector('[data-testid="warnt"]'); return { wartet: !!x.closest('[data-teil="wartet"]'), zeile: !!x.closest(".eb-mehr") }; })).toEqual({ wartet: true, zeile: false });
+    expect(await p.textContent(".eb-warnt")).toBe("5 TÜV · 3 Krank"); expect(await p.isVisible('[data-testid="warnt"]')).toBe(false);
+    await p.click(".eb-warnt"); expect(await p.isVisible('[data-testid="warnt"]')).toBe(true); expect((await lesen(p)).quer).toBe(390); await p.close();
+  }, 240000);
+  it("am Telefon auch : die kurze Zeile steht da, ein Tippen zeigt die Karte offen ; ohne Block bleibt die Klappe (COORD4, 24.12.)", async () => {
+    const p = await seite("an=1&info=1&warnt=1&tel=1"); expect(await p.textContent(".eb-warnt")).toBe("5 TÜV · 3 Krank"); expect(await p.$('[data-testid="telefon-falte"]')).toBe(null);
+    await p.click(".eb-warnt"); expect(await p.isVisible('[data-testid="warnt"]')).toBe(true); await p.close();
+    const q = await seite("warnt=1&tel=1"); expect(await q.isVisible('[data-testid="telefon-falte"]')).toBe(true); expect(await q.$('[data-testid="warnt"]')).toBe(null); await q.close();
   }, 240000);
   it("ohne Schlüssel gibt es nirgends einen Block", () => { expect(einBlockFuer("ln")).toBe(false); });
 });
