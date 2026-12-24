@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { STUFE_NAME } from "../../lesen/pupitre.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
-import { nurAnsehen } from "../../../../lib/planspielRechtPult1223.js"; import { pultFehler, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
+import { nurAnsehen } from "../../../../lib/planspielRecht1223.js"; import { pultFehler, BEREICH_VON, BEREICH_MAX, grundOk, darfRegeln, stufenWahl, einzelPlan, bereichPlan, maximumPlanFuer, PROJEKTE_DOMAENE, planGroesse, planAnwenden, rueckPlan, rueckGrund } from "./regeln.js"; import { probeAn, probeAblauf, probeBereich } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const REGELN_CSS = `.ps-pult .pp-regeln{margin:0 0 .875rem;background:var(--ps-kn,#13283A);border:1px solid #25435A;border-radius:.875rem;padding:.75rem}
 .ps-pult .pp-regeln h4{margin:0 0 .25rem;font-size:var(--fs-md,1rem)}

@@ -1,6 +1,6 @@
 // ============================================================
 //  23.12.2026 — UNE ABSENCE, UNE LIGNE. Une maladie de quatre jours posait quatre Fälle, donc quatre fois la même phrase.
-//  Rien n'est fusionné dans les données : chaque Fall garde son identifiant, sa trace et son bouton (dans le dépli).
+//  Rien n'est fusionné dans les données : chaque Fall garde son identifiant, sa trace et son bouton, visible sous la phrase commune (Chef, 24.12. : les écrans comme avant).
 // ============================================================
 import { tt } from "../../i18n.js";
 import { DAYS_S } from "../../lib/dates.js";
@@ -16,7 +16,7 @@ export function FaelleNachUrsache({ faelle, zeile, darf, busy, onAlle }) {
         <div className="ub-fall-t"><b>{g.name}</b> · {tt("abwesend")} ({tt(g.grund)}) · {g.baustelle} · {n} {tt("Schichten")}</div>
         <div className="ub-fall-b">{tage.join(", ")} — {tt("Die Zusage gilt nicht mehr. Ohne Ersatz fehlt dem Team an diesen Tagen eine Person.")}</div>
         {darf ? <button type="button" className="btn-ghost sm no-print" data-anker="bestaetigung.fall-gruppe-erledigt" disabled={busy} onClick={() => onAlle(g.faelle)}>✓ {tt("Alle")} {n} {tt("als entschieden markieren")}</button> : null}
-        <details><summary>{tt("Jeden Tag einzeln zeigen")}</summary>{g.faelle.map(zeile)}</details>
+        {g.faelle.map(zeile)}
       </div>
     );
   });

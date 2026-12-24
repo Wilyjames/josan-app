@@ -44,7 +44,7 @@ ${T} .pm-alarm{margin:0;padding:var(--psd-a2) var(--psd-a4);background:var(--psd
 ${T} .pm-alarm[data-zustand="alarm"]{background:var(--psd-blockiertfl);border-bottom-color:var(--psd-blockiert);color:var(--psd-tinte)}
 ${T} .pm-alarm .pm-alarm-kopf{display:flex;flex-wrap:wrap;gap:0 var(--psd-a2);margin:0}
 ${T} .pm-alarm .pm-alarm-kopf b{color:var(--psd-tinte)}
-@media (max-width:47.5rem){${T} .ps-liste-tor:not(:has([data-art="simulation"])) .ps-liste-band{display:none}${T} .ps-liste-tor:has([data-art="simulation"]) .ps-liste-band{flex:1 0 100%;order:4;display:flex;flex-wrap:nowrap;align-items:center;gap:.375rem;min-height:2rem;padding:0;justify-content:flex-start;letter-spacing:-.01em;white-space:nowrap;font-size:var(--psd-t-klein)}}
+@media (max-width:47.5rem){${T} .ps-liste-band{flex:1 0 100%;order:4;display:flex;flex-wrap:nowrap;align-items:center;gap:.375rem;min-height:2rem;padding:0;justify-content:flex-start;letter-spacing:-.01em;white-space:nowrap;font-size:var(--psd-t-klein)}}
 @media (max-width:23rem){${T}>.seg2{width:12rem}${T} .ps-liste-tor::before{width:12rem}${T} .ps-liste-wahl button{padding:0 var(--psd-a2)}}`;
 
 // 3. la ville : sa hauteur tient dans la fenêtre, la barre des questions est toujours visible
