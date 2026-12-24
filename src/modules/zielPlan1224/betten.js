@@ -62,6 +62,9 @@ export async function mitBetten(a, stand, { drole = "", schreibRechte = null, qu
     offen: [satzRest, satzPruefen, satzGleich, ...a.offen.map(ohneBett)].filter(Boolean) };
 }
 
+/** Tout ce que la carte prépare avant le oui, dans l'ordre où la porte l'écrira : les lits, puis les trajets (un lit change le départ). */
+export const vorbereiten = async (a, stand, o = {}) => (await import("./fahrten.js")).mitFahrten(await mitBetten(a, stand, o), stand, o);
+
 /** Les portes de la maison, chargées au premier oui. */
 export const hausBetten = async () => { const [{ ukTueren, UK_LESEN, bild }, L2] = await Promise.all([import("../assistent/voll1224/haus-unterkunft.js"), import("../unterkunft/logic.js")]);
   return { tueren: ukTueren(), sehen: async (b) => { const q = await UK_LESEN.unterkuenfte(); return q ? bild(q, b.unterkunftId, b.leute, b.zeit, L2) : null; } }; };

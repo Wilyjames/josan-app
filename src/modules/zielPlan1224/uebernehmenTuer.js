@@ -5,6 +5,7 @@
 // ============================================================
 import { emptyBlock } from "../../lib/woche.js";
 import { hausBetten, bettenReservieren, bettenZurueck } from "./betten.js";
+import { hausFahrten, fahrtenVorschlagen, fahrtenZurueck } from "./fahrten.js";
 import { ZP_TUER, wocheBild, kastenBild, montagVon } from "./uebernehmen.js";
 
 const NICHT = "Der Plan ist nicht gelesen. Es wird nichts geändert.";
@@ -44,7 +45,7 @@ export function geplantAus(tage, zeilen) {
   for (const d of liste(tage)) { const ids = liste(zeilen).map((z) => z && z.perDay && z.perDay[d] && txt(z.perDay[d].maId)).filter(Boolean); if (ids.length) g[d] = ids; }
   return g;
 }
-export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten } = {}) {
+export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten } = {}) {
   const monate = (w, tage) => { const mo = montagVon(w); return mo ? [...new Set(tage.map((d) => { const t = new Date(`${mo}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 7); }))] : []; };
   async function schreiben(weekTag, bauen) {
     const r0 = await repo(); let grund = null;
@@ -70,7 +71,7 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     if (!n || kastenBild(n) !== inhalt) return nein("geaendert", "In der neuen Baustelle wurde schon etwas geändert. Sie wird nicht gelöscht. Sieh bitte im Plan nach.");
     return s.blocks.length - 1 !== neu ? nein("geaendert", "Danach kam noch eine Baustelle in den Plan. Lösch diese Baustelle bitte dort von Hand.") : null; };
   return {
-    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, material = [], adresse = "", betten = [], gesehen, plan = "", von: wer } = {}) => {
+    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, material = [], adresse = "", betten = [], fahrten = null, gesehen, plan = "", von: wer } = {}) => {
       if (!txt(weekTag) || !txt(baustelle) || !liste(tage).length || !liste(zeilen).length) return nein("unvollstaendig", "Der Plan ist nicht vollständig. Es wird nichts eingetragen.");
       const w = await (await repo()).readWeek(weekTag, { basis: false });
       if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
@@ -95,17 +96,33 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
         }
         reserviert = b.betten;
       }
-      return { ok: true, neu, inhalt: kastenBild(n), offen, ...(reserviert ? { betten: reserviert } : {}), hinweis: offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : null };
+      let vorgeschlagen = null;
+      if (fahrten && liste(fahrten.tage).length) {
+        //  dernier pas : les trajets, seulement proposés. Même règle : un refus reprend tout, du dernier au premier.
+        const h = await fahrtHaus(), f = await fahrtenVorschlagen({ weekTag, baustelle, fahrten }, { ...h, von: wer });
+        if (!f.ok) {
+          const steht = [], grund = `Fahrten: ${(txt(f.text) || "Die Antwort des Servers fehlt").replace(/\.?$/, ".")}`;
+          if (!(await fahrtenZurueck(f.ergebnis, { ...h, von: wer })).ok) steht.push("Vorschläge für Fahrten");
+          if (reserviert && !(await bettenZurueck(reserviert, { ...(await bettHaus()), von: wer })).ok) steht.push("Betten");
+          if (!(await kastenWeg({ weekTag, baustelle, neu, inhalt: kastenBild(n), wer })).ok) steht.push("die Baustelle im Plan");
+          if (steht.length) return { ...nein("schritt_fahrten_offen", `${grund} Das Zurücknehmen ging nicht ganz. Es stehen noch: ${steht.join(", ")}. Sieh bitte dort nach.`), schritt: "fahrten", teil: true };
+          return { ...nein("schritt_fahrten", `${grund} ${f.unklar ? "Baustelle und Betten sind zurückgenommen. Ob Vorschläge doch gespeichert wurden, ist nicht bestätigt: Sieh bitte in der Fahrgemeinschaft nach." : "Nichts bleibt eingetragen: Alles ist wieder zurückgenommen."}`), schritt: "fahrten" };
+        }
+        vorgeschlagen = f.ergebnis;
+      }
+      return { ok: true, neu, inhalt: kastenBild(n), offen, ...(vorgeschlagen ? { fahrten: vorgeschlagen } : {}), ...(reserviert ? { betten: reserviert } : {}), hinweis: offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : null };
     },
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {
       const e = ergebnis || {};
       if (!Number.isInteger(e.neu)) return nein("nichts", "Hier ist nichts zurückzunehmen.");
-      if (liste(e.betten).length) {
-        //  d'abord voir si le Kasten peut repartir : sinon les lits restent avec lui
+      if (liste(e.betten).length || e.fahrten) {
+        //  d'abord voir si le Kasten peut repartir : sinon trajets et lits restent avec lui ; puis du dernier pas au premier
         const w = await (await repo()).readWeek(weekTag, { basis: false });
         if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
         const x = kastenUrteil(w, e.neu, e.inhalt); if (x) return x;
-        const z = await bettenZurueck(e.betten, { ...(await bettHaus()), von: wer });
+        const f = e.fahrten ? await fahrtenZurueck(e.fahrten, { ...(await fahrtHaus()), von: wer }) : { ok: true };
+        if (!f.ok && f.code !== "teilweise") return nein("schritt_fahrten", `Fahrten: ${txt(f.text).replace(/\.?$/, ".")} Baustelle und Betten bleiben.`);   // « teilweise » : quelqu'un a déjà de nouveaux Vorschläge, les nôtres sont partis
+        const z = !liste(e.betten).length ? { ok: true } : await bettenZurueck(e.betten, { ...(await bettHaus()), von: wer });
         if (!z.ok) return nein("schritt_unterkunft", `Unterkunft: ${txt(z.text).replace(/\.?$/, ".")} Die Baustelle bleibt im Plan.`);
       }
       const r = await kastenWeg({ weekTag, baustelle, neu: e.neu, inhalt: e.inhalt, wer });

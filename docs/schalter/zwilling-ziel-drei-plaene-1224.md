@@ -38,6 +38,8 @@ Lit réservé en silence (décision COORD 24.12, c) : `unterkunftBelegen` accept
 
 Les lits dans le même « Ja » (`betten.js`) : qui a besoin d'un lit vient de la règle de la maison Unterkunft (`ukBedarf`) ; la maison proche avec de la place vient de `haeuserInDerNaehe` ; une maison « loin ou inconnue » n'est jamais prise. La carte montre les maisons avant le oui. Un refus reprend tout en ordre inverse et l'écran nomme le pas (« Unterkunft: … »). « Rückgängig » rend les lits puis le Kasten ; si le Kasten a changé, rien ne bouge. Le même chemin sert la page et Wily. L'adresse du chantier, si elle est connue, entre dans le Kasten. Preuve : `zielPlan1224/__tests__/betten-1224.test.js`.
 
+Les trajets dans le même « Ja » (`fahrten.js`) : seulement des Vorschläge, par la porte existante `fahrtenPlanen` (`fest: false`), calculés après les lits. Aucune personne n'est prévenue ; le bureau Fahrgemeinschaft les voit et les confirme. Un refus reprend trajets, lits et Kasten, et l'écran dit « Fahrten: … ». Ordre du « Ja » : Kasten et matériel, lits, trajets ; « Rückgängig » dans l'ordre inverse. Preuve : `zielPlan1224/__tests__/fahrten-1224.test.js` (vraies portes).
+
 Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
 
 ## Ce qui ne change pas
