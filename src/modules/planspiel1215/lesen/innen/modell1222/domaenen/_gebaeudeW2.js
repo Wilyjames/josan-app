@@ -21,7 +21,7 @@ const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const HOECHSTENS = 12;   // au-delà, le nombre ; la liste entière reste sous « Alle bisherigen Angaben »
 const tagDe = (t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`;
 const mitNamen = (l) => (l.length ? `: ${l.join(", ")}` : "");
-const PLATZ = Object.freeze({ fahrer: "Fahrer", leer: "Fahrer fehlt", zugesagt: "zugesagt", wartet: "Mitfahrer", frei: "frei", zuviel: "zu viel" });
+const PLATZ = Object.freeze({ fahrer: "Fahrer", leer: "Fahrer fehlt", zugesagt: "zugesagt", wartet: "Mitfahrer", frei: "frei", zuviel: "zu viel", abwesend: "abwesend" });
 /** Les questions de la fiche : les cinq du contrat, puis ce que seul cet objet sait dire. */
 function fragenVon(o, id) {
   const f = o.fuenf, gruppe = id.startsWith("bestand:"), aus = gruppe ? [] : [["Was ist geplant?", f.geplant], ["Was ist erledigt?", f.getan], ["Welche Nachweise gibt es?", f.beweise], ["Was fehlt?", f.fehlt]].map(([frage, a]) => ({ frage, antwort: [a || "nicht gelesen"] }));

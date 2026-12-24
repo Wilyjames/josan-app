@@ -31,7 +31,7 @@ function korpus(src, deklaration) {
 }
 
 describe("la saisie de l'Einsatzleitung s'applique tout de suite", () => {
-  const k = korpus(UB, "const erfasse = async (name, umfang, antwort, schichtKey) => {");
+  const k = korpus(UB, "const erfasse = async (name, umfang, antwort, schichtKey, maId) => {");
 
   it("erfasse saisit PUIS valide le même retour, sous le même nom", () => {
     expect(k, "erfasse introuvable").not.toBe("");
@@ -73,7 +73,7 @@ describe("la saisie de l'Einsatzleitung s'applique tout de suite", () => {
   // 12.10.2026 — mesuré en production : six ✓ sur un mercredi déjà vert,
   // jeudi à samedi restés « offen », et l'écran ne montrait rien.
   it("le panneau dit l'état de chaque Schicht et n'offre ✓ que là où il reste à décider", () => {
-    const i = UB.indexOf("{alleVon(z.name).map((e) => {");
+    const i = UB.indexOf("{alleVon(z.name, z.maId).map((e) => {");
     expect(i).toBeGreaterThan(-1);
     const zeile = UB.slice(i, UB.indexOf("</div>);", i));
     expect(zeile).toMatch(/ub\.statusMap\.get\(e\.id\)/);

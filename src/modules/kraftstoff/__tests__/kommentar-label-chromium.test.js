@@ -141,7 +141,7 @@ describe("①②③ le complément du libellé Kommentar ne se coupe plus", () =
         const m = await messen(welcher, k);
         const wo = `${welcher} ${k.name} ${k.breite}×${k.hoehe} « ${m.text} »`;
         expect(m.fehler).toEqual([]);
-        if (welcher === "ablehnen") expect(m.text, "le compteur à trois chiffres").toContain("150");
+        if (welcher === "ablehnen") expect(m.text).toBe("(freiwillig)");   // 24.12.2026 : plus de compteur, le commentaire est facultatif
         const zeilen = new Set(m.stuecke.map((x) => Math.round((x.t + x.b) / 2)));   // un rectangle par nœud de texte : on compte les LIGNES
         expect(zeilen.size, `${wo} : le complément est coupé sur ${zeilen.size} lignes`).toBe(1);
         // attaché à son libellé : il est sur la ligne où finit « Kommentar * », juste après lui
@@ -175,7 +175,7 @@ describe("④ garde statique", () => {
     for (const [rel, wort] of [["src/modules/kraftstoff/components/BelegAblehnen.jsx", "Kommentar"], ["src/modules/kraftstoff/components/BelegTeilannahme.jsx", "Kommentar"], ["src/modules/kraftstoff/components/BelegStellvertretend.jsx", "Begründung"]]) {
       const src = lies(rel);
       expect(src, rel).toContain('import "./belegKommentar.css";');
-      expect(src.match(new RegExp(`\\{tt\\("${wort}"\\)\\} \\* <span className="hint kf-lbl-zusatz">`, "g")) || [], rel).toHaveLength(1);
+      expect(src.match(new RegExp(`\\{tt\\("${wort}"\\)\\} ${wort === "Kommentar" ? "" : "\\* "}<span className="hint kf-lbl-zusatz">`, "g")) || [], rel).toHaveLength(1);
       expect(src, `${rel} : plus aucune .hint nue dans un libellé`).not.toMatch(/<span className="hint">/);
     }
   });

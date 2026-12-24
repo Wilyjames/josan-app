@@ -12,6 +12,7 @@
 - Sortie : `[{ maId, datum }]` — rien d'autre. **Jamais le typ** (Urlaub / Krank est un motif), jamais `grund`, `art`, `fileId`, aucune note.
 - À l'écran : **seulement « Abwesend »** — la section s'appelle « Abwesend », chaque ligne « TT.MM.JJJJ · Name Abwesend », la Sperre « Abwesend am TT.MM.JJJJ », la personne d'une Schicht « Abwesend », le compte de la Schicht « Abwesend ». Les liens portent `data-art="abwesend"` / `"eingeteilt_abwesend"`.
 - Lecture qui échoue, valeur absente ou illisible → « Abwesend: nicht gelesen » (jamais 0). Une liste vide LUE est un vrai « niemand abwesend ».
+- 24.12.2026 : la même lecture (même vue `plan` exigée) arrive aussi aux Schichten que lisent les intérieurs Fahrgemeinschaft et Unterkunft. Un conducteur absent n'y est plus « Fahrer » : la fahrt dit « … ist an diesem Tag abwesend, die Fahrt braucht einen anderen Fahrer ». Jamais le motif.
 
 **Ce que la clé ne fait PAS** : aucune écriture ; aucun montant ; **aucun motif d'absence** (banc piège ③ : un motif inventé n'est ni dans le DOM, ni dans les attributs, ni dans le modèle) ; aucune Schulung ni Sperre de document (ce ne sont pas des absences) ; aucune autre source (Signale reste « nicht gelesen ») ; ni Mitarbeiter ni Baustelle (leurs `schichten.abwesend` restent comme hier) ; aucune migration, aucun droit nouveau ; aucun fichier épinglé ; styles.js intact.
 

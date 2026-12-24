@@ -93,6 +93,28 @@ describe("P3 ④ le rendu", () => {
   });
 });
 
+describe("24.12.2026 (FONCTIONS-2) — la carte a de nouveau un écran : les réglages, sous PushOptIn", () => {
+  const ohne = { eigen: { geraete: 0, handy: false }, alle: null };
+  it("`fest` : le QR et le mode d'emploi, sans « Später », sous une autre ancre ; « Später » d'ailleurs ne la fait pas taire", () => {
+    A.handyRuheMerken(Date.now());
+    const html = renderToStaticMarkup(createElement(PushAufsHandy, { fest: true, vorab: ohne, adresseVorab: "https://app.example.test/" }));
+    expect(html).toContain('data-anker="push.aufs-handy"');
+    expect(html).toContain("Benachrichtigungen aufs Handy holen");
+    expect(html).toMatch(/<svg/);
+    expect(html).not.toContain("start.push-handy.spaeter");
+    expect(renderToStaticMarkup(createElement(PushAufsHandy, { vorab: ohne, adresseVorab: "https://app.example.test/" })), "sur l'accueil, « Später » tient").toBe("");
+  });
+  it("`fest` : rien quand un téléphone a déjà le push, ni sans réponse du serveur", () => {
+    expect(renderToStaticMarkup(createElement(PushAufsHandy, { fest: true, vorab: { eigen: { geraete: 1, handy: true }, alle: null }, adresseVorab: "https://app.example.test/" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(PushAufsHandy, { fest: true, adresseVorab: "https://app.example.test/" }))).toBe("");
+  });
+  it("PushOptIn la monte avec la réponse qu'il a déjà lue (toujours une seule RPC)", () => {
+    const OPT = lies("src/modules/notifications/components/PushOptIn.jsx");
+    expect(OPT).toMatch(/<PushAufsHandy fest vorab=\{antwort\} \/>/);
+    expect(OPT.match(/pushAbdeckungLesen\(\)/g)).toHaveLength(1);
+  });
+});
+
 describe("P4 ⑤ la ligne de l'admin", () => {
   it("des chiffres seulement, rien sans chiffres", () => {
     expect(A.abdeckungSatz({ konten: 111, mit_abo: 7, handy: 5 })).toBe("7 von 111 Konten mit Push (davon 5 aufs Handy)");

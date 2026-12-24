@@ -10,7 +10,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffec
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
 import { frage } from "../../../lib/frage.js"; import MeineUnfaelle from "./MeineUnfaelle.jsx";
-import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
+import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_PANNE_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
 import { prepFile } from "../../../lib/files.js";
 import { unfallFotoAn } from "../fotoSchalter.js";
 import { unfallFotoAblegen } from "../foto.js"; import { baustellenHeute } from "../baustelleHeute1223.js";
@@ -65,7 +65,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
       setFotoSpaeter(fo.fotoSpaeter);
       const r = await arbeitsunfallRepository.meldenOderWarten({ ...f, id: idRef.current, fotoDatei: fo.fotoDatei });
       setFertig(r);
-      toast && toast(tt(r && r.wartet ? WARTET_UNFALL_TEXT : GESENDET_TEXT) + (fo.fotoSpaeter ? " " + tt(FOTO_SPAETER_TEXT) : ""), (r && r.wartet) || fo.fotoSpaeter ? "warn" : undefined);
+      toast && toast(tt(r && r.wartet ? (r.serverPanne ? WARTET_PANNE_TEXT : WARTET_UNFALL_TEXT) : GESENDET_TEXT) + (fo.fotoSpaeter ? " " + tt(FOTO_SPAETER_TEXT) : ""), (r && r.wartet) || fo.fotoSpaeter ? "warn" : undefined);
     } catch (e) {
       setFehler({ feld: "", text: klartextBreit((e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")) });
     } finally { laeuft.current = false; setBusy(false); }
@@ -86,7 +86,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
         </div>
         {fertig ? (
           <div className="mx-sh-b" data-anker="arbeitsunfall.fertig">
-            {fertig.wartet ? <p className="mx-sd-warn sm" data-anker="arbeitsunfall.wartet">{tt(WARTET_UNFALL_TEXT)}</p> : <p className="mx-info"><span>{tt(GESENDET_TEXT)}</span></p>}
+            {fertig.wartet ? <p className="mx-sd-warn sm" data-anker="arbeitsunfall.wartet">{tt(fertig.serverPanne ? WARTET_PANNE_TEXT : WARTET_UNFALL_TEXT)}</p> : <p className="mx-info"><span>{tt(GESENDET_TEXT)}</span></p>}
             {fotoSpaeter && <p className="mx-sd-warn sm" data-anker="arbeitsunfall.foto-spaeter">{tt(FOTO_SPAETER_TEXT)}</p>}
             {fertig.arbeitsunfaehig && <p className="mx-sd-warn sm">{tt(AU_HINWEIS)}</p>}
             <button className="mx-btn gold" type="button" onClick={() => onClose && onClose()}>{tt("Fertig")}</button>

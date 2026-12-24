@@ -47,7 +47,7 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
         {t.hinweise.map((h) => <div key={h.code} className="hint">{tt(wochenplanText(h.code))}</div>)}
 
         {!t.zeilen.length && <div className="hint" data-anker="projektierung-tafel-leer">{tt(oderLuecke("Keine kommende Schicht im Wochenplan nennt einen Sicherungsplan, und kein Dossier wartet.", QUELLE.projektierung))}</div>}
-        {t.zeilen.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-liste"><table className="tbl tbl-karten"><thead><tr>
+        {t.zeilen.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-liste"><table className="tbl"><thead><tr>
           <th>{tt("Dringlichkeit")}</th><th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Baustelle")}</th><th>{tt("Nächste Schicht")}</th><th className="r">{tt("Schichten")}</th>
           <th>{tt("Zustand")}</th><th>{tt("Zu tun")}</th><th /></tr></thead>
           <tbody>{t.zeilen.map((z) => (
@@ -67,7 +67,7 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
               </td></tr>))}
           </tbody></table></div>}
 
-        {t.ohneSipla.length > 0 && <><div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl tbl-karten"><thead><tr>
+        {t.ohneSipla.length > 0 && <><div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl"><thead><tr>
           <th>{tt("Schicht ohne Sicherungsplan-Nummer")}</th><th>{tt("Baustelle")}</th><th>{tt("Warum ein Sicherungsplan erwartet wird")}</th><th /></tr></thead>
           <tbody>{t.ohneSipla.map((s) => (
             <tr key={s.schluessel}><td className="tnum b">{datumDe(s.datum)} {s.uhrzeit}</td><td data-lbl={tt("Baustelle")}>{s.baustelle}</td>

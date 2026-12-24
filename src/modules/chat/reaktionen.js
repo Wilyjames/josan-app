@@ -6,7 +6,7 @@
 //  fixe, la clé KV du fil (démo comprise), le regroupement par message, le
 //  geste « même emoji = retirer ». Rien n'est décidé côté client.
 // ============================================================
-import { CHAT_KONV_KEY } from "./repository.js";
+import { CHAT_KONV_KEY } from "./repository.js"; import { rpcFehler } from "../../lib/netzAusfall.js";
 import { istGlobalDemo } from "../../lib/storage.js";
 
 /** Les sept réactions — la même liste que le CHECK du serveur (team_reaktionen_emoji_check ; ✅ ajouté par 260700, B.k7-s, décision A 08.11). */
@@ -59,9 +59,9 @@ export function reaktionAnwenden(liste, neu, ichName = "") {
 
 async function rpc(name, args) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Nicht gespeichert");
-  return data;
+  const r = await supabase.rpc(name, args);
+  if (r.error) throw rpcFehler(r, "Nicht gespeichert");
+  return r.data;
 }
 
 export const reaktionenRepository = Object.freeze({
