@@ -33,6 +33,14 @@ export function panneAusFahrzeug(fahrzeugId, stand, heute) {
   return da ? { art: "fahrzeug", id, tag: heute, bis: null } : null;
 }
 
+/** Une maison va être quittée → la panne à jouer, à partir d'aujourd'hui. `stand` : l'état AVANT l'écriture (après, le moteur ne connaît plus la maison). */
+export function panneAusHaus(hausId, stand, heute) {
+  const id = txt(hausId);
+  if (!id || !ISO.test(txt(heute))) return null;
+  const da = L(stand && stand.unterkuenfte).some((u) => u && String(u.id) === id);
+  return da ? { art: "haus", id, tag: heute, bis: null } : null;
+}
+
 /** L'empreinte que l'appareil a gardée pour cette panne (merken.js), ou null. Vaut seulement pour le jour répété, seul. */
 export function gemerktFuer(merk, panne) {
   if (!merk || !panne || merk.tag !== panne.tag || (panne.bis && panne.bis !== panne.tag)) return null;
@@ -53,12 +61,12 @@ export function ohneEintragen(pr) {
  * @returns null (rien à proposer : pas lu, ou la panne n'ouvre aucune heure)
  *        | { zustand, vergleich, titel, satz, karte (besterPlanSicht | null), kannNehmen }
  */
-export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
+export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", haus = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
   const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
   const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
-  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : "";
+  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : haus(p.id) ? `Unterkunft ${haus(p.id)}` : "";
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
     pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: !!besser && besser.zeilen.length > 0 };
 }

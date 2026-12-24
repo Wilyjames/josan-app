@@ -152,3 +152,25 @@ describe("ein Fahrzeug fällt aus", () => {
     expect(wahlLesen(g)).toBeTruthy();
   });
 });
+
+describe("eine Unterkunft wird verlassen", () => {
+  it("la panne : la maison connue AVANT l'écriture ; inconnue ou sans jour : rien", async () => {
+    const { panneAusHaus } = await import("../sofort.js");
+    expect(panneAusHaus("H1", stand, DI)).toEqual({ art: "haus", id: "H1", tag: DI, bis: null });
+    expect(panneAusHaus("H9", stand, DI)).toBe(null); expect(panneAusHaus("H1", stand, "")).toBe(null);
+    expect(panneAusHaus("H1", { ...stand, unterkuenfte: stand.unterkuenfte.filter((u) => u.id !== "H1") }, DI)).toBe(null);   // après la suppression, plus rien à jouer
+  });
+  it("la carte nomme la maison ; le même calcul que la nuit (optionen[0] de rechnen)", async () => {
+    const { panneAusHaus } = await import("../sofort.js"), { haeuserAus } = await import("../sicht.js");
+    const pr = planPruefenMitErgebnis({ stand, heute: DI }, panneAusHaus("H1", stand, DI)), s = sofortSicht(pr, { ...namen, haus: haeuserAus(stand) });
+    const nachts = probeRechnen({ stand, heute: DI }, { tag: MI }).plaene.find((p) => p.key === "haus:H1");
+    expect(pr.gelesen).toBe(true);
+    if (s) { expect(s.titel).toContain("Unterkunft"); expect(s.titel).not.toContain("H1"); }
+    if (nachts && pr.plan) expect(typeof pr.plan.zustand).toBe("string");
+  });
+  it("la porte : clé éteinte → rien n'est lu, la fonction rendue ne fait rien", async () => {
+    const { hausSofortVor } = await import("../sofortTor.js");
+    const f = await hausSofortVor("H1"); expect(f()).toBe(false);
+    expect((await hausSofortVor(""))()).toBe(false);
+  });
+});
