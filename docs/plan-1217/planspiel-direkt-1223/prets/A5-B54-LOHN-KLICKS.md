@@ -56,6 +56,23 @@ Captures : `zu-zweit-wird-gesendet.jpg`, `zu-zweit-nicht-angenommen.jpg`.
 - **Mois clos pendant l'attente** : l'écran dit « Der Monat ist abgeschlossen », plus « keine Berechtigung ». Un vrai refus de droit garde son mot.
 - **Verlauf** : sous « Lohn freigegeben » vient « Lohn-Freigabe vom Server nicht angenommen » avec la raison, une ligne par personne. Si elle passe plus tard : « Lohn-Freigabe jetzt beim Server ». Rien n'est effacé.
 - **Où** : une seule règle pour tous les messages verts de l'app (`src/lib/ehrlicherToast1224.js`), la marque (`src/components/WartetAufNetz.jsx`, déjà là pour le téléphone), et le journal qui attend aussi quand le serveur est en panne (`src/lib/verlauf.js`). Aucune bande en ligne : ordre du propriétaire.
-- **À savoir** : si beaucoup de documents s'écrivent en même temps au retour du serveur, l'acceptation d'un LN peut être retenue. La bande dit alors « jemand anderes hat diesen Eintrag geändert » et « Erneut versuchen » la fait passer.
+- **À savoir** : si beaucoup de documents s'écrivent en même temps au retour du serveur, l'acceptation d'un LN peut être retenue. La bande dit alors « jemand anderes hat diesen Eintrag geändert » et « Erneut versuchen » la fait passer. **Corrigé le même jour, voir plus bas.**
 
 Captures : `ja-503-*.jpg`, `monat-zu-danach.jpg`.
+
+## Une seule tête : la paie et les décisions (24.12, c4/h98-paie-alles-1224 @ f635f80735f)
+
+| Cas, vrais clics, données inventées | Résultat |
+|---|---|
+| Panne au « Ja » pour 25 personnes, déconnexion, reconnexion | les 25 attendent encore ; au retour du serveur : 25 Freigaben, 25 cloches, chacune une fois |
+| Deux personnes en même temps | la Freigabe déjà au serveur reste (« 🔒 schon freigegeben von … »), les 24 autres partent, 25 cloches |
+| Mois fermé pendant l'attente, puis rouvert | « ⚠ nicht angenommen » avec la raison ; après réouverture et « Erneut versuchen » : 25 Freigaben, 25 cloches |
+| 300 mois inventés (1050 lignes), serveur là, en panne, à deux | mêmes montants au centime (banc) |
+
+**LN « Annehmen » pendant une panne : repart seule.** Après une panne, la file renvoyait toute la liste des documents, une fiche après l'autre
+(983 dans ce monde), et se gênait elle-même ; l'acceptation restait retenue. Maintenant seuls les documents touchés pendant la panne partent.
+Si d'autres documents s'écrivent en même temps, la file relit et renvoie ; si cela ne se calme pas, elle recommence plus tard, sans geste.
+Au clic : version 53 → 54, une seule écriture, l'acceptation est au serveur dès son retour. Un document changé par quelqu'un d'autre reste retenu.
+Banc : `src/__tests__/k4/a5-annahme-geht-allein-1224-pglite.test.js` (rouge avant, vert après). Correction : `src/lib/storage.js`.
+
+**Pas joué au clic** : « Freigabe des LN » (envoi pour signature), aucun document de ce type dans le monde d'essai.
