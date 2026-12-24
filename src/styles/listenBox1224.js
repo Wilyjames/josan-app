@@ -54,6 +54,8 @@ export const LISTEN_BOX_1224_CSS = `
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
+/* Zahlen-Cockpit au bureau (ordre du Chef, 24.12.) : ses listes entières, sans défilement dans les blocs, comme le 22.12. ; la boîte ne vaut qu'au téléphone */
+@media screen and (min-width:900px){.shell .content .ko-gfcockpit :is(${LISTEN.join(",")})${LANG}{max-height:none;overflow-y:visible}}
 /* au téléphone : les filtres du LN-Postfach vont par deux, les catégories de l'Assistent se serrent */
 @media screen and (max-width:620px){.shell .content .lnp-filter.lnp-filter.lnp-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
  .shell .content .lnp-filter>:is([type=search],.lnp-nur,.lnp-hinweis,.datum-feld,.jw+.jw+.jw){grid-column:1/-1}
