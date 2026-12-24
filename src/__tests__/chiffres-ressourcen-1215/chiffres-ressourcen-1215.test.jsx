@@ -43,10 +43,10 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
     expect(O2.kraftstoffKachel(W.KW_TEIL)).toEqual(hier);
   });
 
-  it("R2 · Deckung je KW : « Posten ohne sichere Person », comme la Machbarkeit de la même carte", () => {
+  it("R2 · Deckung je KW : « Posten noch nicht sicher besetzt », comme la Machbarkeit de la même carte", () => {
     const html = renderToStaticMarkup(createElement(VorausblickPremium, { d: W.VORAUS }));
-    expect(html).toContain("Posten ohne sichere Person · KW 51");
-    expect(html).toContain("Posten ohne sichere Person · Bedarf 156 Posten · SI, SA");
+    expect(html).toContain("Posten noch nicht sicher besetzt · KW 51");
+    expect(html).toContain("Posten noch nicht sicher besetzt · Bedarf 156 Posten · SI, SA");
     expect(html).not.toContain("Posten fehlen");
     expect(html).toContain("−56");
   });

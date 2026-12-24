@@ -27,7 +27,7 @@
 //    · liste() / meine({ kontoId })               les dossiers et l'état vivant ; mes étapes ouvertes.
 //  PAIE : aucun lien. Une étape vers la fonction Lohn reste un TEXTE de tâche (P5).
 // ============================================================
-import { DEMO } from "../../lib/storage.js";
+import { ohneZusatz } from "../../lib/ablaufZusatz.js"; import { DEMO } from "../../lib/storage.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import {
   FOLGE_KETTE, folgeSchrittCode, ablaufRefus, ablaufPruefen, ablaufKopie, ablaufNutzlast, folgeKontextFehler,
@@ -309,12 +309,12 @@ export const ablaufGesten = Object.freeze({
           const tt = schrittTeile(schritt);
           if (!tt || !tt[k - 1]) continue;
           const offen = teileOffen(kette, nr, alleTodos, aufgabe.id);
-          raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
+          raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: ohneZusatz(kette.kontext.folge.modell.name),
             schritt, naechster: offen.length ? null : folgeSchritt(kette, nr + 1),
             teil: { k, anzahl: tt.length, profil: tt[k - 1].profil, titel: tt[k - 1].titel }, ...(offen.length ? { wartetAufTeile: offen } : {}), ...sicht });
           continue;
         }
-        raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
+        raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: ohneZusatz(kette.kontext.folge.modell.name),
           schritt, naechster: folgeSchritt(kette, nr + 1), ...sicht });
       }
       if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };   // M3 audit-fix 08.12 (9) : state:ketten tombé pendant la boucle (holen) — pas une liste tronquée
@@ -326,7 +326,7 @@ export const ablaufGesten = Object.freeze({
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = kette ? folgeSchritt(kette, nr) : null;
         if (!schritt) continue;
-        erledigt.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name, schritt });
+        erledigt.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: ohneZusatz(kette.kontext.folge.modell.name), schritt });
       }
       return { schritte: raus, imProfilErledigt: erledigt };
     } catch (e) { return alsFehler(e); }

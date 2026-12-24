@@ -7,7 +7,7 @@
 //  PUR : aucune horloge (jetzt en minutes, passé par l'écran), aucun React. Donnée absente = « nicht gelesen », jamais 0.
 //  Le maillon 6 (Freigegeben) n'est JAMAIS lu : aucun Lohn dans le Zwilling. Aucun id technique, aucun motif d'absence.
 // ============================================================
-import { GLIEDER } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "../lage/freigabe1221.js";   /* fix:v2_lage_freigabe_1221 (AUS : rien) */ import { fehltText, fehltTat, fehltTitel } from "../lage/fehltWort1224.js";
+import { GLIEDER } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "../lage/freigabe1221.js";   /* fix:v2_lage_freigabe_1221 (AUS : rien) */ import { fehltText, fehltTat, fehltTitel, istSache } from "../lage/fehltWort1224.js";
 import { berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 
 const NG = "nicht gelesen";
@@ -46,7 +46,7 @@ export function klasse(v) {
   const gruende = ARRAY(v.gruende).map(String);
   const offenQ = ungelesen(v);
   if (v.zustand === "nicht_moeglich") {
-    if (fehlend.length) return { key: "blockiert", text: "nicht möglich", grund: sauber(`Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
+    if (fehlend.length) return { key: "blockiert", text: "nicht möglich", grund: sauber(fehlend.some(istSache) ? `${fehltTitel(fehlend)}: ${fehltText(fehlend)}` : `Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
     const g = gruende.find((x) => !nurPersonal(x) && !quelleSatz(x));
     return { key: "blockiert", text: "nicht möglich", grund: g ? sauber(g) : "Nicht möglich · Grund nicht gelesen" };
   }

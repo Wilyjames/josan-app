@@ -100,10 +100,10 @@ const pz = (p) => `${String(R1(Number(p))).replace(".", ",")} %`;
 /** La tendance de 12 semaines : moyenne des 4 dernières − moyenne des 4 d'avant (points). Moins de 5 semaines : null. */
 export function trendAus(wochen = []) {
   const w = (wochen || []).map((x) => num(x && x.quote)).filter((x) => x != null);
-  if (w.length < 5) return null;
-  const letzte = w.slice(-4), davor = w.slice(-8, -4);
+  if (w.length < 3) return null;   // JUMEAU-3 24.12.2026 (COORD 18:21) : dès trois semaines ; avec 3 ou 4, les deux dernières contre celles d'avant
+  const letzte = w.length < 5 ? w.slice(-2) : w.slice(-4), davor = w.length < 5 ? w.slice(0, -2) : w.slice(-8, -4);
   const m = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-  return { werte: w, delta: R1(m(letzte) - m(davor)) };
+  return { werte: w, delta: R1(m(letzte) - m(davor)), letzte: letzte.length, davor: davor.length };
 }
 
 /** Le meilleur levier d'un objectif : la variante de Frist dont le rejeu gagne le plus de points sur l'Ist. */

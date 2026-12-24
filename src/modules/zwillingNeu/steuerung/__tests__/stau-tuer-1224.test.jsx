@@ -28,3 +28,27 @@ describe("le nombre : la somme que la cloche annonce", () => {
   });
   it("la cible est la carte « Warum geht es nicht weiter? »", () => { expect(STAU_ZIEL).toBe('[data-anker="warum-stau"]'); });
 });
+
+// COORD 18:39 — la cloche ouvre directement les raisons : le clic note l'intention (glockeWeg.js), la page la prend une fois.
+describe("la cloche mène droit aux raisons", () => {
+  const lager = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+  it("l'intention se prend une fois ; un reste de plus d'une minute ne fait rien ; sans stockage : rien", async () => {
+    const { stauAbsichtSetzen, stauAbsichtNehmen, istStauGlocke } = await import("../stauAbsicht1224.js");
+    vi.stubGlobal("sessionStorage", lager());
+    expect(stauAbsichtNehmen()).toBe(false);
+    stauAbsichtSetzen(); expect(stauAbsichtNehmen()).toBe(true); expect(stauAbsichtNehmen()).toBe(false);
+    stauAbsichtSetzen(); expect(stauAbsichtNehmen(Date.now() + 61000)).toBe(false);
+    vi.unstubAllGlobals(); expect(stauAbsichtNehmen()).toBe(false);
+    expect(istStauGlocke({ typ: "zwilling_stau" })).toBe(true); expect(istStauGlocke({ typ: "plan_geaendert" })).toBe(false); expect(istStauGlocke(null)).toBe(false);
+  });
+  it("le clic sur CETTE cloche note l'intention avant d'ouvrir l'écran ; une autre cloche ne note rien", async () => {
+    const { glockeOeffnen } = await import("../../../notifications/glockeWeg.js"), { stauAbsichtNehmen } = await import("../stauAbsicht1224.js");
+    vi.stubGlobal("sessionStorage", lager());
+    const who = { drole: "chefin", menu: ["zwilling_regler", "dispo"] }, offen = [];
+    await glockeOeffnen({ typ: "plan_geaendert", ziel: { view: "dispo" } }, who, { oeffne: (z) => { offen.push(z.view); } });
+    expect(stauAbsichtNehmen()).toBe(false);
+    await glockeOeffnen({ typ: "zwilling_stau", ziel: { view: "zwilling_regler" } }, who, { oeffne: (z) => { offen.push(z.view); } });
+    expect(offen).toEqual(["dispo", "zwilling_regler"]); expect(stauAbsichtNehmen()).toBe(true);
+    vi.unstubAllGlobals();
+  });
+});

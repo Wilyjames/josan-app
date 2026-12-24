@@ -23,7 +23,7 @@ export const SERVER_JOBS_VON_HAND = Object.freeze({
 export const SERVER_JOBS = Object.freeze([
   "au-fehlt-server", "aufbewahrung-inventar", "bestaetigung-ep-erinnern", "dokumente-ablauf", "dokumente-blob-nachzug", "erinnerungen-verarbeiten", "event-log-partitionen", "fuhrpark-adac",
   "fuhrpark-fristen", "fuhrpark-fs-60", "fuhrpark-glocken", "fuhrpark-tuev-60", "g6-event-log-pflege", "geld-lexoffice-auto-abgleich",
-  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
+  "geld-lexoffice-auto-freigabe", "komm-autopilot-1214", "kraftstoff-lexoffice", "ks-schaetz-waechter", "kv-spiegel-fehler-alarm", "l1-abgelehnt-ohne-ersatz",
   "l2-fristen-glocken", "l3-klaerung-fristen", "ln-mail", "ln-offenbach-ln-fehlt", "ma-fristen-glocken", "material-bestand", "material-miete-ende",
   "n3-bg-frist", "n3-fz-tuev-sortie", "n3-ln-kw-fehlt-alle", "n3-lv-verbrauch", "netz-perf-weiter", "notifications-gelesen-purge",
   "notify-auto-taeglich", "papierkorb-frist", "planungsfall-offen-erinnern", "psa-ausgabe-erinnern", "push-abo-erinnerung", "push-uhr",
@@ -58,7 +58,7 @@ const BEREICH_NACH_NAME = [
   [/^(fuhrpark-|n3-fz-|signale-v2-fuhrpark)/, "Fuhrpark"],
   [/^(material-|psa-|aufbewahrung-inventar)/, "Material"],
   [/^unterkunft-/, "Unterkunft"],
-  [/^(kraftstoff-|geld-|zuordnung-)/, "Kraftstoff und Geld"],
+  [/^(kraftstoff-|geld-|zuordnung-|ks-)/, "Kraftstoff und Geld"],
   [/^(ln-|n3-ln-|n3-lv-|signale-v2-ln-)/, "Leistungsnachweise"],
   [/^(ma-|dok-|dokumente-|au-|n3-bg-)/, "Personal und Dokumente"],
   [/^(bestaetigung-|planungsfall-|team-anforderung-|abwesenheit-|l[123]-)/, "Planung"],
