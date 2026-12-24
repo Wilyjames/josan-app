@@ -48,3 +48,6 @@ Ses 380 messages tapés ici sont dans P/`01-ORDRES-CHEF.md`. Ceux-ci viennent de
 - « Regarde si toutes les fenêtres ont enregistré leur statut dans le prompt. N'oublie pas de parler des règles, des règles interdites, les règles, les erreurs qui ont été faites. Tout, tu dois parler de tout. »
 - « Tu dois également speichern le passé de chaque fenêtre de l'autre compte. »
 - « Donne-moi déjà le lien dans lequel tu vas écrire tout. […] Parce que si ton usage s'arrête, je vais tout perdre. »
+- « Reprends là où tu t'es arrêté. Mais donne-moi d'abord le lien, c'est important. »
+- « Est ce que le prüfung des css ont ete fait? Parcequw le css a casser bcp d ecran..bcp d ecran etai la et ont ete fermer..je veux deux agent fabie 5.2 qui vont prüfen ttes les fonctions sans ecrans..et egalement 3 ecran fabie 5.2 pour auditer le zwilling en profondeur pour corriger tt le jumeaux , ablaufe , planspiel , signal bref tout...inclu ds le prompt l interdictionde se creer des regles..update le prompt »
+- « Les 2 agent pour prüfen ttes les fonctions sans ecran doit tt corriger wt corriger les css sans faire les chabgement qu3 j ai interdit »
