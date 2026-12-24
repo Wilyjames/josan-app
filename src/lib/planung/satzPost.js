@@ -13,19 +13,22 @@
 //  dans le stockage de session de l'onglet ; un stockage refusé ne casse rien.
 // ============================================================
 const SCHLUESSEL = "josan:plan-satz";
-let briefkasten = null;
+// 24.12 (ordre du Chef : « un seul Ja suffit dans Josan ») : la phrase peut porter la marque « le Ja est déjà donné ». Le Planungsassistent lance
+// alors lui-même le geste de l'ordre lu, par les portes de l'écran et leurs gardes ; ce qui demande encore une décision reste une question là-bas.
+const SCHLUESSEL_JA = "josan:plan-satz-ja";
+let briefkasten = null, jaBrief = false;
 
 const sitzung = () => {
   try { return typeof window !== "undefined" && window.sessionStorage ? window.sessionStorage : null; } catch { return null; }
 };
 
 /** Dépose la phrase ; rend `true` si elle est déposée. */
-export function satzAblegen(text) {
+export function satzAblegen(text, { ja = false } = {}) {
   const t = String(text == null ? "" : text).trim();
   if (!t) return false;
-  briefkasten = t;
+  briefkasten = t; jaBrief = !!ja;
   const s = sitzung();
-  if (s) { try { s.setItem(SCHLUESSEL, t); } catch { /* la mémoire suffit pour cet onglet */ } }
+  if (s) { try { s.setItem(SCHLUESSEL, t); if (ja) s.setItem(SCHLUESSEL_JA, "1"); else s.removeItem(SCHLUESSEL_JA); } catch { /* la mémoire suffit pour cet onglet */ } }
   for (const fn of [...hoerer]) { try { fn(); } catch { /* un auditeur qui lève ne retient pas la phrase */ } }
   return true;
 }
@@ -44,12 +47,21 @@ export function satzHoeren(fn) {
 }
 
 /** Retire la phrase déposée (une seule fois), ou rend "". */
-export function satzAbholen() {
-  let t = briefkasten || "";
+export function satzAbholen() { return satzAbholenMitJa().text; }
+/** La phrase et sa marque : `{ text, ja }`. Une seule fois, comme `satzAbholen`. */
+export function satzAbholenMitJa() {
+  let t = briefkasten || "", ja = jaBrief;
   const s = sitzung();
   if (s) {
-    try { if (!t) t = s.getItem(SCHLUESSEL) || ""; s.removeItem(SCHLUESSEL); } catch { /* rien à retirer */ }
+    try { if (!t) { t = s.getItem(SCHLUESSEL) || ""; ja = s.getItem(SCHLUESSEL_JA) === "1"; } s.removeItem(SCHLUESSEL); s.removeItem(SCHLUESSEL_JA); } catch { /* rien à retirer */ }
   }
-  briefkasten = null;
-  return t;
+  briefkasten = null; jaBrief = false;
+  return { text: t, ja: !!t && ja };
 }
+
+// Le retour : le Planungsassistent dit à Josan ce que le geste est devenu (`{ getan: true, text }` ou `{ offen: true, text }`).
+const ergHoerer = new Set();
+export function planErgebnisHoeren(fn) { if (typeof fn !== "function") return () => {}; ergHoerer.add(fn); return () => { ergHoerer.delete(fn); }; }
+export function planErgebnisMelden(e) { for (const fn of [...ergHoerer]) { try { fn(e); } catch { /* un auditeur qui lève ne retient rien */ } } }
+/** Attend le retour du plan, au plus `ms` ; `null` : le plan n'a rien dit (panneau fermé, clé éteinte). */
+export function planErgebnisAbwarten(ms = 9000) { return new Promise((res) => { let ab = () => {}; const t = setTimeout(() => { ab(); res(null); }, ms); ab = planErgebnisHoeren((e) => { clearTimeout(t); ab(); res(e || null); }); }); }
