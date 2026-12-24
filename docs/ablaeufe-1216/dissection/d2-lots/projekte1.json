@@ -1205,6 +1205,16 @@
      "planMerkmale (Projekt-Nr., A-Nummern, Baustellen) et schrittText, les mots du pas suivant. Pur."
     ]
    ]
+  },
+  "src/modules/projekte/projektFertig1224.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "Neuf, lu en entier le 24.12.2026 : un projet est fini si la fin du Zeitraum est passée et qu'aucun LN n'est daté après elle. Pur, n'écrit rien."
+    ]
+   ]
   }
  },
  "gestes": [

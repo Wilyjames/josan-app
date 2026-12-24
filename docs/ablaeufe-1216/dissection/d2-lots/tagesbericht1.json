@@ -32,7 +32,7 @@
     [
      1,
      300,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches."
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : « Ablauf abbrechen » met aussi les tâches encore ouvertes du dossier à « storniert » (todos.todoStatus) : effet du même geste, sous les gardes des tâches. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -77,17 +77,17 @@
    ]
   },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
-   "lignes": 381,
+   "lignes": 382,
    "tranches": [
     [
      1,
-     192,
-     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : onGeste : l'écran porteur relit sa liste après un geste réussi."
+     193,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : onGeste : l'écran porteur relit sa liste après un geste réussi. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     193,
-     381,
-     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     194,
+     382,
+     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -722,7 +722,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -745,6 +745,16 @@
      "VORN = 5 et vorn(faelle, alle) : une liste longue montre d'abord ses cinq cas les plus graves ; un clic les montre tous. Pur."
     ]
    ]
+  },
+  "src/modules/tagesbericht/fehlerAus.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Neuf, lu en entier le 24.12.2026 : un refus du serveur ou une chute du réseau devient une phrase lisible et un code ; sorti tel quel de repository.js. Pur, n'écrit rien."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -756,8 +766,8 @@
     "src/modules/tagesbericht/ablaufRepository.js:86"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:154",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:158"
    ],
    "ecrit": [
     {
@@ -765,7 +775,7 @@
      "cible": "tagesbericht_ablauf_schreiben → table tagesbericht_ablaeufe (version + 1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:148",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:149",
    "bouton": "« Speichern » / « Archivieren » / « Wieder aktiv »",
    "declencheur": "clic",
    "suivants": [
@@ -779,7 +789,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:122",
+     "ou": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:123",
      "quoi": "Meldung « Ablauf gespeichert. » à l'écran seulement",
      "devrait": false
     }
@@ -809,7 +819,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung crée le modèle à la main ; aucun signal",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:153"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:154"
     },
     "ref": "keiner",
     "regler": "aucun — le modèle n'est réglé par aucun niveau (granularité : aucune)"
@@ -827,7 +837,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:141",
     "src/modules/tagesbericht/ablaufRepository.js:144",
     "src/modules/tagesbericht/ablaufRepository.js:146",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:158",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:159",
     "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
@@ -840,7 +850,7 @@
      "cible": "state:koordination.todos (tâche kette:<dossier>:folge_1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:206",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:207",
    "bouton": "« Starten » (Anlass obligatoire)",
    "declencheur": "clic",
    "suivants": [
@@ -1114,9 +1124,9 @@
     "src/modules/tagesbericht/ablaufRepository.js:248",
     "src/modules/tagesbericht/ablaufRepository.js:250",
     "src/modules/tagesbericht/ablaufRepository.js:261",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:319",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:330",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:338"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:320",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:331",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:339"
    ],
    "ecrit": [
     {
@@ -1128,7 +1138,7 @@
      "cible": "state:koordination.todos (tâche de l'étape, via folgeAusfuehren)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318",
    "bouton": "« An ‹Funktion› weitergeben » / « Weitergaben eintragen » / « Ablauf abbrechen »",
    "declencheur": "clic",
    "suivants": [
@@ -1179,7 +1189,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung voit « Wartet auf Weitergabe » et clique",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:319"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:320"
     },
     "2": {
      "tut": "proposition dans le Cockpit",
@@ -1217,7 +1227,7 @@
      "cible": "netz_qe_saisie_1202 (Aufgaben, Fristen, Abläufe Q-E, une fois)"
     }
    ],
-   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:176",
+   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:177",
    "bouton": "« Q-E anlegen »",
    "declencheur": "clic",
    "suivants": [
@@ -1569,7 +1579,7 @@
     "src/modules/tagesbericht/components/MeinZwilling.jsx:123"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/repository.js:370"
+    "src/modules/tagesbericht/repository.js:337"
    ],
    "ecrit": [
     {

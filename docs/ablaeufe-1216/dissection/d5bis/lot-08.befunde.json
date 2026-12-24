@@ -141,10 +141,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Neues Dokument (Stand neu) eines Mitarbeiters gleichen Typs nach einer Glocke dokument-angefordert/unterlage-angefordert",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:164"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:165"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:189 (datencenterBefund beim Rendern des Datencenters)",
+    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:190 (datencenterBefund beim Rendern des Datencenters)",
     "fehlt_de": "Erkennung nur beim Öffnen des Datencenters; Trigger auf Dokument-Eingang fehlt."
    },
    "signal": {
@@ -173,7 +173,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:234",
+      "3": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:235",
       "4": null,
       "5": null
      },
@@ -207,10 +207,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Genehmigte Abwesenheit trifft eine geplante Schicht der nächsten 14 Tage",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:336"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:337"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313 (ersatzBefund beim Rendern der Bestätigung) und appZwilling.js:93 (ausfallZellen im Plan)",
+    "heute": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:314 (ersatzBefund beim Rendern der Bestätigung) und appZwilling.js:93 (ausfallZellen im Plan)",
     "fehlt_de": "Kein Trigger beim Genehmigen der Abwesenheit; nur Anzeige auf Bestätigung/Plan/Cockpit für einsatzleiter."
    },
    "signal": {
@@ -237,7 +237,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:365",
+      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:366",
       "2": "src/modules/zwillingRegler/verhalten/ErsatzNachWirkung.jsx:21",
       "3": null,
       "4": null,
@@ -275,7 +275,7 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Verlaufseintrag arbeitsunfall_gemeldet",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:387"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:388"
    },
    "erkennung": {
     "heute": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:98 (Verlauf gezielt gelesen im GF-Cockpit)",
@@ -293,7 +293,7 @@
      "schutz": "S.unfall.keineVerletzungsdaten",
      "geste": "verhalten.unfallAnzeigen",
      "titel_de": "Unfälle 14 Tage für die GF anzeigen",
-     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398",
      "schreibt": "nichts",
      "profil": "chefin",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104",
@@ -305,7 +305,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+      "1": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398",
       "2": null,
       "3": null,
       "4": null,
@@ -1264,13 +1264,13 @@
    "id": "abwesenheit_ersatz",
    "urteil": "ersetzt",
    "durch": "D5.verhalten.abwesenheitErsatz",
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:313"
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:314"
   },
   {
    "id": "arbeitsunfall",
    "urteil": "veraltet",
    "durch": "D5.verhalten.arbeitsunfallAnGf",
-   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397"
+   "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398"
   },
   {
    "id": "fahrzeug_schaden",
