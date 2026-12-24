@@ -14,6 +14,7 @@ const FUELL = /(^|\s)(?:am|um|für|an|bei|in|auf|mit|von|vom|den|der|dem|das|die
 const HM = "\\d{1,2}(?:[:.][0-5]\\d)?";
 const SPANNE = new RegExp(`(?:von\\s+)?\\b${HM}\\s*(?:uhr\\s*)?(?:bis|-|–)\\s*${HM}(?:\\s*uhr)?(?![\\d.])`, "iu"), UHR = new RegExp(`\\b(?:um\\s+${HM}(?:\\s*uhr)?|${HM}\\s*uhr)(?![\\p{L}\\d])`, "iu"), EURO = /\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?\s*(?:€|euro\b)|\d{1,5}(?:,\d{1,2})?\s*(?:€|euro\b)/iu;
 const KW = /\b(?:in\s+)?(?:der\s+)?(?:kw\s*\d{1,2}|(?:nächste|diese)[rn]?\s+woche)\b/iu, ZEITRAUM = new RegExp(`\\bvo[nm]\\s+${TAGWORT}\\s+bis\\s+(?:zum\\s+)?${TAGWORT}`, "iu"), TAG = new RegExp(`(^|\\s)(bis\\s+(?:zum\\s+)?|ab\\s+|am\\s+|für\\s+|den\\s+|vom\\s+|von\\s+)?(${TAGWORT})(?=$|[\\s,.!?])`, "iu");
+const FRIST = new RegExp(`,\\s*(bis(?:\\s+zum)?|ab|am|für)?\\s*${TAGWORT}$`, "iu");   // « …: Schlüssel prüfen, bis Montag » : le terme dit après le texte
 const mitAm = (t) => (/^(?:heute|morgen|übermorgen)$/iu.test(t) ? klein(t) : `am ${t}`);
 
 /** Le point final part, sauf celui d'une date (« 15.01. »). */
@@ -46,7 +47,7 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const g = nimm(/\b(?:weil|wegen)\b.*$/iu); if (g) neu.grund = txt(g[0]);
   const e = nimm(EURO); if (e) setz(EURO, txt(e[0]));
   const z = nimm(ZEITRAUM); if (z) { if (ZEITRAUM.test(neu.kopf)) neu.kopf = neu.kopf.replace(ZEITRAUM, () => z[0]); else if (TAG.test(neu.kopf)) neu.kopf = neu.kopf.replace(TAG, (_, v) => `${v}${z[0]}`); else neu.kopf += ` ${z[0]}`; }
-  const d = z ? null : nimm(TAG); if (d) tagSetzen(neu, d);
+  const d = z ? null : nimm(TAG); if (d && FRIST.test(neu.text) && !TAG.test(neu.kopf)) neu.text = neu.text.replace(FRIST, (_, v) => `, ${v || (d[2] ? txt(d[2]) : "")} ${d[3]}`.replace(/\s{2,}/gu, " ")); else if (d) tagSetzen(neu, d);
   const s = nimm(SPANNE); if (s) { if (SPANNE.test(neu.text) || SPANNE.test(neu.kopf)) setz(SPANNE, txt(s[0])); else if (neu.text) neu.kopf += ` ${txt(s[0])}`; else neu.text = txt(s[0]); }
   const u = s ? null : nimm(UHR); if (u) { const w = /^um/iu.test(u[0]) ? txt(u[0]) : `um ${txt(u[0])}`; if (UHR.test(neu.kopf)) neu.kopf = neu.kopf.replace(UHR, () => w); else neu.kopf += ` ${w}`; }
   const k = nimm(KW); if (k) { if (KW.test(neu.kopf)) neu.kopf = neu.kopf.replace(KW, () => txt(k[0])); else neu.kopf += ` ${/^(?:in|kw)/iu.test(k[0]) ? txt(k[0]) : `in ${txt(k[0])}`}`; }
@@ -71,6 +72,9 @@ function personSetzen(neu, name, rest, leute, frage) {
 }
 
 // ---- plusieurs ordres dans une phrase -------------------------------------------------------------------
+/** Un écran à ouvrir et un ordre qui attend son « Ja » : l'écran passe devant et n'emporte personne ; la carte reste sous les yeux, « ja » la touche. */
+const SCHIRM = /^(?:bitte\s+|dann\s+|josan,?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
+export const teileOrdnen = (l) => { const s = l.filter((t) => SCHIRM.test(t)); return s.length && s.length < l.length ? { l: [...s, ...l.filter((t) => !SCHIRM.test(t))], bleib: true } : { l, bleib: false }; };
 const TUN = /^(?:bitte\s+|dann\s+|josan,?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
 const LOS = "(?:(?:und|dann|danach|außerdem|anschließend|bitte)\\s+)", STARK = new RegExp(`\\p{L}{2,}[)“"]?[.!;]\\s+${LOS}*|\\d+[.!;]\\s+${LOS}+|,?\\s+und\\s+(?:dann|danach|außerdem|anschließend)\\s+`, "giu"), WEICH = new RegExp(`${STARK.source}|,?\\s+und\\s+|,\\s+(?:dann|danach)\\s+`, "giu");
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
