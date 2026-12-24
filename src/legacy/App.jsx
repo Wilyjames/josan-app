@@ -345,6 +345,7 @@ import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
 // c'est ICI que passe la porte du plan.
+const WilyLerntSchirm=faul(()=>import("../modules/assistent/lernt1224/WilyLerntSchirm.jsx"));   // A5 24.12 (josan:wily_lernt_1224)
 const SchichtDetail=faul(()=>import("../modules/einsatzsteuerung/components/SchichtDetail.jsx"));   /* L-PERF-C2 ② · T44 H5 : le détail d'une Schicht ne s'ouvre qu'au clic sur une cellule — il ne part plus dans le morceau d'entrée. Pur chargement différé : AUCUN interrupteur, aucun comportement ne change. `faul()` porte déjà sa barrière d'erreur et son <Suspense>, donc le point d'usage (l.12253) reste une balise nue — ⚠ ne rien envelopper autour, et ne pas « réaligner » cette ligne sur un import statique */
 // PHASE C · 29.09.2026 (clause 219) — le tourniquet des quatre écrans.
 // IMPORT DIRECT, et c'est voulu : il ne contient QUE l'abonnement à la porte,
@@ -6004,6 +6005,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             porte SQL posée par la migration 20261007050000 (clause 392), seul
             l'Administrator accepte ou refuse, tous lisent. */}
         {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&(istAdmin(drole)||drole==="chefin")&&schalterAn("josan:wily_lernt_1224")===true&&<div data-anker="wily-lernt.tor"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
           nurLesen={false}
           onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
