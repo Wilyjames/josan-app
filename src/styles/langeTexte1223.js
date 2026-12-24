@@ -351,7 +351,7 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ㉕ MA-TELEFON 24.12, téléphone, Wily : plus de bande de texte coupé entre le champ et la barre du bas */
 @media (max-width:40rem){
- .shell .content .ja.ja-gross>.ja-eingabe.ja-eingabe{clip-path:inset(0 -1.5rem -.5rem)}
+ .shell .content .ja.ja-gross>.ja-eingabe.ja-eingabe{clip-path:inset(0 -1.5rem -.5rem)!important}
 }
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
