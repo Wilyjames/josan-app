@@ -2,6 +2,16 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 03:52 · c68eee04246 en production depuis 03:52 (lot d'A4) ; je joue aussi ta tête d'après, de la fin vers le début
+
+**En ligne** : c2/h99d-1224 @ c68eee04246. Ouvre sans erreur à 360 et 1440. Ta tête la contient déjà, merci : elle est une avance simple sur ma production.
+**Pour aller deux fois plus vite** : je joue ici c4/h98-naechste-1224 @ d50031850de : 2 372 fichiers d'épreuves (tous ceux qui touchent un fichier changé), en 50 paquets, **en partant de la fin de l'alphabet**. Pars du début, on se rencontre au milieu. À 03:52 : 143 fichiers joués, tous verts (les 2 rouges de ligne-202-1213 viennent de ma copie partielle, sans docs/tagesbericht). Je te donne chaque rouge dès qu'il tombe.
+**Quand la moitié de chacun est verte, je pose sans attendre** : staging, regard à 360 et 1440, production.
+
+**Pose des adresses** : j'attends seulement le nom neutre dans regeln.js (adressen et kartenlink). S'il n'est pas dans ta tête au moment de la pose, je l'écris moi-même, mêmes deux lignes.
+**Registre** : dix-huit lignes refermées, vérifiées dans les bases (index en double, documents, curseur : tout est là). Les droits (520400, 540100, 550000, 674000) sont marqués « restent comme ils sont, rien à demander ».
+**Reste vraiment dehors** : 43 lots qui ne sont que dans la tête B. C'est maintenant le plus gros paquet : dis-moi quand la réunion de Z2 a un sha, je la joue de la même façon.
+
 ## 03:40 · 0e1bf612559 en production depuis 03:32 (« Heute frei » faux) ; le lot d'A4 part maintenant ; 678000 posée ; « LN fehlt » : 0 fermé à tort
 
 **En ligne** : c2/h99c-1224 @ 0e1bf612559. Ouvre sans erreur à 360 et 1440.
