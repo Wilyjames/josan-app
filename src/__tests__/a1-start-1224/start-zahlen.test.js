@@ -1,6 +1,6 @@
 // A1 24.12 — un seul chiffre juste par sujet : Baustellen, Absagen, Ist-Zeiten, Schichten offen, Anträge.
 import { describe, it, expect } from "vitest";
-import { orteZahl } from "../../lib/smart/startTag.js";
+import { dispoHeute, orteZahl } from "../../lib/smart/startTag.js";
 import { absageKommt, istTeilen } from "../../lib/cockpitIst1224.js";
 import { offeneSchichtenPlan, antraegeDerSeite } from "../../modules/v2/ansicht/heuteBuero/zaehlen.js";
 
@@ -15,6 +15,18 @@ describe("les chiffres de la première page", () => {
     expect(absageKommt("✋ ABSAGE · Ort · Donnerstag 24.12.2026: krank seit 01.12.2026", h)).toBe(true);
     expect(absageKommt("✋ ABSAGE · Ort · Mittwoch 23.12.2026: komme am 28.12.2026", h)).toBe(false);
     expect(absageKommt("✋ ABSAGE", h)).toBe(true);
+  });
+  it("Production 24.12. : « 18.11.26 » se lit aussi ; une date sans année prend celle du message ; sans date, une semaine au plus", () => {
+    const kopf = (d) => `✋ ABSAGE · Ort · Mittwoch ${d}: krank`;
+    expect(["18.11.26", "19.11.26", "11.12.26", "12.12.26", "23.12.26", "18.11.2026"].map((d) => absageKommt(kopf(d), h))).toEqual([false, false, false, false, false, false]);
+    expect(["24.12.26", "27.12.26", "02.01.27"].map((d) => absageKommt(kopf(d), h))).toEqual([true, true, true]);
+    expect([absageKommt(kopf("18.11."), h, "2026-11-17T08:00:00Z"), absageKommt(kopf("02.01."), h, "2026-12-23T08:00:00Z"), absageKommt(kopf("24.12."), h, "2026-12-23T08:00:00Z")]).toEqual([false, true, true]);
+    expect([absageKommt("✋ ABSAGE · Ort · Mittwoch: krank", h, "2026-11-18T08:00:00Z"), absageKommt("✋ ABSAGE · Ort · Mittwoch: krank", h, "2026-12-23T08:00:00Z")]).toEqual([false, true]);
+  });
+  it("« 5 Leute auf 14 Baustellen » : ein Ort, an dem heute alle fehlen, zählt nicht als Baustelle", () => {
+    const pers = (name) => ({ name, perDay: { 3: { uhrzeit: "07:00-16:00" } } }), weeks = [{ tag: "KW52", monday: "2026-12-21", blocks: [{ title: "A", pers: [pers("Test Eins")] }, { title: "B", pers: [pers("Test Zwei")] }] }];
+    const d = dispoHeute({ weeks, jetzt: h, antraege: [{ typ: "urlaub", status: "genehmigt", name: "Test Zwei", von: "2026-12-24", bis: "2026-12-24" }] });
+    expect([d.leute, d.baustellen.length, orteZahl(d.baustellen)]).toEqual([1, 2, 1]); expect(orteZahl(dispoHeute({ weeks, jetzt: h }).baustellen)).toBe(2);
   });
   it("Ist-Zeiten : égales au plan à part, le reste à regarder, rien ne se perd", () => {
     const plan = { a: { uhrzeit: "07:00-15:00" }, b: { uhrzeit: "07:00-15:00" }, c: { uhrzeit: "" } };
