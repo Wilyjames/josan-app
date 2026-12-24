@@ -97,7 +97,9 @@ const LETZTE = []; let zaehler = 0; const MAX = 20;
 /** Bancs seulement. */
 export const letzteVergessen = () => { LETZTE.length = 0; };
 const merken = (wer, porte, args, ergebnis) => { if (!txt(wer) || !ergebnis || ergebnis.ok === false) return; zaehler += 1; LETZTE.push({ id: zaehler, wer: klein(wer), porte, args, ergebnis, um: Date.now() }); if (LETZTE.length > MAX) LETZTE.shift(); };
-const vergessen = (ergebnis) => { const i = LETZTE.findIndex((x) => x.ergebnis === ergebnis); if (i >= 0) LETZTE.splice(i, 1); };
+/** Le même résultat, même relu d'une copie (la carte et le stockage de l'onglet rendent une copie, pas l'objet). */
+const gleich = (a, b) => a === b || (!!a && !!b && typeof a === "object" && typeof b === "object" && Object.keys(a).length > 0 && Object.keys(a).every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k])));
+const vergessen = (ergebnis) => { let i = LETZTE.length - 1; while (i >= 0 && !gleich(LETZTE[i].ergebnis, ergebnis)) i -= 1; if (i >= 0) LETZTE.splice(i, 1); };
 const letzter = (wer) => LETZTE.filter((x) => x.wer === klein(wer)).at(-1) || null;
 function zeigen(x, weeks) {
   const e = x.ergebnis; const uhr = ["Eingetragen um", new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date(x.um))];

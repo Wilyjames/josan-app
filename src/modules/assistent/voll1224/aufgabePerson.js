@@ -21,5 +21,5 @@ export async function aufgabeAnPerson(kopf, rest, o) {
   const ma = personenImSatz(kopf, maVon(o.welt)); if (ma.personen.length !== 1 || ma.mehrdeutig.length) return null;
   if (!l) return { halt: "Die Kollegen im Büro sind gerade nicht gelesen. Es wird nichts zugewiesen." };
   const name = ma.personen[0].name; if (!rest) return { halt: `Was soll ${name} tun? Schreib es nach einem Doppelpunkt.` };
-  return { halt: `${name} hat keine Aufgabenliste in der App.`, weiter: antwortBauen(`${name} hat keine Aufgabenliste in der App`, { mehr: ["Ich kann es als Nachricht schicken. Soll ich?"], chips: [{ text: "Als Nachricht schicken", frage: `Schick ${name} eine Nachricht: ${rest.replace(/[\s.!]+$/u, "")}` }] }) };
+  return { halt: `${name} hat keine Aufgabenliste in der App.`, weiter: antwortBauen(`${name} hat keine Aufgabenliste in der App`, { mehr: ["Soll ich es als Nachricht schicken?"], chips: [{ text: "Als Nachricht schicken", frage: `Schick ${name} eine Nachricht: ${rest.replace(/[\s.!]+$/u, "")}` }] }) };
 }

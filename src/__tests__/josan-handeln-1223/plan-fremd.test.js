@@ -23,4 +23,10 @@ describe("les ordres du plan, profil par profil", () => {
   it("Schreibrecht, Sicherung : seul l'Administrator ; jamais un service qui ne peut pas", async () => {
     for (const q of ["Gib der Rolle Fuhrpark das Schreibrecht für Material", "Spiel eine Sicherung ein."]) for (const drole of ["lnb", "teamleiter", "chefin"]) { const t = JSON.stringify((await karte(q, drole)).antwort); expect(t, `${drole} · ${q}`).toContain("Das macht der Administrator."); expect(t).toContain("An den Administrator"); expect(t).toContain("Weise dem Administrator eine Aufgabe zu: "); expect(t).not.toContain("Teamleitung"); }
   });
+  it("« Soll ich es weitergeben? » : « Ja » donne la tâche, « Nein » ne fait rien ; plusieurs services : « An wen? », puis le service", async () => {
+    const { unterwegs } = await import("../../modules/assistent/unterwegs.js"), f = (g, satz) => weitergeben(g, { satz, kontext: { drole: "lnb" }, jetzt }), sagt = (q, a) => unterwegs(q, { welt, kontext: { drole: "lnb" }, faden: [{ id: "x", text: "Plane das", f: a }], jetzt });
+    const eins = f({ ansichten: ["fzwartung"], recht: ["fuhrpark"] }, "Leg einen Termin an"); expect(eins.vorschlaege).toHaveLength(1);
+    expect(sagt("Ja", eins)).toEqual({ satz: eins.vorschlaege[0].frage }); expect(sagt("Ja, bitte", eins).satz).toBe(eins.vorschlaege[0].frage); expect(JSON.stringify(sagt("Nein", eins))).toContain("ich mache nichts");
+    const zwei = { ...eins, vorschlaege: [{ text: "An die Einsatzleitung", frage: "A" }, { text: "An die Verwaltung", frage: "B" }] }, r = sagt("Ja", zwei); expect(JSON.stringify(r.f)).toContain("An wen?"); expect(r.f.vorschlaege).toHaveLength(2); expect(sagt("Verwaltung", r.f)).toEqual({ satz: "B" });
+  });
 });
