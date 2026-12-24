@@ -439,12 +439,12 @@
  },
  "manques": [
   {
-   "ort": "src/legacy/App.jsx:16895",
+   "ort": "src/legacy/App.jsx:16901",
    "ecrit": "repository:useLohnSonderfaelle().setzen / .aufheben (Sonderfall du plancher Mindestvergütung 8 h, par MA et jour, motif obligatoire)",
    "ecran": "LohnMonatView › Mitarbeiter-Verlauf › « <Monat> im Detail »",
    "bouton": "Sonderfall setzen / Sonderfall aufheben (⚐/⚑)",
    "profil": "lohn",
-   "droit": "src/legacy/App.jsx:16895 (darfSchreiben(\"lohn\"))",
+   "droit": "src/legacy/App.jsx:16901 (darfSchreiben(\"lohn\"))",
    "proposition": {
     "id": "lohn.sonderfallSetzen",
     "titre_de": "Sonderfall (8-h-Mindestvergütung) setzen oder aufheben",
@@ -454,19 +454,19 @@
   }
  ],
  "bugs": [
-  "src/legacy/App.jsx:14575 — sous ft3, « if(await setRec(...)===false)return » ne peut jamais être vrai : setRec rend undefined (ou rien quand la garde refuse) ; l escalade lnAblehnungZaehlen part donc aussi quand l écriture a été refusée par lnMonatStop/nurLesenStop, et lnNotify/updateWeek suivent sans vérification.",
-  "src/legacy/App.jsx:14378 — setRec/waErhalten/setFlag/sakraAn/anmahnen ne testent pas lnDarf (darfSchreiben ln, l.14414) : seul le rendu masque certains boutons ; « RE setzen ✓ » (l.14719) et « Fehlende anmahnen » (l.14634) n ont aucune garde de droit, « LN setzen ✓ » seulement sous ft3 (l.14710).",
-  "src/legacy/App.jsx:14628 — la vue LN (LNView) porte data-anker=\"loehne\", l ancre de la vue Stundenlöhne : collision d ancre entre deux écrans.",
-  "src/legacy/App.jsx:16451 — sous AUS (ft3 éteint), décocher « abgerechnet » (retirer une libération de salaire) ne demande aucun droit (darfLohn lohn_freigabe seulement pour cocher).",
-  "src/legacy/App.jsx:16701 — l id de la case « abgerechnet » vient de maByName(sd,n) alors que toggleAb sous lohn:toggleab_garde_1119 résout l id sur la liste des homonymes : l affichage coché et l écriture peuvent viser des ids différents.",
-  "src/legacy/App.jsx:16856 — « LO setzen ✓ » écrit days[].lo sans darfLohn/darfSchreiben sauf si l interrupteur lo_setzen_nur_schreiber est sur ein ; le onClick ne revérifie pas ce droit.",
-  "src/legacy/App.jsx:16895 — Sonderfall : « if(!a8.ok) » plante si frage rend null/undefined (annulation) ; l erreur est avalée et affichée en toast d erreur.",
-  "src/legacy/App.jsx:17347 — setKasten n applique le verrou de semaine abgerechnet que sous FIX4 ; sous AUS une Rechnungs-Nr. s écrit dans une semaine décomptée, alors que reSync/propagateNr la refusent.",
-  "src/legacy/App.jsx:15695 — toast appelé à l intérieur de l updater de updateWeek (aussi l.15945) : effet de bord dans un updater, peut se répéter (StrictMode) ou s afficher alors que la mutation est rejouée.",
-  "src/legacy/App.jsx:15725 — « + übernehmen » (proposition Bedarf) pousse une position sans anti-double-clic ; « alle übernehmen » (l.15713) ne l a que sous ft3 : doublons possibles dans le plan matériel.",
-  "src/legacy/App.jsx:15216 — sous AUS ft3, le rapport WhatsApp Kraftstoff écrit sd.verbrauch brut (« undefined l/100 km » si non réglé).",
-  "src/legacy/App.jsx:17530 — année de comparaison Vorjahr codée en dur 2025 hors FIX4.",
-  "src/legacy/App.jsx:17786 — delFoto sans try/catch : un échec de sSet laisse une promesse rejetée sans message ; l.17779 un échec d écriture est annoncé « Foto konnte nicht verarbeitet werden ».",
-  "src/legacy/App.jsx:16980 — plusieurs toasts/messages en allemand brut hors tt() dans BstManuell/FinanzenView (l.16980, 16994, 17228, 17229, 17348, 17435, 17454, 17475)."
+  "src/legacy/App.jsx:14581 — sous ft3, « if(await setRec(...)===false)return » ne peut jamais être vrai : setRec rend undefined (ou rien quand la garde refuse) ; l escalade lnAblehnungZaehlen part donc aussi quand l écriture a été refusée par lnMonatStop/nurLesenStop, et lnNotify/updateWeek suivent sans vérification.",
+  "src/legacy/App.jsx:14384 — setRec/waErhalten/setFlag/sakraAn/anmahnen ne testent pas lnDarf (darfSchreiben ln, l.14414) : seul le rendu masque certains boutons ; « RE setzen ✓ » (l.14719) et « Fehlende anmahnen » (l.14634) n ont aucune garde de droit, « LN setzen ✓ » seulement sous ft3 (l.14710).",
+  "src/legacy/App.jsx:14634 — la vue LN (LNView) porte data-anker=\"loehne\", l ancre de la vue Stundenlöhne : collision d ancre entre deux écrans.",
+  "src/legacy/App.jsx:16457 — sous AUS (ft3 éteint), décocher « abgerechnet » (retirer une libération de salaire) ne demande aucun droit (darfLohn lohn_freigabe seulement pour cocher).",
+  "src/legacy/App.jsx:16707 — l id de la case « abgerechnet » vient de maByName(sd,n) alors que toggleAb sous lohn:toggleab_garde_1119 résout l id sur la liste des homonymes : l affichage coché et l écriture peuvent viser des ids différents.",
+  "src/legacy/App.jsx:16862 — « LO setzen ✓ » écrit days[].lo sans darfLohn/darfSchreiben sauf si l interrupteur lo_setzen_nur_schreiber est sur ein ; le onClick ne revérifie pas ce droit.",
+  "src/legacy/App.jsx:16901 — Sonderfall : « if(!a8.ok) » plante si frage rend null/undefined (annulation) ; l erreur est avalée et affichée en toast d erreur.",
+  "src/legacy/App.jsx:17353 — setKasten n applique le verrou de semaine abgerechnet que sous FIX4 ; sous AUS une Rechnungs-Nr. s écrit dans une semaine décomptée, alors que reSync/propagateNr la refusent.",
+  "src/legacy/App.jsx:15701 — toast appelé à l intérieur de l updater de updateWeek (aussi l.15945) : effet de bord dans un updater, peut se répéter (StrictMode) ou s afficher alors que la mutation est rejouée.",
+  "src/legacy/App.jsx:15731 — « + übernehmen » (proposition Bedarf) pousse une position sans anti-double-clic ; « alle übernehmen » (l.15713) ne l a que sous ft3 : doublons possibles dans le plan matériel.",
+  "src/legacy/App.jsx:15222 — sous AUS ft3, le rapport WhatsApp Kraftstoff écrit sd.verbrauch brut (« undefined l/100 km » si non réglé).",
+  "src/legacy/App.jsx:17536 — année de comparaison Vorjahr codée en dur 2025 hors FIX4.",
+  "src/legacy/App.jsx:17792 — delFoto sans try/catch : un échec de sSet laisse une promesse rejetée sans message ; l.17779 un échec d écriture est annoncé « Foto konnte nicht verarbeitet werden ».",
+  "src/legacy/App.jsx:16986 — plusieurs toasts/messages en allemand brut hors tt() dans BstManuell/FinanzenView (l.16980, 16994, 17228, 17229, 17348, 17435, 17454, 17475)."
  ]
 }

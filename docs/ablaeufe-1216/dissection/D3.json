@@ -3587,18 +3587,18 @@
      "an": [
       "kraftstoff"
      ],
-     "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255"
+     "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:256"
     },
     {
      "art": "raeumen",
      "typ": "préfixe de la semaine",
      "an": [],
-     "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+     "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:258"
     }
    ],
    "fundstellen": [
-    "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255",
-    "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+    "src/modules/kraftstoff/components/VerbrauchWoche.jsx:256",
+    "src/modules/kraftstoff/components/VerbrauchWoche.jsx:258"
    ],
    "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:468).",
    "modul": "kraftstoff",
@@ -3711,16 +3711,16 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:15548",
+    "datei": "src/legacy/App.jsx:15554",
     "komponente": "MaterialView (invSpeichern)",
     "knopf_de": "Speichern"
    },
    "ausloeser": "klick",
    "folgende": [
-    "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15871)",
+    "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15877)",
     "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1778)",
     "material.bewegungBuchen — l'article est sortable depuis la fiche (src/modules/material/components/MaterialAktionSheet.jsx:387)",
-    "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15898)"
+    "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15904)"
    ],
    "profil": "material",
    "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:781 (materialRechtFehler, src/modules/material/repository.js:162) + supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41",
@@ -3883,7 +3883,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:15579",
+    "datei": "src/legacy/App.jsx:15585",
     "komponente": "MaterialView (invLoeschen)",
     "knopf_de": "OK, löschen"
    },
@@ -3910,7 +3910,7 @@
     "src/modules/material/repository.js:3231",
     "src/modules/material/repository.js:3232"
    ],
-   "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15898) n'est rendu que si kannMaterial.",
+   "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15904) n'est rendu que si kannMaterial.",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2902 (corps src/modules/material/repository.js:869)",
    "quelle": "materialRepository.inventarLoeschen"
@@ -3932,7 +3932,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:15871",
+    "datei": "src/legacy/App.jsx:15877",
     "komponente": "MaterialVerbrauchsart (dans MaterialView)",
     "knopf_de": null
    },
@@ -4828,7 +4828,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:19976",
+    "datei": "src/legacy/App.jsx:19982",
     "komponente": "MA → SakraMappe (src/components/SakraMappe.jsx:467)",
     "knopf_de": "Nicht erhalten"
    },
@@ -4863,7 +4863,7 @@
     "src/modules/material/repository.js:3232",
     "src/modules/material/repository.js:143"
    ],
-   "zweifel": "Le bouton vit dans src/components/SakraMappe.jsx:465-478 (hors module), rendu seulement hors Nur-Ansicht (src/legacy/App.jsx:19975).",
+   "zweifel": "Le bouton vit dans src/components/SakraMappe.jsx:465-478 (hors module), rendu seulement hors Nur-Ansicht (src/legacy/App.jsx:19981).",
    "modul": "material",
    "definition_note": "src/modules/material/repository.js:2916 (corps src/modules/material/repository.js:551)",
    "quelle": "materialRepository.nichtErhaltenMelden"
@@ -5906,7 +5906,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:15810",
+    "datei": "src/legacy/App.jsx:15816",
     "komponente": "MaterialLageVerbrauch (dans MaterialView)",
     "knopf_de": "Verbrauch bestätigen"
    },
@@ -5966,7 +5966,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:15814",
+    "datei": "src/legacy/App.jsx:15820",
     "komponente": "MaterialLageVerbrauch (dans MaterialView)",
     "knopf_de": "Zurücknehmen"
    },
@@ -9168,7 +9168,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:10850",
+    "datei": "src/legacy/App.jsx:10851",
     "komponente": "PlanEdit (case 🏠 du Wochenplan)",
     "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
    },
@@ -9224,7 +9224,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:10850",
+    "datei": "src/legacy/App.jsx:10851",
     "komponente": "PlanEdit",
     "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
    },
@@ -9281,7 +9281,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:10906",
+    "datei": "src/legacy/App.jsx:10907",
     "komponente": "PlanEdit (Kasten « Unterkunft fehlt »)",
     "knopf_de": "🔍 (Unterkunft suchen lassen)"
    },
@@ -9329,7 +9329,7 @@
    },
    "ecrans_weitere": [
     {
-     "datei": "src/legacy/App.jsx:20125",
+     "datei": "src/legacy/App.jsx:20131",
      "komponente": "MaUnterkunftPanel",
      "knopf_de": "⚠ Problem melden"
     }
@@ -10700,7 +10700,7 @@
    ],
    "ecran": {
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx:401",
-    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20421)",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20427)",
     "knopf_de": "Fahrzeug anfragen"
    },
    "ausloeser": "klick",
@@ -10820,7 +10820,7 @@
    ],
    "ecran": {
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:109",
-    "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20486 ; QR)",
+    "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20492 ; QR)",
     "knopf_de": "Übernahme verbindlich unterschreiben / Rückgabe verbindlich unterschreiben"
    },
    "ausloeser": "klick",
@@ -10950,7 +10950,7 @@
    ],
    "ecran": {
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx:391",
-    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20385)",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20391)",
     "knopf_de": "Panne melden"
    },
    "ausloeser": "klick",
@@ -12310,8 +12310,8 @@
    "ausloeser": "klick",
    "folgende": [
     "fahrgemeinschaft.entfernen (src/modules/fahrgemeinschaft/repository.js:834)",
-    "fahrgemeinschaft.empfangBestaetigen (le MA reçoit la cloche et répond « Ich komme », src/legacy/App.jsx:20280)",
-    "fahrgemeinschaft.mitfahrtAbsagen (src/legacy/App.jsx:20324)",
+    "fahrgemeinschaft.empfangBestaetigen (le MA reçoit la cloche et répond « Ich komme », src/legacy/App.jsx:20286)",
+    "fahrgemeinschaft.mitfahrtAbsagen (src/legacy/App.jsx:20330)",
     "fahrgemeinschaft.bestaetigungAufheben (FgVorschlaege.jsx:495)"
    ],
    "profil": "fahrgemeinschaft",
@@ -12937,13 +12937,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20280",
+    "datei": "src/legacy/App.jsx:20286",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:441, SchichtFahrgemeinschaft.jsx:27, planGesten.js:141)",
     "knopf_de": "✓ Ich komme"
    },
    "ausloeser": "klick",
    "folgende": [
-    "fahrgemeinschaft.empfangZurueckziehen (↩ Doch nicht mitfahren, src/legacy/App.jsx:20311)"
+    "fahrgemeinschaft.empfangZurueckziehen (↩ Doch nicht mitfahren, src/legacy/App.jsx:20317)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (la garde se tait pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110-1115 (empfangen / empfangZurueckgezogen / absagen à son id, status seulement « Problem ») ; roles.js:1748 (meldungen = tous) pour les cloches",
@@ -12984,7 +12984,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20309",
+    "datei": "src/legacy/App.jsx:20315",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:450)",
     "knopf_de": "↩ Doch nicht mitfahren"
    },
@@ -13048,7 +13048,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20324",
+    "datei": "src/legacy/App.jsx:20330",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:459, SchichtFahrgemeinschaft.jsx:36, planGesten.js:149)",
     "knopf_de": "Absagen"
    },
@@ -13113,8 +13113,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:9034",
-    "komponente": "PlanEdit.meldeStorno (src/legacy/App.jsx:8937)",
+    "datei": "src/legacy/App.jsx:9035",
+    "komponente": "PlanEdit.meldeStorno (src/legacy/App.jsx:8938)",
     "knopf_de": null
    },
    "ausloeser": "geste:plan.meldeStorno",
@@ -13452,7 +13452,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20207",
+    "datei": "src/legacy/App.jsx:20213",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:434, SchichtFahrgemeinschaft.jsx:44, planGesten.js:156)",
     "knopf_de": "⚠ Problem melden"
    },
@@ -15899,7 +15899,7 @@
   },
   {
    "teil": "fuhrpark",
-   "zweifel": "Le MA ne « bestätigt » pas la Fahrgemeinschaft : bestaetigen/ablehnen sont des gestes de la Dispo (FgVorschlaege.jsx:176/191 via befehle.metier.js:99/360). Le MA répond par empfangBestaetigen (« Ich komme »), empfangZurueckziehen ou mitfahrtAbsagen (src/legacy/App.jsx:20280/20309/20324)."
+   "zweifel": "Le MA ne « bestätigt » pas la Fahrgemeinschaft : bestaetigen/ablehnen sont des gestes de la Dispo (FgVorschlaege.jsx:176/191 via befehle.metier.js:99/360). Le MA répond par empfangBestaetigen (« Ich komme »), empfangZurueckziehen ou mitfahrtAbsagen (src/legacy/App.jsx:20286/20309/20324)."
   },
   {
    "teil": "fuhrpark",

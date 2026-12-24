@@ -434,14 +434,14 @@
  },
  "manques": [],
  "bugs": [
-  "src/legacy/App.jsx:21445 — MaChat : la suppression 🗑 d'un message Dispo propre ne revérifie ni la fenêtre de 30 min ni nurLesen au moment de la confirmation (frage asynchrone) ; l'édition, elle, revérifie l'âge (l.21440). Un message peut être supprimé après 30 min si la boîte reste ouverte.",
-  "src/legacy/App.jsx:21863 — MaProfil : l'indication « Mindestens 6 Zeichen » contredit savePassword (l.21651) qui exige 10 caractères quand PASSWORT_MIN()>6 ; le salarié lit une règle fausse.",
-  "src/legacy/App.jsx:21834 — Notfall-Telefon : la validation compte v.length (caractères, '+' compris) alors que Telefon (l.21753) compte les chiffres ; et FirstLogin (l.21876) enregistre notfallTel sans aucune validation.",
-  "src/legacy/App.jsx:21877 — FirstLogin.save : sous !FIX4() le toast « Willkommen an Bord! Profil eingerichtet ✓ » part sans attendre ni vérifier l'écriture setStammdaten (refus ou file hors ligne non dits).",
-  "src/legacy/App.jsx:17856 — toggleActive : la confirmation avant de DÉSACTIVER un Zugang n'existe que sous FIX4() ; interrupteur éteint, un clic coupe l'accès sans boîte, alors que deleteAcc et resetPw confirment toujours.",
-  "src/legacy/App.jsx:21577 — MaProfil.updMe écrit setStammdaten({...data.stammdaten,…}) à partir de l'objet capturé au rendu (pas de forme fonctionnelle) : deux champs modifiés à la suite (onBlur Startpunkt puis Telefon) ou une modification concurrente peuvent s'écraser (même schéma FirstLogin.patch l.21874).",
-  "src/legacy/App.jsx:19727 — submit : sous !FIX4() un refus de la porte abwesenheitTor (tor.ok faux) ferme encore le modal, contrairement à la règle n°124 (le refus se lit là où le geste a eu lieu).",
-  "src/legacy/App.jsx:22069 — AntragModal (tausch) : la Schicht choisie est transmise comme libellé affiché traduit (tt(DAYS_S…) · date · Baustelle) dans von/detail, sans identifiant de Schicht ; la langue du salarié change la donnée enregistrée.",
-  "src/legacy/App.jsx:18165 — ShowroomView.togglePin (composant non monté) : setShowroom reçoit un tableau calculé sur showroom capturé, pas une forme fonctionnelle comme les autres setters du même écran."
+  "src/legacy/App.jsx:21451 — MaChat : la suppression 🗑 d'un message Dispo propre ne revérifie ni la fenêtre de 30 min ni nurLesen au moment de la confirmation (frage asynchrone) ; l'édition, elle, revérifie l'âge (l.21440). Un message peut être supprimé après 30 min si la boîte reste ouverte.",
+  "src/legacy/App.jsx:21869 — MaProfil : l'indication « Mindestens 6 Zeichen » contredit savePassword (l.21651) qui exige 10 caractères quand PASSWORT_MIN()>6 ; le salarié lit une règle fausse.",
+  "src/legacy/App.jsx:21840 — Notfall-Telefon : la validation compte v.length (caractères, '+' compris) alors que Telefon (l.21753) compte les chiffres ; et FirstLogin (l.21876) enregistre notfallTel sans aucune validation.",
+  "src/legacy/App.jsx:21883 — FirstLogin.save : sous !FIX4() le toast « Willkommen an Bord! Profil eingerichtet ✓ » part sans attendre ni vérifier l'écriture setStammdaten (refus ou file hors ligne non dits).",
+  "src/legacy/App.jsx:17862 — toggleActive : la confirmation avant de DÉSACTIVER un Zugang n'existe que sous FIX4() ; interrupteur éteint, un clic coupe l'accès sans boîte, alors que deleteAcc et resetPw confirment toujours.",
+  "src/legacy/App.jsx:21583 — MaProfil.updMe écrit setStammdaten({...data.stammdaten,…}) à partir de l'objet capturé au rendu (pas de forme fonctionnelle) : deux champs modifiés à la suite (onBlur Startpunkt puis Telefon) ou une modification concurrente peuvent s'écraser (même schéma FirstLogin.patch l.21874).",
+  "src/legacy/App.jsx:19733 — submit : sous !FIX4() un refus de la porte abwesenheitTor (tor.ok faux) ferme encore le modal, contrairement à la règle n°124 (le refus se lit là où le geste a eu lieu).",
+  "src/legacy/App.jsx:22075 — AntragModal (tausch) : la Schicht choisie est transmise comme libellé affiché traduit (tt(DAYS_S…) · date · Baustelle) dans von/detail, sans identifiant de Schicht ; la langue du salarié change la donnée enregistrée.",
+  "src/legacy/App.jsx:18171 — ShowroomView.togglePin (composant non monté) : setShowroom reçoit un tableau calculé sur showroom capturé, pas une forme fonctionnelle comme les autres setters du même écran."
  ]
 }

@@ -20354,7 +20354,7 @@
   },
   {
    "quelle": "D2",
-   "ref": "src/legacy/App.jsx:10250",
+   "ref": "src/legacy/App.jsx:10251",
    "ablauf": null,
    "gestes": [
     "projektierung.positionenAnlegen"
@@ -29276,7 +29276,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.7",
    "was": "rejeu hors ligne seulement à l'événement online",
-   "beleg": "src/modules/bautagebuch/repository.js:120",
+   "beleg": "src/modules/bautagebuch/repository.js:139",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -30136,7 +30136,7 @@
    "quelle": "D2",
    "id": "D2.tagesbericht1.93",
    "was": "Le porteur suivant est lu AVANT toute écriture ; non couvert / ambigu → rien n'est écrit",
-   "beleg": "src/modules/tagesbericht/ablaufRepository.js:172",
+   "beleg": "src/modules/tagesbericht/ablaufRepository.js:173",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

@@ -10,7 +10,7 @@
         {"art": "repository", "cible": "planungRepository.writeWeek (plan:week:<tag>)"},
         {"art": "kv", "cible": "app:stammdaten (stammdatenSchreiben, seulement si aucune Stammdaten chargée)"}
       ],
-      "ecran": "PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12736 (via anlegen, App.jsx:5732)",
+      "ecran": "PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12742 (via anlegen, App.jsx:5732)",
       "bouton": "+ Woche",
       "declencheur": "clic",
       "suivants": ["app.planFolgenAbleiten", "einsatz.baustelleAnlegen"],

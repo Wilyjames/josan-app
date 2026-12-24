@@ -1705,7 +1705,7 @@
    "titre_de": "Empfangsbestätigung eines Antrags (Eingang melden)",
    "appels": [
     "src/modules/chat/teamRechte.js:58",
-    "src/legacy/App.jsx:19728"
+    "src/legacy/App.jsx:19734"
    ],
    "ecrit": [
     {
@@ -1713,10 +1713,10 @@
      "cible": "team_eingang_melden"
     }
    ],
-   "ecran": "App › Antrag-Modal (src/legacy/App.jsx:19728)",
+   "ecran": "App › Antrag-Modal (src/legacy/App.jsx:19734)",
    "declencheur": "geste:antraege.antragEinreichen (hors lot)",
    "profil": "mitarbeiter",
-   "droit": "serveur team_eingang_melden (migration 20261108202100, src/modules/chat/teamRechte.js:6) ; pas en viewAs src/legacy/App.jsx:19728"
+   "droit": "serveur team_eingang_melden (migration 20261108202100, src/modules/chat/teamRechte.js:6) ; pas en viewAs src/legacy/App.jsx:19734"
   },
   {
    "signaux": [
@@ -2162,7 +2162,7 @@
    "id": "chat.faedenVerschieben",
    "titre_de": "Chatfäden nach Kasten-Duplizierung verschieben",
    "appels": [
-    "src/legacy/App.jsx:8556",
+    "src/legacy/App.jsx:8557",
     "src/modules/chat/repository.js:1543",
     "src/modules/chat/repository.js:1566",
     "src/modules/chat/repository.js:1568",
@@ -2183,7 +2183,7 @@
      "cible": "chat_faeden_nebendaten_verschieben (réactions, Umfragen, Termine, sons)"
     }
    ],
-   "ecran": "PlanEdit › Kasten duplizieren (src/legacy/App.jsx:8556)",
+   "ecran": "PlanEdit › Kasten duplizieren (src/legacy/App.jsx:8557)",
    "declencheur": "geste:app.kastenDuplizieren (hors lot)",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1095 (plan, porte du Kasten dupliqué en amont) ; torWache('nachrichten') src/modules/chat/repository.js:1608"
@@ -2909,10 +2909,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag MA déposé (modal Urlaub/Krank/Gespräch/Sonstige…)",
-    "ou": "src/legacy/App.jsx:19728"
+    "ou": "src/legacy/App.jsx:19734"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:19728 (appel direct après le dépôt)",
+    "heute": "src/legacy/App.jsx:19734 (appel direct après le dépôt)",
     "brancher": "trigger serveur sur l'insertion de l'Antrag plutôt que l'appel client (un dépôt hors écran n'est pas confirmé)"
    },
    "signal_aus": [
@@ -2931,7 +2931,7 @@
      "profil": "mitarbeiter",
      "ecran": "App › Antrag",
      "auto": "automatisch",
-     "auto_beleg": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
+     "auto_beleg": "src/legacy/App.jsx:19734 (appelé seul après chaque Antrag, hors viewAs)",
      "stufen": {
       "1": "confirmer la réception",
       "2": "aucun",
@@ -2943,7 +2943,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
+      "4": "src/legacy/App.jsx:19734 (appelé seul après chaque Antrag, hors viewAs)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
@@ -3622,10 +3622,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Kasten dupliqué au milieu de la semaine (dupGespeichert ok)",
-    "ou": "src/legacy/App.jsx:8556"
+    "ou": "src/legacy/App.jsx:8557"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:8556 (appel direct après l'écriture du plan)",
+    "heute": "src/legacy/App.jsx:8557 (appel direct après l'écriture du plan)",
     "brancher": "trigger serveur sur plan:week (insertion d'un block) pour décaler les fils sans dépendre de l'onglet"
    },
    "signal_aus": [
@@ -3644,7 +3644,7 @@
      "profil": "einsatzleiter",
      "ecran": "PlanEdit",
      "auto": "automatisch",
-     "auto_beleg": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
+     "auto_beleg": "src/legacy/App.jsx:8557 (lancé seul après la duplication, sans confirmation)",
      "stufen": {
       "1": "dire quels fils bougent",
       "2": "aucun",
@@ -3656,7 +3656,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
+      "4": "src/legacy/App.jsx:8557 (lancé seul après la duplication, sans confirmation)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }

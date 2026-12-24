@@ -829,7 +829,7 @@
    ],
    "ecran": {
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx:401",
-    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20421)",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20427)",
     "knopf_de": "Fahrzeug anfragen"
    },
    "ausloeser": "klick",
@@ -945,7 +945,7 @@
    ],
    "ecran": {
     "datei": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:109",
-    "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20486 ; QR)",
+    "komponente": "FahrzeugProtokollSheet (ouvert depuis ProfilMaquette.jsx:782/926, src/legacy/App.jsx:20492 ; QR)",
     "knopf_de": "Übernahme verbindlich unterschreiben / Rückgabe verbindlich unterschreiben"
    },
    "ausloeser": "klick",
@@ -1071,7 +1071,7 @@
    ],
    "ecran": {
     "datei": "src/modules/ma-profil/ProfilMaquette.jsx:391",
-    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20385)",
+    "komponente": "ProfilMaquette (aussi src/legacy/App.jsx:20391)",
     "knopf_de": "Panne melden"
    },
    "ausloeser": "klick",
@@ -2379,8 +2379,8 @@
    "ausloeser": "klick",
    "folgende": [
     "fahrgemeinschaft.entfernen (src/modules/fahrgemeinschaft/repository.js:834)",
-    "fahrgemeinschaft.empfangBestaetigen (le MA reçoit la cloche et répond « Ich komme », src/legacy/App.jsx:20280)",
-    "fahrgemeinschaft.mitfahrtAbsagen (src/legacy/App.jsx:20324)",
+    "fahrgemeinschaft.empfangBestaetigen (le MA reçoit la cloche et répond « Ich komme », src/legacy/App.jsx:20286)",
+    "fahrgemeinschaft.mitfahrtAbsagen (src/legacy/App.jsx:20330)",
     "fahrgemeinschaft.bestaetigungAufheben (FgVorschlaege.jsx:495)"
    ],
    "profil": "fahrgemeinschaft",
@@ -2984,13 +2984,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20280",
+    "datei": "src/legacy/App.jsx:20286",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:441, SchichtFahrgemeinschaft.jsx:27, planGesten.js:141)",
     "knopf_de": "✓ Ich komme"
    },
    "ausloeser": "klick",
    "folgende": [
-    "fahrgemeinschaft.empfangZurueckziehen (↩ Doch nicht mitfahren, src/legacy/App.jsx:20311)"
+    "fahrgemeinschaft.empfangZurueckziehen (↩ Doch nicht mitfahren, src/legacy/App.jsx:20317)"
    ],
    "profil": "mitarbeiter",
    "recht": "src/lib/torwache.js:77 (la garde se tait pour le drole « mitarbeiter ») ; serveur règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110-1115 (empfangen / empfangZurueckgezogen / absagen à son id, status seulement « Problem ») ; roles.js:1748 (meldungen = tous) pour les cloches",
@@ -3029,7 +3029,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20309",
+    "datei": "src/legacy/App.jsx:20315",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:450)",
     "knopf_de": "↩ Doch nicht mitfahren"
    },
@@ -3091,7 +3091,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20324",
+    "datei": "src/legacy/App.jsx:20330",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:459, SchichtFahrgemeinschaft.jsx:36, planGesten.js:149)",
     "knopf_de": "Absagen"
    },
@@ -3154,8 +3154,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:9034",
-    "komponente": "PlanEdit.meldeStorno (src/legacy/App.jsx:8937)",
+    "datei": "src/legacy/App.jsx:9035",
+    "komponente": "PlanEdit.meldeStorno (src/legacy/App.jsx:8938)",
     "knopf_de": null
    },
    "ausloeser": "geste:plan.meldeStorno",
@@ -3481,7 +3481,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/legacy/App.jsx:20207",
+    "datei": "src/legacy/App.jsx:20213",
     "komponente": "MaFahrgemeinschaftPanel (aussi ProfilMaquette.jsx:434, SchichtFahrgemeinschaft.jsx:44, planGesten.js:156)",
     "knopf_de": "⚠ Problem melden"
    },
@@ -4270,7 +4270,7 @@
   }
  ],
  "zweifel": [
-  "Le MA ne « bestätigt » pas la Fahrgemeinschaft : bestaetigen/ablehnen sont des gestes de la Dispo (FgVorschlaege.jsx:176/191 via befehle.metier.js:99/360). Le MA répond par empfangBestaetigen (« Ich komme »), empfangZurueckziehen ou mitfahrtAbsagen (src/legacy/App.jsx:20280/20309/20324).",
+  "Le MA ne « bestätigt » pas la Fahrgemeinschaft : bestaetigen/ablehnen sont des gestes de la Dispo (FgVorschlaege.jsx:176/191 via befehle.metier.js:99/360). Le MA répond par empfangBestaetigen (« Ich komme »), empfangZurueckziehen ou mitfahrtAbsagen (src/legacy/App.jsx:20286/20309/20324).",
   "state:fahrgemeinschaften n'a aucune ligne dans la matrice serveur des profils (trou nommé 20261016090000_bugs947_001…sql:104 ; luecken_2.sql:46 ne couvre que state:fahrgemeinschaft) : côté serveur seule la règle MA (20261027035900…sql:1110) la juge ; côté client torWache + registerRechtPruefen sous clé (repository.js:108).",
   "Cascade Durchführung → fahrerAusgefallen/fahrerZurueck : le geste appelant est ouvert à teamleiter et lohn (roles.js:1106) mais la porte FG garde torWache('fahrgemeinschaft') (repository.js:519, :1494, pas ohneWache) : pour eux la cascade est refusée puis seulement signalée (kaskadeRefus.js:24). Profil retenu : einsatzleiter.",
   "fuhrparkAbzugTuer n'a pas de wache (abzugTuer.js:133, d'où bereich null) : la garde client est abzugRechtFehler, qui laisse passer un appel SANS rôle (abzugTuer.js:40). Depuis l'écran Fuhrpark le rôle est bien injecté (FuhrparkBereich.jsx:2256, enveloppe recht l.2220) ; un autre appelant sans rôle ne serait jugé que par le serveur (luecken_2.sql:40).",

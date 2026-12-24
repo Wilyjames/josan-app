@@ -732,7 +732,7 @@
     [
      1,
      41,
-     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19664 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      42,
@@ -1502,7 +1502,7 @@
     "src/modules/antraege/repository.js:1762",
     "src/modules/antraege/repository.js:709",
     "src/modules/antraege/repository.js:648",
-    "src/legacy/App.jsx:9387"
+    "src/legacy/App.jsx:9388"
    ],
    "ecrit": [
     {
@@ -1845,7 +1845,7 @@
    "appels": [
     "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
     "src/modules/zeitMeldung/ZeitMeldung.jsx:37",
-    "src/legacy/App.jsx:19658"
+    "src/legacy/App.jsx:19664"
    ],
    "ecrit": [
     {
@@ -1860,7 +1860,7 @@
     "zeitMeldung.folgeAufgabe"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
+   "droit": "src/legacy/App.jsx:20017 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
    "peutAussi": [],
    "signaux": [
     {
@@ -1878,7 +1878,7 @@
    "appels": [
     "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
     "src/modules/zeitMeldung/ZeitMeldung.jsx:63",
-    "src/legacy/App.jsx:19658"
+    "src/legacy/App.jsx:19664"
    ],
    "ecrit": [
     {
@@ -1893,7 +1893,7 @@
     "zeitMeldung.folgeAufgabe"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
+   "droit": "src/legacy/App.jsx:20017 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
    "peutAussi": [],
    "signaux": [
     {
@@ -2632,10 +2632,10 @@
    "ereignis": {
     "art": "db",
     "quoi": "Schicht storniert au plan / Mitarbeiter ausgetreten / autre Tausch accordé sur la case",
-    "ou": "src/legacy/App.jsx:9387"
+    "ou": "src/legacy/App.jsx:9388"
    },
    "erkennung": {
-    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
+    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9388 ; src/modules/verwaltung/repository.js:1151",
     "brancher": "rien : déjà automatique ; manque seulement un rapprochement sans écran ouvert (cron)"
    },
    "domaene": "plan",
@@ -2680,7 +2680,7 @@
      "profil": "einsatzleiter",
      "ecran": "aucun (cascade)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/antraege/repository.js:1508 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9387), mitarbeiterEntfernt l.1547",
+     "auto_beleg": "src/modules/antraege/repository.js:1508 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9388), mitarbeiterEntfernt l.1547",
      "regel": {
       "akteur": "autopilot",
       "daten": "schichtLage (src/data/schichtTor.js) via src/modules/antraege/repository.js:1521",

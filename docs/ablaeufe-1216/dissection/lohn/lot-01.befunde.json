@@ -1086,7 +1086,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung löscht eine hochgeladene Lohnabrechnung.",
-    "beleg": "src/legacy/App.jsx:13879"
+    "beleg": "src/legacy/App.jsx:13885"
    },
    "erkennung": {
     "heute": "lohnAbrechnungGlockeAus src/modules/lohn/abrechnungGlocke.js:33",
@@ -1109,7 +1109,7 @@
       "master"
      ],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/legacy/App.jsx:13879",
+     "schirm": "src/legacy/App.jsx:13885",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Regler ohne Wirkung: -",

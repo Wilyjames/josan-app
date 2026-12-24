@@ -2703,7 +2703,7 @@
     "src/modules/ln/dossierRepository.js:208"
    ],
    "autres_lieux": [
-    "src/legacy/App.jsx:14832 (onPhaseSetzen)",
+    "src/legacy/App.jsx:14838 (onPhaseSetzen)",
     "src/modules/ln/components/LnDossier.jsx:187 (phaseAufAlleTage)"
    ],
    "ecrit": [
@@ -2803,7 +2803,7 @@
     "src/modules/ln/dossierRepository.js:244"
    ],
    "autres_lieux": [
-    "src/legacy/App.jsx:14833 (onPhaseZuruecknehmen)",
+    "src/legacy/App.jsx:14839 (onPhaseZuruecknehmen)",
     "src/modules/ln/components/LnDossier.jsx:206"
    ],
    "ecrit": [
@@ -27468,7 +27468,7 @@
    "lot": "projektierung1"
   },
   {
-   "wo": "src/legacy/App.jsx:10250",
+   "wo": "src/legacy/App.jsx:10251",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.positionenAnlegen"

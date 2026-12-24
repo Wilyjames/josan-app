@@ -626,7 +626,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/repository.js:867",
-     "schirm": "src/legacy/App.jsx:14004",
+     "schirm": "src/legacy/App.jsx:14010",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",

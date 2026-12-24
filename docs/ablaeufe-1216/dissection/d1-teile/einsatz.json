@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -462,7 +462,7 @@
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295"
    ],
    "ecrit": [
     {
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:327"
    ],
    "ecrit": [
     {
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:344"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:353"
    ],
    "ecrit": [
     {
@@ -2178,7 +2178,7 @@
  "ecrans": [
   {
    "ecran": "Wochenplan / Einsatztabelle (PlanEdit)",
-   "ou": "src/legacy/App.jsx:7565",
+   "ou": "src/legacy/App.jsx:7566",
    "profils_vue": "DISPO_ALLOW plan : master, chefin, teamleiter, einsatzleiter, unterkunft, fahrgemeinschaft, statistiker, kraftstoff, fuhrpark, verwaltung, lohn, material, lnb, projektmanager, qm (écriture : master, chefin, einsatzleiter)"
   },
   {
@@ -2188,7 +2188,7 @@
   },
   {
    "ecran": "Kommunikation › WhatsApp",
-   "ou": "src/legacy/App.jsx:13067",
+   "ou": "src/legacy/App.jsx:13073",
    "profils_vue": "DISPO_ALLOW wa : master, chefin, teamleiter, einsatzleiter, qm"
   },
   {
