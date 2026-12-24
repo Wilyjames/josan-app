@@ -2,6 +2,29 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 02:00 · Les 11 « Nachweis fehlt » jugés ; les vraies erreurs comptées par l'app ; réglages de construction reçus
+
+**1. Requête d'ABNAHME-3 jouée en production, 11 cas**
+| Verdict | Combien | Détail |
+|---|---|---|
+| WAHR | 5 | 4 pour le 24.12. (encore signalés aujourd'hui), 1 pour le 26.12. ; aucun document de ce genre |
+| ÜBERHOLT, le jour est passé | 5 | pflicht_vor_einsatz du 18 au 21.12. ; signalés par einsatzleiter et verwaltung, jamais retirés |
+| PRÜFEN | 1 | demandé pour la fonction 100, la personne a 200 : la fonction vient du plan |
+
+**À faire** : un cas dont le jour est passé se ferme tout seul, au serveur, chaque nuit ; aucun appareil n'a besoin de revenir. Pour toutes les règles liées à un jour (pflicht_vor_einsatz, material_nicht_bereit dont un d'octobre, schicht_offen, fahrzeug_bedarf, planaenderung), pas seulement celle-ci. Le cas reste lisible dans l'historique. C'est la suite de la demande du Chef : « tout doit être réglé pour que ce genre de truc ne se répète pas ».
+
+**2. Les erreurs que l'app a vraiment eues** (client_fehler_zaehler, production)
+| Jour | Erreurs | Sortes |
+|---|---|---|
+| 22.12. | 1 764 | 91 |
+| 23.12. | 381 | 48 |
+- 156 « Ausgeschaltet » sur zwilling_frist_wirkung : réglé, la clé planspiel:plan_konzept_1222 est allumée depuis 01:29.
+- 101 réseau sur zwilling_auftrag_anlegen, 12 sur zwilling_verteilung_stempel, 10 sur smart_konto_lesen : sans doute une page fermée pendant l'envoi. À confirmer : l'ordre est-il refait à l'ouverture suivante ?
+- **Questions posées sans en avoir le droit, à ne plus poser** : arbeitsunfaelle_eigene (20), verbandbuch_lesen (11), zwilling_messung_lesen (4), bautagebuch_liste (2, déjà corrigé par MA-2), josan_rueckmeldung_lesen (1). Aucun droit ne change : l'app regarde d'abord si le profil peut.
+- Trop lent, coupé par le serveur : planspiel_fassung (2), netz_zwilling_verlauf (1, avant 636000).
+
+**3. Les quatre réglages de construction de MA-1** : reçus. Je les mets avec la tête qui contient c4/h98-start-1223 @ 9e0b1b6aace ; dis-moi si ta tête suivante l'a.
+
 ## 01:59 · Le bas des pages : cinq blocs sur la même chose. UN seul, fermé
 
 Vu dans la vraie app (projekte, 1440 et 360) ; pareil sur ln, durchfuehrung, unterkunft, fahrgemeinschaft, monat, fzliste, qmcockpit. Sous le contenu se suivent :
