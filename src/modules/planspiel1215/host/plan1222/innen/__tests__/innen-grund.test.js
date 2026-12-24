@@ -82,6 +82,14 @@ describe("fix:planspiel_innen_grund_1222", () => {
     const an = (k) => AN(k) || k === "planspiel:innen_modell_1222", q = await innenHalten("qm", async () => ({}), o({ an }));
     expect(innenGrundDazu("qm", { nichtGelesen: [ng("einweisungen")] }, q, { an }).nichtGelesen[0].text).toBe("Einweisungen: nicht gelesen. Keine Verbindung.");
   });
+  it("JUMEAU-1 (24.12) : modèle 1222 et Wochenplan lu : les Einweisungen sont lues, plus de « nicht gelesen » ; sans Wochenplan, la phrase reste", async () => {
+    banc();
+    const an = (k) => AN(k) || k === "planspiel:innen_modell_1222", q = await innenHalten("qm", async () => ({}), o({ an }));
+    const mit = innenGrundDazu("qm", { nichtGelesen: [ng("einweisungen"), ng("unfaelle")] }, { ...q, weeks: [] }, { an });
+    expect(mit.nichtGelesen.map((x) => x.id)).toEqual(["unfaelle"]); expect(mit.quellenGrund.einweisungen).toBeUndefined(); expect(mit.quellenTexte.join(" ")).not.toMatch(/Einweisungen/);
+    expect(innenGrundDazu("qm", { nichtGelesen: [ng("einweisungen")] }, q, { an }).nichtGelesen[0].text).toBe("Einweisungen: nicht gelesen.");
+    expect(innenGrundDazu("qm", { nichtGelesen: [ng("einweisungen")] }, { ...q, weeks: [] }, { an: AN }).nichtGelesen[0].text).toMatch(/^Einweisungen: noch nicht in der App\./);
+  });
   it("un profil : ses écrans arrivent (la fonction manquait) ; ses domaines pas lus ne sont plus « 0 Einträge »", async () => {
     banc();
     const q = await innenHalten("profil", async () => ({}), o());

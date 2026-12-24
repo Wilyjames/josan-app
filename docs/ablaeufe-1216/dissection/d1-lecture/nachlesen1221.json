@@ -742,7 +742,7 @@
    ]
   },
   "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
-   "lignes": 80,
+   "lignes": 83,
    "tranches": [
     [
      1,
@@ -756,8 +756,8 @@
     ],
     [
      51,
-     80,
-     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul."
+     83,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul. 24.12 (Z5) : bestaetigtMit : la ligne prévient que la réponse confirme aussi la Schicht. Affichage seul."
     ]
    ]
   },
@@ -778,6 +778,26 @@
      1,
      20,
      "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture. 24.12 (Z5) : sans cas, rien ne s'affiche."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankBestaetigt1224.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 24.12 : la réponse sur le jour Krank confirme aussi la Schicht (lohn:krank_tag_antwort_1224, éteinte), seulement pour qui a déjà le droit « bestaetigung » ; elle passe par la commande existante schichtBestaetigen (même droit, même mois clos, même trace) ; une Schicht refusée par la personne n'est jamais confirmée ainsi."
+    ]
+   ]
+  },
+  "src/modules/maHeute/offenMerken1224.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Neuf, lu en entier le 24.12 : garde en mémoire la liste « Noch offen » de Heute pour la personne ; null tant que tout n'est pas lu, jamais une liste vide à la place. Aucune écriture au serveur."
     ]
    ]
   }

@@ -45,7 +45,7 @@ const geladen = (page) => page.waitForFunction(() => { const s = document.queryS
 const ersteBau = (page) => page.evaluate(() => [...document.querySelectorAll(".ps1215 .o[data-o^='bau.']")].map((e) => e.dataset.o).find((id) => id !== "bau.ohne-name"));
 
 const ZONEN = [
-  ["Pupitre", '[data-anker="planspiel-pupitre"]', async (p) => { await p.locator('[data-anker="planspiel-pupitre"]').first().waitFor({ timeout: 30000 }); }],
+  ["Pupitre", '[data-anker="planspiel-pupitre"]', async (p) => { await p.locator('[data-anker="planspiel-pupitre"]').first().waitFor({ timeout: 30000 }); await p.locator('[data-anker="planspiel-pupitre"] :is(h1,h2,h3,h4,h5,h6,[role=heading])').first().waitFor({ state: "attached", timeout: 30000 }).catch(() => {}); }],
   ["Intérieur · Baustelle", ".ps1215 .pl-innen .pli", async (p) => { await klick(p, await ersteBau(p)); await geladen(p); }],
   ["Intérieur · Büro (chefin)", ".ps1215 .pl-innen .pli", async (p) => { await klick(p, "prof.chefin"); await geladen(p); }],
   ["Einstellen · Probe", ".ps1215 .pl-seite", async (p) => { await klick(p, "prof.chefin"); await geladen(p); await p.locator(".ps1215 .pli .pli-einst", { hasText: "Einstellen" }).click(); await p.waitForTimeout(400); }],
@@ -78,7 +78,7 @@ describe("C2-ZUGANG-C1 · Planspiel du compte 1 (pupitre, Probe, intérieurs) : 
       const rest = [...new Set(befund)].filter((x) => !GELISTET.some((r) => r.test(x.replace(/^\d+-(hell|dunkel) · /, ""))));
       if (BERICHT) fs.appendFileSync(BERICHT, `## ${titel}\n${[...new Set(befund)].map((x) => "- " + x).join("\n")}\n\n`);
       expect(gesehen, `${titel} : visible au moins à une largeur`).toBeGreaterThan(0);
-      expect(rest, titel).toEqual([]);
+      expect(rest.join("\n"), titel).toBe("");
     }, 400000);
   }
 });

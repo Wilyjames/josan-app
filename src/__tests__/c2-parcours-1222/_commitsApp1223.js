@@ -3,6 +3,9 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "aa0de009060ba1d4cdeb065a5ea136c57a3a33e0",   // lu le 24.12 (Z5) : LN sans obligation d'ouvrir, App.jsx garde son nombre de lignes
+  "a5d8e7e20ac6952ec41f27c97e821b74cec59b87",   // lu le 24.12 (Z5) : LN, décider sans avoir ouvert le fichier (ordre du Chef) ; la garde retirée (LN_FREI_APP)
+  "57208a1b180349c4745f6e9021576289f203624f",   // lu le 24.12 (Z5) : Wochenplan, les Ist-Daten passent aux réglages de la planification ; une propriété
   "a825d49a23c979e9faad24025b943fe46f9bebb6",   // lu le 24.12 (Z5) : le Mitarbeiter sans réseau, « wartet auf Netz » autour du statut, la période dite une fois ; un import et trois morceaux
   "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // S5 (24.12) : am Handy sind die Tabellen wieder wie am 22.12., ein Wort in App.jsx
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
@@ -293,4 +296,10 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // réunion de h98-naechste (24.12, 04:23)
+  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // réunion de h98-suite (24.12, 03:19)
+  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // réunion de h98-essai (24.12, 02:25)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // réunion de h98-konto (23.12, 23:35)
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // réunion « Kann nicht » (23.12, 23:15)
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
 ]);

@@ -24,6 +24,64 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import * as K from "./kern.js";
 import { lnMailBetreff, lnNummerParse } from "../../../src/modules/ln/lnNummerKern.js";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+const KOERPER_MAX = 1024 * 1024;   // « gesehen » trägt die ganze angesehene Liste
+// S2 (24.12.2026) : eine Person hatte hier keine Grenze. 200 Aufrufe je Konto und zehn Minuten ; der Dienst (faellig) nie.
+const FENSTER_MS = 10 * 60 * 1000;
+const zaehler = new Map<string, number[]>();
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
+
 const NUMMER = { betreff: lnMailBetreff, parse: lnNummerParse };
 const LOOKBACK_PERIODEN = 8;
 const API_ZEILEN = 1000;
@@ -487,10 +545,12 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return antworten({ fehler: "methode" }, 405);
   const url = Deno.env.get("SUPABASE_URL") || ""; const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   if (!url || !key) return antworten({ fehler: "env" }, 500);
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const sb = createClient(url, key, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
   const env = { MS_TENANT_ID: Deno.env.get("MS_TENANT_ID") || "", MS_CLIENT_ID: Deno.env.get("MS_CLIENT_ID") || "",
     MS_CLIENT_SECRET: Deno.env.get("MS_CLIENT_SECRET") || "" };
-  const body = await req.json().catch(() => ({}));
+  const gelesen = await koerperLesen(req, KOERPER_MAX);
+  if (gelesen.zuGross) return antworten({ ok: false, grund: "zu_gross", meldung: "Die Anfrage ist zu groß." }, 413);
+  const body = gelesen.wert;
   const b: Obj = body && typeof body === "object" && !Array.isArray(body) ? body : {};
   const aktion = String(b.aktion || "");
   try {
@@ -508,7 +568,9 @@ Deno.serve(async (req: Request) => {
       if (!jwt) return antworten({ ok: false, grund: "anmeldung" }, 401);
       const { data: u, error } = await sb.auth.getUser(jwt);
       if (error || !u?.user) return antworten({ ok: false, grund: "anmeldung" }, 401);
-      const r = await sb.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.ln_mail_senden" });
+      if (!(await drosselErlaubt(sb, u.user.id, "ln_mail", 200, zaehler, Date.now(), FENSTER_MS)))
+        return antworten({ ok: false, grund: "zu_viele_anfragen", meldung: "Zu viele Anfragen. Bitte einige Minuten warten." }, 429);
+      const r = await sb.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.ln_mail_senden" });   // gesperrtes Konto : rollen_von gibt keine Rolle, also nein
       if (r.error || r.data !== true) return antworten({ ok: false, grund: "recht" }, 403);
       uid = u.user.id; ich = String(u.user.email || "").toLowerCase() || null;
     } else if (aktion !== "faellig") return antworten({ ok: false, grund: "aktion" }, 400);

@@ -13,6 +13,7 @@
 import { flach, istAuftrag } from "./wissen/fragen/erkennen.js";
 import { fachWort, namensForm } from "./wissen/fragen/personFrage.js";
 import { monatVon } from "./lesehilfe.js";
+import { nichtNach } from "./wortgrenze.js";   // ohne Rückblick-Schreibweise: ältere iPhones
 
 export const NAMEN_SCHALTER = "josan:namen_1224";
 
@@ -93,8 +94,8 @@ function naehe(a, b) {
 }
 const wortVon = (roh) => ({ s: schrift(roh), k: klang(roh) });
 /** Un nom polonais, roumain ou turc, tel qu'une dictée allemande l'écrit : « Çelik » → « Tschelik », « Szymański » → « Schimanski », « Ciobanu » → « Tschobanu ». */
-const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"], [/ą/g, "on"], [/ń/g, "n"], [/ź/g, "s"], [/y/g, "i"], [/z(?=i)/g, "sch"], [/(?<!s|t)c(?=i)/g, "tsch"], [/(?<!s|t)c(?!h)/g, "z"]],
-  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/(?<!s)ch(?=[ei])/g, "k"], [/gh(?=[ei])/g, "g"], [/c(?=i[aou])i/g, "tsch"], [/(?<!s)c(?=[ei])/g, "tsch"], [/g(?=[ei])/g, "dsch"], [/j/g, "sch"], [/ă/g, "e"], [/[âî]/g, "i"]],
+const PL = [[/szcz/g, "schtsch"], [/sz|rz|ż|ś/g, "sch"], [/cz|ć/g, "tsch"], [/ó/g, "u"], [/ę/g, "en"], [/ą/g, "on"], [/ń/g, "n"], [/ź/g, "s"], [/y/g, "i"], [/z(?=i)/g, "sch"], [/c(?=i)/g, nichtNach("st", "tsch")], [/c(?!h)/g, nichtNach("st", "z")]],
+  RO = [[/ș|ş/g, "sch"], [/ț|ţ/g, "tz"], [/ch(?=[ei])/g, nichtNach("s", "k")], [/gh(?=[ei])/g, "g"], [/c(?=i[aou])i/g, "tsch"], [/c(?=[ei])/g, nichtNach("s", "tsch")], [/g(?=[ei])/g, "dsch"], [/j/g, "sch"], [/ă/g, "e"], [/[âî]/g, "i"]],
   TR = [[/c/g, "dsch"], [/ç/g, "tsch"], [/ş/g, "sch"], [/ğ/g, ""], [/ı/g, "i"], [/y/g, "j"], [/v/g, "w"]], TR2 = [[/ğ/g, "g"], ...TR];
 /** « Hanau Hbf » se dit « Hanau Hauptbahnhof ». */
 const KURZ = { hbf: "hauptbahnhof", bf: "bahnhof", bhf: "bahnhof", gbf: "guterbahnhof", rbf: "rangierbahnhof", pbf: "personenbahnhof", str: "strasse", st: "sankt" };
