@@ -194,9 +194,11 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 |---|---|---|
 | Wily lit avec la voix d'homme de l'appareil quand il y en a une ; d'abord une voix locale ; jamais une voix de femme sans le dire | écrit, clé `josan:wily_stimme_1224` éteinte, à poser. Pas prouvé sur un vrai appareil (le genre se lit dans le nom de la voix) | 8314192ca97, `c4/fonctions-2-wily-stimme-1224` |
 | Échantillon à écouter | deux enregistrements de 13 s, voix « Thorsten » (Piper, données CC0) | `compte4/captures/fonctions-2/wily-voix-homme-thorsten-medium.mp3`, `-high.mp3` |
-| Notre propre voix d'homme dans le navigateur, sous les en-têtes de la production | mesuré, pas installé. Fichier de la voix 63 Mo (medium) + moteur 11 Mo + sons 0,6 Mo et ses données. Prête en 1,3 s (une fois), puis 1,2 s de calcul pour une phrase de 4,9 s sans fils parallèles (0,35 s avec). Aucune demande dehors | `fonctions2-outils/voix/tts-src.js`, `probe4.mjs` |
-| Licence | voix : CC0. Le programme qui change le texte en sons (espeak-ng) : GPL-3. À décider par COORD ou le Chef avant l'installation | — |
+| Notre propre voix d'homme, dans l'app | écrit, à poser (clé `josan:wily_stimme_1224` éteinte). Voix « Thorsten » 60 Mo gardée sur l'appareil après le premier « Vorlesen », moteur 15 Mo, sons 18 Mo. Banc (4 cœurs, sans fils parallèles) : premier mot après 1,3 à 1,8 s quand la voix est sur l'appareil ; 0 demande hors de la maison | ca5fa0dc257, `c4/fonctions-2-wily-thorsten-1224` ; son pris dans l'app : `compte4/captures/fonctions-2/wily-voix-homme-dans-l-app.mp3` |
+| Licence | voix : CC0. espeak-ng (GPL-3) : programme à part, non modifié, dans son Worker, licence et source servies à côté — décidé par COORD (17:27) | `/stimme/LIZENZEN.txt` |
 | Temps avant que Wily parle, sur un téléphone lent | pas mesuré | — |
+| Le nom « Wily » dit par la voix | dit « Wiili » (i long) ; à décider : l'écrire « Willi » pour la voix seulement | — |
+| Charger la voix d'avance en Wi-Fi | pas fait : elle se charge au premier « Vorlesen » | — |
 | Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
 
 
