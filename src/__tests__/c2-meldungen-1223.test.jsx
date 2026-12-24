@@ -18,10 +18,10 @@ describe("messages qui restaient sans geste", () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBeGreaterThan(100);
   });
-  it("bande du module : sans heures, pas de tuile ; un vrai 0 et un vrai nombre restent", () => {
+  it("bande du module : sans heures, la tuile reste et dit « nicht gemessen » (Chef, 24.12. : les écrans comme avant), jamais un faux 0", () => {
     const s = { anzahl: 2, stunden: null, ungemessen: 0, schwere: "gelb", modul: "Quartal", satz: "Test", faelle: [] };
     const r = (x) => renderToStaticMarkup(h(BandPremium, { s: { ...s, ...x }, view: "quartal", drole: "verwaltung" }));
-    expect(r({})).not.toContain("Stunden im Spiel");
+    expect(r({})).toContain("<span>Stunden im Spiel</span><b>nicht gemessen</b>");
     expect(r({ stunden: 0 })).toContain("Stunden im Spiel");
     expect(r({ stunden: 7.5 })).toContain("7,5");
   });
