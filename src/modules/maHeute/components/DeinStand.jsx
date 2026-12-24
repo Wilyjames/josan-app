@@ -113,7 +113,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, zeit);   // MA-3 (23.12) : plan pas lu → « noch nicht bekannt », jamais « Keine Schicht geplant »
   const heute = isoDay(zeit);
-  let schicht, e = null, fahrer = null;
+  let schicht, e = null, fahrer = null;   // MA-1 24.12 : plan pas lu → « noch nicht bekannt », jamais « Keine Schicht geplant »
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
     // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).

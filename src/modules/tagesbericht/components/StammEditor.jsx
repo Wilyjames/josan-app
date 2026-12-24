@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { berlinTag } from "../../../lib/dates.js";
-import { nameAusEmail } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { nameAusEmail } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; const ohneIdAn = () => { try { return schalterAn("fix:namen_ohne_id_1219") === true; } catch { return false; } };   // TB-3 : la voie de FIX10 (namenAus) pour un compte que `konten` ne nomme pas
 import { useStamm } from "../hooks.js";
 import { tagesberichtRepository, rangOp, geteiltOp } from "../repository.js";
 import { REGISTERFARBEN, STANDARDZEIT } from "../konstanten.js";
@@ -87,7 +87,7 @@ export const FOKUS_SATZ = "Aufgaben gehören zur Funktion und gelten für alle, 
 const nachPosition = (a, b) => (a.position - b.position) || String(a.id).localeCompare(String(b.id));
 const zeitraum = (ab, bis) => (bis ? `${datumText(ab)} – ${datumText(bis)}` : `${tt("ab")} ${datumText(ab)}`);
 
-export function StammEditor({ konten = [], fokus = null, onZurueck = null } = {}) {
+export function StammEditor({ konten = [], nichtGelesen = false, fokus = null, onZurueck = null } = {}) {
   const lage = stammLage(useStamm());
   const { stamm } = lage;
   const heute = berlinTag(new Date());
@@ -404,7 +404,7 @@ export function StammEditor({ konten = [], fokus = null, onZurueck = null } = {}
             profil_id: wert("nz.profil"), funktion_id: wert("nz.funktion"), rolle: wert("nz.rolle", "haupt"),
             gueltig_ab: wert("nz.ab", heute), gueltig_bis: wert("nz.bis") })]), { aktion: "zanlegen" })}
         </div>
-        {!kandidaten.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
+        {!kandidaten.length && <p className="tb-hinweis">{tt(nichtGelesen && keinFalschesGruenAn() ? "Büro-Konten sind nicht gelesen." : "Keine Büro-Konten bekannt.")}</p>}
       </div>
     );
   }
@@ -460,7 +460,7 @@ export function StammEditor({ konten = [], fokus = null, onZurueck = null } = {}
             );
           })}
         </ul>
-        {!kandidaten.length && <p className="tb-hinweis">{tt("Keine Büro-Konten bekannt.")}</p>}
+        {!kandidaten.length && <p className="tb-hinweis">{tt(nichtGelesen && keinFalschesGruenAn() ? "Büro-Konten sind nicht gelesen." : "Keine Büro-Konten bekannt.")}</p>}
       </div>
     );
   }

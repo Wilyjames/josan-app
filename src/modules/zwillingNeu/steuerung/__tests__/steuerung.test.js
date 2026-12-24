@@ -47,7 +47,7 @@ describe("Zwilling-Steuerung : ce qu'il commence vraiment lui-même", () => {
     expect([...new Set(k)].sort()).toEqual([...AUSLOESER_SCHRITTE].sort());
     const falsch = []; for (const g of gestenAlle()) { const a = ablaufVon(daten().pult, g.ablauf), s = a && a.schritte.find((x) => x.id === g.schritt); if (s && s.deckel < gesteDeckel(g)) falsch.push(g.id); }
     expect(falsch).toEqual([]);
-  }, 90000);   // charge les modules de tous les Bereiche : plus de 20 s sur une machine chargée
+  });
   it("Geld au niveau 4 : le nombre d'Abläufe lancés, pas « Er macht es » pour tous", () => {
     const b = bereich(daten({ bereiche: { ...ROH().bereiche, geld: 4 } }), "geld");
     expect(b.satz).toBe(`Macht ${b.selbst[4]} von 22 allein, fragt dich bei ${b.selbst[3]}, schlägt ${b.selbst[2]} vor`);

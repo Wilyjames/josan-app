@@ -57,6 +57,10 @@ describe("la ligne de la carte sous les yeux", () => {
       oeffne('<div style="position:fixed;bottom:0"><li>Bus 1</li></div><ul style="visibility:hidden"><li>Bus 1</li></ul><ul><li id="x" style="display:none">Bus 1</li><li id="y">bus  1</li></ul>'); return [...a, id(zeileMit(document.body, ["Bus 1"]))]; });
     expect(r).toEqual(["b", null, "y"]);
   });
+  it("une colonne de noms collée sur le côté compte, une barre collée en haut non", async () => {
+    const r = await p.evaluate(() => { oeffne('<div style="position:sticky;top:0"><li id="b">Kim Probe</li></div><table><tr id="z"><td style="position:sticky;left:0">Kim Probe</td><td>1</td></tr></table>'); return (zeileMit(document.body, ["Kim Probe"]) || {}).id; });
+    expect(r).toBe("z");
+  });
   it("attend l'écran demandé, monte en haut, puis montre la ligne quand la liste arrive", async () => {
     await p.evaluate(() => { zeigen(["Bus 1"]); }); await warte(400); expect(await y()).toBe(4030);
     await p.evaluate(() => oeffne('<p style="height:6000px">Wird geladen</p>')); await warte(400); expect(await y()).toBe(0);

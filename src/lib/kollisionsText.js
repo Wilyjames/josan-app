@@ -48,7 +48,7 @@ const FESTE_SCHLUESSEL = {
   "state:conf2": "Bestätigungen",
   "state:eventlog": "Verlauf", "state:notifv2": "Benachrichtigungen",   // L-P028-K1 : la clé de la cloche avait pour nom « state:notifv2 » dans le bandeau
   "state:lohn": "Lohn",
-  "state:lohnsaetze": "Stundenlöhne",
+  "state:lohnsaetze": "Stundenlöhne", "state:lohnabzug_fuhrpark": "Fuhrpark-Abzüge", "state:lohnsonderfall": "Lohn-Sonderfälle", "state:lohneinstellungen": "Lohn-Einstellungen", "state:azkeinstellungen": "AZK-Einstellungen", "state:azkkorrektur": "AZK-Korrekturen", "state:nachweis": "Stundennachweise",
   "state:verwaltung": "Verwaltung",
   "state:antraege": "Anträge",
   "state:abschluss": "Monatsabschluss",

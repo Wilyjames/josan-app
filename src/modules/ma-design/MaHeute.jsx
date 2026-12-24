@@ -27,7 +27,7 @@ import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../fahrgemeinschaft/handfahrtenHeute1223.js";
-import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankHeld, mitEigenerKrankmeldung } from "./krankHeute1223.jsx";   // A2-ma-15 · Z5 23.12
+import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankHeld, mitEigenerKrankmeldung } from "./krankHeute1223.jsx"; import { mappeOhneAbwesenheit } from "../maHeute/ohneAbwesenheit.js";   // A2-ma-15 · Z5 23.12
 import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
@@ -444,13 +444,13 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const meId = (q && q.me && q.me.id) || "";
   useLetzterPlan({ data: q && q.data, name, meId, nurLesen: !!(q && q.nurLesen) || !!V.heute }); const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : undefined); useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);
   const minute = Math.floor(zeit.getTime() / 60000);
-  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten, q && q.antraege]); const absH = useMemo(() => (antraegeH ? buildAbsences(mitEigenerKrankmeldung(antraegeH, meId, name)) : null), [antraegeH, meId, name]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
+  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten, q && q.antraege]); const absH = useMemo(() => (antraegeH ? buildAbsences(mitEigenerKrankmeldung(antraegeH, meId, name)) : null), [antraegeH, meId, name]); const mappeH = useMemo(() => mappeOhneAbwesenheit(q && q.mappe, absH, name), [q, absH, name]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
   // Le Zusatz brut d'un Einsatz (Einweisung : art, zeit, ort, akteur) et les stammdaten (PSA par fonction).
   const zusatzFuer = useCallback((e) => (daten ? zusatzDerSchicht(daten, e) : null), [daten]);
-  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: q && q.mappe, istSakra: q && q.istSakra,
+  const quellen = { basis, ist: (q && q.ist) || null, me: q && q.me, name, sd: daten ? daten.stammdaten || null : null, zusatzFuer, verf: q && q.verf, psaq: q && q.psaq, anwesen: q && q.anwesen, heute, mappe: mappeH, abwesend: absH, istSakra: q && q.istSakra,
     jetzt: zeit, onTab: q && q.onTab, onSchicht: q && q.onSchicht, onProfil: q && q.onProfil, onAushaenge, onTeamGruppe: (q && q.onTeamGruppe) || null, basisGelesen, nurLesen: !!(q && q.nurLesen) };
   const A = useHeuteAufgaben(quellen);
   const { liste: roh, erledigt, gelesen } = V.aufgaben || A, alle = Array.isArray(roh) && !V.aufgaben && antwortenUngelesen() ? roh.filter((z) => !(z && (z.id === "bestaetigen" || z.id === "weitere"))) : roh;
@@ -503,7 +503,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
   // FIX-TEAM 09.11 (parité Heute a) : les autres Schichten de la Mappe Sakra, repliables (ancien SakraMappe l.251-275),
   // dans la case `weitere` après « Alles zur Schicht ». DÉCISION A 02:00Z (doublon avec 2c) : cette carte-ci, seule.
-  const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(q && q.mappe, ms), q && q.data, name, meId)} />;
+  const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(mappeH, ms), q && q.data, name, meId)} />;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
   const morgen = (zeitBerlinMaAn() && morgenBerlin(zeit)) || (() => { const m = new Date(zeit); m.setDate(m.getDate() + 1); return m; })();   // clé AN : demain à Berlin
   const naechsteWoche = !s0 && (zeitBerlinMaAn() ? sonntagBerlin(zeit) : zeit.getDay() === 0);   // clé AN : dimanche à Berlin

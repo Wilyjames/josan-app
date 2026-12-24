@@ -24,7 +24,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   // `gesperrt(A)` : la même lecture que le jeton 🔒 de la ligne (Dokumente,
   // Klärung, taux manquant) ; `monatZu` : le mois clos ne propose aucune Freigabe.
   // La porte (`sammelPruefen`) reste le juge au clic ; ceci n'est que le compte honnête.
-  gesperrt = null, monatZu = false, vorher = null }) {
+  gesperrt = null, monatZu = false, vorher = null, zu = "" }) {
   const [laeuft, setLaeuft] = useState(false);
   if (!darf || monatZu) return null;
   const kandidaten = (zeilen || []).filter((A) => !(gesperrt && gesperrt(A)))
@@ -51,7 +51,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
   };
   return (
     <div className="no-print" style={{ margin: "6px 0" }}>
-      <button type="button" className="btn-prim sm" data-anker="lohn.sammelfreigabe" disabled={laeuft} onClick={los}>
+      <button type="button" className="btn-prim sm" data-anker="lohn.sammelfreigabe" disabled={laeuft || !!zu} title={zu || undefined} onClick={los}>
         💶 {tt("Alle prüfbaren freigeben")} ({kandidaten.length})</button></div>
   );
 }

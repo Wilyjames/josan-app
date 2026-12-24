@@ -2,7 +2,7 @@
 //  PLANSPIEL 1222 · VILLE-PROPAGATION — ce qu'on lit à côté de la carte. Le dessin principal reste la VILLE : toucher un incident
 //  allume ses traits. Ici : le dossier touché (ses causes, ses Schichten, qui est touché, quand c'est fini), jamais un nom.
 // ============================================================
-import { faul } from "../../../../../components/FaulerBildschirm.jsx";
+import { appFaul as faul } from "../../../../v2/kern/appFaul.js";
 import { stundenText, wannText } from "./modell.js";
 import { WEGE, PROFIL_NAME } from "./orte.js";
 import { KETTEN } from "./ketten.js";

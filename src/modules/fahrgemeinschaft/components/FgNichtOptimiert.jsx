@@ -5,7 +5,7 @@
 //  N véhicules qui dépose plus de N demandes. La machine montre,
 //  l'homme regroupe (Wortlaut 34).
 // ============================================================
-import { useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useRef } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { notificationsRepository } from "../../notifications/repository.js"; import { konfliktGlocken, FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-04
 
@@ -119,7 +119,7 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
         {nichts && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
           <span className="empty-ic" aria-hidden="true">✓</span>
-          {tt("Nichts zu bemängeln — alles Nötige fährt gebündelt.")}</div></LeerOderFehlerSchalter>}
+          {tt(leerSatz("Nichts zu bemängeln — alles Nötige fährt gebündelt.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}
       </div>
     </section>
   );

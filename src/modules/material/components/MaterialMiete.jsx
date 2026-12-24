@@ -14,7 +14,7 @@
 //  montrent qu'aux profils de `MIETE_GELD_ROLLEN` ; les autres suivent les
 //  retours sans un euro.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE, oderLuecke } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
@@ -347,9 +347,9 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
         {formular}
         <section className="sec" data-anker="material-miete-offen">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
-            <span className="sec-t">{tt("LAUFENDE MIETEN")}</span><span className="sec-act fns">{offene.length}</span></div>
+            <span className="sec-t">{tt("LAUFENDE MIETEN")}</span><span className="sec-act fns">{zahlOderStrich(offene.length, QUELLE.material)}</span></div>
           <div className="sec-b">
-            {!offene.length && <div className="hint">{tt("Kein gemietetes Material draußen.")}</div>}
+            {!offene.length && <div className="hint">{tt(leerSatz("Kein gemietetes Material draußen.", QUELLE.material))}</div>}
             <div className="mat-miete-raster">{offene.map(({ m, h }) => karte(m, h))}</div>
           </div>
         </section>
@@ -362,11 +362,11 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
         )}
         <section className="sec" data-anker="material-miete-archiv">
           <div className="sec-h"><span className="sec-n">{secIkone("🗄")}</span>
-            <span className="sec-t">{tt("ARCHIV")}</span><span className="sec-act fns">{archiv.length}</span></div>
+            <span className="sec-t">{tt("ARCHIV")}</span><span className="sec-act fns">{zahlOderStrich(archiv.length, QUELLE.material)}</span></div>
           <div className="sec-b">
             <button type="button" className="btn-ghost sm" aria-expanded={archivZeigen} onClick={() => setArchivZeigen((x) => !x)}>
               {tt(archivZeigen ? "Archiv ausblenden" : "Archiv anzeigen")}</button>
-            {archivZeigen && !archiv.length && <div className="hint">{tt("Nichts archiviert.")}</div>}
+            {archivZeigen && !archiv.length && <div className="hint">{tt(leerSatz("Nichts archiviert.", QUELLE.material))}</div>}
             {archivZeigen && archiv.map((m) => (
               <div key={m.id} className="kf-item grau mat-miete-archivzeile">
                 <div className="kf-item-h"><b className="kf-item-t">{m.bezeichnung}</b><span className="grow" />
@@ -384,7 +384,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
         <section className="sec" data-anker="material-miete-buchhaltung-ansicht">
           <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
             <span className="sec-t">{tt("BUCHHALTUNG MIETMATERIAL")}</span>
-            <span className="sec-act fns" title={geld ? undefined : tt(GELD_HINWEIS)}>{buch.length} {tt(buch.length === 1 ? "Vorgang" : "Vorgänge")} · {betrag(buchSumme)}</span></div>
+            <span className="sec-act fns" title={geld ? undefined : tt(GELD_HINWEIS)}>{zahlOderStrich(buch.length, QUELLE.material)} {tt(buch.length === 1 ? "Vorgang" : "Vorgänge")} · {zahlOderStrich(betrag(buchSumme), QUELLE.material)}</span></div>
           <div className="sec-b">
             {!geld && <div className="hint" data-anker="material-miete-ohne-betraege">🔒 {tt(GELD_HINWEIS)}</div>}
             <div className="mat-miete-filter no-print">
@@ -419,7 +419,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
                 ))}
               </div>
             )}
-            {!buch.length && <div className="hint">{tt("Keine Mietvorgänge im Filter.")}</div>}
+            {!buch.length && <div className="hint">{tt(oderLuecke("Keine Mietvorgänge im Filter.", QUELLE.material))}</div>}
             {buch.length > 0 && (
               <div className="tbl-wrap">
                 <table className="tbl tbl-karten mat-miete-tabelle">

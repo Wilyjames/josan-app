@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { leerSatz, zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -52,7 +52,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { leerSatz } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
@@ -111,7 +111,7 @@ export function RadarKarte({ r, onGehZu }) {
       {!r.gelesen
         ? <p className="jd-leer" data-anker="lage.radar.stumm">{tt("Radar")}: {tt("nicht gemessen")}</p>
         : !r.gemessen
-          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt("noch keine Audit-Probe")}</p>
+          ? <p className="jd-leer" data-anker="lage.radar.leer">{tt("Radar")}: {tt(leerSatz("noch keine Audit-Probe"))}</p>
           : <>
             <p data-anker="lage.radar.score">
               {tt("Radar")}: <b>{r.score} %</b>, <b>{r.luecken}</b> {tt(r.luecken === 1 ? "Lücke" : "Lücken")}
@@ -173,7 +173,7 @@ export function RelaisKarte({ r }) {
                   {" "}<span data-anker="lage.relais.antworten">{tt("Antworten in der Glocke")}</span>
                 </li>))}
             </ul>
-            : <p className="jd-leer" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+            : <p className="jd-leer" data-anker="lage.relais.leer">{tt(leerSatz("Keine Frage wartet auf dich."))}</p>}
           {r.meine.length ? <>
             <h3 className="lage-h">{tt("Deine Fragen")}</h3>
             <ul className="jd-liste lage-relais-liste">
@@ -394,7 +394,7 @@ export default function Lage({
   const k = l.kompass || null;
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);
-  const offen = k && k.gelesen ? k.aufgaben.length : null;
+  const offen = kompassZahl(k);   // S5 (24.12) : des lignes, le même nombre que le Kompass
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
   const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
   const kw = startKw(zeit);
@@ -405,7 +405,7 @@ export default function Lage({
   //  AUS : la ligne d'hier (les portes du plan seules).
   const wahr = verteilungAn();
   const nPlan = zeilen.filter((z) => !z.fertig).length;
-  const nOffen = wahr ? nPlan + (k && k.gelesen ? k.aufgaben.length : 0) : nPlan;
+  const nOffen = wahr ? nPlan + (offen || 0) : nPlan;
   const ruhig = wahr ? nOffen === 0 && !!(k && k.gelesen) && !(Array.isArray(k.stumm) && k.stumm.length) && (!regelkreisAn() || regelkreisRuhig(drole, k, l.regelkreisLesen || null)) : null;
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2

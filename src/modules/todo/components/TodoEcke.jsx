@@ -849,7 +849,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
               {tagPlan.ueberfaellig.length
                 ? `⚠ ${tagPlan.ueberfaellig.length} ${tt("überfällig — zuerst diese.")} `
                 : ""}
-              {tt("Heute fällig")}: <b>{tagPlan.heute.length}</b>
+              {tt("Heute fällig")}: <b>{zahlOderStrich(tagPlan.heute.length)}</b>
               {tagPlan.ohneFrist.length ? ` · ${tagPlan.ohneFrist.length} ${tt("ohne Frist")}` : ""}
               {tagPlan.spaeter.length ? ` · ${tagPlan.spaeter.length} ${tt("später")}` : ""}
             </div>
@@ -858,7 +858,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             <div className="hint" style={{ marginBottom: 8 }}>
               {fristen.zuBeantworten.length
                 ? <><TodoIc e="📌" />{`${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `}</>
-                : tt("Keine offene Zusage.") + " "}
+                : tt(oderLuecke("Keine offene Zusage.")) + " "}
               {fristen.laufend.length ? `${fristen.laufend.length} ${tt("laufend")}` : ""}
               {fristen.ueberfaellig.length
                 ? ` · ⚠ ${fristen.ueberfaellig.length} ${tt("Zusage überschritten")}`
@@ -961,7 +961,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             </div>
           </section>
         );
-        if (gefiltert) return zone("•", tt("Aufgaben am") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
+        if (gefiltert) return zone("•", tt("Aufgaben am") + " " + tagLbl(selIso), liste, tt(oderLuecke("Keine Aufgabe an diesem Tag.")));
         return (<>
           {zone("☀️", tt("Heute zu erledigen (inkl. überfällig)"), heute, tt(oderLuecke("Heute ist nichts fällig.", QUELLE.aufgaben)))}
           {zone("⏳", tt("Mit Frist — bis zum Erledigen"), mitFrist, tt(oderLuecke("Keine Aufgabe mit kommender Frist.", QUELLE.aufgaben)))}

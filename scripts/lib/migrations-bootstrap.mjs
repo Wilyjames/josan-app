@@ -35,11 +35,12 @@ export const nachher = (liste) => Object.entries(NACH).reduce((l, [vor, spaet]) 
 export async function migrationsReihenfolge(dir) {
   const alle = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
   for (const [nach, vor] of Object.entries(VORHER)) {
-    if (!alle.includes(nach) || !alle.includes(vor)) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
+    if (!alle.includes(nach) || ![vor].flat().every((v) => alle.includes(v))) throw new Error(`migrations-bootstrap : ${nach} / ${vor} introuvable`);
   }
+  const vorgezogen = Object.values(VORHER).flat();
   return nachher(alle
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f])));
+    .filter((f) => !vorgezogen.includes(f))
+    .flatMap((f) => (VORHER[f] ? [...[VORHER[f]].flat(), f] : [f])));
 }
 
 export const ohneSupabaseExtension = (sql) =>

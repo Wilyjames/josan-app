@@ -15,7 +15,7 @@
 //  page du module et porte déjà `mat`, `weeks` et `week` — c'est lui qui
 //  affiche cet écran quand son Reiter est actif.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
@@ -119,7 +119,7 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
     <section className="sec" data-anker="material-woche-recap">
       <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
         <span className="sec-t">{tt("WOCHENRÜCKBLICK MATERIAL")}</span>
-        <span className="sec-act fns">{deTag(r.montag)} – {deTag(r.bis || wochenEnde(montag))} · {zeilen.length} {tt(zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
+        <span className="sec-act fns">{deTag(r.montag)} – {deTag(r.bis || wochenEnde(montag))} · {zahlOderStrich(zeilen.length, QUELLE.material)} {tt(zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
       <div className="sec-b">
         {klappbar && (
           <button type="button" className="btn-ghost sm no-print" aria-expanded={offen} data-anker="material-woche-klappe"
@@ -169,7 +169,7 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
         )}
 
         {!zeilen.length
-          ? <div className="hint" data-anker="material-woche-leer">{tt("In dieser Woche wurde kein Material bewegt und nichts gemietet.")}</div>
+          ? <div className="hint" data-anker="material-woche-leer">{tt(leerSatz("In dieser Woche wurde kein Material bewegt und nichts gemietet.", QUELLE.material))}</div>
           : (<div className="table-scroll tbl-wrap"><table className="tbl" data-anker="material-woche-tbl">
             <thead><tr>
               <th>{tt("Baustelle")}</th>
@@ -197,7 +197,7 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
                   <td className="r tnum" data-l={tt("Kaution")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.kaution ? betrag(z.kaution) : "—"}</td>
                   <td data-l={tt("nächste Woche (Plan)")}>{z.planNaechste
                     ? <span className="kf-chip" title={z.planNaechste.einheitenGemischt ? tt(MENGE_OHNE_EINHEIT) : undefined}>{z.planNaechste.positionen} {tt(z.planNaechste.positionen === 1 ? "Position" : "Positionen")} · {mitEinheit(z.planNaechste.menge, z.planNaechste.einheitenGemischt ? "" : z.planNaechste.einheit)}</span>
-                    : <span className="fns">{tt("nichts geplant")}</span>}</td>
+                    : <span className="fns">{tt(leerSatz("nichts geplant", QUELLE.material))}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -262,9 +262,9 @@ export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, 
 
         <div className="sec-h" style={{ marginTop: 12 }}><span className="sec-n">{secIkone("→")}</span>
           <span className="sec-t">{tt("NÄCHSTE WOCHE — ERWARTETER BEDARF")}</span>
-          <span className="sec-act fns">{deTag(r.naechste.montag)} · {r.naechste.zeilen.length} {tt(r.naechste.zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
+          <span className="sec-act fns">{deTag(r.naechste.montag)} · {zahlOderStrich(r.naechste.zeilen.length, QUELLE.material)} {tt(r.naechste.zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
         {!r.naechste.zeilen.length
-          ? <div className="hint" data-anker="material-woche-naechste-leer">{tt("Der Plan sagt für die nächste Woche noch keinen Materialbedarf.")}</div>
+          ? <div className="hint" data-anker="material-woche-naechste-leer">{tt(leerSatz("Der Plan sagt für die nächste Woche noch keinen Materialbedarf.", QUELLE.material))}</div>
           : (<div className="table-scroll tbl-wrap"><table className="tbl" data-anker="material-woche-naechste-tbl">
             <thead><tr><th>{tt("Baustelle")}</th><th className="r">{tt("Positionen")}</th><th className="r">{tt("Menge")}</th><th>{tt("Material")}</th></tr></thead>
             <tbody>

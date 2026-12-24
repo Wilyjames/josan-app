@@ -21,7 +21,7 @@
 //     clôturé n'est pas réécrit ; une ligne qui a bougé depuis la lecture non
 //     plus. Les mouvements et le stock ne sont jamais touchés.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -101,11 +101,11 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
       <section className="sec" data-anker="mat.abgleich.artikel">
         <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
           <span className="sec-t">{tt("Lager-Abgleich")}</span>
-          <span className="sec-act fns">{sicht.zeilen.length} {tt("Artikel geplant")}</span>
+          <span className="sec-act fns">{zahlOderStrich(sicht.zeilen.length, QUELLE.material)} {tt("Artikel geplant")}</span>
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Was die Planung braucht, in der Einheit des Artikels. Bleibt das Material auf der Baustelle, zählt der größte Tag; „jeden Tag neu“ zählt jeden Tag. Was schon auf der Baustelle ist, wird nicht noch einmal verlangt.")}</div>
-          {!sicht.zeilen.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Material aus dem Lager geplant.")}</div>}
+          {!sicht.zeilen.length && <div className="hint" style={{ marginTop: 8 }}>{tt(leerSatz("Kein Material aus dem Lager geplant.", QUELLE.material))}</div>}
           {sicht.zeilen.length > 0 && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {sicht.zeilen.map((z) => (
@@ -172,11 +172,11 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
       <section className="sec" data-anker="mat.abgleich.namen">
         <div className="sec-h"><span className="sec-n">{secIkone("🔤")}</span>
           <span className="sec-t">{tt("MATERIALNAMEN VEREINHEITLICHEN")}</span>
-          <span className="sec-act fns">{namen.gruppen.length}</span></div>
+          <span className="sec-act fns">{zahlOderStrich(namen.gruppen.length, QUELLE.material)}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Schreibweisen aus der Planung, die nicht der Name ihres Artikels sind. Ein Klick setzt in allen Zeilen den Namen des Artikels; ein Zusatz wie „mit Befestigung“ bleibt in Klammern.")}</div>
           {!namen.gruppen.length && !namen.offen.length && !namen.widerspruch.length && !namen.unbekannt.length
-            && <div className="hint" style={{ marginTop: 8 }}>{tt("Alle Materialnamen der Planung sind einheitlich.")}</div>}
+            && <div className="hint" style={{ marginTop: 8 }}>{tt(leerSatz("Alle Materialnamen der Planung sind einheitlich.", QUELLE.material))}</div>}
           {namen.gruppen.length > 0 && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {namen.gruppen.map((g) => (

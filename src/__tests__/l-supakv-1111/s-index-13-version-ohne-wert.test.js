@@ -4,10 +4,10 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
 const DB = { rows: new Map(), selects: [], rpc: [] };
-function abfrage() {
+function abfrage(tabelle) {
   const st = { cols: "", key: null };
   const lauf = async (einzeln) => {
-    DB.selects.push(st.cols);
+    if (tabelle === "app_state") DB.selects.push(st.cols);   // 23.12 : la carte des clés (app_config) se lit quand elle veut, elle n'est pas l'objet du banc
     const r = DB.rows.get(st.key);
     const z = r ? Object.fromEntries(Object.entries({ key: st.key, ...r }).filter(([c]) => st.cols.split(",").includes(c))) : null;
     return { data: einzeln ? z : z ? [z] : [], error: null, status: 200 };
@@ -27,7 +27,7 @@ function rpc(name, args) {
 }
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
-    from: () => abfrage(), rpc: (n, a) => rpc(n, a),
+    from: (t) => abfrage(t), rpc: (n, a) => rpc(n, a),
     auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
       getSession: async () => ({ data: { session: { user: { id: "konto-x" } } } }),
       refreshSession: async () => ({ data: { session: null }, error: null }), signOut: async () => ({}) },

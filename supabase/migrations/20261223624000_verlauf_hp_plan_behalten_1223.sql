@@ -23,7 +23,7 @@ begin
     select w.name, w.md5, p.oid, p.prosrc, l.lanname, p.proretset
       from (values
     ('public.verlauf_austritt_satz_maske_an()', '7e6b5c5b13e2ec051b3eaca31d993519'),
-    ('public.verlauf_direkt_verdeckt(text,jsonb)', 'cfc163f5dd4675d2bdcb58e91bd2896d'),
+    ('public.verlauf_direkt_verdeckt(text,jsonb)', 'cfc163f5dd4675d2bdcb58e91bd2896d 241ed314415ff47f8ba7afe1772f5ab8'),   -- le second : avec le masque « Person » de 20261223520300
     ('public.verlauf_lohnsatz_maske_an()', '566108cb8832023b863526970a4dd544'),
     ('public.zwilling_hp_konten(text)', 'bdb43fc52721cd4f51eb82bf73a2436c'),
     ('public.zwilling_hp_konto_profile(uuid)', 'd9528964557b091a4715203475bdeda1'),
@@ -34,7 +34,7 @@ begin
      order by w.name
   loop
     if position('SRV2 20261223624000' in coalesce(f.prosrc, '')) > 0 then continue; end if;   -- déjà posée
-    if f.oid is null or f.lanname <> 'sql' or md5(replace(f.prosrc, E'\r', '')) <> f.md5 then
+    if f.oid is null or f.lanname <> 'sql' or position(md5(replace(f.prosrc, E'\r', '')) in f.md5) = 0 then
       raise warning 'SRV2 20261223624000 : % n''est pas le corps attendu (md5 %), laissée telle quelle', f.name, md5(f.prosrc);
       continue;
     end if;

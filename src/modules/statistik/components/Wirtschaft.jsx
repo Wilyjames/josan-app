@@ -446,7 +446,7 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ④ QUI PÈSE ---------- */}
       <section className="sec"><div className="sec-b">
-        <h3 className="wis-h3" data-anker="wirtschaft.beitraege">{tt("Wer trägt die Lücke")}</h3>
+        <h3 className="wis-h3" data-anker="wirtschaft.beitraege">{tt("Wer trägt die Lücke")}{beitraege.rang.length > 4 ? ` (${beitraege.rang.length})` : ""}</h3>
         {beitraege.doppeltVermieden > 0 &&
           <p className="wis-hinweis" data-anker="wirtschaft.beitraege.doppelt">
             {euro(beitraege.doppeltVermieden)} {tt("wurden NICHT zweimal gezählt — derselbe Euro finanziert nicht zwei Versprechen.")}

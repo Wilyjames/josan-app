@@ -89,6 +89,8 @@ describe("N1 · 696000 : netz_motor_traeger lit zwilling_verteil_profile (clé z
 
   it("③ lectures d'app_config d'une instruction (clé AN) : 1 Funktion-jour contre 200 = le même coût ; comptes d'un profil une fois", async () => {
     await schalter(neu, { "zwilling:eine_verteilung_1213": "an" });
+    // P1 (24.12) : fix:eine_abwesenheit_1217 est relue à chaque Funktion-jour ; 20261222125500 la retient par instruction, sous sa propre clé
+    await neu.query("update public.app_config set value = value || '{\"perf:schluessel_einmal_1222\":\"an\"}' where key = 'read_from'");
     const SQL = (n) => `select count(*) filter (where public.netz_motor_traeger('n1_lohn_fremd', date '2026-12-01' + (g % 20)) ->> 'quelle' = 'verteil_profile')::int r from generate_series(1, ${n}) g`;
     const messen = async (n) => {
       await neu.query("begin");
