@@ -35,3 +35,11 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 
 ## Résultats
 (chaque fenêtre ajoute ses lignes ici)
+
+**K7 · S1 (24.12, après-midi)** — banc `scripts/k7-s1/` sur la branche `c4/k7-s1-securite-1224` (PGlite, monde inventé, clés de la production, les 15 portes fermées).
+- 969 fonctions jouées avec Mitarbeiter, Teamleiter et compte bloqué. Compte bloqué : 969 refus, rien lu, rien écrit.
+- Mitarbeiter : 6 écritures, toutes prévues ; sa paie et son accident seulement. Historique, cloche, documents, paie d'autrui : refusés ou vides.
+- Teamleiter : 18 écritures, chacune couverte par un de ses droits ou par son propre compte. Il reçoit les taux de salaire : prévu (`lohn:teamleiter_lesen`, lecture seule).
+- **Faille confirmée : aucune. Migration : aucune.**
+- Limite honnête : les arguments sont génériques. 52 fonctions les refusent avant la fin pour les deux comptes ; leurs contrôles d'accès (membre du chat, droit) ont été relus dans le texte, pas joués avec un vrai contenu d'autrui.
+- **Un cas à trancher (COORD → Chef)** : `verlauf_anhaengen` laisse un Mitarbeiter ajouter à l'historique une ligne d'un domaine qui n'est pas le sien (paie, par exemple). La ligne porte toujours son propre nom : il ne peut signer pour personne. Fermer demanderait de lister les domaines que l'app Mitarbeiter écrit.

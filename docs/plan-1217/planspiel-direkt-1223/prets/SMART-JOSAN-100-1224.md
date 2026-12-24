@@ -121,7 +121,7 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 
 <!-- Z0-ANFANG -->
 ## Part de Z0 : les seize profils, matin et soir, la mesure, « Heute » de Josan (V5 §4.3, §5, §12)
-Lot f02fca3295a (`c4/z0-josan-profile-1224`, sur zug10). « Vu » = dans l'app montée au banc, monde inventé, clés de la production ; la carte de chaque geste lue, jamais envoyée. Pas essayé : vraie base, vrai téléphone, vrai « Ja » du lot.
+Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans l'app montée au banc, monde inventé, clés de la production ; la carte de chaque geste lue, jamais envoyée. Pas essayé : vraie base, vrai téléphone, vrai « Ja » du lot.
 
 | Quoi | En ligne | Ce lot | Vu | Ce qui manque |
 |---|---|---|---|---|
