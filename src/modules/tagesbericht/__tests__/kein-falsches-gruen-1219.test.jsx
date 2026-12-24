@@ -142,7 +142,10 @@ describe("⑥ lot B · écrans", () => {
     expect(q).toContain("{...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;");
   });
   it("Rückzahlungen : Durchführung non lue → plus de « alles sauber » (sous la clé) ; le Leitstand épinglé n'est pas touché", () => {
-    expect(ohneReiterEmoji(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
+    // A4 23.12 (COORD4) : la bande « Tankbelege fehlen » ne répète plus les noms sous ressourcen:info_1223 — trois compléments nommés, l'expression d'hier rendue mot pour mot ; ni calcul ni droit
+    const ohneInfo = (t) => [[' import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 : qui, combien et depuis quand sont dans la ligne du Zwilling, une seule fois */', ""],
+      ['infoAn() ? tt(ohneBeleg.length === 1 ? "Tankbeleg fehlt" : "Tankbelege fehlen") : ', ""], ["{infoAn() ? null : personen", "{personen"], ["{!infoAn() && personen", "{personen"]].reduce((x, [k, v]) => { expect(x.split(k).length, k).toBe(2); return x.replace(k, v); }, t);
+    expect(ohneReiterEmoji(ohneInfo(lies("src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx")).toBe(execFileSync("git", ["show", `${PROD}:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8"));
     const z = vorMa3Zeilen("LeitstandRueckzahlungen.jsx", lies("src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx"));
     expect(z).toContain("const durchUngelesen = keinFalschesGruenAn() && ((st) => ");
     expect(z).not.toMatch(/useQuery\(/);
@@ -170,10 +173,12 @@ describe("⑥ lot B · écrans", () => {
 
 // A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
 import { ohneUngelesen } from "../../../__tests__/_ohneUngelesen1223.js";   // A4 23.12
-const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
+const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {").replace("fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine", "fp.zuordnungen || [], fuehrerscheine").replace("fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]", "fp.zuordnungen, fp.fuehrerscheine]").replace(' import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";', "").replace("setNurOffen] = useState(() => platzAn());", "setNurOffen] = useState(false);").replace("<Erklaerung>", "").replace("</Erklaerung>", "");   // ressourcen:platz_1223 ; les deux d'avant derniers : voiture pas encore rendue après un départ
 // A4 (23.12) : FahrzeugAkte.jsx — l'affectation à durée limitée se lit dans la fiche ; quatre compléments nommés, remis mot pour mot avant la comparaison.
 const ohneBefristet = (s) => [["import { berlinTag, heuteIso } from", "import { berlinTag } from"], [", befristetZugeordnet } from", " } from"], [" const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12", ""],
-  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
+  [' : befristet ? tt("kein fester Fahrer") : tt("frei")}</b>{befristet && <small>{tt("bis")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt("eine Person")}</small>}</div>', ' : tt("frei")}</b></div>'],
+  // 24.12.2026 (C4, tranché par COORD4) : « + 68 » seul ne dit pas de quoi il parle ; la ligne dit « + 68 weitere », avec ou sans clé.
+  ['{abweichungen.length - 8} {tt("weitere")}</div>', '{abweichungen.length - 8}</div>']].reduce((t, [a, b]) => t.replace(a, () => b), s);
 describe("⑦ clé AUS · chaque fichier touché, ligne à ligne contre 1ec2cda549", () => {
   const DATEIEN = [
     "src/modules/tagesbericht/components/ZieleTeam.jsx", "src/modules/tagesbericht/components/LernVorschlaege.jsx",

@@ -65,7 +65,7 @@ describe("« Profil wählen » sous la feuille critique", () => {
     expect(klassen(SCHIRM, /class="([^"]+)"/g).filter((x) => !["pw-h1-gold", "pw-zug"].includes(x))).toEqual(q);
   });
   it("toute règle des écrans de démarrage est dans la feuille critique", () => {
-    const da = new Set(GEN.regeln), start = alleSchluessel(voll).filter((k) => /\.(pw-|kmo-|boot\b|boot-|laedt|wtoast\b|toasts?\b)/.test(k.replace(/\[[^\]]*\]/g, "")));   // la valeur d'un attribut ([data-anker="auditmappe.laedt"]) n'est pas une classe
+    const da = new Set(GEN.regeln), start = alleSchluessel(voll).filter((k) => /\.(pw-|kmo-|boot\b|boot-|laedt|wtoast\b|toasts?\b)/.test(k.replace(/\[[^\]]*\]/g, "")));   // les noms de classe, pas la valeur d'un attribut (« auditmappe.laedt »)
     expect(start.length).toBeGreaterThan(60); expect(start.filter((k) => !da.has(k))).toEqual([]);   // manque → node scripts/c2-vitesse/start-schirme.mjs --sammeln f.json, puis css-kritisch.mjs --dazu f.json
   });
 });

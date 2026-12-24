@@ -238,6 +238,14 @@ function preuvePaie(champ) {
   return new RegExp("\\b" + champ + "\\b").test(ligne);
 }
 
+/** Champs remplis par une SOURCE nommée : le lecteur de Josan reçoit `q[nom]`, et la clef est le nom d'une méthode (`async nom() {`), que la
+ *  moisson des clefs ne lit pas. Chacun est nommé avec le fichier de sa source, et la source est RELUE. 24.12.2026 */
+const QUELLEN_METHODEN = new Map([["maVerfuegbar", "src/modules/assistent/wissen/fragen-quellen/kommunikation.js"]]);
+function preuveQuelle(champ) {
+  const p = QUELLEN_METHODEN.get(champ);
+  return !!p && existsSync(join(RACINE, p)) && new RegExp("^\\s*async " + champ + "\\s*\\(", "m").test(readFileSync(join(RACINE, p), "utf8"));
+}
+
 function gardesSurChampFantome(ecrits) {
   const out = [];
   for (const f of FICHIERS) {
@@ -246,7 +254,7 @@ function gardesSurChampFantome(ecrits) {
       const t = l.trim();
       if (t.startsWith("//") || t.startsWith("*")) return;
       for (const m of l.matchAll(/\.\s*([a-zA-Z_$][\w$]*)\s*(?:\|\||\?\?)\s*(?:\{\s*\}|\[\s*\])/g)) {
-        if (ecrits.has(m[1]) || ETRANGERS.has(m[1]) || preuveServeur(m[1]) || preuvePaie(m[1])) continue;
+        if (ecrits.has(m[1]) || ETRANGERS.has(m[1]) || preuveServeur(m[1]) || preuvePaie(m[1]) || preuveQuelle(m[1])) continue;
         out.push(court(f) + ":" + (i + 1) + " champ « " + m[1] + " » — " + t.slice(0, 90));
       }
     });

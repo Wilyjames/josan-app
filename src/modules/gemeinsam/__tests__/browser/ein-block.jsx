@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { faltenOeffnenFuer } from "../../../../lib/hotfixEntlasten1215.js";
 import EinBlock from "../../EinBlock.jsx"; import { ImBlock, InsBlock } from "../../ImBlock.jsx"; import { INFO_UNTEN } from "../../../../lib/infoUnten1223.jsx";
+import DispoInsBlock from "../../../einsatzsteuerung/components/DispoInsBlock.jsx";
 import GanzUnten from "../../GanzUnten.jsx";
 import { EIN_BLOCK } from "../../einBlock.js";
 
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")).render(
     <ImBlock id="zwilling.x" meta={{ art: "gut", satz: "Alles da" }} sonst={<p data-testid="alt">alt</p>}><p>Alles da</p></ImBlock>
     <div data-mitte=""><ImBlock id="zwilling.y" meta={{ art: "befund", zahl: 1, satz: "Mitten im Schirm" }} sonst={<p data-testid="mitte">Mitten im Schirm</p>}><p>Mitten im Schirm</p></ImBlock></div>
     <InsBlock id="b" titel="Zweite" rang={2}><p data-testid="zweite">zweite</p></InsBlock><InsBlock id="a" titel="Erste" zahl={40} rang={1}><p data-testid="erste"><i data-anker="tief">erste</i></p></InsBlock>
+    {q.get("warnt") ? <DispoInsBlock k="qualitaet" titel="Planungsqualität" zahl={9} punkte={[{ ebene: "verboten", anzahl: 5, text: "TÜV abgelaufen" }, { ebene: "warnung", anzahl: 3, text: "Krank" }, { ebene: "datenlage", anzahl: 1, text: "Entfernung" }]}><p data-testid="warnt">5 × TÜV abgelaufen</p></DispoInsBlock> : null}
     <GanzUnten anker="ln.lage-zuerst" satz="4 fehlen" zahl={2} zuerst="Testdorf fehlt"><button data-anker="ziel">Los</button></GanzUnten>
     <EinBlock view={q.get("view") || "ln"} josan={josan} onLage={() => {}} onSpaeter={() => { window.spaeter += 1; }} />
   </div>);

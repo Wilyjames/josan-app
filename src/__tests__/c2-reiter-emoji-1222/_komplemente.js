@@ -8,7 +8,7 @@
 //  lève (« complément inconnu ») : la garde tombe. Rien n'est lu en base ; aucune paie.
 // ============================================================
 import { MA_TELEFON_APP } from "../ma-telefon-1223/_komplementeApp.js"; import { LESEJOURNAL_APP, ohneLesejournal } from "../c2-konzept-rechte-1222/_komplementeLesejournal.js";
-import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
+import { ohneLohnBand } from "../zwilling-lohn-1223/_komplemente.js"; import { ohneVerbunden } from "../smart-verbunden-1223/_komplementeVerbunden.js";
 const IMP = (rel) => ` import { reiterEmoji } from "${rel}/ohneEmoji1222.js";`;
 export const REITER_HOTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze({ imp: IMP("../lib"), reiter: Object.freeze(["📍 ", "📷 ", "📉 ", "⚖️ ", "📄 ", "🏗 ", "🏢 "]) }),
@@ -75,8 +75,8 @@ export const BAND_PLAN = Object.freeze([
   ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
 ].map((p) => Object.freeze(p)));
 export function ohneBandPlan(text, pfad) {
-  const t = String(text);
-  if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return t;
+  if (!norm(pfad).endsWith("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx")) return String(text);
+  const t = ohneLohnBand(String(text));   // Z1 (23.12, zwilling:nach_planspiel_1223, AUS)
   const n = BAND_PLAN.map(([neu]) => t.split(neu).length - 1);
   if (n.every((x) => x === 0)) return t;
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);

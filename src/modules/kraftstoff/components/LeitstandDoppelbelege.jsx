@@ -16,7 +16,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import { kraftstoffRepository } from "../repository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // repris de fix/luecken-fehlertexte-k1b
 import { darfDoppelbelegFreigeben } from "../logic.js";
 
 const DOPPELVERSUCHE_QK = ["kraftstoff", "doppelversuche"];
@@ -28,7 +28,7 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
   const q = useQuery({ queryKey: DOPPELVERSUCHE_QK, queryFn: () => kraftstoffRepository.doppelVersuche() });
   const [busy, setBusy] = useState(null);
   const liste = Array.isArray(q.data) ? q.data : [];
-  if (!liste.length) return null;
+  if (!liste.length) return <LeseFehlerHinweis quelle={FUELREQ_KEY} fehler={q.isError} onErneut={() => q.refetch()} className="hint" text={tt("Die doppelten Tankbelege konnten nicht geladen werden.")} />;   // rien si la lecture a réussi
   const darf = darfDoppelbelegFreigeben(drole, schreibRechte);
   const fertig = () => {
     qc.invalidateQueries({ queryKey: DOPPELVERSUCHE_QK });

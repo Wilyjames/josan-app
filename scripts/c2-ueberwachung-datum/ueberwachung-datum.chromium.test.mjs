@@ -103,7 +103,7 @@ describe("I163d · fix:v2_ueberwachung_datum_1219 — Überwachung : TT.MM.JJJJ 
   });
   it("AUS (absente, \"aus\", \"AUS\", \"\", false) : la page identique à l'octet ; dates sans année comme avant", () => {
     for (const n of AUS_N) expect(sha(ERG.r[n].html), n).toBe(sha(ERG.r.absente.html));
-    expect(sha(ERG.r.absente.html)).toBe("d5a6880a2cb28d0b");   // le sha du code d'AVANT le correctif, remesuré par RACCORD sur la tête fd4be69fb7 SANS le patch (UTC et Berlin) ; 33e82b0ed797829d sur bb612c980c
+    expect(sha(ERG.r.absente.html)).toBe("cf55ea891f5828aa");   // 24.12 : relevé contre d5a6880a2cb28d0b, deux écarts voulus : « Mein Überblick » au lieu de « Mein Zwilling », et la tâche « zwilling-tag-vorbei » (« 9 am Server ») ; avant : le sha du code d'AVANT le correctif, remesuré par RACCORD sur la tête fd4be69fb7 SANS le patch (UTC et Berlin) ; 33e82b0ed797829d sur bb612c980c
     expect(ERG.r.absente.html).toContain("Stand Fr 18.12., 19:00");   // html : l’en-tête est en capitales par le CSS (innerText)
     expect(ERG.r.absente.text).toContain("Letzte Meldung eines Browsers: Fr 18.12., 18:30");
   });

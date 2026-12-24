@@ -29,7 +29,7 @@
 import { amStueck, PAUSE } from "./inRuhe.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js"; import { sichereGruende } from "../../modules/verwaltung/medizinUrteil.js";
-import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
+import { ruheFuerAnfrage } from "../assistent/ruheAnfrage.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
 import { maByName, netMinutes } from "../lohn.js"; import { schalterAn } from "../schalterKarte.js"; import { ARBZG_STRENG } from "../arbzgSchreiben.js";
@@ -174,8 +174,8 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
       // se lit dans `fakten.schein`, il n'écarte plus. On ne PROPOSE pas qui n'a
       // ni titre ni cette fonction ; il reste dans la liste de l'écran.
       // Règle du Chef (18.12., une seule partout le 23.12.) : proposé sauf si l'app, avec ses réglages, le dit gesperrt (la porte l'a déjà
-      // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, le brouillon d'hier.
-      if (!jeNachRegler && (fremd.has(name))) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null && !jeNachRegler) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
+      // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, seul qui n'a ni titre ni fonction reste dehors.
+      if (!jeNachRegler && fremd.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null && !jeNachRegler) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
         ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;

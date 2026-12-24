@@ -26,7 +26,7 @@ beforeEach(async () => {
   setDemo(true);
   setVerlaufAkteur({ name: "Proprietaire", rolle: "master" });
   await sSet(FUHRPARK_KEY, welt());
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["Date"] });   // la date seule : la clôture respire entre deux semaines (dokumentation/repository.js, luft), un setTimeout figé ne reviendrait jamais
   vi.setSystemTime(new Date(2027, 1, 3, 9, 0));
   const a = await abschlussRepository.schliessen({ monat: "2026-11", schnappschuss: {},
     akteur: "Proprietaire", rolle: "master", notiz: "banc r33" });

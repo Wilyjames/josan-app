@@ -50,7 +50,7 @@ const IMP = 'import { kennungText, kennungTitel } from "./ohneIdNull.js"; /* K-O
 const DATEIEN = { Teile: "Teile.jsx", V2Dossier: "V2Dossier.jsx", V2Krise: "V2Krise.jsx", V2WochenplanBand: "V2WochenplanBand.jsx", V2StadtSchicht: "stadt/V2StadtSchicht.jsx" };
 const QUELLE = (n) => path.join(ANSICHT, DATEIEN[n]);
 // le fichier « avant » à côté de sa source (mêmes imports relatifs) : ansicht/Teile.vorher-…, ansicht/stadt/V2StadtSchicht.vorher-…
-const VORHER_DATEI = (n) => QUELLE(n).replace(/\.jsx$/, ".vorher-ohne-id-1219.jsx");
+const VORHER_DATEI = (n) => QUELLE(n).replace(/([^/]+)\.jsx$/, ".$1.vorher-ohne-id-1219.jsx");   // 23.12 : nom avec un point devant — les bancs qui balaient src à ce moment-là (gate-sweep, flex-zeilen) ne lisent pas une copie provisoire
 const TEILE = QUELLE("Teile");
 
 // R3 (K-REVUE-2) : le texte d'attente du Wochenplan (l.54).

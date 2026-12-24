@@ -1,12 +1,12 @@
 // PLANSPIEL 1222 · ville-passation (K5) — l'étage « Was hat es gebracht » : une décision suivie de la prévision jusqu'à l'euro, sept pièces
 // dessinées à la suite (audit AU-8.7). Une porte fermée = ce qui manque. Le reste d'une décision à moitié faite se reprend ici, par la
 // main existante, qui relit tout et refuse ce qui est déjà fait (AU-8.5).
-import { Suspense, useEffect, useRef, useState } from "react"; import { appFaul as faul } from "../../../../v2/kern/appFaul.js";
+import { useEffect, useRef, useState } from "react"; import { appFaul as faul } from "../../../../v2/kern/appFaul.js";
 import { Huelle, Kiste, Mensch, P, blatt } from "./bau.jsx";
 import { NG } from "./modell.js";
 import { faelleAus } from "./wirkung.js";
 
-const Gesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });
+const Gesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });   // un morceau qui manque après une pose : la page se recharge, la ville reste debout
 const FARBE = { fertig: "#7FF0CC", hier: "#C9B8FF", offen: "#5B7588", fehlt: "#FFD08A", ungelesen: "#5B7588" };
 const WORT = { fertig: "belegt", hier: "wartet auf Antwort", offen: "kommt danach", fehlt: "fehlt", ungelesen: NG };
 /** Le meuble dit la pièce : tableau de prévision, dossier remis, réponse, lit de contrôle, chantier, preuve, caisse. */
@@ -46,7 +46,7 @@ export default function Wirkung({ laden, schichten, zelleIn = null, heute, hand 
         {c.rest ? <div className="vp-wieder" data-vp-rest=""><h5>Nur zum Teil gemacht</h5>
           <p><b>Fertig, bleibt so:</b> {c.rest.fertig.join(", ") || "nichts"}.</p>{c.rest.fehler.length ? <p data-eng=""><b>Hier hielt es an:</b> {c.rest.fehler.join(", ")}.</p> : null}{c.rest.still.length ? <p><b>Steht still:</b> {c.rest.still.join(", ")}.</p> : null}
           <p className="vp-leise">Mach nur den Rest. Vor jedem Schritt wird neu gelesen. Was schon fertig ist, wird nicht noch einmal gemacht.</p></div> : null}
-        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Suspense fallback={null}><Gesten objekt={c.objekt} onFertig={() => setTimeout(() => { setRunde((n) => n + 1); if (nachher) nachher(); }, 1200)} /></Suspense> : null}
+        {hand && c.objekt && (c.rest || !c.objekt.besetzt) ? <Gesten objekt={c.objekt} onFertig={() => setTimeout(() => { setRunde((n) => n + 1); if (nachher) nachher(); }, 1200)} /> : null}
       </aside>
     </div>{ohne}
   </div>;

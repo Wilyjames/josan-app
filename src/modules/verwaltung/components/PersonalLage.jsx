@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso, isoDay, revDate } from "../../../lib/dates.js";
+import { useAbgelehnt } from "../../../lib/leseAbgelehnt.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 import { useAntraegeLage } from "../personalLageLesen.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import LageZuerst from "../../gemeinsam/LageZuerst.jsx";
@@ -120,6 +121,7 @@ export default function PersonalLage({ view, vw, med = false, mitarbeiter = [], 
 
 /** Abwesenheiten : tout vient de l'écran, aucune lecture de plus. */
 export function AbwesenheitenLage({ liste, heuteWeg, antraege, weeks, mitarbeiter = [], heute, gelesen = true, drole = "", freigabeDarf = false, auDarf = false }) {
+  useAbgelehnt("state:antraege", !(antraege || []).length);   // MA-1 24.12 : leer, weil abgelehnt ≠ « niemand abwesend » ; der Schirm fragt den Lesestand selbst
   const freigaben = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), enabled: personalLageAn() }).data || null;   // dieselbe Liste wie der Block darunter
   const lage = useMemo(() => (personalLageAn() ? abwesenheitLage({ liste, heuteWeg, antraege: antraege || [], freigaben, gelesen, heute: heute || heuteIso(), uhrzeit: uhrBerlin(),
     gesamt: mitarbeiter.filter((m) => m && !m.deletedAt).length, schichten: planEinsaetze(weeks || []), au: krankOhneAU(antraege || [], heute || new Date()) }) : null),
@@ -129,7 +131,9 @@ export function AbwesenheitenLage({ liste, heuteWeg, antraege, weeks, mitarbeite
 
 /** Stammdaten. `kontaktLesbar` : le profil écrit les fiches, rien ne lui est masqué. */
 export function StammLage({ sd, weeks = [], vw, qualis = null, kontaktLesbar = false, drole = "" }) {
-  const an = personalLageAn() && !!vw && !vw.laedt && !vw.lesefehler && !!sd;
+  useAbgelehnt("app:stammdaten", !(sd && (sd.mitarbeiter || []).length)); useAbgelehnt("state:verwaltung", !!(vw && vw.ohneWert));   // MA-1 24.12 : leer, weil abgelehnt ≠ leer
+  const ungelesen = !!useLeseFehler("state:verwaltung") && !!(vw && vw.ohneWert);
+  const an = personalLageAn() && !!vw && !vw.laedt && !vw.lesefehler && !ungelesen && !!sd;
   const lage = useMemo(() => {
     if (!an) return null;
     const heute = heuteIso(), schichten = planEinsaetze(weeks);

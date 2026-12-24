@@ -66,7 +66,7 @@ export default function StoppEmpfang({ porten = null }) {
       const ruf = typeof d.ruf === "string" ? d.ruf : "", an = e.source;
       if (d.art === "stopp-lesen") { lesen(P).then((r) => sag(an, standNachricht(r, ruf, Date.now(), wasVon))); return; }
       const r = stoppWahl(d);
-      if (offen.current) return sag(an, antwort(ruf, "abgelehnt", "In der App ist schon ein Stopp offen. Bitte zuerst dort abschließen."));
+      if (offen.current) return sag(an, antwort(ruf, "abgelehnt", "In der App ist schon eine solche Frage offen. Bitte zuerst dort abschließen."));
       if (!r.ok) return sag(an, antwort(ruf, "abgelehnt", r.grund));
       const x = { wahl: r.wahl, an, fertig: false }; offen.current = x; setAuf(x); sag(an, antwort(r.wahl.ruf, "offen", "Die Frage ist in der App offen. Noch ist nichts geändert."));
     };

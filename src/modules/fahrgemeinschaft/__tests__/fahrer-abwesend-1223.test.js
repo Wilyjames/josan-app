@@ -74,6 +74,15 @@ it("le Plan du passager : sa cloche encore debout, ce jour, ce conducteur ; sino
   expect(fahrerFehltLaut(l, H, ["Neue Fahrerin"])).toBe(false);
   expect(fahrerFehltLaut([], H, ["Probe Eins"])).toBe(false); expect(fahrerFehltLaut([{ id: "x" }], H, [""])).toBe(false);
 });
+it("une Fahrt saisie au bureau (« Neue Fahrt ») : ses passagers l'apprennent aussi, une seule fois si elle est aussi confirmée", async () => {
+  uhr(); an(); const hand = (id, fahrerId) => ({ id, datum: H, baustelle: "Probe Lager", abfahrtZeit: "05:20", fahrerId, fahrerName: "Probe Eins", mitfahrer: [{ maId: "p7", name: "Probe Sieben" }] });
+  await sSet("state:fahrgemeinschaften", { fahrgemeinschaften: [] }); await sSet("state:fahrgemeinschaft", { fahrten: [hand("h1", "p1"), hand("h2", "p8")] });
+  const glocke = { sende: vi.fn(async () => {}), zurueckziehenAlle: vi.fn(async () => {}) };
+  expect(await fahrerAbwesendFolge("an", KRANK, { glocke })).toEqual({ gemeldet: 2 });
+  expect(glocke.sende.mock.calls.map(([g]) => g.an)).toEqual(["dispo:fahrgemeinschaft", "ma:p7"]);
+  await sSet("state:fahrgemeinschaften", { fahrgemeinschaften: [LISTE[1]] }); glocke.sende.mockClear();
+  await fahrerAbwesendFolge("an", KRANK, { glocke }); expect(glocke.sende.mock.calls.map(([g]) => g.an)).toEqual(["dispo:fahrgemeinschaft", "ma:p2", "ma:p3"]);
+});
 it("refusée puis remise « → offen » : qui a lu « fährt doch » lit « Fahrer noch offen » ; qui n'a jamais rien reçu ne reçoit rien", async () => {
   const nein = { ...KRANK, status: "abgelehnt" }, auf = { ...KRANK, status: "eingereicht" };
   expect([fahrerWiederOffen(nein, auf), fahrerWiederOffen({ ...KRANK, status: "storniert" }, auf), fahrerWiederOffen(KRANK, auf), fahrerWiederOffen(nein, KRANK), fahrerWiederOffen(auf, auf), fahrerWiederOffen(null, auf), fahrerWiederOffen(nein, null)]).toEqual([true, true, false, false, false, false, false]);
