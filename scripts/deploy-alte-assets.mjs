@@ -25,13 +25,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { deltaName, deltaDatei, deltaSchreiben, DELTA_AB_BYTES } from "./lib/asset-delta.mjs";
 
 export const ZIELE = Object.freeze({
   produktion: { basis: "https://josan-cockpit.de", config: "wrangler.jsonc" },
   staging: { basis: "https://josan-app-staging.josan-cockpit.workers.dev", config: "wrangler.staging.jsonc" },
 });
 export const MAX_GENERATIONEN = 2;
+/** START-DIFFERENZ 24.12.2026 : les gros fichiers (ceux dont le téléphone ne recharge que la différence) restent plus longtemps :
+ *  un téléphone ouvert une fois par jour a souvent plusieurs mises en ligne de retard. docs/schalter/start-differenz-1224.md */
+export const DELTA_GENERATIONEN = 12;
 export const GEERBT_DATEI = "assets-geerbt.json";
 const NOTIZ = ".alte-assets-uebernommen.json";   // dans dist/ : ce que CE passage a recopié
 
@@ -51,15 +56,43 @@ export function buildAssetsAusSw(text) {
 }
 
 /** Pur : la carte { "/assets/x": generation } à reprendre, sans les fichiers du nouveau build. */
-export function zuUebernehmen({ neu = [], vorher = [], geerbtVorher = {} }) {
-  const hat = new Set(neu);
+export function zuUebernehmen({ neu = [], vorher = [], geerbtVorher = {}, gross = [] }) {
+  const hat = new Set(neu), lang = new Set(gross);
+  const grenze = (f) => { const n = deltaName(f); return n && lang.has(n.stamm) ? DELTA_GENERATIONEN : MAX_GENERATIONEN; };
   const karte = {};
   for (const [f, g] of Object.entries(geerbtVorher || {})) {
     const n = (+g || 0) + 1;
-    if (n <= MAX_GENERATIONEN && typeof f === "string" && f.startsWith("/assets/") && !f.includes("..") && !hat.has(f)) karte[f] = n;
+    if (typeof f === "string" && f.startsWith("/assets/") && !f.includes("..") && !hat.has(f) && n <= grenze(f)) karte[f] = n;
   }
   for (const f of vorher) if (!hat.has(f)) karte[f] = 1;
   return karte;
+}
+
+/** Pur : la liste DELTA_STAEMME d'un sw.js étampé ; [] si absente. */
+export function deltaStaemmeAusSw(text) {
+  const m = /const DELTA_STAEMME = (\[[^\]]*\])/.exec(String(text || ""));
+  try { const l = m && JSON.parse(m[1]); return Array.isArray(l) ? l.filter((x) => typeof x === "string") : []; } catch { return []; }
+}
+
+/** START-DIFFERENZ : écrit `<neuf>.von-<empreinte>.br` pour chaque gros fichier neuf et chaque version reprise. Rend un bilan. */
+export function differenzen({ dist, neu, karte, gross }) {
+  const da = new Set(gross), brotli = (b) => zlib.brotliCompressSync(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_LGWIN]: 24, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: b.length } });
+  const alte = new Map(); for (const f of Object.keys(karte)) { const n = deltaName(f); if (n && da.has(n.stamm)) alte.set(n.stamm, [...(alte.get(n.stamm) || []), [f, n.marke]]); }
+  const geschrieben = [];
+  for (const f of neu) {
+    const n = deltaName(f); if (!n || !alte.has(n.stamm)) continue;
+    const roh = fs.readFileSync(path.join(dist, f)); if (roh.length < DELTA_AB_BYTES) continue;
+    const ganz = fs.existsSync(path.join(dist, f + ".br")) ? fs.statSync(path.join(dist, f + ".br")).size : zlib.gzipSync(roh).length;
+    for (const [alt, marke] of alte.get(n.stamm)) {
+      const p = path.join(dist, alt); if (!fs.existsSync(p)) continue;
+      const vor = fs.readFileSync(p); if (vor.length < roh.length / 3 || vor.length > roh.length * 3) continue;   // même nom, autre fichier
+      const kurz = deltaSchreiben(vor, roh); if (kurz.length > roh.length / 3) continue;
+      const d = brotli(kurz);
+      if (d.length > ganz * 0.7) continue;   // presque rien de commun : le fichier entier
+      const ziel = deltaDatei(f, marke); fs.writeFileSync(path.join(dist, ziel), d); geschrieben.push(ziel);
+    }
+  }
+  return geschrieben;
 }
 
 /** Pur : une réponse acceptable pour un fichier repris. */
@@ -89,7 +122,7 @@ export async function uebernehmen({ dist, basis, holen = globalThis.fetch, log =
   const assetsDir = path.join(dist, "assets");
   const notiz = path.join(dist, NOTIZ);
   aufraeumen(dist);   // 1)
-  const neu = buildAssetsAusSw(fs.readFileSync(path.join(dist, "sw.js"), "utf8"));
+  const swNeu = fs.readFileSync(path.join(dist, "sw.js"), "utf8"), neu = buildAssetsAusSw(swNeu), gross = deltaStaemmeAusSw(swNeu);
   if (!neu || !neu.length) throw new Error("dist/sw.js sans BUILD_ASSETS étampé — compiler d'abord (npm run build).");
   // 2) le site en service : sa liste, et ce qu'il avait lui-même repris
   const frisch = { cache: "no-store" };
@@ -102,24 +135,26 @@ export async function uebernehmen({ dist, basis, holen = globalThis.fetch, log =
     const g = await holen(basis + "/" + GEERBT_DATEI + "?frisch=" + Date.now(), frisch);
     if (antwortTaugt(g)) { const j = await g.json(); if (j && typeof j === "object" && !Array.isArray(j)) geerbtVorher = j; }
   } catch { /* premier passage : aucune génération plus ancienne */ }
-  const karte = zuUebernehmen({ neu, vorher, geerbtVorher });
+  const karte = zuUebernehmen({ neu, vorher, geerbtVorher, gross });
   // 3) on recopie ; un fichier introuvable là-bas est signalé, jamais remplacé par du HTML
   const geholt = [], fehlt = [];
-  for (const f of Object.keys(karte)) {
+  const reihe = Object.keys(karte), einer = async (f) => {
     const ziel = path.join(dist, f);
-    if (!ziel.startsWith(assetsDir + path.sep)) { fehlt.push(f); continue; }
-    if (fs.existsSync(ziel)) continue;
+    if (!ziel.startsWith(assetsDir + path.sep)) { fehlt.push(f); return; }
+    if (fs.existsSync(ziel)) return;
     let r = null;
     try { r = await holen(basis + f); } catch { r = null; }
-    if (!antwortTaugt(r)) { fehlt.push(f); delete karte[f]; continue; }
+    if (!antwortTaugt(r)) { fehlt.push(f); delete karte[f]; return; }
     fs.mkdirSync(path.dirname(ziel), { recursive: true });
     fs.writeFileSync(ziel, Buffer.from(await r.arrayBuffer()));
     geholt.push(f);
-  }
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { while (reihe.length) await einer(reihe.shift()); }));
+  const deltas = differenzen({ dist, neu, karte, gross });
   fs.writeFileSync(path.join(dist, GEERBT_DATEI), JSON.stringify(karte, null, 0));
-  fs.writeFileSync(notiz, JSON.stringify(geholt));
-  log(`✓ alte Assets : ${geholt.length} repris (${Object.keys(karte).length} au total sur ${MAX_GENERATIONEN} générations), ${fehlt.length} introuvables`);
-  return { geholt, fehlt, karte };
+  fs.writeFileSync(notiz, JSON.stringify([...geholt, ...deltas]));
+  log(`✓ alte Assets : ${geholt.length} repris (${Object.keys(karte).length} au total sur ${MAX_GENERATIONEN} générations, ${DELTA_GENERATIONEN} pour les gros), ${fehlt.length} introuvables, ${deltas.length} différences`);
+  return { geholt, fehlt, karte, deltas };
 }
 
 const istHaupt = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
