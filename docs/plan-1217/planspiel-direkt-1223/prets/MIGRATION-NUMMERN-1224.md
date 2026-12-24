@@ -117,3 +117,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007400 | glocke_einspringen_vertretung_1224 (« kann einspringen » : sans l auteur de la demande, la cloche passe par glocke_empfaenger, la Vertretung la reçoit) | Z4 |
 
 **Prochain libre : 20261224007500**
+
+| 20261224007500 | eigen_teil_1224 (la part propre : `app_state_ma_ich`, `app_state_eigen_ist`, `app_state_ohne_mein`, `app_state_ma_wkarte_sicht`, `app_state_ma_projektion`, `app_state_eigen_lesen_sql` ; même réponse) | Z1 |
+
+**Prochain libre : 20261224007600**
