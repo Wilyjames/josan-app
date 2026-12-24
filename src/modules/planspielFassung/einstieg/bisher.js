@@ -52,9 +52,9 @@ export function bisherOeffnen(ort, fenster = window, { an = bisherAn, warten = (
     if (!ziel.titel && !ziel.knopf && !ziel.geste && !ziel.ort) return "";
     const e = await bis(() => stelleVon(ziel, tor()), 45000, warten); if (!e) return "stelle";
     // l'ancienne ville se redessine encore quand ses données arrivent : elle pousse l'endroit plus bas, ferme le bâtiment ou oublie le bouton pressé. L'endroit tient
-    // jusqu'à 2,4 s de calme ; dès que la personne touche l'écran, plus rien ne bouge sans elle
+    // jusqu'à 6 s de calme (30 s au plus) ; dès que la personne touche l'écran, plus rien ne bouge sans elle
     let hand = false; const merk = () => { hand = true; }, GESTEN = ["pointerdown", "wheel", "touchstart", "keydown"]; GESTEN.forEach((g) => d.addEventListener?.(g, merk, true));
-    const halten = async (schritt) => { for (let ruhe = 0, i = 0; ruhe < 8 && i < 60 && !hand; i += 1) { ruhe = schritt() ? 0 : ruhe + 1; await warten(300); } };
+    const halten = async (schritt) => { for (let ruhe = 0, i = 0; ruhe < 20 && i < 100 && !hand; i += 1) { ruhe = schritt() ? 0 : ruhe + 1; await warten(300); } };
     try {
       if (ziel.titel) { let oben = null; const hoehe = (x) => Math.round(x.getBoundingClientRect?.().top ?? 0); await halten(() => { const x = stelleVon(ziel, tor()); if (!x) return true; if (oben !== null && Math.abs(hoehe(x) - oben) < 5) return false; x.scrollIntoView({ block: "start" }); oben = hoehe(x); return true; }); return ""; }
       e.scrollIntoView({ block: "center" }); if (!ziel.ort) { e.click(); return ""; }
