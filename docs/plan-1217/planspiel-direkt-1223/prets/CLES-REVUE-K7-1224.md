@@ -2,7 +2,7 @@
 
 **Comparé** : tout le code du train 34 (`c4/zug34-stand-2055` @ a90c67d6f97 : app, serveur, ville) contre la carte de production de 18:00 (`CLES-PROD-1800.json`, 2 535 entrées, dont 2 453 allumées).
 **Reste** : 191 noms du code qui n'étaient pas allumés à 18:00. La plupart ne sont pas des interrupteurs (profils, sortes de cloches, noms de tables). Les autres ont une raison déjà écrite dans `CLES-PAS-ALLUMEES.md` ou `CLES-ETEINTES-1223.md`, sauf celles ci-dessous.
-**Déjà retirées d'ici** : les 17 clés dont le nom est écrit comme allumé avec les trains 29, 31 et 33.
+**Déjà retirées d'ici** : les 16 clés dont le nom est écrit comme allumé avec les trains 29, 31 et 33.
 **Pas vu** : la carte après 18:00. Les 6 clés du train 32 n'ont leur nom nulle part sur le bus : une ligne ci-dessous peut donc être déjà allumée. À comparer avant d'allumer.
 
 ## 1. Finies, avec OUI d'écran, sans raison d'être éteintes
@@ -31,3 +31,8 @@
 
 ## 4. Seulement dans des essais : pas des clés à allumer
 `autopilot:lohn_1214`, `autopilot:paie_1214`, `autopilot:selbst_1214`, `concept:v2_zugang_1219`, `planspiel:innen_motor_1218`, `planspiel:v2_folgen_1222`. `chat:bilanz` vaut « server » : elle est active.
+
+## 5. Les noms sans date, relus aussi
+- `dokumente:kontrolle_vorbereiten` : allumée à 18:44 (« ein »), après le oui du Chef (SYNCHRO-COORD2, 18:44).
+- `komm:weitergabe_…`, `komm:quittung_erinnern`, `komm:rueckgabe_erinnern`, `komm:vertretung_glocke`, `komm:glocke_erloeschen` : des règles de l'autopilote avec un niveau (migration 20261214190000), pas des interrupteurs.
+- `komm:antraege_ansicht` vaut « eigene » : c'est un réglage, il est actif.
