@@ -42,7 +42,7 @@ const mit = (wissen, data = {}) => ({ ...WELT, wissen, data: { ...WELT.data, ...
 
 it("les neuf phrases du catalogue ont une carte ; AUS : rien", async () => {
   const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz; const lesen = { todos: async () => [], antraege: async () => [], fuhrpark: async () => ({ fahrzeuge: [], protokolle: [] }) };
-  for (const [id, g] of [["pers-a1", "dokument"], ["koo-a3", "ablehnen"], ["fz-a3", "termin"], ["fz-a2", "protokoll"], ["qm-a1", "abweichung"], ["fuel-a1", "tank"], ["pers-a4", "urlaub"], ["plan-a9", "krank"], ["mat-a3", "nichterhalten"]]) {
+  for (const [id, g] of [["pers-a1", "dokument"], ["koo-a3", "ablehnen"], ["fz-a3", "termin"], ["fz-a2", "protokoll"], ["qm-a1", "abweichung"], ["fuel-a1", "tank"], ["pers-a4", "urlaub"], ["plan-a9", "krank_eintragen"], ["mat-a3", "nichterhalten"]]) {
     const b = await karte(satz(id), { lesen }); expect(b && b.buero && b.buero.id, `${id} ${satz(id)}`).toBe(g); expect(b.blockiert).toBe(true); expect(grund(b).length).toBeGreaterThan(10);
   }
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl(satz("pers-a1"), { welt: WELT, kontext: M })).toBeNull();
@@ -90,13 +90,13 @@ it("Abweichung : au registre de la Qualität, sur le chantier nommé ; dite sans
   expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts"); expect(grund(await karte("Erfass eine Abweichung zu Hanau"))).toContain("was passiert ist");
 });
 
-it("argent, congé, maladie, matériel : les faits, puis l'écran ; Josan n'écrit rien", async () => {
+it("argent, congé à préparer, matériel : les faits, puis l'écran ; Josan n'écrit rien", async () => {
   const t = await karte("Bereite die Entscheidung über eine Tankanfrage vor.", { welt: mit({ r_kraftstoff: { anfragen: [{ id: "a", maId: "m1", name: "Max Muster", status: "eingereicht", createdAt: "2026-12-20T09:00:00Z", betragVorschlag: 40, schichtInfo: { baustelle: "Hanau", datum: "2026-12-21" } }, { id: "b", maId: "m2", status: "angenommen" }] } }) });
   expect(t.entwurf.zeilen).toEqual([["Offen", "1"], ["Älteste von", "Max Muster"], ["Eingereicht am", "20.12.2026"], ["Fahrt zu", "Hanau, 21.12.2026"], ["Vorschlag", "40,00 €"]]);
   const antraege = async () => [{ id: "u", typ: "urlaub", name: "Max Muster", von: "2026-12-28", bis: "2026-12-30", status: "offen" }, { id: "k", typ: "krank", name: "Erika Beispiel", von: "2026-12-29", bis: "2026-12-29", status: "genehmigt" }];
   const u = await karte("Bereite die Genehmigung eines Urlaubs vor.", { lesen: { antraege } }); expect(u.entwurf.zeilen).toEqual([["Offen", "1"], ["Nächster von", "Max Muster"], ["Zeitraum", "28.12.2026 bis 30.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Hanau"], ["Gleichzeitig abwesend", "Erika Beispiel"]]); expect(JSON.stringify(u)).not.toMatch(/krank/i);
-  const k = await karte("Trag eine Krankmeldung für Max Muster ein, von heute bis Montag"); expect(k.entwurf.zeilen).toContainEqual(["Zeitraum", "23.12.2026 bis 28.12.2026"]);
+  const k = await karte("Trag eine Krankmeldung für Max Muster ein, von heute bis Montag"); expect(k.entwurf.zeilen).toContainEqual(["Zeitraum", "23.12.2026 bis 28.12.2026"]); expect(k.auftrag.schritte[0].porte).toBe("abwesenheitEintragen");   // A6 24.12, ordre du Chef : après le « Ja », Josan l'inscrit (buero-urlaub-1224.test.js)
   const m = await karte("Bearbeite eine Meldung über nicht erhaltenes Material.", { welt: mit({ r_material: { inventar: [], bewegungen: [], rueckgaben: [], nichtErhalten: [{ id: "n", artikel: "Funkgerät", menge: 2, person: "Max Muster", baustelle: "Hanau", datum: "2026-12-21", gemeldetAm: "2026-12-21T08:00:00Z" }] } }) }); expect(m.entwurf.zeilen).toContainEqual(["Älteste", "2 × Funkgerät"]);
-  for (const [b, view] of [[t, "fuel"], [u, "urlaubverw"], [k, "abwesenheiten"], [m, "material"]]) { expect(b.blockiert, view).toBe(false); expect(b.auftrag.stufe).toBe("zeigen"); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe(view); }
+  for (const [b, view] of [[t, "fuel"], [u, "urlaubverw"], [m, "material"]]) { expect(b.blockiert, view).toBe(false); expect(b.auftrag.stufe).toBe("zeigen"); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe(view); }
   expect(grund(await karte("Bereite die Genehmigung eines Urlaubs vor.", { lesen: { antraege: async () => null } }))).toContain("nicht gelesen"); expect(gesendet).toEqual([]);
 });

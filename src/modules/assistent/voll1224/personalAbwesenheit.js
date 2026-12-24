@@ -6,11 +6,13 @@
 //  demande part au service qui décide. Le motif d'une absence ne se dit jamais d'une autre personne.
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
-import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
+import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
 import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
 const UNGELESEN = { halt: "Die Anträge sind nicht gelesen. Es wird nichts geändert." };
+/** Rien d'enregistré n'est pas « pas lu » : le premier Antrag d'une maison neuve doit pouvoir s'écrire. */
+async function antraegeLesen(o) { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }
 const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
 const gehZu = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, text });
 const WORT = Object.freeze({ genehmigt: "genehmigen", abgelehnt: "ablehnen", storniert: "stornieren", eingereicht: "wieder öffnen" });
@@ -61,7 +63,7 @@ const BEISPIEL = Object.freeze({ abgelehnt: (n, w) => `Lehne ${w} von ${n} ab: z
 async function entscheidenLesen(o) {
   const { kopf, grund } = grundTrennen(o.satz), status = statusIm(kopf), k = await kern(), drole = o.kontext.drole, typen = typenIm(kopf), darf = typen.filter((t) => k.darfAbwesenheitEntscheiden(drole, t));
   if (!darf.length) return weitergeben(o, typen[0], k); const p = personenLesen(kopf, o.welt); if (p.halt) return p;
-  const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitraumLesen(kopf, o.jetzt);
+  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return UNGELESEN; const { antragWartetAufEntscheidung } = await import("../../antraege/logic.js"), heute = berlinTag(o.jetzt), v = zeitraumLesen(kopf, o.jetzt);
   const alle = /\balle[nrs]?\b|\bsämtliche/iu.test(kopf), leute = p.personen, meine = (a) => !leute.length || leute.some((x) => (txt(a.maId) && x.maId ? txt(a.maId) === x.maId : klein(x.name) === klein(a.name)));
   const da = roh.filter((a) => a && darf.includes(a.typ) && !a.deletedAt && a.von && meine(a) && (!v || (tage(a).von <= v.bis && tage(a).bis >= v.von))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
   const offen = da.filter((a) => antragWartetAufEntscheidung(a.status)), kuenftig = (s) => da.filter((a) => s.includes(a.status) && (v || tage(a).bis >= heute));
@@ -102,7 +104,7 @@ async function eintragenLesen(o) {
   if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitraumLesen(kopf, o.jetzt), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Josan braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
-  const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
+  const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
   const art = typ === "urlaub" && /\bunbezahlt/iu.test(kopf) ? "Unbezahlt frei" : typ === "urlaub" && /\b(?:fort|weiter)bildung/iu.test(kopf) ? "Fortbildung" : "", offen = [], l = [];
   for (const x of leute) { const f = abwesenheitUeberschneidung(roh, { typ, name: x.name, maId: x.maId || null, von: v.von, bis: v.bis }); if (f) offen.push(`${x.name}, ${ueberschneidungZeitraum(f)}: ${ueberschneidungWort(f)}`); else l.push(x); }
   if (!l.length) return { halt: offen.join(" · "), zeilen }; const sofort = k.darfAbwesenheitEntscheiden(drole, typ);
