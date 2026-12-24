@@ -2,18 +2,19 @@
 import { createRoot } from "react-dom/client";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { faltenOeffnenFuer } from "../../../../lib/hotfixEntlasten1215.js";
-import EinBlock from "../../EinBlock.jsx"; import { ImBlock } from "../../ImBlock.jsx";
+import EinBlock from "../../EinBlock.jsx"; import { ImBlock, InsBlock } from "../../ImBlock.jsx"; import { INFO_UNTEN } from "../../../../lib/infoUnten1223.jsx";
 import GanzUnten from "../../GanzUnten.jsx";
 import { EIN_BLOCK } from "../../einBlock.js";
 
 const q = new URLSearchParams(location.search);
-schalterLeserSetzen(() => (q.get("an") ? { [EIN_BLOCK]: "an" } : {}));
+schalterLeserSetzen(() => (q.get("an") ? { [EIN_BLOCK]: "an", ...(q.get("info") ? { [INFO_UNTEN]: "an" } : {}) } : {}));
 window.oeffnen = faltenOeffnenFuer; window.spaeter = 0;
 const josan = { gelesen: true, anderswo: 3, saetze: q.get("josan") ? [{ id: "a:1", regel: "a", text: "Etwas fehlt", namen: [], schwere: "rot" }] : [] };
 createRoot(document.getElementById("root")).render(
   <div className="content">
     <ImBlock id="zwilling.x" meta={{ art: "gut", satz: "Alles da" }} sonst={<p data-testid="alt">alt</p>}><p>Alles da</p></ImBlock>
     <div data-mitte=""><ImBlock id="zwilling.y" meta={{ art: "befund", zahl: 1, satz: "Mitten im Schirm" }} sonst={<p data-testid="mitte">Mitten im Schirm</p>}><p>Mitten im Schirm</p></ImBlock></div>
+    <InsBlock id="b" titel="Zweite" rang={2}><p data-testid="zweite">zweite</p></InsBlock><InsBlock id="a" titel="Erste" zahl={40} rang={1}><p data-testid="erste"><i data-anker="tief">erste</i></p></InsBlock>
     <GanzUnten anker="ln.lage-zuerst" satz="4 fehlen" zahl={2} zuerst="Testdorf fehlt"><button data-anker="ziel">Los</button></GanzUnten>
     <EinBlock view={q.get("view") || "ln"} josan={josan} onLage={() => {}} onSpaeter={() => { window.spaeter += 1; }} />
   </div>);

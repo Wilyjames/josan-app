@@ -2018,7 +2018,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:40",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
         "komponente": "KautionSchluessel (dans UnterkunftVertraege.jsx:310)",
         "knopf_de": "Buchen"
       },
@@ -2068,7 +2068,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:42",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
         "komponente": "KautionSchluessel",
         "knopf_de": "Ausgeben"
       },
@@ -2109,7 +2109,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:69",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
         "komponente": "KautionSchluessel",
         "knopf_de": "↩ zurück"
       },
@@ -2144,7 +2144,7 @@
         {
           "art": "datei",
           "ziel": "Fotos du protocole (saveFile, id ukprot-…)",
-          "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:45"
+          "fundstelle": "src/modules/unterkunft/components/KautionSchluessel.jsx:59"
         },
         {
           "art": "kv",
@@ -2153,7 +2153,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:46",
+        "datei": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
         "komponente": "KautionSchluessel (protokollSenden)",
         "knopf_de": "Speichern"
       },
@@ -2169,7 +2169,7 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/components/KautionSchluessel.jsx:45",
+        "src/modules/unterkunft/components/KautionSchluessel.jsx:59",
         "src/modules/unterkunft/kautionSchluessel.js:77",
         "src/modules/unterkunft/kautionSchluessel.js:165"
       ],
@@ -3619,8 +3619,8 @@
     },
     {
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:222",
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:232"
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:229",
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:239"
       ],
       "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture."
     },

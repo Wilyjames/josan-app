@@ -14,7 +14,7 @@ import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useMaterial } from "../../material/hooks.js";
-import { kennzahlWert } from "../../koordination/logic.js";
+import { kennzahlWert } from "../../koordination/logic.js"; import { kennzahlWort } from "../../koordination/kennzahlWorte.js";
 import { kachelKennzahlen, berichtKachelWelt } from "../../koordination/kachelKennzahlen.js";
 
 /** Ce que le coin todo sait de la semaine, passé au band sans changer la signature de BerichtBox
@@ -22,10 +22,10 @@ import { kachelKennzahlen, berichtKachelWelt } from "../../koordination/kachelKe
 export const BerichtKachelKontext = createContext(null);
 
 /** Le texte du band, pur (le banc le lit sans monter les hooks). */
-export function berichtKennzahlenText(kz) {
+export function berichtKennzahlenText(kz, abteilung = "") {
   const paare = kz ? Object.keys(kz) : [];
   return paare.length
-    ? `📊 ${tt("Kennzahlen der Abteilungs-Kachel — gehen automatisch mit")}: ${paare.map((k) => `${k} ${kennzahlWert(k, kz[k])}`).join(" · ")}`
+    ? `📊 ${tt("Kennzahlen der Abteilungs-Kachel — gehen automatisch mit")}. ${paare.map((k) => `${tt(kennzahlWort(k, abteilung))}: ${kennzahlWert(k, kz[k])}`).join(" · ")}`
     : `📊 ${tt("Keine Kennzahl dieser Abteilungs-Kachel ist auf diesem Schirm gemessen — es geht keine mit.")}`;
 }
 
@@ -45,5 +45,5 @@ export default function BerichtKennzahlenBand({ drole, onGemessen }) {
   const sig = JSON.stringify(kz);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (onGemessen) onGemessen(kz); }, [sig, onGemessen]);
-  return <div className="hint" data-anker="bericht-form-kennzahlen">{berichtKennzahlenText(kz)}</div>;
+  return <div className="hint" data-anker="bericht-form-kennzahlen">{berichtKennzahlenText(kz, drole)}</div>;
 }

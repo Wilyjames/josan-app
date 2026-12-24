@@ -29,3 +29,11 @@ describe("la grande écriture", () => {
     maSchriftFolgen(doc, 140); maSchriftFolgen(doc, 200); expect(kopf.length).toBe(1); expect(kopf[0].textContent).toBe(maSchriftCss(200)); maSchriftFolgen(doc, 100); expect(kopf.length).toBe(0); maSchriftFolgen(undefined, 200);
   });
 });
+
+describe("Stunden et Tank en grande écriture (24.12, l'après-midi)", () => {
+  const wahl = [".mx-srow.mx-srow:not(.st) .mx-sdt", ".mx-kpis.mx-kpis", ".mx-tkc.mx-tkc .mx-l1 b", ".kfs-dot.kfs-dot>i"];
+  it("dès 125 % : date au-dessus du chantier, tuiles à l'écran, nom entier, étapes lisibles", () => {
+    for (const p of [125, 160, 200]) for (const w of wahl) expect(maSchriftCss(p, true), `${p} ${w}`).toContain(w);
+  });
+  it("à 100 % : rien", () => { expect(maSchriftCss(100, true)).toBe(""); });
+});

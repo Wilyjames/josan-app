@@ -7,6 +7,7 @@ import { setVerlaufAkteur } from "../../verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
 import { kettenRepository as K, KETTEN_KEY, ketteId } from "../repository.js";
 import { erneuerungVorschlaege, kontextOhneMedizin, gleichesDossier, PFLICHTNACHWEIS } from "../erneuerung.js";
+import { medizinFeld } from "../../../modules/zwillingNeu/kern/nachweisName.js";
 import ErneuerungVorschlaege from "../../../modules/ketten/components/ErneuerungVorschlaege.jsx";
 
 const JETZT = "2026-11-12T08:00:00.000Z", LECK = /bahnarzt|untersuch|dt-g25|g25|2026-12-02|stufe/i;
@@ -54,6 +55,12 @@ describe("Kette d'une pièce médicale", () => {
     const r = await auf(k); expect(r.neu).toBe(false); expect((await K.liste()).length).toBe(1);
     expect((await K.schrittAusfuehren({ ketteId: r.kette.id, schritt: "nachweis_erneuern", drole: "einsatzleiter" })).refus).toBeUndefined();
     expect((await K.liste())[0].schritte[0].stand).toBe("erledigt");
+  });
+  it("la catégorie du type décide, pas le mot : « Blutgruppenkarte » anodine garde son nom, un type médical au nom anodin est caché, un type inconnu se juge au mot", () => {
+    const typen = [{ id: "a", name: "Blutgruppenkarte", kategorie: "sonstiges" }, { id: "b", name: "Nachweis Stufe 2", kategorie: "medizinisch" }, { id: "c", name: "Lichtbild", kategorie: "sonstiges" }];
+    const v = erneuerungVorschlaege({ nachweisLaeuftAb: [...typen, { id: "d", name: "Bahnarzt-Untersuchung" }, { id: "e", name: "SiPo-Schein" }].map((t) => ({ id: `dokument:p:${t.id}`, title: t.name, person: "Bank Person", frist: "2026-12-01", ...medizinFeld(typen, t.id, t.name) })) }, { jetzt: JETZT });
+    expect(v.map((x) => x.vorschlaege[0].kontext.name)).toEqual(["Blutgruppenkarte", PFLICHTNACHWEIS, "Lichtbild", PFLICHTNACHWEIS, "SiPo-Schein"]);
+    const h = renderToStaticMarkup(createElement(ErneuerungVorschlaege, { vorschlaege: v, drole: "einsatzleiter" })); expect(h).toContain("Blutgruppenkarte"); expect(h).not.toMatch(/Stufe 2|Bahnarzt/);
   });
   it("le contexte des autres chaînes revient tel quel, et l'égalité des dossiers ne rapproche rien d'autre", () => {
     for (const k of [null, { quelle: "fuehrerscheinLaeuftAb", name: "Bank Person" }, { baustelle: "B" }, { quelle: "nachweisLaeuftAb", name: "SiPo-Schein" }]) expect(kontextOhneMedizin(k)).toBe(k);

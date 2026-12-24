@@ -206,7 +206,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
           maId: p.id, person: p.name, code, bezeichnung: r.anforderung.bezeichnung || code,
           regelVersion: katalog.anforderungen.find((a) => a.code === code)
             ? katalog.anforderungen.find((a) => a.code === code).regelVersion : null,
-          autoritaet: r.anforderung.autoritaet, ergebnis: r.ergebnis, blockierend: r.blockierend === true, ...(medizinTyp(typen, code, r.anforderung.bezeichnung) ? { medizinisch: true } : null),
+          autoritaet: r.anforderung.autoritaet, ergebnis: r.ergebnis, blockierend: r.blockierend === true, ...medizinFeld(typen, code, r.anforderung.bezeichnung),
           ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
           schichten: [],
           frist: r.fehlend && r.fehlend[0] && r.fehlend[0].bis ? r.fehlend[0].bis : null,
@@ -298,7 +298,7 @@ export function pflichtVorEinsatzAusLage(lage) {
     // LE MOTIF EST UNE CLÉ ALLEMANDE (la file s'affiche en six langues) : la
     // phrase du résultat, jamais un nombre ni un nom glissé dedans.
     grund: DECKUNG_SATZ[f.ergebnis],
-    stand: f.ergebnis, ...(f.medizinisch ? { medizinisch: true } : null),
+    stand: f.ergebnis, ...(f.medizinisch ? { medizinisch: true } : f.typFrei ? { typFrei: true } : null),
     // Les vacations touchées se NOMMENT (qui, quand, quel chantier) : un
     // compte muet ne dirait pas où agir.
     betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
@@ -342,7 +342,7 @@ export function nachweisErinnerungenAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return [];
   return lage.faelle.filter((f) => f.blockierend !== true).map((f) => ({
     id: f.id, title: f.bezeichnung || f.person, person: f.person, baustelle: f.ersteSchicht.baustelle,
-    tag: f.ersteSchicht.tag, frist: f.ersteSchicht.tag || "", stand: f.ergebnis === DECKUNG.ABGELAUFEN ? DECKUNG.ABGELAUFEN : DECKUNG.FEHLT, grund: DECKUNG_SATZ[f.ergebnis], ...(f.medizinisch ? { medizinisch: true } : null),
+    tag: f.ersteSchicht.tag, frist: f.ersteSchicht.tag || "", stand: f.ergebnis === DECKUNG.ABGELAUFEN ? DECKUNG.ABGELAUFEN : DECKUNG.FEHLT, grund: DECKUNG_SATZ[f.ergebnis], ...(f.medizinisch ? { medizinisch: true } : f.typFrei ? { typFrei: true } : null),
     betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
   }));
 }
@@ -379,4 +379,4 @@ export function radarAusLage(lage) {
   }
   return heute.size;
 }
-import { medizinTyp } from "../zwillingNeu/kern/nachweisName.js"; import { beurteilbareTypen, medizinVerdeckt } from "../verwaltung/medizinUrteil.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée
+import { medizinFeld } from "../zwillingNeu/kern/nachweisName.js"; import { beurteilbareTypen, medizinVerdeckt } from "../verwaltung/medizinUrteil.js"; import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée

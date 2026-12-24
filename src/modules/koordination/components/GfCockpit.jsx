@@ -28,7 +28,7 @@ import { normFin } from "../../../lib/geld.js"; import { jahrPlatz, stTeile, ank
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
-import { useKoordination } from "../hooks.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { gfCockpitSchnellAn } from "../gfCockpitSchnell1220.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
+import { useKoordination } from "../hooks.js"; import { kennzahlWort } from "../kennzahlWorte.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { gfCockpitSchnellAn } from "../gfCockpitSchnell1220.js";   // GF-07 K23.16 : lecteur de gf:kachel_nicht_gemessen
 // 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
 // d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
 // tourne la file déjà bâtie ici, et le composant la rend.
@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} {digest.ausserhalb.length ? ` (${digest.ausserhalb.length})` : ""}</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")}</span>{/* Z5 24.12 : pas de nombre sans nom ici ; la phrase dit « Zeilen · Fälle », et le reste porte le sien plus bas */}</div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -610,7 +610,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           {digest.ausserhalb.length
             ? (
               <div className="d4-ausser" data-anker={`${D4_ANKER.digest}-ausserhalb`}>
-                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")}</span>
+                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")} ({digest.ausserhalb.length})</span>
                 <div className="kf-liste">
                   {digest.ausserhalb.map((p) => (
                     <div key={p.schluessel} className="warnrow koo-warn koo-warnzeile"
@@ -985,7 +985,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                         BerichtLeser : « Stunden: 160 » s'affichait
                         « 160,00 € ». C'est le NOM de la grandeur qui dit si
                         c'est de l'argent, pas sa taille. */}
-                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{kennzahlWert(kk, vv)}</b></span>)}
+                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{tt(kennzahlWort(kk, b.abteilung))}: <b>{kennzahlWert(kk, vv)}</b></span>)}
                   </div>
                 )}
                 {/* 05.09.2026 — LA PIÈCE JOINTE et L'ACCUSÉ. Le PDF de la Lage

@@ -10,7 +10,8 @@ end
 $do$;
 drop function if exists public.ketten_medizin_bereinigen(boolean);
 drop function if exists public.ketten_medizin_wache();
-drop function if exists public.kette_ohne_medizin(jsonb);
+drop function if exists public.kette_ohne_medizin(jsonb, jsonb);
+drop function if exists public.ketten_medizin_typen(jsonb);
 drop function if exists public.ketten_kurz_hash(text);
 drop function if exists public.ketten_medizin_geheim(text);
 do $do$
