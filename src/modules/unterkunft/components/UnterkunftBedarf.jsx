@@ -267,7 +267,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
         <span>{zahlDe(S.baustellen)} {tt("Baustellen")}</span>
       </div>
       <BedarfLegende />
-      <div className="stk uk-boxliste">{gruppen.map((g) => {
+      <div className="stk lange-liste">{gruppen.map((g) => {
         if (!g.label) return <PersonenTabelle key="liste" eintraege={g.eintraege} darf={darf} gewaehlt={gewaehlt} umschalten={umschalten} />;
         const b = gruppe === "baustelle" ? lage.baustellen.find((x) => x.baustelle === g.schluessel) : null;
         return (
