@@ -273,7 +273,7 @@
      "geste": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
      "profil": "einsatzleiter",
      "ecran": "Durchführung (Korrektur)",
-     "beleg": "src/modules/abwesenheit/repository.js:289"
+     "beleg": "src/modules/abwesenheit/repository.js:290"
     }
    ],
    "endSignal": {
@@ -348,7 +348,7 @@
    ],
    "endSignal": {
     "was": "verlauf urlaub_aenderung_beantragt",
-    "beleg": "src/modules/abwesenheit/repository.js:428",
+    "beleg": "src/modules/abwesenheit/repository.js:429",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -384,7 +384,7 @@
    ],
    "endSignal": {
     "was": "verlauf urlaub_aenderung_angenommen",
-    "beleg": "src/modules/abwesenheit/repository.js:475",
+    "beleg": "src/modules/abwesenheit/repository.js:476",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -426,7 +426,7 @@
    ],
    "endSignal": {
     "was": "notification Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
-    "beleg": "src/modules/bestaetigung/repository.js:1078",
+    "beleg": "src/modules/bestaetigung/repository.js:1081",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3798,7 +3798,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
-    "beleg": "src/modules/bestaetigung/repository.js:1055",
+    "beleg": "src/modules/bestaetigung/repository.js:1058",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3806,7 +3806,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "beleg": "src/modules/bestaetigung/repository.js:1055"
+     "beleg": "src/modules/bestaetigung/repository.js:1058"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -18013,19 +18013,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:632"
    },
    "schritte": [
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "beleg": null
     }
    ],
@@ -18063,7 +18063,7 @@
     {
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1590)",
      "beleg": null
     }
    ],
@@ -18073,7 +18073,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
    ],
    "trous": [
     "Les corrections ordinaires (korrigieren) n'ont pas de « gesehen » à l'écran"
@@ -18102,7 +18102,7 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1283)",
      "beleg": null
     }
    ],
@@ -18142,13 +18142,13 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1186)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "beleg": null
     }
    ],
@@ -18189,13 +18189,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:ist case avec heures, st ≠ ok",
-    "beleg": "src/modules/zeitbefund/zeiterfassung.js:674"
+    "beleg": "src/modules/zeitbefund/zeiterfassung.js:675"
    },
    "schritte": [
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209)",
      "beleg": null
     },
     {
@@ -18213,7 +18213,7 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "suite_hors": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "trous": [
@@ -18253,13 +18253,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "écart à expliquer sur une case",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424"
    },
    "schritte": [
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
      "beleg": null
     }
    ],
@@ -18295,13 +18295,13 @@
     {
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1660)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1682)",
      "beleg": null
     }
    ],
@@ -18336,13 +18336,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur découverte après la clôture du mois",
-    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453"
+    "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:454"
    },
    "schritte": [
     {
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)",
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1673)",
      "beleg": null
     }
    ],
@@ -18414,13 +18414,13 @@
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1236)",
      "beleg": null
     },
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
      "beleg": null
     }
    ],
@@ -18512,7 +18512,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:835)",
      "beleg": null
     }
    ],
@@ -24147,7 +24147,7 @@
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "beleg": "src/modules/lohn/bueroPersonal.js:221"
     },
     {
@@ -24270,31 +24270,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "beleg": "src/modules/lohn/bueroPersonal.js:252"
     },
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "beleg": "src/modules/lohn/bueroPersonal.js:297"
     },
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "beleg": "src/modules/lohn/bueroPersonal.js:379"
     },
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "beleg": "src/modules/lohn/bueroPersonal.js:411"
     }
    ],
@@ -24989,8 +24989,8 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43"
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
     },
     {
      "geste": "lohn.datevPnrUebernehmen",
@@ -25029,7 +25029,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
    },
    "schritte": [
     {
@@ -25041,14 +25041,14 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
      "beleg": "src/modules/lohn/repository.js:906"
     },
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
     }
    ],
    "endSignal": {
@@ -25360,7 +25360,7 @@
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
      "beleg": "src/modules/lohn/mindestGrund.js:55"
     }
    ],
@@ -25631,13 +25631,13 @@
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
-     "beleg": "src/modules/lohn/pruefassistent.js:201"
+     "beleg": "src/modules/lohn/pruefassistent.js:216"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
-     "beleg": "src/modules/lohn/pruefassistent.js:597"
+     "beleg": "src/modules/lohn/pruefassistent.js:612"
     },
     {
      "geste": "lohn.pruefungMelden",
@@ -25656,7 +25656,7 @@
    "suite_hors": [],
    "trous": [
     "DL.lohn.freigabe — Wenn lohnBlocker für einen Mitarbeiter 0 meldet, Freigabe vorschlagen (Stufe 2) bzw. nach Ja auslösen.",
-    "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+    "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:384) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
     "Lohn-Klärung (klaerung.js) — Jede hoch-Anomalie als Klärungsfall mit Ziel-Koordinaten vorschlagen.",
     "DL.lohn.monatAbschluss — Bei 0 schweren Punkten Monatsabschluss vorschlagen."
    ],

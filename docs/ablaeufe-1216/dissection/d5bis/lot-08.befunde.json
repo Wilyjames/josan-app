@@ -858,10 +858,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Antrag Tausch oder Vorschuss wartet auf Entscheidung",
-    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:173"
+    "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:181"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:171 (antrBefund im Schirm antr)",
+    "heute": "src/modules/zwillingRegler/verhalten/appZwilling.js:179 (antrBefund im Schirm antr)",
     "fehlt_de": null
    },
    "signal": {
@@ -876,10 +876,10 @@
      "schutz": "S.vorschuss.keinBetrag",
      "geste": "antraege.antrBefund",
      "titel_de": "Qualifikation, Einweisung, Wirkung des Tauschs; Vorschuss nur Weg zum Profil",
-     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
+     "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:179",
      "schreibt": "nichts",
      "profil": "Profil des Antragsschirms (antraegeFuer)",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:228",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/appZwilling.js:236",
      "stufen": {
       "1": "Hindernisse vor der Entscheidung anzeigen; Vorschuss nur entscheidendes Profil, nie Betrag",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -888,7 +888,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:171",
+      "1": "src/modules/zwillingRegler/verhalten/appZwilling.js:179",
       "2": null,
       "3": null,
       "4": null,
@@ -897,7 +897,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:228"
+      "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:236"
      }
     }
    ],
@@ -1065,7 +1065,7 @@
    "id": "R.premium.naechsteStufe5",
    "art": "gelesen_ohne_wirkung",
    "regler": "Stufe 5 in der Premium-Selbstständigkeit (naechsteStufe)",
-   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:203",
+   "beleg": "src/modules/zwillingRegler/reglerPremium/modell.js:204",
    "anschluss_de": "Anzeige sagt 'Stufe 5 kommt später', obwohl stufe5 (zwilling_stufe5_setzen) existiert; an stufe5Frei koppeln."
   },
   {
@@ -1300,13 +1300,13 @@
    "id": "schicht_tausch",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:171"
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:179"
   },
   {
    "id": "vorschuss",
    "urteil": "veraltet",
    "durch": "D5.antraege.tauschPruefen",
-   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:227"
+   "beleg": "src/modules/zwillingRegler/verhalten/appZwilling.js:235"
   }
  ],
  "schreibgesten": [

@@ -4,7 +4,7 @@
 //  une trace n'existe que si un refus a eu lieu). Logique pure et porte : ../belegAblehnen.js.
 //  Protocole serveur : 20261128180000.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { kfWort } from "../kfWort.js";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro, tsLabel } from "../../../lib/format.js";
 import { ABLEHNUNG_GRUENDE, darfAblehnen, ablehnbar, ablehnungFehler, belegAblehnenAn, letzteAblehnung, verbuchtVon } from "../belegAblehnen.js"; import { BLATT_FUSS } from "./blattFuss.js";
@@ -77,8 +77,8 @@ export function BelegAblehnenKnopf({ a, drole = null, schreibRechte = null, gesp
   const bestaetigen = async ({ grund, kommentar }) => {
     try {
       const r = await belegAblehnen({ belegId: b.id, grund, kommentar });
-      toast("✗ " + tt("Tankbeleg abgelehnt — Transaktion wieder „Beleg fehlt“, Mitarbeiter benachrichtigt")
-        + (r && r.korrektur ? ` · ${tt("Konto")} +${euro(r.korrektur)}` : ""));
+      toast(kfWort("✗ " + tt("Tankbeleg abgelehnt — Transaktion wieder „Beleg fehlt“, Mitarbeiter benachrichtigt")
+        + (r && r.korrektur ? ` · ${tt("Konto")} +${euro(r.korrektur)}` : "")));
     } catch (e) { toast(tt((e && e.message) || "Nicht gespeichert"), "err"); throw e; }
   };
   return (<>

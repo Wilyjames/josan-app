@@ -9,6 +9,7 @@
 //  Écran : aucun montant, aucun id, aucun nom de personne, aucun motif ; la Baustelle de la Schicht seulement ; « Std. »,
 //  dates TT.MM.JJJJ (Europe/Berlin) ; une source non lue → « nicht gelesen ».
 // ============================================================
+import { mittelImHorizont, echtMitAllem } from "./alleQuellen1224.js"; import { echteQuellen } from "./kriseReserve1222.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : rien)
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
@@ -35,7 +36,7 @@ const NICHT_GELESEN = "nicht gelesen";
  * @returns { gelesen, belegt (toujours false pour une personne fictive), minuten, schichten: [{ baustelle, von, bis }],
  *            verloren (nombre), offen (personnes non confirmées), quellenFehlen: [nom], text }
  */
-export function entlastungAusZustand({ mandat: m = {}, zustand: z = {}, heute, horizontTage = 30, option, funktion = "", suche = sucheFuer() } = {}) {
+export function entlastungAusZustand({ mandat: m = {}, zustand: z = {}, heute, horizontTage = 30, option, funktion = "", suche = sucheFuer(), mittel = null } = {}) {
   if (!option || !heute) return Object.freeze({ gelesen: false, text: NICHT_GELESEN });
   const von = berlinMinuten(heute, "00:00"), bis = berlinMinuten(plusTage(heute, horizontTage), "00:00");
   // même périmètre que ziel/strategie.js strategieVergleich : engagements du horizon, mandat réduit à ce horizon
@@ -53,11 +54,14 @@ export function entlastungAusZustand({ mandat: m = {}, zustand: z = {}, heute, h
   const q = zustand.quellen && typeof zustand.quellen === "object" ? zustand.quellen : {};
   const quellenFehlen = Object.keys(q).filter((k) => q[k] !== "gelesen").sort();
   const offen = ressourcen.filter((x) => !(x.eigenschaften && x.eigenschaften.bestaetigt === true)).length;
+  // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : mittel = null, rien) : véhicule, lit, matériel des Schichten gagnées, lus par le moteur
+  const mittelOffen = !mittel ? [] : [...new Set(r.schichten.flatMap((x) => { const d = mittel.je.get(x.engagementId) || {}; return [...(d.blockiert || []).map((n) => `${n}: nicht möglich`), ...(d.offen || []).map((n) => `${n}: zu bestätigen`)]; }))];
   const teile = [
     ...(schichten.length ? [] : ["keine Schicht wechselt nachweisbar auf bereit"]),
     ...(r.verloren.length ? [`${r.verloren.length} ${r.verloren.length === 1 ? "Schicht" : "Schichten"} nicht mehr bereit`] : []),
     ...(offen ? [`${offen} ${offen === 1 ? "Person" : "Personen"} noch nicht bestätigt`] : []),
     ...quellenFehlen.map((k) => `${NICHT_GELESEN}: ${k}`),
+    ...mittelOffen,
   ];
   const belegt = r.belegt === true && offen === 0 && teile.length === 0;
   const anzahl = `${schichten.length} ${schichten.length === 1 ? "Schicht" : "Schichten"}`;
@@ -70,8 +74,9 @@ export function entlastungAusZustand({ mandat: m = {}, zustand: z = {}, heute, h
 /** Depuis le plan chargé par l'app (même lecture que reelWelt.js strategieReal : realZustand, sans juge). */
 export function entlastungFuerOption(stand, { heute, horizontTage = 30, option, funktion = "", suche = sucheFuer() } = {}) {
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length || !option || !heute) return Object.freeze({ gelesen: false, text: NICHT_GELESEN });
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis: plusTage(heute, horizontTage), mitRichter: false });
-  return entlastungAusZustand({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, option, funktion, suche });
+  const bis = plusTage(heute, horizontTage), mittel = mittelImHorizont(stand, heute, bis), voll = mittel ? echtMitAllem(stand, echteQuellen(stand), mittel) : null;
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, ...(voll ? { echt: voll.echt, mittelQuellen: voll.mittelQuellen } : {}) });
+  return entlastungAusZustand({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, option, funktion, suche, mittel });
 }
 
 /** Sous une option de la Strategie réelle. AUS → null (rien n'est calculé). */

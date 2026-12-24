@@ -66,13 +66,8 @@ describe("§F · « ✓ Akzeptieren » — la question avant le haken", () => {
     expect(g).toContain("return [e.title, periode, e.sakra");
   });
 
-  it("② la garde « ouvrir avant de juger » passe AVANT la boîte", () => {
-    const t = b();
-    const garde = t.indexOf("if (mussOeffnen(e))");
-    const boite = t.indexOf("await frage({");
-    expect(garde).toBeGreaterThan(-1);
-    expect(garde, "on ne demande pas de confirmer un acte déjà bloqué")
-      .toBeLessThan(boite);
+  it("② 24.12.2026 (ordre du Chef) : aucune obligation d'ouvrir le fichier avant", () => {
+    expect(b()).not.toMatch(/mussOeffnen|zuerst den Nachweis öffnen/);
   });
 
   it("③ un « non » arrête tout — la boîte précède `mgmt.akzeptieren`", () => {
@@ -107,10 +102,8 @@ describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le r
     expect(b()).toContain('`${tt("Ablehnungsgrund")}: ${tt(grundLabel(grundId))}`');
   });
 
-  it("② la garde « ouvrir avant de juger » passe AVANT la boîte", () => {
-    const t = b();
-    expect(t.indexOf("if (mussOeffnen(e)")).toBeGreaterThan(-1);
-    expect(t.indexOf("if (mussOeffnen(e)")).toBeLessThan(t.indexOf("await frage({"));
+  it("② 24.12.2026 (ordre du Chef) : aucune obligation d'ouvrir le fichier avant", () => {
+    expect(b()).not.toMatch(/mussOeffnen|zuerst den Nachweis öffnen/);
   });
 
   it("③ la note DÉJÀ écrite est rappelée ; sinon la boîte la demande (Pflicht)", () => {
@@ -162,19 +155,11 @@ describe("§F · LN-Management — aucun chemin direct ne reste ouvert", () => {
     expect(MGMT).toContain("onClick={() => dateiLoeschenFragen(e)}");
   });
 
-  // 11.09.2026 (S38) — le cas épinglait la LIGNE, pas la RÈGLE : ajouter le
-  // `title` du refus le faisait rougir alors que le verrou n'avait pas bougé
-  // d'un signe. Il mesure désormais le couple `disabled` / `onClick` quelle
-  // que soit la coupure de ligne, et exige EN PLUS le motif.
-  it("le verrou « zuerst öffnen » n'est pas retiré des boutons", () => {
-    // REV-LN 1111 · P062-4 : le verrou reste EN TÊTE de `disabled` ; s'y ajoute seulement la marque « läuft » (réécrit aussi strict)
-    expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{mussOeffnen\(e\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
-    // A2-TERRAIN 23.12 : une pièce qui ne s'ouvre pas laisse ablehnen, jamais annehmen (a2-terrain-1223-ln-ziel)
-    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{\(mussOeffnen\(e\) && !nichtLesbar\(e\)\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
-  });
-
-  it("et les deux boutons disent le motif du verrou", () => {
-    expect(MGMT.split(/title=\{mussOeffnen\(e\)(?: && !nichtLesbar\(e\))? \? tt\("zuerst öffnen"\) : ""\}/).length - 1).toBe(2);
+  // 24.12.2026 (ordre du Chef) : les deux boutons ne se ferment plus que pendant l'envoi (« läuft »).
+  it("« Akzeptieren » et « Ablehnen » sont ouverts sans avoir ouvert le fichier", () => {
+    expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
+    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
+    expect(MGMT).not.toMatch(/tt\("zuerst öffnen"\)|mussOeffnen/);
   });
 });
 
