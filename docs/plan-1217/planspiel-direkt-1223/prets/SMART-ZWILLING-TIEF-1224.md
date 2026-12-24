@@ -141,4 +141,10 @@ La ville lit **la semaine d'aujourd'hui** (`montagDes(heute)`), jamais celle aff
 | `v2/gedaechtnis/lernenLn1220.js` | relie chaque LN à sa semaine de prestation et mesure le délai (T6) | aucun appelant ; clé `concept:v2_lernen_ln_1220` |
 | `v2/szenario/arbeit11Tor.js` | droits comparés, comptes absents, première échéance à risque | aucun appelant |
 
-Je prends le premier : `terminSuche` sur le plan réel (JUMEAU-3).
+**Mis à jour à 18:10 (JUMEAU-3) : ce qui ne dort plus.** Tout est sur une seule branche, `c4/jumeau3-ziel-fahrer-zuerst-1224` (885c2de8a43), clés éteintes :
+- `terminSuche` est branché : carte « Neue Baustelle: ab wann geht ein ganzes Team? » (`ansicht/inverse/neueBaustelleTermin1224.js`, clé `zwilling:neue_baustelle_termin_1224`). Appel : `terminEcht(stand, { heute, tage, posten, naechte })`. Le véhicule de l'équipe y est jugé par le moteur des véhicules (`fahrzeugJeTag`).
+- Les heures d'un plan sans les Schichten que véhicule, lit ou matériel refusent : `ohneMittel(mittelMitTeam(m, plan), plan.abgedeckt)` (clé `zwilling:ziel_mittel_stunden_1224`).
+- Un départage de plus dans la recherche : `mandat.vorzug` = fonction (affectation) → nombre (`ziel/vorzugRang.js`) ; premier usage `fahrerVorzug` (clé `zwilling:ziel_fahrer_zuerst_1224`). Pour T4 : c'est le crochet à prendre pour « ce plan préfère … », sans toucher au classement 8.2.
+- `weltBruecke.js` reste non branchée, et il ne faut pas la brancher telle quelle : dans l'app un véhicule suit une personne (Zuordnung du Fuhrpark) ; le juge des véhicules de la recherche (`kreuzRichter.js`) ne connaît pas l'équipe au moment de juger et refuserait le véhicule de l'équipe elle-même (« belegt »). Le véhicule se juge donc APRÈS la recherche, avec l'équipe du plan : `mittelMitTeam`.
+- `gewinnRechnen` ne dort pas (je l'avais mal compté) : `ansicht/tafelZusatz/gewinnTafel.js` l'appelle.
+Dorment encore : `lektionSchalter.js`, `lernenLn1220.js` (T6), `arbeit11Tor.js`.
