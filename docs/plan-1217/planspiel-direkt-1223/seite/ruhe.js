@@ -51,6 +51,9 @@
   ACT.ruheGlocke = () => act(document.querySelector('#zband .dwas') ? 'dwas' : 'glocke');
   /* Die Legende wohnt in « Ebenen » : unter den Haken der Karte, mit demselben Befehl wie bisher (legende). */
   const legendeIn = () => { const k = document.querySelector('#ebenen .ebk'); if (k && !k.querySelector('[data-do="legende"]')) k.insertAdjacentHTML('beforeend', `<button type="button" data-do="legende">${ico('info')}Legende: Farben und Zeichen</button>`); };
+  /* « … apparaît quand on touche une couleur » (ZWILLING-RUHE-1224.md) : Ein Farbpunkt vor einer Überschrift, einem Satz oder einer Zeile, die sonst nichts öffnet, öffnet die Legende. In einem Knopf bleibt es beim Befehl des Knopfs. */
+  const FREI = '[data-do],button,summary,a,label', farbe = () => document.querySelectorAll('#tafelR .pkt:not([data-do])').forEach(e => { if (e.closest(FREI)) return; e.dataset.do = 'legende'; e.setAttribute('role', 'button'); e.tabIndex = 0; e.setAttribute('aria-label', 'Was heißt diese Farbe? Legende öffnen'); e.title = 'Was heißt diese Farbe?'; e.classList.add('ruhe-farbe'); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.ruhe-farbe')) { e.preventDefault(); act('legende'); } });
   { const alt = kopf; kopf = (...a) => { const o = alt(...a); kopfTeil(); legendeIn(); return o; }; }
   new MutationObserver(() => requestAnimationFrame(glocke)).observe(document.getElementById('zband') || B, { childList: true, subtree: true });
   document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; const f = document.getElementById('fenster'); if (f && f.open) return; e.preventDefault(); act('suche'); });
@@ -72,7 +75,7 @@
     const l = opts(); if (l.length !== k.length || l.some(x => !x || !x.x || x.x.statisch)) return; const fz = l.some(x => x.x.f.length), geld = x => { const g = simGeld(x); return !g ? 'nicht gelesen' : /^Kosten offen/.test(g) ? 'offen' : g; };
     const zl = (n, f) => `<tr><th scope="row">${n}</th>${l.map((x, i) => `<td${k[i].classList.contains('an') ? ' class="an"' : ''}>${f(x)}</td>`).join('')}</tr>`;
     k[0].insertAdjacentHTML('beforebegin', `<table class="ruhe-abc"><thead><tr><td></td>${l.map((x, i) => `<th scope="col"${k[i].classList.contains('an') ? ' class="an"' : ''}><button type="button" data-do="opt:${i}"${k[i].disabled ? ' disabled' : ''} aria-pressed="${k[i].classList.contains('an')}" title="Vorschlag ${ABC(i)} wählen"><span class="nrb">${ABC(i)}</span><small>${simName(x)}</small></button></th>`).join('')}</tr></thead><tbody>${zl('Stunden', x => (x.anf && x.anf.wartet ? 'bis ' : '') + komma(x.std))}${zl('Kosten', geld)}${zl('Personen', x => x.x.p.length)}${fz ? zl('Fahrzeuge', x => x.x.f.length) : ''}</tbody></table>`); };
-  new MutationObserver(() => requestAnimationFrame(() => { zahlenKnopf(); try { abc(); } catch (e) { console.warn('ruhe', e); } })).observe(document.getElementById('tafelR') || B, { childList: true, subtree: true });
+  new MutationObserver(() => requestAnimationFrame(() => { farbe(); zahlenKnopf(); try { abc(); } catch (e) { console.warn('ruhe', e); } })).observe(document.getElementById('tafelR') || B, { childList: true, subtree: true });
   /* Verlauf : Der Kalender des Monats ist am Schreibtisch zu, bis jemand ihn öffnet (ein Klick auf den Tag) ; wer ihn schon einmal geöffnet oder geschlossen hat, behält seine Wahl (josan-ps-kal). */
   if (!RUHE.tel()) try { if (localStorage.getItem('josan-ps-kal') == null) S.kal = 0; } catch (e) { /* ohne Speicher bleibt er, wie er ist */ }
   kopf();

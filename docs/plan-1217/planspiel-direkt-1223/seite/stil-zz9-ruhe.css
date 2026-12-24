@@ -120,3 +120,5 @@ html.ruhe #ebenen #ebAn{display:none}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
 /* 13 · Im Gebäude steht der Satz des Hauses einmal: in der Tafel rechts, nicht noch einmal über der Zeichnung (Bemerkung CSS-BUERO, 24.12.2026) */
 @media(min-width:951px){html.ruhe #rahmen:not(.voll) #innenKopf .antw.hausw{display:none}}
+/* Ein Farbpunkt öffnet die Legende: Der Punkt bleibt klein, die Fläche zum Antippen ist 40 px */
+html.ruhe .ruhe-farbe{position:relative;cursor:pointer}html.ruhe .ruhe-farbe::before{content:"";position:absolute;inset:-16px -10px -16px -22px}html.ruhe .ruhe-farbe:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
