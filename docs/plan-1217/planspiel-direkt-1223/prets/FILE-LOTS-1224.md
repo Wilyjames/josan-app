@@ -42,6 +42,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - **ORDRE DU CHEF, en premier** : 1487afeaab98a6ffe67cec0c4b3851b81b187a39 | c4/h110-lnw-vorbereitung-1224 (sur d486095fc0f, h110) | Leistungsnachweise › Woche › LNW-Vorbereitung : les quatre LN préparés des projets (Mühlberg, Kaiserlei, Ledermuseum, Marktplatz) sont de nouveau là, avec leur nom, leur semaine et « Dokument öffnen » | — | —
 - **ORDRE DU CHEF** : e769ea9a080fb18664ee3d4e3809e6cabfcba7ff (branche c4/h98-ln-liste-ganz-1224, sur b57acb64781 ; sans conflit avec le précédent) | c4/h98-ln-liste-ganz-1224 | LN-Postfach au bureau : la liste entière est de nouveau dans la page, plus dans une boîte | — | —
 - - 6a2d26dbae1124f0383149940bce758393b21aeb | c4/lot-regler-zurueck-1224 (sur h120, 8d1c9e63159) | Planspiel, Regler : « Rückgängig » remet un objectif standard (le 95 % général, par exemple) ; avant, il effaçait celui d'un profil et ne pouvait pas reprendre le général | — | —
+- 219cc10cf6a4904b6f3943598ef7840fd732addb | c4/z2-bureau-1224 (tête unique du bureau : contient f5afe7c26bf, 7cc33262f9d, 9f7b1d06919 et 534ebbaf9db ; à réunir avec h117 si ces lots sont déjà posés) | En plus de ces lots : Zwilling-Steuerung, « Gleiches Ziel, vier Blickwinkel » montre ses heures même quand on ouvre cette page la première | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
