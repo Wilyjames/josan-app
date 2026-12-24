@@ -821,8 +821,9 @@ Clés de production, données inventées, filtre 672000 posé pour M1/M2.
 Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type médical d'essai, dont 9 faux. Après la migration : 0 fermé. Elle vise `pflicht_vor_einsatz` ; les faux portent `nachweis_laeuft_ab`. Aucun vrai cas fermé (manquant, expiré, non contrôlé, refusé, corbeille). Chez P1.
 
 ## 24.12.2026 · 675000 corrigée (P1, cf0ba69c13e) : BON
-- Vrais faux faits, publiés par l'app d'avant Z0 (Teamleiter), six cas, données inventées. **Avant** : 8 faux (pièce valable), 5 vrais ouverts.
-- **Après** : les 8 faux fermés, **aucun vrai fermé** (fehlt, abgelaufen, ungeprüft, abgelehnt ou jeté : tous restent ouverts). Tous les faits ouverts : 123 → 115, soit exactement les 8.
+- Vrais faux faits, publiés par l'app d'avant Z0 (Teamleiter), six cas, données inventées. **Avant** : 8 faux (pièce valable), 4 vrais ouverts (fehlt, abgelaufen, ungeprüft, Papierkorb).
+- **Après** : les 8 faux fermés, **aucun vrai fermé** (les 4 restent ouverts). Tous les faits ouverts : 123 → 115, soit exactement les 8.
+- « abgelehnt », second essai : 2 cas, restés ouverts ; 7 faux fermés (123 → 116).
 - Même essai quand la Verwaltung a ouvert l'app d'abord : 8 fermés, son fait « abgelaufen » reste ouvert (169 → 161).
 - Non fait chez moi : le chemin de retour, et deux poses de suite (P1 les a dans son banc).
 - 674000 : annulée par COORD4, essai arrêté, **aucun verdict** sur 8d12b2aede8.
