@@ -10,7 +10,7 @@
 import { euro } from "../../../lib/format.js"; import { weekEinsaetze } from "../../../lib/woche.js"; import { netMinutes } from "../../../lib/lohn.js";
 import { dayDate, isoDay, anzeigeTag, berlinTag, monthKey } from "../../../lib/dates.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
-import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
+import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
 const NUR_LESEN = "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.";
@@ -114,13 +114,13 @@ async function belegLesen(o) {
 const KOMME = /^(?:(?:ja|jo|jup|ok|okay|klar|gut|alles\s+klar|passt)[\s,.!]+)*(?:(?:die|meine|der)\s+)?(?:schicht|plan)\b[^.?]*?\b(?:ist\s+)?(?:ok|okay|gut|klar|passt|in\s+ordnung|bestätigt|angenommen)(?![\p{L}])|^(?:(?:ja|ok|okay|klar|gut)[\s,.!]+)*ich\s+(?:komme|bin\s+da|bin\s+dabei|arbeite|nehme|mache)\b(?:\s+(?:heute|morgen|übermorgen|(?:am\s+)?(?:mon|diens|donners|frei|sams|sonn)tag|(?:am\s+)?mittwoch|zur|in\s+die|die|meine[rn]?|schicht|arbeit|auch|gerne?|pünktlich))+[\s.!]*$/iu;
 const KOMME_NICHT = /\?|\b(?:nicht|kein\S*|nie|aber|später|spät\S*|krank|tausch\S*|wann|wo|wer|ob|falsch|nur|statt|absag\S*|arzt)\b/iu;
 const V = "^(?:bitte\\s+|kannst\\s+du\\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\\s+)*";
-const JA_WORT = new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu");
+const JA_WORT = new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b|^ich\\s+(?:bestätige|bestaetige)\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu");
 /** « Ich habe heute von sieben bis halb vier gearbeitet » : ses heures réelles, sans le mot « Ist-Zeit ». */
 const GEARBEITET = { test: (s) => /^(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,:]?\s+)?(?:(?:ich|heute|gestern|vorgestern)\b.*\bhab\S*\b|hab\S*\b).*\b(?:gearbeitet|geschafft|gemacht)\b/iu.test(txt(s)) && !/\?|\b(?:nicht|wie\s*viel\S*|wir)\b/iu.test(s) && ZEITEN.test(uhrWorte(s)) };
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
-  ...MA3_GESTEN, { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: GEARBEITET, lesen: istLesen },
-  { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
+  ...MA4_GESTEN, ...MA3_GESTEN, { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: GEARBEITET, lesen: istLesen },
+  { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|ich\\s+(?:kann|komme)\\b.*\\bnicht\\b.*(?:\\bich\\s+bin\\s+(?:leider\\s+|sehr\\s+|heute\\s+)?krank\\b|\\bich\\s+krank\\s+bin\\b)|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
   ...MA2_GESTEN,
   { id: "ma_urlaub", titel: "Urlaub beantragen", auftrag: "urlaub-beantragen", re: new RegExp(`${V}(?:beantrag\\S*\\b.*\\burlaub\\b|(?:ich\\s+(?:möchte|will|brauche|hätte)\\b.*\\burlaub\\b)|urlaub\\b.*\\bbeantragen\\b)`, "iu"), lesen: antragLesen("urlaub") },
   { id: "ma_material", titel: "Material nicht erhalten", auftrag: "material-fehlt", re: new RegExp(`${V}meld\\S*\\b.*\\b(?:nicht\\s+(?:erhalten|bekommen|da|gekommen)|fehlt|fehlendes\\s+material)\\b`, "iu"), passt: (s) => !/\babweichung\b/iu.test(s), lesen: materialLesen },
@@ -146,7 +146,7 @@ export function vorleseSatz(M, jetzt = new Date()) {
 }
 
 export const MA_LESEN = Object.freeze({
-  ...MA2_LESEN,
+  ...MA2_LESEN, ...MA4_LESEN,
   /** tag de semaine → Map(id de Schicht → { st }) ; `null` : une lecture est tombée. */
   maBestaetigung: async (wochen) => {
     const [{ bestaetigungRepository }, { wochenStatus }, { antwortenUngelesen }] = await Promise.all([import("../../bestaetigung/repository.js"), import("../../bestaetigung/logic.js"), import("../../../lib/antwortenUngelesen.js")]);
