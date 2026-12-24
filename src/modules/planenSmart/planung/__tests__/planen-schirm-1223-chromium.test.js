@@ -41,7 +41,7 @@ window.__zeigen = (was, an, breite) => {
 };
 `;
 let c, skript;
-beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js"] }); }, 120000);
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js", "src/modules/zwillingNeu/kern/anschluss.js", "src/modules/planspielFassung/vorbereiten/stadt.js"] }); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 async function schirm(was, an, breite, dunkel = false) {
