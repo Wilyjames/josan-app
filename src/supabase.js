@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION }
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { vieleNurNeues } from "./lib/nurNeues1224.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { gemerkteTeile, nebeneinander } from "./lib/leseStufen1223.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen, sitzungNurAusfall } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
@@ -915,26 +915,7 @@ async function pufferGet(key, frisch, opts) {
   if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version, am: r.am || null });
   else p.delete(key);
   return r;
-}
-// Z1 24.12.2026 (audit du serveur, V5) — LA MÊME GARDE POUR UN LOT DE CLÉS. `get` ne reprend une clé que si sa version a changé ; `getViele`
-// reprenait tout, à chaque écran (mesuré : state:durchfuehrung et state:anwesen huit fois, inchangées). Les clés déjà en tampon partent en
-// « clé = x ET (version ≠ v OU heure ≠ h) » : seules les changées reviennent. Sous VIELE_AB caractères déjà connus, une seule lecture entière, comme avant.
-const VIELE_AB = 4096, VIELE_ALT = 24;   // 24 clés, les plus lourdes : l'adresse reste sous 5 Ko (le serveur refuse au-delà de 8)
-const vollViele = SUPABASE_SPEICHER.getViele;
-const inAnf = (s) => `"${String(s).replace(/[\\"]/g, "\\$&")}"`;
-if (typeof vollViele === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, opts) {
-  const p = puffer((await sitzungsKonto()) || aktuellesKonto || null), merken = (k, z) => { if (z && z.da && z.version != null && typeof z.value === "string" && z.value.length >= PUFFER_MIN && pufferbar(k)) p.set(k, { value: z.value, version: z.version, am: z.am || null }); else p.delete(k); };
-  const alle = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))], alt = new Map(alle.filter((k) => p.has(k) && pufferbar(k)).map((k) => [k, p.get(k)]).sort((a, b) => b[1].value.length - a[1].value.length).slice(0, VIELE_ALT));
-  let n = 0; for (const e of alt.values()) n += e.value.length;
-  const q = n >= VIELE_AB && alle.length <= SUPABASE_SPEICHER.VIELE_MAX ? supabase.from("app_state").select("key,value,version,updated_at") : null;
-  if (!q || typeof q.or !== "function") { const r = await vollViele.call(this, keys, opts); for (const k of alle) merken(k, r[k]); return r; }
-  const sig = opts && opts.signal, rest = alle.filter((k) => !alt.has(k)), restP = rest.length ? vollViele.call(this, rest, opts) : Promise.resolve({}); restP.catch(() => {});
-  const { data, error, status } = await mitAbbruch(q.in("key", [...alt.keys()]).or([...alt].map(([k, e]) => `and(key.eq.${inAnf(k)},${e.am ? `or(version.neq.${Number(e.version)},updated_at.neq.${inAnf(e.am)})` : `version.neq.${Number(e.version)}`})`).join(",")), sig);
-  if (error) throw mitStatus(error, status);
-  const neu = new Map((Array.isArray(data) ? data : []).filter((z) => z && typeof z.key === "string").map((z) => [z.key, { value: z.value, version: z.version, am: z.updated_at || null, da: true }])), restR = await restP, aus = {};
-  for (const k of alle) { const e = alt.get(k), z = e ? neu.get(k) || { value: e.value, version: e.version, am: e.am || null, da: true } : restR[k]; if (!e || neu.has(k)) merken(k, z); if (z !== undefined) aus[k] = z; }
-  return aus;
-};
+}   if (typeof SUPABASE_SPEICHER.getViele === "function") vieleNurNeues(SUPABASE_SPEICHER, { zeilen: () => supabase.from("app_state"), puffer: async () => puffer((await sitzungsKonto()) || aktuellesKonto || null), pufferbar, ab: PUFFER_MIN, mitAbbruch, mitStatus });   // Z1 24.12.2026 : la même garde pour un lot de clés (lib/nurNeues1224.js)
 // Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
 // suivante ne retélécharge pas ce que cet onglet vient d'envoyer. EXT-19/EXT-18 (3.5.2) : SAUF après `setTeil` — la liste de
 // l'onglet périmée empoisonnait le tampon sous la version neuve (Vorfall 578 → 451) ; après setTeil le tampon est VIDÉ.
