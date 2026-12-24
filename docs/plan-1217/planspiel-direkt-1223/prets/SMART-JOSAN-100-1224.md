@@ -198,7 +198,8 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 | Licence | voix : CC0. espeak-ng (GPL-3) : programme à part, non modifié, dans son Worker, licence et source servies à côté — décidé par COORD (17:27) | `/stimme/LIZENZEN.txt` |
 | Temps avant que Wily parle, sur un téléphone lent | pas mesuré | — |
 | Le nom « Wily » dit par la voix | fait : écrit « Wily », dit « Willi » (i court) | 383c9df8368 |
-| Charger la voix d'avance en Wi-Fi | pas fait : elle se charge au premier « Vorlesen » | — |
+| Chargement de la voix | fait : seule en Wi-Fi, au câble, sur un ordinateur ; sinon proposée par un bouton qui dit la taille, jamais en silence. Pas prouvé sur un vrai téléphone (l'iPhone ne dit pas son réseau : il demande toujours) | d91e0d1d502 |
+| Page des licences | fait : `public/lizenzen.html`, lien « Lizenzen » en bas de « Mein Konto » | d91e0d1d502 |
 | Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
 
 
