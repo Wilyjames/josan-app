@@ -23,13 +23,8 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-<<<<<<< HEAD
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehrenVorschlag1224.js";
-import { anfahrtDesPlans } from "./anfahrt.js";
-=======
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js";
+import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehreAmOrt1224.js";
 import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
->>>>>>> dadcde91c333dba5bb308171240fc5e95ab6da8f
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
@@ -167,11 +162,7 @@ export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPl
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-<<<<<<< HEAD
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, lehren = null } = {}) {
-=======
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf } = {}) {
->>>>>>> dadcde91c333dba5bb308171240fc5e95ab6da8f
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, lehren = null, darfBetraege = betraegeDarf } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
