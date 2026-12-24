@@ -46,6 +46,15 @@ const nachTag = (a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare
 const wo = (e) => [txt(e.baustelle), uhr(e), txt(e.funktion) ? funktionsLabel(e.funktion) : ""].filter(Boolean).join(", ");
 const FUNKTIONSWORT = [["100", /^(si|sipos?|sicherungsposten)$/], ["150", /^(sa|sakras?|sicherungsaufsicht(en)?|aufsicht(en)?)$/], ["300", /^sas$/], ["325", /^(bups?|bahnubergangsposten)$/], ["200", /^helfer$/]];
 
+/** 5, 10, 15 … Jahre im Betrieb : im gesagten Zeitraum, sonst in den nächsten 90 Tagen. */
+function jubilaeum(x) {
+  const jahr = x.heute.slice(0, 4), z = /diese[sm] jahr/.test(x.f.text) ? { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` } : x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 90), wort: "In den nächsten 90 Tagen" }, da = aktive(x), ohne = da.filter((m) => !datum(m.eintritt)).length, l = [];
+  if (ohne === da.length) return { gemessen: false, kopf: "Jubiläen: nicht gelesen.", zeilen: [], ziel: STAMM, grenze: "Bei niemandem ist der Eintritt eingetragen." };
+  for (const m of da) if (datum(m.eintritt)) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const n = +j - +txt(m.eintritt).slice(0, 4), iso = `${j}-${txt(m.eintritt).slice(5, 10)}`; if (n > 0 && n % 5 === 0 && iso >= z.von && iso <= z.bis) l.push({ iso, n, name: txt(m.name) }); }
+  l.sort((a, b) => a.iso.localeCompare(b.iso) || a.name.localeCompare(b.name));
+  return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} ein Jubiläum.`, l.map((e) => ({ text: `${e.name}: ${e.n} Jahre am ${datum(e.iso)}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });
+}
+
 export const ALLTAG = {
   "plan-f16": {
     titel: "Wer mit wem arbeitet", quelle: "Wochenplan", ansicht: "plan", braucht: ["plan"],
@@ -110,8 +119,10 @@ export const ALLTAG = {
         if (!l.length) return satz("Es ist kein Eintritt eingetragen.", [], { ziel: STAMM });
         const n = l.filter((e) => e.d === l[0].d).map((e) => e.n); return satz(`${x.f.zuletzt ? "Zuletzt" : "Zuerst"} eingetreten: ${n.join(", ")}, am ${datum(l[0].d)}.`, l.slice(n.length, n.length + 5).map((e) => ({ text: `${e.n}: ${datum(e.d)}`, ziel: STAMM })), { ziel: STAMM, ...(grenze ? { grenze } : {}) });
       }
+      if (!x.f.person && /jubilaeum/.test(x.f.text)) return jubilaeum(x);
       if (!x.f.person) return rueckfrage("Von welcher Person?");
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel: STAMM });
+      if (/personalnummer/.test(x.f.text)) return satz(txt(m.personalnr) ? `${txt(m.name)}: Personalnummer ${txt(m.personalnr)}.` : `${txt(m.name)}: Es ist keine Personalnummer eingetragen.`, [], { ziel: STAMM });
       if (/geburtstag/i.test(x.f.text)) { const g = datum(m.geburtstag); return satz(g ? `${txt(m.name)} hat am ${g.slice(0, 6)} Geburtstag.` : `${txt(m.name)}: Es ist kein Geburtstag eingetragen.`, [], { ziel: STAMM }); }
       if (/vertrag/i.test(x.f.text)) { const v = vertragVon(m), wort = txt(v && v.label) || txt(m.vertrag); return satz(wort ? `${txt(m.name)}: ${wort}.` : `${txt(m.name)}: Es ist kein Vertrag eingetragen.`, [], { ziel: STAMM }); }
       const e = datum(m.eintritt); return satz(!e ? `${txt(m.name)}: Es ist kein Eintritt eingetragen.` : txt(m.eintritt).slice(0, 10) > x.heute ? `${txt(m.name)} fängt am ${e} bei uns an.` : `${txt(m.name)} ist seit ${e} bei uns.`, [], { ziel: STAMM });

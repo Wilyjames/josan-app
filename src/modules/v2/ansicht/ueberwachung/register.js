@@ -18,8 +18,6 @@ export const SERVER_JOBS_VON_HAND = Object.freeze({
   "signale-v2-fuhrpark": "supabase/migrations/20261216300000_signale_v2.sql",
   "signale-v2-ln-woche": "supabase/migrations/20261216300000_signale_v2.sql",
   "tagesbericht-anhang-loeschen": "supabase/functions/tagesbericht-anhang-loeschen/index.ts",
-  "v2-sicht-audit-purge": "docs/schalter/concept-v2-sicht-audit-1220.md",
-  "zwilling-vertretung-rechte-1223": "supabase/migrations/20261217200500_fix_vertretung_recht.sql",
 });
 
 export const SERVER_JOBS = Object.freeze([
@@ -34,7 +32,7 @@ export const SERVER_JOBS = Object.freeze([
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen", "zwilling-tag-vorbei",
   // 24.12 : posés en production depuis le 22.12 (avant : une liste à part, pas encore montrée)
   "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
-  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung",
+  "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung", "v2-sicht-audit-purge", "zwilling-vertretung-rechte-1223",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 

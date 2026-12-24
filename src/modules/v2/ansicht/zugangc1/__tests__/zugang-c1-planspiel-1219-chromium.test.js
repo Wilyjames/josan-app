@@ -78,7 +78,7 @@ describe("C2-ZUGANG-C1 · Planspiel du compte 1 (pupitre, Probe, intérieurs) : 
       const rest = [...new Set(befund)].filter((x) => !GELISTET.some((r) => r.test(x.replace(/^\d+-(hell|dunkel) · /, ""))));
       if (BERICHT) fs.appendFileSync(BERICHT, `## ${titel}\n${[...new Set(befund)].map((x) => "- " + x).join("\n")}\n\n`);
       expect(gesehen, `${titel} : visible au moins à une largeur`).toBeGreaterThan(0);
-      expect(rest, titel).toEqual([]);
+      expect(rest.join("\n"), titel).toBe("");
     }, 400000);
   }
 });
