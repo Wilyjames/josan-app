@@ -6,6 +6,7 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
+- 747506485f4622596d4fde1f1d68b8d966e97e7a | c4/jumeau2-suite-1224 (sur c4/zug37-stand-2145) | Zwilling : les 83 points ouverts « ohne Katalogzeile » retrouvent leur ligne et leur nom ; les prochains la prennent tout seuls | 20261224014800 (inverse dans supabase/rollback) | — |
 - **JUMEAU-2, URGENT (COORD 19:25)** : 51a1bba0dcdd436c427cfbd32f0d42e145a9968d | c4/jumeau2-suite-1224 (sur c4/zug33-stand-1950) | trois commits : une seule cloche par personne et par passage pour les papiers manquants, avec la liste ; « angekündigt » compte tout, plus seulement les 200 derniers ordres (Lage, ville, Pupitre) ; « Wily fragen » dans les pages du Zwilling, avec de vraies réponses | aucune clé, aucune migration | essais verts : Verwaltung, Profil, Vernetzung, Bericht 2 480, assistant 3 656 ; 3 rouges de zwillingRegler déjà là sur zug33 sans moi ; images bilder-JUMEAU-2/glocke-dokumente-*.png et wily-*.png
 - **ORDRE DU CHEF, seul, en premier** : 4ac801dc98e0f389df4b1c791e921fb7f823e78a | c4/josan-ordre-vor-frage-1224 (sur c4/zug11-stand-1329, 80dd03f9558) | Josan : un ordre du catalogue n'est plus lu comme une question ; « Öffne … » ouvre l'écran tout de suite et dit son nom, sans « Ja » ni mot interne ; « Nimm den letzten Vorschlag zurück » répond toujours | — | — (josan:zwilling_eins_1223, déjà allumée)
 
