@@ -1082,7 +1082,7 @@
      "cible": "photo nkf-… (onFoto de l'hôte ou abweichungFotoAblegen, clé zwilling:uploads_verbunden_1214)"
     }
    ],
-   "ecran": "MaAbweichungMelden › Heute (src/legacy/App.jsx:19997)",
+   "ecran": "MaAbweichungMelden › Heute (src/legacy/App.jsx:19991)",
    "bouton": "Abweichung melden → Melden",
    "declencheur": "clic",
    "suivants": [
@@ -1486,7 +1486,7 @@
      "cible": "state:nichtkonformitaeten (erklaerung.antwort, antwortAm)"
     }
    ],
-   "ecran": "MaNkErklaerungen › Anträge (src/legacy/App.jsx:20048)",
+   "ecran": "MaNkErklaerungen › Anträge (src/legacy/App.jsx:20042)",
    "bouton": "Erklärung senden",
    "declencheur": "clic",
    "suivants": [

@@ -1026,7 +1026,7 @@
       "master"
      ],
      "gesteId": "app.kastenAnlegen",
-     "geste": "src/legacy/App.jsx:8144",
+     "geste": "src/legacy/App.jsx:8143",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1037,7 +1037,7 @@
        "art": "verlauf",
        "typ": "plan.kasten_angelegt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8137"
+       "beleg": "src/legacy/App.jsx:8136"
       }
      ],
      "quelle": "D1"
@@ -1057,7 +1057,7 @@
       "master"
      ],
      "gesteId": "app.kastenAmTagAnlegen",
-     "geste": "src/legacy/App.jsx:8351",
+     "geste": "src/legacy/App.jsx:8350",
      "schirm": "src/legacy/App.jsx:6484",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1068,7 +1068,7 @@
        "art": "verlauf",
        "typ": "plan.kasten_angelegt (mit Tag)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8137"
+       "beleg": "src/legacy/App.jsx:8136"
       }
      ],
      "quelle": "D1"
@@ -1088,8 +1088,8 @@
       "master"
      ],
      "gesteId": "app.planungsassistentKastenAnlegen",
-     "geste": "src/legacy/App.jsx:11339",
-     "schirm": "src/legacy/App.jsx:11323",
+     "geste": "src/legacy/App.jsx:11338",
+     "schirm": "src/legacy/App.jsx:11322",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1099,7 +1099,7 @@
        "art": "verlauf",
        "typ": "plan.kasten_angelegt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8137"
+       "beleg": "src/legacy/App.jsx:8136"
       }
      ],
      "quelle": "D1"
@@ -1119,8 +1119,8 @@
       "master"
      ],
      "gesteId": "app.baustellenNameSetzen",
-     "geste": "src/legacy/App.jsx:8754",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8753",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1130,13 +1130,13 @@
        "art": "verlauf",
        "typ": "Name gesetzt (namensWaechter) + stammdaten.baustellen_adresse_verschoben/kopiert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8773"
+       "beleg": "src/legacy/App.jsx:8772"
       },
       {
        "art": "notification",
        "typ": "meldeAenderung (l.8731) → « neu bestätigen » an die Bestätigten jedes Tages",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -1156,8 +1156,8 @@
       "master"
      ],
      "gesteId": "app.baustellenAdresseSetzen",
-     "geste": "src/legacy/App.jsx:8776",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8775",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1179,8 +1179,8 @@
       "master"
      ],
      "gesteId": "app.tagAktivieren",
-     "geste": "src/legacy/App.jsx:8834",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8833",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1190,13 +1190,13 @@
        "art": "verlauf",
        "typ": "plan.tag_deaktiviert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8816"
+       "beleg": "src/legacy/App.jsx:8815"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt (l.8814) « Aus Schicht entfernt » / melde schichtAenderungNotif (l.8831) à la réactivation",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -1216,8 +1216,8 @@
       "master"
      ],
      "gesteId": "app.schichtFeldSetzen",
-     "geste": "src/legacy/App.jsx:9328",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9327",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1227,13 +1227,13 @@
        "art": "verlauf",
        "typ": "planung.schicht_geaendert (vorher/nachher, Wirkung)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9123"
+       "beleg": "src/legacy/App.jsx:9122"
       },
       {
        "art": "notification",
        "typ": "melde → uhrzeitAenderungNotif / schichtAenderungNotif an die Bestätigten (beim Verlassen des Felds, zeitSitzt)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9100"
+       "beleg": "src/legacy/App.jsx:9099"
       }
      ],
      "quelle": "D1"
@@ -1253,8 +1253,8 @@
       "master"
      ],
      "gesteId": "app.kundeMerken",
-     "geste": "src/legacy/App.jsx:7155",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:7154",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "folge",
@@ -1277,8 +1277,8 @@
       "master"
      ],
      "gesteId": "app.personenZeileHinzufuegen",
-     "geste": "src/legacy/App.jsx:9495",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9494",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1300,8 +1300,8 @@
       "master"
      ],
      "gesteId": "app.schichtZelleSetzen",
-     "geste": "src/legacy/App.jsx:9789",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9788",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1311,31 +1311,31 @@
        "art": "verlauf",
        "typ": "plan.schicht_zugewiesen",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9774"
+       "beleg": "src/legacy/App.jsx:9773"
       },
       {
        "art": "verlauf",
        "typ": "plan.schicht_entfernt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9750"
+       "beleg": "src/legacy/App.jsx:9749"
       },
       {
        "art": "verlauf",
        "typ": "empfaengerSpur (changement de destinataire)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9764"
+       "beleg": "src/legacy/App.jsx:9763"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt (l.9740→9533) « Aus Schicht entfernt » au partant confirmé",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       },
       {
        "art": "notification",
        "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9761"
+       "beleg": "src/legacy/App.jsx:9760"
       }
      ],
      "quelle": "D1"
@@ -1448,8 +1448,8 @@
       "master"
      ],
      "gesteId": "app.kastenHinweisSetzen",
-     "geste": "src/legacy/App.jsx:9996",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9995",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1471,8 +1471,8 @@
       "master"
      ],
      "gesteId": "app.rechnungsNrSetzen",
-     "geste": "src/legacy/App.jsx:10002",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:10001",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1494,8 +1494,8 @@
       "master"
      ],
      "gesteId": "app.kastenEigentumSetzen",
-     "geste": "src/legacy/App.jsx:9275",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9274",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1505,7 +1505,7 @@
        "art": "verlauf",
        "typ": "plan.plan_eigentum_geaendert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9280"
+       "beleg": "src/legacy/App.jsx:9279"
       }
      ],
      "quelle": "D1"
@@ -1525,8 +1525,8 @@
       "master"
      ],
      "gesteId": "app.tagesMarkeSetzen",
-     "geste": "src/legacy/App.jsx:8350",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8349",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1548,7 +1548,7 @@
       "master"
      ],
      "gesteId": "app.zeileVerschieben",
-     "geste": "src/legacy/App.jsx:9444",
+     "geste": "src/legacy/App.jsx:9443",
      "schirm": "src/legacy/App.jsx:6484",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1559,7 +1559,7 @@
        "art": "verlauf",
        "typ": "plan.zeile_verschoben",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9446"
+       "beleg": "src/legacy/App.jsx:9445"
       }
      ],
      "quelle": "D1"
@@ -1579,7 +1579,7 @@
       "master"
      ],
      "gesteId": "app.schichtenAnlegen",
-     "geste": "src/legacy/App.jsx:8330",
+     "geste": "src/legacy/App.jsx:8329",
      "schirm": "src/legacy/App.jsx:6484",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1590,7 +1590,7 @@
        "art": "verlauf",
        "typ": "plan.schichten_angelegt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8334"
+       "beleg": "src/legacy/App.jsx:8333"
       }
      ],
      "quelle": "D1"
@@ -1610,7 +1610,7 @@
       "master"
      ],
      "gesteId": "app.sollbesetzungSpeichern",
-     "geste": "src/legacy/App.jsx:8344",
+     "geste": "src/legacy/App.jsx:8343",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1621,7 +1621,7 @@
        "art": "verlauf",
        "typ": "plan.sollbesetzung_gesetzt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8345"
+       "beleg": "src/legacy/App.jsx:8344"
       }
      ],
      "quelle": "D1"
@@ -1641,8 +1641,8 @@
       "master"
      ],
      "gesteId": "app.schichtZusatzSetzen",
-     "geste": "src/legacy/App.jsx:9185",
-     "schirm": "src/legacy/App.jsx:9185",
+     "geste": "src/legacy/App.jsx:9184",
+     "schirm": "src/legacy/App.jsx:9184",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1652,7 +1652,7 @@
        "art": "verlauf",
        "typ": "plan.schicht_zusatz_geaendert (comptes, sans texte)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9190"
+       "beleg": "src/legacy/App.jsx:9189"
       }
      ],
      "quelle": "D1"
@@ -1672,8 +1672,8 @@
       "master"
      ],
      "gesteId": "app.schichtZusatzKopieren",
-     "geste": "src/legacy/App.jsx:9204",
-     "schirm": "src/legacy/App.jsx:9204",
+     "geste": "src/legacy/App.jsx:9203",
+     "schirm": "src/legacy/App.jsx:9203",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1683,7 +1683,7 @@
        "art": "verlauf",
        "typ": "plan.schicht_zusatz_kopiert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9206"
+       "beleg": "src/legacy/App.jsx:9205"
       }
      ],
      "quelle": "D1"
@@ -1703,8 +1703,8 @@
       "master"
      ],
      "gesteId": "app.schichtNachweisSetzen",
-     "geste": "src/legacy/App.jsx:9246",
-     "schirm": "src/legacy/App.jsx:9246",
+     "geste": "src/legacy/App.jsx:9245",
+     "schirm": "src/legacy/App.jsx:9245",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1714,7 +1714,7 @@
        "art": "verlauf",
        "typ": "plan.schicht_nachweis_geaendert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9247"
+       "beleg": "src/legacy/App.jsx:9246"
       }
      ],
      "quelle": "D1"
@@ -1734,8 +1734,8 @@
       "master"
      ],
      "gesteId": "app.lnwBuchstabeSetzen",
-     "geste": "src/legacy/App.jsx:9295",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9294",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1745,7 +1745,7 @@
        "art": "verlauf",
        "typ": "plan.schicht_lnw_buchstabe_geaendert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9296"
+       "beleg": "src/legacy/App.jsx:9295"
       }
      ],
      "quelle": "D1"
@@ -1788,7 +1788,7 @@
       "master"
      ],
      "gesteId": "app.baremStrategieWaehlen",
-     "geste": "src/legacy/App.jsx:7710",
+     "geste": "src/legacy/App.jsx:7709",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -1811,8 +1811,8 @@
       "master"
      ],
      "gesteId": "app.baremFeinjustierungSpeichern",
-     "geste": "src/legacy/App.jsx:11402",
-     "schirm": "src/legacy/App.jsx:11396",
+     "geste": "src/legacy/App.jsx:11396",
+     "schirm": "src/legacy/App.jsx:11390",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1834,8 +1834,8 @@
       "master"
      ],
      "gesteId": "app.adressenErfassen",
-     "geste": "src/legacy/App.jsx:11311",
-     "schirm": "src/legacy/App.jsx:11300",
+     "geste": "src/legacy/App.jsx:11310",
+     "schirm": "src/legacy/App.jsx:11299",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1857,8 +1857,8 @@
       "master"
      ],
      "gesteId": "app.teamVomVortag",
-     "geste": "src/legacy/App.jsx:7950",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:7949",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1868,7 +1868,7 @@
        "art": "notification",
        "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:7960"
+       "beleg": "src/legacy/App.jsx:7959"
       },
       {
        "art": "verlauf",
@@ -1894,8 +1894,8 @@
       "master"
      ],
      "gesteId": "app.kandidatEinplanen",
-     "geste": "src/legacy/App.jsx:7980",
-     "schirm": "src/legacy/App.jsx:10490",
+     "geste": "src/legacy/App.jsx:7979",
+     "schirm": "src/legacy/App.jsx:10489",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1905,7 +1905,7 @@
        "art": "verlauf",
        "typ": "einsatzsteuerung.vorschlag_angenommen (barème figé)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:7999"
+       "beleg": "src/legacy/App.jsx:7998"
       }
      ],
      "quelle": "D1"
@@ -1925,8 +1925,8 @@
       "master"
      ],
      "gesteId": "app.vorschlagUebernehmen",
-     "geste": "src/legacy/App.jsx:8035",
-     "schirm": "src/legacy/App.jsx:10490",
+     "geste": "src/legacy/App.jsx:8034",
+     "schirm": "src/legacy/App.jsx:10489",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1936,7 +1936,7 @@
        "art": "verlauf",
        "typ": "vorschlagUebernommen (lib/planungsVorschlaege.js:521)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8041"
+       "beleg": "src/legacy/App.jsx:8040"
       }
      ],
      "quelle": "D1"
@@ -1956,8 +1956,8 @@
       "master"
      ],
      "gesteId": "app.planungsassistentUebernehmen",
-     "geste": "src/legacy/App.jsx:11326",
-     "schirm": "src/legacy/App.jsx:11323",
+     "geste": "src/legacy/App.jsx:11325",
+     "schirm": "src/legacy/App.jsx:11322",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -1979,8 +1979,8 @@
       "master"
      ],
      "gesteId": "app.planungsassistentZuruecknehmen",
-     "geste": "src/legacy/App.jsx:11331",
-     "schirm": "src/legacy/App.jsx:11323",
+     "geste": "src/legacy/App.jsx:11330",
+     "schirm": "src/legacy/App.jsx:11322",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2002,8 +2002,8 @@
       "master"
      ],
      "gesteId": "app.planungsassistentRelais",
-     "geste": "src/legacy/App.jsx:11357",
-     "schirm": "src/legacy/App.jsx:11351",
+     "geste": "src/legacy/App.jsx:11351",
+     "schirm": "src/legacy/App.jsx:11345",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2013,7 +2013,7 @@
        "art": "notification",
        "typ": "relais vers le profil responsable de la réparation",
        "an": [],
-       "beleg": "src/legacy/App.jsx:11357"
+       "beleg": "src/legacy/App.jsx:11351"
       }
      ],
      "quelle": "D1"
@@ -2060,9 +2060,9 @@
       "master"
      ],
      "gesteId": "app.kontingentFreigeben",
-     "geste": "src/legacy/App.jsx:9713",
-     "schirm": "src/legacy/App.jsx:9886",
-     "rechtZeile": "src/legacy/App.jsx:9713",
+     "geste": "src/legacy/App.jsx:9712",
+     "schirm": "src/legacy/App.jsx:9885",
+     "rechtZeile": "src/legacy/App.jsx:9712",
      "ausloeser": {
       "art": "folge",
       "von": "app.schichtZelleSetzen"
@@ -2072,7 +2072,7 @@
        "art": "verlauf",
        "typ": "kontingentFreigabeEreignis (si clé durchgehend AUS)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9713"
+       "beleg": "src/legacy/App.jsx:9712"
       }
      ],
      "quelle": "D1"
@@ -2112,8 +2112,8 @@
       "master"
      ],
      "gesteId": "app.arbzgAusnahmeSetzen",
-     "geste": "src/legacy/App.jsx:9713",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9712",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/modules/assistent/arbzgZelle.js:96",
      "ausloeser": {
       "art": "folge",
@@ -2151,8 +2151,8 @@
       "master"
      ],
      "gesteId": "app.materialPositionHinzufuegen",
-     "geste": "src/legacy/App.jsx:9854",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9853",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -2175,8 +2175,8 @@
       "master"
      ],
      "gesteId": "app.materialPositionSetzen",
-     "geste": "src/legacy/App.jsx:9862",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9861",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -2186,7 +2186,7 @@
        "art": "notification",
        "typ": "meldeMaterial (l.9858→9066) « Material geplant » au profil Materialwirtschaft (dédup 1×/Schicht)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2207,8 +2207,8 @@
       "master"
      ],
      "gesteId": "app.materialPositionLoeschen",
-     "geste": "src/legacy/App.jsx:9885",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9884",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -2239,9 +2239,9 @@
       "master"
      ],
      "gesteId": "app.mitAutoSetzen",
-     "geste": "src/legacy/App.jsx:9789",
-     "schirm": "src/legacy/App.jsx:9886",
-     "rechtZeile": "src/legacy/App.jsx:7567",
+     "geste": "src/legacy/App.jsx:9788",
+     "schirm": "src/legacy/App.jsx:9885",
+     "rechtZeile": "src/legacy/App.jsx:7566",
      "ausloeser": {
       "art": "klick"
      },
@@ -2270,8 +2270,8 @@
       "master"
      ],
      "gesteId": "app.tagDuplizieren",
-     "geste": "src/legacy/App.jsx:8245",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8244",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2281,25 +2281,25 @@
        "art": "verlauf",
        "typ": "plan.tag_dupliziert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8261"
+       "beleg": "src/legacy/App.jsx:8260"
       },
       {
        "art": "verlauf",
        "typ": "plan.tag_dupliziert (semaine suivante)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8294"
+       "beleg": "src/legacy/App.jsx:8293"
       },
       {
        "art": "notification",
        "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8259"
+       "beleg": "src/legacy/App.jsx:8258"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt des personnes écrasées (l.8253)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2319,25 +2319,25 @@
       "master"
      ],
      "gesteId": "app.duplizierenRueckgaengig",
-     "geste": "src/legacy/App.jsx:8315",
+     "geste": "src/legacy/App.jsx:8314",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "10 s (src/legacy/App.jsx:8302, setDupZurueck bis=Date.now()+10000)",
+     "frist_beleg": "10 s (src/legacy/App.jsx:8301, setDupZurueck bis=Date.now()+10000)",
      "meldet": [
       {
        "art": "verlauf",
        "typ": "plan.*_zurueck",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8317"
+       "beleg": "src/legacy/App.jsx:8316"
       },
       {
        "art": "notification",
        "typ": "meldeWieder : retrait de « NICHT mehr eingeplant » et nouvelle « bitte bestätigen » (cas del)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8318"
+       "beleg": "src/legacy/App.jsx:8317"
       }
      ],
      "quelle": "D1"
@@ -2371,8 +2371,8 @@
       "master"
      ],
      "gesteId": "app.aenderungUebertragen",
-     "geste": "src/legacy/App.jsx:8202",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8201",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2382,19 +2382,19 @@
        "art": "verlauf",
        "typ": "plan.aenderung_uebertragen",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8225"
+       "beleg": "src/legacy/App.jsx:8224"
       },
       {
        "art": "notification",
        "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8223"
+       "beleg": "src/legacy/App.jsx:8222"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt (l.8218)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2432,8 +2432,8 @@
       "master"
      ],
      "gesteId": "app.kastenDuplizieren",
-     "geste": "src/legacy/App.jsx:8539",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8538",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2443,13 +2443,13 @@
        "art": "verlauf",
        "typ": "plan.kasten_dupliziert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8548"
+       "beleg": "src/legacy/App.jsx:8547"
       },
       {
        "art": "verlauf",
        "typ": "plan.kasten_neu_zugeordnet (branche Neu zuordnen)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8539"
+       "beleg": "src/legacy/App.jsx:8538"
       }
      ],
      "quelle": "D1"
@@ -2483,8 +2483,8 @@
       "master"
      ],
      "gesteId": "app.schichtStatusSetzen",
-     "geste": "src/legacy/App.jsx:9328",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9327",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2494,31 +2494,31 @@
        "art": "verlauf",
        "typ": "planung.schicht_status_geaendert (schichtStatusSpur, motif)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9365"
+       "beleg": "src/legacy/App.jsx:9364"
       },
       {
        "art": "notification",
        "typ": "melde stornoNotifikationen → « Baustelle storniert » an die eingeplanten Mitarbeiter",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8977"
+       "beleg": "src/legacy/App.jsx:8976"
       },
       {
        "art": "notification",
        "typ": "retrait des « bitte bestätigen » périmés (MA + boîtes Dispo)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9008"
+       "beleg": "src/legacy/App.jsx:9007"
       },
       {
        "art": "notification",
        "typ": "retrait de l'annonce de storno quand la Schicht a de nouveau lieu",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9057"
+       "beleg": "src/legacy/App.jsx:9056"
       },
       {
        "art": "notification",
        "typ": "melde schichtProblemNotif → Dispo/Teamleitung (statut Problem)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9403"
+       "beleg": "src/legacy/App.jsx:9402"
       }
      ],
      "quelle": "D1"
@@ -2546,8 +2546,8 @@
       "master"
      ],
      "gesteId": "app.zelleLeeren",
-     "geste": "src/legacy/App.jsx:9844",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9843",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2557,13 +2557,13 @@
        "art": "verlauf",
        "typ": "plan.schicht_entfernt (quelle zelle_geleert)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9840"
+       "beleg": "src/legacy/App.jsx:9839"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt (l.9834) « Aus Schicht entfernt » au confirmé",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2583,8 +2583,8 @@
       "master"
      ],
      "gesteId": "app.personenZeileLoeschen",
-     "geste": "src/legacy/App.jsx:9472",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:9471",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2594,13 +2594,13 @@
        "art": "verlauf",
        "typ": "plan.personenzeile_geloescht (motif)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:9473"
+       "beleg": "src/legacy/App.jsx:9472"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt + meldeAenderung (l.9470)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2640,7 +2640,7 @@
       "master"
      ],
      "gesteId": "app.schichtLoeschen",
-     "geste": "src/legacy/App.jsx:8422",
+     "geste": "src/legacy/App.jsx:8421",
      "schirm": "src/legacy/App.jsx:6484",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -2651,13 +2651,13 @@
        "art": "verlauf",
        "typ": "plan.schicht_geloescht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8402"
+       "beleg": "src/legacy/App.jsx:8401"
       },
       {
        "art": "notification",
        "typ": "meldeEntfernt (l.8392) an jeden Bestätigten des Tages",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8884"
+       "beleg": "src/legacy/App.jsx:8883"
       }
      ],
      "quelle": "D1"
@@ -2694,8 +2694,8 @@
       "master"
      ],
      "gesteId": "app.baustellenZeileLoeschen",
-     "geste": "src/legacy/App.jsx:8700",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8699",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2705,7 +2705,7 @@
        "art": "notification",
        "typ": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8717"
+       "beleg": "src/legacy/App.jsx:8716"
       }
      ],
      "quelle": "D1"
@@ -2725,8 +2725,8 @@
       "master"
      ],
      "gesteId": "app.baustelleLoeschen",
-     "geste": "src/legacy/App.jsx:8700",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8699",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2736,7 +2736,7 @@
        "art": "notification",
        "typ": "baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8717"
+       "beleg": "src/legacy/App.jsx:8716"
       }
      ],
      "quelle": "D1"
@@ -2770,19 +2770,19 @@
       "master"
      ],
      "gesteId": "app.zwillingUebernehmen",
-     "geste": "src/legacy/App.jsx:11914",
+     "geste": "src/legacy/App.jsx:11908",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "gueltigBis = +7 Tage (src/legacy/App.jsx:11565)",
+     "frist_beleg": "gueltigBis = +7 Tage (src/legacy/App.jsx:11559)",
      "meldet": [
       {
        "art": "notification",
        "typ": "zuweisungStill (modules/einsatzsteuerung/planStille.js:49): klingelt NICHT — die Nachricht « Neue Schicht zugewiesen » geht erst mit « Plan…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:11924"
+       "beleg": "src/legacy/App.jsx:11918"
       }
      ],
      "quelle": "D1"
@@ -2802,8 +2802,8 @@
       "master"
      ],
      "gesteId": "app.zwillingFertig",
-     "geste": "src/legacy/App.jsx:8910",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:8909",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2813,7 +2813,7 @@
        "art": "notification",
        "typ": "schichtAenderungNotif « neu bestätigen » nur an die Geänderten, deren Plan gesendet ist",
        "an": [],
-       "beleg": "src/legacy/App.jsx:8910"
+       "beleg": "src/legacy/App.jsx:8909"
       }
      ],
      "quelle": "D1"
@@ -2847,7 +2847,7 @@
       "master"
      ],
      "gesteId": "app.optimierungAblehnen",
-     "geste": "src/legacy/App.jsx:11584",
+     "geste": "src/legacy/App.jsx:11578",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -2858,7 +2858,7 @@
        "art": "verlauf",
        "typ": "einsatzsteuerung.optimierung_abgelehnt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:11584"
+       "beleg": "src/legacy/App.jsx:11578"
       }
      ],
      "quelle": "D1"
@@ -2892,8 +2892,8 @@
       "master"
      ],
      "gesteId": "app.unterkunftNoetigMarkieren",
-     "geste": "src/legacy/App.jsx:10851",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:10850",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2923,8 +2923,8 @@
       "master"
      ],
      "gesteId": "app.unterkunftSucheBeauftragen",
-     "geste": "src/legacy/App.jsx:10907",
-     "schirm": "src/legacy/App.jsx:9886",
+     "geste": "src/legacy/App.jsx:10906",
+     "schirm": "src/legacy/App.jsx:9885",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -2954,7 +2954,7 @@
       "master"
      ],
      "gesteId": "app.fallBeantworten",
-     "geste": "src/legacy/App.jsx:11711",
+     "geste": "src/legacy/App.jsx:11705",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -2996,7 +2996,7 @@
       "master"
      ],
      "gesteId": "app.abwesenheitAbgleichen",
-     "geste": "src/legacy/App.jsx:7642",
+     "geste": "src/legacy/App.jsx:7641",
      "schirm": "src/legacy/App.jsx:6934",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -3269,8 +3269,8 @@
       "master"
      ],
      "gesteId": "app.josanFragePlanTuer",
-     "geste": "src/legacy/App.jsx:11218",
-     "schirm": "src/legacy/App.jsx:11215",
+     "geste": "src/legacy/App.jsx:11217",
+     "schirm": "src/legacy/App.jsx:11214",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -3280,7 +3280,7 @@
        "art": "notification",
        "typ": "Glocke, gesendet über ein Tor des Assistenten",
        "an": [],
-       "beleg": "src/legacy/App.jsx:11218"
+       "beleg": "src/legacy/App.jsx:11217"
       }
      ],
      "quelle": "D1"
@@ -3314,8 +3314,8 @@
       "chefin"
      ],
      "gesteId": "app.planKonfliktEntscheiden",
-     "geste": "src/legacy/App.jsx:12184",
-     "schirm": "src/legacy/App.jsx:12182",
+     "geste": "src/legacy/App.jsx:12178",
+     "schirm": "src/legacy/App.jsx:12176",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -3366,8 +3366,8 @@
       "teamleiter"
      ],
      "gesteId": "app.ersatzSchichtUebernehmen",
-     "geste": "src/legacy/App.jsx:12238",
-     "schirm": "src/legacy/App.jsx:12224",
+     "geste": "src/legacy/App.jsx:12232",
+     "schirm": "src/legacy/App.jsx:12218",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "folge",
@@ -3398,9 +3398,9 @@
       "chefin"
      ],
      "gesteId": "app.waPlanAnAlleSenden",
-     "geste": "src/legacy/App.jsx:12874",
-     "schirm": "src/legacy/App.jsx:12805",
-     "rechtZeile": "src/legacy/App.jsx:12806",
+     "geste": "src/legacy/App.jsx:12868",
+     "schirm": "src/legacy/App.jsx:12799",
+     "rechtZeile": "src/legacy/App.jsx:12800",
      "ausloeser": {
       "art": "klick"
      },
@@ -3437,9 +3437,9 @@
       "verwaltung"
      ],
      "gesteId": "app.waSendezeitSetzen",
-     "geste": "src/legacy/App.jsx:13030",
-     "schirm": "src/legacy/App.jsx:12805",
-     "rechtZeile": "src/legacy/App.jsx:13030",
+     "geste": "src/legacy/App.jsx:13024",
+     "schirm": "src/legacy/App.jsx:12799",
+     "rechtZeile": "src/legacy/App.jsx:13024",
      "ausloeser": {
       "art": "klick"
      },
@@ -3471,8 +3471,8 @@
       "chefin"
      ],
      "gesteId": "app.waBestaetigungZuruecknehmen",
-     "geste": "src/legacy/App.jsx:12831",
-     "schirm": "src/legacy/App.jsx:13110",
+     "geste": "src/legacy/App.jsx:12825",
+     "schirm": "src/legacy/App.jsx:13104",
      "rechtZeile": "src/lib/roles.js:1101",
      "ausloeser": {
       "art": "klick"
@@ -3508,8 +3508,8 @@
       "chefin"
      ],
      "gesteId": "app.waTagBestaetigungZuruecknehmen",
-     "geste": "src/legacy/App.jsx:12926",
-     "schirm": "src/legacy/App.jsx:13135",
+     "geste": "src/legacy/App.jsx:12920",
+     "schirm": "src/legacy/App.jsx:13129",
      "rechtZeile": "src/lib/roles.js:1101",
      "ausloeser": {
       "art": "klick"
@@ -3519,7 +3519,7 @@
        "art": "notification",
        "typ": "bestaetigung_zurueckgenommen → ma:<id>",
        "an": [],
-       "beleg": "src/legacy/App.jsx:12930"
+       "beleg": "src/legacy/App.jsx:12924"
       },
       {
        "art": "verlauf",
@@ -3566,8 +3566,8 @@
       "lohn"
      ],
      "gesteId": "app.abwesenheitTelefonischErfassen",
-     "geste": "src/legacy/App.jsx:13320",
-     "schirm": "src/legacy/App.jsx:13510",
+     "geste": "src/legacy/App.jsx:13314",
+     "schirm": "src/legacy/App.jsx:13504",
      "rechtZeile": "src/lib/roles.js:1543",
      "ausloeser": {
       "art": "klick"
@@ -3577,7 +3577,7 @@
        "art": "verlauf",
        "typ": "antrag_telefonisch",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13327"
+       "beleg": "src/legacy/App.jsx:13321"
       },
       {
        "art": "nachricht",
@@ -3629,9 +3629,9 @@
       "einsatzleiter"
      ],
      "gesteId": "app.antragInPruefung",
-     "geste": "src/legacy/App.jsx:13415",
-     "schirm": "src/legacy/App.jsx:13597",
-     "rechtZeile": "src/legacy/App.jsx:13173",
+     "geste": "src/legacy/App.jsx:13409",
+     "schirm": "src/legacy/App.jsx:13591",
+     "rechtZeile": "src/legacy/App.jsx:13167",
      "ausloeser": {
       "art": "klick"
      },
@@ -3640,7 +3640,7 @@
        "art": "verlauf",
        "typ": "antrag_in_pruefung",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       },
       {
        "art": "nachricht",
@@ -3667,9 +3667,9 @@
       "lohn"
      ],
      "gesteId": "app.antragGenehmigen",
-     "geste": "src/legacy/App.jsx:13601",
-     "schirm": "src/legacy/App.jsx:13601",
-     "rechtZeile": "src/legacy/App.jsx:13176",
+     "geste": "src/legacy/App.jsx:13595",
+     "schirm": "src/legacy/App.jsx:13595",
+     "rechtZeile": "src/legacy/App.jsx:13170",
      "ausloeser": {
       "art": "klick"
      },
@@ -3678,7 +3678,7 @@
        "art": "verlauf",
        "typ": "antrag_genehmigt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       },
       {
        "art": "nachricht",
@@ -3712,9 +3712,9 @@
       "einsatzleiter"
      ],
      "gesteId": "app.antragAblehnen",
-     "geste": "src/legacy/App.jsx:13415",
-     "schirm": "src/legacy/App.jsx:13602",
-     "rechtZeile": "src/legacy/App.jsx:13173",
+     "geste": "src/legacy/App.jsx:13409",
+     "schirm": "src/legacy/App.jsx:13596",
+     "rechtZeile": "src/legacy/App.jsx:13167",
      "ausloeser": {
       "art": "klick"
      },
@@ -3723,19 +3723,19 @@
        "art": "verlauf",
        "typ": "antrag_abgelehnt + grund",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       },
       {
        "art": "nachricht",
        "typ": "Nachricht ❌ an den Antragsteller in seiner Sprache",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13464"
+       "beleg": "src/legacy/App.jsx:13458"
       },
       {
        "art": "notification",
        "typ": "antrag_entschieden → ma:<id>",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13464"
+       "beleg": "src/legacy/App.jsx:13458"
       }
      ],
      "quelle": "D1"
@@ -3757,9 +3757,9 @@
       "einsatzleiter"
      ],
      "gesteId": "app.antragStornieren",
-     "geste": "src/legacy/App.jsx:13415",
-     "schirm": "src/legacy/App.jsx:13627",
-     "rechtZeile": "src/legacy/App.jsx:13173",
+     "geste": "src/legacy/App.jsx:13409",
+     "schirm": "src/legacy/App.jsx:13621",
+     "rechtZeile": "src/legacy/App.jsx:13167",
      "ausloeser": {
       "art": "klick"
      },
@@ -3768,7 +3768,7 @@
        "art": "verlauf",
        "typ": "antrag_storniert + grund",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       },
       {
        "art": "nachricht",
@@ -3802,9 +3802,9 @@
       "einsatzleiter"
      ],
      "gesteId": "app.antragWiederOeffnen",
-     "geste": "src/legacy/App.jsx:13415",
-     "schirm": "src/legacy/App.jsx:13643",
-     "rechtZeile": "src/legacy/App.jsx:13173",
+     "geste": "src/legacy/App.jsx:13409",
+     "schirm": "src/legacy/App.jsx:13637",
+     "rechtZeile": "src/legacy/App.jsx:13167",
      "ausloeser": {
       "art": "klick"
      },
@@ -3813,7 +3813,7 @@
        "art": "verlauf",
        "typ": "antrag_eingereicht + grund",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       }
      ],
      "quelle": "D1"
@@ -3855,9 +3855,9 @@
       "chefin"
      ],
      "gesteId": "app.krankmeldungBestaetigen",
-     "geste": "src/legacy/App.jsx:13601",
-     "schirm": "src/legacy/App.jsx:13601",
-     "rechtZeile": "src/legacy/App.jsx:13174",
+     "geste": "src/legacy/App.jsx:13595",
+     "schirm": "src/legacy/App.jsx:13595",
+     "rechtZeile": "src/legacy/App.jsx:13168",
      "ausloeser": {
       "art": "klick"
      },
@@ -3866,7 +3866,7 @@
        "art": "verlauf",
        "typ": "antrag_genehmigt (krank)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:13453"
+       "beleg": "src/legacy/App.jsx:13447"
       },
       {
        "art": "notification",
@@ -3910,8 +3910,8 @@
       "teamleiter"
      ],
      "gesteId": "app.lnSakraAnschreiben",
-     "geste": "src/legacy/App.jsx:14406",
-     "schirm": "src/legacy/App.jsx:14694",
+     "geste": "src/legacy/App.jsx:14400",
+     "schirm": "src/legacy/App.jsx:14688",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
       "art": "klick"
@@ -3921,7 +3921,7 @@
        "art": "nachricht",
        "typ": "« LN fehlt » au Sakra ou à l'équipe",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14406"
+       "beleg": "src/legacy/App.jsx:14400"
       },
       {
        "art": "cloche",
@@ -3948,8 +3948,8 @@
       "teamleiter"
      ],
      "gesteId": "app.lnFehlendeAnmahnen",
-     "geste": "src/legacy/App.jsx:14609",
-     "schirm": "src/legacy/App.jsx:14640",
+     "geste": "src/legacy/App.jsx:14603",
+     "schirm": "src/legacy/App.jsx:14634",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
       "art": "klick"
@@ -3959,7 +3959,7 @@
        "art": "nachricht",
        "typ": "rappels « LN fehlt » (msgsErinnerungErneuern)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14609"
+       "beleg": "src/legacy/App.jsx:14603"
       },
       {
        "art": "cloche",
@@ -3985,8 +3985,8 @@
       "chefin"
      ],
      "gesteId": "app.lnGeprueft",
-     "geste": "src/legacy/App.jsx:14385",
-     "schirm": "src/legacy/App.jsx:14692",
+     "geste": "src/legacy/App.jsx:14379",
+     "schirm": "src/legacy/App.jsx:14686",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -3996,13 +3996,13 @@
        "art": "nachricht",
        "typ": "message ✅ au déposant",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14393"
+       "beleg": "src/legacy/App.jsx:14387"
       },
       {
        "art": "verlauf",
        "typ": "ln_akzeptiert",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14451"
+       "beleg": "src/legacy/App.jsx:14445"
       }
      ],
      "quelle": "D1"
@@ -4022,8 +4022,8 @@
       "chefin"
      ],
      "gesteId": "app.lnPerWhatsappErhalten",
-     "geste": "src/legacy/App.jsx:14385",
-     "schirm": "src/legacy/App.jsx:14675",
+     "geste": "src/legacy/App.jsx:14379",
+     "schirm": "src/legacy/App.jsx:14669",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4033,13 +4033,13 @@
        "art": "nachricht",
        "typ": "message ✅ au déposant (lnNotify)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14393"
+       "beleg": "src/legacy/App.jsx:14387"
       },
       {
        "art": "verlauf",
        "typ": "ln_erhalten",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14451"
+       "beleg": "src/legacy/App.jsx:14445"
       }
      ],
      "quelle": "D1"
@@ -4059,8 +4059,8 @@
       "chefin"
      ],
      "gesteId": "app.lnAblehnen",
-     "geste": "src/legacy/App.jsx:14385",
-     "schirm": "src/legacy/App.jsx:14696",
+     "geste": "src/legacy/App.jsx:14379",
+     "schirm": "src/legacy/App.jsx:14690",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4070,25 +4070,25 @@
        "art": "nachricht",
        "typ": "message ❌ + motif au déposant",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14393"
+       "beleg": "src/legacy/App.jsx:14387"
       },
       {
        "art": "notification",
        "typ": "ln_eskalation → dispo:teamleiter dès 2 refus",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14425"
+       "beleg": "src/legacy/App.jsx:14419"
       },
       {
        "art": "notification",
        "typ": "lnAblehnungEskalieren : cloches einsatzleiter + projektmanager, entrée Koordination",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14436"
+       "beleg": "src/legacy/App.jsx:14430"
       },
       {
        "art": "verlauf",
        "typ": "ln_abgelehnt + motif",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14451"
+       "beleg": "src/legacy/App.jsx:14445"
       },
       {
        "art": "push",
@@ -4114,8 +4114,8 @@
       "chefin"
      ],
      "gesteId": "app.lnStatusSetzen",
-     "geste": "src/legacy/App.jsx:14385",
-     "schirm": "src/legacy/App.jsx:14667",
+     "geste": "src/legacy/App.jsx:14379",
+     "schirm": "src/legacy/App.jsx:14661",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4125,13 +4125,13 @@
        "art": "nachricht",
        "typ": "message au déposant (geprueft/whatsapp)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14393"
+       "beleg": "src/legacy/App.jsx:14387"
       },
       {
        "art": "verlauf",
        "typ": "ln_entfernt / ln_akzeptiert / ln_erhalten",
        "an": [],
-       "beleg": "src/legacy/App.jsx:14451"
+       "beleg": "src/legacy/App.jsx:14445"
       }
      ],
      "quelle": "D1"
@@ -4151,8 +4151,8 @@
       "chefin"
      ],
      "gesteId": "app.lnAkzeptanzZuruecknehmen",
-     "geste": "src/legacy/App.jsx:14492",
-     "schirm": "src/legacy/App.jsx:14509",
+     "geste": "src/legacy/App.jsx:14486",
+     "schirm": "src/legacy/App.jsx:14503",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "folge",
@@ -4189,8 +4189,8 @@
       "chefin"
      ],
      "gesteId": "app.lnHakenSetzen",
-     "geste": "src/legacy/App.jsx:14633",
-     "schirm": "src/legacy/App.jsx:14718",
+     "geste": "src/legacy/App.jsx:14627",
+     "schirm": "src/legacy/App.jsx:14712",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4221,8 +4221,8 @@
       "teamleiter"
      ],
      "gesteId": "app.reHakenSetzen",
-     "geste": "src/legacy/App.jsx:14633",
-     "schirm": "src/legacy/App.jsx:14727",
+     "geste": "src/legacy/App.jsx:14627",
+     "schirm": "src/legacy/App.jsx:14721",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4358,8 +4358,8 @@
       "chefin"
      ],
      "gesteId": "app.lnDossierPhaseSetzen",
-     "geste": "src/legacy/App.jsx:14838",
-     "schirm": "src/legacy/App.jsx:14787",
+     "geste": "src/legacy/App.jsx:14832",
+     "schirm": "src/legacy/App.jsx:14781",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4395,8 +4395,8 @@
       "chefin"
      ],
      "gesteId": "app.lnDossierPhaseZuruecknehmen",
-     "geste": "src/legacy/App.jsx:14839",
-     "schirm": "src/legacy/App.jsx:14787",
+     "geste": "src/legacy/App.jsx:14833",
+     "schirm": "src/legacy/App.jsx:14781",
      "rechtZeile": "src/lib/roles.js:1159",
      "ausloeser": {
       "art": "klick"
@@ -4434,8 +4434,8 @@
       "chefin"
      ],
      "gesteId": "app.kraftstoffParameterSetzen",
-     "geste": "src/legacy/App.jsx:12475",
-     "schirm": "src/legacy/App.jsx:12473",
+     "geste": "src/legacy/App.jsx:12469",
+     "schirm": "src/legacy/App.jsx:12467",
      "rechtZeile": "src/lib/roles.js:966",
      "ausloeser": {
       "art": "klick"
@@ -4457,8 +4457,8 @@
       "chefin"
      ],
      "gesteId": "app.kraftstoffWocheBerechnen",
-     "geste": "src/legacy/App.jsx:15142",
-     "schirm": "src/legacy/App.jsx:15297",
+     "geste": "src/legacy/App.jsx:15136",
+     "schirm": "src/legacy/App.jsx:15291",
      "rechtZeile": "src/lib/roles.js:1255",
      "ausloeser": {
       "art": "klick"
@@ -4481,8 +4481,8 @@
       "lnb"
      ],
      "gesteId": "app.tankbelegZuordnen",
-     "geste": "src/legacy/App.jsx:15026",
-     "schirm": "src/legacy/App.jsx:15072",
+     "geste": "src/legacy/App.jsx:15020",
+     "schirm": "src/legacy/App.jsx:15066",
      "rechtZeile": "src/lib/roles.js:1304",
      "ausloeser": {
       "art": "klick"
@@ -4513,8 +4513,8 @@
       "lnb"
      ],
      "gesteId": "app.tankbelegZuordnungAufheben",
-     "geste": "src/legacy/App.jsx:15040",
-     "schirm": "src/legacy/App.jsx:15072",
+     "geste": "src/legacy/App.jsx:15034",
+     "schirm": "src/legacy/App.jsx:15066",
      "rechtZeile": "src/lib/roles.js:1304",
      "ausloeser": {
       "art": "klick"
@@ -4553,8 +4553,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.materialBedarfUebernehmen",
-     "geste": "src/legacy/App.jsx:15720",
-     "schirm": "src/legacy/App.jsx:15710",
+     "geste": "src/legacy/App.jsx:15714",
+     "schirm": "src/legacy/App.jsx:15704",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4577,8 +4577,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.materialPositionAendern",
-     "geste": "src/legacy/App.jsx:15593",
-     "schirm": "src/legacy/App.jsx:15664",
+     "geste": "src/legacy/App.jsx:15587",
+     "schirm": "src/legacy/App.jsx:15658",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4602,8 +4602,8 @@
       "teamleiter"
      ],
      "gesteId": "app.materialTagesNachrichtSenden",
-     "geste": "src/legacy/App.jsx:15374",
-     "schirm": "src/legacy/App.jsx:15360",
+     "geste": "src/legacy/App.jsx:15368",
+     "schirm": "src/legacy/App.jsx:15354",
      "rechtZeile": "src/lib/roles.js:1556",
      "ausloeser": {
       "art": "klick"
@@ -4613,13 +4613,13 @@
        "art": "nachricht",
        "typ": "📦 MATERIAL au team du jour",
        "an": [],
-       "beleg": "src/legacy/App.jsx:15374"
+       "beleg": "src/legacy/App.jsx:15368"
       },
       {
        "art": "cloche",
        "typ": "mitteilungNotif par destinataire (sendeAlle)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:15383"
+       "beleg": "src/legacy/App.jsx:15377"
       }
      ],
      "quelle": "D1"
@@ -4658,8 +4658,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.inventarArtikelSpeichern",
-     "geste": "src/legacy/App.jsx:15554",
-     "schirm": "src/legacy/App.jsx:15869",
+     "geste": "src/legacy/App.jsx:15548",
+     "schirm": "src/legacy/App.jsx:15863",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4690,8 +4690,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.verbrauchsartSetzen",
-     "geste": "src/legacy/App.jsx:15877",
-     "schirm": "src/legacy/App.jsx:15877",
+     "geste": "src/legacy/App.jsx:15871",
+     "schirm": "src/legacy/App.jsx:15871",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4714,8 +4714,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.materialVerbrauchBuchen",
-     "geste": "src/legacy/App.jsx:15816",
-     "schirm": "src/legacy/App.jsx:15802",
+     "geste": "src/legacy/App.jsx:15810",
+     "schirm": "src/legacy/App.jsx:15796",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4738,8 +4738,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.materialVerbrauchZuruecknehmen",
-     "geste": "src/legacy/App.jsx:15820",
-     "schirm": "src/legacy/App.jsx:15802",
+     "geste": "src/legacy/App.jsx:15814",
+     "schirm": "src/legacy/App.jsx:15796",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4762,8 +4762,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.stornoMaterialPositionEntfernen",
-     "geste": "src/legacy/App.jsx:15951",
-     "schirm": "src/legacy/App.jsx:15949",
+     "geste": "src/legacy/App.jsx:15945",
+     "schirm": "src/legacy/App.jsx:15943",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4786,8 +4786,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.materialPlanMengeAendern",
-     "geste": "src/legacy/App.jsx:15415",
-     "schirm": "src/legacy/App.jsx:15401",
+     "geste": "src/legacy/App.jsx:15409",
+     "schirm": "src/legacy/App.jsx:15395",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4810,8 +4810,8 @@
       "einsatzleiter"
      ],
      "gesteId": "app.inventarArtikelLoeschen",
-     "geste": "src/legacy/App.jsx:15585",
-     "schirm": "src/legacy/App.jsx:15904",
+     "geste": "src/legacy/App.jsx:15579",
+     "schirm": "src/legacy/App.jsx:15898",
      "rechtZeile": "src/lib/roles.js:930",
      "ausloeser": {
       "art": "klick"
@@ -4855,8 +4855,8 @@
       "master"
      ],
      "gesteId": "app.rechnungManuellErfassen",
-     "geste": "src/legacy/App.jsx:16989",
-     "schirm": "src/legacy/App.jsx:16982",
+     "geste": "src/legacy/App.jsx:16983",
+     "schirm": "src/legacy/App.jsx:16976",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -4892,9 +4892,9 @@
       "master"
      ],
      "gesteId": "app.kraftstoffWochenBerechnen",
-     "geste": "src/legacy/App.jsx:17032",
-     "schirm": "src/legacy/App.jsx:17014",
-     "rechtZeile": "src/legacy/App.jsx:17031",
+     "geste": "src/legacy/App.jsx:17026",
+     "schirm": "src/legacy/App.jsx:17008",
+     "rechtZeile": "src/legacy/App.jsx:17025",
      "ausloeser": {
       "art": "klick"
      },
@@ -4924,8 +4924,8 @@
       "master"
      ],
      "gesteId": "app.rechnungsausgangImportieren",
-     "geste": "src/legacy/App.jsx:17233",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17227",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:182",
      "ausloeser": {
       "art": "klick"
@@ -4956,8 +4956,8 @@
       "master"
      ],
      "gesteId": "app.rechnungsausgangEntfernen",
-     "geste": "src/legacy/App.jsx:17586",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17580",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:182",
      "ausloeser": {
       "art": "klick"
@@ -4997,8 +4997,8 @@
       "master"
      ],
      "gesteId": "app.rechnungsNrAmKastenSetzen",
-     "geste": "src/legacy/App.jsx:17355",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17349",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "src/legacy/App.jsx:5894",
      "ausloeser": {
       "art": "klick"
@@ -5033,8 +5033,8 @@
       "master"
      ],
      "gesteId": "app.rechnungsVorschlagUebernehmen",
-     "geste": "src/legacy/App.jsx:17479",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17473",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "src/legacy/App.jsx:5894",
      "ausloeser": {
       "art": "klick"
@@ -5063,8 +5063,8 @@
       "master"
      ],
      "gesteId": "app.leistungszeitraumSetzen",
-     "geste": "src/legacy/App.jsx:17471",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17465",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5085,8 +5085,8 @@
       "master"
      ],
      "gesteId": "app.leistungszeitraumZuruecksetzen",
-     "geste": "src/legacy/App.jsx:17476",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17470",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5135,8 +5135,8 @@
       "master"
      ],
      "gesteId": "app.manuelleRechnungBezahltUmschalten",
-     "geste": "src/legacy/App.jsx:17489",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17483",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5165,8 +5165,8 @@
       "master"
      ],
      "gesteId": "app.manuelleRechnungEntfernen",
-     "geste": "src/legacy/App.jsx:17492",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17486",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5176,7 +5176,7 @@
        "art": "verlauf",
        "typ": "logEreignis ln/rechnung_manuell_entfernt (ou aufheben → rechnung_zuordnung_aufgehoben)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17129"
+       "beleg": "src/legacy/App.jsx:17123"
       }
      ],
      "quelle": "D1"
@@ -5203,8 +5203,8 @@
       "master"
      ],
      "gesteId": "app.pauschaleAnlegen",
-     "geste": "src/legacy/App.jsx:17224",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17218",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5225,8 +5225,8 @@
       "master"
      ],
      "gesteId": "app.pauschaleEntfernen",
-     "geste": "src/legacy/App.jsx:17607",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17601",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5247,8 +5247,8 @@
       "master"
      ],
      "gesteId": "app.margeZielSetzen",
-     "geste": "src/legacy/App.jsx:17633",
-     "schirm": "src/legacy/App.jsx:17014",
+     "geste": "src/legacy/App.jsx:17627",
+     "schirm": "src/legacy/App.jsx:17008",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:425",
      "ausloeser": {
       "art": "klick"
@@ -5278,8 +5278,8 @@
       "master"
      ],
      "gesteId": "app.nachweisLoeschen",
-     "geste": "src/legacy/App.jsx:17670",
-     "schirm": "src/legacy/App.jsx:17643",
+     "geste": "src/legacy/App.jsx:17664",
+     "schirm": "src/legacy/App.jsx:17637",
      "rechtZeile": "supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:466",
      "ausloeser": {
       "art": "klick"
@@ -5289,7 +5289,7 @@
        "art": "verlauf",
        "typ": "logEreignis stammdaten/nachweis_entfernt",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17670"
+       "beleg": "src/legacy/App.jsx:17664"
       }
      ],
      "quelle": "D1"
@@ -5328,8 +5328,8 @@
       "projektmanager"
      ],
      "gesteId": "app.kontoInfoSpeichern",
-     "geste": "src/legacy/App.jsx:17781",
-     "schirm": "src/legacy/App.jsx:17764",
+     "geste": "src/legacy/App.jsx:17775",
+     "schirm": "src/legacy/App.jsx:17758",
      "rechtZeile": "supabase/migrations/20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql:7",
      "ausloeser": {
       "art": "klick"
@@ -5362,8 +5362,8 @@
       "projektmanager"
      ],
      "gesteId": "app.dispoProfilfotoHochladen",
-     "geste": "src/legacy/App.jsx:17784",
-     "schirm": "src/legacy/App.jsx:17764",
+     "geste": "src/legacy/App.jsx:17778",
+     "schirm": "src/legacy/App.jsx:17758",
      "rechtZeile": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:169",
      "ausloeser": {
       "art": "klick"
@@ -5396,8 +5396,8 @@
       "projektmanager"
      ],
      "gesteId": "app.dispoProfilfotoEntfernen",
-     "geste": "src/legacy/App.jsx:17792",
-     "schirm": "src/legacy/App.jsx:17764",
+     "geste": "src/legacy/App.jsx:17786",
+     "schirm": "src/legacy/App.jsx:17758",
      "rechtZeile": "supabase/migrations/20261103180000_s1_lesen_schreiben_schliessen.sql:169",
      "ausloeser": {
       "art": "klick"
@@ -5426,9 +5426,9 @@
       "master"
      ],
      "gesteId": "app.zugangEinladen",
-     "geste": "src/legacy/App.jsx:17823",
-     "schirm": "src/legacy/App.jsx:17764",
-     "rechtZeile": "src/legacy/App.jsx:17765",
+     "geste": "src/legacy/App.jsx:17817",
+     "schirm": "src/legacy/App.jsx:17758",
+     "rechtZeile": "src/legacy/App.jsx:17759",
      "ausloeser": {
       "art": "klick"
      },
@@ -5437,7 +5437,7 @@
        "art": "mail",
        "typ": "E-Mail d'invitation (Auth/SMTP) à l'adresse",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17802"
+       "beleg": "src/legacy/App.jsx:17796"
       },
       {
        "art": "verlauf",
@@ -5462,9 +5462,9 @@
       "master"
      ],
      "gesteId": "app.rollenSpeichern",
-     "geste": "src/legacy/App.jsx:17932",
-     "schirm": "src/legacy/App.jsx:17764",
-     "rechtZeile": "src/legacy/App.jsx:17765",
+     "geste": "src/legacy/App.jsx:17926",
+     "schirm": "src/legacy/App.jsx:17758",
+     "rechtZeile": "src/legacy/App.jsx:17759",
      "ausloeser": {
       "art": "klick"
      },
@@ -5473,7 +5473,7 @@
        "art": "cloche",
        "typ": "rechtEntzogenNotif → konto:<id>, eine Glocke je entzogenem Profil",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17976"
+       "beleg": "src/legacy/App.jsx:17970"
       }
      ],
      "quelle": "D1"
@@ -5492,9 +5492,9 @@
       "master"
      ],
      "gesteId": "app.passwortZuruecksetzen",
-     "geste": "src/legacy/App.jsx:17891",
-     "schirm": "src/legacy/App.jsx:17764",
-     "rechtZeile": "src/legacy/App.jsx:17765",
+     "geste": "src/legacy/App.jsx:17885",
+     "schirm": "src/legacy/App.jsx:17758",
+     "rechtZeile": "src/legacy/App.jsx:17759",
      "ausloeser": {
       "art": "klick"
      },
@@ -5533,9 +5533,9 @@
       "master"
      ],
      "gesteId": "app.zugangAktivUmschalten",
-     "geste": "src/legacy/App.jsx:17864",
-     "schirm": "src/legacy/App.jsx:17764",
-     "rechtZeile": "src/legacy/App.jsx:17765",
+     "geste": "src/legacy/App.jsx:17858",
+     "schirm": "src/legacy/App.jsx:17758",
+     "rechtZeile": "src/legacy/App.jsx:17759",
      "ausloeser": {
       "art": "klick"
      },
@@ -5544,7 +5544,7 @@
        "art": "cloche",
        "typ": "meldeZugangEntzug → konto:<id>, « Dein Zugang wurde deaktiviert » (seulement à la désactivation, 17864)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17757"
+       "beleg": "src/legacy/App.jsx:17751"
       }
      ],
      "quelle": "D1"
@@ -5563,9 +5563,9 @@
       "master"
      ],
      "gesteId": "app.zugangLoeschen",
-     "geste": "src/legacy/App.jsx:17876",
-     "schirm": "src/legacy/App.jsx:17764",
-     "rechtZeile": "src/legacy/App.jsx:17765",
+     "geste": "src/legacy/App.jsx:17870",
+     "schirm": "src/legacy/App.jsx:17758",
+     "rechtZeile": "src/legacy/App.jsx:17759",
      "ausloeser": {
       "art": "klick"
      },
@@ -5574,7 +5574,7 @@
        "art": "cloche",
        "typ": "meldeZugangEntzug(geloescht) → konto:<id> (17874)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:17757"
+       "beleg": "src/legacy/App.jsx:17751"
       }
      ],
      "quelle": "D1"
@@ -5598,7 +5598,7 @@
      ],
      "profil": "master",
      "gesteId": "app.schreibrechtUmschalten",
-     "geste": "src/legacy/App.jsx:18493",
+     "geste": "src/legacy/App.jsx:18487",
      "schirm": "src/modules/stammdaten/StammdatenSchirm.jsx:1092",
      "rechtZeile": "src/lib/roles.js:1754",
      "ausloeser": {
@@ -5625,7 +5625,7 @@
      ],
      "profil": "master",
      "gesteId": "app.schreibrechteStandard",
-     "geste": "src/legacy/App.jsx:18497",
+     "geste": "src/legacy/App.jsx:18491",
      "schirm": "src/modules/stammdaten/StammdatenSchirm.jsx:1114",
      "rechtZeile": "src/lib/roles.js:1754",
      "ausloeser": {
@@ -5660,8 +5660,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.urlaubBeantragen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5671,19 +5671,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:verwaltung, lohn, teamleiter, chefin (+ antragGlockenEmpf…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5710,8 +5710,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.krankMelden",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5721,19 +5721,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, kritisch) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5760,8 +5760,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.gespraechAnfragen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5771,19 +5771,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:teamleiter, chefin (clé LU GESPRAECH_GLOCKE ; AUS → verwa…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5799,8 +5799,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.sonstigenAntragStellen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5810,19 +5810,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:teamleiter (+ antragGlockenEmpfaenger)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5838,8 +5838,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.vorschussBeantragen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5849,19 +5849,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:verwaltung, lohn, teamleiter, chefin (+ antragGlockenEmpf…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5877,8 +5877,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.schichttauschAnfragen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:21917",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:21911",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5888,19 +5888,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5949,8 +5949,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.zeitMeldungEinreichen",
-     "geste": "src/legacy/App.jsx:19691",
-     "schirm": "src/legacy/App.jsx:20017",
+     "geste": "src/legacy/App.jsx:19685",
+     "schirm": "src/legacy/App.jsx:20011",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -5960,19 +5960,19 @@
        "art": "cloche",
        "typ": "notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (nachmeldung) / dispo:lohn (reklamation) (+…",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19769"
+       "beleg": "src/legacy/App.jsx:19763"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis antraege/antrag_eingereicht",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19737"
+       "beleg": "src/legacy/App.jsx:19731"
       },
       {
        "art": "nachricht",
        "typ": "Eingang au fil Team « Gesendet » (rpc team_eingang_melden)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19734"
+       "beleg": "src/legacy/App.jsx:19728"
       }
      ],
      "quelle": "D1"
@@ -5999,8 +5999,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.schichtBestaetigenAusGlocke",
-     "geste": "src/legacy/App.jsx:19888",
-     "schirm": "src/legacy/App.jsx:19536",
+     "geste": "src/legacy/App.jsx:19882",
+     "schirm": "src/legacy/App.jsx:19530",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6027,8 +6027,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.schichtAblehnenAusGlocke",
-     "geste": "src/legacy/App.jsx:19888",
-     "schirm": "src/legacy/App.jsx:19536",
+     "geste": "src/legacy/App.jsx:19882",
+     "schirm": "src/legacy/App.jsx:19530",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6044,7 +6044,7 @@
        "art": "nachricht",
        "typ": "ligne « abgelehnt » dans le fil Disposition (state:msgs)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:19893"
+       "beleg": "src/legacy/App.jsx:19887"
       }
      ],
      "quelle": "D1"
@@ -6083,8 +6083,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.materialNichtErhaltenMelden",
-     "geste": "src/legacy/App.jsx:19982",
-     "schirm": "src/legacy/App.jsx:19536",
+     "geste": "src/legacy/App.jsx:19976",
+     "schirm": "src/legacy/App.jsx:19530",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6127,8 +6127,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.unterkunftProblemMelden",
-     "geste": "src/legacy/App.jsx:20131",
-     "schirm": "src/legacy/App.jsx:20093",
+     "geste": "src/legacy/App.jsx:20125",
+     "schirm": "src/legacy/App.jsx:20087",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6171,8 +6171,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.fgEmpfangBestaetigen",
-     "geste": "src/legacy/App.jsx:20286",
-     "schirm": "src/legacy/App.jsx:20190",
+     "geste": "src/legacy/App.jsx:20280",
+     "schirm": "src/legacy/App.jsx:20184",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6204,8 +6204,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.fgZusageZurueckziehen",
-     "geste": "src/legacy/App.jsx:20315",
-     "schirm": "src/legacy/App.jsx:20190",
+     "geste": "src/legacy/App.jsx:20309",
+     "schirm": "src/legacy/App.jsx:20184",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6237,8 +6237,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.fgMitfahrtAbsagen",
-     "geste": "src/legacy/App.jsx:20330",
-     "schirm": "src/legacy/App.jsx:20190",
+     "geste": "src/legacy/App.jsx:20324",
+     "schirm": "src/legacy/App.jsx:20184",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6270,8 +6270,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.fgProblemMelden",
-     "geste": "src/legacy/App.jsx:20213",
-     "schirm": "src/legacy/App.jsx:20190",
+     "geste": "src/legacy/App.jsx:20207",
+     "schirm": "src/legacy/App.jsx:20184",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6320,8 +6320,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.panneMelden",
-     "geste": "src/legacy/App.jsx:20391",
-     "schirm": "src/legacy/App.jsx:20345",
+     "geste": "src/legacy/App.jsx:20385",
+     "schirm": "src/legacy/App.jsx:20339",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6347,8 +6347,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.fahrzeugAnfragen",
-     "geste": "src/legacy/App.jsx:20427",
-     "schirm": "src/legacy/App.jsx:20345",
+     "geste": "src/legacy/App.jsx:20421",
+     "schirm": "src/legacy/App.jsx:20339",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6398,9 +6398,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.dispoMitteilungenGelesen",
-     "geste": "src/legacy/App.jsx:21409",
-     "schirm": "src/legacy/App.jsx:21391",
-     "rechtZeile": "src/legacy/App.jsx:21400",
+     "geste": "src/legacy/App.jsx:21403",
+     "schirm": "src/legacy/App.jsx:21385",
+     "rechtZeile": "src/legacy/App.jsx:21394",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -6417,8 +6417,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.dispoNachrichtSenden",
-     "geste": "src/legacy/App.jsx:21413",
-     "schirm": "src/legacy/App.jsx:21391",
+     "geste": "src/legacy/App.jsx:21407",
+     "schirm": "src/legacy/App.jsx:21385",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6444,8 +6444,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.dispoNachrichtBearbeiten",
-     "geste": "src/legacy/App.jsx:21446",
-     "schirm": "src/legacy/App.jsx:21391",
+     "geste": "src/legacy/App.jsx:21440",
+     "schirm": "src/legacy/App.jsx:21385",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6464,8 +6464,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.dispoNachrichtLoeschen",
-     "geste": "src/legacy/App.jsx:21451",
-     "schirm": "src/legacy/App.jsx:21391",
+     "geste": "src/legacy/App.jsx:21445",
+     "schirm": "src/legacy/App.jsx:21385",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6495,8 +6495,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.ersteinrichtungAbschliessen",
-     "geste": "src/legacy/App.jsx:21882",
-     "schirm": "src/legacy/App.jsx:21875",
+     "geste": "src/legacy/App.jsx:21876",
+     "schirm": "src/legacy/App.jsx:21869",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6514,8 +6514,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.ersteinrichtungUeberspringen",
-     "geste": "src/legacy/App.jsx:21911",
-     "schirm": "src/legacy/App.jsx:21875",
+     "geste": "src/legacy/App.jsx:21905",
+     "schirm": "src/legacy/App.jsx:21869",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6556,8 +6556,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.startpunktAendern",
-     "geste": "src/legacy/App.jsx:21756",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21750",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6567,7 +6567,7 @@
        "art": "cloche",
        "typ": "startpunktGeaendertNotif → Kraftstoff + Dispo (sous ma:startpunkt_meldung, éteint)",
        "an": [],
-       "beleg": "src/legacy/App.jsx:21756"
+       "beleg": "src/legacy/App.jsx:21750"
       }
      ],
      "quelle": "D1"
@@ -6583,8 +6583,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.telefonAendern",
-     "geste": "src/legacy/App.jsx:21759",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21753",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6602,8 +6602,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.geburtstagSetzen",
-     "geste": "src/legacy/App.jsx:21836",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21830",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6621,8 +6621,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.notfallkontaktSetzen",
-     "geste": "src/legacy/App.jsx:21838",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21832",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6640,8 +6640,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.maProfilfotoAendern",
-     "geste": "src/legacy/App.jsx:21651",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21645",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6659,8 +6659,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.maProfilfotoEntfernen",
-     "geste": "src/legacy/App.jsx:21673",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21667",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6678,9 +6678,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.maPasswortAendern",
-     "geste": "src/legacy/App.jsx:21659",
-     "schirm": "src/legacy/App.jsx:21568",
-     "rechtZeile": "src/legacy/App.jsx:21864",
+     "geste": "src/legacy/App.jsx:21653",
+     "schirm": "src/legacy/App.jsx:21562",
+     "rechtZeile": "src/legacy/App.jsx:21858",
      "ausloeser": {
       "art": "klick"
      },
@@ -6708,8 +6708,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.verfuegbarkeitUmschalten",
-     "geste": "src/legacy/App.jsx:21588",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21582",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6747,8 +6747,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.nachweisHinterlegen",
-     "geste": "src/legacy/App.jsx:21628",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21622",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6774,8 +6774,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "app.eigenenNachweisEntfernen",
-     "geste": "src/legacy/App.jsx:21768",
-     "schirm": "src/legacy/App.jsx:21568",
+     "geste": "src/legacy/App.jsx:21762",
+     "schirm": "src/legacy/App.jsx:21562",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -6997,7 +6997,7 @@
      "gesteId": "einsatzsteuerung.kontingentFreigeben",
      "geste": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:79",
      "schirm": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32",
-     "rechtZeile": "src/lib/rechteKatalog.js:241",
+     "rechtZeile": "src/lib/rechteKatalog.js:242",
      "ausloeser": {
       "art": "klick"
      },
@@ -7027,7 +7027,7 @@
      "gesteId": "einsatzsteuerung.kontingentFreigabeZuruecknehmen",
      "geste": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:77",
      "schirm": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32",
-     "rechtZeile": "src/lib/rechteKatalog.js:241",
+     "rechtZeile": "src/lib/rechteKatalog.js:242",
      "ausloeser": {
       "art": "klick"
      },
@@ -7606,7 +7606,7 @@
      "gesteId": "einsatzsteuerung.adressenErfassen",
      "geste": "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx:229",
      "schirm": "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx:106",
-     "rechtZeile": "src/legacy/App.jsx:11300",
+     "rechtZeile": "src/legacy/App.jsx:11299",
      "ausloeser": {
       "art": "klick"
      },
@@ -7628,7 +7628,7 @@
      ],
      "gesteId": "einsatzsteuerung.distanzenVeralten",
      "geste": "src/modules/einsatzsteuerung/repository.js:415",
-     "schirm": "src/legacy/App.jsx:8780",
+     "schirm": "src/legacy/App.jsx:8779",
      "rechtZeile": "src/modules/einsatzsteuerung/repository.js:453",
      "ausloeser": {
       "art": "ereignis"
@@ -7731,7 +7731,7 @@
      "gesteId": "einsatzsteuerung.strategieWaehlen",
      "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:773",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
-     "rechtZeile": "src/legacy/App.jsx:11352",
+     "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
       "art": "klick"
      },
@@ -7762,7 +7762,7 @@
      "gesteId": "einsatzsteuerung.baremSpeichern",
      "geste": "src/modules/einsatzsteuerung/components/BaremEditor.jsx:160",
      "schirm": "src/modules/einsatzsteuerung/components/BaremEditor.jsx:33",
-     "rechtZeile": "src/legacy/App.jsx:11396",
+     "rechtZeile": "src/legacy/App.jsx:11390",
      "ausloeser": {
       "art": "klick"
      },
@@ -7793,7 +7793,7 @@
      "gesteId": "einsatzsteuerung.relaisSchicken",
      "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
-     "rechtZeile": "src/legacy/App.jsx:11355",
+     "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
       "art": "klick"
      },
@@ -13059,7 +13059,7 @@
      ],
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
      "geste": "src/modules/bestaetigung/repository.js:1058",
-     "schirm": "src/legacy/App.jsx:7642",
+     "schirm": "src/legacy/App.jsx:7641",
      "rechtZeile": "src/modules/bestaetigung/repository.js:1100",
      "ausloeser": {
       "art": "laden"
@@ -13139,7 +13139,7 @@
      ],
      "gesteId": "bestaetigung.wocheZuruecknehmen",
      "geste": "src/modules/bestaetigung/repository.js:471",
-     "schirm": "src/legacy/App.jsx:12831",
+     "schirm": "src/legacy/App.jsx:12825",
      "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
@@ -13188,7 +13188,7 @@
      ],
      "gesteId": "bestaetigung.bloeckeVerschieben",
      "geste": "src/modules/bestaetigung/repository.js:560",
-     "schirm": "src/legacy/App.jsx:8569",
+     "schirm": "src/legacy/App.jsx:8568",
      "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
@@ -13220,7 +13220,7 @@
      ],
      "gesteId": "bestaetigung.zeileEntfernt",
      "geste": "src/modules/bestaetigung/repository.js:615",
-     "schirm": "src/legacy/App.jsx:9484",
+     "schirm": "src/legacy/App.jsx:9483",
      "rechtZeile": "src/modules/bestaetigung/repository.js:634",
      "ausloeser": {
       "art": "folge",
@@ -20430,7 +20430,7 @@
      ],
      "gesteId": "notation.puenktlichkeitStornieren",
      "geste": "src/modules/notation/hooks.js:55",
-     "schirm": "src/legacy/App.jsx:9694",
+     "schirm": "src/legacy/App.jsx:9693",
      "rechtZeile": "src/modules/antraege/repository.js:1663",
      "ausloeser": {
       "art": "folge",
@@ -28990,7 +28990,7 @@
      ],
      "gesteId": "material.inventarSpeichern",
      "geste": "src/modules/material/repository.js:2900",
-     "schirm": "src/legacy/App.jsx:15554",
+     "schirm": "src/legacy/App.jsx:15548",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29028,7 +29028,7 @@
      ],
      "gesteId": "material.verbrauchsartSetzen",
      "geste": "src/modules/material/repository.js:2921",
-     "schirm": "src/legacy/App.jsx:15877",
+     "schirm": "src/legacy/App.jsx:15871",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29188,7 +29188,7 @@
      ],
      "gesteId": "material.inventarFeld",
      "geste": "src/modules/material/repository.js:2901",
-     "schirm": "src/legacy/App.jsx:15554",
+     "schirm": "src/legacy/App.jsx:15548",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29227,7 +29227,7 @@
      ],
      "gesteId": "material.inventarLoeschen",
      "geste": "src/modules/material/repository.js:2902",
-     "schirm": "src/legacy/App.jsx:15585",
+     "schirm": "src/legacy/App.jsx:15579",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -29539,7 +29539,7 @@
      "profil": "mitarbeiter",
      "gesteId": "material.nichtErhaltenMelden",
      "geste": "src/modules/material/repository.js:2916",
-     "schirm": "src/legacy/App.jsx:19982",
+     "schirm": "src/legacy/App.jsx:19976",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -30379,7 +30379,7 @@
      ],
      "gesteId": "material.verbrauchBuchen",
      "geste": "src/modules/material/repository.js:2909",
-     "schirm": "src/legacy/App.jsx:15816",
+     "schirm": "src/legacy/App.jsx:15810",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30417,7 +30417,7 @@
      ],
      "gesteId": "material.verbrauchZuruecknehmen",
      "geste": "src/modules/material/repository.js:2910",
-     "schirm": "src/legacy/App.jsx:15820",
+     "schirm": "src/legacy/App.jsx:15814",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -30455,7 +30455,7 @@
      ],
      "gesteId": "material.nichtErhaltenZuruecknehmen",
      "geste": "src/modules/material/repository.js:2917",
-     "schirm": "src/legacy/App.jsx:9694",
+     "schirm": "src/legacy/App.jsx:9693",
      "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
@@ -32463,7 +32463,7 @@
      ],
      "gesteId": "unterkunft.elMarkeSchalten",
      "geste": "src/modules/unterkunft/elPrime.js:180",
-     "schirm": "src/legacy/App.jsx:10851",
+     "schirm": "src/legacy/App.jsx:10850",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -32498,7 +32498,7 @@
      ],
      "gesteId": "unterkunft.unterkunftElMarke.setzen",
      "geste": "src/modules/unterkunft/elMarke.js:77",
-     "schirm": "src/legacy/App.jsx:10851",
+     "schirm": "src/legacy/App.jsx:10850",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "folge",
@@ -32618,7 +32618,7 @@
      ],
      "gesteId": "unterkunft.sucheBeauftragen",
      "geste": "src/modules/unterkunft/planBedarf.js:133",
-     "schirm": "src/legacy/App.jsx:10907",
+     "schirm": "src/legacy/App.jsx:10906",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -34636,7 +34636,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fahrgemeinschaft.empfangBestaetigen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1247",
-     "schirm": "src/legacy/App.jsx:20286",
+     "schirm": "src/legacy/App.jsx:20280",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -34669,7 +34669,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fahrgemeinschaft.empfangZurueckziehen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1292",
-     "schirm": "src/legacy/App.jsx:20315",
+     "schirm": "src/legacy/App.jsx:20309",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -34708,7 +34708,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fahrgemeinschaft.mitfahrtAbsagen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1331",
-     "schirm": "src/legacy/App.jsx:20330",
+     "schirm": "src/legacy/App.jsx:20324",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -34747,7 +34747,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fahrgemeinschaft.problemMelden",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1585",
-     "schirm": "src/legacy/App.jsx:20213",
+     "schirm": "src/legacy/App.jsx:20207",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -35064,7 +35064,7 @@
      ],
      "gesteId": "fahrgemeinschaft.stornoKaskade",
      "geste": "src/modules/fahrgemeinschaft/repository.js:1387",
-     "schirm": "src/legacy/App.jsx:9035",
+     "schirm": "src/legacy/App.jsx:9034",
      "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:1495",
      "ausloeser": {
       "art": "folge",
@@ -38970,7 +38970,7 @@
      ],
      "gesteId": "notifications.alsGelesenMarkieren",
      "geste": "src/modules/notifications/hooks.js:197",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39042,7 +39042,7 @@
      ],
      "gesteId": "notifications.zurKenntnisBestaetigen",
      "geste": "src/modules/notifications/hooks.js:201",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39078,7 +39078,7 @@
      ],
      "gesteId": "notifications.ablehnen",
      "geste": "src/modules/notifications/hooks.js:205",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39114,7 +39114,7 @@
      ],
      "gesteId": "notifications.erinnern",
      "geste": "src/modules/notifications/hooks.js:206",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39141,7 +39141,7 @@
      "profil": "mitarbeiter",
      "gesteId": "notifications.schichtAusGlockeEntscheiden",
      "geste": "src/modules/notifications/components/NotificationBell.jsx:192",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39188,7 +39188,7 @@
      ],
      "gesteId": "notifications.alsUngelesenMarkieren",
      "geste": "src/modules/notifications/hooks.js:216",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39224,7 +39224,7 @@
      ],
      "gesteId": "notifications.quittungZuruecknehmen",
      "geste": "src/modules/notifications/hooks.js:219",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39260,7 +39260,7 @@
      ],
      "gesteId": "notifications.lesemarkierungZuruecknehmen",
      "geste": "src/modules/notifications/hooks.js:222",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39296,7 +39296,7 @@
      ],
      "gesteId": "notifications.ablehnungGrundKorrigieren",
      "geste": "src/modules/notifications/hooks.js:227",
-     "schirm": "src/legacy/App.jsx:19839",
+     "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
       "art": "klick"
@@ -39499,7 +39499,7 @@
      ],
      "gesteId": "notifications.pushAktivieren",
      "geste": "src/modules/notifications/components/PushOptIn.jsx:43",
-     "schirm": "src/legacy/App.jsx:18043",
+     "schirm": "src/legacy/App.jsx:18037",
      "rechtZeile": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265",
      "ausloeser": {
       "art": "klick"
@@ -39535,7 +39535,7 @@
      ],
      "gesteId": "notifications.pushTestSenden",
      "geste": "src/modules/notifications/components/PushOptIn.jsx:65",
-     "schirm": "src/legacy/App.jsx:21860",
+     "schirm": "src/legacy/App.jsx:21854",
      "rechtZeile": "supabase/migrations/20261022224000_sim5_push_probe_geht_sofort.sql:34",
      "ausloeser": {
       "art": "klick"
@@ -39554,7 +39554,7 @@
      "profil": "mitarbeiter",
      "gesteId": "notifications.nichtStoerenSetzen",
      "geste": "src/modules/notifications/components/PushOptIn.jsx:143",
-     "schirm": "src/legacy/App.jsx:21860",
+     "schirm": "src/legacy/App.jsx:21854",
      "rechtZeile": "supabase/migrations/20261108208000_ma_nicht_stoeren.sql:64",
      "ausloeser": {
       "art": "klick"
@@ -39590,7 +39590,7 @@
      ],
      "gesteId": "notifications.pushDeaktivieren",
      "geste": "src/modules/notifications/components/PushOptIn.jsx:54",
-     "schirm": "src/legacy/App.jsx:21860",
+     "schirm": "src/legacy/App.jsx:21854",
      "rechtZeile": "supabase/migrations/20260925090000_push_kette_zustellung.sql:339",
      "ausloeser": {
       "art": "klick"
@@ -40319,7 +40319,7 @@
      "profil": "mitarbeiter",
      "gesteId": "chat.eingangMelden",
      "geste": "src/modules/chat/teamRechte.js:58",
-     "schirm": "src/legacy/App.jsx:19734",
+     "schirm": "src/legacy/App.jsx:19728",
      "rechtZeile": "src/modules/chat/teamRechte.js:6",
      "ausloeser": {
       "art": "folge",
@@ -40925,8 +40925,8 @@
       "master"
      ],
      "gesteId": "chat.faedenVerschieben",
-     "geste": "src/legacy/App.jsx:8557",
-     "schirm": "src/legacy/App.jsx:8557",
+     "geste": "src/legacy/App.jsx:8556",
+     "schirm": "src/legacy/App.jsx:8556",
      "rechtZeile": "src/lib/roles.js:1095",
      "ausloeser": {
       "art": "folge",
@@ -43662,7 +43662,7 @@
      ],
      "gesteId": "rueckgaengig.avisWiederherstellen",
      "geste": "src/modules/rueckgaengig/wiederMelden.js:127",
-     "schirm": "src/legacy/App.jsx:8318",
+     "schirm": "src/legacy/App.jsx:8317",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "folge",
@@ -44326,7 +44326,7 @@
      ],
      "gesteId": "antraege.antraegeEntfallen",
      "geste": "src/modules/antraege/repository.js:230",
-     "schirm": "src/legacy/App.jsx:9388",
+     "schirm": "src/legacy/App.jsx:9387",
      "rechtZeile": "src/modules/antraege/repository.js:1824",
      "ausloeser": {
       "art": "ereignis"
@@ -44690,7 +44690,7 @@
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
      "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:392",
-     "rechtZeile": "src/legacy/App.jsx:20017",
+     "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
      },
@@ -44731,7 +44731,7 @@
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
      "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:393",
-     "rechtZeile": "src/legacy/App.jsx:20017",
+     "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
      },
@@ -44857,7 +44857,7 @@
      "profil": "mitarbeiter",
      "gesteId": "audit.nkMelden",
      "geste": "src/modules/audit/components/MaAbweichungMelden.jsx:232",
-     "schirm": "src/legacy/App.jsx:19997",
+     "schirm": "src/legacy/App.jsx:19991",
      "rechtZeile": "src/lib/roles.js:1661",
      "ausloeser": {
       "art": "klick"
@@ -45384,7 +45384,7 @@
      "profil": "mitarbeiter",
      "gesteId": "audit.nkErklaerungAbgeben",
      "geste": "src/modules/audit/components/MaNkErklaerungen.jsx:88",
-     "schirm": "src/legacy/App.jsx:20048",
+     "schirm": "src/legacy/App.jsx:20042",
      "rechtZeile": "src/lib/audit/nichtkonformitaeten.js:1136",
      "ausloeser": {
       "art": "klick"
@@ -51808,7 +51808,7 @@
      "profil": "einsatzleiter",
      "gesteId": "scan.src/data/repositories/planung.js:1059",
      "geste": "src/data/repositories/planung.js:1059",
-     "schirm": "src/legacy/App.jsx:7064",
+     "schirm": "src/legacy/App.jsx:7063",
      "bereich": "plan",
      "recht": "fichier",
      "rechtZeile": "src/data/repositories/planung.js:708",
@@ -51829,7 +51829,7 @@
      "profil": "einsatzleiter",
      "gesteId": "scan.src/data/repositories/planung.js:1100",
      "geste": "src/data/repositories/planung.js:1100",
-     "schirm": "src/legacy/App.jsx:7066",
+     "schirm": "src/legacy/App.jsx:7065",
      "bereich": "plan",
      "recht": "fichier",
      "rechtZeile": "src/data/repositories/planung.js:708",
@@ -52715,7 +52715,7 @@
      "profil": "einsatzleiter",
      "gesteId": "scan.src/lib/duplikationSchreiben.js:44",
      "geste": "src/lib/duplikationSchreiben.js:44",
-     "schirm": "src/legacy/App.jsx:8606",
+     "schirm": "src/legacy/App.jsx:8605",
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
@@ -52752,7 +52752,7 @@
      ],
      "gesteId": "scan.src/lib/files.js:40",
      "geste": "src/lib/files.js:40",
-     "schirm": "src/legacy/App.jsx:13864",
+     "schirm": "src/legacy/App.jsx:13858",
      "bereich": "dateien",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1338",
@@ -52781,7 +52781,7 @@
      ],
      "gesteId": "scan.src/lib/files.js:196",
      "geste": "src/lib/files.js:196",
-     "schirm": "src/legacy/App.jsx:13866",
+     "schirm": "src/legacy/App.jsx:13860",
      "bereich": "dateien",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1338",
@@ -52876,7 +52876,7 @@
      "profil": "master",
      "gesteId": "scan.src/lib/rechte.js:184",
      "geste": "src/lib/rechte.js:184",
-     "schirm": "src/legacy/App.jsx:18493",
+     "schirm": "src/legacy/App.jsx:18487",
      "bereich": "admin",
      "recht": "écran Administrator",
      "ausloeser": {
@@ -53037,7 +53037,7 @@
      "profil": "einsatzleiter",
      "gesteId": "scan.src/lib/zeileEinsatzNachziehen.js:46",
      "geste": "src/lib/zeileEinsatzNachziehen.js:46",
-     "schirm": "src/legacy/App.jsx:9483",
+     "schirm": "src/legacy/App.jsx:9482",
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",

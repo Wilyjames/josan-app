@@ -4481,7 +4481,7 @@
      "cible": "glocke_lesestand / notifications.gelesen_am"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (ouvrir l'avis)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4580,7 +4580,7 @@
      "cible": "notification_bestaetigt"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4632,7 +4632,7 @@
      "cible": "notification_abgelehnt"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4670,7 +4670,7 @@
      "cible": "onEntscheidung de l'hôte MA (bestaetigung) — une fois par Schicht de l'avis"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4731,7 +4731,7 @@
      "cible": "notification_erinnerung"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4779,7 +4779,7 @@
      "cible": "notification_ungelesen"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (menu de correction)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4825,7 +4825,7 @@
      "cible": "statusKorrigieren"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (menu de correction)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4870,7 +4870,7 @@
      "cible": "notifications_lesemarkierung_zurueckgenommen"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -4917,7 +4917,7 @@
      "cible": "notification_ablehnung_grund_korrigiert"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -5046,7 +5046,7 @@
      "cible": "push_geraet_eingetragen"
     }
    ],
-   "ecran": "PushOptIn (Konto src/legacy/App.jsx:18043 / MA src/legacy/App.jsx:21860) ; PushEinladung src/modules/smart/components/LageMitarbeiter.jsx:256",
+   "ecran": "PushOptIn (Konto src/legacy/App.jsx:18037 / MA src/legacy/App.jsx:21854) ; PushEinladung src/modules/smart/components/LageMitarbeiter.jsx:256",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265 (push_geraet_eintragen, auth.uid)",
@@ -5091,7 +5091,7 @@
      "cible": "push_geraet_ausgetragen"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:339 (push_geraet_austragen)",
@@ -5130,7 +5130,7 @@
      "cible": "push_probe_anfordern"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261022224000_sim5_push_probe_geht_sofort.sql:34 (push_probe_anfordern)",
@@ -5167,7 +5167,7 @@
      "cible": "nicht_stoeren_setzen"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261108208000_ma_nicht_stoeren.sql:64 (nicht_stoeren_setzen, propre ligne)",
@@ -6036,7 +6036,7 @@
    "titre_de": "Empfangsbestätigung eines Antrags (Eingang melden)",
    "appels": [
     "src/modules/chat/teamRechte.js:58",
-    "src/legacy/App.jsx:19734"
+    "src/legacy/App.jsx:19728"
    ],
    "ecrit": [
     {
@@ -6044,10 +6044,10 @@
      "cible": "team_eingang_melden"
     }
    ],
-   "ecran": "App › Antrag-Modal (src/legacy/App.jsx:19734)",
+   "ecran": "App › Antrag-Modal (src/legacy/App.jsx:19728)",
    "declencheur": "geste:antraege.antragEinreichen (hors lot)",
    "profil": "mitarbeiter",
-   "droit": "serveur team_eingang_melden (migration 20261108202100, src/modules/chat/teamRechte.js:6) ; pas en viewAs src/legacy/App.jsx:19734",
+   "droit": "serveur team_eingang_melden (migration 20261108202100, src/modules/chat/teamRechte.js:6) ; pas en viewAs src/legacy/App.jsx:19728",
    "lot": "chat"
   },
   {
@@ -6505,7 +6505,7 @@
    "id": "chat.faedenVerschieben",
    "titre_de": "Chatfäden nach Kasten-Duplizierung verschieben",
    "appels": [
-    "src/legacy/App.jsx:8557",
+    "src/legacy/App.jsx:8556",
     "src/modules/chat/repository.js:1543",
     "src/modules/chat/repository.js:1566",
     "src/modules/chat/repository.js:1568",
@@ -6526,7 +6526,7 @@
      "cible": "chat_faeden_nebendaten_verschieben (réactions, Umfragen, Termine, sons)"
     }
    ],
-   "ecran": "PlanEdit › Kasten duplizieren (src/legacy/App.jsx:8557)",
+   "ecran": "PlanEdit › Kasten duplizieren (src/legacy/App.jsx:8556)",
    "declencheur": "geste:app.kastenDuplizieren (hors lot)",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1095 (plan, porte du Kasten dupliqué en amont) ; torWache('nachrichten') src/modules/chat/repository.js:1608",
@@ -6872,7 +6872,7 @@
      "cible": "state:zeitbefunde (provenance praesenz)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
    "bouton": "Präsenz (Auswahl) + Grund (Pflicht)",
    "declencheur": "clic | événement: cloche zeitbefund_gemeldet",
    "profil": "einsatzleiter",
@@ -6917,7 +6917,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:990)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:990)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -6960,7 +6960,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7038,7 +7038,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7083,7 +7083,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:995)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:995)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7126,7 +7126,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7170,7 +7170,7 @@
      "cible": "state:zeitbefunde (provenance durchfuehrung)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772)",
    "bouton": "Durchführung (Auswahl) / Grund wählen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7212,7 +7212,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:1000)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:1000)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7259,7 +7259,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1063)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7304,7 +7304,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1068)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7351,7 +7351,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1303)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7401,7 +7401,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16930 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:772) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1209 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -8612,7 +8612,7 @@
      "cible": "plan:week:<tag> croix ln=\"X\" (updateWeek, logic.js:544)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 LN hochladen / 🗄 Aus Datencenter importieren",
    "suivants": [
     "dateien.rechnungZuordnen"
@@ -8647,7 +8647,7 @@
      "cible": "plan:week:<tag> rechnr + re=\"X\" (planSchreiben, logic.js:556)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "🧾 Rechnung zuordnen",
    "suivants": [
     "dateien.rechnungZuordnungEntfernen"
@@ -8688,7 +8688,7 @@
      "cible": "lnManagementRepository.tankbelegMehrfachZuordnen → state:tankbelegzuordnung (ln/managementRepository.js:1224)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 Tankbeleg hochladen",
    "suivants": [
     "dateien.tankbelegEntfernen"
@@ -8735,7 +8735,7 @@
      "cible": "state:baustellenfotos"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📷 Foto hochladen",
    "suivants": [
     "dateien.fotoVerschieben",
@@ -9659,16 +9659,16 @@
      "cible": "melde → cloche schicht_zuweisung (porte « Plan an alle senden »)"
     }
    ],
-   "ecran": "Wochenplan › bandeau Rückgängig (src/legacy/App.jsx:8318)",
+   "ecran": "Wochenplan › bandeau Rückgängig (src/legacy/App.jsx:8317)",
    "bouton": "Rückgängig",
-   "declencheur": "geste:Wochenplan dupRueckgaengig (src/legacy/App.jsx:8303)",
+   "declencheur": "geste:Wochenplan dupRueckgaengig (src/legacy/App.jsx:8302)",
    "suivants": [],
    "profil": "einsatzleiter",
    "peutAussi": [
     "chefin",
     "master"
    ],
-   "droit": "src/lib/roles.js:1096 (plan) ; garde nurLesen + mois clos src/legacy/App.jsx:8303 (rueckgaengigGesperrt, src/modules/rueckgaengig/monatGarde.js:46)",
+   "droit": "src/lib/roles.js:1096 (plan) ; garde nurLesen + mois clos src/legacy/App.jsx:8302 (rueckgaengigGesperrt, src/modules/rueckgaengig/monatGarde.js:46)",
    "signaux": [
     {
      "type": "glocke",
@@ -10447,7 +10447,7 @@
     "src/modules/antraege/repository.js:1762",
     "src/modules/antraege/repository.js:709",
     "src/modules/antraege/repository.js:648",
-    "src/legacy/App.jsx:9388"
+    "src/legacy/App.jsx:9387"
    ],
    "ecrit": [
     {
@@ -10799,7 +10799,7 @@
    "appels": [
     "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
     "src/modules/zeitMeldung/ZeitMeldung.jsx:37",
-    "src/legacy/App.jsx:19664"
+    "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
     {
@@ -10814,7 +10814,7 @@
     "zeitMeldung.folgeAufgabe"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/legacy/App.jsx:20017 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit seulement hors nurLesen) ; clé zeit:nachmeldung_reklamation src/modules/zeitMeldung/logic.js:31",
    "peutAussi": [],
    "signaux": [
     {
@@ -10833,7 +10833,7 @@
    "appels": [
     "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
     "src/modules/zeitMeldung/ZeitMeldung.jsx:63",
-    "src/legacy/App.jsx:19664"
+    "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
     {
@@ -10848,7 +10848,7 @@
     "zeitMeldung.folgeAufgabe"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/legacy/App.jsx:20017 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
+   "droit": "src/legacy/App.jsx:20011 (onMeldung = submit hors nurLesen) ; clé src/modules/zeitMeldung/logic.js:31",
    "peutAussi": [],
    "signaux": [
     {
@@ -11050,7 +11050,7 @@
      "cible": "photo nkf-… (onFoto de l'hôte ou abweichungFotoAblegen, clé zwilling:uploads_verbunden_1214)"
     }
    ],
-   "ecran": "MaAbweichungMelden › Heute (src/legacy/App.jsx:19997)",
+   "ecran": "MaAbweichungMelden › Heute (src/legacy/App.jsx:19991)",
    "bouton": "Abweichung melden → Melden",
    "declencheur": "clic",
    "suivants": [
@@ -11464,7 +11464,7 @@
      "cible": "state:nichtkonformitaeten (erklaerung.antwort, antwortAm)"
     }
    ],
-   "ecran": "MaNkErklaerungen › Anträge (src/legacy/App.jsx:20048)",
+   "ecran": "MaNkErklaerungen › Anträge (src/legacy/App.jsx:20042)",
    "bouton": "Erklärung senden",
    "declencheur": "clic",
    "suivants": [
@@ -21372,7 +21372,7 @@
     {
      "geste": "notifications.alsGelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21389,7 +21389,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21416,7 +21416,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21426,7 +21426,7 @@
     {
      "geste": "notifications.zurKenntnisBestaetigen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21443,7 +21443,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21453,7 +21453,7 @@
     {
      "geste": "notifications.ablehnen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -21470,7 +21470,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21480,7 +21480,7 @@
     {
      "geste": "notifications.erinnern",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21497,7 +21497,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21552,7 +21552,7 @@
     {
      "geste": "notifications.schichtAusGlockeEntscheiden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21569,7 +21569,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21642,7 +21642,7 @@
     {
      "geste": "notifications.alsUngelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21659,7 +21659,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21669,7 +21669,7 @@
     {
      "geste": "notifications.quittungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -21686,7 +21686,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21696,7 +21696,7 @@
     {
      "geste": "notifications.lesemarkierungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -21713,7 +21713,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -21723,7 +21723,7 @@
     {
      "geste": "notifications.ablehnungGrundKorrigieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -21740,7 +21740,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -22107,7 +22107,7 @@
     {
      "geste": "notifications.pushAktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -22134,7 +22134,7 @@
     {
      "geste": "notifications.pushTestSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -22161,7 +22161,7 @@
     {
      "geste": "notifications.nichtStoerenSetzen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -22188,7 +22188,7 @@
     {
      "geste": "notifications.pushDeaktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -22940,10 +22940,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Antrag MA déposé (modal Urlaub/Krank/Gespräch/Sonstige…)",
-    "ou": "src/legacy/App.jsx:19734"
+    "ou": "src/legacy/App.jsx:19728"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:19734 (appel direct après le dépôt)",
+    "heute": "src/legacy/App.jsx:19728 (appel direct après le dépôt)",
     "brancher": "trigger serveur sur l'insertion de l'Antrag plutôt que l'appel client (un dépôt hors écran n'est pas confirmé)"
    },
    "signal_aus": [
@@ -22962,7 +22962,7 @@
      "profil": "mitarbeiter",
      "ecran": "App › Antrag",
      "auto": "automatisch",
-     "auto_beleg": "src/legacy/App.jsx:19734 (appelé seul après chaque Antrag, hors viewAs)",
+     "auto_beleg": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
      "stufen": {
       "1": "confirmer la réception",
       "2": "aucun",
@@ -22974,7 +22974,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/legacy/App.jsx:19734 (appelé seul après chaque Antrag, hors viewAs)",
+      "4": "src/legacy/App.jsx:19728 (appelé seul après chaque Antrag, hors viewAs)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
@@ -23661,10 +23661,10 @@
    "ereignis": {
     "art": "signal",
     "quoi": "Kasten dupliqué au milieu de la semaine (dupGespeichert ok)",
-    "ou": "src/legacy/App.jsx:8557"
+    "ou": "src/legacy/App.jsx:8556"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:8557 (appel direct après l'écriture du plan)",
+    "heute": "src/legacy/App.jsx:8556 (appel direct après l'écriture du plan)",
     "brancher": "trigger serveur sur plan:week (insertion d'un block) pour décaler les fils sans dépendre de l'onglet"
    },
    "signal_aus": [
@@ -23683,7 +23683,7 @@
      "profil": "einsatzleiter",
      "ecran": "PlanEdit",
      "auto": "automatisch",
-     "auto_beleg": "src/legacy/App.jsx:8557 (lancé seul après la duplication, sans confirmation)",
+     "auto_beleg": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
      "stufen": {
       "1": "dire quels fils bougent",
       "2": "aucun",
@@ -23695,7 +23695,7 @@
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
       "3": "Regler ohne Wirkung — niveau 3 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul",
-      "4": "src/legacy/App.jsx:8557 (lancé seul après la duplication, sans confirmation)",
+      "4": "src/legacy/App.jsx:8556 (lancé seul après la duplication, sans confirmation)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm ») ; le code agit toujours seul"
      }
     }
@@ -25910,7 +25910,7 @@
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -25937,7 +25937,7 @@
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26129,7 +26129,7 @@
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -26233,7 +26233,7 @@
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -27371,9 +27371,9 @@
     {
      "geste": "rueckgaengig.avisWiederherstellen",
      "profil": "einsatzleiter",
-     "ecran": "Wochenplan (src/legacy/App.jsx:8318)",
+     "ecran": "Wochenplan (src/legacy/App.jsx:8317)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/rueckgaengig/wiederMelden.js:98 (meldeWieder, appelé par dupRueckgaengig src/legacy/App.jsx:8318)",
+     "auto_beleg": "src/modules/rueckgaengig/wiederMelden.js:98 (meldeWieder, appelé par dupRueckgaengig src/legacy/App.jsx:8317)",
      "regel": {
       "akteur": "autopilot",
       "daten": "eintraege vorher/nachher + notifications",
@@ -27404,10 +27404,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "clic Rückgängig après suppression d'une Schicht",
-    "ou": "src/legacy/App.jsx:8303"
+    "ou": "src/legacy/App.jsx:8302"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:8318",
+    "heute": "src/legacy/App.jsx:8317",
     "brancher": ""
    },
    "signal_aus": [
@@ -28117,10 +28117,10 @@
    "ereignis": {
     "art": "db",
     "quoi": "Schicht storniert au plan / Mitarbeiter ausgetreten / autre Tausch accordé sur la case",
-    "ou": "src/legacy/App.jsx:9388"
+    "ou": "src/legacy/App.jsx:9387"
    },
    "erkennung": {
-    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9388 ; src/modules/verwaltung/repository.js:1151",
+    "heute": "src/modules/antraege/repository.js:1762 (schichtenAbgleichen à chaque lecture de la liste) ; src/legacy/App.jsx:9387 ; src/modules/verwaltung/repository.js:1151",
     "brancher": "rien : déjà automatique ; manque seulement un rapprochement sans écran ouvert (cron)"
    },
    "domaene": "plan",
@@ -28165,7 +28165,7 @@
      "profil": "einsatzleiter",
      "ecran": "aucun (cascade)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/antraege/repository.js:1508 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9388), mitarbeiterEntfernt l.1547",
+     "auto_beleg": "src/modules/antraege/repository.js:1508 schichtenAbgleichen (appelé à chaque uebersicht l.1760), schichtStorniert l.1466 (src/legacy/App.jsx:9387), mitarbeiterEntfernt l.1547",
      "regel": {
       "akteur": "autopilot",
       "daten": "schichtLage (src/data/schichtTor.js) via src/modules/antraege/repository.js:1521",
@@ -36690,7 +36690,7 @@
   {
    "appels": [
     "src/modules/schale/startWahl.js:115",
-    "src/legacy/App.jsx:17781"
+    "src/legacy/App.jsx:17775"
    ],
    "raison": "fonction pure ; l'écriture state:dispoprofiles (choix Start auf dem Plan) est faite par KontoView dans App.jsx, hors lot (périmètre D1)",
    "lot": "schale"
@@ -36698,7 +36698,7 @@
   {
    "appels": [
     "src/modules/schale/startadressen.js:23",
-    "src/legacy/App.jsx:11311"
+    "src/legacy/App.jsx:11310"
    ],
    "raison": "mutation pure ; l'écriture app:stammdaten (adresses de départ) est faite par mutiereStammdaten dans App.jsx, hors lot (périmètre D1)",
    "lot": "schale"

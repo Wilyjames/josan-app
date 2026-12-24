@@ -622,7 +622,7 @@
     [
      1,
      73,
-     "Lecteurs du verdict partagé dans le Wochenplan (Baustein 1, clé projektierung:kasten_sipla + projektierungDarf(drole)) : KastenSipla (monté src/legacy/App.jsx:10251) affiche une ligne KASTEN_WORT sur le Kasten et ouvre la Projektierung par sprungAnfordern ; PlanSendenSipla (monté PlanSendenKnopf.jsx:148) dit avant l'envoi du plan combien de Schichten ne respectent pas le Sicherungsplan. Aucune écriture, signal écran seulement (n'empêche pas l'envoi)."
+     "Lecteurs du verdict partagé dans le Wochenplan (Baustein 1, clé projektierung:kasten_sipla + projektierungDarf(drole)) : KastenSipla (monté src/legacy/App.jsx:10250) affiche une ligne KASTEN_WORT sur le Kasten et ouvre la Projektierung par sprungAnfordern ; PlanSendenSipla (monté PlanSendenKnopf.jsx:148) dit avant l'envoi du plan combien de Schichten ne respectent pas le Sicherungsplan. Aucune écriture, signal écran seulement (n'empêche pas l'envoi)."
     ]
    ]
   },
@@ -1093,7 +1093,7 @@
    "brancher": "lire zwilling_autonomie_stufe('projekte') dans un Wächter de projektierung"
   },
   {
-   "wo": "src/legacy/App.jsx:10251",
+   "wo": "src/legacy/App.jsx:10250",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.positionenAnlegen"

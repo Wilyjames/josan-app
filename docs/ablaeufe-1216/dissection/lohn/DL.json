@@ -3964,7 +3964,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung löscht eine hochgeladene Lohnabrechnung.",
-    "beleg": "src/legacy/App.jsx:13885"
+    "beleg": "src/legacy/App.jsx:13879"
    },
    "erkennung": {
     "heute": "lohnAbrechnungGlockeAus src/modules/lohn/abrechnungGlocke.js:33",
@@ -3982,7 +3982,7 @@
     {
      "geste": "lohn.abrechnungGlockeZurueckziehen",
      "profil": "lohn",
-     "ecran": "src/legacy/App.jsx:13885",
+     "ecran": "src/legacy/App.jsx:13879",
      "nr": 1,
      "titel_de": "Glocke lohn:<maId>:<monat>:<datei> im Hintergrund zurückziehen",
      "beleg": "src/modules/lohn/abrechnungGlocke.js:37",
@@ -7648,7 +7648,7 @@
     {
      "geste": "lohn.stundenlohnSetzen",
      "profil": "lohn",
-     "ecran": "src/legacy/App.jsx:14010",
+     "ecran": "src/legacy/App.jsx:14004",
      "nr": 1,
      "titel_de": "Alte Tabelle: Grundbestand schreiben oder als datierte Kondition umleiten",
      "beleg": "src/modules/lohn/stundenlohnTabelle.js:97",
@@ -12225,7 +12225,7 @@
    "ablauf": "DL.lohn.abrechnungLoeschenGlocke",
    "art": "app_eingabe",
    "text_de": "Lohnbuchhaltung löscht eine hochgeladene Lohnabrechnung.",
-   "beleg": "src/legacy/App.jsx:13885",
+   "beleg": "src/legacy/App.jsx:13879",
    "erkennung": {
     "heute": "lohnAbrechnungGlockeAus src/modules/lohn/abrechnungGlocke.js:33",
     "fehlt_de": null

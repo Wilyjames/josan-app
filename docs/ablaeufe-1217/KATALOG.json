@@ -413,7 +413,7 @@
    "ereignis": {
     "art": "system",
     "was": "chargement — PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-    "beleg": "src/legacy/App.jsx:7642",
+    "beleg": "src/legacy/App.jsx:7641",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -421,7 +421,7 @@
      "geste": "app.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:7642"
+     "beleg": "src/legacy/App.jsx:7641"
     }
    ],
    "endSignal": {
@@ -446,8 +446,8 @@
    "titel_de": "Telefonisch gemeldete Abwesenheit erfassen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ☎ Erfassen » — Antraege › TELEFONISCH GEMELDET (src/legacy/App.jsx:13510)",
-    "beleg": "src/legacy/App.jsx:13320",
+    "was": "clic · « ☎ Erfassen » — Antraege › TELEFONISCH GEMELDET (src/legacy/App.jsx:13504)",
+    "beleg": "src/legacy/App.jsx:13314",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -455,12 +455,12 @@
      "geste": "app.abwesenheitTelefonischErfassen",
      "profil": "verwaltung",
      "ecran": "Antraege › TELEFONISCH GEMELDET",
-     "beleg": "src/legacy/App.jsx:13320"
+     "beleg": "src/legacy/App.jsx:13314"
     }
    ],
    "endSignal": {
     "was": "verlauf antrag_telefonisch",
-    "beleg": "src/legacy/App.jsx:13327",
+    "beleg": "src/legacy/App.jsx:13321",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -481,33 +481,33 @@
    "titel_de": "Änderungen auf andere Tage übertragen",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Uhrzeit » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (k2-day)",
-    "beleg": "src/legacy/App.jsx:9328",
+    "was": "saisie · « Uhrzeit » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (k2-day)",
+    "beleg": "src/legacy/App.jsx:9327",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.schichtFeldSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9328"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9327"
     },
     {
      "geste": "app.aenderungUebertragen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8202"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8201"
     },
     {
      "geste": "app.duplizierenRueckgaengig",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:8315"
+     "beleg": "src/legacy/App.jsx:8314"
     }
    ],
    "endSignal": {
     "was": "verlauf plan.*_zurueck",
-    "beleg": "src/legacy/App.jsx:8317",
+    "beleg": "src/legacy/App.jsx:8316",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -527,8 +527,8 @@
    "titel_de": "Urlaubs- und sonstige Anträge entscheiden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « → in Prüfung » — Antraege (src/legacy/App.jsx:13597)",
-    "beleg": "src/legacy/App.jsx:13415",
+    "was": "clic · « → in Prüfung » — Antraege (src/legacy/App.jsx:13591)",
+    "beleg": "src/legacy/App.jsx:13409",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -536,24 +536,24 @@
      "geste": "app.antragInPruefung",
      "profil": "verwaltung",
      "ecran": "Antraege",
-     "beleg": "src/legacy/App.jsx:13415"
+     "beleg": "src/legacy/App.jsx:13409"
     },
     {
      "geste": "app.antragGenehmigen",
      "profil": "verwaltung",
      "ecran": "Antraege",
-     "beleg": "src/legacy/App.jsx:13601"
+     "beleg": "src/legacy/App.jsx:13595"
     },
     {
      "geste": "app.antragStornieren",
      "profil": "verwaltung",
      "ecran": "Antraege",
-     "beleg": "src/legacy/App.jsx:13415"
+     "beleg": "src/legacy/App.jsx:13409"
     }
    ],
    "endSignal": {
     "was": "verlauf antrag_storniert + grund",
-    "beleg": "src/legacy/App.jsx:13453",
+    "beleg": "src/legacy/App.jsx:13447",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -579,27 +579,27 @@
    "titel_de": "ArbZG-Ausnahme setzen und Schicht eintragen",
    "ereignis": {
     "art": "signal",
-    "was": "geste:app.schichtZelleSetzen · « Speichern » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-    "beleg": "src/legacy/App.jsx:9713",
+    "was": "geste:app.schichtZelleSetzen · « Speichern » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+    "beleg": "src/legacy/App.jsx:9712",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.arbzgAusnahmeSetzen",
      "profil": "chefin",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9713"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9712"
     },
     {
      "geste": "app.schichtZelleSetzen",
      "profil": "chefin",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9789"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9788"
     }
    ],
    "endSignal": {
     "was": "verlauf plan.schicht_zugewiesen",
-    "beleg": "src/legacy/App.jsx:9774",
+    "beleg": "src/legacy/App.jsx:9773",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -696,21 +696,21 @@
    "titel_de": "Baustelle / Zeile löschen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « 🗑 Zeile » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
-    "beleg": "src/legacy/App.jsx:8700",
+    "was": "clic · « 🗑 Zeile » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+    "beleg": "src/legacy/App.jsx:8699",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.baustellenZeileLoeschen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8700"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8699"
     }
    ],
    "endSignal": {
     "was": "notification baustelleGeloeschtNotif an jeden tatsächlich eingesetzten Mitarbeiter",
-    "beleg": "src/legacy/App.jsx:8717",
+    "beleg": "src/legacy/App.jsx:8716",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -732,8 +732,8 @@
    "titel_de": "Baustellen-Adressen für die km-Berechnung pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Baustellen-Adresse / Ort » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Baustellen-Adresse)",
-    "beleg": "src/legacy/App.jsx:8776",
+    "was": "saisie · « Baustellen-Adresse / Ort » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Baustellen-Adresse)",
+    "beleg": "src/legacy/App.jsx:8775",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -741,12 +741,12 @@
      "geste": "app.baustellenAdresseSetzen",
      "profil": "teamleiter",
      "ecran": "KraftstoffView › Adressen",
-     "beleg": "src/legacy/App.jsx:8776"
+     "beleg": "src/legacy/App.jsx:8775"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:8776",
+    "beleg": "src/legacy/App.jsx:8775",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -766,8 +766,8 @@
    "titel_de": "Bestätigung zurücknehmen (Woche oder Tag)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ↩ zurücknehmen » — WhatsAppExport (src/legacy/App.jsx:13110)",
-    "beleg": "src/legacy/App.jsx:12831",
+    "was": "clic · « ↩ zurücknehmen » — WhatsAppExport (src/legacy/App.jsx:13104)",
+    "beleg": "src/legacy/App.jsx:12825",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -775,7 +775,7 @@
      "geste": "app.waBestaetigungZuruecknehmen",
      "profil": "einsatzleiter",
      "ecran": "WhatsAppExport",
-     "beleg": "src/legacy/App.jsx:12831"
+     "beleg": "src/legacy/App.jsx:12825"
     }
    ],
    "endSignal": {
@@ -868,39 +868,39 @@
    "titel_de": "Erlös einer Baustelle zuordnen",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Rechnungs-Nr. (Kasten) » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« 1 · Automatisch: Rechnungs-Nr. (Kasten) »)",
-    "beleg": "src/legacy/App.jsx:17355",
+    "was": "saisie · « Rechnungs-Nr. (Kasten) » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« 1 · Automatisch: Rechnungs-Nr. (Kasten) »)",
+    "beleg": "src/legacy/App.jsx:17349",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.rechnungsNrAmKastenSetzen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17355"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17349"
     },
     {
      "geste": "app.rechnungsVorschlagUebernehmen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17479"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17473"
     },
     {
      "geste": "app.leistungszeitraumSetzen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17471"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17465"
     },
     {
      "geste": "app.leistungszeitraumZuruecksetzen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17476"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17470"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:finanzen (regZeit) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17476",
+    "beleg": "src/legacy/App.jsx:17470",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -922,8 +922,8 @@
    "titel_de": "Ersatz über die Ersatzkette einplanen",
    "ereignis": {
     "art": "signal",
-    "was": "geste:ketten.ersatzBestaetigen — PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12224 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
-    "beleg": "src/legacy/App.jsx:12238",
+    "was": "geste:ketten.ersatzBestaetigen — PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
+    "beleg": "src/legacy/App.jsx:12232",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -931,12 +931,12 @@
      "geste": "app.ersatzSchichtUebernehmen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit › Ersatzkette",
-     "beleg": "src/legacy/App.jsx:12238"
+     "beleg": "src/legacy/App.jsx:12232"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:updateWeek (case {block,tag,pi} via planErsatz.ersatzZelleUebernehmen) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:12238",
+    "beleg": "src/legacy/App.jsx:12232",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -1113,39 +1113,39 @@
    "titel_de": "Baustellenkasten ausstatten",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Besondere Anforderungen » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-    "beleg": "src/legacy/App.jsx:9996",
+    "was": "saisie · « Besondere Anforderungen » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+    "beleg": "src/legacy/App.jsx:9995",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.kastenHinweisSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9996"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9995"
     },
     {
      "geste": "app.schichtenAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8330"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8329"
     },
     {
      "geste": "app.sollbesetzungSpeichern",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:8344"
+     "beleg": "src/legacy/App.jsx:8343"
     },
     {
      "geste": "app.schichtZusatzSetzen",
      "profil": "einsatzleiter",
      "ecran": "SchichtDetail",
-     "beleg": "src/legacy/App.jsx:9185"
+     "beleg": "src/legacy/App.jsx:9184"
     }
    ],
    "endSignal": {
     "was": "verlauf plan.schicht_zusatz_geaendert (comptes, sans texte)",
-    "beleg": "src/legacy/App.jsx:9190",
+    "beleg": "src/legacy/App.jsx:9189",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -1165,27 +1165,27 @@
    "titel_de": "Baustellenkasten duplizieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Duplizieren » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (en-tête)",
-    "beleg": "src/legacy/App.jsx:8539",
+    "was": "clic · « Duplizieren » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (en-tête)",
+    "beleg": "src/legacy/App.jsx:8538",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.kastenDuplizieren",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8539"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8538"
     },
     {
      "geste": "app.baustellenNameSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8754"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8753"
     }
    ],
    "endSignal": {
     "was": "verlauf Name gesetzt (namensWaechter) + stammdaten.baustellen_adresse_verschoben/kopiert",
-    "beleg": "src/legacy/App.jsx:8773",
+    "beleg": "src/legacy/App.jsx:8772",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -1211,33 +1211,33 @@
    "titel_de": "Vertrags-Kontingent beim Eintragen freigeben",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Gemeldet als » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Team-Tabelle)",
-    "beleg": "src/legacy/App.jsx:9789",
+    "was": "saisie · « Gemeldet als » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle)",
+    "beleg": "src/legacy/App.jsx:9788",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.schichtZelleSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9789"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9788"
     },
     {
      "geste": "app.kontingentFreigeben",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9713"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9712"
     },
     {
      "geste": "app.schichtZelleSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9789"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9788"
     }
    ],
    "endSignal": {
     "was": "verlauf plan.schicht_zugewiesen",
-    "beleg": "src/legacy/App.jsx:9774",
+    "beleg": "src/legacy/App.jsx:9773",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -1257,33 +1257,33 @@
    "titel_de": "Kostenmodell und Marge-Ziel pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « + Pauschale » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « Kostenmodell — Pauschalen je Funktion »",
-    "beleg": "src/legacy/App.jsx:17224",
+    "was": "clic · « + Pauschale » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « Kostenmodell — Pauschalen je Funktion »",
+    "beleg": "src/legacy/App.jsx:17218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.pauschaleAnlegen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
-     "beleg": "src/legacy/App.jsx:17224"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+     "beleg": "src/legacy/App.jsx:17218"
     },
     {
      "geste": "app.pauschaleEntfernen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
-     "beleg": "src/legacy/App.jsx:17607"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+     "beleg": "src/legacy/App.jsx:17601"
     },
     {
      "geste": "app.margeZielSetzen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
-     "beleg": "src/legacy/App.jsx:17633"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+     "beleg": "src/legacy/App.jsx:17627"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:finanzen (margeZiel) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17633",
+    "beleg": "src/legacy/App.jsx:17627",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -1303,8 +1303,8 @@
    "titel_de": "Kraftstoff auswerten und Tankbelege zuordnen",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Verbrauch l/100 km / Verbrauch Bus l/100 km / Kraftstoffpreis €/l / Monats-Budget € » — FuelSec (src/legacy/App.jsx:12473) et KraftstoffView › Verlauf (src/legacy/App.jsx:15319)",
-    "beleg": "src/legacy/App.jsx:12475",
+    "was": "saisie · « Verbrauch l/100 km / Verbrauch Bus l/100 km / Kraftstoffpreis €/l / Monats-Budget € » — FuelSec (src/legacy/App.jsx:12467) et KraftstoffView › Verlauf (src/legacy/App.jsx:15313)",
+    "beleg": "src/legacy/App.jsx:12469",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -1312,25 +1312,25 @@
      "geste": "app.kraftstoffParameterSetzen",
      "profil": "kraftstoff",
      "ecran": "FuelSec / KraftstoffView",
-     "beleg": "src/legacy/App.jsx:12475"
+     "beleg": "src/legacy/App.jsx:12469"
     },
     {
      "geste": "app.kraftstoffWocheBerechnen",
      "profil": "kraftstoff",
      "ecran": "KraftstoffView › Verlauf",
-     "beleg": "src/legacy/App.jsx:15142"
+     "beleg": "src/legacy/App.jsx:15136"
     },
     {
      "geste": "app.tankbelegZuordnen",
      "profil": "kraftstoff",
      "ecran": "KraftstoffLeitstand",
-     "beleg": "src/legacy/App.jsx:15026"
+     "beleg": "src/legacy/App.jsx:15020"
     },
     {
      "geste": "app.tankbelegZuordnungAufheben",
      "profil": "kraftstoff",
      "ecran": "KraftstoffLeitstand",
-     "beleg": "src/legacy/App.jsx:15040"
+     "beleg": "src/legacy/App.jsx:15034"
     }
    ],
    "endSignal": {
@@ -1357,21 +1357,21 @@
    "titel_de": "Kraftstoff der Wochen nachrechnen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Jetzt berechnen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)",
-    "beleg": "src/legacy/App.jsx:17032",
+    "was": "clic · « Jetzt berechnen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)",
+    "beleg": "src/legacy/App.jsx:17026",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.kraftstoffWochenBerechnen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)",
-     "beleg": "src/legacy/App.jsx:17032"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (hint Kraftstoff)",
+     "beleg": "src/legacy/App.jsx:17026"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:fuelwk (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17032",
+    "beleg": "src/legacy/App.jsx:17026",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -1391,8 +1391,8 @@
    "titel_de": "Krankmeldung bestätigen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Bestätigen » — Antraege (src/legacy/App.jsx:13601)",
-    "beleg": "src/legacy/App.jsx:13601",
+    "was": "clic · « Bestätigen » — Antraege (src/legacy/App.jsx:13595)",
+    "beleg": "src/legacy/App.jsx:13595",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -1400,12 +1400,12 @@
      "geste": "app.krankmeldungBestaetigen",
      "profil": "einsatzleiter",
      "ecran": "Antraege",
-     "beleg": "src/legacy/App.jsx:13601"
+     "beleg": "src/legacy/App.jsx:13595"
     }
    ],
    "endSignal": {
     "was": "verlauf antrag_genehmigt (krank)",
-    "beleg": "src/legacy/App.jsx:13453",
+    "beleg": "src/legacy/App.jsx:13447",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -1467,8 +1467,8 @@
    "titel_de": "LN-Dossier durch die Phasen führen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic — LnDossierMontage › LnDossier (src/legacy/App.jsx:14787)",
-    "beleg": "src/legacy/App.jsx:14838",
+    "was": "clic — LnDossierMontage › LnDossier (src/legacy/App.jsx:14781)",
+    "beleg": "src/legacy/App.jsx:14832",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -1476,13 +1476,13 @@
      "geste": "app.lnDossierPhaseSetzen",
      "profil": "lnb",
      "ecran": "LnDossier",
-     "beleg": "src/legacy/App.jsx:14838"
+     "beleg": "src/legacy/App.jsx:14832"
     },
     {
      "geste": "app.lnDossierPhaseZuruecknehmen",
      "profil": "lnb",
      "ecran": "LnDossier",
-     "beleg": "src/legacy/App.jsx:14839"
+     "beleg": "src/legacy/App.jsx:14833"
     }
    ],
    "endSignal": {
@@ -1543,8 +1543,8 @@
    "titel_de": "Leistungsnachweise klassisch prüfen (Lesemodus)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « 📨 Sakra anschreiben / Team anschreiben » — LNView Klassisch (src/legacy/App.jsx:14694 ; 14708)",
-    "beleg": "src/legacy/App.jsx:14406",
+    "was": "clic · « 📨 Sakra anschreiben / Team anschreiben » — LNView Klassisch (src/legacy/App.jsx:14688 ; 14708)",
+    "beleg": "src/legacy/App.jsx:14400",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -1552,30 +1552,30 @@
      "geste": "app.lnSakraAnschreiben",
      "profil": "lnb",
      "ecran": "LNView Klassisch",
-     "beleg": "src/legacy/App.jsx:14406"
+     "beleg": "src/legacy/App.jsx:14400"
     },
     {
      "geste": "app.lnGeprueft",
      "profil": "lnb",
      "ecran": "LNView Klassisch",
-     "beleg": "src/legacy/App.jsx:14385"
+     "beleg": "src/legacy/App.jsx:14379"
     },
     {
      "geste": "app.lnAkzeptanzZuruecknehmen",
      "profil": "lnb",
      "ecran": "LNView Klassisch",
-     "beleg": "src/legacy/App.jsx:14492"
+     "beleg": "src/legacy/App.jsx:14486"
     },
     {
      "geste": "app.lnHakenSetzen",
      "profil": "lnb",
      "ecran": "LNView Klassisch › OHNE LN",
-     "beleg": "src/legacy/App.jsx:14633"
+     "beleg": "src/legacy/App.jsx:14627"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:updateWeek (days[d].ln = X) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:14633",
+    "beleg": "src/legacy/App.jsx:14627",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -1597,39 +1597,39 @@
    "titel_de": "Gespräch, Vorschuss, Tausch oder sonstiger Antrag (Formular)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Gespräch anfragen » — AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ gespraech)",
-    "beleg": "src/legacy/App.jsx:19691",
+    "was": "clic · « Gespräch anfragen » — AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ gespraech)",
+    "beleg": "src/legacy/App.jsx:19685",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.gespraechAnfragen",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     },
     {
      "geste": "app.sonstigenAntragStellen",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     },
     {
      "geste": "app.vorschussBeantragen",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     },
     {
      "geste": "app.schichttauschAnfragen",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     }
    ],
    "endSignal": {
     "was": "cloche notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
-    "beleg": "src/legacy/App.jsx:19769",
+    "beleg": "src/legacy/App.jsx:19763",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -1657,39 +1657,39 @@
    "titel_de": "Mit der Disposition schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "evenement:ouverture du segment Disposition — MaChat, segment « Disposition » — src/legacy/App.jsx:21391, monté App.jsx:20012 (si teamAlt())",
-    "beleg": "src/legacy/App.jsx:21409",
+    "was": "evenement:ouverture du segment Disposition — MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+    "beleg": "src/legacy/App.jsx:21403",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.dispoMitteilungenGelesen",
      "profil": "mitarbeiter",
-     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21391, monté App.jsx:20012 (si teamAlt())",
-     "beleg": "src/legacy/App.jsx:21409"
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "beleg": "src/legacy/App.jsx:21403"
     },
     {
      "geste": "app.dispoNachrichtSenden",
      "profil": "mitarbeiter",
-     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21391, monté App.jsx:20012 (si teamAlt())",
-     "beleg": "src/legacy/App.jsx:21413"
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "beleg": "src/legacy/App.jsx:21407"
     },
     {
      "geste": "app.dispoNachrichtBearbeiten",
      "profil": "mitarbeiter",
-     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21391, monté App.jsx:20012 (si teamAlt())",
-     "beleg": "src/legacy/App.jsx:21446"
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "beleg": "src/legacy/App.jsx:21440"
     },
     {
      "geste": "app.dispoNachrichtLoeschen",
      "profil": "mitarbeiter",
-     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21391, monté App.jsx:20012 (si teamAlt())",
-     "beleg": "src/legacy/App.jsx:21451"
+     "ecran": "MaChat, segment « Disposition » — src/legacy/App.jsx:21385, monté App.jsx:20012 (si teamAlt())",
+     "beleg": "src/legacy/App.jsx:21445"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:msgs (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:21451",
+    "beleg": "src/legacy/App.jsx:21445",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -1709,27 +1709,27 @@
    "titel_de": "Erste Anmeldung des Mitarbeiters",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « 🚀 Los geht's! » — FirstLogin — src/legacy/App.jsx:21875, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
-    "beleg": "src/legacy/App.jsx:21882",
+    "was": "clic · « 🚀 Los geht's! » — FirstLogin — src/legacy/App.jsx:21869, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
+    "beleg": "src/legacy/App.jsx:21876",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.ersteinrichtungAbschliessen",
      "profil": "mitarbeiter",
-     "ecran": "FirstLogin — src/legacy/App.jsx:21875, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
-     "beleg": "src/legacy/App.jsx:21882"
+     "ecran": "FirstLogin — src/legacy/App.jsx:21869, monté App.jsx:20071 (me sans setupOk, pas en viewAs)",
+     "beleg": "src/legacy/App.jsx:21876"
     },
     {
      "geste": "app.ersteinrichtungUeberspringen",
      "profil": "mitarbeiter",
-     "ecran": "FirstLogin — src/legacy/App.jsx:21875",
-     "beleg": "src/legacy/App.jsx:21911"
+     "ecran": "FirstLogin — src/legacy/App.jsx:21869",
+     "beleg": "src/legacy/App.jsx:21905"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:app:stammdaten (setupOk) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:21911",
+    "beleg": "src/legacy/App.jsx:21905",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -1749,34 +1749,34 @@
    "titel_de": "Fahrgemeinschaft zusagen, absagen, Problem melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — MaFahrgemeinschaftPanel — src/legacy/App.jsx:20190, monté App.jsx:20057 (onglet Profil)",
-    "beleg": "src/legacy/App.jsx:20286",
+    "was": "clic · « Ich komme » — MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+    "beleg": "src/legacy/App.jsx:20280",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.fgEmpfangBestaetigen",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20190, monté App.jsx:20057 (onglet Profil)",
-     "beleg": "src/legacy/App.jsx:20286"
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+     "beleg": "src/legacy/App.jsx:20280"
     },
     {
      "geste": "app.fgZusageZurueckziehen",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20190, monté App.jsx:20057 (onglet Profil)",
-     "beleg": "src/legacy/App.jsx:20315"
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+     "beleg": "src/legacy/App.jsx:20309"
     },
     {
      "geste": "app.fgMitfahrtAbsagen",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20190, monté App.jsx:20057 (onglet Profil)",
-     "beleg": "src/legacy/App.jsx:20330"
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+     "beleg": "src/legacy/App.jsx:20324"
     },
     {
      "geste": "app.fgProblemMelden",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20190, monté App.jsx:20057 (onglet Profil)",
-     "beleg": "src/legacy/App.jsx:20213"
+     "ecran": "MaFahrgemeinschaftPanel — src/legacy/App.jsx:20184, monté App.jsx:20057 (onglet Profil)",
+     "beleg": "src/legacy/App.jsx:20207"
     }
    ],
    "endSignal": {
@@ -1803,22 +1803,22 @@
    "titel_de": "Panne melden / Fahrzeug anfragen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Panne melden » — MaFahrzeugPanel — src/legacy/App.jsx:20345, monté App.jsx:20049",
-    "beleg": "src/legacy/App.jsx:20391",
+    "was": "clic · « Panne melden » — MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049",
+    "beleg": "src/legacy/App.jsx:20385",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.panneMelden",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20345, monté App.jsx:20049",
-     "beleg": "src/legacy/App.jsx:20391"
+     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049",
+     "beleg": "src/legacy/App.jsx:20385"
     },
     {
      "geste": "app.fahrzeugAnfragen",
      "profil": "mitarbeiter",
-     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20345, monté App.jsx:20049",
-     "beleg": "src/legacy/App.jsx:20427"
+     "ecran": "MaFahrzeugPanel — src/legacy/App.jsx:20339, monté App.jsx:20049",
+     "beleg": "src/legacy/App.jsx:20421"
     }
    ],
    "endSignal": {
@@ -1846,21 +1846,21 @@
    "titel_de": "Krankmeldung (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Krankmeldung senden » — AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ krank)",
-    "beleg": "src/legacy/App.jsx:19691",
+    "was": "clic · « Krankmeldung senden » — AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ krank)",
+    "beleg": "src/legacy/App.jsx:19685",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.krankMelden",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     }
    ],
    "endSignal": {
     "was": "cloche notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, kritisch) an dispo:einsatzleiter (+ antragGlockenEmpfaenger)",
-    "beleg": "src/legacy/App.jsx:19769",
+    "beleg": "src/legacy/App.jsx:19763",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -1887,16 +1887,16 @@
    "titel_de": "Material nicht erhalten melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic — Portail Mitarbeiter (MA) — src/legacy/App.jsx:19536 (screen ma, App.jsx:3292), onglet Heute, SakraMappe (App.jsx:19964)",
-    "beleg": "src/legacy/App.jsx:19982",
+    "was": "clic — Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292), onglet Heute, SakraMappe (App.jsx:19964)",
+    "beleg": "src/legacy/App.jsx:19976",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.materialNichtErhaltenMelden",
      "profil": "mitarbeiter",
-     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19536 (screen ma, App.jsx:3292)",
-     "beleg": "src/legacy/App.jsx:19982"
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)",
+     "beleg": "src/legacy/App.jsx:19976"
     }
    ],
    "endSignal": {
@@ -1923,27 +1923,27 @@
    "titel_de": "Eigene Nachweise hinterlegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Speichern » — MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE NACHWEISE »",
-    "beleg": "src/legacy/App.jsx:21628",
+    "was": "clic · « Speichern » — MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE NACHWEISE »",
+    "beleg": "src/legacy/App.jsx:21622",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.nachweisHinterlegen",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21628"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21622"
     },
     {
      "geste": "app.eigenenNachweisEntfernen",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21768"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21762"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:qualis (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:21768",
+    "beleg": "src/legacy/App.jsx:21762",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -1965,27 +1965,27 @@
    "titel_de": "Manuell erfasste Rechnung pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « → bezahlt / → offen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« Manuell erfasst »)",
-    "beleg": "src/legacy/App.jsx:17489",
+    "was": "clic · « → bezahlt / → offen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle (« Manuell erfasst »)",
+    "beleg": "src/legacy/App.jsx:17483",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.manuelleRechnungBezahltUmschalten",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17489"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17483"
     },
     {
      "geste": "app.manuelleRechnungEntfernen",
      "profil": "chefin",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
-     "beleg": "src/legacy/App.jsx:17492"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Baustellen », carte Baustelle",
+     "beleg": "src/legacy/App.jsx:17486"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis ln/rechnung_manuell_entfernt (ou aufheben → rechnung_zuordnung_aufgehoben)",
-    "beleg": "src/legacy/App.jsx:17129",
+    "beleg": "src/legacy/App.jsx:17123",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2005,57 +2005,57 @@
    "titel_de": "Eigenes Profil pflegen (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Startpunkt / Adresse » — MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE DATEN »",
-    "beleg": "src/legacy/App.jsx:21756",
+    "was": "saisie · « Startpunkt / Adresse » — MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE DATEN »",
+    "beleg": "src/legacy/App.jsx:21750",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.startpunktAendern",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21756"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21750"
     },
     {
      "geste": "app.telefonAendern",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21759"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21753"
     },
     {
      "geste": "app.geburtstagSetzen",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21836"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21830"
     },
     {
      "geste": "app.notfallkontaktSetzen",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21838"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21832"
     },
     {
      "geste": "app.maProfilfotoAendern",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21651"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21645"
     },
     {
      "geste": "app.maProfilfotoEntfernen",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21673"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21667"
     },
     {
      "geste": "app.maPasswortAendern",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21659"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21653"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : auth:supabase.auth.updateUser (password) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:21659",
+    "beleg": "src/legacy/App.jsx:21653",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2079,22 +2079,22 @@
    "titel_de": "Schicht aus der Glocke beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Bestätigen » — Portail Mitarbeiter (MA) — src/legacy/App.jsx:19536 (screen ma, App.jsx:3292), NotificationBell (App.jsx:19833)",
-    "beleg": "src/legacy/App.jsx:19888",
+    "was": "clic · « Bestätigen » — Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292), NotificationBell (App.jsx:19833)",
+    "beleg": "src/legacy/App.jsx:19882",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.schichtBestaetigenAusGlocke",
      "profil": "mitarbeiter",
-     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19536 (screen ma, App.jsx:3292)",
-     "beleg": "src/legacy/App.jsx:19888"
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)",
+     "beleg": "src/legacy/App.jsx:19882"
     },
     {
      "geste": "app.schichtAblehnenAusGlocke",
      "profil": "mitarbeiter",
-     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19536 (screen ma, App.jsx:3292)",
-     "beleg": "src/legacy/App.jsx:19888"
+     "ecran": "Portail Mitarbeiter (MA) — src/legacy/App.jsx:19530 (screen ma, App.jsx:3292)",
+     "beleg": "src/legacy/App.jsx:19882"
     }
    ],
    "endSignal": {
@@ -2119,8 +2119,8 @@
    "titel_de": "Lager-Inventar und Verbrauch führen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Speichern » — MaterialView › Bestand & Radar (src/legacy/App.jsx:15869)",
-    "beleg": "src/legacy/App.jsx:15554",
+    "was": "clic · « Speichern » — MaterialView › Bestand & Radar (src/legacy/App.jsx:15863)",
+    "beleg": "src/legacy/App.jsx:15548",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2128,36 +2128,36 @@
      "geste": "app.inventarArtikelSpeichern",
      "profil": "material",
      "ecran": "MaterialView › Bestand",
-     "beleg": "src/legacy/App.jsx:15554"
+     "beleg": "src/legacy/App.jsx:15548"
     },
     {
      "geste": "app.verbrauchsartSetzen",
      "profil": "material",
      "ecran": "MaterialView › Bestand",
-     "beleg": "src/legacy/App.jsx:15877"
+     "beleg": "src/legacy/App.jsx:15871"
     },
     {
      "geste": "app.materialVerbrauchBuchen",
      "profil": "material",
      "ecran": "MaterialView › Verbrauch",
-     "beleg": "src/legacy/App.jsx:15816"
+     "beleg": "src/legacy/App.jsx:15810"
     },
     {
      "geste": "app.materialVerbrauchZuruecknehmen",
      "profil": "material",
      "ecran": "MaterialView › Verbrauch",
-     "beleg": "src/legacy/App.jsx:15820"
+     "beleg": "src/legacy/App.jsx:15814"
     },
     {
      "geste": "app.stornoMaterialPositionEntfernen",
      "profil": "material",
      "ecran": "MaterialView › Bestand",
-     "beleg": "src/legacy/App.jsx:15951"
+     "beleg": "src/legacy/App.jsx:15945"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:updateWeek (mat.splice) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:15951",
+    "beleg": "src/legacy/App.jsx:15945",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2177,33 +2177,33 @@
    "titel_de": "Material im Wochenplan planen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « + Material » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Material)",
-    "beleg": "src/legacy/App.jsx:9854",
+    "was": "clic · « + Material » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Material)",
+    "beleg": "src/legacy/App.jsx:9853",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.materialPositionHinzufuegen",
      "profil": "material",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9854"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9853"
     },
     {
      "geste": "app.materialPositionSetzen",
      "profil": "material",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9862"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9861"
     },
     {
      "geste": "app.materialPositionLoeschen",
      "profil": "material",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9885"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9884"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:9885",
+    "beleg": "src/legacy/App.jsx:9884",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2225,8 +2225,8 @@
    "titel_de": "Material der Woche planen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « + Material » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Material)",
-    "beleg": "src/legacy/App.jsx:9854",
+    "was": "clic · « + Material » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Material)",
+    "beleg": "src/legacy/App.jsx:9853",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2234,30 +2234,30 @@
      "geste": "app.materialPositionHinzufuegen",
      "profil": "material",
      "ecran": "MaterialView › Woche",
-     "beleg": "src/legacy/App.jsx:9854"
+     "beleg": "src/legacy/App.jsx:9853"
     },
     {
      "geste": "app.materialPositionAendern",
      "profil": "material",
      "ecran": "MaterialView › Woche",
-     "beleg": "src/legacy/App.jsx:15593"
+     "beleg": "src/legacy/App.jsx:15587"
     },
     {
      "geste": "app.materialPositionLoeschen",
      "profil": "material",
      "ecran": "MaterialView › Woche",
-     "beleg": "src/legacy/App.jsx:9885"
+     "beleg": "src/legacy/App.jsx:9884"
     },
     {
      "geste": "app.materialTagesNachrichtSenden",
      "profil": "material",
      "ecran": "MatTeamMsg",
-     "beleg": "src/legacy/App.jsx:15374"
+     "beleg": "src/legacy/App.jsx:15368"
     }
    ],
    "endSignal": {
     "was": "nachricht 📦 MATERIAL au team du jour",
-    "beleg": "src/legacy/App.jsx:15374",
+    "beleg": "src/legacy/App.jsx:15368",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2277,16 +2277,16 @@
    "titel_de": "Unterkunft-Problem melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Problem melden » — MaUnterkunftPanel — src/legacy/App.jsx:20093, monté App.jsx:20053",
-    "beleg": "src/legacy/App.jsx:20131",
+    "was": "clic · « Problem melden » — MaUnterkunftPanel — src/legacy/App.jsx:20087, monté App.jsx:20053",
+    "beleg": "src/legacy/App.jsx:20125",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.unterkunftProblemMelden",
      "profil": "mitarbeiter",
-     "ecran": "MaUnterkunftPanel — src/legacy/App.jsx:20093, monté App.jsx:20053",
-     "beleg": "src/legacy/App.jsx:20131"
+     "ecran": "MaUnterkunftPanel — src/legacy/App.jsx:20087, monté App.jsx:20053",
+     "beleg": "src/legacy/App.jsx:20125"
     }
    ],
    "endSignal": {
@@ -2313,21 +2313,21 @@
    "titel_de": "Urlaub beantragen (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Urlaub beantragen » — AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ urlaub)",
-    "beleg": "src/legacy/App.jsx:19691",
+    "was": "clic · « Urlaub beantragen » — AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987) (typ urlaub)",
+    "beleg": "src/legacy/App.jsx:19685",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.urlaubBeantragen",
      "profil": "mitarbeiter",
-     "ecran": "AntragModal — src/legacy/App.jsx:21917 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "AntragModal — src/legacy/App.jsx:21911 (ouvert depuis MaAntraege App.jsx:21517-21525, la cloche ziel.modal, l'assistant antragTuer App.jsx:19987)",
+     "beleg": "src/legacy/App.jsx:19685"
     }
    ],
    "endSignal": {
     "was": "cloche notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:verwaltung, lohn, teamleiter, chefin (+ antragGlockenEmpfaenger)",
-    "beleg": "src/legacy/App.jsx:19769",
+    "beleg": "src/legacy/App.jsx:19763",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -2354,16 +2354,16 @@
    "titel_de": "Verfügbarkeit melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag (✓ / ✚ / ✕) » — MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN »",
-    "beleg": "src/legacy/App.jsx:21588",
+    "was": "clic · « Tag (✓ / ✚ / ✕) » — MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL), « MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN »",
+    "beleg": "src/legacy/App.jsx:21582",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.verfuegbarkeitUmschalten",
      "profil": "mitarbeiter",
-     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21568, monté App.jsx:20045 (si !MQ_PROFIL)",
-     "beleg": "src/legacy/App.jsx:21588"
+     "ecran": "MaProfil (onglet Profil) — src/legacy/App.jsx:21562, monté App.jsx:20045 (si !MQ_PROFIL)",
+     "beleg": "src/legacy/App.jsx:21582"
     }
    ],
    "endSignal": {
@@ -2388,21 +2388,21 @@
    "titel_de": "Tag nachmelden / Stunden reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic — Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20017 (onMeldung=submit)",
-    "beleg": "src/legacy/App.jsx:19691",
+    "was": "clic — Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20011 (onMeldung=submit)",
+    "beleg": "src/legacy/App.jsx:19685",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.zeitMeldungEinreichen",
      "profil": "mitarbeiter",
-     "ecran": "Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20017 (onMeldung=submit)",
-     "beleg": "src/legacy/App.jsx:19691"
+     "ecran": "Stunden (onglet Stunden, MQ2.stunden) — src/legacy/App.jsx:20011 (onMeldung=submit)",
+     "beleg": "src/legacy/App.jsx:19685"
     }
    ],
    "endSignal": {
     "was": "cloche notificationsRepository.sendeAlle — « Neu: … » (typ antrag_neu, wichtig) an dispo:einsatzleiter (nachmeldung) / dispo:lohn (reklamation) (+ antragGlockenEmpfaenger)",
-    "beleg": "src/legacy/App.jsx:19769",
+    "beleg": "src/legacy/App.jsx:19763",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -2430,33 +2430,33 @@
    "titel_de": "Eigenen Zugang pflegen (Disposition)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Speichern » — KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « Mein Zugang »",
-    "beleg": "src/legacy/App.jsx:17781",
+    "was": "clic · « Speichern » — KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « Mein Zugang »",
+    "beleg": "src/legacy/App.jsx:17775",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.kontoInfoSpeichern",
      "profil": "einsatzleiter",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto)",
-     "beleg": "src/legacy/App.jsx:17781"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)",
+     "beleg": "src/legacy/App.jsx:17775"
     },
     {
      "geste": "app.dispoProfilfotoHochladen",
      "profil": "einsatzleiter",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto)",
-     "beleg": "src/legacy/App.jsx:17784"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)",
+     "beleg": "src/legacy/App.jsx:17778"
     },
     {
      "geste": "app.dispoProfilfotoEntfernen",
      "profil": "einsatzleiter",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto)",
-     "beleg": "src/legacy/App.jsx:17792"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto)",
+     "beleg": "src/legacy/App.jsx:17786"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:foto:<dpAvatarId> (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17792",
+    "beleg": "src/legacy/App.jsx:17786",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2512,21 +2512,21 @@
    "titel_de": "Spalte « mit Auto » pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Auto » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Team-Tabelle, Spalte 🚗)",
-    "beleg": "src/legacy/App.jsx:9789",
+    "was": "clic · « Auto » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle, Spalte 🚗)",
+    "beleg": "src/legacy/App.jsx:9788",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.mitAutoSetzen",
      "profil": "kraftstoff",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9789"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9788"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:planungRepository (updateWeek src/legacy/App.jsx:2409 → semaine du plan) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:9789",
+    "beleg": "src/legacy/App.jsx:9788",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2548,21 +2548,21 @@
    "titel_de": "Nachweis eines Mitarbeiters löschen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « × » — ZertPflege — src/legacy/App.jsx:17643, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)",
-    "beleg": "src/legacy/App.jsx:17670",
+    "was": "clic · « × » — ZertPflege — src/legacy/App.jsx:17637, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)",
+    "beleg": "src/legacy/App.jsx:17664",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.nachweisLoeschen",
      "profil": "verwaltung",
-     "ecran": "ZertPflege — src/legacy/App.jsx:17643, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)",
-     "beleg": "src/legacy/App.jsx:17670"
+     "ecran": "ZertPflege — src/legacy/App.jsx:17637, monté src/modules/stammdaten/StammdatenSchirm.jsx:1284 (view stamm, « NACHWEISE & ZERTIFIKATE JE MITARBEITER »)",
+     "beleg": "src/legacy/App.jsx:17664"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis stammdaten/nachweis_entfernt",
-    "beleg": "src/legacy/App.jsx:17670",
+    "beleg": "src/legacy/App.jsx:17664",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2585,7 +2585,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Ablehnen » — PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Optimierbar)",
-    "beleg": "src/legacy/App.jsx:11584",
+    "beleg": "src/legacy/App.jsx:11578",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2593,12 +2593,12 @@
      "geste": "app.optimierungAblehnen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:11584"
+     "beleg": "src/legacy/App.jsx:11578"
     }
    ],
    "endSignal": {
     "was": "verlauf einsatzsteuerung.optimierung_abgelehnt",
-    "beleg": "src/legacy/App.jsx:11584",
+    "beleg": "src/legacy/App.jsx:11578",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2652,16 +2652,16 @@
    "titel_de": "Mitarbeiter aus Schicht entfernen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « × » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Team-Tabelle)",
-    "beleg": "src/legacy/App.jsx:9844",
+    "was": "clic · « × » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Team-Tabelle)",
+    "beleg": "src/legacy/App.jsx:9843",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.zelleLeeren",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9844"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9843"
     },
     {
      "geste": "einsatzsteuerung.planAnAlleSenden",
@@ -2694,8 +2694,8 @@
    "titel_de": "Gleichzeitige Planänderungen auflösen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Meine behalten / Die andere behalten » — PlanEdit › PlanKonflikte (src/legacy/App.jsx:12182 ; src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:118)",
-    "beleg": "src/legacy/App.jsx:12184",
+    "was": "clic · « Meine behalten / Die andere behalten » — PlanEdit › PlanKonflikte (src/legacy/App.jsx:12176 ; src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:118)",
+    "beleg": "src/legacy/App.jsx:12178",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2703,7 +2703,7 @@
      "geste": "app.planKonfliktEntscheiden",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit › PlanKonflikte",
-     "beleg": "src/legacy/App.jsx:12184"
+     "beleg": "src/legacy/App.jsx:12178"
     }
    ],
    "endSignal": {
@@ -2729,7 +2729,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "saisie · « Reihenfolge der Vorschläge » — PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (Reihenfolge der Vorschläge l.11355)",
-    "beleg": "src/legacy/App.jsx:7710",
+    "beleg": "src/legacy/App.jsx:7709",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2737,25 +2737,25 @@
      "geste": "app.baremStrategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:7710"
+     "beleg": "src/legacy/App.jsx:7709"
     },
     {
      "geste": "app.adressenErfassen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:11311"
+     "beleg": "src/legacy/App.jsx:11310"
     },
     {
      "geste": "app.teamVomVortag",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:7950"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:7949"
     },
     {
      "geste": "app.planungsassistentRelais",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:11357"
+     "beleg": "src/legacy/App.jsx:11351"
     },
     {
      "geste": "einsatzsteuerung.planAnAlleSenden",
@@ -2786,8 +2786,8 @@
    "titel_de": "Wochenplan an die Mitarbeiter senden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Plan an alle senden » — WhatsAppExport (src/legacy/App.jsx:12805)",
-    "beleg": "src/legacy/App.jsx:12874",
+    "was": "clic · « Plan an alle senden » — WhatsAppExport (src/legacy/App.jsx:12799)",
+    "beleg": "src/legacy/App.jsx:12868",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2795,18 +2795,18 @@
      "geste": "app.waPlanAnAlleSenden",
      "profil": "einsatzleiter",
      "ecran": "WhatsAppExport",
-     "beleg": "src/legacy/App.jsx:12874"
+     "beleg": "src/legacy/App.jsx:12868"
     },
     {
      "geste": "app.waSendezeitSetzen",
      "profil": "einsatzleiter",
      "ecran": "WhatsAppExport",
-     "beleg": "src/legacy/App.jsx:13030"
+     "beleg": "src/legacy/App.jsx:13024"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:wa (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:13030",
+    "beleg": "src/legacy/App.jsx:13024",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -2826,8 +2826,8 @@
    "titel_de": "Rechnung manuell für einen Einsatzzeitraum erfassen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « speichern ✓ » — FinanzenView › BstManuell (src/legacy/App.jsx:16982 ; monté l.17478)",
-    "beleg": "src/legacy/App.jsx:16989",
+    "was": "clic · « speichern ✓ » — FinanzenView › BstManuell (src/legacy/App.jsx:16976 ; monté l.17478)",
+    "beleg": "src/legacy/App.jsx:16983",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2835,12 +2835,12 @@
      "geste": "app.rechnungManuellErfassen",
      "profil": "chefin",
      "ecran": "FinanzenView › BstManuell",
-     "beleg": "src/legacy/App.jsx:16989"
+     "beleg": "src/legacy/App.jsx:16983"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:finanzen (rechnungen) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:16989",
+    "beleg": "src/legacy/App.jsx:16983",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -2862,27 +2862,27 @@
    "titel_de": "Rechnungsausgang laden oder entfernen",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « Rechnungsausgang (.xlsx) wählen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « RECHNUNGSAUSGANG — STILLE DATENBANK »",
-    "beleg": "src/legacy/App.jsx:17233",
+    "was": "saisie · « Rechnungsausgang (.xlsx) wählen » — FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten) — « RECHNUNGSAUSGANG — STILLE DATENBANK »",
+    "beleg": "src/legacy/App.jsx:17227",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.rechnungsausgangImportieren",
      "profil": "statistiker",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
-     "beleg": "src/legacy/App.jsx:17233"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+     "beleg": "src/legacy/App.jsx:17227"
     },
     {
      "geste": "app.rechnungsausgangEntfernen",
      "profil": "statistiker",
-     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17014, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
-     "beleg": "src/legacy/App.jsx:17586"
+     "ecran": "FinanzenView (Kosten & Erlöse) — src/legacy/App.jsx:17008, monté App.jsx:5894 (view finanzen), onglet « Stammdaten » (tab daten)",
+     "beleg": "src/legacy/App.jsx:17580"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:rechnreg (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17586",
+    "beleg": "src/legacy/App.jsx:17580",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -2903,7 +2903,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « × » — WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484 (× sur la carte)",
-    "beleg": "src/legacy/App.jsx:8422",
+    "beleg": "src/legacy/App.jsx:8421",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -2911,18 +2911,18 @@
      "geste": "app.schichtLoeschen",
      "profil": "einsatzleiter",
      "ecran": "WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
-     "beleg": "src/legacy/App.jsx:8422"
+     "beleg": "src/legacy/App.jsx:8421"
     },
     {
      "geste": "app.duplizierenRueckgaengig",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:8315"
+     "beleg": "src/legacy/App.jsx:8314"
     }
    ],
    "endSignal": {
     "was": "verlauf plan.*_zurueck",
-    "beleg": "src/legacy/App.jsx:8317",
+    "beleg": "src/legacy/App.jsx:8316",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -2942,21 +2942,21 @@
    "titel_de": "Schicht-Status setzen / stornieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "saisie · « — Status — » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Status-Auswahl l.11068)",
-    "beleg": "src/legacy/App.jsx:9328",
+    "was": "saisie · « — Status — » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Status-Auswahl l.11068)",
+    "beleg": "src/legacy/App.jsx:9327",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.schichtStatusSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9328"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9327"
     }
    ],
    "endSignal": {
     "was": "verlauf planung.schicht_status_geaendert (schichtStatusSpur, motif)",
-    "beleg": "src/legacy/App.jsx:9365",
+    "beleg": "src/legacy/App.jsx:9364",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3017,7 +3017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « case à cocher Rolle × Bereich » — Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1092 (fabrique rechteGesten App.jsx:18484)",
-    "beleg": "src/legacy/App.jsx:18493",
+    "beleg": "src/legacy/App.jsx:18487",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3025,13 +3025,13 @@
      "geste": "app.schreibrechtUmschalten",
      "profil": "master",
      "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1092 (fabrique rechteGesten App.jsx:18484)",
-     "beleg": "src/legacy/App.jsx:18493"
+     "beleg": "src/legacy/App.jsx:18487"
     },
     {
      "geste": "app.schreibrechteStandard",
      "profil": "master",
      "ecran": "Stammdaten › « SCHREIBRECHTE » — src/modules/stammdaten/StammdatenSchirm.jsx:1114",
-     "beleg": "src/legacy/App.jsx:18497"
+     "beleg": "src/legacy/App.jsx:18491"
     }
    ],
    "endSignal": {
@@ -3056,22 +3056,22 @@
    "titel_de": "Tag duplizieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag duplizieren » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
-    "beleg": "src/legacy/App.jsx:8245",
+    "was": "clic · « Tag duplizieren » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 / WochenboardGrid (Mosaik) — src/legacy/App.jsx:6484",
+    "beleg": "src/legacy/App.jsx:8244",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.tagDuplizieren",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8245"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8244"
     },
     {
      "geste": "app.duplizierenRueckgaengig",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:8315"
+     "beleg": "src/legacy/App.jsx:8314"
     },
     {
      "geste": "einsatzsteuerung.planAnAlleSenden",
@@ -3102,33 +3102,33 @@
    "titel_de": "Unterkunftsbedarf aus dem Plan melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « 🏠 » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886 (Spalte 🏠)",
-    "beleg": "src/legacy/App.jsx:10851",
+    "was": "clic · « 🏠 » — PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885 (Spalte 🏠)",
+    "beleg": "src/legacy/App.jsx:10850",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.unterkunftNoetigMarkieren",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:10851"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:10850"
     },
     {
      "geste": "app.unterkunftSucheBeauftragen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:10907"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:10906"
     },
     {
      "geste": "app.fallBeantworten",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:11711"
+     "beleg": "src/legacy/App.jsx:11705"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:faelleRepository.antworten (state:steuerfaelle) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:11711",
+    "beleg": "src/legacy/App.jsx:11705",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -3184,7 +3184,7 @@
    "titel_de": "Woche anlegen und Ableitungen nachführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « + Woche » — PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12742 (via anlegen, App.jsx:5732)",
+    "was": "clic · « + Woche » — PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12736 (via anlegen, App.jsx:5732)",
     "beleg": "src/legacy/App.jsx:2598",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -3288,7 +3288,7 @@
    "titel_de": "Wochenplan aufbauen und besetzen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « + Woche » — PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12742 (via anlegen, App.jsx:5732)",
+    "was": "clic · « + Woche » — PlanEdit src/legacy/App.jsx:6934 (bouton l.11154-11159) ; QuartalView src/legacy/App.jsx:12736 (via anlegen, App.jsx:5732)",
     "beleg": "src/legacy/App.jsx:2598",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -3303,49 +3303,49 @@
      "geste": "app.kastenAnlegen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:8144"
+     "beleg": "src/legacy/App.jsx:8143"
     },
     {
      "geste": "app.baustellenNameSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8754"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8753"
     },
     {
      "geste": "app.baustellenAdresseSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8776"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8775"
     },
     {
      "geste": "app.tagAktivieren",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8834"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8833"
     },
     {
      "geste": "app.schichtFeldSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9328"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9327"
     },
     {
      "geste": "app.kundeMerken",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:7155"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:7154"
     },
     {
      "geste": "app.personenZeileHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9495"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9494"
     },
     {
      "geste": "app.schichtZelleSetzen",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:9789"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:9788"
     },
     {
      "geste": "einsatzsteuerung.planAnAlleSenden",
@@ -3385,27 +3385,27 @@
    "titel_de": "Zugang deaktivieren oder löschen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Deaktivieren / Aktivieren » — KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-    "beleg": "src/legacy/App.jsx:17864",
+    "was": "clic · « Deaktivieren / Aktivieren » — KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+    "beleg": "src/legacy/App.jsx:17858",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.zugangAktivUmschalten",
      "profil": "chefin",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-     "beleg": "src/legacy/App.jsx:17864"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+     "beleg": "src/legacy/App.jsx:17858"
     },
     {
      "geste": "app.zugangLoeschen",
      "profil": "chefin",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-     "beleg": "src/legacy/App.jsx:17876"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+     "beleg": "src/legacy/App.jsx:17870"
     }
    ],
    "endSignal": {
     "was": "cloche meldeZugangEntzug(geloescht) → konto:<id> (17874)",
-    "beleg": "src/legacy/App.jsx:17757",
+    "beleg": "src/legacy/App.jsx:17751",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3425,33 +3425,33 @@
    "titel_de": "Dispositions-Zugang einladen und Rollen vergeben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Einladen » — KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-    "beleg": "src/legacy/App.jsx:17823",
+    "was": "clic · « Einladen » — KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+    "beleg": "src/legacy/App.jsx:17817",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "app.zugangEinladen",
      "profil": "chefin",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-     "beleg": "src/legacy/App.jsx:17823"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+     "beleg": "src/legacy/App.jsx:17817"
     },
     {
      "geste": "app.rollenSpeichern",
      "profil": "chefin",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-     "beleg": "src/legacy/App.jsx:17932"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+     "beleg": "src/legacy/App.jsx:17926"
     },
     {
      "geste": "app.passwortZuruecksetzen",
      "profil": "chefin",
-     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17764, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
-     "beleg": "src/legacy/App.jsx:17891"
+     "ecran": "KontoView (Mein Konto) — src/legacy/App.jsx:17758, monté App.jsx:6132 (view konto), section « TEAM & ROLLEN »",
+     "beleg": "src/legacy/App.jsx:17885"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : auth:edge function admin-accounts (action resetPassword) (aucun signal hors écran)",
-    "beleg": "src/legacy/App.jsx:17891",
+    "beleg": "src/legacy/App.jsx:17885",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -3472,7 +3472,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Übernehmen » — PlanEdit (Wochenplan) — src/legacy/App.jsx:6934 (bandeau Zwilling)",
-    "beleg": "src/legacy/App.jsx:11914",
+    "beleg": "src/legacy/App.jsx:11908",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -3480,13 +3480,13 @@
      "geste": "app.zwillingUebernehmen",
      "profil": "einsatzleiter",
      "ecran": "PlanEdit (Wochenplan) — src/legacy/App.jsx:6934",
-     "beleg": "src/legacy/App.jsx:11914"
+     "beleg": "src/legacy/App.jsx:11908"
     },
     {
      "geste": "app.zwillingFertig",
      "profil": "einsatzleiter",
-     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9886",
-     "beleg": "src/legacy/App.jsx:8910"
+     "ecran": "PlanEdit › renderKasten (Baustellenkasten) — src/legacy/App.jsx:9885",
+     "beleg": "src/legacy/App.jsx:8909"
     },
     {
      "geste": "einsatzsteuerung.planAnAlleSenden",
@@ -3797,7 +3797,7 @@
    "titel_de": "Abwesenheit kollidiert mit bestätigter Zuweisung",
    "ereignis": {
     "art": "system",
-    "was": "chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7642, hors part)",
+    "was": "chargement — Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
     "beleg": "src/modules/bestaetigung/repository.js:1058",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -4034,7 +4034,7 @@
    "titel_de": "Bestätigungen folgen dem Umbau des Plans",
    "ereignis": {
     "art": "signal",
-    "was": "geste:app.kastenDuplizieren — Wochenplan Dispo (dupB) src/legacy/App.jsx:8569 — hors part",
+    "was": "geste:app.kastenDuplizieren — Wochenplan Dispo (dupB) src/legacy/App.jsx:8568 — hors part",
     "beleg": "src/modules/bestaetigung/repository.js:560",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -4176,7 +4176,7 @@
    "titel_de": "Wochenbestätigung zurücknehmen",
    "ereignis": {
     "art": "signal",
-    "was": "geste:app.bestaetigungZuruecknehmen — Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12831 — hors part",
+    "was": "geste:app.bestaetigungZuruecknehmen — Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12825 — hors part",
     "beleg": "src/modules/bestaetigung/repository.js:471",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -11242,7 +11242,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Schicht storniert au plan / Mitarbeiter ausgetreten / autre Tausch accordé sur la case",
-    "beleg": "src/legacy/App.jsx:9388"
+    "beleg": "src/legacy/App.jsx:9387"
    },
    "schritte": [
     {
@@ -12430,7 +12430,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Kasten dupliqué au milieu de la semaine (dupGespeichert ok)",
-    "beleg": "src/legacy/App.jsx:8557"
+    "beleg": "src/legacy/App.jsx:8556"
    },
    "schritte": [
     {
@@ -12586,7 +12586,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag MA déposé (modal Urlaub/Krank/Gespräch/Sonstige…)",
-    "beleg": "src/legacy/App.jsx:19734"
+    "beleg": "src/legacy/App.jsx:19728"
    },
    "schritte": [
     {
@@ -14091,7 +14091,7 @@
     {
      "geste": "notifications.alsGelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
@@ -14103,19 +14103,19 @@
     {
      "geste": "notifications.zurKenntnisBestaetigen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
      "geste": "notifications.ablehnen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
      "geste": "notifications.erinnern",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     }
    ],
@@ -14234,25 +14234,25 @@
     {
      "geste": "notifications.pushAktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "beleg": null
     },
     {
      "geste": "notifications.pushTestSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "beleg": null
     },
     {
      "geste": "notifications.nichtStoerenSetzen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "beleg": null
     },
     {
      "geste": "notifications.pushDeaktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "beleg": null
     }
    ],
@@ -14285,25 +14285,25 @@
     {
      "geste": "notifications.alsUngelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
      "geste": "notifications.quittungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
      "geste": "notifications.lesemarkierungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
      "geste": "notifications.ablehnungGrundKorrigieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     }
    ],
@@ -14336,7 +14336,7 @@
     {
      "geste": "notifications.schichtAusGlockeEntscheiden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "beleg": null
     },
     {
@@ -14950,13 +14950,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic Rückgängig après suppression d'une Schicht",
-    "beleg": "src/legacy/App.jsx:8303"
+    "beleg": "src/legacy/App.jsx:8302"
    },
    "schritte": [
     {
      "geste": "rueckgaengig.avisWiederherstellen",
      "profil": "einsatzleiter",
-     "ecran": "Wochenplan (src/legacy/App.jsx:8318)",
+     "ecran": "Wochenplan (src/legacy/App.jsx:8317)",
      "beleg": null
     }
    ],
@@ -23799,13 +23799,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnbuchhaltung löscht eine hochgeladene Lohnabrechnung.",
-    "beleg": "src/legacy/App.jsx:13885"
+    "beleg": "src/legacy/App.jsx:13879"
    },
    "schritte": [
     {
      "geste": "lohn.abrechnungGlockeZurueckziehen",
      "profil": "lohn",
-     "ecran": "src/legacy/App.jsx:13885",
+     "ecran": "src/legacy/App.jsx:13879",
      "beleg": "src/modules/lohn/abrechnungGlocke.js:37"
     }
    ],
@@ -25035,7 +25035,7 @@
     {
      "geste": "lohn.stundenlohnSetzen",
      "profil": "lohn",
-     "ecran": "src/legacy/App.jsx:14010",
+     "ecran": "src/legacy/App.jsx:14004",
      "beleg": "src/modules/lohn/stundenlohnTabelle.js:97"
     },
     {
@@ -26942,7 +26942,7 @@
    "titel_de": "Mitarbeiter antwortet: Ich komme / Nicht mitfahren / Problem",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ✓ Ich komme » — src/legacy/App.jsx:20286",
+    "was": "klick · « ✓ Ich komme » — src/legacy/App.jsx:20280",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1247",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27110,7 +27110,7 @@
    "titel_de": "Schicht storniert → Fahrgemeinschaft auflösen oder prüfen",
    "ereignis": {
     "art": "signal",
-    "was": "geste:plan.meldeStorno — src/legacy/App.jsx:9035",
+    "was": "geste:plan.meldeStorno — src/legacy/App.jsx:9034",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1387",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28446,7 +28446,7 @@
    "titel_de": "Artikel anlegen, kennzeichnen und zuordnen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Speichern » — src/legacy/App.jsx:15554",
+    "was": "klick · « Speichern » — src/legacy/App.jsx:15548",
     "beleg": "src/modules/material/repository.js:2900",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28867,7 +28867,7 @@
    "titel_de": "Verbrauch je Schicht und Meldungen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15816",
+    "was": "klick · « Verbrauch bestätigen » — src/legacy/App.jsx:15810",
     "beleg": "src/modules/material/repository.js:2909",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30891,7 +30891,7 @@
    "titel_de": "Unterkunft nötig / suchen lassen (Wochenplan)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Unterkunft nötig — die Einsatzleitung entscheidet » — src/legacy/App.jsx:10851",
+    "was": "klick · « Unterkunft nötig — die Einsatzleitung entscheidet » — src/legacy/App.jsx:10850",
     "beleg": "src/modules/unterkunft/elPrime.js:180",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

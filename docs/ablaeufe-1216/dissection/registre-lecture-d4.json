@@ -6751,7 +6751,7 @@
     [
      1,
      41,
-     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19664 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "NachmeldenForm : date, Baustelle, heures, motif ; senden (l.21) → nachmeldungFehler puis onMeldung(NACHMELDUNG, payload) (l.25), c.-à-d. la porte submit de l'app MA (src/legacy/App.jsx:19658 → state:antraege, journal, cloche) ; bouton « Zur Prüfung senden » (l.37). La feuille ne se ferme que sur un oui (auditFix1208). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      42,
@@ -10306,7 +10306,7 @@
     [
      1,
      45,
-     "Monté sur /plan (src/legacy/App.jsx:11164) : énonce la règle du changement d'heure (heures écoulées, 25/23 h) quand umstellungsNacht trouve une bascule. Affichage seul."
+     "Monté sur /plan (src/legacy/App.jsx:11163) : énonce la règle du changement d'heure (heures écoulées, 25/23 h) quand umstellungsNacht trouve une bascule. Affichage seul."
     ]
    ]
   },
@@ -10356,7 +10356,7 @@
     [
      1,
      122,
-     "QCM F15 : choix « démarrer sur le Plan » dans state:dispoprofiles (champ startPlan). startPlanMoeglich (menu vivant), startWahlAnsicht, startAnsichtMitWahl (sous qcmP1SchirmAn), startWahlSetzen l.115 rend une NOUVELLE carte — l'écriture est faite par KontoView (src/legacy/App.jsx:17781, hors lot)."
+     "QCM F15 : choix « démarrer sur le Plan » dans state:dispoprofiles (champ startPlan). startPlanMoeglich (menu vivant), startWahlAnsicht, startAnsichtMitWahl (sous qcmP1SchirmAn), startWahlSetzen l.115 rend une NOUVELLE carte — l'écriture est faite par KontoView (src/legacy/App.jsx:17775, hors lot)."
     ]
    ]
   },
@@ -10366,7 +10366,7 @@
     [
      1,
      34,
-     "Mutation pure des adresses de départ (startadressenMutation, compte f.angewandt) et startadressenAnzahl ; rejouée par mutiereStammdaten dans App.jsx (src/legacy/App.jsx:11311, hors lot). Aucune écriture ici."
+     "Mutation pure des adresses de départ (startadressenMutation, compte f.angewandt) et startadressenAnzahl ; rejouée par mutiereStammdaten dans App.jsx (src/legacy/App.jsx:11310, hors lot). Aucune écriture ici."
     ]
    ]
   },

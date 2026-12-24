@@ -624,7 +624,7 @@
           "cible": "planungs_faelle (dualSchreiben, best-effort)"
         }
       ],
-      "ecran": "Wochenplan Dispo (hôte src/legacy/App.jsx:7642, hors part)",
+      "ecran": "Wochenplan Dispo (hôte src/legacy/App.jsx:7641, hors part)",
       "bouton": null,
       "declencheur": "chargement",
       "suivants": [
@@ -669,7 +669,7 @@
           "cible": "state:conf2"
         }
       ],
-      "ecran": "Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12831 — hors part",
+      "ecran": "Hôte App.jsx (toggleConf, vue WhatsApp/Plan) src/legacy/App.jsx:12825 — hors part",
       "bouton": null,
       "declencheur": "geste:app.bestaetigungZuruecknehmen",
       "suivants": [
@@ -723,7 +723,7 @@
           "cible": "state:planungsfaelle"
         }
       ],
-      "ecran": "Wochenplan Dispo (dupB) src/legacy/App.jsx:8569 — hors part",
+      "ecran": "Wochenplan Dispo (dupB) src/legacy/App.jsx:8568 — hors part",
       "bouton": null,
       "declencheur": "geste:app.kastenDuplizieren",
       "suivants": [],
@@ -768,7 +768,7 @@
           "cible": "state:planungsfaelle"
         }
       ],
-      "ecran": "Wochenplan Dispo (delPersonenZeile) src/legacy/App.jsx:9484 — hors part",
+      "ecran": "Wochenplan Dispo (delPersonenZeile) src/legacy/App.jsx:9483 — hors part",
       "bouton": null,
       "declencheur": "geste:app.personenZeileLoeschen",
       "suivants": [],

@@ -775,7 +775,7 @@
      "cible": "glocke_lesestand / notifications.gelesen_am"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (ouvrir l'avis)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -872,7 +872,7 @@
      "cible": "notification_bestaetigt"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -923,7 +923,7 @@
      "cible": "notification_abgelehnt"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -960,7 +960,7 @@
      "cible": "onEntscheidung de l'hôte MA (bestaetigung) — une fois par Schicht de l'avis"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1019,7 +1019,7 @@
      "cible": "notification_erinnerung"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1066,7 +1066,7 @@
      "cible": "notification_ungelesen"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (menu de correction)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1111,7 +1111,7 @@
      "cible": "statusKorrigieren"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic (menu de correction)",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1155,7 +1155,7 @@
      "cible": "notifications_lesemarkierung_zurueckgenommen"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1201,7 +1201,7 @@
      "cible": "notification_ablehnung_grund_korrigiert"
     }
    ],
-   "ecran": "Glocke MA src/legacy/App.jsx:19839 ; Glocke Dispo src/legacy/App.jsx:5580",
+   "ecran": "Glocke MA src/legacy/App.jsx:19833 ; Glocke Dispo src/legacy/App.jsx:5580",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "src/modules/notifications/repository.js:2224 (mitWache torWache(\"meldungen\") ; muette pour le MA, src/lib/torwache.js:68-76) ; domaine meldungen src/lib/roles.js:1748 (ALLE_PROFILE)",
@@ -1327,7 +1327,7 @@
      "cible": "push_geraet_eingetragen"
     }
    ],
-   "ecran": "PushOptIn (Konto src/legacy/App.jsx:18043 / MA src/legacy/App.jsx:21860) ; PushEinladung src/modules/smart/components/LageMitarbeiter.jsx:256",
+   "ecran": "PushOptIn (Konto src/legacy/App.jsx:18037 / MA src/legacy/App.jsx:21854) ; PushEinladung src/modules/smart/components/LageMitarbeiter.jsx:256",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:265 (push_geraet_eintragen, auth.uid)",
@@ -1371,7 +1371,7 @@
      "cible": "push_geraet_ausgetragen"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20260925090000_push_kette_zustellung.sql:339 (push_geraet_austragen)",
@@ -1409,7 +1409,7 @@
      "cible": "push_probe_anfordern"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261022224000_sim5_push_probe_geht_sofort.sql:34 (push_probe_anfordern)",
@@ -1445,7 +1445,7 @@
      "cible": "nicht_stoeren_setzen"
     }
    ],
-   "ecran": "PushOptIn src/legacy/App.jsx:21860",
+   "ecran": "PushOptIn src/legacy/App.jsx:21854",
    "declencheur": "clic",
    "profil": "mitarbeiter",
    "droit": "supabase/migrations/20261108208000_ma_nicht_stoeren.sql:64 (nicht_stoeren_setzen, propre ligne)",
@@ -1715,7 +1715,7 @@
     {
      "geste": "notifications.alsGelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1732,7 +1732,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1759,7 +1759,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1769,7 +1769,7 @@
     {
      "geste": "notifications.zurKenntnisBestaetigen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1786,7 +1786,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1796,7 +1796,7 @@
     {
      "geste": "notifications.ablehnen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -1813,7 +1813,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1823,7 +1823,7 @@
     {
      "geste": "notifications.erinnern",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1840,7 +1840,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1894,7 +1894,7 @@
     {
      "geste": "notifications.schichtAusGlockeEntscheiden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1911,7 +1911,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -1983,7 +1983,7 @@
     {
      "geste": "notifications.alsUngelesenMarkieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2000,7 +2000,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2010,7 +2010,7 @@
     {
      "geste": "notifications.quittungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2027,7 +2027,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2037,7 +2037,7 @@
     {
      "geste": "notifications.lesemarkierungZuruecknehmen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2054,7 +2054,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2064,7 +2064,7 @@
     {
      "geste": "notifications.ablehnungGrundKorrigieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:19839",
+     "ecran": "src/legacy/App.jsx:19833",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2081,7 +2081,7 @@
       "5": "apprendre le seuil à partir des quittungen passées (Verlauf domaine notifications)"
      },
      "ausfuehrung": {
-      "1": "src/legacy/App.jsx:19839",
+      "1": "src/legacy/App.jsx:19833",
       "2": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "3": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
       "4": "Regler ohne Wirkung (nicht gelesen) : aucun autopilotDarf(\"komm\") dans le lot",
@@ -2445,7 +2445,7 @@
     {
      "geste": "notifications.pushAktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2472,7 +2472,7 @@
     {
      "geste": "notifications.pushTestSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2499,7 +2499,7 @@
     {
      "geste": "notifications.nichtStoerenSetzen",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2526,7 +2526,7 @@
     {
      "geste": "notifications.pushDeaktivieren",
      "profil": "mitarbeiter",
-     "ecran": "src/legacy/App.jsx:21860",
+     "ecran": "src/legacy/App.jsx:21854",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",

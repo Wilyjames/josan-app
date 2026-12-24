@@ -19,16 +19,16 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:15554",
+        "datei": "src/legacy/App.jsx:15548",
         "komponente": "MaterialView (invSpeichern)",
         "knopf_de": "Speichern"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15877)",
+        "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15871)",
         "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1778)",
         "material.bewegungBuchen — l'article est sortable depuis la fiche (src/modules/material/components/MaterialAktionSheet.jsx:387)",
-        "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15904)"
+        "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15898)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:781 (materialRechtFehler, src/modules/material/repository.js:162) + supabase/migrations/20261029120200_r33_state_material_in_der_schreibmatrix.sql:32-34 + supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:41",
@@ -182,7 +182,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:15585",
+        "datei": "src/legacy/App.jsx:15579",
         "komponente": "MaterialView (invLoeschen)",
         "knopf_de": "OK, löschen"
       },
@@ -209,7 +209,7 @@
         "src/modules/material/repository.js:3231",
         "src/modules/material/repository.js:3232"
       ],
-      "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15904) n'est rendu que si kannMaterial."
+      "zweifel": "Le corps ne juge pas le droit lui-même (seule la garde torWache) ; le bouton 🗑 (src/legacy/App.jsx:15898) n'est rendu que si kannMaterial."
     },
     {
       "id": "material.verbrauchsartSetzen",
@@ -228,7 +228,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:15877",
+        "datei": "src/legacy/App.jsx:15871",
         "komponente": "MaterialVerbrauchsart (dans MaterialView)",
         "knopf_de": null
       },
@@ -1082,7 +1082,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:19982",
+        "datei": "src/legacy/App.jsx:19976",
         "komponente": "MA → SakraMappe (src/components/SakraMappe.jsx:467)",
         "knopf_de": "Nicht erhalten"
       },
@@ -1117,7 +1117,7 @@
         "src/modules/material/repository.js:3232",
         "src/modules/material/repository.js:143"
       ],
-      "zweifel": "Le bouton vit dans src/components/SakraMappe.jsx:465-478 (hors module), rendu seulement hors Nur-Ansicht (src/legacy/App.jsx:19981)."
+      "zweifel": "Le bouton vit dans src/components/SakraMappe.jsx:465-478 (hors module), rendu seulement hors Nur-Ansicht (src/legacy/App.jsx:19975)."
     },
     {
       "id": "material.verlustMaMelden",
@@ -2106,7 +2106,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:15816",
+        "datei": "src/legacy/App.jsx:15810",
         "komponente": "MaterialLageVerbrauch (dans MaterialView)",
         "knopf_de": "Verbrauch bestätigen"
       },
@@ -2163,7 +2163,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:15820",
+        "datei": "src/legacy/App.jsx:15814",
         "komponente": "MaterialLageVerbrauch (dans MaterialView)",
         "knopf_de": "Zurücknehmen"
       },

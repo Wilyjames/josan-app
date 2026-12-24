@@ -2500,7 +2500,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:10851",
+        "datei": "src/legacy/App.jsx:10850",
         "komponente": "PlanEdit (case 🏠 du Wochenplan)",
         "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
       },
@@ -2554,7 +2554,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:10851",
+        "datei": "src/legacy/App.jsx:10850",
         "komponente": "PlanEdit",
         "knopf_de": "Unterkunft nötig — die Einsatzleitung entscheidet"
       },
@@ -2609,7 +2609,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/legacy/App.jsx:10907",
+        "datei": "src/legacy/App.jsx:10906",
         "komponente": "PlanEdit (Kasten « Unterkunft fehlt »)",
         "knopf_de": "🔍 (Unterkunft suchen lassen)"
       },
@@ -2655,7 +2655,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/legacy/App.jsx:20131",
+          "datei": "src/legacy/App.jsx:20125",
           "komponente": "MaUnterkunftPanel",
           "knopf_de": "⚠ Problem melden"
         }

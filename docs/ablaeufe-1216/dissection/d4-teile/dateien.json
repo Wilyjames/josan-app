@@ -529,7 +529,7 @@
      "cible": "plan:week:<tag> croix ln=\"X\" (updateWeek, logic.js:544)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 LN hochladen / 🗄 Aus Datencenter importieren",
    "suivants": [
     "dateien.rechnungZuordnen"
@@ -563,7 +563,7 @@
      "cible": "plan:week:<tag> rechnr + re=\"X\" (planSchreiben, logic.js:556)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "🧾 Rechnung zuordnen",
    "suivants": [
     "dateien.rechnungZuordnungEntfernen"
@@ -603,7 +603,7 @@
      "cible": "lnManagementRepository.tankbelegMehrfachZuordnen → state:tankbelegzuordnung (ln/managementRepository.js:1224)"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📎 Tankbeleg hochladen",
    "suivants": [
     "dateien.tankbelegEntfernen"
@@ -649,7 +649,7 @@
      "cible": "state:baustellenfotos"
     }
    ],
-   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+   "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
    "bouton": "📷 Foto hochladen",
    "suivants": [
     "dateien.fotoVerschieben",
@@ -1546,16 +1546,16 @@
      "cible": "melde → cloche schicht_zuweisung (porte « Plan an alle senden »)"
     }
    ],
-   "ecran": "Wochenplan › bandeau Rückgängig (src/legacy/App.jsx:8318)",
+   "ecran": "Wochenplan › bandeau Rückgängig (src/legacy/App.jsx:8317)",
    "bouton": "Rückgängig",
-   "declencheur": "geste:Wochenplan dupRueckgaengig (src/legacy/App.jsx:8303)",
+   "declencheur": "geste:Wochenplan dupRueckgaengig (src/legacy/App.jsx:8302)",
    "suivants": [],
    "profil": "einsatzleiter",
    "peutAussi": [
     "chefin",
     "master"
    ],
-   "droit": "src/lib/roles.js:1096 (plan) ; garde nurLesen + mois clos src/legacy/App.jsx:8303 (rueckgaengigGesperrt, src/modules/rueckgaengig/monatGarde.js:46)",
+   "droit": "src/lib/roles.js:1096 (plan) ; garde nurLesen + mois clos src/legacy/App.jsx:8302 (rueckgaengigGesperrt, src/modules/rueckgaengig/monatGarde.js:46)",
    "signaux": [
     {
      "type": "glocke",
@@ -1607,7 +1607,7 @@
     {
      "geste": "dateien.lnHochladen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1634,7 +1634,7 @@
     {
      "geste": "dateien.rechnungZuordnen",
      "profil": "lnb",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1824,7 +1824,7 @@
     {
      "geste": "dateien.tankbelegHochladen",
      "profil": "kraftstoff",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1927,7 +1927,7 @@
     {
      "geste": "dateien.fotoHinzufuegen",
      "profil": "einsatzleiter",
-     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12202",
+     "ecran": "BaustellenPostfach › Dokument hinzufügen (src/modules/dateien/components/BaustellenPostfach.jsx:549) ; vue « postfach » src/legacy/App.jsx:5935 ou modal du Kasten src/legacy/App.jsx:12196",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -3053,9 +3053,9 @@
     {
      "geste": "rueckgaengig.avisWiederherstellen",
      "profil": "einsatzleiter",
-     "ecran": "Wochenplan (src/legacy/App.jsx:8318)",
+     "ecran": "Wochenplan (src/legacy/App.jsx:8317)",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/rueckgaengig/wiederMelden.js:98 (meldeWieder, appelé par dupRueckgaengig src/legacy/App.jsx:8318)",
+     "auto_beleg": "src/modules/rueckgaengig/wiederMelden.js:98 (meldeWieder, appelé par dupRueckgaengig src/legacy/App.jsx:8317)",
      "regel": {
       "akteur": "autopilot",
       "daten": "eintraege vorher/nachher + notifications",
@@ -3086,10 +3086,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "clic Rückgängig après suppression d'une Schicht",
-    "ou": "src/legacy/App.jsx:8303"
+    "ou": "src/legacy/App.jsx:8302"
    },
    "erkennung": {
-    "heute": "src/legacy/App.jsx:8318",
+    "heute": "src/legacy/App.jsx:8317",
     "brancher": ""
    },
    "signal_aus": [
