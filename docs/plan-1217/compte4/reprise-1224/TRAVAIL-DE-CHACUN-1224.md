@@ -103,3 +103,10 @@
 | Un véhicule sans TÜV-Datum proposé cinq fois alors qu'il ne doit pas rouler | SMART-3 |
 | 941 cloches « Dokument läuft ab » à minuit : une seule cloche avec la liste | Z1 |
 | Absagen de novembre encore en tête du Cockpit et des Warnungen ; « Baustellen heute 14 » (5 en vrai) | Z2 |
+
+## 22:10 (COORD)
+
+- **Train 36 : en production** depuis 22:01 (2f9d93cda05, index-DCXBT2Oi.js), 0 erreur à 360 et 1440, lohnkosten-rechnen refaite test et production. Allumées en production : erfahrung:lehren_eigene_1224, fahrgemeinschaft:vorschlag_korb_1224, team:wily_faden_1224 (« Frag Wily », OUI de CSS-BUERO et MA-TELEFON).
+- **Train 37 : fermé, en route** depuis 22:05, tête f7883e1cd22. En plus de 22:05 : Z0 d7ae01f96b4, MA-TELEFON 2c1f8c97e03, SMART-2 e3e2477834c, K7 2d7bb067266, Z3 e57cacf5aac. Migrations 013200 et 014700 posées test et production.
+- **Train 38 : ouvert, base des lots neufs : `c4/zug38-stand-2215`**. Dedans : SMART-1 53a4be10b82 (josan:loesung_knopf_1224). Attendus : page de la ville (LOTS-VILLE), S1, S5, FONCTIONS-2, MAQUETTE « Start », A5, SMART-3, Z4 (Pfändung), Z1 011900, K7 Wochenplan à deux, JUMEAU-1.
+- Numéros : 013700 Z1 (une cloche par personne) · 014700 Z0. **Prochain libre : 20261224014800.**
