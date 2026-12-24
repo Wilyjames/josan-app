@@ -36,3 +36,14 @@ it("QM : « Lege den Bedarf … an » finirait par une tâche attribuée : la ca
   const b = await karte("Lege den Bedarf für Hanau an: 5 Absperrgitter bis 30.12.", { drole: "qm" }); expect(b.blockiert).toBe(true); expect(halt(b)).toBe("Dein Profil schlägt Aufgaben vor, es weist keine zu.");
   const e = await karte("Lege den Bedarf für Hanau an: 5 Absperrgitter bis 30.12."); expect(e.blockiert).toBe(false); expect(e.auftrag.schritte[0].porte).toBe("aufgabeAnlegen");
 });
+it("les cinq autres langues : la même phrase en allemand, seulement si une Baustelle du plan est dite", async () => {
+  const { satzAufDeutsch } = await import("../../lib/assistent/handelnSprachen.js"); const o = { namen: ["Max Muster"], orte: ["Hanau"] }, de = (x) => (satzAufDeutsch(x, o) || {}).satz || null;
+  expect(de("Préviens toute l'équipe à Hanau jeudi : rendez-vous à 5 h")).toBe("Sag allen in Hanau am Donnerstag Bescheid: rendez-vous à 5 h");
+  expect(de("Envoie l'adresse à l'équipe de Hanau jeudi")).toBe("Schick dem Team in Hanau am Donnerstag die Adresse");
+  expect(de("Tell everyone in Hanau on Thursday: meeting point is at 5")).toBe("Sag allen in Hanau am Donnerstag Bescheid: meeting point is at 5");
+  expect(de("Hanau ekibine persembe adresi gonder")).toBe("Schick dem Team in Hanau am Donnerstag die Adresse");
+  expect(de("Poinformuj zespol w Hanau w czwartek: zbiorka o 5")).toBe("Sag allen in Hanau am Donnerstag Bescheid: zbiorka o 5");
+  expect(de("Trimite echipei din Hanau adresa joi")).toBe("Schick dem Team in Hanau am Donnerstag die Adresse");
+  expect(de("Préviens tout le monde : départ à 5 h")).toBe(null); expect(de("Relance tous ceux qui n'ont pas confirmé")).toBe("Erinnere alle, die noch nicht bestätigt haben");
+  expect(sendet(await karte("Tell everyone in Hanau on Thursday: meeting point is at 5")).map((x) => x[1])).toEqual(["meeting point is at 5", "meeting point is at 5"]);
+});
