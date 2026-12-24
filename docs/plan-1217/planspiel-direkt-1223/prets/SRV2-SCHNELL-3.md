@@ -383,3 +383,23 @@ Le relevé du 23.12. (16:09) cumule 62 jours. Les corrections de cette semaine n
 ## 17. `planspiel_lese_sicht_1223` (signalée par Z1) — `c4/h98-schnell-3-1224`
 Au banc de Z1 : 4,1 s, parce que sa base est simulée dans le navigateur. Sur un vrai PostgreSQL : environ 100 ms. Un tiers partait à juger 2 001 lignes du Verlauf pour répondre « offen ». **20261224001100** cherche d'abord une ligne visible ; si la table a plus de 2 000 lignes, cette ligne suffit pour la même réponse. Environ 100 → 65 ms pour la Geschäftsführung, inchangé pour les profils qui ne lisent pas le Verlauf. Même réponse pour 15 profils, 634 tables et les tailles limites (0 à 2 500 lignes). Empreinte de départ égale à la production. Aucun droit, aucune clé.
 Seul cas où le mot pourrait changer : une garde qui tomberait en erreur sur une ligne plus loin que la première (« unbekannt » hier) ; aucune table ne le fait au banc.
+
+## 18. Les tables de la production comparées à une base neuve (24.12.)
+2 613 empreintes lues, **2 558 égales** : colonnes, contraintes, index, vues et droits d'environ 625 tables.
+- **Expliqué :** `fahrzeuge` (la lecture passe par colonne quand `20261113432910` est allumée) ; deux tables de cette nuit (`ketten_medizin_kopie_1224`, `zwilling_projekte_deckel_vorher`) nées après la lecture ; 37 tâches que le banc ne pose pas, toutes nommées dans une migration.
+- **À regarder :** colonnes d'`app_state` et de `profiles` ; contraintes de `profiles` et de `netz_schritt_steuerung_versionen` ; index de 12 tables, surtout du plan (`schichten`, `schicht_zeilen`, `zuweisungen`, `plan_bloecke`…). L'empreinte dit « différent », pas « quoi ».
+- **Sans fichier :** la tâche `zwilling-vertretung-rechte-1223`.
+`prets/SRV2-SCHNELL-tables-2.sql` (lecture seule, aucune donnée) donne ces définitions ; j'écris ensuite les fichiers qui manquent.
+
+## 19. La vraie journée en production (23.12. 16:09 → 24.12. 05:22, différence des deux relevés)
+| Demande | Temps | Appels | Moyenne |
+|---|---|---|---|
+| `verlauf_seite_brut` | 903 s | 5 820 | 155 ms (663000 posée pendant la période) |
+| `kv_zeilen_lesen` | 641 s | 10 836 | 59 ms |
+| `plan_wochen_lesen` | 391 s | 1 546 | 253 ms |
+| `planspiel_buendel_lesen_1223` | 416 s | 443 | 938 ms |
+| `planspiel_lese_sicht_1223` | 330 s | 221 | 1 491 ms |
+| `netz_zwilling_verlauf` | 239 s | 120 | 1 994 ms |
+| `app_state_eigen_viele_lesen` | 208 s | 459 | 453 ms |
+| `GET planspiel_fassung` (la copie rangée) | 204 s | 131 | 1 557 ms |
+Les deux paquets et `GET planspiel_fassung` n'étaient pas dans le premier relevé : leur total court depuis leur naissance (23.12.). Au banc, toute la première ouverture coûte 1,5 s au serveur ; en production une seule demande en coûte autant. Les tables d'essai sont trop petites : `prets/SRV2-SCHNELL-sonde-ville.sql` mesure sur place, demande par demande et fonction par fonction, puis annule tout.
