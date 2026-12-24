@@ -1112,7 +1112,7 @@
   },
   "D2.ln.anfordern": {
    "domaene": "ln",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1142,7 +1142,7 @@
   },
   "D2.ln.klaerung": {
    "domaene": "ln",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -1172,7 +1172,7 @@
   },
   "D2.ln.rechnung": {
    "domaene": "ln",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
