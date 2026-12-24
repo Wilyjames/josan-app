@@ -1,5 +1,20 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 09:39 · Lexoffice en ligne, cause d'Offenbach trouvée, décisions depuis 08:58
+
+- **En production depuis** : h137 LN-Postfach (09:00), h128 Fuhrpark (09:07), h139 quatre LN (09:11), h129 Kraftstoff (09:20), deux clés `platz` éteintes (09:21), h151 heure du LN (09:26), h157 Lexoffice (09:32).
+- **Offenbach** : aucune heure ne manque au Wochenplan du 14.12. (lecture de COORD2). Les LN du 11.12. gardent un vieux manque. LOTS-RESTES : « Uhrzeit aus dem Wochenplan · Übernehmen », un geste, rien d'écrit tout seul ; Kaiserlei, 6 lignes au LN et 7 personnes au plan, « Plan seither geändert ». L'heure du LN ne change ni la paie ni le Stundenkonto (811 tables comparées).
+- **Retiré** : 91dc750c0a2, « Deine Schritte nach Profil » reste parti (Chef, 23.12., 17:42 et 22:31).
+- **Tranché** :
+  - Zahlen-Cockpit : au bureau, listes entières comme le 22.12., pas de boîte ; au téléphone, boîte pour les longues listes. Kompass : une ligne par sorte avec son nombre de cas ; remplace ma phrase « quatre groupes », qui était fausse.
+  - Téléphone : Unterkünfte, Woche et Bedarf restent ouvertes ; Stammdaten, un seul lot de CSS-TELEFON et S2, par sections.
+  - Bande « Josan denkt mit » avec « Lage öffnen » : remise en bas de Mein digitaler Zwilling et de la ville, une fois par page (S1).
+  - Page d'accueil des profils du bureau : la Lage, ordre du Chef du 22.12. ; `concept:v2_erstes_bild_1219` reste éteinte.
+  - Heute du Mitarbeiter : les nouveaux blocs après les trois anciens. Belege & Konten : pas de nouvel ordre.
+  - Seuils qui décident quand le Zwilling agit seul : valeurs inchangées, réglables par l'Administrator.
+- **Paie** : `lohn:gruppe_maid_1122` déjà allumée ; compté en production : 104 personnes, 0 Schicht concernée. Krank en pleine Schicht : 784f51a06ff, même total que la Schicht entière.
+- **Attend le mot du Chef** : 20261224003200, et la deuxième étape du stockage des fichiers.
+
 ## 24.12. 08:58 · Offenbach en ligne, décisions depuis 08:22
 
 - **En production** : h123 Lage (08:33), h124 Entscheidungen (08:41), h112b Team et Baustellen-Postfach (08:48), h136 carte LNW-Vorbereitung (08:51). Les quatre LN d'Offenbach y sont en deux listes : `-013` « zur Unterschrift », `-010` à `-012` « Pflichtangaben nachtragen » (heure vide ; `-010` aussi la fonction 275). **Prochain lot : 9adadf8e733**, les quatre ensemble ; il remplace 1487afeaab9 et 81688de1244. Puis un petit lot : l'heure saisie dans « Bearbeiten » ne ferme pas le manque « Arbeitszeit ».
