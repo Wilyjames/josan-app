@@ -21,7 +21,7 @@ function Steller({ name, wort, wert, unten, weniger, mehr, art, ...rest }) {
   return (
     <div role="group" aria-label={name} style={STELLER} {...rest}>
       <span>{wort}</span>
-      <button type="button" data-schritt={`${art}-`} disabled={unten} aria-label={tt("eine weniger")} title={`${name}: ${tt("eine weniger")}`} style={RUND} onClick={weniger}>−</button>
+      <button type="button" data-schritt={`${art}-`} disabled={unten} aria-label={tt("eine weniger")} title={`${name}: ${tt("eine weniger")}`} style={unten ? { ...RUND, opacity: 0.4, cursor: "default" } : RUND} onClick={weniger}>−</button>
       <b style={MITTE} aria-live="polite">{wert}</b>
       <button type="button" data-schritt={`${art}+`} aria-label={tt("eine mehr")} title={`${name}: ${tt("eine mehr")}`} style={RUND} onClick={mehr}>+</button>
     </div>
