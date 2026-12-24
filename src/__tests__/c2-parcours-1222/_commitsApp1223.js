@@ -195,6 +195,10 @@ export const COMMITS_APP_1223 = Object.freeze([
   "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA (24.12) : ne touche que MaHeute.jsx (plan pas lu), ses lignes sont nommées dans _ma1-1223-zeilen.js ; App.jsx y porte une écriture du milieu
   "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
   "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
+  "cfa46217a21f96937409b6e70f25d37e52074941",   // Z0 : zahlFertig, une somme pas finie n'est jamais un vrai nombre (24.12)
+  "013c1a5edf66e922b0273b9070d2ee76589adca0",   // S5 (24.12) : l'écran de démarrage reste jusqu'au premier dessin, au bureau
+  "a033c039c6fec7b3f82bed9ebff53e666c6c320d",   // S5 (24.12) : la même bande, par un petit fichier (zentraleBandTor.jsx)
+  "f4099aed6e41f557461b31ad372174f30c0c03f4",   // S5 (24.12) : la bande du haut garde sa hauteur pendant qu'elle se charge
   "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 : la Schicht de nuit en cours garde l'en-tête, « Krank gemeldet » vient dessous (MaHeute.jsx seulement)
   "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
   "e95daf7919261e2fd2f8e2a708385ddd2ffef537",   // CSS-BUERO : huit écrans plus courts au téléphone
@@ -240,6 +244,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "f84f4939012c55e9c3ed1794708c30395828930c",   // C2-JAHRESWECHSEL : réunion avec h97 (56af5fec3a1), sans doublon
   "aa1b1717d884df369e5dc908e29fa850dfafb97f",   // Réunion Mitarbeiter (seul) : MA-TELEFON @ fbaae7af9ef
   "eb76f1b04d974a2a2cc7d90dba11c6dddfd99d31",   // Réunion : zwilling-neu-steuerung @ 628dd6434ee (App.jsx portait déjà ses deux lignes)
+  "6691e3435016df152641e335680fba9d12cd9b8a",   // Réunion avec c2/h104-1224, relue : git show --cc ne montre aucune ligne écrite à la main dans App.jsx, chaque ligne vient d'un des deux parents
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées

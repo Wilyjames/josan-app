@@ -114,7 +114,7 @@ function karte({ id, titel, art, projekt = null, zeilen, alleZeilen, geteilt = [
       geplant: geplant || null, erreicht, urteil: wirkungBewerten({ geplant, erreicht }).urteil, frist: /^\d{4}-\d{2}-\d{2}/.test(String(e.frist || "")) ? String(e.frist).slice(0, 10) : null };
   });
   const arten = KOSTEN_ARTEN.map(([k, wort]) => ({ key: k, wort, betrag: summe(zeilen.map((z) => { const a = z.arten.find((x) => x.key === k); return a ? a.betrag : 0; })) })).filter((a) => a.betrag);
-  return { id, projektId: projekt ? projekt.id || null : null, titel, art, geteilt, projektBaustellen: projekt ? liste(projekt.baustellen).map(clean).filter(Boolean) : [titel], zeitraum: projekt && projekt.zeitraum ? { von: projekt.zeitraum.von || null, bis: projekt.zeitraum.bis || null } : null,
+  return { id, projektId: projekt ? projekt.id || null : null, titel, kunde: clean(projekt ? projekt.kunde : zeilen.length === 1 ? zeilen[0].kunde : ""), art, geteilt, projektBaustellen: projekt ? liste(projekt.baustellen).map(clean).filter(Boolean) : [titel], zeitraum: projekt && projekt.zeitraum ? { von: projekt.zeitraum.von || null, bis: projekt.zeitraum.bis || null } : null,
     baustellen: zeilen.map((z) => z.baustelle), vertrag, nachtraege: nt,
     kosten: !da ? null : { betrag: kosten, bekannt: summe(zeilen.map((z) => z.kostenBekannt)), arten }, erloes, ergebnis, erloesFehlt: zeilen.some((z) => z.erloes === 0 && z.kostenBekannt > 0), urteil, status, budget, prognose, prognoseGrund, entscheidungen: E };
 }

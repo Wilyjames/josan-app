@@ -48,6 +48,7 @@ export function entwurfMagasin({ sp, konto, jetzt = Date.now }) {
 
 /** Le nom d'une feuille : l'écran, son titre et ce qu'elle dit d'elle-même (la Schicht, la personne) — deux feuilles d'objets différents ne se mélangent pas. */
 export function formName(box, ort) {
+  if (box.querySelector(".kfs")) return `${ort} · Kraftstoff-Anfrage`;   // K7 24.12 : cinq étapes, une seule demande — nommée par son texte, « Abbrechen » à l'étape 2 laissait le brouillon de l'étape 1
   const k = box.cloneNode(true); k.querySelectorAll("input,textarea,select,button,svg,small,option,[role='status'],[role='alert'],[role='listbox'],.datum-feld").forEach((x) => x.remove());
   return `${ort} · ${wort(box.getAttribute("aria-label"))} · ${wort(k.textContent).slice(0, 160)}`;
 }

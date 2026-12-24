@@ -117,7 +117,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
+      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };
@@ -208,7 +208,7 @@ const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) ==
 export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
 let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
 const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
-const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
+export const sofortAbgleichAn = () => zustandAn() && sofortAn(); const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
 /** Z0 23.12 (même clé) — ce qui est dit deux fois, et ce qu'un profil ne mesure pas lui-même (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
 export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);

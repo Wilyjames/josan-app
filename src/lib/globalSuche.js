@@ -367,9 +367,9 @@ export function sucheAlles(q, quellen = {}) {
   // bande et la Lage lisent) ; une ligne ouvre son dossier.
   for (const e of (Array.isArray(q0.entscheidungen) ? q0.entscheidungen : [])) {
     if (!e || !e.id || e.nichtGemessen) continue;   // P030-1 : un signal muet (« nicht gemessen ») n'est pas une décision à prendre — la Lage le range à part, le menu ne le compte pas
-    const hay = norm([e.titel, e.sub].filter(Boolean).join(" "));
+    const sub = clean(e.sub).replace(/\b(\d{4})-(\d\d)-(\d\d)\b/g, "$3.$2.$1"), hay = norm([e.titel, e.sub, sub].filter(Boolean).join(" "));   // S1 24.12 : la date se lit et se cherche en TT.MM.JJJJ
     if (!hay.includes(query)) continue;
-    add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), clean(e.sub),
+    add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), sub,
       ersteErlaubte(allow, "lage", "entscheidungen"), { dossierId: String(e.id) });
   }
   for (const a of amEnde) add(...a); return out.slice(0, MAX_TREFFER);

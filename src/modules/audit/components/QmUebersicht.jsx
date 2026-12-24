@@ -435,9 +435,16 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                       : null}
                   </div>
                   <p className="qmu-raum-s">{tt(r.satz)}</p>
-                  {/* A2-TERRAIN 1223 — les numéros des Aufgaben du §2 (« AUFGABE 4 5 »)
-                      ne disaient rien à qui lit l'écran : ils sont retirés de
-                      la vue. La table `QM_RAEUME.aufgaben` les garde. */}
+                  {/* Les Aufgaben du §2 que cet espace sert. Le NOMBRE vit
+                      dans sa pastille : une phrase qui porte un nombre n'est
+                      pas une clé de dictionnaire. Ôté le 23.12., remis le
+                      24.12. sur ordre du Chef (« tu me les remets »). */}
+                  <div className="qmu-aufg" data-anker="qm.raum.aufgaben">
+                    <span>{tt("Aufgabe")}</span>
+                    {r.aufgaben.map((n) => (
+                      <span key={n} className="qmu-z qmu-z-ruhig">{n}</span>
+                    ))}
+                  </div>
                   {r.fakten.length
                     ? <ul className="qmu-liste">
                       {r.fakten.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
@@ -487,8 +494,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             {/* ④ LES RÈGLES QU'AUCUN ESPACE NE RANGE. Une règle neuve y paraît
                 le jour où elle naît, au lieu de disparaître dans un total. */}
             {lage.ungeordnet.length
-              ? <details className="qmu-rest" data-anker="qm.ungeordnet">
-                <summary className="qmu-rest-t">{tt("Mehr dazu: Regeln, die noch keinem Raum zugeordnet sind")}</summary>
+              ? <section className="qmu-rest" data-anker="qm.ungeordnet">
+                <b className="qmu-rest-t">{tt("Regeln, die noch keinem Raum zugeordnet sind")}</b>
                 <div className="qmu-stumm">
                   {lage.ungeordnet.map((code) => {
                     const r = regelVon(code);
@@ -498,7 +505,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     );
                   })}
                 </div>
-              </details>
+              </section>
               : null}
 
           </>

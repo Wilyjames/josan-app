@@ -9,8 +9,8 @@
 //  UNE STATISTIQUE SANS PÉRIMÈTRE N'EST PAS UNE STATISTIQUE. Chaque chiffre
 //  rendu ici voyage avec : combien de cas, quelle période, quelles Baustellen,
 //  quels motifs, quelles sources, et ce qui a été LAISSÉ DEHORS et pourquoi.
-//  Sous TROIS cas comparables, la fonction rend le compte et refuse de
-//  conclure : `aussage` vaut `null`, et la phrase le dit.
+//  Dès le premier cas comparable (ordre du Chef, 24.12.2026 : plus de minimum inventé, hier trois)
+//  la fonction conclut et dit le compte ; sans aucun cas `aussage` vaut `null`.
 //
 //  « COMPARABLE » EST DÉFINI, ET LA DÉFINITION SE MONTRE (mission S6, ②) :
 //  même client, même modèle de LN, même type de prestation. LA MESURE DIT
@@ -45,8 +45,8 @@ import { istLeistungsnachweisVorlage, istLnwVorlage, LNW_VORLAGE_ID } from "../l
 /** Les six derniers — le nombre du §4. C'est un PARAMÈTRE, pas une loi :
  *  Proprietaire peut le changer (rapport S6, `offen`). */
 export const FENSTER = 6;
-/** En dessous, l'app compte et ne conclut pas (mission S6, ②). */
-export const MINDEST_FAELLE = 3;
+/** Hier trois. Sans aucun cas, il n'y a rien à dire. */
+export const MINDEST_FAELLE = 1;
 
 /** La définition de « comparable », critère par critère, avec son état. */
 export const VERGLEICH = Object.freeze({
@@ -58,7 +58,7 @@ export const VERGLEICH = Object.freeze({
 
 export const UNKATEGORISIERT = "unkategorisiert";
 export const MOTIV_UNKATEGORISIERT_TEXT = "Motiv nicht kategorisiert";
-export const KEINE_AUSSAGE_TEXT = "Weniger als drei vergleichbare Dossiers — keine Aussage.";
+export const KEINE_AUSSAGE_TEXT = "Noch kein vergleichbares Dossier — keine Aussage.";
 
 /** Les limites nommées, une par code. L'écran les rend telles quelles. */
 export const GRENZE_TEXT = Object.freeze({
@@ -240,7 +240,7 @@ export function faelleVereinen(klassisch, digital) {
  *  Rend `null` quand AUCUNE source n'a été lue. Sinon un objet qui porte
  *  toujours `definition`, `faelle` (le compte), `zeitraum`, `baustellen`,
  *  `motive`, `grenzen` et `quellen` (les ids d'où viennent les retours) ;
- *  `aussage` n'existe qu'à partir de trois cas.
+ *  `aussage` existe dès le premier cas.
  */
 export function statistik({ faelle = null, kontext = null, quellen = null } = {}) {
   if (faelle == null) return null;
@@ -331,7 +331,7 @@ export function statistik({ faelle = null, kontext = null, quellen = null } = {}
     am: r.am, verlaufId: r.verlaufId, dokumentId: r.dokumentId, version: r.version, text: r.text,
   })));
 
-  // LE SEUIL : sous trois cas, on COMPTE et on ne CONCLUT pas.
+  // Sans aucun cas, rien à conclure.
   const haupt = motive.find((m) => m.motiv !== UNKATEGORISIERT) || null;
   const aussage = n >= MINDEST_FAELLE && haupt && rueckgabenUnbekannt === 0
     ? { faelle: n, motiv: haupt.motiv, motivLabel: haupt.label, motivFaelle: haupt.faelle }
