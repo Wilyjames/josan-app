@@ -52,7 +52,7 @@ export function fahrzeugeAus(stand) {
  *        | { art: "bester", satz }                       rien de mieux n'existe aujourd'hui
  *        | { art: "besser", satz, gerettet, titel, schritte: [{ nr, text, person, fahrzeug, offen: [texte], schichtId, personId, fahrzeugId }], fehlt: [{ text, profil }] }
  */
-export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titelVon = (o) => o.titel } = {}) {
+export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titelVon = (o) => o.titel, wochenTag = "" } = {}) {
   if (!V || V.gelesen !== true || !V.lage || !V.lage.danach) return null;
   if (!(V.lage.danach.minutenOffen > 0)) return null;
   const o = L(V.optionen)[0];
@@ -66,7 +66,7 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
   const merken = (k) => { const key = `${k.text}|${k.geste ? k.geste.view : ""}`; if (!gesehen.has(key)) { gesehen.add(key); klaeren.push(k); } };
   for (const s of schritte) {
     const p = pasLesen(s.text), id = `${s.schichtId}|${s.personId || `fz:${s.fahrzeugId}`}`;
-    if (!je.has(id)) je.set(id, { id, nrs: [], tag: p ? p.tag : "", zeit: p ? p.zeit : "", ort: p ? p.ort : "", wer: s.person || s.fahrzeug || "", tut: [] });
+    if (!je.has(id)) je.set(id, { id, nrs: [], tag: p ? p.tag : "", zeit: p ? p.zeit : "", ort: p ? p.ort : "", wer: s.person || s.fahrzeug || "", tut: [], danach: !!wochenTag && !!s.schichtId && !s.schichtId.startsWith(`${wochenTag}|`) });
     const z = je.get(id); z.nrs.push(s.nr);
     const tut = s.fahrzeugId ? `${s.person ? "fährt" : "Fahrzeug"} ${s.fahrzeug || ""}`.trim() : !p ? s.text : /^Bett suchen/.test(s.text) ? "Bett suchen" : /^Bett/.test(s.text) ? "Bett ist frei" : `springt ein als ${funktionOhneNummer(p.was)}`;
     if (!z.tut.includes(tut)) z.tut.push(tut);
@@ -79,7 +79,10 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
     else if (/^Unterkunft suchen/.test(h.text)) { if (![...gesehen].some((k) => k.endsWith("|unterkunft"))) merken({ text: h.text, geste: { label: "Bett suchen", view: "unterkunft" } }); }
     else merken({ text: h.text, geste: null });
   }
-  return { art: "besser", gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
+  // le moteur compte aussi le lundi d'après (son monde va jusque-là) : la carte le DIT, « Plan senden » n'envoie que la semaine affichée
+  const spaeter = [...je.values()].filter((z) => z.danach), tage = [...new Set(spaeter.map((z) => z.tag).filter(Boolean))];
+  const hinweis = spaeter.length ? `Davon ${spaeter.length === 1 ? "ein Schritt" : `${spaeter.length} Schritte`} nach dieser Woche${tage.length ? ` (${tage.join(", ")})` : ""}. „Plan senden“ sendet nur diese Woche.` : "";
+  return { art: "besser", gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, hinweis, warum: txt(V.ueberblick), satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
     schritte, fehlt, zeilen: [...je.values()], klaeren };
 }
 
@@ -119,9 +122,9 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
     if (!e.personen.some((p) => p.name === s.person)) e.personen.push({ name: s.person, id: s.personId.startsWith("name:") ? "" : s.personId, funktion: txt(fm && fm[1]) });
     for (const t of s.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${s.person}: ${t}`, text: `${s.person}: ${t}` });
   }
-  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text });
+  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text.replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
   if (!schichten.length) return null;
-  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.satz, stand, schichten, offen: bleibt };
+  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.warum || "", ...(stand ? { stand } : {}), schichten, offen: bleibt };   // « Warum » : la raison du moteur, pas le titre redit
 }

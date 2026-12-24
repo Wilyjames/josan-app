@@ -70,6 +70,17 @@ describe("le meilleur plan avant « Plan senden » · ce que la carte reçoit (o
     expect(s.klaeren.map((k) => k.geste && k.geste.label)).toEqual([null, "Bett suchen", "Abwesenheit eintragen", null]);
     expect(s.klaeren.map((k) => k.geste && k.geste.view)).toEqual([null, "unterkunft", "abwesenheiten", null]);
   });
+  it("⑩ un pas après la semaine affichée : la carte le dit, et « Warum » de la feuille porte la raison du moteur, pas le titre", () => {
+    const v = V({ ueberblick: "22,5 Std. sind offen. Der beste Weg rettet 22,5 Std., nichts bleibt offen." }); v.optionen[0].schritte[2].schichtId = "28.12-03.01.27|1|0"; v.optionen[0].schritte[2].text = "Fahrzeug für „Beispielhausen Bf“, Mo 28.12.2026, 07:00–15:00 Uhr";
+    const s = besterPlanSicht(v, { ...porten, wochenTag: WT });
+    expect(s.zeilen.map((z) => z.danach)).toEqual([false, true]);
+    expect(s.hinweis).toBe("Davon ein Schritt nach dieser Woche (Mo 28.12.). „Plan senden“ sendet nur diese Woche.");
+    expect(besterPlanSicht(V(), { ...porten, wochenTag: WT }).hinweis).toBe("");
+    const g = gesteAus(v, s, { ruf: "r11" });
+    expect(g.grund).toBe("22,5 Std. sind offen. Der beste Weg rettet 22,5 Std., nichts bleibt offen."); expect("stand" in g).toBe(false);
+    expect(g.offen.every((x) => !/\.$/.test(x.text) || x.profil === "einsatzleiter")).toBe(true);
+    expect(wahlLesen(g).ok).toBe(true);
+  });
   it("⑨ une ligne décochée emporte tous ses pas, et ce qui n'était dit que pour elle", () => {
     const v = V(), s = besterPlanSicht(v, porten), g = gesteAus(v, s, { ruf: "r9", aus: new Set([s.zeilen[0].id]) });
     expect(g.schichten.map((x) => x.id)).toEqual([S2]);
@@ -113,27 +124,28 @@ describe("le meilleur plan avant « Plan senden » · à l'écran", () => {
     besterPlanVorSendenSetzen(true);
     expect(renderToStaticMarkup(h(BesterPlanVorSenden, { jetzt: JETZT, darf: true, week, rechnen: () => { throw new Error("pas pendant le rendu"); } }))).toBe("");
   });
-  it("⑤ la ligne : la phrase, puis Ansehen, Übernehmen, So senden ; fermée, aucun pas", () => {
-    const t = html({ sicht: sicht(), onSoSenden: () => {} });
+  it("⑤ la carte fermée : le chiffre fort, la phrase, puis Übernehmen (seul bouton plein), Ansehen, So senden ; aucun pas", () => {
+    const t = html({ sicht: sicht(), onSoSenden: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, "|");
     expect(t).toContain('data-anker="plan.bester-plan"');
-    expect(t.replace(/<[^>]+>/g, "")).toContain("💡 Besserer Plan möglich: 22,5 Std. mehr besetzt. 1 Person springt ein, 1 Fahrzeug wechselt.");
-    expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Ansehen", "Übernehmen", "So senden"]);
+    expect(text).toContain("|+22,5 Std.|"); expect(text).toContain("Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt");
+    expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Übernehmen", "Ansehen", "So senden"]);
+    expect((t.match(/class="btn-prim"/g) || []).length).toBe(1);
     expect(t).not.toContain("plan.bester-plan-schritte");
   });
-  it("⑤ « Ansehen » ouvert : les pas avec leur nom, le véhicule avec son conducteur, ce qui manque ; un pas décoché est barré", () => {
-    const t = html({ sicht: sicht(), auf: true, aus: new Set([1]) }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, "");
-    expect((t.match(/<li>/g) || []).length).toBe(3);
-    expect(text).toContain("Ida Beispiel: 200 HELFER auf");
-    expect(text).toContain("XX-UE 101: Fahrzeug für");
-    expect(text).toContain("Fahrer: Linus Muster");
-    expect(text).toContain("Noch zu bestätigen: Verfügbarkeit nicht erklärt");
-    expect(text).toContain("Fehlt noch");
+  it("⑤ « Ansehen » ouvert : une ligne par personne et jour, à cocher ; « Noch zu klären » une fois, avec ses gestes ; les boutons à la fin", () => {
+    const s = sicht(), t = html({ sicht: s, auf: true, aus: new Set([s.zeilen[1].id]), onGeste: () => {} }), text = t.replace(/<style>[^]*?<\/style>/, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect((t.match(/<li>/g) || []).length).toBe(2);
+    expect(text).toContain("Fr 25.12. · 07–15 Uhr Beispielhausen Bf Ida Beispiel springt ein als Helfer · Bett suchen");
+    expect(text).toContain("Linus Muster fährt XX-UE 101");
+    expect((text.match(/Noch zu klären/g) || []).length).toBe(1);
+    expect(text).not.toContain("200 HELFER"); expect(text).not.toContain("Fehlt noch");
     expect((t.match(/class="bpvs-aus"/g) || []).length).toBe(1);
-    expect((t.match(/checked=""/g) || []).length).toBe(2);
-    expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Schließen", "Übernehmen"]);   // personne n'attend son plan : pas de « So senden »
+    expect((t.match(/checked=""/g) || []).length).toBe(1);
+    expect([...t.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual(["Bett suchen", "Übernehmen", "Schließen"]);   // personne n'attend son plan : pas de « So senden »
   });
-  it("⑤ bis · tous les pas décochés : « Übernehmen » se tait ; rien de mieux : la ligne calme, sans bouton", () => {
-    expect(html({ sicht: sicht(), aus: new Set([0, 1, 2]) })).toMatch(/data-geste="bester-plan-uebernehmen"[^>]*disabled/);
+  it("⑤ bis · toutes les lignes décochées : « Übernehmen » se tait ; rien de mieux : la ligne calme, sans bouton", () => {
+    const s = sicht();
+    expect(html({ sicht: s, aus: new Set(s.zeilen.map((z) => z.id)) })).toMatch(/data-geste="bester-plan-uebernehmen"[^>]*disabled|disabled[^>]*data-geste="bester-plan-uebernehmen"/);
     const t = html({ sicht: besterPlanSicht(V({ optionen: [] }), porten) });
     expect(t).toContain("Dein Plan ist der beste, der heute geht."); expect(t).not.toContain("<button");
   });

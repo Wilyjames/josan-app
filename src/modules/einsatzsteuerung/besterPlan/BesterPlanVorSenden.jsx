@@ -1,7 +1,7 @@
 // ============================================================
 //  24.12.2026 · ORDRE DU CHEF (NICHT-GELESEN-1224, part P) — LE MEILLEUR PLAN SE MONTRE TOUT SEUL, JUSTE AU-DESSUS DE « PLAN SENDEN ».
 //  « … une option de telle sorte que ça lui soit proposé avant qu'il n'appuie sur plan senden. »
-//   « Besserer Plan möglich: 22,5 Std. mehr besetzt. 1 Person springt ein, 1 Fahrzeug wechselt. » · Ansehen · Übernehmen · So senden
+//   « +22,5 Std. · Besserer Plan möglich: 1 Person springt ein, 1 Fahrzeug wechselt. » · Übernehmen · Ansehen · So senden
 //   · le calcul de « Der beste Plan » du Zwilling (rechnen.js) : le même nombre aux deux endroits ;
 //   · « Ansehen » : les pas, ligne par ligne, ce qui manque encore, et un pas se décoche ;
 //   · « Übernehmen » : la feuille existante de l'app (elle relit, demande Ja, garde « Rückgängig ») ; puis « Plan senden » comme d'habitude ;
@@ -11,23 +11,42 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "./sicht.js";
 
-const CSS = `.bpvs-liste{margin:0 0 8px;padding:10px 14px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche);min-width:0}
-.bpvs-liste ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+// Habillage (MA-TELEFON, 24.12., « des écrans premium seulement », porté sur le modèle de sicht.js ; ordre COORD 16:53) : UNE carte de la maison,
+// une ligne de haut tant qu'on n'ouvre pas : le chiffre fort, la phrase, UN bouton plein « Übernehmen », « Ansehen » discret. Ouverte : d'abord ce qui
+// change (une ligne par personne et par jour, à cocher), puis une seule liste « Noch zu klären » avec ses gestes, puis les boutons. Aucune couleur en dur.
+const CSS = `.bpvs{margin:0 0 12px;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh);min-width:0}
+.bpvs[data-art=bester]{display:flex;align-items:center;gap:8px;box-shadow:none;font-size:var(--fs-sm)}
+.bpvs[data-art=bester] svg{flex:none;color:var(--akzent-tx)}
+.bpvs-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.bpvs-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
+.bpvs-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.bpvs-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
+.bpvs-tun{display:flex;flex-wrap:wrap;gap:8px}
+.bpvs-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
+.bpvs-liste{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
+.bpvs-hinweis{margin:0;padding:10px 0 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
+.bpvs-liste ul{margin:0;padding:0;list-style:none;max-height:26rem;overflow-y:auto}
 .bpvs-liste li{min-width:0}
-.bpvs-liste label{display:flex;gap:8px;align-items:flex-start;min-height:28px;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
-.bpvs-liste input{flex:none;margin-top:3px;width:16px;height:16px}
-.bpvs-liste .bpvs-aus{color:var(--tx-muted);text-decoration:line-through}
-.bpvs-liste .bpvs-offen{display:block;color:var(--tx-muted);font-size:var(--fs-xs)}
-.bpvs-liste h4{margin:10px 0 4px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
-.bpvs-liste p{margin:0;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}
-.bpvs .bpvs-satz{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;color:var(--tinte)}
-.bpvs .linkbtn{min-height:28px}
-@media (max-width:620px){.bpvs .linkbtn{min-height:44px;padding:0 10px}.bpvs-liste label{min-height:44px;align-items:center}.bpvs-liste input{width:20px;height:20px;margin-top:0}}`;
+.bpvs-liste li+li{border-top:1px solid var(--linie-weich)}
+.bpvs-liste label{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;padding:8px 0;font-size:var(--fs-md);font-weight:400;line-height:1.4;color:var(--tinte);overflow-wrap:anywhere;cursor:pointer}
+.bpvs-liste label>input[type=checkbox]{flex:none;width:20px;height:20px;min-width:0;min-height:0;margin:0;accent-color:var(--akzent)}
+.bpvs-zeile{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0}
+.bpvs-zeile>span{min-width:0}
+.bpvs-wann{color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bpvs-wer{font-weight:650}
+.bpvs-liste .bpvs-aus .bpvs-zeile{opacity:.55;text-decoration:line-through}
+.bpvs-liste h4{margin:0;padding:12px 0 2px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.bpvs-klaeren{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:6px 0;min-width:0}
+.bpvs-klaeren p{flex:1 1 16rem;margin:0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
+.bpvs-klaeren button{flex:none;min-height:36px;margin:0;white-space:nowrap}
+.bpvs-liste .bpvs-tun{margin-top:12px;padding-bottom:4px}
+@media (max-width:620px){.bpvs{padding:12px 14px}.bpvs-satz{flex-basis:100%}.bpvs-was{flex-basis:100%}.bpvs-tun{flex:1 1 100%;flex-wrap:nowrap}.bpvs-tun button{flex:1 1 0;min-width:0;min-height:44px;padding-inline:8px}.bpvs-klaeren button{min-height:44px}.bpvs-liste ul{max-height:none;overflow:visible}.bpvs-zeile{flex-direction:column;gap:0}}`;
 
 /** LA PLACE (FONCTIONS-1). Au téléphone le Wochenplan range ses dépliants sous la grille (styles/wochenplan.js ⑥, order:1) : la carte les suit,
  *  juste devant « Plan senden », hors de son dépliant. Au bureau cette page n'est pas une colonne flex : la règle n'y fait rien. */
@@ -40,32 +59,48 @@ export function montagHeute(jetzt = Date.now()) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Ce qui se voit, sans état : la ligne, ses trois gestes, et sous « Ansehen » les pas à cocher. */
-export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null }) {
+/** Ce qui se voit, sans état : la carte, ses gestes, et sous « Ansehen » les lignes à cocher puis ce qui reste à régler. */
+export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null, onGeste = null }) {
   if (!sicht) return null;
-  if (sicht.art === "bester") return (
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="bester" role="status">
-      <span className="fns bpvs-satz">✓ {tt(sicht.satz)}</span>
-    </div>);
-  const [kopf, ...rest] = sicht.satz.split(": ");
-  const alleAus = sicht.schritte.length > 0 && sicht.schritte.every((s) => aus.has(s.nr));
+  if (sicht.art === "bester") return (<>
+    <style>{CSS}</style>
+    <div className="bpvs no-print" data-anker="plan.bester-plan" data-art="bester" role="status">
+      <LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span>
+    </div>
+  </>);
+  const zeilen = sicht.zeilen || [], alleAus = zeilen.length > 0 && zeilen.every((z) => aus.has(z.id));
+  const tun = <div className="bpvs-tun">
+    <button type="button" className="btn-prim" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
+    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onSoSenden && <button type="button" className="btn-ghost" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
+  </div>;
   return (<>
     <style>{CSS}</style>
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="besser" role="status">
-      <span className="fns bpvs-satz"><b>💡 {tt(kopf)}:</b> {tt(rest.join(": "))}</span>
-      <button type="button" className="linkbtn" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
-      <button type="button" className="linkbtn" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
-      {onSoSenden && <button type="button" className="linkbtn" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
-    </div>
-    {auf && <div className="bpvs-liste no-print" data-anker="plan.bester-plan-schritte">
-      <ul>{sicht.schritte.map((s) => (
-        <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
-          <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => onUm(s.nr)} />
-          <span>{s.fahrzeugId ? <><b>{s.fahrzeug || tt("Fahrzeug")}: </b>{tt(s.text)}{s.person ? <> · {tt("Fahrer")}: {s.person}</> : null}</> : <>{s.person ? <b>{s.person}: </b> : null}{tt(s.text)}</>}
-            {s.offen.length > 0 && <span className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</span>}</span>
-        </label></li>))}</ul>
-      {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
-    </div>}
+    <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
+      <div className="bpvs-kopf">
+        <div className="bpvs-satz" role="status">
+          <span className="bpvs-zahl">{sicht.zahl}</span>
+          <span className="bpvs-was">{tt("Besserer Plan möglich")}{sicht.titel ? <>: {tt(sicht.titel)}</> : null}</span>
+        </div>
+        {auf ? null : tun}
+      </div>
+      {auf && <div className="bpvs-liste" data-anker="plan.bester-plan-schritte">
+        {sicht.hinweis ? <p className="bpvs-hinweis">{tt(sicht.hinweis)}</p> : null}
+        <ul>{zeilen.map((z) => (
+          <li key={z.id}><label className={aus.has(z.id) ? "bpvs-aus" : undefined}>
+            <input type="checkbox" checked={!aus.has(z.id)} onChange={() => onUm(z.id)} />
+            <span className="bpvs-zeile">
+              <span className="bpvs-wann">{[z.tag, z.zeit].filter(Boolean).join(" · ")}</span>
+              <span>{z.ort}</span>
+              <span><span className="bpvs-wer">{z.wer}</span> {z.tut.map((x) => tt(x)).join(" · ")}</span>
+            </span>
+          </label></li>))}</ul>
+        {(sicht.klaeren || []).length > 0 && <><h4>{tt("Noch zu klären")}</h4>{sicht.klaeren.map((k, i) => (
+          <div className="bpvs-klaeren" key={i}><p>{tt(k.text)}</p>
+            {k.geste && onGeste ? <button type="button" className="btn-ghost" data-geste="bester-plan-klaeren" onClick={() => onGeste(k.geste.view)}>{tt(k.geste.label)}</button> : null}</div>))}</>}
+        {tun}
+      </div>}
+    </section>
   </>);
 }
 
@@ -91,10 +126,10 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
     const halt = imLeerlauf(los, 2500);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [dieseWoche, week, rechnen, jetzt]);
-  const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel) }) : null), [erg]);
+  const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel), wochenTag: (week && week.tag) || "" }) : null), [erg, week]);
   if (!dieseWoche || !sicht) return null;
   const nehmen = async () => {
-    const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}`, stand: new Date().toISOString().slice(0, 16) });
+    const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}` });
     if (!geste) { console.warn("[bester-plan] kein Schritt für die App", sicht.schritte.map((s) => [s.schichtId, !!s.person, !!s.fahrzeug, s.fahrzeugId ? "fz" : "ma"])); setAuf(true); toast(tt("Diesen Plan kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).besterPlanUebergeben;
