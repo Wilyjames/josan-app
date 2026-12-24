@@ -3,36 +3,38 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
-## 0 a. Ce qui reste éteint, et pourquoi (K7, 24.12., 02:25)
-Refait à partir de la carte de la production de 01:31 (`registre/stand-prod.json`, après les 28 clés allumées). En production : ffbd151726d. Tête suivante : c0149f8d123, réunie dans `c2/h99-1224` @ face9b3f74b ; tête d'essai la plus neuve : b57a84fab94. Tête B : 009d681dbea.
-Comparé : chaque clé nommée dans les fiches ou le code de la production, de la tête d'essai et de la tête B. **53 vraies clés éteintes : 10 à allumer dès que leur version est en ligne, 9 à corriger, compléter ou jouer d'abord, 23 fermées ou refusées par le Chef, 7 qui attendent son mot, 4 à garder pour une raison technique. Aucune n'est à allumer sur la production d'aujourd'hui.**
+## 0 a. Ce qui reste éteint, et pourquoi (K7, 24.12., 03:45)
+Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.json`). En production : b0fc4a154d0. Tête B : f133cf8e3bd, plus d87ecf7f6e2.
+**52 vraies clés éteintes : 5 à allumer maintenant, 5 avec la tête B, 6 à corriger, compléter ou revoir d'abord, 26 fermées ou refusées par le Chef, 7 qui attendent son mot, 1 qui ne montre rien, 1 arrêt, 1 qui attend la page de la ville.**
 
-**1. À allumer, dès que la version est en ligne**
-| Clé | Version | Essayée par |
-|---|---|---|
-| `baustelle:karte_1223` | tête d'essai b57a84fab94 (d1852dab033 : tout en bas du Kasten, fermée). **Pas avec c0149f8d123** : la carte y est encore en tête du Kasten | A1 ; pas de mot de RECETTE trouvé |
-| `koordination:wiederkehr_melden_1223` | c0149f8d123 ne l'a pas corrigée ; b57a84fab94 oui (517eb09f714) | K7 ; RECETTE : BON (COORD4, 02:12) |
-| `zwilling:lohn_kette_1223` | c0149f8d123 | RECETTE : BON |
-| `ma:platz_1223` | tête B | MA-RECETTE : BON |
-| `ressourcen:platz_1223` | tête B | A6 : BON à 360 ; ni 390, ni Kraftstoff, ni les gestes |
-| `zwilling:rechte_geliehen_1223` | tête B | RECETTE a joué la version clé éteinte ; allumée : SRV2, son auteur |
-| `perf:geraete_versetzt_1223` | tête B | K11, son auteur, au banc ; COORD2 : oui après un BON |
-| `antraege:ersatz_oben_1223` | tête B | Z5, son auteur ; pas de second regard trouvé |
-| `ma:krank_heute_1223` | tête B | Z5, son auteur ; pas de second regard trouvé |
-| `ln:kopf_alle_baustellen_1223` | tête B | A6, son auteur ; pas de second regard trouvé |
+**1. À allumer maintenant : le code est en production (b0fc4a154d0)**
+| Clé | Jouée par |
+|---|---|
+| `antraege:ersatz_oben_1223` | K7, app montée : **BON**. Bandeau tout en haut de la page Anträge, Ersatzkette, remplaçant inscrit, la ligne part. 16 profils comparés, éteinte et allumée : rien d'autre ne change |
+| `ma:krank_heute_1223` | K7, app montée à 390 : **BON**. Vrai formulaire, puis confirmation. Le second texte n'a été vu qu'après un rechargement : le banc n'a pas de temps réel |
+| `koordination:wiederkehr_melden_1223` | K7 ; RECETTE : BON (COORD4, 02:12) |
+| `baustelle:karte_1223` | A1, version tout en bas du Kasten, fermée ; pas de mot de RECETTE trouvé |
+| `css:info_unten_1223` | K7, app montée à 1440, Geschäftsführung : **BON**. Wochenplan : la première Baustelle se voit sans défiler ; Rentabilität : le tableau aussi. Les six liens « Weiter unten » mènent au bon endroit. Les cartes descendues restent ouvertes, comme avant : ce n'est pas le bloc unique fermé que COORD2 demandait à 01:59. Vus : Wochenplan et Rentabilität seulement |
+
+**1 b. Avec la tête B**
+| Clé | Jouée par |
+|---|---|
+| `ln:kopf_alle_baustellen_1223` | K7, app montée : **BON** (« Probeheim Strecke / Testdorf BÜ », rien d'autre ne change sur la page) |
+| `perf:geraete_versetzt_1223` | K7, app montée : **BON**. Retour du réseau : les mêmes 51 lectures, la première après 2 s ; un doigt les libère en 0,4 s |
+| `zwilling:rechte_geliehen_1223` | **Seulement avec d87ecf7f6e2** (`c4/k7-next-aussetzen-1224`). Sans lui, la ville de l'Einsatzleitung, du QM, du Lohn et du Teamleiter perd 23 lectures à l'ouverture. Avec lui : 0 refus, 9 lectures de droits deviennent 3, **aucun droit ne bouge** |
+| `ma:platz_1223` | MA-RECETTE : BON |
+| `ressourcen:platz_1223` | A6 : BON à 360 ; ni 390, ni Kraftstoff, ni les gestes |
 
 **2. À corriger, compléter ou jouer d'abord**
 | Clé | Ce qui manque | Par qui |
 |---|---|---|
-| `planspiel:neuer_auftrag_1223` | le grand bouton dit « Nachtrag erfassen » au lieu de « Projekt öffnen » ; corrigé (8e71a27816c), mais dans aucune des trois têtes | A1 a fini ; la page doit partir avec une version ; RECETTE la joue ensuite |
+| `planspiel:neuer_auftrag_1223` | le grand bouton dit « Nachtrag erfassen » au lieu de « Projekt öffnen » ; corrigé dans la page de la ville (8e71a27816c), pas encore en production | LOTS-VILLE : part avec la page ; RECETTE la joue ensuite |
 | `lohn:vorschuss_neue_faelligkeit_1223` | aucun montant ne change, seulement la date de la retenue ; jouée au banc, pas à l'écran | A6 |
 | `lohn:vertrag_anteilig_1223` | jouée par A6 pour janvier 2027 (807,50 € → 1 843,65 €, données inventées) ; change un montant : le Chef est demandé avant (`AUFTRAG-APP-ENTIERE-1223.md`). À allumer avant la clôture de janvier, jamais sur un mois fermé | COORD4 demande au Chef |
 | `vernetzung:wirkung_lohn_1217` | si la page se ferme après le Ja, l'ordre part au nom de « Zwilling » et le contrôle à quatre yeux ne voit personne (TOTAL-APP R14) ; COORD2 l'a gardée éteinte (F3). Deux phrases du Chef, 17.12. : « Quand on paramètre, ça doit fonctionner, même la paie » et « l'autonomie la plus élevée, sauf la paie » | Z4 |
 | `dateien:zeiger_1223` | la sauvegarde de nuit ne copie pas encore ces fichiers ; code dans aucune des trois têtes | SRV2 ; le Chef choisit où va la copie |
 | `sicherung:ohne_dateien_1223` | attend la même sauvegarde vérifiée ; SRV2 : une précaution, elle peut rester éteinte | SRV2 |
-| `css:info_unten_1223` | tête B ; aucun mot de RECETTE trouvé, et COORD2 demande un seul bloc fermé en bas (01:59) : à revoir ensemble | CSS-BUERO |
 | `zwilling:kontingent_einmal_1223` | tête B ; vue par son auteur S2 à 360 et 1440. Une question pour toutes les fiches sans contrat, 40 h, rien sans un Ja : un second regard d'abord | RECETTE |
-| `auth:ma_sitzung_id` | la personne peut voir une autre Akte qu'aujourd'hui quand deux portent le même nom ; aussi verrouillée dans le code | personne ne la tient |
 
 **3. Fermées ou refusées par le Chef**
 Sa phrase du 22.12., 08:06 (`EXIGENCES-CHEF-1221.md`) : **« laisse les 14 clés éteintes pour l'instant »**. COORD2 a noté à côté : ne pas reposer la question, il le dira.
@@ -71,12 +73,15 @@ D'autres phrases :
 | `verlauf:personendaten_ohne_wert_1223` | téléphone et adresse ne s'écrivent plus dans le Verlauf ; six profils en voient moins |
 | `notifications:purge_gelesen_1216` | efface après 90 jours ; sa règle est six mois |
 
-**5. À garder éteintes pour une raison technique, sans phrase du Chef trouvée**
-| Clé | Raison |
-|---|---|
-| `concept:v2_events_factures_1219` | argent ; la fiche dit « décision du Chef », je n'ai pas trouvé sa phrase |
-| `gf:profil_v2`, `zeit:zf_mineurs` | verrouillées dans le code « Von der Inhaberin gesperrt » ; la seconde touche la paie des mineurs |
-| `smart.kein_modell` | allumée, elle arrête le modèle de langue de Josan |
+**5. Les quatre « techniques », relues une par une (K7, 24.12., 02:57)**
+| Clé | Si on l'allume | Où elle va |
+|---|---|---|
+| `gf:profil_v2` | change le menu et la page d'arrivée de la Geschäftsführung | **fermée** : « Von der Inhaberin gesperrt » dans le code (13.12.), et la navigation reste comme avant |
+| `zeit:zf_mineurs` | fait monter le Lohn : un Krank un week-end planifié est payé | **fermée** : même verrou ; ses trois petites parts sans argent restent derrière lui, je ne les en sors pas |
+| `concept:v2_events_factures_1219` | rien ne casse, rien ne se voit : aucun écran ne la lit | la garde des fiches la compte parmi les « décisions du Chef » ; sa phrase n'est pas trouvée |
+| `smart.kein_modell` | coupe le modèle de langue de Josan | **un arrêt** : éteinte veut dire que Josan marche |
+
+Aussi **fermée**, même verrou : `auth:ma_sitzung_id` (deux personnes du même nom : la bonne Akte s'ouvre par son numéro). Ces trois verrous, seul le Chef les ouvre.
 
 **6. Pas des interrupteurs à allumer**
 - Seulement en cas de panne : `planspiel:direkt_vorrat_aus_1223`, `fix:ma_suche_ersatz_1218`.
