@@ -38,7 +38,6 @@ const e = (o) => ({ id: `${o.datum}-${o.name}`, datum: o.datum, name: o.name, fu
 const EINS = () => [e({ datum: "2026-10-05", name: "Berta Muster", funktion: "150 SA" })];
 const serverListe = async () => JSON.parse((await admin("select value from public.app_state where key = $1", [KEY]))[0].value);
 const serverDok = async (id) => (await serverListe()).find((d) => d.id === id);
-const version = async () => Number((await admin("select version from public.app_state where key = $1", [KEY]))[0].version);
 const dokuQueue = (S) => S.ausstehendeSchreibungen().filter((x) => x && String(x.key).endsWith(KEY));
 /** Eine fremde Schreibung (anderes Gerät) : ändert die Liste, Version + 1. */
 const fremd = async (fn) => {
@@ -115,7 +114,7 @@ beforeAll(async () => {
   gabarit = r.gabarit;
   dok = (id) => ({ ...O.neuesDokument({ id, ...r.entwurf, jetzt: "2026-10-05T06:00:00.000Z" }), zustand: "gesendet" });
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 7)",
-    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
+    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 31, 32, 33, 34, 35, 38, 40, 41, 42, 43, 44, 45, 46].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumente\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
   await admin("select public.kv_spiegel_angleichen('dokumente', true)");
   for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
@@ -324,5 +323,85 @@ for (const modus of ["schluessel", "fiche"]) describe(`nichts verloren, nichts z
     try { const g = []; for (const n of [24, 25, 26]) { g.push(zeichnen(D, x(n))); await new Promise((f) => setTimeout(f, 150)); } await Promise.all(g); } finally { D.SB.supabase.rpc = echt; }
     await fremdeFiche("l" + modus); await senden(D);
     expect([await unterschrieben(x(24)), await unterschrieben(x(25)), await unterschrieben(x(26)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], ["sakra"], 0]);
+  }, 120000);
+
+  // ---- ABNAHME-3, 24.12.2026 ----
+  const aendern = (D, d, kunde) => D.A.dokumentAblage.speichern({ ...d, kunde }, { von: BERTA });
+  const jetzt = async (D, n) => (await D.S.sGet(KEY, [])).find((d) => d.id === x(n));
+  const kunde = async (n) => (await serverDok(x(n))).kunde;
+  /** `dokument_setzen` verweigert diese Dokumente (42501), wie eine fehlende Berechtigung. */
+  function verweigert(SB, ids) {
+    const echt = SB.supabase.rpc;
+    SB.supabase.rpc = function (name, args) {
+      if (name !== "dokument_setzen" || !ids.some((n) => JSON.stringify(args).includes(x(n)))) return echt.call(SB.supabase, name, args);
+      const p = Promise.resolve({ data: null, error: { code: "42501", message: "permission denied" }, status: 403 }); return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) };
+    };
+    return () => { SB.supabase.rpc = echt; };
+  }
+  const wartend = () => { const q = JSON.parse(ls.get("ausstand:schreiben") || "{}"), k = Object.keys(q).find((y) => y.endsWith(KEY)); return k ? { ...q[k], liste: JSON.parse(q[k].json) } : null; };
+
+  const korb = (D) => { const l = D.S.papierkorbListen(), k = Object.keys(l).find((y) => y.endsWith(KEY)), e = k && l[k].at(-1); return e ? { ...e, liste: JSON.parse(e.json) } : { fb: {}, liste: [{}] }; };
+
+  it("⑬ der Server schreibt, die Antwort geht verloren, dieselbe Person ändert DASSELBE Dokument noch zweimal : das Letzte kommt an, allein", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []);
+    let auf = panne(D.SB, { ankommen: true }); try { await aendern(D, await jetzt(D, 31), "eins").catch(() => {}); } finally { auf(); }
+    expect(await kunde(31)).toBe("eins");
+    auf = panne(D.SB); try { await aendern(D, await jetzt(D, 31), "zwei").catch(() => {}); await aendern(D, await jetzt(D, 31), "drei").catch(() => {}); } finally { auf(); }
+    await fremdeFiche("a" + modus); expect(await senden(D)).toBe(1);
+    expect([await kunde(31), dokuQueue(D.S).length, D.S.teilAbgelehnteSchreibungen().length]).toEqual(["drei", 0, 0]);
+  }, 120000);
+
+  it("⑬b dasselbe, die zweite Eingabe fällt schon auf den wiedergekehrten Server", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB, { ankommen: true }); try { await aendern(D, await jetzt(D, 32), "eins").catch(() => {}); } finally { auf(); }
+    await aendern(D, await jetzt(D, 32), "zwei").catch(() => {}); await senden(D);
+    expect([await kunde(32), dokuQueue(D.S).length]).toEqual(["zwei", 0]);
+  }, 120000);
+
+  it("⑬c hat danach ein ANDERER dieses Dokument geändert, bleibt seine Änderung stehen und die unsere sichtbar liegen", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []);
+    let auf = panne(D.SB, { ankommen: true }); try { await aendern(D, await jetzt(D, 35), "eins").catch(() => {}); } finally { auf(); }
+    auf = panne(D.SB); try { await aendern(D, await jetzt(D, 35), "zwei").catch(() => {}); } finally { auf(); }
+    await fremd((v) => v.map((d) => (d.id === x(35) ? { ...d, kunde: "von jemand anderem" } : d))); await senden(D);
+    expect([await kunde(35), D.S.teilAbgelehnteSchreibungen().map((e) => e.key), wartend().liste.find((d) => d.id === x(35)).kunde]).toEqual(["von jemand anderem", [KEY], "zwei"]);
+  }, 120000);
+
+  it("⑭ vom Server verweigert, dann eine Entscheidung über ein anderes Dokument : die zweite kommt an, die verweigerte bleibt sichtbar", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []); const alt = await kunde(33);
+    const auf = verweigert(D.SB, [33]);
+    try {
+      let f = null; await aendern(D, await jetzt(D, 33), "verweigert").catch((e) => { f = e; }); expect(f, "das Nein wird gesagt").toBeTruthy();
+      await aendern(D, await jetzt(D, 34), "zweite"); expect(await kunde(34)).toBe("zweite");
+      const da = () => [dokuQueue(D.S).map((e) => e.grund), wartend().fb.e, wartend().liste.find((d) => d.id === x(33)).kunde];
+      expect(da()).toEqual([["verweigert"], [x(33)], "verweigert"]);
+      // Der Umlauf fragt noch einmal ; der Server sagt wieder Nein : sie geht in den Papierkorb (Regel des Chefs vom 22.10.) und wird gesagt.
+      await senden(D); await senden(D); await aendern(D, await jetzt(D, 42), "dritte"); await senden(D);
+      const k = korb(D); expect([await kunde(42), dokuQueue(D.S).length, k.fb.e, k.gesehen, k.liste.find((d) => d.id === x(33)).kunde]).toEqual(["dritte", 0, [x(33)], false, "verweigert"]);
+    } finally { auf(); }
+    expect(await kunde(33)).toBe(alt);
+  }, 120000);
+
+  it("⑭b vom Server verweigert, dann eine Entscheidung IN DER PANNE : die zweite kommt beim Umlauf an, die verweigerte liegt sichtbar im Papierkorb und hält sie nicht auf", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []); const alt = await kunde(40);
+    let auf = verweigert(D.SB, [40]); try { await aendern(D, await jetzt(D, 40), "verweigert").catch(() => {}); } finally { auf(); }
+    auf = panne(D.SB); try { await aendern(D, await jetzt(D, 41), "in der Panne").catch(() => {}); } finally { auf(); }
+    auf = verweigert(D.SB, [40]); try { await senden(D); } finally { auf(); }
+    const k = korb(D);
+    expect([await kunde(40), await kunde(41), dokuQueue(D.S).length, k.fb.e, k.gesehen, k.liste.find((d) => d.id === x(40)).kunde]).toEqual([alt, "in der Panne", 0, [x(40)], false, "verweigert"]);
+  }, 120000);
+
+  it("⑭c zwei hintereinander verweigert, dann eine erlaubte : beide bleiben liegen", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []); const auf = verweigert(D.SB, [43, 44]);
+    try { for (const n of [43, 44]) await aendern(D, await jetzt(D, n), "nein " + n).catch(() => {}); await aendern(D, await jetzt(D, 45), "ja"); } finally { auf(); }
+    expect([await kunde(45), wartend().fb.e.sort(), [43, 44].map((n) => wartend().liste.find((d) => d.id === x(n)).kunde)]).toEqual(["ja", [x(43), x(44)], ["nein 43", "nein 44"]]);
+  }, 120000);
+
+  it("⑮ ein Dokument kommt an, während ein anderes wartet, und wird danach noch einmal geändert : kein falscher Streit", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []);
+    let auf = panne(D.SB); try { await aendern(D, await jetzt(D, 46), "wartet").catch(() => {}); } finally { auf(); }
+    await aendern(D, await jetzt(D, 38), "eins");   // kommt an ; 46 bleibt in der Schlange
+    auf = panne(D.SB); try { await aendern(D, await jetzt(D, 38), "zwei").catch(() => {}); } finally { auf(); }
+    await fremdeFiche("f" + modus); await senden(D);
+    expect([await kunde(38), await kunde(46), dokuQueue(D.S).length]).toEqual(["zwei", "wartet", 0]);
   }, 120000);
 });
