@@ -28,7 +28,7 @@ Lohn-Monat et Nachweis disent le même montant. Images : `bilder-A6-LOHN/januar-
 ## Trouvé en route, corrigé sans clé : `c4/lohn-korrektur-1223` @ bc98eff5c3c
 Nachweis à l'ordinateur : le tableau des jours s'arrêtait à mi-hauteur et défilait à l'intérieur sans le montrer ; un mois de 15 journées semblait finir le 19. Il montre maintenant tous les jours. Aucun texte ni montant ne change ; 593 essais de cet écran verts.
 
-## `lohn:vertrag_ab_datum_1223` (allumée en production) : JUSTE pour la paie (24.12., 05:30Z)
+## `lohn:vertrag_ab_datum_1223` (allumée en production) : JUSTE pour la paie (24.12., 04:00Z)
 300 mois inventés (septembre 2026 à décembre 2028), 1 800 lignes, clés de production, clé éteinte contre allumée. Six personnes par mois : contrat qui ne change pas, changé le mois d'avant, changé en plein mois (deux), changé deux fois dans le mois, changé le mois suivant. Absences, nuits, dimanches et heures au hasard. Chaque Feiertag rejugé à part, sans la fonction de l'app.
 
 **Contrats qui ne changent pas dans le mois (900 lignes) : aucun écart, au centime.** Heures, Grundlohn, Zuschläge et VMA ne bougent jamais. Changé dans le mois (900 lignes) : 710 pareilles, 190 bougent, toutes pour l'une de ces raisons :
