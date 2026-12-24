@@ -681,7 +681,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:51",
-    "src/modules/zwillingRegler/leitstand/laden.js:306"
+    "src/modules/zwillingRegler/leitstand/laden.js:320"
    ]
   },
   {
@@ -715,7 +715,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:61",
-    "src/modules/zwillingRegler/leitstand/laden.js:335"
+    "src/modules/zwillingRegler/leitstand/laden.js:349"
    ]
   },
   {

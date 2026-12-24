@@ -117,7 +117,7 @@
     [
      1,
      300,
-     "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -287,7 +287,7 @@
     [
      1,
      85,
-     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

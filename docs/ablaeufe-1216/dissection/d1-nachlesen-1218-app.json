@@ -6,12 +6,12 @@
     [
      1,
      300,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f133cf8e3bd) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f133cf8e3bd) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -21,7 +21,7 @@
     [
      901,
      1200,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1201,
@@ -331,7 +331,7 @@
     [
      7578,
      7625,
-     "mois clos : état par mois de la semaine (+ lendemain), lecture abschlussRepository.istGeschlossen par mois (erreur = non bloquant, signalée non lue) ; tagGesperrt, monatSperrt (toast qui nomme le mois, rend true), monatUrteil (même condition, motif sans toast)"
+     "mois clos : état par mois de la semaine (+ lendemain), lecture abschlussRepository.istGeschlossen par mois (erreur = non bloquant, signalée non lue) ; tagGesperrt, monatSperrt (toast qui nomme le mois, rend true), monatUrteil (même condition, motif sans toast) · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7626,
@@ -426,7 +426,7 @@
     [
      8081,
      8116,
-     "matTagMonat (indice de jour, ISO, JJ.MM.[AAAA] → mois ; illisible = null), matSperrt (toast) et matUrteil (motif), mutMat (kannMaterial + verrou du mois) ; scrollDetail, openKasten, closeDetail (fermer ne supprime jamais) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "matTagMonat (indice de jour, ISO, JJ.MM.[AAAA] → mois ; illisible = null), matSperrt (toast) et matUrteil (motif), mutMat (kannMaterial + verrou du mois) ; scrollDetail, openKasten, closeDetail (fermer ne supprime jamais) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      8117,
@@ -901,7 +901,7 @@
     [
      11218,
      11257,
-     "Planungsqualität en nombres (bannerZeilen, un rendu de retard pendant la frappe, garde G11) ; clic ouvre le Kasten et amène la vue au jour · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Planungsqualität en nombres (bannerZeilen, un rendu de retard pendant la frappe, garde G11) ; clic ouvre le Kasten et amène la vue au jour · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11258,
@@ -1101,12 +1101,12 @@
     [
      12377,
      12409,
-     "04 Auto · Kraftstoff (sans droit : BILANZ04_HINWEIS) ; 05 Einsätze par jour ; 06 matériel en service (hors storniert/Ausfall, matAnzeige) ; 07 sans LN (lnTagGedeckt) ; 08 sans RE ; 09 Doppelschichten ; ByDay, Missing"
+     "04 Auto · Kraftstoff (sans droit : BILANZ04_HINWEIS) ; 05 Einsätze par jour ; 06 matériel en service (hors storniert/Ausfall, matAnzeige) ; 07 sans LN (lnTagGedeckt) ; 08 sans RE ; 09 Doppelschichten ; ByDay, Missing · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12410,
      12520,
-     "FuelSec : lignes dynamiques (wocheDynamisch : demande approuvée remplace la ligne de la Schicht), Besondere Fahrten ; consommation Auto / Bus, km aller-retour (distanceKm × 2, relance par semaine, course annulée par kmLauf), départ libre par ligne, montant libéré prioritaire, réglages Verbrauch / Preis selon stammGruppeDarf kraftstoff ; totaux ; trajets non calculables comptés · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "FuelSec : lignes dynamiques (wocheDynamisch : demande approuvée remplace la ligne de la Schicht), Besondere Fahrten ; consommation Auto / Bus, km aller-retour (distanceKm × 2, relance par semaine, course annulée par kmLauf), départ libre par ligne, montant libéré prioritaire, réglages Verbrauch / Preis selon stammGruppeDarf kraftstoff ; totaux ; trajets non calculables comptés · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12521,
@@ -1366,7 +1366,7 @@
     [
      13531,
      13540,
-     "groupes d'Anträge visibles par sees : icône du type, nom, détail (type traduit, texte de la personne tel quel), décision de date pour Gespräch accordé · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "groupes d'Anträge visibles par sees : icône du type, nom, détail (type traduit, texte de la personne tel quel), décision de date pour Gespräch accordé · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13541,
@@ -1386,7 +1386,7 @@
     [
      13582,
      13642,
-     "boutons : AU à ouvrir d'abord (locked), → in Prüfung, Genehmigen (urlaubVorschau), Ablehnen ; sans droit « Entscheidung » en attente ; décidés : pilule, genehmigen avec confirmation et détail (genehmigungDetails), ablehnen, stornieren avec motif obligatoire (stornoDetails), Entscheidung zurücknehmen ; DateiVorschau ; note : Krank et Urlaub entrent dans la planification"
+     "boutons : AU à ouvrir d'abord (locked), → in Prüfung, Genehmigen (urlaubVorschau), Ablehnen ; sans droit « Entscheidung » en attente ; décidés : pilule, genehmigen avec confirmation et détail (genehmigungDetails), ablehnen, stornieren avec motif obligatoire (stornoDetails), Entscheidung zurücknehmen ; DateiVorschau ; note : Krank et Urlaub entrent dans la planification · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13643,
@@ -1546,7 +1546,7 @@
     [
      22039,
      22338,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      22339,

@@ -5566,7 +5566,7 @@
    "stufe": 1,
    "muster": "P1 Signal",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 1) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5578,7 +5578,7 @@
    "stufe": 2,
    "muster": "P2 Vorschlag",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 2) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5590,7 +5590,7 @@
    "stufe": 3,
    "muster": "P3 nach Ja",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 3) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5602,7 +5602,7 @@
    "stufe": 4,
    "muster": "P4 selbst mit Einspruch",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 4) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V6.verw.3",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -5614,7 +5614,7 @@
    "stufe": 5,
    "muster": "P5 lernen",
    "fall": "nicht gelesen",
-   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:43 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
+   "brancher": "entourer src/modules/verwaltung/components/UebertragVerfallWaechter.jsx:44 d'un autopilotDarf('verw', 5) (src/lib/autopilot/autopilot.js:57)",
    "domaene": "verw",
    "lot": "V12",
    "gruppe": "D4.verwaltung.urlaubKonto"
@@ -32781,7 +32781,7 @@
    "quelle": "DL",
    "id": "DL.S.lohn.freigabe_garden",
    "was": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1403",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1410",
    "art": "stufe",
    "standard": 3,
    "paie": true,

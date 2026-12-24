@@ -269,7 +269,41 @@
   "supabase/migrations/20261206120500_netz_profil_empfang.sql",
   "supabase/migrations/20261207070500_netz_profil_teile.sql",
   "supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql",
-  "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql"
+  "supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql",
+  "src/modules/lohn/lohnAutoZiele.css",
+  "src/lib/lohnRecht1223.js",
+  "src/modules/lohn/ausgetretenePersonal.js",
+  "src/modules/lohn/betragLive.jsx",
+  "src/modules/lohn/bueroNachweisEuro.js",
+  "src/modules/lohn/components/LohnSperreBand.jsx",
+  "src/modules/lohn/components/MonatRuhig1223.jsx",
+  "src/modules/lohn/exportGesagt.js",
+  "src/modules/lohn/feiertagSchreiben.js",
+  "src/modules/lohn/freigabeWartet.js",
+  "src/modules/lohn/grundlageFreigabe.js",
+  "src/modules/lohn/grundlageTeile.js",
+  "src/modules/lohn/kette1223/kette.js",
+  "src/modules/lohn/kette1223/lesen.js",
+  "src/modules/lohn/kette1223/ohneBetraege.js",
+  "src/modules/lohn/kette1223/vorbereiten.js",
+  "src/modules/lohn/krankAmAustritt.js",
+  "src/modules/lohn/lohnGeteilt1223.js",
+  "src/modules/lohn/lohnSperren1223.js",
+  "src/modules/lohn/lohnStand.js",
+  "src/modules/lohn/lohnStandGeaendert.js",
+  "src/modules/lohn/monatSchritte1223.js",
+  "src/modules/lohn/monatVorab1223.js",
+  "src/modules/lohn/monatWunsch1223.js",
+  "src/modules/lohn/planTor.js",
+  "src/modules/lohn/pruefassistent.css.txt",
+  "src/modules/lohn/sammelFrisch.js",
+  "src/modules/lohn/satzUngelesen.js",
+  "src/modules/lohn/stunden1224/faelle.js",
+  "src/modules/lohn/stunden1224/setzen.js",
+  "src/modules/lohn/tagBezahlt1224.js",
+  "src/modules/lohn/vertragAbDatum.js",
+  "src/modules/lohn/vertragAbFrage.js",
+  "src/modules/lohn/zeilenLauf1223.js"
  ],
  "stufen": [
   {
@@ -301,10 +335,11 @@
    4,
    5,
    6,
-   7
+   7,
+   8
   ],
-  "fichiers": 268,
-  "lignes": 54111
+  "fichiers": 302,
+  "lignes": 55628
  },
  "gestes": [
   {
@@ -1898,7 +1933,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/vertragVerlaufNachtrag.js:68",
+   "recht": "src/modules/lohn/vertragVerlaufNachtrag.js:69",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1906,7 +1941,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/vertragVerlaufNachtrag.js:71"
+    "src/modules/lohn/vertragVerlaufNachtrag.js:72"
    ]
   },
   {
@@ -3110,7 +3145,7 @@
    "id": "lohn.anomalienErkennen",
    "titel": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
    "schreibt": "nichts (reine Berechnung)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/lohn/rechte.js:27",
@@ -3131,7 +3166,7 @@
    "id": "lohn.beifahrerKopf",
    "titel": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
    "schreibt": "nichts (Anzeige)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/lohn/rechte.js:92",
@@ -3152,7 +3187,7 @@
    "id": "lohn.pruefungMelden",
    "titel": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
    "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
-   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
+   "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:137",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/modules/zwillingZustand/zustand.js:19",
@@ -3163,7 +3198,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    ]
   },
   {
@@ -9201,7 +9236,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    },
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
@@ -9219,7 +9254,7 @@
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 1,
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
      "beleg": "src/modules/lohn/pruefassistent.js:200",
@@ -9253,7 +9288,7 @@
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 2,
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
      "beleg": "src/modules/lohn/pruefassistent.js:590",
@@ -9287,10 +9322,10 @@
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:137",
      "nr": 3,
      "titel_de": "Ursachen-Typen und Rollen in die Zwillings-Warteschlange",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "schreibt": "Zwillings-Zustand (Sinn lohn_pruefung, geschützt)",
      "auch": [],
      "rechtZeile": "src/modules/zwillingZustand/zustand.js:19",
@@ -9302,7 +9337,7 @@
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
-      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+      "1": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
       "2": null,
       "3": null,
       "4": null,
@@ -10082,7 +10117,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Manueller Lauf (kein Aufrufer außerhalb der Tests gefunden).",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:61"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:62"
    },
    "erkennung": {
     "heute": "src/modules/lohn/vertragVerlaufNachtrag.js:32",
@@ -10094,7 +10129,7 @@
    },
    "endSignal": {
     "name": "Verlauf vertragsverlauf_nachgetragen",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:75"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:76"
    },
    "schritte": [
     {
@@ -10103,10 +10138,10 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Plan berechnen; mit anwenden unter lohn:vertrag_verlauf_nachtrag app:stammdaten schreiben, Verlauf",
-     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:71",
+     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:72",
      "schreibt": "app:stammdaten (vertragVerlauf) + Verlauf vertragsverlauf_nachgetragen",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:68",
+     "rechtZeile": "src/modules/lohn/vertragVerlaufNachtrag.js:69",
      "stufen": {
       "1": "Regler ohne Wirkung: Plan/Konflikte werden nicht gemeldet.",
       "2": "Regler ohne Wirkung: der Plan (anwenden:false) wäre der Vorschlag, aber niemand ruft ihn.",
@@ -10124,7 +10159,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:64"
+      "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:65"
      },
      "schutz": null
     }
@@ -12718,7 +12753,7 @@
    "ablauf": "DL.lohn.pruefAnomalien",
    "art": "app_eingabe",
    "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+   "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
    "erkennung": {
     "heute": "src/modules/lohn/pruefassistent.js:200 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:192 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
@@ -12844,7 +12879,7 @@
    "ablauf": "DL.lohn.vertragVerlaufNachtragen",
    "art": "app_eingabe",
    "text_de": "Manueller Lauf (kein Aufrufer außerhalb der Tests gefunden).",
-   "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:61",
+   "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:62",
    "erkennung": {
     "heute": "src/modules/lohn/vertragVerlaufNachtrag.js:32",
     "fehlt_de": "Kein Aufrufer im Code; Einmal-Lauf ‚Sache von A‘."
@@ -13698,7 +13733,7 @@
    "id": "S.lohn.freigabe_garden",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1403",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1410",
    "text_de": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
    "als_regler_de": "Bleibt harte Garde in jeder Stufe (auch 4/5).",
    "lot": 3

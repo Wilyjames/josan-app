@@ -292,7 +292,7 @@
     [
      1,
      18,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,7 +452,7 @@
     [
      1,
      51,
-     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -643,6 +643,56 @@
      1,
      5,
      "Neuf, lu en entier le 24.12 : un composant sans image : « Zurück » du téléphone ferme la feuille ouverte (crochet useRueckTaste de rueckTaste.js) ; aucune lecture, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/DispoInsBlock.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 24.12 : affichage sous seite:ein_block_1224 : au bureau, onze panneaux de la Dispo vont dans le bloc du bas, une ligne fermée chacun ; au téléphone ou pendant un mode en cours, rien ne bouge. Kosten ne dit aucun montant sur sa ligne. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 111a745709b) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/koordination/kennzahlWorte.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Neuf, lu en entier le 24.12 : pur : le mot allemand d'un chiffre clé selon l'Abteilung ; une clé inconnue devient lisible, un mot libre reste. La donnée enregistrée ne change pas."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/StartOhneAkte.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 24.12 (ma:start_ohne_akte_1224, livrée AUS) : un compte sans Akte voit un formulaire « Passwort ändern » après la connexion ; seule écriture : son propre mot de passe (supabase.auth.updateUser). Aucun droit de plus. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/langeListe.jsx": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Neuf, lu en entier le 24.12 : plus de quatre lignes → boîte qui défile (mx-pfs-liste). Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/passwortNeu.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 24.12 : usePasswortNeu, une règle pour deux écrans (10 caractères, deux fois pareil, double clic = un appel, l'erreur garde la saisie). N'écrit rien elle-même. Pas de défaut trouvé."
     ]
    ]
   }

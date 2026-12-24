@@ -52,7 +52,7 @@
     [
      1,
      52,
-     "Règle « mois illisible = traité comme clos » : monatSicherGelesen (frischGelesen + leseFehlerFuer sur state:monatsabschluss), laufenderMonatOffline (mois courant + navigator.onLine false), alsGeschlossenUnlesbar réécrit les messages d'erreur du contexte. Pure, aucune écriture."
+     "Règle « mois illisible = traité comme clos » : monatSicherGelesen (frischGelesen + leseFehlerFuer sur state:monatsabschluss), laufenderMonatOffline (mois courant + navigator.onLine false), alsGeschlossenUnlesbar réécrit les messages d'erreur du contexte. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -102,7 +102,7 @@
    ]
   },
   "src/modules/abschluss/repository.js": {
-   "lignes": 492,
+   "lignes": 495,
    "tranches": [
     [
      1,
@@ -111,8 +111,8 @@
     ],
     [
      261,
-     492,
-     "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé."
+     495,
+     "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
