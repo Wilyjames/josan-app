@@ -14412,6 +14412,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   // ============================================================
   const lnRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
   const lnDarf=darfSchreiben("ln",drole,lnRechte);
+  // 24.12.2026 (ordre du Chef) : ouvrir le fichier n'est plus une condition pour décider (n°209 retiré).
   const lnAblehnungZaehlen=(r,motiv)=>{
     const anzahl=((r.rec&&r.rec.anzahlAblehnungen)||0)+1;
     if(anzahl>=LN_ESKALATION_SCHWELLE)
@@ -14508,6 +14509,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     // trace. akzeptanzZuruecknehmen accepte ces deux états depuis le 11.09.
     if(r.rec&&(r.rec.st==="whatsapp"||r.rec.st==="excel")&&(!st||st==="hochgeladen"||st==="digital")){
       akzeptanzZurueck(r).catch(e=>console.warn("[ln] akzeptanz-zurueck",e));return;}
+    // 24.12.2026 : plus de « Bitte zuerst öffnen » ici.
     // ============================================================
     //  05.09.2026 · S06 — LE SECOND CHEMIN MUET DU MÊME ÉCRAN.
     //
@@ -14550,6 +14552,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   // ÉCRITURE ⑤ — « ablehnen ». La garde passe AVANT la question : on ne
   // demande pas un motif pour un geste qu'on refusera ensuite.
   const ablehnen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;
+    // 24.12.2026 : plus de « Bitte zuerst öffnen » ici.
     // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
     // sans lire accusait le déposant d'un défaut qu'on n'avait pas constaté.
     // C'est la faute du n°27, en plus discret. Le champ part vide, et il est
@@ -14664,11 +14667,22 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               <button className="linkbtn" style={{marginLeft:4,color:"var(--st-ok)"}} disabled={nurLesen}
                 title={nurLesen?tt(lesegrund(r)):undefined}
                 onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
+            {/* n°209, puis 24.12.2026 (ordre du Chef).
+                Le n°209 fermait « ✓ geprüft » et « ablehnen » tant que le
+                fichier n'était pas ouvert, et le disait en ambre.
+                Ouvrir le fichier n'est plus une condition : les deux
+                boutons sont ouverts, sauf en lecture seule (`nurLesen`),
+                qui dit toujours pourquoi dans le `title`.
+                Le fichier reste à un clic, à gauche.
+                La même chose vaut pour la carte d'un jour et pour le
+                LN-Dossier (modules/ln).
+                (dix lignes, comme avant : des bancs visent des numéros) */}
             {/* 24.09.2026 : « ✓ geprüft » exige un statut RÉEL — sur un rec vide
                 (rien déposé, reprise d'un LN hors app) il n'y a rien à prüfen, et
                 (24.12.2026, ordre du Chef : ouvrir le fichier n'est plus exigé). */}
             {/* BOUTON ④ — un motif, et JAMAIS un motif vide :
-                la lecture seule (elle vaut pour toute la vue). */}
+                la lecture seule (elle vaut pour toute la vue).
+                Le fichier non ouvert n'en est plus un (24.12.2026). */}
             {r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={nurLesen} title={nurLesen?tt(lesegrund(r)):undefined} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} disabled={anschreibenGesperrt(nurLesen)} title={anschreibenGesperrt(nurLesen)?tt(lesegrund(r)):undefined} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}

@@ -132,6 +132,11 @@ export default function LnDossier({
   }, [liste, gewaehlt]);
 
   const gelesenSet = gelesen && typeof gelesen.has === "function" ? gelesen : null;
+  const ungelesen = useMemo(() => {
+    if (!dossier) return 0;
+    if (!gelesenSet) return dossier.dateien.length; // rien de lu n'est prouvé
+    return dossier.dateien.filter((f) => f && f.fileId && !gelesenSet.has(f.fileId)).length;
+  }, [dossier, gelesenSet]);
 
   const [monatSperre, setMonatSperre] = useState({ dossier: null, satz: "" });
   useEffect(() => {
@@ -141,7 +146,7 @@ export default function LnDossier({
     return () => { lebt = false; };
   }, [monatPruefen, dossier]);
 
-  const zielMonate = dossier && Array.isArray(dossier.tage) && dossier.tage.length ? phaseZielTage(dossier, dossier.tage.find((t) => t.pflichtig) || dossier.tage[0]).map((t) => lnMonatAusKey(t && t.key)).filter(Boolean) : []; const zuStand = useGeschlosseneMonate(zielMonate); const zuMonat = zielMonate.find((m) => zuStand[m]) || null; const sperre = entscheidungSperre({ dossier, darfSchreiben, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "",   // M1.ba-03b : les mois des jours que la phase touchera (la porte, dossierRepository monatGeschlossen, les juge un par un)
+  const zielMonate = dossier && Array.isArray(dossier.tage) && dossier.tage.length ? phaseZielTage(dossier, dossier.tage.find((t) => t.pflichtig) || dossier.tage[0]).map((t) => lnMonatAusKey(t && t.key)).filter(Boolean) : []; const zuStand = useGeschlosseneMonate(zielMonate); const zuMonat = zielMonate.find((m) => zuStand[m]) || null; const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "",   // M1.ba-03b : les mois des jours que la phase touchera (la porte, dossierRepository monatGeschlossen, les juge un par un)
     monatZu: !!monatGeschlossen || !!zuMonat });
 
   const ohneTor = useMemo(() => schritteOhneTor(), []);
