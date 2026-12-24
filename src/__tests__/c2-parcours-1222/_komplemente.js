@@ -1000,6 +1000,8 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // JUMEAU-2 (40951644295, 24.12) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte ; ligne existante complétée
+  Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */",""]),
   // 24.12 (train 27) : factures sans semaine (JUMEAU-2), fausses alertes (Z2)
   ["mport(\"../lib/ketten/repository.js\")).kettenRepository.listeMitBedingungen()});", "mport(\"../lib/ketten/repository.js\")).kettenRepository.liste()});"],
   [")){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */if(v===\"stamm\"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zum", ")){setView(v);setTabZiel(tabZielFuer(v,ziel,allow));if(v===\"stamm\"&&stammdatenStartSucheAn()&&stammStartSetzen(ziel))zum"],
