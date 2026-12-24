@@ -1,7 +1,7 @@
 // „Das habe ich gelernt“ aus dem Haus des Gedächtnisses (gelernt-eins.js): ohne das Feld der App nichts ; mit ihm eine ruhige Zeile mit der Zahl ; der Knopf ruft die App, führt selbst nichts aus.
 import { probe } from './lib.mjs';
 const gut = await probe('test-63-gelernt-eins', process.argv[2], async T => {
-  T.pruefe('Es gibt die Zeile im Code', await T.js(() => typeof GELERNTEINS !== 'undefined' && typeof ACT.gelerntApp === 'function')); if (await T.js(() => typeof GELERNTEINS === 'undefined')) return;
+  T.pruefe('Es gibt die Zeile im Code', await T.js(() => typeof GELERNTEINS !== 'undefined' && typeof GELERNTEINS.zeile === 'function')); if (await T.js(() => typeof GELERNTEINS === 'undefined')) return;
   const auf = async g => { await T.js(g => { if (g === undefined) delete ZUSATZ.gelerntEins; else ZUSATZ.gelerntEins = g; act('modus:1'); act('verl:2'); }, g); return T.js(() => { const h = [...document.querySelectorAll('h2')].find(x => /Was die App gelernt hat/.test(x.textContent)), e = document.querySelector('.geins'); return { da: !!h, t: e ? e.querySelector('span').textContent : null, knopf: e ? !!e.querySelector('[data-do="gelerntApp"]') : false, n: document.querySelectorAll('.geins').length }; }); };
   const ohne = await auf(undefined); T.pruefe('Die Tafel „Was die App gelernt hat“ ist offen', ohne.da); T.pruefe('Ohne das Feld der App: keine Zeile', ohne.t === null);
   for (const g of [null, { an: false, n: 12 }, { an: true }, { an: true, n: 'viele' }]) T.pruefe('Kein gültiges Feld, keine Zeile: ' + JSON.stringify(g), (await auf(g)).t === null);
