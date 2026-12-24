@@ -112,6 +112,59 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 4 | « Plan senden » : la même pièce avec FONCTIONS-1 ; Wily dit la même ligne (« Was passiert, wenn ich … genehmige? ») | avec FONCTIONS-1 et ZWILLING-SMART-1 |
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
+État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
+
+**T4 · ce qui existe et marche**
+| Quoi | Où |
+|---|---|
+| La recherche par but sur le plan réel, trois variantes (Referenz, Sparsam, Robust), juge du personnel (repos 11 Std., absences, titres) | `v2/ziel/varianten.js zielSuche`, `lesen/realZustand.js`, `rbPruefer.js` ; écran « Ziel suchen » (`ansicht/inverse/reelWelt.js zielEcht`) |
+| Un chantier neuf : quels jours une équipe entière est libre, véhicule de l'équipe jugé | `neueBaustelleTermin1224.js terminEcht` (JUMEAU-3, clé éteinte) |
+| Véhicule, lit, matériel avec l'équipe de CHAQUE plan ; un départage « ce plan préfère … » | `alleQuellen1224.js mittelMitTeam`, `ohneMittel` ; `mandat.vorzug` (`ziel/vorzugRang.js`) |
+| Les montants seulement pour qui les voit | `ziel/rahmen.js betraegeFuer` + `reelSchalter.js betraegeDarf` (droit `sonder.gewinn_sehen`) |
+| Chez Wily : carte « Ja », plusieurs pas, un seul Rückgängig dans l'ordre inverse | `lib/assistent/auftragLauf.js` (`auftragAusfuehren`, `rueckgaengigAusfuehren`, table `WIDERRUF`), `AuftragKarte.jsx`, `stellen(…, { befehlStatt })` |
+| Poser une Schicht par une seule écriture de semaine, relue au serveur, retour gardé par empreinte | `assistent/voll1224/haus-plan.js schichtAnlegen` / `schichtWeg` |
+
+**T4 · ce qui dort ou reste à moitié**
+- `zielEcht` ne rend que des lignes réduites (heures, état, coût) : ni les personnes ni les Schichten du plan choisi ne sortent ; rien ne peut donc être exécuté depuis « Ziel suchen ». « Vorschlag ins Mandat übernehmen » ne fait que cocher une case.
+- `terminEcht` dit QUELS jours, pas QUI.
+- Le renfort externe n'est créé que pour les postes ouverts du plan lu, jamais pour un chantier neuf.
+- `robust` n'existe que si une autre solution résiste à la panne : A/B/C ne sont pas garantis par le moteur seul.
+
+**T4 · ce qui manque**
+1. Lire le but : « Baustelle X, 12 Leute, KW 2 ». Aujourd'hui `planSatz` exige jour, heures et sigles ; il ignore KW et « Leute ».
+2. Le but comme mandat : les Schichten du chantier neuf (une par jour de la KW) dans l'état de la recherche, avec leur juge.
+3. Trois plans complets et différents, chacun avec ses personnes (Nachweis, repos), véhicule, lit, matériel, coût.
+4. La page calme A/B/C.
+5. Une porte « Kasten + personnes » en un geste, avec son retour : aucune n'existe (`plan.besetzen` exige un Kasten déjà là ; `onKastenAnlegen` n'a pas de retour).
+6. Wily : la phrase, la carte « Ja », le Rückgängig.
+
+**T4 · mes lots**
+| Lot | Ce que la personne vit | Fichiers |
+|---|---|---|
+| 1 | Le calcul : un but → trois plans complets, sur le moteur existant (aucun deuxième). Essais sur monde inventé : même nombre que « Ziel suchen » pour la même semaine sans but | neufs dans `src/modules/zielPlan1224/` |
+| 2 | La page calme : le but en une ligne, A/B/C côte à côte (bureau) ou l'un sous l'autre (téléphone), le reste replié ; images 1440 et 390, clair et sombre | neufs ; montage sous « Ziel suchen » : une ligne chez JUMEAU-3, demandée d'abord |
+| 3 | Le choix s'exécute : un « Ja », un « Rückgängig » (Schichten, personnes, puis message / véhicule / lit par les Aufträge existants) | neufs dans `assistent/voll1224/` et `widerruf1224/` |
+| 4 | Wily lit « Baustelle X, 12 Leute, KW 2 », montre A/B/C dans le fil et la ville | une entrée dans `GESTEN` |
+
+**T6 · la preuve : où chacun écrit et lit aujourd'hui**
+| Mémoire | Écrit dans | Qui écrit, quand | Lu et montré | Corrigeable |
+|---|---|---|---|---|
+| Wily | table `josan_gedaechtnis` (verlauf, favoriten, wachen) ; `josan_rueckmeldung` (Ja/Nein « hilfreich ») | chaque question posée ; chaque clic Ja/Nein | l'historique ; « Weniger davon, weil du 3× Nein gesagt hast » | l'avis se reprend ; **aucun fait du métier n'y est** |
+| Smart « Erfahrung » | `state:lehren` (aussi `planung_kv_eintraege`) | à la main seulement (`lehreSchreiben`), droit `erfahrung` : master, chefin, teamleiter | carte « Erfahrungsgedächtnis », « Lehren für diese Woche », Lage, fiche de profil ; Wily la lit déjà | fermer avec motif, rouvrir ; une leçon ne vise jamais une personne (refusé par le code) |
+| Ville « Gelernt » | **rien de propre** : recalculé à chaque ouverture depuis `state:conf`, `state:conf2`, `state:wa`, `state:unterkunft_entscheidungen` et le RPC `planspiel_gedaechtnis_zahlen` | personne | onglets Überblick, Entscheidungen, Antworten, Vorhersage, Auf Dauer ; Wily le lit déjà | non |
+| Journal des gestes de la ville | `event_log` (`szenario_uebernommen`, `erwartetStunden`, `messung`) | à chaque « Übernehmen » | « So wurde schon n-mal entschieden … » | non |
+| `v2_lektion` | table, GF/Admin décident | **personne n'insère** (`lektionAusEngagement` n'a que des essais) | `LernenKarte` | Übernehmen / Ablehnen |
+
+Les ponts qui existent : Wily lit `state:lehren` et le « Gelernt » de la ville ; le Zwilling lit `state:lehren` (`r36/gedaechtnis.js`). Aucun pont n'écrit. **Nulle part n'est écrit : proposition acceptée → ce qui s'est vraiment passé → leçon.** Le plus proche : `n3_prognose_ist`, `planspiel_prognose_datiert` (prévision de la semaine contre le réel) et le journal des gestes (heures attendues).
+
+**T6 · ce qui dort** : `v2/gedaechtnis/lernenLn1220.js` et `lektionSchalter.js` (aucun appelant) ; `lernen1219.js lektionAusEngagement` (essais seulement, donc `v2_lektion` reste vide).
+
+**T6 · mes lots**
+| Lot | Ce que la personne vit | Où |
+|---|---|---|
+| 5 | Une seule lecture : `gedaechtnisEins()` réunit les quatre sources en une liste de même forme (quoi, d'où, depuis quand, combien de fois, a-t-il eu raison) ; Wily, Smart et la ville lisent CETTE liste. Même nombre aux trois endroits, tenu par un essai | neufs dans `src/lib/gedaechtnisEins1224/` |
+| 6 | Prévu → réel : chaque plan pris par « Ja » (lot 3) garde ce qu'il promettait ; une semaine après, le réel est lu (Schicht tenue, personne venue, heures) et la ligne « prévu 60 Std., tenu 52 » s'écrit | une table (numéro de migration à demander à COORD) |
+| 7 | « Das habe ich gelernt » : la page, pour qui a déjà le droit `erfahrung` : lire, corriger, fermer avec motif ; la prochaine proposition s'en sert par `mandat.vorzug` et le dit (« bevorzugt, weil … ») | neufs ; montage dans la Lage, Wily (« Was hast du gelernt? »), onglet « Gelernt » de la ville (avec JUMEAU-1) |
 
 ## Les moteurs, comment les appeler, ce qui dort (JUMEAU-3, 24.12., pour ZWILLING-SMART-3 et -4)
 Lu dans le code de `c2/zug21-stand-1534`. « Dort » = aucun fichier de l'app ne l'importe (compté par grep, hors essais).
