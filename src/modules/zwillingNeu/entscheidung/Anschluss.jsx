@@ -24,6 +24,7 @@ import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
 import { ohneMedizin } from "./privat.js";
+import { zeigen } from "../kern/zeigen.js";
 import { geldSicht, imMeinZwilling, uebergeben, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
@@ -52,7 +53,7 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
     return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
   };
   const ziel = (z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
-  const lohn = (z, goto) => { if ((goto ? goto(z.view, z) : p.oeffnen({ ziel: `/?ort=%2F${z.view}` }, wt)) === false) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
+  const lohn = (z, goto) => { const von = globalThis.location ? location.href : null; if ((goto ? goto(z.view, z) : p.oeffnen({ ziel: `/?ort=%2F${z.view}` }, wt)) === false) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); else if (von) zeigen(z.name ? [z.name] : [], { stelle: z.anker || null, von }); };   // l'écran Lohn se charge après le clic : sa ligne vient sous les yeux quand elle est là
   const zu = () => { setWahl(null); if (getan.current) nachJa(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
   return { nehmen, ziel, lohn, meldung: satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null,
     blatt: wahl ? <Suspense fallback={null}><p.Blatt wahl={wahl} onZu={zu} onStand={(st, text) => { getan.current = true; setSatz(text || ""); }} /></Suspense> : null };
