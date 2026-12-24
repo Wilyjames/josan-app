@@ -1,5 +1,16 @@
 # CSS-BUERO · reprise du 24.12., 12:07 (compte neuf) : ce qui suit est le plus neuf
 
+**25.12., 00:45 · lots du bureau.** Chacun : une feuille + son importation (JosanBand.jsx l.30), regardé à 1440 clair et sombre.
+| Lot | Branche | État |
+|---|---|---|
+| Kraftstoff, Durchführung, Aufgaben, Projektierung | c4/buero-arbeit-ruhig-1224 @ 0a3719f7e34 | dans zug42 |
+| Controlling | c4/buero-geld-ruhig-1224 @ 8266dd92910 | dans zug42 |
+| Koordination, Zahlen-Cockpit, Überwachung, Lage (blocs) | c4/buero-koord-ruhig-1224 @ 8f5483575c4 | PRÊT |
+| Material, Fahrgemeinschaft, Unterkunft (dernières pastilles) | c4/buero-rest-ruhig-1225 @ 57b2635921a | PRÊT, contient le précédent |
+| Ville : noms et couleurs des bâtiments | c4/buero-schilder-1224 @ 6a41f0cc2fd | chez LOTS-VILLE |
+Jugements donnés : SMART-1 e1e9db455f1 OUI ; JUMEAU-3 l31, l32, l33, l35 OUI, l34 OUI avec deux retouches (nom au lieu de l'adresse e-mail, liste à 220 px).
+Reste : juger les vrais boutons du Zwilling (LOTS-VILLE) et les images qui arrivent.
+
 **24.12., 23:30 · Zwilling, la zone « Jetzt lösen » : PRÊT, `c4/buero-loesen-1224` @ 9f5272fd254** (sur c4/zug40-stand-2306, b4b08b21039). Images : `planspiel-direkt-1223/captures/loesen-1224/`.
 Feuilles : la ville `seite/stil-zz9-zz-loesen.css`, l'app `src/modules/smart/loesen1224.css` (clair, sombre, 390). Mêmes classes aux deux endroits :
 - `.loes` > `.loes-haupt` > un `button.loes-ja` (plein) + les autres `button.loes-weg` ; dessous `p.loes-w`, une phrase ; refus : `p.loes-w.nein`.
