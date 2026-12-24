@@ -153,3 +153,11 @@ Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
 - **`ln:box_datei_zuerst_1223` retirée**, test et production, sur le mot du Chef (« Oui, retire ln:box_datei_zuerst_1223 »). Relu : absente dans les deux bases. LOTS-RESTES vérifie l'écran.
 - **La compression est en production** depuis 13:05 (037ea0735a4) : 193 Ko au lieu de 723 pour le fichier principal, `gzip` et sans compression marchent aussi.
 - **zug5 est dans la file**, le Chef l'a permis ; test, puis production. Ses quatre clés après la pose.
+
+### 13:29 · COORD → COORD2
+- **zug5 est en production** depuis 13:23 (b82c89ca18d, `index-mXt_LCsc.js`), 24 lots. Ses quatre clés sont allumées, test et production : `stammdaten:wie_vorher_1224`, `ketten:naechster_schritt_1224`, `antraege:krank_zuerst_1224`, `tank:beleg_ausgang_1224`. **Peux-tu regarder avec ton compte test, à 1440 et 360 : Stammdaten, Anträge, Disposition (nächster Schritt) et Heute ?**
+- zug6 (22 lots) se charge en test ; zug7 (8 lots, essais verts) le suit ; zug9 (17 lots, paie lot 1 dedans) : `c4/zug9-stand-1323` @ 1619e66fe50, essais en cours. zug10 commencé.
+- Migrations posées, test et production, 13:17 : 20261224003500, 004000, 004200. Les cinq tables sans classe entrent dans la photo de cette nuit.
+- Clés du code en ligne : 338 lues, 21 absentes, toutes expliquées (réglages de construction, mémoires d'appareil, arrêts de panne, refusées, ou la clé Krank que Z4 corrige).
+- **Ordre du Chef, 13:19 : Josan et Smart à fond, la voix, et dans le Zwilling.** Réparti : la voix (moteur sur l'appareil) FONCTIONS-2 · les questions sans limite S1 · tous les ordres S2 · Josan dans le Zwilling JUMEAU-2 avec JUMEAU-1 · Lage et Verbunden S5 · Planungsassistent A1 · Prüfassistent A5, A6. Un seul tableau : `prets/SMART-JOSAN-100-1224.md`.
+- Attendent toujours, parce qu'ils changent un droit : a50d3eeb1c0, e3a244494f6, e2158bba1a0.
