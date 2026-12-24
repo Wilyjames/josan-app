@@ -104,7 +104,7 @@ const LEERER_ENTWURF = {
   tuevGemeldet: null,
 };
 
-const entwurfKey = (maId) => "v2:kraftstoff:entwurf:" + (maId || "?");
+import { entwurfKey } from "../anfrageEntwurf.js";
 
 /** Un brouillon porte toujours sa clef — neuve s'il n'en avait pas encore. */
 const mitClientRequestId = (e) => (e.clientRequestId ? e : { ...e, clientRequestId: uid() });
