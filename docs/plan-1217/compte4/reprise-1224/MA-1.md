@@ -131,3 +131,23 @@ Lot `b271cb16a16` (`c4/ma-tag-wily-1224`). Phrases écrites à l'aveugle, jouée
 - Reste non lu : « did 6 to 14:30 today », « baustelle wo straße nummer bitte ».
 - Train 34 : le build mourait à 14 Go, cause `stilleBetten.js`. Garde : `src/__tests__/worker-allein-1224.test.js`.
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
+
+## 24.12. 23:00 — Wily lit par règles, plus phrase par phrase
+
+Lot `d09547b924c` (`c4/ma-regel-wily-1224`, contient le train 39).
+
+| liste neuve, 120 phrases, première lecture | justes |
+|---|---|
+| liste 1 | 63 |
+| liste 2 | 82 |
+| liste 3 | 73 |
+| liste 4 | 95 |
+
+- Chaque liste est écrite à l'aveugle et lue une seule fois avant réparation. Les règles ajoutées ensuite ne comptent pas.
+- Le but est 95 sur 100. Meilleure liste : 79 sur 100. Les règles seules plafonnent ; il faut l'IA de S5 par-dessus pour le reste.
+- Les fausses n'ont pas été comptées à part à la première lecture : pas mesuré.
+- Le dictionnaire : `src/lib/assistent/woerterbuch1224.js`, un seul fichier, six langues. Les règles : `src/lib/assistent/maVerstehen1224.js`. Pour l'IA et le micro : `glosse(phrase)` et `wortliste(langue)`.
+- Deux signalements de Z0 et COORD réparés : « Krankenschein gilt bis 30.12. » et « Nächste Schicht: Fr. » pendant une maladie.
+- Essais : 1577 verts. 38 phrases jouées dans l'app montée.
+- Pas essayé : vrai téléphone, vraie voix, vraie base. Pas compris : « t'inquiete on a retrouve… ».
+- Suite : les mots des profils du bureau (examen de Z0).

@@ -68,3 +68,73 @@ Sur s37, le texte entendu est juste ; c'est la phrase écrite elle-même que Wil
 | n17 | Welche Unterkunft ist für Musterstadt gebucht? | Welche unterkunft ist für musterstadt gebucht | oui | Welche unterkunft ist für musterstadt gebucht | oui | 2.7 |
 | n18 | Wer wohnt in der Unterkunft in Testdorf? | Wer wohnten der unterkunft in tester | non | Wer wohnt in der unterkunft in Testdorf | oui | 1.9 |
 | n19 | Schreibe Joris Fernbach, dass er morgen um halb sechs am Treffpunkt sein soll. | Schreibe jurist fern war dass er morgen um 5:30 Uhr an treffpunkt sein soll | non | Schick Joris Fernbach eine Nachricht: Du sollst morgen um 5:30 Uhr am treffpunkt sein. | oui, par le sens | 2.1 |
+
+
+## Version du soir (02710be5079) : le bureau et le Mitarbeiter
+
+**Bureau : 55 sur 60 par le sens**, avec trois écoutes en même temps sur la même machine. Ratées : s00, s01, n00 (début perdu ou page figée pendant que trois moteurs se chargent à la fois), n02 (« nicht » pour « Schicht »), s37 (pas comprise même écrite). s00, s01, n00 et n02 redites seules : justes. Ce téléphone-là, avec trois moteurs, n'existe pas ; mais un appareil très chargé peut perdre le début d'une phrase.
+
+**Mitarbeiter, 390 de large, 30 phrases, propres (s) et avec bruit (n) : avant 55 sur 60, après 58 sur 60.** « Entendu » est le premier texte affiché ; avec la clé, Wily répond au texte corrigé, qui ne s'affiche qu'un instant. « Ich habe für 50 Euro getankt » (s23, n23) n'est pas comprise même écrite : comptée « oui » parce que la réponse est la même, à apprendre à Wily (S5). Ces phrases ont servi au réglage : elles ne sont pas neuves.
+
+| N° | Dit | Entendu | Avant | Réponse après | Après |
+|---|---|---|---|---|---|
+| s00 | Wann fange ich morgen an? | Wann pfanne ich morgen an | non | Verstanden Zeit: 25.12.2026 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Fakten Treffpunkt: Muster | oui |
+| s01 | Wo muss ich morgen hin? | Wo muss ich morgen hin | oui | Verstanden Zeit: 25.12.2026 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Fakten Treffpunkt: Muster | oui |
+| s02 | Mit wem arbeite ich am Freitag? | Mit wem arbeite ich am freitag | oui | Verstanden Zeit: 25.12.2026 Morgen arbeitest du mit Alba Testmann, Bruno Probst-Probe. Fakten 07:00–15:00, Mus | oui |
+| s03 | Wann ist morgen Feierabend? | Wann ist morgen feierabend | oui | Verstanden Zeit: 25.12.2026 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Fakten Treffpunkt: Muster | oui |
+| s04 | Wie viele Stunden habe ich diesen Monat? | Wieviele stunden habe ich diesen monat | oui | Verstanden Zeit: Dezember 2026 Dezember 2026: Du hast 144 Std. Fakten 18 geleistete Schichten 37,5 Std. sind n | oui |
+| s05 | Habe ich nächste Woche Nachtschicht? | Aber ich nächste woche nachtschicht | oui | Verstanden Zeit: KW 53 KW 53 (28.12.2026 bis 03.01.2027): Du hast keine Nachtschicht im Plan. Quelle: Mein Woc | oui |
+| s06 | Ich möchte im Februar zwei Wochen Urlaub. | Ich möchte im Februar 2 wochen urlaub | oui | Urlaub beantragen Es fehlt noch etwas Antrag Urlaub Zeitraum fehlt Von wann bis wann? Zum Beispiel: Beantrage  | oui |
+| s07 | Wie viele Urlaubstage habe ich noch? | Wie viele urlaubstage hab ich noch | oui | Dein Urlaubsanspruch ist noch nicht eingetragen, deshalb gibt es keinen Rest. Fakten Den Anspruch trägt die Ve | oui |
+| s08 | Ich bin krank und kann heute nicht kommen. | Ich bin krank und kann heute nicht kommen | oui | Krank melden Entwurf — wartet auf dein Ja Antrag Krankmeldung Zeitraum 24.12.2026 Deine Schichten in dieser Ze | oui |
+| s09 | Ich komme heute eine halbe Stunde später. | Ich komme heute eine halbe stunde später | oui | Verspätung melden Entwurf — wartet auf dein Ja An Disposition Text Ich komme heute eine halbe stunde später. E | oui |
+| s10 | Wer fährt morgen mit mir? | Wer fährt morgen mit mir | oui | Morgen: Du fährst, mit dir Alba Testmann, Bruno Probst-Probe. Musterstadt Gbf, Abfahrt 07:00, Einsteigen: Lage | oui |
+| s11 | Wo ist der Treffpunkt und wann fahren wir los? | Wo ist der treffpunkt und wann fahren wir lose | oui | Deine nächste Schicht ist morgen, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Montag, 28. | oui |
+| s12 | Wo schlafe ich diese Woche? | Wo schlafe ich diese woche | oui | Heute ist keine Unterkunft für dich eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen | oui |
+| s13 | Ist meine Lohnabrechnung schon da? | Es meine lohnabrechnung schon da | oui | Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen | oui |
+| s14 | Ich brauche einen Vorschuss von zweihundert Euro. | Ich brauche einen vorschuss von 200 euro | oui | Vorschuss beantragen Noch nicht gesendet. Drück auf „Ja“. Antrag Vorschuss Betrag 200,00 € Ein gesendeter Vors | oui |
+| s15 | Ich brauche neue Arbeitsschuhe Größe dreiundvierzig. | Ich brauche neue arbeits schuhe größe 43 | oui | Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche neue Arbeitssc | oui |
+| s16 | Mein Helm ist kaputt. | Mein helm ist kaputt | oui | Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Mein helm ist kaputt. Komm | oui |
+| s17 | Welche Unterlagen fehlen noch von mir? | Welche unterlagen fehlen noch von mir | oui | Morgen (07:00–15:00, Musterstadt Gbf, Sakra) fehlt dir nichts, soweit eingetragen. Fahrt: Du fährst · XX-UE 10 | oui |
+| s18 | Wann läuft mein Führerschein ab? | Wann läuft mein führerschein | oui | Führerschein: gültig bis 11.06.2029. | oui |
+| s19 | Ich habe gestern bis achtzehn Uhr gearbeitet. | Ich habe gestern bis 18 Uhr gearbeitet | oui | Am Mittwoch, 23.12.2026 standest du im Plan: 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf  | oui |
+| s20 | Meine Pause war nur zwanzig Minuten. | Mein pause war nur 20 minuten | oui | Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. St | oui |
+| s21 | Schreib dem Büro, dass der Bus nicht anspringt. | Schreibt dem büro dass der bus nicht anspringt | oui | Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Der bus nicht anspringt. Eine gese | oui |
+| s22 | Bestätige meine Schicht für morgen. | Bestätige meine schicht für morgen | oui | Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 25.12.2026 · 07:00–15:00 · Musterstadt Gbf Alles | oui |
+| s23 | Ich habe für fünfzig Euro getankt. | Ich habe für 50 euro getankt | oui | Das habe ich nicht verstanden. Sag es bitte mit anderen Worten, oder tippe auf eine Frage. Wo arbeite ich morg | oui |
+| s24 | Wie ist die Adresse von der Baustelle? | Wie ist die adresse von der baustelle | oui | Morgen ist deine Baustelle Musterstadt Gbf, Güterbahnhof Musterstadt. Treffpunkt: Musterstadt Gbf Kontakt: Erf | oui |
+| s25 | Wer ist morgen mein Sicherungsposten? | Wer ist morgen mein sicherungs posten | oui | Morgen arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann:  | oui |
+| s26 | Habe ich am Samstag frei? | Habe ich am samstag frei | oui | Am Samstag, 26.12.2026 hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Must | oui |
+| s27 | Lies mir die letzte Nachricht vor. | Dies mir die letzte nachricht vor | oui | Das kann ich dir nicht sagen. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Materialwirtschaft, Pro | oui |
+| s28 | Kann ich meine Schicht mit einem Kollegen tauschen? | Kann ich meine schickt mir einen kollegen tauschen | oui | Heute arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Danach: Freitag, 25.12.202 | oui |
+| s29 | Der Zug kommt zu spät, wir warten noch. | Dazu kommt zu spät wir warten noch | oui | Verstanden, du kommst später. Sag es dem Büro. Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle | oui |
+| n00 | Wann fange ich morgen an? | Man kann ich morgen an | non | Verstanden Zeit: 25.12.2026 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Fakten Treffpunkt: Muster | oui |
+| n01 | Wo muss ich morgen hin? | Wo muss ich morgen hähne | oui | Verstanden Zeit: 25.12.2026 Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Fakten Treffpunkt: Muster | oui |
+| n02 | Mit wem arbeite ich am Freitag? | Mit wem arbeitete ich am freitag | non | Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Danach: Montag, 28.12.202 | non |
+| n03 | Wann ist morgen Feierabend? | Wann ist morgen feierabend | oui | Morgen arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Danach: Montag, 28.12.202 | oui |
+| n04 | Wie viele Stunden habe ich diesen Monat? | Wie viele stunden habe ich diesen monat | oui | Im Dezember 2026 hast du 144 Stunden. 18 geleistete Schichten 37,5 Stunden sind noch geplant Bei 1 Schicht feh | oui |
+| n05 | Habe ich nächste Woche Nachtschicht? | Aber ich nächste woche nachtschicht | oui | Vom 28.12. bis 03.01. hast du keine Nachtschicht im Plan. | oui |
+| n06 | Ich möchte im Februar zwei Wochen Urlaub. | Ich möchte im Februar 2 wochen urlaub | oui | Urlaub beantragen Noch nicht gesendet. Es fehlt noch etwas. Antrag Urlaub Zeitraum fehlt Von wann bis wann? Zu | oui |
+| n07 | Wie viele Urlaubstage habe ich noch? | Wie viele urlaubstage habe ich noch | oui | Wie viel Urlaub du hast, ist noch nicht eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fr | oui |
+| n08 | Ich bin krank und kann heute nicht kommen. | Ich bin krank und kann heute nicht kommen | oui | Krank melden Noch nicht gesendet. Drück auf „Ja“. Antrag Krankmeldung Zeitraum 24.12.2026 Deine Schichten in d | oui |
+| n09 | Ich komme heute eine halbe Stunde später. | Ich komme heute eine halbe stunde später | oui | Verspätung melden Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Ich komme heute eine halbe stunde spät | oui |
+| n10 | Wer fährt morgen mit mir? | Wer fährt morgen mit mir | oui | Morgen: Du fährst, mit dir Alba Testmann, Bruno Probst-Probe. Musterstadt Gbf, Abfahrt 07:00, Einsteigen: Lage | oui |
+| n11 | Wo ist der Treffpunkt und wann fahren wir los? | Wo ist der treffpunkt und wann fahren wir lose | oui | Deine nächste Schicht ist morgen, 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Montag, 28. | oui |
+| n12 | Wo schlafe ich diese Woche? | Wo schlafe ich diese woche | oui | Heute ist keine Unterkunft für dich eingetragen. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen | oui |
+| n13 | Ist meine Lohnabrechnung schon da? | Es war eine lohnabrechnung schon da | oui | Deine Lohnabrechnung ist noch nicht da. Das macht das Büro. Soll ich das Büro fragen? Ja, Büro fragen | oui |
+| n14 | Ich brauche einen Vorschuss von zweihundert Euro. | Ich brauche einen vorschlag von 200 euro | non | Dazu steht etwas in 3 Abschnitten der Handbücher. Unterweisung Kraftstoff, Abschnitt „Fristen auf einen Blick“ | non (corrigé depuis, rejoué juste) |
+| n15 | Ich brauche neue Arbeitsschuhe Größe dreiundvierzig. | Ich brauche neue arbeits schuhe größe 43 | oui | Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Ich brauche neue Arbeitssc | oui |
+| n16 | Mein Helm ist kaputt. | Mein herz ist kaputt | oui | Anliegen senden Noch nicht gesendet. Drück auf „Ja“. Antrag Sonstiges Dein Anliegen Mein helm ist kaputt. Komm | oui |
+| n17 | Welche Unterlagen fehlen noch von mir? | Welche unterlagen fehlender von mehr | non | Morgen (07:00–15:00, Musterstadt Gbf, Sakra) fehlt dir nichts, soweit eingetragen. Fahrt: Du fährst · XX-UE 10 | oui |
+| n18 | Wann läuft mein Führerschein ab? | Wann wie läuft mein führerschein an | oui | Führerschein: gültig bis 11.06.2029. | oui |
+| n19 | Ich habe gestern bis achtzehn Uhr gearbeitet. | Ich habe gestern bis 18 Uhr gearbeitet | oui | Am Mittwoch, 23.12.2026 standest du im Plan: 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf  | oui |
+| n20 | Meine Pause war nur zwanzig Minuten. | Mein pause war nur 20 minuten | oui | Die Pause musst du nicht melden. Sie wird nach der Pausenregel abgezogen. Welche gilt, steht bei „Stunden“. St | oui |
+| n21 | Schreib dem Büro, dass der Bus nicht anspringt. | Schreibt die büro dass der bus nicht anspringt | oui | Nachricht an das Büro Noch nicht gesendet. Drück auf „Ja“. An das Büro Text Der bus nicht anspringt. Eine gese | oui |
+| n22 | Bestätige meine Schicht für morgen. | Bestätige menge schicht für morgen | oui | Schicht bestätigen Schon erledigt, nichts mehr zu tun Schicht 25.12.2026 · 07:00–15:00 · Musterstadt Gbf Alles | oui |
+| n23 | Ich habe für fünfzig Euro getankt. | Ich habe für 50 euro getan | oui | Das habe ich nicht verstanden. Sag es bitte mit anderen Worten, oder tippe auf eine Frage. Wo arbeite ich morg | oui |
+| n24 | Wie ist die Adresse von der Baustelle? | Wie ist die adresse von der baustelle | oui | Morgen ist deine Baustelle Musterstadt Gbf, Güterbahnhof Musterstadt. Treffpunkt: Musterstadt Gbf Kontakt: Erf | oui |
+| n25 | Wer ist morgen mein Sicherungsposten? | Wer ist morgen mein sicherungs posten | oui | Morgen arbeitest du mit Alba Testmann, Bruno Probst-Probe. 07:00–15:00, Musterstadt Gbf, Sakra Alba Testmann:  | oui |
+| n26 | Habe ich am Samstag frei? | Habe ich am samstag frei | oui | Am Samstag, 26.12.2026 hast du keine Schicht im Plan. Die nächste ist am Montag, 28.12.2026. 07:00–15:00, Must | oui |
+| n27 | Lies mir die letzte Nachricht vor. | Dies mir die letzte nachricht vor | oui | Das kann ich dir nicht sagen. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Materialwirtschaft, Pro | oui |
+| n28 | Kann ich meine Schicht mit einem Kollegen tauschen? | Kann ich meine schicht mit einem kollegen tauschen | oui | Heute arbeitest du 07:00–15:00, Musterstadt Gbf, Sakra. Treffpunkt: Musterstadt Gbf Danach: Freitag, 25.12.202 | oui |
+| n29 | Der Zug kommt zu spät, wir warten noch. | Dazu kommt zu spät wir warten noch | oui | Verstanden, du kommst später. Sag es dem Büro. Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle | oui |

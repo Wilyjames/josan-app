@@ -189,3 +189,12 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224012000 | lohnpfaendung_schreibmatrix_1224 (une ligne : `state:lohnpfaendung` dans la matrice d'écriture, domaine lohn) | Z4, c4/lohn-pfaendung-1224, donné par COORD |
 | 20261224011900 | planspiel_teile_schnell_1224 (quatre parts lentes des paquets du Planspiel, mêmes réponses ; un index partiel sur notifications) | Z1, c4/z1-planspiel-lesen-1224 |
 | 20261224014800 | fakt_katalogzeile_1224 (`zwilling_katalog` +4 lignes, 4 ancres, déclencheur sur `zwilling_fakten`, faits ouverts rattrapés) | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224013600 | lexoffice_wieder_bereit_1224 (`kraftstoff_lexoffice_wieder_bereit` : une ligne abandonnée pendant le contrôle redevient « bereit » ; aucun envoi) | A4, c4/a4-lexoffice-gardes-1224 |
+| 20261224013700 | dok_ablauf_eine_glocke_1224 (« Dokument läuft ab » : une cloche-liste par personne et par jour ; déjà dit ne repart plus) | Z1, c4/z1-dok-glocke-liste-1224, donné par COORD |
+| 20261224013500 | vernetzung_frist_minute_1224 (les délais d'Einspruch finis sont vus chaque minute au lieu de 15 ; sortie immédiate si rien n'est fini ; `vernetzung_naechste_frist` pour l'app) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224, donné par COORD |
+| 20261224015000 | dok_ablauf_bestand_liste_1224 (les cloches « Dokument läuft ab » déjà posées, réunies par compte) | Z1, c4/z1-dok-glocke-app-1224, donné par COORD |
+| 20261224015100 | dok_eskalation_eine_glocke_1224 (l'escalade du jour d'expiration en une liste) | Z1, c4/z1-dok-glocke-app-1224, donné par COORD |
+| 20261224015200 | dok_eskalation_crlf_1224 (l'escalade posée malgré les fins de ligne Windows) | Z1, c4/z1-dok-glocke-rest-1224, donné par COORD |
+| 20261224015300 | dok_ablauf_bestand_rest_1224 (les cloches restées dehors) | Z1, c4/z1-dok-glocke-rest-1224, donné par COORD |
+| 20261224013400 | lese_sicht_teil_1224 (« que voit ce compte ? » sans calculer la part) | Z1, c4/z1-sicht-teil-1224, donné par COORD |
+| 20261224015400 | lohnkosten_server_abschluss_1224 (la somme du serveur lit aussi `state:monatsabschluss` : un mois clos ne change pas) | Z4, c4/lohn-krank-sofort-1224 |

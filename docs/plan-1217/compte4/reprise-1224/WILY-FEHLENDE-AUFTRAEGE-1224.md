@@ -1,0 +1,214 @@
+# Les vrais ordres que Wily ne sait pas encore faire (24.12., 22:50)
+
+Une ligne par porte d'écriture : la fenêtre qui la tient, puis une case. Fini : mettre `x` et le sha. Partage de COORD (22:53).
+Même cadre pour tous : carte, « Ja », résultat relu dans la base, Rückgängig. Refaire la carte entière : `node scripts/josan-handeln-1223/gesten-karte.mjs --md …`.
+**187 ordres** : S2 59, A6 33, A4 26, JUMEAU-3 21, Z3 21, A5 13, Z4 13, A1 1. Pour le Mitarbeiter (MA-3) : la carte ne compte que les écrans du bureau, ses ordres manquants viennent de l'examen.
+
+## Material, Fuhrpark, Kraftstoff
+
+- [ ] A4 · `fuhrpark.fahrzeugAnfrageErledigen`
+- [ ] A4 · `fuhrpark.fahrzeugAnfrageStellen`
+- [ ] A4 · `fuhrpark.fuehrerscheinSetzen`
+- [ ] A4 · `kraftstoff.aufrechnungFreischalten`
+- [ ] A4 · `kraftstoff.ausgabeKlassieren`
+- [ ] A4 · `kraftstoff.belegAblehnen`
+- [ ] A4 · `kraftstoff.belegAbschliessen`
+- [ ] A4 · `kraftstoff.belegErgaenzen`
+- [ ] A4 · `kraftstoff.belegTeilAblehnen`
+- [ ] A4 · `kraftstoff.belegTeilAnnehmen`
+- [ ] A4 · `kraftstoff.belegTeilHinzufuegen`
+- [ ] A4 · `kraftstoff.belegverlustErfassen`
+- [ ] A4 · `kraftstoff.bewegungStornieren`
+- [ ] A4 · `kraftstoff.doppelbelegFreigeben`
+- [ ] A4 · `kraftstoff.lohnabzugBestaetigen`
+- [ ] A4 · `kraftstoff.lohnabzugStornieren`
+- [ ] A4 · `kraftstoff.rueckzahlungAnfordern`
+- [ ] A4 · `kraftstoff.rueckzahlungErledigen`
+- [ ] A4 · `kraftstoff.tankbelegDirektLoeschen`
+- [ ] A4 · `kraftstoff.tuevAbweisen`
+- [ ] A4 · `kraftstoff.wocheArchivieren`
+- [ ] A4 · `kraftstoff.wochenBegruendungSpeichern`
+- [ ] JUMEAU-3 · `material.annahmeKorrigieren`
+- [ ] JUMEAU-3 · `material.bewegungMengeKorrigieren`
+- [ ] JUMEAU-3 · `material.defektErledigen`
+- [ ] JUMEAU-3 · `material.fehlschlagVerbuchen`
+- [ ] JUMEAU-3 · `material.inventarLoeschen`
+- [ ] JUMEAU-3 · `material.inventarSpeichern`
+- [ ] JUMEAU-3 · `material.mieteArchivieren`
+- [ ] JUMEAU-3 · `material.mieteKautionSetzen`
+- [ ] JUMEAU-3 · `material.mieteRueckgabeBestaetigen`
+- [ ] JUMEAU-3 · `material.mieteSpeichern`
+- [ ] JUMEAU-3 · `material.qrEinzelKategorieSetzen`
+- [ ] JUMEAU-3 · `material.rueckgabeEinreichen`
+- [ ] JUMEAU-3 · `material.transferBuchen`
+- [ ] JUMEAU-3 · `material.verbrauchBuchen`
+- [ ] JUMEAU-3 · `material.verbrauchsartSetzen`
+- [ ] JUMEAU-3 · `material.verlustFeststellen`
+- [ ] JUMEAU-3 · `material.verlustMaEntscheiden`
+- [ ] JUMEAU-3 · `material.verlustMaMelden`
+- [ ] JUMEAU-3 · `material.verlustNachtraeglichStornieren`
+- [ ] JUMEAU-3 · `material.vorschlagEntscheiden`
+- [ ] JUMEAU-3 · `materialZuordnungTor.namenZuordnen`
+
+## Fahrgemeinschaft, Unterkunft
+
+- [ ] A5 · `distanz.setzenViele`
+- [ ] A5 · `fahrgemeinschaft.aussteigen`
+- [ ] A5 · `fahrgemeinschaft.einsteigen`
+- [ ] A5 · `fahrgemeinschaften.durchgefuehrtSetzen`
+- [ ] A5 · `fgProblem.geklaert`
+- [ ] A5 · `unterkunft.nachfassBestaetigen`
+- [ ] A5 · `unterkunft.zahlungErfassen`
+- [ ] A5 · `unterkunft.zahlungLoeschen`
+- [ ] A5 · `unterkunftEntscheidung.entscheidungFesthalten`
+- [ ] A5 · `unterkunftEntscheidung.rueckblickSetzen`
+- [ ] A5 · `unterkunftEntscheidung.schrittSetzen`
+- [ ] A5 · `unterkunftZahlung.klaerung`
+- [ ] A5 · `unterkunftZahlung.korrigieren`
+
+## Verwaltung, Urlaub, Personal
+
+- [ ] A6 · `abwesenheitAenderungTor.aenderungBeantragen`
+- [ ] A6 · `abwesenheitAenderungTor.aenderungEntscheiden`
+- [ ] A6 · `akten.konsolidieren`
+- [ ] A6 · `akten.punktGeprueft`
+- [ ] A6 · `arbeitsunfall.bearbeiten`
+- [ ] A6 · `arbeitsunfall.krankVerknuepfen`
+- [ ] A6 · `dsgvoStufen.stufenSchwaerzen`
+- [ ] A6 · `funktionen.funktionenBestaetigen`
+- [ ] A6 · `register.vorschlagBestaetigen`
+- [ ] A6 · `register.vorschlagVerwerfen`
+- [ ] A6 · `sonstigeAntraege.antragLoeschen`
+- [ ] A6 · `sonstigeAntraege.checkinBuchen`
+- [ ] A6 · `sonstigeAntraege.checkinKorrigieren`
+- [ ] A6 · `sonstigeAntraege.tauschKollegeAntwort`
+- [ ] A6 · `sonstigeAntraege.tauschUmsetzen`
+- [ ] A6 · `verwaltung.dokumentEndgueltigLoeschen`
+- [ ] A6 · `verwaltung.dokumentLoeschen`
+- [ ] A6 · `verwaltung.dokumentSpeichern`
+- [ ] A6 · `verwaltung.dokumenteAnfordern`
+- [ ] A6 · `verwaltung.einsatzFreigabeEntscheiden`
+- [ ] A6 · `verwaltung.funktionenSetzen`
+- [ ] A6 · `verwaltung.kostenLoeschen`
+- [ ] A6 · `verwaltung.kostenSpeichern`
+- [ ] A6 · `verwaltung.medizinischOeffnen`
+- [ ] A6 · `verwaltung.personalakteTrennen`
+- [ ] A6 · `verwaltung.psaArtikelAusgabeBuchen`
+- [ ] A6 · `verwaltung.psaArtikelLoeschen`
+- [ ] A6 · `verwaltung.psaArtikelSpeichern`
+- [ ] A6 · `verwaltung.psaBestellungLiefern`
+- [ ] A6 · `verwaltung.psaBestellungLoeschen`
+- [ ] A6 · `verwaltung.psaBestellungSpeichern`
+- [ ] A6 · `verwaltung.psaLieferungStornieren`
+- [ ] A6 · `verwaltung.uebertragVerfallBuchen`
+
+## Lohn, Zeiten
+
+- [ ] Z4 · `azkKorrektur.korrigieren`
+- [ ] Z4 · `klaerung.fragen`
+- [ ] Z4 · `lohnKlaerung.fallVerwerfen`
+- [ ] Z4 · `lohnKlaerung.fragen`
+- [ ] Z4 · `lohnKlaerung.geklaert`
+- [ ] Z4 · `rueck.fallErledigt`
+- [ ] Z4 · `zeitbefund.abrechnungNachtragen`
+- [ ] Z4 · `zeitbefund.abrechnungSetzen`
+- [ ] Z4 · `zeitbefund.abwesenheitEintragen`
+- [ ] Z4 · `zeitbefund.durchfuehrungSetzen`
+- [ ] Z4 · `zeitbefund.kastenNachPlan`
+- [ ] Z4 · `zeitbefund.korrigieren`
+- [ ] Z4 · `zeitbefund.qualifizieren`
+
+## Qualität, Bewertung
+
+- [ ] Z3 · `befund.aufgabeVerknuepfen`
+- [ ] Z3 · `befund.befundAbschliessen`
+- [ ] Z3 · `befund.befundAnlegen`
+- [ ] Z3 · `dossier.aufschieben`
+- [ ] Z3 · `dossier.loesungBestaetigen`
+- [ ] Z3 · `dossier.weitergeben`
+- [ ] Z3 · `ketten.schrittAusfuehren`
+- [ ] Z3 · `ketten.vorbereiten`
+- [ ] Z3 · `nichtkonformitaeten.erklaerungAbgeben`
+- [ ] Z3 · `notation.bewertungEinmalig`
+- [ ] Z3 · `notation.bewertungHinzufuegen`
+- [ ] Z3 · `notation.bewertungLoeschen`
+- [ ] Z3 · `notation.ereignisEntscheiden`
+- [ ] Z3 · `notation.puenktlichkeitBuchen`
+- [ ] Z3 · `notation.puenktlichkeitStornieren`
+- [ ] Z3 · `notation.schuldEntscheiden`
+- [ ] Z3 · `notation.stellungnahmeAntworten`
+- [ ] Z3 · `notation.stellungnahmeLoeschen`
+- [ ] Z3 · `notation.stellungnahmeSpeichern`
+- [ ] Z3 · `notation.stellungnahmeStatus`
+- [ ] Z3 · `qmFreigabe.freigabeErteilen`
+
+## Plan
+
+- [ ] A1 · `planung.planKonfliktWahlSetzen`
+
+## LN, Projekte, Koordination, Büro, Mitteilungen
+
+- [ ] A4 · `lnManagement.tankbelegDateiLoeschen`
+- [ ] A4 · `lnManagement.tankbelegMehrfachZuordnen`
+- [ ] A4 · `lnManagement.tankbelegZuordnungFreigeben`
+- [ ] A4 · `lnManagement.tankbelegZuordnungVerwerfen`
+- [ ] S2 · `buero.bearbeiten`
+- [ ] S2 · `buero.eintragen`
+- [ ] S2 · `buero.konditionEntfernen`
+- [ ] S2 · `buero.monatOeffnen`
+- [ ] S2 · `buero.monatSchliessen`
+- [ ] S2 · `dateien.statusEntfernen`
+- [ ] S2 · `datencenter.bearbStatusSetzen`
+- [ ] S2 · `datencenter.unterlageAnfordern`
+- [ ] S2 · `dispoNachrichten.aufgabeErledigt`
+- [ ] S2 · `dispoNachrichten.erinnerungAbsagen`
+- [ ] S2 · `dokumentAblage.akzeptieren`
+- [ ] S2 · `dokumentAblage.korrekturAnfordern`
+- [ ] S2 · `dokumentAblage.korrigieren`
+- [ ] S2 · `dokumentAblage.versenden`
+- [ ] S2 · `dokumentAblage.versionAnlegen`
+- [ ] S2 · `dokumentAblage.zustand`
+- [ ] S2 · `entscheidung.korrigieren`
+- [ ] S2 · `entscheidung.wirkungErfassen`
+- [ ] S2 · `koordination.berichtAnlageEntfernen`
+- [ ] S2 · `koordination.berichtArchivieren`
+- [ ] S2 · `koordination.berichtStatusSetzen`
+- [ ] S2 · `koordination.entscheidungAblehnen`
+- [ ] S2 · `koordination.entscheidungSchliessen`
+- [ ] S2 · `koordination.entscheidungVertagen`
+- [ ] S2 · `koordination.todoNachricht`
+- [ ] S2 · `koordination.todoOrganisation`
+- [ ] S2 · `koordination.todoOrganisationAkzeptieren`
+- [ ] S2 · `koordination.zielRueckmelden`
+- [ ] S2 · `koordination.zielStatus`
+- [ ] S2 · `lnDossier.phaseSetzen`
+- [ ] S2 · `lnManagement.akzeptieren`
+- [ ] S2 · `lnManagement.alsErhalten`
+- [ ] S2 · `lnManagement.boxAkzeptieren`
+- [ ] S2 · `lnManagement.boxManuellZuordnen`
+- [ ] S2 · `lnManagement.boxNeuZuordnen`
+- [ ] S2 · `lnManagement.dateiLoeschen`
+- [ ] S2 · `lnManagement.entkoppeln`
+- [ ] S2 · `lnManagement.neuZuordnen`
+- [ ] S2 · `lnPostfach.ausnahmeSetzen`
+- [ ] S2 · `lnPostfach.erwartungBestaetigen`
+- [ ] S2 · `lnPostfach.kwOeffnen`
+- [ ] S2 · `lnPostfach.kwSchliessen`
+- [ ] S2 · `lnPostfach.prioritaetSetzen`
+- [ ] S2 · `nachfassen.nachfassen`
+- [ ] S2 · `notifications.ablehnungGrundKorrigieren`
+- [ ] S2 · `projekte.nachtragAbrechnen`
+- [ ] S2 · `projekte.nachtragAendern`
+- [ ] S2 · `projekte.nachtragZahlung`
+- [ ] S2 · `projekte.varianteAnnehmen`
+- [ ] S2 · `rechnung.bezahltSetzen`
+- [ ] S2 · `statistik.rechnungZeitraumSetzen`
+- [ ] S2 · `tagesbericht.auftragUebernehmen`
+- [ ] S2 · `tagesbericht.hinweisBestaetigen`
+- [ ] S2 · `tagesbericht.schwaerzen`
+- [ ] S2 · `tagesbericht.vorschlagAbwahl`
+- [ ] S2 · `todo.todoNachricht`
+- [ ] S2 · `todo.todoOrganisation`
+- [ ] S2 · `todo.vorschlagUebernehmen`
+- [ ] S2 · `verlauf.richtigstellen`
+

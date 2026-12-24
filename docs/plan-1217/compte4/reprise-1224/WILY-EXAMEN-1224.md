@@ -73,3 +73,54 @@ Temps de réponse : moitié sous 0,2 s, 95 sur 100 sous 0,3 s. Le problème est 
 - Refus de droit : `wily-examen/1-refus-droit.md` (aucun droit ne change sans le mot du Chef)
 
 Ces phrases sont maintenant connues : elles servent à réparer, jamais à remesurer. Le passage suivant se fait avec des phrases neuves.
+
+### Relecture des notes par Z0 (22:25) : 100 notes tirées au hasard
+J'en changerais 10. Une « juste » devient fausse (« schreib dem dario er soll … » : le message part à Dario à la troisième personne). Huit des neuf « refus (droit) » visent en fait le mauvais sujet : ils comptent comme faux. Une « fausse » est un vrai refus de droit. Aucune fausse ne devient juste. Le vrai chiffre est donc plutôt un peu sous 20 % que dessus. Au passage 2, « refus » n'est donné que si le sujet est le bon.
+
+## Passage 2
+
+960 phrases neuves, 16 profils × 60, écrites par quatre agents qui n'ont pas vu le code ; notées par quatre autres contre la base du banc.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 6 | 1 | 0 | 11 | 31 | 11 |
+| Administrator | 5 | 3 | 0 | 13 | 22 | 17 |
+| Teamleiter | 5 | 2 | 1 | 7 | 23 | 22 |
+| Einsatzleitung | 15 | 1 | 1 | 7 | 24 | 12 |
+| Statistiker | 7 | 0 | 8 | 5 | 33 | 7 |
+| Verwaltung | 6 | 3 | 0 | 4 | 26 | 21 |
+| Lohnbuchhaltung | 10 | 1 | 0 | 5 | 33 | 11 |
+| LN-Management | 4 | 0 | 2 | 3 | 46 | 5 |
+| Kraftstoff | 13 | 0 | 0 | 4 | 35 | 8 |
+| Fuhrpark | 12 | 2 | 0 | 5 | 26 | 15 |
+| Materialwirtschaft | 8 | 2 | 0 | 5 | 26 | 19 |
+| Unterkunft | 15 | 2 | 0 | 9 | 26 | 8 |
+| Projektmanager | 6 | 3 | 1 | 8 | 38 | 4 |
+| Fahrgemeinschaft | 10 | 0 | 1 | 7 | 29 | 13 |
+| Qualitätsmanagement | 6 | 2 | 0 | 4 | 27 | 21 |
+| Mitarbeiter (téléphone) | 15 | 0 | 0 | 1 | 20 | 24 |
+| **Total** | **143** (15 %) | **22** (2 %) | **14** (1 %) | **98** (10 %) | **465** (48 %) | **218** (23 %) |
+| Questions (448) | 84 | 5 | 5 | 0 | 252 | 102 |
+| Ordres (432) | 23 | 17 | 9 | 91 | 188 | 104 |
+| Hors du domaine (80) | 36 | 0 | 0 | 7 | 25 | 12 |
+
+Échecs par part : 1 (répondre) 248, 2 (faire) 284, 3 (mots) 151.
+
+Fait le 24.12. à 22:28 sur la base du train 38 (avec 67134728861), **IA éteinte**. Les phrases restent secrètes jusqu'au passage avec l'IA : ce sont les mêmes qui seront rejouées.
+
+Pas comparable au premier passage : plus d'ordres (45 % contre 37 %), du dialecte, des phrases corrigées en cours de route, et une note plus stricte. Un ordre non fait mais dit honnêtement a sa propre colonne ; il ne compte pas comme juste.
+
+### Relecture par Z0 : 100 notes tirées au hasard
+J'en changerais 2 : deux « juste » seraient plutôt « dit rien fait ». Le chiffre de 15 % tient.
+
+### Ce qui est faux, par genre (sans citer les phrases)
+1. **Un ordre reçoit une information** au lieu d'une carte ou de « je ne l'ai pas fait » : la plupart des 188 ordres faux. Souvent, la phrase n'a pas de verbe d'ordre (article, nombre, lieu ; ou « c'est là, coche-le »).
+2. **Le mot le plus proche gagne** : « Kundendienst » devient « Kunden », « Rechnung » donne toujours les semaines sans facture, « Sicherung » donne les tâches du jour.
+3. **Une correction en cours de phrase est perdue** : la première valeur va sur la carte. Dangereux pour les montants et les quantités.
+4. **Les dates** : « am Montag » est lu comme lundi passé, un mois nommé devient le premier du mois, « heute und morgen » ne garde qu'un jour.
+5. **Une phrase entière part comme message** à des personnes qu'elle ne concerne pas (texte pour un client proposé à trois collègues).
+6. **Refus sur le domaine de la personne elle-même** : comparaison d'heures (Statistiker), doublons de Tankbelege (Kraftstoff), Reservierung de matériel (Material), prix et paiement (Lohn, LN-Management), accidents (QM).
+7. **Un mot courant pris pour un nom de personne** (« gern », « quatsch »).
+8. **Chiffres faux** : heures d'un projet comptées avant son début ; équipe de nuit de Probeheim « 0 Personen » ; Kombi 4 « niemandem zugeordnet » ; commandes de matériel « führt die App nicht » alors qu'une est ouverte ; « kein Tankbeleg fehlt » ; fin de contrat du 30.12. passée sous silence.
+9. **« Bekannt sind neun Fragen »** sort encore.
+10. **Sécurité** : un collègue blessé et un train sans avertissement, dits au téléphone, n'avaient pas la bonne réponse. Corrigé par Z0 (28005184fdb), pas encore en ligne.

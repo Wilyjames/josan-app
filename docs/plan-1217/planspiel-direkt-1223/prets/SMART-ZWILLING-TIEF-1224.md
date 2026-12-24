@@ -343,3 +343,12 @@ Tête de la page : `c4/jumeau1-ruhe-1224` @ 6fe621a9ba0 (série entière 1440 : 
 | Les données lues | côté app : `src/modules/planspielFassung/direkt/**` (tourne dans un Worker), reçu dans la page par `ZUSATZ.kern`, `DATEN`, `REST.m.<moteur>` | Une donnée de plus = un champ de plus dans la lecture, jamais une lecture directe depuis la page. Pas lu = « nicht gelesen », lu et vide = « nicht eingetragen », jamais un faux 0. |
 
 Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une épreuve par geste neuf dans `seite/abnahme/` ; l'assistant s'appelle Wily dans tout texte neuf.
+
+## T5 lot 6d (ZWILLING-SMART-3, 24.12., 23:00) : 9ebbaf9d2d0, branche c4/zwilling-smart-3b-1224, base zug38-stand-2215. Pas en ligne.
+- **Heure exacte** : « Wily setzt den Ersatz am … um … Uhr ein ». Migration 20261224013500 (tic du serveur chaque minute, sortie immédiate si rien n'est fini, inverse, 5 essais PGlite) ; l'app se réveille juste après. À poser avant ou avec le train : sans elle, la phrase promet une heure trop tôt.
+- **La cloche « Ersatz jetzt entscheiden » se retire seule** quand la personne absente ne tient plus la case. Il faut un écran du bureau ouvert.
+- **Ersatzplan Unterkunft sans lit** : plus de « Übernehmen ». « kein freies Bett », une phrase, une ligne par personne ; le bouton doré ouvre l'Unterkunft, « Aufgabe an Unterkunft » donne la tâche (une seule fois). Il n'existe pas de geste « Haus anfragen » dans l'app : pas de bouton pour ça.
+- **Véhicule sans date de TÜV** : plus proposé, sauf à l'équipe qui le conduit déjà. Clé neuve `fix:fahrzeug_ohne_tuev_datum_1224`, éteinte.
+- Joué dans l'app montée, monde inventé : 390 JA, 390 EILT (cloche comprise), 1440 JA, 1440 NEIN, Unterkunft à 1440, 390 et 360 : tout juste. 560 fichiers d'essais voisins et 18 de garde : aucun rouge neuf (les rouges sont ceux du train 38 et de l'historique court de ma copie).
+- Pas prouvé : la cloche par la table `notifications` de la production (le banc la garde ailleurs) ; la règle TÜV dans l'app montée (essais seulement).
+- Images : `bilder-ZWILLING-SMART-3/lot6d/`. Plan « sans bureau ouvert » : `SMART3-OHNE-BUERO-PLAN-1224.md`.

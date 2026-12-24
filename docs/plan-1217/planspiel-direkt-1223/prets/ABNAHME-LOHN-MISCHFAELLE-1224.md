@@ -40,6 +40,10 @@ Janvier 2027, lu le 01.02.2027 dans l'app montée, clés de production. Onze per
 
 ## 4. À savoir et à trancher
 
-- **Kurzarbeit, Schlechtwetter et Pfändung n'existent pas dans l'app.** Il n'y a ni saisie, ni calcul, ni Lohnart. J'ai joué l'arrêt de travail par « Ausfallschicht », payée et non payée. Pour la Pfändung, l'app n'a qu'une limite qui avertit.
-- **Ausfall payé : l'app verse aussi les 8 € de VMA**, comme pour un jour travaillé. Aucune décision écrite trouvée. Rien n'a été changé.
+Tranché par le Chef le 24.12., construit dans `c4/lohn-pfaendung-1224` :
+
+- **Ausfall payé** : pas de VMA pour qui n'est pas allé sur la Baustelle ; sur place, le VMA suit les heures d'absence. Essai : une personne répond « Nein » pour le 15.01., son Auszahlung passe de 2.528 € à 2.520 €. Un mois clos garde son montant.
+- **Pfändung** : saisie par la Lohnbuchhaltung. Essai : 2.520 € Brutto + 160 € VMA − 480,75 € − 250,50 € = 1.948,75 €. Sans argent ce mois-là, 0 € est retenu et l'écran le dit. La Geschäftsführung voit « Weiterer Abzug ».
+- **Kurzarbeit, Schlechtwetter** : des heures, aucun euro. Essai : 2 jours à 6 h = 12 h en CSV, PDF, Excel et DATEV (1015) ; congés et Auszahlung inchangés.
+- **AZK** (ligne 3 du tableau, corrigée) : le Lohnmanager règle quand l'app propose l'Abbau. Sans réglage, tout de suite.
 - La réunion des deux branches donne trois conflits : une ligne d'imports dans `LohnBereich.jsx` (garder les deux), et deux fichiers à régénérer (`fichenIndex.json`, `rechner.gen.js`).

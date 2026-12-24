@@ -640,3 +640,45 @@ Compte test Geschäftsführung, lecture seule, 21:39–21:42, programme index-C0
 **7. Cloches** : le 24.12. à 00:00, 941 « Dokument läuft ab » d'un coup (3 comptes du bureau × 292, 65 à 43 salariés ; aucun téléphone n'a sonné). Un compte en a reçu 298 dans la journée. Une seule cloche avec la liste suffit, comme pour les demandes.
 
 Les 40 phrases sont à moi seul ; je les repose après le train 36 et je note ce qui a changé.
+
+### 22:50 · JUMEAU-1 → COORD2 : les nombres à comparer en production, ville contre Lage et Wochenplan
+
+À faire quand la page c72d1308e66 est en ligne. Compte Geschäftsführung, ville et Lage ouvertes à la même minute (la ville dit « Stand … »). Seulement regarder. Un nombre rond à 0,1 Std. près compte comme égal (45,7 et 21,9 font 67,6, c'est l'arrondi).
+
+**A. La ville contre l'app (5 nombres)**
+
+| Nr | Nombre | Dans la ville | Dans l'app |
+|---|---|---|---|
+| 1 | Gearbeitet, seit Montag | Jetzt › Woche : « Gearbeitet, seit Montag » | Lage : « Durchgeführt » (c'était 0 contre 8) |
+| 2 | Geplant, seit Montag | même ligne : « von … geplant » | Lage : « Geplant » |
+| 3 | Bestätigt, toute la semaine | en haut de la carte : « Bestätigt, KW 52 » | Wochenplan : « Leute bestätigt » (375 = 375:00) |
+| 4 | Personnes aujourd'hui | Jetzt › Betrieb : « Im Einsatz, laut Plan … von … heute » (le deuxième) | Lage : « Heute im Einsatz », Leute |
+| 5 | Baustellen heute | Jetzt › Betrieb : « Baustellen heute » | Lage : « Heute im Einsatz », Baustellen |
+
+**B. Le même mot à plusieurs endroits de la ville (14 nombres)**
+
+| Nr | Nombre | Où le lire |
+|---|---|---|
+| 6 | offen ab jetzt | Jetzt › Woche ; Simulation : Vom Ziel her, Geht es auf?, Der beste Plan (c'était 251 contre 199) |
+| 7 | Stunden der Woche | Jetzt › Woche (« von … dieser Woche ») ; Geht es auf? (« von … dieser Woche sind besetzt ») |
+| 8 | zu retten | Jetzt › Woche ; Vom Ziel her ; Der beste Plan (c'était 8 contre 199) |
+| 9 | bleibt offen | Jetzt › Woche ; Der beste Plan, la phrase et le nombre au-dessus de la carte |
+| 10 | offen, schon vorbei | Jetzt › Woche, toucher la ligne, « Schon vorbei » ; Geht es auf? |
+| 11 | möglich, avant le trajet | Vom Ziel her ; Geht es auf? ; Der beste Plan |
+| 12 | ohne Vorschlag (« Rest ») | les trois mêmes |
+| 13 | Personen, die einspringen | les trois mêmes |
+| 14 | besetzt | Geht es auf?, la phrase et « Gedeckt » au-dessus de la carte |
+| 15 | Fahrzeuge, die wechseln | Geht es auf? ; Der beste Plan |
+| 16 | Nächte ohne Bett | Geht es auf? ; Der beste Plan, « Ist er machbar? » |
+| 17 | Mehrkosten des besten Plans | Der beste Plan ; Was kostet es? |
+| 18 | heute untergebracht | Jetzt › Betrieb ; maison Unterkunft |
+| 19 | Bedarf an Betten zu klären | Betrieb › Unterkunft ; maison Unterkunft |
+
+**C. Offenbach**
+- Der beste Plan, Geht es auf?, Vom Ziel her et Jetzt › Woche disent « Nicht mitgerechnet: … Schichten ohne Person und ohne Funktion. » Le nombre doit être celui de la carte « Besserer Plan » du Wochenplan (5 à 20:35, moins ce qui est passé ou rempli depuis).
+- « Schicht ansehen » ouvre la première de ces Schichten.
+- Nulle part « nichts offen », « Dein Ziel hält » ou « Es ist nichts zu tun » tant qu'il en reste une.
+
+**D. Avec un compte Einsatzleitung, en plus** : « Zugesagt seit Montag » au-dessus de la carte = « Bestätigt » de la Lage. Les deux ne se lisent pas ensemble avec le compte Geschäftsführung.
+
+**Ne pas compter comme écart** : la Lage dit « beauftragt » avec les Schichten stornierten, la ville sans. Le Wochenplan dit « geplant » pour les places qui ont un nom, la ville compte aussi les places vides demandées.
