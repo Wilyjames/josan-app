@@ -28,6 +28,6 @@ import { MEHR_UNTERKUNFT } from "./mehrUnterkunft.js";
 import { MEHR_KRAFTSTOFF } from "./mehrKraftstoff.js";
 import { MEHR_PERSONEN } from "./mehrPersonen.js"; import { MEHR_SYSTEM } from "./mehrSystem.js";
 import { FUEHRT } from "./fuehrtNicht.js";
-import { UEBERBLICK } from "./ueberblick.js"; import { MITARBEITER_MEHR } from "./mitarbeiterMehr.js";
+import { FREI } from "./frei.js"; import { UEBERBLICK } from "./ueberblick.js"; import { MITARBEITER_MEHR } from "./mitarbeiterMehr.js";
 
-export const LESER = Object.freeze({ ...PLANUNG, ...UEBERBLICK, ...MITARBEITER_MEHR, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ, ...MEHR, ...MEHR_LOHN, ...MEHR_FUHRPARK, ...MEHR_LN, ...MEHR_PROJEKTE, ...MEHR_STATISTIK, ...MEHR_QUALITAET, ...MEHR_MATERIAL, ...MEHR_UNTERKUNFT, ...MEHR_KRAFTSTOFF, ...MEHR_PERSONEN, ...MEHR_SYSTEM, ...FUEHRT });
+export const LESER = Object.freeze({ ...PLANUNG, ...FREI, ...UEBERBLICK, ...MITARBEITER_MEHR, ...ALLTAG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER, ...REST, ...EINSATZ, ...MEHR, ...MEHR_LOHN, ...MEHR_FUHRPARK, ...MEHR_LN, ...MEHR_PROJEKTE, ...MEHR_STATISTIK, ...MEHR_QUALITAET, ...MEHR_MATERIAL, ...MEHR_UNTERKUNFT, ...MEHR_KRAFTSTOFF, ...MEHR_PERSONEN, ...MEHR_SYSTEM, ...FUEHRT });

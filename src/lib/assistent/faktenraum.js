@@ -1295,6 +1295,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
   const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
+  const frei = einsAn() && fragenTuer() && fragenTuer().freiStellen && !(welt && welt.ohneFragen) && (!erk || (erk.id === FRAGE.WAS_FEHLT && !fachArt)) ? fragenTuer().freiStellen(text, kontext, welt, { roh }) : null; if (frei) return { ...leer, ...frei };   // S1 24.12 : la phrase elle-même, avant « pas compris »
   if (!erk) {
     //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — avant le refus, les domaines
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.

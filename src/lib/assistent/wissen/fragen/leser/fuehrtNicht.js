@@ -29,14 +29,34 @@ export const FUEHRT_NICHT = Object.freeze({
   version: ["Welche Version auf einem Gerät läuft, führt die App nicht.", "Nach einer neuen Version hilft es, die App einmal ganz zu schließen und neu zu öffnen."],
   passwort: ["Wer sein Passwort vergessen hat, sieht die App nicht.", "In den Stammdaten kannst du beim Konto der Person „Passwort zurücksetzen“ wählen."],
   mails: ["Eine Liste der E-Mails, die nicht rausgegangen sind, führt die App nicht.", "Beim Einladen und beim Passwort zeigt die App den Fehler sofort an."],
+  bringer: ["Wer das Material mitbringt, führt die App nicht.", "Welches Material zur Schicht gehört, steht im Wochenplan am Tag der Baustelle."],
+  autoschluessel: ["Wo ein Autoschlüssel liegt, führt die App nicht.", "Wer das Fahrzeug hat, sage ich dir. Frag mich: „Wer hat welches Auto?“"],
+  schichtkosten: ["Was eine einzelne Schicht oder Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge gibt es je Baustelle, wenn du sie sehen darfst."],
+  ausstattung: ["Küche, Internet oder Parkplatz einer Unterkunft führt die App nicht.", "Ich kenne Plätze, Adresse, Entfernung, Preis und Vertrag."],
+  zimmer: ["Wer mit wem ein Zimmer teilt, führt die App nicht.", "Eingetragen ist das Haus. Frag mich: „Wer wohnt in den Unterkünften?“"],
+  entfernung: ["Eine Entfernung zur Baustelle rechne ich hier nicht aus.", "Die Karte und die Wege zeigt die Seite Fahrgemeinschaft."],
+  fahrtkosten: ["Was die Fahrten kosten, führt die App nicht je Fahrt.", "Gesparte Kilometer und Tankbelege kenne ich."],
+  lnpruefer: ["Wer einen Leistungsnachweis geprüft hat, sage ich hier nicht.", "Den Stand sage ich dir. Wer etwas geändert hat, steht im Verlauf."],
+  lndauer: ["Wie lange es bis zur Unterschrift dauert, misst die App nicht.", "Frag mich: „Welche Leistungsnachweise sind nicht unterschrieben?“"],
+  kontrolle: ["Eine Liste der Kontrollen führt die App nicht.", "Was aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
+  prozessstand: ["Wann ein Prozess veraltet ist, führt die App nicht.", "Die Unterlagen findest du im Bereich Qualität."],
+  meilenstein: ["Baufortschritt und Meilensteine führt die App nicht als Zahl.", "Beginn, Ende, Stunden im Soll und im Plan sage ich dir. Frag mich: „Welche Projekte laufen gerade?“"],
+  automatik: ["Eine Liste dafür lese ich nicht.", "Jede Änderung steht im Verlauf. Frag mich: „Was wurde heute geändert?“"],
+  glocke: ["Eine Liste der verschickten Benachrichtigungen lese ich nicht.", "Wer eine Schicht noch nicht bestätigt hat, sage ich dir."],
+  maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
+  vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
+  pause: ["Eine feste Uhrzeit für die Pause steht nicht im Plan.", "Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."],
+  wetter: ["Das Wetter lese ich nicht.", "Schau in deine Wetter-App. Baustelle und Uhrzeit sage ich dir."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
+const antwort = (x) => {
+  const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
+};
 export const FUEHRT = {
+  "ma-f90": { titel: "Das führt die App nicht", quelle: "Felder der App", braucht: [], leser: antwort },   // dieselbe Antwort auf dem Telefon des Mitarbeiters
   "koo-f7": {
     titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", braucht: [],
-    leser(x) {
-      const k = (/^(?:⇢koo-f7\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
-      return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
-    },
+    leser: antwort,
   },
 };
