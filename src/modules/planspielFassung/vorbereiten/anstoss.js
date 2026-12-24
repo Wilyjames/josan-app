@@ -6,6 +6,7 @@
 import { schalterAn } from "../../../data/backendFlag.js";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { leerlaufNach } from "../../../lib/leerlauf.js";
+import { stadtBereitAn, AUFFRISCHEN_MS } from "../josan/bereit.js";
 
 export const VORBEREITEN_SCHALTER = "planspiel:vorbereiten_1224";
 /** Der Start der App geht vor. */
@@ -32,7 +33,9 @@ export async function stadtTeile(profil, { offen = async (p) => (await import(".
 }
 async function stadt(profil) {
   if (!(await stadtTeile(profil))) return false;
-  const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"); return (await aufgehobenAm()) === null ? stadtVorbereiten({ profil }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
+  const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"), gelesen = await aufgehobenAm();
+  // SRV2 24.12 (josan:stadt_bereit_1224) : eine alte Lesung wird im Ruhen erneuert ; Josan und die Stadt antworten dann mit der von eben
+  return gelesen === null ? stadtVorbereiten({ profil }) : gelesen && stadtBereitAn() ? stadtVorbereiten({ profil, gelesen, alt: AUFFRISCHEN_MS }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
 }
 const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
 
