@@ -49,7 +49,7 @@ export function lehreFuerVorschlag(lehren, { kunde = "", tage = null } = {}) {
   }
   return Object.keys(e.aus).length ? e : null;
 }
-export const wegen = (eigen) => (eigen ? "Wegen deiner Lehre" : "Wegen einer Lehre");
+export const wegen = (eigen) => (eigen ? "Laut deiner Lehre" : "Laut einer Lehre");
 const sagt = (eigen) => (eigen ? "Deine Lehre sagt" : "Eine Lehre sagt");
 const leute = (n) => `${n} ${n === 1 ? "Person" : "Leute"} je Schicht`;
 

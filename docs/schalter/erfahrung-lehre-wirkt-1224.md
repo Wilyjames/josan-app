@@ -7,9 +7,9 @@ Eine Lehre des Wochenplans steht unter « Lehren für diese Woche ». Der Vorsch
 
 ## EIN
 Eine Lehre für einen Kunden, die eine Zahl nennt (« immer 5 Leute », « 21 bis 5 Uhr », « eine SA und zwei SI »), ersetzt die Annahme des nächsten Vorschlags:
-- « Ein Ziel, drei Pläne » und Wily: « Wegen deiner Lehre: 5 statt 4 Leute je Schicht. »
+- « Ein Ziel, drei Pläne » und Wily: « Laut deiner Lehre: 5 statt 4 Leute je Schicht. »
 - « Plane Hanau am Montag » ohne Uhrzeit oder Posten: die Lehre füllt die Lücke und sagt es.
-- Entwurf der Woche: der Grund heißt « Wegen deiner Lehre » (eigene) oder « Wegen einer Lehre » (von jemand anderem); eine gerade geschriebene Lehre zählt sofort.
+- Entwurf der Woche: der Grund heißt « Laut deiner Lehre » (eigene) oder « Laut einer Lehre » (von jemand anderem); eine gerade geschriebene Lehre zählt sofort.
 
 Was die Person selbst sagt, gilt immer. Verneinte Sätze, ein anderer Tag, Rufzeiten, Pausen und Öffnungszeiten ändern nichts. Eine geschlossene Lehre wirkt nicht mehr: das ist das Rückgängig.
 Eine Lehre setzt niemanden ein und nennt keine Person.

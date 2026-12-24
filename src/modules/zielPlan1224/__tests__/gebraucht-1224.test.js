@@ -58,7 +58,7 @@ describe("dans les trois plans", () => {
     const ohne = dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin" }), mit = dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin", lehren: l });
     expect(ohne.ziel.gelernt).toEqual([]); expect(dreiPlaene(S2, { heute, ziel: ZIEL, rolle: "chefin", lehren: [] }).ziel).toEqual(ohne.ziel);
     expect(ohne.ziel.personenJeSchicht).not.toBe(2); expect(mit.ziel.personenJeSchicht).toBe(2); expect(mit.ziel.schicht).toMatchObject({ von: "21:00", bis: "05:00" });
-    expect(mit.ziel.gelernt.map((x) => x.text).join(" ")).toMatch(/Wegen einer Lehre: 21:00–05:00 statt .* Uhr\. Wegen einer Lehre: 2 statt \d+ Leute je Schicht\./u);
+    expect(mit.ziel.gelernt.map((x) => x.text).join(" ")).toMatch(/Laut einer Lehre: 21:00–05:00 statt .* Uhr\. Laut einer Lehre: 2 statt \d+ Leute je Schicht\./u);
     expect(dreiPlaene(S2, { heute, ziel: { ...ZIEL, anzahl: 3 }, rolle: "chefin", lehren: l }).ziel.personenJeSchicht).toBe(3);
   });
   it("mémoire allumée : l'équipe suit ce qui a été gebraucht, avec l'avant et l'après", () => {

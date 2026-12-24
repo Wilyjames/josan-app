@@ -33,7 +33,7 @@ describe("hypothesenMitLehre", () => {
   it("ersetzt die Annahme und sagt warum ; die gelernte Zahl verschwindet", () => {
     const L = hypothesenMitLehre({ ...leer, personen: 4, von: "22:00", bis: "06:00", gelernt: [{ feld: "team", gilt: true, text: "Gelernt: 4" }] }, e("Immer 5 Leute, 21 bis 5 Uhr"));
     expect(L).toMatchObject({ personen: 5, von: "21:00", bis: "05:00" });
-    expect(L.gelernt.map((x) => x.text)).toEqual(["Wegen einer Lehre: 21:00–05:00 statt 22:00–06:00 Uhr.", "Wegen einer Lehre: 5 statt 4 Leute je Schicht."]);
+    expect(L.gelernt.map((x) => x.text)).toEqual(["Laut einer Lehre: 21:00–05:00 statt 22:00–06:00 Uhr.", "Laut einer Lehre: 5 statt 4 Leute je Schicht."]);
   });
   it("das Gesagte gilt, die Lehre sagt sich nur", () => {
     const L = hypothesenMitLehre({ ...leer, personen: 4 }, e("Immer 5 Leute"), { gesagt: { personen: 3 } });
