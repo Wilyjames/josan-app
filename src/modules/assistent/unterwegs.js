@@ -98,14 +98,16 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
   if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
   const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
-  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit »
-  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (_, e) => `dein${e || ""}`); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
+  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit » ; « … da sein soll » : ce « sein » est le verbe, il reste
+  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (x, e, i, g) => (!e && /^sein$/iu.test(x) && i + x.length === g.length ? x : `dein${e || ""}`)); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
   if (du) return `du ${du} ${dein(m[2])}`;
   const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
 }
+/** Les deux-points qui ouvrent un texte ; ceux d'une heure (« um 5:30 Uhr ») n'en sont pas : la dictée écrit toutes les heures ainsi. */
+const DOPPEL = /(?:^|\D):\s*\S|\d:(?!\d\d(?:\D|$))\s*\S/u;
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istHausOrdre(q)) return null;
+  if (!SCHREIB.test(q) || DOPPEL.test(q) || istLohnOrdre(q) || istHausOrdre(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
@@ -257,7 +259,7 @@ const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) 
   anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
   if (istLohnOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
-  if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  if (DOPPEL.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
   if (z.kontext && z.kontext.drole && teamSatz(q) && orteIm(z.welt).some((o) => klein(q).includes(klein(o)))) return null;   // S2 24.12 : « Schick dem Team in Hanau die Adresse » : le geste lit l'équipe et l'adresse dans le plan (avant : le texte envoyé était « … die Adresse. »)
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));
