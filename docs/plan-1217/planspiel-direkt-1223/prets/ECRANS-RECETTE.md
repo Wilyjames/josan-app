@@ -24,7 +24,21 @@
 | S2 | Stammdaten, Planung nach Vertrag | L'en-tête des colonnes (Geringfügig, Teilzeit, Werkstudent, Vollzeit) ne se voit pas | 390 | à relire avec 64b8b2af3c1 |
 | Z0 | Mein digitaler Zwilling | L'ancienne page est derrière un clic | 1440, 390 | ordre du Chef, laissé |
 
-Vérifié et sans perte : les colonnes « Einnahmen », « Ergebnis », « Prognose », « Gewinn » (Finanzen, Rentabilität) et les boutons du Speicher ont seulement changé de nom ; les Planungs-Fälle d'« Unbestätigt » reviennent dès qu'on a ouvert le Wochenplan, comme le 22.12.
+## Les 64 « parti ou autre mot », un par un
+
+**Perdu ou caché : 1.**
+
+| Quoi | Où | Cause | Fenêtre |
+|---|---|---|---|
+| La carte « Heute zuerst » (la chose la plus pressée, « Offene Aufgaben: # », « Fehlende Leistungsnachweise », « Offene Kraftstoff-Anfragen », « Abwesenheiten, die ungeklärt sind ») | Lage, les 15 profils du bureau. « Dein Tag » la remplace, mais seulement derrière un clic | josan:zwilling_eins_1223 | S5 |
+
+**Par ordre du Chef** : « Deine Schritte nach Profil » avec « Profile zeigen » et « Abläufe zeigen » (ECRANS-S5.md) ; les onglets « Mein Zwilling » et « Planspiel » et le bouton « Zu Digitaler Zwilling » (cdc3c068865) ; « Planspiel · Ausnahmen » (« Leitwerk », 7920a623274).
+
+**Autre mot, la chose est là** : Einnahmen → Eingegangen ; Führerschein-Datenbank → Führerscheine ; Alle empfangenen Uploads löschen → Empfangene Uploads löschen ; App-Cache leeren → App neu laden ; Parameter bearbeiten → Werte ändern ; auszieht heute → zieht heute aus ; Rechnung fehlt → Rechnung zur Woche fehlt ; # erwartete LN sind überfällig → # Leistungsnachweise von # Baustellen fehlen ; bis gestern → bis jetzt ; Kosten je Baustelle / je Fahrzeug : « Prognose noch nicht möglich » ; l'exemple « Plane Hanau … » ; « Direkt an die Abteilung » → ce que fait chaque Abteilung ; la phrase « Standard: eine unvollständige Akte … » ; « Alles sauber zurück » → « Noch nicht alles zurück ».
+
+**Là, mais mon outil ne le voyait pas** : la STEUERUNG de la direction (Aufgaben ansehen, Ziele ansehen, Berichte lesen) se dessine quand on descend jusqu'à elle : vu sur trois pages, à 1440 et 390. Les Planungs-Fälle et « Als entschieden markieren » viennent après l'ouverture du Wochenplan, comme le 22.12.
+
+**Dépend des cas du moment, pas une perte prouvée** : les phrases de Josan (« Bald fehlt etwas … », « Ein Prüfer … », « Frist morgen … »), « Person tauschen » et « Ersatz einplanen » (toujours dans le code, selon la règle), « Ich bin da » (la personne est déjà notée vor Ort), « Einsatz entscheiden », « Berechne … ». « Fahrgemeinschaft: Ich komme? » ne se demande plus au conducteur, qui n'avait aucun bouton pour répondre (77d34f939b4).
 
 **Erreur de mon outil, corrigée** : une bande ouverte sur une page le restait sur la suivante. « Baustelle fällt aus », « Personal fällt aus » et les boutons de « Verbunden » paraissaient donc perdus. Ils étaient déjà derrière un clic le 22.12. Ils sont enlevés des deux nombres.
 
