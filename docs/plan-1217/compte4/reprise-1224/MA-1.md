@@ -87,3 +87,11 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - 035f72d269c : Josan sur le chantier, dans zug24.
 - 4e9e33d8f97 : l'accident et les autres phrases du Teamleiter, dans « À poser ». Tableau : JOSAN-TELEFON-1224.md.
 - Pas essayé : vrai téléphone, voix, vraie base. Les autres profils de bureau n'ont pas rejoué ces 30 phrases.
+
+## Wily, app du Mitarbeiter, les questions (24.12. 17:28)
+- 785b634f8d8 : c4/ma-josan-fragen-ma-1224, dans « À poser ».
+- 76 questions jouées sur deux comptes inventés (plein, presque vide) : « nicht gelesen » 0 fois.
+- Comparées à la base inventée, justes, sans rien d'une autre personne : Urlaub, Anträge, Schulung, Lohnabrechnung, Vorschuss, Schutzkleidung.
+- Panne : chaque lecture tombe une fois, 17 réponses justes sur 17. Coupure de 3 secondes, 16 sur 17 ; la Lohnabrechnung demande parfois « Nochmal lesen ».
+- selbstLesen1224.js (S1) : 3e essai après le signal de la Lese-Bremse (MA-3). La phrase dit « mehrmals versucht ».
+- Pas essayé : vrai téléphone, Safari, voix, vraie base.
