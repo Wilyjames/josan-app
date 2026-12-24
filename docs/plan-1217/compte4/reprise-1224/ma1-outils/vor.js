@@ -1,0 +1,12 @@
+const G="/tmp/claude-0/s/785260397429/scratchpad/g/";
+const uhrAuf=(t,tag="2026-12-23")=>({uhr:new Date(tag+"T"+t+":00+01:00")});
+const T=(p,sel)=>p.evaluate((q)=>[...document.querySelectorAll(q)].filter(e=>e.checkVisibility()).map(e=>e.innerText.replace(/\s+/g," ").slice(0,400)),sel);
+const auf=async(n,wer,t,b=360,tag)=>{const s=await neu(n,wer,b,uhrAuf(t,tag)); s.page.setDefaultTimeout(9000); await s.page.waitForSelector(".maapp"); await s.page.waitForSelector("[data-anker=ma-tab-heute]"); await s.ruhig(8000,500); s.page.setDefaultTimeout(3500); return s;};
+const tab=async(s,t)=>{ await s.page.evaluate((x)=>document.querySelector('[data-anker="ma-tab-'+x+'"]').click(),t); await s.page.waitForTimeout(700); await s.ruhig(5000,300); };
+const dlg=(p)=>p.evaluate(()=>{const d=[...document.querySelectorAll('[role=dialog],.modal,.sheet')].filter(e=>e.checkVisibility()).pop();return d?d.innerText.replace(/\n+/g," ~ "):"kein dialog"});
+const toast=(p)=>T(p,'.toast,.toasts > *,[role=alert]');
+const wr=(s)=>{const r=s.schreiben.filter(x=>!/nutzung|messung|stempel/.test(x.pfad)).map(x=>x.pfad.replace("/rest/v1/","")+" "+x.body.slice(0,220)); s.schreiben.length=0; const h=s.http4.splice(0); const k=s.konsole.splice(0); return {schreibt:r, abgelehnt:h, konsole:k};};
+const oeffne=async(s,i)=>{ await s.page.locator('[data-anker="ma-plan-karte"]').nth(i).tap(); await s.page.waitForTimeout(900); };
+const blatt=(p)=>p.evaluate(()=>{const e=document.querySelector('[data-anker="ma-plan-detail"]')||document.querySelector('[data-anker="ma-plan-schicht"]'); return e?e.innerText.replace(/\n+/g," ~ "):"zu"});
+const knopf=async(p,w,n=0)=>{ const l=p.getByRole("button",{name:w}).filter({visible:true}).nth(n); await l.tap(); await p.waitForTimeout(900); };
+const zust=(p)=>p.evaluate(()=>[...document.querySelectorAll('button')].filter(e=>e.checkVisibility()&&/Unterwegs|Vor Ort|Feierabend/.test(e.innerText)).map(e=>e.innerText.replace(/\s+/g," ")+"|"+e.className+"|"+(e.getAttribute("aria-pressed")||"")+"|"+(e.disabled?"aus":"")));

@@ -1,0 +1,254 @@
+{
+ "fichiers": [
+  {
+   "p": "src/modules/abschluss/components/MonatsAbschluss.jsx",
+   "lignes": 591,
+   "lu": "1-591",
+   "note": "Panneau de clôture et de réouverture du mois : points ouverts, photo, écart."
+  },
+  {
+   "p": "src/modules/abschluss/dialogTexte.js",
+   "lignes": 84,
+   "lu": "1-84",
+   "note": "Textes et petites gardes des dialogues de clôture (motif, double tap, mois du formulaire)."
+  },
+  {
+   "p": "src/modules/abschluss/index.js",
+   "lignes": 15,
+   "lu": "1-15",
+   "note": "Ré-exports du module."
+  },
+  {
+   "p": "src/modules/abschluss/lnDokumente1213.js",
+   "lignes": 23,
+   "lu": "1-23",
+   "note": "Donne à la clôture les LN-documents depuis le cache."
+  },
+  {
+   "p": "src/modules/abschluss/logic.js",
+   "lignes": 641,
+   "lu": "1-641",
+   "note": "Points de clôture, photo du mois, écart, vermerk DATEV."
+  },
+  {
+   "p": "src/modules/abschluss/monatUnlesbar.js",
+   "lignes": 52,
+   "lu": "1-52",
+   "note": "Un mois dont l'état n'est pas lu se traite comme clos pour les gestes."
+  },
+  {
+   "p": "src/modules/abschluss/monatVeraendertSchalter.js",
+   "lignes": 48,
+   "lu": "1-48",
+   "note": "Réveille l'onglet Abschluss après une écriture."
+  },
+  {
+   "p": "src/modules/abschluss/monatZuKlartext.js",
+   "lignes": 49,
+   "lu": "1-49",
+   "note": "Dit le refus du mois clos avant de demander un motif."
+  },
+  {
+   "p": "src/modules/abschluss/offen.js",
+   "lignes": 50,
+   "lu": "1-50",
+   "note": "Liste nominative des points ouverts du mois."
+  },
+  {
+   "p": "src/modules/abschluss/repository.js",
+   "lignes": 495,
+   "lu": "1-495",
+   "note": "Fermer et rouvrir un mois, verrou fail-closed, cloches, livres."
+  },
+  {
+   "p": "src/modules/antraege/logic.js",
+   "lignes": 1172,
+   "lu": "1-1172",
+   "note": "Statuts, échéance du 15, droits, Tausch, check-in."
+  },
+  {
+   "p": "src/modules/antraege/repository.js",
+   "lignes": 1845,
+   "lu": "1-1845",
+   "note": "Écritures des Anträge, coupe et reprise d'un Vorschuss, check-ins."
+  },
+  {
+   "p": "src/modules/antraege/vorschussNichtSelbst.js",
+   "lignes": 53,
+   "lu": "1-53",
+   "note": "Personne ne décide son propre Vorschuss."
+  },
+  {
+   "p": "src/lib/export/datev.js",
+   "lignes": 382,
+   "lu": "1-382",
+   "note": "Formats DATEV (date, montant, CSV) et passage des pièces en écritures."
+  },
+  {
+   "p": "src/lib/export/datevBuchungsstapel.js",
+   "lignes": 300,
+   "lu": "1-300",
+   "note": "Fichier EXTF 700 complet et son validateur."
+  },
+  {
+   "p": "src/lib/datevPersonalnr.js",
+   "lignes": 147,
+   "lu": "1-147",
+   "note": "Numéro DATEV d'une personne, garde de saisie et Prüfliste."
+  },
+  {
+   "p": "src/modules/statistik/components/DatevEinstellungen.jsx",
+   "lignes": 77,
+   "lu": "1-77",
+   "note": "Réglages du Buchungsstapel."
+  },
+  {
+   "p": "src/modules/statistik/components/DatevKonten.jsx",
+   "lignes": 45,
+   "lu": "1-45",
+   "note": "Montre les écritures sans compte avant l'export."
+  },
+  {
+   "p": "src/modules/statistik/components/LohnkostenAblage.jsx",
+   "lignes": 95,
+   "lu": "1-95",
+   "note": "Dépôt de l'agrégat des coûts salariaux depuis le Lohn."
+  },
+  {
+   "p": "src/modules/fuhrpark/abzugTuer.js",
+   "lignes": 133,
+   "lu": "1-133",
+   "note": "Le Fuhrpark propose une retenue ou la retire."
+  },
+  {
+   "p": "src/modules/fuhrpark/austrittRueckholung1223.js",
+   "lignes": 76,
+   "lu": "1-76",
+   "note": "Voiture et clé à récupérer chez une personne partie."
+  },
+  {
+   "p": "src/modules/fuhrpark/bussgeld.js",
+   "lignes": 224,
+   "lu": "1-224",
+   "note": "Règles pures de l'amende : conducteur à l'heure, retenue proposable."
+  },
+  {
+   "p": "src/modules/fuhrpark/meineAbzuege.js",
+   "lignes": 16,
+   "lu": "1-16",
+   "note": "Avis de retenue d'un MA, un par retenue."
+  },
+  {
+   "p": "src/modules/unterkunft/kautionSchluessel.js",
+   "lignes": 184,
+   "lu": "1-184",
+   "note": "Kaution, clés et protocoles sur le contrat de l'Unterkunft."
+  },
+  {
+   "p": "src/modules/stammdaten/AustrittPlanBand.jsx",
+   "lignes": 28,
+   "lu": "1-28",
+   "note": "Bande du Wochenplan : libérer les Schichten d'une personne partie."
+  },
+  {
+   "p": "src/modules/stammdaten/austrittLohnGlocke.js",
+   "lignes": 83,
+   "lu": "1-83",
+   "note": "Cloche au Lohn lors d'un départ."
+  },
+  {
+   "p": "src/modules/stammdaten/austrittNachlesen1223.js",
+   "lignes": 10,
+   "lu": "1-10",
+   "note": "Relit les absences après un départ."
+  },
+  {
+   "p": "src/modules/stammdaten/austrittPlan1223.js",
+   "lignes": 62,
+   "lu": "1-62",
+   "note": "Schichten encore tenues par une personne partie : cloche et geste."
+  }
+ ],
+ "defauts": [
+  {
+   "p": "src/modules/antraege/repository.js:1155",
+   "titre": "Reprendre la coupe d'un Vorschuss change l'Auszahlung d'un mois déjà freigegeben, et la Freigabe reste valable",
+   "cas": "Brutto 2 000 €, coupe 300 € en 11.2026, Lohn freigegeben à 1 700 €. ↩ sur la coupe : accepté. Auszahlung 2 000 €, istFreigegeben = true. La coupe corrigée part ensuite en 12.2026 (novembre est sauté parce que freigegeben).",
+   "attendu": "Même règle que la coupe (10.11 : une paie freigegeben ne change plus) : refus « erst die Freigabe zurücknehmen », ou Freigabe périmée.",
+   "effet": "argent",
+   "combien": "Chaque reprise d'une coupe entre la Freigabe et la clôture du mois. Fréquence réelle non mesurée.",
+   "cle": "hors clé ; joué avec les clés de production (lohn:audit_fix_1208=an, antraege:vorschuss_storno_gleicher_monat=an)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/a-freigabe-storno.mjs -> avant « Auszahlung 1700 | Freigabe gültig: true », après « Auszahlung 2000 | Freigabe gültig: true », coupe corrigée en 2026-12. Calcul par abzuegeJeMitarbeiter + mitAbzuegen sur une ligne de paie inventée. Cause : la porte ne lit que istGeschlossen (l.1186-1192) ; freigabeVeraltet (lohn/repository.js:181) ne compare que le Brutto.",
+   "sur": "certain",
+   "correction": "antraege/repository.js, abzugStornieren : refuser si state:lohnfreigabe[monat|maId] est freigegeben. Aucun montant calculé ne change. kraftstoff/repository.js:2154 (lohnabzugStornieren) a la même forme à la lecture : pas joué, lot 4."
+  },
+  {
+   "p": "src/modules/fuhrpark/abzugTuer.js:55",
+   "titre": "Verrou du mois illisible : la retenue du Fuhrpark glisse d'un mois, ou le refus nomme un mois douze mois plus loin",
+   "cas": "Aucun mois clos, 120 € proposés sur 2026-12. Lecture en erreur puis rétablie : proposition posée sur 2027-01 sans un mot. Lecture en erreur tout du long : « Monat 2027-12 ist geschlossen … Erst den Monatsabschluss oeffnen ».",
+   "attendu": "Dire que l'état du mois n'a pas pu être lu, et ne pas changer de mois.",
+   "effet": "argent",
+   "combien": "Seulement quand state:monatsabschluss ne se lit pas (503, délai) au moment du geste. Rare.",
+   "cle": "lohn:sperre_failclosed=an et fuhrpark:bussgeld_abzug=an (allumées)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/f-verrou-illisible.mjs (erreur de lecture simulée par leseFehlerMelden) -> « mois 2027-01 » et « REFUS: Monat 2027-12 ist geschlossen ». Le catch « lecture illisible : le mois demandé » ne sert plus : istGeschlossen rend true au lieu de lever.",
+   "sur": "certain",
+   "correction": "abzugTuer.js, ersterOffenerMonat et monatsWache : lire abschlussRepository.sperrStand et lever sperreUnbekanntFehler sur « unbekannt ». Aucun montant ne change, le mois de la retenue oui."
+  },
+  {
+   "p": "src/modules/fuhrpark/abzugTuer.js:118",
+   "titre": "RPC en panne : le Fuhrpark retire une retenue que le Lohn a déjà confirmée, et peut la proposer une seconde fois",
+   "cas": "Bußgeld 120 € confirmé par le Lohn en 11.2026. fuhrpark_abzug_entscheid_status échoue : 0 décision lue, retrait accepté, le MA reçoit « es wird nichts abgezogen » alors que la décision reste dans la paie. La proposition retirée, une nouvelle passe ; confirmée elle aussi, 240 € retenus pour 120 €.",
+   "attendu": "Décision illisible = refus de retirer.",
+   "effet": "argent",
+   "combien": "Panne de la RPC au moment du retrait, sur un écran qui montre encore la proposition. Rare ; le double demande en plus une seconde confirmation du Lohn.",
+   "cle": "fuhrpark:bussgeld_abzug=an (allumée)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/d-fuhrpark-rpc.mjs -> RPC ok : retrait REFUSÉ ; RPC en panne : 0 décision, retrait accepté ; nouvelle proposition acceptée après retrait. Les fonctions pures sont jouées ; l'écriture du retrait, le texte au MA et la seconde confirmation sont lus, pas joués.",
+   "sur": "probable",
+   "correction": "fuhrpark/lohnEntscheidung.js : distinguer panne et liste vide pour la porte ; abzugTuer.js refuse quand c'est illisible. Aucun montant calculé ne change."
+  },
+  {
+   "p": "src/modules/antraege/repository.js:1181",
+   "titre": "La reprise d'une coupe désigne la ligne par son rang : un écran périmé reprend la coupe suivante",
+   "cas": "Coupes 100 € (2026-11) et 50 € (2026-12). Deux écrans cliquent ↩ sur « 100 € · 11.2026 ». Le second retire les 50 € de décembre : il ne reste aucune coupe.",
+   "attendu": "Le second clic apprend que la coupe est déjà reprise.",
+   "effet": "argent",
+   "combien": "Vorschuss coupé en deux fois ou plus, deux écrans, ou un second clic après une réponse perdue. Rare.",
+   "cle": "- pour l'écran. Même rang fixe 0 dans lib/vernetzung/wirkung/paieReprise.js:58 et :144 (le Rückgängig reprendrait la plus ancienne coupe, pas la dernière) : lu, pas joué ; vernetzung:wirkung_lohn_1217 absente de stand-prod.json, donc éteinte.",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/b-storno-index.mjs -> après le 1er geste [{2026-12,50}], après le 2e [].",
+   "sur": "certain",
+   "correction": "LohnabzuegeTab.jsx envoie aussi l'horodatage `am` (et le mois) de la ligne ; abzugStornieren refuse si la ligne à ce rang n'est pas celle-là. Aucun montant calculé ne change."
+  },
+  {
+   "p": "src/modules/stammdaten/austrittLohnGlocke.js:76",
+   "titre": "La cloche de départ dit « Lohnmonat bereits abgeschlossen » quand l'état du mois n'a pas pu être lu",
+   "cas": "Départ le 24.12.2026, décembre ouvert, lecture 503 : cloche « kritisch · Austritt in abgeschlossenem Lohnmonat … Bitte den Monat öffnen ».",
+   "attendu": "La phrase prévue pour ce cas : « Der Abschluss-Status des Monats war nicht lesbar ».",
+   "effet": "texte",
+   "combien": "Un départ saisi pendant une panne de lecture. L'écran passe toujours le jour même comme date, et abschluss.laufender_monat_zu=an empêche de fermer le mois courant : depuis cet écran, cette alarme est donc fausse quand elle paraît.",
+   "cle": "lohn:austritt_glocke_1130=an, lohn:sperre_failclosed=an (allumées)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/f-verrou-illisible.mjs, ligne « cloche Austritt »",
+   "sur": "certain",
+   "correction": "austrittLohnGlocke.js, austrittLohnMelden : lire sperrStand, « unbekannt » -> null. Aucun montant ne change."
+  },
+  {
+   "p": "src/modules/unterkunft/kautionSchluessel.js:106",
+   "titre": "Retenue de Kaution proposée au Lohn : un nom tapé à la main sert de maId, et la ligne reste « Entscheidung beim Lohn » pour toujours",
+   "cas": "« Ion Erfunden » tapé pour 80 € : lohnabzugVorschlag = {maId:\"Ion Erfunden\", name:\"Ion Erfunden\", status:\"vorgeschlagen\"}. Avec deux homonymes, le Lohn ne peut pas savoir lequel. Après « annehmen » ou « ablehnen », la ligne du contrat ne change pas.",
+   "attendu": "Choisir une fiche (maId) ; montrer la réponse du Lohn sur la ligne.",
+   "effet": "texte",
+   "combien": "Chaque retenue de Kaution proposée au Lohn. Rien n'est retenu automatiquement : c'est écrit dans la fiche de la clé.",
+   "cle": "unterkunft:kaution_schluessel=an, unterkunft:kaution_lohn_entscheid_1130=an (allumées)",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-3-abschluss-export-antraege/e-ext.mjs (la proposition avec le nom comme maId). Origine : KautionSchluessel.jsx, kautionSenden, champ texte libre. Le statut jamais mis à jour : lu, pas joué (aucun autre écrivain de lohnabzugVorschlag trouvé dans src/, et la fiche décrit une migration qui ne fait que sonner).",
+   "sur": "certain",
+   "correction": "KautionSchluessel.jsx : liste de personnes au lieu du champ libre, et ne plus dire « Entscheidung beim Lohn » après la réponse. Aucun montant ne change."
+  }
+ ],
+ "doutes": [
+  "antraege/repository.js:833 et :505 : vorschussAbziehen et antragBearbeiten ne regardent pas `geloescht`. Joué (c-papierkorb.mjs) : la coupe d'un Antrag à la corbeille est acceptée, le MA lit « 300,00 € wurde … verrechnet », et la paie ne retient rien. Mais aucun composant n'appelle antragLoeschen (seul hooks.js l'expose) : pas de chemin réel trouvé à l'écran.",
+  "datevBuchungsstapel.js:173 : avec une Sachkontenlänge de 5 et les comptes SKR proposés (4 chiffres), le fichier sort avec ok=true alors que pruefeExtf y trouve 4 écarts (joué, e-ext.mjs). Aucun appel à pruefeExtf hors des tests. La Sachkontenlänge réelle de la maison n'est pas connue ; à 4, rien à signaler.",
+  "DatevEinstellungen.jsx : passer de SKR03 à SKR04 puis « Vorschlag für leere Kategorien » garde les comptes SKR03 déjà remplis sous un en-tête 04. Le libellé le dit ; lu, pas joué.",
+  "datevPersonalnr.js:99 : une personne partie et une vivante du même nom peuvent porter le même numéro DATEV sans que la Prüfliste le dise (joué, e-ext.mjs). C'est voulu pour un retour de la même personne ; faux seulement pour deux vrais homonymes.",
+  "kautionSchluessel.js : aucune porte pour annuler une écriture de Kaution mal saisie ; lu, pas joué.",
+  "lohn/fuhrparkAbzug.js (hors liste) : une retenue Fuhrpark confirmée n'a pas de porte de reprise dans ce module, contrairement au Vorschuss et au Kraftstoff ; lu, pas joué, peut-être voulu."
+ ]
+}

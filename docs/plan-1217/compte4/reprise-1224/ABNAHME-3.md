@@ -40,3 +40,7 @@ Quatre feuilles de liste_einlesen ; écran Administrator de rechte_1223 (pas de 
 ## J'attends
 - COORD2 : la pose de 82f72c3a898, c07ba6afb65, 2b6d7cfb330.
 - Le Chef, par COORD4 : le QM doit-il voir la date de la demande d'Urlaub ?
+
+## Dernier ordre de COORD4 (08:50 UTC, avant l'arrêt), pas commencé
+Dans cet ordre : 1. liste_einlesen, les quatre autres feuilles, avec Rückgängig ; 2. vorlesen, comparée clé éteinte ; 3. QM et Leitwerk, autres profils et téléphone. app_ruht : la laisser comme elle est. Administrator au banc : prendre le compte de banc de K7.
+Le « bon » pour ee42844390c est donné à COORD2, A5 et COORD4.

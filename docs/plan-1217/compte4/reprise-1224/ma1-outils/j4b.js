@@ -1,0 +1,9 @@
+const o=[];for(const cut of ["503","leer",""]){const s=await neu("k4"+cut,"heute",390,uhrAuf("09:00"));const p=s.page;p.setDefaultTimeout(9000);let n=0;
+if(cut){await p.context().route(/\/rest\/v1\//,async r=>{const q=r.request();const t=decodeURIComponent(q.url())+" "+(q.postData()||"");if(!/monatsabschluss/i.test(t))return r.fallback();n++;return cut==="503"?r.fulfill({status:503,contentType:"application/json",body:'{"message":"weg"}'}):r.fulfill({status:200,contentType:"application/json",body:"[]"})});await p.reload()}
+await s.ruhig(9000,1200);const alles=()=>p.evaluate(()=>[...document.querySelectorAll("[role=dialog],.sheet,.modal,.toast,.toasts,[role=alert],[class*=mx-sh]")].filter(e=>e.checkVisibility()&&e.innerText).map(e=>e.innerText.replace(/\s+/g," ")).sort((a,b)=>b.length-a.length).slice(0,3).join(" ## ").slice(0,900));
+await p.locator("button").filter({hasText:/^\s*Stunden/}).filter({visible:true}).last().click();await p.waitForTimeout(1500);
+await p.screenshot({path:G+"k4x.png"});await p.getByText("Jetzt nachtragen").filter({visible:true}).first().click();await p.waitForTimeout(1000);
+await p.locator("button").filter({hasText:/Zeiten erfassen/}).filter({visible:true}).last().click();await p.waitForTimeout(1500);
+o.push(cut+" A "+await alles());o.push(await p.evaluate(()=>[...document.querySelectorAll("button,input")].filter(e=>e.checkVisibility()).map(e=>(e.innerText||e.ariaLabel||e.type+":"+e.value)+(e.disabled?"!":"")).slice(-14).join(" / ")));
+try{await p.locator("button").filter({hasText:/speichern|senden|einreichen/i}).filter({visible:true}).last().click()}catch(e){o.push("kein speichern")}await p.waitForTimeout(2500);o.push("  B "+await alles());await p.screenshot({path:G+"k4-"+(cut||"ganz")+".png"});o.push("gekappt "+n);await s.zu&&s.zu()}
+return o.join("\n");
