@@ -60,5 +60,5 @@ function Lage({ lage, drole, goto, oeffnen = null, titel = "Was jetzt zählt" })
         })}
         {(rest > 0 || alle) && lage.faelle.length > ZUERST && <button type="button" className="btn-ghost sm" onClick={() => setAlle(!alle)}>{alle ? tt("Nur die ersten fünf") : `${rest} ${tt(rest === 1 ? "weiterer Fall" : "weitere Fälle")}`}</button>}
   </>);
-  return <GanzUnten anker="statistik.wirtschaft-lage" titel={titel} satz={lage.satz}><div className="wl">{inhalt}</div></GanzUnten>;
+  return <GanzUnten anker="statistik.wirtschaft-lage" titel={titel} satz={lage.satz} zahl={lage.faelle.length} zuerst={lage.faelle[0] && lage.faelle[0].was}><div className="wl">{inhalt}</div></GanzUnten>;
 }

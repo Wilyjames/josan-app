@@ -9,6 +9,8 @@
 une fois et se range, d'abord « Mein Überblick », ensuite la ville (si ce profil l'ouvre). Quelque chose est déjà gardé, même vieux : rien ne part.
 Une ouverture en plein milieu reprend le calcul en route.
 
+Pour qui la ville est ouverte, le catalogue arrive aussi d'avance, en morceaux (`direkt/arbeiter/teileVorab.js`, migration 20261223667000 ; sans elle : rien), au plus une fois par heure, pas en économie de données.
+
 **Coût** : un passage de lecture, une seule fois par compte (de nouveau si ses droits ou la forme changent). Dans un Worker : l'écran reste libre.
 **Écrit** : la lecture gardée de CE compte, par les deux fonctions existantes (`planspiel_fassung_ablegen`, `zwilling_neu_berechnet_ablegen`), comme à l'ouverture. Rien de la paie.
 **Retour** : retirer la clé. **Migration** : aucune. **Droits** : ceux de la session, inchangés.

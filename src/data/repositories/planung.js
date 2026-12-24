@@ -788,7 +788,7 @@ export function planBasis(tag) {
   const p = _basis.get(tag);
   return p ? unpackWeek(p) : null;
 }
-function basisMerken(tag, week, { vomServer = false } = {}) {
+function basisMerken(tag, week, { vomServer = false } = {}) { kundenMerken([week], weekEinsaetze);
   // Wortlaut 532 : une semaine lue ou écrite par les fonctions serveur des
   // tables EST une lecture du serveur ; la garde de fraîcheur du KV ne la
   // concerne pas (elle juge `plan:week:`, que ce chemin ne lit pas).
@@ -1321,9 +1321,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen, je); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
+  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen, je); kundenMerken([...je.values()], weekEinsaetze); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
-import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { kundenMerken } from "../../lib/fristKunde1222.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
 export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
 

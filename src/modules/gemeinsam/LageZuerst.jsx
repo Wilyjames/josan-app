@@ -26,7 +26,7 @@ export default function LageZuerst({ lage, knopf, anker = "lage-zuerst", verweis
   const vorn = lage.faelle.slice(0, HOECHSTENS), mehr = lage.faelle.slice(HOECHSTENS);
   const reihe = (l, ab) => l.map((f, i) => <Fall key={f.id} f={f} erster={ab + i === 0} knopf={knopf} kopf={i === 0 || l[i - 1].gruppe !== f.gruppe} />);
   return (
-    <GanzUnten anker={anker} satz={lage.satz}>
+    <GanzUnten anker={anker} satz={lage.satz} zahl={lage.faelle.length} zuerst={lage.faelle[0] && lage.faelle[0].was}>
         <p data-testid="lage-satz"><b>{lage.satz}</b></p>
         {reihe(vorn, 0)}
         {mehr.length > 0 && <details data-anker="lage-mehr"><summary>{tt("Weitere")} ({mehr.length})</summary>{reihe(mehr, HOECHSTENS)}</details>}
