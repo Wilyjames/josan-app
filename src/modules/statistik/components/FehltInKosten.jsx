@@ -7,7 +7,7 @@ import { ansichtenVon } from "../../../lib/roles.js";
 import { grundText } from "../fehltInKosten1224.js"; import { arbeitgeberText } from "../arbeitgeberAnteil1224.js";
 
 export default function FehltInKosten({ fehlt, drole, goto }) {
-  const { liste = [], satz = null, ohneDatum = 0 } = fehlt || {}; if (!liste.length && !satz && !ohneDatum) return null;
+  const { liste = [], satz = null, ohneDatum = 0, geaendert = [] } = fehlt || {}; if (!liste.length && !satz && !ohneDatum && !geaendert.length) return null;
   const darf = new Set(drole ? ansichtenVon(drole) : []);
   const wort = (view, tab, text, tipp) => (goto && darf.has(view) ? <button type="button" data-ziel={view} title={tt(tipp)} onClick={() => goto(view, tab ? { tab } : undefined)}>{text}</button> : <span>{text}</span>);
   return (
@@ -17,6 +17,7 @@ export default function FehltInKosten({ fehlt, drole, goto }) {
         {tt("Der wirkliche Gewinn kann deshalb niedriger sein.")}</> : null}
       {satz ? <span data-teil="arbeitgeber"> {arbeitgeberText(satz, tt)}</span> : null}
       {ohneDatum ? <span data-teil="ohne-datum"> {wort("statkosten", null, `${ohneDatum} ${tt(ohneDatum === 1 ? "Kostenposition ohne Datum" : "Kostenpositionen ohne Datum")}`, "Kosten öffnen")} {tt(ohneDatum === 1 ? "zählt in jedem Zeitraum." : "zählen in jedem Zeitraum.")}</span> : null}
+      {geaendert.length ? <span data-teil="nach-abschluss"> {tt("Seit dem Abschluss geändert")}: {geaendert.map(([m, n]) => `${m.slice(5)}/${m.slice(0, 4)} (${n} ${tt(n === 1 ? "Kostenposition" : "Kostenpositionen")})`).join(", ")}.</span> : null}
     </p>
   );
 }

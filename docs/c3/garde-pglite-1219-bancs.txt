@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 581, via une aide : 1283, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 584, via une aide : 1285, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -417,7 +417,9 @@ src/__tests__/t39-cron/waisen-stuendlich-pglite.test.js
 src/__tests__/t40/ks-schaetz-glocke-server-pglite.test.js
 src/__tests__/t40/ks-schaetz-waechter-gleich-pglite.test.js
 src/__tests__/t40/ks-schaetz-waechter-kv-gleich-pglite.test.js
+src/__tests__/t40/ks-schaetz-waechter-tabellen-pglite.test.js
 src/__tests__/t40/ks-schaetz-waechter-tor-pglite.test.js
+src/__tests__/t40/ks-schaetz-waechter-uhr-1224-pglite.test.js
 src/__tests__/t41-vw05/vw05-kaskaden-art-pglite.test.js
 src/__tests__/t41/ln-signatur-konto-pglite.test.js
 src/__tests__/t42-sql/d11-backfill-nur-leere-pglite.test.js
@@ -565,6 +567,7 @@ src/modules/fuhrpark/__tests__/fzteam-leer-klartext-2-1119-pglite.test.js
 src/modules/kraftstoff/__tests__/beleg-stellvertretend-berliner-tag-pglite.test.js
 src/modules/kraftstoff/__tests__/beleg-stellvertretend-pglite.test.js
 src/modules/kraftstoff/__tests__/e7-g6-013-zuordnung-status.test.js
+src/modules/ma-design/__tests__/plan-geoeffnet-pglite-1224.test.js
 src/modules/ma/__tests__/ba01-fplan09-ma-bestaetigen.test.js
 src/modules/material/__tests__/k4-qr-neu-erzeugen.test.js
 src/modules/material/__tests__/r35-m1-artikel-code-eindeutig.test.js
@@ -1274,6 +1277,7 @@ src/__tests__/serveur-1224/eigen-teil-pglite.test.js
 src/__tests__/serveur-1224/lot-nur-neues-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-zeilen-pglite.test.js
 src/__tests__/serveur-1224/plan-wochen-text-pglite.test.js
+src/__tests__/serveur-1224/planspiel-lesungen-pglite.test.js
 src/__tests__/serveur-1224/rechte-gleich-pglite.test.js
 src/__tests__/serveur-1224/verlauf-direkt-pglite.test.js
 src/__tests__/serveur-1224/verlauf-fenster-pglite.test.js
@@ -1469,6 +1473,7 @@ src/__tests__/w4/w4-module-je-profil-pglite.test.js
 src/__tests__/w4/w4-rechte-alle-rollen-pglite.test.js
 src/__tests__/w4/w4-rechte-matrix-16-rollen.test.jsx
 src/__tests__/wily-1224/wily-server-pglite.test.js
+src/__tests__/wily-abend-1224/abend-schicht-pglite.test.js
 src/__tests__/z0-nachpruefung-1224/genauer-pglite.test.js
 src/__tests__/z0-nachpruefung-1224/nachpruefung-pglite.test.js
 src/__tests__/z2-auftrag-typ-1224/auftrag-typ-pglite.test.js

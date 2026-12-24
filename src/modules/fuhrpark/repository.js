@@ -1599,7 +1599,7 @@ const kv = {
     const kostenJetzt = patch && !leer(patch.kosten) ? patch.kosten : alt.kosten;
     if (status === "an_leitung" && !(!leer(kostenJetzt) && +kostenJetzt >= 0))
       throw new Error("Zuerst die Kosten schätzen");
-    const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
+    const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten, ...(+patch.kosten !== +(alt.kosten || 0) ? { kostenAm: new Date().toISOString() } : {}) } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
       ...(status ? { panneStatus: status } : {}), ...reparaturFreigabeFelder(patch) };
     await sSet(FUHRPARK_KEY, { ...S, ...(status === "erledigt" && panneWerkstattAn() ? { fahrzeuge: fahrzeugeNachReparatur(S.fahrzeuge, alt.fahrzeugId, alt.id) } : {}), ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });   // Z1 N3 (13.12) : réparée → de nouveau verfuegbar (si encore en Werkstatt pour CETTE panne)
