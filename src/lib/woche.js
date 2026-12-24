@@ -7,7 +7,7 @@ import { psaFor, safeFor } from "./psa.js";
 // Les deux règles vivent hors d'ici parce qu'elles sont lues ailleurs (le
 // repository des tables P1, l'import Excel) ; deux copies auraient divergé au
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
-import { neueSid, sidFuer } from "./schichtId.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js"; var SCHICHTEN_VON_QUELLE; export function schichtenVonQuelleSetzen(f){SCHICHTEN_VON_QUELLE=typeof f==="function"?f:null;}   /* AUDIT A1 : l'ICS lit la personne par son maId — SOURCE injectée par lib/homonymRestMaId.js (`naechsteSchichtenVon`, clé ma:homonym_rest_maid_1121) ; woche.js n'importe ni elle ni backendFlag (graphe inchangé, comme bestaetigtEinRichter) ; sans source ou sans maId : nextShifts par le nom */ const schichtenFuerIcs=(data,name,opt)=>(opt&&opt.maId&&typeof SCHICHTEN_VON_QUELLE==="function"?SCHICHTEN_VON_QUELLE(data,name,opt.maId,new Date(0),true):nextShifts(data,name,new Date(0),true));   // M8 n°753 (ics:alt_uid_bereinigung_1122)
+import { neueSid, sidFuer } from "./schichtId.js"; import { mitZelleSid } from "./zelleSid1224.js"; import { schalterAn as schalterKarteAn } from "./schalterKarte.js"; var SCHICHTEN_VON_QUELLE; export function schichtenVonQuelleSetzen(f){SCHICHTEN_VON_QUELLE=typeof f==="function"?f:null;}   /* AUDIT A1 : l'ICS lit la personne par son maId — SOURCE injectée par lib/homonymRestMaId.js (`naechsteSchichtenVon`, clé ma:homonym_rest_maid_1121) ; woche.js n'importe ni elle ni backendFlag (graphe inchangé, comme bestaetigtEinRichter) ; sans source ou sans maId : nextShifts par le nom */ const schichtenFuerIcs=(data,name,opt)=>(opt&&opt.maId&&typeof SCHICHTEN_VON_QUELLE==="function"?SCHICHTEN_VON_QUELLE(data,name,opt.maId,new Date(0),true):nextShifts(data,name,new Date(0),true));   // M8 n°753 (ics:alt_uid_bereinigung_1122)
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant, tagZaehltAlsBaustellentag, tagMitPersonenSichtbarAn, tagNurMitPersonen } from "./tagMarken.js";
 // 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
@@ -784,7 +784,7 @@ export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effekt
 // (module neutre, sans paie) ; ce qui vit ICI (netMinutes de la paie, porte de confirmation, constat) lui est injecté : même résultat.
 const WOCHE_UMGEBUNG=Object.freeze({netMinutes:(a,b,c,d)=>netMinutes(a,b,c,d),statusWirkung:(s)=>statusWirkung(s),effektiveZelle,durchfuehrungStatus,istBestandGeschuetzt,torBestaetigt,
   tor:()=>TOR,durchfuehrungGeladen:()=>DURCHFUEHRUNG_GELADEN,nichtDurchgefuehrt:NICHT_DURCHGEFUEHRT,nichtBestaetigt:NICHT_BESTAETIGT,pflichtAb:BESTAETIGUNG_PFLICHT_AB});
-export function weekEinsaetze(week){return ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG));}
+export function weekEinsaetze(week){return mitZelleSid(ficheLauf(()=>weekEinsaetzeKern(week,WOCHE_UMGEBUNG)),week);}   // clé AUS zeitbefund:abrechnung_folgt_schicht_1224 : le sid de la cellule voyage pour la paie
 // ============================================================
 //  HOTFIX 19.11.2026 · « planung:tag_mit_personen_sichtbar_1119 » — LES
 //  EINSÄTZE QUE L'ÉCRAN MONTRE (Lage « Heute im Einsatz », Cockpit).
