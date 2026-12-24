@@ -1953,7 +1953,7 @@ const kv = {
     // disparaît ET le fait qu'il ait existé.
     await spure({ aktion: "schulung_geloescht", akteur: akteur || null, ref: id,
       vorher: alt ? alt.thema : null, nachher: null, grund: g,
-      details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
+      details: alt ? { thema: alt.thema, von: alt.von, mitarbeiterId: alt.mitarbeiterId || null, kosten: alt.kosten,
         papierkorb: true } : null });
     const avisBasis = schulungAbgesagtNotif(alt, g); const [sdWeg] = await Promise.all([sdLesen(), angekuendigtZurueckziehen(id)]); const avisLot = await avisFuerJeden(avisBasis, sdWeg); const avis = await melde(avisLot); await schwesternRaeumen(avisBasis, avisLot, avis); return { id, avis }; /* AUD-D03-G1-004 (04.11.2026) : « Schulung angelegt » restait dans la cloche a cote de « Schulung abgesagt » — l annonce (et ses soeurs de groupe) est retiree */ // T6-G : groupe eclate, chacun sa langue. T5 #8 : dans sa langue. // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
   },
