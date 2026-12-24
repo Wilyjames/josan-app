@@ -203,6 +203,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "6691e3435016df152641e335680fba9d12cd9b8a",   // Réunion avec c2/h104-1224 (bcf34c09662), App.jsx relu : aucune ligne qui ne soit chez l'un des deux parents ; Materialplanung, les deux endroits en conflit : ceux de h104
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
   "88a938327601268e1fafb9e41a0156b4e2e93495",   // A4 24.12 : la correction de la production dans la tête ; un import en double retiré (nichtAllesGeladen était déjà là)
   "c599bba9a8943055de979e85e8b15154abe53cce",   // Suite : 03dd8c42dbb (A4) ; les imports des deux côtés, sans doublon
