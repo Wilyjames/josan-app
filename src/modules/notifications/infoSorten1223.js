@@ -40,6 +40,7 @@ export const SORTEN = Object.freeze({
   chat_nachricht: { tun: "Nachricht lesen", woher: "aus dem Chat" }, dispo_nachricht: { tun: "Nachricht lesen", woher: "aus dem Chat" },
   mitteilung: { tun: "Nachricht lesen", woher: "von der Disposition" }, anschlag: { tun: "Aushang lesen", woher: "vom Schwarzen Brett" },
   // Schicht des Mitarbeiters
+  schicht_morgen_abend: { tun: "nichts, nur zur Information", woher: "aus dem Wochenplan und deinem Auftrag an Wily" },
   schicht_entfernt: { ma: { tun: ENTFAELLT, entfaellt: true }, woher: PLAN }, baustelle_storniert: { ma: { tun: ENTFAELLT, entfaellt: true }, woher: PLAN }, baustelle_geloescht: { ma: { tun: ENTFAELLT, entfaellt: true }, woher: PLAN },
   schicht_uhrzeit_geaendert: { tun: "neue Uhrzeit beachten", woher: PLAN }, schicht_nicht_durchgefuehrt: { tun: "bei der Einsatzleitung melden, wenn das nicht stimmt", woher: "aus der Durchführung" },
   // Aufgaben

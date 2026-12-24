@@ -17,7 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
-import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -117,7 +117,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
     const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;
     return r ? { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, antwort: null, verstanden: f.verstanden, frageStand: standVon(f), ...r } : null;
   }
-  return frageAntworten(f, kontext, welt, jetzt);
+  const r = frageAntworten(f, kontext, welt, jetzt), luecke = ma && r && r.antwort ? nachfrageFuer(f.id, r.antwort) : null; return luecke ? { ...r, antwort: { ...r.antwort, nachfrage: luecke, ...(/^Frag(?:en dazu beantwortet| bei der| im (?:Büro|Chat))/u.test(txt(r.antwort.grenze)) ? { grenze: "" } : {}) } } : r;   // MA-1 24.12 : gelesen und leer, Wily bietet an, das Büro zu fragen
 }
 
 /** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */

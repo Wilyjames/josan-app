@@ -41,7 +41,7 @@ async function jaLesen(o) {
   const frei = kommend.filter((x) => !M.frei || M.frei(x.week)); if (!frei.length) return { halt: "Der Plan für diese Tage ist noch nicht an dich gesendet. Sobald er da ist, kannst du bestätigen.", zeilen: kommend.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
   const stand = await o.lesen.maBestaetigung([...new Map(frei.map((x) => [x.week.tag, x.week])).values()]); if (!stand) return { halt: "Deine Bestätigungen sind gerade nicht gelesen. Es wird nichts gesendet." };
   const status = (x) => (stand.get(x.week.tag) && stand.get(x.week.tag).get(x.e.id) || { st: "offen" }).st; const offen = frei.filter((x) => status(x) !== "bestaetigt" && status(x) !== "abgelehnt");
-  if (!offen.length) return { halt: frei.some((x) => status(x) === "abgelehnt") ? "Diese Schicht hast du abgesagt. Sprich bitte mit der Einsatzleitung." : "Alles ist schon bestätigt.", zeilen: frei.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
+  if (!offen.length) return { halt: frei.some((x) => status(x) === "abgelehnt") ? "Diese Schicht hast du abgesagt. Sprich bitte mit der Einsatzleitung." : "Alles ist schon bestätigt.", fertig: !frei.some((x) => status(x) === "abgelehnt"), zeilen: frei.slice(0, 5).map((x) => ["Schicht", nenn(x)]) };
   const nimm = ganz ? (wann ? offen : offen.filter((x) => x.week.tag === offen[0].week.tag)) : wann ? offen : [offen[0]]; const rest = offen.length - nimm.length;
   return { zeilen: nimm.map((x) => ["Schicht", nenn(x)]), offen: rest > 0 ? [`Danach ${rest === 1 ? "wartet noch 1 Schicht" : `warten noch ${rest} Schichten`} auf deine Antwort.`] : [],
     schritte: nimm.map((x) => ({ porte: MA_TUER.JA, args: { weekTag: x.week.tag, sid: x.e.id }, text: `Bestätigen: ${nenn(x)}` })) };
@@ -61,7 +61,7 @@ async function istLesen(o) {
   const [{ istRueckfrage }, zu] = await Promise.all([o.lesen.maIstRegel(), o.lesen.maMonatZu(monthKey(dayDate(x.week.monday, x.e.tag)))]); if (zu === null) return { halt: "Ob dieser Monat schon abgeschlossen ist, ist gerade nicht gelesen. Es wird nichts gesendet.", zeilen };
   if (zu) return { halt: "Dieser Monat ist abgeschlossen. Eine Korrektur fragst du auf der Schichtkarte bei der Lohnabteilung an.", zeilen };
   if (!M.ist || typeof M.ist !== "object") return { halt: "Deine bisherigen Ist-Zeiten sind nicht gelesen. Es wird nichts gesendet.", zeilen };
-  const alt = M.ist[x.e.id] || null; if (alt && alt.von === von && alt.bis === bis) return { halt: "Diese Zeit ist schon gemeldet.", zeilen }; const frage = istRueckfrage({ von: x.e.von, bis: x.e.bis }, von, bis);
+  const alt = M.ist[x.e.id] || null; if (alt && alt.von === von && alt.bis === bis) return { halt: "Diese Zeit ist schon gemeldet.", fertig: true, zeilen }; const frage = istRueckfrage({ von: x.e.von, bis: x.e.bis }, von, bis);
   const netto = netMinutes(von, bis, dayDate(x.week.monday, x.e.tag));
   return { zeilen: [...zeilen, ["Ohne Pause", `${fmtH(netto)} Stunden`], ...(alt && alt.von ? [["Bisher gemeldet", `${alt.von} bis ${alt.bis}`]] : [])], offen: frage ? [frage] : [], schritt: { porte: MA_TUER.IST, args: { weekTag: x.week.tag, sid: x.e.id, ab: von, bis, alt }, text: "Deine Ist-Zeit melden; die Einsatzleitung prüft sie" } };
 }
