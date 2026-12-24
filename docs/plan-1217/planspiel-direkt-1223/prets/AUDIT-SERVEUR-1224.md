@@ -294,3 +294,12 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - App du téléphone : la CSP du web est posée dans `index.html` au moment de `npx cap sync` / `copy` (crochet `capacitor:copy:before`). Le web ne change pas. Au banc (Chromium) : l'app démarre, l'écran de connexion est là, un code glissé dans la page est refusé.
 - **Avant de publier l'app** : essai sur un vrai iPhone et un Android (connexion, photo, export PDF, notifications). Sur un très vieil Android (WebView), Capacitor glisse son pont en script dans la page : la CSP le bloquerait.
 - Série complète de S3 finie : les échecs restants sont tous aussi rouges sur la base : `agenten-app-kraftstoff`, `design.schrift-einheitlich`, `k436-gemeldet`, `t36/e1-stammdaten`, `app2-c2-montage`, `c2-quellen`, `ma-optionen-1219`, `dokumente-telefon-1224`, `hint-rot-latent-chromium`. Pour les fenêtres qui les tiennent (COORD).
+
+**Z1 · V5, la lecture de plusieurs clés (24.12.)** — `c4/z1-lot-neu-1224` @ 272332d2b44. Pas de migration.
+- La lecture d'une clé demandait déjà « seulement si elle a changé ». La lecture de plusieurs clés reprenait tout, à chaque écran : `state:durchfuehrung` et `state:anwesen` huit fois dans un même parcours, inchangées.
+- Maintenant les deux ont la même garde (`src/lib/nurNeues1224.js`). Le serveur juge toujours la version et le droit de lire.
+
+| `app_state`, même parcours de 13 écrans | Avant | Après |
+|---|---|---|
+| Direction | 2,7 Mo | 0,85 Mo |
+| Einsatzleiter | 1,3 Mo | 0,74 Mo |
