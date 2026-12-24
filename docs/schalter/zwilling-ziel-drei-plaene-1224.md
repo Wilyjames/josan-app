@@ -34,6 +34,10 @@ Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au ch
 
 Matériel dans le même « Ja » (décision COORD 24.12, b) : si le chantier a déjà tourné, ce qu'il a porté alors (par article, la quantité la plus fréquente par jour, jamais un destinataire) est écrit dans le Kasten lui-même (`mat`), par la même écriture ; le même « Rückgängig » enlève tout. L'empreinte du Kasten porte le matériel : modifié entre-temps, le retour refuse au lieu d'effacer en silence. Chantier neuf : rien n'est inventé.
 
+Lit réservé en silence (décision COORD 24.12, c) : `unterkunftBelegen` accepte `still` ; le séjour est écrit et compté, aucune cloche ne part, et les écrans de la personne ne le montrent pas encore (`unterkunft/stilleBetten.js`). « Plan senden » l'annonce à qui vient de recevoir son plan (clé allumée ; éteinte : rien n'est lu). Repris avant l'envoi : la personne n'en sait rien. Si l'annonce est refusée, l'écran nomme les personnes. Avant d'éteindre la clé, envoyer les plans déjà pris : sinon leurs lits restent muets. Preuve : `unterkunft/__tests__/stille-betten-1224.test.js`.
+
+Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
