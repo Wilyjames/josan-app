@@ -52,7 +52,7 @@ const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2}
  *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
  */
 export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
-  if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm || /^(?:oeffnen|zeigen)/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
+  if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm || /^(?:oeffnen|zeigen)|:vorbereitet$/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
  
   if (/\b(?:dem|der)\s+fahrer(?:in)?\b/iu.test(s) && !/\bder\s+fahrer\s+(?:und|oder)/iu.test(s) && (b.auftrag.schritte || []).filter((x) => x && x.args && /^ma:/u.test(txt(x.args.an))).length > 1) return { art: "empfaenger", text: "Du meinst eine Person, ich habe mehrere gefunden." };
   if (NACHRICHT(b)) {

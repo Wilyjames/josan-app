@@ -11,9 +11,10 @@ import { RECHTE_GESTEN, rechteTueren } from "./geldRechte.js";
 import { NAMEN_GESTEN, namenTueren } from "./geldNamen.js";
 import { SYSTEM_GESTEN, systemTueren } from "./geldSystem.js";
 import { NACHWEIS_GESTEN, nachweisTueren } from "./geldNachweis.js";
+import { BUERO_STD_GESTEN, BUERO_STD_LESEN, bueroStdTueren } from "./bueroStunden.js";
 
-export const GELD_GESTEN = Object.freeze([...PERSONEN_GESTEN, ...LOHN_GESTEN, ...LOHN5_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
+export const GELD_GESTEN = Object.freeze([...BUERO_STD_GESTEN, ...PERSONEN_GESTEN, ...LOHN_GESTEN, ...LOHN5_GESTEN, ...PLAN_GESTEN, ...KRAFT_GESTEN, ...KOSTEN_GESTEN, ...MONAT_GESTEN, ...RECHTE_GESTEN, ...NAMEN_GESTEN, ...SYSTEM_GESTEN, ...NACHWEIS_GESTEN]);
 /** Les lectures vraies sont dans chaque geste ; un banc peut en poser d'autres par `lesen`. */
-export const GELD_LESEN = Object.freeze({});
+export const GELD_LESEN = Object.freeze({ ...BUERO_STD_LESEN });
 /** tueren : celles de l'hôte (gehZu, sende …). */
-export const geldTueren = () => ({ ...personenTueren(), ...lohnTueren(), ...lohn5Tueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren() });
+export const geldTueren = () => ({ ...bueroStdTueren(), ...personenTueren(), ...lohnTueren(), ...lohn5Tueren(), ...planTueren(), ...kraftTueren(), ...kostenTueren(), ...monatTueren(), ...rechteTueren(), ...namenTueren(), ...systemTueren(), ...nachweisTueren() });
