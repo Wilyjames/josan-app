@@ -1,0 +1,50 @@
+// ============================================================
+//  MA-3 · 24.12.2026 (N7, F2) — LE « JA » DONNÉ À WILY SANS RÉSEAU ATTEND SUR LE TÉLÉPHONE ET PART SEUL.
+//  Mesuré au banc (360, app du Mitarbeiter) : réseau coupé au moment du « Ja », Wily disait « Es wurde nichts ausgeführt », la barre au-dessus
+//  « Deine Eingaben werden gespeichert und später gesendet », et rien ne partait au retour : la personne devait revenir et redire oui.
+//  Ici : l'ordre préparé est gardé (lib/warteliste.js, sous le compte), avec son jeton (`ruf`) : le serveur ne le donne qu'une fois, même après une
+//  réponse perdue ou l'app fermée. Au retour du réseau il passe par les MÊMES portes, qui relisent et jugent. Un refus se dit, avec son motif.
+//  Seulement les gestes de la personne dans son app (voll1224/maTueren.js) ; le Tankbeleg non : il demande de choisir une photo.
+//  Clé ma:zwei_geraete_1224 (docs/schalter/ma-zwei-geraete-1224.md), AUS : rien n'est gardé, le refus d'hier.
+// ============================================================
+import { warteliste } from "../../lib/warteliste.js";
+import { zweiGeraeteAn } from "../../lib/zweiGeraete1224.js";
+import { gefallenerSchritt, laufOffen, auftragAusfuehren, SCHRITT_STAND } from "../../lib/assistent/auftragLauf.js";
+import { WARTET_AUF_NETZ } from "../../lib/assistent/antwortFehlt.js";
+import { ausstehendeSchreibungen } from "../../lib/storage.js";
+import { laufMelden, laufNehmen, laufRuf, NEHMEN_REFUS } from "./handelnKonto.js";
+
+export const JA_WARTET = "josan:wily:ja:warten:";
+/** Une réponse est là : { id, titel, lauf }. La carte du fil et l'écran l'écoutent. */
+export const JA_DA = "josan:wily-ja";
+const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "logEreignis"]);
+
+/** Peut-il attendre ? Tous ses pas sont des gestes de la personne. */
+export const kannWarten = (auftrag) => !!auftrag && Array.isArray(auftrag.schritte) && auftrag.schritte.length > 0 && auftrag.schritte.every((s) => !!s && TUEREN.has(s.porte));
+/** Le compte rendu tant que l'ordre attend : les mots que l'app a déjà. */
+export const wartetLauf = (auftrag) => ({ ok: false, refus: null, auftragId: null, bericht: [{ porte: auftrag.schritte[0].porte, text: auftrag.schritte[0].text, stand: SCHRITT_STAND.WARTET, refus: WARTET_AUF_NETZ }], rueckgaengig: [] });
+export const grundVon = (lauf) => { const g = gefallenerSchritt(lauf && lauf.bericht); return lauf && lauf.ok ? null : (g && g.refus && g.refus.text) || (lauf && lauf.refus && lauf.refus.text) || null; };
+
+let host = null;   // { tueren, akteur, speicher } : l'app du Mitarbeiter, tant qu'elle est ouverte (JaWarten1224.jsx)
+export const jaHostSetzen = (h) => { host = h; };
+const keinNetz = () => Object.assign(new Error("Failed to fetch"), { frist: true });
+async function senden({ id, ruf, auftrag, frage }) {
+  const h = host; if (!h) throw keinNetz();
+  laufRuf(id, ruf); const nein = await laufNehmen(id, auftrag.titel);
+  if (nein && nein.code === NEHMEN_REFUS.stumm.code) throw keinNetz();
+  let lauf;
+  if (nein) lauf = { ok: false, refus: nein, bericht: [], rueckgaengig: [] };
+  else {
+    lauf = await auftragAusfuehren(auftrag, { akteur: h.akteur, tueren: h.tueren, speicher: h.speicher || null, frage, wahl: true, ausstand: () => ausstehendeSchreibungen() });
+    if (!laufOffen(lauf)) laufMelden(id, lauf.ok, grundVon(lauf));
+  }
+  try { window.dispatchEvent(new CustomEvent(JA_DA, { detail: { id, titel: auftrag.titel, lauf } })); } catch { /* sans fenêtre */ }
+  return { lauf };
+}
+export const jaWarten = warteliste({ vor: JA_WARTET, verzug: 3000, karte: true, senden });
+
+/** Après un « Ja » que le serveur n'a pas entendu : gardé → le compte rendu « wartet auf Netz » ; sinon null (le refus d'hier). */
+export async function jaBehalten({ id, auftrag, frage = null }) {
+  if (!zweiGeraeteAn() || !host || !id || !kannWarten(auftrag)) return null;
+  try { const r = await jaWarten.sendenOderWarten({ id, ruf: laufRuf(id), auftrag: { id: auftrag.id || null, titel: auftrag.titel, stufe: auftrag.stufe || null, schritte: auftrag.schritte }, frage }); return r && r.wartet ? wartetLauf(auftrag) : r && r.lauf ? r.lauf : null; } catch { return null; }
+}
