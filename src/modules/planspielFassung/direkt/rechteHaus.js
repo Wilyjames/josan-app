@@ -10,14 +10,16 @@ const NUR_LEITUNG = new Set(['Zurückgezogene Erinnerungen', 'Letzter Durchgang 
 const rein = (t) => String(t || '').replace(/:\s*nicht gelesen\.?$/i, '').trim()
 
 /** Pur. `worte` : nom de source → mot (lesen/…/_w3.js) ; `schirme` : nom de source → écrans ; `quellen` : maison → ses sources. → (texte, maison) ⇒ vrai si CE profil n'a pas le droit.
+ *  `gesperrt` : les sources qu'aucun écran n'ouvre et que le serveur refuse à CETTE personne (le Verbandbuch : droit lesen.verbandbuch).
  *  Avec la maison, un mot ne compte que si elle lit cette source : le même mot peut venir d'une autre lecture, et serait alors une panne. */
-export function verdecktNeu({ profil, ansichten, kategorien, worte = {}, schirme = {}, quellen = {} }) {
+export function verdecktNeu({ profil, ansichten, kategorien, worte = {}, schirme = {}, quellen = {}, gesperrt = [] }) {
   if (LEITUNG.includes(profil) || !Array.isArray(ansichten)) return () => false
   const von = new Map(Object.entries(worte).map(([k, w]) => [w, k]))
   const je = new Map(Object.entries(worte).filter(([k]) => Array.isArray(schirme[k])).map(([k, w]) => [w, schirme[k]]))
   return (text, haus) => {
     const w = rein(text), s = SCHIRM[w] || je.get(w)
     if (NUR_LEITUNG.has(w)) return true
+    if (gesperrt.includes(von.get(w))) return typeof haus !== 'string' || (quellen[haus] || []).includes(von.get(w))   // sans écran à elle : le droit de la personne (Verbandbuch)
     if (!SCHIRM[w] && typeof haus === 'string' && !(quellen[haus] || []).includes(KATEGORIE[w] ? 'belege' : von.get(w))) return false
     if (KATEGORIE[w]) return !ansichten.includes('datencenter') || (Array.isArray(kategorien) && !kategorien.includes(KATEGORIE[w]))
     return !!s && !s.some((x) => ansichten.includes(x))
@@ -26,8 +28,8 @@ export function verdecktNeu({ profil, ansichten, kategorien, worte = {}, schirme
 /** Avec les règles de l'app. Une règle pas chargée : rien n'est dit caché. */
 export async function verdecktLesen(profil) {
   try {
-    const [R, D, W, L] = await Promise.all([import('../../../lib/roles.js'), import('../../datencenter/logic.js'), import('../../planspiel1215/lesen/innen/modell1222/domaenen/_w3.js'), import('../../planspiel1215/host/innenW3Lesen1222.js')])
-    return verdecktNeu({ profil, ansichten: R.ansichtenVon(profil), kategorien: D.sichtbareKategorien(profil), worte: W.WORT, schirme: L.W3_ANSICHTEN, quellen: L.W3_QUELLEN })
+    const [R, D, W, L, V] = await Promise.all([import('../../../lib/roles.js'), import('../../datencenter/logic.js'), import('../../planspiel1215/lesen/innen/modell1222/domaenen/_w3.js'), import('../../planspiel1215/host/innenW3Lesen1222.js'), import('../../../lib/refusVorab1218.js')])
+    return verdecktNeu({ profil, ansichten: R.ansichtenVon(profil), kategorien: D.sichtbareKategorien(profil), worte: W.WORT, schirme: L.W3_ANSICHTEN, quellen: L.W3_QUELLEN, gesperrt: V.vorabOffen(V.REGEL.VERBANDBUCH, true) ? [] : ['unfaelle'] })
   } catch { return () => false }
 }
 /** Les manques d'une maison, séparés : { ng: la panne, satz: « A, B: für dein Profil nicht sichtbar. » ou null }. */
