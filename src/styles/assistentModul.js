@@ -59,6 +59,7 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block-t{display:flex;align-items:baseline;gap:6px;margin:0 0 4px;padding:0;border:0;font-size:12.5px;line-height:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block-t .ja-zahl.ja-zahl{display:inline;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;font-size:12.5px;line-height:18px;font-weight:600;color:var(--tx-muted)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block-t .ja-zahl.ja-zahl::before{content:none}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block .ja-satz .ja-satz-w{color:var(--tx-muted)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block .ja-satz{max-width:none;margin:0;padding:9px 0;border-top:1px solid var(--linie-weich);font-size:14px;line-height:21px;font-weight:400;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block :is(.ja-karten,.ja-namen){max-height:none;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-block .ja-karten{display:block;margin:0}
@@ -86,10 +87,11 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-hinweise .ja-hinweis{max-width:72ch;margin:0;font-size:14px;line-height:21px;color:var(--tx-body)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-rueck{gap:8px;margin:0;padding:0;border:0}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-rueck .ja-rueck-t{margin:0;font-size:15px;line-height:20px;font-weight:600}
-.shell .ja.ja.ja.ja.ja .ja-chip:not(.ja-vst-chip,.ja-woher *){min-height:36px;padding:0 14px;border:1px solid var(--linie);border-radius:8px;font-size:14px;line-height:21px;font-weight:500;color:var(--tinte)}
+.shell .ja.ja.ja.ja.ja .ja-chip:not(.ja-vst-chip,.ja-woher *){min-height:36px;padding:0 14px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);box-shadow:none;font-size:14px;line-height:21px;font-weight:500;color:var(--tinte)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort:not(.ja-art-praezisierung) .ja-rueck[data-anker="assistent.rueckfrage"] .ja-chips>.ja-chip:first-child{border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab) .ja-gesten{gap:8px;margin:4px 0 0;padding:0;border:0}
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab,.ja-faden) .ja-btn.ja-btn{min-height:40px;padding:0 16px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);box-shadow:none;font-size:14px;line-height:21px;font-weight:600;color:var(--tinte)}
-.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled),.shell .ja.ja.ja.ja.ja section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border-color:var(--tinte);background:var(--tinte);color:var(--flaeche)}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled),.shell .ja.ja.ja.ja.ja section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
 .shell .ja.ja.ja.ja.ja section.jab.jab{display:flex;flex-direction:column;gap:12px}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-t{margin:0;font-size:18px;line-height:26px;font-weight:650;letter-spacing:-.01em;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-sub{margin:0;padding:0;font-size:12.5px;line-height:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
