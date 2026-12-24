@@ -68,7 +68,7 @@ describe("Klärung je Person", () => {
     expect(lohnZeileVorab(SD, { name: N, maId: "k1" }, { monat: M, faelle })).toMatch(/Klärung/);
   });
   it("der Schirm : Kandidaten tragen die Nummer, der andere bleibt vorgeschlagen, gleiche Namen sind unterscheidbar", async () => {
-    const e = (id, maId) => ({ id, maId, name: N, datum: "2026-08-04", baustelle: "Teststadt", unbestaetigt: true });
+    const e = (id, maId) => ({ id, maId, name: N, date: "2026-08-04", baustelle: "Teststadt", unbestaetigt: true });
     const plan = [e("e1", "k1"), e("e2", "k2")];
     const kand = klaerungsKandidaten(plan, M); expect(kand.map((k) => k.maId).sort()).toEqual(["k1", "k2"]);
     expect(fallAuswahl(SD).map((x) => x.wert)).toEqual(["#k1", "#k2", "Sascha Probe"]);
