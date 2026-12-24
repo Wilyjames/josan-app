@@ -3,7 +3,7 @@
 // navigateur l'écrit « CORS », parce que leur refus arrive sans l'en-tête. L'écran retenait alors « introuvable » comme si la carte avait répondu :
 // l'analyse notait un problème « Adresse prüfen » et envoyait une cloche à la Verwaltung pour chaque personne, alors que l'adresse est bonne.
 // Ici : `null` (« aucune carte ne la connaît ») seulement quand les sources ont RÉPONDU ; un refus ne dit rien, l'adresse reste à demander.
-import { geocodeMitGrund } from "../../lib/geo.js";
+import { geocodeMitGrund } from "../../lib/geo.js"; import { karteRuhigAn } from "../../lib/kartenRuhe1224.js";
 
 /** Après autant de refus d'affilée, la carte ne répond pas maintenant : on n'insiste pas (chaque adresse coûte jusqu'à trois demandes). */
 export const STUMM_MAX = 3;
@@ -14,7 +14,7 @@ export async function adressenOrten(adressen, { bekannt = () => false, fund, leb
     if (folge >= STUMM_MAX) { stumm++; continue; }
     const r = await frage(a).catch(() => ({ punkt: null, grund: "netz" }));
     if (!lebt()) return null;
-    if (!r.punkt && r.grund) { stumm++; folge++; continue; }
+    if (!r.punkt && r.grund) { stumm++; folge = r.beantwortet && karteRuhigAn() ? 0 : folge + 1; continue; }   // une carte a répondu, l'autre refuse : les adresses suivantes se demandent encore (sinon trois adresses vagues arrêtaient tout)
     folge = 0; fund(a, r.punkt || null);
   }
   return stumm;
