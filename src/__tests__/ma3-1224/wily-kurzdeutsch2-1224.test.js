@@ -1,4 +1,4 @@
-// MA-3 (24.12.2026) — Zweite Liste : 365 neue Sätze, wie sie auf der Baustelle fallen. « Feierabend vergessen » ist kein Feierabend, « Quittung kommt später » keine Verspätung.
+// MA-3 (24.12.2026) — Zweite Liste : 495 neue Sätze, wie sie auf der Baustelle fallen. « Feierabend vergessen » ist kein Feierabend, « Quittung kommt später » keine Verspätung.
 import { it, expect, vi, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { PROD } from "../josan-handeln-1223/browser/prod-karte.js";
 const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
 
@@ -128,8 +128,53 @@ const SAETZE = [
   ["beton kommt nicht", "ma_problem"], ["ln foto ist unscharf neu machen", "ma_nachricht"], ["passt alles für nächste woche", "ma_ja"],
   ["geht montag nicht aber dienstag", "ma_nachricht"], ["nee mach ich nicht den tausch", "ma_nachricht"], ["bin dabei am samstag", "ma_ja"],
   ["handy leer melde mich später", "ma_nachricht"], ["brauch neue visitenkarten", "ma_anliegen"],
+  ["heute früh angefangen schon um fünf", "ma_ist"], ["bin um vier fertig geworden", "ma_ist"], ["meine zeit von gestern stimmt net war länger", "ma_nachricht"],
+  ["schreib mir den samstag gut", "ma_nachricht"], ["pause von 12 bis 12.30", "ma_nachricht"], ["hab doppelschicht gemacht", "ma_nachricht"],
+  ["freitag brauch ich frei für umzug", "ma_urlaub"], ["urlaub ende januar eine woche", "ma_anliegen"], ["mach meinen urlaubsantrag rückgängig", "ma_antrag_weg"],
+  ["bin positiv getestet corona", "ma_krank"], ["migräne heute geht nix", "ma_krank"], ["kind im krankenhaus komme nicht", "ma_nachricht"],
+  ["hab mich beim heben verletzt", "ma_unfall"], ["schein vom arzt hab ich fotografiert", "ma_schein"], ["montag früh kann ich erst um neun", "ma_nachricht"],
+  ["übernehm gern noch eine schicht diese woche", "ma_nachricht"], ["sonntag lieber nicht arbeiten", "ma_nachricht"], ["bestätigt für dienstag", "ma_ja"],
+  ["dienstag abgelehnt bitte", "ma_nachricht"], ["eva will mit mir tauschen ich sag ja", "ma_nachricht"], ["kann jemand für mich einspringen am 30.", "ma_nachricht"],
+  ["finde keinen parkplatz komm gleich", "ma_nachricht"], ["zug steht auf der strecke halbe stunde", "ma_nachricht"], ["bin schon auf der baustelle", "ma_vorort"],
+  ["bus fährt ohne mich los", "ma_fahrt_problem"], ["tor geht nicht auf code falsch", "ma_problem"], ["bahn hat gesperrt wir warten", "ma_nachricht"],
+  ["arbeit gestoppt wegen zug", "ma_nachricht"], ["gleis ist noch befahren", "ma_problem"], ["kollege geht ins gleis ohne schutz", "ma_problem"],
+  ["schutzhelm gebrochen", "ma_nachricht"], ["regenjacke undicht", "ma_anliegen"], ["akkus sind alle bitte neue", "ma_anliegen"],
+  ["zehn pylonen angekommen nicht zwanzig", "ma_nachricht"], ["taschenlampe geklaut worden", "ma_nachricht"], ["diesel für den generator ist leer", "ma_problem"],
+  ["habe 35 euro 20 getankt", "ma_beleg"], ["quittung verlegt", "ma_nachricht"], ["tank voll gemacht mit eigener karte", "ma_nachricht"],
+  ["hätte gern 100 euro voraus", "ma_vorschuss"], ["lohn kam zu spät", "ma_nachricht"], ["urlaubsgeld nicht bekommen", "ma_nachricht"],
+  ["auto verliert öl", "ma_panne"], ["windschutzscheibe riss", "ma_panne"], ["bus hat tüv im januar", "ma_panne"],
+  ["bin gegen einen pfosten gefahren", "ma_panne"], ["zimmer ohne strom", "ma_unterkunft"], ["matratze kaputt", "ma_unterkunft"],
+  ["putzfrau war nicht da", "ma_unterkunft"], ["adresse geändert neue straße ist musterweg 9", "ma_daten"], ["meine nummer ist nicht mehr aktuell", "ma_daten"],
+  ["schreib udo bring das kabel mit", "ma_kollege"], ["gruppe informieren start ist um 7", "ma_nachricht"], ["sag dem chef danke für den vorschuss", "ma_nachricht"],
+  ["war heute nur zwei stunden da dann heim", "ma_nachricht"], ["hab am mittwoch durchgemacht bis 20 uhr", "ma_nachricht"], ["zeiterfassung hat nicht geklappt gestern", "ma_nachricht"],
+  ["bekomm ich den feiertag bezahlt", "ma_anliegen"], ["brauch den 9. januar frei", "ma_urlaub"], ["urlaub 2. februar bis 13. februar bitte eintragen", "ma_urlaub"],
+  ["februar urlaub doch lieber eine woche später", "ma_nachricht"], ["liege flach seit gestern", "ma_krank"], ["muss zum zahnarzt morgen früh", "ma_nachricht"],
+  ["frau kriegt baby bin im krankenhaus", "ma_nachricht"], ["bin raus für diese woche", "ma_nachricht"], ["donnerstag bin ich dabei", "ma_ja"],
+  ["freitag passt mir nicht", "ma_nachricht"], ["nächsten samstag kann ich einspringen", "ma_verf_ja"], ["tausch mit bertil hat sich erledigt", "ma_nachricht"],
+  ["habe mich verfahren", "ma_nachricht"], ["mein zug hat 40 minuten verspätung", "ma_spaeter"], ["bin gleich da fünf minuten", "ma_nachricht"],
+  ["gerüst wackelt", "ma_problem"], ["loch im boden neben gleis 4", "ma_problem"], ["bagger hat kabel erwischt", "ma_problem"],
+  ["sipo ist eingeschlafen", "ma_problem"], ["funk ist tot", "ma_problem"], ["warnweste liegt zuhause", "ma_nachricht"],
+  ["handschuhe zerrissen brauche größe 9", "ma_anliegen"], ["signalhorn gebe ich morgen zurück", "ma_nachricht"], ["schaufel ist kaputt gegangen", "ma_anliegen"],
+  ["muss heute tanken 50 euro reichen", "ma_tankgeld"], ["tankbeleg foto kommt gleich 62,30", "ma_beleg"], ["hab den tankzettel weggeworfen", "ma_nachricht"],
+  ["brauche 150 bis zum lohn", "ma_nachricht"], ["auf dem lohnzettel fehlen die nachtstunden", "ma_anliegen"], ["bus riecht nach benzin", "ma_panne"],
+  ["vorne rechts platten", "ma_panne"], ["brauche einen größeren wagen am montag", "ma_auto"], ["im bad ist schimmel", "ma_unterkunft"],
+  ["nebenan ist jede nacht party", "ma_nachricht"], ["komme nicht rein tür code geht nicht", "ma_nachricht"], ["bin nach musterdorf gezogen", "ma_nachricht"],
+  ["notfallkontakt ist jetzt meine schwester 0151 0000006", "ma_daten"], ["schreib eva wir sehen uns morgen", "ma_kollege"], ["sag dem team es geht später los", "ma_team_schreiben"],
+  ["ruf mich mal zurück", "ma_nachricht"], ["schreib auf gleis 3 fertig geschottert", "ma_buch"], ["kunde nimmt die arbeit nicht ab", "ma_nachricht"],
+  ["leistungsnachweis ist unterschrieben", "ma_nachricht"], ["gestern länger gemacht bis halb sechs", "ma_nachricht"], ["hab vergessen mich anzumelden heute morgen", "ma_nachricht"],
+  ["meine stunden vom 23. bitte ändern auf 6 bis 14", "ma_ist"], ["möchte silvester frei haben", "ma_urlaub"], ["kann den urlaub im juni nicht nehmen", "ma_nachricht"],
+  ["bin wieder zuhause vom krankenhaus", "ma_nachricht"], ["komm am donnerstag nur bis mittag", "ma_nachricht"], ["mich nicht einplanen am 6. januar", "ma_nachricht"],
+  ["eva fährt mich", "ma_nachricht"], ["hab kein auto ab montag", "ma_nachricht"], ["fahrgemeinschaft ohne mich diese woche", "ma_fahrt_problem"],
+  ["sitze im zug bin in 15 minuten da", "ma_nachricht"], ["hier brennt eine böschung", "ma_problem"], ["jemand läuft auf den schienen", "ma_problem"],
+  ["mir wurde schwindlig", "ma_krank"], ["helm passt nicht", "ma_anliegen"], ["brauche gehörschutz", "ma_anliegen"],
+  ["wir brauchen mehr licht", "ma_nachricht"], ["habe für 70 euro getankt karte ging nicht", "ma_nachricht"], ["kann ich 200 euro bekommen vorab", "ma_vorschuss"],
+  ["lohnzettel dezember fehlt", "ma_anliegen"], ["falsche steuerklasse auf der abrechnung", "ma_anliegen"], ["licht vorne am bus kaputt", "ma_panne"],
+  ["klodeckel kaputt", "ma_nachricht"], ["neue email ist test@beispiel.de", "ma_anliegen"], ["umgezogen neue adresse folgt", "ma_daten"],
+  ["schreib dem team pause um 10", "ma_team_schreiben"], ["sag udo er hat seine jacke vergessen", "ma_kollege"], ["bautagebuch wetter sonnig 12 grad", "ma_buch"],
+  ["kunde wünscht andere arbeitszeit", "ma_nachricht"],
 ];
 it("jeder Satz findet seine Karte", () => { expect(SAETZE.map(([s]) => [s, lauf(s, w).ziel]).filter((x, i) => x[1] !== `g:${SAETZE[i][1]}`)).toEqual([]); }, 60000);
 it("der gesagte Tag bleibt, auch in den zwei Knöpfen", () => { const r = JSON.stringify(lauf("Ich kann am Montag nicht kommen", w)); expect(r).toContain("du kommst am Montag nicht"); expect(r).not.toContain("heute nicht"); });
 it("ein anderer kommt später : nie « ich komme später » ; wer etwas erzählt, hört nie « Dann melde ich nichts »", () => { for (const s of ["sakra kommt eine stunde später", "udo kommt später", "der bagger kommt zu spät"]) expect(lauf(s, w).ziel, s).toBe("g:ma_nachricht"); for (const s of ["mein kind ist krank ich muss zuhause bleiben", "kollege hat keinen helm auf", "haben heute 200 meter kabel gezogen", "stunden von letzter woche fehlen auf der abrechnung"]) expect(JSON.stringify(lauf(s, w)), s).not.toContain("Dann melde ich nichts"); });
 it("eine Frage bleibt eine Frage", () => { for (const s of ["wo ist der treffpunkt", "wann fange ich morgen an", "wie viel urlaub habe ich noch", "wer fährt morgen mit mir", "habe ich morgen frei", "is my shift tomorrow", "ist mein vorschuss genehmigt", "wer ist mein teamleiter"]) expect(lauf(s, w).ziel, s).not.toMatch(/^g:/u); });
+it("eine Sache ist kein Kollege, ein Schwindel kein verlorenes Material", () => { expect(lauf("kabeltrommel fehlt", w).ziel).not.toBe("g:ma_kollege_fehlt"); expect(lauf("mir wurde schwindlig", w).ziel).toBe("g:ma_krank"); expect(lauf("was ist nächste woche geplant", w).ziel).toBe("ma-f1"); });
