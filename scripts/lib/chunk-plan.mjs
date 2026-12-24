@@ -281,6 +281,7 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },
     { name: "stadt-teile", test: (id) => !!plan.stadt && plan.stadt.has(id), priority: 6 },   // h97b : après geteilt-spaet, il ne prend que les restes
     { name: "demodata", test: (id) => /\/src\/lib\/demo\/[^/]+\.demodata\.js$/.test(norm(id)), priority: 5 },   // CHUNK-PLAN 39 (M2.chef-serveur-2, jeton M4 …rgkb) : les semis de démo en UN fichier (14 → 1), APRÈS geteilt-spaet : il ne prend que les restes
+    { name: "faul-loesen", test: (id) => /\/src\/lib\/zwilling\/loesen\/u-[a-z-]+-tueren\.js$/.test(norm(id).split("?")[0]), priority: 4.5 },   // 25.12.2026 : les portes des boutons du Zwilling ; ausfuehren.js les charge toujours toutes ensemble, au premier appui : un fichier au lieu d'un par domaine
     { name: "faul-klein", test: (id) => FAUL_KLEIN.some((k) => norm(id).endsWith(k)), priority: 4 },   // Q11 (13.12) : 13 petits morceaux à la demande en un fichier (13 → 1), APRÈS demodata : il ne prend que les restes
     ...(exportAn ? [{ name: "vendor-export", test: (id) => VENDOR_EXPORT_MIT.some((k) => norm(id).endsWith(k)), priority: 3 }] : []),   // C3 (17.12) : AN, les modules à la demande des seules bibliothèques d'export, EN DERNIER (ils ne prennent que les restes) : leur morceau propre disparaît
   ];
