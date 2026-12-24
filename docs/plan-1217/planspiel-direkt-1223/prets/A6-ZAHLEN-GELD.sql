@@ -4,7 +4,7 @@
 --   kraftstoff:teil_rueckforderung_1224  personnes avec une demande accordée sur plusieurs trajets (borne haute : seul un trajet tombé compte)
 --   lohn:schon_ausgezahlt_frage_1224     mois rouverts, pas refermés (la question se pose)
 --   lohn:nachtrag_ausgleich_1224         mois fermés AVANT la clé : ils n'ont pas la marque, donc 0 par construction ; on compte les mois fermés
--- Un magasin absent rend « nicht_beurteilbar » = 1, jamais 0.
+-- state:fuelreq absent rend « nicht_beurteilbar » = 1. state:monatsabschluss absent = aucun mois jamais fermé : 0 est alors le vrai nombre.
 begin transaction read only;
 with f as (select (select value::jsonb from public.app_state where key = 'state:fuelreq') j),
 a as (select (select value::jsonb from public.app_state where key = 'state:monatsabschluss') j),
@@ -18,6 +18,6 @@ mon as (select k, v, (coalesce(v ->> 'wiedergeoeffnetAm', '') <> '' and coalesce
   from a, jsonb_each(case jsonb_typeof(j) when 'object' then j else '{}' end) m(k, v) where k ~ '^\d{4}-\d{2}$')
 select 'lohn:abzug_erstattung_1224' schluessel, (select count(*) from abzug) geprueft, 0 sofort_anders, (select count(*) from abzug join saldo using (p) where least(s, frei) >= 0.01) bald_betroffen, (select (j is null)::int from f) nicht_beurteilbar
 union all select 'kraftstoff:teil_rueckforderung_1224', (select count(distinct x ->> 'maId') from f, jsonb_array_elements(coalesce(j -> 'anfragen', '[]')) x), 0, (select count(distinct p) from mehrere), (select (j is null)::int from f)
-union all select 'lohn:schon_ausgezahlt_frage_1224', (select count(*) from mon), 0, (select count(*) from mon where offen_wieder), (select (j is null)::int from a)
-union all select 'lohn:nachtrag_ausgleich_1224', (select count(*) from mon where zu), 0, 0, (select (j is null)::int from a);
+union all select 'lohn:schon_ausgezahlt_frage_1224', (select count(*) from mon), 0, (select count(*) from mon where offen_wieder), 0
+union all select 'lohn:nachtrag_ausgleich_1224', (select count(*) from mon where zu), 0, 0, 0;
 rollback;

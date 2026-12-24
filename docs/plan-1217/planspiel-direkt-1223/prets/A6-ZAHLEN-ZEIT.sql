@@ -4,7 +4,8 @@
 --   personen_anders            : personnes dont les heures payées changent ; mehr / weniger : dans quel sens, par mois (une personne peut être dans les deux)
 --   groesste_differenz_stunden : la plus grande différence d'une personne dans un mois
 --   bald_betroffen             : fiches actives qui partagent leur nom (clés 3 et 4) ; vide = sans objet
---   nicht_beurteilbar          : personnes-jours touchés dont les heures ne se calculent pas sûrement. Une case VIDE = un magasin manque, pas zéro.
+--   nicht_beurteilbar          : personnes-jours touchés dont les heures ne se calculent pas sûrement. Une case VIDE = un magasin manque, pas zéro ; `fehlt` le nomme.
+--   state:monatsabschluss absent = aucun mois n'a jamais été fermé : la lecture continue, tous les mois sont ouverts.
 -- Différence = heures avec la clé moins heures sans : décompte, sinon Ist « ok », sinon plan (0 si la Durchführung attend encore).
 -- LIMITES : (a) pauses de la maison seulement (30/45/60) ; une autre règle ou un autre Stichtag dans les Stammdaten va dans nicht_beurteilbar.
 --   (b) minimum par jour, arrondis en euros et suppléments : pas calculés. (c) un décompte déjà effacé par la suppression d'une copie ne se voit plus.
@@ -137,13 +138,15 @@ with recursive st as (
   select nr, count(distinct person) filter (where d <> 0) anders, count(distinct person) filter (where d > 0) mehr, count(distinct person) filter (where d < 0) weniger, round(coalesce(max(abs(d)), 0) / 60.0, 2) gross
     from pm group by nr
 ), da as (   -- un magasin absent rend des cases vides, jamais zéro
-  select s.nr, s.schluessel, (sd is not null and ma is not null and (select count(*) from roh) > 0
+  select s.nr, s.schluessel, (sd is not null and (select count(*) from roh) > 0
            and case when s.nr < 4 then zb is not null and ist is not null and df is not null else an is not null and c2 is not null and df is not null and ist is not null end) lesbar
     from st, (values (1, 'zeitbefund:abrechnung_trotz_abwesenheit_1224'), (2, 'zeitbefund:abrechnung_folgt_schicht_1224'), (3, 'zeitbefund:abrechnung_homonym_1224'), (4, 'abwesenheit:nach_maid_1224')) s(nr, schluessel)
 )
 select da.schluessel, case when lesbar then (select count(*) from diff where diff.nr = da.nr) end tage_geprueft,
        case when lesbar then coalesce(anders, 0) end personen_anders, case when lesbar then coalesce(mehr, 0) end mehr, case when lesbar then coalesce(weniger, 0) end weniger,
        case when lesbar then coalesce(gross, 0) end groesste_differenz_stunden, case when da.nr >= 3 and (select sd is not null from st) then (select n from homo) end bald_betroffen,
-       case when lesbar then (select count(*) from diff where diff.nr = da.nr and unklar) end nicht_beurteilbar
+       case when lesbar then (select count(*) from diff where diff.nr = da.nr and unklar) end nicht_beurteilbar,
+       (select concat_ws(', ', case when sd is null then 'app:stammdaten' end, case when (select count(*) from roh) = 0 then 'Plan Nov./Dez.' end, case when zb is null then 'state:zeitbefunde' end, case when ist is null then 'state:ist' end,
+          case when df is null then 'state:durchfuehrung' end, case when an is null then 'state:antraege' end, case when c2 is null then 'state:conf2' end, case when ma is null then 'state:monatsabschluss (kein Monat je geschlossen: kein Hindernis)' end) from st) fehlt
   from da left join zahl using (nr) order by da.nr;
 rollback;
