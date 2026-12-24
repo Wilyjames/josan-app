@@ -38,3 +38,10 @@ J5, a8a670e55b1 : Leistungsnachweis et Krankmeldung BON, **Tankbeleg PAS BON**.
 
 ## J'attends
 MA-3 : J1, J8, « Abbrechen » dans Tank · MA-1 : J2, J4 · MA-TELEFON : J3, J6, et où il voyait le défaut du clavier · MA-2 : Tankbeleg de J5 · COORD4 : J7, et à qui vont J9 et la date.
+
+## Arrivé après l'arrêt, PAS JOUÉ
+- MA-3, J1 et J8 : 6bbe5a175eb (`c4/ma3-beleg-ehrlich-1224`, sur ea76396e8d4, aucune clé). À regarder surtout : Vorschuss dans la liste courte d'Anträge, que MA-3 n'a vu qu'en test.
+- MA-3 compte sur a8a670e55b1 pour le Tankbeleg de J5 et a retiré le sien. **Or il est PAS BON chez moi** avec ce sha, app ouverte et app rouverte : le trou n'a donc plus personne.
+- MA-TELEFON a pris J3 et J6.
+- Clavier du chat « Disposition » : MA-TELEFON l'a vu à 320, 360 et 390, hauteur de 780 à 440, avant ea0a2516d69. J'avais joué avant (f9718733a17) et après, à 360 : pas vu dans les deux cas. À rejouer à 320 et 390, champ touché.
+- COORD4 demande de refaire Mitarbeiter et Teamleiter avec `docs/plan-1217/controle/CLES-AVANT-1222-CORRIGE.tsv` (l'« avant » commun, à prendre à la place de ma carte), et de dire ce qui sort de la liste. Déjà connu : « An das Team des Tages » et « Zu den Stundenlöhnen » en sortent. Mes trois lots ne viennent pas de cette erreur : l'Akte vient de `josan:zwilling_eins_1223`, Stunden de `ma:platz_1223`, le Sakra d'un commit sans clé.
