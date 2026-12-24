@@ -159,7 +159,7 @@ describe("B2 · ② aucune lecture légitime perdue", () => {
       expect(v.kostenPositionen, n).toEqual(VERWALTUNG.kostenPositionen);
       expect(v.dokumentTypen, `${n} : les types (sans personne) restent — la question se pose sur eux`)
         // 24.12.2026 (20261223674000, ordre COORD4) : sans dokumente.medizinisch.select, le NOM d'un type médical est « Pflichtuntersuchung » ; tout le reste du type est là.
-        .toEqual(TYPEN.map((t) => (t.kategorie === "medizinisch" ? { ...t, name: "Pflichtuntersuchung" } : t)));
+        .toEqual(TYPEN.map((t) => (!t.kategorie || t.kategorie === "medizinisch" ? { ...t, name: "Pflichtuntersuchung" } : t)));   // sans catégorie : traité comme médical, règle de 20261106120500
     }
   });
 });
