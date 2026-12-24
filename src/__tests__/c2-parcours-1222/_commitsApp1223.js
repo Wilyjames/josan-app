@@ -3,6 +3,8 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "0b75d27e34af157eecd5d49701b380ae26749a15",   // A6, lu le 24.12 : une règle de Zuschlag ne change pas un mois clos ; un import et cinq appels
+  "229b3dcc857184b01b557a24a9449d4144238d5e",   // A6, lu le 24.12 : le dépôt propose le mois passé ; un import et une valeur
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
   "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
   "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
@@ -209,6 +211,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
   "6691e3435016df152641e335680fba9d12cd9b8a",   // A6, lu le 24.12 : réunion de h104 : chaque ligne vient d'un des deux côtés, aucune ligne neuve
+  "a72a65aafc3ba9a0163ba228b5a69028fdfc385a",   // A6, lu le 24.12 : la ligne d'imports porte ceux des deux côtés, rien d'autre
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
   "88a938327601268e1fafb9e41a0156b4e2e93495",   // A4 24.12 : la correction de la production dans la tête ; un import en double retiré (nichtAllesGeladen était déjà là)
   "c599bba9a8943055de979e85e8b15154abe53cce",   // Suite : 03dd8c42dbb (A4) ; les imports des deux côtés, sans doublon

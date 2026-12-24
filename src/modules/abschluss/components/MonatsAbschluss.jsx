@@ -531,12 +531,12 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             allemande neuve serait rendue TELLE QUELLE à un lecteur turc ou
             polonais : `tt()` rend sa clé quand le dictionnaire ne la connaît
             pas, et les deux gardes de la maison le mesurent (le banc n°232 de
-            ce panneau, `i18n.coverage` pour tout `src/`). Les quatre clés
-            employées ici existent déjà dans les cinq langues : « Werksreset
-            ausgeführt » et « Vorher wird ein vollständiges Backup angelegt… »
-            viennent de la carte « Sortie d'usine » (DiagnoseView),
-            « Monat geschlossen » et « offen » de ce panneau même. Le télégramme
-            « geschlossen → offen » dit le fait sans inventer un mot.
+            ce panneau, `i18n.coverage` pour tout `src/`).
+
+            24.12.2026 — LE TÉLÉGRAMME SE LISAIT COMME UN FAIT. « Werksreset
+            ausgeführt: Monat geschlossen → offen » paraissait sous tout mois,
+            aussi après une simple réouverture : l'écran affirmait un reset qui
+            n'a jamais eu lieu. La règle se dit maintenant comme une règle.
 
             ET IL N'EMPLOIE PAS « Monat wieder öffnen », QUI EST UNE PORTE, PAS
             UN FAIT. Cette phrase-là est le libellé du bouton de réouverture, et
@@ -546,8 +546,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             là où il n'y en a pas — et rendrait ces bancs aveugles.
             ============================================================ */}
         <div className="fns" style={{ marginTop: 8, color: lesbar(C.slate) }}>
-          🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
-          {" · "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
+          🏭 {tt("Gut zu wissen: Nach einem Werksreset ist jeder geschlossene Monat wieder offen.")}
+          {" "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
         </div>
       </div>
     </section>

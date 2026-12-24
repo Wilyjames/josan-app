@@ -34,6 +34,8 @@ export function monatGelesen() {
 }
 export const monatRunde = () => runde;
 export function aufMonatGelesen(f) { hoerer.add(f); return () => hoerer.delete(f); }
+/** L'autorité n'a pas pu lire ce mois (sans la clé : la porte de korrekturPruefen s'en sert pour ne pas accuser le profil). */
+export const standFehlt = (monat) => !!monat && offen.has(String(monat).slice(0, 7));
 /** Sans mois : le dernier demandé. */
 export const istUngelesen = (monat) => monatUngelesenAn() && (monat ? offen.has(String(monat).slice(0, 7)) : !!letzter);
 
