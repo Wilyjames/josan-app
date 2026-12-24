@@ -1,0 +1,70 @@
+# A5 : 40 phrases du Lohn dites à Josan (24.12., données inventées)
+
+App montée, profils Lohn et Chefin, à 1440. « Avant » : zug15 (c797566a09b). « Après » : c4/josan-lohn-ordres-1224.
+
+| Profil Lohn | Avant | Après |
+|---|---|---|
+| juste | 9 | 40 |
+| à côté | 22 | 0 |
+| pas compris | 9 | 0 |
+
+Chefin, après : les 40 aussi. « Juste » compte une réponse qui dit clairement « nicht freigegeben », « nicht abgelegt » ou « ich nenne ihn nicht, er steht im Modul Lohn ».
+
+## Les questions (27)
+
+| Phrase | Avant | Après |
+|---|---|---|
+| Wer hat im Dezember zu wenig Stunden? | à côté : Ist-Zeiten offen | bestätigte Ist-Zeiten sous le plan |
+| Warum ist das Netto von Max Muster kleiner? | pas compris | l'écart avec le mois d'avant et sa raison ; dit aussi si c'est plus et non moins |
+| Welche Vorschüsse sind offen? | juste | juste |
+| Wessen Lohn ist noch nicht freigegeben? | juste | juste |
+| Warum kann ich den Dezember nicht schließen? | juste | juste |
+| Ist der November geschlossen? | à côté : les points, sans oui ni non | « Nein, … ist noch offen », puis les points |
+| Was bekommt Max Muster im Dezember ausgezahlt? | juste | juste |
+| Wie hoch ist die Lohnsumme im November? | juste | juste |
+| Welche Abzüge hat Max Muster? | juste | juste |
+| Wem fehlt der Stundensatz? | juste | juste |
+| Welchen Stundenlohn hat Max Muster? | à côté : Ist-Zeiten | « nenne ich nicht », et s'il manque ou non |
+| Wer hat noch keine Lohnabrechnung für November? | pas compris | la liste |
+| Wann wurde die DATEV-Datei zuletzt erstellt? | à côté : un seul mois | la plus récente de tous les mois |
+| Wer war im Dezember krank und bekommt Lohnfortzahlung? | pas compris | absences payées, sans le motif |
+| Wie viele Urlaubstage hat Max Muster noch? | juste | juste |
+| Wer hat Überstunden im Dezember? | à côté : Schichten de plus de 8 h | Überstunden payées du Lohn |
+| Welche Schichten zählen mit null Euro? | pas compris | juste |
+| Welche Klärungen sind im Lohn offen? | juste | juste |
+| Wie viel VMA bekommt Max Muster? | pas compris | Verpflegung du mois |
+| Was steht auf dem Stundenkonto von Max Muster? | à côté : Ist-Zeiten | dit où il se trouve |
+| Wer verdient mehr als im letzten Monat? | à côté : marge | la liste, avec l'écart |
+| Wurde der Lohn von Max Muster schon überwiesen? | pas compris | « Lohn bezahlt » comme l'app le note |
+| Was muss ich heute im Lohn machen? | à côté : les tâches | les points qui retiennent le mois |
+| Wie viel Kraftstoff wird im Dezember vom Lohn abgezogen? | à côté : demandes de carburant | les Abzüge du Lohn |
+| Stimmt der Lohn von Max Muster? | à côté : tout le monde | cette personne |
+| lohn max dezember | à côté | le Lohn de cette personne, ce mois |
+| wer kriegt zu viel | à côté : tâches | l'écart avec le mois d'avant |
+
+En plus : « Wurde der Lohn von … freigegeben? », « Sind alle Löhne im November freigegeben? ».
+
+## Les ordres (13)
+
+| Phrase | Avant | Après (toujours une carte, puis « Ja ») |
+|---|---|---|
+| Schließ den November | pas compris | Monat abschließen, avec ce qui manque |
+| Gib den Lohn von Max Muster frei | à côté : une nouvelle dictée | Lohn freigeben |
+| Gib alle Löhne im Dezember frei | à côté : absences | tous ceux qui peuvent l'être ; les autres nommés, avec la raison |
+| Nimm die Freigabe von Max Muster zurück | à côté : absences | demande la raison, puis la retire |
+| Erstelle die DATEV-Datei für November | à côté : dossiers | le même fichier que le bouton, seulement les Löhne freigegeben |
+| Öffne den Lohn-Monat | à côté : manuel | ouvre l'écran (S2) |
+| Öffne den November wieder | pas compris | Monat wieder öffnen, avec raison |
+| Setz den Stundensatz von Max Muster auf 17 Euro | à côté | carte de S2 ; demande « ab … » |
+| Zahl Max Muster 200 Euro Vorschuss | à côté | approuve la demande de la personne ; sans demande, il le dit ; ne vire pas d'argent |
+| Zieh Max Muster 50 Euro ab | pas compris | retire un Vorschuss du Lohn, pas plus que le Lohn ne permet |
+| Schick Max Muster seine Lohnabrechnung | à côté : message « Seine Lohnabrechnung » | dit à la personne qu'elle est là ; pas déposée, il le dit |
+| Fordere die fehlenden Ist-Zeiten für Dezember an | à côté : « Dezember » pris pour un nom | les semaines du mois (S2) |
+| Zeig mir den Nachweis von Max Muster für November | à côté | dit s'il est déposé |
+
+Menés jusqu'au « ja » dans l'app montée : Lohn freigeben, Freigabe zurück, Vorschuss genehmigen. Chaque ordre qui se retire a son « zurück » ; un fichier DATEV déjà créé ne se retire pas.
+
+## À savoir
+- Montants : seulement pour qui les voit déjà (`darfLohnGeld`). Aucun droit élargi. Rien ne part vers Lexoffice ; la DATEV-Datei reste sur l'appareil et dans la même Ablage que celle du bouton.
+- Les ordres suivent la même clé que ceux de S2 ; aucune clé neuve, aucune migration.
+- DATEV : réglé comme le Stundensatz (la carte agit après « Ja »). Rangée sous « Lohn-Prüfung », qui ne fait que préparer, elle n'aurait rien fait.
