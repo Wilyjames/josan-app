@@ -21,6 +21,8 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 
 - « Was passiert, wenn ich den Urlaub von <Name> genehmige? » : la phrase même de la carte avant le geste (`zwillingFolgen/`), sur les dates de l'Antrag ouvert. Plusieurs Anträge : Wily demande lequel. Aucun : il le dit. Rien n'est genehmigt.
 
+- « Was wäre, wenn <Name> ausfällt? » dans l'assistant : quand quelqu'un peut entrer, la réponse finit par « Soll ich für <Name> am <Datum> in <Baustelle> einen Ersatz suchen? » ; « Mach das » ou « Ja » ouvre la carte d'ordre, qui attend son propre Ja.
+
 ## Ce que la clé ne change pas
 
 Les droits (seul qui ouvre la ville reçoit ces réponses ; un cas qu'un profil ne voit pas n'est pas dit), la paie, l'entête, le menu, la navigation. Rien n'est écrit : « Gerechnet, nicht ausgeführt. » Une lecture qui manque se dit, jamais 0. Demande `josan:zwilling_eins_1223` allumée.

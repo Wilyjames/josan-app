@@ -29,6 +29,13 @@ export const MITARBEITER_ANTRAEGE = {
       const WORT = { eingereicht: "wartet auf Antwort", angenommen: "genehmigt, noch nicht ausgezahlt", ausgezahlt: "genehmigt und ausgezahlt", beleg_erhalten: "ausgezahlt, Beleg ist da", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
       const l = neuZuerst(liste(x.q.maBelege), (a) => a.datum || a.gestellt), was = (a) => `${datum(a.datum) || (datum(a.gestellt) ? `Gestellt am ${datum(a.gestellt)}` : "Ohne Schicht")}${a.ort ? `, ${a.ort}` : ""}: ${WORT[a.status] || "Stand nicht eingetragen"}${a.fehlt ? ", Beleg fehlt" : ""}`;
       if (!l.length) return satz("Du hast keine Tankanfrage gestellt.", [], { ziel: TANK });
+      if (/beleg/i.test(txt(x.f.roh)) && !/anfrage|geld/i.test(txt(x.f.roh))) {   // « Ist mein Tankbeleg angekommen? » (MA-3, 24.12.) : der Beleg, nicht die Anfrage
+        const wo = (a) => [datum(a.datum) || (datum(a.gestellt) ? `Anfrage vom ${datum(a.gestellt)}` : ""), a.ort].filter(Boolean).join(", "), unter = l.find((a) => a.beleg === "unterwegs"), da = l.filter((a) => a.status === "beleg_erhalten" && !a.fehlt && a.beleg !== "unterwegs"), fehlt = l.filter((a) => a.fehlt), fertig = l.filter((a) => a.status === "abgeschlossen" && !a.fehlt);
+        const zeilen = [...fehlt.map((a) => ({ text: `Fehlt noch: ${wo(a) || "ohne Datum"}`, ziel: TANK })), ...da.map((a) => ({ text: `Angekommen, wird geprüft: ${wo(a) || "ohne Datum"}`, ziel: TANK })), ...fertig.slice(0, 3).map((a) => ({ text: `Abgeschlossen: ${wo(a) || "ohne Datum"}`, ziel: TANK }))];
+        if (unter) return satz("Dein Tankbeleg ist noch auf deinem Handy. Er wird gesendet, sobald du Netz hast.", zeilen, { ziel: TANK });
+        const neu = l.find((a) => a.fehlt || da.includes(a) || fertig.includes(a)); if (!neu) return satz("Von dir ist noch kein Tankbeleg da. Es fehlt auch keiner.", [], { ziel: TANK }); const an = wo(neu) ? ` (${wo(neu)})` : "";
+        return satz(neu.fehlt ? `Nein, dein letzter Tankbeleg${an} fehlt noch.` : da.includes(neu) ? `Ja, dein letzter Tankbeleg${an} ist angekommen. Das Büro prüft ihn noch.` : `Ja, deine letzte Tankung${an} ist abgeschlossen. Du musst nichts mehr schicken.`, zeilen, { ziel: TANK, max: 8 });
+      }
       const offen = l.filter((a) => a.status === "eingereicht").length;
       return satz(offen ? `${zahlWort(offen, "Tankanfrage wartet", "Tankanfragen warten")} noch auf Antwort.` : `Deine letzte Tankanfrage: ${WORT[l[0].status] || "Stand nicht eingetragen"}.`, l.slice(0, 8).map((a) => ({ text: was(a), ziel: TANK })), { ziel: TANK });
     },

@@ -15,6 +15,8 @@ Autre langue que l'allemand, ou moteur qui ne se charge pas : la dictée du navi
 
 Mesuré le 24.12. (40 phrases de Josan, voix de synthèse, propre et avec bruit de chantier ; 33 vraies voix) : 25 % de mots faux (27 % dans le bruit), 0,4 s par phrase. Les noms mal entendus sont rapprochés par `lib/assistent/namen1224.js` (clé `josan:namen_1224`), à la porte de la question, pour le texte dit comme pour le texte tapé. Pas de liste de mots donnée au moteur : mesuré, il refuse tout nom absent de son dictionnaire et perd des phrases (9 justes sur 40 au lieu de 16).
 
+Aucun plafond de durée ni de longueur (COORD, 24.12.) : Vosk ferme une phrase de lui-même après 20 s, même au milieu d'un mot ; l'app continue alors d'écouter et met les parties bout à bout. L'ordre finit à la pause.
+
 **Rückweg** : `update public.app_config set value = value - 'josan:stimme_geraet_1224' where key = 'read_from';`
 
 **Banc** : `src/__tests__/stimme-geraet/stimme-geraet.test.js` (le micro, la fin de phrase, le choix du moteur) et `src/__tests__/stimme-geraet-1224/` (le modèle gardé). Les morceaux sont faits par `scripts/stimme/vosk-packen.mjs`.

@@ -17,6 +17,8 @@
 //    à chaque demande, avec la session du moment : rien n'est élargi.
 //  · Une demande lancée d'avance et que l'app n'a pas faite est oubliée et n'est plus lancée.
 //  · Un autre compte, la déconnexion : la fenêtre se vide, la liste de l'autre n'est pas jouée.
+//  Z1 · 24.12.2026 : la liste s'arrêtait à 24 demandes, le démarrage en fait une quarantaine : la fin partait encore en une ou deux vagues de plus. 48 maintenant.
+//  Et elle part dès que la session est là, si CET appareil a lu la clé « an » la dernière fois (data/vorLesenKarte1223.js#vorLesenVorKarte), sans attendre la carte (84 Ko).
 // ============================================================
 import { leseFensterAuf, leseSchluessel } from "../modules/planspielFassung/direkt/leseFenster.js";
 import { aufKanalVerbunden, kanalZustand } from "./kanalstatus.js";
@@ -27,11 +29,13 @@ export const VORLESEN_ABLAGE = "josan:vorlesen1223";
 export const FENSTER_ZU_MS = 15_000;   // au-delà, l'app lit comme hier
 export const MERKEN_MS = 12_000;       // ce que l'app demande dans ce temps est « le démarrage »
 export const KANAL = "app_state_rt", KANAL_GEDULD_MS = 2500, ABLEGEN_NACH_MS = 1500;
-export const HOECHSTENS = 24, ZEICHEN_HOECHSTENS = 24_000, NIE_HOECHSTENS = 60;
+export const HOECHSTENS = 48, ZEICHEN_HOECHSTENS = 36_000, NIE_HOECHSTENS = 60;
 /** Des lectures dont le nom ne suit pas la règle « _lesen ». Chacune est STABLE en base (banc). */
 export const MA_LESER = Object.freeze(["chat_faden_bilanz"]);
 // Jamais retenu sur l'appareil : la photo d'une personne (sa clé porte un nom).
 const NICHT = /foto(:|%3A)/i;
+// La carte et le profil : la porte les demande elle-même, avant tout le reste. Les relancer serait les lire deux fois.
+const PORTE = /^\/(app_config|profiles)\b/;
 // Les droits : l'app les demande avant tout le reste, sans attendre de canal.
 const SOFORT = /\/(rechte_katalog|role_permissions)\b/;
 
@@ -56,7 +60,7 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
   const notieren = (u, o) => {
     if (merkt) try {
       const k = leseSchluessel(u, o, MA_LESER), url = String(u || "");
-      if (k && url.startsWith(wurzel + "/") && !gesehen.has(k) && gesehen.size < HOECHSTENS && !NICHT.test(url + (o && o.body || "")))
+      if (k && url.startsWith(wurzel + "/") && !gesehen.has(k) && gesehen.size < HOECHSTENS && !NICHT.test(url + (o && o.body || "")) && !PORTE.test(url.slice(wurzel.length)))
         gesehen.set(k, { m: String((o && o.method) || "GET").toUpperCase(), u: url.slice(wurzel.length), ...(o && o.body ? { b: o.body } : {}), h: kopfListe(o && o.headers) }), spaeterAblegen();
     } catch { /* noter ne casse jamais une lecture */ }
     return lesen(u, o);
@@ -70,7 +74,7 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
   rest.fetch = notieren;
   const liste = [];
   for (const e of mein.liste.slice(0, HOECHSTENS)) try {
-    if (!e || typeof e.u !== "string" || !e.u.startsWith("/") || !/^(GET|POST)$/.test(e.m)) continue;
+    if (!e || typeof e.u !== "string" || !e.u.startsWith("/") || PORTE.test(e.u) || !/^(GET|POST)$/.test(e.m)) continue;
     const u = wurzel + e.u, o = { method: e.m, headers: Object.fromEntries(e.h || []), ...(e.b ? { body: e.b } : {}) }, k = leseSchluessel(u, o, MA_LESER);
     if (k && !nie.has(kurz(k))) liste.push({ k, u, o, sofort: SOFORT.test(e.u) });   // null : plus une lecture reconnue → jamais lancée d'ici
   } catch { /* une entrée illisible ne retient pas les autres */ }
@@ -88,7 +92,7 @@ export function vorLesenStarten(client, konto, { rolle = letzteRolleLesen(), hoe
   let abo = null;
   try { abo = client.auth.onAuthStateChange((_e, s) => { if (!s || !s.user || s.user.id !== konto) { merkt = false; f.vergessen(); setTimeout(zu, 0); } }).data.subscription; } catch { /* sans auth (banc) */ }
   uhr(fertig, MERKEN_MS); uhr(zu, FENSTER_ZU_MS);
-  return { gespielt: () => gespielt.size, fertig, zu, stand: f.stand };
+  return { gespielt: () => gespielt.size, fertig, zu, aus: () => { merkt = false; clearTimeout(ablage); zu(); }, stand: f.stand };   // aus : la clé vient d'être lue éteinte, rien n'est rangé
 }
 /** La liste quitte l'appareil (clé éteinte). */
 export function vorLesenVergessen(speicher = typeof localStorage === "undefined" ? null : localStorage) { try { if (speicher && speicher.getItem(VORLESEN_ABLAGE) != null) speicher.removeItem(VORLESEN_ABLAGE); } catch { /* fermé */ } }

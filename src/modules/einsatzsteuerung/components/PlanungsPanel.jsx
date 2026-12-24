@@ -263,7 +263,7 @@ export default function PlanungsPanel({
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
   useEffect(() => {   // 24.12 : le Ja donné dans Josan vaut « Alle übernehmen » : ligne par ligne, par la porte de l'écran, jusqu'au premier Nein
     if (!autoFuellen.current || !r || !r.gemessen) return; autoFuellen.current = false;
-    if (!offeneZeilen.length) { jaMelden({ offen: true, text: "Der Plan hat für die offenen Posten niemanden gefunden, der passt." }); return; }
+    if (!offeneZeilen.length) { jaMelden({ offen: true, text: r.zeilen.length ? "Der Plan hat für die offenen Posten niemanden gefunden, der passt." : "Für diese Woche ist nichts offen." }); return; }
     (async () => { const e = await alleBisZumErstenNein(offeneZeilen, (z) => uebernehmen(z, z.vorschlag)); setAlleStopp(e.abgelehnt ? { ...e, r } : null);
       jaMelden(e.abgelehnt ? { offen: true, text: `${e.uebernommen} von ${e.gesamt} Posten sind eingetragen. Beim nächsten hat der Plan Nein gesagt: Er steht dort.` } : { getan: true, text: `${e.uebernommen} ${e.uebernommen === 1 ? "Posten ist" : "Posten sind"} im Plan eingetragen.` }); })();
   }, [r]);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois, quand le brouillon est mesuré

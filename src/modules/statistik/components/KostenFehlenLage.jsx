@@ -12,6 +12,7 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import { kostenFehlenAn, eineZeile } from "../kostenFehlen1224.js";
+import { kostenEintragenAn, kostenListeZeigen, KOSTEN_LISTE_VIEW } from "../kostenEintragen1224.js";
 
 const CSS = `.zkf{margin:12px 0 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .zkf-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;min-width:0}
@@ -53,7 +54,7 @@ export function KostenLageBild({ sicht, auf = false, onAuf = null, geh = null, k
       {auf ? <ul className="zkf-liste">{sicht.zeilen.map((z) => (
         <li key={z.key} data-stand={z.stand}>
           <span className="zkf-wo">{tt(z.name)}</span><span className="zkf-was">{tt(z.text)}</span>
-          {z.stand !== "ungelesen" && geh && kann(z.view) ? <button type="button" className="btn-ghost" data-geste="kosten-fehlen-oeffnen" onClick={() => geh(z.view)}>{tt("Eintragen")}</button> : null}
+          {z.stand !== "ungelesen" && geh && kann(z.view) ? <button type="button" className="btn-ghost" data-geste="kosten-fehlen-oeffnen" onClick={() => geh(z.view, z.key)}>{tt("Eintragen")}</button> : null}
         </li>))}</ul> : null}
     </section>
   </>);
@@ -75,6 +76,8 @@ export default function KostenFehlenLage({ profil = "", geh = null, lesen = null
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [an, profil, lesen]);
   const sicht = useMemo(() => kostenLageSicht(module), [module]), menue = useMemo(() => { try { return ansichtenVon(profil) || []; } catch { return []; } }, [profil]);
+  /** « Eintragen » : die eine Liste zum Eintragen in der Rentabilität (FONCTIONS-1), beim richtigen Bereich ; ohne sie, oder ohne ihren Schirm im Menü, der Schirm des Bereichs. */
+  const hin = geh ? (view, key) => { const liste = kostenEintragenAn() && menue.includes(KOSTEN_LISTE_VIEW) && menue.includes(view); if (liste) kostenListeZeigen(key); geh(liste ? KOSTEN_LISTE_VIEW : view); } : null;
   if (!an) return null;
-  return <KostenLageBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} geh={geh} kann={(v) => menue.includes(v)} />;
+  return <KostenLageBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} geh={hin} kann={(v) => menue.includes(v)} />;
 }

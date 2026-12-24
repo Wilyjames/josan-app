@@ -8,9 +8,10 @@
 //  Un poste que le plan tient par un renfort externe reste une ligne OUVERTE avec sa fonction : aucune personne n'est inventée.
 //  Ce fichier est la part PURE (ce que la carte montre avant le oui) ; les deux portes, qui tirent lib/woche.js, sont dans uebernehmenTuer.js
 //  et ne se chargent qu'au premier oui (`zielPlanTuerenFaul`) : aucun écran V2 n'importe la paie par ce chemin.
-//  Ce que ce geste ne fait pas, et dit : « Plan senden » (les personnes ne sont prévenues que là), lit, véhicule, trajet.
+//  Ce que ce geste ne fait pas, et dit : « Plan senden » (les personnes ne sont prévenues que là), véhicule, trajet. Le lit : betten.js (`mitBetten`).
 // ============================================================
 import { materialGebrauchtAus } from "./gebraucht.js";
+import { adresseVon } from "./anfahrt.js";
 import { normFunktion } from "../../lib/funktionen.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
 import { berlinTeile, isoWoche, istIsoTag } from "../v2/kern/index.js";
@@ -56,9 +57,10 @@ export function funktionWort(weeks, code) {
  * @param plan      un plan de `dreiPlaene` (A, B ou C)
  * @param ergebnis  le résultat entier (le but)
  * @param stand     appStand() : la semaine et les noms
+ * @param o.adresse l'adresse dite avec le but ; sinon celle d'un Kasten qui porte déjà ce chantier ; sinon rien (elle ne s'invente pas)
  * @returns { ok: true, args, zeilen: [[libellé, texte]], offen: [phrases], text } | { ok: false, halt }
  */
-export function auftragAus(plan, ergebnis, stand) {
+export function auftragAus(plan, ergebnis, stand, { adresse = "" } = {}) {
   const k = ergebnis && ergebnis.ziel;
   if (!plan || !k || !stand || !Array.isArray(stand.weeks)) return { ok: false, halt: NICHT };
   const woche = stand.weeks.find((w) => montagVon(w) === k.woche.montag);
@@ -86,9 +88,9 @@ export function auftragAus(plan, ergebnis, stand) {
   const uhrzeit = `${k.schicht.von}-${k.schicht.bis}`, personen = new Set(zeilen.flatMap((z) => Object.values(z.perDay).map((x) => x.maId).filter(Boolean)));
   const tagText = tage.map((t) => `${TAGE[index.get(t.tag)]} ${t.datum.slice(0, 6)}`).join(", ");
   // le matériel : seulement si ce chantier a déjà tourné — ce qu'il a porté alors, écrit dans le même Kasten (même écriture, même Rückgängig)
-  const mat = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), material = mat ? mat.artikel : [];
+  const mat = materialGebrauchtAus(stand.weeks, k.baustelle, k.woche.montag), material = mat ? mat.artikel : [], addr = adresseVon(stand.weeks, k.baustelle, adresse);
   return { ok: true,
-    args: { weekTag: txt(woche.tag), baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })), ...(material.length ? { material } : {}), gesehen: wocheBild(woche), plan: plan.buchstabe },
+    args: { weekTag: txt(woche.tag), baustelle: k.baustelle, uhrzeit, tage: tage.map((t) => index.get(t.tag)), zeilen: zeilen.map(({ funktion, perDay }) => ({ funktion, perDay })), ...(material.length ? { material } : {}), ...(addr ? { adresse: addr } : {}), gesehen: wocheBild(woche), plan: plan.buchstabe },
     zeilen: [["Baustelle", k.baustelle], ["Woche", `KW ${k.woche.kw}`], ["Tage", tagText], ["Uhrzeit", `${k.schicht.von}–${k.schicht.bis} Uhr`], ["Plan", `${plan.buchstabe} · ${plan.titel}`],
       ["Team", `${personen.size} ${personen.size === 1 ? "Person" : "Personen"}, ${zeilen.length} ${zeilen.length === 1 ? "Posten" : "Posten"} je Schicht`],
       ...(mat ? [["Material", `${material.map((m) => `${m.menge}${m.einheit ? " " + m.einheit : " ×"} ${m.name}`).join(", ")} je Tag, wie zuletzt (KW ${mat.kw})`]] : [])],
