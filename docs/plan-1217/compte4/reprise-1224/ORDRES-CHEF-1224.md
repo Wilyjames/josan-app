@@ -78,3 +78,11 @@ Le CSS : vaut pour chaque écran neuf ; ZWILLING-SMART-1 reprend ses deux écran
 **24.12., ~17:15, dans ZWILLING-SMART-1** : « Josan s'appelle maintenant Willy. Et fais attention au CSS, c'est trop moche. »
 **24.12., 17:17, à COORD** : « Toutes tes fenêtres ne savent pas que Josiane s'appelle maintenant wily? »
 → L'assistant s'appelle **Wily** (écrit de sa main à 16:21 : un seul l). Message envoyé une par une aux 27 fenêtres ouvertes à 17:18. S5 renomme l'app en un lot, LOTS-VILLE la page de la ville, SRV2 les textes du serveur. L'écran de l'assistant : CSS-BUERO au bureau, MA-TELEFON au téléphone, tout de suite.
+
+## 24.12. · 17:33 · les clés
+« Quand tu mets en production, ça doit être avec les clés allumées. Et quand tu mets une clé allumée, tu regardes, tu fais d'abord les tests. Si ça n'a rien cassé, si l'écran est premium. Mais aucune clé ne doit être éteinte. »
+Pour toutes les fenêtres : un lot est « prêt » seulement quand (1) ses essais sont verts **avec la clé allumée**, (2) ses images 1440 et 390, clair et sombre, **clé allumée**, sont jugées premium par CSS-BUERO et MA-TELEFON. La clé s'allume alors à la minute de la mise en production. « Livrée éteinte, à juger plus tard » n'est plus un état fini.
+
+## 24.12. · 17:35 · la Statistik
+« As-tu fait un audit statistique? Est-ce que tu as vérifié que tous les coûts réels remontent réellement aux statistiques, dans le module statistique? Est-ce que ça a déjà été fait, comme je l'ai demandé? »
+Z2 : une ligne par source de coût, preuve au banc, réparation, puis lecture en production. FONCTIONS-1 : la contre-épreuve depuis l'écran.
