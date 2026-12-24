@@ -31,6 +31,7 @@ const praesenzLesen = (st) => async (o) => {
   const da = stand && stand.st, um = wann(stand && stand.ts); if (da === st && stand.von !== "sakra") return { halt: `Das ist schon gemeldet${um ? `, um ${um} Uhr` : ""}.`, fertig: true, zeilen };
   if (st === "vorort" && da === "feierabend") return { halt: `Du hast${um ? ` um ${um} Uhr` : ""} schon Feierabend gemeldet.`, fertig: true, zeilen };
   if (st === "vorort") { const [{ schichtStartIso }, { vorOrtZuFrueh }] = await Promise.all([import("../../antraege/logic.js"), import("../../maHeute/vorOrtAb.js")]); const f = vorOrtZuFrueh(schichtStartIso(x.tag, txt(x.e.uhrzeit) || txt(x.e.von)), o.jetzt); if (f) return { halt: `Das geht ab ${f.ab} Uhr. Deine Schicht beginnt um ${f.beginn} Uhr.`, zeilen }; }
+  if (st === "feierabend") { const { schichtStartIso } = await import("../../antraege/logic.js"), t = Date.parse(schichtStartIso(x.tag, txt(x.e.uhrzeit) || txt(x.e.von)) || ""); if (t > o.jetzt.getTime()) return { halt: `Deine Schicht beginnt erst um ${wann(t)} Uhr.`, zeilen }; }
   if (st === "feierabend" && da !== "vorort" && da !== "anwesend") return { halt: "Melde dich zuerst vor Ort. Sag dafür: Ich bin vor Ort", zeilen };
   return { zeilen, offen: ["Diese Meldung lässt sich nicht zurückholen."], schritt: { porte: MA3_TUER.PRAESENZ, args: { weekTag: x.week.tag, sid: x.e.id, st, anw: stand ? { st: stand.st, ts: stand.ts || null } : null }, text: st === "vorort" ? "Melden, dass du vor Ort bist" : "Deinen Feierabend melden" } };
 };
@@ -45,7 +46,7 @@ async function teamLesen(o) {
   if (x.tag !== berlinTag(o.jetzt)) return { halt: "Das Team meldest du am Tag der Schicht.", zeilen: [zeile] }; if (!team.length) return { halt: "Auf dieser Schicht steht außer dir niemand im Plan.", zeilen: [zeile] };
   const { anwesenVon } = await import("../../maDesign2/plan/planGesten.js"); const st = (k) => { const a = anwesenVon(M.anwesen, k); return a && (typeof a === "object" ? a.st : a); }, offen = team.filter((k) => !st(k)), schon = team.filter((k) => st(k)); if (!offen.length) return { halt: "Dein Team ist schon gemeldet.", fertig: true, zeilen: [zeile] };
   return { zeilen: [zeile, ["Anwesend", offen.map((k) => txt(k.name)).join(", ")], ...(schon.length ? [["Schon gemeldet", schon.map((k) => `${txt(k.name)}: ${{ abwesend: "abwesend", feierabend: "Feierabend" }[st(k)] || "da"}`).join(", ")]] : [])], offen: ["Fehlt doch jemand, änderst du es auf der Schichtkarte."],
-    schritt: { porte: MA3_TUER.TEAM, args: { weekTag: x.week.tag, sid: x.e.id, leute: offen.map((k) => k.id) }, text: offen.length === 1 ? "1 Kollegen als anwesend melden" : `${offen.length} Kollegen als anwesend melden` } };
+    schritt: { porte: MA3_TUER.TEAM, args: { weekTag: x.week.tag, sid: x.e.id, leute: offen.map((k) => k.id) }, text: offen.length === 1 ? "Einen Kollegen als anwesend melden" : `${offen.length} Kollegen als anwesend melden` } };
 }
 async function buchLesen(o) {
   const { schalterAn } = await import("../../../data/backendFlag.js"), { BAUTAGEBUCH_SCHALTER } = await import("../../bautagebuch/logic.js"); if (!schalterAn(BAUTAGEBUCH_SCHALTER)) return { halt: "Das Bautagebuch ist nicht freigeschaltet." };

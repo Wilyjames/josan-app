@@ -51,6 +51,7 @@ describe("les cartes et leur « Ja »", () => {
     S.antwort = { ok: false, fehler: "Diese Schicht steht nicht im Plan." }; expect((await ja(await karte("Feierabend"))).ok).toBe(false); S.antwort = { ok: true }; anwesen.a = { st: "vorort", ts: "2027-01-06T06:00:00.000Z", name: "Max Muster" };
     expect((await ja(await karte("Ich mache jetzt Feierabend"))).ok).toBe(true); expect(S.status.at(-1)).toMatchObject({ status: "feierabend", vorOrtAm: "2027-01-06T06:00:00.000Z" });
   });
+  it("avant le début, pas de Feierabend", async () => { anwesen.a = { st: "vorort", ts: "2027-01-06T04:00:00.000Z", name: "Max Muster" }; expect(text(await karte("Feierabend", MAX, JETZT("04:30")))).toContain("Deine Schicht beginnt erst um 07:00 Uhr"); });
   it("le team : seulement le Sakra, seulement ceux qui manquent encore", async () => {
     expect(text(await karte("Alle sind da", EVA))).toContain("Das macht der Sakra"); anwesen.c = { st: "abwesend", ts: "x", name: "Max Muster", von: "sakra" };
     const b = await karte("Mein Team ist da"); expect(b.auftrag.schritte[0].args.leute).toEqual(["b"]); expect(text(b)).toContain("Udo Test: abwesend"); expect((await ja(b)).ok).toBe(true); expect(anwesen.b).toMatchObject({ st: "anwesend", von: "sakra" }); expect(anwesen.c.st).toBe("abwesend"); expect(S.sakra).toHaveLength(1);
