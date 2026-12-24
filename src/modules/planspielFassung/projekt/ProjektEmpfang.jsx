@@ -4,6 +4,7 @@
 //  appuie sur « Anlegen ». Le chemin est celui de plan1222/projekt/neuesProjekt1222.js ; sans zwilling:q6_konzept_1213, pas de marque, pas de bouton.
 //  Ne montre rien.
 // ============================================================
+import { harmlos } from "../host/harmlos.js";
 import { useEffect } from "react";
 import { neuesProjektOeffnen } from "../../planspiel1215/host/plan1222/projekt/neuesProjekt1222.js";
 import { q6An } from "../../zwillingRegler/q6/schalter.js";
@@ -24,7 +25,7 @@ export default function ProjektEmpfang() {
     const hoeren = (e) => {
       if (!e.data || e.data.kanal !== KANAL || e.data.art !== "projekt" || !vonDerSeite(e)) return;
       const von = e.source, a = projektAnnehmen(projektLesen(e.data));
-      try { von.postMessage(antwort(e.data.ruf, a.stand, a.satz), window.location.origin); } catch { /* la page est déjà partie : « Projekte » est ouvert */ }
+      try { von.postMessage(harmlos(antwort(e.data.ruf, a.stand, a.satz)), window.location.origin); } catch { /* la page est déjà partie : « Projekte » est ouvert */ }
     };
     window.addEventListener("message", hoeren);
     try { if (sp) sp.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
