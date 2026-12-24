@@ -9,4 +9,4 @@
 
 **RELAIS PRIS à 07:56 le 24.12.2026** par COORD2 du compte 4 (session_016ocQJaXzk5qXWbQ3U1xDaM), sur la parole du Chef dans ma fenêtre : « Les mises en ligne continuent pendant que tu lis » et « c'est toi le coordinateur général de ce compte ». Première pose lancée : h109 (Planungsassistent).
 Lu en entier : 00 (48 lignes), 01 (1581), 02 (212), 03 (43), 04 (66), 05 (92), 06 (51), 07 (321), 08 (66), 09 (62), 10 (8), listes/ (cles 2522, migrations 1872, cron 69 + 70, edge 11 + 12), fichiers-chef/ (438, 379, 684).
-`seite:ein_block_1224` n'est pas éteinte : j'attends le mot du Chef.
+- `seite:ein_block_1224` : éteinte à 08:10 avec h109, sur décision (le Chef : « tu tranches »).
