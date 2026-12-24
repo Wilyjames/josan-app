@@ -43,6 +43,8 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | J1-22 | Téléphone 360, Chefin | balayage et image | rien de cassé, rien qui déborde (largeur 360 = page 360) | aucun | BON |
 | J1-23 | « Live » contre relecture | Audit 22.12. ; écran, les quatre modes | « Live · Stand hh:mm », « Aufzeichnung », « Probe · nichts wird geändert », « Vorhersage · noch nicht passiert » | aucun | BON |
 | J1-24 | Maquette de la ville animée (`maquette-1222`) | lecture | elle porte « PAS VALIDÉE » par le Chef : je ne la prends pas comme référence pour corriger la production | — | BON (rien à faire tant que le Chef ne l'a pas validée) |
+| J1-25 | Boîte « Übernehmen » au téléphone (390) | geste fait, vrai tap | fenêtre de la ville 390 de large, rien ne dépasse ; boîte de l'app de 12 à 378 sur 390, boutons de 44 de haut, « Ja, diese 3 Schritte übernehmen », « Abbrechen » ; texte lisible | aucun | BON |
+| J1-26 | Intérieurs au téléphone (390), Chefin | balayage de 99 maisons | 99 dessins présents (390 de large), aucun « undefined », rien de cassé ; « Lohnbuchhaltung » et deux de ses modules montrent leurs 11 pas au lieu de pièces : voulu | aucun | BON |
 | A-08 | « Träger ohne Recht » ouvre exactement les cas annoncés | Audit 23.12., point 8 | le chiffre « 5 Rollen » ouvre « 5 Aufgaben, deren Träger kein Recht hat », cinq lignes, « Zum Fall », « Gebäude ansehen » | aucun (titre : J1-15) | BON |
 | A-13 | Rouge, jaune, vert ; première cause et qui la lève | Audit 23.12., point 13 | crise : « Daran scheitert es zuerst: Kein Bett zu bekommen … Das löst: Unterkunft », « Zuerst aufgetaucht » | aucun | BON |
 | A-14 | « In drei Versuchen keine Lösung gefunden » | Audit 23.12., point 14 | la phrase est là, avec « Das heißt nicht, dass es keine Lösung gibt » | aucun | BON |
@@ -57,6 +59,8 @@ Banc : l'app h176 montée, base inventée, clés de production (`lots-ville/kart
 | A-10 | Une mise à jour automatique ne renvoie plus au tableau de bord | Audit 23.12., point 10 | essai de l'app `rueckkehr-1223` vert (dans mes 8 fichiers) ; pas rejoué à la main : il faut une vraie mise à jour de l'app | aucun vu | BON par l'essai, pas vu à l'écran |
 
 ## À faire encore (rien n'est fermé tant que ce n'est pas vu)
-- Audit 23.12. : points 6 (« Neue Daten sind da »), 8 (« Träger ohne Recht », les 11 cas), 9 (trajet visible, pause), 10, 11 (« Im Konflikt », « Neu verteilt »), 13 et 14 (rouge, jaune, vert ; « in drei Versuchen »), 16 et 17 (autopilote, reprise).
-- Audit 22.12. : refus puis « Der beste Plan », choix B et « Zurücknehmen », visite guidée (le document avance), « Live » contre relecture.
-- Chaque bâtiment et son intérieur, chaque sous-écran des neuf moteurs, « Übernehmen », légende, plein écran, vitesse ; les 16 profils ; 390 et 360.
+- Les quatorze autres profils au téléphone (390) : balayage en cours, dix passés sans rien de cassé.
+- Série complète de la page sur la dernière source : en cours (138 résultats verts à 14:40).
+- La page fusionnée pour LOTS-VILLE (c4/jumeau1-seite-fusion-1224) : à voir à l'écran sur le banc.
+- La vitesse d'ouverture de la ville : mesurée seulement sous charge (16 s à 200 s selon ce qui tourne à côté) ; une mesure propre reste à faire, c'est le sujet de Z1.
+- Pas rejoué par moi : le vrai serveur de test (point 17), une vraie mise à jour de l'app (point 10), le tableau « Im Konflikt » (pas de conflit dans le monde du banc).
