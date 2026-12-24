@@ -55,6 +55,10 @@ App montée sur le train 38 et mon lot, données inventées, 390 et 1440, clé a
 | `josan:stimme_haus_1224` | éteinte, FONCTIONS-2 la corrige encore pour le Mitarbeiter : pas jouée | |
 | `josan:wily_startseite_1224`, `josan:wily_plattform_1224`, `josan:wily_lernt_1224` | code absent de `c4/zug38-stand-2215` : rien à jouer encore | |
 
+## 1 quinquies. La ligne « n Sachen gelernt » à la première ouverture de la ville
+
+Lot : `c4/k7-stadt-gelernt-1224` @ 12030732f10 (base c4/zug39-stand-2258). Sans migration, App.jsx non touché, pas de nouvelle clé (`zwilling:ein_gedaechtnis_1224`). Joué avec la page de la ville de ff81f91e206, à 390 et 1440 : le nombre lu en retard exprès, la ligne manque 3 fois sur 3 sans le lot et elle est là 4 fois sur 4 avec. Tant que la page de la ville du train ne contient pas cette ligne, rien ne se voit. Images : `gedaechtnis-stadt-erste-oeffnung-on`.
+
 ## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
 
 | Clé | Constat |

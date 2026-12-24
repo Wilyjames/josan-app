@@ -34,6 +34,13 @@
 | A6 | congés pris en trop : le dire, geste par personne |
 | K7 | listes en retard (k436, c15, smart-ki, abläufe) |
 
+## 25.12., 00:15 — état et base (COORD)
+- **Production : train 40** (23:58). **Train 41** (`zug41-1224`, 090c58e5476) : construction en cours, puis production ; dedans : noms + couleurs des bâtiments, contrat « lösen » de bout en bout, l'IA d'abord.
+- **Base neuve : `c4/zug42-stand-0010`** (= 41 + CSS-BUERO, SMART-1, K7, Z1). Ce que le 42 attend en premier : LOTS-VILLE, la page avec les boutons de JUMEAU-1 (52654c472af).
+- **Numéros de questions** : wi-f18 n'existe plus ; Kosten/Umsatz/Gewinn = wi-f34, « Woraus besteht die Zahl? » = wi-f21. Avant de donner un sha : `fragen/__tests__/alle.test.js` voit les doubles.
+- **Migrations posées test + production** : 015400, 015600, 015800, 016000, 016100. **Prochain libre : 20261224016300** (016200 = SMART-3).
+- `ja`/`antwort` : Tankanfragen (`anfrage:…`) = A4 ; Vorschläge de Fahrgemeinschaft (`vorschlag:…`) = A5.
+
 ## 23:55 — état et base (COORD)
 - **Production : train 39** (« Start », Kraftstoff, Pfändung/VMA, Vertretung Büro). **Train 40** : construction en cours (`zug40b-1224`) ; la première a échoué, un Worker en appelait un autre en cercle (corrigé, essai de garde `arbeiter-ohne-datenbank-1224`).
 - **Train 41 : base `c4/zug41b-stand-2345`** (remplace `zug41-stand-2326`). Contient le contrat « lösen » (1fef253245f), Z1 rappels, FONCTIONS-1 geld, S2, A1 plan, S5 « l'IA d'abord », SMART-1/2/3, JUMEAU-1/2/3, Z2, Z3, Z4, A4, FONCTIONS-2, Z0.
