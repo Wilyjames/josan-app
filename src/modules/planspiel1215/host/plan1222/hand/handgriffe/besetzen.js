@@ -49,7 +49,7 @@ export const besetzen = {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
-    if (l) await urteilGefragt(p, () => eingeplantUrteil(p.fenster(), { name: w.name, maId: w.maId, datum: tagIso(woche.monday, w.tag), funktion: l.funktion }, w.weekTag));   // `pruefen` juge ensuite avec la réponse
+    if (l && typeof p.fenster === "function") await urteilGefragt(p, () => eingeplantUrteil(p.fenster(), { name: w.name, maId: w.maId, datum: tagIso(woche.monday, w.tag), funktion: l.funktion }, w.weekTag));   // `pruefen` juge ensuite avec la réponse
     // `abwesender` : le même nom que « Ersatz einsetzen » (la base de « Wenn? », wennEinsHand1222.js) ; `person` : l'ancien nom
     const achtung = l ? await ruheVorher(p, w, w.name, l.abwesender ? "abgerechnet" : "gemeldet") : "";
     return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)), ...(achtung ? { achtung } : {}) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
