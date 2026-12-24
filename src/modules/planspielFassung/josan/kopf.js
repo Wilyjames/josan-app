@@ -11,6 +11,7 @@ import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { fallNehmen, fallZeigen } from './post.js'
+import { warumFrage } from './warumFrage1224.js'
 
 // réponse, lecture et moteur : chargés à la première question pour le jumeau, jamais avant (clé éteinte : jamais)
 let TEILE = null
@@ -33,8 +34,12 @@ const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, 
 /** « Was muss ich heute noch entscheiden? » chez qui n'a pas la ville : ce qui est à LUI, pas ce qui attend la direction. */
 const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* entscheiden[ ?!.]*$/
 
+/** « Warum steht das hier? » (warum1224.js) : `zuletzt` = la dernière réponse montrée ; « das » en parle. Pour chaque profil du bureau, comme la liste. */
+export const warumSache = (text, kontext, zuletzt = null) => (buero(kontext) ? warumFrage(text, zuletzt) : null)
+
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
-export function zwillingFragt(text, kontext) {
+export function zwillingFragt(text, kontext, zuletzt = null) {
+  const warum = warumSache(text, kontext, zuletzt); if (warum) return { q: { art: 'warum', frage: warum }, fall: null }
   if (/^⇢frei-/.test(String(text || ''))) { const fall = darf(kontext) ? fallZeigen() : null; return fall ? { q: null, fall } : null }   // S1 24.12 : la question libre a son lecteur, sans attendre la ville (5 s)
   const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
   if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
@@ -56,6 +61,7 @@ export async function zwillingAntwort(v, kontext, o = {}) {
 }
 async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
+  if (v.q && v.q.art === 'warum') { try { const [M1, M2] = await Promise.all([import('./liegt.js'), import('./warum1224.js')]), f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M2.warumVon(v.q.frage, kontext.drole, { schreibRechte: schreibRechteAktuell(), jetzt }) }); return f.leer ? alt() : f } catch { return alt() } }
   if (v.q && v.q.art === 'thema') { if (!zwillingNeuAn()) return themaOhneLage(v.q.thema) || alt(); try { const M1 = await import('./liegt.js'); const f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M1.themaVon(v.q.thema, v.q.tag, kontext.drole) }); return f.leer ? alt() : f } catch { return alt() } }
   // qui remplace qui : la liste du Planungsassistent, sur la semaine que l'app a déjà lue
   const liste = plan ? async (f) => { const E = await import('../../assistent/handelnErsatz.js'); return E.ersatzLesen({ welt: await weltMitPlan(plan), ...f, jetzt: new Date(jetzt()), ...(f.posten ? { stellen: E.stellenFuer(f.posten) } : f.ids ? { stellen: E.offeneStellen(f.ids) } : {}) }) } : null
