@@ -61,3 +61,19 @@ describe("Wily kennt den Zwilling", () => {
     expect(sacheAus("Was soll ich tun?", Q.zwListe)).toEqual([]);
   });
 });
+
+describe("die eigene Liste des Profils zuerst, dann eine Zeile vom Zwilling (COORD 24.12., 20:26)", () => {
+  it("welcher Satz fragt beides", async () => {
+    const { zwillingDazu } = await import("../../../gesprochenZwilling1224.js");
+    expect(["was muss ich freigeben", "Welche Abläufe hängen?", "was wartet auf mein Ja", "was tut der Zwilling", "welche Belege sind offen"].map(zwillingDazu)).toEqual(["zw-f1", "zw-f4", null, null, null]);
+  });
+  it("die Zeile zählt, und nicht gelesen ist nie « nichts »", async () => {
+    const { zwillingZeile } = await import("../leser/zwilling.js");
+    const A = { gruppen: [{ meins: true, status: "wartet_ja", anzahl: 3 }, { meins: false, status: "wartet_ja", anzahl: 9 }] };
+    expect(zwillingZeile("zw-f1", { zwAuftraege: A })).toBe("Beim Zwilling warten 3 Sachen auf dein Ja.");
+    expect(zwillingZeile("zw-f1", { zwAuftraege: { gruppen: [] } })).toBe("Beim Zwilling wartet nichts auf dein Ja.");
+    expect(zwillingZeile("zw-f1", { zwAuftraege: null })).toContain("nicht gelesen");
+    expect(zwillingZeile("zw-f4", { zwAblaeufe: { haengt: 2, ganz: false } })).toBe("Von den laufenden Abläufen hängen 2 bei dir.");
+    expect(zwillingZeile("zw-f4", { zwAblaeufe: null })).toContain("nicht gelesen");
+  });
+});

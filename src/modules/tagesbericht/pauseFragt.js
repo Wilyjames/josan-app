@@ -11,7 +11,7 @@
 import { DEMO } from "../../lib/storage.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { tagesberichtNetzAn } from "./schalter.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./fehlerAus.js";
 
 export const PAUSE_FRAGT_SCHALTER = "netz:pause_fragt_1204";
 

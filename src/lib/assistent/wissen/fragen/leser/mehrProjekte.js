@@ -17,7 +17,7 @@ export const MEHR_PROJEKTE = {
       const P = lebend(x.q.projekteListe.projekte), t = txt(x.f.text); if (!P.length) return satz("Es ist kein Projekt angelegt.", [], { ziel: PRO });
       if (/^neu\b/.test(t)) {
         const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: plusTage(x.heute, -30), bis: x.heute, wort: "In den letzten 30 Tagen" }, l = P.filter((p) => { const d = tagVon(p.angelegt); return d && d >= z.von && d <= z.bis; }).sort((a, b) => txt(b.angelegt).localeCompare(txt(a.angelegt))), ohne = P.filter((p) => !tagVon(p.angelegt)).length;
-        if (ohne === P.length) return { gemessen: false, kopf: "Neue Projekte: nicht gelesen.", zeilen: [], ziel: PRO, grenze: "Bei keinem Projekt steht, wann es angelegt wurde. Das ist keine Null." };
+        if (ohne === P.length) return { gemessen: true, leer: true, kopf: "Bei keinem Projekt steht, wann es angelegt wurde.", zeilen: [], ziel: PRO, grenze: "Deshalb kann ich nicht sagen, welche neu sind." };
         return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Projekt ist", "Projekte sind") : "Kein Projekt ist"} neu angelegt.`, l.map((p) => ({ text: `${projektName(p)}, angelegt am ${datum(tagVon(p.angelegt))}${txt(p.kunde) ? `, Kunde: ${txt(p.kunde)}` : ""}`, ziel: PRO })), { ziel: PRO, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} steht nicht, wann es angelegt wurde.` } : {}) });
       }
       const l = P.map((p) => ({ p, h: sollIst(x, p), von: am(p, "von"), bis: am(p, "bis") })), ueber = l.filter((k) => k.h.ueber), vorbei = l.filter((k) => k.bis && k.bis < x.heute), laeuft = l.filter((k) => k.von && k.von <= x.heute && (!k.bis || k.bis >= x.heute)), kommt = l.filter((k) => k.von > x.heute), ohne = l.length - vorbei.length - laeuft.length - kommt.length;

@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import { zeile, klammerAb, ausfuehren } from "./_app.js";
 
 function tuer() {
-  const z = zeile("tueren={{gehZu:(z)=>{if(!z)return;");
+  const z = zeile("wilyTueren={gehZu:(z)=>{if(!z)return;");   // 24.12.2026 : la même porte, mot pour mot, a un nom (l.19778) : « Heute » et le chat « Frag Wily » de Team la partagent
   const ab = z.indexOf("gehZu:(z)=>{") + "gehZu:(z)=>".length;
   const rufe = [];
   const merke = (name) => (...a) => { rufe.push([name, ...a]); };
@@ -33,7 +33,8 @@ describe("A.u-app2 · P083-W2 — la porte du Mitarbeiter dit non à une cible q
     expect(gehZu({ weekTag: "B" })).not.toBe(false);
     expect(gehZu({ block: 0, tag: "Mo" })).not.toBe(false);
     expect(gehZu(null)).toBe(undefined);
-    expect(rufe.map((r) => r[0])).toEqual(["setMaDokId", "setTab", "setAntrOeffne", "setTab", "setAntrOeffne", "setWi", "setSchichtZiel"]);
-    expect(rufe[5]).toEqual(["setWi", 1]);
+    expect(rufe.map((r) => r[0])).toEqual(["setMaDokId", "setTab", "setAntrOeffne", "setTab", "setWi", "setSchichtZiel"]);
+    expect(rufe[3], "le ticket a son propre écran : la cible « Kraftstoff » ouvre « Tanken »").toEqual(["setTab", "tank"]);
+    expect(rufe[4]).toEqual(["setWi", 1]);
   });
 });

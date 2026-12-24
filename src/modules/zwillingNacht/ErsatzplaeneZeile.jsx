@@ -149,6 +149,14 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     (async () => { try { const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f(jetzt == null ? {} : { jetzt }); if (lebt && r && r.gelesen) setSc(r); } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
     return () => { lebt = false; };
   }, [mitSchon, da, holenSchon, jetzt]);
+  // lot 6c : au niveau 4, ce que Wily ne peut plus annoncer à temps monte devant « Bei dir » ; relu chaque minute, l'heure avance
+  useEffect(() => {
+    if (!sc) return undefined;
+    let lebt = true;
+    const los = async () => { try { const [ST, E] = await Promise.all([import("./sofortStufe.js"), import("./eilt.js")]); const l = ST.ersatzStufeAn() ? await ST.eiltLesen(sc) : []; if (lebt) E.eiltSetzen(l); } catch (e) { console.warn("[ersatz] Eiliges nicht gelesen", e); } };
+    los(); const t = setInterval(los, 60000);
+    return () => { lebt = false; clearInterval(t); import("./eilt.js").then((E) => E.eiltSetzen([])).catch(() => {}); };
+  }, [sc]);
   const schon = useMemo(() => (sc ? schonSicht(sc, { name: namenAus(sc.stand), fahrzeug: fahrzeugeAus(sc.stand) }) : null), [sc]);
   const onPlan = (panne) => { (zeigen ? Promise.resolve(zeigen) : import("./sofortZeigen.jsx").then((m) => m.sofortZeigen))
     .then((f) => f({ panne })).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };

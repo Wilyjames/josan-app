@@ -29,9 +29,9 @@ import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage
 const treffpunktTeile = (tp) => { const t = teileRoh(tp); return t.text ? { ...t, text: treffpunktOhneWort(t.text) } : t; };
 const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" }, TANK = { tab: "tank" }, ANTRAEGE = { tab: "chat" };
 const maId = (x) => txt(x.person.maId), name = (x) => txt(x.person.name);
-const ohneAkte = (x, titel, ziel) => (nurIchAn() && !maId(x) ? { gemessen: false, recht: true, kopf: "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", zeilen: [], ziel: ziel } : null);
+export const ohneAkte = (x, titel, ziel) => (nurIchAn() && !maId(x) ? { gemessen: false, recht: true, kopf: "Dein Konto ist mit keiner Akte verbunden. Sag es der Verwaltung.", zeilen: [], ziel: ziel } : null);
 const meine = (x, l) => eigeneEinsaetze(l, maId(x)) || [];
-const amTag = (x, z) => meine(x, schichtenIn(x, z).filter((e) => gleicherName(e.name, name(x)))).sort((a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)));
+export const amTag = (x, z, wie = undefined) => meine(x, schichtenIn(x, z, wie).filter((e) => gleicherName(e.name, name(x)))).sort((a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)));
 const kommende = (x) => meine(x, nextShifts({ weeks: x.weeks }, name(x), x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.start) }));
 /** L'heure du mur à Berlin, « AAAA-MM-JJTHH:MM » : elle se compare lettre à lettre, sans décalage ; ni le fuseau du téléphone ni le changement d'heure ne la dérangent. */
 const wand = (d) => { const t = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d).map((y) => [y.type, y.value])); return `${t.year}-${t.month}-${t.day}T${t.hour}:${t.minute}`; };
@@ -39,12 +39,13 @@ const beginn = (e) => `${e.iso}T${txt(e.von) || "00:00"}`;
 /** La fin : le lendemain pour une nuit ; sans heure écrite, la Schicht compte jusqu'à la fin du jour. */
 const ende = (e) => (!txt(e.bis) ? `${e.iso}T24:00` : txt(e.von) && e.bis <= e.von ? `${plusTage(e.iso, 1)}T${e.bis}` : `${e.iso}T${e.bis}`);
 /** Ses Schichten qui ne sont pas finies : celle qui court, celle de tout à l'heure, puis les suivantes. */
-const nochNicht = (x) => { const j = wand(x.jetzt); return amTag(x, { von: plusTage(x.heute, -1), bis: "9999-12-31" }).filter((e) => ende(e) > j); };
+export const nochNicht = (x) => { const j = wand(x.jetzt); return amTag(x, { von: plusTage(x.heute, -1), bis: "9999-12-31" }).filter((e) => ende(e) > j); };
 /** « Heute », « Morgen » ou la date dite : la réponse commence par le jour. */
 const wann = (x, iso) => (iso === x.heute ? "Heute" : iso === plusTage(x.heute, 1) ? "Morgen" : `Am ${tagWort(iso)}`);
 const alsWas = (f) => { const c = funktionsCode(f), k = FUNKTIONS_KATALOG.find((y) => y.code === c); return k ? k.name : funktionsLabel(f); };
-const schicht = (e) => `${uhr(e) || "ohne Uhrzeit"}, ${txt(e.baustelle) || "ohne Baustelle"}${txt(e.funktion) ? `, ${alsWas(e.funktion)}` : ""}`;
-const zielTag = (e) => ({ tab: "plan", weekTag: (e.week || {}).tag || e.weekTag, block: e.block, tag: e.tag });
+export const schicht = (e) => `${uhr(e) || "ohne Uhrzeit"}, ${txt(e.baustelle) || "ohne Baustelle"}${txt(e.funktion) ? `, ${alsWas(e.funktion)}` : ""}`;
+export const bestaetigt = (e) => bestaetigungsStand(e);
+export const zielTag = (e) => ({ tab: "plan", weekTag: (e.week || {}).tag || e.weekTag, block: e.block, tag: e.tag });
 const ort = (x, l) => (x.f.baustelle ? l.filter((e) => txt(e.baustelle).toLowerCase() === x.f.baustelle.toLowerCase()) : l);
 /** La Schicht dont parle la question : le jour dit, sinon la prochaine. */
 function dieSchicht(x) {

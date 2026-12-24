@@ -78,7 +78,7 @@ describe("V6.verw.1b · ① gestes et plafonds", () => {
     expect(ausloeserAlle().filter((a) => VERW_AUDIT_AUSLOESER.some((b) => b.id === a.id)).length).toBe(5);
     const d = (id) => gesteDeckel(gesteVon(id), {});
     expect(["audit.mappeAnlegen", "audit.mappeUmfang", "audit.mappeBefund", "audit.korrekturZuweisen", "audit.korrekturErledigt", "audit.wirksamkeit", "audit.mappeZurueckziehen", "qm.nachfassen"].map(d))
-      .toEqual([1, 1, 1, 3, 3, 2, 3, 3]);
+      .toEqual([1, 1, 1, 3, 4, 2, 3, 4]);   // 24.12 : Rückgängig gebaut, 3 → 4
     expect(gesteGrenzeText(gesteVon("audit.mappeAnlegen"))).toBe("Kein Auditdatum im System: höchstens Stufe 1");
     expect(gesteGrenzeText(gesteVon("audit.wirksamkeit"))).toBe("Der Nachweis der Wirksamkeit bleibt beim QM: höchstens Stufe 2");
   });
@@ -124,9 +124,9 @@ describe("V6.verw.1b · ② les déclencheurs", () => {
   });
 });
 
-describe("V6.verw.1b · ③ le passage complet (niveau 4 du domaine)", () => {
-  it("tout attend le Ja (plafonds 3), puis les portes ; Rückgängig retire la mesure et restaure la Mappe", async () => {
-    karte(ALLE); autopilot(4); await wirkungLaden();
+describe("V6.verw.1b · ③ le passage complet (niveau 3 du domaine)", () => {
+  it("tout attend le Ja, puis les portes ; Rückgängig retire la mesure et restaure la Mappe", async () => {
+    karte(ALLE); autopilot(3); await wirkungLaden();
     R.mappen = [mappe("M1"), mappe("ALT", { auswahl: { zeitraum: { bis: "2026-11-30" } }, versionen: [{ am: "2026-11-20T08:00:00Z" }] })];
     R.anfragen = [{ id: 7, status: "offen", createdAt: "2026-12-01T08:00:00Z" }];
     const S = server();

@@ -32,12 +32,12 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 } from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
-import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT, periodenFenster } from "../logic.js"; import { anschlussRentab, zeileWieRentab, lohnAblageHinweis } from "../wirtschaftGleich1224.js";
+import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT, periodenFenster } from "../logic.js"; import { ZahlTuer } from "./ZahlAuf.jsx"; import { zahlZeigen } from "../zahlAuf1224.js"; import { SUMME, zahlOeffnetAn } from "../zahlTeile1224.js"; import { anschlussRentab, zeileWieRentab, lohnAblageHinweis } from "../wirtschaftGleich1224.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { lnAlarmZiel } from "../kostenZiel1224.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
@@ -357,16 +357,16 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""})</span></div>
           <div className="sec-b">
-            {alarme.map((a, i) => {
-              const ziel = alarmZiel(a.baustelle);
+            {alarme.map((a, i, l) => {
+              const ziel = alarmZiel(a.baustelle), ln = lnAlarmZiel(l, i, { zeilen: zeilenMitVerwaltung, geld, weeks: ctx.data && ctx.data.weeks, goto: ctx.goto, drole });   // FONCTIONS-1 24.12 : « LN/Rechnung fehlt » führt zur Schicht im LN-Schirm
               /* 14.10.2026, ANC3 — `statistiker-alarme` (2 cit.) : « la lecture et
                  l'ouverture d'une alarme ». `alarmOeffnen` fait défiler la ligne du
                  Pilotage ; la ligne qui le déclenche n'avait pas d'ancre. Elle la
                  porte, avec le chantier à côté — c'est lui qui identifie l'alarme. */
               return (
-                <div key={i} className={"drow" + (ziel ? " klickbar" : "")}
+                <div key={i} className={"drow" + (ziel && !ln ? " klickbar" : "")}
                   data-anker="statistiker-alarme" data-id={a.baustelle}
-                  {...(ziel ? {
+                  {...(ziel && !ln ? {   /* zwei Ziele : zwei Knöpfe, kein Knopf im Knopf */
                     role: "button", tabIndex: 0,
                     title: `${tt("Öffnen")}: ${ziel}`,
                     onClick: () => alarmOeffnen(a.baustelle),
@@ -377,7 +377,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
                     {a.baustelle || tt("gesamt")}</span>
                   <span className="grow">{a.text}</span>
-                  {ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
+                  {ln ? <span className="wl-alarm-tat no-print">{ziel ? <button type="button" className="btn sm" onClick={() => alarmOeffnen(a.baustelle)}>{tt("Öffnen")}</button> : null}<button type="button" className="btn sm" data-anker="statistik.alarm-ln" onClick={() => ctx.goto("ln", ln)}>{tt("Leistungsnachweis öffnen")}</button></span> : ziel && <span className="fns no-print">▸ {tt("Öffnen")}</span>}
                 </div>);
             })}
             {doppel.map((d, i) => (
@@ -436,8 +436,8 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
             {/* E1 (24.12.2026) : der Anschluss an die Rentabilität, unter der Tabelle, außerhalb ihres Rollrahmens (am Telefon schnitt der Rahmen die letzte Zeile ab). */}
             {(() => { const a = anschlussRentab(res, pilot.rows); if (!a) return null; return (
               <p className="hint" role="note" data-anker="wirtschaft.cockpit.anschluss" style={{ margin: "var(--sp-2) 0 0" }}>
-                {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum">{euro(a.baustellen.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.baustellen.gewinn)}</b>.
-                {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum">{euro(a.firma.betrag)}</b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum">{euro(a.firma.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.firma.gewinn)}</b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
+                {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.baustellen.kosten)}</ZahlTuer></b>, {tt("Ergebnis mit Plan")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "gewinn")}>{euro(a.baustellen.gewinn)}</ZahlTuer></b>.
+                {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.firma.betrag)}</ZahlTuer></b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.firma.kosten)}</ZahlTuer></b>, {tt("Ergebnis mit Plan")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "gewinn")}>{euro(a.firma.gewinn)}</ZahlTuer></b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
                 {a.verwaltung > 0 ? <>{" "}{tt("Verwaltungspauschale, nur hier gerechnet")}: <b className="tnum">{euro(a.verwaltung)}</b>.</> : null}
                 {lohnAblageHinweis(rentab, berlinZeit) ? <span data-anker="wirtschaft.cockpit.lohn-ablage" style={{ display: "block" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</span> : null}
               </p>); })()}

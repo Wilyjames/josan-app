@@ -51,6 +51,7 @@ beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new 
 afterEach(() => { vi.doUnmock("../leitstand/laden.js"); vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
 
 describe("① AUS : le rendu de la prod, à l'octet", () => {
+  // 24.12 (Z3) : empreinte reprise, un seul écart mesuré : « im Diagnose » → « in der Diagnose » (faute corrigée).
   it("les huit onglets (clé absente) = l'empreinte prise sur 5b7489ad20", async () => {
     lade.aktuell = () => lade();
     const jetzt = await seiten();

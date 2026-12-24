@@ -201,7 +201,8 @@ export async function wocheBauen(db, { tags = [], konten = [] } = {}) {
     fuehrerscheine: Object.fromEntries([0, 1, 2, 3, 4, 13].map((i, j) => [P[i].id, { id: `pa-fs-${j}`, maId: P[i].id, nummer: `UEB-${1000 + j}`, klassen: "B", gueltigBis: inT(j === 4 ? 12 : 900), geprueftAm: vor(24 * (j === 5 ? 190 : 30)), createdAt: vor(3000) }])) });
 
   // ---- ⑦ Unterkunft : 3 logements ; l'équipe C (3 personnes) n'a que 2 lits près du chantier ----
-  const uk = (id, name, bst, plaetze, bel) => ({ id, name, adresse: `Erfundene Allee ${plaetze}, Musterstadt`, baustelle: bst, entfernungKm: 3, plaetze, betten: Array.from({ length: plaetze }, (_, i) => `Bett ${i + 1}`), kostenMonat: 1, vertragsBeginn: inT(-90), vertragsEnde: id === "pa-uk-2" ? inT(6) : inT(200),
+  const uk = (id, name, bst, plaetze, bel) => ({ id, name, adresse: `Erfundene Allee ${plaetze}, Musterstadt`, baustelle: bst, entfernungKm: 3, plaetze, betten: Array.from({ length: plaetze }, (_, i) => `Bett ${i + 1}`), kostenMonat: 120 * plaetze,   /* erfundene Miete (S1, 24.12.) : damit Wily eine Summe sagen kann */
+    vertragsBeginn: inT(-90), vertragsEnde: id === "pa-uk-2" ? inT(6) : inT(200),
     kontakt: "Erfundener Kontakt", eigentuemer: "Erfunden", notiz: "", dateien: [], belegungen: bel.map(([i, von, bis], j) => ({ id: `${id}-b${j + 1}`, maId: P[i].id, name: P[i].name, von: inT(von), bis: bis == null ? "" : inT(bis), bett: `Bett ${j + 1}` })), zahlungen: [], ts: vor(48) });
   const haeuser = [uk("pa-uk-1", "Haus Übungsblick", BAUSTELLEN[0].name, 4, [[5, -9, null], [6, -9, 3]]), uk("pa-uk-2", "Pension Probe", BAUSTELLEN[2].name, 2, [[2, -9, 5], [9, -9, 5]]), uk("pa-uk-3", "Wohnung Modell", BAUSTELLEN[1].name, 3, [[7, -4, null], [8, -4, 3], [1, -4, 3]])];
   await kv("state:unterkunft", { unterkuenfte: haeuser });
@@ -222,6 +223,7 @@ export async function wocheBauen(db, { tags = [], konten = [] } = {}) {
   await kv("state:material", { inventar: [art("pa-m1", "Absperrgitter", 30, 10), art("pa-m2", "Warnleuchte", 12, 8), art("pa-m3", "Rottenwarngerät", 3, 2), art("pa-m4", "Handlampe", 1, 6), art("pa-m5", "Absperrbake", 0, 8)],
     bewegungen: [{ id: "pa-mb1", artikelId: "pa-m1", typ: "ausgabe", menge: 10, baustelle: BAUSTELLEN[0].name, wer: "Lager (Übung)", empfaenger: n(0), ts: vor(60) }, { id: "pa-mb2", artikelId: "pa-m3", typ: "ausgabe", menge: 2, baustelle: BAUSTELLEN[2].name, wer: "Lager (Übung)", empfaenger: n(2), ts: vor(40) }, { id: "pa-mb3", artikelId: "pa-m2", typ: "ausgabe", menge: 4, baustelle: BAUSTELLEN[1].name, wer: "Lager (Übung)", empfaenger: n(1), ts: vor(24 * 12) }],
     rueckgaben: [{ id: "pa-mr1", artikelId: "pa-m2", baustelle: BAUSTELLEN[1].name, menge: 2, maId: P[1].id, maName: n(1), fotoId: null, notiz: "Übung", status: "pruefung", createdAt: vor(16) }], vorschlagEntscheidungen: {},
+    miete: [["pa-mm1", "Bauzaun (Übung)", 20, 0, "tag", 2.5, -14], ["pa-mm2", "Lichtmast (Übung)", 1, 1, "woche", 90, -21]].map(([id, bezeichnung, menge, b, preisArt, preis, seit]) => ({ id, bezeichnung, menge, vermieter: { name: "Erfundener Verleih", kontakt: null }, baustelle: BAUSTELLEN[b].name, beginn: inT(seit), rueckgabeGeplant: inT(10), preisArt, preis, nebenkosten: [], vertragNr: null, status: "", notiz: null, ts: vor(24 * -seit) })),   // erfundene Mieten (S1, 24.12.)
     bestellungen: [{ id: "pa-mo1", artikelId: "pa-m5", name: "Absperrbake (Übung)", menge: 12, status: "bestellt", bestelltAm: vor(30), lieferungBis: inT(2) }] });
 
   // ---- ⑩ Kraftstoff : Anfragen, deux Belege manquants ----

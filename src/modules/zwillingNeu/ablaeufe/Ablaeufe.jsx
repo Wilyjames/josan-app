@@ -255,6 +255,6 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
           </div></details> : null}
         </>}
       {!e && !einer && !einzeln && !lohnAuf && ansicht === "laufend" ? <WilyZeile seite="ablaeufe" /> : null}
-    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer(holen) : null}</div>
+    </Zn>{ansicht === "mehr" ? weiteres() : ansicht === "neu" ? neuer(holen, async (id) => { setAnsicht("laufend"); setJa(null); setOffen(id || null); setMeldung({ text: tt("Ablauf gestartet.") }); await holen(); }) : null}</div>
   );
 }

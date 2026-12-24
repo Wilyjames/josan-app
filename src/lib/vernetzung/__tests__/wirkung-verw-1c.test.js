@@ -71,7 +71,7 @@ describe("V6.verw.1c · ① gestes et plafonds", () => {
     expect(new Set(VERW_UNFALL_GESTEN.map((g) => g.ablauf))).toEqual(new Set(["D4.arbeitsunfall.melden", "D4.arbeitsunfall.verbandbuch"]));
     expect(ausloeserAlle().filter((a) => a.id.startsWith("unfall.")).length).toBe(3);
     const d = (id, c = {}) => gesteDeckel(gesteVon(id), c);
-    expect([d("unfall.melden"), d("unfall.krankVerknuepfen"), d("unfall.verbandbuch"), d("unfall.verbandbuch", { bearbeitet: true }), d("unfall.nkErfassen")]).toEqual([1, 2, 3, 2, 3]);
+    expect([d("unfall.melden"), d("unfall.krankVerknuepfen"), d("unfall.verbandbuch"), d("unfall.verbandbuch", { bearbeitet: true }), d("unfall.nkErfassen")]).toEqual([1, 2, 3, 2, 4]);   // 24.12 : Rückgängig gebaut, 3 → 4
     expect(gesteGrenzeText(gesteVon("unfall.melden"))).toBe("Die Unfallmeldung ist eine persönliche, gesetzliche Erklärung: höchstens Stufe 1");
   });
 });
@@ -109,9 +109,9 @@ describe("V6.verw.1c · ② ③ les déclencheurs (sans donnée de santé)", () 
   });
 });
 
-describe("V6.verw.1c · ④ le passage complet (niveau 4 du domaine)", () => {
+describe("V6.verw.1c · ④ le passage complet (niveau 3 du domaine)", () => {
   it("tout attend le Ja ; Ja → bearbeiten puis la suite du module ; Ja → erfassen (Baustelle et jour seulement)", async () => {
-    karte(ALLE); autopilot(4); await wirkungLaden();
+    karte(ALLE); autopilot(3); await wirkungLaden();
     R.buch = [unfall("U1"), unfall("U7", { bearbeitet_am: "2026-12-11T08:00:00Z" })];
     const S = server();
     expect((await vernetzungLauf(S)).ergebnisse).toEqual({ wartet_ja: 2, vorschlag: 1 });   // U1 BG-Frist (3), U7 NK (3), U7 BG-Frist déjà bearbeitet (2)

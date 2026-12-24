@@ -133,7 +133,10 @@ describe("③ les hôtes contre h90", () => {
       ["!fgHand.length && !fgLeseFehler() && <", "!fgHand.length && <", 1],
       ['{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}', "", 1],
       // Ja en quatre pas (377f5f91d5f, 24.12) : un lit réservé en silence ne se montre pas encore
-      ['import { ohneStille } from "../unterkunft/stilleBetten.js"; ', "", 1], ["unterkunftRepository.liste(), select: ohneStille }", "unterkunftRepository.liste() }", 1]],
+      ['import { ohneStille } from "../unterkunft/stilleSicht.js"; ', "", 1], ["unterkunftRepository.liste(), select: ohneStille }", "unterkunftRepository.liste() }", 1],
+      // Zwilling (4728186ec7a, 24.12) : fehlende Dokumente in einer Glocke, hier eine Karte je Stück der Liste
+      ["import { angeforderteKarten, listeAlsKarte } from", "import { angeforderteKarten } from", 1], ["t = typId && !n.stuecke ? typen.find(", "t = typId ? typen.find(", 1],
+      [".map((n) => listeAlsKarte(n, verw)).filter(Boolean); }", "; }", 1]],
     "src/modules/ma-design/MaKopfTor.jsx": [['tt("Frag Wily")', 'tt("Frag Josan")', 1] /* WILY-1224 : le nom de l'assistant */, [' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
