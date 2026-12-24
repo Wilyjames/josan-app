@@ -437,6 +437,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>.v2e>.v2e-karte>.v2e-satz{font-size:14px;line-height:21px}
 .dispo-plan>.dist-korr{margin-block:0 8px}
 .dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
+.pa2-koerper>.pa2-reiter{flex:none}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
 /* CSS-TELEFON 24.12.2026 — Leistungsnachweis-Postfach : au téléphone la recherche reste, les dix autres filtres s'ouvrent au toucher ; le bouton dit combien sont posés */
 .lnp-filter>.postfach-filter-mehr{display:none}
