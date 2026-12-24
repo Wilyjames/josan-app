@@ -115,9 +115,6 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     // 03.09.2026 — un echec d enregistrement s avalait sans un mot (rejeu de la
     // vague, R24) : la coquille hors ligne manquait en silence. Il se dit.
-    const reg = await navigator.serviceWorker.register("/sw.js").catch(
-      (e) => (console.warn("[pwa] Service Worker nicht registriert:", e), null));
-    if (!reg) return;
     // 14.10.2026 — la nouvelle version s'applique SEULE, mais jamais sous les
     // doigts : le worker l'annonce (sw.js, `neue-version`), la page attend la
     // fin de la saisie puis se recharge. Un seul rechargement par annonce.
@@ -129,6 +126,12 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
       vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
       nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload());
     });
+    // START-APP-TEILE 24.12.2026 : le worker et ses fichiers (≈ 0,3 Mo) attendent que l'app soit arrivée ; à la première ouverture ils lui prenaient
+    // le réseau. L'écoute des annonces, elle, est posée tout de suite (au-dessus) : aucune ne se perd.
+    await new Promise((los) => nachDemCode(los));
+    const reg = await navigator.serviceWorker.register("/sw.js").catch(
+      (e) => (console.warn("[pwa] Service Worker nicht registriert:", e), null));
+    if (!reg) return;
     const pruefen = () => { if (navigator.onLine === false) return undefined; return reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e)); };   // rev-pwa PW1 : hors ligne, ni requête ni avertissement chaque minute
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
@@ -153,7 +156,7 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
-import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
+import { nachDemCode } from "./lib/codeUnterwegs.js"; import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
 // 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le

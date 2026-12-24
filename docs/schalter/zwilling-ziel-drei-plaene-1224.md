@@ -49,3 +49,10 @@ Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les no
 ## Essais
 
 `src/modules/zielPlan1224/__tests__/` : `drei-plaene-1224.test.js`, `uebernehmen-1224.test.js`, `drei-plaene-1224-chromium.test.js`, `host-1224.test.jsx`, `wily-1224.test.js` (monde inventé, dépôt du plan en mémoire) : trois plans différents et complets ; personne prise deux fois, repos tenu ; le même jugement que « Neue Baustelle: ab wann geht ein ganzes Team? » ; montants cachés sans le droit.
+
+Le parcours dans l'app montée (24.12., `scripts/planspiel-direkt-1223/ziel-ja-1224.mjs`, monde inventé, 1440 et 390) : but → Plan B → « Ja » → lits réservés en silence et Vorschläge → « Rückgängig » ; puis « Ja » → « Plan senden » → chaque personne apprend son lit une fois → « Rückgängig ». Ce qu'il a fait corriger :
+- Rien ne se planifie dans le passé : les jours d'hier et la Schicht d'aujourd'hui déjà commencée sortent du but, et la page le dit ; le week-end, sans jour dit, c'est la semaine qui vient.
+- Le volet « Ziel ändern » reste ouvert pendant le calcul ; il reste là aussi quand la semaine n'est pas encore dans le Wochenplan.
+- Un lit réservé mais jamais annoncé se reprend aussi le jour même ; annoncé et commencé, il demande un Auszug, comme avant.
+- « Rückgängig » après « Plan senden » suit la règle du Wochenplan : la demande de confirmation tombe, l'avis « nicht mehr eingeplant » va à qui avait confirmé, et la page dit combien de personnes l'apprennent ou non. Confirmations illisibles : rien n'est repris.
+- L'annonce du lit couvre toute la semaine de Berlin, dimanche compris.

@@ -2,8 +2,8 @@
 //  24.12.2026 · T2 — DEUX GESTES JUGÉS « AVANT / APRÈS » (pas un événement du moteur : rechnen.js#nachherRechnen), avec la même ligne.
 //   · « Jour copié », dans le bandeau « Wirkung dieser Änderung » (qui porte « Rückgängig ») : elle ne parle que si la copie laisse des heures
 //     ouvertes, et propose alors ce qui les comble ; « Übernehmen » ouvre la feuille de l'app.
-//   · « Schichttausch genehmigen » (Anträge) : la place de l'aperçu d'hier (`mehr`, gardé sous « Ansehen »). L'échange n'est pas encore au plan :
-//     pas d'« Übernehmen », la solution se lit sous « Ansehen ».
+//   · « Schichttausch genehmigen » (Anträge) : la place de l'aperçu d'hier (`mehr`). « Übernehmen » met la solution directement à la place
+//     de la personne qui rend sa Schicht (tauschGeste) ; l'Antrag reste à décider.
 //  Pas lu : l'écran d'hier.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -46,12 +46,26 @@ export default function FolgenKopie({ stand, zellen, rechnen = null, rechte = nu
   return <FolgenZeile sicht={e.sicht} plan={plan} geste="tag_kopiert" auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} />;
 }
 
-export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = null }) {
+/** « Übernehmen » d'un Tausch : l'échange n'est pas au plan, la place porte encore la personne qui veut la rendre. La solution y entre donc À SA PLACE (`faelltAus`), sans passer par le collègue
+ *  qui ne peut pas. Seulement quand la solution tient dans cette Schicht-là ; ailleurs, elle se lit. L'Antrag n'est pas touché : c'est à la personne qui décide. */
+export function tauschGeste(e, plan, antrag, ruf) {
+  const ref = (antrag && antrag.schichtRef) || {}, id = `${ref.weekTag}|${ref.block}|${ref.tag}`, tag = String((e && e.datum) || "");
+  if (!plan || plan.art !== "besser" || !tag) return null;
+  const g = gesteAus(e.r, plan, { ruf }); if (!g || !g.schichten.length || g.schichten.some((x) => x.id !== id)) return null;
+  return { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus: [{ name: antrag.name, id: antrag.mitarbeiterId || "", von: tag, bis: tag }] };
+}
+export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = null, uebergeben = null, toast = () => {} }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]), [auf, setAuf] = useState(false);
   const a = antrag || {}, k = JSON.stringify([a.id, a.schichtRef, a.name, a.mitarbeiterId, a.zielMitarbeiterId]);
   const { e, plan } = useNachher(k, async (geld) => (rechnen || (await import("./rechnen.js")).tauschRechnen)(a, { geld }), R);
+  const g = useMemo(() => { try { return e && plan ? tauschGeste(e, plan, a, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (e === undefined) return <FolgenZeile sicht={{ art: "rechnet" }} geste="tausch" mehr={mehr} />;
   if (!e) return mehr;
-  // calme : la phrase au-dessus de l'aperçu d'hier (il dit qui inscrit l'échange, ce qu'elle ne dit pas)
-  return <FolgenZeile sicht={e.sicht} plan={plan} geste="tausch" fall="Wenn genehmigt" auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr} />;
+  const nehmen = async () => {
+    try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)(g))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
+    catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
+  };
+  const mitWeg = plan && R.nehmen && g ? { ...plan, klaeren: [...plan.klaeren, { text: `„Übernehmen“ trägt den Ersatz direkt für ${a.name} ein. Der Antrag bleibt offen: bitte danach ablehnen.` }] } : plan;
+  // une seule voix : dès que cette ligne parle, l'aperçu d'hier se retire (il reste quand rien n'est lu)
+  return <FolgenZeile sicht={e.sicht} plan={mitWeg} geste="tausch" fall="Wenn genehmigt" auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} />;
 }

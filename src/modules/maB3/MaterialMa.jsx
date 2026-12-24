@@ -7,7 +7,7 @@ import { maPlatzAn } from "../../lib/maPlatz1223.js"; import PlatzZu from "../ma
 import { heldSatz } from "../material/heldSatz.js"; import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
-import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx";   // MA-3 23.12 : nicht geladen ≠ 0 ; MA-TELEFON 23.12
+import { useMaterial } from "../material/hooks.js"; import VerlustMaMelden from "../material/components/VerlustMaMelden.jsx"; import { STRICH } from "../ma-design/nichtGeladenStand.js"; import { uebergabeWarten } from "../material/uebergabeWarten.js"; import { useWartende } from "../../lib/wartelisteHook.js"; import UebergabeWartet from "../material/components/UebergabeWartet.jsx"; import UebergabeNichtGezaehlt from "../material/components/UebergabeNichtGezaehlt.jsx";   // MA-3 23.12 : nicht geladen ≠ 0 ; MA-TELEFON 23.12
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { artOeffnenId } from "./materialZiel.js";
 import { meinMaterialOhneUnterwegs, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -162,6 +162,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           </div>
         </section>
   );
+  const zuSpaet = <UebergabeNichtGezaehlt warten={antwortWartet} offen={uebergaben} bewegungen={bewegungen} artikelVon={artikelVon} knopf="mx-btn line" />;
   const ueb = uebergaben.length > 0 && (
         <section className="mx-card mx-mtu" id="mt-ueb">
           <div className="mx-sec-h mx-wrap">
@@ -393,7 +394,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <>
             <div className="mx-col">
               {hero}
-              {ueb}
+              {zuSpaet}{ueb}
               {bei}
             </div>
             <div className="mx-col">
@@ -403,7 +404,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
         ) : (
           <>
             {hero}
-            {ueb}
+            {zuSpaet}{ueb}
             {bei}
             {verl}
             {platz ? <PlatzZu titel="So geht es" offen anker="ma-material-so-gehts" text="Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. Unter „Noch bei mir“ stehen die Positionen, die dir zugeordnet sind. Wähle eine Karte, wenn du Material ins Lager zurückbringst." /> : null}

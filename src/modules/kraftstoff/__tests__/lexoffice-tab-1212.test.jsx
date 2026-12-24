@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ohneReiterEmoji, reiterKomplementListe } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { ohneReiterEmoji } from "../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const karte = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
@@ -165,6 +165,12 @@ const PAARE = {
     ["    {!onLexoffice && lexofficeStatusAn() && lexofficeSchonDaAn()", "    {lexofficeStatusAn() && lexofficeSchonDaAn()"],
   ] },
   "../components/LexofficeStatus.jsx": { md5: "d4882953315ff0bd0ea38d88dcc4056d", paare: [
+    // A4 24.12 (chemin complet rejoué) : un seul envoi à la fois, et le nom montré part toujours — retiré d'abord.
+    ["import { Fragment, useEffect, useRef, useState } from \"react\";\nimport { tt } from \"../../../i18n.js\";", "import { Fragment, useEffect, useState } from \"react\";\nimport { tt } from \"../../../i18n.js\";"],
+    ["  // 24.12 : un seul envoi à la fois. Le verrou tombe au premier clic, avant tout « await » : trois clics rapides demandaient trois fois au serveur\n  // (il n'en gardait qu'un) et le dernier disait « Schon an Lexoffice freigegeben » à la personne qui venait elle-même de libérer.\n  const laeuft = useRef(false);\n  const allein = async (fn) => {\n    if (laeuft.current) return;\n    laeuft.current = true; setBusy(true);\n    try { await fn(); } finally { laeuft.current = false; setBusy(false); }\n  };\n  const tun = (z, vs = null) => allein(() => tunRoh(z, vs));\n  const tunRoh = async (z, vs) => {\n    const w = vs ? vs.felder : felder || vorgaben(z, name);", "  const tun = async (z, vs = null) => {\n    const w = vs ? vs.felder : felder || vorgaben(z, name);"],
+    ["      const aend = { ...(vs ? vs.aend : mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null }) };\n      // 24.12 : « gesendet wird genau, was hier steht » — le nom proposé part aussi quand personne ne l'a touché. Hier le serveur le\n      // recherchait seul au moment de l'envoi ; sans réponse il abandonnait (« daten:name_fehlt »), avec une autre fiche il en prenait un autre.\n      if (mitFeldern && aend.bezeichnung == null && !z.bezeichnung && (z.status === \"wartet_freigabe\" || erneutFreigebbar(z))) aend.bezeichnung = String(w.bezeichnung).trim();\n      // M3 08.12 streng (AUS : rien) : AVANT la Freigabe, Lexoffice est interrogé ; trouvé ou injoignable → REFUS, rien ne part", "      const aend = vs ? vs.aend : mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };\n      // M3 08.12 streng (AUS : rien) : AVANT la Freigabe, Lexoffice est interrogé ; trouvé ou injoignable → REFUS, rien ne part"],
+    ["  const erledigen = (z) => allein(async () => {\n    try {", "  const erledigen = async (z) => {\n    setBusy(true);\n    try {"],
+    ["    }\n  });\n  const teile = zeilen.map((z, i) => {", "    } finally { setBusy(false); }\n  };\n  const teile = zeilen.map((z, i) => {"],
     // A4 24.12 : après un échec de la Freigabe, la ligne relue au serveur juge (réponse perdue, serveur muet, deuxième personne) — retiré d'abord.
     ["import { BelegZuschnittDialog, ZuschnittKnopf } from \"./BelegZuschnitt.jsx\"; import LexofficeVorschauBlatt from \"./LexofficeVorschauBlatt.jsx\"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from \"../lexofficeVorschau1214.js\"; import { mitAntwortFrist, freigabeKlaeren } from \"../lexofficeFreigabeKlar1224.js\"; import { fehlerKlartext } from \"../../../lib/fehlerKlartext.js\";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)\n", "import { BelegZuschnittDialog, ZuschnittKnopf } from \"./BelegZuschnitt.jsx\"; import LexofficeVorschauBlatt from \"./LexofficeVorschauBlatt.jsx\"; import { lexofficeVorschauAn, lexofficeVorschauSenden, vorschauAuftrag } from \"../lexofficeVorschau1214.js\";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214 (AUS : rien)\n"],
     ["      else if (z.status === \"wartet_freigabe\") await mitAntwortFrist(vs ? lexofficeVorschauSenden(belegId, z.teil_id || null, aend, vs.werte) : lexofficeFreigeben(belegId, z.teil_id || null, aend));\n      else if (erneutFreigebbar(z)) await mitAntwortFrist(lexofficeErneutFreigeben(belegId, z.teil_id || null, aend));\n", "      else if (z.status === \"wartet_freigabe\") await (vs ? lexofficeVorschauSenden(belegId, z.teil_id || null, aend, vs.werte) : lexofficeFreigeben(belegId, z.teil_id || null, aend));\n      else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);\n"],
@@ -263,10 +269,13 @@ describe("③ les compartiments", () => {
   });
   it("les détails : date (Berlin), numéro et id du voucher ; motif en clair ; Treffer", () => {
     const g = T.lxDetails(ZEILEN[8], "gesendet");
-    expect(g).toEqual([{ k: "Gesendet am", v: "11.12.2026, 16:42" }, { k: "Belegnummer", v: "TB-8c2e5a9d01", art: "mono" }, { k: "Voucher-ID", v: VID, art: "mono" }]);
+    expect(g).toEqual([{ k: "Gesendet am", v: "11.12.2026, 16:42" }, { k: "Belegnummer", v: "TB-8c2e5a9d01", art: "mono" }, { k: "Kennung in Lexoffice", v: VID, art: "mono" }]);
     const f = T.lxDetails(ZEILEN[6], "fehler");
-    expect(f[0]).toEqual({ k: "Grund", v: "Lexoffice lehnt den Beleg ab (voucher:422:validation failed)", art: "grund" });
-    expect(f.map((x) => x.k)).toEqual(["Grund", "Automatik", "Versuche"]);
+    expect(f[0]).toEqual({ k: "Grund", v: "Lexoffice lehnt den Beleg ab. Bitte die Angaben prüfen", art: "grund", code: "voucher:422:validation failed" });
+    expect(f.map((x) => x.k)).toEqual(["Grund", "Nächster Versuch", "Versuche"]);
+    // 24.12 : « erneut freigeben » n'est promis que si le bouton existe
+    expect(f[1].v).toBe("keiner mehr — bitte erneut freigeben");
+    expect(T.lxDetails({ status: "aufgegeben", letzter_fehler: "suche:mehrdeutig" }, "fehler")[1].v).toBe("keiner mehr — bitte in Lexoffice prüfen");
     expect(T.lxDetails({ status: "aufgegeben" }, "fehler")[0].v).toBe("Unbekannt — bitte in Lexoffice prüfen");
     karte[SCHON] = "an";
     expect(T.lxDetails(ZEILEN[7], "bereits")[0]).toEqual({ k: "In Lexoffice", v: "Bereits in Lexoffice (Nr RE-2026-0815 · 07.12.2026 · 52,40 €) — nicht erneut gesendet" });

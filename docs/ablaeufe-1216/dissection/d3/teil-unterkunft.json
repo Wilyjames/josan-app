@@ -49,14 +49,14 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+          "fundstelle": "src/modules/unterkunft/repository.js:1559"
         }
       ],
       "fundstellen": [
         "src/modules/unterkunft/repository.js:176",
         "src/modules/unterkunft/repository.js:177",
-        "src/modules/unterkunft/repository.js:1546",
-        "src/modules/unterkunft/repository.js:1547"
+        "src/modules/unterkunft/repository.js:1558",
+        "src/modules/unterkunft/repository.js:1559"
       ],
       "zweifel": "Composite : la maison est écrite même si le bail est refusé (anlegenMitVertrag.js:126-127 rend vertragFehler, l'écran le dit UnterkunftHaeuser.jsx:257)."
     },
@@ -169,13 +169,13 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         }
       ],
       "fundstellen": [
         "src/modules/unterkunft/repository.js:190",
         "src/modules/unterkunft/repository.js:191",
-        "src/modules/unterkunft/repository.js:1251"
+        "src/modules/unterkunft/repository.js:1263"
       ],
       "zweifel": "Retrait seulement (repository.js:199-202 → zieheKapazitaetZurueck l.1248-1253) ; l'entrée attribuait aussi 1360/1561/1769 par homonymie avec les autres `aendern`."
     },
@@ -199,7 +199,7 @@
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (entscheidungen[].unterkunftEntfernt, via entscheidungSchreiben l.305)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         },
         {
           "art": "kv",
@@ -236,7 +236,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         },
         {
           "art": "zurueckziehen",
@@ -246,7 +246,7 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1090"
+          "fundstelle": "src/modules/unterkunft/repository.js:1102"
         },
         {
           "art": "zurueckziehen",
@@ -254,17 +254,17 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+          "fundstelle": "src/modules/unterkunft/repository.js:1164"
         }
       ],
       "fundstellen": [
         "src/modules/unterkunft/repository.js:276",
         "src/modules/unterkunft/repository.js:313",
         "src/modules/unterkunft/repository.js:315",
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:1251",
-        "src/modules/unterkunft/repository.js:1090",
-        "src/modules/unterkunft/repository.js:1152"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:1263",
+        "src/modules/unterkunft/repository.js:1102",
+        "src/modules/unterkunft/repository.js:1164"
       ],
       "zweifel": "Un seul geste écrit trois clés sous la file sérielle de state:unterkunft (repository.js:960) : la cascade Zuordnungen (l.276) et Entscheidungen (l.305) n'est pas sérialisée sur SA clé."
     },
@@ -311,11 +311,11 @@
       "signale": [],
       "fundstellen": [
         "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:282",
-        "src/modules/unterkunft/repository.js:422",
-        "src/modules/unterkunft/repository.js:423",
-        "src/modules/unterkunft/repository.js:427",
-        "src/modules/unterkunft/repository.js:1133",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:432",
+        "src/modules/unterkunft/repository.js:433",
+        "src/modules/unterkunft/repository.js:437",
+        "src/modules/unterkunft/repository.js:1145",
+        "src/modules/unterkunft/repository.js:1039"
       ]
     },
     {
@@ -328,12 +328,12 @@
       ],
       "id": "unterkunft.belegen",
       "titel_de": "Einquartieren (Belegung anlegen)",
-      "definition": "src/modules/unterkunft/repository.js:343",
+      "definition": "src/modules/unterkunft/repository.js:353",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (unterkuenfte[id].belegungen[] + neue)",
-          "fundstelle": "src/modules/unterkunft/repository.js:422"
+          "fundstelle": "src/modules/unterkunft/repository.js:432"
         }
       ],
       "ecran": {
@@ -361,19 +361,19 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:423"
+          "fundstelle": "src/modules/unterkunft/repository.js:433"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:427"
+          "fundstelle": "src/modules/unterkunft/repository.js:437"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1133"
+          "fundstelle": "src/modules/unterkunft/repository.js:1145"
         },
         {
           "art": "glocke",
@@ -381,7 +381,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -389,7 +389,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -397,7 +397,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -407,15 +407,15 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:422",
-        "src/modules/unterkunft/repository.js:423",
-        "src/modules/unterkunft/repository.js:427",
-        "src/modules/unterkunft/repository.js:1133",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:432",
+        "src/modules/unterkunft/repository.js:433",
+        "src/modules/unterkunft/repository.js:437",
+        "src/modules/unterkunft/repository.js:1145",
+        "src/modules/unterkunft/repository.js:1039"
       ]
     },
     {
@@ -428,12 +428,12 @@
       ],
       "id": "unterkunft.belegungAendern",
       "titel_de": "Periode anpassen (Belegung ändern)",
-      "definition": "src/modules/unterkunft/repository.js:510",
+      "definition": "src/modules/unterkunft/repository.js:521",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen[id] von/bis/bett)",
-          "fundstelle": "src/modules/unterkunft/repository.js:536"
+          "fundstelle": "src/modules/unterkunft/repository.js:547"
         }
       ],
       "ecran": {
@@ -452,19 +452,19 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:537"
+          "fundstelle": "src/modules/unterkunft/repository.js:548"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:550"
+          "fundstelle": "src/modules/unterkunft/repository.js:561"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1133"
+          "fundstelle": "src/modules/unterkunft/repository.js:1145"
         },
         {
           "art": "glocke",
@@ -472,7 +472,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -480,7 +480,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -488,7 +488,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -496,7 +496,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+          "fundstelle": "src/modules/unterkunft/repository.js:1164"
         },
         {
           "art": "zurueckziehen",
@@ -508,12 +508,12 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:536",
-        "src/modules/unterkunft/repository.js:537",
-        "src/modules/unterkunft/repository.js:550",
-        "src/modules/unterkunft/repository.js:1133",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/repository.js:547",
+        "src/modules/unterkunft/repository.js:548",
+        "src/modules/unterkunft/repository.js:561",
+        "src/modules/unterkunft/repository.js:1145",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1164",
         "src/modules/unterkunft/bettGlocke.js:24"
       ]
     },
@@ -527,12 +527,12 @@
       ],
       "id": "unterkunft.tagSetzen",
       "titel_de": "Tag im Plan setzen (🏠-Spalte)",
-      "definition": "src/modules/unterkunft/repository.js:597",
+      "definition": "src/modules/unterkunft/repository.js:608",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen de toutes les maisons pour un homme et un jour)",
-          "fundstelle": "src/modules/unterkunft/repository.js:654"
+          "fundstelle": "src/modules/unterkunft/repository.js:665"
         }
       ],
       "ecran": {
@@ -548,7 +548,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:658"
+          "fundstelle": "src/modules/unterkunft/repository.js:669"
         },
         {
           "art": "zurueckziehen",
@@ -558,7 +558,7 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1090"
+          "fundstelle": "src/modules/unterkunft/repository.js:1102"
         },
         {
           "art": "glocke",
@@ -568,7 +568,7 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -576,14 +576,14 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:654",
-        "src/modules/unterkunft/repository.js:658",
-        "src/modules/unterkunft/repository.js:1090",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:665",
+        "src/modules/unterkunft/repository.js:669",
+        "src/modules/unterkunft/repository.js:1102",
+        "src/modules/unterkunft/repository.js:1039"
       ],
       "zweifel": "Aucun appelant dans src hors bancs (grep : seul src/audit-kosten/k10-belegung-geaendert-ma-stumm.test.js:30). Les commentaires (planBedarf.js:37) le disent appelé par la cellule 🏠 d'App.jsx, que je ne trouve plus. Geste orphelin."
     },
@@ -597,12 +597,12 @@
       ],
       "id": "unterkunft.freigeben",
       "titel_de": "Auszieht heute (Belegung beenden)",
-      "definition": "src/modules/unterkunft/repository.js:740",
+      "definition": "src/modules/unterkunft/repository.js:751",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen[id].bis)",
-          "fundstelle": "src/modules/unterkunft/repository.js:771"
+          "fundstelle": "src/modules/unterkunft/repository.js:782"
         }
       ],
       "ecran": {
@@ -621,7 +621,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:772"
+          "fundstelle": "src/modules/unterkunft/repository.js:783"
         },
         {
           "art": "glocke",
@@ -629,7 +629,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -637,7 +637,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+          "fundstelle": "src/modules/unterkunft/repository.js:1164"
         },
         {
           "art": "zurueckziehen",
@@ -649,10 +649,10 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:771",
-        "src/modules/unterkunft/repository.js:772",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/repository.js:782",
+        "src/modules/unterkunft/repository.js:783",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1164",
         "src/modules/unterkunft/bettGlocke.js:24"
       ]
     },
@@ -666,12 +666,12 @@
       ],
       "id": "unterkunft.belegungWiederOeffnen",
       "titel_de": "Auszug zurücknehmen",
-      "definition": "src/modules/unterkunft/repository.js:806",
+      "definition": "src/modules/unterkunft/repository.js:817",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen[id].bis = \"\")",
-          "fundstelle": "src/modules/unterkunft/repository.js:816"
+          "fundstelle": "src/modules/unterkunft/repository.js:827"
         }
       ],
       "ecran": {
@@ -689,7 +689,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:817"
+          "fundstelle": "src/modules/unterkunft/repository.js:828"
         },
         {
           "art": "glocke",
@@ -697,13 +697,13 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:816",
-        "src/modules/unterkunft/repository.js:817",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:827",
+        "src/modules/unterkunft/repository.js:828",
+        "src/modules/unterkunft/repository.js:1039"
       ]
     },
     {
@@ -784,12 +784,12 @@
       ],
       "id": "unterkunft.nachfassBestaetigen",
       "titel_de": "Noch aktuell (Belegung nachfassen)",
-      "definition": "src/modules/unterkunft/repository.js:863",
+      "definition": "src/modules/unterkunft/repository.js:874",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen[id].nachgefasstAm)",
-          "fundstelle": "src/modules/unterkunft/repository.js:873"
+          "fundstelle": "src/modules/unterkunft/repository.js:884"
         }
       ],
       "ecran": {
@@ -801,13 +801,13 @@
       "folgende": [
         "unterkunft.uebersichtMelden (la relance ne revient qu'à la prochaine échéance, UnterkunftUebersicht.jsx:509-512)"
       ],
-      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) + src/modules/unterkunft/repository.js:865 (seconde garde darfSchreiben(\"unterkunft\", rolle))",
+      "recht": "src/lib/roles.js:1310 (SCHREIB_BEREICHE.unterkunft = master, chefin, einsatzleiter, verwaltung, unterkunft) + src/lib/torwache.js:61-86 (torWache(\"unterkunft\") : darfSchreiben(bereich, drole), muette hors session l.69 et pour un drole non-profil l.77) + supabase/migrations/20261109110100_g41_planwoche_recht_journale_anhaengen.sql:64 (dernière définition de app_state_luecken_rechte : state:unterkunft → schreiben.unterkunft | schreiben.verwaltung | schreiben.plan ; avant : supabase/migrations/20261027110200_w4_schreibmatrix_luecken_2.sql:45) + src/modules/unterkunft/repository.js:876 (seconde garde darfSchreiben(\"unterkunft\", rolle))",
       "signale": [
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:877"
+          "fundstelle": "src/modules/unterkunft/repository.js:888"
         },
         {
           "art": "zurueckziehen",
@@ -815,24 +815,24 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1240"
+          "fundstelle": "src/modules/unterkunft/repository.js:1252"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:873",
-        "src/modules/unterkunft/repository.js:877",
-        "src/modules/unterkunft/repository.js:1240"
+        "src/modules/unterkunft/repository.js:884",
+        "src/modules/unterkunft/repository.js:888",
+        "src/modules/unterkunft/repository.js:1252"
       ]
     },
     {
       "id": "unterkunft.mitarbeiterEntfernt",
       "titel_de": "Bett frei — Mitarbeiter entfernt (Austritt)",
-      "definition": "src/modules/unterkunft/repository.js:910",
+      "definition": "src/modules/unterkunft/repository.js:921",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (belegungen du MA bornées ou retirées)",
-          "fundstelle": "src/modules/unterkunft/repository.js:939"
+          "fundstelle": "src/modules/unterkunft/repository.js:950"
         }
       ],
       "ecran": {
@@ -853,7 +853,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:941"
+          "fundstelle": "src/modules/unterkunft/repository.js:952"
         },
         {
           "art": "glocke",
@@ -861,7 +861,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "glocke",
@@ -869,7 +869,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -877,7 +877,7 @@
           "an": [
             "unterkunft"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1152"
+          "fundstelle": "src/modules/unterkunft/repository.js:1164"
         },
         {
           "art": "zurueckziehen",
@@ -889,10 +889,10 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:939",
-        "src/modules/unterkunft/repository.js:941",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1152",
+        "src/modules/unterkunft/repository.js:950",
+        "src/modules/unterkunft/repository.js:952",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1164",
         "src/modules/unterkunft/bettGlocke.js:24"
       ],
       "zweifel": "Cascade d'Austritt : profil = celui du geste appelant (verwaltung) ; l'écran exact du bouton d'Austritt est dans StammdatenSchirm (l.456 contrôle, l.528 écriture), non disséqué ici."
@@ -907,12 +907,12 @@
       ],
       "id": "unterkunft.zahlungErfassen",
       "titel_de": "Zahlung erfassen (ohne Fälligkeit, Hauskarte)",
-      "definition": "src/modules/unterkunft/repository.js:666",
+      "definition": "src/modules/unterkunft/repository.js:677",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (unterkuenfte[id].zahlungen[])",
-          "fundstelle": "src/modules/unterkunft/repository.js:703"
+          "fundstelle": "src/modules/unterkunft/repository.js:714"
         }
       ],
       "ecran": {
@@ -930,12 +930,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:704"
+          "fundstelle": "src/modules/unterkunft/repository.js:715"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:703",
-        "src/modules/unterkunft/repository.js:704"
+        "src/modules/unterkunft/repository.js:714",
+        "src/modules/unterkunft/repository.js:715"
       ],
       "zweifel": "Le même bouton « Erfassen » écrit par unterkunft.erfassen quand une échéance tient le mois (UnterkunftHaeuser.jsx:401), sinon par ce geste legacy (l.402)."
     },
@@ -949,12 +949,12 @@
       ],
       "id": "unterkunft.zahlungLoeschen",
       "titel_de": "Zahlung löschen (Hauskarte)",
-      "definition": "src/modules/unterkunft/repository.js:718",
+      "definition": "src/modules/unterkunft/repository.js:729",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (unterkuenfte[id].zahlungen − id)",
-          "fundstelle": "src/modules/unterkunft/repository.js:726"
+          "fundstelle": "src/modules/unterkunft/repository.js:737"
         }
       ],
       "ecran": {
@@ -970,12 +970,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:727"
+          "fundstelle": "src/modules/unterkunft/repository.js:738"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:726",
-        "src/modules/unterkunft/repository.js:727"
+        "src/modules/unterkunft/repository.js:737",
+        "src/modules/unterkunft/repository.js:738"
       ]
     },
     {
@@ -988,12 +988,12 @@
       ],
       "id": "unterkunft.unterkunftZuordnung.anlegen",
       "titel_de": "Zuordnung anlegen",
-      "definition": "src/modules/unterkunft/repository.js:1289",
+      "definition": "src/modules/unterkunft/repository.js:1301",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zuordnungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1330"
+          "fundstelle": "src/modules/unterkunft/repository.js:1342"
         }
       ],
       "ecran": {
@@ -1024,7 +1024,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1331"
+          "fundstelle": "src/modules/unterkunft/repository.js:1343"
         },
         {
           "art": "glocke",
@@ -1033,7 +1033,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -1042,7 +1042,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         },
         {
           "art": "glocke",
@@ -1051,14 +1051,14 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1330",
-        "src/modules/unterkunft/repository.js:1331",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1251"
+        "src/modules/unterkunft/repository.js:1342",
+        "src/modules/unterkunft/repository.js:1343",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1263"
       ]
     },
     {
@@ -1071,12 +1071,12 @@
       ],
       "id": "unterkunft.unterkunftZuordnung.aendern",
       "titel_de": "Zuordnung anpassen",
-      "definition": "src/modules/unterkunft/repository.js:1343",
+      "definition": "src/modules/unterkunft/repository.js:1355",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zuordnungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1360"
+          "fundstelle": "src/modules/unterkunft/repository.js:1372"
         }
       ],
       "ecran": {
@@ -1094,7 +1094,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1361"
+          "fundstelle": "src/modules/unterkunft/repository.js:1373"
         },
         {
           "art": "glocke",
@@ -1103,7 +1103,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -1112,14 +1112,14 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1360",
-        "src/modules/unterkunft/repository.js:1361",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1251"
+        "src/modules/unterkunft/repository.js:1372",
+        "src/modules/unterkunft/repository.js:1373",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1263"
       ]
     },
     {
@@ -1132,12 +1132,12 @@
       ],
       "id": "unterkunft.unterkunftZuordnung.beenden",
       "titel_de": "Zuordnung beenden",
-      "definition": "src/modules/unterkunft/repository.js:1372",
+      "definition": "src/modules/unterkunft/repository.js:1384",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zuordnungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1395"
+          "fundstelle": "src/modules/unterkunft/repository.js:1407"
         }
       ],
       "ecran": {
@@ -1155,7 +1155,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1396"
+          "fundstelle": "src/modules/unterkunft/repository.js:1408"
         },
         {
           "art": "glocke",
@@ -1164,7 +1164,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -1173,7 +1173,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         },
         {
           "art": "raeumen",
@@ -1182,7 +1182,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+          "fundstelle": "src/modules/unterkunft/repository.js:1041"
         },
         {
           "art": "glocke",
@@ -1191,15 +1191,15 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1395",
-        "src/modules/unterkunft/repository.js:1396",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1030",
-        "src/modules/unterkunft/repository.js:1251"
+        "src/modules/unterkunft/repository.js:1407",
+        "src/modules/unterkunft/repository.js:1408",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1041",
+        "src/modules/unterkunft/repository.js:1263"
       ]
     },
     {
@@ -1212,12 +1212,12 @@
       ],
       "id": "unterkunft.unterkunftZuordnung.wiederOeffnen",
       "titel_de": "Zuordnung wieder öffnen",
-      "definition": "src/modules/unterkunft/repository.js:1460",
+      "definition": "src/modules/unterkunft/repository.js:1472",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zuordnungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1479"
+          "fundstelle": "src/modules/unterkunft/repository.js:1491"
         }
       ],
       "ecran": {
@@ -1235,7 +1235,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1480"
+          "fundstelle": "src/modules/unterkunft/repository.js:1492"
         },
         {
           "art": "glocke",
@@ -1244,7 +1244,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -1253,7 +1253,7 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1251"
+          "fundstelle": "src/modules/unterkunft/repository.js:1263"
         },
         {
           "art": "glocke",
@@ -1262,14 +1262,14 @@
             "unterkunft",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1479",
-        "src/modules/unterkunft/repository.js:1480",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1251"
+        "src/modules/unterkunft/repository.js:1491",
+        "src/modules/unterkunft/repository.js:1492",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1263"
       ]
     },
     {
@@ -1317,12 +1317,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+          "fundstelle": "src/modules/unterkunft/repository.js:1559"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1546",
-        "src/modules/unterkunft/repository.js:1547"
+        "src/modules/unterkunft/repository.js:1558",
+        "src/modules/unterkunft/repository.js:1559"
       ]
     },
     {
@@ -1335,12 +1335,12 @@
       ],
       "id": "unterkunft.unterkunftVertrag.anlegen",
       "titel_de": "Vertrag anlegen",
-      "definition": "src/modules/unterkunft/repository.js:1512",
+      "definition": "src/modules/unterkunft/repository.js:1524",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_vertraege",
-          "fundstelle": "src/modules/unterkunft/repository.js:1546"
+          "fundstelle": "src/modules/unterkunft/repository.js:1558"
         }
       ],
       "ecran": {
@@ -1373,12 +1373,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1547"
+          "fundstelle": "src/modules/unterkunft/repository.js:1559"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1546",
-        "src/modules/unterkunft/repository.js:1547"
+        "src/modules/unterkunft/repository.js:1558",
+        "src/modules/unterkunft/repository.js:1559"
       ],
       "zweifel": "L'entrée attribuait 176/1330 et des cloches par homonymie ; lu : aucune cloche dans anlegen (repository.js:1512-1551)."
     },
@@ -1392,17 +1392,17 @@
       ],
       "id": "unterkunft.unterkunftVertrag.aendern",
       "titel_de": "Vertrag ändern",
-      "definition": "src/modules/unterkunft/repository.js:1553",
+      "definition": "src/modules/unterkunft/repository.js:1565",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_vertraege",
-          "fundstelle": "src/modules/unterkunft/repository.js:1561"
+          "fundstelle": "src/modules/unterkunft/repository.js:1573"
         },
         {
           "art": "geste",
           "ziel": "unterkunft.planAbgleichen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1562"
+          "fundstelle": "src/modules/unterkunft/repository.js:1574"
         }
       ],
       "ecran": {
@@ -1420,20 +1420,20 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1563"
+          "fundstelle": "src/modules/unterkunft/repository.js:1575"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1561",
-        "src/modules/unterkunft/repository.js:1563",
-        "src/modules/unterkunft/repository.js:1769",
-        "src/modules/unterkunft/repository.js:1770"
+        "src/modules/unterkunft/repository.js:1573",
+        "src/modules/unterkunft/repository.js:1575",
+        "src/modules/unterkunft/repository.js:1781",
+        "src/modules/unterkunft/repository.js:1782"
       ],
       "zweifel": "Aucun appelant à l'écran (grep : seuls les bancs src/audit-kosten/*.test.js). Le crayon du contrat n'existe pas dans UnterkunftVertraege.jsx."
     },
@@ -1447,17 +1447,17 @@
       ],
       "id": "unterkunft.unterkunftVertrag.beenden",
       "titel_de": "Vertrag beenden",
-      "definition": "src/modules/unterkunft/repository.js:1621",
+      "definition": "src/modules/unterkunft/repository.js:1633",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_vertraege",
-          "fundstelle": "src/modules/unterkunft/repository.js:1666"
+          "fundstelle": "src/modules/unterkunft/repository.js:1678"
         },
         {
           "art": "geste",
           "ziel": "unterkunft.planAbgleichen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1669"
+          "fundstelle": "src/modules/unterkunft/repository.js:1681"
         }
       ],
       "ecran": {
@@ -1477,13 +1477,13 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1667"
+          "fundstelle": "src/modules/unterkunft/repository.js:1679"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
         },
         {
           "art": "raeumen",
@@ -1492,7 +1492,7 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+          "fundstelle": "src/modules/unterkunft/repository.js:1041"
         },
         {
           "art": "glocke",
@@ -1501,16 +1501,16 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1666",
-        "src/modules/unterkunft/repository.js:1667",
-        "src/modules/unterkunft/repository.js:1769",
-        "src/modules/unterkunft/repository.js:1770",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1030"
+        "src/modules/unterkunft/repository.js:1678",
+        "src/modules/unterkunft/repository.js:1679",
+        "src/modules/unterkunft/repository.js:1781",
+        "src/modules/unterkunft/repository.js:1782",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1041"
       ]
     },
     {
@@ -1523,17 +1523,17 @@
       ],
       "id": "unterkunft.stornieren",
       "titel_de": "Vertrag stornieren",
-      "definition": "src/modules/unterkunft/repository.js:1684",
+      "definition": "src/modules/unterkunft/repository.js:1696",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_vertraege",
-          "fundstelle": "src/modules/unterkunft/repository.js:1695"
+          "fundstelle": "src/modules/unterkunft/repository.js:1707"
         },
         {
           "art": "geste",
           "ziel": "unterkunft.planAbgleichen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1698"
+          "fundstelle": "src/modules/unterkunft/repository.js:1710"
         }
       ],
       "ecran": {
@@ -1551,13 +1551,13 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1696"
+          "fundstelle": "src/modules/unterkunft/repository.js:1708"
         },
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
         },
         {
           "art": "raeumen",
@@ -1566,7 +1566,7 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1030"
+          "fundstelle": "src/modules/unterkunft/repository.js:1041"
         },
         {
           "art": "glocke",
@@ -1575,16 +1575,16 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1695",
-        "src/modules/unterkunft/repository.js:1696",
-        "src/modules/unterkunft/repository.js:1769",
-        "src/modules/unterkunft/repository.js:1770",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1030"
+        "src/modules/unterkunft/repository.js:1707",
+        "src/modules/unterkunft/repository.js:1708",
+        "src/modules/unterkunft/repository.js:1781",
+        "src/modules/unterkunft/repository.js:1782",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1041"
       ]
     },
     {
@@ -1597,12 +1597,12 @@
       ],
       "id": "unterkunft.unterkunftVertrag.wiederOeffnen",
       "titel_de": "Vertrag wieder öffnen",
-      "definition": "src/modules/unterkunft/repository.js:1589",
+      "definition": "src/modules/unterkunft/repository.js:1601",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_vertraege",
-          "fundstelle": "src/modules/unterkunft/repository.js:1603"
+          "fundstelle": "src/modules/unterkunft/repository.js:1615"
         }
       ],
       "ecran": {
@@ -1621,7 +1621,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1604"
+          "fundstelle": "src/modules/unterkunft/repository.js:1616"
         },
         {
           "art": "glocke",
@@ -1630,13 +1630,13 @@
             "unterkunft",
             "verwaltung"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1603",
-        "src/modules/unterkunft/repository.js:1604",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:1615",
+        "src/modules/unterkunft/repository.js:1616",
+        "src/modules/unterkunft/repository.js:1039"
       ],
       "zweifel": "L'entrée listait aussi 1479/1480 (homonymie avec Zuordnung.wiederOeffnen) : écarté."
     },
@@ -1650,17 +1650,17 @@
       ],
       "id": "unterkunft.planErzeugen",
       "titel_de": "Zahlungsplan bis heute",
-      "definition": "src/modules/unterkunft/repository.js:1778",
+      "definition": "src/modules/unterkunft/repository.js:1790",
       "schreibt": [
         {
           "art": "geste",
           "ziel": "unterkunft.planAbgleichen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1782"
+          "fundstelle": "src/modules/unterkunft/repository.js:1794"
         },
         {
           "art": "geste",
           "ziel": "unterkunft.planen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1797"
+          "fundstelle": "src/modules/unterkunft/repository.js:1809"
         },
         {
           "art": "kv",
@@ -1693,7 +1693,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
         },
         {
           "art": "verlauf",
@@ -1703,10 +1703,10 @@
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1769",
-        "src/modules/unterkunft/repository.js:1770",
-        "src/modules/unterkunft/repository.js:1741",
-        "src/modules/unterkunft/repository.js:1742"
+        "src/modules/unterkunft/repository.js:1781",
+        "src/modules/unterkunft/repository.js:1782",
+        "src/modules/unterkunft/repository.js:1753",
+        "src/modules/unterkunft/repository.js:1754"
       ]
     },
     {
@@ -1719,12 +1719,12 @@
       ],
       "id": "unterkunft.planen",
       "titel_de": "Fälligkeit planen",
-      "definition": "src/modules/unterkunft/repository.js:1726",
+      "definition": "src/modules/unterkunft/repository.js:1738",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen (hors plan ; dans un plan : liste en mémoire, l.1741)",
-          "fundstelle": "src/modules/unterkunft/repository.js:1741"
+          "fundstelle": "src/modules/unterkunft/repository.js:1753"
         }
       ],
       "ecran": {
@@ -1740,12 +1740,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1742"
+          "fundstelle": "src/modules/unterkunft/repository.js:1754"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1741",
-        "src/modules/unterkunft/repository.js:1742"
+        "src/modules/unterkunft/repository.js:1753",
+        "src/modules/unterkunft/repository.js:1754"
       ],
       "zweifel": "Appelé uniquement par planErzeugen sur l'objet brut (_zahlungenNeu.planen, repository.js:1797) dans planKontext : la branche sSet l.1741 et la trace l.1742 ne s'exécutent alors pas (écriture unique planSammel.js:64). Aucun appel direct de la porte sérialisée."
     },
@@ -1759,12 +1759,12 @@
       ],
       "id": "unterkunft.planAbgleichen",
       "titel_de": "Zahlungsplan abgleichen",
-      "definition": "src/modules/unterkunft/repository.js:1753",
+      "definition": "src/modules/unterkunft/repository.js:1765",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1769"
+          "fundstelle": "src/modules/unterkunft/repository.js:1781"
         }
       ],
       "ecran": {
@@ -1780,12 +1780,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1770"
+          "fundstelle": "src/modules/unterkunft/repository.js:1782"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1769",
-        "src/modules/unterkunft/repository.js:1770"
+        "src/modules/unterkunft/repository.js:1781",
+        "src/modules/unterkunft/repository.js:1782"
       ],
       "zweifel": "Cascade de quatre gestes (Vertrag.aendern l.1562, beenden l.1669, stornieren l.1698, planErzeugen l.1782), toujours sur l'objet brut : écrit state:unterkunft_zahlungen depuis la file d'une autre clé (vertraege)."
     },
@@ -1799,12 +1799,12 @@
       ],
       "id": "unterkunft.erfassen",
       "titel_de": "Zahlung erfassen (Fälligkeit)",
-      "definition": "src/modules/unterkunft/repository.js:1809",
+      "definition": "src/modules/unterkunft/repository.js:1821",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen (betragIst += betrag)",
-          "fundstelle": "src/modules/unterkunft/repository.js:1866"
+          "fundstelle": "src/modules/unterkunft/repository.js:1878"
         }
       ],
       "ecran": {
@@ -1844,12 +1844,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1867"
+          "fundstelle": "src/modules/unterkunft/repository.js:1879"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1866",
-        "src/modules/unterkunft/repository.js:1867"
+        "src/modules/unterkunft/repository.js:1878",
+        "src/modules/unterkunft/repository.js:1879"
       ]
     },
     {
@@ -1862,12 +1862,12 @@
       ],
       "id": "unterkunft.klaerung",
       "titel_de": "In Klärung setzen / geklärt",
-      "definition": "src/modules/unterkunft/repository.js:1876",
+      "definition": "src/modules/unterkunft/repository.js:1888",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen (status In Klärung)",
-          "fundstelle": "src/modules/unterkunft/repository.js:1881"
+          "fundstelle": "src/modules/unterkunft/repository.js:1893"
         }
       ],
       "ecran": {
@@ -1886,7 +1886,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1882"
+          "fundstelle": "src/modules/unterkunft/repository.js:1894"
         },
         {
           "art": "glocke",
@@ -1894,7 +1894,7 @@
           "an": [
             "chefin"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -1902,14 +1902,14 @@
           "an": [
             "chefin"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1886"
+          "fundstelle": "src/modules/unterkunft/repository.js:1898"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1881",
-        "src/modules/unterkunft/repository.js:1882",
-        "src/modules/unterkunft/repository.js:1028",
-        "src/modules/unterkunft/repository.js:1886"
+        "src/modules/unterkunft/repository.js:1893",
+        "src/modules/unterkunft/repository.js:1894",
+        "src/modules/unterkunft/repository.js:1039",
+        "src/modules/unterkunft/repository.js:1898"
       ]
     },
     {
@@ -1922,17 +1922,17 @@
       ],
       "id": "unterkunft.korrigieren",
       "titel_de": "Betrag korrigieren",
-      "definition": "src/modules/unterkunft/repository.js:1906",
+      "definition": "src/modules/unterkunft/repository.js:1918",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen (déplacement vers le mois cible)",
-          "fundstelle": "src/modules/unterkunft/repository.js:1939"
+          "fundstelle": "src/modules/unterkunft/repository.js:1951"
         },
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen",
-          "fundstelle": "src/modules/unterkunft/repository.js:1942"
+          "fundstelle": "src/modules/unterkunft/repository.js:1954"
         }
       ],
       "ecran": {
@@ -1948,13 +1948,13 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1943"
+          "fundstelle": "src/modules/unterkunft/repository.js:1955"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1939",
-        "src/modules/unterkunft/repository.js:1942",
-        "src/modules/unterkunft/repository.js:1943"
+        "src/modules/unterkunft/repository.js:1951",
+        "src/modules/unterkunft/repository.js:1954",
+        "src/modules/unterkunft/repository.js:1955"
       ]
     },
     {
@@ -1967,12 +1967,12 @@
       ],
       "id": "unterkunft.unterkunftZahlung.loeschen",
       "titel_de": "Fälligkeit löschen",
-      "definition": "src/modules/unterkunft/repository.js:1959",
+      "definition": "src/modules/unterkunft/repository.js:1971",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_zahlungen (− id)",
-          "fundstelle": "src/modules/unterkunft/repository.js:1965"
+          "fundstelle": "src/modules/unterkunft/repository.js:1977"
         }
       ],
       "ecran": {
@@ -1990,12 +1990,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:1966"
+          "fundstelle": "src/modules/unterkunft/repository.js:1978"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:1965",
-        "src/modules/unterkunft/repository.js:1966"
+        "src/modules/unterkunft/repository.js:1977",
+        "src/modules/unterkunft/repository.js:1978"
       ],
       "zweifel": "L'entrée lui prêtait toute la cascade de unterkunft.loeschen (276/313/315/2062, cloches) par homonymie : lu repository.js:1959-1973, seules 1965-1966."
     },
@@ -2185,12 +2185,12 @@
       ],
       "id": "unterkunft.kandidatHinzufuegen",
       "titel_de": "Kandidat eintragen",
-      "definition": "src/modules/unterkunft/repository.js:2099",
+      "definition": "src/modules/unterkunft/repository.js:2111",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (kandidaten[], via entscheidungSchreiben l.2136)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2221,12 +2221,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2137"
+          "fundstelle": "src/modules/unterkunft/repository.js:2149"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2137"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2149"
       ]
     },
     {
@@ -2239,12 +2239,12 @@
       ],
       "id": "unterkunft.kandidatEntfernen",
       "titel_de": "Kandidat entfernen",
-      "definition": "src/modules/unterkunft/repository.js:2146",
+      "definition": "src/modules/unterkunft/repository.js:2158",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (kandidaten[id].entfernt)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2267,12 +2267,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2158"
+          "fundstelle": "src/modules/unterkunft/repository.js:2170"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2158"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2170"
       ]
     },
     {
@@ -2285,12 +2285,12 @@
       ],
       "id": "unterkunft.entscheidungFesthalten",
       "titel_de": "Entscheidung festhalten",
-      "definition": "src/modules/unterkunft/repository.js:2221",
+      "definition": "src/modules/unterkunft/repository.js:2233",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (entscheidungen[], l.2317)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2323,7 +2323,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2318"
+          "fundstelle": "src/modules/unterkunft/repository.js:2330"
         },
         {
           "art": "glocke",
@@ -2333,13 +2333,13 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+          "fundstelle": "src/modules/unterkunft/repository.js:1037"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2318",
-        "src/modules/unterkunft/repository.js:1026"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2330",
+        "src/modules/unterkunft/repository.js:1037"
       ]
     },
     {
@@ -2352,12 +2352,12 @@
       ],
       "id": "unterkunft.schrittSetzen",
       "titel_de": "Nächster Schritt / Schritt zurück",
-      "definition": "src/modules/unterkunft/repository.js:2197",
+      "definition": "src/modules/unterkunft/repository.js:2209",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (schritt, schritte[])",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2375,12 +2375,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2213"
+          "fundstelle": "src/modules/unterkunft/repository.js:2225"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2213"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2225"
       ]
     },
     {
@@ -2393,12 +2393,12 @@
       ],
       "id": "unterkunft.rueckblickSetzen",
       "titel_de": "Rückblick speichern",
-      "definition": "src/modules/unterkunft/repository.js:2170",
+      "definition": "src/modules/unterkunft/repository.js:2182",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (rueckblick)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2414,12 +2414,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2185"
+          "fundstelle": "src/modules/unterkunft/repository.js:2197"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2185"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2197"
       ]
     },
     {
@@ -2432,12 +2432,12 @@
       ],
       "id": "unterkunft.entscheidungZuruecknehmen",
       "titel_de": "Entscheidung zurücknehmen",
-      "definition": "src/modules/unterkunft/repository.js:2336",
+      "definition": "src/modules/unterkunft/repository.js:2348",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidungen (zurueckgenommen)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2062"
+          "fundstelle": "src/modules/unterkunft/repository.js:2074"
         }
       ],
       "ecran": {
@@ -2462,7 +2462,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2355"
+          "fundstelle": "src/modules/unterkunft/repository.js:2367"
         },
         {
           "art": "glocke",
@@ -2472,13 +2472,13 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+          "fundstelle": "src/modules/unterkunft/repository.js:1037"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2355",
-        "src/modules/unterkunft/repository.js:1026"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2367",
+        "src/modules/unterkunft/repository.js:1037"
       ]
     },
     {
@@ -2578,10 +2578,10 @@
         "src/modules/unterkunft/elPrime.js:152",
         "src/modules/unterkunft/elMarke.js:99",
         "src/modules/unterkunft/elMarke.js:100",
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2318",
-        "src/modules/unterkunft/repository.js:2355",
-        "src/modules/unterkunft/repository.js:1026"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2330",
+        "src/modules/unterkunft/repository.js:2367",
+        "src/modules/unterkunft/repository.js:1037"
       ],
       "zweifel": "Le clic vient de l'Einsatzleitung dans le Wochenplan (elMarke.js:2-8) ; profil mis à « unterkunft » par la règle du domaine, l'acteur métier réel est l'einsatzleiter (dans peutAussi)."
     },
@@ -2627,25 +2627,25 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1026"
+          "fundstelle": "src/modules/unterkunft/repository.js:1037"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2318",
-        "src/modules/unterkunft/repository.js:1026"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2330",
+        "src/modules/unterkunft/repository.js:1037"
       ],
       "zweifel": "Même remarque que elMarkeSchalten : bouton du Wochenplan, acteur réel einsatzleiter/plan."
     },
     {
       "id": "unterkunft.problemMelden",
       "titel_de": "Problem in der Unterkunft melden",
-      "definition": "src/modules/unterkunft/repository.js:2573",
+      "definition": "src/modules/unterkunft/repository.js:2585",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_probleme (probleme[] + cas « offen », sous unterkunft:meldung_status, ukFallAnlegen l.2692)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2700"
+          "fundstelle": "src/modules/unterkunft/repository.js:2712"
         }
       ],
       "ecran": {
@@ -2673,7 +2673,7 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2584"
+          "fundstelle": "src/modules/unterkunft/repository.js:2596"
         },
         {
           "art": "glocke",
@@ -2683,13 +2683,13 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2584",
-        "src/modules/unterkunft/repository.js:2700",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:2596",
+        "src/modules/unterkunft/repository.js:2712",
+        "src/modules/unterkunft/repository.js:1039"
       ],
       "zweifel": "Sans l'interrupteur unterkunft:meldung_status (problemFall.js:8-10), rien n'est écrit sur state:unterkunft_probleme : seule la trace et les cloches partent."
     },
@@ -2703,12 +2703,12 @@
       ],
       "id": "unterkunft.problemUebernehmen",
       "titel_de": "Problem übernehmen (in Bearbeitung)",
-      "definition": "src/modules/unterkunft/repository.js:2654",
+      "definition": "src/modules/unterkunft/repository.js:2666",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_probleme (status in_bearbeitung)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2663"
+          "fundstelle": "src/modules/unterkunft/repository.js:2675"
         }
       ],
       "ecran": {
@@ -2720,13 +2720,13 @@
       "folgende": [
         "unterkunft.problemErledigen (UkProbleme.jsx:64)"
       ],
-      "recht": "src/modules/unterkunft/repository.js:2655 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
+      "recht": "src/modules/unterkunft/repository.js:2667 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
       "signale": [
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2664"
+          "fundstelle": "src/modules/unterkunft/repository.js:2676"
         },
         {
           "art": "glocke",
@@ -2734,13 +2734,13 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2663",
-        "src/modules/unterkunft/repository.js:2664",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:2675",
+        "src/modules/unterkunft/repository.js:2676",
+        "src/modules/unterkunft/repository.js:1039"
       ],
       "zweifel": "Fonction libre hors porte sérialisée (pas de torWache, pas de file) : lecture-écriture non sérialisée de state:unterkunft_probleme."
     },
@@ -2754,12 +2754,12 @@
       ],
       "id": "unterkunft.problemErledigen",
       "titel_de": "Problem erledigt (mit Antwort)",
-      "definition": "src/modules/unterkunft/repository.js:2673",
+      "definition": "src/modules/unterkunft/repository.js:2685",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_probleme (status erledigt, antwort)",
-          "fundstelle": "src/modules/unterkunft/repository.js:2682"
+          "fundstelle": "src/modules/unterkunft/repository.js:2694"
         }
       ],
       "ecran": {
@@ -2769,13 +2769,13 @@
       },
       "ausloeser": "klick",
       "folgende": [],
-      "recht": "src/modules/unterkunft/repository.js:2674 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
+      "recht": "src/modules/unterkunft/repository.js:2686 (darfSchreiben(\"unterkunft\", drole)) + src/lib/roles.js:1310 + supabase/migrations/20261113432590_m1_unterkunft_probleme_fall.sql:121 (state:unterkunft_probleme → unterkunft)",
       "signale": [
         {
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2683"
+          "fundstelle": "src/modules/unterkunft/repository.js:2695"
         },
         {
           "art": "glocke",
@@ -2783,7 +2783,7 @@
           "an": [
             "ma"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:1028"
+          "fundstelle": "src/modules/unterkunft/repository.js:1039"
         },
         {
           "art": "zurueckziehen",
@@ -2793,14 +2793,14 @@
             "verwaltung",
             "einsatzleiter"
           ],
-          "fundstelle": "src/modules/unterkunft/repository.js:2687"
+          "fundstelle": "src/modules/unterkunft/repository.js:2699"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2682",
-        "src/modules/unterkunft/repository.js:2683",
-        "src/modules/unterkunft/repository.js:2687",
-        "src/modules/unterkunft/repository.js:1028"
+        "src/modules/unterkunft/repository.js:2694",
+        "src/modules/unterkunft/repository.js:2695",
+        "src/modules/unterkunft/repository.js:2699",
+        "src/modules/unterkunft/repository.js:1039"
       ],
       "zweifel": "Hors porte sérialisée, comme Übernehmen."
     },
@@ -2814,12 +2814,12 @@
       ],
       "id": "unterkunft.unterkunftRegeln.setzen",
       "titel_de": "Regeln speichern",
-      "definition": "src/modules/unterkunft/repository.js:1993",
+      "definition": "src/modules/unterkunft/repository.js:2005",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_regeln",
-          "fundstelle": "src/modules/unterkunft/repository.js:2008"
+          "fundstelle": "src/modules/unterkunft/repository.js:2020"
         }
       ],
       "ecran": {
@@ -2835,12 +2835,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2009"
+          "fundstelle": "src/modules/unterkunft/repository.js:2021"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2008",
-        "src/modules/unterkunft/repository.js:2009"
+        "src/modules/unterkunft/repository.js:2020",
+        "src/modules/unterkunft/repository.js:2021"
       ]
     },
     {
@@ -2853,12 +2853,12 @@
       ],
       "id": "unterkunft.parameterSetzen",
       "titel_de": "Parameter speichern / Von JOSAN bestätigen",
-      "definition": "src/modules/unterkunft/repository.js:2404",
+      "definition": "src/modules/unterkunft/repository.js:2416",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft_entscheidung_regeln",
-          "fundstelle": "src/modules/unterkunft/repository.js:2474"
+          "fundstelle": "src/modules/unterkunft/repository.js:2486"
         }
       ],
       "ecran": {
@@ -2881,12 +2881,12 @@
           "art": "verlauf",
           "typ": "logEreignis",
           "an": [],
-          "fundstelle": "src/modules/unterkunft/repository.js:2475"
+          "fundstelle": "src/modules/unterkunft/repository.js:2487"
         }
       ],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2474",
-        "src/modules/unterkunft/repository.js:2475"
+        "src/modules/unterkunft/repository.js:2486",
+        "src/modules/unterkunft/repository.js:2487"
       ]
     },
     {
@@ -2938,9 +2938,9 @@
       "fundstellen": [
         "src/modules/unterkunft/components/UnterkunftWaechter.jsx:209",
         "src/modules/unterkunft/components/UnterkunftWaechter.jsx:214",
-        "src/modules/unterkunft/repository.js:2062",
-        "src/modules/unterkunft/repository.js:2137",
-        "src/modules/unterkunft/repository.js:2158"
+        "src/modules/unterkunft/repository.js:2074",
+        "src/modules/unterkunft/repository.js:2149",
+        "src/modules/unterkunft/repository.js:2170"
       ]
     },
     {
@@ -3128,12 +3128,12 @@
     {
       "id": "unterkunft.demoSeeden",
       "titel_de": "Demo-Unterkünfte anlegen",
-      "definition": "src/modules/unterkunft/repository.js:972",
+      "definition": "src/modules/unterkunft/repository.js:983",
       "schreibt": [
         {
           "art": "kv",
           "ziel": "state:unterkunft (deux maisons de démonstration)",
-          "fundstelle": "src/modules/unterkunft/repository.js:975"
+          "fundstelle": "src/modules/unterkunft/repository.js:986"
         }
       ],
       "ecran": {
@@ -3148,7 +3148,7 @@
       "peutAussi": [],
       "signale": [],
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:975"
+        "src/modules/unterkunft/repository.js:986"
       ],
       "zweifel": "Aussi appelé App.jsx:3013. Le contenu de démo nomme des personnes fictives (non reproduites ici)."
     }
@@ -3626,7 +3626,7 @@
     },
     {
       "fundstellen": [
-        "src/modules/unterkunft/repository.js:2086"
+        "src/modules/unterkunft/repository.js:2098"
       ],
       "raison": "unterkunft.beides (gestes_repo) : LECTURE des deux listes Entscheidungen + Kandidaten (repository.js:2086-2090), aucune écriture ; appelée par UnterkunftBereich.jsx:86/113, UnterkunftEntscheidung.jsx:1020, UnterkunftWaechter.jsx:88/281."
     }
