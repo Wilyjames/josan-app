@@ -26,7 +26,7 @@ const anders = (v, n) => [...new Set([...v.keys(), ...n.keys()])].filter((k) => 
 const kurz = (l) => l.map((x) => x.pfad.replace("/rest/v1/", ""));
 const nachrichten = (l) => l.filter((x) => /msgs|chat|notif|glocke|push|ln-mail|plan_senden/.test(x.pfad + x.body)).map((x) => `${x.pfad} ${x.body.slice(0, 160)}`);
 // EILT : l'heure des postes seule avance (05:00 demain, Berlin) ; la base garde la sienne, comme un vrai serveur qu'on n'arrête pas
-const morgen5 = () => { const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() + 86400000)); return new Date(`${t}T04:00:00Z`); };
+const morgen5 = () => { const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() + (new Date().getDay() === 5 ? 0 : 86400000))); return new Date(`${t}T04:00:00Z`); };   // un vendredi : le jour même, la Baustelle ne travaille pas le samedi
 const auf = (drole) => bank.sitzung({ drole, breite: B, planspiel: false, skala: 2, ...(EILT ? { uhr: morgen5() } : {}) });
 let s = await auf("einsatzleiter");
 const bild = async (name, ort = null) => { if (ort) await ort.scrollIntoViewIfNeeded().catch(() => {});
