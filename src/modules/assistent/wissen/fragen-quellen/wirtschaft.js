@@ -20,6 +20,12 @@ export const QUELLEN = {
   },
   /** Was angelegt ist und noch keinen Betrag hat (kostenFehlen1224.js) ; der Server gibt jedem Konto nur seine Zeilen. */
   async kostenFehlen(ctx) { const { kostenFehlenLesen } = await import("../../../statistik/kostenFehlenLesen1224.js"); const l = await kostenFehlenLesen({ drole: ctx && ctx.drole }); return l.length && l.every((b) => b.stand === "ungelesen") ? null : l; },
+  /** Dieselbe Rechnung wie die Rentabilität, für « Woraus besteht die Zahl? » (zahlLesen1224.js). Beträge nur für die Profile, die sie heute sehen. */
+  async zahlDetail(ctx, f) {
+    const drole = ctx && ctx.drole, { betraegeSicht } = await import("../../../planspiel1215/host/wirtschaftGeld1222.js"), s = betraegeSicht(drole);
+    if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
+    const M = await import("../../../statistik/zahlLesen1224.js"); return (f && f.zahlOffen && M.offeneZahlWelt(drole)) || M.zahlLesen({ drole });
+  },
   /** Die Kostenpositionen aller Abteilungen, wie die Statistik sie liest, ohne Lohnpositionen. */
   async wirtschaftKosten() {
     const { KOSTEN_TUEREN } = await import("../../../statistik/baustellenKosten1222.js");
