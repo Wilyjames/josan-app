@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "a825d49a23c979e9faad24025b943fe46f9bebb6",   // lu le 24.12 (Z5) : le Mitarbeiter sans réseau, « wartet auf Netz » autour du statut, la période dite une fois ; un import et trois morceaux
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
   "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
   "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
@@ -217,6 +218,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, MA-TELEFON dans le Lohn : la ligne des imports porte ceux des deux côtés (abwesenheitWuenschen ; abrechnungMonat, zuschlagMonatSchutz)
   "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
   "3391edd44b14c0fe942bca8bf1deb5152790feab",   // lu le 24.12 (Z5) : l'appel de GfAbteilungLeiste, les valeurs des deux côtés
   "ef9dc22138646184eb426cf980cf7a694857e0c9",   // lu le 24.12 (Z5) : une ligne, falte={false} (Anträge ouverts) ; rien d'autre
