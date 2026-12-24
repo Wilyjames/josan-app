@@ -3,8 +3,8 @@
 //   · faelle : v2_selbst_faelle(28), les cas distincts par domaine (la lecture de l'écran « Selbstständigkeit ») ;
 //   · regler : zwilling_regler_lesen → verlauf, les derniers changements de niveau (repris de la ville s'ils sont déjà lus).
 //   · seite  : zwilling_selbststaendigkeit_lesen, le niveau de chaque Bereich (1 = angehalten).
-//   · seit   : zwilling_autonomie_seit_lesen, ce qui a été mesuré depuis le dernier changement de chaque action, et les actions suspendues ;
-//              { fehlt: true } = le serveur ne l'a pas encore (alors rien ne peut être suspendu).
+//   · seit   : zwilling_autonomie_seit_lesen, ce qui a été mesuré depuis le dernier changement de chaque action ;
+//              { fehlt: true } = le serveur ne l'a pas encore.
 //  Leitung seulement ; chaque lecture peut tomber seule : null = « nicht gelesen ».
 //  ÉCRITURE : deux gestes existants, au clic : « autonomie » (zwilling_autonomie_setzen) et « selbst » (zwilling_selbststaendigkeit_setzen :
 //  un Bereich à 1 = angehalten, null = wie für alle Bereiche).

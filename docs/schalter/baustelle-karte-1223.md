@@ -8,7 +8,7 @@
 
 ## Ce que fait l'interrupteur
 - AUS (absent, autre valeur, lecture en erreur) : l'écran d'aujourd'hui, rien n'est lu en plus.
-- AN : en tête du Kasten ouvert dans le Wochenplan, une carte :
+- AN : tout en bas du Kasten ouvert dans le Wochenplan, une carte fermée sur une ligne (Chef, 23.12, 23:05 : « ganz unten ») ; un clic l'ouvre :
   1. une phrase : quand, combien de Schichten, combien de personnes, combien de points à régler ;
   2. trois lignes, la plus urgente d'abord, « Alle zeigen (n) » pour le reste ; ouverte, chaque ligne donne les sept réponses, sa liste et le bouton qui mène au bon champ ;
   3. une phrase verte pour ce qui va bien ; ce qui n'a pas pu être lu est nommé.

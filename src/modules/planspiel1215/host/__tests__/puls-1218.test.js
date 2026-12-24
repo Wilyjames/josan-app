@@ -6,6 +6,7 @@
 //   ④ le texte : puls.js n'importe rien de dynamique, ne lit ni n'écrit en base ; le montage dans PlanspielBuehne complète
 //      une ligne existante (useEffect au montage, arrêt au démontage), l'import une autre ; aucune ligne ajoutée.
 // ============================================================
+import { vorModul1224 } from "../../../../__tests__/zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05 : le module à trois onglets, liste fermée
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -108,7 +109,7 @@ describe("④ le texte et le montage", () => {
     const FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
     // 7920a623274 (Chef, 23.12.) : « Leitwerk » remplace « Planspiel » dans ce qui se lit, un mot sur l'onglet
     const NAME = [["{tt(\"Leitwerk\")}</button>", "{tt(\"Planspiel\")}</button>"]];
-    const ohneHeute = [...HEUTE, ...FASSUNG, ...NAME].reduce((t, [n, v]) => { expect(t.split(n).length - 1, n).toBe(1); return t.replace(n, () => v); }, lies(p));
+    const ohneHeute = [...HEUTE, ...FASSUNG, ...NAME].reduce((t, [n, v]) => { expect(t.split(n).length - 1, n).toBe(1); return t.replace(n, () => v); }, vorModul1224(p, lies(p)));
     const jetzt = ohneHeute.split("\n"), vorher = basis(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);

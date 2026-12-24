@@ -14,6 +14,6 @@ export function useMitLnFakten(daten) {
     void v;
     if (!daten || !wahrheitAn()) return daten;
     const s = zustandStand();
-    return s && Array.isArray(s.fakten) ? { ...daten, fakten: s.fakten } : daten;
+    return s && Array.isArray(s.fakten) ? { ...daten, fakten: s.roh || s.fakten } : daten;
   }, [daten, v]);
 }

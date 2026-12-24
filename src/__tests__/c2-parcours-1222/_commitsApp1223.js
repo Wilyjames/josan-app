@@ -7,7 +7,10 @@ export const COMMITS_APP_1223 = Object.freeze([
   "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
   "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'en
   "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "d1852dab0332c3caab50aed1445391134468e77b",   // Baustelle : la carte est tout en bas du Kasten, fermée sur une ligne
   "88c1e629e9b9b7f3352923bf608051c8c7b23c6f",   // Téléphone : « Zurück » ferme la feuille d'une demande
+  "ab42774d9074f9942e384742ac5a36346de830ba",   // Z5 : Anträge, « was heute und morgen Ersatz braucht » (antraege:ersatz_oben_1223)
+  "30c584fd4193d351f1ea204288c186f3b40a3ccf",   // Z5 : « Krank gemeldet » dans Heute (ma:krank_heute_1223)
   "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // S5 : la Lage dans l'ordre du Chef (clé josan:zwilling_eins_1223)
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
@@ -101,6 +104,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
   "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
+  "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
+  "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

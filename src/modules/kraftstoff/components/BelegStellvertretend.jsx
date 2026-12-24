@@ -94,10 +94,10 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <textarea className="inp" rows={2} value={f.begruendung} onChange={set("begruendung")} data-feld="begruendung" /></label>
         <FeldFehler x={fehlerVon("begruendung")} />
         <div style={{ display: "flex", gap: "var(--sp-2)", flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 45%" }}>{tt("Erhalten am")}<DatumFeld className="inp" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
-          <label className="lbl" style={{ flex: "1 1 45%" }}>{tt("Belegdatum")}<DatumFeld className="inp" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
-          <label className="lbl" style={{ flex: "1 1 45%" }}>{tt("Betrag €")} *<input className="inp" style={{ minHeight: "2.75rem" }} inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
-          <label className="lbl" style={{ flex: "1 1 45%" }}>{tt("Liter")}<input className="inp" style={{ minHeight: "2.75rem" }} inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
+          <label className="lbl" style={{ flex: "1 1 max(45%, 8.75rem)" }}>{tt("Erhalten am")}<DatumFeld className="inp" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
+          <label className="lbl" style={{ flex: "1 1 max(45%, 8.75rem)" }}>{tt("Belegdatum")}<DatumFeld className="inp" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
+          <label className="lbl" style={{ flex: "1 1 max(45%, 6.25rem)" }}>{tt("Betrag €")} *<input className="inp" style={{ minHeight: "2.75rem" }} inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
+          <label className="lbl" style={{ flex: "1 1 max(45%, 5rem)" }}>{tt("Liter")}<input className="inp" style={{ minHeight: "2.75rem" }} inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
         </div>
         <FeldFehler x={betragFehler} />
         <FeldFehler x={fehlerVon("eingangAm")} />

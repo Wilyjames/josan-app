@@ -37,9 +37,13 @@ import { vernetzungLeserKarteSetzen, vernetzungRpcSetzen, ablaufStufenLaden, abl
 import { gestenAlle, gesteVon, gesteDeckel, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
 import { stufeHandeln, jaSagen, faelligeAusfuehren, rueckgaengigMachen, neinSagen } from "../../lib/vernetzung/ausfuehren.js";
 import { ereignisMelden } from "../../lib/vernetzung/ereignis.js";
+import { _bancLohnMonat } from "../../lib/vernetzung/wirkung/paieMonat1223.js";
+import { akteurLeserSetzen } from "../../lib/akteurKarte.js";
 import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
 import { FOLGEN_ROH } from "../../lib/vernetzung/ereignisse.gen.js";
 
+// le poste a la même session que le serveur (rpc : KONTEN.chefin) : la paie demande qui dit Ja (wirkung/paieMonat1223.js#darfLohn)
+const SITZUNG = { name: "Probe Leitung", drole: "chefin", droles: ["chefin"], email: "leitung@probe.invalid" }; let sitzung = SITZUNG; akteurLeserSetzen(() => sitzung);
 const W = process.cwd();
 const J = (x) => JSON.stringify(x);
 const PROD = JSON.parse(fs.readFileSync(path.join(W, "src/__tests__/guten-tag-1215/fixtures/carte-prod-entlasten-aus-plus5.json"), "utf8"));
@@ -267,8 +271,14 @@ describe("LOT 55 · lohn : paramétrable, jamais au-delà du Ja, aucun calcul to
     expect(await neinSagen(await auftrag(e.schluessel), "Banc", PORTEN)).toMatchObject({ status: "abgelehnt" });
     expect(R.rufe).toEqual([]);
     e = await ereignis("lohn");
+    // Z4 23.12 : la paie demande l'écran Lohn, et que cet appareil ait montré qui et combien (la chaîne du mois) ; sinon l'ordre reste ouvert et rien ne s'écrit
+    const D = { darf: true, jePerson: true, monat: "2026-12", kraftstoffOffen: [{ id: "ABZUG-1", maName: "Muster 1", betrag: 45 }], fuhrparkOffen: [], klaerungen: [], vorschuesseOffen: [] };
+    _bancLohnMonat(async () => ({ lesen: async () => D, kette: () => ({ monat: "2026-12", schritte: [] }), ...(await import("../../modules/lohn/kette1223/vorbereiten.js")) }));
+    sitzung = { ...SITZUNG, drole: "qm" }; expect(await jaSagen(await auftrag(e.schluessel), {}, PORTEN)).toEqual({ lief: false, grund: "kein_recht" }); sitzung = SITZUNG;
+    expect(await jaSagen(await auftrag(e.schluessel), {}, PORTEN)).toMatchObject({ lief: false, grund: "nicht_gelesen" }); expect(R.rufe).toEqual([]);
+    expect(await gesteVon(geste).worauf((await auftrag(e.schluessel)).entwurf)).toContain("Muster 1");
     expect(await jaSagen(await auftrag(e.schluessel), {}, PORTEN)).toMatchObject({ status: "ausgefuehrt" });
-    expect(R.rufe.map((r) => r[0])).toEqual([hin]); expect(R.rufe[0][1]).toMatchObject({ id: "ABZUG-1", monat: "2026-12", bearbeiter: "Zwilling" });
+    expect(R.rufe.map((r) => r[0])).toEqual([hin]); expect(R.rufe[0][1]).toMatchObject({ id: "ABZUG-1", monat: "2026-12", bearbeiter: SITZUNG.name });
     expect(await rueckgaengigMachen(await auftrag(e.schluessel), {}, PORTEN)).toMatchObject({ status: "rueckgaengig" });
     expect(R.rufe.at(-1)[0]).toBe(zurueck);
     notiere("lohn", "3", "OK");

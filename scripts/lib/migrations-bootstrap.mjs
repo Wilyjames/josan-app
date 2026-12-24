@@ -24,6 +24,8 @@ import { readdir } from "node:fs/promises";
 // clé : migration à jouer APRÈS la valeur (ordre de la production).
 export const VORHER = {
   "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql",
+  // 24.12. : 658000 benennt zwei Funktionen um, die erst 661000 und 661100 anlegen ; in der Produktion lief sie danach.
+  "20261223661200_planspiel_stopp_saetze_1223.sql": "20261223658000_name_digitaler_zwilling_1224.sql",
 };
 
 export async function migrationsReihenfolge(dir) {

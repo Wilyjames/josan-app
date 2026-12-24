@@ -38,8 +38,24 @@ const ERLAUBT = [
   { datei: "20261218500000_v2_ereignisse_r10.sql", schluessel: "concept:v2_ereignisse_r10_1218", waechter: ["v2_ereignisse_r10_ticken"] },          // TERRAIN R10
   { datei: "20261218520000_v2_erinnerung_sofort_l3.sql", schluessel: "concept:v2_erinnerung_sofort_1218", waechter: [] },                           // TERRAIN L3 (déclencheur)
   { datei: "20261218525000_v2_befund_l2.sql", schluessel: "concept:v2_befund_l2_1218", waechter: ["v2_befund_l2_ticken"] },                       // TERRAIN L2
+  // Relues une à une le 23.12.2026 (c4/lohn-rouges-1223), fermeture 55000 de leurs seules RPC neuves :
+  { datei: "20261219691900_v2_ueberwachung_server.sql", schluessel: "concept:v2_ueberwachung_server_1219", ruht: ["zwilling_ueberwachung_waechter"] },   // K-R8
+  { datei: "20261219693000_v2_ln_ruecklauf.sql", schluessel: "concept:v2_ln_ruecklauf_1219" },
+  { datei: "20261222150000_rechte_je_baustelle_1222.sql", schluessel: "concept:v2_baustelle_rechte_1222" },
+  { datei: "20261222151000_lesejournal_1222.sql", schluessel: "concept:v2_lesejournal_1222" },
+  { datei: "20261223635000_unterkunft_storno_rest_1223.sql", schluessel: "concept:v2_unterkunft_storno_1220" },
+  // TOR (relues le même jour) : pas de RPC à fermer, chaque fonction demande la porte de SA clé avant d'agir ; celles qui ne la demandent pas
+  // sont nommées dans ohneTor avec leur raison. Vérifié par torJeFunktion et, pour `ruht`, à l'exécution dans ②.
+  { datei: "20261219680000_v2_lektion.sql", schluessel: "concept:v2_lernen_1219", tor: true,
+    ohneTor: { v2_lektion_entscheider: "ne dit qu'un rôle, ne lit ni n'écrit rien d'autre", v2_lektion_garde: "déclencheur de la seule table neuve v2_lektion, dont les trois politiques portent la clé" } },
+  { datei: "20261219683100_v2_ein_ausfuehrer_1219.sql", schluessel: "concept:v2_ein_ausfuehrer_1219", tor: true },
+  { datei: "20261222140000_v2_erinnerung_antwort_1222.sql", schluessel: "concept:v2_erinnerung_antwort_1222", tor: true },
+  { datei: "20261222160000_v2_erinnerung_empfaenger_1222.sql", schluessel: "concept:v2_erinnerung_empfaenger_1222", tor: true, ruht: ["v2_erinnerung_empfaenger_lauf"],
+    aendert: ["autopilot_terrain_1214_takt"],   // clé AUS : le corps d'avant, l'étape neuve est derrière la porte
+    ohneTor: { v2_erinnerung_empfaenger_ersatz: "lecture seule, service_role seulement, appelée par le seul lauf (qui a la porte)" } },
 ];
-const v2Schluessel = (text) => [...new Set(String(text).match(/concept:v2_[a-z0-9_]+/g) || [])].sort();
+const ohneBemerkung = (t) => String(t).replace(/--[^\n]*/g, "");   // une clé nommée dans une remarque n'est pas lue
+const v2Schluessel = (text) => [...new Set(ohneBemerkung(text).match(/concept:v2_[a-z0-9_]+/g) || [])].sort();
 const fremdeLeser = (dateien) => dateien.flatMap(([f, t]) => v2Schluessel(t).filter((k) => !ERLAUBT.some((e) => e.datei === f && e.schluessel === k)).map((k) => `${f} : ${k}`));
 // « ne fait que fermer ses propres RPC neuves » : 55000 présent, et aucune fonction qu'elle crée n'existait dans une migration antérieure
 const fnNamen = (t) => [...new Set([...String(t).matchAll(/create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?([a-z0-9_]+)\s*\(/gi)].map((m) => m[1].toLowerCase()))];
@@ -54,9 +70,19 @@ function waechterOhneTor(datei, text) {
   }
   return fehler;
 }
-function nurEigeneRpc(datei, text, frueher, aendert = [], waechter = null) {
+// TOR : le corps de chaque fonction créée (hors <x>_an) demande une porte _an() du même fichier, ou la fonction est nommée avec sa raison
+function torJeFunktion(datei, text, ohneTor = {}) {
+  const eigene = fnNamen(text);
+  return eigene.filter((x) => !x.endsWith("_an") && !ohneTor[x]).filter((n) => {
+    const m = ohneBemerkung(text).match(new RegExp(`function\\s+public\\.${n}\\s*\\([\\s\\S]*?\\$\\$([\\s\\S]*?)\\$\\$`, "i"));
+    const tor = m && m[1].match(/\bif\s[^;]*?public\.([a-z0-9_]+_an)\(\)[^;]*?\bthen\b/i);
+    return !tor || !eigene.includes(tor[1].toLowerCase());
+  }).map((n) => `${datei} : ${n} ne demande pas la porte de sa clé`);
+}
+function nurEigeneRpc(datei, text, frueher, aendert = [], waechter = null, tor = null) {
   const fehler = [];
-  if (waechter) fehler.push(...waechterOhneTor(datei, text));
+  if (tor) fehler.push(...torJeFunktion(datei, text, tor));
+  else if (waechter) fehler.push(...waechterOhneTor(datei, text));
   else if (!/errcode\s*=\s*'55000'/.test(text)) fehler.push(`${datei} : aucune fermeture 55000`);
   const alt = new Set(frueher.flatMap(([, t]) => fnNamen(t)));
   for (const n of fnNamen(text)) if (alt.has(n) && !aendert.includes(n)) fehler.push(`${datei} : redéfinit ${n}, qui existait avant`);
@@ -111,13 +137,14 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
     const mig = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
     const texte = mig.map((f) => [f, fs.readFileSync(path.join(process.cwd(), "supabase/migrations", f), "utf8")]);
     const namen = ERLAUBT.map((e) => e.datei);
-    const leser = texte.filter(([, t]) => /concept:v2_/.test(t)).map(([f]) => f);
+    const leser = texte.filter(([, t]) => v2Schluessel(t).length > 0).map(([f]) => f);
     expect(leser.filter((f) => !namen.includes(f))).toEqual([]);                                         // seulement des migrations de la liste nommée
     expect(leser).toContain(ERLAUBT[0].datei);
     expect(fremdeLeser(texte)).toEqual([]);                                                               // chacune ne lit QUE sa clé
     for (const f of leser) {                                                                              // et ne fait que fermer ses RPC neuves
       const i = texte.findIndex(([n]) => n === f);
-      expect(nurEigeneRpc(f, texte[i][1], texte.slice(0, i), ERLAUBT.find((e) => e.datei === f).aendert, ERLAUBT.find((e) => e.datei === f).waechter)).toEqual([]);
+      const e = ERLAUBT.find((x) => x.datei === f);
+      expect(nurEigeneRpc(f, texte[i][1], texte.slice(0, i), e.aendert, e.waechter, e.tor ? e.ohneTor || {} : null)).toEqual([]);
     }
     const procs = await H.q("select p.proname, p.prosrc from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.prosrc like '%concept:v2_%'");
     const gelesen = [...new Set(procs.flatMap((p) => v2Schluessel(p.prosrc)))];
@@ -127,7 +154,7 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
     expect(r.id).toBe("ereignis:sicherheitsrisiko:schicht:kw51-recette-b");
     expect(r.profile).toEqual(["chefin"]);
     expect((await H.als("service", "select public.komm_autopilot_1214_ticken() r")).an).toBe(true);
-    for (const e of ERLAUBT) for (const n of e.waechter || []) expect(await H.als("service", `select public.${n}() r`), n).toEqual({ aus: true });   // WÄCHTER, clé AUS : rien
+    for (const e of ERLAUBT) for (const n of [...(e.waechter || []), ...(e.ruht || [])]) expect(await H.als("service", `select public.${n}() r`), n).toEqual({ aus: true });   // WÄCHTER, clé AUS : rien
     vorher = await H.zaehlen();
     expect(vorher.fakten).toBe(2);
   });
@@ -150,6 +177,12 @@ describe("R33 · environnement de recette (base entière, read_from simulé)", (
         expect(nurEigeneRpc(e.datei, ok.replace("if not public.w_an()", "if not public.fremd_an()"), [], [], e.waechter)).toEqual([`${e.datei} : w_t ne commence pas par la porte de sa clé`]);
         expect(nurEigeneRpc(e.datei, ok.replace("from public, anon, authenticated", "from public, anon"), [], [], e.waechter)).toEqual([`${e.datei} : w_t reste ouverte à authenticated`]);
         expect(nurEigeneRpc(e.datei, ok, [["a.sql", "create function public.w_t()"]], [], e.waechter)).toEqual([`${e.datei} : redéfinit w_t, qui existait avant`]);
+      }
+      if (e.tor) {   // TOR : sans la porte, avec celle d'ailleurs → rouge ; une remarque ne compte pas
+        const ok = "create function public.w_an() returns boolean as $$ select false $$; create function public.w_t() returns trigger as $$ begin if not public.w_an() then return null; end if; return null; end; $$;";
+        expect(nurEigeneRpc(e.datei, ok, [], [], null, {})).toEqual([]);
+        for (const x of ["", "if not public.fremd_an() then return null; end if;", "-- if not public.w_an() then return null; end if;\n"])
+          expect(nurEigeneRpc(e.datei, ok.replace("if not public.w_an() then return null; end if;", x), [], [], null, {})).toEqual([`${e.datei} : w_t ne demande pas la porte de sa clé`]);
       }
       for (const n of e.aendert || []) {   // l'exception nommée ne couvre QUE sa fonction : une autre redéfinition reste rouge
         const t = `create or replace function public.${n}() as $$ $$; create or replace function public.alt_y() as $$ begin raise exception 'x' using errcode = '55000'; end $$;`;

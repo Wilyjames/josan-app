@@ -1873,7 +1873,7 @@ const kv = {
 
   /** Mitarbeiter reicht eine Rückgabe mit Foto ein. Der Bestand bleibt bis zur
    * Freigabe unverändert. */
-  async rueckgabeEinreichen({ artikelId, baustelle, menge, maId, maName, fotoId, fotoName, notiz, zustand, einheitNr }) {
+  async rueckgabeEinreichen({ artikelId, baustelle, menge, maId, maName, fotoId, fotoName, notiz, zustand, einheitNr, clientRequestId = null }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
@@ -1882,7 +1882,8 @@ const kv = {
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
-    const pending = offeneRueckgabeMenge(mitWartenden(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
+    const rgId = clean(clientRequestId) || uid(), schonDa = S.rueckgaben.find((r) => r && r.id === rgId) || null; if (schonDa && schonDa.status !== "pruefung") return schonDa;   // A6 24.12 : la réponse perdue puis un second clic renvoient la MÊME Rückgabe (l'id est la clef de la porte) — elle ne compte ni ne s'écrit deux fois
+    const pending = offeneRueckgabeMenge(mitWartenden(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)))).filter((r) => r && r.id !== rgId), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
     { const f = stueckRestFehler(artikel, m, offen ? Math.max(0, offen.menge - pending) : 0); if (f) throw new Error(f); }   // P004-01 : une pièce se rend entière (une longueur garde ses décimales) — §17.22 : juge de FAMILLE ; verdict A …2zfy : le reste exact d'une ancienne demi-pièce rentre
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
@@ -1890,7 +1891,7 @@ const kv = {
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
-      id: uid(), artikelId, baustelle: clean(baustelle), menge: m,
+      id: rgId, artikelId, baustelle: clean(baustelle), menge: m,
       maId: clean(maId) || null, maName: clean(maName), fotoId, einheitNr: unit,
       fotoName: clean(fotoName) || "Material-Rückgabe.jpg", notiz: clean(notiz) || null,
       zustand: clean(zustand) || "einsatzbereit",
@@ -1905,7 +1906,7 @@ const kv = {
       nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
       daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
     }];
-    const tuer = !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
+    const tuer = schonDa ? { gesendet: true, schon: true } : !DEMO && istTeamModus() ? await rueckgabeTuerSenden({ rueckgabe: neu, audit: audit[audit.length - 1] }) : null; if (tuer && tuer.gesendet) nachTuerFrisch(); const wartet = !!(tuer && tuer.netz) && ausstehendMerken(neu, audit[audit.length - 1]); if (!(tuer && tuer.gesendet) && !wartet) await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });   // K1-BAU-MAT3 (M2) : Netzfehler → eigene Ausstandsliste, nie der ganze Schlüssel ;   // K1-MATERIAL-FIX 31.10 (Teil A, #43 6541398645) : la porte étroite (20261031151000) n'écrit que CETTE Rückgabe sur la valeur du serveur ; porte absente ou réseau coupé : le chemin d'avant (clé entière, file)
     // 11.09.2026 — « l'app doit être programmée de telle sorte que TOUT soit
     // documentable ». Le dépôt d'une Rückgabe était l'une des trois écritures
     // de ce module qui n'atteignaient que l'`audit` INTERNE : la décision
@@ -2549,7 +2550,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null, meldungId = null }) {
+    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null, meldungId = null, clientRequestId = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -2611,7 +2612,7 @@ const kv = {
       ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
     const defektNachher = Math.round((art === "schaden" ? stand.defekt + m : stand.defekt) * 100) / 100;
     const artikelNeu = { ...artikel, bestand: bestandNachher };
-    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id, ...(meldungId ? { meldungId } : {}),
+    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id, ...(meldungId ? { meldungId } : {}), ...(clientRequestId ? { clientRequestId } : {}),
       artikelId, artikel: artikel.name, baustelle: neu.baustelle, menge: m,
       wer: neu.wer, empfaenger: neu.empfaenger, grund: clean(grund), ts,
       vorher: { bestand: bestandVorher, draussen, defekt: stand.defekt },
@@ -2657,7 +2658,7 @@ const kv = {
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((x) => x.id === a.artikelId);
-    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });   const schon = verlustMitMeldung(S, a && a.meldungId); if (schon) return schon;   // audit ba-16 MA-04 : une déclaration MA reprise UNE fois (clef = meldungId, portée par la ligne d'audit, que la porte serveur garde telle quelle)
+    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });   const schon = verlustMitMeldung(S, a && a.meldungId) || verlustMitMeldung(S, a && a.clientRequestId, "clientRequestId"); if (schon) return schon;   // A6 24.12 : la réponse du serveur s'est perdue, la personne reclique — la même perte est rendue, le Bestand ne baisse pas deux fois   // audit ba-16 MA-04 : une déclaration MA reprise UNE fois (clef = meldungId, portée par la ligne d'audit, que la porte serveur garde telle quelle)
     if (artikel && clean(a.baustelle) && lage.draussen > 0) {
       const r = await kv.verlustBuchen({ ...a, art: "verlust" });
       return { weg: "ausgabe", eintrag: r };
@@ -2666,7 +2667,7 @@ const kv = {
   },
 
   async verlustNachtraeglichBuchen({ artikelId, baustelle, menge, grund, wer, feststellungsDatum = null, vermutetesDatum = null,
-    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte, meldungId = null }) {
+    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte, meldungId = null, clientRequestId = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
@@ -2688,7 +2689,7 @@ const kv = {
       empfaenger: clean(empfaenger) || null, empfaengerId: clean(empfaengerId) || null,
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, wer: clean(wer) || null,
       bestandVorher, bestandNachher, ts };
-    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), artikelId,
+    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), ...(clientRequestId ? { clientRequestId } : {}), artikelId,
       artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
       vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
     const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null; if (tuer && tuer.gesendet && clean(tuer.id)) eintrag.id = clean(tuer.id);   // APP-AUDIT MAT 28.11 : la porte écrit SON id ('vn-…') — le Verlauf (ref) et verlustMaEntscheiden({ verlustId }) le reprennent
@@ -3696,9 +3697,9 @@ const verlustMaKv = {
 // audit ba-16 MA-04 (12.11.2026) — la reprise d'une déclaration de perte du MA est IDEMPOTENTE :
 // si une perte porte déjà ce meldungId (ligne d'audit material_verlust* ; la porte H-MAT garde
 // p_audit tel quel, alors qu'elle filtre les champs de l'entrée), on la rend sans rebaisser le Bestand.
-function verlustMitMeldung(S, meldungId) {
-  if (!meldungId) return null;
-  const z = [...(S.audit || [])].reverse().find((x) => x && x.meldungId === meldungId && /^material_verlust/.test(String(x.aktion || "")));
+function verlustMitMeldung(S, wert, feld = "meldungId") {
+  if (!wert) return null;
+  const z = [...(S.audit || [])].reverse().find((x) => x && x[feld] === wert && /^material_verlust/.test(String(x.aktion || "")));
   if (!z) return null;
   const nachtraeglich = z.aktion === "material_verlust_nachtraeglich";
   const e = nachtraeglich ? (S.verlusteNachtraeglich || []).find((v) => v.id === z.zielId) : (S.bewegungen || []).find((b) => b.id === z.zielId);
