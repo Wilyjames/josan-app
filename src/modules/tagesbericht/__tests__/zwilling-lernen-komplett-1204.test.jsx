@@ -145,11 +145,11 @@ describe("③ goulot → UN réglage (brouillon seulement)", () => {
     expect(engpassZeile(ohne.liste[0])).toContain("Einstufung nicht gelesen");
     expect(engpassVorschlaege({ messung: messungAlle({ plus: 2 }), modelle: PM, funktionen: PF, einstufung: null }).liste.map((z) => z.art)).toEqual(["frist", "frist", "frist"]);
   });
-  it("Lohn / Geld seuls : aucun réglage (« geschützt ») ; trop peu mesuré : « zu wenig » ; sans fonction : dit ; mesure illisible : null", () => {
+  it("Lohn / Geld seuls : aucun réglage (« geschützt ») ; rien de mesuré : « zu wenig » ; sans fonction : dit ; mesure illisible : null", () => {
     const m = messungAlle({ engpaesse: ["personal_lohn", "tank_ln"] });
     const r = engpassVorschlaege({ messung: m, modelle: PM, funktionen: PF, einstufung: EINSTUFUNG });
     expect(r.liste.map((z) => [z.funktionId, z.art, z.grund])).toEqual([["personal_lohn", null, "zu_wenig"], ["tank_ln", null, "geschuetzt"]]);
-    const wenig = { ...messungAlle(), schritte: messungAlle().schritte.map((x) => ({ ...x, n: 4 })) };
+    const wenig = { ...messungAlle(), schritte: messungAlle().schritte.map((x) => ({ ...x, n: 0 })) };
     expect(engpassVorschlaege({ messung: wenig, modelle: PM, funktionen: PF, einstufung: EINSTUFUNG }).liste.every((z) => z.grund === "zu_wenig")).toBe(true);
     const ohneF = { ...messungAlle(), engpaesse: [{ funktion_id: null, ueberfaellig: 3, median_wt: 2 }, { funktion_id: "qm", ueberfaellig: 0, median_wt: 0 }] };
     expect(engpassVorschlaege({ messung: ohneF, modelle: PM, funktionen: PF, einstufung: EINSTUFUNG }).liste.map((z) => z.grund)).toEqual(["ohne_funktion"]);
