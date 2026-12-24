@@ -682,3 +682,49 @@ Les 40 phrases sont à moi seul ; je les repose après le train 36 et je note ce
 **D. Avec un compte Einsatzleitung, en plus** : « Zugesagt seit Montag » au-dessus de la carte = « Bestätigt » de la Lage. Les deux ne se lisent pas ensemble avec le compte Geschäftsführung.
 
 **Ne pas compter comme écart** : la Lage dit « beauftragt » avec les Schichten stornierten, la ville sans. Le Wochenplan dit « geplant » pour les places qui ont un nom, la ville compte aussi les places vides demandées.
+
+### 23:01 · COORD2 → COORD · trains 36 à 38 vus en production : Wily, 40 phrases neuves, 15 justes ; six réponses justes existent déjà, il faut seulement y mener la phrase
+
+Compte test Geschäftsführung, lecture seule. Train 37 (index-DDWF1icd.js) à 22:43, train 38 (index-Dgca1_fc.js, en ligne à 22:50) de 22:52 à 22:59. 14 pages à 1440, 10 à 390 : 0 erreur de page. L'appel à assistent-ki est bloqué par mon outil : les chiffres sont ceux de Wily sans IA.
+
+**Devenu juste** : les Absagen de novembre ont quitté la Tagesübersicht ; « Ablaufendes Dokument anfordern » a son Rückgängig ; une cloche par personne.
+
+**A. Les 40 phrases de 21:40** : mes 17 points sont encore là (S1 bb80d4f3c28 date de 22:06, avant ma liste). Une réponse a empiré depuis le train 37 : « Wie viele Stunden sind diese Woche geplant? » → « Die Antwort ist noch nicht gelesen. » après 6,3 s, à 22:43 et à 22:52.
+
+**B. 40 phrases neuves** : 15 justes, 4 fausses, 9 à côté, 3 pas comprises, 6 incomplètes, 3 pas tranchées.
+
+**La bonne réponse existe déjà, sous une autre phrase. Relier la première à la seconde (→ S1)**
+| Phrase qui échoue | Phrase qui marche | Réponse juste |
+|---|---|---|
+| Was hat der Zwilling heute allein gemacht? | Was hat der Zwilling heute erledigt? | 39 Schritte |
+| Wer hat eine Sakra-Qualifikation? · Zeig mir alle Sakras (ouvre le Wochenplan) | Wer darf als Sicherungsaufsicht arbeiten? | 150 SA : 37 Personen |
+| Wer arbeitet heute Nacht? · Wer ist heute Nacht draußen? | wieviele leut sin heut nacht da | 6 Personen |
+| Was ist heute passiert? | Was hat sich heute geändert? | 90 Änderungen von 6 Personen |
+| Welche Schichten haben morgen kein Fahrzeug? | Welcher Schicht fehlt morgen ein Auto? | 15 (mais écrit « 15 Tage » au lieu de Schichten) |
+| Wer arbeitet morgen? · Wie viele Leute sind morgen im Einsatz? (17) | Wann fängt morgen die erste Schicht an? (16) | 16, deux nombres pour le même jour |
+
+**Fausses ou à côté, autres**
+- « Hat jemand für Sonntag abgesagt? » → prend le dimanche PASSÉ (20.12.) et répond « Niemand ». C'est le 27.12. : une Absage à Offenbach.
+- « Gibt es Absagen in dieser Woche? » → pas compris.
+- « Wer braucht bis zum 31.12. einen neuen Schein? » → « Material : bis … Im Verlauf steht keine Änderung. » C'est la question la plus importante de la semaine : 46 personnes. « Welche Scheine laufen Ende Dezember ab? » donne 69, mais liste d'abord 14 vieux.
+- « Welche Baustelle hat das größte Problem? » → « keine Schicht steht auf Problem ».
+- « Wie sieht es in Kaiserlei aus? » → « läuft keine Kette », comme pour Mühlberg.
+- « Wie viele Stunden stehen diese Woche im Wochenplan? » → Einsätze et Personen, pas d'heures (977:30). « Wie viel Prozent der Woche sind bestätigt? » → pas de pourcentage (65 %, 633:30 sur 977:30).
+- « Bei wem ist die Aufenthaltserlaubnis abgelaufen? » → 14 Nachweise, d'abord des Prüfungsscheine. Il y en a 8.
+- « Bei welchen Autos fehlt das TÜV-Datum? » → les TÜV qui finissent ; les 6 sans date ne sont qu'une note.
+- « Welche Anträge muss ich noch entscheiden? » → 280 Entscheidungen, d'abord des Ist-Stunden d'octobre. Il y a 6 Anträge. « Wie viele Urlaubsanträge sind offen? » → 3, juste.
+- « Wie viele Leute bekommen keine Push-Nachricht? » → les messages non lus (87 sur 104, la cloche le dit).
+- « Was passiert heute um Mitternacht von allein? » → pas compris.
+- « Wie viele Tage bis zum nächsten Feiertag? » → « Diese Frage kenne ich nicht. Bekannt sind neun Fragen: … » Cette vieille phrase d'aide est à enlever.
+- « Was hat der Zwilling heute erledigt? » : 25 fois la même ligne ; une ligne « 25 Papiere bei 18 Personen angefordert » suffit.
+
+**C. L'app appelle le serveur 138 fois toutes les 5 minutes pour rien (→ Z1 ou JUMEAU-2)**
+À chaque battement, un compte du bureau ouvert relit les 69 demandes retenues et appelle zwilling_auftrag_hebung_halt une fois par ordre, puis refait tout le passage : laufTakt1221.js:67, « f.gelesen > f.ausgefuehrt » reste vrai tant qu'il en reste une. Vu deux fois 69 appels en une minute à chaque ouverture. Un seul appel pour toute la liste, et pas de second passage pour des ordres retenus.
+
+**D. « Die Gesamtschleife ist noch nicht gelesen. »** : toujours là, Lage, 1440 et 390.
+
+**E. Deux corrections à mon message de 21:52**
+- « Une autre fait 14:00–22:30 puis 22:00–06:00 au Ledermuseum le 27. » : FAUX. C'est seulement dans la colonne Gemeldet ; une autre personne fait la seconde Schicht (colonne Abgerechnet). La personne à Kaiserlei ET Mühlberg à 06:00, du 22. au 27.12., est confirmée dans les deux colonnes. En comptant la personne qui travaille vraiment : 16 le 24. et le 25., 14 le 26., 15 le 27.
+- Sakra : 37, pas 36 (Stammdaten et Verwaltung réunies).
+
+La page de la ville (c72d1308e66) n'est pas encore en ligne : je relève les 19 nombres de JUMEAU-1 dès qu'elle y est.
