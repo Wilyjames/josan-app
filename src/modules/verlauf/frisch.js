@@ -24,17 +24,22 @@ export function abWann(liste) {
 /** Die neuen Zeilen dazu, jede einmal, die jüngste zuerst. Nichts Neues : dieselbe Liste. */
 export function dazu(liste, neu) {
   const da = new Set((liste || []).map((e) => e && e.id)), frisch = (neu || []).filter((e) => e && e.id && !da.has(e.id));
-  return frisch.length ? [...frisch, ...(liste || [])].sort((a, b) => ms(b) - ms(a)) : liste;
+  if (!frisch.length) return liste;
+  const r = [...frisch, ...(liste || [])].sort((a, b) => ms(b) - ms(a));
+  if (liste && liste.unvollstaendig) Object.defineProperty(r, "unvollstaendig", { value: true, enumerable: false });   // zu lang für eine Lesung : das gilt weiter
+  return r;
 }
 
+/** Gefallen heißt : nichts kam an. Eine abgeschnittene Lesung (mehr als 5000 Zeilen) kam an ; sie wird nicht immer wieder ganz gelesen. */
+export const istGefallen = (liste) => !!(liste && liste.unvollstaendig && !liste.length);
 /** Nach einer gefallenen Lesung wird immer seltener gefragt : 30 s, 60 s, dann alle 120 s. */
 export const pauseMs = (versuch) => FRISCH_MS * Math.min(4, 2 ** Math.max(0, versuch));
 
 /** `neuLesen()` liest alles : nur nach einer gefallenen Lesung oder wenn zu viel Neues kam. `mehr(zeilen)` bekommt die Zeilen seit der
- *  letzten ; ohne Zeile die seit dem Öffnen. `gefallen` : die letzte Lesung kam nicht an. */
-export function useVerlaufFrisch({ liste, gefallen, bereit, neuLesen, mehr }) {
+ *  letzten ; ohne Zeile die seit dem Öffnen. `gefallen` : die letzte Lesung kam nicht an. `domaene` : nur dieser Teil des Verlaufs. */
+export function useVerlaufFrisch({ liste, gefallen, bereit, neuLesen, mehr, domaene = null }) {
   const stand = useRef(null);
-  useEffect(() => { stand.current = { liste, gefallen, bereit, neuLesen, mehr }; });
+  useEffect(() => { stand.current = { liste, gefallen, bereit, neuLesen, mehr, domaene }; });
   useEffect(() => {
     if (verlaufModus() !== "tables") return undefined;
     const offenSeit = new Date(Date.now() - RAND_MS).toISOString();
@@ -47,7 +52,7 @@ export function useVerlaufFrisch({ liste, gefallen, bereit, neuLesen, mehr }) {
       if (!s.bereit || !sichtbar()) { stellen(); return; }
       if (s.gefallen) { versuch += 1; s.neuLesen(); stellen(); return; }
       versuch = 0; laeuft = true;
-      try { const r = await tabelleLesen({ von: abWann(s.liste) || offenSeit, max: 500 }); if (da) { if (r.abgeschnitten) stand.current.neuLesen(); else stand.current.mehr(r.eintraege); } }
+      try { const r = await tabelleLesen({ ...(s.domaene ? { domaene: s.domaene } : {}), von: abWann(s.liste) || offenSeit, max: 500 }); if (da) { if (r.abgeschnitten) stand.current.neuLesen(); else stand.current.mehr(r.eintraege); } }
       catch { versuch = 1; /* der gezeigte Stand bleibt, der nächste Takt kommt später */ } finally { laeuft = false; stellen(); }
     }
     const wieder = () => { if (sichtbar()) { versuch = 0; nachsehen(); } };
@@ -57,3 +62,6 @@ export function useVerlaufFrisch({ liste, gefallen, bereit, neuLesen, mehr }) {
     return () => { da = false; clearTimeout(uhr); document.removeEventListener("visibilitychange", wieder); window.removeEventListener("online", wieder); document.removeEventListener("pointerdown", tippen); };
   }, []);
 }
+
+/** Dasselbe für einen kleinen Verlauf in einem anderen Schirm : steht nur da, solange er offen ist, und zeigt selbst nichts. */
+export function VerlaufFrisch(p) { useVerlaufFrisch(p); return null; }

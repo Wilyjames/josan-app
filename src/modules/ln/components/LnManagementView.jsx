@@ -78,7 +78,7 @@ import { darfSchreiben, darfBetriebsregeln } from "../../../lib/roles.js";
 // l'onglet LNW : deux magasins, une seule couture (`aktenRegisterAus`).
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { VerlaufFrisch, dazu, istGefallen } from "../../verlauf/frisch.js"; import { queryClient } from "../../../data/queryClient.js"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
@@ -938,7 +938,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
       {seg === "verlauf" &&
-        <Sec n="⟲" t={`Verlauf — wer hat was getan (${verlauf.length})`}
+        <Sec n="⟲" t={`Verlauf — wer hat was getan (${istGefallen(verlauf) ? "—" : verlauf.length})`}
           sub="Jede Aktion des LN-Managements (Prüfung, Ablehnung, Neu-Zuordnung, Löschung). Einsehbar für Administrator, Geschäftsführung und Teamleiter.">
           {verlauf.length
             ? <div className="ln-verlauf">{verlauf.map((v) => {
@@ -977,7 +977,7 @@ export default function LnManagementView(props) {
                     <span className="fns">{v.akteur} · {v.ts ? (lnAuditFixAn() ? berlinZeit(v.ts) : new Date(v.ts).toLocaleString(activeLocale())) : ""}</span>
                   </div>);
               })}</div>
-            : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div></LeerOderFehlerSchalter>}
+            : <LeerOderFehlerSchalter quelle={LN_KEY} fehler={istGefallen(verlauf)} onErneut={mgmt.verlaufNeuLesen}><div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div></LeerOderFehlerSchalter>}<VerlaufFrisch domaene="ln" liste={verlauf} gefallen={istGefallen(verlauf)} bereit={!mgmt.laedt} neuLesen={mgmt.verlaufNeuLesen} mehr={(z) => queryClient.setQueryData(["eventlog", "ln"], (l) => dazu(l || [], z))} />
         </Sec>}
 
       {/* ---------- E3 · LE DOSSIER DE LN (update 11) ----------
