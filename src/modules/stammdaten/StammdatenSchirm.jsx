@@ -1281,8 +1281,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER" sprung="nachweise"
       sub="Übersicht: Sehtest, Tauglichkeit, ärztliche Atteste, Schulungen … Erfassen und prüfen unter Personal → Dokumente & Befähigungen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
-      {/* 24.12.2026 : die Liste je Person kommt auch aus den Dokumenten ; sind sie nicht gelesen, steht kein « Noch keine Nachweise » */}
-      {vwFn.maDokumente===UNGELESENE_LISTE?(vwFn.laedt?<div className="hint" role="status" data-testid="stamm-nachweise-laedt">{tt("Wird geladen …")}</div>:<LeseFehlerHinweis fehler onErneut={vwFn.refresh}/>):<ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/>}</Sec>
+      {vwFn.maDokumente===UNGELESENE_LISTE?(vwFn.laedt?<div className="hint" role="status" data-testid="stamm-nachweise-laedt">{tt("Wird geladen …")}</div>:<LeseFehlerHinweis fehler onErneut={vwFn.refresh}/>):<ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/>/* 24.12.2026 : die Liste je Person kommt auch aus den Dokumenten ; ungelesen steht kein « Noch keine Nachweise » */}</Sec>
     {/* ============================================================
         05.09.2026 · S08 (KONF2) — UN CHAMP D'ARGENT OFFERT A QUI NE PEUT
         PAS LE SAUVEGARDER.

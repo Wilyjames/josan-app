@@ -47,7 +47,7 @@ const SAMMELN = () => {
   const raus = new Map(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
     const roh = n.nodeValue.replace(/\s+/g, " ").trim(); if (!roh || !RX.test(roh)) continue;
-    const e = n.parentElement; if (!e || e.closest("script,style,noscript,template,option,nav,header,[data-anker^=menue]") || !sicht(e)) continue;
+    const e = n.parentElement; if (!e || e.closest("script,style,noscript,template,option,nav,[data-anker^=menue]") || (e.closest("header") && !e.closest("header").closest("main,section")) || !sicht(e)) continue;
     const b = e.closest("button,li,p,tr,label,h2,h3,h4") || e.parentElement || e, a = e.closest("[data-anker],[id]");
     const t = b.textContent.replace(/\s+/g, " ").trim().slice(0, 130);
     raus.set(roh.slice(0, 110) + " | " + t, { roh: roh.slice(0, 110), block: t, anker: a ? a.getAttribute("data-anker") || "#" + a.id : "", cls: String(e.className || "").slice(0, 40) });
@@ -107,11 +107,11 @@ async function seite(drole, sitzung, s, modus) {
     const amEnde = new Map(); await beobachten(modus === "normal" ? 25000 : 60000);
     if (BILDER) await page.screenshot({ path: path.join(BILDER, `${drole}-${s}-${modus}.png`), fullPage: false }).catch(() => {});
     // chaque onglet de la page, un seul niveau
-    const REITER = () => [...document.querySelectorAll('[role=tab], .seg > button, .jt-segs button')].filter((e) => e.getClientRects().length && !e.closest("nav,header,[data-anker^=menue]") && !e.disabled).map((e) => e.textContent.replace(/[\d\s]+/g, " ").trim()).filter(Boolean);
-    const reiter = [...new Set(await page.evaluate(REITER).catch(() => []))].slice(0, 16);
+    const REITER = () => [...document.querySelectorAll('[role=tab], .seg > button, .jt-segs button, [data-anker^="zentrale."] button')].filter((e) => e.getClientRects().length && (e.closest("[data-anker^=zentrale]") || !e.closest("nav,header,[data-anker^=menue]")) && !e.disabled).map((e) => e.textContent.replace(/[\d\s]+/g, " ").trim()).filter(Boolean);
+    const reiter = [...new Set(await page.evaluate(REITER).catch(() => []))].slice(0, 20);
     for (const r of reiter) { wo = r;
-      const ok = await page.evaluate((w) => { const e = [...document.querySelectorAll('[role=tab], .seg > button, .jt-segs button')].find((x) => x.getClientRects().length && !x.closest("nav,header,[data-anker^=menue]") && x.textContent.replace(/[\d\s]+/g, " ").trim() === w); if (e) e.click(); return !!e; }, r).catch(() => false);
-      if (ok) { await warten(150); await beobachten(20000); } }
+      const ok = await page.evaluate((w) => { const e = [...document.querySelectorAll('[role=tab], .seg > button, .jt-segs button, [data-anker^="zentrale."] button')].find((x) => x.getClientRects().length && (x.closest("[data-anker^=zentrale]") || !x.closest("nav,header,[data-anker^=menue]")) && x.textContent.replace(/[\d\s]+/g, " ").trim() === w); if (e) e.click(); return !!e; }, r).catch(() => false);
+      if (ok) { await warten(150); await beobachten(20000); if (BILDER) await page.screenshot({ path: path.join(BILDER, `${drole}-${s}-${modus}-${r.replace(/[^a-zA-ZäöüÄÖÜß]+/g, "-").slice(0, 24)}.png`), fullPage: false }).catch(() => {}); } }
     const schluss = [...amEnde.values()], text = await page.evaluate(() => document.body.innerText.slice(0, 6000)).catch(() => "");
     return { reiter, pfad: new URL(page.url()).pathname, sek: sek(), frueh: [...frueh.values()], schluss, text, fehler, rot: [...z.rot], haengend: [...z.haengend] };
   } finally { z.loesen(); await ctx.close(); }

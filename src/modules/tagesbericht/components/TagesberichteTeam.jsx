@@ -89,7 +89,7 @@ import { ZwRuhig } from "../../zwillingRegler/premium/Lage.jsx";
 import UebersichtLage, { LageAus, StammLage } from "./DigZwLage.jsx";   import { V2Modi } from "../../v2/ansicht/zwilling/V2Zwilling.jsx";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */
 import { useCockpitBefund } from "../digzwBefund.js";
 import { DIGZW_CSS } from "../digzwStil.js";
-import { kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
+import { HEUTE_UNTERWEGS /* keinFalschesGruen */, kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, ablaufLage } from "../digzwLage.js";
 import { cockpitDaten } from "./TeamCockpit.jsx";
 import { breitAttr, breitStil } from "../bueroBreite.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
@@ -363,7 +363,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   //  « gesehen » : les Berichte du jour ouverts dans CETTE session (état d'écran ; l'app n'a pas de trace serveur de lecture).
   const heuteAn = designAn();
   const heuteR = teamAus(useTeam(heuteAn ? heute : null, heuteAn ? heute : null));
-  const heuteDaten = useMemo(() => (heuteAn ? heuteListe(heuteR.team, heute, namen) : []), [heuteAn, heuteR.team, heute, namen]);
+  const heuteDaten = useMemo(() => (heuteAn ? (heuteR.laden && !heuteR.team && keinFalschesGruenAn() ? HEUTE_UNTERWEGS : heuteListe(heuteR.team, heute, namen)) : []), [heuteAn, heuteR.team, heuteR.laden, heute, namen]);
   const [gesehen, setGesehen] = useState(() => new Set());
   const heuteOeffnen = (profil_id) => {
     setGesehen((alt) => (alt.has(profil_id) ? alt : new Set([...alt, profil_id])));
@@ -438,8 +438,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const premiumPanel = premium ? (
     <div role="tabpanel" data-panel={reiter} data-digzw="premium">
       {reiter === "cockpit" ? <V2Modi /> : null}{reiter === "cockpit" ? <UebersichtLage heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}
-      {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
-      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
+      {reiter === "kalender" ? <LageAus lage={kalenderLage({ gesamt, personen: personen.length, periode: p.label, laedt: laden && keinFalschesGruenAn(), ...(keinFalschesGruenAn() && fehler ? { fehler: `Tagesberichte nicht gelesen: ${fehler}` } : {}) }, premiumGesten)} /> : null}
+      {reiter === "lesen" && !liestPerson ? <LageAus lage={berichteLage({ heute: heuteDaten, gesehen, personen: personen.length, ...((laden || fehler) && !personen.length && keinFalschesGruenAn() ? { personen: null } : {}), ...(keinFalschesGruenAn() && heuteR.fehler ? { fehler: `Berichte von heute nicht gelesen: ${heuteR.fehler}` } : {}) }, premiumGesten)} /> : null}
       {reiter === "stand" ? <LageAus lage={standLage(lagen.stand)} /> : null}
       {reiter === "auftraege" ? <LageAus lage={auftraegeLage(lagen.auftraege)} /> : null}
       {reiter === "vertretung" ? <LageAus lage={vertretungLage(lagen.vertretung)} /> : null}

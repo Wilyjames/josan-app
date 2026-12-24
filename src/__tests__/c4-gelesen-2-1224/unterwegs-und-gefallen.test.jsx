@@ -58,3 +58,22 @@ describe("Josan denkt mit", () => {
     expect([ersteLesung({ state: { status: "pending", fetchStatus: "fetching" } }), ersteLesung({ state: { status: "success", fetchStatus: "fetching" } }), ersteLesung(null)]).toEqual([true, false, false]);
   });
 });
+
+describe("Digitaler Zwilling, erste Karte", async () => {
+  const D = await import("../../modules/tagesbericht/digzwLage.js");
+  it("die Berichte von heute sind unterwegs : nicht « noch kein Bericht fällig »", () => {
+    for (const f of [D.uebersichtLage, D.berichteLage]) {
+      expect(f({ heute: D.HEUTE_UNTERWEGS }).titel).toBe("Berichte von heute werden gelesen");
+      expect(f({ heute: [] }).titel).toBe("Heute ist noch kein Bericht fällig");
+    }
+    expect(D.kalenderLage({ laedt: true }).titel).toBe("Berichte werden gelesen"); expect(D.kalenderLage({}).titel).toBe("Noch keine Berichte im Zeitraum");
+  });
+  it("Netz : unterwegs oder gefallen ist nicht « Ruhig », und keine Null", () => {
+    for (const unklar of ["laedt", "nicht"]) {
+      const l = D.ablaufLage({ modelle: [], laufend: null, netz: { warten: 0, probleme: 0, erledigt: 0, unklar } });
+      expect(l.status.text).not.toBe("Ruhig"); expect(l.titel).not.toBe("Das Netz arbeitet automatisch"); expect(l.zahlen.map((z) => z.wert)).toEqual([null, null, null, null]);
+    }
+    expect(D.ablaufLage({ modelle: [], laufend: [], netz: { warten: 0, probleme: 0, erledigt: 0 } }).status.text).toBe("Ruhig");
+    expect(D.ablaufLage({ modelle: [], laufend: [], netz: { warten: 2, probleme: 0, erledigt: 0, unklar: "nicht" } }).titel).toContain("2 Entscheidungen warten");
+  });
+});
