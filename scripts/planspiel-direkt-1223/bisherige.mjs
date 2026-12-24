@@ -20,6 +20,8 @@ try {
     for (const ort of orte) {
       await p.click(TAB("stadt")); const f = await bis(stadt); if (!f) { ok(N + ort + " · die neue Stadt steht", false); break; }
       const kn = f.locator(`#tafelR [data-do="bisher:${ort}"]`); if (!(await bis(() => kn.count(), 30000))) { ok(N + ort + " · eine Zeile in der neuen Stadt", false); continue; }
+      /* am Telefon liegt der Abschnitt wie alle Übersichten in einer Zeile (kurz.js): sie nennt die Zahl der Orte, ein Tipp öffnet sie */
+      const gruppe = f.locator('#tafelR details.kuz:not([open]):has([data-do^="bisher:"])'); if (await gruppe.count()) { if (ort === orte[0]) ok(N + "am Telefon eine Zeile mit der Zahl der Orte", /Aus der bisherigen Stadt\s*14/.test(await gruppe.first().locator("summary").innerText().then((x) => x.replace(/\s+/g, " ")))); await gruppe.first().locator("summary").click(); await warte(400); }
       if (ort === orte[0]) {
         const l = await f.evaluate(() => [...document.querySelectorAll('#tafelR [data-do^="bisher:"]')].map((e) => [e.dataset.do.slice(7), Math.round(e.getBoundingClientRect().height), !e.closest("details:not([open])")])); const hat = l.map((x) => x[0]);
         ok(N + "eine Zeile je Ort, offen zu sehen", l.length === (drole === "chefin" ? 14 : 12) && l.every((x) => x[1] >= 44 && x[1] <= 64 && x[2]), JSON.stringify(l)); if (drole !== "chefin") ok(N + "Rundgang und Pilot nur bei der Leitung", !hat.includes("pruefungen") && !hat.includes("pilot"));
