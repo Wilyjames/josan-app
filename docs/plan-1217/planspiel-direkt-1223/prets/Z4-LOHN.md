@@ -1,6 +1,6 @@
 # Z4-LOHN — la paie avec le jumeau (24.12)
 
-Branche **`c4/h98-lohn-kette-1224` @ f808ac27e33**, la tête `c4/h98-naechste-1224` de 06:05 UTC dedans. **PRÊT.** Une migration (20261224000600), aucune clé nouvelle.
+Branche **`c4/h98-lohn-kette-1224` @ 534ebbaf9db**, la tête `c4/h98-naechste-1224` de 06:05 UTC dedans. **PRÊT.** Une migration (20261224000600), aucune clé nouvelle.
 
 ## Clés (COORD2 seul allume)
 1. `zwilling:lohn_kette_1223` : la feuille du Lohn-Monat. Éteinte : tout comme hier.
@@ -48,15 +48,15 @@ Trou confirmé ; la correction d'A6 (6cbbf414bcf) vaut, la mienne est retirée. 
 - Joué dans l'app montée, avec 180 cas inventés : 87 réglés d'un envoi, en 8 s sur la base d'essai (en production ce sera plus long : une écriture après l'autre).
 - La page peut se fermer en route : les Schichten déjà réglées le restent, les autres restent ouvertes.
 
-## Après l'essai de novembre par C4-ABNAHME-3 (corrigé dans f808ac27e33)
+## Après l'essai de novembre par C4-ABNAHME-3 (corrigé dans 534ebbaf9db)
 - « nicht gelesen » : la feuille relit seule toutes les 20 s tant qu'il manque quelque chose, avec un bouton « Erneut laden ». Serveur revenu : réparée en 15 s (joué). Pendant une panne, les cas déjà lus et la réponse « x abgerechnet, y nicht » restent.
-- « Einzelne in der Zeiterfassung entscheiden » ouvre le Lohn-Monat, volet Zeiterfassung, au mois des cas, filtré sur les écarts (joué à 360 et 1440). Deux mots changés dans App.jsx.
+- « Einzelne in der Zeiterfassung entscheiden » ouvre le Lohn-Monat, volet Zeiterfassung, au mois des cas, filtré sur les écarts (joué à 360 et 1440). Deux mots changés dans App.jsx, déclarés dans la liste fermée.
 - Mois clos : il reste jusqu'au jour de paie, et au moins 14 jours après la clôture, tant que la DATEV-Datei, une Abrechnung par personne ou l'Auszahlung manque. Après, comme avant.
 - « Nachweise und Stunden » dit « Abrechnung offen » avec le nombre, et que le Lohn n'attend pas.
 - Chez A5 : « Monat schließen » avec l'ancien montant, la phrase « gesperrt », le bouton coupé à 1440.
 
 ## Bancs
-Lohn, Zeitbefund et Abläufe après la dernière fusion : 4 490 verts, 0 rouge. Base d'essai : Auszahlung 5/5, liste des migrations 24/24 ; avant la fusion aussi les droits par table 11/11 et la sauvegarde 7/7.
+Lohn, Zeitbefund et Abläufe après la dernière fusion : 4 490 verts, 0 rouge. Bancs d'App.jsx : 676 verts, 1 rouge déjà dans la tête (ma-optionen-1219, fusion 6691e343501, pas de moi). Base d'essai : Auszahlung 5/5, liste des migrations 24/24 ; avant la fusion aussi les droits par table 11/11 et la sauvegarde 7/7.
 Joué dans l'app montée : Auszahlung à 360 et 768 en entier, 1440 sombre jusqu'au formulaire ; heures en groupe à 360, 768 et 1440.
 Fichiers d'autres fenêtres touchés, quelques lignes : `zeitbefund/repository.js` (`glocken: false`), `zeitbefund/maLohnSicht.js` (la cloche groupée), `verlauf/aktionen.js` (2 libellés), la liste des migrations dans `vertretung-pglite.test.js`.
 
