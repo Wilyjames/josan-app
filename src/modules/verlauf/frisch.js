@@ -3,8 +3,8 @@
 //
 //  Gemessen in der App : der Verlauf stand auf einem Gerät offen, ein zweites schrieb einen Eintrag ; nach 20 s war er auf
 //  dem ersten noch nicht zu sehen, erst nach dem Schließen und Öffnen. Jetzt holt der offene Schirm das Neue vom Server :
-//  alle 30 s nur die Zeilen seit der letzten (nicht das ganze Journal), und ganz neu, wenn der Schirm wieder sichtbar
-//  wird oder das Netz zurückkommt. Nach einer gefallenen Lesung wird alle 30 s ganz neu gelesen, bis sie gelingt.
+//  alle 30 s, und sofort, wenn er wieder sichtbar wird oder das Netz zurückkommt, nur die Zeilen seit der letzten (ohne Zeile :
+//  seit dem Öffnen). Das ganze Journal nur nach einer gefallenen Lesung : nach 30 s, 60 s, dann alle 120 s, und beim Tippen.
 //  Nur Lesen. Nur wenn die Tabelle die Quelle ist (`verlaufModus() === "tables"`) ; sonst alles wie vorher.
 // ============================================================
 import { useEffect, useRef } from "react";
@@ -27,26 +27,33 @@ export function dazu(liste, neu) {
   return frisch.length ? [...frisch, ...(liste || [])].sort((a, b) => ms(b) - ms(a)) : liste;
 }
 
-/** `neuLesen()` liest alles ; `mehr(zeilen)` bekommt die Zeilen seit der letzten. `gefallen` : die letzte Lesung kam nicht an. */
+/** Nach einer gefallenen Lesung wird immer seltener gefragt : 30 s, 60 s, dann alle 120 s. */
+export const pauseMs = (versuch) => FRISCH_MS * Math.min(4, 2 ** Math.max(0, versuch));
+
+/** `neuLesen()` liest alles : nur nach einer gefallenen Lesung oder wenn zu viel Neues kam. `mehr(zeilen)` bekommt die Zeilen seit der
+ *  letzten ; ohne Zeile die seit dem Öffnen. `gefallen` : die letzte Lesung kam nicht an. */
 export function useVerlaufFrisch({ liste, gefallen, bereit, neuLesen, mehr }) {
   const stand = useRef(null);
   useEffect(() => { stand.current = { liste, gefallen, bereit, neuLesen, mehr }; });
   useEffect(() => {
     if (verlaufModus() !== "tables") return undefined;
-    let da = true, laeuft = false;
+    const offenSeit = new Date(Date.now() - RAND_MS).toISOString();
+    let da = true, laeuft = false, uhr = 0, versuch = 0;
     const sichtbar = () => document.visibilityState !== "hidden" && navigator.onLine !== false;
-    const nachsehen = async () => {
+    const stellen = () => { clearTimeout(uhr); if (da) uhr = setTimeout(nachsehen, pauseMs(versuch)); };
+    async function nachsehen() {
       const s = stand.current;
-      if (laeuft || !s.bereit || !sichtbar()) return;
-      const von = s.gefallen ? null : abWann(s.liste);
-      if (!von) { s.neuLesen(); return; }
-      laeuft = true;
-      try { const r = await tabelleLesen({ von, max: 500 }); if (da) { if (r.abgeschnitten) stand.current.neuLesen(); else stand.current.mehr(r.eintraege); } }
-      catch { /* der gezeigte Stand bleibt, der nächste Takt fragt wieder */ } finally { laeuft = false; }
-    };
-    const wieder = () => { if (stand.current.bereit && sichtbar()) stand.current.neuLesen(); };
-    const uhr = setInterval(nachsehen, FRISCH_MS);
-    document.addEventListener("visibilitychange", wieder); window.addEventListener("online", wieder);
-    return () => { da = false; clearInterval(uhr); document.removeEventListener("visibilitychange", wieder); window.removeEventListener("online", wieder); };
+      if (laeuft) return;
+      if (!s.bereit || !sichtbar()) { stellen(); return; }
+      if (s.gefallen) { versuch += 1; s.neuLesen(); stellen(); return; }
+      versuch = 0; laeuft = true;
+      try { const r = await tabelleLesen({ von: abWann(s.liste) || offenSeit, max: 500 }); if (da) { if (r.abgeschnitten) stand.current.neuLesen(); else stand.current.mehr(r.eintraege); } }
+      catch { versuch = 1; /* der gezeigte Stand bleibt, der nächste Takt kommt später */ } finally { laeuft = false; stellen(); }
+    }
+    const wieder = () => { if (sichtbar()) { versuch = 0; nachsehen(); } };
+    const tippen = () => { const s = stand.current; if (s.gefallen && s.bereit && versuch > 0) { versuch = 0; s.neuLesen(); stellen(); } };   // ein Tippen fragt sofort, danach wieder erst nach einer Pause
+    stellen();
+    document.addEventListener("visibilitychange", wieder); window.addEventListener("online", wieder); document.addEventListener("pointerdown", tippen);
+    return () => { da = false; clearTimeout(uhr); document.removeEventListener("visibilitychange", wieder); window.removeEventListener("online", wieder); document.removeEventListener("pointerdown", tippen); };
   }, []);
 }
