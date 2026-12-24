@@ -26,3 +26,9 @@ it("ce qui manque se dit ; les autres phrases gardent leur chemin", async () => 
   for (const s of ["Sag mir Bescheid, wenn Max Muster krank ist", "Schick dem Team in Hanau eine Nachricht: Hallo", "Erinnere alle, die noch nicht bestätigt haben."]) { const b = bueroBefehl(s, { welt: welt(), kontext: { drole: "einsatzleiter", person: { name: "E" } }, jetzt: JETZT }); expect(b && b.titel).not.toBe("Team benachrichtigen"); }
   expect(sendet(await karte("Sag allen in Hanau am Donnerstag Bescheid: Start um 5 Uhr", { drole: "lohn" })).length).toBe(2);   // comme « Schick dem Team … eine Nachricht » : tout profil qui a le plan dans son menu
 });
+it("un profil qui ne reçoit pas la liste du personnel (QM, Statistik) : les noms viennent du plan qu'il lit", async () => {
+  const { leuteVon, personenImSatz } = await import("../../modules/assistent/handelnEmpfaenger.js"); const w = welt(); w.data.stammdaten = { baustellenAdr: {} };
+  expect(leuteVon(w)).toEqual([{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }]); expect(leuteVon(welt())).toEqual(MA);   // avec la liste : la liste, telle quelle
+  expect(personenImSatz("Fordere den Ausweis von Max Muster an", leuteVon(w)).personen).toEqual([{ name: "Max Muster", maId: "m1" }]);
+  expect(sendet(await karte("Sag allen in Hanau am Donnerstag Bescheid: Start um 5 Uhr", { drole: "qm", w })).map((x) => x[0])).toEqual(["ma:m1", "ma:m2"]);
+});
