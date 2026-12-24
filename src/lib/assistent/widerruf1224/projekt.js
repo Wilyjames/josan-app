@@ -14,5 +14,10 @@ export const PROJEKT_WIDERRUF = Object.freeze({
   nachtragSchritt: { porte: "nachtragSchrittZurueck", text: "Den Nachtrag wieder einen Schritt zurücksetzen" },
   nachtragAngabe: { porte: "nachtragAngabeZurueck", text: "Den Nachtrag wieder wie vorher eintragen" },
   varianteAnnehmen: { porte: "varianteAnnahmeWeg", text: "Die Variante wieder verwerfen" },
+  aufgabeStand: { porte: "aufgabeStandZurueck", text: "Die Aufgabe wieder auf ihren alten Stand setzen" },
+  zielUrteil: { porte: "zielUrteilZurueck", text: "Das Ziel wieder öffnen" },
+  berichtStand: { porte: "berichtStandZurueck", text: "Den Bericht wieder auf seinen alten Stand setzen" },
+  berichtArchiv: { porte: "berichtArchivZurueck", text: "Den Bericht wieder dorthin legen, wo er war" },
+  entscheidungFall: { porte: "entscheidungFallZurueck", text: "Die Entscheidung wieder zurücknehmen" },
   varianteFesthalten: { porte: "varianteWeg", text: "Die Variante wieder verwerfen" },
 });

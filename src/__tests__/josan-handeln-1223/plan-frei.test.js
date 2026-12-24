@@ -37,3 +37,6 @@ it("l'un sort, l'autre entre : deux pas, la Baustelle et la fonction viennent du
   const b = { titel: "Im Plan schreiben", auftrag: { id: "plan-schreiben", schritte: [{ args: { was: "plane", person: "Enno Sandmark", ort: "Testdorf BÜ", zeit: { datum: { tag: 28, monat: 12, jahr: 2026 }, roh: "28.12.2026" } } }] }, entwurf: { zeilen: [["Person", "Enno Sandmark"]] } }; const s = (h) => `Plane Enno Sandmark am 28.12.2026 ${h} in Testdorf BÜ ein`;
   expect(kartenLuecke([s("von 22:00 bis 06:00 Uhr")], b, { welt: w, jetzt }).text).toContain("06:00 bis 14:00"); expect(kartenLuecke([s("von 6 bis 14 Uhr")], b, { welt: w, jetzt })).toBe(null);
 });
+it("qui ne vient pas n'est jamais mis dans le plan", () => {
+  expect(satz("alba kommt heut nacht nich, such mir wen und setz den gleich rein")).toBe("Such einen Ersatz für Alba Testmann am 24.12.2026"); expect(f("Enno kann am Montag nicht nach Testdorf")).toBe(null);
+});
