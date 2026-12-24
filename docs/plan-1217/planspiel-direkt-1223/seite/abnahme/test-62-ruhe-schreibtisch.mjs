@@ -7,7 +7,7 @@ const ZAEHLE = () => {
   const K = [...document.querySelectorAll('button,a[href],input,select,textarea,summary,[data-do]')].filter(e => { const o = e.closest('[data-do],button'); return !o || o === e; }).filter(e => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth || !da(e)) return false;
     return [[.5, .5], [.2, .5], [.8, .5]].some(([a, b]) => { const x = r.left + r.width * a, y = r.top + r.height * b; if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false; const t = document.elementsFromPoint(x, y).find(q => q === e || e.contains(q) || q.contains(e) || farbig(q)); return !t || t === e || e.contains(t) || t.contains(e); }); });
   const W = [], g = document.createTreeWalker(document.body, 4); while (g.nextNode()) { const n = g.currentNode, t = n.nodeValue.trim(), e = n.parentElement; if (!t || /SCRIPT|STYLE/.test(e.tagName) || !da(e) || e.closest('.mvt,.mvs,.mvz,.dlv')) continue; const c = document.createRange(); c.selectNodeContents(n); const r = c.getBoundingClientRect(); if (r.width < 3 || r.bottom <= 0 || r.top >= innerHeight - 4 || r.right <= 2 || r.left >= innerWidth - 2) continue; const l = document.elementsFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), r.top + r.height / 2), h = l.findIndex(q => q === e || e.contains(q)); if (h > 0 && l.slice(0, h).some(q => !q.contains(e) && farbig(q))) continue; W.push(t); }
-  return { k: K.length, w: W.join(' ').split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length };
+  return { o: K.filter(e => !e.closest('#schilder')).length, k: K.length, w: W.join(' ').split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length };
 };
 
 const ok = await probe('test-62-ruhe-schreibtisch', null, async T => {
@@ -20,8 +20,9 @@ const ok = await probe('test-62-ruhe-schreibtisch', null, async T => {
   const alt = await js(ZAEHLE), worteAlt = await js(() => [...document.querySelectorAll('#motoren .mvn b')].map(b => b.textContent));
   mitD3.ruhe = true; await p.reload(); await p.waitForTimeout(1500);
   const neu = await js(ZAEHLE);
-  /* Bis 24.12. abends galt „halb so viele“. Seither ist auch die gewohnte Seite ruhiger (248 Wörter), darum eine feste Grenze */
-  pruefe('weniger Knöpfe und höchstens 135 Wörter beim Öffnen', neu.k < alt.k && neu.w <= 135 && neu.w < alt.w * .6, `${alt.k} → ${neu.k} Knöpfe, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
+  /* Bis 24.12. abends galt „halb so viele“. Seither ist auch die gewohnte Seite ruhiger (248 Wörter), darum eine feste Grenze.
+     Knöpfe: ohne die Schilder der Karte (o), denn die ruhige Seite gibt die Karte frei und zeigt dort mehr Orte ; alle zusammen höchstens 116 (24.12., 23 Uhr: 114, gewohnte Seite 112 statt 116, weil ihre Zeitleiste kürzer wurde) */
+  pruefe('weniger Knöpfe und höchstens 135 Wörter beim Öffnen', neu.o < alt.o && neu.k <= 116 && neu.w <= 135 && neu.w < alt.w * .6, `${alt.o} → ${neu.o} Knöpfe, mit Karte ${alt.k} → ${neu.k}, ${alt.w} → ${neu.w} Wörter`); await T.bild('oeffnen');
   /* die neun Fragen */
   const worte = await js(() => [...document.querySelectorAll('#motoren .mvn b')].map(b => b.textContent));
   pruefe('neun Fragen, je ein Wort', worte.join(' · ') === 'Ziel · Machbar · Folgen · Bester Plan · Belastung · Was kommt · Kosten · Gelernt · Autopilot' && worteAlt.length === 9, worte.join(' · '));
