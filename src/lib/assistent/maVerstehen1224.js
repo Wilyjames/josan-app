@@ -160,7 +160,7 @@ const REGELN = [
   ["LOS", "WANN FAHREN AUTO BAU", (x, z) => `Wann fahren wir${am(TAG(z) || "morgen")} los?`, frage], ["WANN FAHREN", "", (x, z) => `Wann fahren wir${am(TAG(z) || "morgen")} los?`, frage],
   ["AUTO WELCH/WAS/WO", "FAHREN KRIEG WILL RUF WAS ZEIG", (x, z) => `Welches Auto habe ich${am(TAG(z))}?`, frage], ["MAT WELCH/VIEL", "KRIEG WAS", () => "Welches Material habe ich?", frage],
   ["SCHLAF", "WO WELCH WAS ZEIG BAU ADRESSE UNTERWEGS", (x, z) => `Wo schlafe ich${am(TAG(z) || "heute")}?`, frage],
-  ["FREI WANN/NAECHST", "NAECHST WANN WELCH", (x, z) => (z ? `Habe ich ${z} frei?` : "Wann habe ich wieder frei?"), frage], ["FREI", "ARBEIT", (x, z) => (z ? `Habe ich ${z} frei?` : "Wann habe ich wieder frei?"), frage],
+  ["FREI WANN/NAECHST", "NAECHST WANN WELCH", (x, z) => (z ? (x.da.has("ARBEIT") && !WM(z) ? `Muss ich ${z} arbeiten?` : `Habe ich ${z} frei?`) : "Wann habe ich wieder frei?"), frage], ["FREI", "ARBEIT", (x, z) => (z ? (x.da.has("ARBEIT") && !WM(z) ? `Muss ich ${z} arbeiten?` : `Habe ich ${z} frei?`) : "Wann habe ich wieder frei?"), frage],
   ["SCHICHT NAECHST", "WANN WO KRIEG", () => "Wann ist meine nächste Schicht?", frage], ["ARBEIT NAECHST WANN", "", () => "Wann ist meine nächste Schicht?", frage],
   ["BIS", "ARBEIT SCHICHT BAU FERTIG SCHLAF", (x, z) => `Wie lange muss ich${am(TAG(z) || "heute")} arbeiten?`, frage], ["FERTIG WANN", "ARBEIT", (x, z) => `Wie lange muss ich${am(TAG(z) || "heute")} arbeiten?`, frage],
   ["ANFANG", "WANN ARBEIT SCHICHT WAS BAU", (x, z) => `Wann fange ich${am(TAG(z) || "morgen")} an?`, frage], ["WANN ARBEIT/SCHICHT/KOMM/LAUF", "ARBEIT SCHICHT KOMM LAUF BAU", (x, z) => (z || !x.da.has("KOMM") ? `Wann fange ich${am(TAG(z) || "morgen")} an?` : null), frage],

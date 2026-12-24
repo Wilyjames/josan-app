@@ -330,7 +330,7 @@ export const MITARBEITER = {
       if (r.wartet) zeilen.push({ text: `${stunden(r.wartet)} zählen erst nach der Prüfung`, ziel: STUNDEN });
       if (r.geplant) zeilen.push({ text: `${stunden(r.geplant)} sind noch geplant`, ziel: STUNDEN });
       if (r.ohneIst) zeilen.push({ text: `Bei ${zahlWort(r.ohneIst, "Schicht", "Schichten")} fehlt deine echte Zeit, dort zählt die geplante`, ziel: STUNDEN });
-      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(x.f.roh || x.f.text))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
+      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(`${x.f.roh || ""} ${x.f.text || ""}`))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
       return satz(`${z.wort}: Du hast ${stunden(r.netto)}.`, zeilen, { ziel: STUNDEN, grenze: "Netto-Stunden wie auf deinem Blatt « Stunden ». Einen Betrag nenne ich nicht." });
     },
   },

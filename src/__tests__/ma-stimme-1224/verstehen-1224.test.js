@@ -31,3 +31,9 @@ it("Examen von Z0, Mitarbeiter : was gefragt war, nicht was daneben liegt", () =
   expect(l.map(([q]) => [q, verstehen(q)])).toEqual(l);
   for (const [q, z] of [["Wie lange war ich dieses Jahr krank?", "ma-f90"], ["Bis wann muss ich die Krankmeldung vom Arzt abgeben?", "ma-f90"], ["Welche Arbeitskollegen sind am Montag mit mir auf der Baustelle?", "ma-f17"], ["Wird die Pause abgezogen?", "ma-f90"]]) expect([q, String(lauf(q).ziel)]).toEqual([q, expect.stringContaining(z)]);
 });
+it("« je connais » d'une vieille couche ne bloque plus ma lecture : arbeiten oder frei, plus stunden ; une phrase correcte ne bouge pas", () => {
+  const wie = { kennt: () => true, befehl: () => false };
+  expect(maStimme("morgen ich arbeit oder frei", wie)).toBe("Muss ich morgen arbeiten?"); expect(maStimme("wieviel plus stunden ich hab auf konto", wie)).toBe("Wie viele Überstunden habe ich?");
+  for (const q of ["Habe ich morgen frei?", "Wie viele Überstunden habe ich?", "Wann fahren wir morgen los?"]) expect([q, maStimme(q, wie)]).toEqual([q, null]);
+  expect(maStimme("morgen ich arbeit oder frei", { kennt: () => true, befehl: () => true })).toBe(null);
+});
