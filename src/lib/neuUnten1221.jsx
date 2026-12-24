@@ -36,9 +36,6 @@ export const OBEN_NEU = [
 /** 24.12.2026 (Chef : « tu me les remets ») — ajouté par une clé, mais c'est le travail de la page : reste à sa place d'avant, en haut.
  *  Anträge : « … Tauschantrag wartet auf die Entscheidung », avec ce qui empêche. */
 export const GESTE_OBEN = ["zwilling.antr"];
-/** A4 24.12 (Chef : « tu me les remets ») : une carte qui porte un GESTE DE TRAVAIL garde sa place d'avant ; seule l'information descend.
- *  [la carte, le bouton]. Sans son bouton, la carte n'est qu'une information : en bas, comme les autres. */
-export const ARBEIT_OBEN = [["zwilling.fuhrpark", "zwilling.fz-vorschlag"]];   // Fuhrpark : « Vorschlag übernehmen »
 
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
@@ -65,11 +62,13 @@ export function neuUntenCss() {
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
   z.push(`${C}>${A(...GESTE_OBEN)}{order:0}`);
-  for (const [karte, knopf] of ARBEIT_OBEN) z.push(`${C}>${A(karte)}:has(${A(knopf)}){order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);
   }
+  // Durchführung (24.12, Chef : « tu me les remets ») : « gesammelt feststellen » est un geste de travail, sa carte garde sa place
+  // au-dessus des « Beendete Schichten ». Sans son bouton, elle informe seulement : en bas, comme les autres.
+  z.push(`${C} .kf-lt>${A("zwilling.durchfuehrung-abgleich")}:has(${A("zwilling.gesammelt-feststellen")}){order:0}`);
   z.push(`${L}>:is(${A("entlasten.gruss", "lage.kopf")}){order:-2}`);
   z.push(`${L}>${A("zwilling.leitstand")}{order:-1}`);
   z.push(`${L}>:not(style,${LAGE_ORIGIN},.sx-raster){order:1}`);

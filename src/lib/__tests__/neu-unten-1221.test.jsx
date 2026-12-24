@@ -63,10 +63,6 @@ describe("③ la feuille", () => {
       for (const a of ORIGIN) expect(ziel).not.toContain(`[data-anker="${a}"]`);
     }
   });
-  it("A4 24.12 : une carte qui porte un geste de travail garde sa place, sans lui elle descend", () => {
-    expect(css).toContain('.content>[data-anker="zwilling.fuhrpark"]:has([data-anker="zwilling.fz-vorschlag"]){order:0}');
-    expect(css.indexOf("{order:0}")).toBeGreaterThan(css.indexOf('[data-anker^="zwilling."]'));
-  });
   it("contre-épreuve : une ancre d'origine ajoutée se verrait", () => {
     const faux = `.content>:is([data-anker="plan"]){order:1}`;
     const ziel = faux.slice(faux.lastIndexOf(">") + 1, faux.indexOf("{"));
