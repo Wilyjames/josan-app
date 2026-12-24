@@ -6,7 +6,7 @@
 //   · un Ablauf se règle de 0 à son plafond (le code de ses pas, jamais au-delà de 4 : Stufe 5 n'est pas construite) ;
 //   · la paie n'est jamais réglée (« Lohn: manuell ») ; Geld : la Selbstständigkeit du Bereich n'est pas réglée ici
 //     (décision de la Chefin, Lexoffice), ses Abläufe oui, un par un, par la même porte ;
-//   · un Grund (3 à 300 signes) pour chaque réglage ; arrêt au premier refus du serveur ; Rückgängig remet les valeurs d'avant.
+//   · un Grund facultatif (300 signes au plus) pour chaque réglage ; arrêt au premier refus du serveur ; Rückgängig remet les valeurs d'avant.
 // ============================================================
 import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js"; import { grundFrei, grundSatz } from "../../../../lib/grundFrei.js";
 
