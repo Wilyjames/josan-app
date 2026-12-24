@@ -18,7 +18,7 @@
 //  Paie : rien n'est lu de la paie ; le maillon « Freigegeben » (Ist-Zeit libérée) n'est PAS mesuré ici (null), faute
 //  d'une source qui ne soit pas une donnée de paie individuelle — il est dit « nicht gemessen ».
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schichtBestaetigt } from "../../lib/abwesendGedeckt1224.js"; import { schalterAn } from "../../data/backendFlag.js";
 import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
@@ -212,7 +212,7 @@ export function wocheMessen(week, { lnState = null, bis = null, stand = null, du
     const bst = txt(e.baustelle) || "—";
     if (istKeinName(e.name)) continue;   // « Kein Bestellung » : rien n'a été commandé ce jour-là
     const geplant = geplanteSchicht(e);
-    const bestaetigt = geplant && !e.unbestaetigt;
+    const bestaetigt = schichtBestaetigt(e, geplant);
     const durch = bestaetigt && e.durchgefuehrt === true;
     let nachgewiesen = false;
     if (bestaetigt && lnGelesen) {   // borné ensuite par le maillon 4 (ketteRechnen) : jamais une heure prouvée deux fois

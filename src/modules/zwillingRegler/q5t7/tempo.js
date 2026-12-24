@@ -14,7 +14,7 @@
 //     proposition de nouveau Soll général, avec sa raison : resserrer un Soll tenu, ou ramener à l'atteignable un Soll
 //     jamais tenu en nommant le maillon qui perd le plus. Rien n'est appliqué seul : la propriétaire décide (niveau 2).
 // ============================================================
-import { GLIEDER, historienSoll } from "../stundenKette.js";
+import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js"; import { GLIEDER, historienSoll } from "../stundenKette.js";
 
 export const Q5_T7_SCHALTER = "zwilling:q5_t7_1213";
 
@@ -126,7 +126,7 @@ export function sollKaskade({ gesamt = null, monat = null, soll = {}, einsaetze 
   // Schicht (heure) : combien de Schichten d'aujourd'hui doivent être confirmées pour tenir le maillon 3 du jour
   const geplant = heuteListe.filter((x) => x.geplant);
   const anteil3 = bis != null && bis <= 3 ? g.wert : sollGlied(3);
-  const bestaetigt = geplant.filter((x) => !(x.e && x.e.unbestaetigt)).length;
+  const bestaetigt = geplant.filter((x) => schichtBestaetigt(x.e || {}, true)).length;
   const muss = anteil3 == null ? null : Math.max(0, Math.ceil(geplant.length * anteil3 - 1e-9));   // jamais « -0 »
   const schicht = { schichten: geplant.length, anteil: anteil3, mussBestaetigt: muss, bestaetigt, fehlen: muss == null ? null : Math.max(0, muss - bestaetigt) };
 

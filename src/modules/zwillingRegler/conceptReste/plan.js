@@ -4,7 +4,7 @@
 //  sa fin (instant), sa confirmation, son constat de Durchführung (et l'heure du constat quand l'état est lu) et son LN
 //  (état et heures, quand le magasin des LN est lu). Rien de la paie n'est lu : ni taux, ni montant, ni Zeitbefund.
 // ============================================================
-import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
+import { schichtBestaetigt } from "../../../lib/abwesendGedeckt1224.js"; import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { dayDate, isoDay, berlinInstant } from "../../../lib/dates.js";
 import { namensSchluessel, clean } from "../../../lib/format.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
@@ -61,7 +61,7 @@ export function planSchichten(weeks = [], { lnState = null, durchState = null } 
         if (rec && typeof rec === "object") ln = { st: txt(rec.st), ts: rec.ts ? String(rec.ts) : null, pruefTs: rec.pruefTs ? String(rec.pruefTs) : null };
       }
       out.push({ id: e.id, sid: sidVon(week, e), iso, ende: schichtEnde(iso, e.von, e.bis), stunden, baustelle: txt(e.baustelle) || "—",
-        name: txt(e.name), funktion: e.funktion || "", geplant, bestaetigt: geplant && !e.unbestaetigt,
+        name: txt(e.name), funktion: e.funktion || "", geplant, bestaetigt: schichtBestaetigt(e, geplant, e.durchgefuehrt === true || !!durchTs),
         durchgefuehrt: e.durchgefuehrt === true || !!durchTs, durchTs, durchAkteur, ln, weekTag: e.weekTag, block: e.block, tag: e.tag, pi: e.pi,
         von: e.von || "", bis: e.bis || "" });
     }
