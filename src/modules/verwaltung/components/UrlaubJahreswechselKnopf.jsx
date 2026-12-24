@@ -51,8 +51,7 @@ export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], no
     const viel = zuVielGenommen({ mitarbeiter: liste, urlaubKonto: vw.urlaubKonto, now, kontoOpts });
     const ja = await frage({ titel: tt("Jahreswechsel für alle Urlaubskonten buchen?"),
       text: `${liste.length} ${tt("Konten")} → ${jahr}`,
-      details: zeilen.slice(0, 15).join("\n") + (zeilen.length > 15 ? `\n… +${zeilen.length - 15}` : "")
-        + (viel.length ? `\n\n${zuVielSatz(viel.length, jahr - 1, tt)} ${viel.map((z) => `${z.ma.name}: ${zahl(z.tage)} ${tt(z.tage === 1 ? "Tag" : "Tage")}`).join(", ")}. ${tt("Diese Tage werden nicht von selbst abgezogen. Danach kannst du sie je Person abziehen.")}` : "")
+      details: (viel.length ? `${zuVielSatz(viel.length, jahr - 1, tt)} ${viel.map((z) => `${z.ma.name}: ${zahl(z.tage)} ${tt(z.tage === 1 ? "Tag" : "Tage")}`).join(", ")}. ${tt("Diese Tage werden nicht von selbst abgezogen. Danach kannst du sie je Person abziehen.")}\n\n` : "") + zeilen.slice(0, 15).join("\n") + (zeilen.length > 15 ? `\n… +${zeilen.length - 15}` : "")
         + "\n\n" + tt("Der Rest des Vorjahres wird vollständig als Übertrag gebucht. Er wird zuerst verbraucht und verfällt nach dem 31.03. (soweit nicht verbraucht), wenn der Mitarbeiter vorher darauf hingewiesen wurde (Hinweis im Konto). Die Tage und der alte Übertrag des Vorjahres bleiben im Konto abgelegt; jeder Wechsel steht im Verlauf."),
       okLabel: tt("Jahreswechsel buchen"), gefahr: false });
     if (!ja) return;
