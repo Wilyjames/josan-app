@@ -11,7 +11,7 @@ import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
 import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
 import { useLohnAuftraege } from "./lohnAuftraege.js";
-import { useLohnStufen } from "./lohnStufen.js";
+import { stufenDarf, stufenWer, useLohnStufen } from "./lohnStufen.js";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
@@ -54,15 +54,15 @@ function Vorbereitet({ A, schritt, oeffnen }) {
   </div>)}{m ? <p className="abn-satz" data-meldung={m.fehler ? "fehler" : "gut"} role={m.fehler ? "alert" : "status"}>{tt(m.text)}</p> : null}</>;
 }
 
-/** Rien ne se prépare parce que personne n'a réglé ces Abläufe : la feuille le dit, et la Geschäftsführung le règle ici. */
+/** Rien ne se prépare parce que personne n'a réglé ces Abläufe : la feuille le dit, et la personne qui en a le droit le règle ici (stufenDarf). */
 function Stufen({ monat, profil }) {
   const T = useLohnStufen(monat), n = T.fehlen;
   if (n && !n.length && !T.meldung) return null;
   return <div className="abn-lohn-ja" data-anker="abn.lohn-stufen">
     {n === null ? <p className="abn-satz" role="alert">{tt("Welche Abläufe der Zwilling im Lohn vorbereiten darf: nicht gelesen")}</p> : null}
     {n && n.length ? <><p className="abn-satz"><b>{tt("Hier bereitet der Zwilling noch nichts vor")}</b></p><p className="abn-satz">{tt("Für diese Abläufe ist nichts eingestellt")}: {n.map((x) => tt(x.name)).join(", ")}.</p>
-      {profil === "chefin" ? <><p className="abn-satz">{tt("Danach bereitet er vor. Ausgeführt wird nur nach Ja.")}</p><ZnKnopf haupt disabled={T.laeuft} data-geste="lohn-stufen" onClick={T.setzen}>{tt(T.laeuft ? "Wird gespeichert …" : "Vorbereiten lassen")}</ZnKnopf></>
-        : <p className="abn-satz">{tt("Die Geschäftsführung stellt das hier im Lohn-Monat ein.")}</p>}</> : null}
+      {stufenDarf(profil) ? <><p className="abn-satz">{tt("Danach bereitet er vor. Ausgeführt wird nur nach Ja.")}</p><ZnKnopf haupt disabled={T.laeuft} data-geste="lohn-stufen" onClick={T.setzen}>{tt(T.laeuft ? "Wird gespeichert …" : "Vorbereiten lassen")}</ZnKnopf></>
+        : <p className="abn-satz">{tt(stufenWer())}</p>}</> : null}
     {T.meldung ? <p className="abn-satz" data-meldung={T.meldung.ok ? "gut" : "fehler"} role={T.meldung.ok ? "status" : "alert"}>{tt(T.meldung.text)}</p> : null}
   </div>;
 }

@@ -58,3 +58,12 @@ export async function mindestGrundPruefen({ tag, minuten, funktion = "", person 
   const f = mindestGrundFehler({ tag, minuten, funktion, sd, name: clean((person && person.name) || ""), mindestGrund, andereMinuten });
   if (f) throw new Error(f);
 }
+
+// 24.12.2026 (A6, Z4) — « andereMinutenTag » zählte auch Schichten, die der Lohn nicht zahlt (nicht bestätigt, abgesagt, noch nicht vorbei) : der Tag sah voll aus, kein Grund wurde verlangt,
+// und die Aufstockung fiel still weg. Gelesen wird in lohn/tagBezahlt1224.js, erst bei offenem Formular und nur, wenn der Tag eine weitere Schicht hat.
+export const TAG_BEZAHLT_QK = ["zeitbefund", "tag-bezahlt"];   // sous la clé que chaque écriture de la Zeiterfassung invalide
+/** La ligne avec les minutes que la paie compte vraiment ; pas lu = 0 autre minute (on demande le motif, on ne se tait pas). Sans autre Schicht ce jour-là : la ligne même. */
+export function mitTagBezahlt(z, gelesen) {
+  if (!(z.andereMinutenTag > 0)) return z;
+  return { ...z, andereMinutenTag: gelesen ? gelesen.minuten : 0, tagFunktion: gelesen && gelesen.baustelle ? "" : undefined };   // "" : une autre Schicht est sur un chantier, le minimum vaut pour le jour même si celle-ci est au bureau
+}
