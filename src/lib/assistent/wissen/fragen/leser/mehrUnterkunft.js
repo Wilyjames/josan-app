@@ -2,7 +2,7 @@
 import { belegungAm, unterkunftStatus, monatsKostenAm, kuendigungsDeadline, kuendigungsEmpfehlung, vertragStorniert } from "../../../../../modules/unterkunft/logic.js";
 import { kautionSaldo, schluesselAusgegeben } from "../../../../../modules/unterkunft/kautionSchluessel.js";
 import { gleicherName } from "../../../../format.js";
-import { satz, zahlWort, zahl, schichtenIn, istOrt, istPerson, datum, tagWort, monatWort, plusTage, txt, liste, lebt, einmal, euro, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zahl, schichtenIn, istOrt, istPerson, datum, tagWort, monatWort, plusTage, txt, liste, lebt, einmal, euro } from "../werkzeug.js";
 
 const UK = { view: "unterkunft" }, U = ["unterkunft"], mittag = (iso) => new Date(`${iso}T12:00:00`), am = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute);
 const haeuser = (x) => liste(x.q.unterkunft.liste).filter((u) => lebt(u) && !u.archiviert && txt(u.status) !== "Beendet" && (!x.f.haus || gleicherName(u.name, x.f.haus)));
