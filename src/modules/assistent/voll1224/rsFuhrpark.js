@@ -35,7 +35,7 @@ export async function kaputtLesen(o) {
 export async function ganzLesen(o) {
   const r = await holen(o, "rsFuhrpark"); if (r.halt) return r; const { q } = r, a = autoIm(o.satz, q.fahrzeuge); if (a.halt) return a; const { f } = a; const [L, G] = await Promise.all([logik(), import("../../fuhrpark/reparaturFreigabe.js")]); const heute = berlinTag(o.jetzt), da = offenePannen(q, f.id);
   const zeilen = [...kopfVon(L, o, q, f, heute), ["Offene Pannen", da.length ? String(da.length) : "keine"]]; if (!da.length && !zu(f.status)) return { halt: "Dieses Fahrzeug ist in der App schon verfügbar. Es ist nichts zu ändern.", zeilen };
-  const sperre = da.map((e) => G.reparaturFreigabeFehler(e, { panneStatus: "erledigt", rolle: o.kontext.drole })).find(Boolean); if (sperre) return { zeilen, offen: [`${sperre}. Danach macht Josan den Rest.`], schritt: oeffnen("fzereignis", "Die Panne öffnen; dort wird die Reparatur freigegeben") };
+  const sperre = da.map((e) => G.reparaturFreigabeFehler(e, { panneStatus: "erledigt", rolle: o.kontext.drole })).find(Boolean); if (sperre) return { zeilen, offen: [`${sperre}. Danach macht Wily den Rest.`], schritt: oeffnen("fzereignis", "Die Panne öffnen; dort wird die Reparatur freigegeben") };
   const tuev = L.fahrzeugNutzungssperre({ ...f, status: "verfuegbar" }, new Date(`${heute}T12:00:00`));
   return { zeilen: [...zeilen, ...(zu(f.status) ? [["Neuer Status", L.statusInfo("verfuegbar").label]] : [])], offen: [...(tuev ? [`${tuev} Fahren darf es noch nicht.`] : []), ...(da.some((e) => e.panneStatus === "freigegeben") ? ["Zurücknehmen lässt sich das nur im Fuhrpark, weil die Reparatur schon freigegeben war."] : [])],
     schritt: { porte: FZ_TUER.GANZ, args: { fahrzeugId: f.id, status: f.status || "verfuegbar", pannen: da.map((e) => ({ id: e.id, stand: e.panneStatus || "gemeldet" })), ...recht(o) }, text: [da.length ? (da.length === 1 ? "Die Panne abschließen" : `${da.length} Pannen abschließen`) : "", zu(f.status) ? `${fahrzeugWort(f)} auf „verfügbar“ setzen` : ""].filter(Boolean).join(" und ") } };
@@ -45,7 +45,7 @@ const gleich = (a, b) => txt(a) === txt(b);
 export const fzTueren = () => ({
   [FZ_TUER.WEG]: async ({ fahrzeugId, maId, zId, zVon, zBis, profil: rolle, schreibRechte, von } = {}) => {
     const { q, zu: fehlt } = await frisch("rsFuhrpark"); if (fehlt) return fehlt; const f = q.fahrzeuge.find((x) => x && x.id === fahrzeugId && !x.deletedAt); if (!f) return nein("weg", "Dieses Fahrzeug gibt es nicht mehr."); const heute = berlinTag(new Date()), h = halter(await logik(), q, f, heute);
-    if (!h || h.maId !== maId || !gleich(h.z && h.z.id, zId) || !gleich(h.z && h.z.bis, zBis)) return nein("geaendert", GEAENDERT); const R = await repo(), grund = "Über Josan weggenommen", Re = { rolle, schreibRechte };
+    if (!h || h.maId !== maId || !gleich(h.z && h.z.id, zId) || !gleich(h.z && h.z.bis, zBis)) return nein("geaendert", GEAENDERT); const R = await repo(), grund = "Über Wily weggenommen", Re = { rolle, schreibRechte };
     return schreiben(async () => {
       if (!zBis) { await R.zuordnen({ fahrzeugId, mitarbeiterId: null, akteur: von, erwartetMaId: f.mitarbeiterId || null, grund, ...Re }); return { ok: true, art: "offen", zId }; }
       if (txt(zVon).slice(0, 10) >= heute) { await R.zuordnungPeriodeLoeschen({ id: zId, grund, ...Re }); return { ok: true, art: "geloescht", von: zVon, bis: zBis }; }

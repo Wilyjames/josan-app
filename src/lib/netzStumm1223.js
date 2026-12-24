@@ -1,12 +1,13 @@
 // ============================================================
 //  MA-TELEFON · 23.12.2026 (ma:netz_stumm_1223, STANDARD AUS) — LE RÉSEAU EST ANNONCÉ, MAIS RIEN NE PASSE.
 //  Tunnel, chantier au bord de la couverture : le téléphone dit « online », l'envoi reste sans réponse (borne : 30 s, storage.js).
-//  La saisie est gardée, mais l'écran ne le disait pas (45 s mesurées). Ici, sur l'écran du Mitarbeiter seulement : une saisie
+//  La saisie est gardée, mais l'écran ne le disait pas (45 s mesurées). Ici, sur l'écran du Mitarbeiter, et depuis le 24.12 au bureau : une saisie
 //  qui attend depuis plus de 5 s se dit, dans la même ligne calme que « Kein Netz », sans bouton (ordre du 16.10 : aucun geste).
 //  AUS : rien ne change. Fiche : docs/schalter/ma-netz-stumm-1223.md.
 // ============================================================
 import { useEffect, useState } from "react";
 import { aufSchreiben, ausstehendeSchreibungen } from "./storage.js";
+import { NEBENBEI } from "./ehrlicherToast1224.js";
 import { schalterAn } from "./schalterKarte.js"; import { statusHierWartend } from "../modules/antraege/statusWarteschlange.js";
 
 export const NETZ_STUMM_SCHALTER = "ma:netz_stumm_1223";
@@ -16,11 +17,14 @@ export function netzStummAn() { try { return schalterAn(NETZ_STUMM_SCHALTER) ===
 export function stummWartet(eintraege, jetzt = Date.now()) {
   return (eintraege || []).some((x) => x && x.grund === "netz" && !x.wartetAufBestaetigung && Number(x.ts) > 0 && jetzt - Number(x.ts) > STUMM_AB_MS);
 }
+/** Z3 24.12 (F2, « un message clair et court ») : im Büro dasselbe. Gemessen (Lohnmonat, « abgerechnet », Server antwortet 503) : 45 s ohne
+ *  ein Wort. Was von allein läuft (Glocken, Spur, Anwesenheit) ist dort keine Eingabe und zählt nicht. */
+export const eingabenVon = (eintraege, maSchirm) => (maSchirm ? eintraege || [] : (eintraege || []).filter((x) => x && !NEBENBEI.test(String(x.key || ""))));
 const imMaSchirm = () => typeof document !== "undefined" && !!document.querySelector(".maapp");
 export function useNetzStumm() {
   const [stumm, setStumm] = useState(false);
   useEffect(() => {
-    const pruefen = () => { try { setStumm(netzStummAn() && imMaSchirm() && stummWartet([...ausstehendeSchreibungen(), ...statusHierWartend().map((x) => ({ grund: "netz", ts: new Date(x.am).getTime() }))])); } catch { setStumm(false); } };
+    const pruefen = () => { try { setStumm(netzStummAn() && stummWartet([...eingabenVon(ausstehendeSchreibungen(), imMaSchirm()), ...statusHierWartend().map((x) => ({ grund: "netz", ts: new Date(x.am).getTime() }))])); } catch { setStumm(false); } };
     const uhr = setInterval(pruefen, 1000); const ab = aufSchreiben(pruefen);
     return () => { clearInterval(uhr); ab(); };
   }, []);

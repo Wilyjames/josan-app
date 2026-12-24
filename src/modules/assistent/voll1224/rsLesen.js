@@ -7,7 +7,7 @@ import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; 
 import { txt, nein, sdVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js";
 
 const WAS = Object.freeze({ r_fuhrpark: "Der Fuhrpark", r_kraftstoff: "Der Kraftstoff", r_material: "Das Material", r_unterkunft: "Die Unterkunft" });
-export const stumm = (name) => `${WAS[name] || "Der Server"} antwortet gerade nicht. Josan hat es zweimal versucht. Es wird nichts geändert.`;
+export const stumm = (name) => `${WAS[name] || "Der Server"} antwortet gerade nicht. Wily hat es zweimal versucht. Es wird nichts geändert.`;
 /** Le refus d'une lecture tombée deux fois, avec le bouton qui repose la même phrase. */
 export const ausfall = (name, satz) => ({ halt: stumm(name), ausfall: true, weiter: antwortBauen(stumm(name), { mehr: ["Das heißt nicht, dass es nichts gibt."], chips: [{ text: NOCHMAL, frage: txt(satz) }] }) });
 

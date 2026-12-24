@@ -215,7 +215,9 @@ export default defineConfig({
     // 11.11.2026 (LOT H) — LA BASE MODÈLE DES BANCS PGLITE : ~580 bancs rejouaient chacun décor + ~730 migrations
     // (5 à 8 s par base sous charge). `new PGlite()` des bancs passe par src/__tests__/_pglite-modell.js : même
     // suite de textes → image de la grappe rechargée, sinon tout se joue en vrai comme avant. PGLITE_MODELL=aus l'éteint.
-    alias: [{ find: /^@electric-sql\/pglite$/, replacement: fileURLToPath(new URL('./src/__tests__/_pglite-modell.js', import.meta.url)) }],
+    alias: [{ find: /^@electric-sql\/pglite$/, replacement: fileURLToPath(new URL('./src/__tests__/_pglite-modell.js', import.meta.url)) },
+      // Z5 24.12 — les gros scripts des bancs de navigateur se chargent par une adresse locale (3 s → 1 s par page).
+      { find: /^playwright$/, replacement: fileURLToPath(new URL('./src/__tests__/_playwright-schnell.js', import.meta.url)) }],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
