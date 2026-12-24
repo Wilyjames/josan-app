@@ -51,3 +51,10 @@ it("ein Nein kommt nur vom Recht : ein genanntes Thema bleibt verweigert, ein ge
   const f = refusEhrlich("skonto zieht der kunde drei immer, darf der das", e("Kunden"), k, nah); expect(f.refus).toBe(null); expect(f.vorschlaege).toHaveLength(1); expect(refusEhrlich("enno und linus wer verdient mehr die stunde", e("Marge eines Auftrags"), k).refus.code).toBe("nicht_erkannt");
   const o = refusEhrlich("zahlungsziel kunde eins auf 14 tage runter", e("Kunden"), k, nah); expect(o.auftragOffen).toBe(true); expect(o.refus.text).toContain("Es ist nichts geändert"); expect(refusEhrlich("resturlaub", { refus: null }, k)).toEqual({ refus: null });
 });
+it("ein Verb allein schickt niemanden in den fremden Bereich : reservieren, tauschen, der doppelte Beleg, Rechte", async () => {
+  const b = (s, d) => bueroSatz(s, { welt: WELT, kontext: K(d), jetzt: JETZT }), n = (s, d) => (nichtHier(s, { kontext: K(d), jetzt: JETZT }) || {}).kopf || "";
+  expect(b("Reservier 15 Absperrbaken für Modellingen ab dem 4. Januar.", "material")).toMatch(/^Bereite die Ausgabe vor: 15 Absperrbaken für Modellingen am /u); expect(b("lösch den einen doppelten von max, der is zweimal drin", "kraftstoff")).toBe("Lehne den doppelten Tankbeleg von Max Muster ab");
+  expect(n("reservier den bus 6 für testdorf die ganze kw 1", "fuhrpark")).toContain("noch nicht reserviert"); expect(n("tausch max und erika die wolln andersrum schlafen", "unterkunft")).toContain("noch nicht getauscht");
+  expect(n("Nimm Max den Zugriff auf die Löhne weg", "master")).toContain("Konto"); expect(n("Nimm Max den Zugriff auf die Löhne weg", "lohn")).toContain("nur der Administrator"); for (const s of ["mahnung raus an kunde eins wann war das letzte mal", "nachtzuschlag is der auf der rechnung an fwd mit drauf"]) expect(n(s, "lnb"), s).toBe("");
+  expect(id(await karte("reservier den bus 6 für testdorf", "fuhrpark"))).not.toBe("uk_buchen"); expect(id(await karte("Reservier ein Zimmer für Max Muster vom 04.01. bis 08.01.", "unterkunft"))).toBe("uk_buchen");
+});

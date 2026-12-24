@@ -41,7 +41,7 @@ export function passtZurFrage(x, q, kontext) {
 }
 
 export function handbuchAntwort(q, e, sprache, kontext = null) {
-  if (e && e.erkannt) return null;
+  if (e && (e.erkannt || e.auftragOffen)) return null;   // COORD 21:59 : ein Auftrag endet nie als Zitat aus dem Handbuch
   if (deutschZuerstAn() && deutschGefragt(q, sprache)) return handbuchAntwortDeutsch(q, sprache, kontext);   // SMART-JA02 (josan.deutsch_zuerst, AUS = la suite, inchangée)
   // La recherche des manuels compte aussi les petits mots (« einen »,
   // « morgen ») : on ne cite une section que si un mot PORTEUR de la question
