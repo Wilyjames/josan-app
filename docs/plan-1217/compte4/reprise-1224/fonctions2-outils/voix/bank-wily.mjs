@@ -12,10 +12,10 @@ try {
   await p.locator('[data-anker="assistent.eingabe"]').fill("Wer arbeitet morgen in Musterstadt Gbf?"); await p.locator('[data-anker="assistent.fragen"]').click(); await p.waitForTimeout(2500); await s.ruhig(6000);
   const knopf = p.locator('[data-anker="assistent.vorlesen"]').last(); console.log("bouton Vorlesen :", await knopf.count());
   const t0 = Date.now(); await knopf.click();   // 1er appui : la voix n'est pas encore sur l'appareil → elle se charge
-  let n = 0; for (let i = 0; i < 600; i++) { n = await p.evaluate(async () => (await (await caches.open("josan-stimme-wily")).keys()).length); if (n >= 17) break; await p.waitForTimeout(100); }
+  let n = 0; for (let i = 0; i < 600; i++) { n = await p.evaluate(async () => (await (await caches.open("josan-stimme-sprecher")).keys()).length); if (n >= 9) break; await p.waitForTimeout(100); }
   console.log("voix gardée sur l'appareil :", n, "fichiers en", Date.now() - t0, "ms ; annonce à l'écran :", await p.evaluate(() => (document.body.innerText.match(/keine Männerstimme[^\n]*/) || [""])[0]));
   await knopf.click(); await p.waitForTimeout(300);   // la voix de l'appareil se tait
-  await p.locator('[data-anker="assistent.eingabe"]').fill("Wer arbeitet morgen in Musterstadt Gbf?"); await p.locator('[data-anker="assistent.fragen"]').click(); await p.waitForTimeout(2500); await s.ruhig(6000);   // nouvelle question : la voix se prépare
+  await p.locator('[data-anker="assistent.eingabe"]').fill("Wer bist du?"); await p.locator('[data-anker="assistent.fragen"]').click(); await p.waitForTimeout(2500); await s.ruhig(6000);   // nouvelle question : la voix se prépare
   await p.evaluate(() => { window.__ton = []; window.__klick = performance.now(); }); await p.locator('[data-anker="assistent.vorlesen"]').last().click();   // Wily parle
   for (let i = 0; i < 300; i++) { if (await p.evaluate(() => window.__ton.length) >= 2) break; await p.waitForTimeout(100); } await p.waitForTimeout(2500);
   const ton = await p.evaluate(() => window.__ton); console.log("nouvelle question puis Vorlesen (voix préparée au départ de la question) : premier son après", ton[0] && ton[0].ms, "ms ;", ton.length, "phrases,", ton.reduce((x, t) => x + t.daten.length / t.takt, 0).toFixed(1), "s de parole");

@@ -68,3 +68,10 @@ En production depuis 08:30 : 1100, 1200, 1400, 1500, 1600, 1900. **1800 : jamais
 - **COORD2 :** pose de a8a670e55b1 en test ; un fichier inventé par sorte (paie d'abord, Tankbeleg, Chat, Material) dans la base de test ; sonde relancée ; pas 3 à 6 ; relevé neuf pour `manifest-produktion.json`.
 - **Chef, par COORD4 :** 1700 ; et, après l'essai, ne garder qu'un renvoi des fichiers dans la base (`c4/srv2-dateien-zeiger-1223`).
 - **S1 :** `prets/ROUGES-1224.md`, pour en prendre les lignes serveur et base.
+
+## Suite, 24.12. au soir
+- 007300 corrigée (0006693bb3d) ; 007700, 007800, 007900 (9463cb95ff5) ; 006400 et 006500 en ligne.
+- Voix : Vosk (670c2d7b365, réuni par FONCTIONS-2) ; voix d'homme (4764d0477cd, réunie en 383c9df8368) ; espeak-ng gardé (266dd33f9f1).
+- Wily au serveur : 008500 (a30d016a2b1), après 007200 de S5.
+- Nuit sur le serveur : prets/SRV2-NACHT-SERVEUR.md. Attend la réponse de SMART-3.
+- Reste : deuxième lecture B1/B2 de COORD, puis ln_mail_lns, dokumente_ketten_der_ids, kv_tabellen_lesen, contenu de planspiel_buendel (au banc, netz_eskalation_lesen est la plus lourde : netz_reglage_schutz appelée 252 fois). Pas commencé.

@@ -86,3 +86,41 @@ Pour toutes les fenêtres : un lot est « prêt » seulement quand (1) ses essai
 ## 24.12. · 17:35 · la Statistik
 « As-tu fait un audit statistique? Est-ce que tu as vérifié que tous les coûts réels remontent réellement aux statistiques, dans le module statistique? Est-ce que ça a déjà été fait, comme je l'ai demandé? »
 Z2 : une ligne par source de coût, preuve au banc, réparation, puis lecture en production. FONCTIONS-1 : la contre-épreuve depuis l'écran.
+
+## 24.12., 18:24 (mot pour mot)
+« s il ya les chose a trancher tu tranche selon tn vorschlag en respectant justemes limites..pas de regles de prudence , pas de regle de plafonement »
+
+Tranché par COORD sur cet ordre :
+1. Voix : « Wily » se dit « Willi », voix d'homme Thorsten.
+2. Mention légale du Tagesbericht (Art. 13) : le texte 5 reste mot pour mot ; le nom « Wily » y entre avec le prochain changement de ce texte (sinon tout le monde doit confirmer de nouveau pour un seul mot).
+3. Statistik, retenues sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) : coût net, comme le Chef l'a décidé pour le Kraftstoff ; brut et retenue restent lisibles.
+4. Statistik, part de l'employeur : le taux légal en vigueur est la valeur de départ du champ, marquée « gesetzlicher Satz, ohne Umlagen und Berufsgenossenschaft », changeable. Aucun salaire ne change.
+Pas tranché, parce que c'est une limite du Chef (« Ne touche ni … aux droits ») : a50d3eeb1c0/004100, e3a244494f6/001700, e2158bba1a0, 003400, les sept phrases de Z0, les prix du Mietmaterial pour le Statistiker.
+5. (18:35) Le plafond de 1 du geste « Ersatz über die Ersatzkette einplanen » tombe : jusqu'au niveau 4 (annoncé, Einspruch, fait, rendu compte, Rückgängig). Le niveau réglé ne change pas tout seul, le Chef le met à l'écran.
+6. La Verwaltungspauschale « Betrag im Monat » = un montant de la firme, réparti selon les Schichten.
+
+## 24.12., 18:40 à 18:44, les droits (mot pour mot)
+« oui au droit » · « donne moi la liste » · « oui à tout »
+
+La liste qu'il a lue et acceptée, neuf points, et rien de plus :
+1. Cloche sur un papier médical : sans le droit de lire, ni nom ni examen, seulement « Ein Nachweis läuft ab » (20261224003200).
+2. Le serveur vérifie le droit avant de répondre à un « Ja » (20261224001700).
+3. Administrator : « Rückgängig » d'un niveau du Zwilling (20261224004100).
+4. QM et Projektmanager (Administrator et Einsatzleitung ont ce même droit) : créer le Kontrollbogen d'une Baustelle, le modifier tant qu'il n'est pas clos ; personne ne peut l'effacer (20261224003400, clé dokumente:kontrolle_vorbereiten).
+5. Einsatzleitung : voir ce qui a changé dans le plan.
+6. Verwaltung : voir les documents du personnel qui manquent, l'historique d'une personne, les changements de son domaine ; sans la paie ni la santé.
+7. Projektmanager : voir ce qu'un Prüfer trouverait, seulement pour ses propres projets.
+8. Teamleiter : voir combien de décisions attendent la Geschäftsführung, et leur titre ; jamais le contenu de la paie.
+9. Statistiker : voir les prix du Mietmaterial.
+Reste fermé : Stundensätze pour l'Einsatzleitung. Les autres droits ne bougent pas.
+
+## 24.12.2026, vers 18:20, le Chef à A4 (dans sa fenêtre, ses mots exacts), en réponse à trois questions
+1. Le champ « Lieferant (Tankstelle) » : « le champ dois contenir le nom de la personne pour que ca se zuordnen automatiquement au virement fait dans lexoffice ».
+2. Le premier vrai envoi à Lexoffice : « au prealable le ticket doit etre rogner et il doit avoir une verification que le beleg n est pas deja dans lexoffice..si le beleg n y est pas ..l envoie doit se faire.. ».
+3. Le Kommentar d'au moins 10 signes facultatif (proposition d'A4) : « on suit taproposition ».
+Fait : c4/lexoffice-regeln-1224, 3d7a915379f, migration 20261224009800 ; en production depuis 18:41 (COORD).
+
+## 24.12., 18:48 (mot pour mot)
+« enleve la regle de limitation sur les droits »
+
+Compris par COORD : la règle « Ne touche ni … aux droits » ne vaut plus pour le travail. Un lot qui a besoin d'un droit le programme et part en production comme les autres, essais compris ; chaque changement de droit s'écrit ici, en une ligne (qui, quoi). Ça ne veut pas dire que tout s'ouvre à tout le monde : les bornes que le Chef a lues et acceptées à 18:44 restent (sans paie ni santé, seulement ses projets, Stundensätze fermés pour l'Einsatzleitung). Entête, menu et navigation : toujours pas touchés. Lexoffice : jamais automatique.
