@@ -40,7 +40,7 @@
 //     quand l'hôte offre cette porte. Rien ne part sans le oui.
 // ============================================================
 import { readFromKarte, schalterAn } from "../../data/backendFlag.js";
-import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
+import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND, ENTWURF_PRAEFIX } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
 import { anzeigeTag } from "../../lib/dates.js"; import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
@@ -50,7 +50,7 @@ export const ANTRAG_TUER = "antragVorbereiten";
 export const ZWILLING_TUER = "zwillingVorschau";
 export const KETTE_TUER = "ketteStarten";
 /** Le préfixe des brouillons au livre des ordres (`entwurfMerken`). */
-export const ENTWURF_PRAEFIX = "Entwurf: ";
+export { ENTWURF_PRAEFIX };
 /** Les phrases du Zwilling dans le brouillon (règle S74 : le nombre voyage à côté). */
 export const ZWILLING_TEXT = Object.freeze({
   ALT: "Zwilling: nicht simuliert (die Simulation gibt es noch nicht).",

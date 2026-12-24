@@ -17,6 +17,16 @@ const texte = (r) => r.f.saetze.map((s) => s.text), eineFrage = (r) => expect(te
 beforeEach(() => { an.wert = true; });
 
 describe("Wily unterwegs", () => {
+  it("Z0, Prüfung 24.12. : eine Sache ist kein Text ; ein Satz über die Sache geht hinaus", () => {
+    for (const q of ["schick Dario Beispiel seine novemberabrechnung nochmal", "schick Dario Beispiel die adresse und den code von der tür"]) { const r = u(q); expect(texte(r)[0]).toBe("Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet."); expect(texte(r).at(-1)).toBe("Was soll ich Dario Beispiel schreiben?"); }
+    expect(u("Schreib Dario Beispiel, die Abrechnung ist fertig").satz).toBe("Schick Dario Beispiel eine Nachricht: Die Abrechnung ist fertig.");
+    expect(u("Sag Dario Beispiel, er soll seinen Lohnzettel holen").satz).toBe("Schick Dario Beispiel eine Nachricht: Du sollst deinen Lohnzettel holen.");
+  });
+  it("Z0, Prüfung 24.12. : « er soll … » an die Person selbst heißt « Bitte … », nie « Er soll »", () => {
+    expect(u("schreib dem Dario Beispiel er soll endlich den krankenschein schicken").satz).toBe("Schick Dario Beispiel eine Nachricht: Du sollst endlich den krankenschein schicken.");
+    expect(u("Sag Ida Fantasius, sie soll mich morgen mittag kurz anrufen").satz).toBe("Schick Ida Fantasius eine Nachricht: Du sollst mich morgen mittag kurz anrufen.");
+    expect(u("Sag Dario Beispiel, er kann seinen Ausweis abholen").satz).toBe("Schick Dario Beispiel eine Nachricht: Du kannst deinen Ausweis abholen.");
+  });
   it("Z0, Prüfung 24.12. : nach « Was soll ich schreiben? » geht ein Satz über jemand anderen, Geld oder ein Auftrag nicht ungefragt hinaus ; « Gib … frei » ist keine Nachricht", () => {
     const r = u("Schick Ida Fantasius eine Nachricht"), faden = [{ id: "a", text: "x", f: r.f }];
     for (const q of ["kira kriegt ab januar 19,50", "Lösch die Schadenmeldung von Dario", "Kira kommt morgen später"]) { const n = u(q, { faden }); expect(texte(n).at(-1)).toBe("Soll ich das so schreiben, oder ist es etwas Neues?"); expect(n.f.vorschlaege.map((v) => v.text)).toEqual(["An Ida Fantasius schreiben", "Etwas Neues"]); expect(n.f.vorschlaege[0].frage).toContain("Schick Ida Fantasius eine Nachricht: "); expect(n.f.vorschlaege[1].frage).toBe(q); }
@@ -70,4 +80,13 @@ describe("Wily unterwegs", () => {
   it("un ordre du Lohn n'est pas une nouvelle dictée", () => { for (const q of ["Gib den Lohn von Dario Beispiel frei", "Schick Dario Beispiel seine Lohnabrechnung", "Schicke Dario Beispiel die Lohnabrechnung für November"]) expect(u(q), q).toBeNull(); expect(u("Schick Dario Beispiel eine Nachricht")).toBeTruthy(); expect(u("Sag Dario Beispiel, dass die Lohnabrechnung später kommt")).toBeTruthy(); });
   it("après une question de Josan, le micro se rouvre ; après une réponse, non", () => { const r = u("Dario Beispiel ist heute krank"); expect(fragtZurueck(kurzGesagt({ f: r.f }))).toBe(true); expect(fragtZurueck("Erledigt.")).toBe(false); expect(fragtZurueck(kurzGesagt({ befehl: { titel: "Nachricht senden", auftrag: {}, entwurf: { zeilen: [["An", "A"]] }, pruefungen: [] } }))).toBe(true); });
   it("petits lecteurs", () => { expect(ausNebensatz("dass er morgen kommt.")).toBe("er kommt morgen"); expect(ortImSatz("in Probeheim", ["Probeheim Nord", "Probeheim Süd"]).mehrere).toHaveLength(2); });
+  it("Z0 : au bureau aussi, un blessé passe avant l'ordre ; une nouvelle dictée reste une nouvelle", () => { const kopf = (q) => { const r = u(q); return r && r.f ? texte(r)[0] : r && r.satz; };
+    expect(kopf("Ein Kollege ist gestürzt, sag schnell dem Teamleiter")).toContain("112"); expect(u("Zug kam ohne Warnung bei uns am Gleis").f.gesten.length + texte(u("Zug kam ohne Warnung bei uns am Gleis")).length).toBeGreaterThan(1); expect(kopf("Zug kam ohne Warnung bei uns am Gleis")).toContain("Geht sofort aus dem Gleis");
+    expect(String(kopf("Schreib der Verwaltung: ein Kollege ist gefallen"))).not.toContain("112");
+  });
+  it("Z0 : au QM, un Beinahe-Unfall dicté devient une Abweichung", () => {
+    const qm = { drole: "qm", person: { name: "Emil Leitung", maId: "m9" } };
+    expect(u("beinahe unfall rein, Musterstadt Gbf, auto durch die schranke, 14 uhr", { k: qm }).satz).toMatch(/^Erfasse eine Abweichung zu Musterstadt Gbf: Beinahe-Unfall, .*auto durch die schranke, 14 uhr$/iu);
+    expect(JSON.stringify(u("Wie viele Beinaheunfälle gab es im November?", { k: qm }) || "")).not.toMatch(/112|Erfasse/u);
+  });
 });

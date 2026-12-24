@@ -19,7 +19,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { abwesenheitTor, ABWESENHEIT_KEY, ANTRAG_FEHLT_MELDUNG, ANTRAG_UEBERHOLT_MELDUNG } from "./repository.js";
 import { abwesenheitWirkung, maVonAntrag, nachrichtEinfuegen } from "./wirkung.js";
 import { ueberschneidungWort, ueberschneidungZeitraum } from "./logic.js";
-import { krankIstKonflikte, krankIstZuruecksetzen } from "./krankIst.js";
+import { ausfallMotiv } from "./regeln.js"; import { krankIstKonflikte, krankIstZuruecksetzen } from "./krankIst.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const tag = (v) => txt(v).slice(0, 10);
@@ -121,17 +121,17 @@ export async function entscheideAbwesenheit({ id, status, grund = "", erwartet, 
 }
 
 /** LA SAISIE du bureau (« telefonisch gemeldet ») : accordée tout de suite avec le droit de décider, sinon elle attend. Le même `id` deux fois : une seule ligne. */
-export async function erfasseAbwesenheit({ id, typ, maId, name, von, bis, notiz = "", art = "", drole, data }) {
+export async function erfasseAbwesenheit({ id, typ, maId, name, von, bis, notiz = "", art = "", std = null, drole, data }) {
   if (!darfAbwesenheitErfassen(drole)) return nein("recht", "Das trägt eine andere Abteilung ein.");
   const sofort = darfAbwesenheitEntscheiden(drole, typ), jetzt = new Date().toISOString(), basis = `${tt("telefonisch gemeldet")} — ${tt("erfasst von")} ${DROLE_LABEL[drole] || drole}`;
   if (sofort) { const zu = await monatsFrage({ von, bis, drole, grund: notiz }); if (zu) return nein("monat_zu", zu.text); }
-  const neu = { id, typ, name, status: sofort ? "genehmigt" : "eingereicht", erstellt: jetzt, von, bis, maId: maId || null, detail: notiz ? `${basis} · ${notiz}` : basis, quelle: "buero", ...(typ === "urlaub" && art ? { art } : {}), ...(sofort ? { entschieden: jetzt } : {}) };
+  const neu = { id, typ, name, status: sofort ? "genehmigt" : "eingereicht", erstellt: jetzt, von, bis, maId: maId || null, detail: notiz ? `${basis} · ${notiz}` : basis, quelle: "buero", ...(typ === "urlaub" && art ? { art } : {}), ...(ausfallMotiv({ typ, art }) ? { stundenProTag: +std || 8 } : {}), ...(sofort ? { entschieden: jetzt } : {}) };
   const tor = await abwesenheitTor.erfassen({ neu, schreibe: antraegeSchreiben });
   if (tor.datumFehler) return nein("datum", "Das Datum ist nicht gültig."); if (tor.konflikt) return nein("doppelt", `${ueberschneidungZeitraum(tor.konflikt)}: ${ueberschneidungWort(tor.konflikt)}.`);
   if (!tor.ok) return nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt."); if (tor.doppelt) return { ok: true, nachher: neu, worte: [] };
   await logEreignis({ domaene: "antraege", aktion: "antrag_telefonisch", nachher: neu.status, ref: { antragId: neu.id, typ, name, von, bis }, grund: basis }).catch((e) => console.warn("[antraege] Verlauf", e));
   const m = mitschreiben();
-  try { await abwesenheitWirkung({ vorher: null, nachher: neu, antraege: tor.antraege, data, akteur: akteurWort(drole), sage: m.sage, setMsgs: m.setMsgs, herkunft: "telefon", label: LABEL[typ] }); }
+  try { await abwesenheitWirkung({ vorher: null, nachher: neu, antraege: tor.antraege, data, akteur: akteurWort(drole), sage: m.sage, setMsgs: m.setMsgs, herkunft: "telefon", label: ausfallMotiv(neu) || LABEL[typ] }); }
   catch (e) { console.warn("[antraege] Wirkung", e); m.sage("Gespeichert, aber die Folgeschritte sind nicht vollständig. Bitte prüf das Urlaubskonto"); }
   await m.fertig(); return { ok: true, nachher: neu, worte: m.worte };
 }

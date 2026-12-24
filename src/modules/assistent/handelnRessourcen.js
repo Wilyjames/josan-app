@@ -11,6 +11,7 @@ import { STUFE } from "../../lib/assistent/auftraege.js"; import { wegnehmenLese
 import { zurueckLesen, defektLesen, bestellenLesen, nichtErhaltenLesen, mtTueren } from "./voll1224/rsMaterial.js"; import { RS_LESEN } from "./voll1224/rsLesen.js";
 import { preisLesen, kostenLesen, policeLesen, koTueren, KOSTEN_WORT, POLICE_WORT } from "./voll1224/rsKosten.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { KORB_GESTEN, korbOrdre, korbTueren } from "./voll1224/korb1224.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js";
+import { BELEG_GESTEN, belegTueren } from "./voll1224/rsKraftBelege.js"; import { BELEG_SETZEN } from "./voll1224/geldKraft.js"; import { KRAFTGELD_GESTEN, kraftgeldTueren } from "./voll1224/rsKraftGeld.js";   // A4 24.12
 import { personenImSatz } from "./handelnEmpfaenger.js";
 import { txt, klein, homonym, maVon } from "./handelnBueroHilfe.js";
 
@@ -58,11 +59,12 @@ export { KORB_GESTEN };
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
 export const RESSOURCEN_LESEN = RS_LESEN;
-export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren() });
+export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren(), ...korbTueren(), ...belegTueren(), ...kraftgeldTueren() });
 
 const ZEIGEN = { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }, FZ = { auftrag: "fahrzeug-zuweisen", recht: ["fuhrpark"] }, KF = { ansichten: ["fuel"], recht: ["kraftstoff"] }, MT = { auftrag: "aufgabe-zuweisen", recht: ["material"] };
 const KEIN_BEFEHL = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|weise)(?!\p{L})/iu, EINTRAGEN = /^(?:bitte\s+)?(?:trag\p{L}*|setz\p{L}*|buch\p{L}*|erfass\p{L}*|notier\p{L}*|gib)(?!\p{L})/iu;
 export const GESTEN_RESSOURCEN = Object.freeze([
+  BELEG_SETZEN, ...BELEG_GESTEN, ...KRAFTGELD_GESTEN,   // A4 24.12 : les décisions du Kraftstoff, comme on les dit (rsKraftBelege.js, rsKraftGeld.js)
   { id: "mt_preis", titel: "Preis eintragen", ...MT, ansichten: ["material"], re: /\bpreise?\b|\bkostet\b/iu, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (artikelIm(s, w).length > 0 || (/\bpreis\s+(?:von|vom|für|bei|der|des)\b/iu.test(s) && DING.test(s))) && !hatWagen(s, w), lesen: (o) => preisLesen(o, HILFE) },
   { id: "fz_versicherung", titel: "Versicherung eintragen", ...FZ, ansichten: ["fzversicherung"], re: POLICE_WORT, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (/^(?:bitte\s+)?versicherung/iu.test(s) || EINTRAGEN.test(s)) && hatWagen(s, w), lesen: policeLesen },
   { id: "fz_kosten", titel: "Fahrzeugkosten eintragen", ...FZ, ansichten: ["fzkosten"], re: EINTRAGEN, passt: (s, w) => EINFACH(s) && !/tank|sprit|diesel|benzin|panne|termin/iu.test(s) && KOSTEN_WORT.test(s) && hatWagen(s, w), lesen: kostenLesen },
