@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T23:40:17.577Z",
- "paket": "index-B48zJkZa.js",
+ "am": "2026-12-24T00:12:35.047Z",
+ "paket": "index-ChJNwiDM.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1818,6 +1818,8 @@
   "20261223655000",
   "20261223656000",
   "20261223657000",
+  "20261223658000",
+  "20261223659000",
   "20261223659100",
   "20261223661000",
   "20261223661100",
@@ -3381,6 +3383,7 @@
   "n3:q2_reste_1213": "an",
   "nachrichten_nur_eigene": "ein",
   "nav:ordnung_premium_1214": "an",
+  "nav:zwilling_modul_1224": "an",
   "netz:antrag_art_1204": "an",
   "netz:app_config_wache": "an",
   "netz:audit_bild_1205": "an",
@@ -4306,6 +4309,11 @@
  },
  "funktionen": [
   {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
+  },
+  {
    "name": "tagesbericht-anhang-loeschen",
    "version": 4,
    "am": "2026-11-28T14:56:00.999Z"
@@ -4354,11 +4362,6 @@
    "name": "ln-mail",
    "version": 7,
    "am": "2026-12-23T19:38:24.404Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
   }
  ]
 }
