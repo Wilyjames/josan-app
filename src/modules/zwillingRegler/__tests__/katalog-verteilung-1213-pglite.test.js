@@ -55,16 +55,16 @@ describe("① ② le fichier et son contenu", () => {
     for (const t of ["zwilling_katalog", "zwilling_vertretung", "zwilling_anker", "zwilling_katalog_verlauf"]) expect(code).toContain(`alter table public.${t} enable row level security`);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
   });
-  it("1535 lignes (91 de la propriétaire), les rattachements, les signaux par leur règle ; rejouable", async () => {
+  it("1539 lignes (1535 et les quatre de 20261224014800 ; 91 de la propriétaire), les rattachements, les signaux par leur règle ; rejouable", async () => {
     const H = helfer(W);
     const z = async () => (await H.q("select count(*)::int n, count(*) filter (where herkunft = 'inhaberin')::int i from public.zwilling_katalog"))[0];
-    expect(await z()).toEqual({ n: 1535, i: 91 });
+    expect(await z()).toEqual({ n: 1539, i: 91 });
     const a = Object.fromEntries((await H.q("select art, count(*)::int n from public.zwilling_anker group by 1")).map((r) => [r.art, r.n]));
-    expect(a).toMatchObject({ regel: 46, modell: 53, kette: 36 });
+    expect(a).toMatchObject({ regel: 48, modell: 53, kette: 36 });
     const sig = (await H.q("select count(*)::int n from public.tagesbericht_signale s join public.zwilling_anker r on r.art = 'regel' and r.element = s.typ"))[0].n;
     expect(a.signal || 0).toBe(sig);
     await W.exec(MIG);
-    expect(await z()).toEqual({ n: 1535, i: 91 });
+    expect(await z()).toEqual({ n: 1539, i: 91 });
   });
 });
 
@@ -114,7 +114,7 @@ describe("⑤ ⑥ réglage et Vertretung", () => {
     expect(await H.als("chefin", "select public.zwilling_katalog_setzen('ffffffffff', array['lohn'], null) r")).toBe("22023");
     const l = await H.als("chefin", "select public.zwilling_katalog_lesen() r");
     expect(l.darf_regeln).toBe(true);
-    expect(l.zeilen.length).toBe(1535);
+    expect(l.zeilen.length).toBe(1539);
     expect(l.verlauf.slice(0, 2).map((h) => h.von_profil)).toEqual(["master", "chefin"]);
     expect((await H.als("lohn", "select public.zwilling_katalog_lesen() r")).darf_regeln).toBe(false);
   });
@@ -164,7 +164,7 @@ describe("⑧ inverse", () => {
     const H = helfer(W);
     await W.exec(INV);
     expect(await H.als("chefin", "select public.zwilling_katalog_stand() r")).toBe("42501");
-    expect((await H.q("select count(*)::int n from public.zwilling_katalog"))[0].n).toBe(1535);
+    expect((await H.q("select count(*)::int n from public.zwilling_katalog"))[0].n).toBe(1539);
     expect((await H.q("select count(*)::int n from public.zwilling_katalog_verlauf"))[0].n).toBeGreaterThan(0);
   });
 });
