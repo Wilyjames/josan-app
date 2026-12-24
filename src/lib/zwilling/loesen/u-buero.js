@@ -32,7 +32,7 @@ export const LOESUNGEN = [
     knopf: (n) => (n === 1 ? "Recht geben" : `${n} Rechte geben`), wirkung: () => "Alle Personen mit diesem Profil dürfen den Bildschirm dann öffnen. Der Administrator gibt es sofort; die Geschäftsführung gibt es ihm als Aufgabe.", args: (dinge) => ({ dinge: ids(dinge) }) },
 
   // --- Kein Zugang
-  { ...OHNE, id: "konto-einladen", haupt: true, einzeln: true, porte: "bueroEinladen",
+  { ...OHNE, id: "konto-einladen", haupt: true, einzeln: true, kann: "bueroEinladenKann", porte: "bueroEinladen",
     knopf: (n) => (n === 1 ? "Zur App einladen" : `${n} Personen zur App einladen`), wirkung: (n) => `${n === 1 ? "Die Person bekommt" : "Jede Person bekommt"} sofort eine E-Mail an die Adresse aus ihrer Akte. Die E-Mail lässt sich nicht zurückholen.`, args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...OHNE, id: "konto-einladen-mail", haupt: false, einzeln: true, nurEinzeln: true, porte: "bueroEinladen", eingabe: { id: "mail", art: "text", wort: "E-Mail" },
     knopf: () => "An andere E-Mail einladen", wirkung: () => "Die Einladung geht an diese Adresse. Der Zugang gehört zur Akte der Person.", args: (dinge, { eingabe } = {}) => ({ dinge: ids(dinge).slice(0, 1), mail: wert(eingabe, "mail") }) },

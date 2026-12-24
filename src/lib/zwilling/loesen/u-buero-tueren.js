@@ -104,10 +104,11 @@ async function rechtZurueck({ dinge, rechte }, wer, H) {
 // ---------- konto ----------
 /** Konten und Personalakten, geprüft wie im Schirm « Konten prüfen » ; null: nicht gelesen. */
 async function kontenLage(H, wer) { const [konten, mitarbeiter] = await Promise.all([H.konten(), H.akten()]); if (!konten || !mitarbeiter) return null; const K = await import("../../../modules/stammdaten/kontenHotfix1213.js"), p = K.kontenPruefung({ konten, mitarbeiter, heute: berlinTag(wer.jetzt) }); return p && { ...p, mitarbeiter, wort: K.kontenFehlerText, anzeige: K.kontoAnzeige }; }
+const MAIL = /^\S+@\S+\.\S+$/u;
 async function einladen({ dinge, mail }, wer, H) {
   if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const namen = []; let halt = "";
   const r = await einzeln(dinge, async (id) => {
-    if (halt) return halt; const m = K.ohneZugang.find((x) => txt(x.id) === rest(id)); if (!m) return "Diese Person hat inzwischen einen Zugang oder ist ausgetreten."; const email = txt(mail) || txt(m.email); if (!email) return "In der Akte steht keine E-Mail. Nimm „An andere E-Mail einladen“."; if (!/^\S+@\S+\.\S+$/u.test(email)) return "Diese E-Mail ist nicht vollständig.";
+    if (halt) return halt; const m = K.ohneZugang.find((x) => txt(x.id) === rest(id)); if (!m) return "Diese Person hat inzwischen einen Zugang oder ist ausgetreten."; const email = txt(mail) || txt(m.email); if (!email) return "In der Akte steht keine E-Mail. Nimm „An andere E-Mail einladen“."; if (!MAIL.test(email)) return "Diese E-Mail ist nicht vollständig.";
     try { await H.einladen(txt(m.id), email); } catch (e) { if (e && (e.status === 429 || e.grund === "versand_limit")) halt = grundVon(e); throw e; } namen.push(txt(m.name)); return "";
   });
   return fertig(r, `${viele(r.getan.length, "Person", "Personen")} eingeladen`, wer, { namen });
@@ -154,7 +155,7 @@ async function zustaendig({ dinge, wer: an, namen: worte = {} }, wer, H) {
 }
 const traegerNamen = (t, p) => { const x = L(t.profile).find((y) => y.profil === p); return L(x && x.konten).map((id) => txt((L(t.konten).find((k) => k.id === id) || {}).name)).filter((n) => n && !n.includes("@")); };   // ein Konto ohne Namen trägt am Server seine E-Mail: die zeigen wir hier nicht
 
-const alle = { bueroAufgabeUebergeben: uebergeben, bueroUebergabeZurueck: uebergabeZurueck, bueroRechtGeben: rechtGeben, bueroRechtZurueck: rechtZurueck, bueroEinladen: einladen, bueroDoppeltSchliessen: doppeltSchliessen, bueroAkteVerbinden: akteVerbinden, bueroZugangSperren: sperren, bueroZugangOeffnen: oeffnen, bueroZustaendig: zustaendig, bueroAufgabenZurueck: aufgabenZurueck,
+const alle = { bueroAufgabeUebergeben: uebergeben, bueroUebergabeZurueck: uebergabeZurueck, bueroRechtGeben: rechtGeben, bueroRechtZurueck: rechtZurueck, bueroEinladen: einladen, async bueroEinladenKann({ dinge }, wer, H) { const K = await kontenLage(H, wer), da = K && new Set(K.ohneZugang.filter((m) => MAIL.test(txt(m.email))).map((m) => txt(m.id))); return da && L(dinge).filter((id) => da.has(rest(id))); }, bueroDoppeltSchliessen: doppeltSchliessen, bueroAkteVerbinden: akteVerbinden, bueroZugangSperren: sperren, bueroZugangOeffnen: oeffnen, bueroZustaendig: zustaendig, bueroAufgabenZurueck: aufgabenZurueck,
   /** Die Wahlen: [[Wert, Wort, Grund?]] */
   async bueroMitRecht({ dinge }, wer, H) { const d = rechtDing(L(dinge)[0]), X = d && istAdmin(wer.drole) ? await rechtLage(H, wer) : null; return X ? mitRecht({ ding: d, stamm: X.stamm, konten: X.konten, rollen: X.R.rollenMitRecht(d.recht), tag: X.tag }).map((k) => [k.id, k.name, k.grund]) : []; },
   async bueroZugaenge({ dinge }, wer, H) { const K = darfMitarbeiterEinladen(wer.drole) ? await kontenLage(H, wer) : null, g = K && K.doppelt.find((x) => txt(x.akte.id) === rest(L(dinge)[0])); return g ? g.konten.map((k) => [k.id, txt(k.email) || K.anzeige(k), k.last_sign_in_at ? `zuletzt am ${new Date(k.last_sign_in_at).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" })}` : k.confirmed ? "schon angemeldet" : "nie angemeldet"]) : []; },
