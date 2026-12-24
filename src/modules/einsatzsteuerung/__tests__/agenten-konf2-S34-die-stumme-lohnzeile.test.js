@@ -232,9 +232,11 @@ describe("S34 · ④ CE QUE LA CORRECTION NE FAIT PAS — aucun euro n'entre", (
   const bloc = () => APP.slice(APP.indexOf('t={`LOHN-GRUNDLAGE'), APP.indexOf('n="LO" t={`LOHN-FREIGABE'));
 
   it("la seconde table n'affiche AUCUN montant : trois tirets à la place", () => {
-    const i = bloc().indexOf('<td className="r">{s.anzahl}</td>');
+    // 24.12.2026 : chaque cellule porte le nom de sa colonne (carte au téléphone) ; il se retire avant de comparer.
+    const b = bloc().replace(/ data-lbl=\{tt\("[^"]*"\)\}/g, "");
+    const i = b.indexOf('<td className="r">{s.anzahl}</td>');
     expect(i).toBeGreaterThan(-1);
-    const ligne = bloc().slice(i, bloc().indexOf("</tr>", i));
+    const ligne = b.slice(i, b.indexOf("</tr>", i));
     expect(ligne).toContain('<td className="r">–</td><td className="r">–</td><td className="r">–</td>');
     expect(ligne, "aucun euro ne se calcule ici").not.toMatch(/euro\(|lohnVoll|rateFor|satzHerkunft/);
   });
