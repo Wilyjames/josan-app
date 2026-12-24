@@ -76,6 +76,7 @@ describe("zwilling_frist_wirkung", () => {
   it("20261223655000 : deux fois sans effet, l'inverse rend le corps d'avant (55000), droits inchangés", async () => {
     const lies = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8"), M = lies("migrations/20261223655000_frist_wirkung_aus_200_1223.sql"), I = lies("rollback/20261223655000_frist_wirkung_aus_200_1223_inverse.sql");
     const st = async () => (await W.query("select md5(prosrc) m, proacl::text a, prosecdef d, provolatile v, proconfig::text c from pg_proc where proname = 'zwilling_frist_wirkung'")).rows[0];
+    await W.exec(I); await W.exec(M);   // 149100 ergänzt denselben Körper danach (wie in der Produktion) : verglichen wird ohne sie
     const neu = await st(); await W.exec(M); expect(await st()).toEqual(neu);
     await W.exec(I); const alt = await st(); expect(alt).toEqual({ ...neu, m: "5cfa88871585d45429380bedc00a0fb4" });
     await an("planspiel:plan_konzept_1222", "aus"); expect(await code(wirkung("blockiert_2t", 1))).toBe("55000"); await an("planspiel:plan_konzept_1222", "an");

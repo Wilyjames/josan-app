@@ -128,6 +128,7 @@ describe("perf:zwilling_eine_hand_lesen_1222", () => {
   it("③ migration rejouée ; l'inverse rend zwilling_eine_hand_lesen de 20261213740400 et retire les fonctions neuves", async () => {
     const corps = (f, name) => { const src = fs.readFileSync(f, "utf8"); const i = src.indexOf(`create or replace function public.${name}(`); const a = src.indexOf("$$", i) + 2; return src.slice(a, src.indexOf("$$", a)); };
     const prosrc = async (n) => (await q("select prosrc from pg_proc where proname = $1", [n]))[0]?.prosrc;
+    await W.exec(lies("supabase/rollback/20261223666000_zwilling_403_wieder_leer_1224_inverse.sql"));   // 666000 (24.12.) se pose sur ce corps : son banc à elle est srv2-schnell2-1223/zwilling-403-wieder-leer
     const lesenAlt = corps("supabase/migrations/20261213740400_zwilling_band_eine_hand.sql", "zwilling_eine_hand_lesen");
     // le corps du 19.12, à la seule ligne d'aiguillage de P8 près (20261222125400, perf:zwilling_stufe5_1222)
     const stufen = async () => (await prosrc("zwilling_autonomie_stufen")).split("\n").filter((z) => z !== "  if public.perf_zwilling_stufe5_1222_an() then return query select * from public.zwilling_autonomie_stufen_1222(); return; end if;   -- C2-VITESSE-SERVEUR 1222").join("\n");

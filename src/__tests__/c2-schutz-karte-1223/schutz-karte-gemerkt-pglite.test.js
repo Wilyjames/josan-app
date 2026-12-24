@@ -37,6 +37,7 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close() })
 describe('20261223652000 : gemerkt, aber dieselbe Antwort', () => {
   it('die Migration sitzt, ist wiederholbar ; die Inverse gibt den Körper zurück', async () => {
+    await W.exec(I); await W.exec(M)   // 149100 ergänzt denselben Körper danach (wie in der Produktion) : verglichen wird ohne sie
     const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regclass('public.netz_schutz_karte_gemerkt_1223') t, to_regprocedure('public.netz_schutz_karte_1223(text)') f"))[0]).toEqual({ t: null, f: null }); await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); expect(await md()).toBe(neu)
   })
   it('nach jeder Änderung dieselbe Antwort ; ohne Änderung wird nicht geurteilt', async () => {
