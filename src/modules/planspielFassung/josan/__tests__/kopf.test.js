@@ -67,6 +67,16 @@ describe('une lecture qui pend', () => {
     L.holen('chefin'); uhr = HAENGT_MS - 1; L.holen('chefin'); expect(lesen).toHaveBeenCalledTimes(1); uhr = HAENGT_MS + 1; expect((await L.holen('chefin')).nr).toBe(2)
   })
 })
+describe('« Noch einmal » après une lecture ratée', () => {
+  it('une lecture partie avant, à laquelle il manque des sources, est refaite ; une lecture entière sert à tous', async () => {
+    let uhr = 0, n = 0; const lesen = vi.fn(() => new Promise((r) => { const nr = ++n; setTimeout(() => r({ D1: {}, gelesen: uhr, nr, nichtGelesen: nr === 1 ? ['Rechnungen'] : [] }), 10) })), L = lesungNeu({ wer: () => 'a', jetzt: () => uhr, lesen })
+    const eins = L.holen('chefin'), zwei = L.holen('chefin'); expect([(await eins).nr, (await zwei).nr]).toEqual([1, 2]); expect((await L.holen('chefin')).nr).toBe(2); expect(lesen).toHaveBeenCalledTimes(2)
+  })
+  it('à moitié lue : valable 5 secondes, pas une minute ; tombée : refaite', async () => {
+    let uhr = 0, n = 0; const L = lesungNeu({ wer: () => 'a', jetzt: () => uhr, lesen: async () => ({ D1: {}, gelesen: uhr, nr: ++n, nichtGelesen: ['x'] }) }); await L.holen('chefin'); uhr = 4999; expect((await L.holen('chefin')).nr).toBe(1); uhr = 5001; expect((await L.holen('chefin')).nr).toBe(2)
+    let m = 0; const K = lesungNeu({ wer: () => 'a', jetzt: () => 0, lesen: () => (++m === 1 ? new Promise((_r, nein) => setTimeout(() => nein(new Error('Netz')), 5)) : Promise.resolve({ D1: {}, gelesen: 0, nr: m })) }), a = K.holen('chefin'), b = K.holen('chefin'); await expect(a).rejects.toThrow('Netz'); expect((await b).nr).toBe(2)
+  })
+})
 describe('le moteur', () => {
   it('trop long, sans page, sans Wochenplan : dit, jamais une attente sans fin', async () => {
     const b = stadt(), W = werkNeu({ maxMs: 1 }); expect((await W.frage(b, { art: 'woche' })).grund).toMatch(/zu lange/); W.halt()

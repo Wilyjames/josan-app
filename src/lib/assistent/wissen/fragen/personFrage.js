@@ -34,7 +34,8 @@ const inNamen = (w, personen) => (personen || []).some((p) => teile(p).includes(
 function istNamensWort(w, { gross, verb, personen }) {
   if (w.length < 2 || /\d/.test(w)) return false;
   if (gross && inNamen(w, personen) && (verb || !monatVon(w))) return true;
-  if (VORNAMEN.has(w)) return verb || !monatVon(w) || inNamen(w, personen);
+  if (VORNAMEN.has(w)) return verb || w === "jan" || !monatVon(w) || inNamen(w, personen);   // « der Lohn von Jan » ; « von Jan bis März » s'arrête plus bas
+  if (w.length >= 5 && !KEIN_NAME.has(w) && !KLEIN.has(w) && !monatVon(w) && (personen || []).some((p) => teile(p).some((t) => t.length >= 5 && fastGleich(w, t)))) return true;   // « fernbch » : une faute de frappe dans un nom d'ici
   if (w.length < 3 || monatVon(w) || fachWort(w)) return false;
   return gross || inNamen(w, personen) || !(KLEIN.has(w) || PARTIZIP.test(w));
 }
@@ -50,7 +51,7 @@ export function namenImSatz(text, personen = []) {
     for (; j < W.length && gut.length < 4; j++) {
       const { roh, w } = W[j], zwischen = gut.length ? t.slice(W[j - 1].i + W[j - 1].roh.length, W[j].i) : ""; if (/[^\s]/.test(zwischen)) break;
       if (!teile(w).every((k) => istNamensWort(k, { gross: /^\p{Lu}/u.test(roh), verb, personen }))) break;
-      if (!verb && monatVon(w) && W[j + 1] && /^(bis|und)$/.test(W[j + 1].w)) break;
+      if (!verb && monatVon(w) && W[j + 1] && /^(bis|und|\d+)$/.test(W[j + 1].w)) break;
       if (gut.length && /^\p{Lu}/u.test(gut[0].roh) && !/^\p{Lu}/u.test(roh) && !inNamen(w, personen)) break;   // « Krause freigegeben »
       gut.push(W[j]);
     }
@@ -91,9 +92,10 @@ export function fremdeFrage(text, selbst, gefunden, woerter = {}) {
   return `${name && !eigen(name) ? `Zu ${name}` : "Zu anderen Personen"} kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.`;
 }
 /** Un nom du bureau inconnu de la maison ; `f` : ce qu'erkennen() a compris (un lieu, un client ou une voiture reconnus ne sont pas une personne). */
-export function unbekannteFrage(text, woerter, person = null) {
+export function unbekannteFrage(text, woerter, person = null, erkannt = !!person) {
   if (String(text).startsWith("⇢")) { const b = (/〔([^〕]*)〕/.exec(text) || [])[1]; return b && person && !kenntPerson([person], b.replace(TITEL, "")) ? b : null; }   // « Karl Muster » n'est pas « Max Muster »
   if (istAuftrag(text)) return null;
   const name = nameImSatz(text, woerter.personen); if (!name) return null;
-  return kenntPerson(woerter.personen, name) || kenntOrt(woerter, name) ? null : name;
+  if (kenntOrt(woerter, name)) return null;
+  return kenntPerson(woerter.personen, name) && (erkannt || teile(name).some((w) => inNamen(w, woerter.personen))) ? null : name;   // « fernbch » ressemble à quelqu'un, mais personne n'a été reconnu : le nom possible se propose
 }
