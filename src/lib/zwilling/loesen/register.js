@@ -37,7 +37,7 @@ export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, di
 /** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). */
 export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt }) {
   const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle }));
-  return { id: l.id, knopf: l.knopf(n, dinge), kurz: l.kurz || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: ids(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
+  return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: ids(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
 }
 /** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. */
 export function knoepfeFuer(ursache, dinge, wer, { zeilen = true } = {}) {

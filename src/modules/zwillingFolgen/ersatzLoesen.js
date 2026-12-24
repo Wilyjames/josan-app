@@ -32,9 +32,10 @@ export function kommendeSchichten(weeks, jetzt = Date.now()) {
 }
 /** Ce que la chose montrée désigne dans le plan : une Schicht, les Schichten à venir d'une personne, d'une Baustelle, ou d'un jour (« 1 Posten ohne Person: Nord », avec sa date). */
 export function schichtenVon(ding, alle, weeks, { heute, person = null } = {}) {
-  const id = txt(ding && ding.id), m = /^schicht:(?:(\d{4}-\d\d-\d\d):)?(\d+)[-:](\d)$/.exec(id);
+  // « schicht:3-4 », « schicht:2026-12-21:3-4 », « ohne-sakra:… », « sakra:…:5-5-0 », « stoerungen:schirm:schicht:6-4 » ; « …:posten:<semaine>|6|5 » : la clé du plan elle-même
+  const id = txt(ding && ding.id), m = /(?:^|:)(?:schicht|ohne-sakra|sakra):(?:(\d{4}-\d\d-\d\d):)?(\d+)-([0-6])(?:-\d+)?$/.exec(id), direkt = /([^:|]+\|\d+\|[0-6])$/.exec(id);
+  if (direkt) return alle.filter((s) => s.id === direkt[1]);
   if (m) { const mo = m[1] || montag(heute), w = L(weeks).find((x) => montagVon(x) === mo); return w ? alle.filter((s) => s.weekTag === txt(w.tag) && s.block === Number(m[2]) && s.tag === Number(m[3])) : []; }
-  if (alle.some((s) => s.id === id)) return alle.filter((s) => s.id === id);
   const amTag = (l) => (ding.tag ? l.filter((s) => s.iso === ding.tag) : l), mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(id);
   if (mm) return amTag(alle.filter((s) => s.leute.some((p) => p.maId === mm[1] || (person && gleicherName(p.name, person)) || (!p.maId && gleicherName(p.name, txt(ding.name))))));
   const n = klein(`${id} ${txt(ding.name)}`), orte = [...new Set(alle.map((s) => klein(s.bau)))].filter((o) => o.length > 2 && n.includes(o)).sort((a, b) => b.length - a.length);
@@ -75,7 +76,7 @@ export async function ersatzWege(dinge, { standVon = null, jetzt = Date.now(), a
 }
 async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl }) {
   const roh = await standLesen(standVon); if (!roh) return null; const heute = berlinTag(new Date(jetzt));
-  const fern = dinge.flatMap((d) => { const m = /^schicht:(\d{4}-\d\d-\d\d):\d+[-:](\d)$/.exec(txt(d.id)); return m ? [{ datum: berlinTagPlus(m[1], Number(m[2])) }] : d.tag ? [{ datum: d.tag }] : []; }).filter((x) => x.datum >= heute);
+  const fern = dinge.flatMap((d) => { const m = /:(\d{4}-\d\d-\d\d):\d+-([0-6])(?:-\d+)?$/.exec(txt(d.id)); return m ? [{ datum: berlinTagPlus(m[1], Number(m[2])) }] : d.tag ? [{ datum: d.tag }] : []; }).filter((x) => x.datum >= heute);
   const stand = standVon || !fern.length ? roh : await mitFernenWochen(roh, fern, { heute: new Date(jetzt) }); if (!stand) return null;
   const alle = kommendeSchichten(stand.weeks, jetzt), leute = L(stand.sd && stand.sd.mitarbeiter), je = {}, von = new Map();
   for (const d of dinge) { const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name); von.set(d.id, { person, l: schichtenVon(d, alle, stand.weeks, { heute, person }) }); }
@@ -94,7 +95,7 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl }) {
       const eigen = von.get(d.id).l.map((s) => s.id), fehlt = eigen.filter((id) => offen.get(id) > 0), gesehen = new Set(), aus = [];
       if (!eigen.length) { je[d.id] = { wege: [], grund: von.get(d.id).person ? SCHON : KEINE_SCHICHT }; continue; }
       if (!fehlt.length) { if (!mehr.length) je[d.id] = { wege: [], grund: SCHON }; continue; }
-      for (const w of wege) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length || gesehen.has(n)) continue; gesehen.add(n); aus.push({ kennung: kennungVon(g), namen, folgen: [...folgenWort(g), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: fehlt.length, g }); }
+      for (const w of wege) { const g = teilVon(w.g, fehlt), namen = namenVon(g), n = [...namen].sort().join("|"); if (!namen.length || gesehen.has(n)) continue; gesehen.add(n); aus.push({ kennung: kennungVon(g), namen, folgen: [...folgenWort(g), ...mehr], rest: fehlt.filter((id) => w.danach.get(id) > 0).length, schichten: g.schichten.map((s) => s.id), g }); }
       je[d.id] = aus.length ? { wege: aus } : { wege: [], grund: KEIN_ERSATZ };
     }
   };
@@ -114,7 +115,7 @@ export async function doppeltWege(dinge, { standVon = null, jetzt = Date.now(), 
     const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name), ids = new Set(schichtenVon(d, alle, stand.weeks, { heute, person }).map((s) => s.id));
     const meine = gruppen.filter((g) => (person ? (g.maId ? g.maId === mm[1] : gleicherName(g.name, person)) : g.liste.some((k) => ids.has(k.a.id) || ids.has(k.b.id)))), g = meine[0];
     if (!g) { je[d.id] = { wege: [], grund: "Hier ist niemand mehr doppelt eingeteilt." }; continue; }
-    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), folgen: [...z.saetze, ...folgenWort(z.g)], rest: e.sicht.rest ? 1 : 0, schichten: g.liste.length, bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: z.g } : null); }
+    if (!fertig.has(g.id)) { const e = await rechnen(g, { standVon, jetzt }), sicht = e && e.r ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((x) => x.titel) }) : null, z = sicht ? zweiOrteGeste(e, sicht, g, "loesung") : null; fertig.set(g.id, z ? { kennung: kennungVon(z.g), namen: namenVon(z.g), folgen: [...z.saetze, ...folgenWort(z.g)], rest: e.sicht.rest ? 1 : 0, schichten: z.g.schichten.map((s) => s.id), bleibt: `${g.name} bleibt auf ${e.bleibt.baustelle}`, g: z.g } : null); }
     const w = fertig.get(g.id); je[d.id] = w ? { wege: [w] } : { wege: [], grund: KEIN_ERSATZ };
   }
   return { je };

@@ -28,8 +28,10 @@ export function empfangNeu({ wer = werJetzt, tun = ausfuehren, zurueck = zurueck
       const r = await zurueck(x.zurueck, x.getan, w); if (!r.ok) LAUF.set(txt(d.von), x); return m("loesung-stand", { ok: r.ok, getan: r.getan, nicht: r.nicht, text: r.text, namen: [], zurueck: false, zurueckgenommen: r.ok });
     }
     if (!Object.hasOwn(URSACHEN, ursache) || !dinge.length) return d.art === "loesung-lesen" ? m("loesung-knoepfe", { ursache, knoepfe: [], zeilen: {} }) : nein("Diese Sache ist nicht bekannt. Es wurde nichts geändert.");
-    if (d.art === "loesung-lesen") { m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w) }); const schon = await erinnert(ursache, ids(dinge)); if (Object.keys(schon).length) m("loesung-schon", { ursache, schon });
-      return (await wissen({ ursache, dinge, wer: w })) ? m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w) }) : undefined; }   // SMART-2 : was erst gerechnet wird (« <Name> einsetzen ») kommt nach, an derselben Stelle
+    if (d.art === "loesung-lesen") { m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w) }); const schon = erinnert(ursache, ids(dinge));
+      // SMART-2 : was erst gerechnet wird (« <Name> einsetzen ») kommt an derselben Stelle nach ; « schon » schließt den Ruf der Seite, darum zuletzt
+      if (await wissen({ ursache, dinge, wer: w })) m("loesung-knoepfe", { ursache, ...knoepfeFuer(ursache, dinge, w) });
+      const da = await schon; return Object.keys(da).length ? m("loesung-schon", { ursache, schon: da }) : undefined; }
     if (d.art === "loesung-wahl") return m("loesung-wahl-da", { wahl: await wahl({ ursache, loesung: txt(d.loesung), feld: txt(d.feld), dinge, wer: w }) });
     const r = await tun({ ursache, loesung: txt(d.loesung), dinge, eingabe: d.eingabe && typeof d.eingabe === "object" ? Object.fromEntries(Object.entries(d.eingabe).slice(0, 12).map(([k, v]) => [txt(k), txt(v, 500)])) : txt(d.eingabe, 500), wer: w });
     if (r.zurueck) { LAUF.set(nr, { zurueck: r.zurueck, getan: r.getan }); if (LAUF.size > MERKEN) LAUF.delete(LAUF.keys().next().value); }
