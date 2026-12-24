@@ -5,7 +5,7 @@ import { teilFehler } from '../lauf.js'
 import { teil, ordnenFaelle, LAGE } from '../teile/faelle.js'
 const da = new Set(['schicht:0-1', 'fahrzeug:1'])
 describe('planspielFassung · direkt · Fälle zusammen', () => {
-  it('hat die Form des Vertrags und 26 Sorten', () => { expect(teilFehler(teil)).toEqual([]); expect(LAGE.size).toBe(26) })
+  it('hat die Form des Vertrags und 27 Sorten', () => { expect(teilFehler(teil)).toEqual([]); expect(LAGE.size).toBe(27) })
   it('ordnet nach Sorte, nummeriert, gibt Bahnhof und Brücke', () => {
     const r = ordnenFaelle([{ id: 'c', sorte: 'Lohn' }, { id: 'x', sorte: 'Neue Sorte' }, { id: 'a', sorte: 'Niemand eingeteilt' }], { da }); expect(r.map((f) => [f.rang, f.id, f.bahnhof, f.bruecke])).toEqual([[1, 'a', 'g2', 'bed.person_regel'], [2, 'c', 'g6', null], [3, 'x', null, null]])
   })

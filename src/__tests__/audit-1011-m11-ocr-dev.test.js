@@ -13,7 +13,7 @@ describe("audit 10.11 tank m11 — l'OCR se charge aussi en dev", () => {
     const { ocrDevPlugin } = await import("../../scripts/lib/ocr-dev.mjs");
     expect(ocrDevPlugin().apply).toBe("serve");
     expect(vite).toMatch(/import \{ ocrDevPlugin \} from '\.\/scripts\/lib\/ocr-dev\.mjs'/);
-    expect(vite).toMatch(/PLAN\.plugin = \[\]\.concat\(PLAN\.plugin, maVorrat\(\), ocrDevPlugin\(\)\)/);
+    expect(vite).toMatch(/^PLAN\.plugin = \[\]\.concat\(PLAN\.plugin, maVorrat\(.*\), ocrDevPlugin\(\)\)/m);   // maVorrat prend une liste depuis perf:ma_leicht_1223 (26548733537)
   });
   it("les URL que ocr.js demande trouvent leur fichier source", async () => {
     const { ocrDevQuelle } = await import("../../scripts/lib/ocr-dev.mjs");

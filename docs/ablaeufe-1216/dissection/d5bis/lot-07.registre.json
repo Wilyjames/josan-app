@@ -191,7 +191,7 @@
     [
      1,
      145,
-     "Pure Prognose-gegen-Ist-Logik (Schalter n3): Kalenderhelfer montagAusKw/isoJahrVon, schnappschuss baut Zeilen künftiger KW für Deckung (bedarf/kapazitaet/defizit/funktionen) und Abwesenheit (sicher/möglich); istAbdeckung rechnet Bedarfsprognose für vergangene Woche, istAbwesenheit über abwesenheitPrognose; prognoseWaehlen nimmt Foto 7-28 Tage vor Montag; Vergleichssätze Deckung/Abwesenheit."
+     "Pure Prognose-gegen-Ist-Logik (Schalter n3): Kalenderhelfer montagAusKw/isoJahrVon, schnappschuss baut Zeilen künftiger KW für Deckung (bedarf/kapazitaet/defizit/funktionen) und Abwesenheit (sicher/möglich); istAbdeckung rechnet Bedarfsprognose für vergangene Woche, istAbwesenheit über abwesenheitPrognose; prognoseWaehlen nimmt Foto 7-28 Tage vor Montag; Vergleichssätze Deckung/Abwesenheit. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -436,12 +436,12 @@
     [
      1,
      52,
-     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf, Importe (ketteVoll, sollJeGliederVoll, leitstandPorten, monatsTempo/sollKaskade/monatsLernen), Schalter zwilling:q5_t7_1213 über schalterAn, Formatierer Stunden/Prozent/Punkte, Quellen- und Arttexte sowie CSS der Karte Monat/Soll-Kaskade/Monatsschleife. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
      171,
-     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "TempoKarteAnsicht rechnet aus Leitstand-Daten Monatstempo, Soll-Kaskade (Unternehmen, Projekt, Tag, Schicht) und Monatslernen; einzige Schreibgeste uebernehmen ruft P.sollSetzen (ziel gesamt, geste ersetzen, RPC zwilling_leitstand_soll_setzen) nur wenn darf; Vorschlag nie selbst angewendet, keine Autonomiestufe gelesen; TempoKarte nur bei Schalter an. · Nachgelesen 18.12 (Diff seit 5828aa18dd): C8 17.12 (hotfix:chiffres_c_1217) — Engpass des Leitstands (engpassEinheitlich, Regel genannt). Nur Anzeige; sollSetzen unverändert. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -911,7 +911,7 @@
     [
      1,
      112,
-     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Startbildschirm Lage plus Mein Zwilling: GewichtKarte zeigt profilGewicht (eigene vs. gesamte blockierte Stunden/Fälle, Anteil), ProfilRegelkreis falls Etappe-4-Schalter aus, bettet MeinZwilling lazy per faul ein (dessen eigene Gesten); hier selbst keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -931,7 +931,7 @@
     [
      1,
      121,
-     "Pure Stimme-Funktionen: schleifenLast zählt Fälle und Stunden je Fakt einmal (geschätzt 8 Std.), profilGewicht Anteil des Profils an Gesamtschleife über entscheidungen/entscheidungenFuerOhneVeroeffentlichung, stimmeGesamt beste Aktion mit schutz lohn wenn Regel in ZWILLING_GESCHUETZT, maStand filtert Fäden des Mitarbeiters ohne Vorschuss/Abzug/Bußgeld/Krank und ohne Beträge, naechsteSchicht."
+     "Pure Stimme-Funktionen: schleifenLast zählt Fälle und Stunden je Fakt einmal (geschätzt 8 Std.), profilGewicht Anteil des Profils an Gesamtschleife über entscheidungen/entscheidungenFuerOhneVeroeffentlichung, stimmeGesamt beste Aktion mit schutz lohn wenn Regel in ZWILLING_GESCHUETZT, maStand filtert Fäden des Mitarbeiters ohne Vorschuss/Abzug/Bußgeld/Krank und ohne Beträge, naechsteSchicht. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      122,

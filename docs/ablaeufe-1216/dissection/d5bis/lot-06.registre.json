@@ -61,12 +61,12 @@
     [
      103,
      125,
-     "LeitstandPremiumAnsicht Kopf: leitstandRechnen, Zeitraum-Wahl, option() meldet beim Klick auf eine Ausnahme-Option P.autonomieMelden(anker.id, faktId, ausgefuehrt|korrigiert) (nur wenn REGEL_ANKER und nicht lesbarAn) und navigiert per onGehZu. Das ist Messung der Autonomie (Historie), kein Ausfuehren eines Schritts."
+     "LeitstandPremiumAnsicht Kopf: leitstandRechnen, Zeitraum-Wahl, option() meldet beim Klick auf eine Ausnahme-Option P.autonomieMelden(anker.id, faktId, ausgefuehrt|korrigiert) (nur wenn REGEL_ANKER und nicht lesbarAn) und navigiert per onGehZu. Das ist Messung der Autonomie (Historie), kein Ausfuehren eines Schritts. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
      236,
-     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Render: Held-Satz, Kennzahlen, BilanzSchluss/RegelSchleife (q1), FaktenPrognose/ErsatzOptionen/Vorausblick (q6), Sieben-Glieder-Liste mit Balken, Ausnahmen mit Optionen (nur Navigation + autonomieMelden), Profilgewichte, Bedingungen, KetteResteKarte/PremiumSeite hinter Schaltern; Nachimporte am Dateiende. Einzige DB-Schreibwege: sollSetzen und autonomieMelden ueber leitstandPorten. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -141,7 +141,7 @@
     [
      1,
      53,
-     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "leitstandRechnen: Fenster (fensterFrei), ketteVoll + chiffresV, q1Rechnen, bedingungenMessen (unter wahrheitAn kommende 4 Wochen), sollJeGliederVoll aus Leitungs-Soll und Historie, ketteMitSollEngpass, ausnahmen mit Katalogprofilen und Alter, profilSollAusGesamt, Kacheln. heldSatz: Anteil bewiesener Stunden, Engpass. Reines Modell, keine Schreibwirkung, kein Stufenbezug. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -396,7 +396,7 @@
     [
      1,
      86,
-     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "ProfilZieleVollPremium: Anzeige von profilZieleVoll (Mein Regelkreis voll): Held-Zahl ueberfaellige Stunden, Kette mit eigenen Gliedern, Gewicht, 'Jetzt oeffnen' (geh -> Navigation), Ziele mit Stand, Danach-Liste, Hebel-Knoepfe (hebelKlickAn: hebelZiel/hebelGeh, deaktiviert ohne Menuerecht) oder Chips. Keine Schreibung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -916,17 +916,17 @@
    ]
   },
   "src/modules/zwillingRegler/q2/bandPrognose.js": {
-   "lignes": 110,
+   "lignes": 111,
    "tranches": [
     [
      1,
      44,
-     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Ablage des letzten Vorausblick-Ergebnisses im Browser (vorausblickMelden, LETZTER, Hoerer), Zuordnung Ansicht -> Prognoseart (abdeckung, abwesenheit, ablauf, lv). Kein Server-Schreiben. · Nachgelesen 18.12 (Diff seit 4a832222b9): FIX-PROFILS G2 — vorausblickSicht auf die gemeldete Prognose. Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
-     110,
-     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     111,
+     "bandPrognose: Prognosesatz fuer das Modul-Band (Luecke KW, Abwesenheit trifft Schichten, Nachweise laufen vor Einsatz ab, LV-Budget erschoepft); schutz 'lohn' -> nichts (Lohn-Schutz), ohne Lage-Recht nichts; useBandPrognose abonniert Ablage. Reine Anzeige, kein Ablaufstart. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

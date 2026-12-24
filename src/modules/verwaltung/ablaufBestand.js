@@ -39,10 +39,11 @@ export async function ablaufBestandLesen(maIds) {
   try { alle = ((await notificationsRepository.meldungenVomTyp(ABLAUF_TYPEN)) || []).filter((m) => m && istAblauf(String(m.id || ""))); }
   catch (e) { fehler = true; console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
   const schonDa = new Set(alle.filter((m) => wirdGeliefert(m, BUERO)).map((m) => String(m.id)));
+  const ohneAdresse = alle.filter((m) => !m.an && String(m.id).startsWith("dok-ablauf-ma:")).map((m) => String(m.id));   // A5 (540200) : sans l'écran Nachweise, le serveur tait l'adresse ; l'id nomme la pièce, donc cette cloche est déjà posée
   const maSchonDa = new Map();
   for (const maId of maIds) {
     const who = { art: "ma", id: maId };
-    maSchonDa.set(maId, new Set(alle.filter((m) => wirdGeliefert(m, who)).map((m) => String(m.id))));
+    maSchonDa.set(maId, new Set([...alle.filter((m) => wirdGeliefert(m, who)).map((m) => String(m.id)), ...ohneAdresse]));
   }
   return { schonDa, maSchonDa, fehler };
 }

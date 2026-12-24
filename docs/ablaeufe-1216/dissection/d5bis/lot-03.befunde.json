@@ -22,11 +22,11 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Ersatz waehlen und Dossier vorbereiten",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
      "schreibt": "Kettenregister state:ketten via kettenRepository.vorbereiten",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:257",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:268",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -38,7 +38,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
       "4": null,
       "5": null
      },
@@ -53,11 +53,11 @@
      "nr": 2,
      "geste": "ketten.starten",
      "titel_de": "Ersatz bestaetigen und Kette starten (Ja fuer einen Schritt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "schreibt": "Kettenregister via kettenRepository.starten",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -69,7 +69,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
       "4": null,
       "5": null
      },
@@ -84,11 +84,11 @@
      "nr": 3,
      "geste": "ketten.freigeben",
      "titel_de": "Ja fuer einen einzelnen Schritt",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schreibt": "Freigabe im Kettenregister via kettenRepository.freigeben",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -100,7 +100,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -115,11 +115,11 @@
      "nr": 4,
      "geste": "ketten.schrittAusfuehren",
      "titel_de": "Freigegebenen Schritt ausfuehren (Plan ersetzen, Bestaetigung anfordern, informieren, Dokumente, Unterkunft/Fahrt, Kundeninfo)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
      "schreibt": "Wochenplan (planungRepository.writeWeekZusammengefuehrt), Glocken, Aufgaben laut wortlaut.js:248-255",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:261",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:272",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -131,7 +131,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
       "4": null,
       "5": null
      },
@@ -146,11 +146,11 @@
      "nr": 5,
      "geste": "ketten.schrittZurueckziehen",
      "titel_de": "Erledigten umkehrbaren Schritt mit Pflichtgrund zurueckziehen",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:273",
      "schreibt": "Ruecknahme im Kettenregister und am Ziel via kettenRepository.schrittZurueckziehen",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:274",
      "schirm": "src/modules/ketten/components/KetteSteuerung.jsx:134",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -162,7 +162,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:273",
       "4": null,
       "5": null
      },
@@ -177,11 +177,11 @@
      "nr": 6,
      "geste": "ketten.ersatzAbgelehntWeiter",
      "titel_de": "Naechsten Ersatz einplanen, wenn der Ersatz abgelehnt hat (Schalter ketten:ersatz_abgelehnt_1130)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
      "schreibt": "Kettenregister/Plan via ersatzAbgelehntWeiter",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
      "schirm": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -193,7 +193,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
       "4": null,
       "5": null
      },
@@ -308,12 +308,12 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Dossier der Baustellenende-Kette oeffnen",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister via kettenRepository.vorbereiten",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
-     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:239",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+     "schirm": "src/modules/ketten/components/ErsatzKetteHost.jsx:250",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
       "2": "Kandidaten und Schritte werden als Vorschlag angezeigt (ErsatzVorbereiten), der Mensch waehlt.",
@@ -324,7 +324,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -339,11 +339,11 @@
      "nr": 2,
      "geste": "ketten.freigeben",
      "titel_de": "Ja je Aufgabe (LN-Ruecklaeufe, Material, Unterkunft, Unterlagen, Abschluss)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schreibt": "Aufgaben (todoRepository.todoSpeichern) an zustaendige Stelle",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
      "schirm": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -355,7 +355,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -438,11 +438,11 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Dossier oeffnen (Machbarkeit und Unterkunft vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -454,7 +454,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -501,11 +501,11 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Dossier oeffnen (Planbarkeit vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -517,7 +517,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -564,11 +564,11 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Dossier oeffnen (Luecken der Probe vor dem Ja gezeigt)",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App)",
      "profil": "Dispositionsprofil mit Schreibrecht im Bereich der Kette (drole, Porte richtet)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
      "schirm": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
      "stufen": {
       "1": "Der Host zeigt Vorschau, Kandidaten, Simulation und Stand; nichts geschieht ohne Mensch.",
@@ -580,7 +580,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
       "2": "src/modules/ketten/components/ErsatzVorbereiten.jsx:143",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
       "4": null,
       "5": null
      },
@@ -627,7 +627,7 @@
      "nr": 1,
      "geste": "ketten.vorbereiten",
      "titel_de": "Erneuerungskette als Dossier vorbereiten",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:251",
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "profil": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
      "auch": [],
@@ -643,7 +643,7 @@
      "ausfuehrung": {
       "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42",
       "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:51",
-      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+      "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
      },
@@ -942,7 +942,7 @@
    "id": "schicht_tausch",
    "urteil": "ersetzt",
    "durch": "D5.ketten.abwesenheitErsatz",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:267"
   },
   {
    "id": "baustellenende",
@@ -1019,45 +1019,45 @@
   },
   {
    "id": "ketten.vorbereiten",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:267",
    "schreibt": "Kettenregister (kettenRepository.vorbereiten), auch Zeile 237",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:257"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:268"
   },
   {
    "id": "ketten.starten",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:269",
    "schreibt": "Kettenregister",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:269"
   },
   {
    "id": "ketten.freigeben",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
    "schreibt": "Freigabe eines Schritts",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:270"
   },
   {
    "id": "ketten.schrittAusfuehren",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:271",
    "schreibt": "Wochenplan/Glocke/Aufgabe je Schritt",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:261"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:272"
   },
   {
    "id": "ketten.schrittZurueckziehen",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:273",
    "schreibt": "Ruecknahme des Schritts",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:274"
   },
   {
    "id": "ketten.ersatzAbgelehntWeiter",
-   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252",
+   "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:263",
    "schreibt": "naechster Ersatz",
    "profil": "drole (Porte richtet)",
-   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
+   "rechtZeile": "src/modules/ketten/components/ErsatzKetteHost.jsx:263"
   },
   {
    "id": "ketten.abbrechen",

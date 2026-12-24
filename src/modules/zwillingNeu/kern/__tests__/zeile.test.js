@@ -24,6 +24,11 @@ describe("eine Zeile je Sache", () => {
     expect(kurzGeste("Material-Position der Woche bearbeiten")).toBe("Bearbeiten"); expect(kurzGeste("Status der Aufgabe setzen")).toBe("Status setzen"); expect(kurzGeste("Bestätigung nachfassen")).toBe("Nachfassen");
     expect(ortVon({ was: "Nord: niemand eingeteilt", wo: "Nord" })).toBe(null);
   });
+  it("nach einem Zustand nennt die Frist sich selbst: nie « ungültig · bis »", () => {
+    const f = "Der Führerschein eines Fahrers ist am Schichttag nicht gültig";
+    expect(kurzTag({ was: f, bis: "04.01.2027" })).toBe("zu erledigen bis 04.01."); expect(kurzTag({ was: f, bis: "01.12.2026", vorbei: true })).toBe("überfällig seit 01.12.");
+    expect(kurzTag({ was: f, wann: "Mo 04.01.2027, 06:00 Uhr" })).toBe("Mo 04.01."); expect(kurzTag({ was: "Die Rechnung für diese Woche fehlt", bis: "04.01.2027" })).toBe("bis 04.01.");
+  });
   it("der Tag steht nur einmal; ein anderer Tag bleibt im Titel", () => {
     expect(ohneTag("Mo 28.12.2026 um 07:00 Uhr fehlt ein Fahrzeug", "bis Mo 28.12.2026, 07:00 Uhr")).toBe("Fahrzeug fehlt"); expect(ohneTag("Morgen um 07:00 Uhr fehlt ein Fahrzeug", "bis morgen, 07:00 Uhr")).toBe("Fahrzeug fehlt");
     expect(ohneTag("Sicherungsposten fehlt am Fr 25.12.2026", "bis Fr 25.12.2026, 06:00 Uhr")).toBe("Sicherungsposten fehlt");
