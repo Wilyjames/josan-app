@@ -190,6 +190,10 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - Coût mesuré au banc (monde inventé, PGlite) : `zwilling_auftraege_lesen` 5 à 9 ms ; `netz_zwilling_verlauf` 170 à 440 ms, pour la Leitung seulement, une fois à l'ouverture de la Lage, après l'affichage. Aucune écriture.
 - Essais : 13 neufs ; avec les voisins (Lage, traces de la ville, registres des clés) 89 fichiers, 1244 verts. Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-bericht-{zu,offen}.png`.
 - Pas fait : Rückgängig directement dans la ligne (il reste dans la Steuerung, un clic) ; les journaux hors de ces deux portes (mails classés, cartes des domaines) ne sont pas encore dans ce compte ; le profil hors Leitung n'a pas été joué dans l'app montée, seulement en essai.
+
+**Lot 6 · arrêté sur une décision (24.12., 18:36)** — le geste existe au registre (« Ersatz über die Ersatzkette einplanen », `pl.app.ersatzKette.ersatzSchichtUebernehmen`, `lib/vernetzung/wirkung/plan.js`) mais il est plafonné au niveau 1, motif écrit : « Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie », sans exécuteur ni Rückgängig. Tant que ce plafond tient, le plan B ne part qu'après « Ja » (lots 2 et 2b), quel que soit le niveau réglé. Lever ce plafond est une décision du Chef, dans un fichier de JUMEAU-3 : question posée à COORD et à JUMEAU-3, rien n'est touché.
+
+**Lot 7 · fait (24.12., 18:46)** — la liste pour le Chef : `prets/AUTOPILOT-NIE-GESTARTET-1224.md`. Compté au registre réel : 1167 gestes ; 138 ont exécution et Rückgängig ; 18 ont un déclencheur ; 19 ne partent que comme suite ; **101 ne sont lancés par rien**. Ces nombres remplacent mon estimation de 17:38 (88 / environ 65). Rien n'est branché.
 ### T4 et T6 · ZWILLING-SMART-4
 État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
 
