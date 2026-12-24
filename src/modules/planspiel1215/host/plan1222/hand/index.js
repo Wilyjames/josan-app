@@ -189,6 +189,26 @@ async function spur(p, aktion, plan, erg) {
   catch (e) { console.warn("[hand] Verlauf", e && e.message); }
 }
 
+/**
+ * « wartet auf Netz » : une fois la file de l'appareil vide, l'état est RELU ; lui seul dit si c'est arrivé (une file vide peut aussi venir d'un refus).
+ * → null : ça attend encore, ou pas lisible (redemander plus tard) ; sinon le même résultat, chaque pas « erledigt », « zurückgenommen » ou « nicht bestätigt ». N'écrit que la ligne du Verlauf, quand tout est arrivé.
+ */
+export async function handNachziehen(erg, { porten = echtePorten() } = {}) {
+  const w = ((erg && erg.schritte) || []).filter((s) => s.stand === STAND.wartet);
+  if (!w.length || w.some((s) => porten.wartet((s.ergebnis && s.ergebnis.schluessel) || []))) return null;
+  try { await porten.neuLesen(w.flatMap((s) => handgriff(s.art).neu || [])); } catch { /* la relecture suit */ }
+  const frisch = await Promise.all(w.map((s, i) => pasBauen({ ...s.aktion, basis: undefined }, i, { ...porten, schonFertig: true })));
+  if (frisch.some((f) => f.stand === STAND.nichtGelesen)) return null;
+  const neu = new Map(w.map((s, i) => { const da = frisch[i].stand === STAND.erledigt; return [s.id, s.rueckWartet === da || (!da && !handgriff(s.art).schonDa && s.art !== ART.planSenden)
+    ? { ...s, stand: STAND.unklar, grund: "Abgeschickt, aber nicht bestätigt. Bitte prüfen." }
+    : s.rueckWartet ? { ...s, stand: STAND.zurueck, grund: "Zurückgenommen.", rueckWartet: false } : da ? { ...s, stand: STAND.erledigt, grund: "Das Netz war kurz weg. Jetzt ist es auf dem Server." }
+      : { ...s, stand: STAND.unklar, grund: "Nicht auf dem Server angekommen. Bitte prüfen." }]; }));
+  const schritte = erg.schritte.map((s) => neu.get(s.id) || s), e = { ...ergebnisVon({ ...erg, id: erg.planId }, schritte), id: erg.id };
+  if (!schritte.some((s) => [STAND.wartet, STAND.unklar].includes(s.stand)) && schritte.some((s) => s.stand === STAND.zurueck)) Object.assign(e, schritte.some((s) => s.stand === STAND.erledigt) ? { stand: "teilweise", satz: "Das Zurücknehmen ist jetzt auf dem Server. Ein Teil bleibt." } : { stand: "zurueck", satz: "Alles ist zurückgenommen." });
+  if (e.stand === "ganz") await spur(porten, erg.simuliertAm ? "szenario_uebernommen" : "planspiel_geste", { ...erg, id: erg.planId }, e);
+  return e;
+}
+
 export const kannZurueck = (s) => !!(s && s.stand === STAND.erledigt && s.zurueck && s.zurueck.moeglich && s.ergebnis && s.ergebnis.merk);
 /** Les Schichten que ce résultat a données à la personne du lit, encore au plan, et que ce lit couvre : tant qu'il en reste, le lit reste (AU-8.6). */
 function schichtenZumBett(bett, alle) {
@@ -213,7 +233,7 @@ export async function handZurueck(ergebnis, { nur = null, onSchritt = null, port
     if (halt) continue;
     const h = handgriff(s.art); let ab = spurJetzt();
     try { await planFrisch(s.art, s.aktion.werte, porten); ab = spurJetzt(); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf));
-      if (s.ergebnis.schluessel && porten.wartet && porten.wartet(s.ergebnis.schluessel)) { offline += 1; s.stand = STAND.wartet; s.grund = "Das Zurücknehmen ist noch nicht gesendet. Es geht raus, sobald wieder Netz da ist."; if (onSchritt) onSchritt({ ...s }); continue; }   // 24.12 : déposé sur l'appareil, pas encore au serveur
+      if (s.ergebnis.schluessel && porten.wartet && porten.wartet(s.ergebnis.schluessel)) { offline += 1; s.stand = STAND.wartet; s.rueckWartet = true; s.grund = "Das Zurücknehmen ist noch nicht gesendet. Es geht raus, sobald wieder Netz da ist."; if (onSchritt) onSchritt({ ...s }); continue; }   // 24.12 : déposé sur l'appareil, pas encore au serveur
       s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
     catch (e) { if (e.stand === STAND.unklar || ohneAntwort(e, ab)) { stumm += 1; halt = true; s.stand = STAND.unklar; s.grund = "Rückgängig nicht bestätigt: Der Server hat nicht geantwortet. Bitte prüfen, ob es zurückgenommen ist."; if (onSchritt) onSchritt({ ...s }); continue; }   // 24.12 : ni « zurückgenommen » ni « ging nicht »
       schlecht += 1; halt = s.art !== ART.aufgabe; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }

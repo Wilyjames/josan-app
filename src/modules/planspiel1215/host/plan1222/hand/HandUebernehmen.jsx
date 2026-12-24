@@ -4,7 +4,7 @@
 // ============================================================
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../design/Bauteile.jsx";
-import { handPlan, handAusfuehren, handZurueck, handSchonFertig, kannZurueck, STAND } from "./index.js";
+import { handPlan, handAusfuehren, handZurueck, handSchonFertig, handNachziehen, kannZurueck, STAND } from "./index.js";
 import { echtePorten } from "./porten.js";
 import { handStilSetzen } from "./stil.js";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { wasGeht, accordSatz } from "../ville-fristen/accord.js"; import AccordTeil from "../ville-fristen/AccordTeil.jsx";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la carte d'avant)
@@ -87,6 +87,22 @@ export default function HandUebernehmen({ aktionen, titel = "Übernehmen", simul
   const mitEnde = async (f) => { let e = null; try { e = await f(); return e; } finally { if (nachTor) nachTor(e); } };   // nachTor(résultat | null) : ce que `tor` a réservé se referme, même après une panne
   const ja = () => tun(async () => { if (!(await frei())) return; const e = await mitEnde(() => handAusfuehren(plan, { ja: true, ohne: weg, zugestimmt, porten, accord: accordAn, onSchritt: setzePas(setPlan) })); if (e.stumm) { if (lebt.current) { setPlan(e.neuerPlan); setFehler(e.stumm); } return; } if (e.neuerPlan) { if (lebt.current) { setPlan(e.neuerPlan); setZugestimmt([]); setGesehen(true); } return; } if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
   const zurueck = (nur) => tun(async () => { if (!(await frei())) return; const e = await mitEnde(() => handZurueck(erg, { nur, porten, onSchritt: setzePas(setErg) })); if (lebt.current) setErg(e); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e); });
+
+  // « wartet auf Netz » se referme tout seul quand le serveur l'a, preuve relue ; la feuille fermée entre-temps n'arrête pas la preuve (la décision ne reste pas « nur teilweise »)
+  useEffect(() => {
+    if (!erg || !erg.schritte.some((s) => s.stand === S.wartet)) return undefined;
+    let halt = false;
+    (async () => { while (!halt) {
+      await new Promise((f) => { setTimeout(f, 3000); });
+      if (halt || sperre.current) continue;
+      const e = await handNachziehen(erg, { porten }).catch((x) => { console.warn("[hand] Nachziehen", x && x.message); return null; });
+      if (!e || halt) continue;
+      halt = true;
+      if (nachTor && !(tor && await tor())) nachTor(e);
+      if (lebt.current) setErg((x) => (x === erg ? e : x)); tagebuchNeu(e.schritte.map((s) => s.art)); if (onFertig) onFertig(e);
+    } })();
+    return () => { if (lebt.current) halt = true; };
+  }, [erg, porten]);   // eslint-disable-line react-hooks/exhaustive-deps -- tor, nachTor, onFertig : ceux du résultat affiché
 
   const da = erg || plan, geht = accordAn && plan && !erg ? wasGeht(plan.schritte, { ohne: weg, zugestimmt }) : null, nimmt = geht ? geht.ids.size : plan && !erg ? plan.schritte.filter((s) => s.stand === S.bereit && !weg.includes(s.id)).length : 0;
   const offen = erg ? erg.schritte.filter((s) => ![S.erledigt, S.wartet, S.teil, S.zurueck].includes(s.stand)) : [];   // « nicht bestätigt » aussi : la relecture dit si c'est écrit

@@ -1,6 +1,6 @@
 // HAND — « Offene Schritte neu prüfen » après une panne : ce qui est déjà en place compte comme fait (24.12.2026). Portes factices, jamais la vraie base.
 import { describe, it, expect } from "vitest";
-import { handPlan, handAusfuehren, handSchonFertig, kannZurueck } from "../index.js";
+import { handPlan, handAusfuehren, handSchonFertig, handNachziehen, handZurueck, kannZurueck } from "../index.js";
 import { falscheWelt, ZELLE } from "./_falsch.js";
 
 const BES = { id: "1", art: "plan.besetzen", werte: { ...ZELLE, name: "Berta Muster", maId: "m2" } }, ERS = { id: "1", art: "plan.ersatz", werte: { ...ZELLE, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" } }, SEND = { id: "2", art: "plan.senden", werte: { weekTag: "KW52" } };
@@ -43,5 +43,26 @@ describe("der Server fällt gleich nach dem Ja aus", () => {
     expect(e.neuerPlan.schritte.map((s) => [s.stand, s.satz])).toEqual(p.schritte.map((s) => [s.stand, s.satz])); expect(e.neuerPlan.stumm).toBe(undefined); expect(x.namen()).toEqual([]);
     x.welt.wocheWeg = false; const f = await handAusfuehren(e.neuerPlan, { ja: true, porten: x.p, accord: true });
     expect(f.neuerPlan).toBe(undefined); expect(f.stand).toBe("ganz"); expect(x.namen()).toContain("senden");
+  });
+});
+
+describe("« wartet auf Netz » schließt sich auf Beweis", () => {
+  const los = async (x, a) => handAusfuehren(await handPlan(a, { porten: x.p }), { ja: true, porten: x.p });
+  it("solange etwas auf dem Gerät liegt: nichts ; danach, vom Server gelesen: alles erledigt, mit einer Zeile im Verlauf und mit Rückgängig", async () => {
+    const x = falscheWelt({ wartet: true }), F = { ...FZ, werte: { ...FZ.werte, mitarbeiterId: "m2", mitarbeiterName: "Berta Muster" } }, e = await los(x, [F, SEND]);
+    expect(e.schritte.map((s) => s.stand)).toEqual(["wartet", "wartet"]); expect(await handNachziehen(e, { porten: x.p })).toBe(null);
+    x.welt.wartet = false; const vor = x.ruf.filter(([n]) => n === "verlauf").length, f = await handNachziehen(e, { porten: x.p });
+    expect(f).toMatchObject({ stand: "ganz", satz: "Alles erledigt: 2 Schritte." }); expect(kannZurueck(f.schritte[0])).toBe(true); expect(x.ruf.filter(([n]) => n === "verlauf").length).toBe(vor + 1);
+    expect(x.namen()).toEqual(["zuordnen", "senden"]);
+  });
+  it("die Warteschlange ist leer, aber der Server hat es nicht: nie « erledigt »", async () => {
+    const x = falscheWelt({ wartet: true }), F = { ...FZ, werte: { ...FZ.werte, mitarbeiterId: "m2", mitarbeiterName: "Berta Muster" } }, e = await los(x, [F]);
+    x.welt.wartet = false; x.welt.fz[0].mitarbeiterId = "m1"; const f = await handNachziehen(e, { porten: x.p });
+    expect(f.schritte[0]).toMatchObject({ stand: "nicht_bestaetigt", grund: "Nicht auf dem Server angekommen. Bitte prüfen." }); expect(f.stand).not.toBe("ganz");
+  });
+  it("ein Zurücknehmen, das wartete: danach zurückgenommen", async () => {
+    const x = falscheWelt(), F = { ...FZ, werte: { ...FZ.werte, mitarbeiterId: "m2", mitarbeiterName: "Berta Muster" } }, e = await los(x, [F]);
+    x.welt.wartet = true; const r = await handZurueck(e, { porten: x.p }); expect(r.schritte[0].stand).toBe("wartet");
+    x.welt.wartet = false; const f = await handNachziehen(r, { porten: x.p }); expect(f.stand).toBe("zurueck"); expect(f.schritte[0].stand).toBe("zurueckgenommen");
   });
 });
