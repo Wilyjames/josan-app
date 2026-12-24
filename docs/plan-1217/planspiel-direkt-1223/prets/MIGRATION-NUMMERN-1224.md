@@ -159,7 +159,16 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224009900**
 
-| 20261224009900 | netz_verlauf_schnell_1224 (`netz_zwilling_verlauf` : les verdicts de protection lus ensemble au lieu de 5 000 demandes ; même réponse) | Z1 |
+| 20261224009900 | (rendu par Z1 : le gain était trop petit avec les vraies données, le numéro est libre) | libre |
 
 **Prochain libre : 20261224010000**
 | 20261224010700 | statistik_mietpreise_1224 (Chef 18:44, point 9 : le Statistiker voit les prix du Mietmaterial, sans Kaution ni Mietschein) | A4, c4/kosten-fehlen-1224 |
+
+| 20261224010000 | oeffnung_wochen_index_1224 (`oeffnung_buendel_lesen` : la copie des semaines prise par sa clé, au lieu de vérifier tout le magasin ; même réponse) | Z1 |
+
+**Prochain libre : 20261224010100**
+| 20261224010600 | recht8_teamleiter_gf_titel_1224 (Chef 18:44, point 8 : fonction de lecture zwilling_wartet_auf_gf_1224, nombre et titre, jamais paie ni santé) ; 010300 pas utilisé (droit 5 sans migration) | Z0, c4/z0-rechte-1224 |
+
+| 20261224010100 | oeffnung_teil_nur_wo_noetig_1224 (`oeffnung_buendel_lesen` : la part propre seulement pour les magasins que le compte ne lit pas en entier ; sur demande de l app neuve) | Z1 |
+
+**Prochain libre : 20261224010200**
