@@ -222,12 +222,12 @@
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 130,
+   "lignes": 151,
    "tranches": [
     [
      1,
-     130,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     151,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Facture couverte, avoir, ou facture au registre : plus de fausse alarme. Pur."
     ]
    ]
   },
@@ -427,12 +427,12 @@
    ]
   },
   "src/modules/ln/rechnungWochen1223.js": {
-   "lignes": 42,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     42,
-     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase."
+     61,
+     "Lu en entier le 23.12 : pur. nachWochen garde une ligne par Kasten pour cette semaine et la précédente, réunit les plus anciennes par Baustelle (celles d'avant le 01.11 à part) ; zaehlt garde le nombre de Kästen. Identifiant réduit aux signes que le serveur accepte ; sans jour lisible la ligne reste seule. wocheKurz lit le début de la phrase. · Relu 24.12 : Registre des factures lu et vide : dit une fois, en tête. Pur."
     ]
    ]
   },

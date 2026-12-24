@@ -25,7 +25,7 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 // Valeurs par défaut (rendu sans props, p. ex. banc audit-schirm-rendu) : les textes d'hier, jamais « undefined ».
 const TITEL_STD = "Mein digitaler Zwilling";
 const SATZ_STD = "Was heute über deine Funktionen bei dir liegt.";
-const LEER_STD = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.";
+const LEER_STD = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.";
 const nichts = () => {};
 
 const WURZEL = { className: "tb-modul tb-mz tb-mzp", "data-design": "ja", "data-anker": "mein-zwilling", "data-premium": "ja" };

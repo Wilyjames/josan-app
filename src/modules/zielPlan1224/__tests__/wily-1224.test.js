@@ -63,7 +63,7 @@ describe("les deux gestes", () => {
     expect(r.antwort.saetze[0]).toEqual({ text: "Drei Pläne für X, KW 49: 3 Personen je Schicht, 5 Schichten.", kopf: true });
     expect(r.antwort.saetze.slice(1, 4).map((s) => s.text)).toEqual(seite.plaene.map((p) => `${planSatz(p)}.`));
     expect(r.antwort.saetze[1].text).toMatch(/^Plan A · Sparsam: 120 Std\. besetzt, 5 von 5 Schichten mit ganzem Team, \d+ eigene Personen/);
-    expect(r.antwort.vorschlaege).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"]);
+    expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(r.antwort.vorschlaege.map((v) => v.frage)); expect(r.antwort.vorschlaege.map((v) => v.text)).toEqual(["Nimm Plan A", "Nimm Plan B", "Nimm Plan C"]);
     expect(r.zeilen.map((z) => z[0])).toEqual(["Baustelle", "Woche", "Tage", "Schicht", "Team"]);
     expect(JSON.stringify(r)).not.toMatch(/Testperson/);
   });
