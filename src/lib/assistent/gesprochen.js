@@ -19,6 +19,8 @@ const DEUTSCH = /^ (kilometerstand|spesen|urlaub|resturlaub|stunden|plan|lohn|ab
 const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|cine|este)( |$)/;
 const ORT_VOR = new Set(["in", "auf", "bei", "nach", "aus", "von", "zu", "richtung"]);
 
+/** « Wer hat am Sonntag … ? » : la phrase devenue ⇢question garde son passé, sinon le dimanche serait le prochain (erkennen.js#VORBEI). */
+const GESTERN = /\b(?:war|waren|hatte|hatten|wurde|wurden)\b|\b(?:hat|haben|ist|sind)\b.*\b(?:gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen|gewohnt|übergeben|verschickt)$/i, WOCHENTAG = /\bam (?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|wochenende)\b/i;
 /** Le mot entier de la maison que cette abréviation commence, ou null (aucun, ou plusieurs). */
 function ganz(kurz, namen) {
   const k = flach(kurz); if (k.length < 4) return null;
@@ -359,6 +361,6 @@ export function schriftlich(text, woerter = null, drole = null) {
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? f : `${f}?`; }
+  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
   return satz;
 }
