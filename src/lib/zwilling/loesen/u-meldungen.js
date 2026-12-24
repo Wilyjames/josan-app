@@ -50,7 +50,7 @@ const aufgabe = (ursache, haupt = false) => basis(ursache, "aufgabe-dran", "meld
 
 export const LOESUNGEN = Object.freeze([
   basis("ablauf", "erledigen", "schrittErledigen", { haupt: true, passt: meins, knopf: (n) => (n === 1 ? "Schritt erledigt, weitergeben" : `${n} Schritte erledigt, weitergeben`),
-    wirkung: (n) => `${n === 1 ? "Der Schritt ist" : `${n} Schritte sind`} danach erledigt, und die nächste Abteilung bekommt ihren Schritt. Das lässt sich nicht zurücknehmen.` }),
+    wirkung: (n) => `${n === 1 ? "Der Schritt ist" : `${n} Schritte sind`} danach erledigt, und die nächste Abteilung bekommt ihren Schritt, wenn noch einer folgt. Das lässt sich nicht zurücknehmen.` }),
   erinnern("ablauf"), aufgabe("ablauf"),
   bestaetigen("spaet", true, "Erledigt, bestätigen", "Alle # erledigt, bestätigen"), erinnern("spaet"), aufgabe("spaet"),
   bestaetigen("offen", true), erinnern("offen"), aufgabe("offen"),
