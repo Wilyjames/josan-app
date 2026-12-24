@@ -3777,6 +3777,6 @@ function doppeltWeg(key,weg){
 /** Une Zusage, une Ist-Zeit ou une Anwesenheit garée hier se rejuge UNE fois par page au contenu ; un doute la laisse garée. */
 const nochmalGeprueft=new Set();
 function geparktNochmal(key,e){
-  if(!["state:conf2","state:ist","state:anwesen","state:zeitbefunde"].includes(key)||!e.geparkt||!(e.geparkt.ursache==="positionell"||(key!=="state:conf2"&&e.geparkt.ursache==="sensibel"))||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
+  if(!["state:conf2","state:ist","state:anwesen","state:psaq","state:zeitbefunde"].includes(key)||!e.geparkt||!(e.geparkt.ursache==="positionell"||(key!=="state:conf2"&&e.geparkt.ursache==="sensibel"))||!DOPPELT_REGEL||!DOPPELT_REGEL.an())return false;
   const m=key+"|"+e.ts;if(nochmalGeprueft.has(m))return false;nochmalGeprueft.add(m);return true;
 }
