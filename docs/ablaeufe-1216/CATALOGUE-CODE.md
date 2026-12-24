@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6484 |
+| fichiers lus | 6500 |
 | fonctions qui écrivent | 756 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 302 |
@@ -304,9 +304,9 @@
 | Lexoffice Status | 3. Lexoffice Bearbeiten | `src/modules/kraftstoff/lexofficeStatus.js:218` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:143` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Lexoffice Vorschau1214 | 1. Lexoffice Vorschau Senden | `src/modules/kraftstoff/lexofficeVorschau1214.js:146` | `src/modules/kraftstoff/components/LexofficeStatus.jsx:141` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 | Kraftstoff | 1. Vor | `src/modules/kraftstoff/repository.js:3210` | `src/legacy/App.jsx:14614` | kraftstoff | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 1. Anfrage Korrigieren | `src/modules/kraftstoff/maNachtraeglich.js:110` | `src/modules/maB3/TankNachtraeglich.jsx:115` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 2. Anfrage Zurueckziehen | `src/modules/kraftstoff/maNachtraeglich.js:141` | `src/modules/maB3/TankNachtraeglich.jsx:122` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
-| Roh | 3. Beleg Verlust Melden | `src/modules/kraftstoff/maNachtraeglich.js:157` | `src/modules/maB3/TankNachtraeglich.jsx:128` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 1. Anfrage Korrigieren | `src/modules/kraftstoff/maNachtraeglich.js:112` | `src/modules/maB3/TankNachtraeglich.jsx:122` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 2. Anfrage Zurueckziehen | `src/modules/kraftstoff/maNachtraeglich.js:143` | `src/modules/maB3/TankNachtraeglich.jsx:129` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
+| Roh | 3. Beleg Verlust Melden | `src/modules/kraftstoff/maNachtraeglich.js:159` | `src/modules/maB3/TankNachtraeglich.jsx:135` | mitarbeiter | — | kraftstoff (module, `src/lib/roles.js:1255`) |
 
 ## Module legacy
 
@@ -395,12 +395,12 @@
 |  roh | 4. Antworten | `src/modules/ln/klaerung.js:117` | `src/legacy/App.jsx:11705` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 5. Ln Drehen | `src/modules/ln/lnDrehen.js:74` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 |  roh | 6. Entfernen | `src/modules/ln/erloesSchichtRepository.js:49` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-|  roh | 7. Abschliessen | `src/modules/ln/klaerung.js:146` | `src/modules/ln/components/EintragKarte.jsx:267` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+|  roh | 7. Abschliessen | `src/modules/ln/klaerung.js:146` | `src/modules/ln/components/EintragKarte.jsx:264` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Klaerung | 1. Vor | `src/modules/ln/klaerung.js:187` | `src/legacy/App.jsx:14614` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Kv | 1. Einreichen | `src/modules/ln/repository.js:71` | `src/legacy/App.jsx:21432` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Kv | 2. Entfernen | `src/modules/ln/repository.js:190` | `src/legacy/App.jsx:16066` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-| Management | 1. T | `src/modules/ln/managementRepository.js:1511` | `src/modules/ln/components/LnManagementView.jsx:539` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
-| Management | 2. Ln Art Setzen | `src/modules/ln/managementRepository.js:1692` | `src/modules/ln/components/EintragKarte.jsx:159` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+| Management | 1. T | `src/modules/ln/managementRepository.js:1511` | `src/modules/ln/components/LnManagementView.jsx:536` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
+| Management | 2. Ln Art Setzen | `src/modules/ln/managementRepository.js:1692` | `src/modules/ln/components/EintragKarte.jsx:156` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Ln | 1. Spiegle Ln Rec | `src/modules/ln/repository.js:436` | `src/modules/ln/components/LnDrehAnsicht.jsx:71` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 | Ln | 2. Tag Von | `src/modules/ln/repository.js:500` | `src/legacy/App.jsx:4556` | lnb | — | ln (module, `src/lib/roles.js:1159`) |
 

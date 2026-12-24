@@ -7152,7 +7152,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:763",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7349,7 +7349,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
    ],
    "ecrit": [
     {
@@ -7368,7 +7368,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7381,8 +7381,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:344"
    ],
    "ecrit": [
     {
@@ -17177,11 +17177,11 @@
    "id": "maB3.tankNotfallEinreichen",
    "titre_de": "Notfall-Tankung (ohne Anfrage) melden",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:169",
-    "src/modules/maB3/TankNachtraeglich.jsx:170",
+    "src/modules/maB3/TankNachtraeglich.jsx:176",
+    "src/modules/maB3/TankNachtraeglich.jsx:177",
     "src/modules/kraftstoff/maNachtraeglich.js:87",
-    "src/modules/maB3/TankNachtraeglich.jsx:52",
-    "src/modules/maB3/TankNachtraeglich.jsx:53"
+    "src/modules/maB3/TankNachtraeglich.jsx:54",
+    "src/modules/maB3/TankNachtraeglich.jsx:55"
    ],
    "ecrit": [
     {
@@ -17193,7 +17193,7 @@
      "cible": "kraftstoffRepository.einreichen (state:fuelreq, nachtraeglich)"
     }
    ],
-   "ecran": "Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:144",
+   "ecran": "Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:151",
    "bouton": "Senden",
    "declencheur": "clic",
    "suivants": [
@@ -17217,8 +17217,8 @@
    "id": "maB3.tankAnfrageKorrigieren",
    "titre_de": "Anfrage-Betrag korrigieren",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:115",
-    "src/modules/kraftstoff/maNachtraeglich.js:130"
+    "src/modules/maB3/TankNachtraeglich.jsx:122",
+    "src/modules/kraftstoff/maNachtraeglich.js:132"
    ],
    "ecrit": [
     {
@@ -17226,7 +17226,7 @@
      "cible": "maNachtraeglichRepository.anfrageKorrigieren (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17238,7 +17238,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:134",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:136",
      "quoi": "kraftstoff_anfrage → dispo:kraftstoff (korrigiert)",
      "devrait": false
     }
@@ -17250,8 +17250,8 @@
    "id": "maB3.tankAnfrageZurueckziehen",
    "titre_de": "Kraftstoff-Anfrage zurückziehen",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:122",
-    "src/modules/kraftstoff/maNachtraeglich.js:147"
+    "src/modules/maB3/TankNachtraeglich.jsx:129",
+    "src/modules/kraftstoff/maNachtraeglich.js:149"
    ],
    "ecrit": [
     {
@@ -17259,7 +17259,7 @@
      "cible": "maNachtraeglichRepository.anfrageZurueckziehen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -17269,7 +17269,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:150",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:152",
      "quoi": "kraftstoff_anfrage → dispo:kraftstoff (zurückgezogen)",
      "devrait": false
     }
@@ -17281,8 +17281,8 @@
    "id": "maB3.tankBelegVerlorenMelden",
    "titre_de": "Tankbeleg als verloren melden",
    "appels": [
-    "src/modules/maB3/TankNachtraeglich.jsx:128",
-    "src/modules/kraftstoff/maNachtraeglich.js:166"
+    "src/modules/maB3/TankNachtraeglich.jsx:135",
+    "src/modules/kraftstoff/maNachtraeglich.js:168"
    ],
    "ecrit": [
     {
@@ -17290,7 +17290,7 @@
      "cible": "maNachtraeglichRepository.belegVerlustMelden (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:107",
    "bouton": "Beleg verloren",
    "declencheur": "clic",
    "suivants": [
@@ -17302,13 +17302,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:169",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:171",
      "quoi": "tankbeleg_verloren_gemeldet → dispo:kraftstoff",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/kraftstoff/maNachtraeglich.js:167",
+     "ou": "src/modules/kraftstoff/maNachtraeglich.js:169",
      "quoi": "belegverlust_gemeldet",
      "devrait": false
     }

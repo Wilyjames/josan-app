@@ -2378,7 +2378,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1060 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    }
   },
   {
@@ -2461,7 +2461,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1060 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -2567,7 +2567,7 @@
     "anker": [
      "ze-abwesenheit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1059 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1060 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -3473,7 +3473,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1063 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1064 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"

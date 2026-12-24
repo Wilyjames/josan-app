@@ -1847,12 +1847,12 @@
    ]
   },
   "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
-   "lignes": 19,
+   "lignes": 20,
    "tranches": [
     [
      1,
-     19,
-     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+     20,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture. 24.12 (Z5) : sans cas, rien ne s'affiche."
     ]
    ]
   },
@@ -3347,7 +3347,7 @@
    ]
   },
   "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
-   "lignes": 79,
+   "lignes": 80,
    "tranches": [
     [
      1,
@@ -3361,8 +3361,8 @@
     ],
     [
      51,
-     79,
-     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     80,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul."
     ]
    ]
   },
@@ -6232,12 +6232,12 @@
    ]
   },
   "src/modules/maB3/TankNachtraeglich.jsx": {
-   "lignes": 174,
+   "lignes": 181,
    "tranches": [
     [
      1,
-     174,
-     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     181,
+     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : la demande de Notfall-Tankung et ses photos sont gardées sur le téléphone AVANT le premier essai (belegLegen) ; réseau tombé : elle attend (belegWartenLassen) et l'écran le dit ; envoyée ou refusée pour de bon : retirée (belegErledigt)."
     ]
    ]
   },
