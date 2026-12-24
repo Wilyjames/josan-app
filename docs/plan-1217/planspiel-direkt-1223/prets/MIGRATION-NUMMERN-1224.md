@@ -163,3 +163,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224010000**
 | 20261224010700 | statistik_mietpreise_1224 (Chef 18:44, point 9 : le Statistiker voit les prix du Mietmaterial, sans Kaution ni Mietschein) | A4, c4/kosten-fehlen-1224 |
+
+| 20261224010000 | oeffnung_wochen_index_1224 (`oeffnung_buendel_lesen` : la copie des semaines prise par sa clé, au lieu de vérifier tout le magasin ; même réponse) | Z1 |
+
+**Prochain libre : 20261224010100**
