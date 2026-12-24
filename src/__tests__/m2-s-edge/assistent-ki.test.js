@@ -102,11 +102,26 @@ describe("ce qui reste vrai · porte, clés, réponse", () => {
     expect(quelle("assistent-ki")).not.toMatch(/Bearer [A-Za-z0-9_-]{20,}/);
     expect((w.journal || []).length).toBe(0);
   });
-  it("plafond atteint : 429, aucun appel dehors ; question vide : 400", async () => {
-    const w = welt(); w.rpc.edge_drossel_zaehlen = async () => ({ data: false });
-    expect((await ruf(w, { frage: "x" })).status).toBe(429);
-    expect(w.rufe).toHaveLength(0);
+  it("aucun plafond par compte (ordre du Chef, 24.12.2026) : 60 questions de suite passent ; question vide : 400", async () => {
+    const w = welt(); let gezaehlt = 0; w.rpc.edge_drossel_zaehlen = async () => { gezaehlt += 1; return { data: false }; };
+    for (let i = 0; i < 60; i++) expect((await ruf(w, { frage: "x" })).status).toBe(200);
+    expect(w.rufe).toHaveLength(60); expect(gezaehlt).toBe(0);
     expect((await ruf(welt(), { frage: "   " })).status).toBe(400);
+  });
+  it("deux lectures : « auswahl » ; une seule qui tient : la phrase ; un jeton inventé tombe", async () => {
+    const w = (saetze) => welt({ antwort: JSON.stringify({ art: "auswahl", saetze }) });
+    expect(await (await ruf(w(["Wer ist frei?", "Wer hat Urlaub?"]), { frage: "Wer ist weg?" })).json()).toEqual({ art: "auswahl", saetze: ["Wer ist frei?", "Wer hat Urlaub?"] });
+    expect(await (await ruf(w(["Wer ist frei?", "Ist ⟦P9⟧ frei?"]), { frage: "Wer ist weg?" })).json()).toEqual({ art: "umschreibung", satz: "Wer ist frei?" });
+  });
+  it("les phrases du catalogue et les mots de la maison arrivent au modèle, noircis comme la question", async () => {
+    const w = welt(); await ruf(w, { frage: "x", beispiele: Array.from({ length: 80 }, (_, i) => `Satz ${i}?`), woerter: ["Bude = Unterkunft", "Mail a@b.invalid = x"] });
+    const n = w.rufe[0].body.messages[1].content; expect(n).toContain("Wörter des Betriebs: Bude = Unterkunft"); expect(n).not.toContain("b.invalid"); expect(n).toContain("Satz 59?"); expect(n).not.toContain("Satz 60?");
+  });
+  it("le banc des modèles : seulement sur la base de test, seulement un modèle de la liste", async () => {
+    const gemma = "@cf/google/gemma-4-26b-a4b-it", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
+    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", gemma)).toBe(gemma);
+    expect(await modell("https://eine-andere-base.supabase.co", gemma)).toMatch(/llama/);
+    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", "@cf/x/teuer")).toMatch(/llama/);
   });
   it("un jeton que la question ne portait pas : « unklar »", async () => {
     const w = welt({ antwort: '{"art":"umschreibung","satz":"Wer arbeitet bei ⟦P9⟧?"}' });

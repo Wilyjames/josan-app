@@ -18,8 +18,11 @@
 // l'appareil éteint l'appel pour la session. Modèle : KI_MODELL (défaut
 // ci-dessous). Quota gratuit épuisé (429) : l'appareil répond sans l'IA.
 // Confiance : tout profil AUTHENTIFIÉ et non désactivé (C15 E22/38-12 : avec le
-// Schalter e22_12 EIN, seulement avec ansicht.assistent). Plafond : 40 appels
-// par utilisateur et par dix minutes (par instance).
+// Schalter e22_12 EIN, seulement avec ansicht.assistent). Plafond par
+// compte : enlevé le 24.12.2026 (ordre du Chef : Wily doit tout comprendre) ; il était à 40 appels en dix minutes.
+//
+// 24.12.2026 (S5) : l'appareil envoie les phrases du catalogue du profil les plus proches de la question, et les mots de la maison
+// (« woerter »). Deux lectures possibles : « auswahl », Wily demande « Meinst du … oder …? ».
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
@@ -107,26 +110,8 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
-const MAX_FRAGE = 400, MAX_SATZ = 240, MAX_BEISPIELE = 40;
-const FENSTER_MS = 10 * 60 * 1000, PLAFOND = 40;
-const zaehler = new Map<string, number[]>();
+const MAX_FRAGE = 400, MAX_SATZ = 240, MAX_BEISPIELE = 60, MAX_WOERTER = 30;
 
-// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
-//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
-//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
-async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
-  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
-  try {
-    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
-      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
-    if (!error && typeof data === "boolean") return data;
-  } catch { /* Netz : lokale Drossel */ }
-  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
-  if (spur.length >= plafond) return false;
-  spur.push(jetzt); lokal.set(uid, spur);
-  return true;
-}
-// ---- /g6:drossel
 const JETON = /⟦[A-Z]\d{1,3}⟧/g;
 
 // ---- sedge:schwaerzen — M2.s-edge · 11.11.2026 · S-EDGE-11. Pur (le banc
@@ -148,14 +133,22 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-12-24.2";
+const FUNKTION_VERSION = "assistent-ki 2026-12-24.3";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+// Le banc des modèles : sur la base de TEST seulement, l'appel peut nommer un des trois (scripts/ki-1224/messen.mjs). Ailleurs, le champ est ignoré.
+const TEST_BASIS = "sbiwnyrmfroabvnbjslj";
+const MODELLE_TEST = [STANDARD_MODELL, "@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"];
+export function modellWahl(gewuenscht: unknown, url: string, gesetzt = ""): string {
+  const m = String(gewuenscht ?? "");
+  return url.includes(TEST_BASIS) && MODELLE_TEST.includes(m) ? m : gesetzt || STANDARD_MODELL;
+}
+// ---- /modell
 
 // Le premier objet JSON de la réponse : les modèles ouverts entourent parfois
 // le JSON de texte ou d'une clôture ```json. Illisible : null (→ « unklar »).
-function jsonAus(inhalt: unknown): { art?: string; satz?: string; text?: string } | null {
+function jsonAus(inhalt: unknown): { art?: string; satz?: string; saetze?: unknown; text?: string } | null {
   if (typeof inhalt !== "string") return null;
   const a = inhalt.indexOf("{"), b = inhalt.lastIndexOf("}");
   if (a < 0 || b <= a) return null;
@@ -163,17 +156,22 @@ function jsonAus(inhalt: unknown): { art?: string; satz?: string; text?: string 
 }
 
 const SYSTEM = [
-  "Du bist der Übersetzer von Wily, dem Assistenten der App (Disposition einer Bahn-Sicherungsfirma).",
+  "Du bist der Übersetzer von Wily, dem Assistenten einer Bahn-Sicherungsfirma (Dienstplan, Baustellen, Fahrzeuge, Unterkunft, Material, Lohn, Leistungsnachweise).",
   "Deine EINZIGE Aufgabe: die Frage oder Bitte des Nutzers in GENAU EINEN deutschen Satz umformulieren,",
   "der so gebaut ist wie einer der Beispielsätze. Du beantwortest die Frage NICHT und erfindest keine Fakten.",
-  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde) übernimmst du unverändert; erfinde keine neuen.",
-  "Relative Tage (heute, morgen) darfst du stehen lassen oder mit dem gegebenen Datum auflösen.",
-  "Funktionskürzel (SA, SiPO, BÜP, SAS …) und Uhrzeiten übernimmst du.",
-  "Passt kein Beispielsatz, antworte {\"art\":\"unklar\"}.",
-  "Antworte NUR mit JSON: {\"art\":\"umschreibung\",\"satz\":\"…\"} oder {\"art\":\"unklar\"}.",
+  "Der Nutzer schreibt Umgangssprache, Dialekt, mit Tippfehlern oder in einer anderen Sprache. Suche den Beispielsatz, der dieselbe Sache meint, und übernimm seinen Wortlaut so genau wie möglich;",
+  "setze nur Person, Baustelle, Kunde, Tag, Uhrzeit, Menge und Funktion aus der Frage ein.",
+  "Eine Frage bleibt eine Frage, ein Auftrag bleibt ein Auftrag. Sagt der Nutzer nicht, dass etwas geschehen soll, mach keinen Auftrag daraus.",
+  "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde) übernimmst du unverändert aus der Frage; erfinde keine neuen.",
+  "Steht im Beispielsatz ein Platzhalter, den die Frage nicht hat, nimm einen anderen Beispielsatz oder lass ihn weg.",
+  "Einen Tag, eine Woche, einen Monat oder eine Zahl nennst du nur, wenn der Nutzer sie nennt; heute, morgen und übermorgen lässt du stehen.",
+  "Kürzel und Uhrzeiten übernimmst du. Es heißt: SA, Sakra = Sicherungsaufsicht; SI, SiPo = Sicherungsposten; BÜP = Bahnübergangsposten; BE, BAE = Bahnerder; SAS = Schaltantragsteller; LN = Leistungsnachweis; KW = Kalenderwoche; LV = Leistungsverzeichnis.",
+  "Passen zwei Beispielsätze gleich gut und meinen sie Verschiedenes, antworte {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]}.",
+  "Hat die Frage nichts mit der Firma zu tun oder passt kein Beispielsatz, antworte {\"art\":\"unklar\"}.",
+  "Antworte NUR mit JSON, ohne weiteren Text: {\"art\":\"umschreibung\",\"satz\":\"…\"} oder {\"art\":\"auswahl\",\"saetze\":[\"…\",\"…\"]} oder {\"art\":\"unklar\"}.",
 ].join(" ");
 
-// ---- uebersetzen — 24.12.2026 (ordre du Chef, kom-a3) : le SECOND métier, mêmes portes, même plafond, même noircissement.
+// ---- uebersetzen — 24.12.2026 (ordre du Chef, kom-a3) : le SECOND métier, mêmes portes, même noircissement.
 //  Un message allemand devient le même message dans la langue de la personne. Les noms sont déjà des jetons ; e-mail, IBAN, téléphone et
 //  montant aussi (l'appareil les rend après), et ce qui resterait est noirci ici. Rien n'est journalisé. Un jeton perdu ou inventé, un
 //  nombre perdu (une heure, une date) : « unklar », l'appareil le dit et rien n'est envoyé.
@@ -230,14 +228,12 @@ const behandeln = async (req: Request): Promise<Response> => {
     }
     // C15 · E22/38-12 Ende
 
-    const jetzt = Date.now();
-    if (!(await drosselErlaubt(admin, u.user.id, "assistent_ki", PLAFOND, zaehler, jetzt, FENSTER_MS)))
-      return json({ error: "Zu viele Fragen — bitte kurz warten" }, 429);
-
     const gelesen = await koerperLesen(req, KOERPER_MAX);
     if (gelesen.zuGross) return json({ error: "Anfrage zu groß.", grund: "zu_gross" }, 413);
     const body = gelesen.wert ?? {};
     const uebersetzen = body?.aufgabe === "uebersetzen";
+
+
     const zielSprache = uebersetzen && Object.hasOwn(ZIELE, String(body?.ziel ?? "")) ? ZIELE[String(body.ziel)] : null;
     if (uebersetzen && !zielSprache) return json({ error: "Sprache fehlt" }, 400);
     const frage = uebersetzen ? schwaerzen(String(body?.text ?? "").trim()) : schwaerzen(String(body?.frage ?? "").trim().slice(0, MAX_FRAGE));
@@ -245,6 +241,8 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (uebersetzen && frage.length > MAX_TEXT) return json({ error: "Text zu lang" }, 400);
     const beispiele = (Array.isArray(body?.beispiele) ? body.beispiele : [])
       .slice(0, MAX_BEISPIELE).map((s: unknown) => schwaerzen(String(s ?? "").slice(0, MAX_SATZ))).filter(Boolean);
+    const woerter = (Array.isArray(body?.woerter) ? body.woerter : [])
+      .slice(0, MAX_WOERTER).map((s: unknown) => schwaerzen(String(s ?? "").replace(/\s+/g, " ").slice(0, 80))).filter(Boolean);
     const heute = /^\d{4}-\d{2}-\d{2}$/.test(String(body?.heute ?? "")) ? String(body.heute) : null;
     // S-EDGE-11 : `sprache` entrait telle quelle dans la consigne (cinq signes
     // libres) ; un code de langue, rien d'autre.
@@ -254,6 +252,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     const nutzer = uebersetzen ? `Zielsprache: ${zielSprache}.\nText:\n${frage}` : [
       heute ? `Heute ist ${heute}.` : "",
       `Sprache des Nutzers: ${sprache}.`,
+      woerter.length ? "Wörter des Betriebs: " + woerter.join("; ") : "",
       "Beispielsätze:", ...beispiele.map((s: string) => "- " + s),
       "Frage des Nutzers:", frage,
     ].filter(Boolean).join("\n");
@@ -262,6 +261,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Elle s'arrêtait à l'arrivée des en-têtes : un corps qui ne vient pas
     // tenait la fonction ouverte sans limite. Et un délai dépassé se disait
     // 500 « KI-Fehler » : c'est un 504, que l'appareil lit comme « sans l'IA ».
+    const modell = modellWahl(body?.modell, Deno.env.get("SUPABASE_URL") || "", Deno.env.get("KI_MODELL") || "");
     const ctl = new AbortController();
     const zeit = setTimeout(() => ctl.abort(), KI_ZEIT_MS);
     let r: Response;
@@ -271,7 +271,9 @@ const behandeln = async (req: Request): Promise<Response> => {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${KEY}` },
         body: JSON.stringify({
-          model: Deno.env.get("KI_MODELL") || STANDARD_MODELL,
+          model: modell,
+          // un modèle qui « réfléchit » d'abord dépense sa réponse en pensées : on le lui coupe
+          ...(modell.includes("glm-") || modell.includes("gemma-4") ? { chat_template_kwargs: { enable_thinking: false } } : {}),
           temperature: 0.1, max_tokens: uebersetzen ? 900 : 200,
           messages: [{ role: "system", content: uebersetzen ? SYSTEM_UEBERSETZEN : SYSTEM }, { role: "user", content: nutzer }],
         }),
@@ -290,20 +292,19 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (r.status === 429) return json({ error: "KI ausgelastet" }, 429);
     if (!r.ok) return json({ error: "KI nicht erreichbar" }, 502);
     const inhalt = daten?.choices?.[0]?.message?.content;
-    let a: { art?: string; satz?: string; text?: string } | null = null;
+    let a: { art?: string; satz?: string; saetze?: unknown; text?: string } | null = null;
     a = jsonAus(inhalt);
     if (uebersetzen) {
       const text = a && a.art === "uebersetzung" ? String(a.text ?? "").trim() : "";
       return json(uebersetzungGilt(frage, text) ? { art: "uebersetzung", text } : { art: "unklar" });
     }
-    if (!a || a.art !== "umschreibung") return json({ art: "unklar" });
-    const satz = String(a.satz ?? "").trim();
     // Le modèle n'invente pas de personne : un jeton que la question ne
-    // portait pas rend la réponse nulle.
+    // portait pas rend la phrase nulle.
     const erlaubt = new Set(frage.match(JETON) || []);
-    if (!satz || satz.length > MAX_SATZ || (satz.match(JETON) || []).some((j) => !erlaubt.has(j)))
-      return json({ art: "unklar" });
-    return json({ art: "umschreibung", satz });
+    const gilt = (x: unknown) => { const t = String(x ?? "").trim(); return t && t.length <= MAX_SATZ && !(t.match(JETON) || []).some((j) => !erlaubt.has(j)) ? t : ""; };
+    const saetze = [...new Set((a?.art === "auswahl" && Array.isArray(a.saetze) ? a.saetze : a?.art === "umschreibung" ? [a.satz] : []).map(gilt).filter(Boolean))].slice(0, 3);
+    if (!saetze.length) return json({ art: "unklar" });
+    return json(saetze.length > 1 ? { art: "auswahl", saetze } : { art: "umschreibung", satz: saetze[0] });
   } catch (e) {
     // S-EDGE-12 : l'exception n'est plus avalée — son NOM seul va au journal
     // (jamais son texte : il peut porter un morceau de la phrase ou de l'adresse appelée).
