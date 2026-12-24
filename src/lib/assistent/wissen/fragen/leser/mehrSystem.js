@@ -9,6 +9,7 @@ import { satz, zahlWort, txt, liste, einmal, zaehlen, zeitpunkt, nameVon, datum,
 
 const STAMM = { view: "stamm" }, VERLAUF = { view: "verlauf" };
 const wort = (p) => (p.role === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[txt(p.drole)] || "ohne gültiges Profil");
+const wer = (e) => txt(e.akteur).replace(/@.*$/, "");   // nie eine Adresse
 const name = (x, p) => txt(p.name) || (txt(p.mitarbeiter_id) ? nameVon(x, p.mitarbeiter_id) : "") || "Konto ohne Namen";
 
 export const MEHR_SYSTEM = {
@@ -39,7 +40,7 @@ export const MEHR_SYSTEM = {
     leser(x) {
       const l = liste(x.q.verlauf).filter((e) => /recht|(?:^|_)rolle|freigabe_geaendert/.test(txt(e.aktion))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gelesen: der Verlauf seit ${datum(seitWann(x))}.`;
       if (!l.length) return satz("Im Verlauf steht keine Änderung an den Rechten.", [], { ziel: VERLAUF, grenze });
-      return satz(`${zahlWort(l.length, "Änderung", "Änderungen")} an den Rechten, die letzte ${zeitpunkt(l[0].ts)}${txt(l[0].akteur) ? ` von ${txt(l[0].akteur)}` : ""}.`, l.map((e) => ({ text: `${zeitpunkt(e.ts)}, ${aktionLabel(e.aktion) || bereichName(e.domaene)}${txt(e.akteur) ? `, ${txt(e.akteur)}` : ""}`, ziel: VERLAUF })), { ziel: VERLAUF, grenze });
+      return satz(`${zahlWort(l.length, "Änderung", "Änderungen")} an den Rechten, die letzte ${zeitpunkt(l[0].ts)}${txt(l[0].akteur) ? ` von ${wer(l[0])}` : ""}.`, l.map((e) => ({ text: `${zeitpunkt(e.ts)}, ${aktionLabel(e.aktion) || bereichName(e.domaene)}${txt(e.akteur) ? `, ${wer(e)}` : ""}`, ziel: VERLAUF })), { ziel: VERLAUF, grenze });
     },
   },
 };

@@ -16,6 +16,7 @@ describe("Verwaltung", () => {
   it("Bescheinigung : die Liste der Mahnung, mit Namen und Tag ; eine da, eine abgelehnt : nicht dabei", () => {
     const w = krank([{ id: "k1", typ: "krank", name: "Max Muster", maId: "m1", von: "2026-12-10", bis: "2026-12-18", status: "genehmigt", grund: "GEHEIMER-GRUND" }, { id: "k2", typ: "krank", name: "Beispiel Ben", maId: "m2", von: "2026-12-10", status: "abgelehnt" }, { id: "k3", typ: "krank", name: "Anna Musterfrau", maId: "m3", von: "2026-08-03", bis: "2026-08-04", status: "genehmigt" }]);
     const t = text(frag("verwaltung", "Bei wem fehlt die Krankmeldung?", w)); expect(t).toContain("Es fehlt eine Bescheinigung vom Arzt."); expect(t).toContain("Max Muster: Krankmeldung vom 10.12.2026 bis 18.12.2026, seit 6 Tagen"); expect(t).not.toMatch(/GEHEIM|Beispiel Ben|Anna/);
+    expect(text(frag("verwaltung", "Bei wem fehlt die Krankmeldung?", krank([{ id: "a", typ: "krank", name: "Max Muster", von: "2026-12-10", status: "genehmigt" }, { id: "b", typ: "krank", name: "Beispiel Ben", von: "2026-12-11", status: "genehmigt" }])))).toContain("Es fehlen 2 Bescheinigungen");
     for (const p of ["statistiker", "fuhrpark", "lnb", "projektmanager"]) expect(frag(p, "Bei wem fehlt die Krankmeldung?", w).refus.code, p).toBe("kein_recht");
     expect(frag("verwaltung", "Bei wem fehlt die Krankmeldung?", welt({ tot: ["antraege"] })).antwort.gemessen).toBe(false);
   });
