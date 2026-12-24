@@ -68,3 +68,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224005900 | sicherung_kommt_zurueck_1224 (copie extérieure par morceaux de table, compteurs, outil des réglages, alerte si la photo de nuit rate) | A4 |
 
 **Prochain libre : 20261224006000**
+
+| 20261224006000 | verlauf_seite_brut_fenster_1224 (l'historique d'un profil par fenêtres de temps, mêmes pages) | Z1 |
+
+**Prochain libre : 20261224006100**
