@@ -149,7 +149,7 @@ describe("⑤ Mitarbeiter : le oui ouvre le formulaire Urlaub", () => {
 
 describe("⑥ la source : App.jsx pose les portes (PATCH A.chef-uniques)", () => {
   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-  const CTX = "{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,drole})";
+  const CTX = "{weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,darf:planTuerDarf,verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})";   // S5 (24.12.) : l'aperçu lit aussi Verfügbarkeit, Anträge et Nachweise
   it("l'import des portes JA5", () => {
     expect(APP).toContain('import { mitArbzgTor, antragTuer, ANTRAG_TUER_ARTEN } from "../modules/assistent/handelnTueren.js";');   // G3 (12.11) : la liste fermée des formulaires
   });

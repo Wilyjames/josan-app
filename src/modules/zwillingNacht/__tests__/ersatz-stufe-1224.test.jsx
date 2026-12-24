@@ -228,8 +228,8 @@ describe("④ le niveau est lu, jamais écrit", () => {
   });
   it("la phrase de l'annonce : l'heure de Berlin, aucun nom", () => {
     const j = Date.parse("2026-12-24T19:00:00Z");
-    expect(ankuendigungSatz([{ bis: "2026-12-24T21:30:00Z" }], j)).toBe("Angekündigt: Wily setzt den Ersatz heute ab 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
-    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. ab 08:00 Uhr und am 25.12. ab 10:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
+    expect(ankuendigungSatz([{ bis: "2026-12-24T21:30:00Z" }], j)).toBe("Angekündigt: Wily setzt den Ersatz heute um 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
+    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. um 08:00 Uhr und am 25.12. um 10:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
     expect(ankuendigungSatz([], j)).toBe("");
   });
 });

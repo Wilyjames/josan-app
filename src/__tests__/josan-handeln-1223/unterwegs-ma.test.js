@@ -33,7 +33,7 @@ const SAGT = {
   "→ Mit wem arbeite ich heute?": ["Wer ist heute dabei?", "Wer kommt heute?"], "→ Mit wem arbeite ich morgen?": ["Wer ist morgen dabei?"],
   "→ Wen kann ich anrufen?": ["Wer ist der Teamleiter?", "Gib mir die Nummer vom Teamleiter", "Wer ist mein Chef?"],
   "→ Wann kommt mein Geld?": ["Wann krieg ich mein Geld?"], "→ Muss ich am Wochenende arbeiten?": ["Hab ich am Wochenende frei?"], "→ Muss ich morgen arbeiten?": ["Habe ich morgen frei?"],
-  "→ Urlaub beantragen": ["Ich will nächste Woche Urlaub", "ich brauch am Montag frei"],
+  "→ Urlaub beantragen": ["Ich will nächste Woche Urlaub"], "→ Beantrage Urlaub für Montag": ["ich brauch am Montag frei"],   /* S5 24.12 : der Tag geht mit */
   "Deine Dokumente stehen im Profil.": ["Wo finde ich meine Dokumente?", "Wo sind meine Papiere?"], "Die App gibt es nur auf Deutsch.": ["Wie ändere ich meine Sprache?", "Wie stelle ich die Sprache um?"],
   "Das änderst du im Profil, unter „Meine Daten“.": ["Wie ändere ich meine Adresse?", "Wo ändere ich meine Telefonnummer?", "Wie ändere ich meine Bankverbindung?"],
   "Der Leistungsnachweis von heute ist gerade nicht gelesen.": ["Wo ist der Leistungsnachweis?", "Der Kunde will unterschreiben", "Der Leistungsnachweis fehlt"],
@@ -60,6 +60,12 @@ describe("Wily dans l'app du Mitarbeiter", () => {
     const m = (mehr = {}, istSakra = true) => ({ welt: { mappe: { istSakra, schichten: [{ einsatz: { baustelle: "Musterheim Bf", weekTag: "w", block: 0, tag: 3 }, nachweis: { gemessen: true, pflichtig: true, zustand: null, ...mehr }, dokumente: { liste: [] } }] } } }), q = "Wo ist der Leistungsnachweis?";
     expect(ganz(q, m())).toBe("Der Leistungsnachweis von heute ist noch offen. Musterheim Bf: noch abzugeben."); expect(u(q, m()).f.gesten[0].ziel).toEqual({ tab: "antr", bereich: "ln" }); expect(kopf(q, m({ zustand: "geprueft" }))).toBe("Beim Leistungsnachweis ist heute nichts offen.");
     expect(kopf(q, m({}, false))).toBe("Den Leistungsnachweis macht der Sakra."); expect(ganz(q, m({ gemessen: false }))).toContain("gerade nicht gelesen"); expect(kopf(q, { welt: { mappe: { schichten: [] } } })).toContain("keine Schicht");
+  });
+  it("Z0 : un blessé passe avant tout ordre, un Beinahe-Unfall n'est pas « nichts offen »", () => {
+    const o = { person: { name: "Linus Probe", maId: "m1" }, drole: null }, w = (q) => unterwegs(q, { welt: WELT, kontext: o, faden: [], jetzt: JETZT, ordre: () => true, kennt: () => true }), t = (q) => { const r = w(q); return r && r.f ? r.f.saetze.map((s) => s.text).join(" ") : ""; };
+    for (const q of ["kollege gefallen hier, bein tut weh, sag schnell chef", "Ein Kollege ist hingefallen und blutet", "Jemand ist zusammengebrochen", "Sein Arm ist gebrochen, sag dem Chef Bescheid"]) expect(t(q), q).toContain("sofort 112 anrufen");
+    for (const q of ["zug hat gefahren, kein warnung gekommen, schreib das auf", "Der Zug kam ohne Vorwarnung", "Fast ein Unfall eben am Gleis"]) { expect(t(q), q).toContain("Geht sofort aus dem Gleis"); expect(t(q), q).toContain("Eingetragen ist noch nichts."); }
+    for (const q of ["Mir gefällt der Plan", "Die Schicht ist mir ausgefallen", "Kannst du mir einen Gefallen tun", "Ich bin krank, Rücken tut weh", "Mein Zug hat Verspätung", "Ohne Warnweste komme ich nicht", "Der Preis ist gefallen"]) expect(t(q), q).not.toMatch(/112/u);
   });
   it("clé AUS, ou compte sans nom : l'écran d'hier", () => { expect(u("Bin fertig", { k: { drole: null } })).toBeNull(); an.wert = false; expect(u("Bin fertig")).toBeNull(); });
 });

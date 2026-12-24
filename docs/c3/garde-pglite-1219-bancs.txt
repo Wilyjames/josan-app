@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1308, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1312, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1282,9 +1282,12 @@ src/__tests__/sakra-conf2-1122/sakra-conf2-projektion-pglite.test.js
 src/__tests__/sakra-grund-neutral-1122/sakra-grund-neutral-pglite.test.js
 src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js
 src/__tests__/schalter/d2-egress.test.js
+src/__tests__/serveur-1224/dok-ablauf-bestand-liste-pglite.test.js
 src/__tests__/serveur-1224/dok-ablauf-eine-glocke-pglite.test.js
+src/__tests__/serveur-1224/dok-eskalation-eine-glocke-pglite.test.js
 src/__tests__/serveur-1224/eigen-teil-pglite.test.js
 src/__tests__/serveur-1224/ersatz-optionen-schnell-pglite.test.js
+src/__tests__/serveur-1224/lese-sicht-teil-pglite.test.js
 src/__tests__/serveur-1224/lot-nur-neues-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-kleine-teile-pglite.test.js
 src/__tests__/serveur-1224/oeffnung-kopie-pglite.test.js
@@ -1528,6 +1531,7 @@ src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js
 src/__tests__/zwilling-medizin-filter-1223/falsch-fehlt-pglite.test.js
 src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js
 src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js
+src/__tests__/zwilling-nacht-1224/frist-minute-pglite.test.js
 src/__tests__/zwilling-nacht-1224/teilen-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js
 src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js

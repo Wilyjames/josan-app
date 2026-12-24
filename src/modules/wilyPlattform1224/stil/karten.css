@@ -1,0 +1,99 @@
+/* DIE PLATTFORM « SMART + WILY » · LES PIÈCES (24.12.2026) — un chapitre (Abschnitt), une carte de « Heute im Blick » (BlickKarte), une proposition (SmartKarte).
+   La carte est la signature acceptée par le Chef : sur-titre or, grand chiffre (en Newsreader sur « Start » seulement), la ligne de Smart au pied. */
+
+/* ---------- le chapitre : le blanc sépare, pas de cadre ---------- */
+.wpl[data-wpl] .wpl-abschnitt{display:block;min-width:0;margin:1.25rem 0 0}
+.wpl[data-wpl] .wpl-abschnitt+.wpl-abschnitt{margin-top:2rem}
+.wpl[data-wpl] .wpl-abschnitt-kopf{display:flex;align-items:center;gap:0 .8125rem;min-width:0;min-height:2rem;margin:0 .25rem .5rem}
+.wpl[data-wpl] .wpl-abschnitt-titel{flex:0 1 auto;min-width:0;margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:var(--fs-xl);font-weight:650;line-height:1.3;letter-spacing:-.022em;text-transform:none;overflow-wrap:anywhere}
+.wpl[data-wpl] .wpl-abschnitt-neben{flex:none;padding-inline-start:.8125rem;border-inline-start:1px solid var(--linie-stark,var(--linie));color:var(--tx-body);font-size:var(--wpl-fs-note);line-height:1.125rem;font-variant-numeric:tabular-nums}
+.wpl[data-wpl] .wpl-abschnitt-kopf>.wpl-textlink{margin-inline-start:auto}
+
+/* ---------- « Heute im Blick » : toutes sur une ligne, ou toutes l'une sous l'autre ; jamais une seule dessous ---------- */
+.wpl[data-wpl] .wpl-blick{display:flex;flex-wrap:wrap;gap:1rem;min-width:0}
+.wpl[data-wpl] .wpl-blick>*{flex:1 1 calc((42rem - 100%)*999);min-width:0;max-width:100%}
+.wpl[data-wpl] .wpl-karte{container:wpl-karte/inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:1px solid var(--linie);border-radius:1.375rem;background:radial-gradient(ellipse 72% 96% at 0 0,var(--wpl-schein),transparent 72%) var(--flaeche);box-shadow:var(--hg-sh-2,var(--sh-2));overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s}
+.wpl[data-wpl] .wpl-karte button{margin:0;border:0;border-radius:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:start;box-shadow:none;cursor:pointer}
+.wpl[data-wpl] .wpl-karte .wpl-karte-tor{position:relative;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;align-content:start;gap:0 .75rem;width:100%;min-height:0;padding:1.125rem 1.25rem 1rem;background:none}
+.wpl[data-wpl] .wpl-karte-tor>*{grid-column:1/-1}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-ueber{grid-column:1;align-self:start;padding-top:.0625rem;color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:660;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-bild{grid-column:2;grid-row:1/span 2;align-self:start;display:block;width:3.625rem;height:2.875rem;max-width:none;margin:-.125rem -.25rem 0 0;object-fit:contain;filter:drop-shadow(0 .1875rem .1875rem color-mix(in srgb,var(--akzent-tinte) 12%,transparent));transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zahl{grid-column:1;display:flex;align-items:flex-end;align-items:last baseline;gap:.6875rem;min-width:0;margin-top:.375rem;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.25;letter-spacing:-.018em}
+.wpl[data-wpl] .wpl-karte-zahl>b{flex:none;font-family:var(--wpl-serif);font-size:calc(var(--fs-5xl)*1.7333);font-weight:var(--wpl-serif-kraft);font-variant-numeric:lining-nums proportional-nums;line-height:.9;letter-spacing:-.03em}
+.wpl[data-wpl] .wpl-karte-zahl>span{min-width:0;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12 5 5;text-wrap:pretty}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zeile{align-self:start;margin-top:.5rem;color:var(--tx-body);font-size:var(--fs-md);font-weight:400;line-height:1.45;letter-spacing:0;overflow-wrap:break-word;text-wrap:pretty}
+.wpl[data-wpl] .wpl-karte:not([data-stand="gelesen"]) .wpl-karte-zeile{color:var(--tx-muted)}
+/* « Start » : la carte garde sa hauteur, vide, en lecture ou lue ; la place d'une carte pas encore lue (BlickPlatz.jsx) : sa forme, aucun mot */
+.wpl[data-wpl="start"] .wpl-abschnitt{container:wpl-abschnitt/inline-size}
+.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:10.90625rem}
+@container wpl-abschnitt (min-width:48.13rem) and (max-width:61rem){.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:12.09375rem}}   /* les phrases sur deux lignes */
+@container wpl-abschnitt (min-width:42rem) and (max-width:48.125rem){.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:14.1875rem}}   /* trois cartes étroites (plus bas) */
+.wpl[data-wpl] .wpl-karte-platz{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;align-content:start;padding:1.375rem 1.25rem 0;box-shadow:none}
+.wpl[data-wpl] .wpl-karte-platz>i{grid-column:1/-1;display:block;border-radius:.375rem;background:color-mix(in srgb,var(--tinte) 6%,transparent);animation:wpl-atmet 2.4s ease-in-out infinite}
+.wpl[data-wpl] .wpl-karte-platz>i:nth-child(1){width:5.5rem;height:.5625rem}
+.wpl[data-wpl] .wpl-karte-platz>i:nth-child(2){width:3.25rem;height:2.25rem;margin-top:.875rem;border-radius:.5rem}
+.wpl[data-wpl] .wpl-karte-platz>i:nth-child(3){width:min(13rem,80%);height:.6875rem;margin-top:1rem}
+.wpl[data-wpl] .wpl-karte-platz>i:nth-child(4){align-self:end;height:2.6875rem;margin:0 -1.25rem;border-top:1px solid var(--linie);border-radius:0;background:color-mix(in srgb,var(--flaeche-tief) 55%,transparent);animation:none}
+/* le pied : ce que Smart propose, ou « Ansehen » */
+.wpl[data-wpl] .wpl-karte .wpl-karte-smart,.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-fuss{display:flex;align-items:center;gap:.5rem;min-width:0;min-height:2.6875rem;border-top:1px solid var(--linie);background:color-mix(in srgb,var(--flaeche-tief) 55%,transparent);color:var(--tx-body);font-size:var(--wpl-fs-note);line-height:1.35;transition:background-color .17s}
+.wpl[data-wpl] .wpl-karte .wpl-karte-smart{flex:none;width:100%;padding:.5625rem 1.125rem .5625rem 1.25rem}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-fuss{align-self:end;margin:.875rem -1.25rem -1rem;padding:.5625rem 1.125rem .5625rem 1.25rem;color:var(--akzent-tx);font-weight:580}
+.wpl[data-wpl] .wpl-karte-smart>span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.wpl[data-wpl] .wpl-karte-smart b{color:var(--akzent-tx);font-weight:620}
+.wpl[data-wpl] .wpl-karte-smart .linien-icon{color:var(--akzent-tx)}
+.wpl[data-wpl] .wpl-karte-fuss>.linien-icon{margin-inline-start:auto}
+.wpl[data-wpl] :is(.wpl-karte-smart,.wpl-karte-fuss)>.linien-icon:last-child{transition:transform .17s}
+/* une carte étroite (trois côte à côte sur une tablette, ou à côté du menu) : le sur-titre a toute la ligne, l'image se pose à droite du nombre, le mot va dessous. Les trois nombres restent sur une ligne, aucun mot n'est coupé */
+@container wpl-karte (max-width:15.25rem){
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-ueber{grid-column:1/-1}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-bild{grid-row:2;margin-top:.3125rem}
+.wpl[data-wpl] .wpl-karte-tor>:is(.wpl-karte-zahl,.wpl-karte-laedt){grid-row:2}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zahl{grid-column:1/-1;flex-wrap:wrap;row-gap:.25rem}
+.wpl[data-wpl] .wpl-karte-zahl>b+span{flex:1 0 100%}
+.wpl[data-wpl] .wpl-karte-zahl>span:first-child{max-width:calc(100% - 4.25rem)}
+.wpl[data-wpl] .wpl-karte-smart>.linien-icon:first-child{display:none}
+}
+/* la carte qui a ouvert sa pièce, sous la rangée */
+.wpl[data-wpl] .wpl-karte[data-offen]{border-color:color-mix(in srgb,var(--akzent) 62%,var(--linie))}
+.wpl[data-wpl] .wpl-karte[data-offen] .wpl-karte-fuss>.linien-icon{transform:rotate(90deg)}
+/* le nombre se lit encore : sa rangée a déjà la hauteur du grand chiffre */
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-laedt{grid-column:1;display:block;width:3.5rem;height:calc(var(--fs-5xl)*1.56);margin-top:.375rem;border:.25rem solid transparent;border-inline:0;border-radius:.625rem;background:linear-gradient(100deg,var(--flaeche-tief) 30%,color-mix(in srgb,var(--akzent) 16%,var(--flaeche-tief)) 50%,var(--flaeche-tief) 70%) 0 0/300% 100% padding-box;animation:wpl-laedt 1.8s ease-in-out infinite}
+@keyframes wpl-atmet{50%{opacity:.45}}
+@keyframes wpl-laedt{from{background-position:100% 0}to{background-position:0 0}}
+@media (hover:hover){
+.wpl[data-wpl] .wpl-karte:not([data-still]):hover{border-color:color-mix(in srgb,var(--akzent) 55%,var(--linie));box-shadow:var(--hg-sh-3,var(--sh-3));transform:translateY(-.125rem)}
+.wpl[data-wpl] button.wpl-karte-tor:hover>.wpl-karte-bild{transform:translateY(-.125rem) scale(1.045)}
+.wpl[data-wpl] .wpl-karte button.wpl-karte-smart:hover,.wpl[data-wpl] .wpl-karte-tor:hover>.wpl-karte-fuss{background:var(--wpl-schein)}
+.wpl[data-wpl] :is(button.wpl-karte-smart:hover,.wpl-karte-tor:hover>.wpl-karte-fuss)>.linien-icon:last-child{transform:translateX(.1875rem)}}
+.wpl[data-wpl] .wpl-karte button:focus-visible{outline-offset:-.1875rem;border-radius:1.25rem}
+
+/* ---------- une proposition de Smart : une ligne, un trait, un bouton plein ---------- */
+.wpl[data-wpl] .wpl-smart{min-width:0;margin:0;border:1px solid var(--linie-weich);border-radius:.75rem;background:var(--flaeche);box-shadow:var(--hg-sh-1,var(--sh-1));transition:border-color .17s,box-shadow .17s}
+.wpl[data-wpl] .wpl-smart+.wpl-smart{margin-top:.75rem}
+.wpl[data-wpl] .wpl-smart[data-offen]{box-shadow:var(--hg-sh-2,var(--sh-2))}
+.wpl[data-wpl] .wpl-smart-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;min-width:0;padding:1rem}
+.wpl[data-wpl] .wpl-smart-zahl{flex:none;min-width:2.25rem;color:var(--tinte);font-size:calc(var(--fs-5xl)*1.0667);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.05em;text-align:center}
+.wpl[data-wpl] .wpl-smart-zeichen{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-lg)}
+.wpl[data-wpl] .wpl-smart-wort{flex:1 1 16rem;min-width:0}
+.wpl[data-wpl] .wpl-smart-satz{margin:0;padding:0;border:0;color:var(--tinte);font-family:inherit;font-size:var(--wpl-fs-titel);font-weight:600;line-height:1.35;letter-spacing:-.008em;text-transform:none;overflow-wrap:break-word;text-wrap:pretty}
+.wpl[data-wpl] .wpl-smart-zeile{margin:.125rem 0 0;color:var(--tx-muted);font-size:var(--wpl-fs-note);font-weight:400;line-height:1.45;overflow-wrap:break-word}
+.wpl[data-wpl] .wpl-smart-taten{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-start:auto}
+.wpl[data-wpl] .wpl-smart-innen{min-width:0;margin:0 1rem;padding:1rem 0;border-top:1px solid var(--linie-weich)}
+
+/* ---------- téléphone ---------- */
+@container wpl-abschnitt (max-width:22rem){.wpl[data-wpl="start"] .wpl-abschnitt-neben{display:none}}   /* à 360 px : le titre et « Alle anzeigen » sur une seule ligne */
+@media (max-width:40rem){
+.wpl[data-wpl] .wpl-abschnitt{margin-top:1.375rem}
+.wpl[data-wpl] .wpl-abschnitt-kopf{gap:0 .5rem;margin-bottom:.5rem}
+.wpl[data-wpl] .wpl-abschnitt-neben{padding-inline-start:.5rem}
+.wpl[data-wpl] .wpl-blick{gap:.625rem}
+.wpl[data-wpl] .wpl-karte{border-radius:1.125rem}
+.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:10.3125rem}
+.wpl[data-wpl] .wpl-karte .wpl-karte-tor{padding:.875rem 1rem .875rem}
+.wpl[data-wpl] .wpl-karte-zahl>b{font-size:calc(var(--fs-5xl)*1.4667)}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-laedt{height:calc(var(--fs-5xl)*1.32)}
+.wpl[data-wpl] .wpl-karte .wpl-karte-smart{min-height:var(--tap,2.75rem);padding-inline:1rem .875rem}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-fuss{min-height:var(--tap,2.75rem);margin:.75rem -1rem -.875rem;padding-inline:1rem .875rem}
+.wpl[data-wpl] .wpl-smart-taten{flex:1 1 100%;margin-inline-start:0}
+.wpl[data-wpl] .wpl-smart-taten>.wpl-knopf{flex:1 1 0}
+}

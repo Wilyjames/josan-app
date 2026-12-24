@@ -48,6 +48,7 @@ describe("les ordres du Mitarbeiter", () => {
     expect((await karte("Bestätige meine Schicht", { l: { ...lesen(), maBestaetigung: async () => null } })).blockiert).toBe(true);
   });
   it("les heures : l'heure manque, le futur, puis le « Ja » et le retour", async () => {
+    { const n = await karte("Ich habe heute von 22 bis 6 gearbeitet mit 45 Minuten Pause"); expect(n.entwurf.zeilen).toContainEqual(["Deine Zeit", "22:00 bis 06:00"]); expect(n.entwurf.zeilen).toContainEqual(["Pause", "zieht die App selbst ab"]); }   // MA-1 24.12 : die Nacht war « 22:00 bis 18:00 »
     expect((await karte("Melde meine Ist-Zeiten für heute.")).pruefungen.at(-1).text).toContain("Von wann bis wann"); expect((await karte("Melde meine Ist-Zeiten am Freitag: 7 bis 15 Uhr")).pruefungen.at(-1).text).toContain("noch vor dir");
     const b = await karte("Melde meine Ist-Zeiten für heute: 6:00 bis 9:30"); expect(b.entwurf.zeilen).toContainEqual(["Deine Zeit", "06:00 bis 09:30"]); const l = await ja(b); expect(l.ok).toBe(true); expect(ist.mi).toMatchObject({ von: "06:00", bis: "09:30", st: "offen", maId: "m1" });
     await vi.waitFor(() => expect(S.log.map((x) => x.aktion)).toContain("ist_gemeldet")); expect((await zurueck(l)).ok).toBe(true); expect(ist.mi).toBe(undefined);
@@ -56,7 +57,7 @@ describe("les ordres du Mitarbeiter", () => {
   it("congé et maladie : `submit` de l'app, le même identifiant, puis le retrait", async () => {
     expect((await karte("Beantrage Urlaub für mehrere Tage.")).pruefungen.at(-1).text).toContain("Von wann bis wann"); const b = await karte("Beantrage Urlaub vom 11.01.2027 bis 15.01.2027"); const l = await ja(b); expect(l.ok).toBe(true);
     const [typ, p] = K.submit.mock.calls[0]; expect(typ).toBe("urlaub"); expect(p).toMatchObject({ von: "2027-01-11", bis: "2027-01-15", art: "Urlaub", detail: "Urlaub" }); expect((await zurueck(l)).ok).toBe(true); expect(S.zurueck[0]).toMatchObject({ id: p.entwurfId, wer: "Max Muster", maId: "m1" });
-    const k = await karte("Sag der Dispo, dass ich krank bin."); expect(k.auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-06", bis: "2027-01-06" }); expect((await karte("Ich bin krank bis Freitag")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-06", bis: "2027-01-08" });
+    const k = await karte("Sag der Dispo, dass ich krank bin."); expect(k.auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-06", bis: "2027-01-06" }); for (const [s, ab, bis] of [["Ich bin krank bis 30.1.", "2027-01-06", "2027-01-30"], ["Ich bin krank von 7.1. bis 9.1.", "2027-01-07", "2027-01-09"], ["Ich bin krank von Donnerstag bis Freitag", "2027-01-07", "2027-01-08"]]) expect((await karte(s)).auftrag.schritte[0].args).toMatchObject({ ab, bis }); expect((await karte("Ich bin krank bis Freitag")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-06", bis: "2027-01-08" });
     expect((await karte("Melde mich krank", { w: welt({ antraege: [{ id: "a", typ: "krank", name: "Max Muster", von: "2027-01-05", bis: "2027-01-07", status: "eingereicht" }] }) })).blockiert).toBe(true);
     K.submit = async () => ({ ok: false, fehler: "Nicht gespeichert" }); const f = await ja(await karte("Melde mich krank")); expect(f.ok).toBe(false); expect(f.bericht[0].refus.text).toBe("Nicht gespeichert");
   });
