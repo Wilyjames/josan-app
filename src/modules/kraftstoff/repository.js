@@ -51,7 +51,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js"; import { stellvertretendAnwenden } from "./stellvertretendAnwenden.js";   // B4 (29.11) : le calcul de l'ersetzen/entfernen stellvertretend (porte kraftstoffStellvertretend, fin de fichier)
 import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen, ausnahmeGlockenZeugen, ausnahmeGlockeZiel } from "./rueckzahlungAusnahme.js"; import { ausnahmeZuruecknehmenRoh } from "./ausnahmeZuruecknehmen.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
+import { belegAblehnenAn, darfAblehnen, ablehnbar, ablehnungFehler, kommentarSatz, lohnSperre, ablehnungAnwenden, ablehnungErbe, ablehnungProtokollieren, meldungText as ablehnungMeldungText } from "./belegAblehnen.js"; import { ersetzenAnwenden, belegTeilannahmeAn, teilannehmbar, teilannahmeFehler, teilannahmeAnwenden, teilannahmeProtokollieren, teilMeldungText, teilOffen } from "./belegTeilannahme.js";   // M3 28.11 : « Beleg ablehnen », clé kraftstoff:beleg_ablehnen (AUS = rien ne change) · ersetzenAnwenden : clé kraftstoff:beleg_teilannahme_1128 (AUS)
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
 import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { motivPflichtFehler } from "./motivPflicht.js"; import { begruendungFehler, begruendungEintrag, klasseFehler } from "./wochenPrognose.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
@@ -2288,7 +2288,7 @@ const kv = {
   async belegAblehnen({ belegId, grund, kommentar, bearbeiter, rolle = null, schreibRechte = null }) {
     if (!belegAblehnenAn()) throw new Error("Beleg ablehnen ist nicht eingeschaltet");
     if (!darfAblehnen(rolle, schreibRechte)) throw new Error("Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) lehnt Tankbelege ab");
-    const fehler = ablehnungFehler({ grund, kommentar });
+    const fehler = ablehnungFehler({ grund });
     if (fehler.length) throw new Error(fehler[0].text);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const b = S.belege.find((x) => x.id === belegId);
@@ -2310,7 +2310,7 @@ const kv = {
       await melde({ id: "tankbeleg-abgelehnt:" + prot.id, an: "ma:" + an, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
         titel: "Tankbeleg abgelehnt", text: ablehnungMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_abgelehnt", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null,
-      ref: belegId, vorher: "eingereicht", nachher: "fehlt", grund: grund + " — " + String(kommentar).trim(),
+      ref: belegId, vorher: "eingereicht", nachher: "fehlt", grund: grund + " — " + kommentarSatz(kommentar),
       dateien: r.eintrag.dateien.length ? r.eintrag.dateien : undefined,
       details: { protokoll: prot.id, mitarbeiter: (a && (a.name || a.maId)) || an || null, transaktion: b.transaktionId,
         betrag: b.belegBetrag == null ? null : euro(b.belegBetrag), kontoKorrektur: r.korrektur ? euro(r.korrektur) : null } });
@@ -2327,7 +2327,7 @@ const kv = {
     const b = S.belege.find((x) => x.id === belegId);
     if (!b) throw new Error("Tankbeleg nicht gefunden");
     if (!teilannehmbar(b)) throw new Error("Teilannahme nur für einen eingereichten, noch nicht geprüften Beleg mit mehreren Dateien");   // M9 (01.12) kraftstoff-mehrere-belege : sur un Beleg à Teile, la Teilannahme décide Teil par Teil (teilannahmeMitTeilen, après les mêmes gardes)
-    const fehler = teilannahmeFehler({ beleg: b, angenommen, betrag, grund, kommentar });
+    const fehler = teilannahmeFehler({ beleg: b, angenommen, betrag, grund });
     if (fehler.length) throw new Error(fehler[0].text);
     const tx = S.transaktionen.find((t) => t.id === b.transaktionId) || null;
     const a = tx ? S.anfragen.find((x) => x.id === tx.anfrageId) || null : null;
@@ -2347,7 +2347,7 @@ const kv = {
       await melde({ id: "tankbeleg-teilannahme:" + prot.id, an: "ma:" + an, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
         titel: "Tankbeleg teilweise angenommen", text: teilMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teilannahme", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null,
-      ref: belegId, vorher: "eingereicht", nachher: "geprueft", grund: grund + " — " + String(kommentar).trim(),
+      ref: belegId, vorher: "eingereicht", nachher: "geprueft", grund: grund + " — " + kommentarSatz(kommentar),
       dateien: r.eintrag.dateien.length ? r.eintrag.dateien : undefined,
       details: { protokoll: prot.id, mitarbeiter: (a && (a.name || a.maId)) || an || null, transaktion: b.transaktionId,
         angenommen: r.beleg.dateien.length, abgelehnt: r.eintrag.dateien.length, betrag: euro(r.beleg.belegBetrag),
@@ -4110,13 +4110,13 @@ async function teilannahmeMitTeilen(S, b, { angenommen, betrag, grund, kommentar
   const anIds = new Set(an.map((t) => t.id));
   const teile = b.teile.map((t) => (anIds.has(t.id)
     ? teilNeuEntschieden(t, { status: "geprueft", betragGeprueft: an.length === 1 ? rund2((zahlAusDe(betrag) ?? NaN)) : rund2(+t.betrag || 0), geprueftAm: jetzt, geprueftVon: bearbeiter || null }, { jetzt, bearbeiter })
-    : teilNeuEntschieden(t, { status: "abgelehnt", betragGeprueft: null, ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null, teilannahme: true } }, { jetzt, bearbeiter })));
+    : teilNeuEntschieden(t, { status: "abgelehnt", betragGeprueft: null, ablehnung: { grund, kommentar: kommentarSatz(kommentar), am: jetzt, von: bearbeiter || null, teilannahme: true } }, { jetzt, bearbeiter })));
   const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilannahme (${grund})` });
   if (glockeErledigtRaeumtAn()) { try { await notificationsRepository.zurueckziehenAlle(["tankbeleg-eingereicht:" + b.id, "tankbeleg-ergaenzt:" + b.id]); } catch (e) { console.warn("[kraftstoff] Prüf-Glocken zurückziehen", e); } }
   if (maId) await melde({ id: "tankbeleg-teilannahme:" + b.id + ":" + jetzt, an: "ma:" + maId, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
     titel: "Tankbeleg teilweise angenommen", text: teilMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
   await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teilannahme", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: b.id,
-    vorher: "eingereicht", nachher: r.abschluss ? "geprueft" : "eingereicht", grund: grund + " — " + String(kommentar).trim(),
+    vorher: "eingereicht", nachher: r.abschluss ? "geprueft" : "eingereicht", grund: grund + " — " + kommentarSatz(kommentar),
     details: { teilbelege: true, angenommen: an.length, abgelehnt: ab.length, betrag: euro(r.beleg.belegBetrag), kontoKorrektur: r.delta ? euro(r.delta) : null, mitarbeiter: (a && (a.name || a.maId)) || null } });
   return { belegId: b.id, beleg: r.beleg, korrektur: r.delta, rest: Math.max(rund2(freigegebenVon(r.beleg) - summeGezaehlt(r.beleg)), 0), anfrageId: a ? a.id : null, abschluss: r.abschluss };
 }
@@ -4202,7 +4202,7 @@ Object.assign(kv, {
     teileTor();
     const rf = entscheidungsRechtFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
-    const fehler = ablehnungFehler({ grund, kommentar });
+    const fehler = ablehnungFehler({ grund });
     if (fehler.length) throw new Error(fehler[0].text);
     const S = norm(await sGet(FUELREQ_KEY, null));
     const { b, t, tx, a, maId } = teilKontext(S, belegId, teilId);
@@ -4210,13 +4210,13 @@ Object.assign(kv, {
     await monatsTor(monatDerAnfrage(a));
     const jetzt = new Date().toISOString();
     const teile = b.teile.map((x) => (x.id === teilId ? teilNeuEntschieden(x, { status: "abgelehnt", betragGeprueft: null,
-      ablehnung: { grund, kommentar: String(kommentar).trim(), am: jetzt, von: bearbeiter || null } }, { jetzt, bearbeiter }) : x));
+      ablehnung: { grund, kommentar: kommentarSatz(kommentar), am: jetzt, von: bearbeiter || null } }, { jetzt, bearbeiter }) : x));
     const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilbeleg abgelehnt (${grund})` });
     if (maId)
       await melde({ id: "tankbeleg-teil-abgelehnt:" + teilId, an: "ma:" + maId, typ: "tankbeleg_abgelehnt", prioritaet: "wichtig",
         titel: "Teilbeleg abgelehnt", text: ablehnungMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_abgelehnt", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
-      vorher: t.status, nachher: "abgelehnt", grund: grund + " — " + String(kommentar).trim(), dateien: t.dateien, details: { teil: teilId, betrag: euro(t.betrag), kontoKorrektur: r.delta ? euro(r.delta) : null } });
+      vorher: t.status, nachher: "abgelehnt", grund: grund + " — " + kommentarSatz(kommentar), dateien: t.dateien, details: { teil: teilId, betrag: euro(t.betrag), kontoKorrektur: r.delta ? euro(r.delta) : null } });
     if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag, r.beleg.id);
     return { belegId, teilId, korrektur: r.delta, abschluss: r.abschluss };
   },
