@@ -93,6 +93,7 @@ const VERBRAUCHT = new Set();
 const n1 = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 /** Le réseau est tombé en route : personne ne sait si c'est écrit. */
 const OHNE_ANTWORT = "Keine Antwort vom Server. Vielleicht ist es gespeichert: bitte prüfen, bevor du es noch einmal machst.";
+const STUMM = "Der Server antwortet gerade nicht. Es wurde nichts geändert, deine Auswahl bleibt hier stehen. Bitte noch einmal versuchen.";
 const ohneAntwort = (e, ab) => !!e && urteil(e, ab).art === "unklar";   // 24.12 : aussi un 502, 503, 504, et l'erreur d'un dépôt qui a perdu le statut (lib/antwortSpur.js)
 function ergebnisVon(plan, schritte) {
   const da = schritte.filter((s) => s.stand === STAND.erledigt).length, warten = schritte.filter((s) => s.stand === STAND.wartet).length, teil = schritte.filter((s) => s.stand === STAND.teil).length, unklar = schritte.filter((s) => s.stand === STAND.unklar).length, alle = schritte.length;
@@ -115,6 +116,7 @@ const RECHT_WEG = [{ feld: "recht", name: "Dein Recht", alt: "erlaubt", neu: "ni
 async function neuVorlegen(plan, dran, porten) {
   if (typeof porten.rechteNeu === "function") { try { await porten.rechteNeu(); } catch (e) { console.warn("[hand] Rechte", e && e.message); } }
   const frisch = await pasListe(dran.map((s) => ({ ...s.aktion, basis: undefined })), plan.schonFertig ? { ...porten, schonFertig: true } : porten);
+  if (frisch.some((f) => f.stand === STAND.nichtGelesen)) return { ...plan, id: kennung("plan"), stumm: true };   // 24.12 : une panne n'est pas un changement. La même liste, entière : jamais « Plan senden » seul, sans la personne
   let anders = false; const neu = new Map();
   dran.forEach((s, i) => {
     const f = frisch[i], ae = f.stand === STAND.ohneRecht ? RECHT_WEG : f.lage ? aenderungenVon(s.art, s.lage, f.lage) : [], accord = accordVon(ae), weg = f.stand !== STAND.bereit;
@@ -139,12 +141,12 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
   if (ja !== true || !dran.length || aus.some((s) => s.stand === STAND.veraltet)) return ergebnisVon(plan, aus);
   if (VERBRAUCHT.has(plan.id)) return ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Diese Liste wurde schon ausgeführt." } : s)));
   VERBRAUCHT.add(plan.id);
-  if (accord) { const neuerPlan = await neuVorlegen(plan, dran, porten); if (neuerPlan) return { ...ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Nicht begonnen: der Stand hat sich geändert." } : s))), neuerPlan }; }
+  if (accord) { const neuerPlan = await neuVorlegen(plan, dran, porten); if (neuerPlan && neuerPlan.stumm) { delete neuerPlan.stumm; return { ...ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: STUMM } : s))), neuerPlan, stumm: STUMM }; } if (neuerPlan) return { ...ergebnisVon(plan, aus.map((s) => (s.stand === STAND.bereit ? { ...s, stand: STAND.ausgelassen, grund: "Nicht begonnen: der Stand hat sich geändert." } : s))), neuerPlan }; }
   const erwartet = new Map(), hilfe = (s) => mitHilfe(porten, s.ruf), melden = (s) => { if (onSchritt) onSchritt({ ...s }); };
   const frisch = await Promise.all(dran.map((s) => lesenSicher(handgriff(s.art), s.aktion.werte, hilfe(s))));
   let anders = false;
   dran.forEach((s, i) => { erwartet.set(s.id, frisch[i]); if (!frisch[i] || abweichung(s.lage, frisch[i]).length) { anders = true; s.stand = frisch[i] ? STAND.veraltet : STAND.nichtGelesen; s.grund = frisch[i] ? "Der Stand hat sich gerade geändert." : "Der Stand ist nicht gelesen."; } });
-  if (anders) { for (const s of dran) if (s.stand === STAND.bereit) { s.stand = STAND.ausgelassen; s.grund = "Nicht begonnen: der Stand hat sich geändert."; } return ergebnisVon(plan, aus); }
+  if (anders) { const blind = !dran.some((s) => s.stand === STAND.veraltet); for (const s of dran) if (s.stand === STAND.bereit) { s.stand = STAND.ausgelassen; s.grund = blind ? "Nicht begonnen: der Stand ist nicht gelesen." : "Nicht begonnen: der Stand hat sich geändert."; } return ergebnisVon(plan, aus); }
   let halt = "";
   plan.messung = messungJetzt();   // la mesure d'AVANT le geste : l'effet réel se lira contre elle (tagebuch.js)
   for (const s of dran) {
@@ -154,7 +156,8 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
     try {
       const lage = await lesenSicher(h, w, p);
       if (accord && lage && abweichung(erwartet.get(s.id), lage).length) { s.aenderungen = aenderungenVon(s.art, erwartet.get(s.id), lage); s.accord = accordVon(s.aenderungen); }
-      if (!lage || (abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
+      if (!lage) throw Object.assign(new HandNein("Der Stand ist nicht gelesen. Ohne ihn wird nichts geändert."), { stand: STAND.nichtGelesen });
+      if ((abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
       const schon = h.schonGut ? h.schonGut(w, lage, p) : "";   // 24.12 : rien à faire n'est pas « nicht gegangen » ; la suite du Weg continue
       if (schon) { s.stand = STAND.erledigt; s.grund = schon; s.ergebnis = { merk: null }; s.fertigAm = p.jetzt().toISOString(); melden(s); continue; }
       const u = urteilen(h, w, lage, p);

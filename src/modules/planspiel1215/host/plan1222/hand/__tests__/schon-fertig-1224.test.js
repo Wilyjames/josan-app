@@ -32,3 +32,16 @@ describe("was schon steht, ist fertig", () => {
     const y = welt(); expect((await handAusfuehren(await handPlan([SEND], { porten: y.p }), { ja: true, porten: y.p })).schritte[0]).toMatchObject({ stand: "erledigt", grund: "Gesendet an 2 von 2." });
   });
 });
+
+describe("der Server fällt gleich nach dem Ja aus", () => {
+  it("die Liste bleibt ganz stehen, nichts heißt „geändert“, und „Plan senden“ geht nicht allein hinaus ; danach geht dasselbe Ja durch", async () => {
+    const x = falscheWelt(), p = await handPlan([ERS, SEND], { porten: x.p, schonFertig: true, accord: true });
+    expect(p.schritte.map((s) => s.stand)).toEqual(["bereit", "bereit"]);
+    x.welt.wocheWeg = true;   // die Woche ist gerade nicht lesbar
+    const e = await handAusfuehren(p, { ja: true, porten: x.p, accord: true });
+    expect(e.stumm).toMatch(/^Der Server antwortet gerade nicht\. Es wurde nichts geändert/); expect(e.stand).toBe("nichts");
+    expect(e.neuerPlan.schritte.map((s) => [s.stand, s.satz])).toEqual(p.schritte.map((s) => [s.stand, s.satz])); expect(e.neuerPlan.stumm).toBe(undefined); expect(x.namen()).toEqual([]);
+    x.welt.wocheWeg = false; const f = await handAusfuehren(e.neuerPlan, { ja: true, porten: x.p, accord: true });
+    expect(f.neuerPlan).toBe(undefined); expect(f.stand).toBe("ganz"); expect(x.namen()).toContain("senden");
+  });
+});
