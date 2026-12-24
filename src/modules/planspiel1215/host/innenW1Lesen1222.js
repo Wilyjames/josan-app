@@ -132,7 +132,7 @@ export const W1_LESEN = Object.freeze({
   kontoMa: async (b, rechte) => {
     if (!rechte.includes("berichte") || !rechte.includes("stamm") || !Array.isArray(b.mitarbeiter)) return null;
     const { supabase } = await import("../../../supabase.js");
-    const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
+    const { data, error } = await (await import("../../../lib/kontenListe1223.js")).kontenListeRufen(supabase);
     const m = error || !istObj(data) ? null : kontoZuMa(data.profiles, b.mitarbeiter);
     return m ? [...m].map(([konto, ma]) => ({ konto, ma })) : null;
   },
