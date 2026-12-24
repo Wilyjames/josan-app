@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [

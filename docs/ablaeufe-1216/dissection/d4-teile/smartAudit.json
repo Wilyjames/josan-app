@@ -967,7 +967,7 @@
     [
      1,
      69,
-     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "En-tête Lage (lot B, r363.8, lage-real) et imports : Kompass, Herkunft, radarRepository (useRadarLage), relaisRepository (useRelaisLage), zwillingRegler (StundenKette, Regelkreis, Vorausblick, AblaufKontrolle), morgenAbend ; interrupteurs smart.* et zwilling:* tous AUS par défaut. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
@@ -1002,7 +1002,7 @@
     [
      513,
      600,
-     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Josan (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

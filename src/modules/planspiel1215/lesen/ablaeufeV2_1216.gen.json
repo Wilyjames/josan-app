@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:349",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:637",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:350",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:641",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:714",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:712",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:718",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:716",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:741",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:734",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:745",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:738",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"

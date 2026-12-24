@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -26466,7 +26466,7 @@
      "geste": "statistik.lohnkostenBeimAbschluss",
      "profil": "lohn",
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
-     "beleg": "src/modules/statistik/lohnkosten.js:484"
+     "beleg": "src/modules/statistik/lohnkosten.js:485"
     }
    ],
    "endSignal": {
@@ -26494,13 +26494,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:418"
+    "beleg": "src/modules/statistik/lohnkosten.js:419"
    },
    "schritte": [
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:418",
+     "ecran": "src/modules/statistik/lohnkosten.js:419",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79"
     }
    ],

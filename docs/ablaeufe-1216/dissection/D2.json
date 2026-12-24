@@ -1662,7 +1662,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/ErloesMehrfach.jsx:99 (vorschlaegeFuerSchicht)",
+      "src/modules/ln/components/ErloesMehrfach.jsx:100 (vorschlaegeFuerSchicht)",
       "src/modules/ln/components/ErloesSchirm.jsx:51 (ausgangNummern)"
      ],
      "schwelle": "une seule facture du Rechnungsausgang porte l'A-Nr. de la Schicht et la Schicht n'a pas encore de numéro",
@@ -1674,7 +1674,7 @@
    "stufen": {
     "1": {
      "tut": "l'écran propose les numéros de même A-Nr., l'humain pose",
-     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:99"
+     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:100"
     },
     "2": {
      "tut": "proposition prête",

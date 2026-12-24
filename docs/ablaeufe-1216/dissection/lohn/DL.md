@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54076 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54077 lignes.
 
 ## Zählung
 
@@ -923,7 +923,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54076 lignes.
 ### `DL.statistik.lohnkostenAblegen` — Lohnkosten je Baustelle beim Öffnen der Rentabilität ablegen (Transport für Leser ohne Sätze)
 
 - Ereignis (app_eingabe): Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster. — `src/modules/statistik/components/StatistikBereich.jsx:371`
-- Erkennung heute: src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)
+- Erkennung heute: src/modules/statistik/lohnkosten.js:260 (Hash-/Rechte-/Sperr-Prüfung)
 - Signal: keins (`—`) · Endsignal: Verlauf lohnkosten_hinterlegt (`src/modules/statistik/lohnkosten.js:194`)
 - weiter: — · von: DL.statistik.lohnkostenBeimAbschluss
 - Verkettung der Stufe: keine (`—`) · Altkatalog: —
@@ -935,18 +935,18 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54076 lignes.
 ### `DL.statistik.lohnkostenBeimAbschluss` — Lohnkosten-Foto (Monat und Jahr) bei Schließung des Lohn-Monats ablegen
 
 - Ereignis (signal): Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS). — `src/modules/abschluss/components/MonatsAbschluss.jsx:208`
-- Erkennung heute: src/modules/statistik/lohnkosten.js:475
+- Erkennung heute: src/modules/statistik/lohnkosten.js:476
 - Signal: Monat geschlossen (Promise des Abschlusses) (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Endsignal: Invalidierung LOHNKOSTEN_QK (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`)
 - weiter: DL.statistik.lohnkostenAblegen · von: DL.lohn.monatAbschluss
 - Verkettung der Stufe: geerbt (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Altkatalog: monatsabschluss_lohn
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `statistik.lohnkostenBeimAbschluss`<br><sub>Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen · src/modules/statistik/lohnkosten.js:484</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/statistik/lohnkosten.js:205</sub> | keiner / keine<br><sub>src/modules/statistik/lohnkosten.js:476</sub><br>Schutz S-lohnkosten-geste | Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Rückfrage.<br><sub>—</sub> | Unter dem Schalter automatisch als Kette der Schließung (geerbt vom Menschenklick).<br><sub>src/modules/statistik/lohnkosten.js:484</sub> | Regler ohne Wirkung: kein Lernen.<br><sub>—</sub> |
+| 1 | `statistik.lohnkostenBeimAbschluss`<br><sub>Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen · src/modules/statistik/lohnkosten.js:485</sub> | lohn<br><sub>auch chefin, master</sub><br><sub>src/modules/statistik/lohnkosten.js:205</sub> | keiner / keine<br><sub>src/modules/statistik/lohnkosten.js:477</sub><br>Schutz S-lohnkosten-geste | Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine Rückfrage.<br><sub>—</sub> | Unter dem Schalter automatisch als Kette der Schließung (geerbt vom Menschenklick).<br><sub>src/modules/statistik/lohnkosten.js:485</sub> | Regler ohne Wirkung: kein Lernen.<br><sub>—</sub> |
 
 ### `DL.statistik.lohnkostenJeBaustelle` — Lohnkosten je Baustelle und Monat aus der Foto-Kachel lesen
 
-- Ereignis (app_eingabe): Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt) — `src/modules/statistik/lohnkosten.js:418`
+- Ereignis (app_eingabe): Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt) — `src/modules/statistik/lohnkosten.js:419`
 - Erkennung heute: RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48 — fehlt: Kein Ereignis 'Foto abgelegt'; ein Zwilling koennte nach Monatsabschluss die Baustellen-Kosten melden
 - Signal: keines (`—`) · Endsignal: keines (`—`)
 - weiter: — · von: —
@@ -1089,7 +1089,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54076 lignes.
 | S-urlaubkuerzung-mensch | garde_2 | 2 | `src/modules/lohn/urlaubKuerzung.js:51` | kuerzungTage = 0 ohne Entscheidung ‚anwenden‘: die App kürzt nie selbst, B5 ist nur Vorschlag; Schalter lohn:urlaub_kuerzung_entscheidung AUS sperrt die Tür (urlaubKuerzungRepository.js:20). | Regler Urlaubskürzung mit Standard 2 (Vorschlag); 3 wäre ‚nach Ja eintragen‘, 4/5 ausgeschlossen (Inhaberregel). |
 | S-db-buero-monat-freigabe | lohn_0 | 0 | `supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql:806` | Trigger buero_monat_offen (:779) und buero_freigabe_frei (:806) verweigern Büro-Stunden in geschlossenem Monat bzw. nach Lohn-Freigabe – nur auf den noch ungenutzten Tabellen (read_from lohn/buero = kv). | Kein Regler; wird erst mit der Tabellen-Umschaltung wirksam. |
 | S-klaerung-nur-antwort | garde_recht | 0 | `supabase/migrations/20260924070000_lohnklaerung_antwort_der_einsatzleitung.sql:231` | Ohne lohn.write darf die Einsatzleitung auf state:lohnklaerung nur genau eine offene Frage beantworten; jede andere Änderung wird serverseitig abgewiesen. | Kein Autonomieregler; ein Zwilling als Einsatzleitung bekäme dieselbe Grenze. |
-| S-lohnkosten-geste | garde_geste | 4 | `src/modules/statistik/lohnkosten.js:182` | Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:262). | Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja. |
+| S-lohnkosten-geste | garde_geste | 4 | `src/modules/statistik/lohnkosten.js:182` | Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:263). | Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja. |
 | lohn_obergrenze_1 | lohn_1 | 1 | `supabase/migrations/20261214120200_autopilot_autonomie.sql:110` | Ausserhalb dieses Lots, als Bezug: zwilling_autonomie_grenze setzt fuer modul lohn die Obergrenze 1; jede Lohnstufe 2-5 bleibt wirkungslos. | Obergrenze je Lohn-Ablauf aus einer Reglerzeile lesen (Standard 1 = heute); Stufe 2 waere ohne Risiko (nur Vorschlag). |
 | katalog_paie | lohn_1 | 1 | `src/lib/zwilling/katalog.js:153` | Ausserhalb dieses Lots: SCHUTZ_ABLAUF paie fuer monatsabschluss_lohn. | Schutz als Regler im Katalog je Ablauf (Standard = paie). |
 | lohnsatz_recht | garde_recht | 3 | `supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql:107` | lohnsatz_schreiben verlangt lohn.write und lohnsatz.select der Sitzung; ohne Sitzung 'Nicht angemeldet' (104-106): ein Server-Zwilling koennte nicht schreiben. | Stufe 3: Zwilling bereitet p_liste vor, Mensch bestaetigt, Aufruf mit dessen Sitzung. |
@@ -1220,8 +1220,8 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 | D4 | abschluss.monatSchliessen: Verlauf lohn/lohn_monat_geschlossen (abschluss/repository.js:246) | DL.lohn.lohnmonatAbrechnen | `src/modules/lohn/lohnPostfach.js:64` |
 | D4 | stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben | DL.lohn.konditionDatiertWirken | `src/modules/lohn/konditionen.js:647` |
 | D4 | lohnkostenAblegen (Dépôt des Lohnkosten-Aggregats beim Öffnen der Statistik), StatistikBereich.jsx:371 | DL.statistik.lohnkostenAblegen | `src/modules/statistik/lohnkosten.js:222` |
-| D4 | lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208 | DL.statistik.lohnkostenBeimAbschluss | `src/modules/statistik/lohnkosten.js:475` |
-| D4 | D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung) | DL.statistik.lohnkostenBeimAbschluss | `src/modules/statistik/lohnkosten.js:484` |
+| D4 | lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208 | DL.statistik.lohnkostenBeimAbschluss | `src/modules/statistik/lohnkosten.js:476` |
+| D4 | D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung) | DL.statistik.lohnkostenBeimAbschluss | `src/modules/statistik/lohnkosten.js:485` |
 | D4 | antraege.vorschussAbziehen: Recht darfLohn('lohn_abzuege') aus lohn/rechte.js | DL.lohn.pruefAnomalien | `src/modules/lohn/rechte.js:42` |
 | D4 | antraege.vorschussEntscheiden: Glocke vorschuss_genehmigt an lohnSchreibRollen('lohn_abzuege') | DL.lohn.pruefAnomalien | `src/modules/lohn/pruefassistent.js:363` |
 | D4 | D4.antraege.entfallenKaskade: genehmigter Vorschuss bleibt für die letzte Paie offen | DL.lohn.pruefAnomalien | `src/modules/lohn/pruefassistent.js:167` |

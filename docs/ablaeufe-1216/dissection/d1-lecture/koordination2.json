@@ -122,7 +122,7 @@
     [
      1,
      107,
-     "Kennzahlen jointes au Bericht (GF-20, interrupteur koordination:bericht_kennzahlen) : KACHEL_KENNZAHLEN par Abteilung, kachelKennzahlen() ne garde que les nombres finis, einsatzSchichtenWieKachel() (prévu sous gf:kachel_nicht_gemessen sinon computeWeek), berichtKachelWelt() assemble le monde des tuiles (einsatzleiter, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture, aucun droit. Bugs : avec les défauts lt={} / vw={} (non lus, laedt undefined) kraftstoff et verwaltung rendent des 0 mesurés au lieu de « absent », contredisant la règle K23.16 ; lohn.mitarbeiter fait `ma.length || undefined`, donc un vrai 0 devient « non mesuré »."
+     "Kennzahlen jointes au Bericht (GF-20, interrupteur koordination:bericht_kennzahlen) : KACHEL_KENNZAHLEN par Abteilung, kachelKennzahlen() ne garde que les nombres finis, einsatzSchichtenWieKachel() (prévu sous gf:kachel_nicht_gemessen sinon computeWeek), berichtKachelWelt() assemble le monde des tuiles (einsatzleiter, kraftstoff, fuhrpark, verwaltung, lohn, lnb, material, statistiker). Aucune écriture, aucun droit. Bugs : avec les défauts lt={} / vw={} (non lus, laedt undefined) kraftstoff et verwaltung rendent des 0 mesurés au lieu de « absent », contredisant la règle K23.16 ; lohn.mitarbeiter fait `ma.length || undefined`, donc un vrai 0 devient « non mesuré ». · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

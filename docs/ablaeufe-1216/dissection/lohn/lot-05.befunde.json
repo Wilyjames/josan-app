@@ -1394,7 +1394,7 @@
     "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)",
+    "heute": "src/modules/statistik/lohnkosten.js:260 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null
    },
    "signal": {
@@ -1458,7 +1458,7 @@
     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:475",
+    "heute": "src/modules/statistik/lohnkosten.js:476",
     "fehlt_de": null
    },
    "signal": {
@@ -1470,7 +1470,7 @@
      "nr": 1,
      "geste": "statistik.lohnkostenBeimAbschluss",
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
-     "beleg": "src/modules/statistik/lohnkosten.js:484",
+     "beleg": "src/modules/statistik/lohnkosten.js:485",
      "schreibt": "KV state:lohnkosten + Verlauf",
      "profil": "lohn",
      "auch": [
@@ -1490,13 +1490,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:484",
+      "4": "src/modules/statistik/lohnkosten.js:485",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:476"
+      "beleg": "src/modules/statistik/lohnkosten.js:477"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -1618,7 +1618,7 @@
    "art": "garde_geste",
    "deckel": 4,
    "beleg": "src/modules/statistik/lohnkosten.js:182",
-   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:262).",
+   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:263).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
  ],
@@ -1633,13 +1633,13 @@
    "quelle": "D4",
    "eintrag": "lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:475"
+   "beleg": "src/modules/statistik/lohnkosten.js:476"
   },
   {
    "quelle": "D4",
    "eintrag": "D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung)",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:484"
+   "beleg": "src/modules/statistik/lohnkosten.js:485"
   },
   {
    "quelle": "D4",
@@ -1824,7 +1824,7 @@
   },
   {
    "id": "statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:484",
+   "beleg": "src/modules/statistik/lohnkosten.js:485",
    "schreibt": "state:lohnkosten (über lohnkostenAblegen)",
    "profil": "lohn",
    "rechtZeile": "src/modules/statistik/lohnkosten.js:205"
