@@ -380,3 +380,6 @@ Le relevé du 23.12. (16:09) cumule 62 jours. Les corrections de cette semaine n
 **Banc :** `basis-wie-produktion.test.js`, 3/3 : 41 empreintes de production, reposer ne change rien, retour puis repose rend le même état, une saisie arrête le retour. Voisins : 167 fichiers, en cours.
 **Encore à lire (COORD2) :** `prets/SRV2-SCHNELL-empreintes-tables.sql`. Les empreintes couvrent les fonctions, gardes et déclencheurs, pas les colonnes, contraintes et index.
 
+## 17. `planspiel_lese_sicht_1223` (signalée par Z1) — `c4/h98-schnell-3-1224`
+Au banc de Z1 : 4,1 s, parce que sa base est simulée dans le navigateur. Sur un vrai PostgreSQL : environ 100 ms. Un tiers partait à juger 2 001 lignes du Verlauf pour répondre « offen ». **20261224001100** cherche d'abord une ligne visible ; si la table a plus de 2 000 lignes, cette ligne suffit pour la même réponse. Environ 100 → 65 ms pour la Geschäftsführung, inchangé pour les profils qui ne lisent pas le Verlauf. Même réponse pour 15 profils, 634 tables et les tailles limites (0 à 2 500 lignes). Empreinte de départ égale à la production. Aucun droit, aucune clé.
+Seul cas où le mot pourrait changer : une garde qui tomberait en erreur sur une ligne plus loin que la première (« unbekannt » hier) ; aucune table ne le fait au banc.
