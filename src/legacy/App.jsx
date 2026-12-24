@@ -5920,7 +5920,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             l'entrée » : c'est un onglet de plus dans `LnManagementView`, et
             Klassisch devient sa vue de LECTURE (décision 15).
             ============================================================ */}
-        {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole} lnZiel={lnZiel}
+        {view==="ln"&&<LnManagementView {...props} goto={(v,z)=>{if(typeof z==="number"){setWi(z);return go(v);}return go(v,z);}} week={week} wi={wi} drole={drole} lnZiel={lnZiel}
           akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management"}
           dossier={<LnDossierMontage {...props} drole={drole}
             onKlassischOeffnen={(d)=>{const t=(d&&d.tage&&d.tage.find(x=>x&&x.key))||null;

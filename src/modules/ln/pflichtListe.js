@@ -18,7 +18,7 @@
 //  Interrupteur de l'écran : read_from["ln:pflicht_liste"] = "an" (AUS par
 //  défaut). Fiche : docs/schalter/ln-pflicht-liste.md.
 // ============================================================
-import { offeneErgaenzungen, letzteFreigabe, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
+import { offeneErgaenzungen, letzteFreigabe, Z_ENTWURF, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { kundeFuer, kundeSetzen, kundenStammVon, istMusterTyp, refusKunde } from "../../lib/kunden.js";
 
@@ -54,7 +54,7 @@ const GESTEN = Object.freeze({
   akte: { titel: "AKTE", text: "Akte der Baustelle anlegen", ziel: "dokument" },
   eigentum: { titel: "Eigentum der Maßnahme", text: "Im Dokument ausfüllen", ziel: "dokument" },
   ausfall: { titel: "Ausfallschicht", text: "Ausfallschicht im Dokument entscheiden", ziel: "dokument" },
-  zeit: { titel: "Arbeitszeit", text: "Uhrzeit der Schicht im Wochenplan eintragen", ziel: "plan" },   // 24.12 : trois des quatre LN de projets n'attendaient que cela
+  zeit: { titel: "Arbeitszeit", text: "Uhrzeit im Dokument oder im Wochenplan eintragen", ziel: "plan" },   // 24.12 : trois des quatre LN de projets n'attendaient que cela
   funktion: { titel: "Funktionscode", text: "Funktion im Dokument klären", ziel: "dokument" },
   sonst: { titel: "Sonstige Pflichtangabe", text: "Im Dokument ergänzen", ziel: "dokument" },
 });
@@ -135,8 +135,8 @@ export function pflichtListe(dokumente, { art = null } = {}) {
 // 24.12.2026 · ordre du Chef (« les LN vorbereitet par rapport aux projets, ils sont où ? ») — LES LN PRÉPARÉS DES PROJETS, ENSEMBLE, PAR LEUR NOM.
 // La liste ci-dessus ne montre que des manques. Depuis le 23.12. « Sakra » n'en est plus un pour un LN Büro (objekt.js) : le LN à qui rien d'autre
 // ne manquait en est tombé, sans rien à la place. Ici, tous : avec ce qui leur manque vraiment, ou prêts à signer.
-/** Le LN d'un projet Büro (`lnProjekt` ou variante), tête de chaîne exclue. */
-export const istProjektVorbereitet = (d) => !!d && d.zustand === Z_ZU_ERGAENZEN && !!(txt(d.lnProjekt) || txt(d.variante) === "infrago_buero") && !letzteFreigabe(d);
+/** Un LN de projet Büro préparé, pas encore libéré. « Entwurf » aussi : un manque confirmé avec motif y mène, et le LN reste à signer. */
+export const istProjektVorbereitet = (d) => !!d && (d.zustand === Z_ZU_ERGAENZEN || d.zustand === Z_ENTWURF) && !!(txt(d.lnProjekt) || txt(d.variante) === "infrago_buero") && !letzteFreigabe(d);
 /** `[{ id, zustand, nummer, baustelle, projekt, kunde, pflicht, offen, zeitraum, version }]`, par nom, puis la semaine récente d'abord. `zustand` : la clé de
  *  PROJEKT_ZUSTAND (vorbereitet = un manque, entwurf = à signer, buero = signé au bureau) ; `offen` : vide sans rien bloquer (un numéro tiré ou connu n'y est plus). */
 export function projektVorbereitet(dokumente, bueroProjekte = null) {
