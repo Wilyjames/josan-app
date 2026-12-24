@@ -4,7 +4,7 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel, monthLabel } from "../../../lib/dates.js";
@@ -107,7 +107,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
         // courant, comme le fait `LeitstandBelege`.
         akteur: wer || r.wer || "Kraftstoff", rolle: drole, schreibRechte });
       await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
-      toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
+      toast && toast(kfWort("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(r.id); }
   };
@@ -128,7 +128,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     try {
       await lt.rueckzahlungAnfordern({ anfrageId: f.anfrage.id, maId: f.anfrage.maId,
         maName: f.anfrage.name || f.anfrage.maId, betrag: f.betrag, grund: tt(f.grundLabel), ...(f.teil ? { fahrten: f.teil.fahrten } : {}) });
-      toast && toast("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt"));
+      toast && toast(kfWort("✓ " + tt("Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(f.anfrage.id); }
   };
@@ -136,7 +136,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     if (busy) return; let stattdessen = false;
     nimm(r.id);
     try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
-      toast && toast("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht")));
+      toast && toast(kfWort("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht"))));
     } catch (e) { toast && toast(tt(e.message), "err"); if (e.code === "LOHN_FREIGEGEBEN" && darfFehlendesGeldBuchen(drole, schreibRechte)) stattdessen = true; }
     finally { gib(r.id); } if (stattdessen) await alsFehlend(r);   // der andere Weg, mit seiner eigenen Frage (Grund Pflicht)
   };
