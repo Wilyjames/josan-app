@@ -31,6 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
+import NkBeschreibung from "./NkBeschreibung.jsx";
 import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
@@ -336,7 +337,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {n.erfasstVon ? <span>{wer(n.erfasstVon, n.erfasstRolle)}</span> : null}
       </div>
 
-      {n.beschreibung ? <p className="nk-d-grund">{isoTageLesbar(n.beschreibung)}</p> : null} {n.herkunft && n.herkunft.art === "meldung" ? <NkFoto1214 fileId={n.herkunft.ref} /> : null}{/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 : AUS, rien */}
+      {n.beschreibung ? <NkBeschreibung text={n.beschreibung} titel={n.titel} lesbar={isoTageLesbar} /> : null} {n.herkunft && n.herkunft.art === "meldung" ? <NkFoto1214 fileId={n.herkunft.ref} /> : null}{/* ULTRA 14.12 · zwilling:uploads_verbunden_1214 : AUS, rien */}
 
       {/* R3.3 (Inhaber, Etappe 2 point 5) : les Meldungen qui completent ce
           dossier — qui, quand, quoi. */}

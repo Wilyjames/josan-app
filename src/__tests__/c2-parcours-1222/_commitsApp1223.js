@@ -264,6 +264,12 @@ export const COMMITS_APP_1223 = Object.freeze([
   "01cfdea65bd62eb974380945b39149f3bc5d3d5f",   // Material : ein gelöschter Artikel und ein zurückgesetztes Journal liegen im Papierkorb und
   "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : une Absage passée n'est plus une alarme, même écrite « 18.11.26 » ; « Baustellen
   "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily, die 60 häufigen Sätze : zwei neue Aufträge im Plan (herausnehmen, versetzen) und zwa
+  "76ecfc5de6022518833d5ddcfe457988835c891f",   // Essais : les lignes d'App.jsx citées suivent le clic sur les nombres
+  "f135246b240c8cd453f010acf3a31df243490341",   // Zwilling : montage à la ligne, clé absente = l'octet d'hier
+  "a8d7ec4f67a2932a7876c6597f45cea14f633b76",   // Stundenlöhne : « Kein Stundensatz » finit dans le champ « Std. » ; Verlauf entier au télép
+  "879f81db2cbbe58cc822903bedbfb0268945fd1c",   // Wily : le reste de la journée du Mitarbeiter se dit, le Krankenschein « bis » n'est plus u
+  "caf06887aff82d578fd3eb7ea1eab79a638eb6c2",   // Statistik : Kostenmodell, Kosten-Inventar et les phrases du Zwilling sur l'argent ouvrent 
+  "e272619228419b4b0999a41d36324e0dd6f16cf2",   // Scheine, die bald enden: eine Zeile oben (Lage, Tagesübersicht, Mein Überblick), neue anfo
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -355,4 +361,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "8f798c3edf1879d17291668b8bd945df00c90b55",   // Wily : « Welche Kosten fehlen? » öffnet den Artikel (24.12, zug33)
   "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily liest für das Einplanen mehr (24.12, zug39)
   "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : Abwesende zählen nicht (24.12, zug39)
+  "d09547b924c8ef15e41280c2909a11b58a5e84c6",   // lu le 24.12 (Z3) : « Nächste Schicht » überspringt Krankheit und Urlaub (naechsteDa1224.js), deux lignes de MaHeute.jsx
 ]);
