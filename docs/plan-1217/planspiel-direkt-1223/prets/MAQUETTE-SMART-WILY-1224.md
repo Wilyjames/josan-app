@@ -33,6 +33,9 @@ Maquette (artefact privé du Chef, une seule adresse) : https://claude.ai/artifa
 | `app-frag-wily-sakra-390-hell.jpg`, `-360-dunkel.jpg` | la même chez un Sakra : Chats · accueil · réponse · « Ja » |
 | `app-frag-wily-1440.jpg` | la même sur un écran large : la liste et le chat côte à côte, clair et sombre |
 | `app-smart-1440-hell.jpg` | la vraie app : « Smart » sur les vrais calculs, monde inventé |
+| `app-start-1440-hell.jpg`, `-dunkel.jpg`, `app-start-390-hell.jpg`, `-dunkel.jpg` | la vraie app : « Start », page d'accueil |
+| `app-unterhaltung-1440-hell.jpg`, `app-unterhaltung-390-hell.jpg` | la vraie app : la conversation, sans photo |
+| `app-heute-1440-hell.jpg`, `app-auftraege-1440-hell.jpg`, `app-verlauf-1440-hell.jpg` | la vraie app : Heute · Aufträge · Verlauf |
 
 ## 3. Les écrans, et les fichiers à changer
 
@@ -43,10 +46,10 @@ Aucune entrée de menu, aucune pilule, aucun onglet du bas, aucun droit en plus.
 | 1 | « Start » au bureau, 15 profils | Cockpit › Wily | neuf : `src/modules/wilyPlattform1224/` ; complétées : `legacy/App.jsx` l.225 et l.5969 | `josan:wily_plattform_1224` |
 | 2 | « Frag Wily » dans Team › Chats, et ses « Ja » dans « Für dich » | app du Mitarbeiter et de Sakra | neuf : `src/modules/wilyTeam1224/` ; complétées : `maTeamB1` (liste, ouverture, « Für dich »), `legacy/App.jsx` l.20012, l.20076 | `team:wily_faden_1224` |
 | 3 | « Smart » : toutes les propositions au même endroit | onglet de la plateforme | `wilyPlattform1224/SmartReiter.jsx`, qui monte les pièces existantes (Ersatzpläne, bester Plan, Ein Ziel drei Pläne, Was wäre wenn, Folgen, Gelernt, Bericht, Entscheidungen), chacune avec sa clé | la même que le lot 1 |
-| 4 | Aufträge, Verlauf, Favoriten | onglets de la plateforme | `wilyPlattform1224/stil/` | la même |
+| 4 | Unterhaltung, Heute, Aufträge, Verlauf, Favoriten | onglets de la plateforme | `wilyPlattform1224/` : `AuftraegeReiter.jsx`, `AuftraegeNeben.jsx`, `daten/auftraege*.js`, `karteFolgt.js`, `stil/` ; une ligne corrigée dans `assistent/wilyAuftraege.js` (un « Ja » laissait deux lignes) | la même |
 | 1b | « Start » est la page d'accueil | première page après la connexion, et à chaque ouverture de l'app | `lib/roles.js` (`startAnsicht`, une condition), `wilyPlattform1224/index.js` (le code part en avance, une attente de nuit à la bonne taille) | `josan:wily_startseite_1224`, avec celle du lot 1 |
 
-Page d'accueil : le Mitarbeiter garde la sienne. Le choix personnel « direkt auf den Plan » passe avant. La Lage reste sous « Cockpit › Lage ».
+Page d'accueil : le Mitarbeiter garde la sienne. Le choix personnel « direkt auf den Plan » passe avant. La Lage reste sous « Cockpit › Lage ». Un lien (« Link kopieren », la ville, un code QR) ouvre toujours sa page : « Start » ne se montre pas et ne charge rien.
 `AssistentFrage.jsx` (S5) n'est pas modifié : la plateforme est un cadre AUTOUR de lui (`ohneKopf`, `ohneReiter`, `ohneKi`, `reiter`, `onReiter`, `startFrage`, `onAntwort`).
 Les nombres : la liste commune de la Lage (`smart/useLageListe.js`, `lageStand.js`, `zeilenWorte.js`) et le jour du métier (`smart/profil/tag.js`). Aucun second calcul ; chaque nombre ouvre ce qu'il compte ; pas lu = « Nicht gelesen: … », jamais 0.
 
@@ -73,12 +76,14 @@ Champ : pilule, 56 px au téléphone, texte 17 px, micro rond or 44 px. Coins : 
 
 ## 5. État
 
-| Lot | État (24.12., 21:40) |
+| Lot | État (24.12., 23:10) |
 |---|---|
-| 2 « Frag Wily » | **dans le train 36 : `eb96a6ec6b9` (`c4/frag-wily-1224`)** ; fini dans la vraie app, 390, 360 et 1440, clair et sombre, Mitarbeiter et Sakra, clavier ouvert ; 336 essais verts ; clé éteinte : Team identique à hier à l'octet (18 écrans) ; une petite suite arrive (retouches de `stil/`) |
-| 1 « Start » | dans la vraie app, vrais chiffres ; le nombre de « Bei dir » est celui de « Heute », de la Lage et de « Mein Überblick » (quatre profils) |
-| 1b page d'accueil | la connexion et chaque ouverture mènent à « Start » ; plus aucun saut à l'écran (mesuré 0,51 → 0,0008) ; reste : l'alléger au démarrage |
-| 3 « Smart » | vit sur les vrais calculs (bester Plan, Ersatzpläne, Entscheidungen, Bericht, Ein Ziel drei Pläne) |
-| 4 | la vraie conversation au bureau est en cours ; Aufträge avec la porte de S2 |
+| 1 « Start », 1b page d'accueil, 3 « Smart », 4 les autres onglets | **livrés ensemble : `64b616af1ff` (`c4/maquette-smart-wily-1224`), zug39-stand-2230 réuni** ; clés éteintes : l'app d'hier |
+| 2 « Frag Wily » | dans le train 37 ; MA-TELEFON : OUI ; la suite est dans la livraison ci-dessus : la flèche d'envoi avait perdu son image (un carré sombre), les valeurs ont leur colonne, le téléphone ne prend plus rien au paquet du bureau |
+| 5 | la fenêtre de Wily sur chaque module : ouverte sur le vrai Wochenplan (monde inventé), en correction : faire de la place au plan, champ libre sous les messages |
 
-Branches de code : `c4/frag-wily-1224` (lot 2), `c4/maquette-smart-wily-1224` (lots 1, 1b, 3, 4).
+**Mesuré dans la vraie app (monde inventé, 1440, deuxième et troisième ouverture)** : « Start » complet en scène visible en 1,3 à 1,7 s, dernier chiffre vers 4 s, aucun saut ; la Lage d'aujourd'hui paraît en 0,9 s et saute (0,06). À la connexion, « Start » demande trois fois moins de lectures que la Lage (Geschäftsführung 430 → 145). Son code est un paquet à lui (`geteilt-wily`, 91 Ko) : le premier paquet de l'app ne grossit que de quelques Ko.
+
+**Un ordre retiré** (« Rückgängig ») reste « Zurückgenommen » après une nouvelle connexion ; avant, « Aufträge » redisait « Ausgeführt », parce que seule la fenêtre ouverte le savait. Le livre des ordres le garde maintenant (`lib/assistent/auftraege.js`, `auftragZurueck`).
+
+Branches de code : `c4/frag-wily-1224` (lot 2), `c4/maquette-smart-wily-1224` (tout).

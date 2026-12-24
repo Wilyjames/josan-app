@@ -1,5 +1,12 @@
 # CSS-BUERO · reprise du 24.12., 12:07 (compte neuf) : ce qui suit est le plus neuf
 
+**24.12., 23:30 · Zwilling, la zone « Jetzt lösen » : PRÊT, `c4/buero-loesen-1224` @ 9f5272fd254** (sur c4/zug40-stand-2306, b4b08b21039). Images : `planspiel-direkt-1223/captures/loesen-1224/`.
+Feuilles : la ville `seite/stil-zz9-zz-loesen.css`, l'app `src/modules/smart/loesen1224.css` (clair, sombre, 390). Mêmes classes aux deux endroits :
+- `.loes` > `.loes-haupt` > un `button.loes-ja` (plein) + les autres `button.loes-weg` ; dessous `p.loes-w`, une phrase ; refus : `p.loes-w.nein`.
+- fait, à la même place : `.loes.fertig[role=status]` > `i`, `p` > `b` (« 6 Personen erinnert, 23:12 ») + `small` (les noms), `button.loes-weg` « Rückgängig ».
+- ligne : `div.loes-r` > la ligne d'aujourd'hui + `button.loes-z` ou, fait, `span.loes-s` « erinnert, 23:12 ». Pas de bouton dans un bouton. En cours : `aria-busy="true"`.
+- place : juste sous « Dran: … ». « Schließen » reste en bas.
+
 **PRÊT, dans « À poser » : `c4/bureau-tete-c-1224` @ e4b06f789d2** = 155e0d809b7 + 2caac606744 (Finanzen, la carte reste en haut) + production h176. Aucun conflit.
 - Styles et parcours : 664 essais verts, 0 rouge (les trois règles récrites tiennent). Modules nommés : environ 18 500 verts, un rouge déjà en production (ma-optionen-1219).
 - Fristketten de la Lage : plus de boîte au bureau, comme le 22.12. (COORD4). Dans le grand monde d'essai la liste est plus longue parce que l'app compte maintenant les Nachweise manquants : 464 Fristen au lieu de 35.

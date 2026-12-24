@@ -1,0 +1,52 @@
+// Z0 · 24.12.2026 — die Sätze, die das Konzept V5 wörtlich nennt, in der montierten App (erfundene Welt), jeder unter dem Profil seines Bereichs.
+//  Frage : die Antwort. Auftrag : die Karte vor dem « Ja » wird gelesen und verworfen, nie bestätigt. Nichts wird geschrieben.
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> [DIST=…] node scripts/z0-smart-v5/saetze.mjs <sortie.json> <fichier profil|phrase> [profil,…]
+import fs from "node:fs";
+import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+const [aus, datei, nur = ""] = process.argv.slice(2), je = new Map();
+for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const i = l.indexOf("|"), p = l.slice(0, i).trim(), q = l.slice(i + 1).trim(); if (i > 0 && q && (!nur || nur.split(",").includes(p))) je.set(p, [...(je.get(p) || []), q]); }
+//  KI=an : la demande à `assistent-ki` part vers la base de TEST, sous un compte d'essai (…invalid), comme scripts/ki-1224/messen.mjs (S5). Sans KI : le serveur du banc répond, l'IA est éteinte.
+const KI = process.env.KI === "an", REF = "sbiwnyrmfroabvnbjslj", URL_T = process.env.VITE_SUPABASE_URL_STAGING || "", APIKEY = process.env.VITE_SUPABASE_KEY_STAGING; if (KI && !URL_T.includes(REF)) throw new Error("seulement la base de TEST");
+let token = null, seit = 0, rufe = [];
+const anmelden = async () => {
+  if (token && Date.now() - seit < 40 * 60000) return token;
+  const r = await fetch(`https://api.supabase.com/v1/projects/${REF}/database/query/read-only`, { method: "POST", headers: { Authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`, "Content-Type": "application/json" }, body: JSON.stringify({ query: "select u.email from public.profiles p join auth.users u on u.id=p.id where p.drole='chefin' and p.aktiv is not false and u.email like '%.invalid' order by u.email limit 1" }) });
+  const [{ email }] = await r.json(), a = await fetch(`${URL_T}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: APIKEY, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: process.env.JOSAN_V10_KAMPAGNE_PASSWORT }) });
+  if (!a.ok) throw new Error(`Anmeldung ${a.status}`); token = (await a.json()).access_token; seit = Date.now(); return token;
+};
+if (KI) await anmelden();
+const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST, an: [], ...(process.env.SAAT ? { weltFertig: (db) => db.exec(fs.readFileSync(process.env.SAAT, "utf8")) } : {}) }), bericht = fs.existsSync(aus) ? JSON.parse(fs.readFileSync(aus, "utf8")).filter((x) => !je.has(x.p)) : [];
+const FELD = '[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])', KARTE = '[data-anker="assistent.befehl"]';
+for (const [p, saetze] of je) {
+  let s; try {
+    const ma = p === "ma"; s = await bank.sitzung({ drole: ma ? "mitarbeiter" : p, breite: ma ? 390 : 1440, hoehe: 900, planspiel: false });
+    if (KI) await s.page.route("**/functions/v1/assistent-ki", async (route) => {
+      const kopf = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }; if (route.request().method() === "OPTIONS") return route.fulfill({ status: 200, headers: kopf });
+      const t0 = Date.now(), r = await fetch(`${URL_T}/functions/v1/assistent-ki`, { method: "POST", headers: { apikey: APIKEY, Authorization: `Bearer ${await anmelden()}`, "Content-Type": "application/json" }, body: route.request().postData() || "{}" }).catch((e) => ({ status: 599, text: async () => JSON.stringify({ error: String(e.message) }) })), body = await r.text();
+      rufe.push({ status: r.status, ms: Date.now() - t0, d: body.slice(0, 300) }); return route.fulfill({ status: r.status, headers: kopf, contentType: "application/json", body });
+    });
+    const hin = async () => { if (!ma) await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); } await s.ruhig(15000, 900); };
+    await hin(); const ort = () => new URL(s.page.url()).pathname, daheim = ort();
+    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 1600) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
+    for (const q of saetze) {
+      const z = { p, q }; try {
+        if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();
+        const vor = await bild(), feld = s.page.locator(FELD).first(); rufe = []; await feld.fill(q); await feld.press("Enter"); const t0 = Date.now(); let b;
+        do { await s.page.waitForTimeout(150); b = ort() === daheim ? await bild() : null; }
+        while (b && b.kn === vor.kn && (b.n === vor.n && b.a === vor.a || /denkt nach|wird gelesen|wird geprüft|Ich schaue in den Zwilling|noch nicht gelesen. Kommt/.test(b.a) || !b.a) && Date.now() - t0 < (KI ? 20000 : 12000));
+        if (KI && b) { let alt = b, ruhe = 0; while (ruhe < 5 && Date.now() - t0 < 22000) { await s.page.waitForTimeout(200); if (ort() !== daheim) { b = null; break; } b = await bild(); ruhe = b.a === alt.a && b.kn === alt.kn && !/denkt nach/.test(b.a) ? ruhe + 1 : 0; alt = b; } }
+        z.ms = Date.now() - t0;
+        if (!b) { z.art = "schirm"; z.r = ort(); await s.page.waitForTimeout(600); z.r = ort(); }
+        else if (b.kn > vor.kn) { z.art = "karte"; z.r = b.k; const nein = s.page.locator('[data-anker="assistent.befehl.nein"]').last(); if (await nein.count()) await nein.click().catch(() => {}); await s.page.waitForTimeout(250); }
+        else if (b.n === vor.n && b.a === vor.a) { z.art = "nichts"; z.r = await s.page.evaluate(() => (document.querySelector('[data-anker="assistent.faden"], .ja-faden') || document.body).innerText.replace(/\s+/g, " ").slice(-400)); }
+        else { z.art = "antwort"; z.r = b.a; }
+      } catch (e) { z.art = "fehler"; z.r = String(e && e.message).slice(0, 200); }
+      if (rufe.length) z.ki = rufe; bericht.push(z); fs.writeFileSync(aus, JSON.stringify(bericht));
+    }
+    z_schreiben(s, p);
+  } catch (e) { bericht.push({ p, art: "fehler", r: String(e && e.message).slice(0, 300) }); }
+  try { await s?.zu?.(); } catch { /* rien */ }
+  fs.writeFileSync(aus, JSON.stringify(bericht));
+}
+function z_schreiben(s, p) { const w = (s.schreiben || []).filter((x) => !/zwilling_fakten_melden|messung|puls|gedaechtnis|verlauf|eventlog|app:ui|josan/i.test(JSON.stringify(x))); if (w.length) bericht.push({ p, art: "geschrieben", r: JSON.stringify(w).slice(0, 600) }); }
+await bank.zu?.(); process.exit(0);

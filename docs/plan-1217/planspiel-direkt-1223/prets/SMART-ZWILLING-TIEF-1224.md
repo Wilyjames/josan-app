@@ -90,7 +90,10 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - 24.12., 20:40 · Wily commence par le premier cas de la page ; « Mach das » partout où UN ordre est proposé, aussi tapé dans la ville ; véhicule seul ; T2 lot 4 (« … genehmige? ») : app @ 1630bc1248f, page @ 301f2225ede.
 - 24.12., 21:15 · « Mach das » après « Was wäre, wenn … ausfällt? » ; « Mach das » sans rien à faire se dit ; plus de « 0 Std. » : app @ 9123c76a810. Reste : véhicule seul et ordre d'un autre domaine à voir dans l'app montée ; voix réelle.
 - 24.12., 22:05 · « Wily löst » : un bouton après chaque réponse qui montre un problème, 252 sur 317 : app @ 53a4be10b82, clé `josan:loesung_knopf_1224` (AUS). La feuille « Übernehmen » est à FONCTIONS-1.
-
+- **23:25, e1e9db455f1 (base zug38-stand-2215)** : 317 réponses à problème sur 317 ont un bouton (avant 252). Vu dans l'app montée, monde inventé, onze profils : Urlaubskonto, Dokumente, Schicht, Leistungsnachweis, Entwurf, Lohn, Stundensatz, Fahrzeug, Führerschein, Panne, Rechnung, Entscheidung, Tankanfrage, Miete, Abweichung, Nachricht, Aufgabe : le bon écran s'ouvre, la ligne sous les yeux. « Ja, ausführen » appuyé jusqu'au bout pour trois ordres : Material nachbestellen, Kosten zuordnen, Frage an das LN-Management.
+- Pas vu, faute de cas dans le monde du banc (tests seulement) : Nachtrag, Projektanfrage, Reklamation, Maßnahme überfällig, Lohn-Klärung, Vorschuss, DATEV, Scan, Unterweisung, Ruhezeit, Material nicht erhalten.
+- Images (captures/stadt-sprechen-1224) : kn-blatt, liste-blatt, o-blatt, stadt-mach-das, einmal-390-langsam.
+- Reste vu en passant : « 1 Vorschuss-Antrag wartet auf Entscheidung » (lohn-f15) n'est pas compté comme problème par folgen.js, donc sans bouton.
 
 ### T2 · ZWILLING-SMART-2
 État des lieux (24.12., 17:05, lu dans `c4/zug25-stand-1620` ; rien lancé encore). Branche `c4/zwilling-smart-2-1224`, clé `zwilling:folgen_vor_geste_1224`.
@@ -352,3 +355,9 @@ Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une ép
 - Joué dans l'app montée, monde inventé : 390 JA, 390 EILT (cloche comprise), 1440 JA, 1440 NEIN, Unterkunft à 1440, 390 et 360 : tout juste. 560 fichiers d'essais voisins et 18 de garde : aucun rouge neuf (les rouges sont ceux du train 38 et de l'historique court de ma copie).
 - Pas prouvé : la cloche par la table `notifications` de la production (le banc la garde ailleurs) ; la règle TÜV dans l'app montée (essais seulement).
 - Images : `bilder-ZWILLING-SMART-3/lot6d/`. Plan « sans bureau ouvert » : `SMART3-OHNE-BUERO-PLAN-1224.md`.
+
+## T5 lot 6e et T3 « la nuit au serveur », à blanc (ZWILLING-SMART-3, 24.12., 23:20) : 51c6b6022bd, base zug39-stand-2230. Pas en ligne.
+- **6e** (MA-TELEFON, CSS-BUERO, Z1) : la carte « Ersatz jetzt entscheiden » nomme le remplaçant, le lieu, l'heure ; bouton « Ansehen » ; après « Nicht einsetzen » : « Nicht eingesetzt. Wily setzt hier niemanden ein. » ; la phrase de la feuille n'a plus de cadre ; « Wily hat heute … » ; le signal `ersatz_eilt` a son nom. Images : `bilder-ZWILLING-SMART-3/lot6e/`.
+- **La nuit au serveur** : fonction de bord `zwilling-nacht` (0,6 Mo), clé `zwilling:nacht_server_1224` éteinte, migration 20261224015900. Un appel = une tranche. Elle n'écrit jamais dans le plan. Sur le monde du banc, elle trouve les mêmes plans que l'app montée (13 pannes sur 13). Mesure à blanc : `{"messen": true}` avec la clé service.
+- Moins lourd qu'écrit plus haut : sans le catalogue des Abläufe et avec 7 semaines au lieu de 26, l'entrée passe de 1,14 Mo à environ 0,16 Mo, un jour de 13 pannes de 3,1 s à environ 1,1 s de processeur, au même résultat.
+- Pas prouvé : le temps chez Supabase, une vraie grande semaine, l'appel par pg_cron et pg_net. À faire par COORD sur le projet de test.

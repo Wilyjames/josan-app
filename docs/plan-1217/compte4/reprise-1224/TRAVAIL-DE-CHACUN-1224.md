@@ -34,6 +34,14 @@
 | A6 | congés pris en trop : le dire, geste par personne |
 | K7 | listes en retard (k436, c15, smart-ki, abläufe) |
 
+## 23:55 — état et base (COORD)
+- **Production : train 39** (« Start », Kraftstoff, Pfändung/VMA, Vertretung Büro). **Train 40** : construction en cours (`zug40b-1224`) ; la première a échoué, un Worker en appelait un autre en cercle (corrigé, essai de garde `arbeiter-ohne-datenbank-1224`).
+- **Train 41 : base `c4/zug41b-stand-2345`** (remplace `zug41-stand-2326`). Contient le contrat « lösen » (1fef253245f), Z1 rappels, FONCTIONS-1 geld, S2, A1 plan, S5 « l'IA d'abord », SMART-1/2/3, JUMEAU-1/2/3, Z2, Z3, Z4, A4, FONCTIONS-2, Z0.
+- Il attend : LOTS-VILLE (noms + couleurs, puis boutons) et JUMEAU-1 (canal, `beleg`, `ln`). Rien d'autre ne le retient.
+- **Migrations posées test + production** : 015400, 015600, 016000, 016100. Nuit de SMART-3 = 015900 (TEST seulement). **Prochain libre : 20261224016200.**
+- Synchronisation : à chaque sha et à chaque train posé, plus de rythme fixe (mot du Chef).
+- Pas de Lookbehind dans le code de l'app (un trouvé dans rsKraftExtra.js, corrigé).
+
 ## Numéros de migration, une seule vérité
 010000 Z1 posée · 010100 Z1 (oeffnung_teil) · 010200 MA-3 · 010400, 010500 Z0 (droits 6, 7) · 010600 Z0 posée · 010700 A4 posée · 010800, 010900 Z1 · 011000 A1 · 011100 SMART-3 · 011200 Z1 · 011300 A4 · 011400 MA-3 (réserve) · 011500 JUMEAU-2 (messung_leer, PAS 010700) · 011600 Z3. **Prochain libre : 20261224011700.**
 
@@ -121,3 +129,10 @@
 - **Tableaux larges au téléphone** : ils restent des tableaux qui glissent dans leur boîte (22.12. et 24.12. au matin), pas de cartes.
 - **Wily, examen de Z0** : 960 phrases neuves, 20 % justes, 45 % fausses, IA éteinte. Tranché : l'IA comprend d'abord (S5), les règles vérifient ; les cartes dangereuses d'abord (S2) ; catalogue en un fichier (S1).
 - **Base des lots neufs : `c4/zug38-stand-2215`.** Numéros : 014900 SMART-3 · 015000, 015100 Z1. **Prochain libre : 20261224015200.**
+
+## COORD, 24.12. 23:05
+- EN PRODUKTION : Zug 38 (22:51, 460c877caa3), Schalter an : loesung_knopf, unterkunft:papierkorb, ma:plan_geoeffnet, glocke_eigene_kopie, kopien_zusammen, zahl_oeffnet ; lohnkosten-rechnen neu.
+- IN ARBEIT : Hotfix Seitenleiste (Bild des Chefs, genau dieser Verlauf), danach Zug 39 = c4/zug39-stand-2258 @ 3f05b9a66ff (« Start », Kraftstoff-Entscheidungen, Sicherheit Z0, Pfändung, Vertretung im Büro, Wochenplan zu zweit, SMART-2 Los 20, SMART-3 6d, Stimme, MA-1).
+- NEUE BASIS für alle : c4/zug39-stand-2258.
+- Migrationen gestellt (Test + Produktion) : 012000, 013400, 013500, 015200, 015300. Vergeben : 015400 Z4, 015500 Z1, 015600 Z4. Nächste freie : 20261224015700.
+- Zug 40 wartet auf : A5, LOTS-VILLE (c72d1308e66 + 374dc65e7fc + Simulation), MA-TELEFON, S5 (KI), MAQUETTE Los 5, Z4 krank_sofort, A1/A4 zwei Garden.
