@@ -5,6 +5,11 @@ import { berlinTag } from "../../../lib/dates.js";
 import { Teil, Marke } from "../premium/leitstandBausteine.jsx";
 import { lnKarteAn, lnKarteLesen } from "./modell.js";
 
+// MA-TELEFON 24.12 : les semaines en lignes alignées (semaine à gauche, médiane à droite, l'arrivée dessous) au lieu d'une liste à puces
+const LNRK_CSS = ".lnrk{border-top:1px solid var(--linie-weich)}.lnrk>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:650;color:var(--tinte);cursor:pointer;list-style:none}.lnrk>summary::-webkit-details-marker{display:none}"
+  + ".lnrk>summary::after{content:\"\";margin-left:auto;margin-right:.25rem;width:.5rem;height:.5rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg)}.lnrk[open]>summary::after{transform:rotate(225deg)}"
+  + ".lnrk>ul{margin:0;padding:0;list-style:none}.lnrk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;padding:.625rem 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-md);color:var(--tinte);font-variant-numeric:tabular-nums}.lnrk li>small{grid-column:1/-1;font-size:var(--fs-sm);color:var(--tx-muted)}";
+
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
@@ -39,9 +44,10 @@ export function LnRuecklaufBild({ b }) {
           </ul>
           {b.korrigiertText ? <p className="zpl-leise">{tt(b.korrigiertText)}</p> : null}
           {b.wochen.length ? (
-            <details data-ln-wochen="">
+            <details className="lnrk" data-ln-wochen="">
+              <style>{LNRK_CSS}</style>
               <summary>{`${tt("Je Leistungswoche")} (${b.wochen.length})`}</summary>
-              <ul style={{ margin: "0.5rem 0 0", paddingInlineStart: "1.25rem" }}>{b.wochen.map((w) => <li key={w.montag} data-ln-woche={w.montag}><b>{w.kw}</b>{`: ${tt(w.satz)}`}</li>)}</ul>
+              <ul>{b.wochen.map((w) => <li key={w.montag} data-ln-woche={w.montag}><b>{w.kw}</b><span>{tt(w.medianText)}</span><small>{tt(w.eingang)}</small></li>)}</ul>
             </details>
           ) : null}
         </>

@@ -22,6 +22,8 @@ export function lnKarteBild(roh, { heute, karte = schalterAn } = {}) {
   const r = lnRuecklauf(roh, { heute }), l = lernenLn({ ln: roh }, { karte });
   const wochen = l.gelesen && l.ln && l.ln.gelesen ? l.ln.wochen.slice(-WOCHEN_OBEN).reverse().map((w) => ({
     montag: w.montag, kw: `KW ${String(w.woche).padStart(2, "0")}/${w.jahr}`,
+    medianText: typeof w.medianTage === "number" ? `Median ${tageText(w.medianTage)}` : "",
+    eingang: `${w.empfangen} von ${mehr(w.stuecke, "Nachweis", "Nachweisen")} eingegangen`,
     satz: `${mehr(w.stuecke, "Nachweis", "Nachweise")}, ${w.empfangen} eingegangen${typeof w.medianTage === "number" ? `, Median ${tageText(w.medianTage)}` : ""}${w.ohneEmpfang ? `, ${w.ohneEmpfang} ohne Eingang` : ""}`,
   })) : [];
   return {
