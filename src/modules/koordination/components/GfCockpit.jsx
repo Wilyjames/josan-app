@@ -688,7 +688,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
 
       {/* Dashboard par Mitarbeiter */}
-      <SecFalte data-anker="gf.ma-dashboard"
+      <SecFalte offen data-anker="gf.ma-dashboard"
         kopf={<><span className="sec-n">{secIkone("👥")}</span>
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({zahlOderStrich(dash.length)})</span></>}>
         <div className="sec-b">
