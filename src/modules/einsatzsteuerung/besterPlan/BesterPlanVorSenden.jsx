@@ -98,5 +98,7 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
     } catch (e) { toast(e && e.message ? e.message : String(e), "err"); }
   };
   const um = (nr) => setAus((a) => { const n = new Set(a); if (n.has(nr)) n.delete(nr); else n.add(nr); return n; });
-  return <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} />;
+  // un geste de « noch zu klären » ouvre l'écran de l'app où il se fait ; l'app juge le droit (suche/ziel.js)
+  const geste = async (view) => { try { (await import("../../suche/ziel.js")).zuSchirm(view, ""); } catch (e) { toast(e && e.message ? e.message : String(e), "err"); } };
+  return <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} onGeste={geste} />;
 }

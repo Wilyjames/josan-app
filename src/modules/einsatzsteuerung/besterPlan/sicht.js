@@ -3,12 +3,34 @@
 //  (optimum/zwillingModell.js : le calcul de « Der beste Plan » du Zwilling). PUR : rien n'est recalculé ici, aucun
 //  deuxième moteur ; les heures et le titre sont ceux du moteur, mot pour mot.
 // ============================================================
+import { funktionsName } from "../../../lib/funktionen.js";
 const L = (x) => (Array.isArray(x) ? x : []);
 const txt = (x) => (x == null ? "" : String(x)).trim();
 const gross = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 /** Les profils que la feuille « Übernehmen » connaît (planspielFassung/geste/vertrag.js, PROFILE) : jamais la paie. */
 const PROFILE = ["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"];
 const ORT = /^([^|]{3,40})\|(\d{1,3})\|([0-6])$/;
+
+/** La phrase d'un pas, telle que le moteur l'écrit : « 200 HELFER auf „Ort“, Fr 25.12.2026, 07:00–15:00 Uhr ». → ses morceaux, ou null. */
+const PAS = /^(.*?)\s*(?:auf|für)\s*„([^“]+)“,\s*(\S+)\s+(\d{2}\.\d{2}\.)\d{4},\s*(\d{2}):(\d{2})–(\d{2}):(\d{2})\s*Uhr/;
+const uhr = (h, m) => (m === "00" ? h : `${h}:${m}`);
+export function pasLesen(text) {
+  const m = PAS.exec(txt(text)); if (!m) return null;
+  return { was: m[1].trim(), ort: m[2], tag: `${m[3]} ${m[4]}`, zeit: `${uhr(m[5], m[6])}–${uhr(m[7], m[8])} Uhr` };
+}
+/** « 200 HELFER » → « Helfer » : le nom de la fonction, sans son numéro. */
+export function funktionOhneNummer(was) {
+  const m = /^(\d{2,4})\s+(.*)$/.exec(txt(was)); if (!m) return txt(was);
+  return funktionsName(m[1]) || m[2];
+}
+/** Ce qui reste à confirmer, en mots simples, avec le geste quand l'app en a un. */
+function klaerung(t, wer) {
+  const s = txt(t), vor = (wer || "").split(" ")[0] || "die Person";
+  if (/kein Bett/.test(s)) return { text: `Für ${wer || "die Person"} ist noch kein Bett gefunden.`, geste: { label: "Bett suchen", view: "unterkunft" } };
+  if (/Verfügbarkeit nicht erklärt|nicht zugesagt/.test(s)) return { text: `${wer || "Die Person"} hat noch nicht zugesagt. Die Anfrage geht mit „Plan senden“ hinaus.`, geste: null, kurz: `${vor} fragen` };
+  if (/Nachweis/.test(s)) return { text: `${wer ? `${wer}: ` : ""}Der Nachweis für diese Funktion ist noch nicht geprüft.`, geste: null };
+  return { text: `${wer ? `${wer}: ` : ""}${s.charAt(0).toUpperCase()}${s.slice(1)}${/[.!?]$/.test(s) ? "" : "."}`, geste: null };
+}
 
 /** id → nom, depuis les Stammdaten lues par l'app ; « name:… » : une personne sans fiche, son nom est dans l'id. */
 export function namenAus(stand) {
@@ -38,8 +60,27 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
   const titel = gross(txt(titelVon(o))).replace(/\.$/, "");
   const schritte = L(o.schritte).map((s, i) => ({ nr: i, text: txt(s.text), person: s.personId != null ? name(s.personId) : "", fahrzeug: s.fahrzeugId != null ? fahrzeug(s.fahrzeugId) : "",
     offen: L(s.zuBestaetigen).map(txt).filter(Boolean), schichtId: txt(s.schichtId), personId: s.personId != null ? txt(s.personId) : "", fahrzeugId: s.fahrzeugId != null ? txt(s.fahrzeugId) : "" }));
-  return { art: "besser", gerettet: o.stunden.gerettet, titel, satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
-    schritte, fehlt: L(o.handarbeit).map((h) => ({ text: txt(h.text), profil: txt(h.profil) })).filter((h) => h.text) };
+  const fehlt = L(o.handarbeit).map((h) => ({ text: txt(h.text), profil: txt(h.profil) })).filter((h) => h.text);
+  // UNE LIGNE PAR PERSONNE ET PAR JOUR (pas par ressource) : la personne qui entre, son lit, le véhicule qu'elle conduit.
+  const je = new Map(), klaeren = [], gesehen = new Set();
+  const merken = (k) => { const key = `${k.text}|${k.geste ? k.geste.view : ""}`; if (!gesehen.has(key)) { gesehen.add(key); klaeren.push(k); } };
+  for (const s of schritte) {
+    const p = pasLesen(s.text), id = `${s.schichtId}|${s.personId || `fz:${s.fahrzeugId}`}`;
+    if (!je.has(id)) je.set(id, { id, nrs: [], tag: p ? p.tag : "", zeit: p ? p.zeit : "", ort: p ? p.ort : "", wer: s.person || s.fahrzeug || "", tut: [] });
+    const z = je.get(id); z.nrs.push(s.nr);
+    const tut = s.fahrzeugId ? `${s.person ? "fährt" : "Fahrzeug"} ${s.fahrzeug || ""}`.trim() : !p ? s.text : /^Bett suchen/.test(s.text) ? "Bett suchen" : /^Bett/.test(s.text) ? "Bett ist frei" : `springt ein als ${funktionOhneNummer(p.was)}`;
+    if (!z.tut.includes(tut)) z.tut.push(tut);
+    for (const t of s.offen) for (const teil of t.split(/;\s*/)) merken(klaerung(teil, s.fahrzeugId ? s.fahrzeug : s.person));
+  }
+  // « Zuerst die Abwesenheit eintragen » : pour qui (la personne remplacée, dans les gestes du moteur), et le bouton
+  const abwesend = [...new Set(L(o.aktionen).map((a) => txt(a && a.werte && a.werte.abwesender)).filter(Boolean))];
+  for (const h of fehlt) {
+    if (/^Zuerst die Abwesenheit eintragen/.test(h.text)) merken({ text: abwesend.length ? `Zuerst die Abwesenheit von ${abwesend.join(" und ")} eintragen. Sonst nimmt die App den Ersatz nicht an.` : h.text, geste: { label: "Abwesenheit eintragen", view: "abwesenheiten" } });
+    else if (/^Unterkunft suchen/.test(h.text)) { if (![...gesehen].some((k) => k.endsWith("|unterkunft"))) merken({ text: h.text, geste: { label: "Bett suchen", view: "unterkunft" } }); }
+    else merken({ text: h.text, geste: null });
+  }
+  return { art: "besser", gerettet: o.stunden.gerettet, zahl: `+${o.stunden.gerettet}`, titel, satz: `Besserer Plan möglich: ${o.stunden.gerettet} mehr besetzt.${titel ? ` ${titel}.` : ""}`,
+    schritte, fehlt, zeilen: [...je.values()], klaeren };
 }
 
 /**
@@ -54,8 +95,9 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
   const woche = new Map(L(o.woche).map((x) => [txt(x.schichtId), x]));
   const bauVon = (s) => { const m = /„([^“]+)“/.exec(s.text), z = woche.get(s.schichtId); return txt(m ? m[1] : z && z.baustelle); };
   const je = new Map(), offen = [];
+  const weg = new Set(L(sicht.zeilen).filter((z) => aus.has(z.id)).flatMap((z) => z.nrs));   // une ligne décochée emporte tous ses pas
   for (const s of sicht.schritte) {
-    if (aus.has(s.nr) || !s.schichtId) continue;
+    if (aus.has(s.nr) || weg.has(s.nr) || !s.schichtId) continue;
     if (!ORT.test(s.schichtId)) return null;
     const z = woche.get(s.schichtId), bau = bauVon(s);
     if (!bau) return null;
@@ -78,7 +120,8 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
     for (const t of s.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${s.person}: ${t}`, text: `${s.person}: ${t}` });
   }
   for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text });
-  const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug);
-  if (!schichten.length && !offen.length) return null;
-  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.satz, stand, schichten, offen };
+  const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
+  const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
+  if (!schichten.length) return null;
+  return { kanal: "josan-planspiel", v: 1, art: "uebernehmen", ruf, titel: `Besserer Plan: ${sicht.titel}`.slice(0, 120), grund: sicht.satz, stand, schichten, offen: bleibt };
 }

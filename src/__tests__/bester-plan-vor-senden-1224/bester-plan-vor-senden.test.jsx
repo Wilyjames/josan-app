@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement as h } from "react";
-import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../modules/einsatzsteuerung/besterPlan/sicht.js";
+import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus, pasLesen, funktionOhneNummer } from "../../modules/einsatzsteuerung/besterPlan/sicht.js";
 import BesterPlanVorSenden, { BesterPlanZeile, montagHeute } from "../../modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { besterPlanVorSendenSetzen, besterPlanVorSendenAn, BESTER_PLAN_VOR_SENDEN } from "../../modules/einsatzsteuerung/besterPlan/schalter.js";
 import { wahlLesen } from "../../modules/planspielFassung/geste/vertrag.js";
@@ -45,6 +45,36 @@ describe("le meilleur plan avant « Plan senden » · la phrase (sicht.js)", () 
     expect(besterPlanSicht(V({ lage: { danach: { minutenOffen: 0 } } }), porten)).toBeNull();
     expect(besterPlanSicht({ gelesen: false, grund: "Der Wochenplan ist nicht gelesen.", optionen: [] }, porten)).toBeNull();
     expect(besterPlanSicht(null, porten)).toBeNull();
+  });
+});
+
+describe("le meilleur plan avant « Plan senden » · ce que la carte reçoit (ordre COORD, 24.12. 16:53)", () => {
+  const mitAktion = () => { const v = V(); v.optionen[0].aktionen = [{ id: "a1", art: "ersatz", werte: { abwesender: "Dario Fern", ersatz: "Ida Beispiel" } }]; v.optionen[0].handarbeit.unshift({ text: "Zuerst die Abwesenheit eintragen. Sonst nimmt die App den Ersatz nicht an.", profil: "verwaltung" }); return v; };
+  it("⑨ le chiffre fort à part, la phrase sans le chiffre", () => {
+    const s = besterPlanSicht(V(), porten);
+    expect(s.zahl).toBe("+22,5 Std."); expect(s.titel).toBe("1 Person springt ein, 1 Fahrzeug wechselt");
+  });
+  it("⑨ une ligne par personne et par jour, pas par ressource ; la fonction sans son numéro ; l'heure courte", () => {
+    const s = besterPlanSicht(V(), porten);
+    expect(s.zeilen.map((z) => [z.tag, z.zeit, z.ort, z.wer, z.tut])).toEqual([
+      ["Fr 25.12.", "07–15 Uhr", "Beispielhausen Bf", "Ida Beispiel", ["springt ein als Helfer", "Bett suchen"]],
+      ["Mo 21.12.", "07–15 Uhr", "Beispielhausen Bf", "Linus Muster", ["fährt XX-UE 101"]]]);
+    expect(s.zeilen[0].nrs).toEqual([0, 1]);
+    expect(pasLesen("150 SA auf „Ort Eins“, Di 22.12.2026, 21:30–06:00 Uhr")).toEqual({ was: "150 SA", ort: "Ort Eins", tag: "Di 22.12.", zeit: "21:30–06 Uhr" });
+    expect(funktionOhneNummer("999 UNBEKANNT")).toBe("UNBEKANNT"); expect(funktionOhneNummer("Fahrzeug")).toBe("Fahrzeug");
+  });
+  it("⑨ « noch zu klären » : une seule liste, chaque chose une fois, en mots simples, avec son geste ; l'absence dit pour qui", () => {
+    const s = besterPlanSicht(mitAktion(), porten), texte = s.klaeren.map((k) => k.text);
+    expect(texte).toEqual(["Ida Beispiel hat noch nicht zugesagt. Die Anfrage geht mit „Plan senden“ hinaus.", "Für Ida Beispiel ist noch kein Bett gefunden.",
+      "Zuerst die Abwesenheit von Dario Fern eintragen. Sonst nimmt die App den Ersatz nicht an.", "Nur für die Lohnbuchhaltung."]);   // « Unterkunft suchen … » du moteur : déjà dit par le lit
+    expect(s.klaeren.map((k) => k.geste && k.geste.label)).toEqual([null, "Bett suchen", "Abwesenheit eintragen", null]);
+    expect(s.klaeren.map((k) => k.geste && k.geste.view)).toEqual([null, "unterkunft", "abwesenheiten", null]);
+  });
+  it("⑨ une ligne décochée emporte tous ses pas, et ce qui n'était dit que pour elle", () => {
+    const v = V(), s = besterPlanSicht(v, porten), g = gesteAus(v, s, { ruf: "r9", aus: new Set([s.zeilen[0].id]) });
+    expect(g.schichten.map((x) => x.id)).toEqual([S2]);
+    expect(g.offen.filter((x) => x.profil === "einsatzleiter")).toEqual([]);
+    expect(gesteAus(v, s, { ruf: "r10", aus: new Set(s.zeilen.map((z) => z.id)) })).toBeNull();
   });
 });
 
