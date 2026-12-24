@@ -1,0 +1,42 @@
+// planspiel:bisher_orte_1224 — les endroits de l'ancienne ville s'ouvrent depuis la nouvelle (einstieg/bisher.js). Page : seite/bisherige.js.
+// Sans navigateur : un document de poche qui ne connaît que les sélecteurs de bisher.js. Le vrai parcours : scripts/planspiel-direkt-1223/bisherige.mjs.
+import { describe, expect, it, vi } from "vitest";
+import { ORTE, bisherOeffnen, stelleVon } from "../bisher.js";
+
+const gleich = () => Promise.resolve(), an = () => true;
+const el = (o) => ({ textContent: "", firstElementChild: null, getClientRects: () => [1], scrollIntoView: vi.fn(), click: vi.fn(), className: "", getAttribute: () => null, dispatchEvent: vi.fn(), ...o });
+/** { titel: [...], knoepfe: [...], orte: { g7: el } } ; l'ancienne ville n'existe qu'après le clic sur le bouton. */
+function welt({ titel = [], knoepfe = [], orte = {}, knopf = true } = {}) {
+  let alt = false; const f = { PL_BEREIT: false, MouseEvent: class { constructor(art, o) { Object.assign(this, { type: art }, o); } } };
+  const k = el({ click: vi.fn(() => { alt = true; f.PL_BEREIT = true; }) });
+  const tor = { querySelector: (s) => (s === ".ps1215" && alt ? el({}) : null),
+    querySelectorAll: (s) => (!alt ? [] : s === "button" ? knoepfe : s.startsWith("[data-o=") ? [orte[s.slice(9, -2)]].filter(Boolean) : s.startsWith("[data-geste=") ? [] : titel) };
+  f.document = { querySelector: (s) => (s === ".pfh" ? null : s === ".ps1215-tor" ? tor : knopf ? k : null) };
+  return { f, k, tor };
+}
+
+describe("ouvrir un endroit de l'ancienne ville", () => {
+  it("clé éteinte, endroit inconnu ou bouton absent : la nouvelle ville reste, et la page apprend pourquoi", () => {
+    const { f, k } = welt(); expect(bisherOeffnen("pilot", f, { an: () => false })).toBe("ziel_ungueltig");
+    for (const x of ["gibt_es_nicht", "constructor", "", null]) expect(bisherOeffnen(x, f, { an })).toBe("ziel_ungueltig");
+    expect(bisherOeffnen("pilot", welt({ knopf: false }).f, { an })).toBe("ziel_ungueltig"); expect(k.click).not.toHaveBeenCalled();
+  });
+  it("un titre : l'ancienne ville s'ouvre et l'amène en haut de l'écran", async () => {
+    const t = el({ textContent: " Rundgang  der Prüfungen " }), { f, k } = welt({ titel: [t] });
+    expect(bisherOeffnen("pruefungen", f, { an, warten: gleich })).toBe(""); expect(await bisherOeffnen.lauf).toBe("");
+    expect(k.click).toHaveBeenCalledTimes(1); expect(t.scrollIntoView).toHaveBeenCalled();
+  });
+  it("un lieu de la carte et un bouton sont touchés, comme par la personne", async () => {
+    const g = el({}), q = el({ textContent: "Quartiere" }), { f } = welt({ orte: { g7: g }, knoepfe: [q] });
+    bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(g.dispatchEvent.mock.calls[0][0].type).toBe("click");
+    bisherOeffnen("quartiere", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(q.click).toHaveBeenCalled();
+  });
+  it("une pièce restée ouverte se ferme d'abord : retour à la carte par son bouton", async () => {
+    const orte = {}, g = el({}), z = el({ textContent: "← Zurück", click: vi.fn(() => { orte.g7 = g; z.getClientRects = () => []; }) }), { f } = welt({ orte, knoepfe: [z] });
+    bisherOeffnen("kennzahlen", f, { an, warten: gleich }); expect(await bisherOeffnen.lauf).toBe(""); expect(z.click).toHaveBeenCalledTimes(1); expect(g.dispatchEvent).toHaveBeenCalled();
+  });
+  it("ce qui n'est pas visible n'est pas pris ; chaque endroit de la page est connu ici", () => {
+    const { tor, k } = welt({ titel: [el({ textContent: "Pilot der V2", getClientRects: () => [] })] }); k.click();
+    expect(stelleVon(ORTE.pilot, tor)).toBe(null); expect(Object.keys(ORTE).sort()).toEqual(["abwaegen", "ergebnis", "josan", "kennzahlen", "liste", "motor", "pilot", "pruefungen", "quartiere", "stadt", "steuerpult", "tausch", "verdikte", "vergleich"]);
+  });
+});
