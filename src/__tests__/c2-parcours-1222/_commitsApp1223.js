@@ -33,6 +33,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "e1d03fdfe0e2340a1b07e1cf21bc81609f1f9288",   // MA-3 24.12 : ligne 3039, l'ordre des deux
   "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
   "785efcfa2c1fc75f9aef2011f3afd5fcb2a9647d",   // MA-3 : les fenêtres de Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter et Disposition ne disent plus 
