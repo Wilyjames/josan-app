@@ -13,12 +13,13 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".v2e-karte>ul"];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). Une ombre au bas de la boîte, la même partout.
  *  Elle suit le défilement : rien à défiler ou arrivé au bout, elle n'est pas là. Un navigateur qui ne sait pas suivre le défilement la garde sur les seules longues listes. */
 const BOXEN = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN];
 const LANGE = `:is(.kf-liste,.zvh-liste,${LISTEN.join(",")})${LANG}`;
 const SCHATTEN = 'content:"";display:block;position:sticky;bottom:var(--lb-unten,0px);left:0;z-index:3;flex:none;grid-column:1/-1;width:100%;height:0;margin:0;padding:0;border:0;pointer-events:none;box-shadow:0 0 14px 7px var(--lb-schatten),-20px 0 14px 7px var(--lb-schatten),20px 0 14px 7px var(--lb-schatten)';
+/* « Fahrten je Fahrzeug » : chaque véhicule garde sa propre boîte. Une boîte de plus autour ne montrait qu'un véhicule à la fois, et défilait dans une autre qui défile. */
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
