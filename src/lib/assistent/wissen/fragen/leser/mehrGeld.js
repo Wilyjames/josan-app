@@ -140,7 +140,7 @@ function lvAntwort(x) {
   }
   const s = S[0], n = projektName(s.p), ende = datum(s.p.zeitraum && s.p.zeitraum.bis), positionen = [...s.voll, ...s.knapp].map(posZeile), stunden = s.h.soll == null ? [] : [{ text: sollSatz(s.p, s.h).replace(/\.$/, ""), ziel: PRO }];
   if (art === "budget") {
-    const B = s.g.stand, soll = B.gesamt > 0 ? B.gesamt : s.g.lv.summe, weg = s.g.abgerufen.wert;
+    const B = s.g.stand, soll = B.basis > 0 ? B.gesamt : 0, weg = s.g.abgerufen.wert;
     if (!(soll > 0)) return satz(`${n}: Es ist kein Budget eingetragen.`, stunden, { ziel: PRO, grenze: stunden.length ? "In Stunden kann ich es sagen, in Euro nicht." : "" });
     if (B.ohnePreis && !s.g.abgerufen.lv) return satz(`${n}: Wie viel vom Budget weg ist, lässt sich nicht sagen. Es fehlen die Preise im Projekt.`, stunden, { ziel: PRO });
     const q = weg / soll * 100, rest = summe([soll, -weg]), prozent = `${zahl(Math.abs(100 - q), 0)} Prozent`;
