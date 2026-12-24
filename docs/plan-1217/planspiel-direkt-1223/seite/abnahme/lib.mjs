@@ -12,7 +12,7 @@ const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [3
 /** Der Name auf dem Bildschirm und sein Wesfall (name.py): Eine Probe, die einen Satz mit dem Namen sucht, nimmt ihn von hier. */
 export const NAME = (m => (m ? [m[1], m[2]] : ['', '']))(fs.existsSync(path.join(WURZEL, 'name.py')) && /WORT, WESFALL(?:, WEN)? = '([^']+)', '([^']+)'/.exec(fs.readFileSync(path.join(WURZEL, 'name.py'), 'utf8')));
 /** Ein Satz der Quellen („im Planspiel“), so wie er gebaut dasteht: mit dem Namen und dem richtigen Artikel aus name.py. Die Probe schreibt also nie einen eigenen Satz über den Namen. */
-export const mitName = t => execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import name; sys.stdout.write(name.setzen(sys.argv[2]))', WURZEL, t], { encoding: 'utf8' });
+export const mitName = t => execFileSync('python3', ['-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import name; sys.stdout.write(name.setzen(sys.argv[2]))', WURZEL, t], { encoding: 'utf8' });
 const DIREKT = process.env.PS_DIREKT || '', APP_URL = DIREKT ? '' : process.env.PS_APP_URL || '', APP_DATEN = APP_URL || DIREKT ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
 export const direktDa = !!DIREKT;
 /** In der App heißt die „Kopie“ des Entwurfs „Lesung“ (direkt-bauen.py, WORTE). Diese Proben vergleichen mit den Sätzen des Hefts: Hier kommen die Worte der Seite zurück in die der Kopie. */
