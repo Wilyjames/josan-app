@@ -7,6 +7,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
+import { kostenFuerSetzen } from "../fuhrpark/kostenFuer1224.js";
 import { ksAuswertung } from "../kraftstoff/ksAuswertung.js";
 
 const FELDER = Object.freeze({
@@ -21,12 +23,21 @@ export function wortZiel(x, darf = () => true) {
 }
 /** « 21.12-27.12.26 » → « 21.12. bis 27.12.26 ». */
 const wocheWort = (tag) => clean(tag).replace(/^(\d\d\.\d\d)\.?-/, "$1. bis ");
-/** Die Wochen-Tabelle liegt im Kraftstoff hinter « Auswertung » : ein Reiter im Kopf des Bereichs, ohne den neuen Kopf ein Knopf. */
-const auswertungAuf = (doc) => { const z = ksAuswertung(); if (z && z.oeffnen) { z.oeffnen(); return true; } const k = doc.querySelector('[data-anker="kraftstoff.auswertung"]'); if (k) k.click(); return !!k; };
+/** Der Name in der Liste (KostenEintragen.jsx) : ein Fahrzeug ohne Kosten öffnet « ＋ Kfz-Kosten » mit diesem Fahrzeug ; jeder andere Eintrag hat schon seine Zeile. `merken` : kostenFuer1224.js#kostenFuerSetzen */
+export function eintragZiel(e, merken = kostenFuerSetzen) {
+  if (e.art !== "fahrzeug") return { feld: zeileSelektor(e.id) };
+  merken(e.id); return { feld: '[data-anker="fuhrpark-kfzkosten-erfassen"] [data-ziel-feld="betrag"]', oeffner: '[data-anker="fuhrpark-kfzkosten-neu"]' };
+}
+/** Die Wochen-Tabelle liegt im Kraftstoff hinter zwei Reitern : « Auswertung » (im Kopf des Bereichs ; ohne den neuen Kopf ein Knopf), dann « Verlauf & Bericht ». true : die Tabelle kommt. */
+const wochenTabelleAuf = (doc) => {
+  const v = doc.querySelector('[data-anker="kraftstoff.verlauf"]'); if (v) { v.click(); return true; }
+  const z = ksAuswertung(), k = doc.querySelector('[data-anker="kraftstoff.auswertung"]'); if (z && z.oeffnen) z.oeffnen(); else if (k) k.click();
+  return false;
+};
 /** Die Einträge hinter Wort und Klammer, wo man nicht hier, sondern in seinem Feld einträgt. [] : keine Liste, das Wort führt zum Schirm. */
 export function zielListe(x, t = (s) => s) {
   if (x.key === "lohnsatz") return (x.personen || []).map((p) => ({ id: p.id, name: p.name, view: "loehne", ziel: { genau: true, name: p.name }, feld: `[data-lohnfeld="${p.id}:std"]` }));
-  if (x.key === "kraftstoff") return [...(x.wochen || [])].reverse().map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]`, oeffner: auswertungAuf }));   // die jüngste Woche zuerst
+  if (x.key === "kraftstoff") return [...(x.wochen || [])].reverse().map((w) => ({ id: w, name: `${t("Woche")} ${wocheWort(w)}`, view: "fuel", ziel: undefined, feld: `[data-anker="kraftstoff-auswertung-berechnen"][data-id="${w}"]`, oeffner: wochenTabelleAuf }));   // die jüngste Woche zuerst
   return [];
 }
 /** Die letzte Schicht dieser Baustelle bis heute. Der Aufrufer fragt nur für Baustellen ohne jeden Erlös : dort fehlt der LN oder die Rechnung. null : keine. */

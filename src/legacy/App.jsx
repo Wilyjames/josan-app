@@ -15251,7 +15251,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
-        <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
+        <button className={seg==="verlauf"?"on":""} data-anker="kraftstoff.verlauf" onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
         <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>{reiterEmoji("📍 ")}{tt("Adressen")}</button></div>
       {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} {tt("Wochen berechnet")}</div>}
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}

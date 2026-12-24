@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import FehltInKosten from "./FehltInKosten.jsx"; import { grundText } from "../fehltInKosten1224.js"; import { ansichtenVon } from "../../../lib/roles.js";
 import { artikelZielSetzen } from "../../material/artikelZiel1224.js"; import { kostenFehlenAn, eineZeile, eintragView } from "../kostenFehlen1224.js"; import { kostenFehlenLesen } from "../kostenFehlenLesen1224.js";
-import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT, kostenListeNehmen } from "../kostenEintragen1224.js"; import { zielListe } from "../kostenZiel1224.js"; import { feldZiel, zeileSelektor } from "../../../lib/navigation/feldZiel1224.js";
+import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT, kostenListeNehmen } from "../kostenEintragen1224.js"; import { zielListe, eintragZiel } from "../kostenZiel1224.js"; import { feldZiel } from "../../../lib/navigation/feldZiel1224.js";
 
 const ZEIGT = 8, darfSehen = (drole, view) => { try { return (ansichtenVon(drole) || []).includes(view); } catch { return false; } };
 const wort = (e) => [e.name, e.art === "preis" && e.raus > 0 ? `${String(e.raus).replace(".", ",")} ${e.einheit} ${tt("schon ausgegeben")}` : "", e.nummer, e.tag].filter(Boolean).join(", ");
@@ -38,7 +38,7 @@ export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, 
     const A = artenVon(m); if (!kann(m)) return { ...x, teile: x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) };   // nur lesen : die Namen, keine Felder
     const teile = x.teile ? x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) : [{ key: `${m.key}:neu`, text: x.grund, view: m.view }]; return { ...x, grund: "", teile, saisie: teile[0].key }; });
   const [alle, setAlle] = useState(false), um = (k) => { setAlle(false); setOffen(offen && offen.k === k ? null : k.startsWith("hin:") ? { k, hin: true } : saisie(k)); };
-  const hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); goto(eintragView(e, offen.m.view)); if (e.art !== "preis") feldZiel({ feld: zeileSelektor(e.id) }); };   // le nom mène à SA ligne, pas en haut de l'écran
+  const hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); goto(eintragView(e, offen.m.view)); if (e.art !== "preis") feldZiel(eintragZiel(e)); };   // le nom mène à SA ligne ou à son formulaire, pas en haut de l'écran
   const xHin = offen && offen.hin ? roh.find((x) => `hin:${x.key}` === offen.k) : null, Z = xHin ? zieleVon(xHin) : [];
   return <>
     <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} genau />

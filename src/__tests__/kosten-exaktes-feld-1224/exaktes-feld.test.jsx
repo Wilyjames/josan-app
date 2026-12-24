@@ -1,7 +1,8 @@
 // FONCTIONS-1, 24.12.2026 : ein Klick von jedem fehlenden Kostenpunkt der Statistik bis in das genaue Feld.
 import { describe, it, expect, vi } from "vitest"; import { renderToStaticMarkup } from "react-dom/server";
 import { feldZiel, zeileSelektor } from "../../lib/navigation/feldZiel1224.js";
-import { wortZiel, zielListe, lnZielVon } from "../../modules/statistik/kostenZiel1224.js";
+import { wortZiel, zielListe, lnZielVon, eintragZiel } from "../../modules/statistik/kostenZiel1224.js";
+import { kostenFuerSetzen, kostenFuerNehmen } from "../../modules/fuhrpark/kostenFuer1224.js";
 import { fehltInKosten } from "../../modules/statistik/fehltInKosten1224.js";
 import { personenOhneSatz } from "../../modules/statistik/useFehltInKosten1224.js";
 import { lohnOhneSatz, namenOhneSatz } from "../../modules/statistik/firmenkosten.js";
@@ -49,6 +50,10 @@ describe("jedes Wort hat sein Ziel", () => {
     expect(personenOhneSatz({ geld, sd, drole: "chefin", ...wann, an: true })).toEqual([{ id: "m1", name: "Ida Beispiel" }, { id: "m2", name: "Marco Muster" }]);
     expect(personenOhneSatz({ geld, sd, drole: "statistiker", ...wann, an: true })).toBe(null); expect(personenOhneSatz({ geld, sd, drole: "chefin", ...wann, an: false })).toBe(null);
     expect(personenOhneSatz({ geld, sd: { mitarbeiter: [sd.mitarbeiter[0]] }, drole: "chefin", ...wann, an: true })).toBe(null);
+  });
+  it("ein Fahrzeug ohne Kosten : das Formular geht mit ihm auf, einmal", () => {
+    expect(eintragZiel({ art: "fahrzeug", id: "fz-7" })).toMatchObject({ oeffner: expect.stringContaining("kfzkosten-neu") }); expect(kostenFuerNehmen()).toBe("fz-7"); expect(kostenFuerNehmen()).toBe("");
+    kostenFuerSetzen("fz-7", 0); expect(kostenFuerNehmen(60000)).toBe(""); expect(eintragZiel({ art: "psa", id: "p1" })).toEqual({ feld: zeileSelektor("p1") }); expect(kostenFuerNehmen()).toBe("");
   });
   it("Kraftstoff nennt seine Wochen", () => {
     const l = fehltInKosten({ geld: { all: [{ wi: 0, auto: true, wirk: { fuel: true }, date: new Date("2026-12-02T10:00:00Z"), baustelle: "X" }] }, weeks: [{ tag: "30.11-06.12.26" }], periode: "monat", anker: "2026-12-15", heute: "2026-12-24" }), k = l.find((x) => x.key === "kraftstoff");
