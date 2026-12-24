@@ -9,8 +9,7 @@
 -- MEDIZINISCH : die Kategorie des Typs entscheidet (dieselbe Regel wie der Schirm Nachweise : app_state_verwaltung_frei_typen) ; ein unbekanntes Dokument
 --   oder ein medizinisches Wort im Text gilt als medizinisch. Führerschein, SiPo-Schein … bleiben beim Namen.
 -- UNBERÜHRT : die Person selbst (« ma:… ») liest ihren eigenen Nachweis wie gestern ; wer das Recht hat, liest wortgleich wie gestern ; Empfänger, Zeit, Zahl gleich.
--- BESTAND : schon zugestellte Glocken dieser Art bei Konten ohne das Recht werden einmal ebenso gekürzt (sonst bliebe der Name dort stehen).
---   Keine Zeile gelöscht, nichts neu gesendet ; die ganze Fassung steht weiter bei der Verwaltung.
+-- BESTAND : unberührt. Nur Glocken, die ab jetzt entstehen ; eine alte bleibt, wie sie zugestellt wurde, auch wenn sie wortgleich noch einmal gesendet wird.
 -- Ohne Schalter. Zweimal spielbar. ZURÜCK : supabase/rollback/20261224003200_nachweis_glocke_ohne_gesundheit_1224_inverse.sql
 -- KONTROLLE (erwartet : 1) : select count(*) from pg_trigger where tgname = 'trg_03_nachweis_ohne_gesundheit';
 -- BANK : src/__tests__/c2-plafonds-1223/nachweis-glocke-gesundheit-pglite.test.js · NUR GESCHRIEBEN : COORD2 setzt sie.
@@ -51,6 +50,8 @@ declare
   v_text text := concat_ws(' ', new.titel, new.text, new.daten::text);
   v_geheim boolean;
 begin
+  if tg_op = 'UPDATE' and new.typ is not distinct from old.typ and new.titel is not distinct from old.titel and new.text is not distinct from old.text
+     and new.daten is not distinct from old.daten and new.ziel is not distinct from old.ziel then return new; end if;   -- eine alte Glocke, wortgleich noch einmal
   if new.an like 'ma:%' or new.empfaenger_id is null then return new; end if;   -- die Person selbst : ihr eigener Nachweis
   if public.hat_recht_fuer(new.empfaenger_id, 'dokumente.medizinisch.select') and public.hat_recht_fuer(new.empfaenger_id, 'personal.gesundheit_lesen') then return new; end if;
   begin
@@ -81,20 +82,3 @@ drop trigger if exists trg_03_nachweis_ohne_gesundheit on public.notifications;
 create trigger trg_03_nachweis_ohne_gesundheit before insert or update of titel, text, daten, ziel, typ on public.notifications
   for each row when (new.typ ~ '^(eskalation_)?(dokument|nachweis|unterlage)_' or new.quelle_id like 'vertretung:%')
   execute function public.nachweis_glocke_ohne_gesundheit_1224();
-
--- der Bestand : derselbe Auslöser, einmal, nur bei Konten ohne das Recht
-do $bestand$
-declare
-  v_intern text := coalesce(current_setting('josan.intern', true), '');
-  v_n int;
-begin
-  perform set_config('josan.intern', 'on', true);
-  update public.notifications n set titel = n.titel
-   where (n.typ ~ '^(eskalation_)?(dokument|nachweis|unterlage)_' or n.quelle_id like 'vertretung:%')
-     and coalesce(n.an, '') not like 'ma:%' and n.titel <> 'Ein Nachweis läuft ab'
-     and not (public.hat_recht_fuer(n.empfaenger_id, 'dokumente.medizinisch.select') and public.hat_recht_fuer(n.empfaenger_id, 'personal.gesundheit_lesen'));
-  get diagnostics v_n = row_count;
-  perform set_config('josan.intern', v_intern, true);
-  raise notice '20261224003200 : % Glocken bei Konten ohne das Recht geprüft', v_n;
-end
-$bestand$;

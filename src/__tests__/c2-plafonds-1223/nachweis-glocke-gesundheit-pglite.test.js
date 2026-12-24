@@ -36,10 +36,10 @@ describe("20261224003200", () => {
     const { kopie, app } = await beide(); expect(kopie).toHaveLength(5); expect(app).toHaveLength(5); expect(JSON.stringify(kopie)).toMatch(/Ada Beispiel · Bahnarzt/); expect(JSON.stringify(app)).toMatch(/Ada Beispiel · Bahnarzt/); VERW = (await post("verwaltung")).map((x) => ({ ...x, created_at: null }));
     expect(VERW).toHaveLength(5);
   });
-  it("la migration raccourcit ce qui est déjà chez le QM, sans rien effacer ni rien refaire sonner ; deux fois : pareil", async () => {
-    const vor = await post("qm"); for (let i = 0; i < 2; i++) await W.exec(lies(`supabase/migrations/${M}.sql`));
-    const nach = await post("qm"); expect(nach.map((x) => [x.quelle_id, String(x.created_at)])).toEqual(vor.map((x) => [x.quelle_id, String(x.created_at)]));
-    for (const x of nach) if (x.quelle_id.includes("d-si")) expect(x.text).toContain("Ada Beispiel · SiPo-Schein"); else { expect(x.titel).toBe("Ein Nachweis läuft ab"); expect([x.text, x.daten]).toEqual([null, null]); }
+  it("la migration ne touche aucune cloche déjà arrivée, même renvoyée mot pour mot ; deux fois : pareil", async () => {
+    const alle = () => q("select * from public.notifications order by id"), vor = await alle(); expect(vor.length).toBeGreaterThan(9);
+    for (let i = 0; i < 2; i++) await W.exec(lies(`supabase/migrations/${M}.sql`)); expect(await alle()).toEqual(vor);
+    await q("update public.notifications set titel = titel, text = text, daten = daten, ziel = ziel"); const wort = (l) => l.map((x) => [x.id, x.titel, x.text, x.daten, x.ziel]); expect(wort(await alle())).toEqual(wort(vor));
     expect((await post("verwaltung")).map((x) => ({ ...x, created_at: null }))).toEqual(VERW);
   });
   it("APRÈS : médical, inconnu, ou médical par son nom : « Ein Nachweis läuft ab », rien d'autre ; le SiPo-Schein garde son nom", async () => {
@@ -64,7 +64,8 @@ describe("20261224003200", () => {
     await tick(); const k = (await post("qm")).filter((x) => x.quelle_id.startsWith("vertretung:")); expect(k.map((x) => [x.titel, x.text]).sort()).toEqual([["Ein geschützter Hinweis", "In Vertretung für Verwaltung"], ["Frist heute", "In Vertretung für Verwaltung · Bitte prüfen"]]);
   });
   it("inverse, puis re-aller", async () => {
-    await W.exec(lies(`supabase/rollback/${M}_inverse.sql`)); expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_03_nachweis_ohne_gesundheit'"))[0].n).toBe(0);
+    await leer(); await W.exec(lies(`supabase/rollback/${M}_inverse.sql`)); const { kopie, app } = await beide(); expect(JSON.stringify(kopie)).toMatch(/Ada Beispiel · Bahnarzt/); expect(JSON.stringify(app)).toMatch(/Ada Beispiel · Bahnarzt/);
+    expect((await q("select count(*)::int n from pg_proc where proname in ('nachweis_glocke_medizinisch_1224', 'nachweis_glocke_ohne_gesundheit_1224')"))[0].n).toBe(0); expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_03_nachweis_ohne_gesundheit'"))[0].n).toBe(0);
     await W.exec(lies(`supabase/migrations/${M}.sql`)); expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_03_nachweis_ohne_gesundheit'"))[0].n).toBe(1);
   });
 });
