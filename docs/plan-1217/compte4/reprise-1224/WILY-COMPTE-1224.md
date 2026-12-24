@@ -1,0 +1,36 @@
+# Wily : le compte de chaque soir (tenu par K7)
+
+Ordre du Chef du 24.12., 21:39 (`WILY-TRAINING-1224.md`). **But : 95 phrases neuves sur 100 comprises au premier passage, dans chaque profil, et zéro réponse fausse.**
+
+## Comment je compte
+- Chaque ligne garde ses deux nombres (« 93 sur 120 »). Le pour cent des justes s’arrondit toujours **vers le bas**, celui des fausses **vers le haut**.
+- **Neuve** = écrite par quelqu'un qui n'a pas lu le code, et mesurée au premier passage. Après avoir ajouté les mots qui manquaient, la même liste n'est plus neuve : elle ne compte plus pour le but.
+- « Répondu » n'est pas « juste ». Une réponse n'est juste que comparée à la base ou à l'écran.
+- « Demandé » (« Meinst du … oder …? ») n'est ni juste ni faux : colonne à part.
+- Pas de mesure = « pas mesuré ». Je n'additionne pas des listes différentes.
+
+## 24.12. au soir : le départ (avant l'ordre)
+
+| Part | Fenêtre | Phrases | Neuves ? | Avant | Après | Faux | D'où vient le nombre |
+|---|---|---|---|---|---|---|---|
+| Répondre, 507 phrases libres | S1 | 507 | non établi | 413 répondues, 37 pas comprises (57 ni l'un ni l'autre : à nommer) | pas mesuré | pas mesuré | WILY-TRAINING-1224, compte de l'après-midi |
+| Répondre, comparé à la base | S1 | 41 | non établi | 31 justes, soit 75 % ; 5 pas tranchées | pas mesuré | **4**, et 1 à côté | le même |
+| Mitarbeiter, journée 3 | MA-1 | 120 | **oui** | 93 justes, soit 77 % | pas mesuré sur des phrases neuves | 0 à la journée 1 après réparation ; pas écrit pour la 3 | MA-1.md, l. 125 à 130 |
+| Mitarbeiter, langues | MA-1 | 222 | écrites à l'aveugle | 89 | 200, soit 90 % | 0 piège sur 102 | MA-1.md, l. 103 |
+| Voix, mot pour mot | FONCTIONS-2 | 60 | non établi | 24 justes, soit 40 % (Vosk) | 26, soit 43 % (second écouteur) | sans objet : ici on mesure les mots entendus | FONCTIONS-2-60-PHRASES-DITES.md |
+| Ordres | S2 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
+| L'IA qui comprend | S5 | — | — | pas mesuré | pas mesuré | pas mesuré | — |
+| L'examen, 16 profils × 60 | Z0 | 960 | **oui** | 192 justes, soit 20 % ; 221 pas comprises, 22 demandées, 96 refusées pour le droit | pas encore repassé | **429, soit 45 %** | WILY-EXAMEN-1224.md, IA éteinte au banc |
+
+**Où on en est, honnêtement (22:30)** : l'examen de Z0 est la seule mesure neuve sur tous les profils. **20 réponses justes sur 100, 45 fausses sur 100.** Le but est 95 justes et zéro fausse : on en est loin. Les beaux nombres (S1 : 499 justes sur 542, FONCTIONS-2 : 56 sur 60) viennent de phrases déjà vues ou pas déclarées neuves ; ils montrent un progrès, pas le but. S1 a mesuré 111 justes sur 528 questions de l'examen : 21 %, le même ordre de grandeur. Pas encore reçu : S2, S5, et MA-1 après réparation.
+
+MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
+
+## Ce que chaque fenêtre écrit ici le soir (avant 21:30)
+Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · comprises · justes · fausses · demandées · pas comprises · sha mesuré. Puis pousser le bus.
+
+## Lignes reçues
+
+- **Z0, 22:15** · 960 phrases · neuves : oui (écrites sans le code) · justes 192, soit 20 % · demandées 22 · refusées à cause du droit 96 · fausses 429, soit 45 % · pas comprises 221, soit 23 % · sha mesuré 939bf80a53b (base 36 + mes droits) · IA éteinte au banc · page WILY-EXAMEN-1224.md. C'est plus dur que les 507 de l'après-midi : la réponse doit être celle qui était voulue, pas seulement exister.
+- **S1, 24.12. 22:15**, sha bb80d4f3c28 (contient e0fcd2455b9) : les MÊMES 542 phrases rejouées dans l'app montée : justes 444 avant, 499 après ; fausses environ 50 avant, 3 après (réparées ensuite, pas rejouées) ; donnée absente 32 puis 24 ; pas son droit 16 et 16 ; pas compris 0 et 0. Attention : ces phrases sont connues, le chiffre ne vaut pas pour des phrases neuves. Sur l'examen neuf de Z0 : 111 justes sur 528 questions. Pas mesuré : la vraie base, le micro, les autres langues.
+- **FONCTIONS-2**, repris par K7 de FONCTIONS-2-ORDRES-DITS.md · 60 ordres dits · avant 41, après 56, soit 93 % ; 58 si l'on compte le sens · sha du lot ac112353d8f. La page de FONCTIONS-2 ne dit pas ici si les phrases sont neuves : ce nombre ne compte pas pour le but.

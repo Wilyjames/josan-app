@@ -1,0 +1,5 @@
+// node zu.mjs <aN.json> <saetze> <g-aus.json> : fusion, texte de l'app, ce qui diffère
+import fs from "node:fs"; import * as K from "./k-aus/kette.mjs"; import {L} from "./listen.mjs"; const S=fs.readFileSync(process.argv[3],"utf8").split("\n").filter(Boolean),b=JSON.parse(fs.readFileSync(process.argv[2])); const o=(l)=>l.map(([word,conf,start,end])=>({word,conf,start,end}));
+const n=(t)=>K.textAufbereiten(t).toLowerCase().replace(/bahnhof/g,"bf").replace(/güterbf/g,"gbf").replace(/[^\p{L}\d]+/gu," ").trim(); let ok=0; const g=[];
+for(const k in b){ const t=L.zurueck(K.zusammen(o(b[k].r),o(b[k].a),L).worte.join(" ")); g.push({id:k,text:K.mitKomma(K.textAufbereiten(t))}); const r=S[+k.slice(1)].replace(/[,.?]/g,""); if(n(t)===n(r.toLowerCase())) {ok++;continue;} console.log(k,"·",r,"\n   r",b[k].r.map(x=>x[0]).join(" "),"\n   a",b[k].a.map(w=>w[1]<.8?w[0]+"_"+w[1]:w[0]).join(" "),"\n   =",t); }
+console.log("texte exact",ok,"/",Object.keys(b).length); fs.writeFileSync(process.argv[4],JSON.stringify(g));

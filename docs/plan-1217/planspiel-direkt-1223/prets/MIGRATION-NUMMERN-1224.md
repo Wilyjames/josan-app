@@ -186,3 +186,8 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224010900 | oeffnung_wochen_kopie_1224 (`oeffnung_buendel_lesen` : la copie d'une semaine égale au plan ne voyage plus) | Z1, donné par COORD |
 | 20261224011200 | oeffnung_kleine_teile_1224 (n3_traeger_ohne_recht, zwilling_vertreten_von) | Z1, donné par COORD |
 | 20261224011800 | lectures lentes de la production sans lot, premier paquet | Z1, donné par COORD |
+| 20261224012000 | lohnpfaendung_schreibmatrix_1224 (une ligne : `state:lohnpfaendung` dans la matrice d'écriture, domaine lohn) | Z4, c4/lohn-pfaendung-1224, donné par COORD |
+| 20261224011900 | planspiel_teile_schnell_1224 (quatre parts lentes des paquets du Planspiel, mêmes réponses ; un index partiel sur notifications) | Z1, c4/z1-planspiel-lesen-1224 |
+| 20261224014800 | fakt_katalogzeile_1224 (`zwilling_katalog` +4 lignes, 4 ancres, déclencheur sur `zwilling_fakten`, faits ouverts rattrapés) | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224013600 | lexoffice_wieder_bereit_1224 (`kraftstoff_lexoffice_wieder_bereit` : une ligne abandonnée pendant le contrôle redevient « bereit » ; aucun envoi) | A4, c4/a4-lexoffice-gardes-1224 |
+| 20261224013700 | dok_ablauf_eine_glocke_1224 (« Dokument läuft ab » : une cloche-liste par personne et par jour ; déjà dit ne repart plus) | Z1, c4/z1-dok-glocke-liste-1224, donné par COORD |

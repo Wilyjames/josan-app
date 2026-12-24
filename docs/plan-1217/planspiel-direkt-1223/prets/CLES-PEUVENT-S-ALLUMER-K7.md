@@ -25,6 +25,17 @@ Images : `bilder-CLES-K7/<nom>-off|on-1440|390.jpg`. Essais existants : 1 487 ve
 
 Déjà allumées à la construction : `perf:brotli_1221`, `perf:ma_leicht_1223`.
 
+## 1 bis. La cloche de l'Administrator (24.12. au soir), jouée dans l'app montée à 390 et 1440
+
+Lot : `c4/k7-glocke-kopien-1224` @ bb951f9075d. Sans migration, App.jsx non touché.
+
+| Clé | Constat | Images |
+|---|---|---|
+| `fix:glocke_eigene_kopie_1224` | **Répare un défaut présent en production.** Un avis envoyé à plusieurs services pouvait manquer en entier chez l'Administrator, même un Arbeitsunfall critique : `glocke:noetig_1208` cachait la seule copie gardée quand elle était adressée à un autre service. Clé allumée, l'avis s'affiche. Même réparation pour la Geschäftsführung et la Teamleitung (essais, pas joué à l'écran) | `glocke-eigene-kopie` |
+| `glocke:kopien_zusammen_1224` | Un clic sur « Zur Kenntnis genommen » règle les trois copies (lu dans la base du banc). « Ablehnen » et « Erinnern » : essais verts, pas joués à l'écran | `glocke-kopien-zusammen-on` |
+
+Sans clé, dans le même lot : une confirmation faite sans réseau garde l'heure du clic.
+
 ## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
 
 | Clé | Constat |

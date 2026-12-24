@@ -93,5 +93,15 @@ Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et da
 | Ce qui manque | une ligne en haut : Lohnsätze, Material sans prix, semaines de Kraftstoff non calculées, source vide ou non lue ; chaque mot ouvre l'écran |
 | Contre-épreuve | faits : A1, A2, A3 (avis), B1, B3 à B7, C1 (assurance ; le reste est compté et dit), C3, C5, C7, D1, D3, D5, D6 |
 
-**Règles à trancher par le Chef, rien n'est changé** : B2 un seul ticket fait taire l'estimation du mois (décision du 26.10.) ; A4 un Tanken sans Baustelle s'ajoute à l'estimation ; C2 un coût annuel pèse tout sur son mois ; C4 un mois clos bouge quand un coût arrive plus tard ; C6 « pro Kopf & Tag » compte des jours, pas des têtes ; C8 une nuit de fin de mois compte au jour de début.
+**Règles qui étaient à trancher (réponses plus bas)** : B2 un seul ticket fait taire l'estimation du mois (décision du 26.10.) ; A4 un Tanken sans Baustelle s'ajoute à l'estimation ; C2 un coût annuel pèse tout sur son mois ; C4 un mois clos bouge quand un coût arrive plus tard ; C6 « pro Kopf & Tag » compte des jours, pas des têtes ; C8 une nuit de fin de mois compte au jour de début.
+
+## Règles tranchées (COORD, 24.12., 19:48) : c4/z2-regeln-1224 @ 4d1e435aa9f
+| Règle | Monde inventé : avant → après |
+|---|---|
+| B2 Kraftstoff : payé, sinon estimation, par semaine | un ticket de 10 €, trois semaines : 10 € → 110 € |
+| A4 un Tanken au véhicule vaut pour ses Baustellen de la semaine | 130 € → 80 € |
+| C2 coût annuel : un douzième ; trimestriel : un tiers | 1.000 € sur un mois → 83,33 € par mois ; année 1.000,00 € |
+| C4 le coût garde son jour | 0 € d'écart ; l'écran dit « Seit dem Abschluss geändert » avec le nombre |
+| C6 « pro Kopf & Tag » compte les personnes de chaque jour | 110 €, 10 et 1 personnes : 55 et 55 € → 100 et 10 € |
+| C8 nuit de fin de mois au jour du début | rien ne change |
 
