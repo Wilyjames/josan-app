@@ -45,8 +45,8 @@ it("ein anderes Konto sendet es nicht; ohne die App des Mitarbeiters geht nichts
   jaWarten._banc({ lager, uid: "u2", karte: async () => {} }); await jaWarten.nachholen(); expect(tuer).not.toHaveBeenCalled();
   jaWarten._banc({ lager, uid: "u1", karte: async () => {} }); jaHostSetzen(null); await jaWarten.nachholen(); expect(await jaWarten.wartende()).toHaveLength(1);
 });
-it("Schalter aus, Foto nötig oder nicht ablegbar: das Nein von gestern", async () => {
-  expect(kannWarten(auftrag("maTankbeleg"))).toBe(false); expect(kannWarten(auftrag("planSchreiben"))).toBe(false); expect(kannWarten(null)).toBe(false);
+it("Schalter aus, keine Fotowahl oder nicht ablegbar: das Nein von gestern", async () => {
+  expect(kannWarten(auftrag("maTankbeleg"))).toBe(true); expect(kannWarten(auftrag("planSchreiben"))).toBe(false); expect(kannWarten(null)).toBe(false);
   expect(await behalten(auftrag("maTankbeleg"))).toBe(null); S.an = false; expect(await behalten()).toBe(null); expect(await jaWarten.wartende()).toEqual([]);
 });
 it("vor Ort ohne Netz: die Uhrzeit des Ja reist mit, auch wenn es später rausgeht", async () => {

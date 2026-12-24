@@ -29,8 +29,9 @@ describe("la bande d'un écran", () => {
   it("rien ici : la chose la plus urgente d'ailleurs est nommée, avec son bouton ; le bouton J porte le même nombre que la Lage", () => {
     const b = bandVon(liste, "kosten"), html = renderToStaticMarkup(<JosanBand beifahrer={b} kompakt onGehZu={() => {}} />);
     expect(b.saetze.map((x) => x.id)).toEqual([liste.eintraege[0].id]);
-    expect(html).toContain("Am dringendsten"); expect(html).toContain(`+${liste.eintraege.length - 1}`); expect(html).not.toContain("Hier ist nichts zu entscheiden");
-    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.faelleOffen, zeilen: liste.zeilen.length, anderswo: liste.eintraege.length });
+    expect(html).toContain("Am dringendsten"); expect(b.anderswo).toBe(liste.zeilen.length);   // JUMEAU-1 24.12. : « in deiner Lage wartet etwas » dit le nombre de la Lage, plus les cas derrière ses lignes
+    if (b.anderswo > 1) expect(html).toContain(`+${b.anderswo - 1}`); expect(html).not.toContain("Hier ist nichts zu entscheiden");
+    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.faelleOffen, zeilen: liste.zeilen.length, anderswo: liste.zeilen.length });
   });
   it("rien nulle part : elle se tait ; pas lu : elle le dit, sans nombre", () => {
     expect(bandVon(leer, "plan").grund).toBe(BEIFAHRER_GRUND.NICHTS);
