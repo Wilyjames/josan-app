@@ -1,4 +1,4 @@
--- INVERSE de 20261224015900_zwilling_nacht_server_1224 (jamais joué d'office). Les résultats déjà gardés dans zwilling_nacht_probe restent (l'app les lit).
+-- INVERSE de 20261224016100_zwilling_nacht_server_1224 (jamais joué d'office). Les résultats déjà gardés dans zwilling_nacht_probe restent (l'app les lit).
 do $$ begin if to_regclass('cron.job') is not null and exists (select 1 from cron.job where jobname = 'zwilling-nacht') then perform cron.unschedule('zwilling-nacht'); end if; end $$;
 drop function if exists public.zwilling_nacht_ticken(timestamptz);
 drop function if exists public.zwilling_nacht_tor(text, text);
