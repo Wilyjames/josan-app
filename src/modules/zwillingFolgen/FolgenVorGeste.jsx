@@ -154,7 +154,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
         const [e, geld] = await Promise.all([f(q.ereignisse, jetzt == null ? {} : { jetzt }), geldVon(R.profil)]);
         const bett = e && geld ? await (preis || (M || await import("./rechnen.js")).bettJeNacht)() : null;
         const stadt = !e || !q.ziel ? false : oeffnen ? true : await stadtDa(R.profil);
-        if (lebt && nr === lauf.current) setErg({ k: schluessel, e: e ? { ...e, geld, bett, stadt } : null });
+        if (lebt && nr === lauf.current) setErg({ k: schluessel, e: e ? { ...e, geld, bett, stadt, wer: q.ereignisse.every((x) => x && x.personId) ? q.wer || "" : "" } : null });
       } catch (e) { console.warn("[folgen] nicht gerechnet", e); if (lebt && nr === lauf.current) setErg({ k: schluessel, e: null }); }
     };
     const halt = imLeerlauf(los, 1500);   // après l'affichage : le bouton du geste est déjà là
@@ -162,7 +162,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [schluessel, rechnen, jetzt]);
   const e = erg.k === schluessel ? erg.e : undefined;
-  const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
+  const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
   const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
   const kann = useMemo(() => { try { return !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan]);
@@ -204,8 +204,10 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
-    onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
+  // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
+  const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+    onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
 }
 
 /** Qui voit les montants : la règle de la ville (direkt/ich.js), chargée à la demande. Profil inconnu : non. */
