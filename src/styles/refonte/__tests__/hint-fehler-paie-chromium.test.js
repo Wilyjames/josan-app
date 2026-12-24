@@ -9,7 +9,7 @@
 //     BstManuell, 17588 « Betrag € » du Kostenmodell, 17626 « Marge-Ziel % », 17628 « Szenario Kraftstoffpreis ») en note, en clair ;
 //     en sombre `[data-theme=dark] .hint.rot` (0,3,0) gardait les couleurs, mais le cadre 1px de la note restait ;
 //   • Pilotage (div.kf-lt.stk.stk[data-rf-pilotage], marque WirtschaftCockpit.jsx:71, 0,5,1) : les sept ZahlFeld de
-//     WirtschaftCockpit.jsx:470/473/487/841/844/847/886 en note, clair ET sombre ;
+//     WirtschaftCockpit.jsx:481/484/498/852/855/858/897 en note, clair ET sombre ;
 //   • Lohn · Konditionen : la marque data-rf-form (controlling.js:33, 0,7,0) se pose AUSSI sur la racine de KonditionenTab
 //     (LohnBereich.jsx:2218 ; son .st-form de :2340 n'a pas de style, stFormKette l'accepte) : les neuf ZahlFeld de
 //     LohnBereich.jsx:2235/2472/2534/2538/2574/2577 et ZuschlagSaetze.jsx:72/83/88 en note, sous le Lohn, clair et sombre.
@@ -35,6 +35,7 @@ import path from "node:path";
 import process from "node:process";
 import { css, C } from "../../../styles.js";
 import { REFONTE_CSS } from "../index.js";
+import { zitateLesen } from "./_zitate.js";
 import { chromiumOeffnen, einSkript } from "../../../__tests__/mod-gemeinsam-1111/_chromium.js";
 
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
@@ -50,7 +51,110 @@ const SB = "src/modules/statistik/components/StatistikBereich.jsx";
 const LB = "src/modules/lohn/components/LohnBereich.jsx";
 const ZS = "src/modules/lohn/components/ZuschlagSaetze.jsx";
 const VBU = "src/modules/arbeitsunfall/components/Verbandbuch.jsx";
-const ZF = "src/components/ZahlFeld.jsx:101";
+const ZF_DATEI = "src/components/ZahlFeld.jsx";
+// Jede zitierte Zeile mit ihrer Nummer vom Tag der Setzung ; heute gefunden wird sie am Text (_zitate.js).
+const ZITATE = [
+  [APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}'],
+  [APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}'],
+  [APP, 17267, '<div className="co-finanzen" data-anker="finanzen">'],
+  [APP, 16976, "function BstManuell({r,anrArr,F,setFin,toast,"],
+  [APP, 16995, 'return(<div className="bst-r">'],
+  [APP, 16998, ':<span className="ist-form" style={{flexWrap:"wrap"}}>'],
+  [APP, 16999, '<input className="inp cell"'],
+  [APP, 17001, '<ZahlFeld className="inp cell w-betrag" aria-label={tt("Betrag € netto")} placeholder={tt("Betrag € netto")} value={m.betrag}'],
+  [APP, 17280, '{tab==="baustellen"&&(()=>{'],
+  [APP, 17356, "return(<>"],
+  [APP, 17357, '<Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}'],
+  [APP, 17358, 'sub="Alles beginnt bei der Baustelle'],
+  [APP, 17403, '<div className="fin-bst-liste">'],
+  [APP, 17422, 'return(<div key={r.wi+"_"+r.bi} className="bst-card">'],
+  [APP, 17478, "<BstManuell r={r} anrArr={anrArr}"],
+  [APP, 17573, '{tab==="daten"&&<>'],
+  [APP, 17582, '<Sec n="Σ" t="Kostenmodell — Pauschalen je Funktion"'],
+  [APP, 17583, 'sub="Ausbildung, PSA/Kleidung'],
+  [APP, 17584, '<div className="fin-form">'],
+  [APP, 17588, '<ZahlFeld className="inp" placeholder={tt("Betrag €")} value={nk.betrag}'],
+  [APP, 17604, '<Sec n="−€" t="Ausgaben (real)" sub='],
+  [APP, 17605, '<div className="hint" data-testid="finanzen-ausgaben-nur-lesen"'],
+  [APP, 17625, '<div className="fin-form" style={{marginTop:10}}>'],
+  [APP, 17626, '<label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<ZahlFeld className="inp" style={{width:90}} value={F.margeZiel??20}'],
+  [APP, 17628, '<label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal'],
+  [WC, 71, 'export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind);'],
+  [WC, 353, '<div className="kf-lt stk" onPointerDownCapture='],
+  [WC, 389, '<section className="sec">'],
+  [WC, 396, '<div className="sec-b">'],
+  [WC, 397, '<div className="hint">{tt("Rot zuerst'],
+  [WC, 404, '<div className="table-scroll ts-karten"'],
+  [WC, 405, '<table className="tbl tbl-karten wis-pilot"><thead><tr>'],
+  [WC, 412, 'data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}'],
+  [WC, 442, "return <BaustellenDetail "],
+  [WC, 451, '<SecFalte'],
+  [WC, 454, '<div className="sec-b">'],
+  [WC, 468, ': <div className="fgrid no-print"'],
+  [WC, 469, '<label>{tt("Grün ab Marge (%)")}'],
+  [WC, 470, '<ZahlFeld className="inp" value={regelForm.margeGruen}'],
+  [WC, 472, '<label>{tt("Orange ab Marge (%)")}'],
+  [WC, 473, '<ZahlFeld className="inp" value={regelForm.margeOrange}'],
+  [WC, 486, '<label>{tt("Verwaltungs-Wert")}'],
+  [WC, 487, '<ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}'],
+  [WC, 657, "return ("],
+  [WC, 658, "<>"],
+  [WC, 730, '<section className="sec">'],
+  [WC, 741, '<div className="sec-b">'],
+  [WC, 828, '<div className="fgrid no-print"'],
+  [WC, 840, '<label>{tt("Ersparnis-Potenzial €/Monat")}'],
+  [WC, 841, '<ZahlFeld className="inp" geld value={neuForm.potenzialKosten}'],
+  [WC, 843, '<label>{tt("Mehrerlös-Potenzial €")}'],
+  [WC, 844, '<ZahlFeld className="inp" geld value={neuForm.potenzialErloes}'],
+  [WC, 846, '<label>{tt("Aktuelle Kosten des Problems €")}'],
+  [WC, 847, '<ZahlFeld className="inp" geld value={neuForm.kostenAktuell}'],
+  [WC, 871, '<section className="sec" data-anker="statistiker-simulation">'],
+  [WC, 874, '<div className="sec-b">'],
+  [WC, 875, '<div className="uk-akt no-print"'],
+  [WC, 885, '<label className="lbl">{tt("Betrag")} (€)'],
+  [WC, 886, '<ZahlFeld className="inp w-betrag" geld placeholder="€"'],
+  [ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'],
+  [ZS, 62, '<div className="sec-b">'],
+  [ZS, 63, '<div className="hint">'],
+  [ZS, 65, '{darf && <div className="kf-lt-akt no-print">'],
+  [ZS, 71, '<label className="fns">{tt("Satz")}{" "}'],
+  [ZS, 72, '<ZahlFeld className="inp w-menge" punktIstDezimal'],
+  [ZS, 82, '<label className="fns">{tt("Tagesreferenz")}{" "}'],
+  [ZS, 83, '<ZahlFeld className="inp w-menge" punktIstDezimal placeholder="8"'],
+  [ZS, 87, '<label className="fns">{tt("Schwelle")}{" "}'],
+  [ZS, 88, '<ZahlFeld className="inp w-menge" punktIstDezimal'],
+  ["src/modules/lohn/zuschlagSaetze.js", 67, "export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });"],
+  [VBU, 27, '<section className="sec" data-anker="verbandbuch">'],
+  [VBU, 36, '<div className="sec-b">'],
+  [VBU, 37, '<div className="hint">'],
+  ["src/components/ZahlFeld.jsx", 101, '{fehler && <span className="hint rot zahl-feld-fehler" role="alert">{tt(fehler)}</span>}'],
+  ["src/modules/lohn/components/BueroPersonal.jsx", 198, 'data-testid="buero-personal-konfig-lesefehler"'],
+  ["src/modules/lohn/components/BueroPersonal.jsx", 269, 'data-anker="lohn.buero-personal.konditionen-sperre"'],
+  ["src/modules/lohn/components/NachweisTab.jsx", 331, '{!ma && <div className="hint lohn-leer"'],
+  ["src/modules/lohn/components/NachweisTab.jsx", 511, '<div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}'],
+  ["src/modules/lohn/components/NachweisTab.jsx", 554, '<div className="hint rot">'],
+  ["src/modules/lohn/components/NachweisTab.jsx", 561, '<div className="hint rot">'],
+  ["src/modules/lohn/components/KlaerungTab.jsx", 244, '<div className="hint rot klr-sperre">'],
+  ["src/modules/lohn/components/KlaerungTab.jsx", 315, 'data-testid="klaerung-lesefehler"'],
+  ["src/modules/lohn/einstellungen/LohnEinstellungen.jsx", 90, '<LeseFehlerHinweis quelle={LOHN_EINSTELLUNGEN_KEY}'],
+  ["src/modules/lohn/einstellungen/LohnEinstellungen.jsx", 144, '<p className="hint rot">{vorschau.fehler'],
+  ["src/modules/lohn/components/AzkEinstellungen.jsx", 97, '<LeseFehlerHinweis quelle={AZK_EINSTELLUNGEN_KEY}'],
+  ["src/modules/lohn/components/AzkEinstellungen.jsx", 153, 'data-testid="azk-einstellung-fehler"'],
+  ["src/modules/lohn/components/ZuschlagRegelZusatz.jsx", 85, '{fehler && <div className="hint rot" role="alert">{tt(fehler)}</div>}'],
+  ["src/modules/lohn/components/LohnabzuegeTab.jsx", 473, 'data-testid="vorschuss-nicht-lesbar"'],
+  ["src/modules/lohn/components/VwsZeileEingabe.jsx", 57, 'data-testid="vws-zeile-fehler"'],
+  ["src/modules/lohn/components/DatevPnrUebernahme.jsx", 62, 'data-testid="pnr-uebernahme-fehler"'],
+  ["src/modules/lohn/components/LohnSperreBand.jsx", 22, 'data-testid="lohn-sperre-band"'],
+  ["src/modules/lohn/betragLive.jsx", 21, 'data-anker="lohn.betrag_geaendert"'],
+  [ZS, 96, 'data-testid="zs-fehler"'],
+  [VBU, 38, '{fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>'],
+  [SB, 973, 'useWurzelMarke("data-rf-sortl"'],
+  [SB, 1497, 'useWurzelMarke("data-rf-form"'],
+  ["src/modules/statistik/components/KostenInventar.jsx", 225, 'useWurzelMarke("data-rf-kinv"'],
+  ["src/modules/statistik/components/KundenAuswertung.jsx", 21, 'useWurzelMarke("data-rf-sortl"'],
+];
+const hier = zitateLesen(ZITATE, lies), an = (rel, n) => `${rel}:${hier(rel, n)}`;
+const ZF = an(ZF_DATEI, 101);
 // 10.12 (rot-d) — LES LIGNES DE LohnBereich.jsx SE LISENT SUR DES MARQUES, PLUS SUR DES NUMÉROS. Elles ont glissé de +12 à +33
 // depuis la pose (50274fbde6) sous des commits légitimes, aucun de ce banc : 1304bed6b9 (gros-1 08.12, stamm:fix_gros1_1208 AUS —
 // le SEUL à ajouter des lignes, 2807 → 2840 : `KondGarde` autour des Absenzen/Regeln et des PAUSENREGELN, AUS = les enfants tels
@@ -87,8 +191,8 @@ const LBN = (() => {
   };
 })();
 // Les .hint.rot posées depuis (audit Lohn 1208, c57f6c1e13 / 0666081097), sous les racines Lohn — lohn.js:69 les tient :
-const LSB_ROT = "src/modules/lohn/components/LohnSperreBand.jsx:22";   // A5 24.12 : une lecture tombée ferme aussi la Freigabe, le bandeau dit laquelle et relit
-const BL_ROT = "src/modules/lohn/betragLive.jsx:21";   // A6 24.12 : le montant a changé pendant la question « Lohn freigeben? »
+const LSB_ROT = an("src/modules/lohn/components/LohnSperreBand.jsx", 22);   // A5 24.12 : une lecture tombée ferme aussi la Freigabe, le bandeau dit laquelle et relit
+const BL_ROT = an("src/modules/lohn/betragLive.jsx", 21);   // A6 24.12 : le montant a changé pendant la question « Lohn freigeben? »
 const MA = "src/modules/abschluss/components/MonatsAbschluss.jsx";
 const MA_ROT = `${MA}:${nr(MA, 'data-testid="lohn-abschluss-abzug-sperre"')}`;   // n°11 : la retenue du mois pas lue → le Monatsabschluss attend
 const FPA_ROT = `src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:${nr("src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx", 'data-testid="lohn-abzuege-fuhrpark-lesefehler"')}`;
@@ -110,14 +214,14 @@ const FS = { border: 0, padding: 0, margin: 0, minWidth: 0 };   // ZS_FS (src/mo
 const FIN = n("div", "co-finanzen", [
   n("section", "sec", [kopf("EINGEGANGEN JE BAUSTELLE"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
     n("div", "fin-bst-liste", [n("div", "bst-card", [n("div", "bst-r", [n("span", "fns b", ["2 · Manuell:"]),
-      n("span", "ist-form", [n("input", "inp cell"), zf(`${APP}:17001`)], { style: { flexWrap: "wrap" } })])])])])]),
+      n("span", "ist-form", [n("input", "inp cell"), zf(an(APP, 17001))], { style: { flexWrap: "wrap" } })])])])])]),
   n("section", "sec", [kopf("KOSTENMODELL — PAUSCHALEN JE FUNKTION"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
-    n("div", "fin-form", [zf(`${APP}:17588`)])])]),
+    n("div", "fin-form", [zf(an(APP, 17588))])])]),
   n("section", "sec", [kopf("AUSGABEN (REAL)"), n("div", "sec-sub", ["Probe."]), n("div", "sec-b", [
     note("Nur lesen (Probe)."),
-    n("div", "fin-form", [n("label", "lbl", ["Marge-Ziel %", zf(`${APP}:17626`)], { style: { margin: 0 } }),
-      n("label", "lbl", ["Szenario Kraftstoffpreis €/l", zf(`${APP}:17628`)], { style: { margin: 0 } })], { style: { marginTop: 10 } })])])], { anker: "finanzen" });
-// Pilotage : WirtschaftCockpit.jsx:350 (racine), :389/:396 (section « BAUSTELLEN-PILOTAGE »), :397 (la note), :404-:412
+    n("div", "fin-form", [n("label", "lbl", ["Marge-Ziel %", zf(an(APP, 17626))], { style: { margin: 0 } }),
+      n("label", "lbl", ["Szenario Kraftstoffpreis €/l", zf(an(APP, 17628))], { style: { margin: 0 } })], { style: { marginTop: 10 } })])])], { anker: "finanzen" });
+// Pilotage : WirtschaftCockpit.jsx:353 (racine), :389/:396 (section « BAUSTELLEN-PILOTAGE »), :397 (la note), :404-:412
 // (la ligne tr[data-baustelle] qui porte la marque, WirtschaftCockpit.jsx:71 : le VRAI useWurzelMarke + unterSecKind) ;
 // BaustellenDetail (rendu :442, fragment :657-:658) : :730/:741 + :828 (.fgrid) > label > ZahlFeld :841/:844/:847 ;
 // :871/:874 + :875 (.uk-akt) > label.lbl > ZahlFeld :886 ; puis :451/:454 + :468 (.fgrid) > label > ZahlFeld :470/:473/:487.
@@ -125,10 +229,10 @@ const PIL = n("div", "kf-lt stk", [
   n("section", "sec", [kopf("BAUSTELLEN-PILOTAGE"), n("div", "sec-b", [note("Rot zuerst (Probe)."),
     n("div", "table-scroll ts-karten", [n("table", "tbl tbl-karten", [n("tbody", "", [n("tr", "klickbar", [n("td", "b", ["Baustelle Probe"])], { marke: "pilotage", baustelle: "Probe" })])])])])]),
   n("section", "sec", [kopf("ENTSCHEIDUNGSCENTER"), n("div", "sec-b", [
-    n("div", "fgrid no-print", [lab("", "Ersparnis-Potenzial €/Monat", `${WC}:841`), lab("", "Mehrerlös-Potenzial €", `${WC}:844`), lab("", "Aktuelle Kosten des Problems €", `${WC}:847`)])])]),
-  n("section", "sec", [kopf("SIMULATION"), n("div", "sec-b", [n("div", "uk-akt no-print", [lab("lbl", "Betrag (€)", `${WC}:886`)])])], { anker: "statistiker-simulation" }),
+    n("div", "fgrid no-print", [lab("", "Ersparnis-Potenzial €/Monat", an(WC, 841)), lab("", "Mehrerlös-Potenzial €", an(WC, 844)), lab("", "Aktuelle Kosten des Problems €", an(WC, 847))])])]),
+  n("section", "sec", [kopf("SIMULATION"), n("div", "sec-b", [n("div", "uk-akt no-print", [lab("lbl", "Betrag (€)", an(WC, 886))])])], { anker: "statistiker-simulation" }),
   n("section", "sec", [kopf("WIRTSCHAFTS-REGELN"), n("div", "sec-b", [
-    n("div", "fgrid no-print", [lab("", "Grün ab Marge (%)", `${WC}:470`), lab("", "Orange ab Marge (%)", `${WC}:473`), lab("", "Verwaltungs-Wert", `${WC}:487`)])])]),
+    n("div", "fgrid no-print", [lab("", "Grün ab Marge (%)", an(WC, 470)), lab("", "Orange ab Marge (%)", an(WC, 473)), lab("", "Verwaltungs-Wert", an(WC, 487))])])]),
 ]);
 // Lohn · Konditionen (numéros de la POSE, 30.11 ; aujourd'hui lus sur leurs marques, LBN) : LohnBereich.jsx:2764 (.rf-lohn-auto), :2804 (KonditionenTab), :2218 (racine .kf-lt.stk), :2219 (ZuschlagSaetze :
 // ZuschlagSaetze.jsx:59/:62, note :63, .kf-lt-akt :65, label.fns > ZahlFeld :72/:83/:88), :2220-:2225 (fieldset.zs-lesend > section
@@ -138,7 +242,7 @@ const PIL = n("div", "kf-lt stk", [
 // > note + .tbl-wrap > table.tbl.schmal) > td.r > ZahlFeld :2574/:2577.
 const KON = n("div", "rf-lohn-auto", [n("div", "kf-lt stk", [
   n("section", "sec", [kopf("ZUSCHLAGSSÄTZE AB DATUM"), n("div", "sec-b", [note("Jeder Zuschlag (Probe)."),
-    n("div", "kf-lt-akt no-print", [lab("fns", "Satz ", `${ZS}:72`), lab("fns", "Tagesreferenz ", `${ZS}:83`), lab("fns", "Schwelle ", `${ZS}:88`)])])], { testid: "zuschlag-saetze" }),
+    n("div", "kf-lt-akt no-print", [lab("fns", "Satz ", an(ZS, 72)), lab("fns", "Tagesreferenz ", an(ZS, 83)), lab("fns", "Schwelle ", an(ZS, 88))])])], { testid: "zuschlag-saetze" }),
   n("fieldset", "zs-lesend", [n("section", "sec", [kopf("ZUSCHLÄGE ÜZ · NZ · SZ · FZ"), n("div", "sec-b", [note("EINE Quelle (Probe)."),
     n("div", "st-form", [n("label", "", ["ÜZ (Überzeit)", n("span", "inp-einheit", [zf(`${LB}:${LBN.uezZf}`), " ", n("span", "inp-einheit-z", ["%"])])])], { style: { marginTop: 6 } })])])], { anker: "lohn-nachweis-saetze", style: FS }),
   n("section", "sec", [kopf("AUTOMATISCHER LOHN — REGELN"), n("div", "sec-b", [n("div", "st-form", [n("label", "", ["Probe"])], { marke: "form" })])]),
@@ -409,27 +513,27 @@ function befund(starts) {
   return { fns, rot: [...rot].sort(), zahl: zahl.sort(), marken: [...marken].sort(), klassen: kl };
 }
 const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de départ, ses .hint.rot réelles (figées) · M9 (30.11) : + ZuschlagSaetze.jsx:96 et ZuschlagRegelZusatz.jsx:85 (hier `hint err`, sans règle), mesurés dans hint-err-warn-paie-chromium ①② ; + LohnabzuegeTab.jsx:473 sous .rf-lohn-auto (hier `hint warn`, sans règle), mesuré là ③
-  { name: ".co-finanzen (App.jsx:17267)", starts: [`${APP}#FinanzenView`], rot: [ZF], zahl: [17001, 17588, 17626, 17628].map((z) => `${APP}:${z}`), fix: "maison" },
+  { name: ".co-finanzen (App.jsx:17267)", starts: [`${APP}#FinanzenView`], rot: [ZF], zahl: [17001, 17588, 17626, 17628].map((z) => an(APP, z)), fix: "maison" },
   // 10.12 (rot-d) : .co-monat atteint MonatsAbschluss (App.jsx#MonatView, `mode==="monat"`), qui porte depuis c57f6c1e13 (audit Lohn
   // n°11) un `hint rot` sous `abzugSperre`. MonatView ne le lui passe JAMAIS (`nurZustand`, aucun abzugSperre : garde ④bis) :
   // la ligne est atteinte par le recensement (fonction par fonction), jamais rendue sous .co-monat. Racine toujours latente.
   { name: ".co-monat (MonatView)", starts: [`${APP}#MonatView`], rot: [MA_ROT], zahl: [] },
   { name: ".wis / .wis ~ .sec (Wirtschaft, Erlös je Schicht)", starts: ["src/modules/statistik/components/Wirtschaft.jsx#default", "src/modules/ln/components/ErloesSchirm.jsx#default"], rot: [], zahl: [] },
-  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [470, 473, 487, 841, 844, 847, 886].map((z) => `${WC}:${z}`), fix: "maison" },
+  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [470, 473, 487, 841, 844, 847, 886].map((z) => an(WC, z)), fix: "maison" },
   { name: "[data-rf-sortl] (StatistikBereich.jsx:973, KundenAuswertung.jsx:21)", starts: [`${SB}#RentabilitaetTab`, "src/modules/statistik/components/KundenAuswertung.jsx#default"], rot: [], zahl: [] },
   { name: "[data-rf-kinv] (KostenInventar.jsx:225, dans statzuord StatistikBereich.jsx:2115)", starts: ["src/modules/statistik/components/KostenInventar.jsx#default", `${SB}#ZuordnungTab`], rot: [], zahl: [] },
-  { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1498)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
-  { name: "[data-rf-form] Lohn-Konditionen (LohnBereich.jsx#KonditionenTab)", starts: [`${LB}#KonditionenTab`], rot: [ZF, `${ZS}:96`], zahl: [...[LBN.uezZf, LBN.zsZf, LBN.vmaSatz, LBN.vmaSchwelle, LBN.pausenAb, LBN.pausenMin].map((z) => `${LB}:${z}`), ...[72, 83, 88].map((z) => `${ZS}:${z}`)], fix: "lohn" },
+  { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1497)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
+  { name: "[data-rf-form] Lohn-Konditionen (LohnBereich.jsx#KonditionenTab)", starts: [`${LB}#KonditionenTab`], rot: [ZF, an(ZS, 96)], zahl: [...[LBN.uezZf, LBN.zsZf, LBN.vmaSatz, LBN.vmaSchwelle, LBN.pausenAb, LBN.pausenMin].map((z) => `${LB}:${z}`), ...[72, 83, 88].map((z) => an(ZS, z))], fix: "lohn" },
 ];
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
 const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx, racine lohnauto)", starts: [`${LB}#default`], marken: ["data-rf-form"],
-    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, FPA_ROT, LAT_KR_ROT, ZVA_ROT, `${VBU}:38`, ZF, ...[198, 269].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
-      "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:244", "src/modules/lohn/components/KlaerungTab.jsx:315",
-      ...[90, 144].map((z) => `src/modules/lohn/einstellungen/LohnEinstellungen.jsx:${z}`), ...[97, 153].map((z) => `src/modules/lohn/components/AzkEinstellungen.jsx:${z}`) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
-  { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, ZF, "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:85"] },
+    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, FPA_ROT, LAT_KR_ROT, ZVA_ROT, an(VBU, 38), ZF, ...[198, 269].map((z) => an("src/modules/lohn/components/BueroPersonal.jsx", z)), an("src/modules/lohn/components/NachweisTab.jsx", 331), an("src/modules/lohn/components/NachweisTab.jsx", 511),
+      an("src/modules/lohn/components/NachweisTab.jsx", 554), an("src/modules/lohn/components/NachweisTab.jsx", 561), an("src/modules/lohn/components/KlaerungTab.jsx", 244), an("src/modules/lohn/components/KlaerungTab.jsx", 315),
+      ...[90, 144].map((z) => an("src/modules/lohn/einstellungen/LohnEinstellungen.jsx", z)), ...[97, 153].map((z) => an("src/modules/lohn/components/AzkEinstellungen.jsx", z)) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, an(ZS, 96), an("src/modules/lohn/components/LohnabzuegeTab.jsx", 473)] },
+  { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, LSB_ROT, BL_ROT, MA_ROT, ZF, an("src/modules/lohn/components/ZuschlagRegelZusatz.jsx", 85)] },
   { name: ".rf-lohnabr (App.jsx:13884)", starts: [`${APP}#LohnView`], marken: [], rot: [] },
-  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57", "src/modules/lohn/components/DatevPnrUebernahme.jsx:62"] },
+  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, an("src/modules/lohn/components/VwsZeileEingabe.jsx", 57), an("src/modules/lohn/components/DatevPnrUebernahme.jsx", 62)] },
 ];
 // Les racines d'AUTRES feuilles dont la note bat la règle Lohn (spécificité ≥ (0,3,0), sans exclure .rot) : aucune ne vit sous le Lohn.
 const FREMDE_WURZELN = ["co-finanzen", "co-monat", "wis", "ko-schirm", "aufg", "rf-komm", "rf-log", "rf-personal-root", "rf-personal-med", "mat-mod", "mat-verf", "rf-kraft", "diagnose", "rf-verwaltung-konto", "rf-verwaltung-speicher", "ln-mgmt", "stamm-schirm"];
@@ -460,8 +564,8 @@ describe("④ garde statique", () => {
       if (e.isDirectory()) { if (!/^(__tests__|__vorschau__)$/.test(e.name)) gehen(p); } else if (/\.jsx?$/.test(e.name)) quelle(p).split("\n").forEach((l, i) => { for (const x of l.matchAll(/useWurzelMarke\("(data-rf-[\w-]+)"/g)) out.push(`${p}:${i + 1} ${x[1]}`); }); } };
     gehen("src");
     expect(out.sort()).toEqual([
-      `${LB}:${LBN.konditionen} data-rf-form`, `${SB}:1498 data-rf-form`, `${SB}:973 data-rf-sortl`, "src/modules/statistik/components/KostenInventar.jsx:225 data-rf-kinv",
-      "src/modules/statistik/components/KundenAuswertung.jsx:21 data-rf-sortl", `${WC}:71 data-rf-pilotage`].sort());
+      `${LB}:${LBN.konditionen} data-rf-form`, `${an(SB, 1497)} data-rf-form`, `${an(SB, 973)} data-rf-sortl`, `${an("src/modules/statistik/components/KostenInventar.jsx", 225)} data-rf-kinv`,
+      `${an("src/modules/statistik/components/KundenAuswertung.jsx", 21)} data-rf-sortl`, `${an(WC, 71)} data-rf-pilotage`].sort());
   });
   for (const r of LOHN) {
     it(`④ Lohn ${r.name} : les .hint.rot réelles, les marques atteintes, aucune racine étrangère qui batte lohn.js:69`, () => {
@@ -475,31 +579,7 @@ describe("④ garde statique", () => {
 
   it("les lignes citées portent toujours le balisage reproduit dans ①", () => {
     const L = (rel, z, s) => expect(zeile(rel, z), `${rel}:${z}`).toContain(s);
-    L(APP, 882, 'function Sec({n,t,sub,children,actions,anker,ordnung,sprung,rf}){return(<section className={"sec"+(rf?" "+rf:"")}'); L(APP, 885, '{sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}');
-    L(APP, 17267, '<div className="co-finanzen" data-anker="finanzen">');
-    L(APP, 16976, "function BstManuell({r,anrArr,F,setFin,toast,"); L(APP, 16995, 'return(<div className="bst-r">');
-    L(APP, 16998, ':<span className="ist-form" style={{flexWrap:"wrap"}}>'); L(APP, 16999, '<input className="inp cell"');
-    L(APP, 17001, '<ZahlFeld className="inp cell w-betrag" aria-label={tt("Betrag € netto")} placeholder={tt("Betrag € netto")} value={m.betrag}');
-    L(APP, 17280, '{tab==="baustellen"&&(()=>{'); L(APP, 17356, "return(<>"); L(APP, 17357, '<Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}');
-    L(APP, 17358, 'sub="Alles beginnt bei der Baustelle'); L(APP, 17403, '<div className="fin-bst-liste">');
-    L(APP, 17422, 'return(<div key={r.wi+"_"+r.bi} className="bst-card">'); L(APP, 17478, "<BstManuell r={r} anrArr={anrArr}");
-    L(APP, 17573, '{tab==="daten"&&<>'); L(APP, 17582, '<Sec n="Σ" t="Kostenmodell — Pauschalen je Funktion"'); L(APP, 17583, 'sub="Ausbildung, PSA/Kleidung');
-    L(APP, 17584, '<div className="fin-form">'); L(APP, 17588, '<ZahlFeld className="inp" placeholder={tt("Betrag €")} value={nk.betrag}'); L(APP, 17604, '<Sec n="−€" t="Ausgaben (real)" sub=');
-    L(APP, 17605, '<div className="hint" data-testid="finanzen-ausgaben-nur-lesen"'); L(APP, 17625, '<div className="fin-form" style={{marginTop:10}}>');
-    L(APP, 17626, '<label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<ZahlFeld className="inp" style={{width:90}} value={F.margeZiel??20}');
-    L(APP, 17628, '<label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal');
-    L(WC, 71, 'export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind);');
-    L(WC, 350, '<div className="kf-lt stk" onPointerDownCapture='); L(WC, 389, '<section className="sec">'); L(WC, 396, '<div className="sec-b">'); L(WC, 397, '<div className="hint">{tt("Rot zuerst');
-    L(WC, 404, '<div className="table-scroll ts-karten"'); L(WC, 405, '<table className="tbl tbl-karten wis-pilot"><thead><tr>');
-    L(WC, 412, 'data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}'); L(WC, 442, "return <BaustellenDetail ");
-    L(WC, 451, '<SecFalte'); L(WC, 454, '<div className="sec-b">'); L(WC, 468, ': <div className="fgrid no-print"');
-    L(WC, 469, '<label>{tt("Grün ab Marge (%)")}'); L(WC, 470, '<ZahlFeld className="inp" value={regelForm.margeGruen}'); L(WC, 472, '<label>{tt("Orange ab Marge (%)")}');
-    L(WC, 473, '<ZahlFeld className="inp" value={regelForm.margeOrange}'); L(WC, 486, '<label>{tt("Verwaltungs-Wert")}'); L(WC, 487, '<ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}');
-    L(WC, 657, "return ("); L(WC, 658, "<>"); L(WC, 730, '<section className="sec">'); L(WC, 741, '<div className="sec-b">'); L(WC, 828, '<div className="fgrid no-print"');
-    L(WC, 840, '<label>{tt("Ersparnis-Potenzial €/Monat")}'); L(WC, 841, '<ZahlFeld className="inp" geld value={neuForm.potenzialKosten}'); L(WC, 843, '<label>{tt("Mehrerlös-Potenzial €")}');
-    L(WC, 844, '<ZahlFeld className="inp" geld value={neuForm.potenzialErloes}'); L(WC, 846, '<label>{tt("Aktuelle Kosten des Problems €")}'); L(WC, 847, '<ZahlFeld className="inp" geld value={neuForm.kostenAktuell}');
-    L(WC, 871, '<section className="sec" data-anker="statistiker-simulation">'); L(WC, 874, '<div className="sec-b">'); L(WC, 875, '<div className="uk-akt no-print"');
-    L(WC, 885, '<label className="lbl">{tt("Betrag")} (€)'); L(WC, 886, '<ZahlFeld className="inp w-betrag" geld placeholder="€"');
+    for (const [rel, n, t] of ZITATE) L(rel, hier(rel, n), t);
     L(LB, LBN.konditionen, 'function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette);');
     L(LB, LBN.konfAuto, '<div className="kf-lt stk" data-anker="lohn-konfig-auto">'); L(LB, LBN.zs, "<ZuschlagSaetze ");
     L(LB, LBN.nachweisFs, '<fieldset data-anker="lohn-nachweis-saetze" className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">');
@@ -519,13 +599,8 @@ describe("④ garde statique", () => {
     L(LB, LBN.lohnAuto, '<div className="rf-lohn-auto" data-anker="lohnauto">');
     L(LB, LBN.buero, '{seg === "buero" && t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}');
     L(LB, LBN.konditionenSeg, '{seg === "konditionen" && <KonditionenTab ');
-    L(ZS, 59, '<section className="sec" data-testid="zuschlag-saetze">'); L(ZS, 62, '<div className="sec-b">'); L(ZS, 63, '<div className="hint">'); L(ZS, 65, '{darf && <div className="kf-lt-akt no-print">');
-    L(ZS, 71, '<label className="fns">{tt("Satz")}{" "}'); L(ZS, 72, '<ZahlFeld className="inp w-menge" punktIstDezimal'); L(ZS, 82, '<label className="fns">{tt("Tagesreferenz")}{" "}');
-    L(ZS, 83, '<ZahlFeld className="inp w-menge" punktIstDezimal placeholder="8"'); L(ZS, 87, '<label className="fns">{tt("Schwelle")}{" "}'); L(ZS, 88, '<ZahlFeld className="inp w-menge" punktIstDezimal');
-    L("src/modules/lohn/zuschlagSaetze.js", 67, "export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });");
-    L(VBU, 27, '<section className="sec" data-anker="verbandbuch">'); L(VBU, 36, '<div className="sec-b">'); L(VBU, 37, '<div className="hint">');
-    expect(zeile(VBU, 38), "Verbandbuch.jsx:38 : l'erreur porte `hint rot`").toMatch(/^\{fehler \? <div className="hint rot" role="alert">\{tt\(fehler\)\}<\/div>/);
-    L("src/components/ZahlFeld.jsx", 101, '{fehler && <span className="hint rot zahl-feld-fehler" role="alert">{tt(fehler)}</span>}');
+    expect(zeile(VBU, hier(VBU, 38)), "Verbandbuch.jsx:38 : l'erreur porte `hint rot`").toMatch(/^\{fehler \? <div className="hint rot" role="alert">\{tt\(fehler\)\}<\/div>/);
+
   });
 
   it("controlling.js:52 et lohn.js:69 : les règles en jeu existent toujours, avec la spécificité recensée", async () => {

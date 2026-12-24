@@ -1,103 +1,106 @@
-# Sauvegarde de nuit — installation par le propriétaire, pas à pas
+# Copie de nuit hors de Supabase : installation en dix étapes
 
-Pour qui : le propriétaire, au bureau, sur son ordinateur. Quand : **après la mise en production du train 38**.
-Durée : **environ 15 minutes** le jour J, puis **5 minutes** le lendemain matin pour le test final.
-La fiche technique complète reste `docs/sicherung/WORKER-EINRICHTUNG.md` ; celle-ci dit seulement QUOI FAIRE.
+Pour le Chef, seul à son ordinateur : étapes 1 à 9 d’une traite, étape 10 le lendemain matin.
+**Règle :** le mot de passe et la clé privée ne vont jamais dans un fichier du dossier, un message ou une capture d'écran.
 
-> Règle d'or : un mot de passe, une clé ou un identifiant de compte ne s'écrit **jamais** dans un fichier du dépôt,
-> un message, un ticket ou une capture d'écran envoyée. Seul ce que la fiche dit de coller quelque part y va.
+Si un écran ou un résultat ne correspond pas à ce qui est écrit, arrêtez-vous et prévenez M1 (sans mot de passe ni clé).
 
-Pas de captures d'écran dans cette version : elle a été préparée sans ouvrir le tableau de bord. Chaque écran est
-décrit par le chemin de ses menus (« A → B → C »). Si un nom de menu a changé, cherchez le mot entre guillemets.
+## 1. Vérifier que tout est prêt
+- **Supabase** (projet de production) → **SQL Editor** → nouvelle requête, collez, **Run** :
+  ```sql
+  select exists (select 1 from pg_roles where rolname = 'sicherung_robot')
+     and to_regprocedure('public.sicherung_export_stuecke()') is not null as bereit;
+  ```
+  Il faut `true`.
+- **Cloudflare** (le compte de l'app) : il doit être à l'offre **Workers Paid** (5 $ par mois au minimum).
 
----
+## 2. Préparer l'ordinateur
+- Installez **Node.js**, version **LTS**, depuis nodejs.org.
+- Sur GitHub, dépôt `Wilyjames/josan-app`, branche `c4/zug33-stand-1950` (choisissez-la dans le menu des branches, en haut à gauche ; pas `main`) : **Code** → **Download ZIP**. Décompressez.
+  Le dossier doit contenir `workers/sicherung`. Sinon, vous avez pris la mauvaise branche : recommencez.
+- Ouvrez un terminal **dans ce dossier** (Windows : tapez `cmd` dans la barre d'adresse du dossier, puis Entrée ;
+  Mac : clic droit sur le dossier → « Nouveau terminal au dossier »).
 
-## Avant de commencer (1 minute) — cochez
-- [ ] Vous êtes connecté au tableau de bord **Cloudflare**, sur le compte qui héberge l'app.
-- [ ] Ce compte a le plan **Workers Paid** (Workers & Pages → « Plans »). Sans lui, la sauvegarde manque de temps de calcul.
-- [ ] Vous êtes connecté à **Supabase**, projet de **production**, et vous pouvez ouvrir le « SQL Editor ».
-- [ ] Sur votre ordinateur : **Node.js** installé, et le dépôt `josan-app` à jour (la version de production du train 38).
-- [ ] Une **clé USB** (ou un autre support hors ligne) pour garder la clé privée.
+## 3. Créer vos clés
+Branchez une clé USB, puis tapez (remplacez le début par le chemin de la clé USB, par exemple `E:\` ou `/Volumes/MACLE/`) :
+```
+node scripts/sicherung/schluesselpaar.mjs --privat E:\josan-sicherung-privat.jwk
+```
+- La longue ligne affichée, qui commence par `{`, est la **clé publique**. Laissez ce terminal ouvert jusqu'à l'étape 9.
+- Le fichier sur la clé USB est la **clé privée**. Copiez-le sur un **second support**, gardez les deux débranchés.
+  **Sans ce fichier, aucune copie ne pourra jamais être relue.**
 
-## Étape 1 — Créer votre paire de clés (2 minutes)
-1. Ouvrez un terminal **dans le dossier du dépôt**.
-2. Tapez (le fichier va sur la clé USB, PAS dans le dépôt) :
-   `node scripts/sicherung/schluesselpaar.mjs --privat /chemin/de/la/cle-usb/josan-sicherung-privat.jwk`
-3. Le terminal affiche **une longue ligne** qui commence par `{`. C'est la **clé publique**. Copiez-la dans un bloc-notes
-   ouvert à côté (vous la collerez à l'étape 6), puis fermez le bloc-notes sans l'enregistrer à la fin.
-4. Le fichier `josan-sicherung-privat.jwk` est la **clé privée**. Faites-en **une deuxième copie** sur un autre support
-   hors ligne. **Sans elle, aucune sauvegarde ne pourra jamais être relue.** Elle ne va jamais en ligne.
+## 4. Créer le stockage
+**Cloudflare** → **Storage & databases** → **R2** → **Overview** (si on vous demande d’abord d’activer R2, faites-le) → **Create bucket** :
+nom `josan-sicherung`, sous **Location** choisissez la juridiction **European Union (EU)** (impossible à changer ensuite) → **Create bucket**.
 
-Si l'outil refuse : il refuse un chemin dans le dépôt et refuse d'écraser un fichier existant. Choisissez un autre nom.
+Ouvrez-le → **Settings**, puis ajoutez quatre règles (**Add rule**, puis **Save changes**) :
 
-## Étape 2 — Créer le compartiment de stockage R2 (3 minutes)
-Dans Cloudflare :
-1. « R2 Object Storage » → « Create bucket ».
-2. Nom : `josan-sicherung` (exactement). Emplacement : **« Jurisdiction » → « European Union »**. Créez.
-3. Dans le compartiment → « Settings » → **« Bucket lock rules »** → ajoutez deux règles :
-   - préfixe `taeglich/` → **30 jours** ;
-   - préfixe `monatlich/` → **365 jours**.
-4. Toujours dans « Settings » → **« Object lifecycle rules »** → ajoutez deux règles :
-   - préfixe `taeglich/` → supprimer après **31 jours** ;
-   - préfixe `monatlich/` → supprimer après **366 jours**.
-Ne créez **aucun** jeton d'API R2 : le Worker n'en a pas besoin.
+| Rubrique | Préfixe | Durée |
+|---|---|---|
+| **Bucket lock rules** (interdit d'effacer) | `taeglich/` | 30 jours |
+| **Bucket lock rules** | `monatlich/` | 365 jours |
+| **Object Lifecycle Rules** (efface ensuite) | `taeglich/` | supprimer après 31 jours |
+| **Object Lifecycle Rules** | `monatlich/` | supprimer après 366 jours |
 
-## Étape 3 — Donner un mot de passe au robot de sauvegarde (1 minute)
-Dans Supabase (production) → « SQL Editor » → nouvelle requête :
-`alter role sicherung_robot password 'UN-MOT-DE-PASSE-LONG-QUE-VOUS-INVENTEZ';`
-Lancez. Gardez ce mot de passe dans le bloc-notes **juste le temps de l'étape 4**, puis effacez-le.
-(Ce robot ne peut rien lire d'autre que ce qu'il faut pour la sauvegarde. Il existe depuis la mise en production.)
+## 5. Donner un mot de passe au robot
+Inventez un mot de passe long, **lettres et chiffres seulement**, et retenez-le jusqu'à l'étape 6.
+**Supabase** → **SQL Editor** → nouvelle requête → **Run** :
+```sql
+alter role sicherung_robot password 'VOTRE-MOT-DE-PASSE';
+```
+Puis **supprimez cette requête** de la liste des requêtes (Supabase la garde sinon).
 
-## Étape 4 — Relier Cloudflare à la base (3 minutes)
-1. Dans le terminal, dossier du dépôt : `cd workers/sicherung` puis `npm install` puis `npx wrangler login`
-   (une page s'ouvre : acceptez avec le compte Cloudflare de l'app).
-2. Dans Supabase → bouton « Connect » → copiez la chaîne de connexion de type **« Session pooler »**.
-   Dans cette chaîne, remplacez l'utilisateur par `sicherung_robot` (pour le pooler : `sicherung_robot.` suivi de
-   l'identifiant du projet, comme l'utilisateur d'origine) et le mot de passe par celui de l'étape 3.
-3. Tapez, en collant la chaîne entre les guillemets :
-   `npx wrangler hyperdrive create josan-sicherung-db --caching-disabled --connection-string="LA-CHAINE"`
-   (`--caching-disabled` est **obligatoire**.)
-4. La commande affiche un **id** (une suite de lettres et de chiffres). Ce n'est pas un secret.
-5. Ouvrez `workers/sicherung/wrangler.toml`, remplacez `HYPERDRIVE_ID_A_REMPLACER` par cet id, enregistrez.
-   Effacez maintenant le mot de passe du bloc-notes.
+## 6. Relier Cloudflare à la base
+1. **Supabase** → **Connect** (en haut) → **Direct connection** : copiez la chaîne.
+2. **Cloudflare** → **Storage & databases** → **Hyperdrive** → **Create configuration** :
+   nom `josan-sicherung-db`, collez la chaîne. **Dans le formulaire**, remplacez le premier `postgres` (juste après `//`)
+   par `sicherung_robot`, et `[YOUR-PASSWORD]` (crochets compris) par le mot de passe → **Create**.
+3. Copiez l'**ID** de la configuration créée (ce n'est pas un secret).
 
-## Étape 5 — (rien à faire) L'heure
-La sauvegarde tourne **chaque nuit à 02:17, heure de Berlin**, été comme hiver. C'est déjà réglé.
+Si Cloudflare n'arrive pas à se connecter : reprenez avec la chaîne **Session pooler** ; l'utilisateur
+`postgres.xxxx` devient alors `sicherung_robot.xxxx`.
 
-## Étape 6 — Donner la clé PUBLIQUE au Worker (1 minute)
-Toujours dans `workers/sicherung` :
-`npx wrangler secret put SICHERUNG_OEFFENTLICH --config wrangler.toml`
-Quand il le demande, collez la **clé publique** de l'étape 1 (la ligne qui commence par `{`), puis Entrée.
-Effacez-la du bloc-notes. Ne collez **jamais** ici le contenu du fichier privé : le Worker le refuserait.
+## 7. Couper le cache (obligatoire)
+Ouvrez `workers/sicherung/wrangler.toml` avec le Bloc-notes (Mac : TextEdit), remplacez
+`HYPERDRIVE_ID_A_REMPLACER` par l'ID, enregistrez. Ouvrez un **second** terminal dans le dossier et tapez,
+ligne par ligne (répondez `y` si on vous demande d'installer `wrangler`) :
+```
+cd workers/sicherung
+npm install
+npx wrangler login
+npx wrangler hyperdrive update VOTRE-ID --caching-disabled
+```
+Après `login`, une page s'ouvre : cliquez **Allow**. La dernière réponse doit montrer `"disabled": true`.
 
-## Étape 7 — Mettre en service (1 minute)
-`npx wrangler deploy`
-Le terminal se termine par une ligne du genre « Deployed josan-sicherung … » avec deux horaires (cron).
-C'est fini pour aujourd'hui. Le Worker n'a pas d'adresse web : il ne se réveille que la nuit.
+## 8. Mettre en service
+Dans le même terminal :
+```
+npx wrangler deploy
+```
+La fin doit annoncer `josan-sicherung` avec deux horaires (`17 0 * * *` et `17 1 * * *`).
+La copie partira chaque nuit à **02:17, heure de Berlin**.
 
----
+## 9. Donner la clé publique
+**Cloudflare** → **Workers & Pages** → `josan-sicherung` → **Settings** → **Variables and Secrets** → **Add** :
+type **Secret**, nom `SICHERUNG_OEFFENTLICH`, valeur = toute la ligne de l'étape 3, de `{` à `}` → **Deploy**.
+Jamais le fichier de la clé USB.
 
-## Le lendemain matin — TEST FINAL (5 minutes) : la sauvegarde est-elle arrivée ?
-Faites les trois contrôles. Les trois doivent être bons.
-1. **Cloudflare → R2 → `josan-sicherung` → dossier `taeglich/`** : vous voyez **deux objets du jour** :
-   `josan-sicherung-AAAA-MM-JJ.manifest.json` et un objet qui finit par `.daten`.
-2. **Supabase → SQL Editor** :
-   `select source_key, r2_geprueft_am from public.sicherungen where art::text = 'taeglich' order by source_key desc limit 3;`
-   La première ligne porte la date du jour, et `r2_geprueft_am` est **rempli** (une heure de cette nuit).
-3. **Relire une vraie copie** (preuve qu'elle est utilisable) : téléchargez les deux objets du jour depuis R2, branchez
-   la clé USB, puis dans le dossier du dépôt :
-   `node scripts/sicherung/wiederherstellen.mjs --manifest <fichier>.manifest.json --datei <fichier>.daten --pruefen --privat /chemin/de/la/cle-usb/josan-sicherung-privat.jwk`
-   La commande vérifie et déchiffre sans rien écrire dans la base. Elle doit finir **sans erreur**.
-   Effacez ensuite les deux fichiers téléchargés.
+## 10. Le lendemain matin : vérifier
+1. **R2** → `josan-sicherung` → `taeglich/` : deux fichiers du jour, l'un finit par `.manifest.json`, l'autre par `.daten`.
+2. **Supabase** → **SQL Editor** :
+   ```sql
+   select source_key, r2_geprueft_am from public.sicherungen
+   where art::text = 'taeglich' order by source_key desc limit 1;
+   ```
+   La date du jour, et `r2_geprueft_am` **rempli**.
+3. Relire la copie : téléchargez les deux fichiers (menu **…** → **Download**), branchez la clé USB, et dans le terminal
+   du dossier principal (celui de l'étape 3) tapez, avec les vrais noms et chemins des fichiers :
+   ```
+   node scripts/sicherung/wiederherstellen.mjs --manifest FICHIER.manifest.json --datei FICHIER.daten --pruefen --privat E:\josan-sicherung-privat.jwk
+   ```
+   La réponse doit contenir `"geprueft":true` (rien n'est écrit dans la base).
+   Ensuite, effacez les deux fichiers téléchargés et débranchez la clé.
 
-Si les trois sont bons : la sauvegarde marche. Prévenez M1 (« sauvegarde OK, test du JJ.MM »), sans rien coller d'autre.
-
-## Si quelque chose ne va pas
-- Rien dans R2 le matin : Cloudflare → Workers & Pages → `josan-sicherung` → « Observability » (journal). Une ligne
-  `T18_UHR` seule est normale (c'est le réveil qui ne travaille pas). Copiez le **nom** de l'erreur (sans valeur) à M1.
-- « Zeile > Grenze … nichts gesendet » : une ligne de la base est trop grosse ; rien n'est parti. Prévenez M1.
-- `wrangler deploy` échoue sur `HYPERDRIVE_ID_A_REMPLACER` : l'étape 4.5 n'est pas faite.
-
-## Éteindre (si un jour il le faut)
-Cloudflare → Workers & Pages → `josan-sicherung` → « Settings » → « Triggers » → supprimez les deux cron.
-Les copies déjà dans R2 restent, protégées par leur verrou.
+**Les trois sont bons : c'est fini.** Écrivez à M1 « sauvegarde OK » avec la date.
+Sinon : **Workers & Pages** → `josan-sicherung` → **Observability**, et envoyez à M1 le message d'erreur.

@@ -25,7 +25,8 @@ export const fahrzeug = {
   schonDa: (w, l) => (l.fahrzeug && l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   // un pas d'avant dans la même liste rend l'ancien véhicule libre : au moment du geste, la personne n'en a plus d'autre
   pruefen: (w, l, p) => (l.schein || l.tuev || (l.zweites && !wirdFrei(p, l.zweitesId)) ? l.schein || (l.tuev && `${l.tuev}.`) || l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
-  satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von + (l && l.achtung ? ` Achtung: ${l.achtung.replace(/\s—\s/, ". ")}.` : ""); },
+  // 24.12.2026 (COORD) : der Fuhrpark kennt kein « ab » ; der Wechsel gilt mit dem Ja, auch wenn der Weg das Fahrzeug erst für einen späteren Tag nennt (`fuer`)
+  satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", sofort = txt(w.fuer) ? ` Der Wechsel gilt sofort, geplant ist er für ${datum(w.fuer)}.` : "", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von + (l && l.achtung ? ` Achtung: ${l.achtung.replace(/\s—\s/, ". ")}.` : "") + sofort; },
   betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
   zurueck: (w, l) => (l && l.bleibtFrei ? { moeglich: false, satz: "Nicht rückgängig: mit abgelaufenem TÜV darf das Fahrzeug an niemanden gehen." } : { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." }),
   async tun(w, l, p) {

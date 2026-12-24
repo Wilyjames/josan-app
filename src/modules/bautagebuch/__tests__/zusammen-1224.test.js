@@ -53,17 +53,22 @@ describe("zusammen1224 · la règle", () => {
 
 describe("bautagebuchRepository · la clé, la file et le serveur", () => {
   const ORT = { weekTag: "KW46-T48", block: 0, tag: 2 }, K = "KW46-T48|0|2";
-  let R, an, dort, netz, stumm, rufe;
+  let R, an, dort, netz, stumm, rufe, davor, tuerDa;
   beforeEach(async () => {
     const m = new Map();
     vi.stubGlobal("localStorage", { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) });
-    vi.resetModules(); an = true; dort = null; netz = true; stumm = false; rufe = [];
+    vi.resetModules(); an = true; dort = null; netz = true; stumm = false; rufe = []; davor = []; tuerDa = true;
     vi.doMock("../../../lib/zweiGeraete1224.js", () => ({ ZWEI_GERAETE_SCHALTER: "ma:zwei_geraete_1224", zweiGeraeteAn: () => an }));
     R = await import("../repository.js");
     R._bancClientSetzen({ rpc: async (name, args) => {
       rufe.push(name);
       if (!netz) throw new TypeError("Failed to fetch");
       if (name === "bautagebuch_schicht_lesen") return { data: dort, error: null };
+      if (name === "bautagebuch_schreiben_stand") {
+        if (!tuerDa) return { data: null, error: { code: "PGRST202", message: "fehlt" }, status: 404 };
+        const andere = davor.shift(); if (andere) dort = { ...andere(dort), id: "u", geaendert_am: `2026-12-24T10:00:00.${davor.length}01+00:00` };   // l'autre téléphone écrit entre ma lecture et mon envoi
+        if (((dort && dort.geaendert_am) || null) !== args.p_stand) return { data: { veraltet: true, eintrag: dort }, error: null };
+      }
       dort = { id: (dort && dort.id) || args.p_id, geaendert_am: new Date().toISOString(), ...args.p_eintrag };
       if (stumm) throw new TypeError("Failed to fetch");
       return { data: { ...dort, neue_behinderungen: [] }, error: null };
@@ -88,6 +93,20 @@ describe("bautagebuchRepository · la clé, la file et le serveur", () => {
     expect(dort.leistung).toBe("Gleis 4 gestopft");
     expect(R.vereintHinweis(K)).toBe(null);
     expect(R.ausstehend()).toEqual([]);
+  });
+  it("dans la même fraction de seconde, deux fois de suite : rien n'est remplacé, tout est réuni", async () => {
+    davor = [() => E({ leistung: "Gerät zwei", fotos: [foto(2)] }), (d) => ({ ...d, leistung: d.leistung + "\nGerät drei" })];
+    expect((await speichern(E({ leistung: "Gerät eins", fotos: [foto(1)] }))).gespeichert).toBe(true);
+    expect(dort.leistung).toBe("Gerät zwei\nGerät drei\nGerät eins"); expect(dort.fotos.map((f) => f.id)).toEqual(["f2", "f1"]);
+    expect(rufe.filter((x) => x === "bautagebuch_schreiben_stand")).toHaveLength(3); expect(R.vereintHinweis(K)).toEqual({ verworfen: [] });
+  });
+  it("toujours devancé : la feuille attend sur le téléphone, rien n'est remplacé, puis part seule", async () => {
+    davor = Array.from({ length: 6 }, (_, i) => () => E({ leistung: "Gerät zwei " + i }));
+    expect(await speichern(E({ leistung: "Gerät eins" }))).toEqual({ gespeichert: false, wartet: true }); expect(dort.leistung).toBe("Gerät zwei 5");
+    expect(await R.bautagebuchRepository.ausstehendeSenden()).toMatchObject({ gesendet: 1, offen: 0 }); expect(dort.leistung).toBe("Gerät zwei 5\nGerät eins");
+  });
+  it("la migration n'est pas encore posée : la porte d'hier", async () => {
+    tuerDa = false; await speichern(E({ leistung: "Gerät eins" })); expect(rufe).toEqual(["bautagebuch_schicht_lesen", "bautagebuch_schreiben_stand", "bautagebuch_schreiben"]); expect(dort.leistung).toBe("Gerät eins");
   });
   it("clé éteinte : comme hier, un seul appel, champ par champ", async () => {
     an = false; dort = { id: "u", ...E({ leistung: "Gerät zwei" }) };

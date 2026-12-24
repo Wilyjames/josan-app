@@ -25,6 +25,16 @@ export function schonAn() {
 }
 export function schonSetzen(an) { schonForciert = an == null ? null : !!an; }
 
+// LOT 4a : le partage par le serveur. CLÉ NEUVE, ÉTEINTE : zwilling:nacht_teilen_1224 (lue aussi par le serveur, migration 20261224008800).
+export const NACHT_TEILEN_SCHALTER = "zwilling:nacht_teilen_1224";
+let teilenForciert = null;
+export function nachtTeilenAn() {
+  if (!nachtProbeAn()) return false;
+  if (teilenForciert !== null) return teilenForciert;
+  try { return schalterAn(NACHT_TEILEN_SCHALTER) === true; } catch { return false; }
+}
+export function nachtTeilenSetzen(an) { teilenForciert = an == null ? null : !!an; }
+
 // LOT 3 : la semaine. CLÉ NEUVE, ÉTEINTE : zwilling:nacht_woche_1224. Ne compte que si la clé du jour est AN aussi.
 export const NACHT_WOCHE_SCHALTER = "zwilling:nacht_woche_1224";
 let wocheForciert = null;

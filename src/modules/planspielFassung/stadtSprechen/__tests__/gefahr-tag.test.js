@@ -15,6 +15,7 @@ import { zielRein, FALL_FRIST_MS } from '../../josan/post.js'
 import { folgeLesen } from '../../../../lib/assistent/wissen/fragen/faden1224.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
 import { unterwegs, kurzGesagt } from '../../../assistent/unterwegs.js'
+import { FAHRZEUG_GEBEN, fahrzeugGeben } from '../../../assistent/handelnRessourcen.js'
 import { stadt } from '../../josan/__tests__/_stadt.js'
 import { werkNeu } from '../../josan/__tests__/_werk.js'
 
@@ -74,8 +75,8 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const r = await frag('Zeig mir, was morgen gefährlich ist.'), t = text(r)
     expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
-    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
-    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.\nBester Weg: 1 Person springt ein (7,5 Std.).' })
+    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nKein freies Fahrzeug gefunden.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.' })
+    expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nBester Weg: 1 Person springt ein (7,5 Std.).\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.' })
     for (const c of k) expect(c.zeile.split('\n').length).toBeLessThanOrEqual(5)   // calme : cinq lignes courtes au plus
     expect(t).toMatch(/Gerechnet, nicht ausgeführt/); expect(t).not.toMatch(/Beispielheim|23\.12\./)
     expect(r.gesten.map((g) => g.ziel)).toEqual([{ fall: 'fahrzeug-c' }, { fall: 'posten-b' }]); expect(r.gesten[0].text).toBe('Im Digitalen Zwilling öffnen: Nordhalle: kein nutzbares Fahrzeug im Team')
@@ -208,6 +209,32 @@ describe('« Mach das » n’est plus pris pour « ouvre-le » par la conversati
     const G = { geste: { id: 'x', art: 'navigation' }, kopf: 'k', satz: 's' }
     for (const t of ['Mach das', 'mach das bitte', 'Mach es', 'Ja, mach das.']) expect([t, folgeLesen(t, G, {})]).toEqual([t, null])
     for (const t of ['Mach das auf', 'Zeig mir das', 'Öffne das', 'mach es bitte auf']) expect([t, folgeLesen(t, G, {})]).toEqual([t, { geste: G.geste }])
+  })
+})
+
+describe('le meilleur Weg n’est qu’un véhicule : l’ordre du Fuhrpark, avec la personne qui conduit', () => {
+  const B = stadt(), W = werkNeu(); afterAll(() => W.halt())
+  it('le vrai moteur sur le cas TÜV : la phrase nomme la personne et le Kennzeichen, et le geste « Fahrzeug zuweisen » la lit', async () => {
+    const r = await W.frage(B, { art: 'fall', id: 'tuev-qq-am-4097' }), o = r.opt[0], z = o.wahl[0].fz, wer = B.D1.ma[z.fahrer].n, fz = B.D1.o[z.f].n, t = tunVon({ tag: '2026-12-23', bn: 'Musterbau' }, { id: 'tuev-qq-am-4097' }, { o }, B.D1)
+    expect(t).toEqual({ text: `Ja, ${fz} zuweisen`, frage: `Weise ${wer} das Fahrzeug ${fz} am 23.12.2026 zu`, satz: `Soll ich ${wer} am 23.12.2026 in Musterbau das Fahrzeug ${fz} zuweisen?`, dort: `Soll ich ${wer} dort das Fahrzeug ${fz} zuweisen?` })
+    expect(FAHRZEUG_GEBEN.test(t.frage)).toBe(true); expect(fahrzeugGeben(t.frage, null, { drole: 'chefin' })).toBe(true)
+  }, 120000)
+  it('le véhicule reste, deux Schichten, ou un nom en double : rien n’est proposé', () => {
+    const D1 = { ma: [{ n: 'Marco Muster' }, { n: 'Eva Probe' }, { n: 'Eva Probe' }], o: [{ n: 'XX-UE 101' }] }, s = { tag: MORGEN, bn: 'M' }, f = { id: 'tuev-x' }, w = (fahrer, art = 'neu') => ({ bes: [], fz: { f: 0, fahrer, art } }), t = (wahl) => tunVon(s, f, { o: { wahl } }, D1)
+    expect(t([w(0)]).frage).toBe('Weise Marco Muster das Fahrzeug XX-UE 101 am 24.12.2026 zu'); expect(t([w(0, 'bleibt')])).toBe(null); expect(t([w(0), w(0)])).toBe(null); expect(t([w(1)])).toBe(null); expect(t([w(9)])).toBe(null)
+  })
+})
+
+describe('« Mach das » après chaque proposition de Wily : une réponse qui propose UN ordre', () => {
+  const o = (f, mehr = {}) => ({ kontext: { drole: 'chefin' }, welt: null, faden: [{ id: 'a1', f, ...mehr }] }), g = (n) => ({ id: 'auftrag_' + n, art: 'auftrag', label: 'Urlaub genehmigen', auftrag: n })
+  it('un seul bouton d’ordre : « Mach das », « Ja », « Ja, mach das. » le posent ; il attend ensuite son propre Ja', () => {
+    const f = { sprache: 'de', art: 'antwort', saetze: [{ text: 'Ein Urlaubsantrag wartet.', kopf: true }], gesten: [{ id: 'nav', art: 'navigation' }, g('urlaub')] }
+    for (const t of ['Mach das', 'Ja', 'Ja, mach das.', 'ok mach das']) { const r = unterwegs(t, o(f)); expect([t, r && r.geste]).toEqual([t, f.gesten[1]]); expect(r.von.id).toBe('a1') }
+  })
+  it('deux boutons d’ordre, aucun bouton, un refus, ou autre chose que oui : rien de neuf', () => {
+    const zwei = { sprache: 'de', art: 'antwort', saetze: [{ text: 'x', kopf: true }], gesten: [g('a'), g('b')] }, ohne = { ...zwei, gesten: [{ id: 'nav', art: 'navigation' }] }
+    expect(unterwegs('Mach das', o(zwei))).toBe(null); expect(unterwegs('Mach das', o(ohne))).toBe(null); expect(unterwegs('Wer arbeitet morgen?', o({ ...zwei, gesten: [g('a')] }))).toBe(null)
+    expect((unterwegs('Mach das', o({ ...zwei, art: 'refus', gesten: [g('a')] })) || {}).geste).toBeUndefined()
   })
 })
 

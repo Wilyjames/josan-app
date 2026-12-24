@@ -174,6 +174,17 @@ export const FG_GESTEN = Object.freeze([
   { id: "fg_pruefen", titel: "Fahrten dem Plan anpassen", ...FG, re: /^(?:bitte\s+)?(?:(?:prüf|kontrollier|korrigier|aktualisier|pass|gleich)\S*|bring)\s+.*\b(?:fahrten|fahrt|fahrgemeinschaft(?:en)?|autos)\b/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:tank|beleg|kraftstoff|rechnung|kosten|unterkunft)/iu.test(s), lesen: pruefenLesen },
 ]);
 export const FG_LESEN = Object.freeze({ fahrtWelt });
+/**
+ * Ce que la porte `fahrtenPlanen` attend pour proposer (jamais confirmer) les trajets d'un chantier : le même calcul, la même marque.
+ * Pour « Ein Ziel, drei Pläne » (zielPlan1224/fahrten.js). Sans `weeks` : le plan est relu au serveur. `betten` : des séjours pas encore écrits.
+ * → null : pas lu ; sinon { ziele, autos, ohne: [phrases] }
+ */
+export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, stamm = null, betten = null }) {
+  const plan = weeks ? { weeks, stamm: stamm || {} } : await planFrisch([weekTag]).catch(() => null); const W0 = await fahrtWelt(); if (!plan || !W0) return null;
+  const W = betten ? { ...W0, haeuser: W0.haeuser.map((u) => { const l = betten.filter((b) => u && b.unterkunftId === u.id); return l.length ? { ...u, belegungen: [...(u.belegungen || []), ...l.flatMap((b) => b.leute.map((p) => ({ maId: p.maId, name: p.name, von: b.zeit.von, bis: b.zeit.bis })))] } : u; }) } : W0;
+  const alle = await rechnen({ ...plan, W, ziele: tage.map((tag) => ({ tag, weekTag, baustelle })) }); const mit = alle.filter((x) => x.r.vorschlaege.length);
+  return { ziele: mit.map((x) => ({ tag: x.tag, weekTag, baustelle: x.baustelle, marke: marke(x), ids: x.r.vorschlaege.map(idVon) })), autos: mit.reduce((n, x) => n + x.r.vorschlaege.length, 0), ohne: ohneAuto(alle) };
+}
 
 export function fgTueren() {
   const fg = () => import("../../fahrgemeinschaft/repository.js"); const wochen = (l) => [...new Set(l.map((z) => z.weekTag))]; const NOCHMAL = "Es wird nichts geschrieben: bitte noch einmal fragen.";

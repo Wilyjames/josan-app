@@ -24,3 +24,11 @@ it("ce qui manque se demande, rien n'est deviné", () => {
 });
 it.each(["Wer arbeitet jeden Freitag?", "Plane Adel jeden Freitag um 22 Uhr in Kandel", "Bereite die LN am Freitag vor", "Zeig den Plan vom 24.12.", "Erinnere Stefan am Montag um 8 Uhr",
   "Jeden Freitag um 15 Uhr frei?", "Wer ist am Montag frei?", ""])("pas un ordre permanent : %s", (s) => { expect(dauerAusSatz(s)).toBeNull(); });
+
+// S1 (24.12.2026) — « Sag mir jeden Montag … » ist ein Dauerauftrag an Wily, keine Nachricht an jemanden ; die Uhrzeit wird erfragt, nie geraten.
+it("« Sag mir jeden … » : Dauerauftrag, die Uhrzeit fehlt ; der behaltene Satz ist eine Frage, die Wily allein lesen kann", () => {
+  expect(kurz("Sag mir jeden Montag die offenen Posten")).toEqual(["Zeig mir die offenen Posten", null, null, "uhrzeit"]);
+  expect(kurz("Sag mir jeden Montag um 8 Uhr die offenen Posten")).toEqual(["Zeig mir die offenen Posten", 0, "08:00", null]);
+  expect(kurz("Sag mir jeden Abend, was morgen ansteht")).toEqual(["Zeig mir, was morgen ansteht", null, null, "uhrzeit"]);
+  for (const s of ["Sag Max jeden Montag Bescheid", "Wer arbeitet jeden Montag?", "Schick dem Team jeden Montag den Plan"]) expect(dauerAusSatz(s)).toBe(null);
+});

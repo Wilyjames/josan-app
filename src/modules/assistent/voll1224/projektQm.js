@@ -1,10 +1,10 @@
 // JOSAN HANDELN 12 (24.12.2026) — AUDIT-PROBE, LEKTION, MELDUNG AN DEN AUFTRAGGEBER, MONATSBERICHT. La probe est celle de l'Akte (lib/audit/probe.js), la Lektion celle du Erfahrungsgedächtnis ; la Meldung reste un brouillon chez soi.
-import { txt, klein, rufNeu, nein, RUECKNAHME, sdVon, maVon } from "../handelnBueroHilfe.js";
+import { txt, klein, rufNeu, nein, RUECKNAHME, sdVon, maVon, tagLesen, TAGWORT } from "../handelnBueroHilfe.js";
 import { anzeigeTag, berlinTag, isoDay } from "../../../lib/dates.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { hatRecht } from "../../../lib/rechte.js"; import { STUFE } from "../../../lib/assistent/auftraege.js";
 import { kurz, teilen, ohneEnde, enthaelt, planWochen, PLAN_FEHLT, zeitDit, eineBaustelle, bundVon, zeitZeile, monatDit, monatWort, monatEnde, lies, vermerkAnlegen, vermerkWeg } from "./projektHilfe.js";
 
-export const QM_TUER = Object.freeze({ PROBE: "auditProbeFesthalten", LEHRE: "lehreFesthalten", MELDUNG: "meldungEntwerfen", MONAT: "monatsberichtSenden" });
+export const QM_TUER = Object.freeze({ PROBE: "auditProbeFesthalten", LEHRE: "lehreFesthalten", MELDUNG: "meldungEntwerfen", MONAT: "monatsberichtSenden", BOGEN: "kontrollbogenOeffnen" });
 const ZEIT_FALSCH = "Diesen Zeitraum versteht Wily nicht."; const alsText = (zeilen) => zeilen.map(([a, b]) => `${a}: ${b}`).join("\n");
 
 // ---- 1. l'Audit-Probe : les six points de l'Akte, avec les mêmes sources (AkteAnsicht.jsx, `probeQuellen`) ----------
@@ -68,7 +68,20 @@ async function monatsberichtLesen(o) {
     schritt: { porte: QM_TUER.MONAT, args: { abteilung: ich, titel, text: text || alsText(punkte), datum, profil: ich, ruf: rufNeu() }, text: "Den Monatsbericht senden" } };
 }
 
+// ---- 5. le Kontrollbogen (Z0, droit 4 du Chef) : Wily ouvre « Kontrolle vorbereiten » sur la bonne Schicht ; le Bogen, ses choix et l'écriture restent à cet écran ----
+async function bogenLesen(o) {
+  const bsp = "Zum Beispiel: Erstell den Kontrollbogen für Hanau am Freitag"; const weeks = await planWochen(o); if (!weeks) return { halt: PLAN_FEHLT }; const b = await eineBaustelle(o.satz, weeks, bsp); if (b.halt) return b;
+  const w = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(o.satz), einTag = w ? tagLesen(w[1], o.jetzt) : null, zeit = einTag ? { ab: einTag, bis: einTag } : zeitDit(o.satz, o.jetzt); if (zeit && zeit.falsch) return { halt: `${ZEIT_FALSCH} ${bsp}`, zeilen: [["Baustelle", b.name]] }; const { bund } = await bundVon(weeks, b.gruppe, zeit), heute = berlinTag(o.jetzt);
+  // Un dossier peut tenir plusieurs Baustellen (même projet) : seulement les jours dont le titre ou l'A-Nummer est dans la phrase, jamais ceux de la voisine
+  const blockVon = (t) => ((weeks.find((x) => x && x.tag === t.weekTag) || {}).blocks || [])[t.bi] || {}, ort = (t) => txt((blockVon(t).titles || [])[t.d]), nr = (t) => txt(((blockVon(t).days || [])[t.d] || {}).anr);
+  const tage = ((bund.ln && bund.ln.tage) || []).filter((t) => t && !t.storniert && t.dd && ((ort(t) && enthaelt(o.satz, ort(t))) || (nr(t) && enthaelt(o.satz, nr(t))))).map((t) => ({ iso: isoDay(t.dd), kasten: `${t.weekTag}|${t.bi}`, tag: Number(t.d), name: ort(t) || b.name })).sort((x, y) => x.iso.localeCompare(y.iso)), t = tage.find((x) => x.iso >= heute) || tage[tage.length - 1];   // wie die Qualität : heute, sonst die nächste, sonst die letzte Schicht
+  if (!t) return { halt: "In diesem Zeitraum steht diese Baustelle nicht im Plan.", zeilen: [["Baustelle", b.name]] };
+  return { zeilen: [["Baustelle", t.name], ["Schicht", anzeigeTag(t.iso)]], offen: ["Es öffnet sich „Kontrolle vorbereiten“. Der Bogen entsteht erst, wenn du ihn dort anlegst."], schritt: { porte: QM_TUER.BOGEN, args: { kasten: t.kasten, tag: t.tag, jetzt: t.iso === heute }, text: `„Kontrolle vorbereiten“ für den ${anzeigeTag(t.iso)} öffnen` } };
+}
+const darfBogen = (d) => { try { return hatRecht("sonder.kontrolle_vorbereiten", d); } catch { return false; } };
+
 export const QM_GESTEN = Object.freeze([
+  { id: "kontrollbogen", titel: "Kontrollbogen vorbereiten", auftrag: "oeffnen", stufe: STUFE.ZEIGEN, ansichten: null, wer: darfBogen, re: /^(?:bitte\s+)?(?:erstell|bereite|mach|leg|öffne|oeffne|schreib)\S*\s+(?:.*?\s)?(?:kontrollbogen|kontrollblatt|baustellenkontrolle)(?=[\s,.!]|$)|^(?:bitte\s+)?bereite\s+(?:die|eine)\s+kontrolle(?=[\s,.!]|$)/iu, lesen: bogenLesen },
   { id: "auditprobe", titel: "Audit-Probe", auftrag: "aufgabe-zuweisen", ansichten: ["qmcockpit", "projekte", "datencenter"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:start|mach|führ|zieh|bereite|erstell)\S*\s+.*\baudit-?\s?probe\b/iu, lesen: probeLesen },
   { id: "lektion", titel: "Lektion festhalten", auftrag: "aufgabe-zuweisen", ansichten: ["ln", "unterkunft", "material"], recht: ["erfahrung"], re: /^(?:bitte\s+)?(?:schreib|erstell|halt|notier|erfass|leg)\S*\s+(?:.*?\s)?(?:lektion|lehre)(?=[\s,.:]|$)/iu, lesen: lehreLesen },
   { id: "meldungag", titel: "Meldung an den Auftraggeber", auftrag: "aufgabe-zuweisen", ansichten: ["qmcockpit", "projekte"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:bereite|erstell|schreib|entwirf|mach)\S*\s+.*\bmeldung\s+(?:an|für)\s+(?:den\s+|die\s+)?(?:auftraggeber|kunden?)\S*(?=[\s,.:]|$)/iu, lesen: meldungLesen },
@@ -86,6 +99,10 @@ export const QM_LESEN = Object.freeze({
 export function qmTueren() {
   const lehren = async () => (await import("../../../lib/erfahrung/repository.js")).lehrenRepository; const koord = async () => (await import("../../koordination/repository.js")).koordinationRepository;
   return {
+    [QM_TUER.BOGEN]: async ({ kasten, tag, jetzt } = {}) => {
+      const [{ kontrolleZiel }, { phaseCOeffnen }] = await Promise.all([import("../../audit/abweichungVorlage.js"), import("../../../lib/phasec.js")]); const ziel = kontrolleZiel({ kasten, tag, jetzt }), r = ziel ? phaseCOeffnen(ziel) : { refus: {} };
+      return r && r.refus ? nein(txt(r.refus.code) || "ziel", txt(r.refus.text) || "Diese Schicht gibt es im Plan nicht mehr.") : { ok: true };
+    },
     [QM_TUER.PROBE]: async ({ ziel, punkte, ...a } = {}) => { const r = await vermerkAnlegen(a); const { radarAblegen } = await import("../../smart/radarRepository.js"); const stand = await radarAblegen({ ziel, zeilen: punkte }, { drole: a.profil }); return { ...r, hinweis: stand === null ? "Die Übersicht hat den neuen Stand nicht angenommen. Bei deinen Aufgaben steht er." : null }; },
     auditProbeWeg: vermerkWeg, [QM_TUER.MELDUNG]: vermerkAnlegen, meldungEntwurfWeg: vermerkWeg,
     [QM_TUER.LEHRE]: async ({ text, bereich, geltung, quelle, profil, von: wer } = {}) => { const r = await (await lehren()).lehreSchreiben({ text, bereich, geltung, quelle, von: wer, drole: profil }); if (r.refus) return nein(r.refus.code, txt(r.refus.text)); return { ok: true, id: r.lehre.id, neu: r.neu, hinweis: r.neu ? null : "Diese Lektion gab es schon. Es kam nichts dazu." }; },

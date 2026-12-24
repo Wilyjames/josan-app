@@ -67,6 +67,7 @@ export async function zwillingAntwort(v, kontext, o = {}) {
 }
 async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
+  if (v.q && v.q.art === 'genehmigen') { try { return await (await import('../stadtSprechen/genehmigen.js')).genehmigenAntwort(v.q) } catch { return alt() } }   // T2 lot 4 : la phrase de la carte avant le geste (zwillingFolgen/), sans attendre la ville
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
   if (v.q && v.q.art === 'warum') { try { const [M1, M2] = await Promise.all([import('./liegt.js'), import('./warum1224.js')]), f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M2.warumVon(v.q.frage, kontext.drole, { schreibRechte: schreibRechteAktuell(), jetzt }) }); return f.leer ? alt() : f } catch { return alt() } }
   if (v.q && v.q.art === 'thema') { if (!zwillingNeuAn()) return themaOhneLage(v.q.thema) || alt(); try { const M1 = await import('./liegt.js'); const f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M1.themaVon(v.q.thema, v.q.tag, kontext.drole) }); return f.leer ? alt() : f } catch { return alt() } }
@@ -87,7 +88,7 @@ async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = 
   }
   try {
     M = await teile(); const b = await (lesung || M.lesung).holen(kontext.drole, (b0) => { const n = ++nr; bau(b0).then((f) => { if (n === nr && !f.ohneFaelle) zeig(f) }, () => {}) })
-    nr++; const f = v.q && v.q.art === 'gefahr' ? await mitFaellen(b, { hole: () => (lesung || M.lesung).holen(kontext.drole), bau, zeig }, { ...(pauseMs == null ? {} : { pauseMs }) }) : await bau(b)
+    nr++; const f = v.q && v.q.art === 'gefahr' ? await mitFaellen(b, { hole: () => (lesung || M.lesung).holen(kontext.drole), bau, zeig }, { ...(pauseMs == null ? {} : { pauseMs }) }) : await bau(b)   // la ville sans ses cas : Wily relit tout seul (stadtSprechen, T1)
     // S1 24.12 (N1) : die Stadt hat ihre Fälle nicht gelesen ; « Was brennt? » hat trotzdem eine wahre Antwort, die Liste der Lage dieses Profils (dieselbe wie « Was liegt bei mir? »)
     if (f && f.ohneFaelle && !v.fall) { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return f } }
     hinZeigen(v.q, f, oeffne); return f   // « zeig mir » (stadtSprechen, T1 ; clé éteinte : jamais de q.zeig)

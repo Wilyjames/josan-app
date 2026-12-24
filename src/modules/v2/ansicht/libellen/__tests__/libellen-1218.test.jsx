@@ -158,7 +158,7 @@ describe("3b-2 · les hôtes", () => {
     expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: [], an: false })).toBe(null);
   });
   // 24.12.2026 : un lot d'après a ajouté 9 lignes à WochePruefen.jsx, voulues (21c111cebc1 : une Schicht sans personne ni fonction reste visible dans chaque moteur). Tout autre écart reste rouge.
-  const DAZU = Object.freeze({ "src/modules/einsatzsteuerung/components/WochePruefen.jsx": 9 });
+  const DAZU = Object.freeze({ "src/modules/einsatzsteuerung/components/WochePruefen.jsx": 9, "src/modules/zwillingRegler/verhalten/KraftstoffZwilling.jsx": 1 });   // + 1 : c7e70ed78d5, la raison quand un trajet n'est pas mesuré
   it("montés en complétant des lignes existantes : nombre de lignes = la base, relais présent", () => {
     for (const [p, marke] of Object.entries(HOSTS)) {
       const s = lies(p);

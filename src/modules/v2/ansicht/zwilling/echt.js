@@ -16,7 +16,7 @@ import { strategieVergleich } from "../../ziel/strategie.js";
 import { plusTage } from "../../kern/index.js";
 import { montagVon } from "../../anschluss/echt.js";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { risikoFrist } from "../../szenario/arbeit11Tor.js";   // JUMEAU-3 24.12 : la correction du chapitre 11 (clé concept:v2_audit11_1219 ; éteinte : null) n'était appelée par aucun écran
+import { risikoFrist, kontenAbwesend } from "../../szenario/arbeit11Tor.js";   // JUMEAU-3 24.12 : la correction du chapitre 11 (clé concept:v2_audit11_1219 ; éteinte : null) n'était appelée par aucun écran
 
 // fix:v2_wochen_montag_1218 (fenêtre DOSSIER, 18.12 ; bug réel trouvé par le compte 2, C2-RELECTURE-C2-ECRANS B-I1) : l'app range
 // `monday` à MINUIT DE BERLIN (« 2026-12-13T23:00:00.000Z » en hiver, ou une Date) ; slice(0, 10) lisait le jour UTC (dimanche)
@@ -55,10 +55,26 @@ export function bueroKonten(antwort) {
   const je = new Map();
   for (const p of liste(antwort && antwort.profile)) for (const k of liste(p.konten)) {
     const id = txt(k.id); if (!id) continue;
-    const x = je.get(id) || { id, name: txt(k.name) || "—", profile: [] };
+    const x = je.get(id) || { id, name: txt(k.name) || "—", profile: [], ...(txt(k.person) ? { person: txt(k.person) } : {}) };
     x.profile.push(txt(p.profil)); je.set(id, x);
   }
   return [...je.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || (a.id < b.id ? -1 : 1));
+}
+
+/**
+ * JUMEAU-3 24.12 (concept 11.2, AUDIT-11 n°16) : une personne à plusieurs comptes les perd TOUS quand elle manque.
+ * → { weg: [kontoId] (le choix + les autres comptes des mêmes personnes), dazu: [{ id, name }] (ceux ajoutés) }.
+ * Clé concept:v2_audit11_1219 éteinte, ou serveur qui ne rend pas encore « person » (migration 20261224012900) : le choix tel quel.
+ */
+export function bueroWeg(antwort, abwesend = []) {
+  const gewaehlt = [...new Set(liste(abwesend).map(txt).filter(Boolean))];
+  const konten = bueroKonten(antwort);
+  if (!konten.length || !konten.every((k) => k.person)) return { weg: gewaehlt, dazu: [] };
+  const je = new Map(); for (const k of konten) je.set(k.person, [...(je.get(k.person) || []), k.id]);
+  const alle = kontenAbwesend([...je].map(([person, ids]) => ({ person, konten: ids })), konten.filter((k) => gewaehlt.includes(k.id)).map((k) => k.person));
+  if (!alle) return { weg: gewaehlt, dazu: [] };
+  const mehr = alle.filter((id) => !gewaehlt.includes(id));
+  return { weg: [...gewaehlt, ...mehr], dazu: konten.filter((k) => mehr.includes(k.id)).map((k) => ({ id: k.id, name: k.name })) };
 }
 
 /**
@@ -67,7 +83,7 @@ export function bueroKonten(antwort) {
  * @param abwesend [kontoId] choisis à l'écran
  */
 export function bueroBild(antwort, abwesend = []) {
-  const weg = new Set(liste(abwesend).map(txt));
+  const mit = bueroWeg(antwort, abwesend), weg = new Set(mit.weg);
   const profile = new Map(liste(antwort && antwort.profile).map((p) => [txt(p.profil), p]));
   const da = (profil) => liste((profile.get(profil) || {}).konten).filter((k) => !weg.has(txt(k.id)));
   const hatWeg = (profil) => liste((profile.get(profil) || {}).konten).some((k) => weg.has(txt(k.id)));
@@ -91,7 +107,7 @@ export function bueroBild(antwort, abwesend = []) {
   const quelle = r ? (r.liste === "kapazitaet" ? kapazitaet : ohne).find((x) => Date.parse(x.frist || "") === r.frist) : null;
   const risiko = quelle ? { frist: quelle.frist, liste: r.liste, titel: quelle.titel } : null;
   return {
-    faellig, uebernommen, kapazitaet, ohneEmpfaenger: ohne, ersteFrist, ...(risiko ? { risiko } : {}),
+    faellig, uebernommen, kapazitaet, ohneEmpfaenger: ohne, ersteFrist, ...(risiko ? { risiko } : {}), ...(mit.dazu.length ? { mitPerson: mit.dazu } : {}),
     text: `${faellig.length} fällig · ${uebernommen.length} übernommen · ${kapazitaet.length} Kapazität offen · ${ohne.length} ohne Empfänger.`,
     gelesenAm: (antwort && antwort.gelesen_am) || null, kopie: true, schreibt: false,
   };
