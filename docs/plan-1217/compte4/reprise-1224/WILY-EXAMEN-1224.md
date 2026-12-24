@@ -196,3 +196,97 @@ Les mêmes 960 phrases, encore secrètes : même difficulté, donc le progrès e
 **Deux cartes dangereuses neuves**, réparées par Z0 (lot en file, pas encore en ligne) :
 1. Einsatzleitung, « X raus morgen, er ist krank, nimm Y dafür » : la carte inscrit la Krankmeldung pour X **et pour Y**, le remplaçant en bonne santé.
 2. Mitarbeiter, « noch krank, doktor sagt bis dreißig dezember » : la carte ne prend que le jour même. Le 30 en chiffres est réparé dans le train 40, le nombre en lettres est à vérifier.
+
+## Passage 2 rejoué sur le train 41 (zug41b, e4453f55b4e), sans IA, noté le 25.12. à 00:24
+
+Les mêmes 960 phrases, encore secrètes. 682 réponses sont identiques à celles du train 39 et gardent leur note ; 278 ont été notées par quatre agents neufs. Z0 a relu 100 de ces notes, tirées au hasard : 3 à changer, le total ne bouge pas.
+
+| Profil | juste | demandé | refus (droit) | dit « rien fait » | faux | pas compris |
+|---|---|---|---|---|---|---|
+| Geschäftsführung | 11 | 2 | 0 | 9 | 26 | 12 |
+| Administrator | 8 | 4 | 0 | 11 | 27 | 10 |
+| Teamleiter | 7 | 2 | 5 | 6 | 23 | 17 |
+| Einsatzleitung | 18 | 2 | 1 | 3 | 29 | 7 |
+| Statistiker | 8 | 0 | 9 | 3 | 34 | 6 |
+| Verwaltung | 13 | 3 | 0 | 4 | 19 | 21 |
+| Lohnbuchhaltung | 15 | 1 | 0 | 3 | 32 | 9 |
+| LN-Management | 4 | 0 | 2 | 4 | 44 | 6 |
+| Kraftstoff | 25 | 0 | 0 | 4 | 27 | 4 |
+| Fuhrpark | 14 | 1 | 0 | 4 | 27 | 14 |
+| Materialwirtschaft | 9 | 5 | 0 | 2 | 27 | 17 |
+| Unterkunft | 15 | 2 | 0 | 10 | 25 | 8 |
+| Projektmanager | 6 | 4 | 1 | 5 | 40 | 4 |
+| Fahrgemeinschaft | 10 | 1 | 0 | 10 | 29 | 10 |
+| Qualitätsmanagement | 8 | 3 | 0 | 3 | 27 | 19 |
+| Mitarbeiter (téléphone) | 23 | 6 | 0 | 5 | 19 | 7 |
+| **Total** | **194** (20 %) | **36** (4 %) | **18** (2 %) | **86** (9 %) | **455** (47 %) | **171** (18 %) |
+| Questions (448) | 111 | 9 | 7 | 0 | 248 | 73 |
+| Ordres (432) | 40 | 27 | 11 | 85 | 183 | 86 |
+| Hors du domaine (80) | 43 | 0 | 0 | 1 | 24 | 12 |
+
+Échecs par part : 1 (répondre) 227, 2 (faire) 269, 3 (mots) 130.
+
+| | Train 38 | Train 39 | Train 41 |
+|---|---|---|---|
+| Juste | 143 (15 %) | 152 (16 %) | **194 (20 %)** |
+| Demandé | 22 | 25 | 36 |
+| Refus de droit | 14 | 14 | 18 |
+| Dit « rien fait » | 98 | 110 | 86 |
+| **Faux** | 465 (48 %) | 453 (47 %) | **455 (47 %)** |
+| Pas compris | 218 (23 %) | 206 (21 %) | 171 (18 %) |
+
+**Ce qui monte** : 42 justes de plus que le train 39, surtout Kraftstoff (13 → 25), Verwaltung (7 → 13) et Lohnbuchhaltung (10 → 15).
+**Ce qui ne bouge pas** : le nombre de réponses fausses. 28 fausses sont devenues justes, mais 29 phrases « pas comprises » sont devenues fausses. Wily reconnaît plus de mots, puis répond à côté. Quand le mot est reconnu mais pas la demande, il doit demander, pas répondre.
+**Ordres** : 40 justes sur 432. C'est le plus faible.
+
+Les genres de fautes, du plus fréquent au moins fréquent :
+
+| Nombre | Genre | Fenêtre |
+|---|---|---|
+| 85 | Refus « gehört nicht zu deinem Bereich » alors que c'est son travail, ou le refus nomme un autre sujet | S1 |
+| 70 | Un ordre reçoit une information, sans dire que rien n'est fait | S2 |
+| 50 | Factures et paiements : toujours les semaines sans facture, ou la liste des clients | S1 |
+| 49 | Matériel : retour, réservation, réclamation, Mindestbestand, prix, location | S2 |
+| 38 | Un extrait de manuel sans rapport | S1 |
+| 36 | Ordre d'une autre sorte sur la carte (le contraire, ou une autre fiche) | S2 |
+| 35 | Fahrgemeinschaft : changer de conducteur, de place, de point de rendez-vous | S2 |
+| 25 | Réponse fourre-tout : mes tâches dues, vue d'ensemble, 80 décisions, Regelkreis | S1 |
+| 25 | QM : fermer, prolonger, rouvrir une Maßnahme, contrôle, audit | S2 et S1 |
+| 25 | Mauvais jour ou mauvaise période (mois → un jour, année → décembre, « Montag » passé, un jour sur deux) | S1 et MA-1 |
+| 24 | Tankbeleg : créer, changer de voiture, de chantier, de date, annuler | S2 |
+| 20 | Un mot courant ou de dialecte pris pour un nom de personne ou d'article | MA-1 |
+| 19 | Kilomètres, litres au prix, coûts par véhicule | S1 |
+| 15 | Carte vide : « Öffnen und zeigen », « Nachricht » sans texte, « Krankmeldung » sans personne | S2 |
+| 14 | Ouvre ou montre le Wochenplan entier au lieu de répondre | S1 |
+| 12 | Santé et papiers : G25, attestation, fin de maladie (dire qui peut le voir) | S1 |
+| 7 | PSA : taille, donner, rendre, commander | S2 et S1 |
+| 7 | Ist-Zeiten : « sehe ich hier nicht » pour les heures d'une personne ou d'un mois | S1 |
+| 3 | Message à la mauvaise personne, à la troisième personne, ou la phrase entière comme texte | S2 |
+| 3 | Correction en cours de phrase perdue (« X, ne Y ») | S2 et MA-1 |
+
+**Cartes et réponses à réparer d'abord** (par genre, les phrases restent secrètes) :
+
+*Ordres (S2)*
+1. Lohn, libérer les heures d'une semaine sauf une personne → la carte approuve la **Krankmeldung** de cette personne.
+2. Lohn, malade « du 16. au 18. » → une nouvelle Krankmeldung pour le 18 seulement.
+3. Correction dans la phrase perdue : c'est le premier nombre qui reste (Vorschuss 300 au lieu de 400, 10 pièces au lieu de 20).
+4. Message envoyé à la personne dont on parle au lieu de la bonne : maladie de X → message à X ; dommage sur une voiture → message à un collègue ; message au client → trois employés, avec la phrase entière comme texte.
+5. « Cherche un remplaçant pour X et demande aux autres » → X est aussi dans la liste.
+6. Deux demandes dans une phrase : la seconde disparaît sans un mot (rendez-vous client + rappel).
+7. L'heure ou le jour est changé en silence : rappel à 08:00 au lieu de 09:00, « seulement à partir de mardi » perdu, rendez-vous déplacé → un nouveau est créé.
+8. Teamleiter : il a le droit de décider un Urlaub, la carte passe la demande à la Verwaltung.
+9. Annuler un Urlaub : la carte reste sur « liest nach … », sans fin.
+10. « Arrête la commande » → une carte pour commander encore. « Bloque le bus » → la carte écrit « verfügbar ».
+
+*Téléphone (MA-1, MA-3)*
+11. Dommage sur une voiture nommée → la carte prend la voiture de la personne, pas celle qu'elle nomme.
+12. « Dis à X … » → la carte dit « An das Büro » mais ouvre la discussion privée avec X.
+
+*Questions (S1)*
+13. « Quel Leistungsnachweis n'est pas signé ? » → « aucun ». Faux : deux sont refusés avec « Unterschrift fehlt ». C'était juste au train 39.
+14. Prévu et fait d'un projet : des Schichten d'avant le début du projet sont comptées.
+15. Jours fériés : seulement le 26.12., les huit personnes du 25.12. manquent.
+16. Coûts d'une Baustelle : « keine » alors que la base en a.
+17. « Le plus de chiffre d'affaires » : un seul client est nommé alors que trois sont à égalité.
+
+Pas mesuré : l'IA allumée (320 de ces phrases passent après 01:05), le vrai micro, la vraie base, les cinq autres langues.
