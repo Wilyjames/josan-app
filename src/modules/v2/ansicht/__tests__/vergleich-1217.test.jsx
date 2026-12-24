@@ -5,6 +5,7 @@
 //  ③ au moins deux variantes ; ④ clé AUS : rien ; AN : tableau ET cartes, boutons, Kopie ; ⑤ montage sans ligne de plus.
 //  Données INVENTÉES.
 // ============================================================
+import { ohneRechte1223 } from "../../../zwillingRegler/etape7/__tests__/_rechte1223.js";   // RECHTE-1223 : deux lignes nommées
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -90,10 +91,7 @@ describe("⑤ montage", () => {
     const p = "src/modules/zwillingRegler/etape7/ReglerSeite.jsx";
     const basis = execFileSync("git", ["show", `5c0eafa262:${p}`], { cwd: WURZEL, encoding: "utf8" });
     const WC = (s) => (s.match(/\n/g) || []).length;
-    // RECHTE-1223 (23.12, d132fa7c007) : deux lignes entières, nommées, une fois chacune — qui règle le Soll, et la phrase « Nur ansehen »
-    const RECHTE = ["  const darfSoll = tiefDarf(darf), darfSim = simulierenDarf(darf);   // RECHTE-1223\n", '      <NurAnsehen darf={darf} klasse="zrg-hinweis" />\n'];
-    const ohne = RECHTE.reduce((s, z) => { expect(s.split(z).length - 1, z).toBe(1); return s.replace(z, ""); }, lies(p));
-    expect(WC(ohne)).toBe(WC(basis));
+    expect(WC(ohneRechte1223(lies(p)))).toBe(WC(basis));
     expect(lies(p)).toContain('{ok && tab === "vergleich" && leitstandAn() ? <V2Vergleich /> : null}');
   });
   it("la fiche dit son Rückweg et l'index la porte", () => {

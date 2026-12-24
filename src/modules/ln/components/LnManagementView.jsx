@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import LnIkon from "./LnIkon.jsx";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
+import LnIkon from "./LnIkon.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
 import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { lnSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L2 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query"; import ZeitbefundZumLn from "./ZeitbefundZumLn.jsx";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)
@@ -62,7 +62,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
+import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.

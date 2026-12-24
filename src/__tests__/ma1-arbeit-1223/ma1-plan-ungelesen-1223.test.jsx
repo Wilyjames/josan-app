@@ -53,7 +53,7 @@ describe("plan pas lu", () => {
   });
   it("chaque écran pose la question avant de dire « frei », « keine Einsätze », « 0:00 h » ou « alles erfasst »", () => {
     expect(lies("ma-design/MaHeute.jsx")).toMatch(/ungewiss && !V\.heute \? <PlanFehlt meId=.* : <HeldFrei/);
-    const plan = lies("maDesign2/plan/Plan.jsx"); expect(plan).toContain("{fehlt || <Leer"); expect(plan).toContain("kurz = fehlt || ungewiss ? planWeg : <LeerKw.Provider"); expect(plan).toContain("{kopf}{fehlt}<EntzogeneSchichten"); expect(plan).toContain('ungewiss ? "–" : tt("frei")');
+    const plan = lies("maDesign2/plan/Plan.jsx"); expect(plan).toContain("{fehlt || <Leer"); expect(plan).toContain("kurz = fehlt || (ungewiss ? <PlanFehlt"); expect(plan).toContain("{kopf}{fehlt}<EntzogeneSchichten"); expect(plan).toContain('ungewiss ? "–" : tt("frei")');
     const std = lies("maDesign2/stunden/Stunden.jsx"); expect(std).toContain('{monFehlt ? "–" : fmtH(mNet)}'); expect(std).toContain("planFehlt && !miss.length ? <span>{NG}</span>"); expect(lies("zwillingNeu/mein/MaSeiteTor.jsx")).toContain("ungewiss && gelesene && !gelesene.length ? null : gelesene"); expect(std).toContain("uFehlt.buero || planFehlt");
   });
   it("le dernier plan connu, avec son heure : même compte, sept jours au plus, rien du passé ; la nuit d'hier reste jusqu'à midi", () => {

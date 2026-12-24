@@ -78,6 +78,21 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.bs.length).toBe(haeuserForm(welt()).D1.bs.length); for (const b of D1.bs) expect(b.a).toBe('Nicht gelesen.'); if (!D1.h.fahrgemeinschaft.fehlt) expect(D1.h.fahrgemeinschaft.a).not.toMatch(/\d/)
     expect(haeuserForm(welt()).D1.ohnePlan).toBeUndefined()
   })
+  it('Einsatzleitung nicht gelesen, der Plan schon: Bahnhöfe und Brücken stehen, das Haus sagt es', () => {
+    const voll = haeuserForm(welt()).D1, w = welt(), S = w.BAU['profil/einsatzleiter'].m.objekte; w.BAU['profil/einsatzleiter'] = { art: 'fehler', m: null, fehlt: ['Material'] }
+    w.LEIT = { schichten: S.map((o) => ({ ...o, bedingungen: o.bedingungen.map((b) => (b.id === 'material' ? { ...b, zustand: 'ohne', text: 'nicht gelesen' } : b)) })) }; const { D1 } = haeuserForm(w), zahl = (b) => b.map((r) => r.map((x) => x.length))
+    expect(D1.ohnePlan).toBeUndefined(); expect(zahl(D1.bahn)).toEqual(zahl(voll.bahn)); expect(D1.bruecke.material).toMatchObject({ ng: 2 }); expect(D1.bruecke.material.zu).toBeUndefined(); expect(D1.h.einsatzleitung.a).toBe('Nicht gelesen.'); expect(D1.ng).toEqual([['einsatzleitung', 'Material: nicht gelesen']])
+  })
+  it('Baustellen und Personen nicht einzeln gelesen: Schichten, Stunden und wer heute da ist, stehen im Plan; die Räume sagen „Nicht gelesen.“, nie „hier wartet nichts“', () => {
+    const voll = haeuserForm(welt()).D1, w = welt(); for (const f of ['bs', 'ma']) { const raeume = Object.values(w.EINZEL[f])[0].achse; for (const id in w.EINZEL[f]) w.EINZEL[f][id] = { fehler: 'Nachrichten: nicht gelesen', raeume } }
+    const { D1 } = haeuserForm(w), n = (b) => [b.sch, b.std, b.j, b.p, b.z, b.kw]
+    expect(D1.bs.slice(0, 2).map(n)).toEqual(voll.bs.slice(0, 2).map(n)); expect(D1.ma.map((m) => [m.n, m.h, m.b, m.sch])).toEqual(voll.ma.map((m) => [m.n, m.h, m.b, m.sch]))
+    for (const x of [D1.bs[0], D1.bs[1], D1.ma[0], D1.ma[1]]) { expect(x.a).toBe('Nicht gelesen.'); expect(x.r).toHaveLength(8); expect(x.r.flat()).toEqual([]) } expect([...D1.achseBs, ...D1.achseMa].every((q) => q[2] === 'Nicht gelesen.')).toBe(true); expect(D1.achseBs).toHaveLength(8)
+  })
+  it('aus dem Plan der Woche gelesen: eine abgesagte Schicht zählt nicht bei der Person, wie in ihrer eigenen Lesung', () => {
+    const w = welt(), raeume = w.EINZEL.ma.m0.achse; for (const id in w.EINZEL.ma) w.EINZEL.ma[id] = { fehler: 'Nachrichten: nicht gelesen', raeume }
+    expect(haeuserForm(w).D1.ma[0]).toMatchObject({ h: 1, sch: 1 }); for (const o of w.BAU['profil/einsatzleiter'].m.objekte) o.weg = [{ zustand: 'entfaellt' }]; expect(haeuserForm(w).D1.ma[0]).toMatchObject({ h: 0, sch: 0 })
+  })
   it('hat für jede Baustelle einen eigenen Platz, auch bei 40 in einer Woche (das Skript brach bei der elften ab) und bei 250 insgesamt', () => {
     const { D1 } = haeuserForm(welt(41)); expect(new Set(D1.bs.map((b) => b.x + ',' + b.y)).size).toBe(41)
     const viele = baustellenSetzen(Array.from({ length: 250 }, (_, i) => ({ j: i < 20 ? 1 : 0, std: i, kw: '' }))); expect(viele.every((b) => Number.isFinite(b.x) && Number.isFinite(b.y))).toBe(true); expect(new Set(viele.map((b) => b.x + ',' + b.y)).size).toBe(250)

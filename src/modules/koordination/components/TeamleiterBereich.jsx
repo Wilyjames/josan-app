@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { nichtAllesGeladen, oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -436,19 +436,19 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
               rouge étranger à la palette. */}
           <div className="kf-lt-betraege koo-betraege">
             <div className="kf-lt-b frei"><span className="lbl">{tt("Ziele heute")}</span>
-              <b>{zTag.erreicht}/{zTag.gesamt}{zTag.quote != null ? ` · ${zTag.quote}%` : ""}</b></div>
+              <b>{zTag.gesamt || zahlOderStrich(0) === 0 ? `${zTag.erreicht}/${zTag.gesamt}` : "–"}{zTag.quote != null ? ` · ${zTag.quote}%` : ""}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Ziele Woche")}</span>
-              <b>{zWoche.erreicht}/{zWoche.gesamt}{zWoche.quote != null ? ` · ${zWoche.quote}%` : ""}</b></div>
+              <b>{zWoche.gesamt || zahlOderStrich(0) === 0 ? `${zWoche.erreicht}/${zWoche.gesamt}` : "–"}{zWoche.quote != null ? ` · ${zWoche.quote}%` : ""}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Aufgaben offen")}</span>
-              <b>{tz.offen}</b></div>
+              <b>{zahlOderStrich(tz.offen)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("überfällig")}</span>
-              <b className={"koo-zahl" + (tz.ueberfaellig ? " neg" : "")}>{tz.ueberfaellig}</b></div>
+              <b className={"koo-zahl" + (tz.ueberfaellig ? " neg" : "")}>{zahlOderStrich(tz.ueberfaellig)}</b></div>
           </div>
           <div className="koo-block">
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
               : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
-                  {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {tt("LN diese Woche")}: {kz.lnSatz || `0 ${tt("fehlen")}`}</div>}
+                  {tt("Nicht alle Anfragen beantwortet")}: {zahlOderStrich(kz.kraftstoffOffen)} {tt("Kraftstoff")} · {tt("LN diese Woche")}: {nichtAllesGeladen("state:ln") ? tt("nicht gelesen") : kz.lnSatz || `0 ${tt("fehlen")}`}</div>}
           </div>
         </div>
       </section>

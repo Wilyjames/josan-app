@@ -10,6 +10,9 @@ import { berlinTag } from "../../lib/dates.js";
 
 export const ECHTZEIT_PLAN = "Plan (Mosaik)";
 export const ECHTZEIT_SCHRITT = 60;
+/** Am Telefon ist jede Zeile eine Karte : 60 Karten waren 25 Bildschirme vor dem nächsten Abschnitt (A6, 23.12.). Dort zuerst 10,
+ *  der Rest hinter demselben Knopf ; der Titel nennt weiter die ganze Zahl. */
+export const echtzeitAnfang = () => (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:620px)").matches ? 10 : ECHTZEIT_SCHRITT);
 
 export function echtzeitOrdnen(zeilen = [], heute = "") {
   const tag = (r) => (r.datum ? berlinTag(new Date(r.datum)) || String(r.datum).slice(0, 10) : "");

@@ -20,6 +20,9 @@ export function speicherVon(s) { const aus = {}; try { for (let i = 0; i < s.len
 /** Les droits des profils, tels que l'app les a déjà lus (lib/rechteSpeicher.js), pour le départ du Worker seulement ; ensuite il les relit à chaque sonnette.
  *  null : pas encore lus, ou seulement ceux d'un rôle (session « Mitarbeiter ») : il les lit lui-même. */
 export function rechteLeihen(roh = rechteRoh()) { const z = roh && roh.zeilen; return Array.isArray(z) && new Set(z.map((x) => x && x.rolle)).size > 1 ? { zeilen: z.map((x) => ({ rolle: x.rolle, permission: x.permission })), katalog: roh.katalog || null } : null }
+/** K7 (23.12.2026) : `ganz`, la table que cette page a lue en entier au serveur et qui vaut encore (lib/rechte.js#rechteLeihgabe, clé zwilling:rechte_geliehen_1223) ;
+ *  elle porte `vomServer`, et le Worker ne la demande pas une seconde fois. Sinon le prêt d'avant : il s'en sert, puis relit au serveur. */
+export const rechteFuerMotor = (ganz) => (ganz ? { zeilen: ganz.zeilen, katalog: ganz.katalog, vomServer: true } : rechteLeihen())
 /** Côté Worker : vrai si les droits sont là. */
 export function rechteGeliehen(r) { if (!r) return false; setRechteKatalog(r.katalog); return setRechteZeilen(r.zeilen) }
 

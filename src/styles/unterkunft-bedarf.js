@@ -79,4 +79,14 @@ export const UK_BEDARF_CSS = `
   .ukb-wahl-box{width:24px;height:24px}
   .ukb-anfrage .ukb-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 }
+/* A6 · 23.12.2026 : die Buchhaltung klebte am Rand ihrer Karte (Telefon und Büro) */
+.ukb-buchhaltung{padding:var(--sp-4)}
+.ukb-buchhaltung>h3{margin-top:0}
+.ukb-buchhaltung .table-scroll{margin-top:var(--sp-2)}
+@media(max-width:620px){
+  .shell .ukb-anfrage .ukb-kw{padding:2px 0}   /* « KW 53 » ragte aus seinem Feld */
+  .uk-bereich .tbl.tbl-karten tbody td[data-label]>.datum-feld.cell{flex:1 1 auto;width:auto}   /* das Datum steht ganz da, mit dem Jahr */
+  .uk-bereich .tbl.tbl-karten tbody td[data-label]:has(>.datum-feld)::before{flex:0 0 3rem;align-self:center}
+  .uk-bereich .tbl.tbl-karten tbody td[data-label]:last-child{justify-content:space-between}
+}
 `;
