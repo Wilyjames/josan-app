@@ -43,6 +43,40 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 
 ## Parts (chaque fenêtre remplit la sienne)
 ### T1 · ZWILLING-SMART-1
+État des lieux (24.12., lu dans `c4/zug18b-stand-1550` pour l'app et `c4/jumeau1-ruhe-1224` pour la page ; rien lancé encore). Branche `c4/zwilling-smart-1-1224`, clé `zwilling:stadt_sprechen_1224`.
+
+**Ce qui existe et marche déjà (clés allumées en production)**
+| Quoi | Où | Clé |
+|---|---|---|
+| Josan lit la ville avec les blocs de la page et répond : « Was brennt heute? », « Wer kann einspringen? », « Was passiert, wenn … ausfällt? », questions à un chiffre | `planspielFassung/josan/` (`frage.js`, `antwort.js`, `kopf.js`, `lesung.js`) | `josan:zwilling_eins_1223` |
+| « Was wäre, wenn Ali fehlt? » se joue DÉJÀ dans le vrai moteur de la ville (le même fichier `kern-…js`, dans un Worker), d'aujourd'hui à dimanche, sans rien écrire | `josan/rechenwerk.js`, `antwort.js#wenn` | la même |
+| Un bouton « Im Digitalen Zwilling öffnen » ouvre un cas, une maison, ou une panne en Simulation | message `josan-ziel`, `josan/post.js#zielRein`, page `seite/josan.js#ziel` | la même |
+| La ville envoie une phrase à Josan, le cas ouvert voyage avec ; Josan en parle une fois, puis le garde 10 minutes | `josan-frage`, `josan/post.js` | `planspiel:karte_josan_frage_1222` |
+| Josan répond dans la ville même, avec la lecture à l'écran | `josanStadt/`, page `seite/josan-antwort.js` | `planspiel:josan_antwort_1223` |
+| Dictée et réponse parlée dans l'assistant ; une phrase dite entre par le même chemin qu'une phrase écrite | `modules/assistent/stimme.js`, `AssistentFrage.jsx` (`stellen(…, { gesprochen })`) | — |
+| Carte « Ja », exécution, Rückgängig des Aufträge | `lib/assistent/auftragLauf.js`, `AuftragKarte.jsx` ; un ordre préparé se pose par `stellen(satz, { befehlStatt })` | — |
+
+**Ce qui dort (écrit, pas montré)**
+- Le moteur rend la chaîne (7 étapes), les 8 conditions et les profils touchés (`simkern` : `kette`, `bedingungen`, `profile`) : la réponse de Josan n'en dit rien, elle ne donne que des heures et des Wege.
+- Dans la page : `act('folgen')` éclaire tous les chemins d'un cas vers ce qu'il touche ; `act('licht:…')` éclaire tout autour d'une Schicht ; `act('faelltAus:ma:…')` ouvre le « Was wäre wenn? » riche (sim 6). Josan n'appelle aucun des trois : son bouton ouvre le cas nu, et la panne dans l'ancienne vue (sim 4), qui ne montre qu'un message quand aucune Schicht ne s'ouvre.
+- `body[data-ruhe=fokus]` existe comme attribut, aucun style ne s'en sert : la ville ne s'assombrit pas autour d'un cas.
+- Au téléphone, « Zeig mir den Fuhrpark » n'est compris qu'à la voix (`ruhe-telefon.js#fertig`) ; écrit, c'est un simple filtre.
+
+**Ce qui manque pour T1**
+1. « Zeig mir, was morgen gefährlich ist » : aucune phrase ne lit « gefährlich », « morgen », « zeig mir ». Josan ne sait dire que « heute ».
+2. La ville n'agit pas seule : il faut toucher un bouton. Une ville déjà ouverte ne reçoit rien (le but n'est envoyé qu'à l'ouverture).
+3. Aucun but pour une chaîne, un jour ou une Schicht : seulement cas, maison, panne.
+4. « Mach das » après une réponse de la ville ne fait rien : la réponse ne porte aucun geste exécutable. Un Weg calculé (« Marco springt ein ») ne devient pas un Auftrag avec « Ja ».
+5. Après un Auftrag exécuté depuis Josan, la ville ne montre pas le résultat.
+6. « Mach weiter » : rien ne le lit.
+
+**Mes lots, dans l'ordre**
+| Lot | Ce que la personne vit | Fichiers |
+|---|---|---|
+| 1 | « Zeig mir, was morgen gefährlich ist » (aussi heute, un jour, « was droht ») : Josan nomme le lieu, la chaîne de ce qui est touché (Schicht, personne, véhicule, lit, Nachweis, heures de l'équipe), le meilleur geste, et un doigt mène à la ville. Même nombre que la tuile « In Gefahr ». | neufs dans `planspielFassung/stadtSprechen/` ; une ligne d'appel dans `josan/kopf.js` et `josanStadt/antworten.js` |
+| 2 | La ville agit seule : elle va au lieu, s'assombrit autour, éclaire la chaîne ; ouverte ou non. « Was wäre, wenn … » ouvre la vue riche. | page : un fichier neuf + `josan.js#ziel` (avec JUMEAU-1) ; app : `post.js#zielRein` |
+| 3 | « Mach das » : le Weg proposé devient un Auftrag, carte « Ja », exécution par le chemin existant, Rückgängig ; la ville montre ensuite le résultat. | neufs + `befehlStatt` |
+| 4 | Voix : la même chose dite, dans l'assistant et dans la barre de la ville (branché sur FONCTIONS-2 et sur `fragtZurueck` de A5). « Mach weiter ». | selon FONCTIONS-2 |
 ### T2 · ZWILLING-SMART-2
 ### T3 et T5 · ZWILLING-SMART-3
 ### T4 et T6 · ZWILLING-SMART-4
