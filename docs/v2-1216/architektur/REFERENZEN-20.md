@@ -91,7 +91,7 @@ Total : 114 références · Auszug teilweise : 3 · vorhanden : 111
 | S42 | `src/modules/ln/erloesSchicht.js` · L1-L35 | vorhanden | an derselben Stelle · 28/28 Ankerzeilen |
 | S43 | `src/modules/statistik/entscheidungen.js` · L1-L29 | vorhanden | an derselben Stelle · 22/22 Ankerzeilen |
 | S44 | `src/modules/statistik/wirtschaft.js` | vorhanden |  |
-| S45 | `src/modules/zwillingRegler/messung/stundenAbgleich.js` · L1-L28 | vorhanden | an derselben Stelle · 24/24 Ankerzeilen |
+| S45 | `src/modules/zwillingRegler/messung/stundenAbgleich.js` · L1-L28 | vorhanden | an derselben Stelle · 23/24 Ankerzeilen |
 | S46 | `docs/schalter/zwilling-alle-sinne-1213.md` | vorhanden |  |
 | S47 | `docs/zwilling/IMPAKT-ETAPE5B-1213.md` | vorhanden |  |
 | S48 | `src/modules/zwillingRegler/leitstand/lvAbrufe.js` | vorhanden |  |
