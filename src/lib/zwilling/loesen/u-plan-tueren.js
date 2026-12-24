@@ -109,7 +109,8 @@ async function bestaetigtZurueck({ posten, dinge }, wer, H) {
 }
 const wahl = (o) => JSON.stringify(o), gewaehlt = (s) => { try { const o = JSON.parse(s); return o && typeof o === "object" ? o : null; } catch { return null; } };
 const karte = (wer, H) => ({ welt: hausVon(wer).welt, kontext: { drole: wer.drole, person: { name: wer.name }, schreibRechte: wer.schreibRechte || null }, jetzt: H.jetzt(), lesen: { ersatz: H.ersatz } });
-const gutWort = (p) => [...L(p.gut).slice(0, 2), ...L(p.offen).slice(0, 1).map((t) => `Vorher klären: ${t}`)].join(" · ");
+/** Zuerst, was dafür spricht ; ist etwas noch zu klären, wird das Gegenteil nicht daneben gelobt. */
+const gutWort = (p) => { const offen = L(p.offen), nw = offen.some((t) => /Nachweis/u.test(t)), vf = offen.some((t) => /Verfügbarkeit/u.test(t)); return [...L(p.gut).filter((t) => !(nw && /Nachweis/u.test(t)) && !(vf && /Meldung/u.test(t))).slice(0, 2), ...offen.slice(0, 1).map((t) => `Vorher klären: ${t}`)].join(" · "); };
 async function ersatzListe(a, wer, H) {
   if (!darf("plan", wer)) return { wahl: [] }; const r = await ohneZusage(a, wer, H, { vergangen: false }), [id] = L(a.dinge), raus = [], o = karte(wer, H); let l = r ? r.je.get(id) || [] : [];
   if (r && !l.length) l = L(((await ohneZusage(a, wer, H, { vergangen: true })) || { je: new Map() }).je.get(id)).filter((x) => isoDay(dayDate(x.week.monday, x.e.tag)) >= berlinTag(H.jetzt()));   // Plan noch nicht gesendet : ein Ersatz geht trotzdem
@@ -186,8 +187,8 @@ async function sakra(a, wer, H) {
 
 // ---------- zurück ----------
 async function zurueck({ ergebnisse, dinge }, wer, H) {
-  if (!darf("plan", wer)) return nichts(dinge, KEIN_RECHT); const f = hausVon(wer).tueren.planZuruecknehmen; if (typeof f !== "function") return nichts(dinge, UNGELESEN); let n = 0;
-  try { for (const e of [...L(ergebnisse)].reverse()) { const r = await f({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
+  if (!darf("plan", wer)) return nichts(dinge, KEIN_RECHT); if (typeof hausVon(wer).tueren.planZuruecknehmen !== "function") return nichts(dinge, UNGELESEN); let n = 0;
+  try { for (const e of [...L(ergebnisse)].reverse()) { const r = await hausVon(wer).tueren.planZuruecknehmen({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
 }
 const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
