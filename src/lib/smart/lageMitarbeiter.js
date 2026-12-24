@@ -144,7 +144,7 @@ export function lageMitarbeiter({
   // LES PIÈCES : celles de la personne, ou « pas lues ».
   const meine = dossiers !== undefined
     ? (Array.isArray(dossiers) ? dossiers : null)
-    : meineDossiers(vorschau, { name, maId });
+    : meineDossiers(vorschau, { name, maId }), offeneQuellen = (vorschau && vorschau.stand && vorschau.stand.fehlendeQuellen) || [], dokumenteGelesen = !offeneQuellen.includes("maDokumente");   // 24.12 : une pièce de `qualis` seule ne dit pas encore si une Sperre la suit
 
   // L'ASSISTENT : les Aufträge ouverts de l'appareil, ou « pas lus ».
   const auftragLage = auftraegeLage(auftraege, { jetzt: now.toISOString() });
@@ -162,10 +162,10 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: { ...nachweiseBis(meine, bis), dokumenteGelesen } };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
-    const nachweise = nachweiseBis(meine, bis);
+    const nachweise = { ...nachweiseBis(meine, bis), dokumenteGelesen };
     const etwas = drin.length || kompass.punkte.length || nachweise.liste.length;
     // R34 · B4 (test d'écran 03.11) — « 1 Schicht · 0 offen » pour une
     // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait
