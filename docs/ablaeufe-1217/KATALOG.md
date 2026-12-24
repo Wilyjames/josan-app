@@ -214,8 +214,9 @@ Erzeugt durch `docs/ablaeufe-1217/katalog-bauen.mjs` aus den sechs Dissektionen 
 - `supabase/migrations/20261217201900_alt_ablaeufe_weg.sql`
 - `supabase/rollback/20261208000700_netz_profil_verteilung_v3_inverse.sql`
 
-### `inventur` — 1 Datei(en)
+### `inventur` — 2 Datei(en)
 
+- `src/modules/assistent/voll1224/projektAkte.js`
 - `src/modules/planspiel1215/host/spielNachtrag1222.gen.json`
 
 ### `jahresabschluss` — 48 Datei(en)

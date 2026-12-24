@@ -19,7 +19,7 @@ import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; imp
 import { weitergeben } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
-import { URLAUB_GESTEN } from "./handelnBueroUrlaub.js";
+import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
@@ -177,7 +177,7 @@ const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
-  ...URLAUB_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen (handelnBueroUrlaub.js)
+  ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: belegLesen },
   { id: "ln", titel: "Leistungsnachweise anmahnen", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere\b(?!.*unterschrift).*(?:\bfehlend|\boffen|\balle\b)|mahne\b).*(?:\bleistungsnachweis|\blns?\b)/iu, lesen: lnLesen },
@@ -205,7 +205,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
       auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz, weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
-  const schirm = (g.ansichten || []).find((a) => menue.includes(a)) || null;
+  const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
   const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
@@ -242,6 +242,7 @@ const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_L
 /** AUS : `tueren` lui-même. Chaque porte est l'écriture que l'écran du module fait déjà. */
 export function mitBueroTueren(tueren) {
   if (!tueren || typeof tueren !== "object" || !kontoHandelnAn()) return tueren;
+  tueren = { ...tueren, ...personalTueren() };
   const anf = async () => (await import("../anforderungen/anforderungen.js")).anforderungenRepository;
   const lnR = async () => (await import("../ln/anfrageRepository.js")).lnAnfrageRepository;
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
