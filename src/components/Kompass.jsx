@@ -150,9 +150,9 @@ function Gruppe({ z, onGehZu, onVertagen, onAblehnen }) {
 
 export default function Kompass({
   kompass = null, titel = "Kompass", onGehZu = null,
-  onVertagen = null, onAblehnen = null,
+  onVertagen = null, onAblehnen = null, sorten = false,
 }) {
-  if (premiumUeberallAn()) return <KompassPremium kompass={kompass} titel={titel} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />;   // Z1 D1 : AUS → la suite, d'hier
+  if (premiumUeberallAn()) return <KompassPremium kompass={kompass} titel={titel} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} sorten={sorten} />;   // Z1 D1 : AUS → la suite, d'hier
   // LA FILE PEUT NE PAS AVOIR ÉTÉ LUE. On ne rend PAS « rien à faire » : sur
   // la voie comme au bureau, un homme qui lit « aucune tâche » se comporte
   // autrement que celui qui lit « la file n'a pas été lue ».
