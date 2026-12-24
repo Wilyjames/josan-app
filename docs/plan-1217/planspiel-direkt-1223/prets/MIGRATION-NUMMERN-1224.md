@@ -71,4 +71,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224006000 | verlauf_seite_brut_fenster_1224 (l'historique d'un profil par fenêtres de temps, mêmes pages) | Z1 |
 
-**Prochain libre : 20261224006100**
+| 20261224006100 | zwilling_nachpruefung_1224 (le serveur rejuge les faits « kompass » et ferme ceux qui ne sont plus vrais) | Z0 |
+
+**Prochain libre : 20261224006200**
