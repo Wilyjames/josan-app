@@ -36,3 +36,7 @@
 .loes-e :is(input,select):focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
 .loes-p{display:flex;align-items:center;gap:var(--a2,8px)}
 .loes-p:empty{display:none}
+/* Auf der Karte einer Sache und auf der Karte eines Falls (JUMEAU-2, 25.12.2026): Der Knopf, der hier löst, ist der volle. Der Weg in die App bleibt darunter, ruhig */
+#seite .dk .loes{margin:0}
+#seite .dk .loes:not(.fertig) .loes-ja,#tafelR .t-kopf .loes:not(.fertig) .loes-ja{flex:1 1 100%}
+#seite .dk .loes:has(.loes-ja)~.dkeins,#tafelR:has(.t-kopf .loes .loes-ja) .t-tun>.haupt{background:none;color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}

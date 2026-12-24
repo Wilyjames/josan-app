@@ -37,10 +37,12 @@ const SIEBEN = (() => {
     const A = von(d, k), z = A.ruhig ? '' : OBJ[d].z, dopp = gleich(A.was.t, k.jetzt), R = (n, h) => `<div data-q="${n}"><dt>${NAME[n]}</dt><dd>${h}</dd></div>`, kl = t => (t ? `<small>${t}</small>` : ''), n = A.ruhig ? 0 : ['wen', 'wann', 'warum', 'folge', 'tun'].filter(q => A[q].fehlt).length;
     const was = A.ruhig ? '' : `<p class="dkwas" style="--t:${TC[z]}">${dopp ? '' : `<strong>${feld(ref, 'was', A.was)}</strong>`}${kl([A.wann.t, A.tun.wer].filter(Boolean).join(' · '))}${A.g || A.tun.fehlt ? '' : kl('Zu tun: ' + A.tun.t)}</p>`;
     const alle = `<dl class="dk7"${z ? ` style="--t:${TC[z]}"` : ''} data-oben="was">${A.wen.fehlt && A.ruhig ? '' : R('wen', feld(ref, 'wen', A.wen))}${A.wann.fehlt && A.ruhig ? '' : R('wann', feld(ref, 'wann', A.wann))}${A.ruhig ? '<div data-q="warum folge tun"><dt>Tun</dt><dd>Hier wartet nichts, du musst nichts tun</dd></div>' : R('warum', feld(ref, 'warum', A.warum)) + R('folge', feld(ref, 'folge', A.folge)) + R('tun', feld(ref, 'tun', A.tun) + kl(A.tun.wer) + kl(A.versucht && 'Schon versucht: ' + ohneP(A.versucht)))}${R('woher', `<span class="dkw">${A.woher.t}</span>`)}</dl>`;
-    return { was, alle, knopf: A.g ? knopf(A.g, ref) : '', titel: A.ruhig ? 'Stand und Quelle' : 'Warum und Folge', wert: A.ruhig ? 'nichts zu tun' : n ? `${n} nicht eingetragen` : '' };
+    return { was, alle, knopf: loesen(ref, d, A) + (A.g ? knopf(A.g, ref) : ''), titel: A.ruhig ? 'Stand und Quelle' : 'Warum und Folge', wert: A.ruhig ? 'nichts zu tun' : n ? `${n} nicht eingetragen` : '' };
   }
+  /* „Jetzt lösen“ an der Karte einer Sache: dieselben Knöpfe wie im Fenster ihrer Ursache (loesen.js) ; der Weg in die App steht ruhig darunter. „Ja oder Nein“ fragt die Karte selbst */
+  const antw = (g, ref) => GESTEN.da() && g.d === ref && typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(g.t), loesen = (ref, d, A) => { const u = A.ruhig || d == null ? null : STAU.von(d); return !u || (A.g && antw(A.g, ref)) ? '' : LOESEN.zone(u.u, [d]); };
   /* Der eine volle Knopf. „Ja oder Nein“ fragt die App an der offenen Karte selbst */
-  const knopf = (g, ref) => `<button class="haupt dkeins" data-do="${GESTEN.da() && g.d === ref && typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(g.t) ? 'antwAuf' : `geste:${g.d}:${g.i}`}">${ohneP(g.t)}${ico('next')}</button>`;
+  const knopf = (g, ref) => `<button class="haupt dkeins" data-do="${antw(g, ref) ? 'antwAuf' : `geste:${g.d}:${g.i}`}">${ohneP(g.t)}${ico('next')}</button>`;
   /* ---------- Das Blatt zum Ergänzen ---------- */
   function blatt(titel, d, satz, zuerst) {
     const o = d == null ? null : OBJ[d], l = o ? L(o.h).map((t, i) => [t, i]).filter(([, i]) => !GESTEN.da() || GESTEN.ziel(d, i) != null).sort((x, y) => (y[0] === zuerst) - (x[0] === zuerst)).slice(0, 4) : [];

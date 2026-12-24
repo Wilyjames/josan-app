@@ -55,6 +55,8 @@ const ZAHLEN = (() => {
   const stand = () => `Stand ${UM} Uhr`;
   /* „Jetzt lösen“ an der Liste eines Falls: dieselben Knöpfe wie im Gebäude (loesen.js) */
   const loest = (f, l) => { const u = LOESEN.sorte(KLAR.sorte(f)), ll = L(l).map(q => q.d).filter(d => d >= 0); return u ? { vor: LOESEN.zone(u, ll, f), lu: u, ll } : {}; };
+  /* Dieselben Knöpfe an der Karte des Falls selbst („Das brennt“). Kennt die App keine Ursache für die Sorte, gilt die der ersten offenen Sache */
+  const loesFall = f => { const ob = [...new Set(L(f.f.ob))].filter(d => OBJ[d]), l = L(ausFall(f)).map(q => q.d).filter(d => d >= 0), D = l.length ? l : ob, s = D.map(d => STAU.von(d)).find(Boolean), u = LOESEN.sorte(KLAR.sorte(f)) || (s && s.u) || ''; return u ? LOESEN.zone(u, D, f) : ''; };
   function fallListe(f) { const so = SO[KLAR.sorte(f)], l = ausFall(f), n = l ? l.length : titelZahl(f); if (!so || !n) return act('fallId:' + f.id); return zeigen({ titel: so[2](n), satz: `${stand()}. ${so[5] || KLAR.satz(f)}`, l, fall: f.id, alle: so[3], ...loest(f, l) }); }
   /* ---------- Kacheln der Profile: Name → woher Zahl und Liste kommen ---------- */
   const BR = { 'Ohne Auto oder Fahrer': ['fahrzeug', 'Schicht wartet auf Auto oder Fahrer', 'Schichten warten auf Auto oder Fahrer'], 'Ohne Material': ['material', 'Schicht wartet auf Material', 'Schichten warten auf Material'], 'Ohne geklärte Fahrt': ['fahrt', 'Schicht ohne geklärte Fahrt', 'Schichten ohne geklärte Fahrt'], 'Ohne Einweisung': ['einweisung', 'Schicht ohne eingetragene Einweisung', 'Schichten ohne eingetragene Einweisung'] };
@@ -162,6 +164,6 @@ const ZAHLEN = (() => {
   };
   /* der Satz des Gebäudes ohne den gezählten Teil, der jetzt darunter steht (HAUS[h].zs) */
   const hausSatz = h => { const a = HAUS[h].a || '', z = HAUS[h].zs; return z && hausZeile(h) && a.startsWith(z) ? a.slice(z.length).trim() : a; };
-  return { ausFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
+  return { ausFall, loesFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
 })();
 window.ZAHLEN = ZAHLEN;
