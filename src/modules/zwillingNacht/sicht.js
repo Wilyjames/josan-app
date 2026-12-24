@@ -36,10 +36,10 @@ export function probeSicht(probe, { name = () => "", fahrzeug = () => "", haus =
 }
 
 /** Lot 2c · ce qui est déjà tombé, à l'écran : { satz, zeilen: [{ key, plan, wer, wann, offen, weg, zustand, wort }] } | null. */
-export function schonSicht(schon, { name = () => "" } = {}) {
+export function schonSicht(schon, { name = () => "", fahrzeug = () => "" } = {}) {
   if (!schon || !schon.gelesen || !L(schon.plaene).length) return null;
-  return { zeilen: schon.plaene.map((p) => ({ key: p.key, plan: { art: p.art, id: p.id, tag: p.tag, bis: p.bis || p.tag }, wer: name(p.id) || "Eine Person",
-    wann: p.bis && p.bis !== p.tag ? `${tagKurzWort(p.tag)} bis ${tagKurzWort(p.bis)}` : tagKurzWort(p.tag), offen: `${stundenText(p.minutenVerlust)} offen`, zustand: p.zustand, wort: ZUSTAND_WORT[p.zustand],
+  return { zeilen: schon.plaene.map((p) => ({ key: p.key, plan: { art: p.art, id: p.id, tag: p.tag, bis: p.art === "fahrzeug" ? null : p.bis || p.tag }, art: p.art, wer: p.art === "fahrzeug" ? `Fahrzeug ${fahrzeug(p.id) || "ohne Kennzeichen"}` : name(p.id) || "Eine Person",
+    wann: p.art === "fahrzeug" ? `ab ${tagKurzWort(p.tag)}` : p.bis && p.bis !== p.tag ? `${tagKurzWort(p.tag)} bis ${tagKurzWort(p.bis)}` : tagKurzWort(p.tag), offen: `${stundenText(p.minutenVerlust)} offen`, zustand: p.zustand, wort: ZUSTAND_WORT[p.zustand],
     weg: p.option ? `${p.option.titel}${p.zustand === "teil" ? `, ${stundenText(p.minutenRest)} bleiben offen` : ""}` : txt(p.ohneOption && p.ohneOption.text) || "Niemand kann einspringen." })) };
 }
 

@@ -11,13 +11,14 @@
 - Une absence enregistrée sur un autre appareil (la Verwaltung, le Mitarbeiter) n'ouvrait aucune carte chez l'Einsatzleitung : la carte du lot 2 ne vient que sur l'appareil où l'absence est accordée.
 
 ## Ce qu'elle change
-- En tête de la ligne des Ersatzpläne : « Schon ausgefallen: 1 Person, noch eingeplant. Der Ersatzplan liegt bereit. »
+- En tête de la ligne des Ersatzpläne : « Schon ausgefallen: 1 Person, 1 Fahrzeug, noch eingeplant. Für alle liegt ein Ersatzplan bereit. »
 - « Ansehen », en premier : chaque personne déjà absente et encore inscrite, ses jours, les heures ouvertes, son plan ; « Ersatzplan öffnen » ouvre la carte du lot 2 (« Übernehmen », puis « Ja » dans la feuille de l'app). Aucun message avant ce « Ja ».
 - La liste est celle de la ville (`optimum/zwillingModell.js`, `schonAusgefallen`). Chaque plan est joué par le même appel que la nuit, sur l'état d'avant l'absence (un essai tient l'égalité avec le plan de la nuit).
 - Où : dans le navigateur, après que la phrase de demain est à l'écran. Rien de plus sur le serveur.
 
 ## Ce qu'elle ne fait pas
-- Les véhicules déjà à l'atelier et les maisons déjà quittées ne sont pas dans cette liste : seulement les personnes.
+- Les maisons déjà quittées ne sont pas dans cette liste.
+- Véhicules : ceux que l'état dit « werkstatt » ou « stillgelegt » et qui ouvrent des heures y sont. Leur plan est joué en les supposant « verfuegbar » avant la panne (l'app ne garde pas le statut d'avant) ; cette partie est tenue par des essais, elle n'a pas été jouée dans l'app montée.
 
 **Empfehlung: an**, après un regard sur l'écran réel.
 

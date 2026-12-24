@@ -91,3 +91,30 @@ describe("lot 2c · la carte ne prétend pas comparer avec la nuit", () => {
     expect(s.vergleich).toBe("neu"); expect(s.satz).not.toMatch(/geändert/);
   });
 });
+
+describe("lot 2c · un véhicule déjà à l'atelier", () => {
+  const FZ = { art: "fahrzeug", id: "F1", tag: DI, bis: null };
+  const werkstatt = (st = "werkstatt") => { const s = voll(); return { ...s, fuhrpark: { ...s.fuhrpark, fahrzeuge: s.fuhrpark.fahrzeuge.map((f) => (f.id === "F1" ? { ...f, status: st } : f)) } }; };
+  it("le constat, puis le plan de la nuit sur l'état d'avant (werkstatt et stillgelegt)", async () => {
+    const { MI } = await import("../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js");
+    const nachts = probeRechnen({ stand: ohne, heute: DI }, { tag: MI }).plaene.find((p) => p.key === "fahrzeug:F1");
+    for (const st of ["werkstatt", "stillgelegt"]) {
+      expect(planPruefenMitErgebnis({ stand: werkstatt(st), heute: DI }, FZ).plan.zustand).toBe("ruhig");
+      const pr = planPruefenMitErgebnis({ stand: standOhne(werkstatt(st), FZ), heute: DI }, FZ);
+      expect(pr.plan.zustand).toBe(nachts.zustand); expect(pr.plan.abdruck).toBe(nachts.abdruck); expect(pr.plan.minutenVerlust).toBe(nachts.minutenVerlust);
+    }
+  });
+  it("seul CE véhicule change, dans une copie ; un véhicule en service : l'état tel quel", () => {
+    const s = werkstatt(), r = standOhne(s, FZ);
+    expect(r.fuhrpark.fahrzeuge.find((f) => f.id === "F1").status).toBe("verfuegbar"); expect(s.fuhrpark.fahrzeuge.find((f) => f.id === "F1").status).toBe("werkstatt");
+    expect(r.fuhrpark.fahrzeuge.filter((f) => f.id !== "F1")).toEqual(s.fuhrpark.fahrzeuge.filter((f) => f.id !== "F1")); expect(standOhne(ohne, FZ)).toBe(ohne);
+  });
+  it("la liste, la phrase et la ligne", async () => {
+    const { wagenAus } = await import("../schon.js"), { AUSSER_BETRIEB } = await import("../sofort.js"), { fahrzeugeAus } = await import("../../einsatzsteuerung/besterPlan/sicht.js");
+    expect(wagenAus(werkstatt(), DI, AUSSER_BETRIEB)).toEqual([FZ]); expect(wagenAus(ohne, DI, AUSSER_BETRIEB)).toEqual([]);
+    expect(schonSatz([{ art: "person", zustand: "bereit" }, { art: "fahrzeug", zustand: "bereit" }])).toBe("Schon ausgefallen: 1 Person, 1 Fahrzeug, noch eingeplant. Für alle liegt ein Ersatzplan bereit.");
+    expect(schonSatz([{ art: "fahrzeug", zustand: "hand" }])).toBe("Schon ausgefallen: 1 Fahrzeug, noch eingeplant. Für 1 steht der Weg fest, er ist von Hand zu gehen.");
+    const plan = planPruefenMitErgebnis({ stand: standOhne(werkstatt(), FZ), heute: DI }, FZ).plan;
+    expect(schonSicht({ gelesen: true, plaene: [plan] }, { fahrzeug: fahrzeugeAus(ohne) }).zeilen[0]).toMatchObject({ wer: "Fahrzeug XX-1", wann: "ab Di., 22.12.", plan: FZ });
+  });
+});

@@ -46,7 +46,8 @@ export async function schonHolen({ jetzt = Date.now() } = {}) {
   const w = ZM.wocheHolen(e.EIN);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, plaene: [], stand: e.stand };
   const plaene = [];
-  for (const panne of SC.pannenAus(ZM.schonAusgefallen(w.welt, w.jetzt, w.bis))) {
+  const SO = await import("./sofort.js"), wagen = SC.wagenAus(e.stand, e.EIN.heute, SO.AUSSER_BETRIEB);   // véhicules déjà à l'atelier ou stillgelegt
+  for (const panne of [...SC.pannenAus(ZM.schonAusgefallen(w.welt, w.jetzt, w.bis)), ...wagen]) {
     const pr = await planPruefenIn(e.ohne(panne), panne);
     if (pr && pr.gelesen && pr.plan && pr.plan.zustand !== "ruhig") plaene.push(pr.plan);
   }
