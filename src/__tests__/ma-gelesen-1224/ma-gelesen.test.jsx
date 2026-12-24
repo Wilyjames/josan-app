@@ -15,8 +15,8 @@ import MaSeite from "../../modules/zwillingNeu/mein/MaSeite.jsx";
 const NAME = "Anna Muster", ZEIT = new Date(2026, 11, 22, 8, 0), tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 const DATA = { weeks: [{ tag: "KW52", monday: new Date(2026, 11, 21), blocks: [{ titles: tage((d) => (d === 1 ? "Musterstadt Gbf" : "")), days: tage((d) => (d === 1 ? { uhrzeit: "07:00-15:00" } : {})), mat: [],
   pers: [{ perDay: tage((d) => (d === 1 ? { gemeldet: NAME, funktion: "100 SI" } : {})) }] }] }], stammdaten: { mitarbeiter: [] } };
-const lies = ({ mappe, lage = null }) => {
-  let d = null; const Lies = () => { d = useMaKetteDaten({ q: { data: DATA, me: { id: "", name: NAME }, mappe }, name: NAME, zeit: ZEIT, lage, zurUnterschrift: null, aushaenge: null, fgListe: [] }); return null; };
+const lies = ({ mappe, lage = null, zu = null, aush = null }) => {
+  let d = null; const Lies = () => { d = useMaKetteDaten({ q: { data: DATA, me: { id: "", name: NAME }, mappe }, name: NAME, zeit: ZEIT, lage, zurUnterschrift: zu, aushaenge: aush, fgListe: [] }); return null; };
   renderToStaticMarkup(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><Lies /></QueryClientProvider>); return d;
 };
 const glied = (d, id) => maKette(d).glieder.find((g) => g.id === id);
@@ -37,6 +37,16 @@ describe("S7 · la conséquence d'un Nachweis attend les documents du bureau", (
     expect(v(UNGELESENE_LISTE)).toContain("maDokumente"); expect(v([])).not.toContain("maDokumente");
   });
   it("une Sperre déjà connue se dit, même si une autre source manque", () => { expect(wert(vorschau("maDokument", ["qualis"])).wert).toContain("sonst fällt"); });
+});
+
+describe("« Alles erledigt » seulement après une vraie lecture (COORD4, 24.12.)", () => {
+  const SATZ = "Deine Dokumente sind gerade nicht zu sehen.", GELESEN = { zu: { gemessen: true, liste: [] }, aush: [] };
+  const dok = (fehlendeQuellen, x = GELESEN) => glied(lies({ mappe: null, lage: fehlendeQuellen ? lageMitarbeiter({ data: DATA, person: { name: NAME }, jetzt: ZEIT, vorschau: { dossiers: [], stand: { fehlendeQuellen } } }) : null, ...x }), "dokumente");
+  it("rien trouvé, les documents refusés ou pas arrivés : la phrase, pas « bereit »", () => {
+    for (const d of [dok(["maDokumente"]), dok(null), dok([], { ...GELESEN, aush: undefined }), dok([], { ...GELESEN, zu: null })]) expect(d).toMatchObject({ wert: SATZ, stand: "ungemessen" });
+  });
+  it("tout lu et vide : « Alles erledigt »", () => { expect(dok([])).toMatchObject({ wert: "Alles erledigt", stand: "ok" }); });
+  it("ce qui est déjà trouvé se dit, même si une lecture manque", () => { expect(dok(["maDokumente"], { ...GELESEN, aush: [{}] }).wert).toBe("1 Aushang zu lesen"); });
 });
 
 describe("S6 · « Nichts eingetragen » seulement quand le matériel est lu", () => {

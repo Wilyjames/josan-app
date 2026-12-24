@@ -9,7 +9,7 @@
 //  Aucun mot de bureau : ni Funktion, ni Ablauf, ni Vertretung, ni Profil, ni Regelkreis, ni Kette.
 // ============================================================
 
-export const NICHT_BEKANNT = "noch nicht bekannt";
+export const NICHT_BEKANNT = "noch nicht bekannt", DOKUMENTE_NICHT_ZU_SEHEN = "Deine Dokumente sind gerade nicht zu sehen.";   // COORD4 24.12 : lecture refusée ou pas arrivée, et rien trouvé
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
 /** « 2026-12-14 » → « Mo 14.12. » (jour de Berlin tel qu'écrit, sans heure : midi local). */
@@ -32,7 +32,7 @@ const GUT = new Set(["ok", "info"]);
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
- * @param dokumente     { unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
+ * @param dokumente     { nichtZuSehen?: true (une de ses lectures manque), unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
@@ -117,8 +117,8 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
   }
   if (d.unterschreiben > 0) { teile.push(`${d.unterschreiben} zum Unterschreiben`); if (dStand === "ok") dStand = "offen"; }
   if (d.aushaenge > 0) { teile.push(plural(d.aushaenge, "Aushang zu lesen", "Aushänge zu lesen")); if (dStand === "ok") dStand = "offen"; }
-  const unbekannt = ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
-  if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: NICHT_BEKANNT, stand: "ungemessen" });
+  const unbekannt = d.nichtZuSehen === true || ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
+  if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: d.nichtZuSehen ? DOKUMENTE_NICHT_ZU_SEHEN : NICHT_BEKANNT, stand: "ungemessen" });
   else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
 
   const bereit = glieder.every((g) => GUT.has(g.stand));
