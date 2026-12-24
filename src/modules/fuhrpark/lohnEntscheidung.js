@@ -28,8 +28,9 @@ function form(d) {
     ...(d.status === "abgelehnt" && d.abgelehntGrund ? { abgelehntGrund: d.abgelehntGrund } : {}) };
 }
 
-/** Les décisions du Lohn sur ces propositions ([] quand AUS, illisible ou sans id). */
-export async function lohnEntscheidungenLesen(abzugIds, leser = serverLeser) {
+/** Les décisions du Lohn sur ces propositions ([] quand AUS, illisible ou sans id).
+ *  `streng` (A6 24.12, la porte du retrait) : illisible lève — « pas lu » n'est pas « pas décidé ». */
+export async function lohnEntscheidungenLesen(abzugIds, leser = serverLeser, { streng = false } = {}) {
   if (!bussgeldAbzugAn()) return [];
   const gefragt = ids(abzugIds);
   if (!gefragt.length) return [];
@@ -37,7 +38,7 @@ export async function lohnEntscheidungenLesen(abzugIds, leser = serverLeser) {
     const sb = await leser();
     if (sb) {
       const { data, error } = await sb.rpc(ENTSCHEID_STATUS_RPC, { p_ids: gefragt });
-      if (error || !Array.isArray(data)) return [];
+      if (error || !Array.isArray(data)) throw error || new Error("keine Liste");
       return data.filter((r) => r && ENTSCHIEDEN.has(r.status))
         .map((r) => form({ id: r.id, ereignisId: r.ereignis_id, status: r.status, monat: r.monat, abgelehntGrund: r.abgelehnt_grund }));
     }
@@ -45,5 +46,9 @@ export async function lohnEntscheidungenLesen(abzugIds, leser = serverLeser) {
     const liste = Array.isArray(x && x.entscheidungen) ? x.entscheidungen : [];
     return liste.filter((d) => d && ENTSCHIEDEN.has(d.status) && (d.quelle || "fuhrpark") === "fuhrpark"
       && (gefragt.includes(String(d.id)) || gefragt.includes(String(d.ereignisId)))).map(form);
-  } catch { return []; }
+  } catch (e) {
+    if (!streng) return [];
+    console.warn("[fuhrpark] Entscheidung des Lohns", e);
+    throw new Error("Die Entscheidung der Lohnbuchhaltung ist nicht lesbar — bitte gleich noch einmal versuchen");
+  }
 }

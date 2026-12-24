@@ -115,7 +115,7 @@ const _roh = {
     if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
     // AUDIT 08.12 (B1) : la décision du Lohn fait foi — une retenue confirmée
     // est dans la paie, un refus est déjà dit au MA. On ne retire plus rien.
-    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id]));
+    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id], undefined, { streng: true }));   // A6 24.12 : illisible = refus
     if (entschieden) throw new Error(entschieden.status === "bestaetigt"
       ? `Die Lohnbuchhaltung hat den Abzug bereits bestätigt (Lohn ${entschieden.monat || "—"}) — Zurückziehen nicht mehr möglich`
       : "Die Lohnbuchhaltung hat den Abzug bereits abgelehnt — es gibt nichts zurückzuziehen");
