@@ -21,21 +21,22 @@ function festeSaetze(q) {
   for (const a of Array.isArray(q && q.auftraege) ? q.auftraege : []) { const t = a && a.status === "fehler" && a.ergebnis && typeof a.ergebnis === "object" ? a.ergebnis.text : null; if (typeof t === "string" && NICHT_GESCHRIEBEN_TEXTE.includes(t)) m.set(`auftrag:${a.id}`, t); }
   return m;
 }
-function zeile(s) {
-  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: s.name || "Ablauf ohne Namen", was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).join(" · "),   // « Auftrag » seul ne dit rien
+function zeile(s, name) {
+  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: (s.name && name(s.name)) || "Ablauf ohne Namen", was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).map((x) => name(x)).join(" · "),   // « Auftrag » seul ne dit rien
     art: s.art === "getan" ? (s.nachJa ? "nachJa" : "allein") : s.art === "wartet" ? "angekuendigt" : s.art === "korrigiert" ? "zurueck" : "fehler",
     ergebnis: s.art === "getan" && s.ergebnis ? s.ergebnis.wort : s.grund || "", geprueft: !!(s.ergebnis && s.ergebnis.geprueft), bis: s.art === "wartet" && s.bis != null ? `${uhrDe(s.bis)} Uhr` : "" };
 }
 
 /** → { gelesen, tag, allein, nachJa, angekuendigt, zurueck, fehler (listes de lignes), lohn, gekuerzt, nichtGelesen } */
-export function berichtVon(q = {}, { jetzt } = {}) {
+/* `name` : le titre du catalogue (celui du code) → la phrase du bureau, donnée par lesen.js, chargée à la lecture seulement (87 Ko de titres hors de l'ouverture) */
+export function berichtVon(q = {}, { jetzt, name = (t) => t } = {}) {
   const r = spurenVon(q, { jetzt }), tag = tagIso(jetzt);
   if (!r.spuren) return { vertrag: BERICHT_VERTRAG, gelesen: false, tag, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
-  const fest = festeSaetze(q), mitSatz = (s) => { const z = zeile(s), t = z.art === "fehler" ? fest.get(s.id) : null; return t ? { ...z, ergebnis: t } : z; };
+  const fest = festeSaetze(q), mitSatz = (s) => { const z = zeile(s, name), t = z.art === "fehler" ? fest.get(s.id) : null; return t ? { ...z, ergebnis: t } : z; };
   const heute = r.spuren.filter((s) => amTag(s, tag)), von = (f) => heute.filter(f).map(mitSatz);
   return { vertrag: BERICHT_VERTRAG, gelesen: true, tag,
     allein: von((s) => s.art === "getan" && !s.nachJa), nachJa: von((s) => s.art === "getan" && s.nachJa),
-    angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map(zeile),
+    angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map((s) => zeile(s, name)),
     zurueck: von((s) => s.art === "korrigiert"), fehler: von((s) => s.art === "fehler" || s.art === "steckt"),
     lohn: r.lohn > 0, gekuerzt: r.gekuerzt, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
 }

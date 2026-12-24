@@ -9,7 +9,7 @@
 //     BstManuell, 17588 « Betrag € » du Kostenmodell, 17626 « Marge-Ziel % », 17628 « Szenario Kraftstoffpreis ») en note, en clair ;
 //     en sombre `[data-theme=dark] .hint.rot` (0,3,0) gardait les couleurs, mais le cadre 1px de la note restait ;
 //   • Pilotage (div.kf-lt.stk.stk[data-rf-pilotage], marque WirtschaftCockpit.jsx:71, 0,5,1) : les sept ZahlFeld de
-//     WirtschaftCockpit.jsx:470/473/487/841/844/847/886 en note, clair ET sombre ;
+//     WirtschaftCockpit.jsx:481/484/498/852/855/858/897 en note, clair ET sombre ;
 //   • Lohn · Konditionen : la marque data-rf-form (controlling.js:33, 0,7,0) se pose AUSSI sur la racine de KonditionenTab
 //     (LohnBereich.jsx:2218 ; son .st-form de :2340 n'a pas de style, stFormKette l'accepte) : les neuf ZahlFeld de
 //     LohnBereich.jsx:2235/2472/2534/2538/2574/2577 et ZuschlagSaetze.jsx:72/83/88 en note, sous le Lohn, clair et sombre.
@@ -80,7 +80,7 @@ const ZITATE = [
   [APP, 17626, '<label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<ZahlFeld className="inp" style={{width:90}} value={F.margeZiel??20}'],
   [APP, 17628, '<label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<ZahlFeld className="inp" punktIstDezimal'],
   [WC, 71, 'export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind);'],
-  [WC, 350, '<div className="kf-lt stk" onPointerDownCapture='],
+  [WC, 353, '<div className="kf-lt stk" onPointerDownCapture='],
   [WC, 389, '<section className="sec">'],
   [WC, 396, '<div className="sec-b">'],
   [WC, 397, '<div className="hint">{tt("Rot zuerst'],
@@ -149,7 +149,7 @@ const ZITATE = [
   [ZS, 96, 'data-testid="zs-fehler"'],
   [VBU, 38, '{fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>'],
   [SB, 973, 'useWurzelMarke("data-rf-sortl"'],
-  [SB, 1498, 'useWurzelMarke("data-rf-form"'],
+  [SB, 1497, 'useWurzelMarke("data-rf-form"'],
   ["src/modules/statistik/components/KostenInventar.jsx", 225, 'useWurzelMarke("data-rf-kinv"'],
   ["src/modules/statistik/components/KundenAuswertung.jsx", 21, 'useWurzelMarke("data-rf-sortl"'],
 ];
@@ -221,7 +221,7 @@ const FIN = n("div", "co-finanzen", [
     note("Nur lesen (Probe)."),
     n("div", "fin-form", [n("label", "lbl", ["Marge-Ziel %", zf(an(APP, 17626))], { style: { margin: 0 } }),
       n("label", "lbl", ["Szenario Kraftstoffpreis €/l", zf(an(APP, 17628))], { style: { margin: 0 } })], { style: { marginTop: 10 } })])])], { anker: "finanzen" });
-// Pilotage : WirtschaftCockpit.jsx:350 (racine), :389/:396 (section « BAUSTELLEN-PILOTAGE »), :397 (la note), :404-:412
+// Pilotage : WirtschaftCockpit.jsx:353 (racine), :389/:396 (section « BAUSTELLEN-PILOTAGE »), :397 (la note), :404-:412
 // (la ligne tr[data-baustelle] qui porte la marque, WirtschaftCockpit.jsx:71 : le VRAI useWurzelMarke + unterSecKind) ;
 // BaustellenDetail (rendu :442, fragment :657-:658) : :730/:741 + :828 (.fgrid) > label > ZahlFeld :841/:844/:847 ;
 // :871/:874 + :875 (.uk-akt) > label.lbl > ZahlFeld :886 ; puis :451/:454 + :468 (.fgrid) > label > ZahlFeld :470/:473/:487.
@@ -519,10 +519,10 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
   // la ligne est atteinte par le recensement (fonction par fonction), jamais rendue sous .co-monat. Racine toujours latente.
   { name: ".co-monat (MonatView)", starts: [`${APP}#MonatView`], rot: [MA_ROT], zahl: [] },
   { name: ".wis / .wis ~ .sec (Wirtschaft, Erlös je Schicht)", starts: ["src/modules/statistik/components/Wirtschaft.jsx#default", "src/modules/ln/components/ErloesSchirm.jsx#default"], rot: [], zahl: [] },
-  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [470, 473, 487, 841, 844, 847, 886].map((z) => an(WC, z)), fix: "maison" },
+  { name: "[data-rf-pilotage] (WirtschaftCockpit.jsx:71)", starts: [`${WC}#default`], rot: [ZF], zahl: [481, 484, 498, 852, 855, 858, 897].map((z) => an(WC, z)), fix: "maison" },
   { name: "[data-rf-sortl] (StatistikBereich.jsx:973, KundenAuswertung.jsx:21)", starts: [`${SB}#RentabilitaetTab`, "src/modules/statistik/components/KundenAuswertung.jsx#default"], rot: [], zahl: [] },
   { name: "[data-rf-kinv] (KostenInventar.jsx:225, dans statzuord StatistikBereich.jsx:2115)", starts: ["src/modules/statistik/components/KostenInventar.jsx#default", `${SB}#ZuordnungTab`], rot: [], zahl: [] },
-  { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1498)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
+  { name: "[data-rf-form] Kostenmodell (StatistikBereich.jsx:1497)", starts: [`${SB}#KostenTab`], rot: [], zahl: [] },
   { name: "[data-rf-form] Lohn-Konditionen (LohnBereich.jsx#KonditionenTab)", starts: [`${LB}#KonditionenTab`], rot: [ZF, an(ZS, 96)], zahl: [...[LBN.uezZf, LBN.zsZf, LBN.vmaSatz, LBN.vmaSchwelle, LBN.pausenAb, LBN.pausenMin].map((z) => `${LB}:${z}`), ...[72, 83, 88].map((z) => an(ZS, z))], fix: "lohn" },
 ];
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
@@ -564,7 +564,7 @@ describe("④ garde statique", () => {
       if (e.isDirectory()) { if (!/^(__tests__|__vorschau__)$/.test(e.name)) gehen(p); } else if (/\.jsx?$/.test(e.name)) quelle(p).split("\n").forEach((l, i) => { for (const x of l.matchAll(/useWurzelMarke\("(data-rf-[\w-]+)"/g)) out.push(`${p}:${i + 1} ${x[1]}`); }); } };
     gehen("src");
     expect(out.sort()).toEqual([
-      `${LB}:${LBN.konditionen} data-rf-form`, `${an(SB, 1498)} data-rf-form`, `${an(SB, 973)} data-rf-sortl`, `${an("src/modules/statistik/components/KostenInventar.jsx", 225)} data-rf-kinv`,
+      `${LB}:${LBN.konditionen} data-rf-form`, `${an(SB, 1497)} data-rf-form`, `${an(SB, 973)} data-rf-sortl`, `${an("src/modules/statistik/components/KostenInventar.jsx", 225)} data-rf-kinv`,
       `${an("src/modules/statistik/components/KundenAuswertung.jsx", 21)} data-rf-sortl`, `${an(WC, 71)} data-rf-pilotage`].sort());
   });
   for (const r of LOHN) {
