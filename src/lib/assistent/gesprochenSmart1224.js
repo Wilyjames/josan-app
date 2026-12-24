@@ -41,7 +41,8 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   B(`ist die ki(?: gerade| jetzt)? (?:an|aus|eingeschaltet|ausgeschaltet|aktiv|aktiviert)|(?:läuft|arbeitet) die ki(?: gerade)?|(?:nutzt|benutzt|verwendest) du(?: gerade)? (?:eine |die )?ki|arbeitest du mit(?: einer| der)? ki|bist du(?: eine)? ki`, Z("sm-f6", "")),
   B(`(?:schalt|schalte|mach|mache|stell|stelle)(?: bitte)? die ki (?:aus|an|ein|ab)|ki (?:aus|an|ein)(?:schalten)?`, Z("sm-f6", "schalten")),
   // Radar und Audit-Probe
-  B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:den|unseren)(?: compliance)?[ -]?radar|wie steht(?: der| unser)(?: compliance)?[ -]?radar|wie (?:gut )?sind wir(?: für ein audit| für das audit)? (?:gedeckt|abgedeckt|vorbereitet)`, "Welche Audit-Proben gibt es"),
+  B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:den|unseren)(?: compliance)?[ -]?radar|wie steht(?: der| unser)(?: compliance)?[ -]?radar|wie (?:gut )?sind wir(?: für ein audit| für das audit)? (?:gedeckt|abgedeckt|vorbereitet)`, Z("sm-f16", "")),
+  B(`(?:zeig|zeige|öffne|offene|geh zu|wo ist)(?: mir)?(?: bitte)? (?:die|der|den|unsere)?(?: letzten?)? ?audit[ -]?proben?|(?:wie war|wie lief|was ergab|was sagt)(?: die| unsere)?(?: letzte)? audit[ -]?probe|(?:welche|gibt es|wie stehen)(?: die)? audit[ -]?proben(?: gibt es| haben wir)?`, Z("sm-f16", "")),
   // Bilanz
   B(`hilft (?:josan|wily|willy)(?: uns)?(?: wirklich| überhaupt| etwas)?|was bringt(?: uns)? (?:josan|wily|willy)(?: uns)?(?: wirklich)?|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? die bilanz(?: von josan| von wily| der woche)?|was hat (?:josan|wily|willy)(?: schon| bisher| uns)* (?:gebracht|geholfen|genützt)`, Z("wi-f7", "")),
   // Vorschau

@@ -161,10 +161,11 @@ describe("nouvelles et plan", () => {
     expect(grund(await karte("Informiere die Besatzung nach Hanau am Montag", { welt }))).toContain("Mehrere Autos passen"); expect(grund(await karte("Informiere die Besatzung eines Autos.", { welt }))).toContain("Nenn eine Person");
     const lauf = await ja(b); expect(gesendet).toHaveLength(2); expect(rueckgaengigPlan(lauf).every((p) => p.art === "gegenmeldung")).toBe(true);
   });
-  it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans la vue Plan : rien", async () => {
+  it("le plan : la phrase passe au Planungsassistent, une fois, sur la semaine nommée ; sans le droit du plan : qui le fait", async () => {
     const b = await karte("Kopiere die Woche 52 auf die Woche 53", { kontext: EL }); expect(b.auftrag).toMatchObject({ id: "oeffnen", stufe: "zeigen" }); expect(b.entwurf.zeilen).toContainEqual(["Woche", "KW 52"]);
     expect((await ja(b, EL)).ok).toBe(true); expect(geoeffnet).toEqual([{ view: "plan", weekTag: "KW52" }]); expect(b.auftrag.schritte[0].args.ja).toBe(true); expect(satzAbholen()).toBe("Kopiere die Woche 52 auf die Woche 53"); expect(satzAbholen()).toBe("");   // 24.12 : la phrase part avec le Ja ; sans retour du plan, « ouvert » comme hier
-    expect(bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).toBeNull();
+    const fremd = bueroBefehl("Kopiere die Woche 52 auf die Woche 53", { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT }); expect(fremd.buero.fremd).toBe(true); expect(fremd.blockiert).toBe(true); expect(fremd.auftrag.schritte.map((s) => s.porte)).toEqual([""]);   // S1 24.12 : plus le silence, Wily dit qui le fait ; rien ne part
+    expect(JSON.stringify((await bueroLesen(fremd, { welt: WELT, kontext: { drole: "unterkunft" }, jetzt: JETZT })).antwort)).toContain("Einsatzleitung");
   });
 });
 

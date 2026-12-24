@@ -34,7 +34,7 @@
 import { useEffect, useMemo, useState } from "react"; import { startFrageNehmen } from "../../assistent/startFrage.js";   // T9 (planspiel:karte_josan_frage_1222) : la phrase qu'un autre écran a déposée
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
+import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer, profileFuerSatz } from "../../../lib/smart/katalog.js";
 import { FRAGEN_NEU } from "../../../lib/smart/katalogNeu1223.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { katalogLesbar as lesbarGestern, OHNE_LESER } from "../../../lib/smart/katalogZiel1214.js"; import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js"; import { frageHatLeser } from "../../../lib/assistent/wissen/fragen/tuer.js";   // Z1 14.12 ; S1-FRAGEN
@@ -44,7 +44,7 @@ import { katalogLesbar as lesbarGestern, OHNE_LESER } from "../../../lib/smart/k
 const profilWort = (p) => (p === MA_PROFIL ? tt("Mitarbeiter") : (DROLE_LABEL[p] || p));
 
 /** Une question est « lesbar » quand elle a son lecteur (S1-FRAGEN, clé josan:zwilling_eins_1223) ; AUS : la règle d'hier. */
-const katalogLesbar = (e) => lesbarGestern(e) || (fragenAn() && e.art === ART.FRAGE && frageHatLeser(e.id));
+const katalogLesbar = (e) => lesbarGestern(e) || (fragenAn() && (e.art === ART.AUFTRAG || frageHatLeser(e.id)));   // 24.12 : les 90 ordres du catalogue ont chacun leur carte (posés un à un dans l'app)
 
 /** La comparaison d'une phrase à ce qui est tapé : sans casse, sans accent,
  *  pour qu'on retrouve « Ruhezeit » en tapant « ruhe ». */
@@ -60,7 +60,14 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   // Une phrase déposée par la carte du Planspiel passe par la même porte qu'une phrase touchée ici ; rien de déposé : rien.
   useEffect(() => { const t = typeof onFrage === "function" ? startFrageNehmen() : ""; if (t) onFrage(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  const { erlaubt, gesperrt } = useMemo(() => katalogFuer(profil, fragenAn() ? FRAGEN_NEU : []), [profil]);
+  // S1 24.12 : le droit de chaque phrase est celui que Wily applique (katalogWahr1224.js) ; jusqu'à ce qu'il soit chargé, ou s'il ne se charge pas, le menu juge comme hier.
+  const [wahr, setWahr] = useState(null);
+  useEffect(() => { let da = true; if (fragenAn() && profil && profil !== MA_PROFIL) import("../katalogWahr1224.js").then((m) => m.katalogWahrLaden()).then((w) => { if (da) setWahr(w); }, () => {}); return () => { da = false; }; }, [profil]);
+  const { erlaubt, gesperrt } = useMemo(() => {
+    const k = katalogFuer(profil, fragenAn() ? FRAGEN_NEU : []); if (!wahr) return k;
+    const ja = [], nein = []; for (const [e, menu] of [...k.erlaubt.map((x) => [x, true]), ...k.gesperrt.map((x) => [x, false])]) (wahr.darf(e, profil, menu) ? ja.push(e) : nein.push({ ...e, profile: wahr.profile(e, e.profile || profileFuerSatz(e)) }));
+    return { erlaubt: ja, gesperrt: nein };
+  }, [profil, wahr]);
 
   /** Une seule liste, chaque phrase portant son droit, pour que l'ordre du
    *  concept (domaine par domaine, questions puis ordres) reste visible et que

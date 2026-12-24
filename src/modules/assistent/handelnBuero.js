@@ -204,6 +204,14 @@ const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu
   [/^warum\b.+\bund nicht\b/iu, "Vorschlag erklären"], [/^(?:bitte\s+)?bevorzug\S*\b|^zurück auf\b/iu, "Reihenfolge der Vorschläge ändern"], [/^(?:bitte\s+)?vergleich\S*\b.*\bvarianten?\b|^(?:bitte\s+)?vergleich\S*\b.*\b(?:günstig\S*|ausgewogen|kurze wege|wenigste änderungen)\b/iu, "Varianten vergleichen"],
   [/^(?:bitte\s+)?(?:speicher|merk|behalt)\S*\b(?!.*(?::\s|\bfür\b|\bweil\b|\bdiese\b)).*\bvariante\b/iu, "Variante merken"]   /* la variante d'un PROJET (« … diese Variante », « … für Hanau: … weil … ») reste le geste « Variante speichern » */, [/^was fehlt\b.*\b(?:optimierbar|bewertbar)\b/iu, "Was der Woche fehlt"]];
 const PLAN_MIT_JA = new Set(["Woche kopieren", "Tag kopieren", "Offene Posten füllen", "Ersatz suchen", "Baustelle planen"]);
+/** Ceux qui ne se lisent que comme un acte dans le plan (« Ersatz suchen » a sa propre chaîne pour qui n'écrit pas le plan). */
+const PLAN_SCHREIBT = new Set(["Woche kopieren", "Tag kopieren", "Offene Posten füllen", "Baustelle planen"]), PLAN_FREMD = Object.freeze({ id: "plan-fremd", ansichten: ["plan"], recht: ["plan"] });
+/** « Plane Max … », « Tausche Max und Erika … » : le plan, sauf quand la phrase planifie autre chose (une Schulung, un Termin, un Auto). */
+const NICHT_PLAN = /(?:schulung|unterweisung|termin|werkstatt|fahrzeug|\bautos?\b|\bbus|fahrt|fahrgemeinschaft|urlaub|material|unterkunft|zimmer|\bbett|besprechung|aufgabe|audit|reifen|wohnung)/iu;
+function planHand(s, welt) {
+  const m = /^(?:bitte\s+)?(plan|tausch)e?\b/iu.exec(s); if (!m || NICHT_PLAN.test(s) || GESTEN.some((g) => g.re.test(s) && (!g.passt || g.passt(s, welt, {})))) return null;
+  const leute = personenImSatz(s, maVon(welt)).personen.length, tausch = /^tausch/iu.test(m[1]); return leute >= (tausch ? 2 : 1) || /\b(?:personen?|leute|schicht(?:en)?|besetzung)\b/iu.test(s) ? (tausch ? "Im Plan tauschen" : "Im Plan schreiben") : null;
+}
 const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
 /** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
 const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
@@ -255,6 +263,9 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
+  const fremd = menue.includes("plan") && darf(["plan"], kontext) ? null : PLAN_SCHREIBT.has(was) ? was : planHand(satz, welt);   // S1 24.12 : « Kopiere eine Woche auf die folgende » restait SANS réponse chez qui n'écrit pas le plan, « Plane Max … » demandait d'abord des détails ; Wily dit tout de suite qui le fait et propose de le transmettre
+  if (fremd) return { titel: fremd, fehlt: [], lesart: { roh: satz }, buero: { id: PLAN_FREMD.id, satz, unklar: null, fremd: true }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
+    auftrag: { id: "oeffnen", titel: fremd, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: fremd }], vorschau: [fremd, VERLAUF] } };
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) return null;                 // le chemin d'hier dit le refus de la navigation
     const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
@@ -272,10 +283,13 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }] };
 }
 
+/** Ce profil peut-il cet ordre ? Pour l'écran « Was kann ich dich fragen? » : la même porte que la carte, sans rien lire. `null` : aucun geste d'ici ne lit la phrase. */
+export function ordreDarf(satz, kontext) { const b = bueroBefehl(satz, { welt: { data: { weeks: [] } }, kontext }); return !b ? null : !(b.buero && b.buero.fremd); }
+
 /** Deuxième passe : ce qui manque, chez qui ; l'ordre s'ouvre au oui. Rien n'est écrit. `lesen` : bancs. */
 export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lesen = null } = {}) {
   const b = befehl && befehl.buero; if (!b) return befehl;
-  const g = GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
+  const g = b.id === PLAN_FREMD.id ? PLAN_FREMD : GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
   if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
