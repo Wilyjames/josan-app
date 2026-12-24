@@ -106,7 +106,7 @@ describe("R2 · une personne (maId) sous deux noms de cellule : UN message, tout
     const { msgs, ws } = await senden({ W, STAMM, eins: lage.einsaetze });
     const doe = msgs.filter((m) => m.maId === "ma-7");
     expect(doe.length).toBe(1);
-    expect(doe[0].text).toMatch(/Deine Woche im Überblick:\* 2 Einsätze · 15:00 h/);
+    expect(doe[0].text).toMatch(/Deine Woche im Überblick:\* 2 Einsätze · 15:00 Std\./);
     expect(doe[0].text).toMatch(/Montag, 09\.11\.[\s\S]*Dienstag, 10\.11\./);
     expect(ws[wKey(TAG, "Jon Doe")]).toBeTruthy();
     expect(ws[wKey(TAG, "John Doe")]).toBeTruthy();
