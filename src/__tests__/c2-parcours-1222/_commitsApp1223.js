@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // S5 (24.12) : am Handy sind die Tabellen wieder wie am 22.12., ein Wort in App.jsx
   "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
   "99fb017ae8b7e0c1191ad2545e7937fb968c955c",   // Z4 (24.12) : Material au téléphone, les deux tables comme le 22.12. (18 paires de moins dans A6_APP)
