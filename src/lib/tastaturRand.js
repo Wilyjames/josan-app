@@ -54,12 +54,16 @@ html[data-tastatur] .mc-sheet{max-height:calc(var(--sicht) - 8px)!important}
 html[data-tastatur] .maapp .mx-sheet:has(>.mx-info){overflow-y:auto!important;scroll-padding-bottom:84px}
 html[data-tastatur] .maapp .mx-sheet:has(>.mx-info)>.mx-sh-b{flex:none!important;overflow:visible!important}
 html[data-tastatur] .maapp .mx-sheet:has(>.mx-info)>.mx-sh-f{position:sticky;bottom:0;z-index:1;background:var(--flaeche);padding-bottom:10px}
+html[data-tastatur] .maapp .mx-sheet>.mx-sh-b:has(>.mx-btn.pri.full:last-child){scroll-padding-bottom:72px}
+html[data-tastatur] .maapp .mx-sheet>.mx-sh-b>.mx-btn.pri.full:last-child{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 10px var(--flaeche),0 24px 0 10px var(--flaeche)}
 }
+html[data-tastatur] .modal-bg .modal,html[data-tastatur] .modal-bg .modal-b{scroll-padding-bottom:84px}
 `;
 
 /** MA-TELEFON 24.12.2026 — LE GESTE FINAL RESTE EN BAS DE SA FEUILLE. « Abweichung melden » (App du Mitarbeiter) : « Melden » était sous le bord, sans et
  *  avec clavier, à la fin d'un long formulaire. Il colle au bas de la feuille ; le champ où l'on écrit ne passe pas dessous (scroll-padding). Au-dessus,
- *  la feuille « Krankmeldung » : titre, destinataires et avis prenaient 418 px sur 440, il restait 14 px pour écrire ; clavier ouvert, elle défile en entier. */
+ *  la feuille « Krankmeldung » : titre, destinataires et avis prenaient 418 px sur 440, il restait 14 px pour écrire ; clavier ouvert, elle défile en entier.
+ *  « Tag nachmelden », « Reklamieren » : clavier ouvert, le bouton final colle aussi en bas. « Verlust melden » : le champ touché ne reste plus sous le bouton collé. */
 export const BLATT_ENDE_CSS = `
 .maapp .mx-sh-b:has(.mam-akt){scroll-padding-bottom:72px}
 .maapp .mx-sh-b .mam-akt{position:sticky;bottom:-10px;z-index:1;background:var(--flaeche);padding-block:10px}

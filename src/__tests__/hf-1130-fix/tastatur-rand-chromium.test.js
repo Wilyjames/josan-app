@@ -33,6 +33,13 @@ const VORLAGEN = {
   "mx-sheet, Knopf im Formular": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
     <div class="mx-sh-h"><span><b>Abweichung melden</b></span></div>
     <div class="mx-sh-b"><div class="mam">${FELDER}<div class="mam-akt"><button type="button" class="mx-btn pri" data-senden>Melden</button></div></div></div></div></div>`,
+  // « Tag nachmelden », « Reklamieren » : le bouton est le dernier du corps
+  "mx-sheet, Knopf am Ende": `<div class="maapp"><div class="mx-scrim on"></div><div class="mx-sheet on" role="dialog" data-blatt>
+    <div class="mx-sh-h"><span><b>Tag nachmelden</b></span></div>
+    <div class="mx-sh-b">${FELDER}<button type="button" class="mx-btn pri full" data-senden>Zur Prüfung senden</button></div></div></div>`,
+  // « Verlust melden » : le bouton colle déjà, le champ touché ne reste pas dessous
+  "modal, klebender Knopf": `<div class="modal-bg" role="dialog"><div class="modal" data-blatt><div class="modal-h"><b>Verlust melden</b></div>
+    <div class="modal-b">${FELDER}<button type="button" class="btn" style="position:sticky;bottom:0;z-index:2;width:100%;min-height:48px" data-senden>Verlust melden</button></div></div></div>`,
   "modal": `<div class="modal-bg" role="dialog"><div class="modal" data-blatt><div class="modal-h"><b>Material anfragen</b></div>
     <div class="modal-b">${FELDER}<div class="m-actions"><button type="button" class="btn" data-senden>Senden</button></div></div></div></div>`,
   "mc-sheet": `<div class="maapp"><div class="mc-sheet-grund"><div class="mc-sheet" data-blatt><b>Meldung</b>${FELDER}
@@ -132,6 +139,14 @@ describe("Chromium · clavier simulé (fenêtre visible réduite), 320 et 360 px
         expect(await page.evaluate(() => { const f = document.querySelector("[data-feld='5']"), r = f.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === f; }), "le champ touché n'est pas sous le pied " + msg).toBe(true);
         expect(l.blatt.top, msg).toBeGreaterThanOrEqual(l.sichtOben - 0.5);
         expect(l.blatt.bottom, msg).toBeLessThanOrEqual(l.sichtUnten + 0.5);
+        await page.evaluate(() => window.__tastatur(0));
+      }
+
+      // ② bis : sans que le doigt fasse défiler, le champ touché n'est pas caché sous le bouton collé
+      if (/Knopf/.test(name)) {
+        await page.evaluate((k) => window.__tastatur(k, 0), g.tastatur);
+        const frei = await page.evaluate(() => { const f = document.querySelector("[data-feld='5']").getBoundingClientRect(), k = document.querySelector("[data-senden]").getBoundingClientRect(); return { feld: f.bottom, knopf: k.top, unten: k.bottom, sicht: window.visualViewport.height }; });
+        expect(frei.feld, JSON.stringify(frei)).toBeLessThanOrEqual(frei.knopf + 0.5); expect(frei.unten, JSON.stringify(frei)).toBeLessThanOrEqual(frei.sicht + 0.5);
         await page.evaluate(() => window.__tastatur(0));
       }
 
