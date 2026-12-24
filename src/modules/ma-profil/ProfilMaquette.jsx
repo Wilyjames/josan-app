@@ -850,7 +850,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           const empfangen = !!(f.empfangen || {})[me.id || clean(nm)], wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau
           const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
             : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
-            : zuFz ? ["r", tt("Fahrzeug gesperrt")] : binFahrer ? ["g", tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
+            : zuFz ? ["r", tt("Fahrzeug gesperrt")] : binFahrer ? ["g", (empfangen ? "✓ " : "") + tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
           const tp = f.treffpunkt ? treffpunktTeile(f.treffpunkt) : null;
           // n°481 / EXT-02, comme l'ancien panneau : qui a sauté (le motif des AUTRES jamais), le sien à part.
           const abgesprungen = [
@@ -874,7 +874,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               {!nurLesen && !empfangen && !eigeneAbsage && <button className="mx-btn line sm2" onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
               {!nurLesen && <button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>}
             </div>}
-            {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
+            {binFahrer && !nurLesen && <div className="mx-fg-a">{!empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" data-anker="ma-profil-fg-fahrer-komme" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}<button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
         }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : (handAn ? null : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}
         {/*  FZ-09 — les Fahrten du Handweg : où, quand, avec qui on part. Lecture
