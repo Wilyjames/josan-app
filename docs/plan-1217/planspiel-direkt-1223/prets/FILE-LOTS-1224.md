@@ -193,3 +193,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 11:59 | 524cbe9599a | h161-1224 = Kraftstoff am Telefon: die drei langen Listen scrollen in ihrem Rahmen @ b69f9a9ba41 |
 | 12:05 | 0e3ef1626dd | zug1-1224 = Zug 1, 18 Lots: h143, h132, h178, h179, h174, h130, h142, h114, h140, h141, h162, h144, h169, h170, h158, h160, h181, h167 @ 8261a22123d |
 | 12:10 | e5acfea4572 | h198-1224 = Leistungsnachweis: Uhrzeit aus dem Wochenplan übernehmen @ 369099f699f |
+| 12:19 | 8907e983a37 | zug2-1224 = Zug 2 und 3, 25 Lots: h116, h118, h125, h126, h127, h145, h146, h148, h149, h150, h154, h155, h164, h165, h166, h171, h183, h184, h188, h190, h191, h192, h186, h187, JUMEAU-2 Eskalation 717516214f1 @ ff40e0ff26d |
