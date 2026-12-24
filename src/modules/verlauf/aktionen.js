@@ -581,7 +581,7 @@ export const AKTION_LABEL = {
   fahrzeug_zuordnungen_beendet: "Fahrzeugzuordnungen beendet",
   fahrzeug_geloescht: "Fahrzeug gelöscht",
   fahrzeug_uebernommen: "Fahrzeug übernommen",
-  fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben",
+  fahrzeug_zurueckgegeben: "Fahrzeug zurückgegeben", fahrzeug_zurueck: "Fahrzeug und Schlüssel sind zurück",
   fall_antwort_zurueckgenommen: "Fallantwort zurückgenommen",
   fall_beantwortet: "Fall beantwortet",
   "feiertag entfernt": "Feiertag entfernt",

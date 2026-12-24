@@ -690,13 +690,13 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Dashboard par Mitarbeiter */}
       <SecFalte data-anker="gf.ma-dashboard"
         kopf={<><span className="sec-n">{secIkone("👥")}</span>
-          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></>}>
+          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({zahlOderStrich(dash.length)})</span></>}>
         <div className="sec-b">
           <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
           {!dash.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">👥</span>
-              {tt("Noch keine Einsatzdaten.")}
+              {tt(oderLuecke("Noch keine Einsatzdaten."))}
             </div>}
           {/* 05.09.2026 — SOUS 620 px, LE TABLEAU DEVIENT DES CARTES NOMMÉES
               (langue de design premium, §9.2) : quatre colonnes sur 360 px

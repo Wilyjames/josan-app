@@ -37,7 +37,7 @@ const FAELLE = [{
 const peint = (drole) => renderToStaticMarkup(createElement(UnterkunftEntscheidung, {
   faelle: FAELLE, messen: () => {}, toast: () => {}, unterkuenfte: [], akteur: "P-R33",
   geladen: true, drole }));
-const SCHREIB_ANKER = ["unterkunft-entscheidung.kandidat-neu", "unterkunft-entscheidung.fall.festhalten"];
+const SCHREIB_ANKER = ["unterkunft-entscheidung.kandidat-neu", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.festhalten"];
 
 describe("R33 — Schreibknöpfe nur für Rollen mit schreiben.unterkunft", () => {
   for (const drole of ["fahrgemeinschaft", "qm"]) {

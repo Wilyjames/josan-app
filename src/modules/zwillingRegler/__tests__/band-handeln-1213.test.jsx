@@ -240,13 +240,13 @@ describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
   it("le clic « Zuerst » de la bande n'écrit rien : il ouvre l'ancre (go)", () => {
     const band = lies("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx");
     expect(band).toContain('data-geste="beste-aktion" onClick={() => gehe(s.beste)}');
-    expect(band).toContain("const gehe = (e) => { if (typeof go === \"function\") go(view, e && e.anker ? { anker: e.anker } : undefined); };");
+    expect(band).toContain("const gehe = (e) => { if (typeof go === \"function\") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };");
   });
   it("aucune ligne du catalogue d'une règle de la bande n'est rattachée à la seule main (kette / modell / dauerauftrag)", () => {
     // n°66 (C3 NP-1220) : une migration dont le NOM est de la paie n'est jamais lue (exclue par le nom AVANT la lecture, comptée : 79).
     const alleSql = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql"));
     const ohneLohn = alleSql.filter((f) => !/lohn/i.test(f));
-    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(81);   // 81 depuis 24.12 ; 80 depuis 20261223460000_lohn_feiertag_namen_1223 (P7, 23.12), qui ne touche pas le catalogue
+    expect(alleSql.length - ohneLohn.length, "migrations de paie exclues par le nom (limite déclarée, n°66)").toBe(81);   // + 1 : 20261223638000_dossier_lohn_einmal_1223 (SRV2) : elle crée netz_teile_lohn_schritt_1223 et rien de ce que cet essai cherche   // 81 depuis 20261223520400_verlauf_lohnsaetze_1223 (lecture du Verlauf, aucun calcul ; attend le Chef) ; 80 depuis 20261223460000_lohn_feiertag_namen_1223 (P7, 23.12), qui ne touche pas le catalogue (24.12 : 520400 sort de la tête, ordre du Chef)
     const mig = ohneLohn.map((f) => lies(`supabase/migrations/${f}`)).join("\n");
     const anker = new Set([...mig.matchAll(/\{"art":"(?:kette|modell)","element":"[^"]+","id":"([0-9a-f]{10})"/g)].map((m) => m[1]));
     expect(anker.size).toBeGreaterThan(50);

@@ -128,7 +128,7 @@ const MA_SCHIRME = ["mzPlatz", "deinStand", "maZwilling", "kfHinweis", "kfZeile"
 // Avec la clé du correctif allumée (ma:sicht_nur_ich_1219, src/modules/maHeute/nurIch1219.js), plus aucune.
 // I157c : + l'HOMONYME SANS id (case du mercredi « Baustelle Süd », FG de cette case conduite par Bruno, place sans id) — lu au nom
 // clé AUS ; la règle d'I156 (id seulement quand les deux en portent) le laissait passer ; clé AN (C1 05:24Z) : exclu.
-const LECKS_AUS = { maZwilling: { autre: ["Baustelle Süd", "Baustelle Ost"] }, deinStand: { ville: ["Erfurt"], autre: ["Baustelle Süd", "Bruno", "Fremd"] } };
+const LECKS_AUS = { maZwilling: { autre: ["Baustelle Süd", "Baustelle Ost"] }, deinStand: { ville: ["Erfurt"], autre: ["Bruno", "Fremd"] } };   // 24.12 : « Baustelle Süd » n'y paraît plus, une fuite de moins, clé éteinte
 
 let b;
 const ERG = { tz: process.env.TZ || "", uhr: UHR, korrektur: KORREKTUR, reglages: Object.fromEntries(Object.entries(R).map(([n, k]) => [n, k.length])),

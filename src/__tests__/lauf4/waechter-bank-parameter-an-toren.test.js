@@ -113,7 +113,7 @@ describe("Wächter · les paramètres d'une porte se remplissent, ou un AUFRUFER
 
     expect(gardees, "le relevé ne montre plus aucune porte en signature : le banc ne garderait plus rien").toBeGreaterThan(50);
     expect(fautes, `${fautes.length} porte(s) sur ${gardees} gardée(s) :\n${fautes.join("\n")}`).toEqual([]);
-  }, 90000);
+  }, 90000);   // un balayage entier de l'app : 38 s mesurées dans la série (4 bancs à la fois) ; le délai, pas la mesure
 
   it("② la garde lit la LISTE des paramètres, jamais Function.length", () => {
     // Le témoin porte exactement la forme du piège : un troisième paramètre

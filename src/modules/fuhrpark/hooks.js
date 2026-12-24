@@ -90,7 +90,7 @@ export function useFuhrpark() {
       fahrzeugDokumentAnlegen: aktion((a) => fuhrparkRepository.fahrzeugDokumentAnlegen(a)),
       fahrzeugDokumentLoeschen: aktion((a) => fuhrparkRepository.fahrzeugDokumentLoeschen(a)),
       fuehrerscheinSetzen: aktion(({ maId, ...d }) => fuhrparkRepository.fuehrerscheinSetzen(maId, d)),
-      protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)),
+      protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)), rueckholungZurueck: aktion((a) => fuhrparkRepository.rueckholungZurueck(a)),
       // 04.09.2026, constructeur B — DIGNITÉ : le PV signé se révoque.
       // 05.09.2026, S11 — CETTE PORTE ÉTAIT MURÉE DEPUIS SON OUVERTURE.
       // `aktion` est un emballage à UN SEUL argument (`async (args) => fn(args)`)

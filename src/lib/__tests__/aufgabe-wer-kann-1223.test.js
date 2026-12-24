@@ -9,8 +9,9 @@ const welt = { rechnungFehlt: [{ id: "w1|0", schluessel: "w1|0", key: "w1|0", ba
 const wer = () => PROFILE.filter((p) => entscheidungenFuer(p, welt).some((e) => e.regel === "rechnung_fehlt"));
 beforeEach(() => { karte.m = { "entscheidungen:rechnung_fehlt": "an", "business:rechnung_fehlt_alle_wochen_1213": "an" }; });
 describe("Rechnung fehlt", () => {
-  it("clé éteinte : tout profil qui voit le Wochenplan, comme hier", () => {
-    expect(wer()).toEqual(PROFILE.filter((p) => ansichtenVon(p).includes("plan"))); expect(wer()).toContain("fuhrpark");
+  it("clé éteinte : qui voit le Wochenplan ET peut tenir la chose (MA-2, regelPflege.js) ; jamais plus de monde qu'hier", () => {
+    const plan = PROFILE.filter((p) => ansichtenVon(p).includes("plan")); for (const p of wer()) expect(plan).toContain(p);
+    expect(plan.filter((p) => !wer().includes(p))).toEqual(["kraftstoff", "fuhrpark", "lohn", "material", "unterkunft", "fahrgemeinschaft"]);
   });
   it("clé allumée : seulement ceux qui portent un des deux droits", () => {
     karte.m[WER_KANN_SCHALTER] = "an"; expect(wer().sort()).toEqual([...regelVon("rechnung_fehlt").werKannFuer].sort());

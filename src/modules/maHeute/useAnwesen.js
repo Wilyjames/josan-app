@@ -3,20 +3,18 @@
 //  Ils ne lisaient que la copie laissée par Plan ou Heute : Team ouvert en premier redemandait « Ich bin da » (MA-RECETTE).
 //  Ici : la copie tout de suite, puis sa part de state:anwesen relue une fois à l'ouverture. Lecture seule ; lecture tombée : la copie reste.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { sGetStand } from "../../lib/storage.js";
 import { anwesenGemerkt, anwesenMerken } from "./tagesStand.js";
 
-export function useAnwesen(maId, lesen = sGetStand) {
+export const useAnwesen = (maId, lesen) => useAnwesenLesen(maId, lesen)[0];
+/** [la présence, relire maintenant]. */
+export function useAnwesenLesen(maId, lesen = sGetStand) {
   const [, neu] = useState(0);
-  useEffect(() => {
-    if (!maId) return undefined;
-    let weg = false;
-    Promise.resolve().then(() => lesen("state:anwesen", null)).then((r) => {
-      if (weg || !r || r.gefallen || !r.wert || typeof r.wert !== "object") return;
-      anwesenMerken(maId, r.wert); neu((n) => n + 1);
-    }, () => {});
-    return () => { weg = true; };
-  }, [maId, lesen]);
-  return anwesenGemerkt(maId);
+  const holen = useCallback((weg = () => false) => Promise.resolve().then(() => lesen("state:anwesen", null)).then((r) => {
+    if (weg() || !r || r.gefallen || !r.wert || typeof r.wert !== "object") return;
+    anwesenMerken(maId, r.wert); neu((n) => n + 1);
+  }, () => {}), [maId, lesen]);
+  useEffect(() => { if (!maId) return undefined; let weg = false; holen(() => weg).then(() => { if (!weg) neu((n) => n + 1); }); return () => { weg = true; }; }, [maId, holen]);
+  return [anwesenGemerkt(maId), holen];
 }

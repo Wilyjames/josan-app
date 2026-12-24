@@ -26,7 +26,7 @@
 //  Proprietaire, aucune seconde liste), mois clos refusé, Verlauf et cloche à
 //  chaque écriture.
 // ============================================================
-import { seriellesRepository, sGet, sSet } from "../../lib/storage.js";
+import { seriellesRepository, sGet, sSet } from "../../lib/storage.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -64,7 +64,7 @@ const liste = async () => {
 const monatZu = async (monat) => {
   const zu = await abschlussRepository.istGeschlossen(monat);
   return zu
-    ? `${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`
+    ? monatSatz(`${tt("Der Monat")} ${monat} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`)
     : null;
 };
 

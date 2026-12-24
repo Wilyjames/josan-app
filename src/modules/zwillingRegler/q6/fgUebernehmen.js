@@ -38,6 +38,12 @@ export const FG_TEXT = Object.freeze({
   nicht: "Nicht gespeichert — bitte erneut versuchen.",
 });
 
+/** Le geste s'offre-t-il ? `darf_regeln` est le contrôle même que l'enregistrement fait au serveur. Droit pas lu (panne) : offert, le serveur juge ; jamais un « non » inventé. */
+export async function uebernehmenDarf(P) {
+  const d = P && typeof P.lesen === "function" ? await P.lesen() : null;
+  return d && d.fehler ? String(d.code) !== "42501" : !d || d.darf_regeln !== false;
+}
+
 /** ① enregistrer + Rückfrage → { id, gruppen } | { text } | { refus } */
 export async function fgFragen({ s, eingabe, analyse, P, titel }) {
   const stufe = s.stufen[0];

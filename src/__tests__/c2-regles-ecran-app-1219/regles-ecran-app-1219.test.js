@@ -110,7 +110,7 @@ beforeAll(() => {
   const c2 = c2Beruehrt();
   for (const d of STAND.dateien) {
     const zeilen = fs.readFileSync(path.join(WURZEL, d), "utf8").split("\n");
-    const treffer = zeilen.map((z, i) => [i, zeilePruefen(z, d)]).filter(([, e]) => e.length);
+    const treffer = zeilen.map((z, i) => [i, zeilePruefen(ohneCompte1(z, d), d)]).filter(([, e]) => e.length);
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
