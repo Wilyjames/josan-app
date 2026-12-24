@@ -933,6 +933,9 @@ export const CSS_BUERO_APP = Object.freeze([
 /** ZWILLING-SMART-2 (24.12.2026, T2, clé zwilling:folgen_vor_geste_1224) : la Krankmeldung reçoit la ligne du Zwilling qu'a déjà l'Urlaub ; une condition et une valeur. Clé éteinte : rien de rendu pour « krank ». */
 export const ZS2_APP = Object.freeze([
   Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&<ImpaktVorschau geste={a.typ} antrag={a}", "{a.typ===\"urlaub\"&&<ImpaktVorschau geste=\"urlaub\" antrag={a}"]),
+  // lot 4 : « Schicht absagen » — la question discrète sous le sélecteur de statut du Kasten ; clé éteinte : FolgenTor rend null, rien n'est chargé.
+  Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),
+  Object.freeze(["{!nurLesen&&D.status!==\"Storniert\"&&<FolgenTor geste=\"schicht_absagen\" frage=\"Was löst eine Absage aus?\" sonst=\"Diese Schicht liest der Zwilling gerade nicht.\" daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||\"\"}}/>}", ""]),
 ]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
