@@ -17,6 +17,12 @@ export const VORSCHLAEGE = Object.freeze({
   ablaeufe: Object.freeze(["Welche Abläufe hängen gerade?", "Bei wem liegt der nächste Schritt?", "Was wartet auf mich?"]),
   steuerung: Object.freeze(["Was tut der Zwilling gerade von allein?", "Was wartet auf mein Ja?", "Was hat der Zwilling heute getan?"]),
 });
+/** Une ligne de la liste, à la forme que Wily lit (leser/zwilling.js zw-f6). */
+export const sacheForm = (e) => ({ was: e.was, kurz: e.kurz || "", wo: e.wo || "", wann: e.wann || "", bis: e.bis || "", folge: e.folge || "", warumDu: e.warumDu || "", geste: e.geste || "", dringend: !!e.dringend, meins: e.meins !== false, ziel: e.ziel && e.ziel.view ? { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}) } : null });
+// La ligne sur laquelle porte la première phrase, comme la page la montrait au toucher : Wily répond sur CELLE-LÀ, même si sa propre lecture ne la nomme pas pareil. Dix minutes, en mémoire seulement.
+let gezeigt = null; const GEZEIGT_MS = 600000;
+export function sacheZeigen(e, jetzt = Date.now()) { gezeigt = e && s(e.was) ? { am: jetzt, sache: sacheForm(e) } : null; }
+export const gezeigteSache = (jetzt = Date.now()) => (gezeigt && jetzt - gezeigt.am < GEZEIGT_MS ? gezeigt.sache : null);
 export function vorschlaegeFuer(seite, vorn = null) {
   const l = [...(VORSCHLAEGE[seite] || VORSCHLAEGE.mein)], was = s(vorn && vorn.was), wo = s(vorn && vorn.wo);
   const erste = was ? `Was soll ich bei „${[was, wo && !was.includes(wo) ? wo : ""].filter(Boolean).join(", ")}“ tun?` : "";

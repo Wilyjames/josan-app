@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { vorschlaegeFuer, zuWily } from "./wily.js";
+import { sacheZeigen, vorschlaegeFuer, zuWily } from "./wily.js";
 import "./wily.css";
 
 export default function WilyZeile({ seite = "mein", vorn = null, offen = false, oeffnen = zuWily, kachel = false /* « Mein digitaler Zwilling » : une tuile fermée parmi les autres */ }) {
   const [text, setText] = useState(""), [nein, setNein] = useState(false);
-  const los = (t) => { setNein(oeffnen(t) !== true); };
+  const los = (t) => { sacheZeigen(vorn); setNein(oeffnen(t) !== true); };
   return (
     <details className={kachel ? "zn-mehr zn-zu zw-wily" : "zw-wily"} data-anker="zn.wily" data-seite={seite} open={offen || undefined}>
       <summary><i className={kachel ? "zn-symbol" : "zw-wily-bild"} aria-hidden="true"><LinienIcon name="stern" size={18} /></i><span>{tt("Wily fragen")}</span><small>{tt("Frage oder Auftrag, geschrieben oder gesprochen")}</small></summary>
