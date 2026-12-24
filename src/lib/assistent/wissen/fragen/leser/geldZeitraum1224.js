@@ -42,8 +42,9 @@ function vergleich(x, g, n, a, ort) {
   // Der Grund : was das Ergebnis in dieselbe Richtung zieht
   const grund = alle.filter((p) => (was === "gewinn" ? p.d * p.vz : p.d) * d > 0)[0], A = new Map(liste(a.zeilen).map((z) => [z.baustelle, z])), N = new Map(liste(n.zeilen).map((z) => [z.baustelle, z])), feld = was === "umsatz" ? "erloes" : was;
   const orte = ort ? [] : [...new Set([...A.keys(), ...N.keys()])].map((b) => ({ b, d: rund(((N.get(b) || {})[feld] || 0) - ((A.get(b) || {})[feld] || 0)) })).filter((o) => o.d * d > 0).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, 3);
+  const minus = was === "gewinn" && wn < 0 && wa < 0, grundWort = grund && (grund.label === "Umsatz" ? `${grund.d > 0 ? "mehr" : "weniger"} Umsatz` : `${grund.d > 0 ? "mehr" : "weniger"} für ${grund.label}`);
   const mehrzahl = was === "kosten", groesse = was === "gewinn" ? (d < 0 ? "kleiner" : "größer") : d < 0 ? "niedriger" : "höher";
-  return satz(`${vor}${mehrzahl ? "Die Kosten sind" : `Der ${NAME[was]} ist`} ${im(g.neu)} ${euro(Math.abs(d))} ${groesse} als ${im(g.alt)}: ${euro(wn)} statt ${euro(wa)}.${grund ? ` Der größte Grund: ${grund.label}, ${mehr(grund.d)}.` : ""}`,
+  return satz(`${vor}${mehrzahl ? "Die Kosten sind" : minus ? "Das Minus ist" : `Der ${NAME[was]} ist`} ${im(g.neu)} ${euro(Math.abs(d))} ${minus ? (d < 0 ? "größer" : "kleiner") : groesse} als ${im(g.alt)}: ${euro(minus ? -wn : wn)} statt ${euro(minus ? -wa : wa)}.${grund ? ` Der größte Grund: ${grundWort}.` : ""}`,
     [...zeilen, ...orte.map((o) => ({ text: `${o.b}: ${euro(Math.abs(o.d))} ${o.d < 0 ? "weniger" : "mehr"} ${NAME[was]}`, ziel: RENTAB }))], { ziel: RENTAB, max: 14, grenze });
 }
 
