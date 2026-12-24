@@ -9,7 +9,8 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224003300 | planspiel_qm_woche_1224 (était 000700) | LOTS-VILLE |
 | 20261224003400 | kontrolle_vorbereiten_1224 (était 000600 dans b69cbe34f39) | LOTS-VILLE |
 | 20261224003500 | abwesenheit_nach_maid_1224 (était 20261223550002) | A6 |
-| 20261224003600 | minimums inventés (zwilling_autonomie_verlauf, zwilling_stufe5_setzen, zwilling_vorausblick_fakten) | Z4 |
+| 20261224003600 | vorausblick_ab_erster_woche_1224 (zwilling_vorausblick_fakten seule, décision de COORD4) | Z4 |
 | 20261224003700 | paie du mois freigegeben ou fermée, oui ou non (Kraftstoff) | A6 |
+| 20261224003800 | schwellen_vom_administrator_1224 (5, 10 et 30 réglables par l'Administrator, valeurs d'aujourd'hui) | Z4 |
 
-**Prochain libre : 20261224003800**
+**Prochain libre : 20261224003900**
