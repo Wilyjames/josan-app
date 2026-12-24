@@ -9,7 +9,7 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { endeInsBild } from "./insBild.js";
-import { kontoHandelnAn } from "./handelnKonto.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon } from "../../lib/roles.js";
@@ -180,7 +180,7 @@ function antwortDarauf(q, faden) {
   const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
   if (x.befehl && x.stand === "offen") { if (nein) return { nein: x }; if (!ja) return null; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
-  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q)) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
@@ -191,9 +191,9 @@ function antwortDarauf(q, faden) {
  *           { ja } | { nein } | { relais } : la réponse porte sur cette entrée du fil.
  */
 export function unterwegs(roh, o = {}, folge = false) {
-  if (!kontoHandelnAn() || !o.kontext || !o.kontext.drole) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
+  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
-  return lesen(q, z);
+  return o.kontext.drole ? lesen(q, z) : unterwegsMa(q, z);   // MA-1 24.12 : die App des Mitarbeiters
 }
 function lesen(q, z) {
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle

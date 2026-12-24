@@ -23,7 +23,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["fragen.an()) { fragen.zeigen(); return ende.current ? mitwachsen(ende.current) : undefined; } /* un seul saut, après le dessin : deux sauts bloquaient l'écran (S1-FRAGEN) */ else if (gross && faden.length && ",
     ""]),
-  Object.freeze([" return undefined;\n  }, [faden.length, gross, fragen]); const neuerBefehl = !gross && faden.length && faden[faden.length - 1].befehl ? faden[faden.length - 1].id : null; useEffect(() => { if (neuerBefehl && fragen.an()) fragen.zeigen(); }, [neuerBefehl, fragen]);   // MA-3 24.12 : am Telefon des Mitarbeiters stand nur « Ja, ausführen » da, der Auftrag selbst lag über dem Schirm",
+  Object.freeze([" return undefined;\n  }, [faden.length, gross, fragen]); const letzter = !gross && faden.length ? faden[faden.length - 1] : null, neuerBefehl = letzter && (letzter.befehl || (letzter.f && letzter.f.kurz)) ? letzter.id : null; /* MA-1 : une réponse courte aussi */ useEffect(() => { if (neuerBefehl && fragen.an()) fragen.zeigen(); }, [neuerBefehl, fragen]);   // MA-3 24.12 : am Telefon des Mitarbeiters stand nur « Ja, ausführen » da, der Auftrag selbst lag über dem Schirm",
     "\n  }, [faden.length, gross]);"]),
   Object.freeze([", vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0 } = {}) => { if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;",
     " } = {}) => {"]),
