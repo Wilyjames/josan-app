@@ -22,7 +22,7 @@ export const GELD_HAUS = Object.freeze({
   /** Die Baustellen mit ihrer Nummer : die Stadt nennt sie so ([{ id, name }]). */
   async baustellen() { const { supabase } = await import("../../../supabase.js"), aus = []; for (let ab = 0; ; ab += 1000) { const { data, error } = await supabase.from("baustellen").select("id,name").order("id").range(ab, ab + 999); if (error) throw error; aus.push(...L(data)); if (L(data).length < 1000) return aus; } },
   async projekte() { return (await import("../../../modules/projekte/repository.js")).projekteRepository.liste(); },
-  async fakten(ids) { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.from("zwilling_fakten").select("id,regel,daten").in("id", ids); if (error) throw error; return data || []; },
+  async fakten(ids) { const { zustandNeuLesen } = await import("../../../modules/zwillingZustand/laden.js"), d = await zustandNeuLesen(), l = L(Array.isArray(d) ? d : d && d.fakten); if (!l.length) throw new Error(UNGELESEN); return l.filter((f) => ids.includes(f.id)); },
   async rechnungen() {
     const [{ planungRepository, wochenLesen }, { KOSTEN_TUEREN }, { RECHNUNG_ZUORDNUNG_KEY }, { lnRepository }, { dokumentAblage }] = await Promise.all([import("../../../data/repositories/planung.js"), import("../../../modules/statistik/baustellenKosten1222.js"), import("../../../modules/ln/rechnungRepository.js"), import("../../../modules/ln/repository.js"), import("../../dokument/ablage.js")]);
     const tags = await planungRepository.listWeeks(), [weeks, rechnreg, zuordnung, lnState, dokumente] = await Promise.all([wochenLesen(L(tags), { basis: false }), KOSTEN_TUEREN.kv("state:rechnreg", { rows: [] }), KOSTEN_TUEREN.kv(RECHNUNG_ZUORDNUNG_KEY, {}), lnRepository.list(), dokumentAblage.liste().catch(() => null)]);
@@ -67,12 +67,16 @@ const zurueckRechnung = (posten) => (posten.length ? { porte: "geldRechnungZurue
 async function rechnungPassend({ dinge }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN);
   const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), posten = []; let rest = 0;
+  // Eine Rechnung ohne Zeitraum passt zu jeder Woche ihrer Baustelle : sie gilt nur, wo eine einzige Woche in Frage kommt und sie noch nirgends steht.
+  const { rechnungZeitraum } = await import("../../../modules/ln/rechnung.js"), nrVorschlag = (e) => (e.klasse === "vorschlag" && e.vorschlag && txt(e.vorschlag.nr)) || "", oft = new Map(), da = new Set(Object.values(R.zuordnung || {}).filter((z) => z && z.bestaetigt && !z.abgelehnt).map((z) => klein(z.nr)));
+  for (const l of je.values()) for (const e of l) { const n = klein(nrVorschlag(e)); if (n) oft.set(n, (oft.get(n) || 0) + 1); }
+  const mitZeit = (n) => { const x = L(R.rechnreg.rows).find((y) => klein(y.nr) === n); return !!x && rechnungZeitraum(x).hat; }, eindeutig = (e) => { const n = klein(nrVorschlag(e)); return !!n && (mitZeit(n) || (oft.get(n) === 1 && !da.has(n))); };
   const r = await einzeln(dinge, async (id) => {
-    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return "Hier fehlt keine Rechnung mehr."; const mit = l.filter((e) => e.klasse === "vorschlag" && e.vorschlag && e.vorschlag.nr); if (!mit.length) return "Im Rechnungsausgang steht keine eindeutige Rechnung dafür.";
+    const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return "Hier fehlt keine Rechnung mehr."; const mit = l.filter(eindeutig); if (!mit.length) { const n = l.map(nrVorschlag).find(Boolean); return n ? `Zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang, sie passt zu mehreren Wochen.` : "Im Rechnungsausgang steht keine eindeutige Rechnung dafür."; }
     for (const e of mit) { await H.zuordnen({ e, nr: e.vorschlag.nr, betrag: e.vorschlag.betrag, akteur: wer.name, manuell: false }); posten.push(postenVon(id, e, e.vorschlag.nr)); }
     rest += l.length - mit.length; return "";
   });
-  return { ...r, text: posten.length ? `${viele(posten.length, "Rechnung", "Rechnungen")} zugeordnet, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
+  return { ...r, text: posten.length ? `${viele(new Set(posten.map((x) => klein(x.nr))).size, "Rechnung", "Rechnungen")} bei ${viele(posten.length, "Woche", "Wochen")} eingetragen, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
 }
 
 async function rechnungNummer({ dinge, nr }, wer, H) {
@@ -159,4 +163,4 @@ async function aufgabeZurueck({ id, dinge }, wer, H) {
 
 const alle = { [GELD_TUER.PASSEND]: rechnungPassend, [GELD_TUER.NUMMER]: rechnungNummer, geldRechnungZurueck: rechnungZurueck, [GELD_TUER.BEZAHLT]: bezahlt, geldBezahltZurueck: bezahltZurueck, [GELD_TUER.KOSTEN]: kostenEntscheiden, [GELD_TUER.KOSTEN_ORT]: kostenBaustelle, geldKostenZurueck: kostenZurueck, [GELD_TUER.AUFGABE]: aufgabe, geldAufgabeZurueck: aufgabeZurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
-export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
+export const geldTueren = (H = GELD_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e) === UNGELESEN ? UNGELESEN : `${UNGELESEN} (${wort(e)})`); } }]));
