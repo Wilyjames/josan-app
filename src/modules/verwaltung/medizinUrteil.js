@@ -24,7 +24,7 @@
 //  Supabase se charge à la demande (le banc injecte le sien).
 // ============================================================
 import { rechtOderStandard, serverSagtNein, liveRollen } from "../../lib/rechteSpeicher.js"; import { kontoProfile } from "../../lib/lohnKontoProfile.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName } from "../../lib/format.js"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";
 
 /** L'identifiant d'une personne pour les appelants qui la tiennent par son NOM
@@ -126,15 +126,14 @@ export function medizinZuruecksetzen() {
 
 /** L'horizon que le serveur accepte (planbar_medizinisch_fenster) : la paie du
  *  mois précédent — aujourd'hui − 45 j, ou le 1er du mois précédent s'il est
- *  plus loin — jusqu'à + 62 j. Le client garde un jour de marge de chaque côté
- *  (son jour local n'est pas forcément celui de Berlin) : une question hors de
- *  l'horizon ne part pas — elle est « Prüfung nicht möglich » sur-le-champ. */
+ *  plus loin — jusqu'à + 62 j, en jours de BERLIN comme lui. Le client garde un
+ *  jour de marge sur − 45 et + 62 ; jamais sur le 1er du mois précédent (Z4,
+ *  23.12.2026 : qui avait travaillé ce jour-là restait « Prüfung nicht möglich »
+ *  chez le Lohn, sans que la question parte). Hors de l'horizon elle ne part pas. */
 export function medizinFenster(jetzt = new Date()) {
-  const h = new Date(jetzt); h.setHours(12, 0, 0, 0);
-  const tag = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-  const vorMonat = new Date(h.getFullYear(), h.getMonth() - 1, 1, 12);
-  const unten = tag(h, -45) < vorMonat ? tag(h, -45) : vorMonat;
-  return { von: lokalerTag(tag(unten, 1)), bis: lokalerTag(tag(h, 61)) };
+  const heute = berlinTag(jetzt), [j, m] = heute.split("-").map(Number);
+  const erster = `${m === 1 ? j - 1 : j}-${tag2(m === 1 ? 12 : m - 1)}-01`, unten = berlinTagPlus(heute, -44);
+  return { von: unten < erster ? unten : erster, bis: berlinTagPlus(heute, 61) };
 }
 
 const schluessel = (maId, datum) => `${maId}|${datum}`;   // tour 3 : le régime est celui de la maison, fixé au serveur

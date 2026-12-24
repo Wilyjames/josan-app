@@ -58,7 +58,7 @@ import { verwaltungRepository } from "../../verwaltung/repository.js";
 // 11.09.2026 — l'ecran et la porte lisent LA MEME regle du mois travaille
 // (voir le bloc de `lohnSperren`). `nichtPlanbar` n'a plus de lecteur ici : il
 // jugeait l'homme AUJOURD'HUI, la paie juge le mois qui a ete fait.
-import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
+import { lohnSperrenImMonat } from "../lohnSperren1223.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
 // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) : la table des
 // Stundensätze (STUNDENSÄTZE JE MITARBEITER & FUNKTION) rendait les mêmes
 // treize colonnes pour tout le monde, et la cellule du nom ne disait jamais
@@ -87,7 +87,7 @@ import KlaerungTab from "./KlaerungTab.jsx";
 // n°236 : le mot « für Lohn freigegeben » doit se lire du côté de la paie.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat, offeneFaelleFuerPerson } from "../klaerung.js";
 // 04.09.2026 — LA FREIGABE PAR SALARIÉ (S24/S40) : la porte et sa lecture pure.
-import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
+import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
@@ -674,25 +674,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  c'est `imMonat` qui le porte, et il n'a pas bougé.
   // ============================================================
   const medTakt = medizinStand(); const lohnSperren = useMemo(() => { void medTakt;   // DROITS-FUITES B2 : la réponse du serveur (planbar_medizinisch) refait la carte
-    const vw = vwQ.data;
-    if (!vw) return new Map();
-    // Les identités qui portent une ligne de paie dans le mois affiché — la
-    // MÊME notion de « qui est cet homme » que la Freigabe (`lohnMaId`), avec
-    // `maId` d'abord parce que `berechneLohnMonat` l'a déjà résolu.
-    const imMonat = new Set((res.rows || [])
-      .map((r) => r && (r.maId || lohnZeileFreigabeId(sd, r.name, r))).filter(Boolean));
-    const jetzt = new Date();
-    const eintraege = [];
-    for (const m of (sd.mitarbeiter || [])) {
-      if (!m || !imMonat.has(m.id)) continue;
-      const docs = (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
-      const p = maPlanbarFuerEinsaetze(docs, vw.dokumentTypen,
-        gearbeiteteFunktionen(res, m.id, m.name), sd, jetzt, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
-      if (p.planbar) continue;
-      eintraege.push([m.id, { name: m.name, gruende: p.gruende,
-        gesperrteFunktionen: p.gesperrteFunktionen, alleFunktionen: p.alleFunktionen }]);
-    }
-    return new Map(eintraege);
+    // 23.12.2026 : le calcul vit dans ../lohnSperren1223.js, sans un mot changé ;
+    // la chaîne du mois (kette1223/lesen.js) l'appelle aussi. Deux écrans, un jugement.
+    return lohnSperrenImMonat({ verwaltung: vwQ.data, sd, res });
   }, [vwQ.data, sd, res, medTakt]);
 
   // n°231 : la clôture du mois voyage avec les exports. MÊME queryKey que le

@@ -4840,7 +4840,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 @media(max-width:820px){ .off-btn{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px} }
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
-.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}
 [data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son

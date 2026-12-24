@@ -145,6 +145,24 @@ export function registreLesen(chemin) {
   return registreAusText(readFileSync(chemin, "utf8"));
 }
 
+/**
+ * Le premier endroit où le registre relu diffère du calculé, ou null.
+ * Morceau par morceau : le registre entier en une chaîne dépasse la plus longue chaîne de Node (512 Mo). Rien n'est sauté.
+ */
+export function abweichung(a, b) {
+  const clefs = (o) => Object.keys(o).filter((k) => o[k] !== undefined);
+  if (J(clefs(a)) !== J(clefs(b))) return "clefs";
+  for (const k of clefs(b)) {
+    const x = a[k], y = b[k];
+    if (!y || typeof y !== "object") { if (x !== y) return k; continue; }
+    if (!x || typeof x !== "object" || Array.isArray(x) !== Array.isArray(y)) return `${k} : forme`;
+    const kx = clefs(x), ky = clefs(y);
+    if (kx.length !== ky.length) return `${k} : longueur`;
+    for (let i = 0; i < ky.length; i++) if (kx[i] !== ky[i] || J(x[kx[i]]) !== J(y[ky[i]])) return `${k} · ${ky[i]}`;
+  }
+  return null;
+}
+
 const lignes = (liste, retrait) => liste.map((x) => retrait + J(x)).join(",\n");
 
 /** L'écriture du registre en forme 2 : un lien, un lecteur, une liste par ligne, pour que le diff se lise. */
@@ -159,6 +177,7 @@ export function alsTextKompakt(r) {
   }
   const text = "{\n" + teile.join(",\n") + "\n}\n";
   // L'équivalence, exigée avant de rendre le texte : ce qui se relit EST ce qui a été donné.
-  if (J(registreAusText(text)) !== J(r)) throw new Error("liens-format : le registre relu diffère du registre calculé ; rien n'est écrit");
+  const wo = abweichung(registreAusText(text), r);
+  if (wo) throw new Error(`liens-format : le registre relu diffère du registre calculé (${wo}) ; rien n'est écrit`);
   return text;
 }

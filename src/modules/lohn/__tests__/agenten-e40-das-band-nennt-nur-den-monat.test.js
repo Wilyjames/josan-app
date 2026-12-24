@@ -172,18 +172,20 @@ describe("DÉCISION 40 ③ · la carte elle-même filtre, pas seulement l'affich
   // et l'écran dirait alors deux choses différentes de la même règle.
   const ECRAN = readFileSync(
     new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
+  const KARTE = readFileSync(new URL("../lohnSperren1223.js", import.meta.url), "utf8");   // 23.12 : die Karte steht hier, LohnBereich.jsx ruft sie auf
 
   it("`lohnSperren` se construit sur les identités des lignes du mois", () => {
-    expect(ECRAN).toContain("const imMonat = new Set((res.rows || [])");
-    expect(ECRAN, "la MÊME identité que la Freigabe — jamais le nom brut")
+    expect(ECRAN).toContain("return lohnSperrenImMonat({ verwaltung: vwQ.data, sd, res });");
+    expect(KARTE).toContain("const imMonat = new Set((res.rows || [])");
+    expect(KARTE, "la MÊME identité que la Freigabe — jamais le nom brut")
       .toContain(".map((r) => r && (r.maId || lohnZeileFreigabeId(sd, r.name, r))).filter(Boolean));");   // M3.w11c : la ligne r (AUS ou ligne avec maId = l'identité d'avant)
     // 11.09.2026 : le filtre n'est plus un `.filter` posé sur `nichtPlanbar` —
     // l'écran construit sa carte EN NE REGARDANT QUE les hommes du mois, et
     // pose sur chacun la règle de la porte (`maPlanbarFuerEinsaetze`). Le fait
     // mesuré est le même : la CARTE filtre, pas seulement l'affichage.
-    expect(ECRAN, "et c'est la carte qui est filtrée, avant tout affichage")
+    expect(KARTE, "et c'est la carte qui est filtrée, avant tout affichage")
       .toContain("if (!m || !imMonat.has(m.id)) continue;");
-    expect(ECRAN, "…avec la MÊME règle que la porte de la paie")
+    expect(KARTE, "…avec la MÊME règle que la porte de la paie")
       .toContain("maPlanbarFuerEinsaetze(docs, vw.dokumentTypen,");
   });
 

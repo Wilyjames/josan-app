@@ -85,7 +85,10 @@ describe("LohnBereich (lignes remplacées)", () => {
     expect(src).not.toContain("      const ma = maByName(sd, name);");
     expect(src).toContain("      const ma = verlaufSicht.ma;");
     expect(src).toContain("nachweisReihe({ name, sd: verlaufSicht.sd, einsaetze: verlaufSicht.einsaetze, kategorienVon,");
-    expect(src).toContain("r.maId || lohnZeileFreigabeId(sd, r.name, r)");
+    const sperren = readFileSync(new URL("../../modules/lohn/lohnSperren1223.js", import.meta.url), "utf8");   // 23.12 : la carte vit ici, l'écran l'appelle
+    expect(src).toContain("return lohnSperrenImMonat({ verwaltung: vwQ.data, sd, res });");
+    expect(sperren).toContain("r.maId || lohnZeileFreigabeId(sd, r.name, r)");
+    expect(sperren).not.toContain("r.maId || lohnMaId(sd, r.name)");
     expect(src).not.toContain("r.maId || lohnMaId(sd, r.name)");
   });
 });

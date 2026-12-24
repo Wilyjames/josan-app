@@ -28,7 +28,7 @@ afterEach(() => { vi.useRealTimers(); });
 describe("Wochenplan : une saisie refusée", () => {
   it("revient à la valeur enregistrée, avec la case nommée ; la saisie suivante, permise, passe", async () => {
     tippen(1, { tp: "Tor Neun" }); await vi.advanceTimersByTimeAsync(1000);
-    expect(tag(1).tp).toBe("Tor Eins"); expect(gesagt).toEqual(["Wieder wie gespeichert: Halle, Di: „Tor Eins“ statt „Tor Neun“."]);
+    expect(tag(1).tp).toBe("Tor Eins"); expect(gesagt).toEqual(["Wieder wie gespeichert: Halle, Di, Treffpunkt: „Tor Eins“ statt „Tor Neun“."]);
     tippen(5, { tp: "Tor Zwei" }); await vi.advanceTimersByTimeAsync(1000);
     expect(gesagt).toHaveLength(1); expect(server.blocks[0].days[5].tp).toBe("Tor Zwei"); expect(tag(5).tp).toBe("Tor Zwei");
   });
@@ -39,7 +39,10 @@ describe("Wochenplan : une saisie refusée", () => {
   });
   it("une valeur vidée, puis refusée, revient", async () => {
     tippen(2, { uhrzeit: "" }); await vi.advanceTimersByTimeAsync(1000);
-    expect(tag(2).uhrzeit).toBe("07:00-15:00"); expect(gesagt[0]).toContain("Mi: „07:00-15:00“ statt leer");
+    expect(tag(2).uhrzeit).toBe("07:00-15:00"); expect(gesagt[0]).toContain("Mi, Uhrzeit: „07:00-15:00“ statt leer");
+  });
+  it("une croix refusée se dit en mots", async () => {
+    tippen(2, { re: "X" }); await vi.advanceTimersByTimeAsync(1000); expect(gesagt[0]).toContain("Mi, RE: nicht gesetzt statt gesetzt");
   });
   it("sans semaine lue du serveur, rien ne bouge", () => {
     const vor = d; expect(abgelehntZurueck({ tag: TAG, abgelehnt: start(), gespeichert: null, datei, setData: (f) => { d = f(d); } })).toBe(""); expect(d).toBe(vor);
