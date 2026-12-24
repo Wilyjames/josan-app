@@ -1,0 +1,80 @@
+// ============================================================
+//  S2, 24.12.2026 (examen de Z0, ordre de COORD) — PASST DIE KARTE ZUM SATZ ? Une seule garde devant TOUTES les cartes, écrite une fois.
+//  Une carte se montre seulement si elle porte ce que la phrase nomme : la personne, l'argent, le jour, et le verbe (löschen, ablehnen, freigeben …).
+//  Sinon pas de carte : une phrase calme dit ce qui a été compris et ce qui manque, et que rien n'est fait. Rien ne s'écrit ici.
+// ============================================================
+import { txt, klein, datumZahlen, tagLesen, TAGWORT, maVon } from "../handelnBueroHilfe.js"; import { antwortBauen } from "./rechnen.js"; import { berlinTag, berlinTagPlus, anzeigeTag } from "../../../lib/dates.js";
+
+const worte = (s) => txt(s).split(/[^\p{L}\d'-]+/u).filter(Boolean);
+/** Les personnes dites : nom entier, prénom (aussi au génitif), « Herr/Frau X ». Un prénom porté par plusieurs : l'une d'elles suffit. → [[noms possibles], …] */
+export function genannte(satz, leute) {
+  const l = (leute || []).filter((m) => m && txt(m.name) && !m.deletedAt).map((m) => txt(m.name)), k = ` ${worte(satz).join(" ").toLowerCase()} `, out = [], w = worte(satz);
+  const ganz = l.filter((n) => n.includes(" ") && k.includes(` ${worte(n).join(" ").toLowerCase()} `)); for (const n of new Set(ganz)) out.push([n]);
+  const vor = new Set(ganz.flatMap((n) => worte(n).map((x) => x.toLowerCase())));
+  for (const [i, roh] of w.entries()) {
+    const x = roh.toLowerCase(), herr = /^(?:herrn?|frau)$/iu.test(w[i - 1] || ""); if (x.length < 3 || vor.has(x)) continue; const passt = (y) => l.filter((n) => { const t = worte(n).map((z) => z.toLowerCase()); return herr ? t.at(-1) === y : t[0] === y; });
+    let r = passt(x); if (!r.length && x.length >= 4 && x.endsWith("s")) r = passt(x.slice(0, -1)); if (r.length) { out.push([...new Set(r)]); vor.add(x); }
+  }
+  return out;
+}
+const zahl = (s) => { const t = String(s).replace(/\.(?=\d{3}(?!\d))/gu, "").replace(",", "."); return Number.isFinite(Number(t)) ? Number(t) : null; };
+const EURO = /(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*(?:€|euros?(?!\p{L})|eur(?!\p{L}))/giu, KOMMA = /(?:^|[^\d.,:])(\d{1,5},\d{2})(?![\d,]|\s*(?:km|liter|l|m|kg|std|stunden|%)(?!\p{L}))/giu;
+const zahlen = (s) => new Set([...txt(s).matchAll(/\d+(?:[.,]\d+)*/gu)].map((m) => zahl(m[0])).filter((x) => x != null));
+export const betraege = (s) => { const l = [...txt(s).matchAll(EURO), ...txt(s).matchAll(KOMMA)].map((m) => ({ wort: txt(m[0]).replace(/^[^\d]+/u, ""), n: zahl(m[1]) })); return l.filter((x, i) => x.n != null && l.findIndex((y) => y.n === x.n) === i); };
+
+/** Was die Karte sagt : Titel, Zeilen, Schritte. Ein Entwurf ohne Zeilen sagt nur seinen Titel. */
+export function kartenText(b) {
+  const a = (b && b.auftrag) || {}; const teil = (x) => (x == null ? [] : typeof x === "object" ? Object.values(x).flatMap(teil) : [String(x)]);
+  return [b && b.titel, a.titel, ...teil(b && b.entwurf && b.entwurf.zeilen), ...(a.schritte || []).flatMap((s) => [s && s.text, ...teil(s && s.args)]), ...(a.vorschau || []), ...teil(((b && b.pruefungen) || []).map((p) => p && p.text))].filter(Boolean).join(" · ");
+}
+const NACHRICHT = (b) => /^(?:nachricht-senden|erinnern)/u.test(txt(b && b.auftrag && b.auftrag.id)) && /^(?:nachricht|erinner)/iu.test(txt(b.titel));
+const SAGT = /nachricht|bescheid|schreib|schrieb|\b(?:sag|sende?|mail|whats|sms|frag|bitte|info|grüß|dank|warn|antwort|ruf)|erinner|informier|benachrichtig|\bmeld|\bteil\S*\s.*\bmit\b|mitteil|richt\S*\s.*\baus\b|mahn|forder|gratulier|übersetz|\b(?:tell|write|send|message|remind|napisz|scrie|yaz)/iu;
+/** « die Adresse », « seine Novemberabrechnung nochmal » : eine Sache, kein Satz an jemanden. */
+const SACHE = /^(?:die|den|das|der|seine?n?|ihre?n?|als)\s+[^,.:!?]*[.!]*$/iu;
+const SCHICKT = /\bschick/iu, SCHICKT_SACHE = /\bschick\S*\s.*\bzurück\b/iu;
+
+/** Ein Verb, das etwas beendet oder entscheidet, öffnet nie die Karte eines anderen Verbs. */
+const VERB = Object.freeze([
+  ["löschen", /\b(?:lösch\S*|gelöscht)/iu, /lösch|entfern|zurück|storn|wegnehm|austrag|absag|aufheb|streich|heraus/iu],
+  ["stornieren", /\b(?:stornier\S*|storno)/iu, /storn|absag|aufheb|lösch|zurück|entfern/iu],
+  ["ablehnen", /\b(?:ablehnen|abgelehnt|ablehnt)\b|\blehne?\b.*\bab\b/iu, /ablehn|abgelehnt|\blehn|nicht genehmig|zurückweis|zurückgewiesen|entscheid/iu],
+  ["freigeben", /\bfreigeben\b|\bfreigegeben\b|\bgib\b.*\bfrei\b|\bgenehmig/iu, /freigeb|freigeg|freigabe|\bfrei\b|genehmig|annehm|bestätig|entscheid|akzeptier/iu],
+  ["kündigen", /\bkündig/iu, /kündig|beend|\bende/iu]]);
+const VERGANGEN = /\b(?:gestern|vorgestern|letzte[nrsm]?|vergangene[nrsm]?|vorige[nrsm]?|war|waren|hatte|nachträglich|nachtrag\S*|rückwirkend|seit)\b/iu;
+const TAGE_RE = new RegExp(`(?:^|[\\s,(])(bis\\s+(?:zum\\s+)?|ab\\s+(?:dem\\s+)?)?(${TAGWORT})(?=$|[\\s,.!?)])`, "giu");
+const kurz = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+/** Die Tage im Satz mit ihrem Wort ; ein Wort, das keinen Tag ergibt, zählt nicht. */
+function tage(satz, jetzt) { return [...datumZahlen(satz).matchAll(TAGE_RE)].map((m) => ({ vor: klein(m[1] || "").split(" ")[0], wort: txt(m[2]), iso: /\d/u.test(m[2]) ? null : tagLesen(m[2], jetzt), zahl: /^(\d{1,2})\.(\d{1,2})\./u.exec(m[2]) })).map((t) => ({ ...t, tm: t.zahl ? `${t.zahl[1].padStart(2, "0")}.${t.zahl[2].padStart(2, "0")}.` : t.iso ? kurz(t.iso) : null })).filter((t) => t.tm); }
+const tmIn = (s) => new Set([...txt(s).matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(?!\d{3}(?!\d))/gu)].map((m) => `${m[1].padStart(2, "0")}.${m[2].padStart(2, "0")}.`).concat([...txt(s).matchAll(/\b\d{4}-(\d{2})-(\d{2})\b/gu)].map((m) => `${m[2]}.${m[1]}.`)));
+
+/**
+ *  @param saetze  was die Person gesagt hat (der Satz, und davor ihre eigenen Worte, wenn Wily ihn umgeschrieben hat)
+ *  @returns `null` : die Karte passt · sonst was fehlt, als Satz
+ */
+export function kartenLuecke(saetze, b, { welt = null, jetzt = new Date() } = {}) {
+  if (!b || !b.auftrag || b.blockiert || b.antwort || b.schirm || /^(?:oeffnen|zeigen)/u.test(txt(b.auftrag.id))) return null; const s = (saetze || []).map(txt).filter(Boolean).join(" . "), k = kartenText(b), kk = klein(k); if (!s) return null;   // une carte encore fermée dit elle-même ce qui lui manque : elle ne fait rien
+ 
+  if (/\b(?:dem|der)\s+fahrer(?:in)?\b/iu.test(s) && !/\bder\s+fahrer\s+(?:und|oder)/iu.test(s) && (b.auftrag.schritte || []).filter((x) => x && x.args && /^ma:/u.test(txt(x.args.an))).length > 1) return { art: "empfaenger", text: "Du meinst eine Person, ich habe mehrere gefunden." };
+  if (NACHRICHT(b)) {
+    if (!SAGT.test(s) && !(SCHICKT.test(s) && !SCHICKT_SACHE.test(s))) return { art: "verb", text: "Ich hätte daraus nur eine Nachricht gemacht, und das hast du nicht gesagt." };
+    const selbst = (saetze || []).map(txt).filter(Boolean).at(-1), offen = !/:\s*\S/u.test(selbst), was = txt((((b.entwurf || {}).zeilen || []).find((z) => Array.isArray(z) && z[0] === "Text") || [])[1]);
+    if (/\b(?:schick|send|gib|mach)\S*\s+(?:mir|uns)\b|\ban\s+mich\b/iu.test(s)) return { art: "empfaenger", text: `Du willst es selbst bekommen, die Nachricht ginge an ${txt((((b.entwurf || {}).zeilen || []).find((z) => Array.isArray(z) && /^An/u.test(z[0])) || [])[1]) || "jemand anderen"}.` };
+    if (SCHICKT.test(selbst) && offen && !/\bdass\b/iu.test(selbst) && SACHE.test(was)) return { art: "sache", text: `Verschicken würde ich nur die Worte „${was.replace(/[.!]+$/u, "")}“, nicht die Sache selbst.` };
+  } else for (const [name, re, ok] of VERB) if (re.test(s) && !ok.test(k) && !(name === "löschen" && /auflös/iu.test(k) && /fahrgemeinschaft|besatzung/iu.test(s))) return { art: "verb", text: `Du sagst „${name}“, gelesen habe ich „${txt(b.titel) || "etwas anderes"}“.` };
+  for (const n of genannte(s, maVon(welt))) if (!n.some((x) => kk.includes(klein(x)) || kk.includes(klein(x).split(/\s+/)[0]))) return { art: "person", text: `Du sprichst von ${n[0].split(/\s+/).length && n.length === 1 ? n[0] : n[0].split(/\s+/)[0]}, davon steht in „${txt(b.titel)}“ nichts.` };
+  if (/^Wache/u.test(txt(b.titel)) && !/\b(?:wenn|sobald|falls|solange|wache|achte|pass\S*\s+auf|when|if)\b/iu.test(s)) return { art: "verb", text: "Ich hätte mir nur etwas vorgemerkt, gemeldet wäre damit nichts." };
+  const Z = zahlen(k); for (const g of betraege(s)) if (!Z.has(g.n)) return { art: "betrag", text: `Den Betrag ${g.wort} finde ich in „${txt(b.titel)}“ nicht wieder.` };
+  const T = tmIn(k), D = tage(s, jetzt), heute = berlinTag(jetzt);
+  for (const t of D) {
+    const wie = [t.tm, t.wort, ...(t.iso === heute ? ["heute", "sofort", "jetzt"] : t.iso === berlinTagPlus(heute, 1) ? ["morgen"] : [])]; if (!T.has(t.tm) && !wie.some((w) => kk.includes(klein(w)))) return { art: "tag", text: `„${t.vor ? `${t.vor} ` : ""}${t.wort}“ finde ich in „${txt(b.titel)}“ nicht wieder.` };
+    if (t.vor === "bis" && !D.some((x) => x.tm === t.tm && x.vor === "ab") && new RegExp(`\\bab\\s+(?:dem\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k) && !new RegExp(`\\bbis\\s+(?:zum\\s+)?${t.tm.replace(/\./gu, "\\.")}`, "iu").test(k)) return { art: "tag", text: `Du sagst „bis ${anzeigeTag(t.wort)}“, gelesen habe ich „ab“.` };
+  }
+  if (/^plan-schreiben/u.test(txt(b.auftrag.id)) && !VERGANGEN.test(s) && !D.some((t) => t.zahl)) { const a = ((b.auftrag.schritte || [])[0] || {}).args || {}, iso = txt(a.iso || (a.zeit && a.zeit.iso)); if (/^\d{4}-\d{2}-\d{2}$/u.test(iso) && iso < heute) return { art: "vorbei", text: `Der ${anzeigeTag(iso)} ist vorbei.` }; }
+  if (/\b(?:sag|gib|geb)\S*\s+(?!mir\b|uns\b)[^.]*\bbescheid\b/iu.test(s) && !NACHRICHT(b) && !b.zusammen && !/nachricht|bescheid|senden an|weitergeben|aufgabe|anfrage|benachrichtig|informier|gemeldet|melden|erfährt|frage/iu.test(k)) return { art: "bescheid", text: `„${txt(b.titel)}“ würde ich eintragen, aber Bescheid bekäme dabei niemand.` };
+  return null;
+}
+/** Die Karte, oder an ihrer Stelle die Rückfrage. Dieselbe Karte (dasselbe Objekt), wenn alles passt. */
+export function gewacht(saetze, b, o = {}) {
+  let l = null; try { l = kartenLuecke(saetze, b, o); } catch { l = null; } if (!l) return b;
+  return { ...b, blockiert: true, antwort: antwortBauen("Da bin ich nicht sicher. Es ist nichts passiert", { mehr: [l.text, "Sag es mir bitte noch einmal: wer, was und wann."] }) };
+}
