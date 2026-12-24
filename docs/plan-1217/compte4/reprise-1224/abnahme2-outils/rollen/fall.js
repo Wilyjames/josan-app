@@ -1,0 +1,4 @@
+// Unbestätigt : « Als entschieden markieren » ; ein offener Fall im Prüfstand, danach drücken
+log("Tabelle",(await q("select column_name c,data_type d,is_nullable n,column_default f from information_schema.columns where table_name='planungsfaelle' order by ordinal_position")).map(x=>x.c+":"+x.d+(x.n==="NO"&&!x.f?"!":"")).join(" "));
+log("Fälle",JSON.stringify((await q("select * from public.planungsfaelle limit 3").catch(e=>e.message))).slice(0,900));
+for(const d of ["chefin","teamleiter"]){const s=await Z.auf(d),p=s.page;await s.geh("/unbestaetigt");await p.waitForTimeout(7000);const t=await Z.t(s);log("\n## "+d,new URL(p.url()).pathname,t.split("\n").filter(x=>/PLANUNGS-FÄLLE|anderen Wochen|Planungs-Fälle/i.test(x)).join(" ¦ "),"Knöpfe",await p.locator('[data-anker^="bestaetigung.fall-"][data-anker$="erledigt"]').count());await p.screenshot({path:R+"/unb-"+d+".png",fullPage:true});await s.zu();}
