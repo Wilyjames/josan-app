@@ -204,6 +204,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "e95daf7919261e2fd2f8e2a708385ddd2ffef537",   // CSS-BUERO : huit écrans plus courts au téléphone
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
+  "6f4dc249b40daf9cc75bd29f8bb4215ff34ebc5e",   // MA-1, 24.12. : Heute, l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » (App.jsx unberührt)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).

@@ -60,8 +60,9 @@ describe("la carte « Morgen »", () => {
     const x = renderToStaticMarkup(<MaAbendAnsicht a={{ ...a, schichten: [{ ...a.schichten[0], treffpunkt: "Treffpunkt Musterstadt Gbf https://maps.example/x" }] }} />).replace(/<[^>]*>/g, "");
     expect(x.match(/Treffpunkt/g)).toHaveLength(1); expect(x).toContain("Musterstadt Gbf"); expect(x).not.toContain("https");
   });
-  it("sa place : juste sous la Schicht, avant « Dein Stand » (au téléphone comme au bureau : `held`)", () => {
+  it("sa place : juste après « Noch offen » (24.12, l'ordre du 22.12. reste en haut), plus dans `held`", () => {
     const q = readFileSync(new URL("../../modules/ma-design/MaHeute.jsx", import.meta.url), "utf8");
-    expect(q).toMatch(/stand \|\| morgenKarte \|\| krankT\.darunter \? <>\{heldKern\}\{krankT\.darunter\}\{morgenKarte\}\{stand\}<\/> : heldKern/);   // 24.12 : « Krank gemeldet » (nuit en cours) vient entre la Schicht et « Morgen »
+    expect(q).toMatch(/stand \|\| krankT\.darunter \? <>\{heldKern\}\{krankT\.darunter\}\{stand\}<\/> : heldKern/);
+    expect(q).toMatch(/data-anker="heute\.nach-offen"[^\n]*\{morgenKarte\}<\/>;/);
   });
 });

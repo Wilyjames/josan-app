@@ -174,7 +174,7 @@ export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
   const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
   const key = maId || clean(name);
   return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
-    && !ich(f.fahrer) && (f.mitfahrer || []).some(ich)   // MA-1 (23.12) : le conducteur n'a aucun « Ich komme » (Plan, Profil) — la question ne partait jamais chez lui
+    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))   // MA-1 24.12 : au conducteur aussi, comme le 22.12. ; il répond maintenant dans son Profil (ProfilMaquette)
     && !(f.empfangen || {})[key]
     && !Object.entries(f.absagen || {}).some(([k]) => k === maId || k === clean(name)))
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
