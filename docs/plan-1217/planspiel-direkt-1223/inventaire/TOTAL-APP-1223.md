@@ -4,7 +4,7 @@
 
 **En une phrase : les défauts rejoués existaient presque tous vraiment et sont partis, sans régression trouvée, sauf une : le lot 1 d'A1 pouvait marquer « Plan gesendet » une personne à qui rien ne part. RECETTE ne l'avait pas vue, A1 l'a trouvée ; son nouveau sha est bon, et le défaut existe aussi en production. Le plus grave trouvé ici, un salaire Büro « 2.750 » enregistré 2,75 €, est corrigé chez P7 (6380f5709dd), mais reste en production jusqu'à la pose.**
 
-## Depuis 14:19 : le point du 24.12., 00:40
+## Depuis 14:19 : le point du 24.12., 01:45
 Le tableau « Par fenêtre » plus bas date du 23.12. au matin ; ses nombres n'ont pas été recomptés. Voici ce que RECETTE a rejoué depuis.
 
 | Lot | Sha rejoué | Verdict | Ce qui a été vu |
@@ -12,10 +12,13 @@ Le tableau « Par fenêtre » plus bas date du 23.12. au matin ; ses nombres n'o
 | Tête A `c4/h98-konto-1223` | 45c372157e5, puis 4494228e4d4 | **pas de nouveau défaut** contre la production 8f27331a23c | 186 écrans, 360 et 1440. La phrase fausse « Für morgen ist alles bereit » est partie. Wochenplan : une entrée refusée revient à la valeur enregistrée, et elle est nommée |
 | Six clés `lage_zuerst` | 24503a60c15 | **BON** pour le contenu, les nombres et les boutons | navigation identique : 31 vues, 215 menus. Détail : RECETTE-30-CLES-1223.md |
 | Cartes tout en bas `c4/h98-karten-unten-1223` | 3038fb6c6af | **BON** : `personal`, `durchfuehrung`, `zeiterfassung`, `qm` ; **pas en bas** : `arbeitsunfall`, `tagesbericht`, `controlling`, `projekte`, `ressourcen:info` | rien d'autre ne bouge pour les quatre premières |
-| Chaîne du Lohn `zwilling:lohn_kette_1223` | c12c6c96198 | **PAS BON** | cinq personnes dites « gesperrt, weil Dokumente fehlen » alors que Lohn-Monat ne bloque que deux autres personnes ; une des cinq se libère sans refus. La version 481224229d1 ne corrige pas encore cela (lu dans le code, pas rejoué) |
+| Tête A, suite | 9b38214723a (en production depuis 00:39), puis 7b6a26c8463 | **BON**, aucun défaut bloquant | 186 écrans chacune, 360 et 1440 ; Lohn : 300 mois, 1 500 fiches, 0 centime d'écart (9b38214723a et 9ed1a0987f6) |
+| Les dix cartes ensemble | 7b6a26c8463 ; place vue sur 8468de69424 | **BON** : toutes en bas, fermées, un bouton essayé par page | un nombre à corriger : « n von 55 Fahrtagen » dit 19 dans Fahrzeugliste, 16 dans TÜV & Wartung, 3 dans Führerschein, avec la même phrase |
+| Chaîne du Lohn `zwilling:lohn_kette_1223` | c12c6c96198 : PAS BON ; 0a816b36016 et 9ed1a0987f6 : **BON** | le défaut est parti | mêmes personnes que Lohn-Monat, vrai refus médical compris (document périmé) ; Freigabe par vrais clics ; serveur lent : « noch nicht geprüft », puis juste tout seul |
+| Maison Lohn de la ville (page c4/seite-1223 @ 37d5e71a460, app c4/seite-app-1223 @ 6eab1bb770a) | réunies au banc | **BON** | mêmes noms gesperrt que Lohn-Monat, Lohn et direction, 360 et 1440 |
 | 24 anciens lots (LN, Tagesbericht, Verwaltung, Personal, QM) | – | **tous remplacés**, rien à reprendre | registre/ANCIENS-LOTS-1223.tsv |
 
-**Pas vérifié à cette heure** : la production 98ae6366d8c contre la prochaine tête A (elle n'est pas encore sortie) ; la vraie app de test, un vrai téléphone, les fonctions Edge et les mails, la vitesse ; le départ d'une personne avec des Schichten (`stammdaten:austritt_schichten_1223`) ; la Kaution et « Einzug am » ; deux comptes à plusieurs profils.
+**Pas vérifié à cette heure** : la vraie app de test, un vrai téléphone, les fonctions Edge et les mails, la vitesse ; le départ d'une personne avec des Schichten (`stammdaten:austritt_schichten_1223`) ; la Kaution et « Einzug am » ; deux comptes à plusieurs profils.
 
 ## Par fenêtre
 Les colonnes « trouvés, corrigés, restants » viennent des fiches de chaque fenêtre. « Vérifiés » : rejoués par RECETTE, avant et après.
