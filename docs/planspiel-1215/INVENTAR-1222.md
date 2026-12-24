@@ -9,13 +9,13 @@ Fichier généré par `scripts/planspiel-inventar-1222/inventar.mjs` (ne pas éd
 - **73 dossiers** de `src/modules/` ont été lus pour le concept le 13.12 (58 avec des lignes du catalogue, 15 techniques).
 - **72 écrans** de l'app sont reliés au Zwilling dans `modulKarte.js`. Un dossier peut avoir plusieurs écrans (Fuhrpark), un seul, ou aucun (technique, app du Mitarbeiter).
 - Le 13.12 il y avait 75 dossiers : les 2 non comptés sont `zwillingMa` et `zwillingRegler`.
-- Aujourd'hui il y en a **88** : 13 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `planenSmart`, `planspiel1215`, `planspielFassung`, `signale1216`, `standardwerte`, `telPremium`, `v2`, `vertretung`, `wochenplan`, `zwillingNeu`, `zwillingZustand`), aucun retiré, aucun renommé.
+- Aujourd'hui il y en a **93** : 18 nouveaux (`autopilotPlanung`, `autopilotRessourcen`, `gedaechtnisEins1224`, `planenSmart`, `planspiel1215`, `planspielFassung`, `signale1216`, `standardwerte`, `telPremium`, `v2`, `vertretung`, `wochenplan`, `zielPlan1224`, `zwillingBericht`, `zwillingFolgen`, `zwillingNacht`, `zwillingNeu`, `zwillingZustand`), aucun retiré, aucun renommé.
 
 ## Les nombres de la version livrée
 
 | Chose | Aujourd'hui | Concept |
 |---|---:|---:|
-| Dossiers de modules | 88 | 73 |
+| Dossiers de modules | 93 | 73 |
 | Écrans reliés | 72 | 72 |
 | Profils | 15 | 15 |
 | Fonctions | 17 | 17 |
@@ -43,7 +43,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `anschlaege` | Anschläge | im Konzept | `projekte` | 6 | K2 (anschlaege) |
 | `antraege` | Anträge | im Konzept | `antr` | 26 | K1 (antraege) |
 | `arbeitsunfall` | Arbeitsunfall | im Konzept | `fzereignis` | 8 | K1 (arbeitsunfall) |
-| `assistent` | Josan | im Konzept | `assistent` | 14 | K3 (assistent) |
+| `assistent` | Wily | im Konzept | `assistent` | 14 | K3 (assistent) |
 | `audit` | Audit | im Konzept | `abweichungen` | 28 | K3 (audit) |
 | `autopilotPlanung` | Autopilot der Planung | neu seit dem 13.12. | `plan` | 0 | K1 (einsatzsteuerung) |
 | `autopilotRessourcen` | Autopilot der Ressourcen | neu seit dem 13.12. |  | 0 |  |
@@ -62,6 +62,7 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `erfahrung` | Erfahrung | im Konzept | `qmcockpit` | 3 | K3 (erfahrung) |
 | `fahrgemeinschaft` | Fahrgemeinschaft | im Konzept | `fahrgemeinschaft` | 25 | K3 (fahrgemeinschaft) |
 | `fuhrpark` | Fuhrpark | im Konzept | `fzliste` | 47 | K3 (fuhrpark) |
+| `gedaechtnisEins1224` |  | neu seit dem 13.12. |  | 0 |  |
 | `gemeinsam` | Gemeinsame Bausteine | im Konzept, technique |  | 0 |  |
 | `geraet` | Gerät und Berechtigungen | im Konzept, technique |  | 0 |  |
 | `kennzahlenSchirm` | Kennzahlen | im Konzept, technique |  | 0 |  |
@@ -120,7 +121,11 @@ Chaînes : `abwesenheit`, `baustellenende`, `neuer_auftrag`, `aufnahme`, `audit_
 | `wochenplan` | Wochenplan | neu seit dem 13.12. | `plan` | 0 | K1 (einsatzsteuerung) |
 | `zeitbefund` | Zeitbefund | im Konzept | `durchfuehrung` | 25 | K1 (zeitbefund) |
 | `zeitMeldung` | Zeitmeldung | im Konzept | `durchfuehrung` | 7 | K1 (zeitMeldung) |
+| `zielPlan1224` |  | neu seit dem 13.12. |  | 0 |  |
+| `zwillingBericht` |  | neu seit dem 13.12. |  | 0 |  |
+| `zwillingFolgen` |  | neu seit dem 13.12. |  | 0 |  |
 | `zwillingMa` | Mein Zwilling der Mitarbeiter | am 13.12. da, nicht gezählt | `unbest` | 9 | K1 (ma_heute) |
+| `zwillingNacht` |  | neu seit dem 13.12. |  | 0 |  |
 | `zwillingNeu` |  | neu seit dem 13.12. |  | 0 |  |
 | `zwillingRechner` | Rechner des Zwillings | im Konzept, technique |  | 0 |  |
 | `zwillingRegler` | Regler des Zwillings | am 13.12. da, nicht gezählt |  | 0 |  |

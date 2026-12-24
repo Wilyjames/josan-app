@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6724 |
+| fichiers lus | 6748 |
 | fonctions qui écrivent | 763 |
 | gestes (atteints par un écran) = Schritte | 453 |
 | tâches du système (aucun écran) | 310 |
@@ -184,7 +184,7 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:968` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
+|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:969` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
 
 ## Module durchfuehrung
 
@@ -430,8 +430,8 @@
 | Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2655` | `src/modules/material/components/VerlustMelden.jsx:76` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2708` | `src/modules/material/components/VerlustMelden.jsx:95` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Material | 1. S Set | `src/modules/material/repository.js:3231` | `src/legacy/App.jsx:1509` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Material | 2. Lesen | `src/modules/material/repository.js:3763` | `src/legacy/App.jsx:4434` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3673` | `src/modules/material/components/VerlustMelden.jsx:146` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Material | 2. Lesen | `src/modules/material/repository.js:3764` | `src/legacy/App.jsx:4434` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3674` | `src/modules/material/components/VerlustMelden.jsx:146` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 
 ## Module notation
 
@@ -544,9 +544,9 @@
 | Kv | 1. Kostenmodell Setzen | `src/modules/statistik/repository.js:192` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 2. Kostenmodell Zuruecksetzen | `src/modules/statistik/repository.js:238` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 3. Zuordnung Setzen | `src/modules/statistik/repository.js:264` | `src/legacy/App.jsx:9693` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 4. Eigene Kosten Speichern | `src/modules/statistik/repository.js:584` | `src/modules/statistik/components/StatistikBereich.jsx:1537` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 5. Eigene Kosten Loeschen | `src/modules/statistik/repository.js:683` | `src/modules/statistik/components/StatistikBereich.jsx:1573` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Kv | 6. Eigene Kosten Wiederherstellen | `src/modules/statistik/repository.js:738` | `src/modules/statistik/components/StatistikBereich.jsx:1586` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 4. Eigene Kosten Speichern | `src/modules/statistik/repository.js:584` | `src/modules/statistik/components/StatistikBereich.jsx:1538` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 5. Eigene Kosten Loeschen | `src/modules/statistik/repository.js:683` | `src/modules/statistik/components/StatistikBereich.jsx:1574` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Kv | 6. Eigene Kosten Wiederherstellen | `src/modules/statistik/repository.js:738` | `src/modules/statistik/components/StatistikBereich.jsx:1587` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Statistik | 1. Datev Einstellungen Setzen | `src/modules/statistik/repository.js:996` | `src/modules/statistik/components/DatevEinstellungen.jsx:40` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 
 ## Module tagesbericht

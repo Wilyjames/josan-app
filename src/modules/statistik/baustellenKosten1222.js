@@ -23,7 +23,7 @@ export const oder = async (f) => { try { return (await f()) ?? null; } catch { r
 /** Les portes de lecture (bancs : des portes témoins, jamais la vraie base). */
 export const KOSTEN_TUEREN = Object.freeze({
   kv: schluesselLesen,
-  async statistik() { const st = await statistikDatenLaden(); return leseFehlerFuer(["state:fuelreq", "app:stammdaten", "state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen"]) ? null : st; },
+  async statistik() { const st = await statistikDatenLaden(); return leseFehlerFuer(["state:fuelreq", "app:stammdaten", "state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:finanzen"]) ? null : st; },
   arbeit: () => lohnkostenRepository.liste(),
   arbeitMonate: (monate) => (lohnkostenServerAn() ? lohnkostenLaden(monate) : null),
 });

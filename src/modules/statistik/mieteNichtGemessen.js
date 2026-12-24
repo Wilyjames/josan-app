@@ -8,7 +8,7 @@
 //  le dit, comme l'avertissement Lohn (« Ohne Lohnkosten — die Marge ist unvollständig. »).
 // ============================================================
 import { geldSichtAn } from "../../lib/geldSicht.js";
-import { mieteGeldSicht } from "../material/miete.js";
+import { mieteGeldSicht } from "../material/miete.js"; import { mietpreiseDa } from "./mietpreise1224.js";
 
 export const MIETE_NICHT_GEMESSEN_TITEL = "Mietmaterial nicht gemessen — die Marge ist unvollständig.";
 export const MIETE_NICHT_GEMESSEN_TEXT = "Die Mietpreise stehen diesem Profil nicht zur Verfügung: die Kosten für gemietetes Material fehlen in Kosten, Gewinn und Marge. Für die vollständige Rechnung die Materialwirtschaft oder die Geschäftsführung fragen.";
@@ -17,7 +17,7 @@ export const MIETE_NICHT_GEMESSEN_TEXT = "Die Mietpreise stehen diesem Profil ni
 export function mieteNichtGemessen(drole, material) {
   try {
     if (!geldSichtAn("material")) return false;
-    if (mieteGeldSicht(drole)) return false;
+    if (mieteGeldSicht(drole) || mietpreiseDa()) return false;
     return Array.isArray(material && material.miete) && material.miete.length > 0;
   } catch { return false; }
 }
