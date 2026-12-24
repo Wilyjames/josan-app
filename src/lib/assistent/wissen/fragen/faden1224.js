@@ -37,6 +37,18 @@ const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|alle
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
 const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
+const WARUM_ANDERS = /^(?:warum|wieso|weshalb|woher kommt)(?:\s+(?:ist|sind|war|waren|wurde|wird|hat|bekommt|kommt))?(?:\s+(?:das|es|er|sie|der lohn|die auszahlung|der betrag|der unterschied|denn|jetzt|so|viel|plötzlich|auf einmal))*\s+(?:mehr|weniger|höher|niedriger|gestiegen|gesunken|anders|geändert)(?:\s+(?:geworden|als (?:vorher|davor|im vormonat|letzten monat)))?$/iu;
+const WER_NICHT = /^(?:wer|welche|bei wem)(?:\s+(?:ist|sind|denn|noch))*\s+(?:nicht|schon|bereits)(?:\s+(?:freigegeben|frei))?$/iu;
+const GRUSS = /^(?:(?:hallo|hi|hey|moin(?: moin)?|servus|tach|grüß (?:dich|gott)|guten (?:morgen|tag|abend)|n'?abend)(?:[\s,]+(?:josan|zusammen))?|(?:hallo |hi |hey |na[,]? )?(?:josan[,]? )?(?:wie geht'?s(?: dir)?|wie geht es dir)(?:[\s,]+josan)?)$/iu;
+const ADE = /^(?:tschüss|tschau|ciao|bis (?:später|morgen|dann|bald)|auf wiedersehen|schönen (?:feierabend|abend|tag)|gute nacht|mach'?s gut|frohe weihnachten|schöne (?:feiertage|weihnachten)|guten rutsch|frohes neues(?: jahr)?)(?:[\s,]+(?:dir|josan|noch))*$/iu;
+/** Ein Gruß bekommt einen Gruß, mit der Tageszeit von Berlin, und einen Satz, wie es weitergeht. Kein Lesen, kein Recht. */
+function grussAntwort(q, jetzt) {
+  const k = txt(q).replace(/[?.!\s]+$/u, "");
+  if (ADE.test(k)) return F(/weihnacht|feiertag/iu.test(k) ? "Frohe Weihnachten." : /rutsch|neues/iu.test(k) ? "Guten Rutsch." : /nacht/iu.test(k) ? "Gute Nacht." : /feierabend/iu.test(k) ? "Schönen Feierabend." : "Bis später.");
+  if (!GRUSS.test(k)) return null;
+  const h = Number(new Intl.DateTimeFormat("de-DE", { hour: "2-digit", hour12: false, timeZone: "Europe/Berlin" }).format(jetzt || new Date()).slice(0, 2)), tag = h < 11 ? "Guten Morgen." : h < 18 ? "Guten Tag." : "Guten Abend.";
+  return F(/wie geht/iu.test(k) ? "Mir geht es gut, danke." : tag, { mehr: ["Frag mich etwas, oder gib mir einen Auftrag. Zum Beispiel: „Was muss ich heute tun?“"] });
+}
 const FRAGT = /^(?:wer|wen|wem|was|wie|wo|wohin|woher|wann|welche[rsnm]?|gibt|hat|haben|ist|sind|kann|können|fehlt|fehlen|arbeitet|arbeiten|braucht|brauchen|kommt|kommen|fährt|schläft|warum|wieso)(?![\p{L}])/iu;
 const DORT = ganz(String.raw`(?:dort|an (?:dem|diesem) tag|am (?:selben|gleichen) tag|auf (?:der|dieser) baustelle|bei (?:der|dieser) baustelle)`, "iu");
 const FUERWORT = ganz(String.raw`(?:er|ihn|ihm|sie)`, "u"), SIE_KEINE = ganz(String.raw`sie`, "u");
@@ -94,8 +106,12 @@ export function folgeLesen(roh, G, o = {}) {
   const mitUnd = /^(?:und|aber)(?=[\s,])/iu.test(q), k = q.replace(VORN, "").trim() || q, z = { woerter: o.woerter || {}, jetzt: o.jetzt || new Date(), drole: o.drole || null }, heute = berlinTag(z.jetzt);
 
   if (DANKE.test(q)) return { f: F("Gern.") };
+  const gruss = grussAntwort(q, z.jetzt); if (gruss) return { f: gruss };   // « Guten Morgen », « Hallo Josan », « Wie geht's? », « Tschüss » (A5, 24.12.)
   const w = flach(q), wahl = L(o.wahl).filter((v) => flach(v.text) === w), teil = wahl.length ? wahl : L(o.wahl).filter((v) => teile(q).length <= 3 && teile(q).every((x) => teile(v.text).includes(x))); if (teil.length === 1) return { satz: teil[0].frage };   // Josan a demandé « Wen meinst du? » : le nom suffit
   const nochNicht = () => ({ f: F("Die Antwort davor lese ich gerade noch. Frag bitte gleich noch einmal.") }), nichts = { f: F("Davor hast du mich noch nichts gefragt.", { mehr: ["Stell mir zuerst eine Frage, zum Beispiel: Wer arbeitet morgen?"] }) }, leer = G && G.wartet, fehlt = G && G.rueck ? { f: F("Dafür fehlt mir noch deine Antwort.", { mehr: [G.kopf] }) } : null;
+  // « Warum ist das mehr? » nach dem Lohn einer Person, « Und wer nicht? » nach den Freigaben : die Frage, die das beantwortet (A5, 24.12.)
+  if (G && !leer && G.stand && WARUM_ANDERS.test(k) && ["lohn-f14", "lohn-f13"].includes(G.stand.id) && G.stand.person) return { satz: `Warum hat sich der Lohn von ${G.stand.person} geändert?` };
+  if (G && !leer && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && WER_NICHT.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: /nicht/iu.test(k) ? `Wessen Lohn ist${wann ? ` ${wann}` : ""} noch nicht freigegeben?` : `Wer ist${wann ? ` ${wann}` : ""} freigegeben?` }; }
   if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);

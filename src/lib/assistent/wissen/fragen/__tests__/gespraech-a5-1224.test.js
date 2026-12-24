@@ -1,0 +1,22 @@
+// A5 · JOSAN, DAS GESPRÄCH (24.12.2026) : ein Gruß bekommt einen Gruß ; « Warum ist das mehr? » und « Und wer nicht? » führen zur Frage, die das beantwortet. Erfundene Namen.
+import { describe, it, expect } from "vitest";
+import { folgeLesen } from "../faden1224.js";
+
+const kopf = (r) => r && r.f && r.f.saetze[0].text; const um = (h) => new Date(`2026-12-24T${h}:00:00+01:00`);
+describe("Josan, das Gespräch", () => {
+  it("Gruß nach der Tageszeit von Berlin, Abschied, « Wie geht's? »", () => {
+    expect(kopf(folgeLesen("Guten Morgen", null, { jetzt: um("08") }))).toBe("Guten Morgen."); expect(kopf(folgeLesen("Hallo Josan", null, { jetzt: um("14") }))).toBe("Guten Tag."); expect(kopf(folgeLesen("Moin!", null, { jetzt: um("19") }))).toBe("Guten Abend.");
+    expect(kopf(folgeLesen("Wie geht's dir?", null, {}))).toBe("Mir geht es gut, danke."); expect(kopf(folgeLesen("Tschüss", null, {}))).toBe("Bis später."); expect(kopf(folgeLesen("Frohe Weihnachten", null, {}))).toBe("Frohe Weihnachten."); expect(kopf(folgeLesen("Danke", null, {}))).toBe("Gern.");
+    expect(folgeLesen("Guten Morgen", null, { jetzt: um("08") }).f.saetze[1].text).toContain("Was muss ich heute tun?");
+  });
+  it("kein Gruß : « morgen? » bleibt der Tag, eine Frage mit « Hallo » davor bleibt eine Frage", () => {
+    expect(kopf(folgeLesen("morgen?", null, {}))).toBeFalsy(); expect(kopf(folgeLesen("Hallo, wer arbeitet morgen?", null, {}))).toBeFalsy(); expect(kopf(folgeLesen("Alles klar", null, {}))).toBeFalsy();
+  });
+  it("« Warum ist das mehr? » nach dem Lohn einer Person ; « Und wer nicht? » nach den Freigaben", () => {
+    const G = { satz: "Was bekommt Max Muster im November?", stand: { id: "lohn-f14", person: "Max Muster", zeit: { genannt: "monat", monat: "2026-11" }, text: "" }, kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
+    expect(folgeLesen("Warum ist das mehr?", G, {}).satz).toBe("Warum hat sich der Lohn von Max Muster geändert?"); expect(folgeLesen("Wieso weniger?", G, {}).satz).toBe("Warum hat sich der Lohn von Max Muster geändert?");
+    const H = { satz: "Wer ist im November freigegeben?", stand: { id: "lohn-f16", person: null, zeit: { genannt: "monat", monat: "2026-11" }, text: "frei" }, kopf: "x", zeilen: [], personen: [], orte: [] };
+    expect(folgeLesen("Und wer nicht?", H, {}).satz).toBe("Wessen Lohn ist im November 2026 noch nicht freigegeben?"); expect(folgeLesen("Und wer schon?", H, {}).satz).toBe("Wer ist im November 2026 freigegeben?");
+    expect(folgeLesen("Warum?", G, {}).f).toBeTruthy();
+  });
+});

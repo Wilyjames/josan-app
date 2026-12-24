@@ -28,6 +28,8 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
   B(`wer sitzt${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
+  B(`(?:gibt es|haben wir|sind|welche)${ZEIT}(?: noch)? ?(?:fahrten|autos|fahrgemeinschaften|eine fahrt|ein auto)${ZEIT} (?:ohne|haben keinen|hat keinen) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2$3")),
+  B(`(?:welche[rs]?|bei welche[rm]) (?:fahrt|auto|fahrgemeinschaft) fehlt${ZEIT}(?: noch)? (?:der|ein) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2")),
   B(`(?:welches|welche|ist ein|sind)(?: von den)? (?:auto|autos|wagen|fahrt|fahrten)${ZEIT} (?:ist |sind )?(?:überfüllt|zu voll|überbelegt|überladen)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`(?:sitzen|sind)${ZEIT} zu viele(?: leute| personen)? (?:in einem|im) (?:auto|wagen|bus)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`welche (?:fahrten|fahrgemeinschaften|autos) (?:passen|stimmen)${ZEIT} nicht(?: mehr)?(?: zum| mit dem) plan(?: überein)?${ZEIT}`, Z("fg-f3", "$1$2")),
