@@ -37,13 +37,12 @@ Version et sha en production et en staging. Migrations posées, pas posées, à 
 ## 09-CE-QU-ON-NE-SAIT-PAS.md
 Tout ce que le Chef et moi ne savons pas et qui ferait perdre du temps ou des données : choses fragiles, contournements, décisions que tu as prises seul, conditions que tu as ajoutées toi-même, choses jamais dites au Chef, doutes, points où tu n'as pas de preuve.
 
-## 10-RELAIS.md, le dernier, quand tout le reste est poussé
-Une ligne : « RELAIS DONNÉ à HH:MM, production = <sha>, staging = <sha>, aucune pose en cours. »
+## 10-RELAIS.md
+Le nouveau COORD2 y écrit l'heure à laquelle il a pris la main.
 
-## Le passage, sans deux mains sur la production
-- Jusqu'à cette ligne, **toi seul** poses et allumes. Continue ta file normalement, le Planungsassistent d'abord.
-- Ne commence plus rien de long. Finis la pose en cours, puis écris le relais.
-- Après cette ligne, tu ne poses plus rien ; la nouvelle fenêtre prend la main quand elle a prouvé qu'elle a les accès, et l'écrit ici : « RELAIS PRIS à HH:MM ». Si elle n'y arrive pas, je te rends la main par écrit.
-- Reste ouvert après : la nouvelle fenêtre te posera des questions dans `QUESTIONS.md`, même dossier.
+## Le passage (corrigé à 07:42, ordre du Chef : aucune condition de notre part)
+- L'ancien COORD2 a arrêté de poser à 07:32, sur ordre du Chef ; aucune pose ne tourne ; production et staging = b57acb64781 (h108).
+- La nouvelle fenêtre, session_016ocQJaXzk5qXWbQ3U1xDaM, est ouverte dans l'environnement « Nya » du compte 4. Elle met en ligne dès que ses accès marchent, sans attendre de ligne de relais. Le Planungsassistent d'abord.
+- L'ancien COORD2 continue de pousser 01 à 09 et répond dans `QUESTIONS.md`.
 
 **Première réponse attendue tout de suite, dans `COORD2.md` : « Passation reçue », plus 06-ACCES.md en premier**, car les accès sont ce qui prend le plus de temps ici.

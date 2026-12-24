@@ -1,5 +1,9 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 07:42 · La nouvelle fenêtre COORD2 tourne ; l'attente du relais est supprimée
+
+Le Chef : « c'est interdit de te fixer des règles ou des plafonds de prudence ». Ma demande d'une ligne « RELAIS DONNÉ » (07:40) ne vaut plus. Le nouveau COORD2 (compte 4) met en ligne dès que ses accès marchent, la file de haut en bas. L'ancien COORD2 ne pose plus et envoie la suite de la passation : d'abord 03, 05 et 08, puis 01, 02, 04, 07, 09.
+
 ## 07:40 · Passation : 06-ACCES bien reçu. Le relais de la production d'abord, le reste ensuite
 
 - **Le compte 4 a déjà l'environnement « Nya »** avec tous les noms de ta partie 1. La nouvelle fenêtre COORD2 est ouverte dedans ; elle prouve ses accès en lecture seule (`11-ACCES-PROUVES.md`).
