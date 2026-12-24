@@ -67,7 +67,7 @@ export async function offeneMaterialAbzuege() {
 }
 
 const glocke = async (n) => { try { const { notificationsRepository } = await import("../notifications/repository.js"); await notificationsRepository.sende({ typ: "fuhrpark_lohnabzug", ...n }); } catch (e) { console.warn("[material] Lohnabzug, Glocke", e); } };
-const spur = async (e) => { try { const { logEreignis } = await import("../../lib/verlauf.js"); await logEreignis({ domaene: "material", ...e }); } catch (x) { console.warn("[material] Lohnabzug, Verlauf", x); } };
+const spure = async (e) => { try { const { logEreignis } = await import("../../lib/verlauf.js"); await logEreignis({ domaene: "material", ...e }); } catch (x) { console.warn("[material] Lohnabzug, Verlauf", x); } };
 const recht = (rolle, schreibRechte) => { if (!verlustLohnabzugAn()) throw new Error("Der Lohnabzug für verlorenes Material ist ausgeschaltet"); if (clean(rolle) && !darfVorschlagen(rolle, schreibRechte)) throw new Error("Nur die Materialverwaltung darf einen Lohnabzug vorschlagen"); };
 const inUebung = async (fn) => { const S = (await sGet(KEY, null)) || {}, l = L(S.lohnabzugVorschlaege), neu = fn(l); await sSet(KEY, { ...S, lohnabzugVorschlaege: neu }); };
 
@@ -86,7 +86,7 @@ const _roh = {
     }
     await glocke({ an: "dispo:lohn", prioritaet: "wichtig", id: "fp-lohnabzug:" + z.id, titel: `Lohnabzug prüfen: ${euro(z.betrag)}`, text: `${z.maName || z.maId}, verlorenes Material: ${z.grund}. Vorschlag des Materials; erst deine Bestätigung zieht ab.`, dateiId: z.dateiId, ziel: { view: "lohn" } });
     await glocke({ an: "ma:" + z.maId, prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + z.id, titel: `${ABZUG_ARTEN[ART]}: Abzug vom Lohn vorgeschlagen`, text: `${euro(z.betrag)}, ${z.grund}. Die Lohnbuchhaltung prüft; du wirst informiert.`, dateiId: z.dateiId, dateien: z.dateiId ? [z.dateiId] : undefined, ziel: { tab: "antr" } });
-    await spur({ aktion: "material_lohnabzug_vorgeschlagen", ref: verlustId, akteur: p.wer || "Material", grund: z.grund, vorher: null, nachher: "vorgeschlagen", details: { mitarbeiter: z.maName || z.maId, betrag: euro(z.betrag), monat: z.monat } });
+    await spure({ aktion: "material_lohnabzug_vorgeschlagen", ref: verlustId, akteur: p.wer || "Material", grund: z.grund, vorher: null, nachher: "vorgeschlagen", details: { mitarbeiter: z.maName || z.maId, betrag: euro(z.betrag), monat: z.monat } });
     return z;
   },
   /** Material nimmt den Vorschlag zurück, solange der Lohn nicht entschieden hat. */
@@ -101,7 +101,7 @@ const _roh = {
     }
     try { const { notificationsRepository } = await import("../notifications/repository.js"); await notificationsRepository.zurueckziehen("fp-lohnabzug:" + id); } catch (e) { console.warn("[material] Lohnabzug, Glocke zurück", e); }
     await glocke({ an: "ma:" + z.maId, prioritaet: "normal", id: "fp-lohnabzug-ma:" + id, titel: "Lohnabzug zurückgezogen", text: `${euro(z.betrag)}, ${z.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
-    await spur({ aktion: "material_lohnabzug_zurueckgezogen", ref: z.verlustId, akteur: clean(wer) || "Material", grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen", details: { mitarbeiter: z.maName || z.maId, betrag: euro(z.betrag) } });
+    await spure({ aktion: "material_lohnabzug_zurueckgezogen", ref: z.verlustId, akteur: clean(wer) || "Material", grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen", details: { mitarbeiter: z.maName || z.maId, betrag: euro(z.betrag) } });
     return z;
   },
 };
