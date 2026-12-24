@@ -31,8 +31,8 @@ const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_li
 /** Une question sur une sorte (thema.js) : la même liste, seulement ses entrées. */
 export const themaVon = (id, tag = null, profil = null) => (l) => themaForm(id, l, { tag, profil, offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
 
-/** S5, 24.12 : les nombres de la page Lage (smart/lageStand.js), mot pour mot : « 38 Zeilen, 14 dringend · 168 Fälle ». Sans file du Kompass : null, la liste se compte elle-même. */
-export const lageZahlen = (l) => { if (!Array.isArray(l.zeilen)) return null; const z = zahlenVon(l, (e) => tonVon(e) === 'rot'); return !z.offen || !z.faelle ? null : `${zeilenFaelle(z.offen, z.faelle, z.rot)}${spaeterFaelle(z.spaeter)}${z.weitere ? ` · ${Z(z.weitere, 'weiterer Punkt', 'weitere Punkte')}` : ''}` }
+/** S5, 24.12 : les nombres de la page Lage (smart/lageStand.js), les mêmes : « 38 Zeilen, 14 dringend, 168 Fälle » ; des virgules, chaque nombre a sa tuile. Sans file du Kompass : null, la liste se compte elle-même. */
+export const lageZahlen = (l) => { if (!Array.isArray(l.zeilen)) return null; const z = zahlenVon(l, (e) => tonVon(e) === 'rot'); return !z.offen || !z.faelle ? null : `${zeilenFaelle(z.offen, z.faelle, z.rot)}${spaeterFaelle(z.spaeter)}${z.weitere ? ` · ${Z(z.weitere, 'weiterer Punkt', 'weitere Punkte')}` : ''}`.replaceAll(' · ', ', ') }
 
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {
