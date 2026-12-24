@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query"; import { premiumAn, mitLvBudge
 import { tt } from "../../../i18n.js"; import { infoProjekteAn } from "../lage1223.js"; import ProjekteLage from "./ProjekteLage.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { nachtragGruppeAn } from "../nachtragGruppe1223.js"; import { gruppeErfassen } from "../nachtragGruppeGeste1223.js"; import { ProjekteZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx"; /* Z1 F5b (13.12) : LV-Hülle vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb LV beim Planen, clé zwilling:modul_verhalten_1213 (AUS : rien) */  import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js"; import { ehrlichToast } from "../ehrlichToast1224.js"; import MargeAusRechnungen from "./MargeAusRechnungen.jsx"; import { auftragssumme } from "../auftragssumme1224.js";
+import { euro, prozent, stunden } from "../../../lib/format.js"; import { ehrlichToast } from "../ehrlichToast1224.js"; import WarteKnopf from "./WarteKnopf.jsx"; import MargeAusRechnungen from "./MargeAusRechnungen.jsx"; import { auftragssumme } from "../auftragssumme1224.js";
 import { FUNKTIONEN } from "../../../lib/woche.js"; import { useProjektVorlage, ProjektVorlageNotiz } from "../../zwillingRegler/q6/projektVorlage.js";   // Z1 · Q6 l.166 (13.12) : « Neue Baustelle » übernommen (clé zwilling:q6_konzept_1213 ; AUS : rien)
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
@@ -472,7 +472,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <ZahlFeld className="inp" geld min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
-              <button className="btn-dark" onClick={() => anlegen(null)} {...(fixGros3An() && !form.titel.trim() && !form.pnr.trim() ? { disabled: true, title: tt("Titel oder Projekt-Nr angeben") } : {})}>{tt("Anlegen")}</button>
+              <WarteKnopf onClick={() => anlegen(null)} {...(fixGros3An() && !form.titel.trim() && !form.pnr.trim() ? { disabled: true, title: tt("Titel oder Projekt-Nr angeben") } : {})}>{tt("Anlegen")}</WarteKnopf>
             </div>
           </div>}
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
@@ -1045,7 +1045,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
-                  <button className="btn-dark" disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
+                  <WarteKnopf disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
                     try { const trackerAn = schalterAn(NACHTRAG_TRACKER_SCHALTER), losFehler = trackerAn ? losPflicht(frei, projekt.lose) : null; if (losFehler) throw new Error(tt(losFehler));   /* T51 W3 · E16 : AUS = la création d'aujourd'hui, sans Los */
                       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei", ...(trackerAn ? { ref: `lv:${frei.losId}` } : {}),
                         betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
@@ -1055,7 +1055,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
                         : tt("Nachtrag erfasst ✓"));
                     } catch (e) { toast && toast(e.message, "err"); }
-                  }}><LinienIcon name="waage" size={16} />{tt("Erfassen")}</button>
+                  }}><LinienIcon name="waage" size={16} />{tt("Erfassen")}</WarteKnopf>
                 </div>
               </div>}
           </div>}
