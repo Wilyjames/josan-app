@@ -83,6 +83,8 @@ Clés : dernière carte de la production, lue à 00:24 ; COORD2 n'en a pas publi
 ## 0. Liste à allumer, prête à copier (K7, 24.12., 00:05)
 Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 
+**`planspiel:fassung_alle_profile_1223`, pour Projektmanager et Fuhrpark** (A1, 24.12., 01:25). Éteinte : ils ouvrent l'ancienne ville (« Bisherige Ansicht ») et le cas « Neuer Auftrag » n'y est pas. Allumée : ils ouvrent la page neuve, arrivent dans leur bâtiment, sur leurs cas, avec leurs droits d'aujourd'hui (aucun montant sans droit). Selon `prets/COORD2.md`, elle est allumée en production depuis le 23.12., 15:54 : alors rien à faire. Ma liste de clés (23.12., 10:05) était plus ancienne.
+
 **A. Sans défaut vu, 36 clés.** À savoir : `vernetzung:server_lauf_1223` fait agir le serveur seul toutes les 15 minutes ; `ln:mail_ersatz_lnb_1223` demande la fonction ln-mail à jour ; `concept:v2_lesejournal_1222` note qui a ouvert quoi. Ces trois, les `perf:` et `ma:` n'ont pas été joués par moi un par un.
 ```
 {
