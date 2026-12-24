@@ -185,6 +185,7 @@ export const LESER = {
   "src/modules/planspielFassung/direkt/teile/sakra.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/wirtschaft.js": [1, "nennt", "23.12. (h96c) : même liste ; ne lit pas la valeur"],
   "scripts/ma-arbeit-1223/welt.mjs": [1, "ganz", "23.12. (MA-1) : banc, monde inventé : pose deux réponses dans la banque locale"],
+  "scripts/ma-telefon-1223/welt-ma-gross.mjs": [1, "nom", "24.12. (MA-TELEFON) : banc, monde inventé : la clé dans une liste de noms, un an de données inventées dans la banque locale"],
   "scripts/planspiel-direkt-1223/gleich-zeit.mjs": [1, "filtre", "23.12. (h96c) : banc, monde inventé : recule des dates, parcourt toutes les clés et écarte ^[^_#]+#"],
   "scripts/srv2-schnell/messen17.mjs": [1, "nom", "23.12. (h96f) : banc de vitesse du serveur : la clé dans une liste de noms, seules les durées et l'égalité des réponses sont comparées"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],

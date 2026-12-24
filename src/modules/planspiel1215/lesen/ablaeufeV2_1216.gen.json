@@ -50393,9 +50393,9 @@
      ],
      "profil": "jedes",
      "gesteId": "bestaetigung.erinnerungsPlan",
-     "geste": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
-     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+     "geste": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
+     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -53041,38 +53041,6 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
-   "id": "material_repository",
-   "name": "Material",
-   "profil": "material",
-   "ausloeser": "Ein Geste im Schirm App.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Material: Lesen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Material: Lesen"
-      }
-     ],
-     "profil": "material",
-     "auch": [
-      "einsatzleiter"
-     ],
-     "gesteId": "scan.src/modules/material/repository.js:3763",
-     "geste": "src/modules/material/repository.js:3763",
-     "schirm": "src/legacy/App.jsx:4434",
-     "bereich": "material",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1097",
      "ausloeser": {
       "art": "klick"
      },

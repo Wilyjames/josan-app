@@ -9,11 +9,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 |  | nombre |
 |---|---|
 | gestes des dissections (ids uniques) | 1804 |
-| Schritte du catalogue (un geste = un Schritt) | 1378 |
+| Schritte du catalogue (un geste = un Schritt) | 1377 |
 | … dont tirés d'une dissection | 1332 |
-| … dont tirés du scan | 46 |
+| … dont tirés du scan | 45 |
 | Schritte de paie (titre seul, gris) | 16 |
-| Abläufe (un profil chacun) | 535 |
+| Abläufe (un profil chacun) | 534 |
 | gestes du système (pas un Schritt) | 196 |
 | gestes sans écran de l'app (pas un Schritt) | 259 |
 | préférences d'appareil (techniques, pas un Schritt) | 1 |
@@ -32,7 +32,7 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | fuhrpark | 25 | 5 |
 | verwaltung | 139 | 59 |
 | lohn | 16 | 9 |
-| material | 50 | 12 |
+| material | 49 | 11 |
 | lnb | 82 | 26 |
 | projektmanager | 40 | 14 |
 | unterkunft | 49 | 10 |
@@ -51,11 +51,11 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 | D4 | 378 |
 | D5 | 57 |
 | D6 | 1 |
-| scanner | 46 |
+| scanner | 45 |
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de leur fonction est citée).
 
 ### Du scan, classés techniques ou lectures par une dissection : 37 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
@@ -99,7 +99,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/modules/tagesbericht/repository.js:359` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
 | `src/modules/tagesbericht/repository.js:369` | auftragUebernehmen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 
-### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 9 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
+### Du scan, dans le périmètre d'une dissection livrée mais absents d'elle : 8 — TRANCHÉ : gardés tels que le scan les donne (quelle « scanner »), rien ne se perd
 
 | geste du scan | fonction | écran | profil (scan) | dissection |
 |---|---|---|---|---|
@@ -109,7 +109,6 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:269` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:259` | einsatzleiter | D5 |
 | `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:256` | einsatzleiter | D5 |
-| `src/modules/material/repository.js:3763` | lesen | `src/legacy/App.jsx:4434` | material | D3 |
 | `src/modules/tagesbericht/netzVorschlaege.js:437` | verlauf | `src/modules/tagesbericht/components/AutopilotTeile1215.jsx:19` | jedes | D2 |
 | `src/modules/zwillingRegler/verhalten/vorhersageRepository.js:36` | festhalten | `src/modules/zwillingRegler/verhalten/DiagnoseZwilling.jsx:32` | master | D5 |
 
@@ -1314,7 +1313,7 @@ Le scan voit 454 gestes. **371** sont repris par une dissection (une ligne de le
 | abwesenheit.auFehltGlocke | `supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:171` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | system.aufbewahrungPurgen | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| bestaetigung.erinnerungsPlan | `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| bestaetigung.erinnerungsPlan | `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | bestaetigung.maErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | bestaetigung.einsatzplanungErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:303` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | leitstand.bilanzAnzeigen | `src/modules/zwillingRegler/q1Konzept/BilanzSchluss.jsx:52` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |

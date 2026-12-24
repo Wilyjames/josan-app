@@ -91,7 +91,8 @@ const ablaufAnlegen = async (id, name, titel, funktion = "m14_a", frei = true) =
 };
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261216400100_jumeau_nr_grenze.sql", "20261204100040_netz_reglage_schutz_5.sql"] });   // ce banc juge 100030 telle quelle ; 100040 : netz-reglage-schutz-5-1204-pglite   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
+  // P1 (24.12) : + 20261222110000, qui repose netz_reglage_schutz au corps de 100040, et 20261223661000, qui greffe sa garde dans anwenden et zurueck — ce banc juge son lot seul
+  db = await weltAufbauen({ ohne: ["20261222110000_perf_netz_wort_memo_1221.sql", "20261223661000_planspiel_rechte_1223.sql", "20261216400100_jumeau_nr_grenze.sql", "20261204100040_netz_reglage_schutz_5.sql"] });   // ce banc juge 100030 telle quelle ; 100040 : netz-reglage-schutz-5-1204-pglite   // C8 17.12 : monde sans 400100 (ADAPT-JUMEAU-2 réécrit en place les corps que ce banc compare, comme C1 pour a16 / netz-motor-3)
   await netzVolumen(db, { ablaeufe: 8, tage: 7, dossiers: 20, erledigt: 40, notifications: 50 });   // les clés du réseau, la Leitung
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('m14_a', 'Team A', 81), ('m14_b', 'Team B', 82),
     ('l0hnbuero', 'Buero L', 83) on conflict do nothing`);

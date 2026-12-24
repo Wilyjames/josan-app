@@ -7,7 +7,7 @@
 //  Le Lohn-Prüfassistent : `lohnPruefKonstate` (fix 4, plus bas) met en forme { code, rôle } seulement ; branché par lohnPruefung.js (clé zwilling:lohn_pruefung_1213).
 // ============================================================
 import { useEffect } from "react";
-import { zustandAn } from "./zustand.js";
+import { zustandAn } from "./zustand.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { useAllesGelesen } from "../../lib/quellenGelesen1223.js";
 import { assistentMelden, ereignisMelden } from "./laden.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE · ligne 145 : l'unité propre des constats (clé zwilling:messung_alles_1213)
@@ -23,7 +23,7 @@ export function _bruckeZuruecksetzen() { letzte.clear(); gemeldet.clear(); }
 /** Publie les constats d'un assistant, sauf si ce passage est identique au précédent. */
 export async function assistentAbgleichen(name, konstate, opt = {}) {
   const an = opt.an || zustandAn;
-  if (!an()) return null;
+  if (!an() || nichtAllesGeladen()) return null;   // A4 24.12 : ce qui n'est plus redit se ferme au serveur ; une lecture tombée n'est pas « réglé »
   const sig = JSON.stringify(Array.isArray(konstate) ? konstate : []);
   if (letzte.get(name) === sig) return null;
   letzte.set(name, sig);
@@ -49,10 +49,10 @@ export async function ereignisEinmal(e, opt = {}) {
 export function useAssistentMelden(name, bauen, quelle) {
   const an = zustandAn();
   const konstate = an ? bauen(quelle) : null;
-  const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "";
+  const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "", gelesen = useAllesGelesen();   // revenu : le passage part à ce moment-là
   useEffect(() => {
-    if (sig) assistentAbgleichen(name, JSON.parse(sig));
-  }, [name, sig]);
+    if (sig && gelesen) assistentAbgleichen(name, JSON.parse(sig));
+  }, [name, sig, gelesen]);
 }
 
 /** Crochet : `bauen(quelle)` rend des événements [{ art, objektArt, objektRef, titel, frist? }]. AUS : rien n'est bâti. */
@@ -409,10 +409,10 @@ export function sinnBauen(name, bauen, quelle) {
 export function useSinnMelden(name, bauen, quelle) {
   const an = sinneAn();
   const konstate = an ? sinnBauen(name, bauen, quelle) : null;   // Z1 13.12 (incident prod 16:58) : source absente ou bâtisseur fautif = aucun constat, jamais l'écran en erreur
-  const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "";
+  const sig = Array.isArray(konstate) ? JSON.stringify(konstate) : "", gelesen = useAllesGelesen();
   useEffect(() => {
-    if (sig) assistentAbgleichen(name, JSON.parse(sig), { an: sinneAn });
-  }, [name, sig]);
+    if (sig && gelesen) assistentAbgleichen(name, JSON.parse(sig), { an: sinneAn });
+  }, [name, sig, gelesen]);
 }
 /** Hors React (veilleurs) : `bauen(quelle)` n'est appelé que si les deux clés sont « an ». */
 export function sinnAbgleichen(name, bauen, quelle) {

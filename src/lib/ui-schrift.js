@@ -29,7 +29,7 @@
 import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles/tokens.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 import { anzeigeStand, anzeigeSchreiben } from "./geraete-konto.js";
-import { kontoAktuell } from "./storage.js";
+import { kontoAktuell } from "./storage.js"; import { maSchriftFolgen } from "./maSchrift1224.js";
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
 export const SCHRIFT_STUFEN = [80, 90, 100, 110, 125, 140, 160, 180, 200];
 export const SCHRIFT_STANDARD = 100;
@@ -143,6 +143,7 @@ function schriftSetzen(wurzel, u) {
     wurzel.dataset.fsProzent = String(n.fsProzent);
     wurzel.dataset.schrift = n.schrift;
   }
+  maSchriftFolgen(wurzel.ownerDocument, n.fsProzent);   // MA-TELEFON 24.12 : à 100 %, rien
   return { ...n, vars };
 }
 

@@ -13,6 +13,7 @@
 //  P5 : aucun lien, aucune vue ouverte d'ici ; la paie n'apparaît jamais (un lien de paie a stufe 0 et ne produit
 //  aucune proposition). Aucun nom de personne.
 // ============================================================
+import { EREIGNIS_TEXT } from "./ereignisText1224.js";
 import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
@@ -106,22 +107,7 @@ const QUELLE_TEXT = Object.freeze({
 });
 const KALENDER_TEXT = Object.freeze({ woechentlich: "Woche", monatlich: "Monat", quartal: "Quartal", halbjaehrlich: "Halbjahr", jaehrlich: "Jahr" });
 const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
-/** Les faits D2 en mots (les autres types : le nom technique, « _ » en espace), PAR GROUPE de fonction D2 : le type est
- *  « <groupe>:<fait> ». Écrit par groupe et non en chaînes « plan:… » : le relevé scripts/echtzeit-karte.mjs prend toute
- *  chaîne « plan:… », « state:… » d'un fichier lecteur pour une clé app_state (w2-datenschicht) — le groupe « plan »
- *  des faits D2 n'en est pas une. */
-const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
-  fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel", adac_faellig: "ADAC-Schutz läuft ab" },   // M10 T5a (04.12) : adac_faellig (le fait n'existe que clé AN)
-  rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt", eingang: "Rechnung eingegangen" },   // M40-P8 (06.12) netz-libelles-alt ④ : + eingang (S45 ; texte neuf, sur le modèle du groupe)
-  verwaltung: { austritt: "Austritt" },
-  projektierung: { geprueft: "Plan geprüft" },
-  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen",
-    fahrt_nach_planaenderung: "Fahrt nach Planänderung",
-    schicht_problem: "Schicht mit Problem-Status", fahrzeug_bedarf: "Fahrzeug benötigt", unterkunft_fehlt: "Unterkunft fehlt", material_nicht_bereit: "Material nicht bereit" },   // M40-P8 (06.12) netz-libelles ② : S104, S105, S106, S108 — hier : l'id brut du fait dans le titre du lien (« plan:schicht problem »)   // M40-P8 (06.12) netz-libelles ① : S107 (lot T15-bis, fait sous netz:signale_server_plan_1204 seulement) — hier : « planaenderung » sans umlaut
-  material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },
-  antrag: { auslagen: "Auslagen beantragt" },   // M40-P8 (06.12) netz-libelles-alt ④ : S11 (texte neuf ; hier : « antrag:auslagen » dans la source du lien)
-  fuehrerschein: { laeuft_ab: "Führerschein läuft ab" },   // M40-P8 (06.12) netz-libelles-alt ④ : S103 (le nom du signal dans signalRegler.js REGLER_NAME ; sous sa clé, la proposition garde « Führerschein gültig bis … »)   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
-}).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
+/** Les faits D2 en mots : ./ereignisText1224.js (la table, à l'octet ; Alle Aufgaben et Überwachung la lisent aussi). */
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
 export function wennText(roh) {
   return txt(roh).replace(/\s*\((?=[^)]*(?:\bM3\b|Schalter|\bD\d\b))[^)]*\)/g, "").trim();

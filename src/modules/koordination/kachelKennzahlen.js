@@ -18,7 +18,7 @@ import { computeWeek } from "../../lib/woche.js";
 import { KACHEL_NICHT_GEMESSEN_SCHALTER } from "./logic.js";
 import { belegFehlt } from "../kraftstoff/logic.js";
 import { wartungFaellig, kfzKostenSumme } from "../fuhrpark/logic.js";
-import { nichtPlanbar, kostenSumme, laeuftAbListe } from "../verwaltung/logic.js";
+import { nichtPlanbar, kostenSumme, laeuftAbListe } from "../verwaltung/logic.js"; import { nurBeantwortet } from "../verwaltung/medizinUrteil.js";
 import { materialKachel } from "../material/logic.js";
 import { lnManagementListe, mgmtBilanz } from "../ln/management.js";
 
@@ -91,7 +91,7 @@ export function berichtKachelWelt({ week = null, lnState = null, mitarbeiter = n
     } : {},
     verwaltung: vw.laedt ? {} : {
       kosten: kostenSumme(vw.kostenPositionen),
-      nichtPlanbar: nichtPlanbar(ma, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, jetzt, sd).length,
+      nichtPlanbar: (nurBeantwortet(nichtPlanbar(ma, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, jetzt, sd)) || {}).length,   // sans réponse du serveur : pas mesuré
       dokLaeuftAb: laeuftAbListe(vw.maDokumente, vw.dokumentTypen, ma, jetzt).length,
     },
     lohn: { mitarbeiter: ma.length || undefined },
