@@ -321,3 +321,12 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 | Einsatzleiter, `state:antraege` (200 Ko) | 35 ms | 20 à 29 ms |
 
 - Les messages sont réglés par `004600` (SRV2) ; `app_state_ma_projektion` n'est pas touchée ici.
+
+**Z1 · V5, le fil de calcul (24.12.)** — `c4/z1-leihe-1224` @ 92b02ceae34. Pas de migration.
+- « Mein Zwilling » et le Planspiel calculent dans un fil à part, avec ses propres mémoires, vides au départ. Il reprenait donc tout au serveur, juste après la page.
+- La page lui prête ce qu'elle a lu, avec les versions. Il demande « changé depuis ? » ; le serveur juge toujours. Jamais pour un autre compte, jamais une part personnelle, jamais un fichier.
+
+| Même parcours de 13 écrans, tout ce qui vient de `app_state` et des trois portes | Avant | Après |
+|---|---|---|
+| Direction | 3,7 Mo | 2,4 Mo |
+| Einsatzleiter | 2,5 Mo | 1,2 Mo |
