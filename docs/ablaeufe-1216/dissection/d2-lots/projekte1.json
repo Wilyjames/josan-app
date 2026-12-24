@@ -997,12 +997,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 39,
+   "lignes": 41,
    "tranches": [
     [
      1,
-     39,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV. · Relu le 24.12 : situation tout en bas de la page, fermée ; le plan pas lu en entier y est dit. Affichage seul."
+     41,
+     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV. · Relu le 24.12 : situation tout en bas de la page, fermée ; le plan pas lu en entier y est dit. Affichage seul. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1042,7 +1042,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1123,6 +1123,16 @@
      1,
      38,
      "Lu en entier le 24.12 : pur : planAbMorgen lit `vorschau` de projektIst (betrag sans prix = null) ; nachtragSpur lit le verlauf du Nachtrag ; clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223, éteintes."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/feldWorte.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : pur : chaque champ du Verlauf a son mot dans les livres imprimés, dates et montants lisibles, aucun champ perdu ; rien n'est écrit dans la donnée."
     ]
    ]
   }

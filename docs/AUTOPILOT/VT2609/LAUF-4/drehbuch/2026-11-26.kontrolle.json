@@ -7502,7 +7502,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1114 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7596,7 +7596,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1114 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7714,7 +7714,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1114 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -19138,7 +19138,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:227"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:228"
      },
      {
       "was": "état final",
@@ -19175,7 +19175,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:227"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:228"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux Zuordnungen (B01 avec RE-VT2609-9001 et B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -19513,7 +19513,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:286"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:287"
      },
      {
       "was": "état final",
@@ -19550,7 +19550,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:286"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:287"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux lots (B01 avec RE-VT2609-9001, B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter ses clés"
     }
@@ -23385,7 +23385,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Lohn ist bereits freigegeben",
-      "quelle": "src/modules/lohn/repository.js:614"
+      "quelle": "src/modules/lohn/repository.js:615"
      },
      "gelesen": "une seule ligne de Freigabe (clé 2026-11|m01), une seule ligne lohn_freigegeben au Verlauf et une seule cloche chez m01"
     },
@@ -23451,7 +23451,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23531,7 +23531,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23573,13 +23573,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Lohn ist bereits freigegeben",
-    "quelle": "src/modules/lohn/repository.js:614",
+    "quelle": "src/modules/lohn/repository.js:615",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:627"
+      "clefQuelle": "src/modules/lohn/repository.js:628"
      },
      {
       "was": "état final",
@@ -23613,12 +23613,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Lohn ist bereits freigegeben",
-     "quelle": "src/modules/lohn/repository.js:614",
+     "quelle": "src/modules/lohn/repository.js:615",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/repository.js:627"
+      "clefQuelle": "src/modules/lohn/repository.js:628"
      },
      "endzustand": "la Freigabe est donnée une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà freigegeben"
     }
@@ -23639,7 +23639,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23814,7 +23814,7 @@
     "anker": [
      "lohn.sammelfreigabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:54 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:60 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben"
@@ -23905,7 +23905,7 @@
     "anker": [
      "lohn.sammelfreigabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:54 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:60 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben"
@@ -23954,7 +23954,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnfreigabe",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:195"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:196"
      },
      {
       "was": "état final",
@@ -23991,7 +23991,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnfreigabe",
-      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:195"
+      "clefQuelle": "src/modules/lohn/sammelfreigabe.js:196"
      },
      "endzustand": "chaque homme est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision (même file que lohnRepository), voit les lignes déjà freigegeben et n'écrit rien"
     }
@@ -24012,7 +24012,7 @@
     "anker": [
      "lohn.sammelfreigabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:54 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:60 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben"
@@ -42884,7 +42884,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1114 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -51295,7 +51295,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:310"
+    "quelle": "src/modules/ln/rechnungRepository.js:311"
    },
    "lesen": [
     {
@@ -51317,7 +51317,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:310"
+     "quelle": "src/modules/ln/rechnungRepository.js:311"
     }
    ],
    "deckt": [
@@ -51634,7 +51634,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:335"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:336"
      },
      {
       "was": "état final",
@@ -51671,7 +51671,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:335"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:336"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux refus (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -51730,7 +51730,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:376"
+    "quelle": "src/modules/ln/rechnungRepository.js:377"
    },
    "lesen": [
     {
@@ -51752,7 +51752,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:376"
+     "quelle": "src/modules/ln/rechnungRepository.js:377"
     }
    ],
    "deckt": [
@@ -52053,7 +52053,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:387"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:388"
      },
      {
       "was": "état final",
@@ -52090,7 +52090,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:387"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:388"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux clés (B01 et B02) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -52151,7 +52151,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:409"
+    "quelle": "src/modules/ln/rechnungRepository.js:410"
    },
    "lesen": [
     {
@@ -52173,7 +52173,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:409"
+     "quelle": "src/modules/ln/rechnungRepository.js:410"
     }
    ],
    "deckt": [
@@ -52480,7 +52480,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:420"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:421"
      },
      {
       "was": "état final",
@@ -52517,7 +52517,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:420"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:421"
      },
      "endzustand": "les deux clés (B01 et B02) portent leur état d'avant : la seconde écriture, sérialisée, relit la carte fraîche (l.398) avant de reposer sa clé, aucune des deux ne perd l'autre"
     }
@@ -55192,7 +55192,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55367,7 +55367,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55455,7 +55455,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55563,7 +55563,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1424 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55613,7 +55613,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/sammelfreigabe.js:267"
+    "quelle": "src/modules/lohn/sammelfreigabe.js:269"
    },
    "lesen": [
     {
@@ -55635,7 +55635,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/sammelfreigabe.js:267"
+     "quelle": "src/modules/lohn/sammelfreigabe.js:269"
     }
    ],
    "deckt": [
@@ -67137,7 +67137,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:362"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:363"
      },
      {
       "was": "état final",
@@ -67174,7 +67174,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:362"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:363"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux traces abgelehnt (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -71980,7 +71980,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1114 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -76554,7 +76554,7 @@
     "anker": [
      "lohn.sammelfreigabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:54 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:60 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben"

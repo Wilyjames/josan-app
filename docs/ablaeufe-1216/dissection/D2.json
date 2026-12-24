@@ -2597,7 +2597,7 @@
    "fichier_ligne": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
    "appels": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-    "src/modules/ln/rechnungRepository.js:420"
+    "src/modules/ln/rechnungRepository.js:421"
    ],
    "autres_lieux": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21 (appelant, lot ln1)"
@@ -2613,7 +2613,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
    "peutAussi": [
     "master",
     "chefin"
@@ -5367,8 +5367,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1172",
    "appels": [
     "src/modules/ln/hooks.js:1172",
-    "src/modules/ln/rechnungRepository.js:335",
-    "src/modules/ln/rechnungRepository.js:336"
+    "src/modules/ln/rechnungRepository.js:336",
+    "src/modules/ln/rechnungRepository.js:337"
    ],
    "ecrit": [
     {
@@ -5442,8 +5442,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1182",
    "appels": [
     "src/modules/ln/hooks.js:1182",
-    "src/modules/ln/rechnungRepository.js:362",
-    "src/modules/ln/rechnungRepository.js:363"
+    "src/modules/ln/rechnungRepository.js:363",
+    "src/modules/ln/rechnungRepository.js:364"
    ],
    "ecrit": [
     {
@@ -5536,8 +5536,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1231",
    "appels": [
     "src/modules/ln/hooks.js:1231",
-    "src/modules/ln/rechnungRepository.js:387",
-    "src/modules/ln/rechnungRepository.js:388"
+    "src/modules/ln/rechnungRepository.js:388",
+    "src/modules/ln/rechnungRepository.js:389"
    ],
    "ecrit": [
     {
@@ -5620,8 +5620,8 @@
    "appels": [
     "src/modules/ln/hooks.js:1253",
     "src/modules/ln/hooks.js:1294",
-    "src/modules/ln/rechnungRepository.js:286",
-    "src/modules/ln/rechnungRepository.js:287"
+    "src/modules/ln/rechnungRepository.js:287",
+    "src/modules/ln/rechnungRepository.js:288"
    ],
    "ecrit": [
     {
@@ -6161,9 +6161,9 @@
    "appels": [
     "src/modules/ln/rechnungInsPlan.js:134",
     "src/modules/ln/rechnungInsPlan.js:120",
-    "src/modules/ln/rechnungRepository.js:227",
     "src/modules/ln/rechnungRepository.js:228",
-    "src/modules/ln/rechnungRepository.js:70"
+    "src/modules/ln/rechnungRepository.js:229",
+    "src/modules/ln/rechnungRepository.js:71"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
@@ -6192,7 +6192,7 @@
     "ln.rechnungAufheben"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
    "peutAussi": [
     "master",
     "chefin"
@@ -6200,13 +6200,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:70",
+     "ou": "src/modules/ln/rechnungRepository.js:71",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:228",
+     "ou": "src/modules/ln/rechnungRepository.js:229",
      "quoi": "rechnung_zugeordnet / rechnung_manuell_zugeordnet (+ vermerk nach Abschluss)",
      "devrait": false
     },
@@ -6224,7 +6224,7 @@
     "erkannt": "src/modules/ln/rechnung.js:316 (classe vorschlag, calculée à l'affichage seulement)",
     "brancher": "un Wächter à l'import du registre (ou cron quotidien) qui calcule rechnungAbgleich sur toutes les semaines (vorschlaegeAndereWochen rechnung.js:382) et pousse les Vorschläge à confirmer"
    },
-   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:70) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
+   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:71) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -6243,7 +6243,7 @@
    "stufen": {
     "1": {
      "tut": "Le Vorschlag s'affiche dans RechnungAbgleich ; après le geste humain, la cloche part à chefin/projektmanager",
-     "pfad": "src/modules/ln/rechnungRepository.js:70"
+     "pfad": "src/modules/ln/rechnungRepository.js:71"
     },
     "2": {
      "tut": "Proposer le Vorschlag 1:1 dans Mein Zwilling",
@@ -6273,8 +6273,8 @@
    "appels": [
     "src/modules/ln/rechnungInsPlan.js:141",
     "src/modules/ln/rechnungInsPlan.js:142",
-    "src/modules/ln/rechnungRepository.js:415",
-    "src/modules/ln/rechnungRepository.js:416"
+    "src/modules/ln/rechnungRepository.js:416",
+    "src/modules/ln/rechnungRepository.js:417"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -6287,7 +6287,7 @@
    "declencheur": "geste:ln.rechnungBestaetigenMitPlan (écriture du plan refusée)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
    "peutAussi": [
     "master",
     "chefin"
@@ -6295,7 +6295,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:416",
+     "ou": "src/modules/ln/rechnungRepository.js:417",
      "quoi": "rechnung_zuordnung_zurueckgesetzt (ou aufgehoben / vorschlag_abgelehnt) avec motif « Plan nicht gespeichert: … »",
      "devrait": false
     },
@@ -6319,7 +6319,7 @@
     "erkannt": "src/modules/ln/rechnungInsPlan.js:123-38 (contrôle du retour) et :51 (catch)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:416) + erreur affichée",
+   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:417) + erreur affichée",
    "auto": {
     "klasse": "automatisch",
     "beleg": "src/modules/ln/rechnungInsPlan.js:138-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
@@ -20887,7 +20887,7 @@
    },
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:420",
+    "beleg": "src/modules/ln/rechnungRepository.js:421",
     "soll": "cloche à la chefin à l'encaissement"
    },
    "lot": "ln1"
@@ -21457,7 +21457,7 @@
    },
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:70",
+    "beleg": "src/modules/ln/rechnungRepository.js:71",
     "soll": ""
    },
    "stufe_kette": {
@@ -25963,16 +25963,16 @@
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:118"
+    "src/modules/ln/rechnungRepository.js:119"
    ],
    "raison": "abschlussRepository.istGeschlossen : lecture du verrou du mois (vermerk « nach Abschluss »), aucune écriture.",
    "lot": "ln3"
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:217",
-    "src/modules/ln/rechnungRepository.js:271",
-    "src/modules/ln/rechnungRepository.js:275"
+    "src/modules/ln/rechnungRepository.js:218",
+    "src/modules/ln/rechnungRepository.js:272",
+    "src/modules/ln/rechnungRepository.js:276"
    ],
    "raison": "lnRepository.list() injecté comme lecteur de state:ln pour la garde R9.",
    "lot": "ln3"
@@ -27803,12 +27803,12 @@
   },
   {
    "was": "Refus, retrait et retour arrière d'une Rechnungs-Zuordnung exigent un motif",
-   "beleg": "src/modules/ln/rechnungRepository.js:310, 372, 405",
+   "beleg": "src/modules/ln/rechnungRepository.js:311, 372, 405",
    "lot": "ln3"
   },
   {
    "was": "Mois de paie clos : la Zuordnung passe mais se note au Verlauf (« erlauben, aber verfolgen »)",
-   "beleg": "src/modules/ln/rechnungRepository.js:114-121",
+   "beleg": "src/modules/ln/rechnungRepository.js:115-121",
    "lot": "ln3"
   },
   {

@@ -26,6 +26,7 @@ src/modules/dokumentation/buch.js
 src/modules/dokumentation/buecher/_gemeinsam.js
 src/modules/dokumentation/buecher/einsatzleitung.js
 src/modules/dokumentation/buecher/fahrgemeinschaft.js
+src/modules/dokumentation/buecher/feldWorte.js
 src/modules/dokumentation/buecher/fuhrpark.js
 src/modules/dokumentation/buecher/koordination.js
 src/modules/dokumentation/buecher/kraftstoff.js

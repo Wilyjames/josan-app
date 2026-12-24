@@ -8386,7 +8386,7 @@
    ],
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:70"
+    "beleg": "src/modules/ln/rechnungRepository.js:71"
    },
    "weiter": [
     "D2.ln.zahlungseingang"
@@ -8582,7 +8582,7 @@
    ],
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:420"
+    "beleg": "src/modules/ln/rechnungRepository.js:421"
    },
    "weiter": [],
    "suite_hors": [],
@@ -20032,7 +20032,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fuehrerscheinLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:169"
    },
    "schritte": [
     {
@@ -20074,7 +20074,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle materialRueckgabeUeberfaellig im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:169"
    },
    "schritte": [
     {
@@ -20116,7 +20116,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle nachweisLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:169"
    },
    "schritte": [
     {
@@ -20166,7 +20166,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle fahrzeugTuevLaeuftAb im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:169"
    },
    "schritte": [
     {
@@ -20243,7 +20243,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Frist der Quelle betroffen (Schichten einer Frist) im Horizont 30 Tage (nur beim Rendern der Vorschau berechnet).",
-    "beleg": "src/lib/ketten/erneuerung.js:168"
+    "beleg": "src/lib/ketten/erneuerung.js:169"
    },
    "schritte": [
     {
@@ -24578,19 +24578,19 @@
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
-     "beleg": "src/modules/lohn/repository.js:584"
+     "beleg": "src/modules/lohn/repository.js:585"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
-     "beleg": "src/modules/lohn/repository.js:627"
+     "beleg": "src/modules/lohn/repository.js:628"
     },
     {
      "geste": "lohn.freigabeMelden",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/repository.js:645"
+     "beleg": "src/modules/lohn/repository.js:648"
     },
     {
      "geste": "lohn.freigabeSpiegeln",
@@ -24607,7 +24607,7 @@
    ],
    "endSignal": {
     "was": "Glocke lohn_freigabe an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:645"
+    "beleg": "src/modules/lohn/repository.js:648"
    },
    "weiter": [
     "DL.lohn.lohnExport",
@@ -24615,7 +24615,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.freigabeZuruecknehmen — Bei freigabeVeraltet (src/modules/lohn/repository.js:180, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen.",
+    "DL.lohn.freigabeZuruecknehmen — Bei freigabeVeraltet (src/modules/lohn/repository.js:181, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen.",
     "Monatsabschluss (abschluss.monatSchliessen) — Wenn alle Zeilen freigegeben sind, Monatsschließung vorschlagen.",
     "DL.lohn.abrechnungAblegen — Nach Freigabe Abrechnungsdatei erzeugen/ablegen und Mitarbeiter benachrichtigen.",
     "DL.lohn.nachweisAusgeben — Nach Freigabe Nachweis-PDF je Mitarbeiter vorschlagen (heute nur Sammel-PDF per Klick).",
@@ -24650,7 +24650,7 @@
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:291"
+     "beleg": "src/modules/lohn/sammelfreigabe.js:293"
     }
    ],
    "endSignal": {
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2824"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2845"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2357",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2378",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2048"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2454",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1974"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2475",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1995"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2572",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2593",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2233"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2072"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25060,7 +25060,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.freigabe — Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:180) – Hinweis an lohn anschließen."
+    "DL.lohn.freigabe — Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:181) – Hinweis an lohn anschließen."
    ],
    "niveau": {
     "regler": "keiner",
@@ -25194,14 +25194,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1114"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1135"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1114",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:906"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1135",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:925"
     },
     {
      "geste": "lohn.exportSpur",
@@ -25212,7 +25212,7 @@
    ],
    "endSignal": {
     "was": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:910"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:929"
    },
    "weiter": [
     "DL.dateien.lohnExportAblegen"
@@ -25400,8 +25400,8 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1305",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1326",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1326"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2798) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25714,31 +25714,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Mindestens zwei prüfbare, noch nicht freigegebene Zeilen im offenen Monat.",
-    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:29"
+    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:30"
    },
    "schritte": [
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1202",
-     "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1223",
+     "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1203",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1224",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
     },
     {
      "geste": "lohn.sammelPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:151"
+     "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
+     "beleg": "src/modules/lohn/sammelfreigabe.js:152"
     }
    ],
    "endSignal": {
     "was": "Toast „n Löhne freigegeben“",
-    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
+    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:54"
    },
    "weiter": [
     "DL.lohn.lohnExport"
