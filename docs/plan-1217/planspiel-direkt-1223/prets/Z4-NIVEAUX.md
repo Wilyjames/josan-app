@@ -16,7 +16,7 @@
 Abschluss et DATEV restent des propositions : ne rien régler.
 
 ## Ordre
-1. **D'abord un oui du Chef.** La fiche `docs/schalter/vernetzung-wirkung-1217.md` dit : `vernetzung:wirkung_lohn_1217` reste éteinte « manuell, auf Wunsch des Chefs ». Ce fichier n'est pas ce oui.
+1. **La décision d'allumer.** La fiche `docs/schalter/vernetzung-wirkung-1217.md` dit encore que `vernetzung:wirkung_lohn_1217` reste éteinte « auf Wunsch des Chefs ». COORD4 rapporte le 24.12 (02:25 UTC) : COORD2 a décidé que l'ordre du Chef du 23.12 remplace cela, et allume après l'avoir vue en staging. Je n'ai pas vu cet ordre moi-même ; COORD2 en répond et met la fiche à jour.
 2. Clés : `vernetzung:kette_1217` (déjà allumée), `vernetzung:wirkung_lohn_1217`, `zwilling:lohn_kette_1223`. Sans la deuxième, le serveur refuse le réglage (0A000).
 3. Les cinq réglages, par la Geschäftsführung (ci-dessous).
 
@@ -39,7 +39,7 @@ Porte utilisée, inchangée : `zwilling_ablauf_stufe_setzen(p_ablauf, p_stufe, p
 | pendant l'exécution (réservé, rien d'écrit) | rien n'est refait tout seul : après 5 minutes l'ordre passe à « unklar » et une personne regarde |
 
 « Zwilling » n'apparaît plus comme auteur. Sans droit Lohn, ou avant que la session ait son profil, rien n'est pris et le Ja attend. Les montants ou les personnes ont changé entre-temps : rien n'est libéré.
-**Quatre yeux des heures de bureau** : réglé par Z1 (« ses propres heures » refusées, l'ordre attend la session du Ja), prouvé par ses bancs, verts ici ; pas rejoué dans l'app par moi. Ce n'est pas un des cinq ordres.
+**Quatre yeux des heures de bureau** : réglé par Z1 (« ses propres heures » refusées, l'ordre attend la session du Ja), joué par Z1 dans l'app le 23.12 (`Z1-MEIN.md`), ses bancs sont verts ici ; je ne l'ai pas rejoué dans l'app. Ce n'est pas un des cinq ordres.
 
 ## Retour
 Un niveau 0 ou 1 par la même porte, ou la clé `vernetzung:wirkung_lohn_1217` éteinte : plus aucun départ.

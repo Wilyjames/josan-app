@@ -4,7 +4,7 @@ Branche `c4/zwilling-lohn-1224` @ 23e5743e235, base `c4/h98-suite-1224` @ abad7f
 
 ## Clés (COORD2 seul allume)
 1. `zwilling:lohn_kette_1223` : la feuille du Lohn-Monat, étape par étape. Seule, elle ne prépare aucun ordre.
-2. `vernetzung:wirkung_lohn_1217` : le Zwilling prépare les ordres. **Demande d'abord un oui du Chef** (éteinte sur son souhait), puis les cinq niveaux : `Z4-NIVEAUX.md`.
+2. `vernetzung:wirkung_lohn_1217` : le Zwilling prépare les ordres. Décision, ordre et cinq niveaux : `Z4-NIVEAUX.md`.
 
 ## Ce que ça fait
 - Cinq ordres attendent un Ja : Abzug Kraftstoff, Abzug Fuhrpark, Vorschuss, Klärung, Freigabe. Abschluss et DATEV restent des propositions.
