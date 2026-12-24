@@ -135,3 +135,77 @@ describe("eine Aufnahme mit dem Motor auf dem Gerät", () => {
     await vi.waitFor(() => expect(e2).toEqual(["fehler:geraet"]));
   });
 });
+
+// ─── Der zweite Hörer (josan:stimme_zweit_1224) ───────────────────────────────────────────────────────────────────
+import { zweifelt, auf16k, zweitLaden, ordreRichten, ZWEIT_SCHALTER } from "../../modules/assistent/stimmeGeraet.js";
+function zweitFalsch({ da = true, kann = true, text = "Plane Arvid am Montag von 6 bis 14 Uhr in Testdorf ein.", bricht = false } = {}) {
+  const z = { rufe: [], ton: null };
+  z.stand = async () => { z.rufe.push("stand"); return { kann, da, mb: 280, fehltMb: da ? 0 : 280 }; };
+  z.bereit = async () => { z.rufe.push("bereit"); return true; };
+  z.laden = async ({ onFortschritt }) => { z.rufe.push("laden"); if (onFortschritt) onFortschritt(1); return true; };
+  z.hoere = async ({ ton }) => { z.rufe.push("hoere"); z.ton = ton; if (bricht) throw new Error("x"); return { text }; };
+  return z;
+}
+const beide = () => schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an", [ZWEIT_SCHALTER]: "an" }));
+const LANG = "plane arvid am montag von sechs bis vierzehn uhr in testdorf ein";
+
+describe("der zweite Hörer hört lange Sätze nach", () => {
+  beforeEach(() => { schalterLeserSetzen(null); });
+
+  it("der Zweifel : ab acht Wörtern, oder wenn die Wörter unsicher sind ; kurze sichere Sätze nie", () => {
+    expect(zweifelt(LANG)).toBe(true); expect(zweifelt("wer arbeitet morgen")).toBe(false); expect(zweifelt("wer arbeitet morgen", 0.95)).toBe(false);
+    expect(zweifelt("wer arbeitet morgen", 0.6)).toBe(true); expect(zweifelt("ja", 0.3)).toBe(false); expect(zweifelt("")).toBe(false);
+  });
+  it("« Plan … ein » am Satzanfang war der Befehl « Plane … ein » ; sonst bleibt der Satz", () => {
+    expect(ordreRichten("Plan Arvid Brachfeld am Montag von 6 bis 14 Uhr in Testdorf ein.")).toBe("Plane Arvid Brachfeld am Montag von 6 bis 14 Uhr in Testdorf ein.");
+    expect(textAufbereiten("plan arvid am montag ein")).toBe("Plane arvid am montag ein"); expect(ordreRichten("Plane Arvid ein")).toBe("Plane Arvid ein");
+    expect(ordreRichten("Plan für morgen")).toBe("Plan für morgen"); expect(ordreRichten("Der Plan ist ein Entwurf")).toBe("Der Plan ist ein Entwurf"); expect(ordreRichten("")).toBe("");
+  });
+  it("der Ton wird auf 16 000 Hz gebracht", () => {
+    expect(auf16k(new Float32Array(4800).fill(0.5), 48000).length).toBe(1600); expect(auf16k(new Float32Array(4800).fill(0.5), 48000)[7]).toBeCloseTo(0.5);
+    expect(auf16k(new Float32Array(4410), 44100).length).toBe(1600); expect(auf16k(new Float32Array(160), 16000).length).toBe(160);
+  });
+  it("langer Satz am Rechner : das Mikrofon geht zu, der Satz von Vosk steht im Feld, der zweite Hörer gibt den endgültigen Satz", async () => {
+    beide(); const { w, sprich, spur } = welt(); const g = geraetFalsch(), z = zweitFalsch(); const texte = [], zust = [], enden = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), onZustand: (x, m) => zust.push([x, m && m.text]), onEnde: (x) => enden.push(x), w, geraet: g, zweit: z });
+    await vi.waitFor(() => expect(g.rufe).toContain("hoerer")); await vi.waitFor(() => expect(z.rufe).toContain("bereit"));
+    for (let i = 0; i < 12; i++) sprich(4096);   // eine Sekunde Ton
+    g.o.onText(LANG, { sicher: 0.9 });
+    expect(spur.stop).toHaveBeenCalled(); expect(zust.at(-1)).toEqual(["genauer", "Plane arvid am montag von 6 bis 14 Uhr in testdorf ein"]); expect(texte).toEqual([]); expect(enden).toEqual([]);
+    await vi.waitFor(() => expect(enden).toEqual(["ende"]));
+    expect(texte).toEqual([["Plane Arvid am Montag von 6 bis 14 Uhr in Testdorf ein.", true]]); expect(z.ton.length).toBe(16380);   // 12 × 4096 bei 48 000 Hz → 16 000 Hz
+  });
+  it("kurzer sicherer Satz : der zweite Hörer wird nicht gefragt ; fällt er aus, gilt der Satz von Vosk", async () => {
+    beide(); const a = welt(), g = geraetFalsch(), z = zweitFalsch(); const texte = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), w: a.w, geraet: g, zweit: z });
+    await vi.waitFor(() => expect(g.rufe).toContain("hoerer")); await vi.waitFor(() => expect(z.rufe).toContain("bereit")); a.sprich(); g.o.onText("wer arbeitet morgen", { sicher: 0.97 });
+    expect(texte).toEqual([["Wer arbeitet morgen", true]]); expect(z.rufe).not.toContain("hoere");
+    const b = welt(), g2 = geraetFalsch(), z2 = zweitFalsch({ bricht: true }); const t2 = [], e2 = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => t2.push([t, e]), onEnde: (x) => e2.push(x), w: b.w, geraet: g2, zweit: z2 });
+    await vi.waitFor(() => expect(g2.rufe).toContain("hoerer")); await vi.waitFor(() => expect(z2.rufe).toContain("bereit")); for (let i = 0; i < 12; i++) b.sprich(4096); g2.o.onText(LANG);
+    await vi.waitFor(() => expect(e2).toEqual(["ende"])); expect(t2).toEqual([["Plane arvid am montag von 6 bis 14 Uhr in testdorf ein", true]]);
+  });
+  it("noch nicht geladen : nichts wird still geladen ; der Schirm bekommt das Angebot, der Satz geht mit Vosk ; Schalter AUS : der zweite Hörer wird nie berührt", async () => {
+    beide(); const a = welt(), g = geraetFalsch(), z = zweitFalsch({ da: false }); const texte = [], zust = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => texte.push([t, e]), onZustand: (x, m) => zust.push([x, m && m.mb]), w: a.w, geraet: g, zweit: z });
+    await vi.waitFor(() => expect(g.rufe).toContain("hoerer")); await warte(); a.sprich(); g.o.onText(LANG);
+    expect(zust).toContainEqual(["zweit_fehlt", 280]); expect(texte.at(-1)[1]).toBe(true); expect(z.rufe).toEqual(["stand"]);
+    expect(await zweitLaden({ zweit: z })).toBe(true); expect(z.rufe).toContain("laden");
+    an(); const b = welt(), g2 = geraetFalsch(), z2 = zweitFalsch(); const t2 = [];
+    diktierenGeraet({ sprache: "de", speicher: speicher(true), onText: (t, e) => t2.push([t, e]), w: b.w, geraet: g2, zweit: z2 });
+    await vi.waitFor(() => expect(g2.rufe).toContain("hoerer")); b.sprich(); g2.o.onText(LANG); expect(t2.at(-1)).toEqual(["Plane arvid am montag von 6 bis 14 Uhr in testdorf ein", true]); expect(z2.rufe).toEqual([]);
+    expect(await zweitLaden({ zweit: z2 })).toBe(false);
+  });
+});
+
+describe("was die App für den zweiten Hörer ausliefert", () => {
+  it("alle Teile da, keiner über 25 MiB, die Liste stimmt ; das Programm fabriziert keinen Code und ruft keinen fremden Server", async () => {
+    const fs = await import("node:fs"), path = await import("node:path"), { createHash } = await import("node:crypto"), { LISTE } = await import("../../lib/stimme/zweit-liste.js");
+    const O = path.join(process.cwd(), "public", "stimme", LISTE.version); let summe = 0;
+    for (const t of [LISTE.motor, LISTE.kleber, ...LISTE.teile]) { const b = fs.readFileSync(path.join(O, t.datei)); expect(b.length).toBe(t.bytes); expect(b.length).toBeLessThanOrEqual(25 * 1024 * 1024); expect(createHash("sha256").update(b).digest("hex")).toBe(t.sha); if (/^teil/.test(t.datei)) summe += b.length; }
+    expect(summe).toBe(LISTE.dateien.reduce((n, d) => n + d.bytes, 0)); expect(LISTE.dateien.map((d) => d.name)).toContain("onnx/decoder_model_merged_quantized.onnx");
+    const prog = fs.readFileSync(path.join(O, LISTE.motor.datei), "latin1"); expect(prog).not.toMatch(/new Function\(|[^.\w]eval\(/);
+    expect(fs.readFileSync(path.join(process.cwd(), "scripts/stimme/zweit-arbeiter.js"), "utf8")).toMatch(/allowRemoteModels = false[\s\S]*self\.fetch = /);
+    expect(fs.readFileSync(path.join(O, "LIZENZ.txt"), "utf8")).toMatch(/Whisper[\s\S]*MIT[\s\S]*Apache/);
+  });
+});
