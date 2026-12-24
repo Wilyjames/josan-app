@@ -9,3 +9,9 @@ export function ausfallVorbei(e, jetzt = new Date()) {
   const m = /^\d{4}-\d{2}-\d{2}/.exec(String(e.tag || e.frist || "")), heute = berlinTag(new Date(jetzt));
   return Boolean(m && heute && m[0] < heute);
 }
+
+/** La même liste, ces cas-là à la fin, l'ordre gardé ; sans aucun d'eux, le même tableau. */
+export function vorbeiZuletzt(liste, jetzt = new Date()) {
+  if (!Array.isArray(liste) || !liste.some((e) => ausfallVorbei(e, jetzt))) return liste;
+  return [...liste.filter((e) => !ausfallVorbei(e, jetzt)), ...liste.filter((e) => ausfallVorbei(e, jetzt))];
+}
