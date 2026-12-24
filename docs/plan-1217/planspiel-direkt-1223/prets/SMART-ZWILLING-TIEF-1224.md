@@ -184,6 +184,13 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 6 | Le plan B suit le niveau réglé : 3 = carte « Ja » ; 4 = annoncé, puis fait, puis rendu compte. Niveau lu, jamais écrit |
 | 7 | Les pas prêts mais jamais lancés : la liste au Chef, avec pour chacun ce qui le lancerait ; rien n'est branché sans son mot |
 
+**T3, lot 3 · prêt le 24.12. à 18:44, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha c571cac634f, clé `zwilling:nacht_woche_1224` (éteinte ; ne compte que si `zwilling:nacht_probe_1224` est « an »), fiche `docs/schalter/zwilling-nacht-woche-1224.md`.
+- Lage, sous la phrase de demain : « In den 6 Tagen danach: 50 Ersatzpläne bereit, 8 Ausfälle von Hand zu regeln. » « Ansehen » : un jour par ligne (« Mo., 28.12. · 11 bereit · 2 von Hand ») ; seules les pannes sans solution entière sont nommées.
+- Même calcul : pour chaque jour, l'appel de demain (`probeRechnen` → SIMKERN) ; un essai tient l'égalité jour par jour.
+- Mesuré au banc dans l'app montée (monde inventé, `scripts/zwilling-nacht-1224/messen.mjs`) : 0,35 à 1,95 s de calcul par jour, dans le Worker, hors du fil de l'écran ; sept jours : environ 8,5 s. Pendant le calcul, aucune lecture ni écriture de plus sur le serveur pour lui (les appels vus sont ceux de l'app ouverte).
+- Essais : 50 dans `src/modules/zwillingNacht` (7 neufs). Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-woche.png`, `*-woche-zu.png`.
+- Pas fait : la semaine n'est pas gardée en mémoire de l'appareil (recalculée à chaque ouverture de la Lage) ; la prévision gardée pour T6 ; la nuit sur le serveur.
+
 **Lot 5 · prêt le 24.12. à 18:29, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha 033529f5762, clé `zwilling:autopilot_bericht_1224` (éteinte), fiche `docs/schalter/zwilling-autopilot-bericht-1224.md`.
 - Lage, sous la ligne des Ersatzpläne : « Der Zwilling hat heute 3 Schritte allein erledigt. 1 weiterer nach einem Ja. 1 ist angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 1 ist nicht gelungen. » « Ansehen » : chaque pas avec son heure et son résultat relu, l'annoncé d'abord avec l'heure de fin de l'Einspruch ; « Zur Steuerung » ouvre la Zwilling-Steuerung, où Rückgängig existe déjà.
 - Un seul compte : les traces de la ville (`ville-autopilot/spuren.js spurenVon`) par ses portes (`MOTOR_LESER`). Un essai tient l'égalité des nombres. Moteur du Netz et ordres des domaines sont dans la même liste.
