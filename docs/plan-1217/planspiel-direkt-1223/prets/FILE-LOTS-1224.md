@@ -6,6 +6,8 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
+
+- **ORDRE DU CHEF** : e4b06f789d21cd927fbfa733657ea3f678957bf7 | c4/bureau-tete-c-1224 (h195, sur h176 ; remplace 155e0d809b7, 953a83997fc, 4fe5c742190, 3f80f62895e, f5afe7c26bf, 2caac606744 et c597a0bc2b8) | Bureau sans boîtes : les listes sont entières, « Zurücksetzen » et « Nachfassen » avant l'information, Zwilling-Steuerung avec ses onglets, Finanzen avec la carte en haut, Fristketten de la Lage entières | aucune clé, aucune migration | environ 18 500 essais verts, un rouge déjà en production (ma-optionen-1219) ; hauteurs comparées au 22.12. à 1440 et 360
 - **DEVANT TOUT (h198)** : 369099f699fc31fe4d96a537b5e76346541ae8a5 | c4/h110-ln-uhrzeit-plan-1224 (production h176 réunie, remplace 69aebacb263 et 6bb58787d4c) | LN préparés d'Offenbach : « Uhrzeit aus dem Wochenplan · Übernehmen » sur la carte et dans le LN, avec « Rückgängig » ; « Plan seither geändert », ligne par ligne ; « Kommen noch » rouvert | — | —
 - 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 - e3a244494f693df9e559d6c1c7fbc135457af06d | c4/lot-ja-recht-1224 | « Ja » à un ordre : le droit se vérifie d'abord, un compte sans droit n'apprend plus rien de l'ordre (rien de visible pour le Chef) | 20261224001700, seule (supabase/migrations) ; attendre « kein warning » | —
