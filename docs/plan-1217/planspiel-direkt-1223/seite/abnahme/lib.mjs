@@ -1,6 +1,6 @@
 // Gemeinsames Werkzeug der Abnahme-Proben (Audit V2, Seite 8). Jede Probe: node abnahme/test-0X.mjs [datei.html]
 // Zwei Größen: 1440×900 und 390×844. Jedes Bild trägt unten die Fassung (am Telefon als Streifen). Bilder: abnahme/bilder/<test>-<breite>-<nn>-<name>.png
-import { createRequire } from 'node:module'; import path from 'node:path'; import fs from 'node:fs'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module'; import path from 'node:path'; import fs from 'node:fs'; import zlib from 'node:zlib'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 export const HIER = path.dirname(fileURLToPath(import.meta.url)), WURZEL = path.dirname(HIER);
 // PS_NUR=1440 oder PS_NUR=390: nur diese eine Größe (zwei kurze Läufe nebeneinander statt eines langen). Das Ergebnis steht dann in <test>.<breite>.teil.json und wird mit dem anderen Teil zusammengelegt.
@@ -10,7 +10,9 @@ const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [3
 // Und an der DIREKTEN Seite, so wie sie in der App steht (App → Bühne direkt.html → stadt.html). Die Daten kommen als Nachricht der App, die Uhr des Browsers steht auf der Zeit der Lesung:
 //   PS_DIREKT=<ordner-oeffentlich> PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 /** Der Name auf dem Bildschirm und sein Wesfall (name.py): Eine Probe, die einen Satz mit dem Namen sucht, nimmt ihn von hier. */
-export const NAME = (m => (m ? [m[1], m[2]] : ['', '']))(fs.existsSync(path.join(WURZEL, 'name.py')) && /WORT, WESFALL = '([^']+)', '([^']+)'/.exec(fs.readFileSync(path.join(WURZEL, 'name.py'), 'utf8')));
+export const NAME = (m => (m ? [m[1], m[2]] : ['', '']))(fs.existsSync(path.join(WURZEL, 'name.py')) && /WORT, WESFALL(?:, WEN)? = '([^']+)', '([^']+)'/.exec(fs.readFileSync(path.join(WURZEL, 'name.py'), 'utf8')));
+/** Ein Satz der Quellen („im Planspiel“), so wie er gebaut dasteht: mit dem Namen und dem richtigen Artikel aus name.py. Die Probe schreibt also nie einen eigenen Satz über den Namen. */
+export const mitName = t => execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import name; sys.stdout.write(name.setzen(sys.argv[2]))', WURZEL, t], { encoding: 'utf8' });
 const DIREKT = process.env.PS_DIREKT || '', APP_URL = DIREKT ? '' : process.env.PS_APP_URL || '', APP_DATEN = APP_URL || DIREKT ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
 export const direktDa = !!DIREKT;
 /** In der App heißt die „Kopie“ des Entwurfs „Lesung“ (direkt-bauen.py, WORTE). Diese Proben vergleichen mit den Sätzen des Hefts: Hier kommen die Worte der Seite zurück in die der Kopie. */

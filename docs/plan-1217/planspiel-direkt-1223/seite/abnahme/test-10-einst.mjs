@@ -1,7 +1,7 @@
 // Abnahme 10 · Alle Einstellungen: Jeder Wert hat seine Herkunft und seinen Standard. Was fehlt, wird mit dem Standard gefüllt.
 // Die Stufen sagen, was der Zwilling allein macht. Erwartet: Alle Zahlen stimmen mit den gelesenen Daten überein, die Probe rechnet neu,
 // „Zurück“ stellt alles wieder her, wer nicht einstellen darf, sieht nur.
-import { probe, NAME } from './lib.mjs';
+import { probe, mitName } from './lib.mjs';
 const T0 = () => document.getElementById('tafelR').innerText;
 const gut = await probe('test-10', process.argv[2], async (T) => {
   await T.tu('profil:gf'); await T.tu('einstAlle:0', 500);
@@ -10,7 +10,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   // A · Überblick (Standard zuerst: Was in der App leer ist, füllt der Entwurf mit dem Standard)
   T.pruefe('Alle Einstellungen: Katalog und Aufgaben zusammen', D.z.n === D.regler + 2 * D.kat && D.t.includes(de(D.z.n) + ' Einstellungen'), de(D.z.n));
   T.pruefe('Von allein + von der Leitung + in der App leer = alle', D.z.auto + D.z.hand + D.z.fehlt0 === D.z.n && D.z.fehlt0 === D.fehlt, `${D.z.auto} + ${D.z.hand} + ${D.z.fehlt0}`);
-  T.pruefe('Standard zuerst: Der Entwurf füllt die leeren Werte der App mit dem Standard und sagt es', D.z.fehlt === 0 && D.z.gefuellt === D.fehlt && D.z.stdN === D.fehlt && D.t.includes('Alle haben einen Wert') && D.t.includes(`${D.fehlt} davon füllt das ${NAME[0]} mit dem Standard`) && D.t.includes('In der App sind sie noch leer') && (D.t.match(/in der App noch leer/g) || []).length >= D.fehlt, D.fehlt + ' mit dem Standard gefüllt');
+  T.pruefe('Standard zuerst: Der Entwurf füllt die leeren Werte der App mit dem Standard und sagt es', D.z.fehlt === 0 && D.z.gefuellt === D.fehlt && D.z.stdN === D.fehlt && D.t.includes('Alle haben einen Wert') && D.t.includes(`${D.fehlt} davon ${mitName('füllt das Planspiel mit dem Standard')}`) && D.t.includes('In der App sind sie noch leer') && (D.t.match(/in der App noch leer/g) || []).length >= D.fehlt, D.fehlt + ' mit dem Standard gefüllt');
   T.pruefe('Jeder fehlende Wert hat einen Vorschlag für den Standard', await T.js(() => EINST.Z.fehlt.every(f => f[3] && f[4] && f[5])));
   const L = Object.fromEntries(D.laeuft);
   T.pruefe('Die Stufen: dieselben Zahlen wie das Pult der App', D.b.allein === L['Handelt allein, mit Einspruchsfrist und Rückgängig'] && D.b.ja === L['Bereitet vor und wartet auf Ja'] && D.b.vorschlag === L['Bereitet einen Vorschlag vor'] && D.b.signal === L['Signal: ein Mensch handelt'] && D.b.aus + D.b.lohn === L['Ausführer für diesen Bereich aus: nur Signal'], JSON.stringify(D.b));
@@ -33,7 +33,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   T.pruefe('Beides steht im Protokoll der Probe', E.prot === prot0 + 2);
   const fi = await T.js(() => EINST.Z.r.findIndex(r => r[0] === EINST.Z.fehlt[1][0]));
   await T.tu('eAuf:r' + fi, 400);
-  T.pruefe('Die Zeile erklärt: in der App leer, im Entwurf der Standard, mit Grund', await T.hat('#tafelR', 'Im ' + NAME[0]) && await T.hat('#tafelR', 'In der App steht kein Wert') && await T.hat('#tafelR', 'Vorschlag für den Standard'));
+  T.pruefe('Die Zeile erklärt: in der App leer, im Entwurf der Standard, mit Grund', await T.hat('#tafelR', mitName('Im Planspiel')) && await T.hat('#tafelR', 'In der App steht kein Wert') && await T.hat('#tafelR', 'Vorschlag für den Standard'));
   await T.hin('#tafelR .ez.auf', 'start'); await T.bild('standard-gefuellt');
   await T.tu(`eDreh:${fi}:1`, 400);
   T.pruefe('Ein eigener Wert in der Probe steht neben dem, was vorher galt', await T.hat('#tafelR', 'In der Probe') && await T.hat('#tafelR', 'statt ohne Frist') && await T.js(() => Object.keys(EINST.P.w).length === 1));

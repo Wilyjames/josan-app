@@ -249,7 +249,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   T.pruefe('D37 „Rechte“: Stufen, Bereiche, Schalter (Geld ist aus), Grenzen des Motors, Lohn', /Die Stufen/.test(t0) && /Nach Bereich/.test(t0) && /Schalter aus/.test(t0) && /Einspruchsfrist\s*24 Std\./.test(t0.replace(/\n/g, ' ')) && /höchstens 25/.test(t0) && /Lohn bleibt außen/.test(t0));
   await bild('autopilot-rechte');
   await bild('autopilot-schalter-und-grenzen', '#tafelR .teil:nth-child(4)');
-  T.pruefe('D38 Nichts wird gespeichert, keine Nachricht geht hinaus: Das steht da', await T.js(() => { act('apT:0'); return /(In diesem Entwurf wird nichts gespeichert|Im \S+ wird nichts gespeichert|Das \S+ ändert in der App nichts)\. Es geht keine Nachricht hinaus\. Lohn bleibt geschlossen/.test(document.getElementById('tafelR').innerText); }));
+  T.pruefe('D38 Nichts wird gespeichert, keine Nachricht geht hinaus: Das steht da', await T.js(() => { act('apT:0'); return /(In diesem Entwurf wird nichts gespeichert|Im (\S+ )?\S+ wird nichts gespeichert|(Das|Der) (\S+ )?\S+ ändert in der App nichts)\. Es geht keine Nachricht hinaus\. Lohn bleibt geschlossen/.test(document.getElementById('tafelR').innerText); }));
   const netz = await T.fremd();
   T.pruefe('D39 Kein Zugriff auf das Netz' + (direktDa ? ' außer den Dateien der Seite' : ''), netz === 0, netz + ' Anfragen');
 });
