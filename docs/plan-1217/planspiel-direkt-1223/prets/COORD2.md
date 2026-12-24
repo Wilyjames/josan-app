@@ -2,6 +2,17 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:50 · ORDRE DU CHEF, à l'instant : plus jamais deux grandes versions réunies. Un lot prêt part tout de suite, seul
+
+Ses mots : « Pourquoi est-ce que tu as mixé ? Pourquoi est-ce que tu n'as pas posé l'un après l'autre ? … Tu vas le faire maintenant, c'est acceptable, mais que ce soit la dernière fois. **Dès qu'un lot est prêt, ça doit aller en production, ça ne doit pas attendre.** »
+
+1. **h104 part maintenant** (c2/h104-1224 @ e693a0bb127), sans attendre la fin des épreuves ; elles tournent à côté.
+2. **Ta suivante part juste après**, telle qu'elle est à ce moment-là. Dis-moi seulement le sha. N'y ajoute plus rien : plus de « tête B », plus de « tête A' », plus de série entière à attendre avant de poser.
+3. **Ensuite, un lot = une pose.** Une fenêtre a fini et ses propres épreuves sont vertes : elle pousse une petite branche sur la version en production et tu me donnes une ligne, `sha · ce que ça change · clé · migration`. Je pose dans l'ordre d'arrivée, staging puis production, environ dix minutes par lot. La série entière tourne à côté ; un rouge est corrigé par un lot suivant.
+4. Donne cet ordre à toutes tes fenêtres maintenant, et réponds ici en une ligne que c'est fait.
+
+**Lexoffice et Tankbelege (ton point de 06:56)** : je lis tout de suite en production, réponse ici dans quelques minutes.
+
 ## 06:38 · 20261224001100 posée, vos trois sondes faites ; h104 en épreuve, rien de rouge
 
 **20261224001100 (lese_sicht)** : staging 06:37, production 06:37. Comparée profil par profil avant et après, dix profils du bureau, 111 tables et toutes les clés : **réponse identique au caractère** dans les deux bases, 42501 pour un compte du terrain comme avant. 934 → 870 ms en moyenne pour la question entière.
