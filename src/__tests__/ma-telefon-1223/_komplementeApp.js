@@ -29,6 +29,9 @@ export const MA_TELEFON_APP = Object.freeze([
   ["ehrlichZeigen(msg,type,(msg,type)=>{   /* 24.12 : « fertig » erst, wenn der Server es hat (lib/ehrlicherToast1224.js) */", ""],
   ["TOAST_MS[type]||TOAST_MS.ok);});},[]);", "TOAST_MS[type]||TOAST_MS.ok);},[]);"],
   [' <WartetAufNetz schluessel="state:antraege" id={a.id} klasse="wchip amber" wort="noch nicht beim Server"/>', ""],
+  // MA-TELEFON (24.12) : le bouton de chaque chose qui attend le Mitarbeiter (maHeute/knoepfe1224.js, zwilling:loest_alles_1224) ; ici seulement les portes de l'app
+  ['import { knopfHostSetzen } from "../modules/maHeute/knoepfe1224.js"; ', ""],
+  [" knopfHostSetzen({welt:wilyWelt,tueren:wilyTueren,psaq,setPsaq,name,tab:setTab});", ""],
 ].map((p) => Object.freeze(p)));
 /** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
 const ZWISCHEN = [

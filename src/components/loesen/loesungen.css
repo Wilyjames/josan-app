@@ -1,0 +1,14 @@
+/* 25.12.2026 · DER ZWILLING LÖST auf den Seiten der App : nur, was ../../modules/smart/loesen1224.css nicht zeichnet — ein Feld unter dem Knopf, die Wahl, die Gründe. */
+.loes .loes-feld { display: grid; gap: 10px; margin: 0; padding: 12px; border: 1px solid color-mix(in srgb, var(--tinte) 12%, transparent); border-radius: 8px; }
+.loes .loes-feld label { display: grid; gap: 4px; margin: 0; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--tx-muted); }
+.loes .loes-feld :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 40px; margin: 0; box-sizing: border-box; }
+.loes .loes-feld .datum-feld { width: 100%; }
+.loes .loes-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.loes .loes-wahl { display: grid; gap: 6px; }
+.loes .loes-wahl button.loes-weg { display: grid; gap: 0; justify-items: start; width: 100%; padding: 8px 12px; text-align: left; white-space: normal; }
+.loes .loes-wahl small { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+.loes .loes-offen { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+.loes .loes-offen b { font-weight: 600; color: var(--tinte); }
+.loes-ganz { display: grid; gap: 8px; }
+.loes-ganz > .loes.loes { margin-block: 0; }
+@media screen and (max-width: 640px) { .loes .loes-feld :is(input, select, textarea) { min-height: 44px; font-size: 16px; } }

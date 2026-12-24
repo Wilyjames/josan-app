@@ -1,0 +1,17 @@
+/* Der Kontrollbogen in der App (Z3, 24.12.2026) : Luft über jeder Überschrift, die Bewertung unter ihrem Punkt, jedes Feld über die ganze Breite des Telefons. */
+.kvb-erf.kvb-erf{display:flex;flex-direction:column;gap:.75rem}
+.kvb-erf.kvb-erf>h4{margin:.75rem 0 0;line-height:1.35}
+.kvb-erf.kvb-erf>h4:first-child{margin-top:0}
+.kvb-erf.kvb-erf>.btn-ghost{align-self:flex-start}
+.kvb-erf.kvb-erf>.kvb-e-label{display:grid;gap:.375rem;line-height:1.35}
+.kvb-erf.kvb-erf .kvb-liste{gap:1rem}
+.kvb-erf.kvb-erf .kvb-liste img{border-radius:.5rem;object-fit:cover}
+@media (max-width:40rem){
+ .kvb-erf.kvb-erf .kvb-liste>li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding-left:.75rem}
+ .kvb-erf.kvb-erf .kvb-liste>li>*{grid-column:1/-1;min-width:0;width:100%}
+ .kvb-erf.kvb-erf .kvb-liste .kvb-wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .kvb-erf.kvb-erf .kvb-liste .kvb-wahl:empty{display:none}
+ .kvb-erf.kvb-erf .kvb-liste>li>:is(label,button).btn-ghost{grid-column:auto;justify-content:center;min-height:2.75rem;white-space:normal;text-align:center}
+ .kvb-erf.kvb-erf .kvb-liste>li>.btn-ghost:only-of-type{grid-column:1/-1}
+ .kvb-erf.kvb-erf>.btn-ghost{align-self:stretch;justify-content:center;min-height:2.75rem}
+}

@@ -16,7 +16,7 @@ export const QUELLEN = {
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
     return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
   },
-  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f34), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
+  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f18), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
   async statistikZeit(ctx, f) {
     const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const [{ geldZeit }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
@@ -27,7 +27,7 @@ export const QUELLEN = {
     const [{ sGetStand }, { mitMietpreisen }] = await Promise.all([import("../../../../lib/storage.js"), import("../../../statistik/mietpreise1224.js")]);
     const { wert, gefallen } = await sGetStand("state:material", null); if (wert == null && gefallen) return null;
     const { miete } = await mitMietpreisen(wert || {});
-    return (Array.isArray(miete) ? miete : []).filter(Boolean).map((m) => ({ id: m.id, bezeichnung: m.bezeichnung, menge: m.menge, beginn: m.beginn, rueckgabeIst: m.rueckgabeIst, preisArt: m.preisArt, preis: m.preis, status: m.status, deletedAt: m.deletedAt, archiv: m.archiv ? { art: m.archiv.art, am: m.archiv.am } : null, nebenkosten: (Array.isArray(m.nebenkosten) ? m.nebenkosten : []).filter((n) => n && n.art !== "kaution").map((n) => ({ art: n.art, betrag: n.betrag })) }));
+    return (Array.isArray(miete) ? miete : []).filter(Boolean).map((m) => ({ id: m.id, bezeichnung: m.bezeichnung, menge: m.menge, beginn: m.beginn, rueckgabeIst: m.rueckgabeIst, rueckgabeGeplant: m.rueckgabeGeplant, baustelle: m.baustelle, preisArt: m.preisArt, preis: m.preis, status: m.status, deletedAt: m.deletedAt, archiv: m.archiv ? { art: m.archiv.art, am: m.archiv.am } : null, nebenkosten: (Array.isArray(m.nebenkosten) ? m.nebenkosten : []).filter((n) => n && n.art !== "kaution").map((n) => ({ art: n.art, betrag: n.betrag })) }));
   },
   /** Was angelegt ist und noch keinen Betrag hat (kostenFehlen1224.js) ; der Server gibt jedem Konto nur seine Zeilen. */
   async kostenFehlen(ctx) { const { kostenFehlenLesen } = await import("../../../statistik/kostenFehlenLesen1224.js"); const l = await kostenFehlenLesen({ drole: ctx && ctx.drole }); return l.length && l.every((b) => b.stand === "ungelesen") ? null : l; },

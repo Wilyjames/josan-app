@@ -216,6 +216,8 @@ describe("C2-RECETTE-POSE-N · essai pose n · clés c2 + pose m AN ensemble · 
         const { page, fehler, anfragen } = await oeffnen({ breite, dunkel });
         await page.evaluate(([s, d]) => window.__zeigen(s, d), [szene, drole]);
         await page.waitForTimeout(400);
+        // JUMEAU-2 25.12 : l'écran se charge à la demande ; sur une machine chargée, 400 ms ne suffisent pas. La direction attend ses zones, qui restent exigées plus bas.
+        if (drole === "chefin") await page.waitForFunction((z) => z.every((x) => document.querySelector(x.startsWith("pilot=") ? `[data-pilot="${x.slice(6)}"]` : `[data-anker="${x}"]`)), zonen, { timeout: 15000 }).catch(() => {});
         const r = await page.evaluate(({ telefon, nurLeitung }) => {
           const w = document.getElementById("wurzel");
           for (const d of w.querySelectorAll("details")) d.open = true;

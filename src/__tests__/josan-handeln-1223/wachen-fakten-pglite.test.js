@@ -1,6 +1,6 @@
 // S2-HANDELN (23.12.2026) — 20261223304000 sur un vrai Postgres (PGlite), comptes et données inventés : TÜV, Nachweis, Mindestbestand,
 // Bestätigung. Sonne une fois, seulement pour du neuf ; droit relu ; pièce médicale jamais ; durée d'un passage vide mesurée.
-import { it, expect, beforeAll, afterAll } from "vitest";
+import { it, expect, beforeAll, afterAll } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { writeFileSync } from "node:fs";
 import { welt, schalter, rpcAls, code, glocken, sqlDatei, KLE } from "./_welt.js";
 
@@ -8,7 +8,7 @@ const DATEI = "20261223304000_josan_wachen_fakten_1223";
 let db;
 const takt = async (iso = null) => (await db.query("select public.josan_wachen_pruefen(coalesce($1::timestamptz, now())) n", [iso])).rows[0].n;
 const setze = async (key, wert) => { await db.query("select set_config('josan.intern', 'on', false)"); await db.query("insert into public.app_state (key, value, updated_at) values ($1, $2, now()) on conflict (key) do update set value = excluded.value, updated_at = now()", [key, JSON.stringify(wert)]); };
-const inTagen = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const inTagen = (n) => berlinTagPlus(berlinTag(new Date()), n); const de = (iso) => iso.split("-").reverse().join(".");
 const texte = async (wer) => (await glocken(db, wer, "assistent_wache")).map((g) => g.text);
 const tom = (n, a) => rpcAls(db, "tom")(n, a); const eva = (n, a) => rpcAls(db, "eva")(n, a);
 const offen = async (wer) => (await rpcAls(db, wer)("josan_dauer_lage")).wachen.map((w) => w.id);

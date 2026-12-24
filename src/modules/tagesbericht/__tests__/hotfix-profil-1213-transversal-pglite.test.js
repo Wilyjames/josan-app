@@ -207,6 +207,7 @@ const CLIENT_DROLES = [
   "src/modules/v2/ansicht/tausch/tauschVerlaufEcht.js",   // le premier de ses profils qui a le droit de lire les échanges
   "src/modules/v2/teamUnterkunft1219/namen.js", "src/modules/v2/teamUnterkunft1219/teamZeitraum.js",   // la règle des noms : un de ses profils peut les lire
   "src/modules/zwillingNeu/kern/teile.js",   // une lecture d'avant un changement de profil n'est pas prise pour la sienne
+  "src/modules/v2/ansicht/zwilling/bueroVorschlag1224.jsx",   // revue Z1 (25.12.2026) : VISIBILITÉ du bouton « Ja, so einstellen » (Geschäftsführung ou Administrator parmi ses profils) ; le serveur juge le geste
   "src/modules/v2/pilot/profilTor.js",   // porte Pilot (F33) : vrai si UN profil du compte passe
 ];
 function clientDateien(dir = path.join(CWD, "src"), out = []) {
