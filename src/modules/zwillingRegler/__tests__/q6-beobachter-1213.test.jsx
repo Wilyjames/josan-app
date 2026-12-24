@@ -92,9 +92,11 @@ describe("① bis — rien en route, mais des heures déduites d'un LN", () => {
 });
 
 describe("② sans base, aucun chiffre", () => {
-  it("trop peu de Schichten mûres : zu_wenig_verlauf", () => {
-    const liste = [...Array.from({ length: BEOBACHTER_MINDEST - 1 }, () => s(100, { durch: true, durchNach: 3 })), s(1)];
-    const z = beobachterSchaetzen(liste, { jetzt: JETZT, gelesen: { durch: true, ln: false } }).zeilen[0];
+  it("aucune Schicht mûre : zu_wenig_verlauf ; une seule suffit (ordre du 24.12, hier 8), et n le dit", () => {
+    const eine = beobachterSchaetzen([s(100, { durch: true, durchNach: 3 }), s(1)], { jetzt: JETZT, gelesen: { durch: true, ln: false } }).zeilen[0];
+    expect(eine.n).toBe(1); expect(eine.grund).not.toBe("zu_wenig_verlauf");
+    const liste = [s(1)];
+    const z = beobachterSchaetzen(liste, { jetzt: JETZT, gelesen: { durch: true, ln: false }, totzeit: [{ key: "durchfuehrung", gemessen: true, p90H: 24 }] }).zeilen[0];
     expect(z.methode).toBe("keine");
     expect(z.grund).toBe("zu_wenig_verlauf");
     expect(z.n).toBe(BEOBACHTER_MINDEST - 1);

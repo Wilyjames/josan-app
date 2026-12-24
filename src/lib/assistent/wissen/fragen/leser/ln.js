@@ -16,7 +16,7 @@ const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_"
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
 const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
 /** Chaque jour de chantier avec le statut de son LN : la liste de l'écran, sur les semaines données. */
-const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente, x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
+export const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente, x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
   .filter((e) => e.nachweisPflichtig && passt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
 /** Les points de la Prüfliste du dossier (fehlerCheckliste), en mots courts. Le modèle du client n'est pas lu ici : ce point ne se dit pas. */
 const PUNKT = { ohne_baustelle: () => "der Name der Baustelle", ohne_kunde: () => "der Kunde im Plan", ohne_zeitraum: () => "der Leistungszeitraum", tage_ohne_datei: (n) => `eine Datei an ${zahlWort(n, "Tag", "Tagen")}`,

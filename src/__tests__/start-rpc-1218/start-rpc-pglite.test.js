@@ -36,6 +36,8 @@ async function aufrufSql(name, body) {
   return `select public.${qi(name)}(${teile.join(", ")})`;
 }
 async function codeVon(profil, name, body) {
+  // la prévision se note pour une semaine À VENIR : la semaine figée le 18.12. est passée depuis ; on garde l'écart d'alors, le lundi qui vient
+  if (name === "zwilling_prognose_schreiben") body = JSON.stringify({ ...JSON.parse(body), p_montag: (await db.query("select (public.zwilling_montag_heute() + 7)::text m")).rows[0].m });
   const sql = await aufrufSql(name, body);
   if (!sql) return "fehlt";
   // Rôle et identité posés en LOCAL dans la transaction : l'erreur de l'appel est lue telle quelle (un reset après une

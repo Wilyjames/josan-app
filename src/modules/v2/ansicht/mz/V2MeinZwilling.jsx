@@ -186,7 +186,7 @@ export function V2MeinZwilling({ ich = null, daten = null, profile = null, jetzt
               {m.imBlick.map((b) => (
                 <div key={b.key} className="v2mz-zeile" data-verdikt-id={b.verdiktId}>
                   <VerdiktChip v={{ id: b.verdiktId, zustand: b.zustand }} />
-                  <b>{tt("Baustelle")} {b.baustelle}</b>
+                  <b>{tt("Baustelle")} {b.baustelle}{b.tag ? ` · ${b.tag}` : ""}</b>
                   <span>{tt(b.was)}</span>
                   <span className="v2e-leise">· {tt("handelt")}: {tt(b.wer)}</span>
                   <span className="v2e-id" title={b.verdiktId}>{b.kurz}</span>

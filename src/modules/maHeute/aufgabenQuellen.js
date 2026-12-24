@@ -152,7 +152,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ (fixé, sinon recommandé —
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
-      sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
+      sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? (((me && me.id) && fg[0].fahrer.maId === me.id) || fg[0].fahrer.name === name ? tt("Du fährst") : `${fg[0].fahrer.name} ${tt("fährt")}`) : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
       ...(String(fg[0].datum || "").slice(0, 10) > berlinTagPlus(isoDay(zeit), 1) ? { due: `${tt("bis")} ${tagKurz(berlinTagPlus(String(fg[0].datum).slice(0, 10), -1))}`, heute: false } : { due: fgFrist(fg[0], zeit), heute: true }), tuer: onProfil ? () => insProfil(onProfil, "mitarbeiter-fahrgemeinschaft") : null });
     L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });

@@ -24,7 +24,7 @@ function stationObjekt(s, h, tafel, darf) {
     fragen: [
       { frage: vertrag ? "Was fehlt im Plan?" : "Was wird erwartet?", antwort: [wert, ...(sp ? [`Spanne: ${sp}.`] : []), ...(vertrag && s.vertrag ? s.vertrag.zeilen.slice(0, 4).map((z) => `${z.name}: ${minutenText(z.minuten)}`) : [])] },
       ...(vertrag || (s.wert == null && !s.sichtbar && !s.ungewiss) ? [] : [{ frage: "Was ist heute schon offen?", antwort: [s.sichtbar ? `${minutenText(s.sichtbar)}. Das ist gemessen, nicht geschätzt.` : "Nichts.", ...(s.ungewiss ? [`Bei ${minutenText(s.ungewiss)} fehlt der Vergleich.`] : [])] }]),
-      { frage: "Wie sicher ist das?", antwort: [guete(s), ...(s.vergleiche ? [`Mindestens ${s.vergleiche} vergleichbare Schichten je Schätzung.`] : [])] },
+      { frage: "Wie sicher ist das?", antwort: [guete(s), ...(s.vergleiche ? [s.vergleiche === 1 ? "Mindestens 1 vergleichbare Schicht je Schätzung." : `Mindestens ${s.vergleiche} vergleichbare Schichten je Schätzung.`] : [])] },
       { frage: "Worauf beruht es?", antwort: vertrag ? ["Der Vertrag verteilt sich gleichmäßig auf die Werktage seiner Laufzeit.", ...(s.vertrag && s.vertrag.ohnePlan ? ["Für einen Teil der Wochen ist noch kein Plan gelesen: Er zählt als nicht geplant."] : [])] : h.annahmen },
       { frage: "Wann gerechnet?", antwort: [tafel.standText] }, { frage: "Wer kümmert sich?", antwort: [profilName(s.profil)] },
     ], gesten: geste(s.nr, profilName(s.profil), darf) };

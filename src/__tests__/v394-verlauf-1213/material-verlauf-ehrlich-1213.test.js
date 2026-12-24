@@ -6,7 +6,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { bedarfPrognose, mitBestand } from "../../modules/material/bestandslage.js";
-import { VERLAUF_EHRLICH_SCHALTER, MATERIAL_MINDEST } from "../../lib/zwilling/verlaufEhrlich.js";
+import { VERLAUF_EHRLICH_SCHALTER } from "../../lib/zwilling/verlaufEhrlich.js";
 
 const an = () => _readFromFuerBank({ [VERLAUF_EHRLICH_SCHALTER]: "an" });
 const aus = () => _readFromFuerBank({});
@@ -34,34 +34,21 @@ describe("V394 ① · clé AUS : le calcul d'hier, à l'octet", () => {
 });
 
 describe("V394 ① · clé AN", () => {
-  it("le seuil est 3, justifié dans le code", () => { expect(MATERIAL_MINDEST).toBe(3); });
   it("aucun historique : la liste est vide ET le dit", () => {
     an(); const x = bedarfPrognose(E, [], {});
     expect(x).toHaveLength(0);
     expect(x.verlauf).toMatchObject({ faelle: 0, kein: true });
     expect(x.verlauf.text).toBe("Noch kein Verlauf: diese Baustelle wurde noch nie mit Material geplant — keine Prognose.");
   });
-  it("1 Baustelle : aucune quantité, « Noch zu wenig Verlauf: 1 ähnliche Baustelle – Prognose ab 3. »", () => {
-    an(); const x = bedarfPrognose(E, EIN, {});
-    expect(x).toHaveLength(0);
-    expect(x.verlauf.text).toBe("Noch zu wenig Verlauf: 1 ähnliche Baustelle – Prognose ab 3.");
-    expect(mitBestand(x, []).verlauf.text).toBe(x.verlauf.text);   // la base suit la liste jusqu'à l'écran
+  it("dès la première Baustelle : la quantité d'hier, avec sa base en clair (ordre du Chef, 24.12.2026)", () => {
+    for (const [hist, base] of [[EIN, "Ø aus 1 ähnlicher Baustelle"], [ZWEI, "Ø aus 2 ähnlichen Baustellen"], [DREI, "Ø aus 3 ähnlichen Baustellen"]]) {
+      aus(); const menge = bedarfPrognose(E, hist, {})[0].menge; an(); const x = bedarfPrognose(E, hist, {});
+      expect(x).toHaveLength(1); expect(x[0]).toMatchObject({ name: "Warnweste", menge, quelle: base }); expect(x.verlauf).toBeUndefined();
+    }
   });
-  it("2 Baustellen : toujours rien de prédit, la base réelle est dite", () => {
-    an(); const x = bedarfPrognose(E, ZWEI, {});
-    expect(x).toHaveLength(0); expect(x.verlauf.text).toBe("Noch zu wenig Verlauf: 2 ähnliche Baustellen – Prognose ab 3.");
-  });
-  it("3 Baustellen : la proposition d'hier, sans avertissement", () => {
-    aus(); const ref = JSON.stringify(bedarfPrognose(E, DREI, {}));
-    an(); const x = bedarfPrognose(E, DREI, {});
-    expect(JSON.stringify(x)).toBe(ref); expect(x.verlauf).toBeUndefined();
-    expect(x[0].quelle).toBe("Ø aus 3 ähnlichen Baustelle(n)");
-  });
-  it("mélange : l'article assez vu est proposé, l'autre est compté et dit", () => {
+  it("mélange : chaque article avec sa propre base", () => {
     an(); const x = bedarfPrognose(E, [...DREI, h("Leuchte", 2)], {});
-    expect(x.map((v) => v.name)).toEqual(["Warnweste"]);
-    expect(x.verlauf).toMatchObject({ ohnePrognose: 1, mitPrognose: 1 });
-    expect(x.verlauf.text).toBe("1 Artikel ohne Prognose: noch zu wenig Verlauf (unter 3 ähnlichen Baustellen).");
+    expect(Object.fromEntries(x.map((v) => [v.name, v.quelle]))).toEqual({ Warnweste: "Ø aus 3 ähnlichen Baustellen", Leuchte: "Ø aus 1 ähnlicher Baustelle" });
   });
   it("les règles par personne (sans historique) restent proposées", () => {
     an(); const x = bedarfPrognose(E, [], { jePerson: [{ name: "Helm", menge: 1 }] });

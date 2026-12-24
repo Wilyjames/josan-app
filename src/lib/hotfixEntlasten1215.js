@@ -23,7 +23,7 @@ export function entlastenAn() {
 // ------------------------------------------------------------------------------------------------
 //  Le salut : « Guten Morgen / Guten Tag / Guten Abend, <Vorname> », à l'heure de Berlin (jamais celle de l'appareil).
 // ------------------------------------------------------------------------------------------------
-export const GRUSS_WORTE = Object.freeze({ morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" });
+export const GRUSS_WORTE = Object.freeze({ nacht: "Schöne Nacht", morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" });
 
 const gueltig = (d) => d instanceof Date && !Number.isNaN(d.getTime());
 const alsDatum = (x) => (x instanceof Date ? x : x == null ? new Date() : new Date(x));
@@ -39,10 +39,10 @@ export function berlinStunde(jetzt = new Date()) {
   } catch { return 12; }
 }
 
-/** 5 à 10 Uhr : Guten Morgen ; 11 à 17 Uhr : Guten Tag ; sinon : Guten Abend. */
+/** Avant 5 Uhr : Schöne Nacht (24.12, G3 : Heute et la Lage le disaient, l'entête disait « Guten Abend ») ; 5 à 10 : Guten Morgen ; 11 à 17 : Guten Tag ; ensuite : Guten Abend. */
 export function grussWort(jetzt = new Date()) {
   const h = berlinStunde(jetzt);
-  return h >= 5 && h < 11 ? GRUSS_WORTE.morgen : h >= 11 && h < 18 ? GRUSS_WORTE.tag : GRUSS_WORTE.abend;
+  return h < 5 ? GRUSS_WORTE.nacht : h < 11 ? GRUSS_WORTE.morgen : h < 18 ? GRUSS_WORTE.tag : GRUSS_WORTE.abend;
 }
 
 /** Le prénom : le premier mot du nom ; un identifiant (adresse, uuid, « master ») n'est pas un prénom. */

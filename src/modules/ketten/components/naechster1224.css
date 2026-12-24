@@ -1,0 +1,14 @@
+/* A1 · 24.12.2026 — ketten:naechster_schritt_1224 : la carte du prochain pas est la première de la fenêtre et revient sous les yeux à chaque pas, sans être collée (COORD4, 24.12) ; dessous, une seule liste qui défile avec la fenêtre. */
+.kf-host-ns{display:flex;flex-direction:column}
+.kf-host-ns>*{flex:none}
+.kf-host-ns>[data-anker="zwilling.lehren"]:has([data-anker="zwilling.lehren-leer"]){order:8}
+.kf-host-ns>:has([data-anker^="kette.abbrechen"]){order:9}
+.kf-host-ns .kf-liste{max-height:none;overflow:visible}
+.kf-host-ns .ns-karte{margin-block:.5rem;scroll-margin-block:1rem}
+.ns-karte>b{font-size:var(--fs-md);overflow-wrap:anywhere}
+.ns-karte p{margin:.25rem 0 0;font-size:var(--fs-sm);color:var(--tx-body)}
+.ns-karte .ns-grund{color:var(--st-gefahr);font-weight:600}
+.ns-karte[data-ton="ruhig"]{border-left-color:var(--st-ok)}
+.ns-tasten{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.ns-tasten>button{min-height:2.75rem}
+@media (max-width:640px){.ns-tasten>button{flex:1 1 100%}}

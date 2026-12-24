@@ -81,8 +81,10 @@ export function lokalerTag(now) {
  *  catégorie (même règle que app_state_verwaltung_med_ids, serveur). */
 export const serverTyp = (t) => !!t && (!String(t.kategorie == null ? "" : t.kategorie).trim() || t.kategorie === "medizinisch");
 
-/** Le profil de la session Dispo (posé par la racine à chaque rendu). */
-export function medizinProfilSetzen(drole) {
+/** Le profil de la session Dispo (posé par la racine à chaque rendu). `serverFragen` : posé par le seul moteur du Planspiel (24.12., A4). Avec « alles lesen »
+ *  le serveur répond oui / non à tout le bureau (20261223149100), alors que la table des droits dirait non : la question part, le serveur juge. */
+export function medizinProfilSetzen(drole, { serverFragen = null } = {}) {
+  SERVER_FRAGEN = typeof serverFragen === "function" ? serverFragen : null;
   const p = drole == null || drole === "" ? null : String(drole);
   if (p === PROFIL) return;
   PROFIL = p; SERVER_URTEIL = false;
@@ -101,13 +103,14 @@ export function medizinVerdeckt() {
 
 /** R6/R8 (23.12.2026) : qui peut DEMANDER le oui / non — la liste même de planbar_medizinisch_berechtigt (20261106120500). */
 const FRAGE_RECHTE = ["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", MEDIZIN_RECHT];
+let SERVER_FRAGEN = null; const fragtServer = () => { try { return !!SERVER_FRAGEN && SERVER_FRAGEN() === true; } catch { return false; } };
 let VERWEIGERT = false;             // le serveur a répondu « pas le droit » à ce profil
 /** Ce profil n'aura JAMAIS de réponse : la table des droits lue le dit, ou le serveur l'a dit. Alors on ne demande plus. */
 export function medizinGesperrt() {
   if (!medizinVerdeckt()) return false;
   if (VERWEIGERT) return true;
   const live = FRAGE_RECHTE.map(liveRollen);
-  return live.every(Array.isArray) && !live.some((l) => l.includes(PROFIL));
+  return live.every(Array.isArray) && !live.some((l) => l.includes(PROFIL)) && !fragtServer();
 }
 /** Pourquoi un jugement manque encore : « gesperrt » (jamais lisible), « laedt » (en route), « fehler » ; null = rien ne manque. */
 export const medizinLage = () => (!medizinVerdeckt() ? null : medizinGesperrt() ? "gesperrt" : medizinOffen() ? "laedt" : FEHLER.size ? "fehler" : null);
@@ -121,7 +124,7 @@ function melden() { STAND += 1; for (const h of [...HOERER]) { try { h(); } catc
 
 /** Remise à zéro (bancs). */
 export function medizinZuruecksetzen() {
-  PROFIL = null; SERVER_URTEIL = false; RPC = null; VERWEIGERT = false; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
+  PROFIL = null; SERVER_FRAGEN = null; SERVER_URTEIL = false; RPC = null; VERWEIGERT = false; CACHE.clear(); FEHLER.clear(); OFFEN.clear(); UNTERWEGS.clear(); IM_FLUG.clear(); GEPLANT = false; melden();
 }
 
 /** L'horizon que le serveur accepte (planbar_medizinisch_fenster) : la paie du
@@ -179,7 +182,7 @@ function planen() {
 export const MEDIZIN_FRAGE_RECHTE = Object.freeze(["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", MEDIZIN_RECHT]);
 
 async function rufen(fragen) {
-  if (PROFIL && serverSagtNein(MEDIZIN_FRAGE_RECHTE, kontoProfile(PROFIL))) return null;
+  if (PROFIL && !fragtServer() && serverSagtNein(MEDIZIN_FRAGE_RECHTE, kontoProfile(PROFIL))) return null;
   if (RPC) return RPC(fragen);
   const { supabase } = await import("../../supabase.js");
   // C2-PROFILE13 (23.12.) : sans aucun des droits que lit le serveur, la question ne part plus (même refus 42501, sans l'appel)

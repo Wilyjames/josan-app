@@ -5,7 +5,7 @@
 //    useMeineSchichten(name)  : Schichten du MA via le repository
 //                               planung (étape ① du Stepper).
 // ============================================================
-import { useMemo, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
@@ -29,7 +29,7 @@ import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
 // règle lue (verbrauchRegeln), jamais un second chiffre.
 import { wegToleranzWert } from "./wegToleranz.js";
 import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion, wartendeMarkieren, wartendeBelegeMarkieren } from "./offlineWartend.js";   // BA-05 E2E hors ligne
-import { istOffline } from "./freigabeQuittung.js";
+import { istOffline } from "./freigabeQuittung.js"; import { ausgangAbonnieren, ausgangMarkieren, ausgangText, ausgangVerbinden } from "./belegAusgang.js"; import { saveFile } from "../../lib/files.js";   // MA-3 24.12 : le Beleg gardé sur le téléphone (tank:beleg_ausgang_1224, AUS)
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -44,13 +44,19 @@ export function useKraftstoff(me) {
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] }; const gefallen = !!useLeseFehler(FUELREQ_KEY);   // MA-3 23.12 : nicht gelesen ≠ 0,00 €
   const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
   const inSchlange = (h) => { const a = aufSchreiben(h), b = aufRejeu(h); return () => { a(); b(); }; }, schlange = useSyncExternalStore(inSchlange, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => ""), belegSchlange = useSyncExternalStore(inSchlange, () => neueInDerSchlange("state:fuelreq", "belege", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
+  const ausgang = useSyncExternalStore(ausgangAbonnieren, ausgangText, () => "");
+  useEffect(() => { if (maId) ausgangVerbinden(async ({ art, args, fotos, maId: fuer }) => {   // la même porte que la feuille, au même nom d'envoi
+    const ids = [args.dateiId, ...(args.dateiIds || [])]; for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+    if (art === "nach") await kraftstoffRepository.belegErgaenzen(args, maName || "Mitarbeiter"); else await kraftstoffRepository.belegEinreichen({ ...args, maId: fuer || maId });
+    await queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId] });
+  }); }, [maId, maName]);
 
   return useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading, gefallen, gelesen: !!q.data,
-      anfragen: wartendeBelegeMarkieren(wartendeMarkieren(mitWartenden(maId, daten.anfragen), schlange), belegSchlange),
+      anfragen: ausgangMarkieren(wartendeBelegeMarkieren(wartendeMarkieren(mitWartenden(maId, daten.anfragen), schlange), belegSchlange), ausgang),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
@@ -103,7 +109,7 @@ export function useKraftstoff(me) {
       }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading, gefallen, wartendN, schlange, belegSchlange]);
+  }, [maId, maName, q.data, q.isLoading, gefallen, wartendN, schlange, belegSchlange, ausgang]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond

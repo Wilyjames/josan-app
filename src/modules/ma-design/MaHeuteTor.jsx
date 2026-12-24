@@ -90,7 +90,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       // Parité Heute b — « Deine Lage » (horizons, dimensions) de l'ancien Heute. DÉCISION A 09.11 02:00Z (doublon FIX-TEAM / 2c) :
       // la carte de FIX-TEAM (DeineLage.jsx, mêmes props que l'ancien LageMitarbeiter) ; MaLage.jsx de 2c n'est plus montée.
       lageKarte={lage ? <DeineLageKarte lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null} /> : null} /></div>);
-  return q && zwillingEinsAn() ? <><MaAbend data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} />{seite}</> : seite;   // S3-PROFILE (23.12) : « Geändert », au-dessus de Heute (le soir : `abend`, sous la Schicht) ; AUS : la page d'hier
+  return q && zwillingEinsAn() ? <><MaAbend data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} onSchicht={q.onSchicht || null} />{seite}</> : seite;   // S3-PROFILE (23.12) : « Geändert », au-dessus de Heute (le soir : `abend`, sous la Schicht) ; AUS : la page d'hier
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.

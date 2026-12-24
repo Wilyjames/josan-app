@@ -1343,7 +1343,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // 24.09.2026 — le geste humain que le Vorschlag automatique attend
       // (Wortlaut 25.07, §34) : libérer, ou écarter avec un motif.
       tankbelegZuordnungFreigeben, tankbelegZuordnungVerwerfen,
-      verlauf: verlaufQ.data || [],
+      verlauf: verlaufQ.data || [], verlaufNeuLesen: verlaufQ.refetch,   // MA-1 24.12 : « Erneut laden » im Reiter Verlauf
       laedt: verlaufQ.isLoading, zaehlerLaedt: !!dokQ.isLoading,   // AUD-D08-410 (05.11.2026) : les compteurs (bilanz, boxBilanz) attendent la Dokumentenablage — sans elle un LN dérivé du plan compte « ohne LN » (9 → 5 au premier rendu)
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen, tankbelegDateiWiederherstellen, tankbelegeImKorb: ((fuelreqQ.data && fuelreqQ.data.belege) || []).filter((b) => b && !b.dateiId && b.dateiPapierkorb && b.dateiPapierkorb.fileId && !b.deletedAt),   // AB-122

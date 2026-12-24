@@ -87,6 +87,15 @@ describe("① AUS : rien retenu, rien monté, rien chargé", () => {
 });
 
 describe("② AN : le geste retenu juste après l'écriture confiée", () => {
+  it("on quitte le Wochenplan : le bandeau se ferme ; une autre semaine du plan : il reste (P1, 24.12)", async () => {
+    await schalter(true); planAmSchirm(true); const altOrt = Object.getOwnPropertyDescriptor(globalThis, "location");
+    Object.defineProperty(globalThis, "location", { value: { pathname: "/plan/kw50-2026/kasten-0" }, configurable: true });
+    try {
+      setzeZelle(coque(woche()), 0, 1, 0, "gemeldet", "Berit Kolm");
+      PW.planWirkungSchirmPruefen("/plan/kw51-2026"); expect(PW.planWirkungJetzt()).not.toBe(null);
+      PW.planWirkungSchirmPruefen("/projekte"); expect(PW.planWirkungJetzt()).toBe(null);
+    } finally { if (altOrt) Object.defineProperty(globalThis, "location", altOrt); else delete globalThis.location; }
+  });
   it("chemin changé, ancienne et nouvelle valeur ; l'écriture reste saveWeekDebounced, une fois", async () => {
     await schalter(true); planAmSchirm(true);
     const s = coque(woche());

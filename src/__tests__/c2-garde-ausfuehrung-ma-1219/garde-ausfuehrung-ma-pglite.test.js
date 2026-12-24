@@ -77,7 +77,13 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     expect(f.length).toBeGreaterThan(5);
     // une seule exception : « Nein » lit le statut AVANT la garde, mais le garde est dans vernetzung_auftrag_schritt (appelé
     // ensuite, non exécutable par authenticated) : l'exception 42501 annule tout, rien n'est rendu (④ le prouve)
-    expect(ohne).toEqual(["zwilling_auftrag_nein(uuid,text)"]);
+    // Les chiffres du Planspiel ont leur propre garde, en premier : zwilling_darf_regeln, ou planspiel_alles_lesen (149100) ; sinon 42501.
+    const planspiel = ["planspiel_gedaechtnis_zahlen(date)", "planspiel_regler_zahlen()"];
+    expect(ohne).toEqual([...planspiel, "zwilling_auftrag_nein(uuid,text)"]);
+    for (const x of f.filter((y) => planspiel.includes(y.sig))) {
+      expect(x.src, x.sig).toMatch(/begin\s+if ich is null or not \(public\.zwilling_darf_regeln\(ich\) or public\.planspiel_alles_lesen\(\)\)[^\n]*then\s+raise exception '[^']*' using errcode = '42501'/);
+      for (const wer of ["ma", "ma2", "anon"]) expect(await als(wer, `select public.${x.sig.replace("date", "null")} r`), `${wer} ${x.sig}`).toBe("42501");
+    }
     const h = (await q("select prosrc s from pg_proc where proname = 'vernetzung_auftrag_schritt'"))[0].s;
     expect(h).toMatch(/zwilling_regler_garde\(\)[\s\S]*from public\.zwilling_auftraege/);
     expect((await q("select has_function_privilege('authenticated', 'public.vernetzung_auftrag_schritt(uuid,text[],text,text,jsonb)', 'execute') r"))[0].r).toBe(false);
