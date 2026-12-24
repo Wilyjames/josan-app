@@ -23,7 +23,7 @@ import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVor
 import { satzOhneRecht, satzSatz } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
-import "../pruefRuhig1224.css"; import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
+import "../pruefRuhig1224.css"; import { azkVergleichSatz } from "../azkStandVergleich1224.js"; import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -48,7 +48,7 @@ const wiederholtNachUrsache = (liste) => {
 };
 
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
-  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, drole = null, vormonate = null,
+  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, azkStand = null, onZiel = null, drole = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
   kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null, auszahlungBisher = null,
@@ -65,8 +65,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // ---- l'adaptateur vit maintenant dans pruefassistent.js : le contrôle de
   //      clôture lit EXACTEMENT la même chose que ce panneau. ----
   const zeilen = useMemo(
-    () => lohnZeilenAus({ res, vorschuesse, kraftstoff, statusMap, sd }),
-    [res, vorschuesse, kraftstoff, statusMap, sd]);
+    () => lohnZeilenAus({ res, vorschuesse, kraftstoff, statusMap, sd, azkStand }),
+    [res, vorschuesse, kraftstoff, statusMap, sd, azkStand]);
 
   // 3ᵉ argument : la date du jour. C'est le composant qui connaît le
   // calendrier — la logique pure ne lit pas l'horloge. Sans elle, le panneau
@@ -401,6 +401,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             </div>
           );
         })()}
+        {azkVergleichSatz(azkStand) && <div className="fns" data-testid="lohn-pruef-azk-stand">{tt(azkVergleichSatz(azkStand))}</div>}
         <div className="fns pa-fuss">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
       </div>
     </section>

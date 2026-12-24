@@ -104,6 +104,7 @@ const letzter = (wer) => LETZTE.filter((x) => x.wer === klein(wer)).at(-1) || nu
 function zeigen(x, weeks) {
   const e = x.ergebnis; const uhr = ["Eingetragen um", new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date(x.um))];
   if (x.porte === PL_TUER.SCHICHT) return { text: `Die ${SPUREN[x.args.spur].name} für ${x.args.baustelle} wieder entfernen`, zeilen: [["Was", `${SPUREN[x.args.spur].name} angelegt`], ["Baustelle", x.args.baustelle], uhr] };
+  if (e.art === "entfernt") { const x2 = e.entfernt || {}, t = (x2.plaetze || []).map((p) => anzeigeTag(p.iso)).join(", "); return { text: `${txt(e.person)} am ${t} wieder in den Plan eintragen`, zeilen: [["Was", "Aus dem Plan genommen"], ["Person", txt(e.person)], ["Tag", t], uhr] }; }
   if (e.art === "raus") { const q = e.raus; return { text: `${q.person} am ${anzeigeTag(q.iso)} wieder nach ${q.seiten[0].baustelle} einplanen`, zeilen: [["Was", q.seiten.length > 1 ? "Versetzt" : "Aus dem Plan genommen"], ["Person", q.person], ["Tag", anzeigeTag(q.iso)], uhr] }; }
   if (e.art === "ordre") { const t = (e.ordre || {}).text || "Letzte Änderung im Plan"; return { text: `Zurücknehmen: ${t}`, zeilen: [["Was", t], uhr] }; }
   if (e.art === "tausch") { const t = e.tausch || {}; const n = (t.seiten || []).map((s) => txt(s.name)).join(" und "); return { text: `Den Tausch von ${n} zurücknehmen`, zeilen: [["Was", "Tausch"], ["Personen", n], uhr] }; }
@@ -142,7 +143,7 @@ const rausLesen = (was) => async (o) => {
 const MIT_SCHICHT = /^(?:bitte\s+)?(?:lege?|stelle?|füge?|trage?|mache?)\s(?:.*\s)?(?:eine|die|noch\s+eine|zusätzliche|weitere)\s+(?:\p{L}+\s+)?(?:nacht|früh|spät|tag)schicht(?=[\s,.!]|$)/iu;
 export const PL_GESTEN = Object.freeze([
   { id: "pl_versetze", titel: "Person im Plan versetzen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: VERSETZE, passt: (s, welt) => nurEiner(s, welt) && !/\s(?:raus|heraus|aus|ein|weg)\s*[.!]*$/iu.test(s) && zielIn(s, welt).length === 1, lesen: rausLesen("versetze") },
-  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => nurEiner(s.replace(/[.!\s]+$/u, ""), welt), lesen: rausLesen("raus") },
+  { id: "pl_raus", titel: "Person aus dem Plan nehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: RAUS, passt: (s, welt) => !/\b(?:konto|zugang|zugriff|account|login|rollen?|rechte?|schreibrecht\S*)\b/iu.test(s) && nurEiner(s.replace(/[.!\s]+$/u, ""), welt), lesen: rausLesen("raus") },
   { id: "pl_schicht", titel: "Schicht auf derselben Zeile anlegen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: MIT_SCHICHT, passt: (s, welt) => { const p = personenImSatz(s, maVon(welt)); return !/\?\s*$/u.test(s) && !p.personen.length && !p.mehrdeutig.length; }, lesen: schichtLesen },
   { id: "pl_letztes", titel: "Letzten Eintrag im Plan zurücknehmen", auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"], re: /^(?:bitte\s+)?(?:nimm|mache?|ziehe?)\s+(?:bitte\s+)?(?:den|die|das|deinen|deine)\s+letzten?\s+(?:plan-?\s?)?(?:vorschlag|einplanung|planung|eintrag|änderung|tausch|planvorschlag|planänderung)(?:\s+(?:im|aus\s+dem|vom)\s+(?:wochen)?plan)?\s+(?:wieder\s+)?(?:zurück|rückgängig)\s*[.!]*$/iu, lesen: letztesLesen },
 ]);

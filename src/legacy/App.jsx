@@ -345,7 +345,7 @@ import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
 // c'est ICI que passe la porte du plan.
-const SchichtDetail=faul(()=>import("../modules/einsatzsteuerung/components/SchichtDetail.jsx"));   /* L-PERF-C2 ② · T44 H5 : le détail d'une Schicht ne s'ouvre qu'au clic sur une cellule — il ne part plus dans le morceau d'entrée. Pur chargement différé : AUCUN interrupteur, aucun comportement ne change. `faul()` porte déjà sa barrière d'erreur et son <Suspense>, donc le point d'usage (l.12253) reste une balise nue — ⚠ ne rien envelopper autour, et ne pas « réaligner » cette ligne sur un import statique */
+const WilyLerntSchirm=faul(()=>import("../modules/assistent/lernt1224/WilyLerntSchirm.jsx")); const SchichtDetail=faul(()=>import("../modules/einsatzsteuerung/components/SchichtDetail.jsx"));   /* L-PERF-C2 ② · T44 H5 : le détail d'une Schicht ne s'ouvre qu'au clic sur une cellule — il ne part plus dans le morceau d'entrée. Pur chargement différé : AUCUN interrupteur, aucun comportement ne change. `faul()` porte déjà sa barrière d'erreur et son <Suspense>, donc le point d'usage (l.12253) reste une balise nue — ⚠ ne rien envelopper autour, et ne pas « réaligner » cette ligne sur un import statique */
 // PHASE C · 29.09.2026 (clause 219) — le tourniquet des quatre écrans.
 // IMPORT DIRECT, et c'est voulu : il ne contient QUE l'abonnement à la porte,
 // et cet abonnement doit exister AVANT le premier clic — sinon le clic tombe
@@ -6003,7 +6003,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             réponse 9) le WÖRTERBUCH de la maison : magasin « state:woerterbuch »,
             porte SQL posée par la migration 20261007050000 (clause 392), seul
             l'Administrator accepte ou refuse, tous lisent. */}
-        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}{view==="assistent"&&(istAdmin(drole)||drole==="chefin")&&schalterAn("josan:wily_lernt_1224")===true&&<div data-anker="wily-lernt.tor"><WilyLerntSchirm drole={drole} welt={{data}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
           nurLesen={false}
           onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
@@ -6930,7 +6930,7 @@ const VU_KANDIDATEN=10;
 //  au fond) ; App.jsx la LIT et la ré-exporte, pour que les appelants du
 //  legacy n'aient rien à changer.
 // ============================================================
-export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten }; export { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, maSichtbareKarten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
+export { ISTZEIT_PFLICHT_AB }; export { printEinsatzplan }; export { MA, Stammdaten }; export { Empty, MaBestZaehler, WeekPicker, Zeiterfassung, maSichtbareKarten }; export { rechteGesten, BaustellenAdressenPanel, BueroPersonal, FunktionsListe, I, KundenStammdaten, LohnSaetze, Sec, StammTextFeld, ZertPflege, austrittGesperrteMelden, austrittMonatGesperrt, austrittMonatsKarte, demoAdmin, kvFarbe, meldeZugangEntzug }; /* eslint-disable-line react-refresh/only-export-components -- T36 : lues par modules/stammdaten/StammdatenSchirm.jsx */   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
 function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setAnwesen,setPsaq,setQualis,msgs=null,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,wocheNachziehen=null,oeffneZiel=null,
