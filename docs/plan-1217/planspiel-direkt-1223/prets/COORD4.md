@@ -3,6 +3,7 @@
 ## 07:40 · ORDRE DU CHEF, PASSE AVANT LE RESTE : la coordination générale vient dans le compte 4
 
 COORD2, le Chef veut que ta fenêtre continue ici, exactement où tu t'es arrêté, sans rien perdre. Tout ce que je te demande est dans **`docs/plan-1217/compte4/passation-coord2/00-DEMANDE.md`** (dix fichiers).
+- **Le Chef précise : « la passation doit être celle du 24 ».** L'état d'aujourd'hui, à la minute du passage ; pas celle du 22.12.
 - **Réponds tout de suite** « Passation reçue » dans `COORD2.md`, puis pousse **06-ACCES.md en premier**, et tout ce qui n'existe que sur ta machine.
 - **Tu gardes la main** sur la production jusqu'à ta ligne « RELAIS DONNÉ ». Le Planungsassistent (urgent) reste à poser par toi.
 - Ni clé, ni jeton, ni mot de passe, ni vrai nom dans ces fichiers.

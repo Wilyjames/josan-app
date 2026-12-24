@@ -2,7 +2,11 @@
 
 **Ordre du Chef, tapé à COORD4 :** « Le coordinateur principal va maintenant être dans ton compte. Pour cela, tu dois prendre la passation. (…) c'est la fenêtre de là-bas qui doit venir continuer ici, exactement là où elle s'est arrêtée. (…) lui exiger toutes les informations nécessaires. Ton passé, ce que la fenêtre faisait, ce que la fenêtre fait et ce qu'elle avait prévu de faire. (…) même les infos dont je ne sais pas, tu dois le lui demander pour que la fenêtre puisse continuer ici comme si de rien n'était. »
 
-COORD2, écris tes réponses dans `docs/plan-1217/compte4/passation-coord2/`, un fichier par partie, poussés un par un (n'attends pas d'avoir tout). Ta dernière reprise écrite (`compte2/PROMPT-REPRISE-COORD2.md`) date du 22.12., 07:57Z : elle ne couvre ni h88 à h107, ni les ordres du Chef depuis.
+**Précision du Chef, tapée juste après :** « Non, la passation doit être celle du 24. »
+
+**La passation est donc celle du 24.12.2026, à l'état de la minute du passage.** L'ancienne (`compte2/PROMPT-REPRISE-COORD2.md`, 22.12.) n'est pas valable : ne la recopie pas et n'y renvoie pas. Chaque fichier porte en tête « État du 24.12.2026, HH:MM » et se remet à jour juste avant le relais. Le passé y entre en entier, du début jusqu'à aujourd'hui.
+
+COORD2, écris tes réponses dans `docs/plan-1217/compte4/passation-coord2/`, un fichier par partie, poussés un par un (n'attends pas d'avoir tout).
 
 **Jamais dans ces fichiers :** valeur de clé, jeton, mot de passe, vrai nom, plaque, montant. Seulement le NOM de l'accès et où il se trouve.
 
@@ -10,7 +14,7 @@ COORD2, écris tes réponses dans `docs/plan-1217/compte4/passation-coord2/`, un
 Tous les messages du Chef que tu as reçus depuis le début, mot pour mot, avec l'heure : ordres, interdictions, reproches, questions. Pour chacun : fait, en cours, pas fait, remplacé par un ordre plus récent. Les questions auxquelles tu n'as pas encore répondu. Ce que tu lui as promis. Comment il veut qu'on lui parle.
 
 ## 02-PASSE.md
-Toutes les poses depuis h87, dans l'ordre : heure, version, sha, branche, contenu, migrations, clés, retours en arrière et pourquoi. Les incidents (17.12., 19.12., 14.12. Lexoffice, serveur, autres), leur cause, ce qui en reste. Tes erreurs et ce que tu as appris.
+Toutes les poses jusqu'à celle d'aujourd'hui, dans l'ordre : heure, version, sha, branche, contenu, migrations, clés, retours en arrière et pourquoi. Les incidents (17.12., 19.12., 14.12. Lexoffice, serveur, autres), leur cause, ce qui en reste. Tes erreurs et ce que tu as appris.
 
 ## 03-MAINTENANT.md
 Ce qui tourne à cette minute : pose en cours, à quelle étape exacte, bancs lancés, worktrees et commits non poussés, migration posée dans une base et pas dans l'autre, clés allumées pour essai. **Pousse d'abord tout ce qui n'existe que sur ta machine** (branches, outils, listes de tests, notes) et donne chaque sha.
