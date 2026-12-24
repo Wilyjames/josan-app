@@ -701,6 +701,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // muette ne se confond pas avec une dimension à zéro, et qu aucune
       // phrase ne porte de chiffre.
       "ketten/AufgabenKetteBlock",
+      "ketten/KundeFrage1224", "ketten/NaechsterSchritt1224", // A1 24.12 : sans kette, sans geste ou sans prochain pas : rien (par dessein) ; NOURRIS : modules/ketten/__tests__/naechster-schritt-1224.test.jsx
       "ketten/KetteSteuerung", // K3/fn-kette : « Kette abbrechen » sans chaîne en cours, sans onAbbrechen ou sans rôle Disposition ne peint rien (par dessein) ; NOURRI : modules/ketten/__tests__/fn-kette-abbrechen-wiederholen.test.js
       "smart/Herkunft",
       "smart/JosanBand",
