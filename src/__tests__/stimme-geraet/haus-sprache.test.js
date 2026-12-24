@@ -91,6 +91,14 @@ describe("in der Diktierung", () => {
     const g = motor(async (o) => o.onText("x", { woerter: satz("plane arvid brach feld am montag in test dorf ein") })), r = await lauf(g);
     expect(r.texte).toEqual([["Plane Arvid Brachfeld am montag in Testdorf ein", true]]); expect(r.enden).toEqual(["ende"]); expect(g.listen).toHaveLength(1);
   });
+  it("AN : was gesagt wird, während die Liste noch entsteht, wartet und geht nicht verloren ; auch bei « Aufnahme beenden »", async () => {
+    schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an", [HAUS_SCHALTER]: "an" })); let frei; const ton = [], texte = [], enden = [], zustaende = [];
+    const g = { stand: async () => ({ kann: true, da: true }), vokabeln: () => new Promise((ok) => { frei = () => ok(new Set([...KENNT, "neu"])); }), hoerer: (o) => ({ ton: (d) => { if (!o.saetze) ton.push(d.length); }, zu() {}, fertig: async () => { o.onText("wer ist heute krank", { woerter: satz("wer ist heute krank") }); return "wer ist heute krank"; } }) };
+    const r = diktierenGeraet({ speicher, w, geraet: g, zweit: { stand: async () => null }, namen: () => ({ personen: ["Jan Meier"], baustellen: [] }), onText: (t, e) => texte.push([t, e]), onEnde: (x) => enden.push(x), onZustand: (z) => zustaende.push(z) });
+    await warte(20); expect(zustaende).toContain("hoert"); for (let i = 0; i < 4; i++) knoten.onaudioprocess({ inputBuffer: { getChannelData: () => new Float32Array(4096) } });
+    expect(ton).toEqual([]); r.stop(); await warte(10); expect(enden).toEqual([]); frei(); await warte(30);
+    expect(ton).toEqual([4096, 4096, 4096, 4096]); expect(texte).toEqual([["Wer ist heute krank", true]]); expect(enden).toEqual(["ende"]);
+  });
   it("AN, das Nachhören scheitert : der erste Satz geht", async () => {
     schalterLeserSetzen(() => ({ [GERAET_SCHALTER]: "an", [HAUS_SCHALTER]: "an" }));
     const r = await lauf(motor(async () => { throw new Error("weg"); })); expect(r.texte).toEqual([["Plane arvid brach fällt am montag in tester ein", true]]); expect(r.enden).toEqual(["ende"]);

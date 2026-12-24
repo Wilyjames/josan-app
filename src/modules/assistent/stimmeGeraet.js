@@ -216,7 +216,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
   const aufraeumen = () => {
     if (uhrStille != null) w.clearTimeout(uhrStille);
     try { if (abbruch) abbruch.abort(); } catch { /* schon abgebrochen */ }
-    try { if (knoten) { knoten.onaudioprocess = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
+    try { if (knoten) { knoten.onaudioprocess = null; if (knoten.port) knoten.port.onmessage = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
     try { if (quelle) quelle.disconnect(); } catch { /* schon getrennt */ }
     try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ }
     try { if (ctx && ctx.state !== "closed") ctx.close(); } catch { /* schon zu */ }
@@ -256,7 +256,7 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
   const schluss = () => {   // « Aufnahme beenden » : sagen, was gehört wurde
     if (fertig || gestoppt) return;
     gestoppt = true;
-    if (!h) return ende("ende");
+    if (!h) { if (hausAn() && knoten) { zustand("denkt"); return; } return ende("ende"); }   // mit der Liste des Hauses : was schon gesagt ist, wird gleich noch gehört
     zustand("denkt");
     Promise.resolve().then(() => h.fertig()).then((alles) => {
       if (fertig) return;
@@ -282,14 +282,12 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
     } catch (e) { return fertig ? undefined : motorFehler(e); }
     if (fertig || gestoppt) return ende("ende");
 
-    // Die Liste des Hauses VOR dem Zuhören : ihr Bau hält den Schirm kurz an, und dabei ginge der Anfang des Satzes verloren (gemessen am 24.12.). Nur beim ersten Mal, höchstens 5 s.
-    const h0 = hausHolen(); if (h0) { let uhr = null; await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, 5000); })]); w.clearTimeout(uhr); if (fertig || gestoppt) return ende("ende"); }
-
     // ③ Zuhören. Der Motor startet im Hintergrund ; was währenddessen gesagt wird, wartet und geht nicht verloren.
     const AC = w.AudioContext || w.webkitAudioContext;
     try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { return ende("fehler:audio-capture"); }
     const takt = ctx.sampleRate, nimmtAuf = hausAn();
-    h = geraet.hoerer({
+    const vorrat = [];   // was schon gesagt wird, während die Liste des Hauses beim ersten Mal entsteht
+    const hoeren = () => geraet.hoerer({
       onTeil: (t) => {
         if (fertig || verworfen || !t || (vorher ? `${vorher} ${t}` : t) === gehoert) return;
         gehoert = vorher ? `${vorher} ${t}` : t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
@@ -309,16 +307,25 @@ const hausHolen = () => (hausAn() && typeof geraet.vokabeln === "function" ? Pro
         ende("ende");   // sagt den Satz ; zweifelt Vosk, hört am Rechner der zweite Hörer nach
       },
     });
+    if (!nimmtAuf) h = hoeren();
     try {
       quelle = ctx.createMediaStreamSource(strom);
-      knoten = ctx.createScriptProcessor(4096, 1, 1);
-      knoten.onaudioprocess = (ev) => {
-        if (fertig || gestoppt) return; const d = ev.inputBuffer.getChannelData(0);
+      const nimm = (d) => {
+        if (fertig || gestoppt) return;
         if ((zweitStand && zweitStand.kann && zweitStand.da) || nimmtAuf) { const k = auf16k(d, takt); aufnahme.push(k); aufnahmeLaenge += k.length; }
-        tonS += d.length / takt; h.ton(d, takt);
+        tonS += d.length / takt; if (h) h.ton(d, takt); else vorrat.push(Float32Array.from(d));
       };
+      //  Unter josan:stimme_haus_1224 kommt der Ton vom Tonfaden des Browsers (public/stimme/mikro-1.js) : ein blockierter Schirm verliert nichts. Geht das nicht, der Weg von vorher.
+      if (nimmtAuf && ctx.audioWorklet && typeof w.AudioWorkletNode === "function") {
+        try { await ctx.audioWorklet.addModule("/stimme/mikro-1.js"); if (fertig || gestoppt) return ende("ende"); knoten = new w.AudioWorkletNode(ctx, "josan-mikro", { channelCount: 1, channelCountMode: "explicit" }); knoten.port.onmessage = (ev) => nimm(ev.data); } catch { knoten = null; }
+      }
+      if (!knoten) { knoten = ctx.createScriptProcessor(4096, 1, 1); knoten.onaudioprocess = (ev) => nimm(ev.inputBuffer.getChannelData(0)); }
       quelle.connect(knoten); knoten.connect(ctx.destination);
     } catch { return ende("fehler:audio-capture"); }
+    if (nimmtAuf) {   // die Liste entsteht nur beim ersten Mal (höchstens 5 s) ; der Ton wartet solange im Vorrat
+      let uhr = null; if (typeof geraet.bereit === "function") geraet.bereit().catch(() => {}); const h0 = hausHolen(); zustand("hoert"); if (h0) { await Promise.race([h0, new Promise((ok) => { uhr = w.setTimeout(ok, 5000); })]); w.clearTimeout(uhr); }
+      if (fertig) return; h = hoeren(); for (const d of vorrat.splice(0)) h.ton(d, takt); if (gestoppt) { h.fertig().then((alles) => { if (fertig) return; if (String(alles || "").trim()) gehoert = String(alles); ende(gehoert.trim() ? "ende" : "fehler:no-speech"); }, motorFehler); return; }
+    }
     zustand("hoert");
     uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);
   })();
