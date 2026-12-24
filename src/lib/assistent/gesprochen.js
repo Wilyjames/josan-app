@@ -354,7 +354,7 @@ const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** MA-1 24.12 : was die Regeln Satz für Satz nicht kennen, liest das Büro nach Ideen (woerterbuch1224.js#BUERO_WORTE). */
 export function schriftlich(text, woerter = null, drole = null) {
   if (!drole) return nachSatz(text, woerter, drole); const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);
-  if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 stundensatz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
+  if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
   return s.startsWith("⇢") ? s : bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
 }
 function nachSatz(text, woerter = null, drole = null) {

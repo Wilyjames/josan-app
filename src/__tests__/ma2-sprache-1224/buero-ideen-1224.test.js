@@ -22,3 +22,9 @@ it("« gern », « allen », « quatsch » sind keine Personen ; der Artikel geh
   expect(nurName("elif rumgemacht")).toBe("elif"); expect(nurName("Karl Muster")).toBe("Karl Muster"); expect(nurName("Hartig")).toBe("Hartig");
   expect(ohneArtikel("was kriegt der max die stunde", { personen: ["Max Muster"] })).toBe("was kriegt max die stunde"); expect(ohneArtikel("steht der kran noch", { personen: ["Max Muster"] })).toBe("steht der kran noch");
 });
+it("eine neue kurze Frage ist nicht die Fortsetzung der alten ; der Stundensatz, nicht der Monat", async () => {
+  const { fragenStellen } = await import("../../lib/assistent/wissen/fragen/index.js"); const { welt } = await import("./_lauf.js"); const { schriftlich } = await import("../../lib/assistent/gesprochen.js");
+  const w = welt(), k = { drole: "verwaltung" }, eins = fragenStellen("Wer hat nächste Woche Urlaub?", k, w), nach = (t) => (fragenStellen(t, k, { ...w, fragenVorher: eins.frageStand }) || {}).frage;
+  expect(nach("nummer von ben")).toBe("wissen:frage_pers-f11"); expect(nach("und heute?")).toBe(eins.frage);
+  expect(schriftlich("was verdient der max die stunde", { personen: ["Max Muster"] }, "lohn")).toMatch(/^⇢lohn-f17 satz /u); expect(lauf("was verdient der max die stunde", "lohn").text).toContain("16,50 € je Stunde");
+});
