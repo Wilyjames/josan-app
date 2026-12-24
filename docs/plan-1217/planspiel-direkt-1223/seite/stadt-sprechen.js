@@ -1,0 +1,24 @@
+/* ---------- Mit der Stadt sprechen (T1, ZWILLING-SMART-1, 24.12.2026) ----------
+   „Zeig mir, was morgen gefährlich ist.“ Josan antwortet im Fenster (josan-antwort.js), und die Stadt handelt von selbst:
+   Sie geht zum Fall, und die Kette dessen, was daran hängt, leuchtet auf (dieselbe Ansicht wie „Folgen“). Das Fenster von Josan bleibt offen und rückt an den Rand (stil-zzd-sprechen.css), damit man die Stadt sieht.
+   Die Antwort der App trägt dafür `zeig`: { fall } oder { haus } (App: planspielFassung/stadtSprechen/, Schalter zwilling:stadt_sprechen_1224).
+   Ohne `zeig` (Schalter aus, oder die Person hat nicht „zeig mir“ gesagt) bleibt alles, wie es war. Nichts wird geschrieben. */
+const SPRICH = (() => {
+  let LETZT = null, NR = -1;
+  /* Ein Fall: Jetzt, dieser Fall, seine Folgen. Wie act('fallId') und act('folgen'), nur bleibt das Fenster offen. */
+  function fall(id) {
+    if (!FALLE(id) || !faelle().some(f => f.id === id)) return false;
+    S.modus = 0; S.merk = null; if (fallSetzen(id, null) === false) return false; kopf(); act('folgen'); return true;
+  }
+  /* Ein Haus: Die Karte fliegt hin; das Haus selbst öffnet der Knopf der Antwort. */
+  function haus(h) { if (!HAUS[h]) return false; const o = ort(h); if (!o || o.x == null) return false; S.folgen = 0; flug(o, Math.max(S.zoom || 1, 2)); return true; }
+  const zeig = z => { try { return !!z && (z.fall ? fall(String(z.fall)) : z.haus ? haus(String(z.haus)) : false); } catch (e) { console.warn('[planspiel] Mit der Stadt sprechen: ' + (e && e.message)); return false; } };
+  /* Nach josan-antwort.js (steht in reihenfolge.txt davor): Die Antwort steht im Fenster, jetzt geht die Stadt hin. Jede Antwort nur einmal (ihre Nummer). */
+  addEventListener('message', e => {
+    const d = e.data; if (parent === window || e.source !== parent || e.origin !== location.origin || !d || d.von !== 'josan-app' || d.art !== 'josan-hier-stand' || d.stand !== 'antwort') return;
+    const st = typeof JOSANHIER !== 'undefined' ? JOSANHIER.stand : null, a = st && st.stand === 'da' ? st.a : null; if (!a || !a.zeig || d.nr === NR) return;
+    NR = d.nr; LETZT = a; const tun = () => { if (zeig(a.zeig) && $('fenster').open) $('fenster').classList.add('josanrand'); }; if (window.FERTIG) tun(); else setTimeout(tun, 400);
+  });
+  return { zeig, get letzt() { return LETZT; } };
+})();
+window.SPRICH = SPRICH;   /* für die Prüfung von außen */

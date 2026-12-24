@@ -1,0 +1,4 @@
+/* Mit der Stadt sprechen (T1, stadt-sprechen.js): Die Stadt handelt, Josans Antwort rückt an den Rand, damit man die Stadt sieht. Farben, Abstände und Rundungen des Hauses. */
+#fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
+#fenster.josanrand::backdrop{background:transparent;animation:none}
+@media(max-width:950px){#fenster.josanrand{inset:auto 0 0;width:100%;max-width:none;max-height:46dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom));transform-origin:50% 100%}}
