@@ -15,6 +15,7 @@ export const quellen = () => ({
       { id: "n4", projektId: "p2", nr: "NT-4", betreff: "Erledigt", typ: "frei", betrag: 100, status: "abgerechnet", ts: "2026-10-15T08:00:00Z" },
     ],
   },
+  projekteLv: { lv: { reg: [], zuordnung: {}, nachtraege: [] }, darf: true },
   projekteMachbarkeit: {
     verf: {}, dokumente: { maDokumente: [dok("m1", "t1"), dok("m2", "t1"), dok("m3", "t1")], dokumentTypen: [{ id: "t1", name: "Sipo-Schein", kategorie: "zertifikat" }], schulungen: [], qualis: ["m1", "m2", "m3"].flatMap((m) => ["SiPo-Schein", "Sakra-Schein"].filter((n) => m === "m1" || n === "SiPo-Schein").map((n) => ({ id: `${m}-${n}`, maId: m, name: n, ablauf: "2028-01-01" }))) },
     material: { inventar: [{ id: "a1", name: "Muster-Signal", bestand: 1, einheit: "Stk" }], bewegungen: [] }, unterkuenfte: { entscheidungen: [], regeln: null },

@@ -34,7 +34,7 @@ import { useDurchfuehrung } from "../hooks.js";
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js"; import KlaerungFristChip from "../../ln/components/KlaerungFristChip.jsx";   // L3 v2 (C11) : ln:klaerung_frist_1130
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
-import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js"; import KrankAmTag, { krankFolgetag, krankFrageOffen, krankTagFrage } from "./KrankAmTag.jsx"; import { krankTagAn } from "../../../lib/krankTagAntwort1224.js"; import { ZEITBEFUND_QK } from "../../zeitbefund/logic.js"; import { zeitbefundRepository } from "../../zeitbefund/repository.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
+import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js"; import KrankAmTag, { krankFolgetag, krankFrageOffen, krankTagFrage } from "./KrankAmTag.jsx"; import { antwortBestaetigt, mitAntwortBestaetigen } from "../krankBestaetigt1224.js"; import { krankTagAn } from "../../../lib/krankTagAntwort1224.js"; import { ZEITBEFUND_QK } from "../../zeitbefund/logic.js"; import { zeitbefundRepository } from "../../zeitbefund/repository.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht,
@@ -244,7 +244,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
 
-  // La ligne que la boîte montre : QUI, QUAND, OÙ. Un « es-tu sûr ? » qui ne
+  /* Z4 1224 : la réponse Krank confirme aussi la Schicht, si cette personne en a déjà le droit */ const bstVon = (z) => (best.statusMap.get(z.id) || {}).st || "", bestaetigtMit = (z) => antwortBestaetigt(z, { st: bstVon(z), drole, schreibRechte: schreibRechte || (sd && sd.schreibrechte) || null }), krankSetze = async (z, status, extra = {}) => { const st = bstVon(z), ok = await setze(z, status, extra); if (ok && extra.tagAntwort) try { if (await mitAntwortBestaetigen({ week, z, tagAntwort: extra.tagAntwort, st, drole, schreibRechte: schreibRechte || (sd && sd.schreibrechte) || null, akteur })) { await best.refresh(); toast && toast(tt("Die Schicht ist auch bestätigt.")); } } catch (e) { toast && toast(`${tt("Die Antwort ist gespeichert, die Schicht ist aber nicht bestätigt:")} ${tt(e.message || "Fehlgeschlagen")}`, "err"); } return ok; };   // La ligne que la boîte montre : QUI, QUAND, OÙ. Un « es-tu sûr ? » qui ne
   // nomme pas son objet ne demande rien — il fait cliquer.
   const zeileText = (z) => `${z.name} · ${tt(DAYS_S[z.tag])} ${z.datum ? dateLabel(z.datum) : ""}`
     + ` · 🛠 ${z.baustelle || "—"}`;
@@ -537,7 +537,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
                 </div>{z.status === "offen" && abwesend(z) && !krankTag && <div className="kf-item-z" data-testid="df-abwesend"><span className="fns">⚠ {tt("Laut genehmigtem Antrag an diesem Tag abwesend")}</span></div>}{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Proprietaire) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
 
-                {krankTag ? <KrankAmTag z={z} frageStand={krankTag} fragt={fragt} busy={df.busy} setze={setze} zeileText={zeileText} /> : null}{z.status === "nicht_durchgefuehrt" &&
+                {krankTag ? <KrankAmTag z={z} frageStand={krankTag} fragt={fragt} busy={df.busy} setze={krankSetze} bestaetigtMit={bestaetigtMit(z)} zeileText={zeileText} /> : null}{z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">
                     <span>⛔ {tt(grundLabel(z.grundId)) || tt("Nicht durchgeführt")}
                       {z.notiz ? ` · 📝 „${z.notiz}“` : ""}</span>

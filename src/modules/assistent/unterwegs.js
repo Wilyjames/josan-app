@@ -53,6 +53,11 @@ const wo = (l) => l.map((s) => [s.zeit, s.ort].filter(Boolean).join(", ")).join(
 export function orteAm(welt, iso) {
   const out = []; for (const o of orteIm(welt)) { const t = teamAmTag(welt, o, iso); if (t && t.length) out.push(o); } return out;
 }
+/** Les Baustellen de ces jours-là ; `null` : une des semaines n'est pas lue. */
+export function orteAnTagen(welt, tage) {
+  const da = new Set((wochen(welt) || []).filter(Boolean).flatMap((w) => Array.from({ length: 7 }, (_, t) => isoDay(dayDate(w.monday, t))))); if (!(tage || []).every((t) => da.has(t))) return null;
+  return [...new Set(tage.flatMap((t) => orteAm(welt, t)))];
+}
 /** La Baustelle dite : son titre entier, sinon un mot qui n'en désigne qu'UNE (« Beispielhausen »). `mehrere` : à demander. */
 export function ortImSatz(q, orte) {
   const s = W(q), ganz = orte.find((o) => s.includes(W(o))); if (ganz) return { ort: ganz };
@@ -61,7 +66,7 @@ export function ortImSatz(q, orte) {
 }
 /** De qui parlait-on ? La dernière personne nommée dans les six dernières phrases de la personne. */
 function zuletzt(faden, welt) {
-  for (const x of [...(faden || [])].reverse().slice(0, 6)) { const p = personenImSatz(txt(x && x.text), maVon(welt)); if (p.personen.length === 1 && !p.mehrdeutig.length) return { person: p.personen[0], iso: x.f && x.f.tag }; }
+  for (const x of [...(faden || [])].reverse().slice(0, 6)) { const p = personenImSatz(txt(x && (x.satz || x.text)), maVon(welt)); if (p.personen.length === 1 && !p.mehrdeutig.length) return { person: p.personen[0], iso: x.f && x.f.tag }; }
   return null;
 }
 const ichBin = (p, kontext) => { const k = kontext && kontext.person; return !!k && ((p.maId && txt(k.maId) === p.maId) || klein(k.name) === klein(p.name)); };
