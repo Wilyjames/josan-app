@@ -17,10 +17,11 @@ describe("le manque du plan, une seule ligne", () => {
     S.an = false; expect(engpassKurz(manque(["2026-12-25"]))).toBe("fehlt 8 Stück");
   });
   it("« Woche » : la carte ne répète pas l'article de l'alerte, garde le nombre et dit où regarder ; ailleurs elle garde tout", () => {
-    const engpass = [manque(["2026-12-25"])], b = (imAlarm) => materialBefund({ inventar, heute: HEUTE, engpass, imAlarm });
+    const engpass = [manque(["2026-12-25"])], b = (imAlarm) => materialBefund({ inventar, heute: HEUTE, engpass, imAlarm }).unten;   // 24.12. : la carte de la clé est tout en bas (98e7957a4ba) ; celle du haut reste celle d'hier, entière
     expect(b(true).zeilen.map((z) => z.key)).toEqual(["a2"]); expect(b(true).zahlen[0].n).toBe(2); expect(b(true).sub).toMatch(/Was dem Plan fehlt \(1\).*Materialprüfung/);
     expect(b(false).zeilen.map((z) => z.key).sort()).toEqual(["a1", "a2"]);
-    S.an = false; expect(b(true).zeilen).toHaveLength(2);
+    expect(materialBefund({ inventar, heute: HEUTE, engpass, imAlarm: true }).zeilen).toHaveLength(2);
+    S.an = false; expect(b(true)).toBe(undefined); expect(materialBefund({ inventar, heute: HEUTE, engpass, imAlarm: true }).zeilen).toHaveLength(2);
   });
-  it("Engpass non calculé : rien n'est retiré", () => { expect(materialBefund({ inventar, heute: HEUTE, engpass: null, imAlarm: true }).zeilen).toHaveLength(2); });
+  it("Engpass non calculé : rien n'est retiré", () => { expect(materialBefund({ inventar, heute: HEUTE, engpass: null, imAlarm: true }).unten.zeilen).toHaveLength(2); });
 });
