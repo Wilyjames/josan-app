@@ -7,7 +7,7 @@ const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktob
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const LOHN = ["lohn", "chefin", "master"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   // Teamleiter
   P(`(?:kann|könnte|darf|soll) (.+?)${ZEIT} (?:arbeiten|kommen|einspringen|eingeplant werden)`, Z("plan-f17", "〔$1〕$2"), 1),
   P(`ist (.+?)${ZEIT}(?: schon| noch| wieder)? (?:auf (?:der|einer) baustelle|auf (?:der )?arbeit|im dienst|eingeteilt)${ZEIT}`, Z("plan-f17", "〔$1〕$2$3"), 1),
@@ -66,6 +66,21 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   B("(?:welches material|was|welche geräte) (?:ist|sind|liegt)(?: schon)? (?:(?:seit wochen|seit monaten|zu lange|seit langem|lange|am längsten) (?:draußen|unterwegs|weg|ausgegeben|auf der baustelle)|(?:draußen|weg) seit wochen)", Z("mat-f14")),
   B(`(?:ist|sind|haben wir)(?: das material| alles)? für (.+?)${ZEIT}(?: schon)?(?: alles)? (?:gepackt|bereit|vorbereitet|fertig gepackt|zusammen)`, Z("mat-f3", "〔$1〕$2")),
   B("(?:wann|kommt|welche|wann kommt|wann ist)(?: die)?(?: nächste)?(?: kommt)?(?: die)?(?: nächste)? lieferung(?: heute| morgen)?(?: an)?", Z("koo-f7", "lieferung"), ["material", "teamleiter", "einsatzleiter"]),
+  // Unterkunft
+  B(`(?:wo|wer) (?:pennen|pennt|schlafen|schläft|wohnen|wohnt|übernachten|übernachtet)(?: denn| gerade| eigentlich)*(?: die ${LEUTE}| alle| unsere ${LEUTE})?${ZEIT}(?: in (?:den |unseren )?(?:unterkünften|häusern))?`, Z("unt-f12", "$1")),
+  B(`wie viele ${LEUTE} (?:wohnen|schlafen|sind)${ZEIT}(?: gerade)? in (?:den |unseren )?(?:unterkünften|häusern|hotels|wohnungen)${ZEIT}`, Z("unt-f12", "$1$2")),
+  B(`wer (?:schläft|wohnt|ist)${ZEIT} allein(?: im haus| in einem haus| in der wohnung| im zimmer)?${ZEIT}`, Z("unt-f12", "allein$1$2")),
+  B(`wer (?:ist|wohnt|schläft|hat)(?: noch)? (?:im haus|in der unterkunft|dort|ein bett),? (?:obwohl|aber|und) .*(?:keine schicht|keine arbeit|nicht arbeite|frei|nicht eingeplant).*`, Z("unt-f12", "ohne")),
+  B(`(?:wer ist|wie heißt|wer sind)(?: der| die| unser| unsere)? (?:vermieter|eigentümer|besitzer|hausherr)(?:in)?(?: (?:von|vom|der|des|für)(?: der| dem)? (.+))?`, Z("unt-f13", "〔$1〕")),
+  B("(?:welche|wie viel|wie hoch ist die|was haben wir an|haben wir)(?: eine)? kaution(?: haben wir| wurde| ist)?(?: bezahlt| gezahlt| offen| hinterlegt)?(?: (?:für|von) (?:die |das )?(.+))?", Z("unt-f14", "kaution 〔$1〕")),
+  B("(?:wo (?:ist|sind|liegt|liegen)|wer hat|welche)(?: der| die| den| noch)* (?:haus|wohnungs)?-?schlüssel(?: (?:von|für|vom|zu|zum|zur)(?: der| dem| die| das)? (.+?))?(?: ausgegeben| draußen)?", Z("unt-f14", "schluessel 〔$1〕")),
+  B(`welche[srn]? (?:${HAUS}|unterkünfte|wohnungen|häuser) (?:kann|können|darf|soll|sollte|muss) (?:ich|wir|man)(?: jetzt| bald)? (?:kündigen|abgeben|loswerden|aufgeben)`, Z("unt-f15")),
+  B(`(?:bis wann|wann) (?:kann|können|muss|müssen) (?:ich|wir) (?:die |das )?(?:(${HAUS} .+?)|${HAUS}) kündigen`, Z("unt-f15", "〔$1〕")),
+  B(`wie weit (?:ist|liegt)(?: es)?(?: von)?(?: die| das| der| dem)? (?:(${HAUS} .+?)|${HAUS}|haus) (?:von|zu|bis|zur)(?: der| zur)? (?:baustelle|arbeit)`, Z("unt-f16", "weit 〔$1〕")),
+  B(`welche[srn]? (?:${HAUS}|unterkünfte|häuser) (?:ist|sind|haben wir|gibt es|liegt)(?: in| bei| für| nahe| an)(?: der baustelle)? (?!der |dem |den )(.+)`, Z("unt-f16", "〔$1〕")),
+  B(`(?:was|wie viel) (?:zahlen wir|kostet(?: uns)?(?: das| die| ein)?|kosten)(?: bett| unterkunft| ${HAUS})? (?:pro|je|die|eine) nacht(?: in der unterkunft| im schnitt)?${ZEIT}`, Z("unt-f17", "$1")),
+  B(`welche[srn]? (?:${HAUS}|unterkünfte|wohnungen|häuser) (?:steht|stehen|ist|sind)${ZEIT}(?: gerade)? (?:leer|unbewohnt|ungenutzt)`, "Welches Haus steht leer$1"),
+  B("(?:wann|bis wann) (?:muss|müssen|soll) (?:ich|wir)(?: die)?(?: nächste)? miete(?: spätestens)? (?:zahlen|bezahlen|überweisen)", Z("unt-f9", "nächste")),
 ];
 /** Fremde Sätze des Büros, die sonst in der falschen Antwort landeten : gelesen, bevor gesprochen.js einen nicht deutschen Satz unverändert lässt. */
 export const fremdeFragen = ({ B, Z }) => [
