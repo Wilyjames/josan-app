@@ -38,7 +38,7 @@
 .zst-lage[data-steht] .zst-knopf[data-geste=zst-alles-start]{order:-1}
 /* ── les boutons ── */
 .zst-paar{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0}
-.zst-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.5rem 1.0625rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:.875rem;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+.zst-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;padding:.5rem 1.0625rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
 .zst-knopf:active{transform:scale(.98)}
 .zst-knopf[data-art=prim]{border-color:var(--zn-knopf);background:var(--zn-knopf);color:var(--zn-knopf-tinte)}
 .zst-knopf[data-art=stopp]{border-color:color-mix(in srgb,var(--zn-rot) 30%,var(--zn-linie));color:var(--zn-rot)}
@@ -52,8 +52,8 @@
 .zst-karte{border-radius:1.125rem;background:var(--zn-flaeche);box-shadow:var(--zn-schatten),inset 0 0 0 1px var(--zst-weich);min-width:0;overflow:hidden}
 .zst-plan{--spur:minmax(18rem,25rem);--rand:clamp(.9375rem,.5rem + 1.2cqi,1.5rem)}
 .zst-kopf{display:grid;grid-template-columns:minmax(0,1fr) var(--spur) 5.25rem;align-items:end;gap:1rem;padding:.9375rem var(--rand) .625rem;border-bottom:1px solid var(--zst-weich)}
-.zst-kopf h2{font-size:1.0625rem;line-height:1.25;font-weight:650;letter-spacing:-.012em;text-wrap:balance}
-.zst-skala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:.75rem;font-weight:500;line-height:1.25;color:var(--zn-leise);text-align:center}
+.zst-kopf h2{font-size:var(--fs-lg);line-height:1.25;font-weight:650;letter-spacing:-.012em;text-wrap:balance}
+.zst-skala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:var(--fs-xs);font-weight:500;line-height:1.25;color:var(--zn-leise);text-align:center}
 .zst-bereich+.zst-bereich{border-top:1px solid var(--zst-weich)}
 .zst-zeile{position:relative;display:grid;grid-template-columns:1.25rem minmax(0,1fr) var(--spur) 5.25rem;align-items:center;gap:1rem;width:100%;min-height:3.375rem;padding:.4375rem var(--rand);border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s}
 .zst-zeile>.linien-icon{color:var(--zn-gold)}
@@ -96,7 +96,7 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-wahl span{display:block;min-width:0}
 .zst-wahl b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .625rem;font-size:var(--zst-gross);font-weight:550;line-height:1.35;color:var(--zn-tinte)}
 .zst-wahl small{display:block;font-size:var(--zst-klein);line-height:1.4;color:var(--zn-leise);max-width:32rem}
-.zst-wahl em{flex:none;font-style:normal;font-size:.75rem;font-weight:600;color:var(--zn-gold)}
+.zst-wahl em{flex:none;font-style:normal;font-size:var(--fs-xs);font-weight:600;color:var(--zn-gold)}
 .zst-wahl input:checked~span b{font-weight:650}
 .zst-wahl input:disabled:not(:checked)~span b{color:var(--zn-leise)}.zst-wahl label[data-zu]{cursor:default}
 @media(hover:hover){.zst-wahl label:not([data-zu],[data-da]):hover i{border-color:var(--zst-gold)}}
@@ -109,7 +109,7 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-dazu{display:flex;flex-direction:column;gap:.875rem;min-width:0;padding-left:clamp(1rem,2cqi,2rem);border-left:1px solid var(--zst-weich)}
 .zst-stand{font-size:var(--zst-gross);font-weight:600;line-height:1.45;text-wrap:pretty}.zst-stand span{font-weight:450;color:var(--zn-leise)}
 .zst-info{display:flex;flex-direction:column;gap:.625rem}
-.zst-info dt{font-size:.75rem;font-weight:600;line-height:1.35;color:var(--zn-gold)}
+.zst-info dt{font-size:var(--fs-xs);font-weight:600;line-height:1.35;color:var(--zn-gold)}
 .zst-info dd{font-size:var(--zst-klein);line-height:1.45;color:var(--zn-tinte);overflow-wrap:anywhere}
 .zst-info dd span{display:block}
 .zst-einzeln{grid-column:1/-1;display:flex;flex-direction:column;gap:.75rem;min-width:0}
@@ -125,13 +125,13 @@ html[data-theme=dark] .zst-wahl input:checked~i{border-color:var(--zst-gold);bac
 .zst-meldung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.125rem 1rem;padding:.625rem 1rem;border-radius:.875rem;background:color-mix(in srgb,var(--zn-mint) 12%,var(--zn-flaeche));font-size:var(--zst-gross);font-weight:550;animation:zst-auf .35s cubic-bezier(.2,.8,.2,1) both}
 .zst-meldung[data-fehler]{background:color-mix(in srgb,var(--zn-rot) 12%,var(--zn-flaeche))}
 .zst-nicht{padding:.75rem 1rem;border:1px dashed var(--zn-gelb);border-radius:.875rem;font-size:var(--zst-klein)}
-.zst-unten>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;color:var(--zn-leise);font-size:.875rem;font-weight:550;list-style:none;cursor:pointer}
+.zst-unten>summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;color:var(--zn-leise);font-size:var(--fs-md);font-weight:550;list-style:none;cursor:pointer}
 .zst-unten>summary::-webkit-details-marker{display:none}
 .zst-unten>summary::before{content:"";flex:none;width:.375rem;height:.375rem;border:solid var(--zst-gold);border-width:0 .09375rem .09375rem 0;transform:rotate(-45deg);transition:transform .2s}
 .zst-unten[open]>summary::before{transform:rotate(45deg)}
 .zst-unten>div{display:flex;flex-direction:column;gap:1.125rem;padding-top:.375rem}
 .zst-teil{display:flex;flex-direction:column;gap:.625rem;min-width:0}
-.zst-teil>h2{font-size:1rem;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.zst-teil>h2{font-size:var(--fs-lg);font-weight:650;line-height:1.3;letter-spacing:-.01em}
 .zst-karte>li+li{border-top:1px solid var(--zst-weich)}
 .zst-reihe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem 1rem;padding:.625rem 1rem}
 .zst-reihe b{display:block;font-size:var(--zst-gross);font-weight:600;overflow-wrap:anywhere}
