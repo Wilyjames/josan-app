@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { heuteFuer } from "../fuerWen.js";
 import { readdirSync, readFileSync } from "node:fs";
 import { STUFEN_TEXT } from "../../../planspiel1215/host/plan1222/regler/_vertrag.js";
 import { probeBereich } from "../../../planspiel1215/host/pupitre/probe.js";
@@ -141,5 +142,16 @@ describe("Zwilling-Steuerung : les gestes et leur retour", () => {
   it("le Verlauf : retour seulement sur la dernière ligne, et jamais inexact", () => {
     const a = pas("plan", 0, 4).ablauf, v = verlaufSicht([{ am: "2026-12-22T08:00:00Z", ziel: "bereich:planung", vorher: { stufe: 2 }, nachher: { stufe: 3 } }, { am: "2026-12-21T08:00:00Z", ziel: "bereich:planung", vorher: { stufe: 1 }, nachher: { stufe: 2 } }, { am: "2026-12-20T08:00:00Z", ziel: `ablauf:${a}`, vorher: { stufe: null }, nachher: { stufe: 2 } }], daten().pult);
     expect(v.map((x) => !!x.zurueck)).toEqual([true, false, false]); expect(v[2].warum).toBeTruthy(); expect(gruppeVon(daten().pult, "plan").autopilot).toBe(3);
+  });
+});
+
+describe("Zwilling-Steuerung : chaque profil, ses nombres (Chef, 24.12., 00:09)", () => {
+  it("« warten auf dein Ja » : les Abläufe du profil, jamais le nombre de toute la firme ; pas donné : pas lu", () => {
+    const h = { zahl: { ausgefuehrt: 2 }, liste: [{ ablauf: "a", status: "ausgefuehrt" }, { ablauf: "b", status: "ausgefuehrt" }], wartet_ja: 19, wartet_je: { a: 3, b: 16 } };
+    expect(heuteFuer(h, new Set(["a"]))).toMatchObject({ wartet_ja: 3, zahl: { ausgefuehrt: 1 } });
+    expect(heuteFuer(h, new Set(["c"])).wartet_ja).toBe(0);
+    expect(heuteFuer(h, null).wartet_ja).toBe(19);   // la direction : tout
+    expect(heuteFuer({ ...h, wartet_je: undefined }, new Set(["a"])).wartet_ja).toBe(null);   // un serveur d'avant 20261223659000
+    expect(heuteFuer(h, new Set(["l"]), true)).toBe(null);   // le jour du serveur est sans le Lohn : pour le Lohnbüro, pas lu
   });
 });

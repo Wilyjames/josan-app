@@ -10,4 +10,4 @@ const welt = probeWelt(), profil = new URLSearchParams(location.search).get("p")
 window.addEventListener("message", (e) => { if (e.origin === location.origin) window.POST.push(e.data); });
 window.schick = (m) => document.getElementById("r").contentWindow.postMessage({ von: "josan-app", ...m }, location.origin);
 const laden = (wahl) => vorbereiten(wahl, { R: welt.R, profil });
-createRoot(document.getElementById("root")).render(<><EinstellenEmpfang laden={laden} /><iframe id="r" title="Leitwerk" src="/planspiel-fassung/direkt.html" /></>);
+createRoot(document.getElementById("root")).render(<><EinstellenEmpfang laden={laden} /><iframe id="r" title="Digitaler Zwilling" src="/planspiel-fassung/direkt.html" /></>);

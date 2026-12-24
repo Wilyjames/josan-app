@@ -1,6 +1,7 @@
 // CSS-BUERO · 23.12.2026 — ordre du Chef, 23:05 : « Quand tu allumes les clés, ça met des infos qui m'encombrent la page. Soit tu mets ça ganz unten. »
 // Une carte posée par une clé se dessine ici : tout en bas de la page, après tout le reste, fermée sur une ligne ; un clic l'ouvre.
 //   <GanzUnten anker="df.lage-zuerst" satz="3 von 8 Einsätzen …">…la carte…</GanzUnten>
+// `hier` : la carte appartient à un bloc ouvert (un Kasten) et reste là où elle est écrite, en dernier dans ce bloc.
 // La place est le dernier enfant de la page (.content au bureau, .macontent chez le Mitarbeiter) : l'écran au-dessus ne sait rien d'elle et ne bouge pas.
 // `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message), et vient sous les yeux si elle n'y est pas. Sans page autour (un banc), elle reste sur place.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -20,15 +21,15 @@ function platzHolen(seite) {
 }
 function platzLassen() { if (nutzer === 0 && platz) { platz.remove(); platz = null; } }
 
-export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, children }) {
-  const [ort, setOrt] = useState(() => (typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false);
+export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = "", auf = false, hier = false, children }) {
+  const [ort, setOrt] = useState(() => (hier || typeof document === "undefined" || !document.querySelector(SEITE) ? "hier" : null)), [offen, setOffen] = useState(false);
   useLayoutEffect(() => {
-    const seite = document.querySelector(SEITE); if (!seite) return undefined;
+    const seite = hier ? null : document.querySelector(SEITE); if (!seite) return undefined;
     nutzer += 1;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- la page n'existe qu'une fois montée ; une seule fois, avant la peinture
     setOrt(platzHolen(seite));
     return () => { nutzer -= 1; queueMicrotask(platzLassen); };
-  }, []);
+  }, [hier]);
   const el = useRef(null);
   useEffect(() => {
     const e = auf && ort ? el.current : null; if (!e || !e.scrollIntoView) return;

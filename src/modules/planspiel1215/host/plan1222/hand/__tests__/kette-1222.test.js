@@ -22,7 +22,7 @@ describe("Kette: Ja geben", () => {
     const x = welt(), { s, erg } = await schritt(x, "bestaetigung_anfordern");
     expect(s).toMatchObject({ satz: "Kette „Aufnahme“, Musterbaustelle: der Schritt „Schritt bestaetigung_anfordern“ wird jetzt gemacht.", betroffen: ["Berta Muster"], zurueck: { moeglich: true } });
     expect(erg.stand).toBe("ganz"); expect(x.namen()).toEqual(["freigeben", "schrittAusfuehren"]); expect(x.ruf[0][1].schritte).toEqual(["bestaetigung_anfordern"]);
-    await handZurueck(erg, { porten: x.p }); expect(x.ruf.at(-1)).toMatchObject(["schrittZurueckziehen", { schritt: "bestaetigung_anfordern", grund: "Im Leitwerk zurückgenommen" }]);
+    await handZurueck(erg, { porten: x.p }); expect(x.ruf.at(-1)).toMatchObject(["schrittZurueckziehen", { schritt: "bestaetigung_anfordern", grund: "Im Digitalen Zwilling zurückgenommen" }]);
   });
   it("eine zugewiesene Aufgabe nennt das Profil ; was verschickt ist, bleibt verschickt", async () => {
     expect((await schritt(welt(), "unterkunft")).s).toMatchObject({ satz: "Kette „Aufnahme“, Musterbaustelle: unterkunft bekommt die Aufgabe „Schritt unterkunft“.", betroffen: ["unterkunft"], zurueck: { satz: "Rückgängig möglich: die Aufgabe wird gelöscht." } });

@@ -37,7 +37,7 @@ export function gelesenVon() {
   return { je, da: da.sort() };
 }
 /** Les dossiers nés après l'inventaire du concept (13.12), chacun avec ce qu'il est. */
-const NAME = Object.freeze({ autopilotPlanung: "Autopilot der Planung", autopilotRessourcen: "Autopilot der Ressourcen", planspiel1215: "Leitwerk", signale1216: "Signale", telPremium: "Ansicht für das Telefon", v2: "Fähigkeiten des Zwillings", wochenplan: "Wochenplan", zwillingZustand: "Zustand des Zwillings", zwillingMa: "Mein Zwilling der Mitarbeiter", zwillingRegler: "Regler des Zwillings" });
+const NAME = Object.freeze({ autopilotPlanung: "Autopilot der Planung", autopilotRessourcen: "Autopilot der Ressourcen", planspiel1215: "Digitaler Zwilling", signale1216: "Signale", telPremium: "Ansicht für das Telefon", v2: "Fähigkeiten des Zwillings", wochenplan: "Wochenplan", zwillingZustand: "Zustand des Zwillings", zwillingMa: "Mein Zwilling der Mitarbeiter", zwillingRegler: "Regler des Zwillings" });
 const INNEN_NAME = Object.freeze({ administrator: "Administration", antraege: "Anträge", baustelle: "Eine Baustelle", baustellen: "Baustellen", berichte: "Berichte und Nachweise", chefin: "Geschäftsführung", fahrgemeinschaft: "Fahrgemeinschaft", finanzen: "Finanzen", fuhrpark: "Fuhrpark", kommunikation: "Kommunikation", kraftstoff: "Kraftstoff", material: "Material", mitarbeiter: "Mitarbeiter", projekte: "Projekte", projektmanager: "Projektleitung", qm: "Qualitätsmanagement", sakra: "Sakra", signale: "Signale", statistiker: "Statistik", unterkunft: "Unterkunft", verwaltung: "Verwaltung", wochenplan: "Wochenplan" });
 const NEU = Object.freeze({
   zwillingMa: "Mein Zwilling der Mitarbeiter: am 13.12. schon gebaut, im Konzept aber außerhalb der 73 gezählt.",

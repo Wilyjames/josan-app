@@ -26,7 +26,7 @@ describe("prod 21309d3a82 — 4 clés planspiel : pas de Planspiel pour le Mitar
       const html = bild("mitarbeiter", an);
       expect(html).toContain('data-inner="mein-zwilling"');
       expect(html).not.toMatch(/planspiel-reiter|data-ps-tor|ps1215/);
-      expect(html).not.toContain("Leitwerk");
+      expect(html).not.toContain("Digitaler Zwilling");
     });
     it(`compte sans profil lu, 4 clés ${an ? "AN" : "AUS"} : pas de Planspiel non plus`, () => {
       expect(bild(null, an)).not.toMatch(/planspiel-reiter|data-ps-tor/);

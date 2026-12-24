@@ -36,6 +36,10 @@ describe("lohnKette", () => {
     expect(je(welt({ freigaben: {}, sperren: new Set(["m1", "m2"]) })).s.freigabe.personen.map((p) => p.text)).toEqual(["Dokumente nicht in Ordnung", "Dokumente nicht in Ordnung"]);
     const u = je(welt({ freigaben: {}, sperren: new Map([["m1", {}], ["m2", {}]]), ungeprueft: new Set(["m2"]) })).s.freigabe; expect(u.personen.map((p) => p.text)).toEqual(["Dokumente nicht in Ordnung", "Dokumente nicht geprüft"]); expect(u.grund.join(" ")).toContain("noch nicht geprüft"); expect(u.bereite).toEqual([]);
   });
+  it("deux raisons se disent toutes les deux : sans Stundensatz ET gesperrt pour ses documents, comme le bandeau de l'écran Lohn-Monat", () => {
+    const f = je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 2 }), zeile(2)] }, sperren: new Map([["m1", {}]]), blocker: { gesamt: 2, ohneSatz: 2, anomalienHoch: 0, namen: ["Muster 1"] }, pruefung: { punkte: [punkt("lohnpruefung", 2)] } })).s.freigabe;
+    expect(f.personen.map((p) => p.text)).toEqual(["ohne Stundensatz, Dokumente nicht in Ordnung", "bereit"]); expect(f.bereite).toHaveLength(1); expect(f.grund.join(" ")).toMatch(/1 Person.*Dokument/);
+  });
   it("un Vorschuss demandé après la fin du mois est l'affaire du mois suivant", () => expect(je(welt({ vorschussBeantragt: [{ name: "Muster 1", betrag: 5, createdAt: "2026-12-03T08:00:00Z" }] })).s.vorschuss.stand).toBe("fertig"));
   it("une semaine du plan pas lue : du mois, elle est nommée et rien n'est compté ; d'avant, personne n'est « prêt »", () => {
     const { s, k } = je(welt({ res: null, pruefung: null, offen: null, zeilen: null, azk: null, blocker: null, planFehlt: "KW 45 (02.11-08.11.26)" }));
@@ -65,6 +69,16 @@ describe("lohnKette", () => {
   });
   it("beiMir : seulement le profil dont c'est l'étape", () => {
     expect(je(welt({ freigaben: {} }), { profil: "lohn" }).s.freigabe.beiMir).toBe(true); expect(je(welt({ freigaben: {} }), { profil: "chefin" }).s.freigabe.beiMir).toBe(false);
+  });
+  it("solange die Prüfung offen ist, wird der Monat nicht zum Abschließen vorgelegt", () => {
+    const { s: x } = je(welt({ pruefung: { punkte: [punkt("klaerung", 1)] }, klaerungen: [{ id: "k1", name: "Muster 1", status: "geklärt" }], blocker: { gesamt: 0, ohneSatz: 0, anomalienHoch: 0, namen: [] } }));
+    expect(x.pruefung.stand).toBe("offen"); expect(x.freigabe.stand).toBe("fertig"); expect(x.abschluss.stand).toBe("wartet"); expect(x.abschluss.blockiert).toEqual(["Prüfung"]);
+  });
+  it("ein geschlossener Monat bleibt dran, bis seine DATEV-Datei und seine Abrechnungen da sind ; wer das hier nie macht, wartet nicht", () => {
+    const zu = { "2026-11": { status: "geschlossen" } }, D = (monat, o = {}) => ({ monat, typ: "DATEV", status: "neu", ...o }), dran = (o) => monatDran(zu, "2026-12-05", o);
+    expect(dran({ exporte: [D("2026-10")] })).toBe("2026-11"); expect(dran({ exporte: [D("2026-10"), D("2026-11", { status: "archiviert" })] })).toBe("2026-11");
+    expect(dran({ exporte: [D("2026-10"), D("2026-11")] })).toBe("2026-12"); expect(dran({ exporte: [{ monat: "2026-10", typ: "CSV" }] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
+    expect(dran({ abrechnungen: [{ monat: "2026-10" }] })).toBe("2026-11"); expect(dran({ abrechnungen: [{ monat: "2026-10" }, { monat: "2026-11" }] })).toBe("2026-12");
   });
   it("les mois : bords d'année, mois dont il s'agit", () => {
     expect(naechsterMonat("2026-12")).toBe("2027-01"); expect(vorigerMonat("2026-01")).toBe("2025-12");

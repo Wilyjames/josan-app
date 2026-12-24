@@ -39,5 +39,5 @@ export async function antwortTun(P, l, tun, { grund = "", weiter = null } = {}) 
 export async function zurueck(P, ids) {
   const l = await P.auftraege.lesen({ p_status: ["ausgefuehrt"] }).catch(() => null); if (!Array.isArray(l)) return { stand: "nichts", satz: "Nicht gelesen, was ausgeführt ist. Nichts wurde zurückgenommen." };
   const da = l.filter((a) => ids.includes(a.id)), r = await fuerAlle(da, (a) => P.rueckgaengigMachen(a, {}, P.auftraege));
-  return r.fertig === ids.length ? { stand: "zurueck", satz: `${n(r.fertig)} zurückgenommen.` } : { stand: r.fertig ? "teilweise" : "nichts", satz: `${n(r.fertig)} zurückgenommen, ${ids.length - r.fertig} nicht. Bitte sieh in „Mein Zwilling“ nach.` };
+  return r.fertig === ids.length ? { stand: "zurueck", satz: `${n(r.fertig)} zurückgenommen.` } : { stand: r.fertig ? "teilweise" : "nichts", satz: `${n(r.fertig)} zurückgenommen, ${ids.length - r.fertig} nicht. Bitte sieh in „Mein Überblick“ nach.` };
 }

@@ -16,6 +16,7 @@ class Knoten {
   addEventListener(t, f) { (this.h[t] = this.h[t] || []).push(f); } melden(t) { (this.h[t] || []).splice(0).forEach((f) => f({ type: t })); }
   remove() { if (this.parentNode) { this.parentNode.kinder = this.parentNode.kinder.filter((x) => x !== this); this.parentNode = null; } }
   insertBefore(n, v) { n.remove(); const i = v ? this.kinder.indexOf(v) : this.kinder.length; this.kinder.splice(i, 0, n); n.parentNode = this; return n; } appendChild(n) { return this.insertBefore(n, null); }
+  get children() { return this.kinder; }
   get isConnected() { return !!this.parentNode; }
 }
 for (const k of ["id", "media", "href", "rel"]) Object.defineProperty(Knoten.prototype, k, { get() { return this.a[k] || ""; }, set(v) { this.a[k] = String(v); } });
@@ -55,6 +56,16 @@ describe("dans la page", () => {
   it("la place : ce qui arrive avant le premier dessin passe avant elle, ce qui arrive après passe après", () => {
     stil("a"); L.appStilLaden(); stil("b"); stil("c", "link"); const m = doc.createElement("meta"); m.id = "m"; doc.head.appendChild(m); H.appStilEinsetzen(); stil("d");
     expect(kopf().filter((x) => x !== "m")).toEqual(["a", "b", "c", L.APP_STIL_ID, "d"]); expect(Object.prototype.hasOwnProperty.call(doc.head, "appendChild")).toBe(false);
+  });
+  // MA-1 (24.12.) : sous perf:ma_leicht_1223 l'assistant, le moteur ou le bureau tirent les feuilles du Mitarbeiter avant le premier dessin ; elles restent après
+  it("les feuilles du Mitarbeiter passent après elle, arrivées avant ou pendant ; les autres avant", () => {
+    const ma = (id, n) => { const e = doc.createElement("link"); e.id = id; e.rel = "stylesheet"; e.href = "/assets/" + n; doc.head.appendChild(e); };
+    ma("g", "geteilt-B1K4UBIM.css"); ma("ma", "geteilt-ma-DgeUiw98.css"); L.appStilLaden(); ma("b", "geteilt-buero-CZmFRozP.css"); ma("s", "geteilt-ma-spaet-DKRR-tzf.css"); H.appStilEinsetzen();
+    expect(kopf()).toEqual(["g", "b", L.APP_STIL_ID, "ma", "s"]);
+  });
+  it("la feuille en chaîne (sans css_datei) prend la même place", async () => {
+    const { appStilEinsetzen } = await import("../../hooks/useAppStil.js"); const e = doc.createElement("link"); e.id = "ma"; e.rel = "stylesheet"; e.href = "/assets/geteilt-ma-DgeUiw98.css"; stil("a"); doc.head.appendChild(e);
+    appStilEinsetzen("x{}"); expect(kopf()).toEqual(["a", L.APP_STIL_ID, "ma"]);
   });
   it("le raccourci déjà posé sur le <head> (perf:app_tempo_1223) est rendu tel quel", () => {
     const vorher = doc.head.appendChild, eigen = function (n) { return vorher.call(this, n); }; doc.head.appendChild = eigen; L.appStilLaden(); expect(doc.head.appendChild).not.toBe(eigen); H.appStilEinsetzen(); expect(doc.head.appendChild).toBe(eigen);

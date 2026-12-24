@@ -9,17 +9,22 @@ import { lnKey } from '../../../ln/logic.js'
 import { QM_AN_MARKE, nachfassLegen, vorlageLegen } from '../../../audit/abweichungVorlage.js'
 import { handFenster } from '../../../planspiel1215/host/plan1222/hand/fenster.js'
 
+import { lohnSegmentMerken } from '../../../lohn/lohnSegmentMerken.js'
+import { lohnMonatWuenschen } from '../../../lohn/monatWunsch1223.js'
+import { zeigen } from '../../../zwillingNeu/kern/zeigen.js'
 import { qmInfoAn } from '../../../audit/qmInfo.js'
 
 export const GESTE = 'geste-oeffnen'
 export const ANTWORT = 'geste-antwort'
 
 /** Ouvre l'écran. '' = ouvert ; sinon la raison. */
-export function gesteOeffnen({ pfad, ln, unteransicht = null, qm = null }, fenster, hand = handFenster) {
+export function gesteOeffnen({ pfad, ln, unteransicht = null, qm = null, lohn = null }, fenster, hand = handFenster) {
   if (qm && qm.tun === 'nachfassen' && !nachfassLegen(qm.fall)) return 'ziel_ungueltig'
   if (qm && qm.tun === 'abweichung' && !vorlageLegen(qm)) return 'ziel_ungueltig'   // la feuille arrive remplie ; rien n'est écrit avant « Erfassen »
   const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'
   if (a.view === 'mein_zwilling') return 'schon_da'   // le Planspiel vit dans cet écran : l'ouvrir ne montrerait rien
+  // l'endroit de l'écran Lohn : son onglet, puis la place à montrer (les mêmes que dans « Abläufe », zwillingNeu/ablaeufe/LohnMonat.jsx) ; un mot inconnu n'est pas suivi
+  if (lohn && a.view === 'lohnauto') { lohnMonatWuenschen(lohn.monat); if (typeof lohn.seg === 'string') lohnSegmentMerken(lohn.seg); if (typeof lohn.anker === 'string' && /^lohn-[a-z-]{3,60}$/.test(lohn.anker)) zeigen([], { stelle: lohn.anker }) }
   // d'abord la porte de l'app (oeffneZiel) : elle vise la ligne d'un Leistungsnachweis, ce que l'adresse ne sait pas, et elle dit un refus de droit
   const f = hand(), w = f && Array.isArray(f.weeks) && a.kw ? f.weeks.find((x) => x && kwSegment(x.monday) === a.kw) : null, o = a.objekt
   if (f && typeof f.ziel === 'function' && (w || !a.kw) && (!o || o.art === 'kasten')) {

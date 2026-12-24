@@ -12,7 +12,7 @@ import { periodeGrundKlaeren } from "../../fuhrpark/periodeGrund.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { fuhrparkLage, fuhrparkBefund, ohneVersicherungZahl } from "./fuhrparkZwilling.js"; import { flotteTuev1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6 (AUS : null)
 import ZwillingBefund from "./ZwillingBefund.jsx";
-import FuhrparkGeldPanel, { FUHRPARK_GELD_VIEWS } from "./FuhrparkGeldZwilling.jsx";   // F5b geld (13.12) : Eingänge, Fahrten, Kosten je Fahrzeug
+import { CONF_KEYS, useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkGeldPanel, { FUHRPARK_GELD_VIEWS } from "./FuhrparkGeldZwilling.jsx";   // F5b geld (13.12) : Eingänge, Fahrten, Kosten je Fahrzeug
 
 const VIEWS = new Set(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"]);
 const GELD_VIEWS = new Set(FUHRPARK_GELD_VIEWS);
@@ -37,6 +37,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
     return { lage, view, heute: heute || heuteIso(), uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()), ohneVersicherung: ohneVersicherungZahl(fp.fahrzeuge, fp.versicherungen) };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);
+  const kann = useUrteilMoeglich(data && data.weeks, mitarbeiter); if (schalter && !kann.plan) return null;   /* A4 23.12 : plan non lu ; le bandeau du plan le dit */ if (schalter && !kann.conf && GELD_VIEWS.has(view)) return <LeseFehlerHinweis quelle={CONF_KEYS} className="hint" />; if (schalter && !kann.stamm && (ein || GELD_VIEWS.has(view))) return <LeseFehlerHinweis quelle="app:stammdaten" className="hint" />;
   if (GELD_VIEWS.has(view)) return schalter && !(fp && fp.geladen === false) ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber="Zwilling · Fuhrpark" anker="zwilling.fuhrpark" />;

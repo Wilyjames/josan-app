@@ -167,8 +167,8 @@ describe("concept 10.3 ③ Scénarios — une seule entrée, bandeau Simulation 
 // ------------------------------------------------------------
 describe("concept 10.3 ④ Organisation — rapports, calendrier, ordres, rôles, objectifs, échéances, apprentissage", () => {
   const team = lies("src/modules/tagesbericht/components/TagesberichteTeam.jsx");
-  it("le Digitaler Zwilling garde son point d'entrée actuel (vue tagesberichte_team, sans seconde bande)", () => {
-    expect(MODUL_KARTE.tagesberichte_team).toMatchObject({ bereich: "Zwilling", modul: "Digitaler Zwilling", ohneBand: true });
+  it("le Leitwerk (le Ressort, ce nom depuis le 24.12.) garde son point d'entrée actuel (vue tagesberichte_team, sans seconde bande)", () => {
+    expect(MODUL_KARTE.tagesberichte_team).toMatchObject({ bereich: "Zwilling", modul: "Leitwerk", ohneBand: true });
     expect(team).toMatch(/export const TB_TEAM_VIEW = "tagesberichte_team";/);
   });
   it("les sept contenus du mode Organisation sont des onglets de cette vue, dans la rangée du Zwilling", () => {

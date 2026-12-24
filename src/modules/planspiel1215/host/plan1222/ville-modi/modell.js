@@ -215,6 +215,6 @@ export function organisationBild(dienste, profile, { vertretung = {}, namen = {}
 
 /** 10.1 : les quatre portes existantes, et ce qu'elles portent en premier. */
 export const TUEREN = Object.freeze([
-  { ansicht: "cockpit", wort: "Cockpit · Lage", modus: "lage" }, { ansicht: "tagesberichte_team", wort: "Digitaler Zwilling", modus: "unternehmen" },
+  { ansicht: "cockpit", wort: "Cockpit · Lage", modus: "lage" }, { ansicht: "tagesberichte_team", wort: "Leitwerk", modus: "unternehmen" },
   { ansicht: "mein_zwilling", wort: "Mein digitaler Zwilling", modus: "platz" }, { ansicht: "zwilling_regler", wort: "Zwilling-Steuerung", modus: "organisation" },
 ].map(Object.freeze));

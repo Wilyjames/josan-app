@@ -31,7 +31,7 @@ export async function vorbereiten(wahl, { R = REGLER, profil = (verlaufAkteur() 
     if (gleich(r.heute.wert, w.wert)) { raus(`Das gilt schon: ${r.heute.text}.`); continue; }
     const falsch = R.wertPruefen(r, w.wert); if (falsch) { raus(falsch); continue; }
     lage.waehlen(r, w.wert); if (wahl.grund) lage.grundSetzen(r.id, wahl.grund);
-    zeilen.push({ id: r.id, hinweis: w.vorher !== undefined && !gleich(w.vorher, r.heute.wert) ? `Im Leitwerk stand noch ein anderer Wert. In der App gilt jetzt: ${r.heute.text}.` : "" });
+    zeilen.push({ id: r.id, hinweis: w.vorher !== undefined && !gleich(w.vorher, r.heute.wert) ? `Im Digitalen Zwilling stand noch ein anderer Wert. In der App gilt jetzt: ${r.heute.text}.` : "" });
   }
   return { lage, zeilen, nicht };
 }

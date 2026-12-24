@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1821,
+ "anzahl": 1822,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -378,6 +378,7 @@
   "src/__tests__/glocke-droits/a6-glocke-zurueckziehen-aufraeumer-pglite.test.js",
   "src/__tests__/glocke-droits/a6-glocke-zurueckziehen-fuer-alle-pglite.test.js",
   "src/__tests__/gpt-retest/retest-chat-bilanz-pglite.test.js",
+  "src/__tests__/h-mat-verlust/a6-verlust-tuer-einmal-pglite.test.js",
   "src/__tests__/h-mat-verlust/a7-und-verlust-browser.test.js",
   "src/__tests__/h-mat-verlust/m8-nacht-verlust-entscheid-glocke-pglite.test.js",
   "src/__tests__/h-mat-verlust/verlust-ma-pglite.test.js",
@@ -1593,7 +1594,7 @@
   "src/modules/planspiel1215/gesten/__tests__/gesten-soll-a2-1217-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/frist-wirkung-1222-pglite.test.js",
   "src/modules/planspiel1215/host/plan1222/regler/__tests__/serveur-1222-pglite.test.js",
-  "src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/aussetzen-pglite.test.js",
+  "src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/seit-aenderung-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/buendel-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/erinnerungen-zurueck-pglite.test.js",
   "src/modules/planspielFassung/direkt/__tests__/fakten-1223-pglite.test.js",
