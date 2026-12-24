@@ -93,7 +93,7 @@ async function szenario() {
 
 let VORHER, MD5_VORHER, AUS_VORHER;
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG_F] });
+  db = await weltAufbauen({ ohne: [MIG_F, "20261224009000_lexoffice_nie_automatisch_1224.sql"] });   // 24.12 : die Sperre « nur ein Mensch » hat ihre eigene Bank (scripts/lexoffice-nie-automatisch-1224) ; hier werden Zustände direkt gesetzt
   await schalter({ "kraftstoff:lexoffice_1201": "an", "kraftstoff:lexoffice_schon_da_1208": "an" });
   MD5_VORHER = await fnMd5();
   AUS_VORHER = await szenario();

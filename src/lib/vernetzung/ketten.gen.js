@@ -272,7 +272,7 @@ export const KETTEN = Object.freeze({
  "kette:D1.app.assistentPlan": [
   {
    "id": "D1.app.assistentPlan",
-   "titel": "Einplanung über den Josan-Assistenten",
+   "titel": "Einplanung über Wily",
    "paie": false,
    "von": []
   },
@@ -2076,7 +2076,7 @@ export const KETTEN = Object.freeze({
  "kette:D4.assistent.auftragMitJa": [
   {
    "id": "D4.assistent.auftragMitJa",
-   "titel": "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
+   "titel": "Wily-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
    "paie": false,
    "von": [
     "D4.assistent.dauerauftragGeraet",

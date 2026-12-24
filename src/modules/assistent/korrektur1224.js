@@ -78,9 +78,9 @@ function personSetzen(neu, name, rest, leute, frage) {
 
 // ---- plusieurs ordres dans une phrase -------------------------------------------------------------------
 /** Un écran à ouvrir et un ordre qui attend son « Ja » : l'écran passe devant et n'emporte personne ; la carte reste sous les yeux, « ja » la touche. */
-const SCHIRM = /^(?:bitte\s+|dann\s+|josan,?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
+const SCHIRM = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
 export const teileOrdnen = (l) => { const s = l.filter((t) => SCHIRM.test(t)); return s.length && s.length < l.length ? { l: [...s, ...l.filter((t) => !SCHIRM.test(t))], bleib: true } : { l, bleib: false }; };
-const TUN = /^(?:bitte\s+|dann\s+|josan,?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
+const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
 const LOS = "(?:(?:und|dann|danach|außerdem|anschließend|bitte)\\s+)", STARK = new RegExp(`\\p{L}{2,}[)“"]?[.!;]\\s+${LOS}*|\\d+[.!;]\\s+${LOS}+|,?\\s+und\\s+(?:dann|danach|außerdem|anschließend)\\s+`, "giu"), WEICH = new RegExp(`${STARK.source}|,?\\s+und\\s+|,\\s+(?:dann|danach)\\s+`, "giu");
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {

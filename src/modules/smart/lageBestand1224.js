@@ -1,0 +1,10 @@
+// 24.12.2026 (point 11, vu à l'écran) — « Bei dir: 25 Zeilen · 357 Fälle » en haut de la Lage, « 24 Zeilen · 356 Fälle » plus bas : deux lectures de la même file
+// (la liste commune, à jour avec le serveur, et le Kompass de l'appareil). Le nombre du haut vaut pour toute la page ; seul, sans ce haut, un bloc garde le sien.
+import { createContext, useContext } from "react";
+
+export const LageBestand = createContext(null);
+/** `eigen` { zeilen, faelle } ; rend le nombre du haut de la page quand il est lu en entier, sinon le sien. */
+export function gleicherBestand(oben, eigen) {
+  return eigen && oben && oben.offen > 0 && Number.isFinite(oben.faelle) ? { zeilen: oben.offen, faelle: oben.faelle } : eigen;
+}
+export const useGleicherBestand = (eigen) => gleicherBestand(useContext(LageBestand), eigen);

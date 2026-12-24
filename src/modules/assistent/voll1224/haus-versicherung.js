@@ -45,7 +45,7 @@ async function meldungLesen(o) {
   if (fertig(f, ereignis)) return { halt: "Diese Meldung ist schon vorbereitet. Du findest sie in den Dokumenten des Fahrzeugs.", zeilen };
   const p = policeAm(q, f.id, tagVon(ereignis)); if (p.length !== 1) return { halt: p.length ? "Für diesen Tag sind mehrere Versicherungen eingetragen. Prüf das bitte im Fuhrpark unter Versicherung." : "Für diesen Tag ist keine Versicherung eingetragen. Trag sie bitte zuerst im Fuhrpark unter Versicherung ein.", zeilen };
   const police = txt(p[0].versicherungsnummer); zeilen.push(["Versicherungsnummer", police], ["Ort", txt(ereignis.ort) || "nicht eingetragen"], ["Fahrer", txt(ereignis.fahrerName) || "nicht eingetragen"]);
-  return { zeilen, offen: ["Josan sendet nichts an die Versicherung. Die Meldung liegt danach als PDF in den Dokumenten des Fahrzeugs. Prüfen und senden machst du."],
+  return { zeilen, offen: ["Wily sendet nichts an die Versicherung. Die Meldung liegt danach als PDF in den Dokumenten des Fahrzeugs. Prüfen und senden machst du."],
     schritt: { porte: VS_TUER.MELDUNG, args: { fahrzeugId: f.id, ereignisId: neu ? null : ereignis.id, neu, stand: neu ? null : bild(ereignis), police, ruf: rufNeu(), ...profil(o) }, text: `${neu ? "Das Ereignis eintragen und die" : "Die"} Meldung für ${txt(f.kennzeichen)} als PDF ablegen` } };
 }
 

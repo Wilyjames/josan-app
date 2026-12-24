@@ -34,7 +34,7 @@ import { entscheidungRang, kritischZuerst, zielFuer, ENTSCHEIDUNG_ANKER, reiterF
 import { aufschubFuer } from "../../../lib/kompass.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
-import { istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js"; import { fragenAusFakt, fragenAusFall } from "./fragen1224.js";   // S5, 24.12 : wen Josan fragen kann
+import { istNachweis, nachweisFall, nachweisZeile, ohneNamen } from "./nachweisZeile.js"; import { fragenAusFakt, fragenAusFall } from "./fragen1224.js";   // S5, 24.12 : wen Josan fragen kann
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -141,8 +141,8 @@ const EREIGNIS_IMPAKT = Object.freeze({ ausfall: "sicherheit", arbeitsunfall: "s
 /** Le fait « Ein Schritt wartet » va aussi à des profils qui ne portent pas l'étape, sans le dire. Le porteur est celui de l'écran Abläufe (DRAN) ; pas lu : cela se dit. */
 const ohneSchritt = (x) => s(x).replace(/ · Schritt \d+\/\d+$/, "").replace(/ \(Ergänzung zur Kette\)$/, "");
 function schrittVon(f, profil, dran, nenne) {
-  const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, bei = v ? s(v.dran) || null : null, mein = bei === profil;
-  return { dran: bei ? (mein ? profil : bei) : null, wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
+  const id = s(f.id).toLowerCase(), v = L(dran && dran.vorgaenge).find((x) => x && s(x.id) && id.startsWith(`netz:${s(x.id).toLowerCase()}#`)) || null, selbst = L(f.traeger).map(s).filter(Boolean), bei = (v ? s(v.dran) || null : null) || (selbst.includes(profil) ? profil : selbst[0] || null), mein = bei === profil;   // JUMEAU-2 24.12 : le calcul de l'écran n'a pas ce dossier → le porteur écrit dans le fait (lu de la base), au lieu de « nicht gelesen »
+  return { dran: bei ? (mein ? profil : bei) : null, wo: v && v.rolle === "lohn" ? null : nenne, warumDu: !bei ? "Wer dran ist: nicht gelesen." : warumDu(profil, { fuer: mein && v ? v.fuer : null, traeger: bei }), folge: !bei ? "Der Ablauf geht nicht weiter." : mein ? wortVon("kette_schritt_wartet").folge : `Der Ablauf wartet auf ${nameVon(bei)}.`, meins: bei ? mein : null };
 }
 function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
   // un préavis parle avec les mots de la chose dont l'échéance approche ; il garde sa règle, son numéro et son compte
@@ -234,9 +234,22 @@ function fremdesZusammen(liste, heute) {
   return aus;
 }
 
-/** Cinquante fois « ein Pflicht-Nachweis fehlt » sur la même Baustelle le même jour : une ligne, le nombre, et dans la feuille chaque personne avec son document (`teile`). `eintraege` garde chaque fait. */
-function pflichtenZusammen(liste) {
+/** Z0, 24.12.2026 (JUMEAU-2) : deux pièces dont le nom est caché à ce profil (médicales) manquent à la même personne, le même jour, au même endroit : deux lignes mot pour mot
+ *  identiques, sans rien qui les distingue. Une ligne, le nombre (« 2 Nachweise fehlen »), la personne ; chaque fait reste dans `ids`. Rien n'est nommé de plus. */
+function gleicheZusammen(liste) {
   const g = new Map(), aus = [];
+  for (const e of liste) {
+    const k = istNachweis(e.regel) && !e.teile && !e.dokument && e.wer && e.wo && e.tag && ohneNamen(e.kurz) ? `${gruppenKey(e)}|${e.wo}|${e.tag}|${e.wer}|${e.meins}` : null, z = k && g.get(k);
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], fragen: [...L(e.fragen)], gleiche: 1 } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.gleiche += 1; z.ids.push(...e.ids); z.fragen.push(...L(e.fragen)); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
+  }
+  for (const z of g.values()) { const satz = z.gleiche > 1 ? gruppenSatz(z.regel, z.zustand, z.gleiche) : null; if (satz) z.kurz = satz; delete z.gleiche; }
+  return aus;
+}
+
+/** Cinquante fois « ein Pflicht-Nachweis fehlt » sur la même Baustelle le même jour : une ligne, le nombre, et dans la feuille chaque personne avec son document (`teile`). `eintraege` garde chaque fait. */
+function pflichtenZusammen(roh) {
+  const g = new Map(), aus = [], liste = gleicheZusammen(roh);
   for (const e of liste) {
     const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${gruppenKey(e)}|${e.wo}|${e.tag}` : null, z = k && g.get(k);
     if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], fragen: [...L(e.fragen)], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }

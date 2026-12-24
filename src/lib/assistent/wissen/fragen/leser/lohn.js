@@ -97,12 +97,14 @@ export const LOHN = {
       const im = mein(L.im), kl = mein(L.klaerungen, (e) => e.name, () => ""), un = mein(L.unbestaetigt), ist = mein(L.istOffen);
       // Une pièce médicale manquante se dit « ein weiterer Nachweis », jamais laquelle.
       const typen = v ? liste(v.dokumentTypen).map((t) => (istMedizinisch(t.kategorie) ? { ...t, name: "ein weiterer Nachweis" } : t)) : [];
-      const sperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
+      const alleSperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
+      // Z0 24.12 : « wird geprüft » heißt, die Antwort des Servers steht noch aus ; das ist kein fehlender Nachweis (die Basis sagte : nichts fehlt). Es steht als Grenze da, nicht als « Es fehlt ».
+      const wartet = alleSperren.some((g) => /wird geprüft/i.test(g)), sperren = alleSperren.filter((g) => !/wird geprüft/i.test(g));
       if (!im.length && !kl.length) return satz(`${x.f.person} hat im ${L.wort} keine Schicht im geladenen Plan.`, [], { ziel: LOHNZ });
       const ohne = satzPunkt(x, L, (z) => istPerson(x, z.name, z.maId));
       const zeilen = [...(ohne ? [{ text: satzText(ohne), ziel: MONAT }] : []), ...kl.map((f) => ({ text: `Lohn-Klärung${f.nummer ? ` ${f.nummer}` : ""} ist offen`, ziel: LOHNZ })), ...un.map((e) => ({ text: `Schicht nicht bestätigt: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: MONAT })),
         ...ist.map((e) => ({ text: `Ist-Zeit nicht entschieden: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: AUTO })), ...sperren.map((g) => ({ text: `Es fehlt: ${g}`, ziel: { view: "dokumente" } }))];
-      return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
+      return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}${wartet ? "Ein Pflichtnachweis wird noch vom Server geprüft; als fehlend zähle ich ihn nicht. " : ""}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
     },
   },
   "lohn-f4": {
@@ -150,6 +152,7 @@ export const LOHN = {
   "lohn-f8": {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause), Lohn-Monat (Arbeitszeitkonto)", braucht: ["plan"], gern: ["lohnAzk"],
     leser(x) {
+      if (/azk abweichung/i.test(x.f.text)) return { quelle: "Lohn-Monat (Nachweis, Stundenkonto)", ...satz("Das Stundenkonto jeder Person steht im Lohn-Monat, im Nachweis: Vormonat, Aufbau, Abbau, neuer Stand. Einen Abstand von mehr als 20 Stunden prüft die App heute nicht, weil kein erwarteter Stand eingetragen ist.", [], { ziel: MONAT, grenze: "Ich nenne deshalb keine Zahl. Mit dem Register der Abweichungen hat das Stundenkonto nichts zu tun." }) };   // Z0 24.12 : nie eine falsche Null
       const K = (x.menu || []).includes("lohnmonat") && darfLohnGeld(x.drole) ? x.q.lohnAzk : null, hh = (v) => `${(Math.round((+v || 0) * 100) / 100).toLocaleString("de-DE")} Std.`;   // A5 24.12 : das Arbeitszeitkonto, wie es der Lohn-Monat rechnet ; nur wer den Lohn-Monat hat, bekommt diese Quelle
       if (K && Array.isArray(K.zeilen) && (x.f.person || /minus|konto/i.test(x.f.text))) { const wort = monatWort(K.mk), opt = { ziel: MONAT, grenze: "Stunden aus dem Monatsentscheid des Lohn-Monats. Der Monat kann sich noch ändern, solange er nicht abgeschlossen ist." };
         if (x.f.person) { const z = K.zeilen.find((e) => istPerson(x, e.name, e.maId)); if (!z) return satz(`${wort}: ${x.f.person} hat keine Bewegung auf dem Arbeitszeitkonto.`, [], opt);

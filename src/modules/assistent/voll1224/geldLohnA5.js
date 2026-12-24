@@ -102,7 +102,7 @@ async function wartenderVorschuss(o, satz, { muss, folge, wort }) {
 }
 async function vorschussLesen(o) {
   const w = await wartenderVorschuss(o, o.satz, { muss: "Für wen? Zum Beispiel: Genehmige den Vorschuss von Max Muster", folge: " Den Antrag stellt die Person selbst in der App, dann kannst du ihn genehmigen.", wort: "Genehmigt" }); if (w.halt) return w; const { a, person } = w;
-  return { zeilen: w.zeilen, offen: ["Josan überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
+  return { zeilen: w.zeilen, offen: ["Wily überweist kein Geld. Abgezogen wird der Betrag später vom Lohn.", `${person.name} bekommt eine Nachricht.`],
     schritt: { porte: LOHN5_TUER.VORSCHUSS, args: { id: a.id, betrag: a.betrag, status: a.status, ...wer(o) }, text: `Den Vorschuss von ${euro(a.betrag)} für ${person.name} genehmigen` } };
 }
 async function vorschussNeinLesen(o) {
@@ -171,7 +171,7 @@ async function datevLage(D) {
 }
 async function datevLesen(o) {
   const D = await lesen(o, monatDesSatzes(o.satz, o.jetzt)); const l = await datevLage(D); const zeilen = D && D.monat ? [["Monat", monatText(D.monat)]] : []; if (l.halt) return { halt: l.halt, zeilen };
-  return { zeilen: [...zeilen, ["Personen", String(l.auswahl.rows.length)], ["Brutto", euro(l.auswahl.rows.reduce((s, A) => s + cent(A.brutto), 0) / 100)]], offen: [...l.offen, "Nur die Baustellen. Die Datei des Büros machst du im Lohn-Büro.", "Die Datei kommt auf dieses Gerät. Josan schickt sie niemandem."], schritt: { porte: LOHN5_TUER.DATEV, args: { monat: D.monat, stempel: l.stempel, ...wer(o) }, text: `Die DATEV-Datei für ${monatText(D.monat)} erstellen` } };
+  return { zeilen: [...zeilen, ["Personen", String(l.auswahl.rows.length)], ["Brutto", euro(l.auswahl.rows.reduce((s, A) => s + cent(A.brutto), 0) / 100)]], offen: [...l.offen, "Nur die Baustellen. Die Datei des Büros machst du im Lohn-Büro.", "Die Datei kommt auf dieses Gerät. Wily schickt sie niemandem."], schritt: { porte: LOHN5_TUER.DATEV, args: { monat: D.monat, stempel: l.stempel, ...wer(o) }, text: `Die DATEV-Datei für ${monatText(D.monat)} erstellen` } };
 }
 
 const MONATSNAME = `(?:${MONATE.join("|")})`; const LOHNWORT = /\b(?:lohn|löhne\w*|lohnabrechnung\w*|abrechnung\w*|gehalt|gehälter\w*)\b/iu;

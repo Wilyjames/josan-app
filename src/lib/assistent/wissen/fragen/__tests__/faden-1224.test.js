@@ -55,7 +55,7 @@ describe("gefragt, nie geraten", () => {
     expect(sagtE("schick ihm das", zwei)).toMatch(/mehrere Personen.*An wen/); expect(satz("schick ihnen das", zwei)).toMatch(/^Schick Max Muster und Beispiel Ben eine Nachricht: /);
     expect(sagtE("und wo schläft er?", zwei)).toMatch(/Wen meinst du\?/); expect(sagtE("schick ihm das", nach("Wer fehlt morgen?", sagt("Niemand fehlt.")))).toMatch(/keine Person/);
   });
-  it("die Antwort auf Josans Frage: ein Name genügt", () => { const wahl = folgeLesen("und wo schläft er?", zwei, O).f.vorschlaege; expect(satz("Ben", zwei, { wahl })).toBe("wo schläft Beispiel Ben?"); });
+  it("die Antwort auf Wilys Frage: ein Name genügt", () => { const wahl = folgeLesen("und wo schläft er?", zwei, O).f.vorschlaege; expect(satz("Ben", zwei, { wahl })).toBe("wo schläft Beispiel Ben?"); });
   it("ein Auftrag, der auf « Ja » wartet, wird bei ihm berichtigt", () => expect(folgeLesen("nein, am Freitag", G, { ...O, auftragOffen: true })).toBe(null));
 });
 describe("warum, zeig, schick", () => {
@@ -63,7 +63,7 @@ describe("warum, zeig, schick", () => {
     expect(sagtE("warum?")).toBe("Das steht so hier: Wochenplan. Geschaut habe ich nach: Gleis Beispiel; Donnerstag, 17.12.2026. Daraus folgt: 1 Person arbeitet. Dazu gehört: Gleis Beispiel: Beispiel Ben.");
     expect(folgeLesen("zeig mir das", G, O)).toEqual({ geste: { art: "navigation", ziel: { view: "plan" } } });
   });
-  it("nichts gefragt, noch nicht gelesen, kein Recht, nicht lesbar: Josan sagt es und schickt nichts", () => {
+  it("nichts gefragt, noch nicht gelesen, kein Recht, nicht lesbar: Wily sagt es und schickt nichts", () => {
     for (const q of ["warum?", "zeig mir das", "schick ihm das"]) { expect(sagtE(q, null), q).toMatch(/noch nichts gefragt/); expect(sagtE(q, gemerkt("Wer fehlt?", null, null)), q).toMatch(/gerade noch/); }
     const nein = nach("Wer arbeitet morgen?", { ...sagt("Das gehört nicht zu deinem Bereich."), art: "refus" }), stumm = nach("Wer arbeitet morgen?", sagt("Wochenplan: nicht gelesen."));
     for (const g of [nein, stumm]) for (const q of ["schick ihm das", "schick das Max Muster"]) expect(sagtE(q, g)).toMatch(/nichts zu schicken/);

@@ -10,7 +10,7 @@ import { funktionsLabel } from "../../../../funktionen.js";
 import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
-import { kontaktVon } from "./alltag.js";
+import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
 import { gleicherName } from "../../../../format.js";
 import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js";
 
@@ -31,12 +31,13 @@ const gruende = (x, l) => gruendeFuer(x.drole, x.q.verwaltung, l);
 /** Was sonst am Urlaubskonto gefragt wird : genommen, Anspruch, Rest aus dem Vorjahr, was verfällt, wer nichts mehr hat. `null` : die Frage nach dem Rest. */
 function urlaubsKonto(x, l, t, tage, ziel) {
   const art = (/\b(ohne genommen|genommen|anspruch|vorjahr|verfall|aufgebraucht|zuviel)/.exec(t) || [])[1]; if (!art) return null;
-  const mit = l.filter((r) => !r.unbekannt), fehlt = l.length - mit.length, grenze = fehlt ? { grenze: `Bei ${zahlWort(fehlt, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}, leute = (k, wort) => k.map((r) => ({ text: `${r.name}: ${wort(r)}`, ziel }));
+  const mit = l.filter((r) => !r.unbekannt), fehlt = l.length - mit.length, grenze = fehlt ? { grenze: `Bei ${zahlWort(fehlt, "Person", "Personen")} fehlt der Anspruch, sie ${fehlt === 1 ? "ist" : "sind"} nicht mitgezählt.` } : {}, leute = (k, wort) => k.map((r) => ({ text: `${r.name}: ${wort(r)}`, ziel }));
   if (x.f.person && (art === "genommen" || art === "anspruch")) {
     const r = l[0]; if (!r || r.unbekannt) return null;
     return art === "genommen" ? satz(`${r.name} hat ${r.jahr} schon ${tage(r.genommen)} Urlaub genommen.`, [{ text: `Noch übrig: ${tage(r.wert)}`, ziel }], { ziel }) : satz(`${r.name} hat ${r.jahr} Anspruch auf ${tage(r.anspruch)} Urlaub.`, [...(r.uebertrag > 0 ? [{ text: `Dazu aus dem Vorjahr: ${tage(r.uebertrag)}`, ziel }] : []), { text: `Noch übrig: ${tage(r.wert)}`, ziel }], { ziel });
   }
   if (!mit.length) return null;
+  if (art === "genommen") { const k = mit.filter((r) => r.genommen > 0).sort((a, b) => b.genommen - a.genommen || a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} ${mit[0].jahr} zusammen ${tage(k.reduce((s, r) => s + r.genommen, 0))} Urlaub genommen.` : `Dieses Jahr ist noch kein Urlaub genommen.`, leute(k, (r) => tage(r.genommen)), { ziel, max: 30, ...grenze }); }
   if (art === "vorjahr") { const k = mit.map((r) => ({ ...r, alt: Math.min(r.uebertrag, r.wert) })).filter((r) => r.alt > 0).sort((a, b) => b.alt - a.alt || a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} noch Urlaub aus dem Vorjahr.` : "Niemand hat noch Urlaub aus dem Vorjahr.", leute(k, (r) => tage(r.alt)), { ziel, ...grenze }); }
   if (art === "verfall") {   // la règle de la maison : le report d'une année vaut jusqu'au 31.03. de la suivante (uebertragVerfaelltAm)
     const heute = x.heute, vor = heute.slice(5) < "04-01" && mit.some((r) => r.uebertrag > 0 && r.wert > 0), rest = (r) => (vor ? Math.min(r.uebertrag, r.wert) : r.wert), k = mit.filter((r) => rest(r) > 0).sort((a, b) => rest(b) - rest(a) || a.name.localeCompare(b.name)), jahr = +heute.slice(0, 4) + (vor ? 0 : 1);
@@ -50,7 +51,7 @@ function urlaubsKonto(x, l, t, tage, ziel) {
 
 export const PERSONEN = {
   "pers-f1": {
-    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter)", braucht: ["verwaltung", "stammdaten"],
+    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
     leser(x) {
       if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung selbst, unter Dokumente & Scheine.", ziel: DOK };
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
@@ -58,10 +59,15 @@ export const PERSONEN = {
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
         return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : x.f.person ? "Alle Dokumente sind geprüft." : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
       }
+      if (/\babgelehnt\b/i.test(x.f.text || "")) {   // refusé à la vérification = « ungültig » (PRUEF_STATUS)
+        const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
+        const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && dokumentPruefung(d) === "ungueltig" && istPerson(x, "", d.mitarbeiterId));
+        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} bei der Prüfung als ungültig markiert.` : "Kein Dokument ist bei der Prüfung als ungültig markiert.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
+      }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
       const typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => ({ ...t, warnungTage: [400] }));
-      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
+      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK });
       // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.
@@ -73,10 +79,16 @@ export const PERSONEN = {
   "pers-f2": {
     titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      const { liste: l, offen } = sperren(x);
-      if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
-      return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
-        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
+      // Z0 24.12 : « Wer ist nächsten Monat nicht planbar? » gab den Stand von heute unter « Januar 2027 ». Ein genannter Zeitraum in der Zukunft : der Stand an seinem letzten Tag, was bis dahin abläuft zählt mit.
+      const z = x.f.zeit && x.f.zeit.genannt ? zeitraum(x.f, "monat") : null, spaeter = z && z.bis > x.heute ? z : null;
+      const { liste: l, offen } = spaeter ? gesperrte(x.q.verwaltung, aktive(x), new Date(`${spaeter.bis}T12:00:00`), x.sd.einstellungen || null) : sperren(x), vor = spaeter ? `${spaeter.wort}: ` : "", dann = spaeter ? { grenze: `Gerechnet für den ${datum(spaeter.bis)}: Nachweise, die bis dahin ablaufen, zählen mit.${offen ? ` ${nachweiseOffenText()}.` : ""}` } : OFFEN(offen);
+      if (/^dokumente personal\b/.test(txt(x.f.text))) {   // Recht 6 (Chef 24.12., 18:44) : « Welche Dokumente fehlen? » der Verwaltung ; ein Gesundheits-Nachweis heißt hier nur « Pflichtnachweis », ohne Datum
+        const z = l.map((p) => ({ text: `${p.name}: ${gruendeFuer("", x.q.verwaltung, p.gruende).join(", ")}`, ziel: DOK })), grenze = [offen ? `${nachweiseOffenText()}.` : "", "Gezählt sind die Pflicht-Nachweise je Funktion. Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ");
+        return satz(l.length ? `Beim Personal fehlt bei ${zahlWort(l.length, "Person", "Personen")} ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? "Ob beim Personal ein Pflicht-Nachweis fehlt, kann ich nicht sagen." : "Beim Personal fehlt kein Pflicht-Nachweis.", z, { ziel: DOK, grenze });
+      }
+      if (!l.length) return satz(offen ? `${vor}Ob alle planbar sind, kann ich nicht sagen.` : `${vor}Alle aktiven Mitarbeiter sind planbar.`, [], { ziel: DOK, ...dann });
+      return satz(`${vor}${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
+        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...dann });
     },
   },
   "pers-f3": {
@@ -156,7 +168,11 @@ export const PERSONEN = {
     leser(x) {
       const jahr = (/^\d{4}/.exec(x.f.zeit.genannt === "monat" ? x.f.zeit.monat : x.heute) || [])[0], ziel = { view: "psakleidung" };
       const z = x.f.zeit.genannt === "monat" ? zeitraum(x.f) : { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` };
-      if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return { gemessen: false, kopf: "Schutzausrüstung: nicht gelesen.", zeilen: [], ziel };
+      if (!Array.isArray(x.q.verwaltung.psaBestellungen)) return leerImFeld("Es ist noch keine Bestellung für Kleidung und Schutzausrüstung eingetragen.", ziel);
+      if (/bestellliste/.test(x.f.text || "")) {   // was bestellt wurde, mit Stand : der Betrag steht in der Frage nach den Kosten
+        const l = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "offen" && inZeit(b.datum || b.bestelltAm || b.createdAt, z)).sort((a, b) => txt(b.datum || b.createdAt).localeCompare(txt(a.datum || a.createdAt)));
+        return satz(`${z.wort.replace(/^./, (c) => c.toUpperCase())} ${l.length ? `${l.length === 1 ? "ist eine Bestellung" : `sind ${l.length} Bestellungen`}` : "ist keine Bestellung"} für Kleidung und Schutzausrüstung eingetragen.`, l.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}, vom ${datum(b.datum || b.bestelltAm || b.createdAt)}: ${b.status === "geliefert" ? "geliefert" : "noch nicht geliefert"}`, ziel })), { ziel });
+      }
       if (/brauch|offen|fehl/i.test(x.f.text || "")) {   // la commande ne nomme personne : qui en a besoin, l'app ne le sait pas
         const auf = x.q.verwaltung.psaBestellungen.filter((b) => lebt(b) && b.status !== "geliefert").sort((a, b) => txt(a.datum || a.createdAt).localeCompare(txt(b.datum || b.createdAt)));
         return satz(auf.length ? `${zahlWort(auf.length, "Bestellung", "Bestellungen")} für Kleidung und Schutzausrüstung ${auf.length === 1 ? "ist" : "sind"} noch nicht geliefert.` : "Keine Bestellung für Kleidung und Schutzausrüstung ist offen.", auf.map((b) => ({ text: `${txt(b.artikelName) || "ohne Namen"}${+b.menge ? `, ${zahl(+b.menge)} Stück` : ""}${datum(b.datum || b.createdAt) ? `, vom ${datum(b.datum || b.createdAt)}` : ""}`, ziel })), { ziel, grenze: /lieferung/.test(x.f.text || "") ? "Den Tag einer Lieferung führt die App nicht. Bestellungen gibt es hier nur für Kleidung und Schutzausrüstung." : "Wer noch etwas braucht, steht nicht in der App. Eine Bestellung nennt nur den Artikel." });
@@ -198,12 +214,21 @@ export const PERSONEN = {
   "pers-f8": {
     titel: "Schulungen", quelle: "Verwaltung (Schulungen)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      if (!Array.isArray(x.q.verwaltung.schulungen)) return { gemessen: false, kopf: "Schulungen: nicht gelesen.", zeilen: [], ziel: SCHULUNG };
+      if (!Array.isArray(x.q.verwaltung.schulungen)) return leerImFeld("Es ist noch keine Schulung eingetragen.", SCHULUNG);
       const alle = schulungenAngereichert(x.q.verwaltung.schulungen.filter(lebt), x.leute, x.jetzt).filter((s) => !x.f.person || (s.maName && istPerson(x, s.maName, s.mitarbeiterId)));
       const ende = (s) => txt(s.bis || s.bisDatum || s.von || s.datum).slice(0, 10);
       const laufend = alle.filter((s) => ende(s) >= x.heute).sort((a, b) => ende(a).localeCompare(ende(b)));
       const gueltig = alle.filter((s) => s.ablaufAm && ende(s) < x.heute).sort((a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)));
       const wer = (s) => (s.mitarbeiterId ? s.maName : "alle");
+      if (/auffrischen/.test(x.f.text || "")) {   // la plus récente par personne et par thème ; périmée ou bientôt
+        const da = new Set(aktive(x).map((m) => txt(m.id))), je = new Map(); for (const s of alle) { if (!s.ablaufAm || (txt(s.mitarbeiterId) && !da.has(txt(s.mitarbeiterId)))) continue; const k = `${txt(s.mitarbeiterId)}|${txt(s.thema).toLowerCase()}`, alt = je.get(k); if (!alt || txt(s.ablaufAm) > txt(alt.ablaufAm)) je.set(k, s); }
+        const bis = plusTage(x.heute, 30), l = [...je.values()].filter((s) => txt(s.ablaufAm).slice(0, 10) <= bis).sort((a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm))), weg = l.filter((s) => txt(s.ablaufAm).slice(0, 10) < x.heute).length;
+        return satz(!l.length ? "Keine Unterweisung und keine Schulung ist abgelaufen oder läuft in den nächsten 30 Tagen ab." : `${zahlWort(l.length, "Unterweisung oder Schulung muss", "Unterweisungen oder Schulungen müssen")} erneuert werden${!weg ? "" : l.length === 1 ? ", sie ist schon abgelaufen" : `, ${weg} davon ${weg === 1 ? "ist" : "sind"} schon abgelaufen`}.`, l.map((s) => ({ text: `${wer(s)}: ${txt(s.thema)}, ${txt(s.ablaufAm).slice(0, 10) < x.heute ? "abgelaufen am" : "gilt bis"} ${datum(s.ablaufAm)}`, ziel: SCHULUNG })), { ziel: SCHULUNG, max: 30, grenze: "Gezählt ist, was ein Ablaufdatum hat." });
+      }
+      if (/termine/.test(x.f.text || "") && x.f.zeit.genannt) {
+        const z = zeitraum(x.f), von = (s) => txt(s.von || s.datum).slice(0, 10), l = alle.filter((s) => von(s) && von(s) <= z.bis && (ende(s) || von(s)) >= z.von).sort((a, b) => von(a).localeCompare(von(b)));
+        return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Schulung ist", "Schulungen sind") : "Keine Schulung ist"} eingetragen.`, l.map((s) => ({ text: `${txt(s.thema)}, ${wer(s)}: ${datum(von(s))}${ende(s) && ende(s) !== von(s) ? ` bis ${datum(ende(s))}` : ""}`, ziel: SCHULUNG })), { ziel: SCHULUNG });
+      }
       return satz(laufend.length ? `${zahlWort(laufend.length, "Schulung läuft oder kommt", "Schulungen laufen oder kommen")}, die nächste endet am ${datum(ende(laufend[0]))}.` : `Keine Schulung läuft oder ist geplant${gueltig.length ? `, ${zahlWort(gueltig.length, "Nachweis hat", "Nachweise haben")} ein Ablaufdatum` : ""}.`,
         [...laufend.map((s) => ({ text: `${txt(s.thema)}, ${wer(s)}: endet am ${datum(ende(s))}`, ziel: SCHULUNG })), ...gueltig.map((s) => ({ text: `${txt(s.thema)}, ${wer(s)}: gültig bis ${datum(s.ablaufAm)}${s.tage < 0 ? " (abgelaufen)" : ""}`, ziel: SCHULUNG }))], { ziel: SCHULUNG });
     },

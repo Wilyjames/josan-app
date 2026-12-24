@@ -83,7 +83,6 @@ describe("20261218160000 v2_selbst_faelle (delta)", () => {
     expect(s).toMatch(/returns jsonb language plpgsql stable security definer set search_path = ''/);
     expect(s).not.toMatch(/lohn|geld_autopilot|lexoffice|autopilot:ln/i);
     expect(lies(INV)).toContain(lies(ALT).slice(lies(ALT).indexOf("create or replace function public.v2_selbst_faelle")));
-    expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261218160000_v2_selbst_faelle_2.sql"');
   });
   it("② Leitung seule : hors Leitung 42501", async () => {
     expect(await als("material", "select public.v2_selbst_faelle(1) r")).toBe("42501");

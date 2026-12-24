@@ -47,8 +47,8 @@ describe("20261223147400", () => {
     expect((await weil())["antrag:b4"]).toBe("der Antrag zurückgenommen ist"); expect((await weil())["antrag:b3"]).toBe(null);
   });
   it("une Nachtschicht n'est pas fermée à minuit ; un livre illisible ne ferme rien", async () => {
-    await karte({ [KEY]: "an" }); await glocke("b:n", "schicht_zuweisung", { ziel: woche(1) }); await glocke("antrag:b1", "antrag_neu");
-    await kv("state:antraege", "{kaputt"); await kv("state:sonstige_antraege", "[]");
+    await karte({ [KEY]: "an" }); await kv("state:antraege", "{kaputt"); await kv("state:sonstige_antraege", "[]");   // d'abord les livres : depuis 20261224007100, les écrire range aussitôt, à l'heure VRAIE, ce qui est passé
+    await glocke("b:n", "schicht_zuweisung", { ziel: woche(1) }); await glocke("antrag:b1", "antrag_neu");
     expect(await lauf("2026-12-22T23:30:00Z")).toBe(0); expect(await lauf("2026-12-23T12:30:00Z")).toBe(1); expect((await weil())["antrag:b1"]).toBe(null);
   });
   const text = async () => { await q("delete from public.notifications where typ = 'signal_sammlung'"); await q("select public.signale_v2_digest_zustellen()"); return (await q("select titel, text from public.notifications where typ = 'signal_sammlung' and empfaenger_id = $1", [sub]))[0]; };

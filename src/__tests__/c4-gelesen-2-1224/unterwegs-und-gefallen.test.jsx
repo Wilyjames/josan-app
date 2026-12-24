@@ -48,7 +48,7 @@ it("Laufende Abläufe : vor der ersten Antwort kein « Kein Ablauf läuft »", (
   expect(bild(<AblaufVerwaltung repo={repo} stamm={stamm} gesten={gesten} start={{ modelle: [], laufend: [] }} />)).toContain("Kein Ablauf läuft.");
 });
 
-describe("Josan denkt mit", () => {
+describe("Wily denkt mit", () => {
   const b = { gelesen: true, grund: "anderswo", saetze: [], weitere: 0, anderswo: 2 };
   it("noch nicht alles da : kein « nichts zu entscheiden »", () => {
     Q.lesung = [{ state: { status: "pending", fetchStatus: "fetching" } }]; const h = bild(<JosanBand beifahrer={b} onLage={() => {}} />); expect(h).not.toContain("nichts zu entscheiden"); expect(h).toContain("nicht alles geladen");

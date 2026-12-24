@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T16:17:56.345Z",
+ "erzeugtAm": "2026-12-24T17:56:30.712Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -201944,7 +201944,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21651"
+    "src/legacy/App.jsx:21657"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -202065,7 +202065,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2081"
+    "src/modules/lohn/components/LohnBereich.jsx:2085"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -202098,7 +202098,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2011"
+    "src/modules/lohn/components/LohnBereich.jsx:2015"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -202136,7 +202136,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1996"
+    "src/modules/lohn/components/LohnBereich.jsx:2000"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -217390,15 +217390,18 @@
     "schreiber": "App.upFoto"
    },
    "resoluParSonEcrivainSigne": "App.upFoto",
-   "ecritHorsPorte": [
-    "kv:foto:*",
-    "kv:foto:d:*"
+   "definiEn": [
+    "src/legacy/App.jsx:17783",
+    "src/legacy/App.jsx:21648"
    ],
-   "orte": [
-    "src/legacy/App.jsx:17777",
-    "src/legacy/App.jsx:17778",
-    "src/legacy/App.jsx:21642",
-    "src/legacy/App.jsx:21645"
+   "parCeQuElleAppelle": [
+    "Math.max",
+    "compressImage",
+    "ctx.drawImage",
+    "dpAvatarId",
+    "istKollision",
+    "readDataUrl",
+    "schreibFehlerText"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -217692,7 +217695,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18485"
+    "src/legacy/App.jsx:18491"
    ],
    "parCeQuElleAppelle": [
     "bereichDef",
@@ -217716,7 +217719,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18488"
+    "src/legacy/App.jsx:18494"
    ],
    "appellePortes": [
     "notificationsRepository.sende"

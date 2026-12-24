@@ -228,15 +228,20 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
   };
 }
 
+/** Hört hier der Motor auf dem Gerät zu ? (Schalter, Browser, Sprache) — auch für den Satz der Erlaubnis. */
+export const aufGeraet = (sprache = "de", w = fenster()) => geraetAn() && geraetVerfuegbar(w) === true && SPRACHEN.includes(sprache || "de");
+
 /** Die Wahl des Motors. Schalter AUS, andere Sprache oder Browser ohne Worker : `diktieren` von stimme.js,
  *  unverändert. Sonst der Motor auf dem Gerät ; lässt er sich nicht laden, übernimmt der Browser-Motor,
  *  wenn es ihn gibt, und sonst wird der Grund genannt. */
 export function diktierenWahl(opt = {}) {
   const w = opt.w === undefined ? fenster() : opt.w;
-  if (!geraetAn() || geraetVerfuegbar(w) !== true || !SPRACHEN.includes(opt.sprache || "de")) return diktieren(opt);
+  if (!aufGeraet(opt.sprache, w)) return diktieren(opt);
   let aktuell = null;
+  const sag = (z, mehr) => { try { if (opt.onZustand) opt.onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } };
+  sag("laedt", { anteil: 0 });   // bis das Mikrofon erlaubt und der Motor wach ist : « Einen Moment … », nie « Ich höre zu » zu früh
   const onEnde = (grund) => {
-    if (grund === "fehler:geraet" && dikatVerfuegbar(w) === true) { aktuell = diktieren(opt); return; }
+    if (grund === "fehler:geraet" && dikatVerfuegbar(w) === true) { sag("hoert"); aktuell = diktieren(opt); return; }
     if (opt.onEnde) opt.onEnde(grund);
   };
   aktuell = diktierenGeraet({ ...opt, w, onEnde });

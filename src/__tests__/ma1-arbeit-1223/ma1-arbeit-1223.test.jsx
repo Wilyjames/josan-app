@@ -91,7 +91,7 @@ describe("② ③ refusé n'attend plus ; les semaines suivantes sont nommées",
     expect(abgelehnteSchichten(DATA, naechsteSchichtenVon(DATA, "Anna Probe", "a", JETZT)).size).toBe(1);
     expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 1 }]);
   });
-  it("la liste que lit Josan : une Schicht refusée n'est plus « Deine Zusage fehlt » (Z3, 24.12)", () => {
+  it("la liste que lit Wily : une Schicht refusée n'est plus « Deine Zusage fehlt » (Z3, 24.12)", () => {
     const f = (conf2) => { setBestaetigungsTor({ conf: {}, conf2, ab: "2026-08-04" }); return lageMitarbeiter({ data: DATA, person: { name: "Anna Probe", maId: "a" }, jetzt: JETZT }).schichten.map((x) => [x.tag, x.unbestaetigt]); };
     expect(f({})).toContainEqual(["2026-12-28", true]);
     expect(f(nein)).toContainEqual(["2026-12-28", false]); expect(f(nein)).toContainEqual(["2026-12-29", true]);

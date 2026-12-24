@@ -18,7 +18,7 @@ const MIGRATION = "20261030310000_r354_buero_zeilen_lohn.sql";
 const OHNE = globalThis.process?.env?.EXT_R354_OHNE === "1";
 const KEY = "app:stammdaten";
 const SD = () => ({
-  firma: "Josan", schreibrechte: {},
+  firma: "Wily", schreibrechte: {},
   mitarbeiter: [
     { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" },
   ],

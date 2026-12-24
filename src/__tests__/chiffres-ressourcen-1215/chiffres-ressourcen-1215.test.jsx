@@ -43,22 +43,22 @@ describe("hotfix:chiffres_ressourcen_1215 — clé AN, valeurs en or", () => {
     expect(O2.kraftstoffKachel(W.KW_TEIL)).toEqual(hier);
   });
 
-  it("R2 · Deckung je KW : « Posten ohne sichere Person », comme la Machbarkeit de la même carte", () => {
+  it("R2 · Deckung je KW : « Posten noch nicht sicher besetzt », comme la Machbarkeit de la même carte", () => {
     const html = renderToStaticMarkup(createElement(VorausblickPremium, { d: W.VORAUS }));
-    expect(html).toContain("Posten ohne sichere Person · KW 51");
-    expect(html).toContain("Posten ohne sichere Person · Bedarf 156 Posten · SI, SA");
+    expect(html).toContain("Posten noch nicht sicher besetzt · KW 51");
+    expect(html).toContain("Posten noch nicht sicher besetzt · Bedarf 156 Posten · SI, SA");
     expect(html).not.toContain("Posten fehlen");
     expect(html).toContain("−56");
   });
 
-  it("R3 · Zwilling Kraftstoff : seuls les Belege ouverts, tuiles « nicht gemessen », chiffre du Reiter Lexoffice", () => {
+  it("R3 · Zwilling Kraftstoff : seuls les Belege ouverts, tuiles avec leur raison, chiffre du Reiter Lexoffice", () => {
     const b = kraftstoffBefund({ anfragen: W.ANFRAGEN, wochen: [], schwelleProzent: 10, zuLexoffice: () => 1, fahrzeugVerbrauch: [], lexofficeZahl: 3 });
     expect(b.titel).toBe("1 offener Tankbeleg über der Auszahlung (noch nicht geprüft)");
     expect(b.zeilen.map((z) => z.key)).toEqual(["a3|b"]);
     expect(zahlen(b)).toEqual([
-      "– passen zum Plan — nicht gemessen: 1 offene ohne Betrag aus dem Plan",
-      "– ohne Begründung — nicht gemessen",
-      "– Fahrzeug auffällig — nicht gemessen (keine Strecke von Tank zu Tank)",
+      "– passen zum Plan — ohne Vergleich: 1 × Schicht ohne geplante Fahrt",
+      "– ohne Begründung — erst mit dem geplanten Weg",
+      "– Fahrzeug auffällig — braucht zwei Tankbelege mit Kilometerstand",
     ]);
     expect(b.aktion.text).toBe("3 Belege warten im Lexoffice-Reiter");
     expect(kraftstoffBefund({ anfragen: W.ANFRAGEN, zuLexoffice: () => 1, lexofficeZahl: 0 }).aktion).toBe(null);

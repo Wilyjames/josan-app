@@ -2777,7 +2777,7 @@
   "mod.assistent": {
    "datei": "src/modules/zwillingRegler/etape5/modulKarte.js",
    "funktion": "MODUL_KARTE.assistent · satzStand (verhalten/register.js)",
-   "schirm": "Zwilling › Josan",
+   "schirm": "Zwilling › Wily",
    "route": "/assistent",
    "komponente": "src/legacy/App.jsx (Ansicht assistent) + src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx",
    "rollen": "nach den Rechten der App"

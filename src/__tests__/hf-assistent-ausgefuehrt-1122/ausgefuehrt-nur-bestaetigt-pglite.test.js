@@ -15,6 +15,7 @@
 //  Sous read_from["josan:plan_bestaetigt_1122"] = "an". ÉTEINT : comme avant.
 //  DONNÉES INVENTÉES.
 // ============================================================
+import { ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
@@ -192,8 +193,10 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
       logEreignis: async () => {}, istGeschlossen: async () => false, bestaetigung: stumm });
     const lauf = await AL.auftragAusfuehren(auftrag(tag, "planbar"), { akteur: AKTEUR, tueren: { planSchreiben: tuer }, speicher: null });
     expect(lauf.ok).toBe(false);
-    expect(lauf.bericht[0].stand).toBe(AL.SCHRITT_STAND.GESCHEITERT);
-    expect(lauf.bericht[0].refus.text, "le livre rend le motif de la porte").toBe(PB.PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.text);
+    //  24.12.2026 (S1, sur demande de COORD) : depuis « Josan nach dem Ja » (antwortFehlt.js), un serveur qui n'a pas confirmé n'est ni un oui ni un non :
+    //  l'étape est « unklar », et la phrase dit à la personne de vérifier avant de refaire. « Gescheitert » affirmait que rien n'était écrit ; en ⑤ la saisie EST en base.
+    expect(lauf.bericht[0].stand).toBe(AL.SCHRITT_STAND.UNKLAR);
+    expect(lauf.bericht[0].refus.text, "le livre dit que le serveur n'a pas répondu").toBe(ANTWORT_FEHLT.text);
     expect(await zeilen(tag)).toEqual([]);
   }, 240000);
 
@@ -205,7 +208,8 @@ describe("n°1021 · « Ausgeführt » seulement si le serveur a confirmé (PGli
     const lauf = await AL.auftragAusfuehren(auftrag(tag, "planbar"), { akteur: AKTEUR, tueren: h.tueren, speicher: null });
     await h.fertig(tag);
     expect(lauf.ok, "pas « Ausgeführt » sans confirmation").toBe(false);
-    expect(lauf.bericht[0].refus.text).toBe(PB.PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.text);
+    expect(lauf.bericht[0].stand, "ni fait ni échoué : pas confirmé").toBe(AL.SCHRITT_STAND.UNKLAR);
+    expect(lauf.bericht[0].refus.text).toBe(ANTWORT_FEHLT.text);
     expect(lauf.bericht[0].refus.text, "la porte ne prétend pas que rien n'est enregistré").not.toMatch(/nichts wurde gespeichert/);
     expect(AL.rueckgaengigPlan(lauf).filter((r) => r.art === "widerruf")).toEqual([]);
     expect(h.spuren.filter((e) => e.aktion === "schicht_zugewiesen")).toEqual([]);

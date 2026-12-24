@@ -96,7 +96,7 @@ describe("③ bout en bout sur le chemin « données réelles » (echt.js)", () 
     const g = west(s).gruende.join(" ");
     expect(g).not.toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
   });
-  it("AN : titre expiré, l'app ne bloque pas (nur_abgelaufen, aucune pièce au dossier) → MA-05 PROPOSÉ, à confirmer (4g)", () => {
+  it("AN : titre expiré, l'app ne bloque pas (nur_abgelaufen, aucune pièce au dossier) → MA-05 tenu, sans confirmation (ordre du Chef du 23.12.)", () => {
     schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
     const s = echtStand(); s.qualis = s.qualis.map((q) => (["e01", "e04", "e05"].includes(q.maId) ? { ...q, ablauf: "2026-12-01" } : q));
     const w = west(s);
@@ -111,7 +111,7 @@ describe("③ bout en bout sur le chemin « données réelles » (echt.js)", () 
     expect(west(s).gruende.join(" ")).toMatch(/MA-05 steht im Plan auf 100, ist aber nicht mehr zulässig/);
   });
   it("la bascule de la clé recalcule (clé dans la clé du cache)", () => {
-    const s = { ...ohneTitel(), dokumentTypen: TYP, maDokumente: [{ id: "d5", mitarbeiterId: "e05", typId: "t-sipo", ablaufAm: "2027-06-30", pruefung: { status: "geprueft" } }] };
+    const s = { ...ohneTitel(), dokumentTypen: TYP, maDokumente: [{ id: "d5", mitarbeiterId: "e05", typId: "t-sipo", ablaufAm: "2027-06-30", pruefung: null, createdAt: "2026-09-01T10:00:00Z" }] };
     const aus = west(s).gruende.join(" ");
     schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an" }));
     expect(west(s).gruende.join(" ")).not.toBe(aus);

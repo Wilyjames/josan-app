@@ -86,7 +86,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("(?:ist|läuft|warum ist)(?: denn)? (?:der server|die app|das system)(?: gerade| heute| so| zu)* (?:langsam|schnell genug|träge|hängt)", Z("sys-f1"), ["master", "chefin"]),
   B("welche daten (?:fehlen|sind falsch|passen nicht|sind doppelt)", Z("sys-f5"), ["master"]),
   B(`(?:welcher|welche|wer|gibt es) ?(?:mitarbeiter|leute)? (?:hat|haben|sind)(?: noch)? (?:kein konto|ohne konto|keinen zugang|ohne zugang)`, Z("sys-f6", "ohne")),
-  B("was (?:macht|erledigt|tut) (?:josan|die app|das system)(?: alles)? (?:automatisch|von selbst|allein|von allein)", Z("koo-f7", "automatik")),
+  B("was (?:macht|erledigt|tut) (?:josan|w[iy]l+(?:[iy]e?|ey)|die app|das system)(?: alles)? (?:automatisch|von selbst|allein|von allein)", Z("koo-f7", "automatik")),
   B(`welche (?:benachrichtigungen|nachrichten|mitteilungen|push) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "glocke")),
   B(`welche (?:e-?mails?|mails?) (?:sind|wurden)${ZEIT} (?:rausgegangen|verschickt|gesendet|rausgeschickt)`, Z("koo-f7", "maillauf")),
 ];

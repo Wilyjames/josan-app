@@ -17,6 +17,8 @@ export const planPostenAn = () => { try { return schalterAn("concept:v2_echte_da
 /** Le plan d'un verdict : { offen: postes non tenus par le plan, voll: toutes les équipes tenues } ; null si le détail manque. */
 export function planPosten(v) {
   const teams = v && Array.isArray(v.planTeams) ? v.planTeams : v && v.detail && Array.isArray(v.detail.teams) ? v.detail.teams : null;   // planTeams : la forme d'écran (anzeigeEcht)
+  // JUMEAU-2 (24.12.2026) : un rôle sans le détail des équipes garde le COMPTE du plan (anschluss/echt.js `planZahl`) : lu, donc dit
+  if (!teams && v && v.planZahl && Number.isInteger(v.planZahl.offen) && typeof v.planZahl.voll === "boolean") return { offen: v.planZahl.offen, voll: v.planZahl.voll };
   if (!teams || teams.some((t) => !t || !Array.isArray(t.posten))) return null;
   const posten = teams.flatMap((t) => t.posten);
   return { offen: posten.filter((p) => !(p && p.fest === true)).length, voll: posten.every((p) => p && p.fest === true) };

@@ -4,7 +4,7 @@
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, dayDate } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js"; import { gleicherName, slug } from "../../../lib/format.js";
-import { txt, klein, nein, RUECKNAHME, stand, orteIm, maVon, sdVon, periodeLesen } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, RUECKNAHME, stand, maVon, sdVon, periodeLesen, orteImSatz } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const FG_TUER = Object.freeze({ PLANEN: "fahrtenPlanen", ANPASSEN: "fahrtenAnpassen" });
@@ -71,7 +71,7 @@ function ohneAuto(l) {
   return [...m.values()];
 }
 /** Les jours, chantiers et personnes dits. */
-function rahmen(o) { const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x))); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
+function rahmen(o) { const orte = orteImSatz(o.satz, o.welt); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
 const wochenVon = (o) => { const w = ((o.welt || {}).data || {}).weeks; return Array.isArray(w) ? w : null; };
 async function zieleIm(o, orte, ab, bis) {
   const { baustellenMitBedarf } = await import("../../fahrgemeinschaft/logic.js"); const weeks = wochenVon(o); const da = tageDer(weeks); const l = [];
@@ -84,8 +84,8 @@ const stammVon = (o) => ({ mitarbeiter: maVon(o.welt), baustellenAdr: (sdVon(o.w
 const BSP_AUTOS = "Zum Beispiel: Stell die Autos für Hanau am 12.01.2027 zusammen";
 async function autosLesen(o, { woche = false } = {}) {
   const weeks = wochenVon(o); if (!weeks) return { halt: NICHT }; const heute = berlinTag(o.jetzt); const { orte, personen, halt, rest, wann } = rahmen(o); if (halt) return { halt };
-  if (personen.length) return { halt: "Josan stellt hier ganze Autos zusammen, nach Tag oder Baustelle. Eine einzelne Fahrt legst du in der Fahrgemeinschaft an." };
-  const fremd = fremdesWort(rest, [], { bekannt: orte }); if (fremd) return { halt: `Josan findet „${fremd}“ im Plan nicht. Schreib die Baustelle bitte so wie im Plan.` };
+  if (personen.length) return { halt: "Wily stellt hier ganze Autos zusammen, nach Tag oder Baustelle. Eine einzelne Fahrt legst du in der Fahrgemeinschaft an." };
+  const fremd = fremdesWort(rest, [], { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ im Plan nicht. Schreib die Baustelle bitte so wie im Plan.` };
   const geladen = tageDer(weeks); let zeit = wann; let ziele;
   if (woche) {
     let so = heute; while (new Date(`${so}T12:00:00Z`).getUTCDay() !== 0) so = berlinTagPlus(so, 1); zeit = wann || { von: heute, bis: so }; ziele = await zieleIm(o, orte, zeit.von, zeit.bis);
@@ -151,7 +151,7 @@ const bildZiel = (a) => (a.ende ? "ende" : a.ziel ? [a.ziel.fahrer ? wer1(a.ziel
 const wasWird = (a) => (a.ende ? "Fahrt beenden: es bleiben keine zwei Personen für dieses Auto" : a.hand ? `Bleibt offen: ${a.hand}` : [a.ziel.fahrer ? `neuer Fahrer ${a.ziel.fahrer.name}` : "", a.weg.length ? `ohne ${a.weg.map(person).join(", ")}` : "", a.neue.length ? `neu dabei ${a.neue.map(person).join(", ")}` : "", `Mitfahrer danach: ${a.ziel.mitfahrer.map(person).join(", ")}`].filter(Boolean).join("; "));
 async function pruefenLesen(o) {
   const weeks = wochenVon(o); if (!weeks) return { halt: NICHT }; const heute = berlinTag(o.jetzt); const { orte, personen, halt, rest, wann } = rahmen(o); if (halt) return { halt };
-  const fremd = fremdesWort(rest.replace(/(?:Ersatz|Plan|Ordnung|Änderung|Umplanung)\p{L}*/gu, " "), personen, { bekannt: orte }); if (fremd) return { halt: `Josan findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
+  const fremd = fremdesWort(rest.replace(/(?:Ersatz|Plan|Ordnung|Änderung|Umplanung)\p{L}*/gu, " "), personen, { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
   const W = await o.lesen.fahrtWelt(); if (!W) return { halt: NICHT }; const geladen = tageDer(weeks); const passtZeit = (t) => t >= heute && (!wann || (t >= wann.von && t <= wann.bis)); const passtOrt = (f) => !orte.length || orte.some((x) => klein(x) === klein(f.baustelle));
   const lebt = W.fgs.filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && passtZeit(tagVon(f)) && passtOrt(f)); const tage = [...new Set(lebt.map(tagVon))].sort(); const blind = tage.filter((t) => !geladen.has(t));
   const alle = await abgleich({ weeks, stamm: stammVon(o), W, tage: tage.filter((t) => geladen.has(t)), waehle: personen });
@@ -162,7 +162,7 @@ async function pruefenLesen(o) {
   const selbst = vonHand.length ? "Die von Hand eingetragenen Fahrten änderst du in der Fahrgemeinschaft selbst." : ""; const tun = l.filter((a) => a.ziel || a.ende);
   if (!l.length) return { halt: `${blind.length ? "Nicht alle Wochen sind geladen. Die geprüften Fahrgemeinschaften passen zum Plan." : lebt.length ? "Die Fahrgemeinschaften passen zum Plan." : "Hier steht keine bestätigte Fahrgemeinschaft."} ${selbst}`.trim(), zeilen };
   if (!tun.length) return { halt: "Hier braucht es deine Entscheidung. Ist der Fahrer offen, nenn ihn, zum Beispiel: Prüfe die Fahrten nach dem Ersatz, Max Muster fährt", zeilen };
-  const offen = [tun.some((a) => a.ziel && a.ziel.fahrer) ? "Schau bitte, ob das Auto beim neuen Fahrer steht: die Zuordnung im Fuhrpark ändert Josan hier nicht." : "", tun.some((a) => a.ziel) ? "Kilometer und Ersparnis rechnet die App dabei nicht neu. Wer nicht mehr mitfährt, bekommt dazu keine eigene Nachricht." : "", selbst].filter(Boolean);
+  const offen = [tun.some((a) => a.ziel && a.ziel.fahrer) ? "Schau bitte, ob das Auto beim neuen Fahrer steht: die Zuordnung im Fuhrpark ändert Wily hier nicht." : "", tun.some((a) => a.ziel) ? "Kilometer und Ersparnis rechnet die App dabei nicht neu. Wer nicht mehr mitfährt, bekommt dazu keine eigene Nachricht." : "", selbst].filter(Boolean);
   return { zeilen, offen, schritt: { porte: FG_TUER.ANPASSEN, args: { teile: tun.map((a) => ({ id: a.f.id, tag: a.tag, weekTag: geladen.get(a.tag), vorher: bildFg(a.f), nachher: bildZiel(a) })), waehle: personen, ...profil(o) }, text: `${tun.length === 1 ? "Diese Fahrt" : `Diese ${tun.length} Fahrten`} dem Plan anpassen; wer im Auto sitzt, bekommt eine Nachricht` } };
 }
 

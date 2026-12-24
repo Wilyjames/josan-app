@@ -17,7 +17,7 @@ const MIG = "supabase/migrations/20261217120400_vernetzung_auftraege.sql";
 const INV = "supabase/rollback/20261217120400_vernetzung_auftraege_inverse.sql";
 // RACCORD C1 (19.12) : migrations qui ajoutent des portes zwilling_auftrag_* sur la table et vernetzung_auftrag_schritt de
 // 120400 — défaites avant son inverse, reposées après (ajout de liste, assertions inchangées). Ordre : la plus récente d'abord.
-const NACHFOLGER = ["20261223462000_vernetzung_wer_hat_ja_gesagt", "20261223205000_zwilling_auftrag_einmal", "20261218581000_vernetzung_rueckgaengig_reservieren"];   // la dernière posée d'abord (Z5 1223 : réserver avant d'exécuter)
+const NACHFOLGER = ["20261224007900_auftraege_lesen_einmal_1224", "20261224007700_auftraege_stapel_1224", "20261223462000_vernetzung_wer_hat_ja_gesagt", "20261223213000_zwilling_stopp_haelt", "20261223211000_zwilling_auftrag_unklar", "20261223205000_zwilling_auftrag_einmal", "20261223158000_zwilling_plafonds_1223", "20261223143000_zwilling_frist_und_altes_1223", "20261223140000_zwilling_auftrag_pflege_1223", "20261220700600_v2_ja_veraltet_1220", "20261218581000_vernetzung_rueckgaengig_reservieren"];   // la dernière posée d'abord (Z5 1223 : réserver avant d'exécuter ; K7 24.12 : toutes les migrations qui ajoutent ou réécrivent une porte)
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const J = (x) => JSON.stringify(x);
 let db;
@@ -117,9 +117,11 @@ describe("VERNETZUNG V5 · migration 20261217120400", () => {
     expect(await als("service", "select public.vernetzung_tick() r")).toBe(1);
     expect(await sicht("chefin", vier.id)).toMatchObject({ status: "faellig", entschieden_name: null, entschieden_ich: false });   // le délai n'est pas une personne
     for (const r of ["anon", "authenticated"]) expect((await q("select has_function_privilege($1, 'public.vernetzung_auftrag_zeile(public.zwilling_auftraege)', 'execute') h", [r]))[0].h).toBe(false);
+    await db.exec(lies("supabase/rollback/20261224007900_auftraege_lesen_einmal_1224_inverse.sql"));   // bâtie dessus : elle se défait d'abord
     await db.exec(lies("supabase/rollback/20261223462000_vernetzung_wer_hat_ja_gesagt_inverse.sql"));
     expect(await sicht("chefin", drei.id)).not.toHaveProperty("entschieden_name");
     await db.exec(lies("supabase/migrations/20261223462000_vernetzung_wer_hat_ja_gesagt.sql"));
+    await db.exec(lies("supabase/migrations/20261224007900_auftraege_lesen_einmal_1224.sql"));
     await geste("erledigt", drei.id, [true]); await geste("erledigt", vier.id, [true]);
   });
 

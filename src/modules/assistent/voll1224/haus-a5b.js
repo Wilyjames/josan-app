@@ -99,7 +99,7 @@ async function vertragBisLesen(o) {
   if (!alt) return { zeilen, halt: `${v.karte ? `Für ${txt(u.name)} ist` : "Dieser Vertrag hat"} kein Ende eingetragen. ${v.karte ? "Die Unterkunft" : "Er"} läuft weiter, es gibt nichts zu verlängern.` };
   const neu = neuesEnde(o.satz, alt, o.jetzt); if (!neu) return { zeilen, halt: `Bis wann? ${BSP_VT.replace("Pension Linde", txt(u.name))}` };
   if (neu <= alt) return { zeilen, halt: `Der Vertrag geht schon bis ${anzeigeTag(alt)}. Soll er früher enden, sag: Kündige den Vertrag von ${txt(u.name)} zum ${anzeigeTag(neu)}: mit dem Grund` };
-  return { zeilen: [...zeilen, ["Neu bis", anzeigeTag(neu)]], offen: ["Die Miete läuft bis zum neuen Ende weiter, zum selben Betrag.", "Mit dem Vermieter sprichst du selbst: Josan trägt nur das neue Ende ein."],
+  return { zeilen: [...zeilen, ["Neu bis", anzeigeTag(neu)]], offen: ["Die Miete läuft bis zum neuen Ende weiter, zum selben Betrag.", "Mit dem Vermieter sprichst du selbst: Wily trägt nur das neue Ende ein."],
     schritt: { porte: A5B_TUER.VERTRAG_BIS, args: { id: v.id, bis: neu, ...(v.karte ? { karte: true } : {}), vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `${v.karte ? "Das Ende" : "Den Vertrag"} von ${txt(u.name)} bis ${anzeigeTag(neu)} verlängern` } };
 }
 async function vertragEndeLesen(o) {
@@ -108,7 +108,7 @@ async function vertragEndeLesen(o) {
   if (!ende) return { zeilen, halt: `Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (v.von && ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
   if (!grund) return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)]], halt: `Es fehlt der Grund. Schreib ihn nach einem Doppelpunkt. ${BSP_ENDE.replace("Pension Linde", txt(u.name)).replace("31.01.2027", anzeigeTag(ende))}` };
   const frist = Number(v.kuendigungsfristTage) || 0; const fruehestens = frist ? berlinTagPlus(heute, frist) : ""; const noch = wohntNach(u, ende);
-  return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)], ["Dein Grund", grund]], offen: [...(fruehestens && ende < fruehestens ? [`Die Kündigungsfrist ist ${frist} Tage: nach dem Vertrag frühestens zum ${anzeigeTag(fruehestens)}. Josan trägt deinen Tag ein, die Frist klärst du mit dem Vermieter.`] : []), ...(noch.length ? [`Nach diesem Tag wohnen dort noch: ${kurz(noch)}. Ihre Aufenthalte ändert Josan nicht.`] : []), "Die Kündigung an den Vermieter schickst du selbst: Josan trägt nur das Ende ein."],
+  return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)], ["Dein Grund", grund]], offen: [...(fruehestens && ende < fruehestens ? [`Die Kündigungsfrist ist ${frist} Tage: nach dem Vertrag frühestens zum ${anzeigeTag(fruehestens)}. Wily trägt deinen Tag ein, die Frist klärst du mit dem Vermieter.`] : []), ...(noch.length ? [`Nach diesem Tag wohnen dort noch: ${kurz(noch)}. Ihre Aufenthalte ändert Wily nicht.`] : []), "Die Kündigung an den Vermieter schickst du selbst: Wily trägt nur das Ende ein."],
     schritt: { porte: A5B_TUER.VERTRAG_ENDE, args: { id: v.id, bis: ende, grund, ...(v.karte ? { karte: true } : {}), vorher: { von: v.von, bis: v.bis || "" }, ...profil(o) }, text: `${v.karte ? "Die Unterkunft" : "Den Vertrag von"} ${txt(u.name)} zum ${anzeigeTag(ende)} beenden` } };
 }
 

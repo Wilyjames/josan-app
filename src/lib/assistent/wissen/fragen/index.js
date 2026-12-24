@@ -17,7 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
-import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -63,7 +63,9 @@ export function darfFrage(id, kontext) {
   const L = LESER[id], k = KATALOG.get(id); if (!L || (L.darf && !L.darf(kontext && kontext.drole))) return false;
   if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
-  return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
+  // Chef 24.12., 18:44 (ORDRES-CHEF-1224.md, Rechte 5 bis 8) : `auchFrei` nennt die Profile, denen die zweite Ansicht für GENAU DIESE Frage erlassen ist ; die erste bleibt Pflicht, der Leser hält die Grenze (nur der eigene Bereich).
+  if ([].concat(L.ansichtFrei || []).includes(kontext && kontext.drole)) return true;   // `ansichtFrei` : das Profil hat die Ansicht nicht, die Frage ist ihm trotzdem gegeben ; der Leser und der Server halten die Grenze
+  return [].concat(ansicht || []).some((a) => menu.includes(a)) && ([].concat(L.auch || []).every((a) => menu.includes(a)) || [].concat(L.auchFrei || []).includes(kontext && kontext.drole));
 }
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
 export const frageAnsicht = (id) => [].concat((LESER[id] || {}).auch || [])[0] || [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
@@ -117,7 +119,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
     const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;
     return r ? { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, antwort: null, verstanden: f.verstanden, frageStand: standVon(f), ...r } : null;
   }
-  return frageAntworten(f, kontext, welt, jetzt);
+  const r = frageAntworten(f, kontext, welt, jetzt), luecke = ma && r && r.antwort ? nachfrageFuer(f.id, r.antwort) : null; return luecke ? { ...r, antwort: { ...r.antwort, nachfrage: luecke, ...(/^Frag(?:en dazu beantwortet| bei der| im (?:Büro|Chat))/u.test(txt(r.antwort.grenze)) ? { grenze: "" } : {}) } } : r;   // MA-1 24.12 : gelesen und leer, Wily bietet an, das Büro zu fragen
 }
 
 /** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */
@@ -127,7 +129,7 @@ const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
 
 /** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
-export const MIT_PERSON = new Set("frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
+export const MIT_PERSON = new Set("sm-f10 frei-f1 frei-f2 frei-f6 plan-f30 pers-f22 pers-f23 qm-f12 ln-f10 fuel-f8 fuel-f9 fuel-f10 unt-f12 fz-f11 lohn-f21 lohn-f22 pers-f18 pers-f20 pers-f21 plan-f21 plan-f22 plan-f24 pers-f17 lohn-f19 lohn-f20 dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
 /** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
 function zurPerson(a, wer, nachPerson) {
   const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");
@@ -145,6 +147,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
+    if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
     if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
     q[n] = w == null ? null : w;
@@ -163,8 +166,8 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   let a, nachPerson = false; const wer = x.drole && f.person;
   if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
   try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
-    if (f.wenig && !f.id.startsWith("frei-") && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
-    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !f.id.startsWith("frei-") && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+    if (f.wenig && !/^(frei|sm)-|^ma-f9[1-3]$/.test(f.id) && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
+    for (const w of ["zuletzt", "zuerst"]) if (f[w] && !/^(frei|sm)-|^ma-f9[1-3]$/.test(f.id) && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   if (NG && a && a.gemessen === false && !a.recht && !a.rueckfrage) { const marke = `leser:${f.id}`; if (!NG.has(marke)) return nochEinmal([...new Set([...liste(L.braucht), ...liste(L.gern), ...(ABW_LESER.test(f.id) ? ["abweichungen"] : [])])], marke); a = panne(a, f.roh || f.text); }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
   if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann

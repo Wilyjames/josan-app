@@ -199,8 +199,8 @@ for (const f of ordnung) {
       else if (inO) fehler("SANS_AUCH", "dans la liste de sa branche, pas encore à la base (à unir à la fusion)", "fusion (COORD)");
       else zeile.punkte.push(`· SANS_AUCH : absente (redéfinit ${redef.map((d) => d.name).join(", ")}) — indice seulement, g6-inverse tranche`);
     }
-    // NACH
-    { const inO = o.nach && o.nach.has(f); const inB = B.nach && B.nach.has(f);
+    // NACH (24.12 : la liste se calcule dans vertretung-pglite ; seule une base d'avant porte encore une liste écrite)
+    if (o.nach || B.nach) { const inO = o.nach && o.nach.has(f); const inB = B.nach && B.nach.has(f);
       if (inO && inB) ok("NACH"); else if (inO) fehler("NACH", "dans NACH de sa branche, pas à la base (à unir à la fusion)", "fusion (COORD)"); else fehler("NACH", "absente de NACH (vertretung-pglite)"); }
     // ETAT-CIBLE
     const keys = [...new Set([...ohneKommentare(m.text).matchAll(/value\s*->>\s*'([^']+)'[^;]{0,200}?key\s*=\s*'read_from'/g)].map((x) => x[1]))];

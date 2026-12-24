@@ -616,7 +616,7 @@
      "cible": "dossierRepository.anlegen (state:dossiers)"
     }
    ],
-   "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
+   "ecran": "Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Wily-Band, cloche)",
    "bouton": null,
    "declencheur": "evenement:Dossier eines Fakts geöffnet",
    "suivants": [
@@ -954,7 +954,7 @@
   },
   {
    "id": "app.assistentPlanSchreiben",
-   "titre_de": "Josan-Assistent: Person auf Schicht einplanen",
+   "titre_de": "Wily: Person auf Schicht einplanen",
    "appels": [
     "src/legacy/App.jsx:5989",
     "src/legacy/App.jsx:5990",
@@ -989,7 +989,7 @@
     {
      "type": "verlauf",
      "ou": "src/lib/assistent/auftragLauf.js:256",
-     "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
+     "quoi": "schicht_zugewiesen, gezeichnet Wily + die Person, die zugestimmt hat",
      "devrait": false
     }
    ],
@@ -998,7 +998,7 @@
   },
   {
    "id": "app.assistentPlanZuruecknehmen",
-   "titre_de": "Josan-Assistent: Einplanung zurücknehmen",
+   "titre_de": "Wily: Einplanung zurücknehmen",
    "appels": [
     "src/legacy/App.jsx:5994",
     "src/legacy/App.jsx:5995",
@@ -1032,7 +1032,7 @@
   },
   {
    "id": "app.assistentMeldungSenden",
-   "titre_de": "Josan-Assistent: Meldung senden",
+   "titre_de": "Wily: Meldung senden",
    "appels": [
     "src/legacy/App.jsx:5977"
    ],
@@ -1146,7 +1146,7 @@
   },
   {
    "id": "app.josanTuerHandeln",
-   "titre_de": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
+   "titre_de": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
    "appels": [
     "src/legacy/App.jsx:6171",
     "src/legacy/App.jsx:6174",
@@ -1185,7 +1185,7 @@
     {
      "type": "notification",
      "ou": "src/legacy/App.jsx:6174",
-     "quoi": "Glocke, nachdem Josan den Plan geschrieben hat",
+     "quoi": "Glocke, nachdem Wily den Plan geschrieben hat",
      "devrait": false
     }
    ],
@@ -1194,7 +1194,7 @@
   },
   {
    "id": "app.josanFragePlanTuer",
-   "titre_de": "Frage an Josan im Wochenplan — Josan benachrichtigt",
+   "titre_de": "Frage an Wily im Wochenplan — Wily benachrichtigt",
    "appels": [
     "src/legacy/App.jsx:11217"
    ],
@@ -1204,7 +1204,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "PlanEdit › DispoFalte « Frage an Josan » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
+   "ecran": "PlanEdit › DispoFalte « Frage an Wily » (AssistentFrageSpaet) — src/legacy/App.jsx:11214",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -7511,11 +7511,11 @@
     }
    ],
    "ecran": "Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
-   "bouton": "Josan",
+   "bouton": "Wily",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen=zu src/legacy/App.jsx:9908",
-   "doutes": "Boutons « Josan » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91).",
+   "doutes": "Boutons « Wily » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91).",
    "teil": "einsatz"
   },
   {
@@ -19003,7 +19003,7 @@
   },
   {
    "id": "D1.app.assistentPlan",
-   "titre_de": "Einplanung über den Josan-Assistenten",
+   "titre_de": "Einplanung über Wily",
    "schritte": [
     {
      "geste": "app.assistentPlanSchreiben",
@@ -19023,7 +19023,7 @@
   },
   {
    "id": "D1.app.assistentMeldung",
-   "titre_de": "Meldung über den Josan-Assistenten senden",
+   "titre_de": "Meldung über Wily senden",
    "schritte": [
     {
      "geste": "app.assistentMeldungSenden",
@@ -19589,7 +19589,7 @@
   },
   {
    "id": "D1.app.josanHandeln",
-   "titre_de": "Josan im Plan handeln lassen",
+   "titre_de": "Wily im Plan handeln lassen",
    "schritte": [
     {
      "geste": "app.josanTuerHandeln",
@@ -23573,7 +23573,7 @@
     "src/legacy/App.jsx:6140",
     "src/legacy/App.jsx:6160"
    ],
-   "raison": "report personnel d'une phrase Josan (smartSpaeter, lib/smart/aufschub.js)",
+   "raison": "report personnel d'une phrase Wily (smartSpaeter, lib/smart/aufschub.js)",
    "teil": "app2"
   },
   {
@@ -26381,7 +26381,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Josan recrée le contresens que S130-8 (l.505) prétend refuser."
+   "text": "src/modules/einsatzsteuerung/zusatz.js:513 — eigentumSetzen(feld=\"massnahme\", wert=\"josan\") ne vérifie pas eigentum.firma : poser la firme puis passer la Maßnahme à Wily recrée le contresens que S130-8 (l.505) prétend refuser."
   },
   {
    "lot": "einsatz4",

@@ -38,7 +38,7 @@ export function abdeckungsSoll(lesung) {
  */
 export function abdeckungsLage(soll, { week = null, zeilen = [] } = {}) {
   const plan = week && Array.isArray(week.blocks) ? weekEinsaetze(week).filter((e) => e && !istKeinName(e.name)) : [];
-  const offen = week && Array.isArray(week.blocks) ? offenePosten(week) : [];
+  const offen = week && Array.isArray(week.blocks) ? offenePosten(week, { ohneFunktion: true }) : [];   // 24.12 : une Schicht sans personne et sans fonction est un poste ouvert
   const vorgeschlagen = (Array.isArray(zeilen) ? zeilen : []).filter((z) => z && z.vorschlag);
   const b1 = stundenSumme(plan), b2 = stundenSumme(offen);
   const g1 = stundenSumme(plan.filter((e) => geplanteSchicht(e))), v = stundenSumme(vorgeschlagen);

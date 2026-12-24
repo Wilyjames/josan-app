@@ -145,7 +145,7 @@ function leserNachtraege(p, welt) {
   const statusZeilen = Object.keys(NACHTRAG_STATUS_WORT).filter((k) => u[k]).map((k) => ({ text: `${NACHTRAG_STATUS_WORT[k]}: ${u[k]}`, ziel }));
   if (p.ueberblick) return ueberblickAntwort(`Nachträge: ${offenZahl} offen, ${liegen.length} liegengeblieben`, liegen, ziel);
   if (nurOffen(p)) return antwort(liegen.length ? `${zahlWort(liegen.length, "Nachtrag liegt", "Nachträge liegen")} zu lange:` : `${offenZahl} Nachträge sind in Arbeit, keiner liegt zu lange.`, liegen, { ziel });
-  return antwort(`${zahlWort(offenZahl, "Nachtrag ist", "Nachträge sind")} offen (erfasst bis genehmigt).`, [...statusZeilen, ...liegen], { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Projekt." });
+  return antwort(`${zahlWort(offenZahl, "Nachtrag ist", "Nachträge sind")} offen (erfasst bis genehmigt).`, [...statusZeilen, ...liegen], { ziel, grenze: "Beträge nennt Wily nicht; sie stehen im Projekt." });
 }
 
 // ============================================================
@@ -292,10 +292,10 @@ function leserMonatsabschluss(p, welt) {
   const punkte = istListe(blockiert) ? blockiert.flatMap((b) => (b.betroffen || []).map((x) => ({ text: `${monatDe(txt(b.name))} blockiert: ${txt(x.label)}${x.anzahl ? ` (${x.anzahl})` : ""}`, ziel }))) : [];
   const vorOffen = !(q[monate[0]] && q[monate[0]].status === "geschlossen");
   const offen = [...(vorOffen ? [zeile(monate[0])] : []), ...punkte];
-  const grenze = blockiert === undefined ? "Die offenen Punkte der Abschlussprüfung liest Josan, sobald die Lohnansicht sie berechnet hat." : null;
+  const grenze = blockiert === undefined ? "Die offenen Punkte der Abschlussprüfung liest Wily, sobald die Lohnansicht sie berechnet hat." : null;
   if (p.ueberblick) return ueberblickAntwort(`Monatsabschluss: ${vorOffen ? `${monatDe(monate[0])} noch offen` : `${monatDe(monate[0])} geschlossen`}${punkte.length ? `, ${punkte.length} blockierende Punkte` : ""}`, offen, ziel);
   if (nurOffen(p)) return antwort(offen.length ? "Beim Monatsabschluss ist offen:" : "Beim Monatsabschluss ist nichts offen, soweit gelesen.", offen, { ziel, grenze });
-  return antwort("Stand des Monatsabschlusses:", [...monate.map(zeile), ...punkte], { ziel, grenze: [grenze, "Beträge nennt Josan nicht."].filter(Boolean).join(" ") });
+  return antwort("Stand des Monatsabschlusses:", [...monate.map(zeile), ...punkte], { ziel, grenze: [grenze, "Beträge nennt Wily nicht."].filter(Boolean).join(" ") });
 }
 
 // ============================================================
@@ -313,7 +313,7 @@ function leserLohnPruefung(p, welt) {
     istListe(ist) && ist.length ? { text: `Ist-Stunden weichen vom Plan ab: ${ist.length} — zuständig: ${rolleWort("lohn")}`, ziel: { view: "lohnmonat" } } : null,
     istListe(ungesehen) && ungesehen.length ? { text: `Abweichungen des Lohn-Managers noch nicht angesehen: ${ungesehen.length} — zuständig: ${rolleWort("chefin")}`, ziel: { view: "durchfuehrung" } } : null,
   ].filter(Boolean);
-  const grenze = "Josan nennt nur Anomaliearten und Rollen — keine Beträge, Sätze, Namen oder Vorschüsse.";
+  const grenze = "Wily nennt nur Anomaliearten und Rollen — keine Beträge, Sätze, Namen oder Vorschüsse.";
   if (p.ueberblick) {
     if (!istListe(ist) && !istListe(ungesehen)) return nichtGemessen(titel, ziel);
     return ueberblickAntwort(`Lohn: ${zahlWort(signale.length, "Hinweis", "Hinweise")} zur Prüfung`, signale, ziel);
@@ -342,7 +342,7 @@ function leserKennzahlen(p, welt) {
   if (p.zeit && p.zeit.kw != null) woche = weeks.find((w) => { const t = wocheTage(w); return t && kwVonIso(t[0]) === +p.zeit.kw; }) || null;
   else if (p.zeit && p.zeit.iso) woche = wocheAm(weeks, p.zeit.iso);
   else woche = wocheAm(weeks, heute);
-  if (!woche) return antwort(`${titel}: diese Woche ist nicht im geladenen Plan.`, [], { ziel, grenze: "Öffne die Woche im Wochenplan, dann kann Josan sie lesen." });
+  if (!woche) return antwort(`${titel}: diese Woche ist nicht im geladenen Plan.`, [], { ziel, grenze: "Öffne die Woche im Wochenplan, dann kann Wily sie lesen." });
   const je = new Map(); const firma = { plan: 0, vergangen: 0, geleistet: 0 };
   for (const e of weekEinsaetze(woche)) {
     if (!e || istStorniert(e.status)) continue;
@@ -434,7 +434,7 @@ function leserQm(p, welt) {
   const offen = raeume.filter((r) => r.offen > 0);
   const zeilen = (nurOffen(p) ? offen : raeume).map((r) => ({ text: `${r.wort}: ${r.offen} offen${r.eigeneStumme && r.eigeneStumme.length ? `, ${r.eigeneStumme.length} nicht gemessen` : ""}`, ziel }));
   const summe = offen.reduce((s, r) => s + r.offen, 0);
-  const grenze = `Abweichungen und Maßnahmen beantwortet Josan unter „Abweichungen“.${lage.stumm ? ` ${lage.stumm} Quellen sind nicht gemessen.` : ""}`;
+  const grenze = `Abweichungen und Maßnahmen beantwortet Wily unter „Abweichungen“.${lage.stumm ? ` ${lage.stumm} Quellen sind nicht gemessen.` : ""}`;
   if (p.ueberblick) return ueberblickAntwort(`QM: ${summe} offene Punkte in ${zahlWort(offen.length, "Raum", "Räumen")}`, zeilen, ziel);
   return antwort(`QM-Lage: ${summe} offene Punkte.`, zeilen, { ziel, grenze });
 }
@@ -450,10 +450,13 @@ function leserVerlauf(p, welt) {
   if (p.ueberblick) return ueberblickAntwort(`Verlauf: ${zahlWort(q.length, "Eintrag", "Einträge")} in 7 Tagen`, [], ziel);
   const n = ` ${_n(p.text || "")} `;
   const bereich = Object.entries(DOMAENE_LABEL).find(([k, w]) => k !== "app" && (n.includes(` ${_n(w)}`) || n.includes(` ${k} `)));
-  const auswahl = bereich ? q.filter((e) => bereichName(e.domaene) === bereichName(bereich[0])) : q;
+  // Z0 24.12 : « Erzähl mir den Verlauf von gestern » zeigte die Aktionen von heute. Ein genannter Tag (heute, gestern, vorgestern) gilt.
+  const zurueck = /\bvorgestern\b/.test(n) ? 2 : /\bgestern\b/.test(n) ? 1 : /\bheute\b/.test(n) ? 0 : null, tag = zurueck == null ? null : plusTage(heuteVon(welt), -zurueck), amTag = (e) => { const d = new Date(e.ts); return !Number.isNaN(d.getTime()) && isoDay(d) === tag; };
+  const auswahl = (bereich ? q.filter((e) => bereichName(e.domaene) === bereichName(bereich[0])) : q).filter((e) => !tag || amTag(e));
   const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(d.getTime()) ? "" : `${tagDe(isoDay(d))} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
   const zeilen = auswahl.slice(0, 10).map((e) => ({ text: [zeit(e.ts), bereichName(e.domaene), aktionLabel(e.aktion) || txt(e.aktion), txt(e.akteur)].filter(Boolean).join(" · "), ziel }));
-  return antwort(auswahl.length ? `Die letzten Aktionen${bereich ? ` (${bereichName(bereich[0])})` : ""}:` : "Im Verlauf steht dazu nichts aus den letzten 7 Tagen.", zeilen, { ziel, grenze: "Lohn-Einträge zeigt Josan hier nicht." });
+  if (tag) return antwort(auswahl.length ? `${tagDe(tag)}: ${zahlWort(auswahl.length, "Aktion", "Aktionen")} im Verlauf${bereich ? ` (${bereichName(bereich[0])})` : ""}${auswahl.length > 10 ? ", die letzten 10" : ""}:` : `Am ${tagDe(tag)} steht im Verlauf keine Aktion${bereich ? ` (${bereichName(bereich[0])})` : ""}.`, zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
+  return antwort(auswahl.length ? `Die letzten Aktionen${bereich ? ` (${bereichName(bereich[0])})` : ""}:` : "Im Verlauf steht dazu nichts aus den letzten 7 Tagen.", zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
 }
 
 // ============================================================
@@ -475,7 +478,7 @@ function leserRechnungen(p, welt) {
   const kopf = `Rechnungen: ${zahlWort(wochen, ...(nachLn ? ["Baustellen-Woche mit angenommenem Leistungsnachweis", "Baustellen-Wochen mit angenommenem Leistungsnachweis"] : ["aktive Baustelle", "aktive Baustellen"]))} ohne Rechnung`;
   if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
   return antwort(liste.length ? `${kopf}:` : nachLn ? "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung oder das Häkchen „RE“ (Rechnung)." : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder das Häkchen „RE“ (Rechnung).", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
-    { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Rechnungsausgang." });
+    { ziel, grenze: "Beträge nennt Wily nicht; sie stehen im Rechnungsausgang." });
 }
 
 // ============================================================

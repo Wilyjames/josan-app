@@ -26,6 +26,8 @@ describe("Mitarbeiter am Telefon", () => {
   it("das Wort Treffpunkt steht einmal", () => { const w = welt(); for (const wo of w.data.weeks) for (const b of wo.blocks) for (const d of b.days) if (d && d.tp) d.tp = "Treffpunkt: Tor Nord"; expect(text(frag("Wann ist meine nächste Schicht?", w))).not.toMatch(/Treffpunkt: Treffpunkt/); });
   it("« Noch offen » : dieselbe Liste wie Heute, nur seine, und nicht gelesen ist nie leer", () => {
     offenMerken("m1", [{ id: "a", verb: "Eins" }], false); expect(offenLesen("m1")).toBe(null); offenMerken("m1", [{ id: "a", verb: "Eins" }], true); expect(offenLesen("m1")).toHaveLength(1); expect(offenLesen("m2")).toBe(null); expect(offenLesen("")).toBe(null);
+    const halb = frag("Was ist noch offen?", mit("maOffen", { liste: [{ id: "a", g: 1, verb: "Eins" }], fehlt: ["Fahrzeug"] })).antwort; expect([halb.kopf, halb.grenze]).toEqual(["Für dich ist noch 1 Sache offen.", "Gerade nicht gelesen: Fahrzeug. Vielleicht kommt noch etwas dazu."]);
+    expect(frag("Was ist noch offen?", mit("maOffen", { liste: [], fehlt: ["Fahrzeug"] })).antwort.gemessen).toBe(false);
     expect(frag("Was ist noch offen?", mit("maOffen", [])).antwort.kopf).toBe("Für dich ist gerade nichts offen."); expect(frag("Was ist noch offen?", welt({ tot: ["maOffen"] })).antwort.gemessen).toBe(false);
   });
 });

@@ -3,6 +3,19 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+
+  "91a74750a06f8e58f6ec0aefa19b3e561865970b",   // lu le 24.12 (Z3) : T2 lot 4 : la question « Was löst eine Absage aus? » sous le statut du Kasten, l.266 et 11069
+  "012f4bd4db94eca2e1529673a7539f0c801b3342",   // lu le 24.12 (Z3) : une Absage après un Ja n'est plus comptée bestätigt, l.431, 4351, 6267, 6320
+  "40951644295c408ef4821a96c13d7e259e4cd83d",   // lu le 24.12 (Z3) : « Rechnung fehlt » ouvre la semaine de la carte, l.4690
+  "c95715797775660cb34414c4e465649e8a5b3059",   // lu le 24.12 (Z3) : l'assistant s'appelle Wily (ordre du Chef), l.3440, 6140, 11170, 11214
+  "2986081cec58d70e00add0222d7ee703c95e7aba",   // lu le 24.12 (Z3) : « Was wäre, wenn … » depuis un nombre du Cockpit, l.80 et 6361
+  "224bae19d21ceab8bc8477ea4236757d9d66a328",   // lu le 24.12 (Z3) : MitBedingungen autour d'une carte, l.4590
+  "38b31810384de14b9bc71a6a942c6dde143533c0",   // N6 « nicht gelesen » (24.12, Z3) : la source de l'Ist-Zeit et les semaines de Kraftstoff, l.6430 et 17027
+  "c1fc1d9d8c5cf22ae0cdf50357d126d9bc317e59",   // lu le 24.12 (Z3) : Krank und Schicht im geschlossenen Monat, le chemin vers le Monatsabschluss, l.5770
+  "d91e0d1d5022d79500141ef85824b066b43b6a47",   // lu le 24.12 (Z3) : la ligne « Lizenzen » de Konto, l.18127
+  "4e7ef92ba20deae2c66ccd907659844050fc5873",   // lu le 24.12 (Z3) : un seul Ja dans Wily, l.6958, 8301, 11339 ; ses 6 lignes de plus remises sur les lignes existantes
+  "ebcff833120dcaad716ba56464685c4fb514aa91",   // Z3 (24.12) : les 6 lignes de 4e7ef92ba20 remises sur les lignes existantes ; App.jsx de nouveau à 22521 lignes
+  "543fa3d424b08b7ac9907e527cc0b4c5041071b8",   // Statistik-Gegenprobe (24.12.2026) : la paie prise dans la photo du mois se dit ; l.584, 17527, 17538, liste fermée ZUG25_APP
   "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // lu le 24.12 (Z5) : Wochenplan, les Hinweise lisent planSaetze seulement sur le Plan
   "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // lu le 24.12 (Z5) : Wochenplan, même appel derrière view===plan
   "6db332ade97b81999e03275e5e98195fc2130ef7",   // lu le 24.12 (Z5) : planHinweiseMelden renommé wochenHinweiseMelden
@@ -234,6 +247,12 @@ export const COMMITS_APP_1223 = Object.freeze([
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
   "6f4dc249b40daf9cc75bd29f8bb4215ff34ebc5e",   // MA-1, 24.12. : Heute, l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » (App.jsx unberührt)
+  "f49d7df5e6b289f060704be88cd281aed3be576c",   // ZWILLING-SMART-2 (24.12) : la Krankmeldung reçoit la ligne du Zwilling (clé zwilling:folgen_vor_geste_1224, éteinte) ; une condition, une valeur
+  "0f5c20c243fd85621c0adce8751570fc9a3c09a1",   // K7 24.12 (zug25) : Keine falschen Alarme bei den Personen: ausgetreten, abwesend, storniert, vorbei
+  "b404ffe3a1c34686238828ac890be7d8fab6f302",   // K7 24.12 (zug25) : Josan im Handy : Vorschuss, Schichttausch, Nachricht an die Disposition, « ich komme späte
+  "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
+  "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
+  "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -310,6 +329,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
+  "7ad661038a2ccd3cff8215a9a1de16dd8dc60625",   // K7 24.12 (zug25) : lignes combinées 1, morceaux absents des deux parents 0
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([

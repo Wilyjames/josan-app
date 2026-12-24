@@ -28,6 +28,7 @@ export const BEDINGUNG_AUFTRAG = Object.freeze({
   material_geplant: "material_geplant",
   unterkunft_geprueft: "unterkunft_geprueft",
   einweisung_vorbereitet: "einweisung_vorbereitet",
+  fahrzeug_bereitgestellt: "fahrzeug_bereitgestellt",
 });
 
 const aufgabe = (nr, code, traeger, zielTor, bedingung, extra = {}) => ({
@@ -65,6 +66,9 @@ export const NEUER_AUFTRAG_KETTE = ketteDefinition({
       BEDINGUNG_AUFTRAG.unterkunft_geprueft),
     aufgabe(6, "einweisung_vorbereiten", "einsatzleiter", "Schicht-Detail · Einweisung",
       BEDINGUNG_AUFTRAG.einweisung_vorbereitet),
+    // 24.12.2026 : chaque chantier neuf a besoin d'un véhicule, et le Fuhrpark ne l'apprenait par aucune étape. En dernier : les numéros des dossiers ouverts ne bougent pas (kette.js#SPAETERE_SCHRITTE)
+    aufgabe(7, "fahrzeug_bereitstellen", "fuhrpark", "Fuhrpark · Fahrzeug zuordnen",
+      BEDINGUNG_AUFTRAG.fahrzeug_bereitgestellt),
   ],
 });
 
@@ -75,6 +79,7 @@ export const NEUER_AUFTRAG_AUFGABE = Object.freeze({
   material_planen: "Material für die neue Baustelle planen",
   unterkunft_pruefen: "Unterkunft für die neue Baustelle prüfen",
   einweisung_vorbereiten: "Einweisung für die neue Baustelle vorbereiten",
+  fahrzeug_bereitstellen: "Fahrzeug für die neue Baustelle bereitstellen",
 });
 
 /** Les états de la lecture avant le oui. */

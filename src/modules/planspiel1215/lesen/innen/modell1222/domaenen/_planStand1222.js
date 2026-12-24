@@ -21,7 +21,7 @@ export function planStandVon(q, s) {
   const w = Array.isArray(P.versand) ? P.versand.find((x) => istObj(x) && x.montag === s.montag) : null;
   if (!w) return { art: "ng", text: NG };
   if (!w.gesendet) return { art: "entwurf", text: "Planentwurf, noch nicht gesendet" };
-  if (!s.personen.length || w.offen.includes(`${s.bi}_${s.d}`)) return { art: "entwurf", text: "Planentwurf, Änderung noch nicht gesendet" };
+  if (!s.personen.length || w.offen.includes(`${s.bi}_${s.d}`)) return { art: "entwurf", text: `Planentwurf, Änderung noch nicht gesendet${w.zuletzt && uhr(w.zuletzt) !== NH ? `, zuletzt gesendet ${uhr(w.zuletzt)}` : ""}` };   // 24.12. : l'heure du dernier envoi, quand la lecture la porte
   return { art: "plan", text: "veröffentlichter Plan" };
 }
 

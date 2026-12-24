@@ -17,7 +17,7 @@ import { r32Base, PROFILE, ok, abgewiesen } from "./_r32.js";
 
 const MIGRATION = "20261029110200_r33_vertragswochenstunden_lohn.sql";
 const SD = () => ({
-  firma: "Josan", schreibrechte: {}, kunden: ["Kunde A"],
+  firma: "Wily", schreibrechte: {}, kunden: ["Kunde A"],
   mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", tel: "1", vertrag: "vollzeit" }],
   austritte: {}, vertragStunden: 40, vertragsWochenstunden: { "anna-a": [{ ab: "2026-10-01", stunden: 40 }] },
 });

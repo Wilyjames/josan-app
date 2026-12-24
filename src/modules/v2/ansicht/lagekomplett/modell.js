@@ -7,7 +7,7 @@
 //  PUR : aucune horloge (jetzt en minutes, passé par l'écran), aucun React. Donnée absente = « nicht gelesen », jamais 0.
 //  Le maillon 6 (Freigegeben) n'est JAMAIS lu : aucun Lohn dans le Zwilling. Aucun id technique, aucun motif d'absence.
 // ============================================================
-import { GLIEDER } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "../lage/freigabe1221.js";   /* fix:v2_lage_freigabe_1221 (AUS : rien) */ import { fehltText, fehltTat, fehltTitel } from "../lage/fehltWort1224.js";
+import { GLIEDER } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "../lage/freigabe1221.js";   /* fix:v2_lage_freigabe_1221 (AUS : rien) */ import { fehltText, fehltTat, fehltTitel, istSache } from "../lage/fehltWort1224.js";
 import { berlinMinuten, istIsoTag } from "../../kern/zeit.js";
 
 const NG = "nicht gelesen";
@@ -34,7 +34,7 @@ const quelleSatz = (g) => /^Quelle nicht gelesen/.test(String(g));
 //  SOUS-LOT 1 · CLASSEMENT — prêt / fragile / bloqué, avec la raison en clair (concept 10.2, 1.2)
 // ============================================================
 export const KLASSEN = Object.freeze([
-  { key: "blockiert", text: "blockiert" },
+  { key: "blockiert", text: "nicht möglich" },
   { key: "fragil", text: "fragil" },
   { key: "bereit", text: "bereit" },
 ]);
@@ -46,9 +46,9 @@ export function klasse(v) {
   const gruende = ARRAY(v.gruende).map(String);
   const offenQ = ungelesen(v);
   if (v.zustand === "nicht_moeglich") {
-    if (fehlend.length) return { key: "blockiert", text: "blockiert", grund: sauber(`Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
+    if (fehlend.length) return { key: "blockiert", text: "nicht möglich", grund: sauber(fehlend.some(istSache) ? `${fehltTitel(fehlend)}: ${fehltText(fehlend)}` : `Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
     const g = gruende.find((x) => !nurPersonal(x) && !quelleSatz(x));
-    return { key: "blockiert", text: "blockiert", grund: g ? sauber(g) : "Nicht möglich · Grund nicht gelesen" };
+    return { key: "blockiert", text: "nicht möglich", grund: g ? sauber(g) : "Nicht möglich · Grund nicht gelesen" };
   }
   const punkte = ARRAY(v.einzelpunkte).map(String).filter(Boolean);
   if (v.zustand === "zu_bestaetigen" || punkte.length) {
@@ -132,7 +132,7 @@ export function ketteEinsatz(v, einsaetze = null, { jetzt = null } = {}) {
 // ============================================================
 //  SOUS-LOT 3 · LE VOLET DE DÉCISION — ce que le Chef peut décider ; RIEN n'est exécuté
 // ============================================================
-export const NICHTS_AUSGEFUEHRT = "Josan führt nichts aus. Jede Entscheidung bleibt bei dir.";
+export const NICHTS_AUSGEFUEHRT = "Wily führt nichts aus. Jede Entscheidung bleibt bei dir.";
 
 /**
  * → [{ key, text, folge, geste }] ; `geste` = "schichten" (vue « Schichten prüfen »), "varianten" (Dossier 17.2) ou null.
@@ -148,7 +148,7 @@ export function entscheidOptionen(v, kette, { dossierAn = false, schichtenAn = f
   if (bruchNr === 3) o.push({ key: "nachfassen", text: "Bestätigung nachfassen",
     folge: schichtenAn ? "Schichten prüfen öffnet die offenen Antworten" : "Schichten prüfen ist in dieser Ansicht nicht verfügbar.", geste: schichtenAn ? "schichten" : null });
   if (offenQ.length) o.push({ key: "quelle", text: sauber(`Quelle prüfen lassen: ${offenQ.join(", ")}`), folge: `Zuständig: ${NG}`, geste: null });
-  if (k.key === "blockiert") o.push({ key: "kunde", text: "Mit dem Auftraggeber verschieben oder absagen", folge: "Nur nach deiner Entscheidung · Josan schreibt nichts", geste: null });
+  if (k.key === "blockiert") o.push({ key: "kunde", text: "Mit dem Auftraggeber verschieben oder absagen", folge: "Nur nach deiner Entscheidung · Wily schreibt nichts", geste: null });
   if (k.key === "bereit" && !o.length) o.push({ key: "beobachten", text: "Nichts zu entscheiden · im Blick behalten", folge: "", geste: null });
   if (!o.length) o.push({ key: "warten", text: "Noch nichts zu entscheiden", folge: `Grund: ${k.grund}`, geste: null });
   return o;

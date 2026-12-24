@@ -62,7 +62,7 @@ describe("② « Meine Schritte » : le catalogue seul", () => {
     expect(fokusEintraege({ schritte, netz, auftraege, katalog, nurKatalog: false }, "2026-12-14")).toEqual(hier);
     expect(hier.map((x) => x.titel)).toContain("Schritt zwei");
   });
-  it("l'écran et Josan passent nurKatalog sous l'étape 8 (rueckbau + catalogue)", () => {
+  it("l'écran et Wily passent nurKatalog sous l'étape 8 (rueckbau + catalogue)", () => {
     expect(fs.readFileSync("src/modules/tagesbericht/components/MeinZwillingFokus.jsx", "utf8")).toContain("{ katalog, nurKatalog: katalogAllein() }");
     expect(fs.readFileSync("src/lib/assistent/wissen/gruppe-zwilling.js", "utf8")).toContain("nurKatalog: katOk && rueckbauAn() && katalogVerteilungAn()");
   });

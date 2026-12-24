@@ -65,6 +65,7 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wer|welche (?:mitarbeiter|personen|leute)) (?:hat|haben)${M} (?:stunden|etwas|was) auf dem (?:arbeitszeitkonto|azk|zeitkonto|stundenkonto|konto)${M}`, Z("lohn-f8", "konto$1$2"), LOHN),
     B(`(?:zeig|zeige|nenn|nenne)(?: mir)?(?: bitte)?(?: die| alle)? (?:arbeitszeitkonten|zeitkonten|stundenkonten|azk-?konten|azk-?stände)${M}`, Z("lohn-f8", "konto$1"), LOHN),
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
+    B(`(?:zeig(?:e|t)?(?: mir| uns)?|welche|wo sind|gibt es|wer hat)(?: bitte)?(?: die| alle| eine| gerade)* ?(?:azk|stundenkonto|zeitkonto|arbeitszeitkonto)[- ]?abweichung(?:en)?(?: an| gibt es| sind offen| offen)?`, Z("lohn-f8", "azk abweichung"), LOHN),   // Z0 24.12 : das Register der Qualität antwortete hier « Keine Abweichung ist offen »
     // Eine Person
     person(`(?:hat|macht|bekommt) (.+?)${M}(?: viele| bezahlte)? (?:überstunden|plusstunden)(?: gemacht| bekommen)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
     person(`was fehlt(?: noch| denn)?${M} (?:bei|für|von) (.+?)${M}`, Z("lohn-f16", "〔$2〕$1$3"), 2, LOHN),

@@ -19,7 +19,7 @@ describe("Arbeitsunfall melden", () => {
   });
   it("Foto : unsere Worte, nicht die des Browsers", () => { expect(t).toContain("Foto hinzufügen"); expect(t).toMatch(/id="au-foto"[^>]*hidden|hidden[^>]*id="au-foto"/); });
 });
-describe("Bautagebuch für Josan", () => {
+describe("Bautagebuch für Wily", () => {
   it("der Mitarbeiter fragt nicht an der Bürotür ; das Büro liest wie bisher", async () => {
     expect(await QUELLEN.betriebBautagebuch({ drole: null, person: { name: "Testperson (erfunden)" } })).toBeNull();   // la forme réelle : drole vide
     expect(await QUELLEN.betriebBautagebuch({ drole: "mitarbeiter" })).toBeNull(); expect(LISTE).not.toHaveBeenCalled();

@@ -14,6 +14,8 @@ export const quellen = () => ({
     { id: "f2", status: "Problem", datum: "2026-12-17", baustelle: "Bahnhof Muster", fahrer: { maId: "m1", name: "Max Muster" }, mitfahrer: [{ maId: "m2", name: "Beispiel Ben" }, { maId: "m3", name: "Anna Musterfrau" }], abfahrtZeit: "05:15", treffpunkt: "", kennzeichen: "MU-ST 1", absagen: { m3: { maId: "m3", name: "Anna Musterfrau" } }, empfangZurueckgezogen: {} },
   ] },
   maOffen: [{ id: "psa-1", g: 0, verb: "PSA & Kleidung bestätigen", sub: "8 Punkte · SAKRA", due: "vor 22:00", zahl: null }, { id: "fg", g: 1, verb: "Fahrgemeinschaft: Ich komme?", sub: "Do., 17.12. · Du fährst", due: "heute", zahl: 2 }],
+  maAntraege: [{ id: "u1", typ: "urlaub", status: "genehmigt", von: "2026-12-28", bis: "2026-12-30", erstellt: "2026-12-01T08:00:00Z" }, { id: "k1", typ: "krank", status: "eingereicht", von: "2026-12-14", bis: "2026-12-15", erstellt: "2026-12-14T05:00:00Z" }],
+  maSchulungen: [{ id: "s1", thema: "Unterweisung Gleis", ort: "Büro", von: "2027-01-11", bis: "2027-01-12" }, { id: "s2", thema: "Erste Hilfe", ort: "", von: "2026-05-04", bis: "" }],
   maLn: { "KW50|0|0": { st: "geprueft" }, "KW50|0|1": { st: "abgelehnt" }, "KW51|0|0": { st: "hochgeladen" } },
   maBelege: [
     { id: "t1", datum: "2026-12-14", ort: "Bahnhof Muster", besonderheit: false, fehlt: true, moeglich: true },

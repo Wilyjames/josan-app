@@ -98,6 +98,8 @@ export function horizonteVon(liste, jetzt) {
   return aus;
 }
 
+/** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
+export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
  *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
@@ -114,7 +116,7 @@ export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
     [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
     [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");
@@ -174,5 +176,5 @@ export function lageListeMa({ lage, personId = null, jetzt = Date.now() }) {
 export function bandMa(liste, tab) {
   const b = bandVon(liste, tab), fehlt = L(liste && liste.nichtGelesen);
   if (b.grund !== BEIFAHRER_GRUND.NICHTS || !fehlt.length) return b;
-  return { ...b, grund: null, saetze: [{ id: "ma-nicht-gelesen", regel: "", dimension: DIMENSION.KOMPASS, dimensionBekannt: true, ic: "", schwere: "info", text: "Josan konnte nicht alles lesen", ursache: null, namen: fehlt, wochentag: null, anzahl: null, aktion: null, verantwortlichLabel: null, frist: null, abschluss: null }] };
+  return { ...b, grund: null, saetze: [{ id: "ma-nicht-gelesen", regel: "", dimension: DIMENSION.KOMPASS, dimensionBekannt: true, ic: "", schwere: "info", text: "Wily konnte nicht alles lesen", ursache: null, namen: fehlt, wochentag: null, anzahl: null, aktion: null, verantwortlichLabel: null, frist: null, abschluss: null }] };
 }

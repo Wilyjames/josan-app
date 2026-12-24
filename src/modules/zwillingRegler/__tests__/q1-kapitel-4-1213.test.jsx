@@ -198,7 +198,7 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     // 14 semaines : les deux premières (0,99 et 0,99) sortent de la fenêtre de 12 ; meilleures des 12 : .96 .95 .93 .92
     const serie = [0.99, 0.99, 0.80, 0.82, 0.96, 0.85, 0.93, 0.84, 0.95, 0.81, 0.92, 0.83, 0.86, 0.87];
     expect(historienSoll(serie)).toBe(0.94);                 // (0,95 + 0,93) / 2
-    expect(historienSoll(serie.slice(0, 3))).toBeNull();     // moins de 4 semaines : rien (la source suivante prend la main)
+    expect(historienSoll(serie.slice(0, 3))).toBe(0.99); expect(historienSoll(serie.slice(0, 1))).toBeNull();   // 24.12.2026 : dès deux semaines ; une seule : rien (la source suivante prend la main)
     const a = anteileAusHistorie(historie(14, { 3: serie }));
     expect(a[3]).toHaveLength(14);
     const s = sollJeGliederVoll([], a, { gemessen: new Set([1, 2, 3]) });
@@ -210,7 +210,7 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     const { STARTWERTE } = await import("../stundenKette.js");
     const { anteileAusHistorie, sollJeGliederVoll } = await import("../leitstand/kette.js");
     expect(STARTWERTE).toEqual({ 2: 1, 3: 0.97, 4: 0.97, 5: 0.95, 6: 0.95, 7: 0.95 });
-    const s = sollJeGliederVoll([], anteileAusHistorie(historie(3, { 3: 0.99 })));   // 3 semaines : pas assez d'historique
+    const s = sollJeGliederVoll([], anteileAusHistorie(historie(1, { 3: 0.99 })));   // 1 semaine : pas assez d'historique (24.12.2026 : dès deux semaines, l'historique parle)
     expect(s[3]).toMatchObject({ quelle: "start", rang: 6, wert: 0.97 });
   });
 
@@ -256,12 +256,14 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     await lade({ [LS]: "an" });
     const { sollBewertung } = await import("../leitstand/kette.js");
     const b = sollBewertung([0.90, 0.91, 0.97, 0.98, 0.99, 0.99], 0.96);
-    expect(b).toMatchObject({ gehalten: true, erreichbar: 0.985 });
+    expect(b).toMatchObject({ gehalten: true, gehaltenWochen: 4, erreichbar: 0.985 });
     expect(b.vorschlag).toBe(0.98);                                                // vers l'atteignable, au plus +2 points
     expect(sollBewertung([0.97, 0.98, 0.95, 0.99], 0.96).gehalten).toBe(false);    // une semaine sous le Soll : pas « tenu »
     const nie = sollBewertung([0.8, 0.81, 0.82, 0.8, 0.79, 0.8, 0.83, 0.8], 0.95);
     expect(nie.nieErreicht).toBe(true);
-    expect(sollBewertung([0.8, 0.8, 0.8], 0.95).nieErreicht).toBe(false);          // trop court pour conclure
+    expect(sollBewertung([0.8, 0.8, 0.8], 0.95)).toMatchObject({ nieErreicht: true, wochen: 3 });   // 24.12.2026 (COORD 18:21) : dès deux semaines, avec le nombre
+    expect(sollBewertung([0.8], 0.95).nieErreicht).toBe(false);                    // une seule semaine : trop court pour conclure
+    expect(sollBewertung([0.97, 0.98], 0.96)).toMatchObject({ gehalten: true, gehaltenWochen: 2 });   // tenu deux semaines : dit « Zwei Wochen »
     const { LeitstandAnsicht } = await import("../leitstand/Leitstand.jsx");
     const daten = { weeks: [await woche()], lnState: {}, istState: {}, projekte: [],
       soll: { soll: [{ ziel: "glied:3", wert: 0.95, einheit: "anteil", art: "ersetzt" }, { ziel: "glied:5", wert: 0.95, einheit: "anteil", art: "ersetzt" }], darf_regeln: true },
@@ -272,7 +274,7 @@ describe("Q1 · chapitre 4 — d'où vient le Soll", () => {
     const t5 = text(r(h(LeitstandAnsicht, { daten, faelle: [], heute: "2026-12-10", jetzt: new Date(JETZT), darf: true, offenStart: 5, porten: {} })));
     expect(t5).toContain("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.");
     // PARTIEL prouvé : le signal ne nomme PAS la cause principale (sollBewertung ne rend aucune cause)
-    expect(Object.keys(nie).sort()).toEqual(["erreichbar", "gehalten", "nieErreicht", "vorschlag", "wochen"]);
+    expect(Object.keys(nie).sort()).toEqual(["erreichbar", "gehalten", "gehaltenWochen", "nieErreicht", "vorschlag", "wochen"]);
   });
 
   it("#64 · § 4 — un Soll déduit de l'historique vise le meilleur niveau prouvé, pas la moyenne", async () => {

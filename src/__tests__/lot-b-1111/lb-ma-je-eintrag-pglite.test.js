@@ -115,7 +115,7 @@ const EIN = { eigen_eintrag: "ein", eigen_zeile: "ein" };
 
 beforeAll(async () => {
   db = await baseAufbauen({ ohne: ROT ? [LB] : [] });
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" }] });
   await db.query("insert into auth.users (id, email) values ($1, 'master@test')", [KONTO.master]);
   await db.query("insert into public.profiles (id, email, role, drole, name) values ($1, 'master@test', 'disposition', 'master', 'Vera Verwaltung')", [KONTO.master]);
@@ -428,7 +428,7 @@ describe("LOT B · state:antraege sous schreib_zeile.antraege : la marque devien
   it("nom hors Latin-1 : la zone n'est pas calculable à l'identique → la marque reste (le refus d'aujourd'hui)", async () => {
     try {
       await schalter({ ...EIN, "schreib_zeile.antraege": "ein" });
-      await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+      await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
         { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandtş", email: "bert@test", tel: "2" }] });
       await setzen(db, K, [urlaub("u-a1", "Anna Arndt", "anna-a", "beantragt")]);
       await q("select public.kv_zeilen_rueckfuellen('antraege', true)");
@@ -436,7 +436,7 @@ describe("LOT B · state:antraege sous schreib_zeile.antraege : la marque devien
       expect(await neu("bert", K, [...b.value, urlaub("u-b2", "Bert Brandtş", "bert-b", "beantragt")], b.version, b.text)).toMatchObject({ ok: true });
       expect(await verwaltung(v.value, entscheiden("u-a1")(v.value), v.version)).toMatchObject({ ok: false, grund: "konflikt", teil: "*waechter" });
     } finally {
-      await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+      await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
         { id: "anna-a", name: "Anna Arndt", email: "anna@test", tel: "1" }, { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2" }] });
       await schalter(EIN);
     }

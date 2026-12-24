@@ -11,7 +11,7 @@
 //   ⑦ LES CONDITIONS : traduites en heures quand elles se relient à une Schicht (sid), jamais deux fois ; sinon en Fälle.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ketteRechnen, ketteSumme, sollAbleiten, historienSoll, frische, wocheMessen, bedingungenMessen, bedingungsEinsaetze, GLIEDER, BEDINGUNGEN, sollJeGlied } from "../stundenKette.js";
+import { ketteRechnen, ketteSumme, sollAbleiten, historienSoll, historienWochen, frische, wocheMessen, bedingungenMessen, bedingungsEinsaetze, GLIEDER, BEDINGUNGEN, sollJeGlied } from "../stundenKette.js";
 import { leererTag, setDurchfuehrung } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 
@@ -86,7 +86,8 @@ describe("④ ⑤ le Soll et la fraîcheur", () => {
   });
   it("historique : la médiane des 4 meilleures semaines sur les 12 dernières ; moins de 4 : rien", () => {
     expect(historienSoll([0.5, 0.6, 0.9, 0.95, 0.7, 0.92, 0.94])).toBe(0.93);   // meilleures : .95 .94 .92 .9 → médiane .93
-    expect(historienSoll([0.9, 0.9, 0.9])).toBe(null);
+    expect(historienSoll([0.9, 0.8, 0.7])).toBe(0.8); expect(historienSoll([0.9, 0.8])).toBe(0.85); expect(historienSoll([0.9])).toBe(null);   // 24.12.2026 (ordre du Chef, COORD 17:38) : la règle parle dès deux semaines
+    expect([historienWochen([0.9]), historienWochen([0.9, 0.8]), historienWochen([0.9, 0.8, 0.7]), historienWochen([1, 2, 3, 4, 5])]).toEqual([0, 2, 3, 4]);
     expect(historienSoll([10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].slice(-12))).toBe(11.5);   // les 12 dernières = 2..13 ; meilleures 13 12 11 10 → 11,5
   });
   it("le Soll du maillon = la part appliquée au maillon 1", () => {
@@ -183,5 +184,22 @@ describe("⑦ les conditions", () => {
   it("les 8 conditions sont toujours rendues, en ordre", () => {
     expect(bedingungenMessen([], []).map((b) => b.key)).toEqual(BEDINGUNGEN.map((b) => b.key));
     expect(BEDINGUNGEN).toHaveLength(8);
+  });
+});
+
+// JUMEAU-3 24.12.2026 (COORD 18:21) — la règle « Historie » une seule fois : le Regler et le Planspiel donnent le même nombre ; la tendance dès trois semaines.
+describe("une seule règle, partagée", () => {
+  it("Planspiel (einstellung1221.historie) = Regler (historienSoll), dès deux semaines", async () => {
+    const { historie, zielOhneEinstellung } = await import("../../planspiel1215/lesen/einstellung1221.js");
+    for (const w of [[0.9], [0.9, 0.8], [0.9, 0.8, 0.7], [0.5, 0.6, 0.9, 0.95, 0.7, 0.92, 0.94]]) expect(historie(w)).toBe(historienSoll(w));
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9, 0.8] } })).toMatchObject({ wert: 0.85, grund: "aus 2 Wochen" });
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9, 0.8, 0.7, 0.6, 0.5] } }).grund).toBe("aus den besten 4 von 12 Wochen");
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9] } }).grund).toBe("Startwert");
+  });
+  it("trendAus : rien avec deux semaines ; trois → les deux dernières contre celle d'avant ; huit → 4 contre 4", async () => {
+    const { trendAus } = await import("../reglerPremium/modell.js"), q = (a) => a.map((quote) => ({ quote }));
+    expect(trendAus(q([80, 90]))).toBeNull();
+    expect(trendAus(q([80, 90, 94]))).toMatchObject({ delta: 12, letzte: 2, davor: 1 });
+    expect(trendAus(q([80, 80, 80, 80, 90, 90, 90, 90]))).toMatchObject({ delta: 10, letzte: 4, davor: 4 });
   });
 });

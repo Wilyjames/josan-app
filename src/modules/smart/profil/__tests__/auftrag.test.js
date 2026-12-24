@@ -25,15 +25,14 @@ const tut = (satz, drole, ort) => {
   const b = lies(satz, drole); expect(b, ort).toBeTruthy(); expect(b.auftrag, ort).toBeTruthy();
   if (b.buero) { expect(b.buero.fremd, `${ort} : pas le droit`).toBe(false); expect(b.buero.unklar, ort).toBeNull(); return; }
   if (b.gruppe) { expect(b.gruppe.text || b.gruppe.art !== "personen", `${ort} : sans texte`).toBeTruthy(); return; }
-  expect(b.titel, `${ort} : seulement un écran`).toBe("Im Plan vorbereiten"); expect(b.auftrag.stufe).toBe(STUFE.ZEIGEN);
+  expect(b.titel, `${ort} : seulement un écran`).toMatch(/^Im Plan (vorbereiten|ausführen)$/); expect(b.auftrag.stufe).toBe(STUFE.ZEIGEN);
 };
 const sache = (regel, mehr = {}) => ({ regel, anzahl: 1, person: "Max Muster", wo: "Hanau", tag: "2026-12-28", dokument: "Personalausweis", was: "TÜV XX-A 12", ...mehr });
 
 /** Lire un rapport, contrôler un document, décider un échange, une facture, l'accident du travail : ces gestes sont sur l'écran ouvert par le lien. */
-const OHNE = ["aufgabe_blockiert", "aufgabe_ueberfaellig", "bericht_kritisch", "bestand_niedrig", "bg_anzeige_frist", "kette_schritt_wartet", "kontrolle_offen", "ln_ruecklauf_zu_pruefen", "lohn_abrechnung_ungesehen",
-  "rechnung_fehlt", "rechnung_ueberfaellig", "tausch_offen", "traeger_ohne_recht"];
+const OHNE = ["aufgabe_blockiert", "aufgabe_ueberfaellig"];   // S2 24.12 : les autres ont maintenant un geste ou une question
 describe("les phrases", () => {
-  it("chaque règle, chaque profil qui voit le bouton : Josan comprend, et le droit est là", () => {
+  it("chaque règle, chaque profil qui voit le bouton : Wily comprend, et le droit est là", () => {
     let n = 0;
     for (const p of PROFILE) for (const regel of Object.keys(JE_REGEL)) for (const e of [sache(regel), sache(regel, { person: null, anzahl: 3 }), sache(regel, { person: null, wo: null, tag: null, dokument: null })]) {
       const a = auftragFuer(p, e, { jetzt: JETZT }); if (!a) continue; n += 1; tut(a.satz, p, `${p} ${regel} « ${a.satz} »`);
@@ -67,8 +66,8 @@ describe("les silences", () => {
   });
 });
 
-describe("une seule touche de Josan par chose (JosanTat.jsx, S5)", () => {
-  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Josan", async () => {
+describe("une seule touche de Wily par chose (JosanTat.jsx, S5)", () => {
+  it("la chose d'un autre métier : « Schick das an … » suffit ; la sienne garde l'ordre à Wily", async () => {
     const { mitGeste } = await import("../../../assistent/components/HeuteListe.jsx"), auf = () => {};
     const fremd = { id: "a", regel: "fahrzeug_tuev_laeuft_ab", was: "TÜV", bei: "fuhrpark", meins: false }, eigen = { id: "b", regel: "schicht_unbestaetigt", was: "Nicht bestätigt", bei: "einsatzleiter", meins: true };
     expect(mitGeste(fremd, "einsatzleiter", auf)).toBe(fremd); expect(mitGeste(eigen, "einsatzleiter", auf).tun).toBeTypeOf("function");

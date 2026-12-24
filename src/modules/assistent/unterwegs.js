@@ -9,17 +9,18 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
-import { endeInsBild } from "./insBild.js";
-import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
-import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
+import { endeInsBild } from "./insBild.js"; import { schickDas } from "./voll1224/schickDas.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme } from "../../lib/assistent/maStimme1224.js";
+import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
+import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js";
+import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? `${t}.` : ""; };
+const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? (/\?$/u.test(t) ? t : `${t}.`) : ""; };   // une question garde son « ? » seul (avant : « ?. », et le micro ne se rouvrait pas ; T1, 24.12.)
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 export const tagWort = (iso, heute) => (iso === heute ? "heute" : iso === berlinTagPlus(heute, 1) ? "morgen" : `am ${TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`);
 /** Le jour dit, sinon aujourd'hui ; `gesagt` : la personne l'a nommé. */
@@ -83,7 +84,7 @@ const ANRUF = /^(?:bitte\s+)?(?:ruf\S*|telefonier\S*)\b/iu;
 const SCHREIB = /^(?:bitte\s+)?(?:schick\S*|schreib\S*|send\S*|sag\S*|gib|informier\S*|benachrichtig\S*)\b/iu;
 const TRUPP = /\b(?:kolonne|team|mannschaft|trupp\w*|leuten?|jungs|kollegen|alle[nr]?)\b/iu;
 const ICH_EIN = /^(?:wo|wann|was)\b.*\bich\b.*\b(?:eingesetzt|eingeteilt|eingeplant|arbeite\w*|schicht|dienst)\b|^(?:wo|wann)\s+(?:arbeite|muss)\s+ich\b/iu;
-const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|mach(?: das)?(?: bitte)?|ja mach(?: das)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu;
+const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|(?:(?:ja|ok|okay) )?mach(?: das| es)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu;
 const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|stopp)$/iu;
 
 const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
@@ -122,6 +123,9 @@ function brief(an, wem, rest) {
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
 }
+/** Wer Abwesenheiten selbst einträgt, wird nicht gefragt, ob es die Verwaltung tun soll (ABNAHME-2, 24.12.) : ein Auftrag oder ein Zeitraum geht an voll1224/personalAbwesenheit.js, mit beiden Tagen auf der Karte. */
+const traegtEin = (k) => !!(k && k.drole) && k.drole !== "mitarbeiter" && darfSchreiben("abwesenheit", k.drole, schreibRechteAktuell());
+const SELBST = /^(?:bitte\s+)?(?:trag\S*|nimm|erfass\S*|notier\S*)\b|\b(?:bis|seit|ab)\b/iu;
 const wahl = (frage, liste, satz, kopf = "Das habe ich.") => ({ f: F(kopf, { frage, chips: liste.slice(0, 6).map((o) => ({ text: o, frage: satz(o) })) }) });
 
 function verspaetet(q, { welt, jetzt }) {
@@ -133,16 +137,18 @@ function verspaetet(q, { welt, jetzt }) {
 }
 
 function fehlt(q, { welt, kontext, jetzt }) {
-  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q)) return null;
+  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
   if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
-  const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(q, jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
+  const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(ohneNamen(q, [x]), jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
   const kopf = A === undefined ? `Ob ${x.name} schon abgemeldet ist, ist gerade nicht gelesen.` : A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : A ? `Für ${x.name} liegt ${t} schon eine Meldung vor, sie ist noch nicht entschieden.` : `${x.name} ist ${t} noch nicht als abwesend eingetragen.`;
   const ein = E === null ? "Der Wochenplan für diesen Tag ist nicht gelesen." : E.length ? `Eingeteilt: ${wo(E)}.` : `Im Wochenplan steht ${x.name} ${t} nicht.`;
+  // selbst eintragen : den Grund sagt die Person ; hat sie ihn nicht gesagt, fragt Wily danach und rät nicht
+  const selbst = traegtEin(kontext), tagS = anzeigeTag(iso), krank = { text: "Abwesenheit eintragen", frage: `Trag ${x.name} am ${tagS} krank ein` }, gesagt = /\bkrank/iu.test(q);
   const melden = { text: "Abwesenheit eintragen lassen", frage: `Weise der Verwaltung eine Aufgabe zu: Abwesenheit von ${x.name} am ${anzeigeTag(iso)} eintragen, bis ${anzeigeTag(iso)}` };
   const gesten = nurSichtbar([zuPlan(E && E[0] && E[0].weekTag, E && E[0] ? E[0].bi : undefined), zu("antr", "Abwesenheiten öffnen")], kontext);
-  if (E && E.length && darf(["plan"], kontext)) return { f: F(kopf, { mehr: [ein], frage: "Soll ich Ersatz suchen?", chips: [{ text: "Ja, Ersatz suchen", frage: `Wer kann am ${anzeigeTag(iso)} für ${x.name} einspringen?` }, ...(A === null ? [melden] : [])], gesten, tag: iso }) };
-  return { f: F(kopf, { mehr: [ein], ...(A === null ? { frage: "Soll die Verwaltung die Abwesenheit eintragen?", chips: [{ ...melden, text: "Ja, eintragen lassen" }] } : {}), gesten, tag: iso }) };
+  if (E && E.length && darf(["plan"], kontext)) return { f: F(kopf, { mehr: [ein], frage: "Soll ich Ersatz suchen?", chips: [{ text: "Ja, Ersatz suchen", frage: `Wer kann am ${anzeigeTag(iso)} für ${x.name} einspringen?` }, ...(A === null ? [!selbst ? melden : gesagt ? krank : zu("antr", "Abwesenheit eintragen")].filter((c) => c.frage) : [])], gesten, tag: iso }) };
+  return { f: F(kopf, { mehr: [ein], ...(A === null ? (!selbst ? { frage: "Soll die Verwaltung die Abwesenheit eintragen?", chips: [{ ...melden, text: "Ja, eintragen lassen" }] } : gesagt ? { frage: "Soll ich die Abwesenheit eintragen?", chips: [{ ...krank, text: "Ja, eintragen" }] } : { frage: "Was soll ich eintragen?", chips: [{ text: "Krankmeldung", frage: krank.frage }, { text: "Urlaub", frage: `Trag für ${x.name} Urlaub ein vom ${tagS} bis ${tagS}` }] }) : {}), gesten, tag: iso }) };
 }
 
 function ersatz(q, o) {
@@ -163,13 +169,13 @@ function ersatz(q, o) {
 }
 
 function urlaub(q, { welt, kontext, jetzt }) {
-  if (!FREI.test(q) || /^(?:wer|wie|wann|welche)\b/iu.test(q)) return null;
+  if (!FREI.test(q) || /^(?:wer|wie|wann|welche)\b/iu.test(q) || (/^(?:bitte\s+)?trag\S*\b/iu.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
-  const x = p.personen[0], T = tagIm(q, jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
+  const x = p.personen[0], T = tagIm(ohneNamen(q, [x]), jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
   const t = tagWort(T.iso, heute), E = schichtenAm(welt, x, T.iso), A = abwesendHeute(welt, x, T.iso);
   const kopf = E === null ? `Der Wochenplan ${t} ist nicht gelesen.` : E.length ? `${x.name} ist ${t} eingeteilt: ${wo(E)}.` : `${x.name} ist ${t} nicht eingeteilt.`, gesten = nurSichtbar([zu("antr", "Abwesenheiten öffnen"), zuPlan(E && E[0] && E[0].weekTag)], kontext);
   if (A) return { f: F(A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : `Für ${x.name} liegt ${t} schon ein Antrag vor, er ist noch nicht entschieden.`, { gesten, tag: T.iso }) };
-  return { f: F(kopf, { mehr: [A === undefined ? "Ob schon ein Antrag da ist, ist nicht gelesen." : "Ein Antrag liegt noch nicht vor."], frage: "Soll die Verwaltung den Urlaub prüfen und eintragen?", chips: [{ text: "Ja, an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub von ${x.name} am ${anzeigeTag(T.iso)} prüfen und eintragen, bis ${anzeigeTag(T.iso > heute ? berlinTagPlus(heute, 1) : heute)}` }], gesten, tag: T.iso }) };
+  return { f: F(kopf, { mehr: [A === undefined ? "Ob schon ein Antrag da ist, ist nicht gelesen." : "Ein Antrag liegt noch nicht vor."], ...(traegtEin(kontext) ? { frage: "Soll ich den Urlaub eintragen?", chips: [{ text: "Ja, Urlaub eintragen", frage: `Trag für ${x.name} Urlaub ein vom ${anzeigeTag(T.iso)} bis ${anzeigeTag(T.iso)}` }] } : { frage: "Soll die Verwaltung den Urlaub prüfen und eintragen?", chips: [{ text: "Ja, an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub von ${x.name} am ${anzeigeTag(T.iso)} prüfen und eintragen, bis ${anzeigeTag(T.iso > heute ? berlinTagPlus(heute, 1) : heute)}` }] }), gesten, tag: T.iso }) };
 }
 
 function defekt(q, { welt, kontext, jetzt }) {
@@ -195,14 +201,20 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
 const k0 = (q) => klein(q);
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
 function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
-  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
+  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k.replace(/\s*,\s*/gu, " "))   /* « Ja, mach das. » : la virgule ne change rien */, nein = NEIN.test(k); if (x && x.f && x.f.nachfrage && !x.befehl && (ja || nein)) return nein ? { f: F("Gut, ich frage nicht.") } : { satz: x.f.vorschlaege[0].frage, ...(x.f.vorschlaege[0].sofort ? { sofort: true } : {}) }; { const g1 = ja && x && x.f && !x.befehl && x.f.kurz === undefined && x.f.art !== "refus" ? (x.f.gesten || []).filter((g) => g && g.art === "auftrag") : []; if (g1.length === 1) return { geste: g1[0], von: x }; }   /* « Mach das » après CHAQUE proposition de Wily (T1, 24.12.) : la réponse propose UN ordre (son bouton) → le oui le pose, il attend alors son propre « Ja ». Deux boutons ou plus : on ne devine pas. */
+  if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
   if (x.befehl && x.stand === "offen") { const paket = x.paket ? faden.filter((y) => y.paket === x.paket && y.stand === "offen" && !y.befehl.blockiert) : []; if (nein) return paket.length > 1 ? { nein: x, alle: paket } : { nein: x }; if (!ja) { const k = korrigiert(q, x, { welt }); return !k || (!/^(?:nein|nee|doch|lieber|sondern|ich\s+mein)/iu.test(k0(q)) && ordre && ordre(q)) ? null : k.nein ? { nein: x } : { satz: k.satz, statt: x }; } if (paket.length > 1) return { ja: x, alle: paket }; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
-  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage, ...(v[0].sofort ? { sofort: true } : {}) }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && (ordre && ordre(q) || lesen(q, z)))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
+/** S2 24.12 : la réécriture d'un ordre court (siebenOrdre) ne remplace pas un ordre que Josan lit déjà quand elle en perdrait quelque chose :
+ *  le texte dit après « : », un nombre (date, heure, quantité), ou un mot écrit avec une majuscule (nom, Baustelle, chose). Mesuré sur zug27 :
+ *  « Such einen Ersatz für … » devenait « Buche eine Unterkunft für … », « Erfass eine Abweichung zu X: … » devenait « …: Zu : … ». */
+const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f = klein(neu);
+  return (alt.match(/\d+(?:[.:,]\d+)*/gu) || []).some((x) => !f.includes(x)) || alt.split(/\s+/u).slice(1).map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "")).some((w) => w.length > 3 && /^\p{Lu}/u.test(w) && !f.includes(klein(w))); };
 /**
  *  @param o.welt · o.kontext · o.faden (le fil de l'écran) · o.jetzt
  *  @returns `null` (la phrase d'hier, le chemin d'hier) · { satz } à poser à sa place · { f } la réponse · { lies(welt) } une réponse à lire ·
@@ -210,13 +222,16 @@ function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
+  if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt); if (sd) return sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   if (!folge && offen && offen.befehl && offen.stand === "offen" && /^(?:und\s+)?\S.*\s(?:auch|ebenfalls|genauso)[.!]*$/iu.test(q)) { const k = korrigiert(q, offen, { welt: z.welt }); if (k && k.satz) return { satz: k.satz, statt: offen }; }   // A5 24.12 : « Und Gesa Platzhalter auch » : l'ordre qui attend, avec cette personne en plus
-  const frei = !folge && !(offen && offen.f && offen.f.weiter), kurzO = frei ? siebenOrdre(q, z) : null; if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
-  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
+  const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, z)); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
+/** La phrase réécrite nomme-t-elle quelqu'un ou quelque chose de plus (« warnbaken » → « Warnbake rot ») ? Sinon les mots de la personne valent mieux. */
+const nenntMehr = (neu, alt) => { const da = txt(alt).toLowerCase(); return txt(neu).split(" ").slice(1).some((w) => /^[\p{Lu}\d]/u.test(w) && !da.includes(w.toLowerCase().replace(/[^\p{L}\d]+$/u, ""))); };
 const OB_KANN = /^(?:bitte\s+)?frag\S*\s+(.+?)[,\s]+(?:ob|wann|nach)\b.*\b(?:arbeiten|kann|können|zeit|verfügbar\S*|einspringen|kommen|frei)\b/iu;
 /** « Frag Kira Vorlage, ob sie am Mittwoch arbeiten kann » : la demande de disponibilité que Josan sait envoyer. */
 function verfuegbar(q, { welt, jetzt }) {
@@ -228,6 +243,7 @@ const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) 
 function lesen(q, z) {
   if (istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  if (z.kontext && z.kontext.drole && teamSatz(q) && orteIm(z.welt).some((o) => klein(q).includes(klein(o)))) return null;   // S2 24.12 : « Schick dem Team in Hanau die Adresse » : le geste lit l'équipe et l'adresse dans le plan (avant : le texte envoyé était « … die Adresse. »)
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));
 }

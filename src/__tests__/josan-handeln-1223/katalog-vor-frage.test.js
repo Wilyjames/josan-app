@@ -38,7 +38,7 @@ it("celui qui n'a pas encore de geste ouvre SON écran, nommé, sans « Ja » ; 
   const k = katalogOrdre("Spiel eine Sicherung ein."); const z = schirmAuf(katalogSchirm(k), { kontext: { drole: "fuhrpark" }, kat: k }); expect(z.ziel).toBe(null); expect(z.f.saetze[0].text).toContain("gehört nicht zu deinem Profil");
 });
 it("une vraie question, une autre phrase, la clé éteinte : jamais un ordre du catalogue", () => {
-  for (const s of ["Welche Stundensätze fehlen?", "Wer hat offene Kosten zugeordnet?", "Sind die Fahrten der Woche vorbereitet?", "Wie bereite ich den Abschluss des Monats vor?", "Was passiert ohne die offenen Punkte beim Abschluss?", "Hallo Josan", "Bitte die Einbehaltung nicht vorschlagen", "Plane Max Muster morgen in Hanau ein", "Zeig mir die Fahrten"]) expect([s, katalogOrdre(s)]).toEqual([s, null]);
+  for (const s of ["Welche Stundensätze fehlen?", "Wer hat offene Kosten zugeordnet?", "Sind die Fahrten der Woche vorbereitet?", "Wie bereite ich den Abschluss des Monats vor?", "Was passiert ohne die offenen Punkte beim Abschluss?", "Hallo Wily", "Bitte die Einbehaltung nicht vorschlagen", "Plane Max Muster morgen in Hanau ein", "Zeig mir die Fahrten"]) expect([s, katalogOrdre(s)]).toEqual([s, null]);
   schalterLeserSetzen(() => ({})); expect(katalogOrdre("Trag die fehlenden Stundensätze ein.")).toBe(null); expect(schirmAuf({ auftrag: { id: "oeffnen", schritte: [{ porte: "gehZu", args: { view: "plan" } }] } })).toBe(null);
 });
 it("la carte ne montre plus les mots de la machine", () => { const b = vollBefehl(auftragAusSatz("Schick Max Muster eine Nachricht: Bitte melden", { tueren: { sende: () => {}, gehZu: () => {} } })); expect(JSON.stringify([b.entwurf, b.pruefungen])).not.toMatch(/Aktion im Katalog|Stufe \d/); });

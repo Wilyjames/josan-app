@@ -14,7 +14,7 @@ const u = (q, { drole = "teamleiter", faden = [], welt = WELT } = {}) => unterwe
 const texte = (r) => r.f.saetze.map((s) => s.text), chips = (r) => r.f.vorschlaege.map((v) => v.text), fragen = (r) => r.f.vorschlaege.map((v) => v.frage), nach = (q, a) => u(a, { faden: [{ id: "a", text: q, f: u(q).f }] });
 beforeEach(() => { an.wert = true; });
 
-describe("Josan: der Teamleiter spricht von der Baustelle", () => {
+describe("Wily: der Teamleiter spricht von der Baustelle", () => {
   it("« Meld den Müller krank » : jamais MA Krankmeldung", () => {
     for (const q of ["Meld den Müller krank", "Melde bitte Dario Beispiel krank", "Trag Kira Vorlage morgen krank ein", "Sag allen Bescheid, dass wir später kommen", "Schick dem Team die Adresse"]) expect(katalogOrdre(q), q).toBeNull();
     expect(katalogOrdre("Melde mich krank") === null || katalogOrdre("Melde mich krank").satz).toBeTruthy();

@@ -94,7 +94,7 @@ describe("Lohn, die Rechte", () => {
     const ANDERE = ["teamleiter", "einsatzleiter", "verwaltung", "qm", "statistiker", "projektmanager", "lnb", "fuhrpark", "kraftstoff", "material", "unterkunft", "fahrgemeinschaft"];
     for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
   });
-  it("den Stundensatz nennt Josan nur dem, der den Bildschirm « Stundenlöhne » hat (24.12., fünfte Salve) ; ohne gerechneten Satz bleibt der Satz von vorher", () => {
+  it("den Stundensatz nennt Wily nur dem, der den Bildschirm « Stundenlöhne » hat (24.12., fünfte Salve) ; ohne gerechneten Satz bleibt der Satz von vorher", () => {
     for (const d of ["lohn", "chefin", "master"]) expect(text(frag(d, "Welchen Stundenlohn hat Max Muster?")), d).toMatch(/17,50 € je Stunde/); for (const d of ANDERE2) { const e = frag(d, "Welchen Stundenlohn hat Max Muster?"); if (e) expect(`${d} ${text(e)}`).not.toMatch(/€/); }
     expect(text(frag("lohn", "Welchen Stundenlohn hat Beispiel Ben?"))).not.toMatch(/je Stunde/);
   });

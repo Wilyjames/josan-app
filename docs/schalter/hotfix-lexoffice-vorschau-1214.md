@@ -7,7 +7,7 @@ montant, etc. On doit pouvoir TOUT paramétrer avant l'envoi. »
   (Bezeichnung, Betrag). La fonction de bord n'appelle rien de neuf. L'avertissement de l'Abgleich garde sa phrase.
 - **AN** : « An Lexoffice freigeben » ouvre la feuille **Vor dem Senden prüfen**, sans aucun envoi au clic.
   - **Champs modifiables** :
-    - Lieferant (Tankstelle) → `contactName` ;
+    - Name der Person (24.12., réponse du Chef : c’est ce nom qui rattache le virement tout seul ; hier « Lieferant (Tankstelle) ») → `contactName` ;
     - Bezeichnung / Verwendungszweck → `remark` ;
     - Belegdatum → `voucherDate` ;
     - Leistungsdatum → dans la Bemerkung (« · Leistungsdatum: TT.MM.JJJJ ») depuis le 24.12. : Lexware refuse `shippingDate` sur une facture d'achat ;

@@ -1,10 +1,10 @@
 // JOSAN HANDELN 12 (24.12.2026) — Unterkunft, unt-a4 : les cas « nicht beurteilbar », ce qui leur manque, et une tâche à qui tient la donnée. Clé `josan:zwilling_eins_1223`.
 // Le jugement est celui du veilleur de l'écran (`pruefungLauf`) ; la tâche passe par la porte existante `aufgabeAnlegen`. Les adresses ne sont ni sur la carte ni dans la tâche.
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
-import { txt, klein, rufNeu, orteIm, maVon, sdVon, tagLesen, TAGWORT } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
+import { txt, klein, rufNeu, maVon, sdVon, tagLesen, TAGWORT, orteImSatz } from "../handelnBueroHilfe.js"; import { kurz, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 const QUELLE = { fahrgemeinschaften: "Fahrgemeinschaften", "fg-vorschlaege": "Vorschläge für Fahrgemeinschaften", plan: "Wochenplan", mitarbeiter: "Mitarbeiter", "baustellen-adressen": "Adressen der Baustellen", unterkuenfte: "Unterkünfte", "tank-anfragen": "Tankanfragen", regeln: "Regeln der Unterkunft", "distanz-matrix": "Entfernungen" };
-const nichtGelesen = (l) => `Nicht gelesen: ${l.join(", ")}. Josan beurteilt nichts und gibt keine Aufgabe weiter. Frag gleich noch einmal.`;
+const nichtGelesen = (l) => `Nicht gelesen: ${l.join(", ")}. Wily beurteilt nichts und gibt keine Aufgabe weiter. Frag gleich noch einmal.`;
 /** Ce qui manque → qui le tient, et la phrase de la tâche. */
 const FEHLT = {
   wohnort: { an: "verwaltung", wort: "Startadresse der Person", titel: (c) => `Startadresse ergänzen: ${kurz(namen(c), 5)}` },
@@ -25,8 +25,8 @@ async function pruefungQuellen() {
 const FRIST = new RegExp(`\\bbis\\s+(?:zum\\s+)?(${TAGWORT})`, "iu");
 async function pruefenLesen(o) {
   const weeks = ((o.welt || {}).data || {}).weeks; const sd = sdVon(o.welt); if (!Array.isArray(weeks) || !sd) return { halt: nichtGelesen(["Wochenplan"]) }; const heute = berlinTag(o.jetzt);
-  const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x))); const { personen, halt, rest } = leuteIm(o.satz, o, orte); if (halt) return { halt };
-  const fremd = fremdesWort(rest.replace(/\b(?:Fälle?n?|Dossiers?|Angaben|Daten|Prüfung\p{L}*|Aufgaben?)(?=[\s,.!]|$)/gu, ""), personen, { bekannt: orte }); if (fremd) return { halt: `Josan findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
+  const orte = orteImSatz(o.satz, o.welt); const { personen, halt, rest } = leuteIm(o.satz, o, orte); if (halt) return { halt };
+  const fremd = fremdesWort(rest.replace(/\b(?:Fälle?n?|Dossiers?|Angaben|Daten|Prüfung\p{L}*|Aufgaben?)(?=[\s,.!]|$)/gu, ""), personen, { bekannt: orte }); if (fremd) return { halt: `Wily findet „${fremd}“ weder bei den Personen noch auf den Baustellen. Schreib den Namen bitte so wie in der App.` };
   const m = FRIST.exec(o.satz); const bis = m ? tagLesen(m[1], o.jetzt) : berlinTagPlus(heute, 3); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
   const q = await o.lesen.pruefungQuellen(); if (!q) return { halt: nichtGelesen(["Unterkünfte", "Prüfung"]) };
   const [{ pruefungLauf, faelleAusPlan }, { regelMitKraftstoff }, { darfAufgabeZuweisen }] = await Promise.all([import("../../unterkunft/pruefung.js"), import("../../unterkunft/entscheidung.js"), import("../../koordination/logic.js")]); const { haus, pruefung: P } = q;
@@ -47,7 +47,7 @@ async function pruefenLesen(o) {
     zeilen.push([`Aufgabe an ${DROLE_LABEL[an]}`, `${titel}, bis ${anzeigeTag(bis)}`]); schritte.push({ porte: "aufgabeAnlegen", args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `${DROLE_LABEL[an]}: ${titel}` });
   }
   if (!schritte.length) return { halt: hinweise.join(" · "), zeilen };
-  return { zeilen, offen: [...hinweise, "Josan trägt selbst keine Adresse ein und bucht nichts. Sind die Angaben da, beurteilt die Prüfung den Fall neu."], schritte };
+  return { zeilen, offen: [...hinweise, "Wily trägt selbst keine Adresse ein und bucht nichts. Sind die Angaben da, beurteilt die Prüfung den Fall neu."], schritte };
 }
 
 export const PR_GESTEN = Object.freeze([

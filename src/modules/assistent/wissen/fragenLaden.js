@@ -16,7 +16,7 @@ export function fragenVorrat({ quellen, jetzt = () => new Date(), pause, app = a
       if (appHaelt(name) && erneut) { await app(name); nachgelesen.setzen(schluessel); return; }   // tenu par l'app : elle le relit, la question le verra dans son monde
       let Q = null; try { Q = quellen || (await import("./fragen-quellen/index.js")).FRAGEN_QUELLEN; } catch (e) { console.warn("[josan] Quelle nicht gelesen:", name, e && e.message); }
       if (erneut) await neu();   // la lecture d'avant est tombée : d'abord ce que l'app tient en échec, puis la source
-      const r = Q && Q[name] ? await selbstLesen(() => Q[name](ctx, f), { versuche: erneut ? 1 : 2, dazwischen: neu, ...(pause === undefined ? {} : { pause }) }) : { wert: null };
+      const r = Q && Q[name] ? await selbstLesen(() => Q[name](ctx, f), { versuche: erneut ? 1 : 3, dazwischen: neu, ...(pause === undefined ? {} : { pause }) }) : { wert: null };
       welt[schluessel] = { wert: r.wert, stand: jetzt().toISOString() }; nachgelesen.setzen(schluessel);
     })().finally(() => unterwegs.delete(schluessel));
     unterwegs.set(schluessel, lauf); return lauf;

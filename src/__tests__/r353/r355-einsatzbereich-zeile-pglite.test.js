@@ -20,7 +20,7 @@ const OHNE = globalThis.process?.env?.EXT_R355_OHNE === "1";
 const KEY = "app:stammdaten";
 const BERT = { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" };
 const OLGA = { id: "olga-o", name: "Olga Office", einsatzbereich: "buero", einsatzbereichAb: "2026-11-01", eintritt: "2026-11-01", tel: "0171 5", start: "Mainz", datevPersonalnr: "205" };
-const SD = (mas = [BERT, OLGA]) => ({ firma: "Josan", schreibrechte: {}, mitarbeiter: mas.map((m) => ({ ...m })), austritte: {} });
+const SD = (mas = [BERT, OLGA]) => ({ firma: "Wily", schreibrechte: {}, mitarbeiter: mas.map((m) => ({ ...m })), austritte: {} });
 const LOHN_WRITE = ["master", "chefin", "lohn"];
 
 let db;

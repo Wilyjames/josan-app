@@ -31,8 +31,8 @@ const rahmen = (html) => [...html.matchAll(/<(?:span|small) data-lesbar="rahmen"
 // Les valeurs d'or (calculées à la main : voir l'en-tête de zahlen-1215.welt.js). Entre un nombre et « km » / « l » : l'espace
 // insécable (\u00a0) de la tuile d'hier (vorausO2.js).
 const GOLD = Object.freeze({
-  lage: "Zeitraum 14.12.2026 · Basis 32 Std. beauftragt · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
-  kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
+  lage: "Zeitraum 14.12.2026 · Basis 32 Std. aus beendeten Schichten · gemessen bis „Nachgewiesen“ (Schritt 5 von 7)",
+  kette: "Zeitraum 07.12.–15.12.2026 · Basis 224 Std. aus beendeten Schichten · gemessen bis „Bestätigt“ (Schritt 3 von 7)",
   kraftA: { wert: "unbekannt", fuss: "teilweise erfasst · 0 von 7 Fahrten mit Betrag · 7 Fahrten ohne Beträge · 70\u00a0km · 7\u00a0l" },
   kraftB: { wert: "unbekannt", fuss: "teilweise erfasst · 2 von 9 Fahrten mit Betrag · Teilsumme 21,50 € (1 Fahrt mit 0,00 €) · 7 Fahrten ohne Beträge · 170\u00a0km · 15\u00a0l" },
   katalog: "765 Katalogeinträge, heute 0 ausgeführt (laut Protokoll)",
@@ -146,7 +146,7 @@ describe("K8 (R52) · fenêtre, base et dernier maillon près de chaque pourcent
     await uhr();
     const { reste } = await welt({ [LB]: "an" });
     expect(text(reste)).toContain("Zeitraum: KW 50–51 · 07.12.–15.12.2026 · Stand ");
-    expect(rahmen(reste)).toEqual(["Basis 224 Std. beauftragt · gemessen bis „Bestätigt“ (Schritt 3 von 7)"]);
+    expect(rahmen(reste)).toEqual(["Basis 224 Std. aus beendeten Schichten · gemessen bis „Bestätigt“ (Schritt 3 von 7)"]);
   });
   it("AN · Kette (KettePremium) : « Angekommen » avec sa fenêtre, sa base et son dernier maillon", async () => {
     await uhr();

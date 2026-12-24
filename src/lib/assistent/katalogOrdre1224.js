@@ -14,7 +14,7 @@ import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolon
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const FRAGE = /^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso|gibt|ist|sind|hat|haben|habe|kann|konnen|darf|muss)$/;
 const NEIN = /\b(?:nicht|nie|kein\w*|niemals)\b/iu;
-const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan heute sind ist nicht".split(" "));
+const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan wily willy heute sind ist nicht".split(" "));
 const PARTIKEL = new Set(["ein", "an", "vor", "zu", "ab", "aus", "hoch", "fest", "zusammen", "zuruck", "nach", "um", "bei"]);
 /** « Trag … ein » et « … eintragen » : un seul verbe ; « Such », « Suche », « suchen » : un seul mot. */
 const stamm = (w) => { let s = w; for (let i = 0; i < 3; i += 1) { const k = s.replace(/(?:ungen|ung|ens|en|es|er|em|e|n|s|t)$/u, ""); if (k.length < 4) break; s = k; } return s.slice(0, 9); };
@@ -75,5 +75,5 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],
-    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Josan hat nichts geändert.")] : [])] } };
+    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Wily hat nichts geändert.")] : [])] } };
 }

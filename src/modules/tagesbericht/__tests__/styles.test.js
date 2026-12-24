@@ -1015,7 +1015,7 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
     const knopf = R.rechnen(PILE("hell", el("div", "tb-tag"), el("div", "tb-schnell-leiste")), { breite: 390 });
     expect(knopf.get("position").wert).toBe("sticky");
   });
-  it("R3 k1jh : la fiche de la clé décrit la barre SERVIE (40001 = « Neu laden » seul, « Noch nichts gespeichert », .mobbar, Josan, :has() + repli) et le banc à 480 px", () => {
+  it("R3 k1jh : la fiche de la clé décrit la barre SERVIE (40001 = « Neu laden » seul, « Noch nichts gespeichert », .mobbar, Wily, :has() + repli) et le banc à 480 px", () => {
     const fiche = lire("docs/schalter/tagesbericht-schnell.md");
     const leiste = fiche.slice(fiche.indexOf("- **Untere Leiste**"), fiche.indexOf("- **40001 in zwei Spalten**"));
     expect(leiste.length).toBeGreaterThan(0);
@@ -1033,7 +1033,7 @@ describe("⑨ F1 : la saisie éclair (§19) — puces, Geplant, repli, barre col
     expect(leiste).toMatch(/Ab 621 px/);
     expect(fiche).toMatch(/360 \/ 390 \/ 480 \/ 1500 px, hell und dunkel/);
   });
-  it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Josan", () => {
+  it("FIX9 · B1 : au téléphone (≤ 620 px, la barre mobile fixe de la coque), la barre colle AU-DESSUS de .mobbar ; au bureau, elle laisse la place du rond Wily", () => {
     expect(wert(".tb-schnell-leiste", "bottom", "(max-width:620.98px)")).toBe("calc(var(--mobbar-raum,0px) + var(--sp-1) + var(--sicher-unten,0px))");
     expect(wert(".tb-schnell-leiste", "bottom")).toBe("0");                       // sans barre mobile : le bord de l'écran
     expect(wert(".tb-schnell-leiste", "padding-inline-end", "(min-width:620.99px)")).toBe("calc(56px + var(--sp-4) + var(--sp-2))");   // .jd-knopf 56 px à --sp-4 du bord
@@ -1489,7 +1489,7 @@ describe("⑮ F2 : Vorschlag (§30, §27 de la r3 renuméroté à l'intégration
 });
 
 // ------------------------------------------------------------------ F3/F4 · Josan et dictée (§24)
-describe("⑯ F3/F4 : Josan et la dictée (§24)", () => {
+describe("⑯ F3/F4 : Wily et la dictée (§24)", () => {
   const JD = ["tb-josan", "tb-josan-kopf", "tb-josan-meta", "tb-josan-text", "tb-josan-gruppe", "tb-josan-liste", "tb-josan-zeile",
     "tb-josan-zeile-text", "tb-josan-aktion", "tb-diktat", "tb-diktat-frage", "tb-diktat-text", "tb-diktat-knopf", "tb-diktat-vorlaeufig"];
   const regel = (sel) => DECLS.filter((d) => d.sel === sel || d.sel.split(",").includes(sel));

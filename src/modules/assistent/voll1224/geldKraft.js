@@ -1,5 +1,5 @@
 // JOSAN HANDELN 12 (24.12.2026) — Kraftstoff : « Ordne einen Beleg seiner Fahrt zu. » et « Schlag eine Einbehaltung vor. », par les portes du Leitstand.
-import { txt, klein, orteIm, nein, stand, darf, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { ausfall } from "./rsLesen.js"; import { txt, klein, nein, stand, darf, RUECKNAHME, orteImSatz } from "../handelnBueroHilfe.js";
 import { eine, euro, betragIm, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
 
 export const KRAFT_TUER = Object.freeze({ BELEG: "tankbelegZuordnen", ABZUG: "einbehaltungVorschlagen" });
@@ -12,28 +12,28 @@ async function leitstand() {
   const [roh, zuordnung] = await Promise.all([stand(FUEL, {}), stand(ZUORDNUNG, {})]); if (!roh || !zuordnung) return null;
   const l = await (await repo()).leitstand(); return l && Array.isArray(l.anfragen) ? { ...l, zuordnung } : null;
 }
-const lesenVon = (o) => (o.lesen.leitstand ? o.lesen.leitstand() : leitstand());
+const lesenVon = async (o) => (await selbstLesen(() => (o.lesen.leitstand ? o.lesen.leitstand() : leitstand()), o.lesen.rsPause != null ? { pause: o.lesen.rsPause } : undefined)).wert;   // N3 : lu une seconde fois tout seul
 
 // ---- 1. un Tankbeleg → le chantier de sa Fahrt ------------------------------------------
 const BSP1 = "Zum Beispiel: Ordne den Beleg von Max Muster vom 12.12.2026 seiner Fahrt zu";
 const tagDes = (b) => txt(b.datum).slice(0, 10);
 const nenn = (b) => [b.maName, tagDes(b) ? tagWort(tagDes(b)) : "", euro(b.belegBetrag ?? b.betrag)].filter(Boolean).join(", ");
 async function belegLesen(o) {
-  if (!darf(["dateien"], o.kontext)) return { halt: "Das gehört nicht zu deinem Bereich." }; const l = await lesenVon(o); const weeks = ((o.welt && o.welt.data) || {}).weeks; if (!l || !Array.isArray(weeks)) return { halt: NICHT };
+  if (!darf(["dateien"], o.kontext)) return { halt: "Das gehört nicht zu deinem Bereich." }; const l = await lesenVon(o); const weeks = ((o.welt && o.welt.data) || {}).weeks; if (!l) return ausfall("r_kraftstoff", o.satz); if (!Array.isArray(weeks)) return { halt: NICHT };
   const p = eine(o.satz.replace(/\bBeleg\p{L}*/gu, "beleg"), o); if (p.halt) return p; const { tankbelegeLeitstand, baustellenkaesten } = await import("../../kraftstoff/logic.js"); const kaesten = baustellenkaesten(weeks);
   const alle = tankbelegeLeitstand({ anfragen: l.anfragen, zuordnung: l.zuordnung, kaesten }).map((b) => ({ ...b, maId: txt((l.anfragen.find((a) => a.id === b.anfrageId) || {}).maId) })); const tag = tagVoll(o.satz); const betrag = betragIm(o.satz);
   const passt = (b) => (!p.person || (b.maId ? b.maId === p.person.maId : klein(b.maName) === klein(p.person.name))) && (!tag || tagDes(b) === tag) && (!betrag || Number(b.belegBetrag) === betrag || Number(b.betrag) === betrag);
   const treffer = alle.filter(passt); const offen = treffer.filter((b) => b.status !== "manuell"); const genau = !!(p.person || tag || betrag);
-  if (!offen.length) return treffer.length === 1 && genau ? { halt: "Dieser Beleg ist schon zugeordnet. Ändern kannst du das beim Kraftstoff.", zeilen: [["Beleg", nenn(treffer[0])], ["Baustelle", treffer[0].baustelle]] } : { halt: genau ? "Dazu findet Josan keinen offenen Beleg." : "Es gibt keinen Beleg, der noch zugeordnet werden muss." };
+  if (!offen.length) return treffer.length === 1 && genau ? { halt: "Dieser Beleg ist schon zugeordnet. Ändern kannst du das beim Kraftstoff.", zeilen: [["Beleg", nenn(treffer[0])], ["Baustelle", treffer[0].baustelle]] } : { halt: genau ? "Dazu findet Wily keinen offenen Beleg." : "Es gibt keinen Beleg, der noch zugeordnet werden muss." };
   if (offen.length > 1) return { halt: `Welcher Beleg? Nenn bitte die Person und den Tag. ${BSP1}`, zeilen: [["Offene Belege", offen.slice(0, 8).map(nenn).join(" · ") + (offen.length > 8 ? ` · und ${offen.length - 8} weitere` : "")]] };
-  const b = offen[0]; const zeilen = [["Beleg", nenn(b)], ["Fahrt", txt(b.fahrt) || "nicht genannt"]]; const ort = orteIm(o.welt).find((x) => klein(o.satz).includes(klein(x))) || null; let k = null;
+  const b = offen[0]; const zeilen = [["Beleg", nenn(b)], ["Fahrt", txt(b.fahrt) || "nicht genannt"]]; const ort = orteImSatz(o.satz, o.welt)[0] || null; let k = null;
   if (ort) {
     const l2 = kaesten.filter((x) => klein(x.title) === klein(ort)); const wo = (x) => weeks.find((w) => w && w.tag === x.weekTag); const { berlinTag, dayDate } = await import("../../../lib/dates.js");
     const inWoche = l2.filter((x) => { const w = wo(x); return w && tagDes(b) >= berlinTag(dayDate(w.monday, 0)) && tagDes(b) <= berlinTag(dayDate(w.monday, 6)); });
     if (inWoche.length !== 1) return { halt: `${inWoche.length ? "Diese Baustelle steht in der Woche des Belegs mehrfach im Plan." : "Diese Baustelle steht in der Woche des Belegs nicht im Plan."} Bitte beim Kraftstoff auswählen.`, zeilen };
     k = { key: inWoche[0].key, baustelle: inWoche[0].title };
   } else if (b.autoKey) k = { key: b.autoKey, baustelle: b.autoBaustelle };
-  if (!k) return { halt: "Zu dieser Fahrt findet Josan keine Baustelle im Plan. Nenn sie bitte dazu. Zum Beispiel: Ordne den Beleg von Max Muster der Baustelle Hanau zu", zeilen };
+  if (!k) return { halt: "Zu dieser Fahrt findet Wily keine Baustelle im Plan. Nenn sie bitte dazu. Zum Beispiel: Ordne den Beleg von Max Muster der Baustelle Hanau zu", zeilen };
   const alt = l.zuordnung[b.belegId] || null; const kw = weeks.find((w) => w && w.tag === k.key.slice(0, k.key.lastIndexOf("|")));
   return { zeilen: [...zeilen, ["Baustelle", k.baustelle], ...(kw ? [["Woche ab", tagWort(txt((await import("../../../lib/dates.js")).berlinTag((await import("../../../lib/dates.js")).dayDate(kw.monday, 0))))]] : [])], offen: ["Die Kosten zählen danach zu dieser Baustelle. Am Geld der Person ändert sich nichts.", ...(alt ? ["Der Vorschlag der App wird damit ersetzt."] : [])],
     schritt: { porte: KRAFT_TUER.BELEG, args: { belegId: b.belegId, baustelleKey: k.key, baustelle: k.baustelle, vorher: alt ? alt.ts || alt.baustelleKey || "da" : null, ...wer(o) }, text: `Den Beleg der Baustelle ${k.baustelle} zuordnen` } };
@@ -44,7 +44,7 @@ const BSP2 = "Zum Beispiel: Schlag eine Einbehaltung für Max Muster vor";
 const offenBei = (l, maId) => (l.lohnabzuege || []).find((x) => x && x.maId === maId && x.status === "vorgeschlagen") || null;
 const schulden = async (l) => (await import("../../kraftstoff/logic.js")).saldenListe(l).filter((s) => s && s.saldo < 0).map((s) => ({ maId: txt(s.maId), name: txt(s.name) || txt(s.maId), betrag: Math.round(-s.saldo * 100) / 100 }));
 async function abzugLesen(o) {
-  const l = await lesenVon(o); if (!l) return { halt: NICHT }; const p = eine(o.satz, o); if (p.halt) return p; const alle = await schulden(l); const frei = alle.filter((s) => !offenBei(l, s.maId));
+  const l = await lesenVon(o); if (!l) return ausfall("r_kraftstoff", o.satz); const p = eine(o.satz, o); if (p.halt) return p; const alle = await schulden(l); const frei = alle.filter((s) => !offenBei(l, s.maId));
   const s = p.person ? alle.find((x) => x.maId === p.person.maId) : null; const liste = [["Offene Beträge", frei.length ? kurz(frei.map((x) => `${x.name} ${euro(x.betrag)}`), 8) : "keine"]];
   const zu = (await import("../../kraftstoff/logic.js")).saldenListe(l).filter((x) => x && x.verborgen); if (p.person ? zu.some((x) => txt(x.maId) === p.person.maId) : zu.length && !frei.length) return { halt: "Die Beträge sind für dein Profil nicht sichtbar. Es wird nichts vorgeschlagen." };
   if (!p.person) return { halt: frei.length ? `Für wen? ${BSP2.replace("Max Muster", frei[0].name)}` : "Niemand hat beim Kraftstoff einen offenen Betrag. Es gibt nichts einzubehalten.", zeilen: liste };

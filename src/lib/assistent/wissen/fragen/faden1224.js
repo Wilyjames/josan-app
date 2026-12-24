@@ -16,7 +16,7 @@ import { ganz } from "../../wortgrenze.js";   // ohne Rückblick-Schreibweise: �
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const L = (l) => (Array.isArray(l) ? l : []);
-const VORN = /^(?:(?:und|aber|ok|okay|ja|gut|also|dann|danke|josan|ach|ach so|bitte)(?=[\s,.!:–-])[\s,.!:–-]*)+/iu;
+const VORN = /^(?:(?:und|aber|ok|okay|ja|gut|also|dann|danke|josan|w[iy]l+(?:[iy]e?|ey)|ach|ach so|bitte)(?=[\s,.!:–-])[\s,.!:–-]*)+/iu;
 const TAGE = "montags?|dienstags?|mittwochs?|donnerstags?|freitags?|samstags?|sonnabends?|sonntags?";
 const MONATE = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember";
 const EIN = `(?:(?:am|an|im|in|für|ab|vom|zum|seit|bis|zu|auf|der|den|dem|das|die|diese[nrsm]?|nächste[nrsm]?|kommende[nrsm]?|letzte[nrsm]?|vorige[nrsm]?|ganze[nr]?)\\s+)*(?:übermorgen|vorgestern|gestern|heute|morgen|${TAGE}|wochenende|woche|monat|quartal|jahr|kw\\s*\\d{1,2}|\\d{1,2}\\.\\s?\\d{1,2}\\.?(?:\\s?\\d{4}|\\s?\\d{2})?|(?:\\d{1,2}\\.\\s)?(?:${MONATE})(?:\\s\\d{4})?)(?:\\s+(?:früh|vormittag|mittag|nachmittag|abend|nacht))?`;
@@ -29,14 +29,15 @@ const FUELL = new Set("und aber dann auch noch mal bitte so denn wie was ist mit
 const NEIN = /^(?:(?:nein|nee|nö|ne|halt|stopp|quatsch|falsch|sorry|entschuldigung|moment|ach)(?=[\s,.!–-])[\s,.!–-]*)+/iu;
 const MEINTE = /^(?:ich\s+)?(?:meinte?|meine|wollte|(?:hab|habe)(?=\s.*gemeint))(?:\s+(?:doch|eigentlich|natürlich|aber|den|die))*\s+(.+?)(?:\s+gemeint)?$|^gemeint\s+(?:ist|war|waren|sind)\s+(.+)$|^(?:sondern|lieber|stattdessen|doch)\s+(.+)$/iu;
 const SONDERN = /^nicht\s+.+?[, ]+sondern\s+(.+)$/iu;
-const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
-const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne|mach)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
+const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|(?:steht|seh\S*|kommt) (?:ich )?(?:das|dies\S*|es)(?: (?:da|hier|dort|so))?|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
+// « Mach das » seul est un OUI (unterwegs.js#JA : la proposition que Wily vient de faire), pas « ouvre-le » ; « Mach das auf » ouvre toujours (T1, 24.12.2026)
+const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:bitte\s+)?mach\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|doch))*\s+auf$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
 const SCHICK = /^(?:kannst du\s+)?(?:schick|schicke|schreib|schreibe|sende|send|sag|sage|leite|teil|teile)\s+(.+)$/iu, SCHICKEN = /^(?:kannst du|bitte)\s+(.+?)\s+(?:schicken|schreiben|senden|sagen|mitteilen|weiterleiten)$/iu;
 const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese antwort|diese info|die info|die liste)`, "iu");
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;
 const ANDERER_ORT = /^(?:(?:wie sieht es|was ist|wie ist es)\s+)?(?:mit\s+|bei\s+|auf\s+|in\s+|an\s+)*(?:der|die|den)\s+(?:andere[nr]?|zweite[nr]?|übrigen)(?:\s+(?:baustellen?|strecken?|orte?n?))?(?:\s+aus)?$/iu;
 const ANDERER_MENSCH = /^(?:(?:wie sieht es|was ist)\s+)?(?:mit\s+|bei\s+)?(?:der|dem|den)\s+andere[nr]?(?:\s+(?:person|kollegen?|mitarbeiter|mann))(?:\s+aus)?$/iu;
-const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|schön|sehr))*$/iu;
+const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:danke|dankeschön|danke schön|danke dir|vielen dank|besten dank)(?:\s+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|schön|sehr))*$/iu;
 const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend|zahl|überweis|kündig)\p{L}*(?=\s)/iu;
 const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis wann (?:wohnt|bleibt) (?:er|sie)(?: dort| noch)*)$/iu;
 /** Ein Auftrag mit « ihm », « ihn », « seine Unterkunft » : der Name der Person, von der gerade die Rede war. `null` : kein Auftrag, kein Fürwort, oder « das/es » (das schickt schicken()). */
@@ -59,8 +60,8 @@ function fahrtImAuftrag(k, name, wann, personen) {
 }
 const WARUM_ANDERS = /^(?:warum|wieso|weshalb|woher kommt)(?:\s+(?:ist|sind|war|waren|wurde|wird|hat|bekommt|kommt))?(?:\s+(?:das|es|er|sie|der lohn|die auszahlung|der betrag|der unterschied|denn|jetzt|so|viel|plötzlich|auf einmal))*\s+(?:mehr|weniger|höher|niedriger|gestiegen|gesunken|anders|geändert)(?:\s+(?:geworden|als (?:vorher|davor|im vormonat|letzten monat)))?$/iu;
 const WER_NICHT = /^(?:wer|welche|bei wem)(?:\s+(?:ist|sind|denn|noch))*\s+(?:nicht|schon|bereits)(?:\s+(?:freigegeben|frei))?$/iu;
-const GRUSS = /^(?:(?:hallo|hi|hey|moin(?: moin)?|servus|tach|grüß (?:dich|gott)|guten (?:morgen|tag|abend)|n'?abend)(?:[\s,]+(?:josan|zusammen))?|(?:hallo |hi |hey |na[,]? )?(?:josan[,]? )?(?:wie geht'?s(?: dir)?|wie geht es dir)(?:[\s,]+josan)?)$/iu;
-const ADE = /^(?:tschüss|tschau|ciao|bis (?:später|morgen|dann|bald)|auf wiedersehen|schönen (?:feierabend|abend|tag)|gute nacht|mach'?s gut|frohe weihnachten|schöne (?:feiertage|weihnachten)|guten rutsch|frohes neues(?: jahr)?)(?:[\s,]+(?:dir|josan|noch))*$/iu;
+const GRUSS = /^(?:(?:hallo|hi|hey|moin(?: moin)?|servus|tach|grüß (?:dich|gott)|guten (?:morgen|tag|abend)|n'?abend)(?:[\s,]+(?:josan|w[iy]l+(?:[iy]e?|ey)|zusammen))?|(?:hallo |hi |hey |na[,]? )?(?:(?:josan|w[iy]l+(?:[iy]e?|ey))[,]? )?(?:wie geht'?s(?: dir)?|wie geht es dir)(?:[\s,]+(?:josan|w[iy]l+(?:[iy]e?|ey)))?)$/iu;
+const ADE = /^(?:tschüss|tschau|ciao|bis (?:später|morgen|dann|bald)|auf wiedersehen|schönen (?:feierabend|abend|tag)|gute nacht|mach'?s gut|frohe weihnachten|schöne (?:feiertage|weihnachten)|guten rutsch|frohes neues(?: jahr)?)(?:[\s,]+(?:dir|josan|w[iy]l+(?:[iy]e?|ey)|noch))*$/iu;
 /** Ein Gruß bekommt einen Gruß, mit der Tageszeit von Berlin, und einen Satz, wie es weitergeht. Kein Lesen, kein Recht. */
 function grussAntwort(q, jetzt) {
   const k = txt(q).replace(/[?.!\s]+$/u, "");
@@ -134,7 +135,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (G && !leer && G.stand && WARUM_ANDERS.test(k) && ["lohn-f14", "lohn-f13"].includes(G.stand.id) && G.stand.person) return { satz: `Warum hat sich der Lohn von ${G.stand.person} geändert?` };
   if (G && !leer && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && WER_NICHT.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: /nicht/iu.test(k) ? `Wessen Lohn ist${wann ? ` ${wann}` : ""} noch nicht freigegeben?` : `Wer ist${wann ? ` ${wann}` : ""} freigegeben?` }; }
   if (G && !leer && !o.auftragOffen && G.stand && G.stand.id === "lohn-f16" && !G.stand.person && /^(?:dann\s+)?gib\s+(?:sie|die|alle|diese)(?:\s+(?:alle|bitte|jetzt|löhne))*\s+frei$/iu.test(k)) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); return { satz: `Gib alle Löhne${wann ? ` ${wann}` : ""} frei` }; }   // « Gib sie alle frei » nach der Liste der Freigaben
-  if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
+  if (WARUM.test(k)) return !G || (z && z.drole === null && /^Gut, ich (?:mache|frage) n/u.test(G.kopf || "")) ? (z && z.drole === null ? null : nichts) : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
   if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine, /vorschuss|vorschüsse/iu.test(txt(G.satz))) : null; if (s) return { satz: s };
@@ -223,7 +224,7 @@ function warumAntwort(G, heute) {
   if (G.refus) return F(G.kopf, { mehr: ["Das hängt an deinem Profil in der App."] });
   if (/nicht gelesen/u.test(G.kopf)) return F("Ich konnte die Daten dafür gerade nicht lesen, deshalb sage ich dazu nichts.", { grenze: G.grenze || "", gesten: G.geste ? [G.geste] : [] });
   const s = G.stand || {}, fuer = [s.person, s.baustelle, s.kunde, s.fahrzeug, s.artikel, s.haus, s.auftrag, s.zeit && s.zeit.genannt ? (s.zeit.tag ? (s.zeit.tag === heute ? `heute, ${datum(heute)}` : tagWort(s.zeit.tag)) : zeitText(s.zeit, heute, G.zeitWort)) : ""].filter(Boolean);
-  const z = L(G.zeilen).slice(0, 4);
+  const z = L(G.zeilen).filter((t) => !/\?\s*$/u.test(txt(t))).slice(0, 4);
   return F(G.quelle ? `Das steht so hier: ${G.quelle}.` : "Das steht so in den Daten der App.", {
     mehr: [fuer.length ? `Geschaut habe ich nach: ${fuer.join("; ")}.` : "", G.kopf ? `Daraus folgt: ${G.kopf}` : "", z.length ? `Dazu gehört: ${z.map((t) => t.replace(/[.\s]+$/u, "")).join("; ")}.` : ""], grenze: G.grenze || "", gesten: G.geste ? [G.geste] : [] });
 }

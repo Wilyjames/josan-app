@@ -3,8 +3,11 @@
 // « Abwesenheiten » et « Meine Anträge » de src/lib/assistent/wissen/gruppe-betrieb.js (Disposition = einsatzleiter,
 // teamleiter ; GF = chefin ; master ; et le compte Mitarbeiter, drole null).
 //   AUS (absente, "aus", "AUS", "", false) : chaque réponse = aus-gold.json, relevé sur le code d'AVANT le correctif, à l'octet ;
+//   S5, 24.12.2026 : les six « Was kannst du? » seuls renouvelés (Wily se présente en une phrase, hilfe1224.js) ; les 96 autres réponses à l'octet ;
 //   AN : 0 motif (Urlaub, Krank…, Krankmeldung), « abwesend » dit, les noms restent pour le bureau (il planifie avec) ;
 //   le Mitarbeiter ne voit jamais l'absence d'un autre (ni sous AUS, ni sous AN).
+//   24.12 : référence accordée — l'assistant se nomme Wily. Seule différence, lue réponse par réponse : « Ich bin Wily. » en tête des 6 réponses d'aide
+//   (« Was kannst du? », une par profil) ; les 96 autres à l'octet.
 // Monde : ./monde.js (recopié du banc I151c). Aucun fichier de paie n'est lu ni importé ici.
 import fs from "node:fs";
 import path from "node:path";

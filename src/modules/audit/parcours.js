@@ -322,7 +322,7 @@ export const KENNZAHL_QUELLE_WORT = Object.freeze({
 /** Trois absences, trois phrases : rien ne l'enregistre encore ; l'app le sait
  *  mais cet écran ne le compte pas ; le registre n'a pas répondu. */
 const NIE_ERFASST = Object.freeze(["risiken", "paketLaeufe", "ergebnisse"]), HIER_NICHT = Object.freeze(["lnDeckung", "vorschlaege"]);
-const kennzahlOhneWert = (q) => { const wort = KENNZAHL_QUELLE_WORT[q] || q || "—"; return NIE_ERFASST.includes(q) ? `${wort} werden in der App noch nicht erfasst` : HIER_NICHT.includes(q) ? `${wort} werden in dieser Ansicht nicht gezählt` : `Quelle nicht gelesen: ${wort}`; };
+const kennzahlOhneWert = (q, gesucht = false) => { const wort = KENNZAHL_QUELLE_WORT[q] || q || "—"; return NIE_ERFASST.includes(q) ? `${wort} werden in der App noch nicht erfasst` : HIER_NICHT.includes(q) && !gesucht ? `${wort} werden in dieser Ansicht nicht gezählt` : gesucht === "laedt" ? wort : `Quelle nicht gelesen: ${wort}`; };
 
 /** Les sources du moteur depuis le registre. `nks` non lu (pas une liste) :
  *  aucune clé, donc « nicht gemessen ». `ids` : la population d'une Mappe,
@@ -366,8 +366,8 @@ export function mappeNkIds(nks, mappe) {
 }
 
 /** Le rapport du moteur, pour une Mappe (pas 6) ou pour la vue QM. */
-export function parcoursKennzahlen({ nks = null, ids = null, zeitraum = null, ziel = null, jetzt = null } = {}) {
-  return auditKennzahlen({ ziel, zeitraum, quellen: kennzahlenQuellen({ nks, ids, zeitraum }), jetzt });
+export function parcoursKennzahlen({ nks = null, ids = null, zeitraum = null, ziel = null, jetzt = null, mehr = null } = {}) {   // N6 24.12 : `mehr` = lnDeckung, vorschlaege, von der Karte gelesen
+  return auditKennzahlen({ ziel, zeitraum, quellen: { ...kennzahlenQuellen({ nks, ids, zeitraum }), ...(mehr || {}) }, jetzt });
 }
 
 /** Les quatre-vingt-dix jours de la vue QM, jusqu'à aujourd'hui (Berlin). */
@@ -376,16 +376,16 @@ export function qmZeitraum(heute = null) {
   return { von: berlinTagPlus(h, -89), bis: h };
 }
 
-const AUFTEILUNG_WORT = Object.freeze({ pflicht: "Maßnahmen", rueckgabe: "Rückgaben", kontrolle: "Kontrollen", unbekannt: "ohne Art" });
+const AUFTEILUNG_WORT = Object.freeze({ vertagt: "vertagt", abgelehnt: "abgelehnt", pflicht: "Maßnahmen", rueckgabe: "Rückgaben", kontrolle: "Kontrollen", unbekannt: "ohne Art" });
 const komma = (x) => String(x).replace(".", ",");
 const tage = (x) => `${komma(x)} ${Math.abs(x) === 1 ? "Tag" : "Tage"}`;
 
 /** Une mesure du moteur, en une ligne allemande. Jamais un nombre nu : la
  *  population voyage avec la valeur. */
-export function kennzahlZeile(m) {
+export function kennzahlZeile(m, { gesucht = false } = {}) {   // gesucht : dieser Schirm liest LN und Vorschläge selbst ; fehlt der Wert, ist die Lesung gefallen
   if (!m) return { wert: "—", basis: "" };
   if (m.nichtGemessen) {
-    return { wert: "nicht gemessen", basis: kennzahlOhneWert(m.fehlendeQuelle), stumm: true };
+    return { wert: NIE_ERFASST.includes(m.fehlendeQuelle) ? "noch nicht erfasst" : HIER_NICHT.includes(m.fehlendeQuelle) && !gesucht ? "nicht gezählt" : gesucht === "laedt" ? "wird gelesen …" : "nicht gelesen", basis: kennzahlOhneWert(m.fehlendeQuelle, gesucht), stumm: true };
   }
   const p = m.population || {};
   if (m.einheit === "tage") {

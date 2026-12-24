@@ -64,27 +64,16 @@ export function personenImSatz(satz, mitarbeiter) {
     }
   }
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
-    const wer = liste.filter((m) => worte(m.name).includes(w));
+    let wer = liste.filter((m) => worte(m.name).includes(w));
+    if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
 }
 
 const wochenVon = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
-/**
- *  Les personnes que ce profil connaît. La liste des Stammdaten quand il la lit ; sinon (QM, Statistik, Material … ne la reçoivent pas)
- *  les noms du plan qu'il lit, avec leur identifiant. Sans cela, Josan ne reconnaissait aucun nom dans ces profils
- *  (« Verantwortlich fehlt », « Empfänger unbekannt », « genau zwei Namen »).
- */
-const LEUTE = new WeakMap();
-export function leuteVon(welt) {
-  const sd = welt && welt.data && welt.data.stammdaten; const l = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : [];
-  if (l.some((m) => m && txt(m.name))) return l;
-  const weeks = wochenVon(welt); if (!weeks) return l; if (LEUTE.has(weeks)) return LEUTE.get(weeks);
-  const out = new Map();
-  for (const w of weeks) { let E = []; try { E = weekEinsaetze(w) || []; } catch { E = []; } for (const e of E) { const id = txt(e && e.maId), name = txt(e && e.name); if (id && name && !out.has(id)) out.set(id, { id, name }); } }
-  const r = [...out.values()]; LEUTE.set(weeks, r); return r;
-}
+/** Les personnes des Stammdaten, telles que le profil les lit (liste vide : rien n'est deviné). */
+export function leuteVon(welt) { const sd = welt && welt.data && welt.data.stammdaten; return sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []; }
 const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 /** La semaine visée : la KW dite, sinon celle du jour. Deux années possibles : la plus proche d'aujourd'hui. */
 export function wocheFinden(welt, zeit, jetzt = new Date()) {
@@ -202,7 +191,12 @@ export async function empfaengerLesen(befehl, opt = {}) {
 async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
   const g = befehl && befehl.gruppe;
   if (!g) return befehl;
-  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  if (g.art === GRUPPE.TAUSCH) {
+    // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
+    const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
+    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
   const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();

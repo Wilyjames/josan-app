@@ -76,7 +76,7 @@ describe("HOTFIX · Vor dem Senden prüfen · Chromium", () => {
         await blatt(page).waitFor();
         expect(await page.evaluate(() => window.__rpc.filter((r) => /lexoffice_(freigeben|vorschau)/.test(r.name)).length), "aucun envoi au clic").toBe(0);
         const t = await blatt(page).innerText();
-        for (const s of ["Vor dem Senden prüfen", "Lieferant (Tankstelle) in Lexoffice", "Belegdatum", "Leistungsdatum", "Bruttobetrag (€)", "MwSt-Satz",
+        for (const s of ["Vor dem Senden prüfen", "Name der Person in Lexoffice", "Belegdatum", "Leistungsdatum", "Bruttobetrag (€)", "MwSt-Satz",
           "MwSt-Betrag (€)", "Nettobetrag (€)", "Kategorie in Lexoffice", "Person / Kostenstelle", "Belegnummer in Lexoffice", "TB-01a1b2c3d4", "1 Anhang",
           "An Lexoffice senden", "Abbrechen", "Fälligkeit (optional)", "In die Bemerkung übernehmen", "Fahrtkosten MA (wie bisher)"]) expect(t, s).toContain(s);
         await page.locator(".glv-bild").first().waitFor({ timeout: 10000 });
