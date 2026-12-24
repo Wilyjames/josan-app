@@ -21,7 +21,7 @@
 import { tt, activeLocale } from "../../../i18n.js";
 import {
   STUFE, STAND, brauchtJa, istSolde,
-} from "../../../lib/assistent/auftraege.js"; import { kontoHandelnAn, istEntwurfZeile, istLaufZeile } from "../handelnKonto.js";
+} from "../../../lib/assistent/auftraege.js"; import { ANTWORT_FEHLT, WARTET_AUF_NETZ } from "../../../lib/assistent/antwortFehlt.js"; import { kontoHandelnAn, istEntwurfZeile, istLaufZeile } from "../handelnKonto.js";
 
 /** Le mot de chaque niveau et de chaque état, en allemand ; `tt` dit les cinq
  *  autres. Ces tables ne décident rien : le module a déjà tranché. */
@@ -37,6 +37,8 @@ const STAND_WORT = Object.freeze({
   [STAND.GESCHEITERT]: "Nicht ausgeführt",
 });
 
+/** 24.12 : la liste n'a que quatre états ; un ordre sans réponse du serveur y est « gescheitert » avec ce motif, et se lit « Nicht bestätigt ». */
+const ohneAntwort = (a) => (txt(a.stand) !== STAND.GESCHEITERT ? null : txt(a.grund).endsWith(ANTWORT_FEHLT.text) ? "Nicht bestätigt" : txt(a.grund) === WARTET_AUF_NETZ.text ? "Wartet auf Netz" : null);
 const txt = (v) => String(v == null ? "" : v).trim();
 const uhr = (iso) => {
   const d = new Date(txt(iso));
@@ -82,7 +84,7 @@ export default function AuftraegeListe({
                     <span className="jaa-p" data-anker="assistent.auftrag.stufe">
                       {tt(STUFE_WORT[txt(a.stufe)] || txt(a.stufe))}</span>
                     <span className="jaa-p jaa-p-stand" data-anker="assistent.auftrag.stand">
-                      {tt(laeuftNoch ? "Läuft" : konto && jaNoetig ? "Wartet auf dein Ja" : STAND_WORT[txt(a.stand)] || txt(a.stand))}</span>
+                      {tt(laeuftNoch ? "Läuft" : konto && jaNoetig ? "Wartet auf dein Ja" : ohneAntwort(a) || STAND_WORT[txt(a.stand)] || txt(a.stand))}</span>
                     <span className="jaa-wer" data-anker="assistent.auftrag.wer">{txt(a.person)}</span>
                     <span className="jaa-zeit" data-anker="assistent.auftrag.zeit">{uhr(a.zeit)}</span>
                     {/* UN TRAVAIL ÉCARTÉ OU MANQUÉ MONTRE SON MOTIF : un refus
