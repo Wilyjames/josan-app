@@ -232,7 +232,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
     const i = BEREICH.indexOf("function FahrzeuglisteTab");
     const bloc = BEREICH.slice(i, BEREICH.indexOf("\nfunction ", i + 10));
     expect(bloc).toContain("await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || \"\").trim() })");
-    expect(bloc, "le succès se dit").toContain('toast && toast(tt("Fahrzeug gelöscht"))');
+    expect(bloc, "le succès se dit").toContain('toast && toast(wortOderWartet(tt("Fahrzeug gelöscht"), "state:fuhrpark", tt(WARTET_TEXT)))');   // A4 24.12 : pendant une panne, il dit qu'il attend
     expect(bloc, "et le refus AUSSI, avec le motif du dépôt")
       .toContain('catch (e) { toast && toast(tt(e.message), "err"); }');
     // Le mot traduit est le MOT du dépôt, jamais une phrase inventée à l'écran.

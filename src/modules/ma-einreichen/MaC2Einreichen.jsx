@@ -168,7 +168,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null, nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", vorgabe = null, zusatz = null, nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -210,12 +210,12 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                   Krank von
                   <i>*</i>
                 </span>
-                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue={krankHeuteAn() ? heuteIso() : ""} aria-invalid={fehlerFeld.includes("wf-von") ? "true" : undefined} />
+                <DatumFeld id="wf-von" className="mx-c2-dat" defaultValue={(vorgabe && vorgabe.von) || (krankHeuteAn() ? heuteIso() : "")} aria-invalid={fehlerFeld.includes("wf-von") ? "true" : undefined} />
                 <small data-for="wf-von" />
               </label>
               <label className="mx-fld">
                 <span>Bis (voraussichtlich)</span>
-                <DatumFeld id="wf-bis" className="mx-c2-dat" defaultValue="" aria-invalid={fehlerFeld.includes("wf-bis") ? "true" : undefined} />
+                <DatumFeld id="wf-bis" className="mx-c2-dat" defaultValue={(vorgabe && vorgabe.bis) || ""} aria-invalid={fehlerFeld.includes("wf-bis") ? "true" : undefined} />
                 <small data-for="wf-bis" />
               </label>
             </div>
@@ -405,7 +405,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
   );
 }
 
-export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", vorgabe = null, nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -447,7 +447,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
                 <i>*</i>
               </span>
               <span>
-                <input id="wf-betrag" type="text" inputMode="decimal" placeholder="Betrag in €" autoComplete="off" aria-label="Betrag in Euro" aria-required="true" aria-invalid={fehlerFeld.includes("wf-betrag") ? "true" : undefined} />
+                <input id="wf-betrag" type="text" inputMode="decimal" defaultValue={(vorgabe && vorgabe.betrag.replace(".", ",")) || ""} placeholder="Betrag in €" autoComplete="off" aria-label="Betrag in Euro" aria-required="true" aria-invalid={fehlerFeld.includes("wf-betrag") ? "true" : undefined} />
                 <b>€</b>
               </span>
             </div>

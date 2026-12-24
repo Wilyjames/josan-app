@@ -1,99 +1,504 @@
 {
  "lot": "bestdurch1",
  "fichiers": {
-  "src/modules/bestaetigung/absenz.js": {"lignes": 136, "tranches": [[1, 136, "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/befehle.js": {"lignes": 514, "tranches": [[1, 180, "Imports et en-tête des commandes de la Bestätigung (befehlDefinieren). MOTIVE + ablehnungsMotiv/ablehnungsEintrag : journal de refus D6 (aktion bestaetigung_verweigert, code de motif seulement). wochenWirkung : relit bestaetigungRepository.list, calcule projection v1 (alleGruen) et minutes confirmées (de-DE). Début de schichtBestaetigen : rechte = stellvertretend → rechte.fehler('bestaetigung', drole, schreibRechte), sinon la Schicht doit appartenir au nom (clean) ; pruefen : semaine/Schicht, statut connu, motif obligatoire au refus (ablehnungGrundFehler). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."], [181, 350, "Suite de schichtBestaetigen.pruefen : procuration exige erfasstVon, rueckwirkendFehler et refuse un mois clos (abschlussRepository.istGeschlossen) ; MA seul après fin de Schicht refusé ; nachVersandNurLesen seulement pour « bestaetigt » (asymétrie). ÉCRITURE l.212 bestaetigungRepository.antwort (kv:state:conf2, snap, alleSchichten, maId, ziel). wocheBestaetigen : rechte OHNE (aucune vérification que name = session), pruefen rueckwirkendeFaellige, ÉCRITURE l.270 bestaetigungRepository.wocheBestaetigen. rueckmeldungErfassen (droit domaine bestaetigung, motif obligatoire si rétroactif ou refus) ÉCRITURE l.317 rueckRepository.erfassen (state:warueck, option nachConf2). Début de rueckmeldungValidieren (droit bestaetigung). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."], [351, 514, "Fin de rueckmeldungValidieren (ÉCRITURE l.338 rueckRepository.validieren, impacts angewendet/uebersprungen). rueckmeldungZuruecknehmen (droit bestaetigung, ÉCRITURE l.375 rueckRepository.zuruecknehmen, wochenWirkung ohneProjektion). projektionAus/antwortProjektion (projection v1 rendue à l'hôte). ablehnungKorrigieren : droit bestaetigung, motif + source + erfasstVon, relit le statut au magasin (doit être abgelehnt), refuse mois clos, ÉCRITURE l.469 bestaetigungRepository.antwort status bestaetigt stellvertretend, invalide aussi durchfuehrung. wocheNachZellenBestaetigen : une wocheBestaetigen par nom de cellule (l.508). Profils : mitarbeiter (propre Schicht), master/chefin/einsatzleiter (domaine bestaetigung, réglable). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/boardStil.js": { "lignes": 43, "tranches": [
-   [1, 43, "Feuille CSS du board Unbestätigt (BOARD_STIL_ID ub-board-format-1204, sélecteurs .ub.rf-komm-best avec :not(#ub-format-1204)) : pastille Stufe, graisses unifiées, bouton WhatsApp sans halo, en-tête mobile. boardStilEinsetzen pose un <style> dans document.head une seule fois (écriture DOM, non persistante). Aucun droit, aucun signal."]
-  ]},
-  "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx": { "lignes": 103, "tranches": [
-   [1, 103, "Composant « Ablehnung korrigieren » (hotfix 10.11) : visible seulement si status.st === abgelehnt ; droit rechteDienst.darf('bestaetigung', drole, schreibRechte), bouton désactivé avec phrase de refus nommant les détenteurs (schreibRollen). Formulaire Quelle (sans app/tausch) + Grund obligatoire, confirmation frage « Ja, Schicht bestätigen », puis ÉCRITURE l.63 ablehnungKorrigieren (befehl → bestaetigungRepository.antwort conf2) et onKorrigiert (projection v1 par l'hôte). Signataire = akteurPerson(verlaufAkteur()) sinon libellé de rôle. Boutons : « Ablehnung korrigieren », « Doch bestätigen », « Abbrechen ». Note : D1.json cite AblehnungKorrigieren.jsx:216, ligne inexistante (103 lignes)."]
-  ]},
-  "src/modules/bestaetigung/components/BestaetigungsStand.jsx": {"lignes": 130, "tranches": [[1, 130, "Panneau « Stand der ganzen Woche » : lit standProPerson (logic.js), trie (non finis d'abord puis alphabet), filtre local Alle / Noch nicht vollständig / Vollständig bestätigt (setFilter, état React non persistant), compte fertige/personen, pastilles par état (REIHE, STAND_WORT, farbeFuer), trois messages de vide distincts. Aucune écriture, aucun droit, aucun signal. Le commentaire l.20 renvoie à UnbestaetigtBoard:752 (référence de ligne périmée). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/components/ErinnerungVermerk.jsx": { "lignes": 9, "tranches": [
-   [1, 9, "Petit composant d'affichage : rend « 🔔 <texte> » de la dernière cloche D4 d'une personne via erinnerungText(eintrag, tt), rien si pas de texte. Lecture seule, aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx": { "lignes": 49, "tranches": [
-   [1, 49, "Bandeau vue MA : « N Schichten warten auf deine Antwort » et bouton « Ganze Woche bestätigen » (onAlle, désactivé si busy) dès 2 réponses en attente et sammeln ; avertit des Schichten ajoutées APRÈS la confirmation de semaine (§3.4) avec date de couverture. Aucune écriture propre : le clic délègue à l'hôte (wocheBestaetigen du hook). Profil mitarbeiter."]
-  ]},
-  "src/modules/bestaetigung/components/RueckzugHinweis.jsx": { "lignes": 30, "tranches": [
-   [1, 30, "Bandeau « Deine Bestätigung wurde zurückgestellt » : affiche le motif dynamique rueckzugGrund(status) (absence réconciliée) et invite à reconfirmer. Lecture seule, aucune écriture, profil mitarbeiter."]
-  ]},
-  "src/modules/bestaetigung/components/SchichtBestaetigung.jsx": { "lignes": 182, "tranches": [
-   [1, 182, "Bloc tri-état d'une carte Schicht (vue MA) : bandeau « Geändert — bitte neu bestätigen » (diffs lisibles, liens Treffpunkt), RueckzugHinweis, marque « Uhrzeit geändert » avec bouton « Verstanden » qui ÉCRIT l.55 uhrzeitMarkeQuittieren (localStorage josan:bestaetigung:uz-gesehen:*), pastille procuration (erfasst_von, §3.4), boutons « Bestätigen »/« Neu bestätigen », « Noch unsicher », « Ablehnen » avec formulaire Grund obligatoire ; SPERRE (plan non libéré, vorbei, nach_versand) remplace les boutons par une phrase. sende() appelle onAntwort de l'hôte (l.69) ; état gesendet garde le motif tant que la porte n'a pas confirmé. Profil mitarbeiter."]
-  ]},
-  "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx": {"lignes": 917, "tranches": [[1, 180, "Imports (recherche, risque zwilling, ImpaktVorschau, AblehnungKorrigieren…), constantes, OFFENE_RUFE (clés d'envoi hors composant). Composant UnbestaetigtBoard (Dispo « Wer hat nicht bestätigt ») : useUnbestaetigt, risque, pose de la feuille boardStil, query planungsfaelle alle (sous clé), useAbwesenheitsPruefer, états locaux, droit darf = rechteDienst.darf('bestaetigung', drole, schreibRechte) et phrase de refus, signataire wer (personne puis rôle), battement minute, standProPerson, début de ersatzFuer (noms par namensSchluessel). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."], [181, 350, "Fin de ersatzFuer (Funktion compatible, pas planifié ce jour, pas absent, pas refusant, 6 max), telOf/maIdOf. projiziere : relit state:conf (sGet CONF_KEY) puis ÉCRIT l.241/242 setConf (pose ou retire wKey → kv:state:conf). Relance groupée alleErinnern (bouton « Alle erinnern », frage) : Mitteilungen in-app pour les joignables, wa.me ouverts (l.343), ÉCRITURE l.344/345 rueckRepository.erinnern (state:erinner, Stufe +1) et setMsgs ou erinnerungenAblegenMitGlocke (cloche sous clé bestaetigung:erinnern_glocke_1121). Profil : domaine bestaetigung (bouton visible si darf). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."], [351, 510, "erfasse (« Rückmeldung erfassen ») : clé d'envoi OFFENE_RUFE par (nom·étendue·Schicht·réponse), neueRueckmeldung, ÉCRITURE l.421 rueckmeldungErfassen (nachConf2) puis l.422 rueckmeldungValidieren (state:warueck + conf2), projection v1, toasts. validiere (« Validieren & übernehmen », frage) l.469 rueckmeldungValidieren. verwerfe (« Verwerfen », frage gefahr, motif obligatoire) ÉCRITURE l.503 rueckRepository.verwerfen appelée DIRECTEMENT, sans befehl : pas de contrôle rechte côté commande ni journal de refus D6 (seule la garde du dépôt). · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."], [511, 650, "nimmZurueck (« Rückgängig », motif obligatoire) ÉCRITURE l.537 rueckmeldungZuruecknehmen + projection. chip/hatGeantwortet, liste entschiedene triée, stand bestätigt/abgelehnt, abgelehnteSchichten. Rendu : SucheKopf, BestaetigungRisikoPanel, ErsatzZwilling, AushangVorSchicht ; section 1 « WER HAT NICHT BESTÄTIGT » avec bouton « Alle erinnern » (darf), refus muet remplacé par hint ⛔, lignes par MA (n/m, puces offen/unsicher/neu zu bestätigen/abgelehnt, neu seit Bestätigung, Plan gesendet/Deadline/überfällig, Stufe/Eskalation Teamleitung, relanceStufe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."], [651, 790, "Suite des lignes : pastille de relance et phrase d'action ; lien WhatsApp individuel qui ÉCRIT l.686 rueckRepository.erinnern(week.tag,[name]) directement (sans befehl), sinon « Erst den Plan senden » ou « kein Telefon ». Bouton « Rückmeldung erfassen » (disabled sans droit). Panneau de saisie : Quelle, Grund (obligatoire si rétroactif ou refus), « Ganze Woche bestätigt » / « Ganze Woche abgelehnt », ImpaktVorschau, lignes par Schicht avec ✓/✕ → erfasse. Début section « Antworten & Entscheidungen ». · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."], [791, 917, "Listes Bestätigt/Abgelehnt, refus de la semaine avec AblehnungKorrigieren (onKorrigiert → projiziere → setConf), filtre « Nur unbestätigte zeigen », n/m par personne, historique entschieden avec « Rückgängig » (darf && zuruecknehmbar). Section validation WhatsApp : « Validieren & übernehmen » / « Verwerfen » (darf). Section Planungs-Fälle : « Als entschieden markieren » ÉCRIT l.886 et l.903 rueckRepository.fallErledigt (state:planungsfaelle) directement, sans befehl ; l.886 n'invalide pas la query planungsfaelle/alle contrairement à l.905. Hint final sur la dernière décision qui prime. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx": { "lignes": 16, "tranches": [
-   [1, 16, "Marque « Zuvor bestätigt von <Name> » dans le plan Dispo, sous l'interrupteur planung:ersetzt_hinweis_1121 (ersetztHinweisAn) ; source conf2 seule via zuvorBestaetigtVon. Lecture seule, aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/conf2RejeuTor.js": { "lignes": 142, "tranches": [
-   [1, 142, "Porte de rejeu CONF2-1 (b) des réponses hors ligne, sous bestaetigung:plan_tor_1121, compte mitarbeiter seulement (istMa via verlaufAkteur). Notes des gestes en localStorage v2:bestaetigung:antwort_ohne_netz (ÉCRITURE l.51) avec chaîne d'empreintes djb2 (ohneNetzVorher, ohneNetzMerken, ohneNetzGehaltenMerken, notenDeckenAlles). conf2RejeuTorEinrichten inscrit aufRejeuTor('state:conf2') : relit le plan (planWocheLesen/einsatzAmPlan), si une clé a bougé RETIRE la saisie en file (l.124 ausstandFuerTorNehmen, Papierkorb) et REJOUE chaque geste par repo.wocheBestaetigen (l.128) / repo.antwort (l.129, kv:state:conf2) ; en échec, CLOCHE l.132 melde typ bestaetigung_zurueckgenommen à ma:<maId> (sinon console.warn : sans maId la perte de la réponse n'est dite à personne). Aucune de ces écritures n'est citée dans D1.json."]
-  ]},
-  "src/modules/bestaetigung/erfassenNachConf2Schalter.js": { "lignes": 24, "tranches": [
-   [1, 24, "Interrupteur LOHN M3 (b) bestaetigung:erfassen_nach_conf2_1118 (AUS par défaut) : erfassenNachConf2An lit schalterAn de lib/schalterKarte avec surcharge forciert ; erfassenNachConf2Setzen réservé aux bancs (Map en mémoire, non persistante). Décrit l'ordre conf2 puis warueck. Aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/erinnernGlocke.js": { "lignes": 46, "tranches": [
-   [1, 46, "Clé bestaetigung:erinnern_glocke_1121 (erinnernGlockeAn). erinnerungsGlocken fabrique une mitteilungNotif par Mitteilung de relance. erinnerungenAblegenMitGlocke : ÉCRIT l.37 setMsgs fonctionnel sur la liste fraîche (Mitteilungen), rend false si refus, puis CLOCHE l.41 notificationsRepository.sendeAlle en tâche de fond, puis danach() (montée d'échelon state:erinner). Pas de transaction entre msgs et erinner (dit en commentaire). Profil : appelant Dispo (domaine bestaetigung)."]
-  ]},
-  "src/modules/bestaetigung/erinnerungenWoche.js": { "lignes": 65, "tranches": [
-   [1, 65, "Lecture RPC l.22 bestaetigung_erinnerungen_woche(p_tag) (SECURITY DEFINER, Dispo seulement, sinon 42501) → Map maId → {stufe, am} ou null si lecture tombée ; hook useErinnerungenWoche (TanStack, staleTime 60 s) ; erinnerungFuer (par maId des cellules puis fiche au nom via maByName de lib/lohn.js, fichier paie non ouvert) ; erinnerungText (Europe/Berlin). Lecture seule, aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/gehalteneGlocke.js": { "lignes": 124, "tranches": [
-   [1, 124, "Cloches de la réponse GARDÉE en file après Kollision : gehalteneAntwortMelden (zuweisungStatusNotif vers l'Einsatzplanung, même id que la façade, seit = instant gardé, une émission par gesteTs, CLOCHE l.63 melde en tâche de fond) ; gehalteneGlockeErledigen sous bestaetigung:gehalten_glocke_erledigt_1121 : solde de la cloche « bitte bestätigen » du MA par erledigen(maId, ziel) l.82 (écriture de notifications non citée dans D1) ; gehalteneWocheMelden sous bestaetigung:gehalten_woche_glocke_1121 (fenêtre 10 s, CLOCHE l.121). Dédoublonnage par variables de module (dernier geste seulement). Profil mitarbeiter."]
-  ]},
-  "src/modules/bestaetigung/gehaltenerVerlauf.js": { "lignes": 43, "tranches": [
-   [1, 43, "Sous bestaetigung:gehalten_verlauf_1121 (AUS) : gehalteneAntwortSpuren écrit au geste la ligne de Verlauf d'une réponse GARDÉE (spure l.40, details.gehalten=true), une fois par (tag, schichtKey, status, gesteTs), en tâche de fond ; juge gehalteneSchicht. Profil mitarbeiter."]
-  ]},
-  "src/modules/bestaetigung/glockeInstant.js": { "lignes": 10, "tranches": [
-   [1, 10, "Fonction pure mitInstant(n, seit) : ajoute l'instant de la réponse à une notification pour qu'une réponse identique redonnée reparte non lue. Aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/homonymSchluessel.js": { "lignes": 95, "tranches": [
-   [1, 95, "A22 homonymes, clé ma:homonym_kein_namensrueckfall (AUS) : wKeyNeu (écriture <tag>_<maId> sous AN), wKeysLesen (maId puis nom), maIdAusFaellige, wKeySuchen (maId connue : pas de balayage par nom, essaie la variante namensSchluessel(maId) ; sinon balayage des clés du jour par nom inscrit), wKeyFuerEintrag, nameFuerEintrag, eintragLesen. Fonctions pures de clé, aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/hooks.js": {"lignes": 228, "tranches": [[1, 228, "useMinutenTakt (battement minute), werFuer (objet {name,maId} sous mae:client). useBestaetigung : query ['bestaetigung',tag] sur bestaetigungRepository.list, statusMap ; antworten pose un cache optimiste, ÉCRIT l.108 schichtBestaetigen, restaure le cache sauf réponse gardée (kollision_gehalten_1121), puis l.117 onLegacy (projection v1 state:conf par l'hôte, non citée dans D1) ; wocheBestaetigen : wochenplanListe, cache optimiste, l.139 wochenplanBestaetigen avec wocheBefehl (l.143, sous AUS le nom de session et non celui de la cellule) ou wocheNachZellenBestaetigen (l.145) et einzeln schichtBestaetigen (l.149), erreur partielle relit le magasin, l.153 onLegacy. useUnbestaetigt : query ['unbestaetigt',tag] sur rueckRepository.uebersicht, zeilen, offeneRueck/offeneFaelle, badge, refresh. Profils mitarbeiter (réponses) et Dispo (lecture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/index.js": { "lignes": 23, "tranches": [
-   [1, 23, "Surface publique du module : réexporte SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, useBestaetigung/useUnbestaetigt, bestaetigungRepository/rueckRepository/bestaetigungBackend/seedeDemoBestaetigung et les fonctions de logic.js et versionierung.js (dont uhrzeitMarkeQuittieren). Aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/istzeitGesehen.js": { "lignes": 45, "tranches": [
-   [1, 45, "n°237 (b) : istzeitStandAus (statut brut conf2 puis conf v1, pur), istzeitStandJetzt (relit state:conf et state:conf2 par sGet), istzeitGesehenPruefen lève « Die Bestätigung wurde inzwischen gesetzt » si le statut vu par la Lohnbuchhaltung a changé. Lecture seule ; garde la porte antwortDurchIstzeit. Profil lohn."]
-  ]},
-  "src/modules/bestaetigung/istzeitTor.js": { "lignes": 30, "tranches": [
-   [1, 30, "Repository istzeitBestaetigungRepository (seriellesRepository sur CONF2_KEY, wache torWache('durchfuehrung')) : antwortDurchIstzeit force durchIstzeit+stellvertretend, refuse sans istSchrittBestaetigung (clé lohn:ist_schritte_schreiben_1117 + rôle lohn), puis ÉCRIT l.25 bestaetigungAntwortRoh (kv:state:conf2) après istzeitGesehenPruefen. Profil lohn, droit domaine durchfuehrung."]
-  ]},
-  "src/modules/bestaetigung/kollisionGehalten.js": { "lignes": 97, "tranches": [
-   [1, 97, "Juge de la réponse GARDÉE en file (lecture de ausstehendeSchreibungen/ausstandEintrag de state:conf2, grund kollision) : gehalteneSchicht, antwortGehalten (clé où la porte a écrit si même geste), wocheGehalten ; clés bestaetigung:kollision_gehalten_1121 et bestaetigung:gehalten_chatzeile_1121 ; textes travailleur (ANTWORT_PLAN_GEAENDERT, EINTRAG_GEAENDERT, FREMDE_SCHICHT, NICHT_GESPEICHERT) et antwortFehlerText/antwortFehlerMeldung/wocheFehlerMeldung (toasts). Aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/logic.js": {"lignes": 581, "tranches": [[1, 160, "Modèle conf v1 / conf2 tri-état versionné ; imports. wKey (namensSchluessel), sKey, fingerprintVon ; schichtEnde (arithmétique calendrier, minuit), selbstAntwortErlaubt (sous clé F4 la règle serveur), schichtEndeAusSnap, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige, RUECKWIRKEND_TEXT, vergleicheSchnappschuss (diff via bestaetigungErneutNoetig), leseLegacyConf ; début de statusFuer. Logique pure, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."], [161, 232, "statusFuer : Schicht ajoutée après confirmation de semaine → offen ; last-write-wins v1/conf2 avec emprunt d'empreinte (S-005) ; règle verte → geaendert ; heure changée gardée bestätigt avec uhrzeitAlt ; refus/pendeln avec empreinte repart offen si la Schicht change (PS-02). wochenStatus (A22, zellEintrag/mitFicheEintrag), altesNeinNeuGefragt (copie envoyée, planAm). FARBE/farbeFuer (commentaire l.310 cite UnbestaetigtBoard.jsx:737, périmé), gehoertZu, zellNamen, wochenAuftraege, zaehlende, legacyProjektion. Pur. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."], [233, 408, "nurLesen, offeneVon, geaenderteVon, abgelehnteVon, faelligeVon, nichtBestaetigbareTage (vorbei / zaehlt_nicht nommés), neueSeitBestaetigung (gedeckt.am, bestaetigungDeckt, variante par maId), alleSchichtenVon (filtre homonyme d'autre maId), wochenBilanz (par namensSchluessel, minutes du vert), bestaetigteVon, unbestaetigteVon, zaehlungVon. Pur, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."], [409, 581, "standProPerson (juge unique n/m, exclut istKeinName), STAND_WORT, optimistischeAntwort (projection de cache ; dépliage legacy par alleSchichtenVon(week, e.name) SANS maId, peut couvrir un homonyme), uhrzeitMarke (clé josan:bestaetigung:uz-gesehen), uhrzeitMarkeGesehen, ÉCRITURE l.608 uhrzeitMarkeQuittieren (localStorage), wocheAnMaIdGesendet (state:wa <tag>#<maId>), clé F4 bestaetigung:schicht_ohne_ende_1201 : f4SchichtEndeWieServer (règle conf2_schicht_ende_plan, Berlin, J+2, jamais répondable si minutes > 59), f4UhrzeitText, f4NieAntwortbar, f4TextWieServer, f4JsonbText, f4ZahlText. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/maeClient.js": { "lignes": 13, "tranches": [
-   [1, 13, "Interrupteur mae:client (D5) : maeClientAn rend schalterAn(MAE_CLIENT) BRUT, sans le « === true » qu'emploient tous les autres interrupteurs du module (une valeur non booléenne vraie allumerait). Aucune écriture."]
-  ]},
-  "src/modules/bestaetigung/monatSperre.js": {"lignes": 20, "tranches": [[1, 20, "monatGeschlossenSperre(week, schichtKeys) : déduit les mois des clés b<bi>:t<d>, lève « Monat abgeschlossen » si abschlussRepository.istGeschlossen ; garde des gestes validieren/Rückgängig du board. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."]]},
-  "src/modules/bestaetigung/namenUmhaengen.js": { "lignes": 70, "tranches": [
-   [1, 70, "bestaetigungNamenRepository (seriellesRepository CONF2_KEY, wache torWache('verwaltung')) : umhaengen recopie conf2 sous le nouveau nom (karteUmhaengen) ÉCRITURE l.58 sSet state:conf2 + Verlauf l.59 bestaetigungen_umbenannt ; puis offeneRueckUmhaengen renomme les retours « offen » ÉCRITURE l.50 sSet state:warueck (name_vorher), échec avalé. Profil verwaltung (Personalakte : master, chefin, verwaltung)."]
-  ]},
-  "src/modules/bestaetigung/planTor.js": { "lignes": 156, "tranches": [
-   [1, 156, "Porte du plan CONF2-1 (sous bestaetigung:plan_tor_1121) : einsatzAmPlan retrouve l'Einsatz par personne + empreinte complète (d,u,b,t,f) → clé du moment, refus fehlt/mehrdeutig ; planWocheLesen (lecture fraîche sGetStand, sinon undefined, délai 4 s) ; maSichtWoche/inDerMaSicht (copie reçue state:wa) ; refusGilt (procuration tolère fehlt) ; planTor et planTorWoche réécrivent schichtKey/alleSchichten/ziel ou lèvent « Der Plan wurde geändert — bitte neu ansehen ». Lecture seule."]
-  ]},
-  "src/modules/bestaetigung/planTorSchalter.js": { "lignes": 21, "tranches": [
-   [1, 21, "Interrupteur bestaetigung:plan_tor_1121 : planTorAn (carte, surcharge forciert), planTorSetzen pour les bancs (Map mémoire l.20). Aucune écriture persistante."]
-  ]},
-  "src/modules/bestaetigung/planungsfaelleAlle.js": { "lignes": 33, "tranches": [
-   [1, 33, "Clé bestaetigung:planungsfaelle_alle_1130 (planungsfaelleAlleAn) ; offeneFaelleAlleWochen (status offen, tri created_at/id) ; faelleAndererWochen (filtre f.tag !== tag). Fonctions pures, aucune écriture ; le geste de clôture reste rueckRepository.fallErledigt."]
-  ]},
-  "src/modules/bestaetigung/positionen.js": { "lignes": 112, "tranches": [
-   [1, 112, "Renumérotation des clés positionnelles pour state:warueck et state:planungsfaelle : abbildNachEinfuegen (bloc >= ab +1), abbildNachLoeschung (règle empruntée à reindex sur une semaine fictive), positionsSchluessel, rueckPositionenNachziehen (schichtKey, angewendet, uebersprungen, vorher ; perdues gardées dans entfallen/schichtKey_entfallen), faellePositionenNachziehen. Fonctions pures rendant des listes ; l'écriture est chez l'appelant."]
-  ]}
+  "src/modules/bestaetigung/absenz.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     137,
+     "Logique pure A2 Abwesenheit/Zuweisung : abwesenheitsKonflikte (Schichten vertes en conflit avec une absence, maId de la case d'abord, mois clos exclus via grenze.geschlossen), textes du planungs_fall (abwesenheitFallText), interrupteur P48 abwesenheit:kollision_zukunft_abgelehnt (zukunftAbgelehntAn, AUS par défaut) et abwesenheitStatusFuer (abgelehnt seulement pour un jour strictement futur, jour de Berlin), motifs conf2 et deux fabricants de cloches : abwesenheitNotif (an dispo:einsatzleiter, typ abwesenheit_konflikt, wichtig) et abwesenheitMaNotif (an ma:<maId>, priorité wichtig sous N3 sinon normal). Aucune écriture ici : l'application vit dans rueckRepository.abwesenheitAbgleichen. Profil visé : einsatzleiter (notif) et mitarbeiter (notif MA). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : une Schicht où quelqu'un a répondu « Hat gearbeitet » ou « Ist krank gegangen » n'est plus un conflit (grenze.beantwortet) ; sans cette fonction, comme avant. Pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/befehle.js": {
+   "lignes": 514,
+   "tranches": [
+    [
+     1,
+     180,
+     "Imports et en-tête des commandes de la Bestätigung (befehlDefinieren). MOTIVE + ablehnungsMotiv/ablehnungsEintrag : journal de refus D6 (aktion bestaetigung_verweigert, code de motif seulement). wochenWirkung : relit bestaetigungRepository.list, calcule projection v1 (alleGruen) et minutes confirmées (de-DE). Début de schichtBestaetigen : rechte = stellvertretend → rechte.fehler('bestaetigung', drole, schreibRechte), sinon la Schicht doit appartenir au nom (clean) ; pruefen : semaine/Schicht, statut connu, motif obligatoire au refus (ablehnungGrundFehler). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     181,
+     350,
+     "Suite de schichtBestaetigen.pruefen : procuration exige erfasstVon, rueckwirkendFehler et refuse un mois clos (abschlussRepository.istGeschlossen) ; MA seul après fin de Schicht refusé ; nachVersandNurLesen seulement pour « bestaetigt » (asymétrie). ÉCRITURE l.212 bestaetigungRepository.antwort (kv:state:conf2, snap, alleSchichten, maId, ziel). wocheBestaetigen : rechte OHNE (aucune vérification que name = session), pruefen rueckwirkendeFaellige, ÉCRITURE l.270 bestaetigungRepository.wocheBestaetigen. rueckmeldungErfassen (droit domaine bestaetigung, motif obligatoire si rétroactif ou refus) ÉCRITURE l.317 rueckRepository.erfassen (state:warueck, option nachConf2). Début de rueckmeldungValidieren (droit bestaetigung). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     351,
+     514,
+     "Fin de rueckmeldungValidieren (ÉCRITURE l.338 rueckRepository.validieren, impacts angewendet/uebersprungen). rueckmeldungZuruecknehmen (droit bestaetigung, ÉCRITURE l.375 rueckRepository.zuruecknehmen, wochenWirkung ohneProjektion). projektionAus/antwortProjektion (projection v1 rendue à l'hôte). ablehnungKorrigieren : droit bestaetigung, motif + source + erfasstVon, relit le statut au magasin (doit être abgelehnt), refuse mois clos, ÉCRITURE l.469 bestaetigungRepository.antwort status bestaetigt stellvertretend, invalide aussi durchfuehrung. wocheNachZellenBestaetigen : une wocheBestaetigen par nom de cellule (l.508). Profils : mitarbeiter (propre Schicht), master/chefin/einsatzleiter (domaine bestaetigung, réglable). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/boardStil.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Feuille CSS du board Unbestätigt (BOARD_STIL_ID ub-board-format-1204, sélecteurs .ub.rf-komm-best avec :not(#ub-format-1204)) : pastille Stufe, graisses unifiées, bouton WhatsApp sans halo, en-tête mobile. boardStilEinsetzen pose un <style> dans document.head une seule fois (écriture DOM, non persistante). Aucun droit, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx": {
+   "lignes": 103,
+   "tranches": [
+    [
+     1,
+     103,
+     "Composant « Ablehnung korrigieren » (hotfix 10.11) : visible seulement si status.st === abgelehnt ; droit rechteDienst.darf('bestaetigung', drole, schreibRechte), bouton désactivé avec phrase de refus nommant les détenteurs (schreibRollen). Formulaire Quelle (sans app/tausch) + Grund obligatoire, confirmation frage « Ja, Schicht bestätigen », puis ÉCRITURE l.63 ablehnungKorrigieren (befehl → bestaetigungRepository.antwort conf2) et onKorrigiert (projection v1 par l'hôte). Signataire = akteurPerson(verlaufAkteur()) sinon libellé de rôle. Boutons : « Ablehnung korrigieren », « Doch bestätigen », « Abbrechen ». Note : D1.json cite AblehnungKorrigieren.jsx:216, ligne inexistante (103 lignes)."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/BestaetigungsStand.jsx": {
+   "lignes": 130,
+   "tranches": [
+    [
+     1,
+     130,
+     "Panneau « Stand der ganzen Woche » : lit standProPerson (logic.js), trie (non finis d'abord puis alphabet), filtre local Alle / Noch nicht vollständig / Vollständig bestätigt (setFilter, état React non persistant), compte fertige/personen, pastilles par état (REIHE, STAND_WORT, farbeFuer), trois messages de vide distincts. Aucune écriture, aucun droit, aucun signal. Le commentaire l.20 renvoie à UnbestaetigtBoard:752 (référence de ligne périmée). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/ErinnerungVermerk.jsx": {
+   "lignes": 9,
+   "tranches": [
+    [
+     1,
+     9,
+     "Petit composant d'affichage : rend « 🔔 <texte> » de la dernière cloche D4 d'une personne via erinnerungText(eintrag, tt), rien si pas de texte. Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Bandeau vue MA : « N Schichten warten auf deine Antwort » et bouton « Ganze Woche bestätigen » (onAlle, désactivé si busy) dès 2 réponses en attente et sammeln ; avertit des Schichten ajoutées APRÈS la confirmation de semaine (§3.4) avec date de couverture. Aucune écriture propre : le clic délègue à l'hôte (wocheBestaetigen du hook). Profil mitarbeiter."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/RueckzugHinweis.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Bandeau « Deine Bestätigung wurde zurückgestellt » : affiche le motif dynamique rueckzugGrund(status) (absence réconciliée) et invite à reconfirmer. Lecture seule, aucune écriture, profil mitarbeiter."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/SchichtBestaetigung.jsx": {
+   "lignes": 182,
+   "tranches": [
+    [
+     1,
+     182,
+     "Bloc tri-état d'une carte Schicht (vue MA) : bandeau « Geändert — bitte neu bestätigen » (diffs lisibles, liens Treffpunkt), RueckzugHinweis, marque « Uhrzeit geändert » avec bouton « Verstanden » qui ÉCRIT l.55 uhrzeitMarkeQuittieren (localStorage josan:bestaetigung:uz-gesehen:*), pastille procuration (erfasst_von, §3.4), boutons « Bestätigen »/« Neu bestätigen », « Noch unsicher », « Ablehnen » avec formulaire Grund obligatoire ; SPERRE (plan non libéré, vorbei, nach_versand) remplace les boutons par une phrase. sende() appelle onAntwort de l'hôte (l.69) ; état gesendet garde le motif tant que la porte n'a pas confirmé. Profil mitarbeiter."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx": {
+   "lignes": 917,
+   "tranches": [
+    [
+     1,
+     180,
+     "Imports (recherche, risque zwilling, ImpaktVorschau, AblehnungKorrigieren…), constantes, OFFENE_RUFE (clés d'envoi hors composant). Composant UnbestaetigtBoard (Dispo « Wer hat nicht bestätigt ») : useUnbestaetigt, risque, pose de la feuille boardStil, query planungsfaelle alle (sous clé), useAbwesenheitsPruefer, états locaux, droit darf = rechteDienst.darf('bestaetigung', drole, schreibRechte) et phrase de refus, signataire wer (personne puis rôle), battement minute, standProPerson, début de ersatzFuer (noms par namensSchluessel). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     181,
+     350,
+     "Fin de ersatzFuer (Funktion compatible, pas planifié ce jour, pas absent, pas refusant, 6 max), telOf/maIdOf. projiziere : relit state:conf (sGet CONF_KEY) puis ÉCRIT l.241/242 setConf (pose ou retire wKey → kv:state:conf). Relance groupée alleErinnern (bouton « Alle erinnern », frage) : Mitteilungen in-app pour les joignables, wa.me ouverts (l.343), ÉCRITURE l.344/345 rueckRepository.erinnern (state:erinner, Stufe +1) et setMsgs ou erinnerungenAblegenMitGlocke (cloche sous clé bestaetigung:erinnern_glocke_1121). Profil : domaine bestaetigung (bouton visible si darf). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     351,
+     510,
+     "erfasse (« Rückmeldung erfassen ») : clé d'envoi OFFENE_RUFE par (nom·étendue·Schicht·réponse), neueRueckmeldung, ÉCRITURE l.421 rueckmeldungErfassen (nachConf2) puis l.422 rueckmeldungValidieren (state:warueck + conf2), projection v1, toasts. validiere (« Validieren & übernehmen », frage) l.469 rueckmeldungValidieren. verwerfe (« Verwerfen », frage gefahr, motif obligatoire) ÉCRITURE l.503 rueckRepository.verwerfen appelée DIRECTEMENT, sans befehl : pas de contrôle rechte côté commande ni journal de refus D6 (seule la garde du dépôt)."
+    ],
+    [
+     511,
+     650,
+     "nimmZurueck (« Rückgängig », motif obligatoire) ÉCRITURE l.537 rueckmeldungZuruecknehmen + projection. chip/hatGeantwortet, liste entschiedene triée, stand bestätigt/abgelehnt, abgelehnteSchichten. Rendu : SucheKopf, BestaetigungRisikoPanel, ErsatzZwilling, AushangVorSchicht ; section 1 « WER HAT NICHT BESTÄTIGT » avec bouton « Alle erinnern » (darf), refus muet remplacé par hint ⛔, lignes par MA (n/m, puces offen/unsicher/neu zu bestätigen/abgelehnt, neu seit Bestätigung, Plan gesendet/Deadline/überfällig, Stufe/Eskalation Teamleitung, relanceStufe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     651,
+     790,
+     "Suite des lignes : pastille de relance et phrase d'action ; lien WhatsApp individuel qui ÉCRIT l.686 rueckRepository.erinnern(week.tag,[name]) directement (sans befehl), sinon « Erst den Plan senden » ou « kein Telefon ». Bouton « Rückmeldung erfassen » (disabled sans droit). Panneau de saisie : Quelle, Grund (obligatoire si rétroactif ou refus), « Ganze Woche bestätigt » / « Ganze Woche abgelehnt », ImpaktVorschau, lignes par Schicht avec ✓/✕ → erfasse. Début section « Antworten & Entscheidungen ». · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     791,
+     917,
+     "Listes Bestätigt/Abgelehnt, refus de la semaine avec AblehnungKorrigieren (onKorrigiert → projiziere → setConf), filtre « Nur unbestätigte zeigen », n/m par personne, historique entschieden avec « Rückgängig » (darf && zuruecknehmbar). Section validation WhatsApp : « Validieren & übernehmen » / « Verwerfen » (darf). Section Planungs-Fälle : « Als entschieden markieren » ÉCRIT l.886 et l.903 rueckRepository.fallErledigt (state:planungsfaelle) directement, sans befehl ; l.886 n'invalide pas la query planungsfaelle/alle contrairement à l.905. Hint final sur la dernière décision qui prime. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Marque « Zuvor bestätigt von <Name> » dans le plan Dispo, sous l'interrupteur planung:ersetzt_hinweis_1121 (ersetztHinweisAn) ; source conf2 seule via zuvorBestaetigtVon. Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/conf2RejeuTor.js": {
+   "lignes": 142,
+   "tranches": [
+    [
+     1,
+     142,
+     "Porte de rejeu CONF2-1 (b) des réponses hors ligne, sous bestaetigung:plan_tor_1121, compte mitarbeiter seulement (istMa via verlaufAkteur). Notes des gestes en localStorage v2:bestaetigung:antwort_ohne_netz (ÉCRITURE l.51) avec chaîne d'empreintes djb2 (ohneNetzVorher, ohneNetzMerken, ohneNetzGehaltenMerken, notenDeckenAlles). conf2RejeuTorEinrichten inscrit aufRejeuTor('state:conf2') : relit le plan (planWocheLesen/einsatzAmPlan), si une clé a bougé RETIRE la saisie en file (l.124 ausstandFuerTorNehmen, Papierkorb) et REJOUE chaque geste par repo.wocheBestaetigen (l.128) / repo.antwort (l.129, kv:state:conf2) ; en échec, CLOCHE l.132 melde typ bestaetigung_zurueckgenommen à ma:<maId> (sinon console.warn : sans maId la perte de la réponse n'est dite à personne). Aucune de ces écritures n'est citée dans D1.json."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/erfassenNachConf2Schalter.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Interrupteur LOHN M3 (b) bestaetigung:erfassen_nach_conf2_1118 (AUS par défaut) : erfassenNachConf2An lit schalterAn de lib/schalterKarte avec surcharge forciert ; erfassenNachConf2Setzen réservé aux bancs (Map en mémoire, non persistante). Décrit l'ordre conf2 puis warueck. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/erinnernGlocke.js": {
+   "lignes": 46,
+   "tranches": [
+    [
+     1,
+     46,
+     "Clé bestaetigung:erinnern_glocke_1121 (erinnernGlockeAn). erinnerungsGlocken fabrique une mitteilungNotif par Mitteilung de relance. erinnerungenAblegenMitGlocke : ÉCRIT l.37 setMsgs fonctionnel sur la liste fraîche (Mitteilungen), rend false si refus, puis CLOCHE l.41 notificationsRepository.sendeAlle en tâche de fond, puis danach() (montée d'échelon state:erinner). Pas de transaction entre msgs et erinner (dit en commentaire). Profil : appelant Dispo (domaine bestaetigung)."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/erinnerungenWoche.js": {
+   "lignes": 65,
+   "tranches": [
+    [
+     1,
+     65,
+     "Lecture RPC l.22 bestaetigung_erinnerungen_woche(p_tag) (SECURITY DEFINER, Dispo seulement, sinon 42501) → Map maId → {stufe, am} ou null si lecture tombée ; hook useErinnerungenWoche (TanStack, staleTime 60 s) ; erinnerungFuer (par maId des cellules puis fiche au nom via maByName de lib/lohn.js, fichier paie non ouvert) ; erinnerungText (Europe/Berlin). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/gehalteneGlocke.js": {
+   "lignes": 124,
+   "tranches": [
+    [
+     1,
+     124,
+     "Cloches de la réponse GARDÉE en file après Kollision : gehalteneAntwortMelden (zuweisungStatusNotif vers l'Einsatzplanung, même id que la façade, seit = instant gardé, une émission par gesteTs, CLOCHE l.63 melde en tâche de fond) ; gehalteneGlockeErledigen sous bestaetigung:gehalten_glocke_erledigt_1121 : solde de la cloche « bitte bestätigen » du MA par erledigen(maId, ziel) l.82 (écriture de notifications non citée dans D1) ; gehalteneWocheMelden sous bestaetigung:gehalten_woche_glocke_1121 (fenêtre 10 s, CLOCHE l.121). Dédoublonnage par variables de module (dernier geste seulement). Profil mitarbeiter."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/gehaltenerVerlauf.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Sous bestaetigung:gehalten_verlauf_1121 (AUS) : gehalteneAntwortSpuren écrit au geste la ligne de Verlauf d'une réponse GARDÉE (spure l.40, details.gehalten=true), une fois par (tag, schichtKey, status, gesteTs), en tâche de fond ; juge gehalteneSchicht. Profil mitarbeiter."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/glockeInstant.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Fonction pure mitInstant(n, seit) : ajoute l'instant de la réponse à une notification pour qu'une réponse identique redonnée reparte non lue. Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/homonymSchluessel.js": {
+   "lignes": 95,
+   "tranches": [
+    [
+     1,
+     95,
+     "A22 homonymes, clé ma:homonym_kein_namensrueckfall (AUS) : wKeyNeu (écriture <tag>_<maId> sous AN), wKeysLesen (maId puis nom), maIdAusFaellige, wKeySuchen (maId connue : pas de balayage par nom, essaie la variante namensSchluessel(maId) ; sinon balayage des clés du jour par nom inscrit), wKeyFuerEintrag, nameFuerEintrag, eintragLesen. Fonctions pures de clé, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/hooks.js": {
+   "lignes": 228,
+   "tranches": [
+    [
+     1,
+     228,
+     "useMinutenTakt (battement minute), werFuer (objet {name,maId} sous mae:client). useBestaetigung : query ['bestaetigung',tag] sur bestaetigungRepository.list, statusMap ; antworten pose un cache optimiste, ÉCRIT l.108 schichtBestaetigen, restaure le cache sauf réponse gardée (kollision_gehalten_1121), puis l.117 onLegacy (projection v1 state:conf par l'hôte, non citée dans D1) ; wocheBestaetigen : wochenplanListe, cache optimiste, l.139 wochenplanBestaetigen avec wocheBefehl (l.143, sous AUS le nom de session et non celui de la cellule) ou wocheNachZellenBestaetigen (l.145) et einzeln schichtBestaetigen (l.149), erreur partielle relit le magasin, l.153 onLegacy. useUnbestaetigt : query ['unbestaetigt',tag] sur rueckRepository.uebersicht, zeilen, offeneRueck/offeneFaelle, badge, refresh. Profils mitarbeiter (réponses) et Dispo (lecture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/index.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Surface publique du module : réexporte SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, useBestaetigung/useUnbestaetigt, bestaetigungRepository/rueckRepository/bestaetigungBackend/seedeDemoBestaetigung et les fonctions de logic.js et versionierung.js (dont uhrzeitMarkeQuittieren). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/istzeitGesehen.js": {
+   "lignes": 45,
+   "tranches": [
+    [
+     1,
+     45,
+     "n°237 (b) : istzeitStandAus (statut brut conf2 puis conf v1, pur), istzeitStandJetzt (relit state:conf et state:conf2 par sGet), istzeitGesehenPruefen lève « Die Bestätigung wurde inzwischen gesetzt » si le statut vu par la Lohnbuchhaltung a changé. Lecture seule ; garde la porte antwortDurchIstzeit. Profil lohn."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/istzeitTor.js": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Repository istzeitBestaetigungRepository (seriellesRepository sur CONF2_KEY, wache torWache('durchfuehrung')) : antwortDurchIstzeit force durchIstzeit+stellvertretend, refuse sans istSchrittBestaetigung (clé lohn:ist_schritte_schreiben_1117 + rôle lohn), puis ÉCRIT l.25 bestaetigungAntwortRoh (kv:state:conf2) après istzeitGesehenPruefen. Profil lohn, droit domaine durchfuehrung."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/kollisionGehalten.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     1,
+     97,
+     "Juge de la réponse GARDÉE en file (lecture de ausstehendeSchreibungen/ausstandEintrag de state:conf2, grund kollision) : gehalteneSchicht, antwortGehalten (clé où la porte a écrit si même geste), wocheGehalten ; clés bestaetigung:kollision_gehalten_1121 et bestaetigung:gehalten_chatzeile_1121 ; textes travailleur (ANTWORT_PLAN_GEAENDERT, EINTRAG_GEAENDERT, FREMDE_SCHICHT, NICHT_GESPEICHERT) et antwortFehlerText/antwortFehlerMeldung/wocheFehlerMeldung (toasts). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/logic.js": {
+   "lignes": 581,
+   "tranches": [
+    [
+     1,
+     160,
+     "Modèle conf v1 / conf2 tri-état versionné ; imports. wKey (namensSchluessel), sKey, fingerprintVon ; schichtEnde (arithmétique calendrier, minuit), selbstAntwortErlaubt (sous clé F4 la règle serveur), schichtEndeAusSnap, selbstAntwortErlaubtAusSnap, rueckwirkendeFaellige, RUECKWIRKEND_TEXT, vergleicheSchnappschuss (diff via bestaetigungErneutNoetig), leseLegacyConf ; début de statusFuer. Logique pure, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     161,
+     233,
+     "statusFuer : Schicht ajoutée après confirmation de semaine → offen ; last-write-wins v1/conf2 avec emprunt d'empreinte (S-005) ; règle verte → geaendert ; heure changée gardée bestätigt avec uhrzeitAlt ; refus/pendeln avec empreinte repart offen si la Schicht change (PS-02). wochenStatus (A22, zellEintrag/mitFicheEintrag), altesNeinNeuGefragt (copie envoyée, planAm). FARBE/farbeFuer (commentaire l.310 cite UnbestaetigtBoard.jsx:737, périmé), gehoertZu, zellNamen, wochenAuftraege, zaehlende, legacyProjektion. Pur. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Nachgelesen 22.12 (Diff seit 7c42b5186a): L9b (c4ca161580, 21.12, décision du Chef ; fix:planspiel_l9b_status_1221 AUS) : vergleicheSchnappschuss, leseLegacyConf et statusFuer déplacées MOT POUR MOT dans lib/schichtKern.js, le corps de wochenStatus aussi (wochenStatusKern) ; tous réimportés et réexportés en tête (ligne 27), mêmes noms, mêmes corps ; à leur place un commentaire de renvoi. Aucune formule, aucune écriture ne change. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     234,
+     409,
+     "nurLesen, offeneVon, geaenderteVon, abgelehnteVon, faelligeVon, nichtBestaetigbareTage (vorbei / zaehlt_nicht nommés), neueSeitBestaetigung (gedeckt.am, bestaetigungDeckt, variante par maId), alleSchichtenVon (filtre homonyme d'autre maId), wochenBilanz (par namensSchluessel, minutes du vert), bestaetigteVon, unbestaetigteVon, zaehlungVon. Pur, aucune écriture. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     410,
+     581,
+     "standProPerson (juge unique n/m, exclut istKeinName), STAND_WORT, optimistischeAntwort (projection de cache ; dépliage legacy par alleSchichtenVon(week, e.name) SANS maId, peut couvrir un homonyme), uhrzeitMarke (clé josan:bestaetigung:uz-gesehen), uhrzeitMarkeGesehen, ÉCRITURE l.608 uhrzeitMarkeQuittieren (localStorage), wocheAnMaIdGesendet (state:wa <tag>#<maId>), clé F4 bestaetigung:schicht_ohne_ende_1201 : f4SchichtEndeWieServer (règle conf2_schicht_ende_plan, Berlin, J+2, jamais répondable si minutes > 59), f4UhrzeitText, f4NieAntwortbar, f4TextWieServer, f4JsonbText, f4ZahlText. · Nachgelesen 21.12 (Diff seit e43a16ee02): L9 SCHICHT-KERN (7c42b5186a, 21.12) : sKey et gehoertZu déplacées mot pour mot dans lib/schichtKern.js, réexportées en tête (même nom, même corps) ; alleSchichtenVon délègue à alleSchichtenVonKern(week, name, maId, weekEinsaetze) — même filtre zaehlt/unbestaetigt + gehoertZu + maId d'hier, et sous ma:sicht_nur_ich_1219 AN en plus meineId et un champ maId par Schicht. I157d (de9830d913, 19.12, ma:sicht_nur_ich_1219, AUS : même référence) : imports nurIchAn/meineId (maHeute/nurIch1219.js) ; nouvelle eigeneSchichtenVon(alle, maId) : AN, ne garde que les Schichten dont la case porte le maId de l'appelant (une Schicht sans champ maId passe) ; optimistischeAntwort ne déplie la confirmation v1 que sur eigeneSchichtenVon(alleSchichtenVon(…), e.maId). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/maeClient.js": {
+   "lignes": 13,
+   "tranches": [
+    [
+     1,
+     13,
+     "Interrupteur mae:client (D5) : maeClientAn rend schalterAn(MAE_CLIENT) BRUT, sans le « === true » qu'emploient tous les autres interrupteurs du module (une valeur non booléenne vraie allumerait). Aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/monatSperre.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "monatGeschlossenSperre(week, schichtKeys) : déduit les mois des clés b<bi>:t<d>, lève « Monat abgeschlossen » si abschlussRepository.istGeschlossen ; garde des gestes validieren/Rückgängig du board. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/namenUmhaengen.js": {
+   "lignes": 70,
+   "tranches": [
+    [
+     1,
+     70,
+     "bestaetigungNamenRepository (seriellesRepository CONF2_KEY, wache torWache('verwaltung')) : umhaengen recopie conf2 sous le nouveau nom (karteUmhaengen) ÉCRITURE l.58 sSet state:conf2 + Verlauf l.59 bestaetigungen_umbenannt ; puis offeneRueckUmhaengen renomme les retours « offen » ÉCRITURE l.50 sSet state:warueck (name_vorher), échec avalé. Profil verwaltung (Personalakte : master, chefin, verwaltung)."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/planTor.js": {
+   "lignes": 156,
+   "tranches": [
+    [
+     1,
+     156,
+     "Porte du plan CONF2-1 (sous bestaetigung:plan_tor_1121) : einsatzAmPlan retrouve l'Einsatz par personne + empreinte complète (d,u,b,t,f) → clé du moment, refus fehlt/mehrdeutig ; planWocheLesen (lecture fraîche sGetStand, sinon undefined, délai 4 s) ; maSichtWoche/inDerMaSicht (copie reçue state:wa) ; refusGilt (procuration tolère fehlt) ; planTor et planTorWoche réécrivent schichtKey/alleSchichten/ziel ou lèvent « Der Plan wurde geändert — bitte neu ansehen ». Lecture seule."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/planTorSchalter.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Interrupteur bestaetigung:plan_tor_1121 : planTorAn (carte, surcharge forciert), planTorSetzen pour les bancs (Map mémoire l.20). Aucune écriture persistante."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/planungsfaelleAlle.js": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Clé bestaetigung:planungsfaelle_alle_1130 (planungsfaelleAlleAn) ; offeneFaelleAlleWochen (status offen, tri created_at/id) ; faelleAndererWochen (filtre f.tag !== tag). Fonctions pures, aucune écriture ; le geste de clôture reste rueckRepository.fallErledigt."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/positionen.js": {
+   "lignes": 112,
+   "tranches": [
+    [
+     1,
+     112,
+     "Renumérotation des clés positionnelles pour state:warueck et state:planungsfaelle : abbildNachEinfuegen (bloc >= ab +1), abbildNachLoeschung (règle empruntée à reindex sur une semaine fictive), positionsSchluessel, rueckPositionenNachziehen (schichtKey, angewendet, uebersprungen, vorher ; perdues gardées dans entfallen/schichtKey_entfallen), faellePositionenNachziehen. Fonctions pures rendant des listes ; l'écriture est chez l'appelant."
+    ]
+   ]
+  }
  },
  "manques": [
-  { "ort": "src/modules/bestaetigung/conf2RejeuTor.js:124", "ecrit": "storage:ausstandFuerTorNehmen(state:conf2) — retrait de la saisie en file (Papierkorb)", "ecran": "aucun (retour du réseau, compte Mitarbeiter)", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (istMa, session mitarbeiter ; clé bestaetigung:plan_tor_1121)", "proposition": { "id": "bestaetigung.rejeuSaisieRetirer", "titre_de": "Offline-Antwort aus der Warteschlange nehmen (Plan geändert)", "declencheur": "evenement:retour-reseau", "technique": true } },
-  { "ort": "src/modules/bestaetigung/conf2RejeuTor.js:128", "ecrit": "repository:bestaetigungRepository.wocheBestaetigen → kv:state:conf2", "ecran": "aucun (rejeu hors ligne)", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (bestaetigung, propre semaine)", "proposition": { "id": "bestaetigung.wocheRejeuen", "titre_de": "Ganze Woche bestätigen — offline gegeben, über das Plan-Tor neu gespielt", "declencheur": "evenement:retour-reseau", "technique": true } },
-  { "ort": "src/modules/bestaetigung/conf2RejeuTor.js:129", "ecrit": "repository:bestaetigungRepository.antwort → kv:state:conf2", "ecran": "aucun (rejeu hors ligne)", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (bestaetigung, propre Schicht)", "proposition": { "id": "bestaetigung.antwortRejeuen", "titre_de": "Schicht-Antwort — offline gegeben, über das Plan-Tor neu gespielt", "declencheur": "evenement:retour-reseau", "technique": true } },
-  { "ort": "src/modules/bestaetigung/conf2RejeuTor.js:132", "ecrit": "notification:ma:<maId> typ bestaetigung_zurueckgenommen (prioritaet hoch)", "ecran": "cloche du Mitarbeiter (ziel view plan)", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (session mitarbeiter)", "proposition": { "id": "bestaetigung.rejeuAbgelehntMelden", "titre_de": "Deine Antwort von unterwegs wurde nicht übernommen", "declencheur": "evenement:retour-reseau", "technique": true } },
-  { "ort": "src/modules/bestaetigung/conf2RejeuTor.js:51", "ecrit": "localStorage:v2:bestaetigung:antwort_ohne_netz", "ecran": "aucun", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/conf2RejeuTor.js:75 (planTorAn + istMa + saisie en file)", "proposition": { "id": "bestaetigung.offlineGesteMerken", "titre_de": "Offline-Geste auf dem Gerät notieren", "declencheur": "evenement:ecriture-en-file", "technique": true } },
-  { "ort": "src/modules/bestaetigung/hooks.js:117", "ecrit": "kv:state:conf (projection v1 via onLegacy → setConf de l'hôte)", "ecran": "Plan du Mitarbeiter (carte Schicht)", "bouton": "Bestätigen", "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/befehle.js:160 (propre Schicht)", "proposition": { "id": "bestaetigung.wochenprojektionSetzen", "titre_de": "Wochen-Projektion (v1) nach Antwort setzen oder entfernen", "declencheur": "geste:bestaetigung.schichtBestaetigen", "technique": true } },
-  { "ort": "src/modules/bestaetigung/hooks.js:153", "ecrit": "kv:state:conf (projection v1 via onLegacy après Ganze Woche)", "ecran": "Plan du Mitarbeiter", "bouton": "Ganze Woche bestätigen", "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/befehle.js:250 (OHNE — propre semaine)", "proposition": { "id": "bestaetigung.wochenprojektionNachWoche", "titre_de": "Wochen-Projektion (v1) nach Ganze Woche bestätigen", "declencheur": "geste:bestaetigung.wocheBestaetigen", "technique": true } },
-  { "ort": "src/modules/bestaetigung/gehalteneGlocke.js:82", "ecrit": "notification:solde cloche « bitte bestätigen » (erledigen(maId, ziel))", "ecran": "cloche du Mitarbeiter", "bouton": null, "profil": "mitarbeiter", "droit": "src/modules/bestaetigung/gehalteneGlocke.js:75 (clé bestaetigung:gehalten_glocke_erledigt_1121)", "proposition": { "id": "bestaetigung.gehalteneGlockeErledigen", "titre_de": "Glocke „bitte bestätigen“ für gehaltene Antwort erledigen", "declencheur": "evenement:kollision-gehalten", "technique": true } },
-  { "ort": "src/modules/bestaetigung/erinnernGlocke.js:37", "ecrit": "setter persistant setMsgs (Mitteilungen de relance, liste fraîche)", "ecran": "Bestätigungen (board Unbestätigt)", "bouton": "Alle erinnern", "profil": "einsatzleiter", "droit": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:114 (domaine bestaetigung)", "proposition": { "id": "bestaetigung.erinnerungMitteilungenAblegen", "titre_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)", "declencheur": "clic", "technique": false } }
+  {
+   "ort": "src/modules/bestaetigung/conf2RejeuTor.js:124",
+   "ecrit": "storage:ausstandFuerTorNehmen(state:conf2) — retrait de la saisie en file (Papierkorb)",
+   "ecran": "aucun (retour du réseau, compte Mitarbeiter)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (istMa, session mitarbeiter ; clé bestaetigung:plan_tor_1121)",
+   "proposition": {
+    "id": "bestaetigung.rejeuSaisieRetirer",
+    "titre_de": "Offline-Antwort aus der Warteschlange nehmen (Plan geändert)",
+    "declencheur": "evenement:retour-reseau",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/conf2RejeuTor.js:128",
+   "ecrit": "repository:bestaetigungRepository.wocheBestaetigen → kv:state:conf2",
+   "ecran": "aucun (rejeu hors ligne)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (bestaetigung, propre semaine)",
+   "proposition": {
+    "id": "bestaetigung.wocheRejeuen",
+    "titre_de": "Ganze Woche bestätigen — offline gegeben, über das Plan-Tor neu gespielt",
+    "declencheur": "evenement:retour-reseau",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/conf2RejeuTor.js:129",
+   "ecrit": "repository:bestaetigungRepository.antwort → kv:state:conf2",
+   "ecran": "aucun (rejeu hors ligne)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (bestaetigung, propre Schicht)",
+   "proposition": {
+    "id": "bestaetigung.antwortRejeuen",
+    "titre_de": "Schicht-Antwort — offline gegeben, über das Plan-Tor neu gespielt",
+    "declencheur": "evenement:retour-reseau",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/conf2RejeuTor.js:132",
+   "ecrit": "notification:ma:<maId> typ bestaetigung_zurueckgenommen (prioritaet hoch)",
+   "ecran": "cloche du Mitarbeiter (ziel view plan)",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/conf2RejeuTor.js:54 (session mitarbeiter)",
+   "proposition": {
+    "id": "bestaetigung.rejeuAbgelehntMelden",
+    "titre_de": "Deine Antwort von unterwegs wurde nicht übernommen",
+    "declencheur": "evenement:retour-reseau",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/conf2RejeuTor.js:51",
+   "ecrit": "localStorage:v2:bestaetigung:antwort_ohne_netz",
+   "ecran": "aucun",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/conf2RejeuTor.js:75 (planTorAn + istMa + saisie en file)",
+   "proposition": {
+    "id": "bestaetigung.offlineGesteMerken",
+    "titre_de": "Offline-Geste auf dem Gerät notieren",
+    "declencheur": "evenement:ecriture-en-file",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/hooks.js:117",
+   "ecrit": "kv:state:conf (projection v1 via onLegacy → setConf de l'hôte)",
+   "ecran": "Plan du Mitarbeiter (carte Schicht)",
+   "bouton": "Bestätigen",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/befehle.js:160 (propre Schicht)",
+   "proposition": {
+    "id": "bestaetigung.wochenprojektionSetzen",
+    "titre_de": "Wochen-Projektion (v1) nach Antwort setzen oder entfernen",
+    "declencheur": "geste:bestaetigung.schichtBestaetigen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/hooks.js:153",
+   "ecrit": "kv:state:conf (projection v1 via onLegacy après Ganze Woche)",
+   "ecran": "Plan du Mitarbeiter",
+   "bouton": "Ganze Woche bestätigen",
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/befehle.js:250 (OHNE — propre semaine)",
+   "proposition": {
+    "id": "bestaetigung.wochenprojektionNachWoche",
+    "titre_de": "Wochen-Projektion (v1) nach Ganze Woche bestätigen",
+    "declencheur": "geste:bestaetigung.wocheBestaetigen",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/gehalteneGlocke.js:82",
+   "ecrit": "notification:solde cloche « bitte bestätigen » (erledigen(maId, ziel))",
+   "ecran": "cloche du Mitarbeiter",
+   "bouton": null,
+   "profil": "mitarbeiter",
+   "droit": "src/modules/bestaetigung/gehalteneGlocke.js:75 (clé bestaetigung:gehalten_glocke_erledigt_1121)",
+   "proposition": {
+    "id": "bestaetigung.gehalteneGlockeErledigen",
+    "titre_de": "Glocke „bitte bestätigen“ für gehaltene Antwort erledigen",
+    "declencheur": "evenement:kollision-gehalten",
+    "technique": true
+   }
+  },
+  {
+   "ort": "src/modules/bestaetigung/erinnernGlocke.js:37",
+   "ecrit": "setter persistant setMsgs (Mitteilungen de relance, liste fraîche)",
+   "ecran": "Bestätigungen (board Unbestätigt)",
+   "bouton": "Alle erinnern",
+   "profil": "einsatzleiter",
+   "droit": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:114 (domaine bestaetigung)",
+   "proposition": {
+    "id": "bestaetigung.erinnerungMitteilungenAblegen",
+    "titre_de": "Erinnerungs-Mitteilungen ablegen (Glocke-Variante)",
+    "declencheur": "clic",
+    "technique": false
+   }
+  }
  ],
  "bugs": [
   "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63).",
@@ -103,8 +508,8 @@
   "src/modules/bestaetigung/conf2RejeuTor.js:132 — en échec du rejeu, la réponse hors ligne n'est signalée au MA que si a.maId existe ; sinon console.warn seul : la réponse est perdue sans que personne le sache (la saisie en file a déjà été retirée l.124).",
   "src/modules/bestaetigung/maeClient.js:12 — maeClientAn rend schalterAn(MAE_CLIENT) sans `=== true`, à la différence de tous les autres interrupteurs du module.",
   "src/modules/bestaetigung/hooks.js:143 — sous mae:client AUS, Ganze Woche écrit sous le nom de session `name`, pas celui de la cellule : cellule au nom divergent → clé conf2 différente de celle lue par Dispo/Lohn.",
-  "src/modules/bestaetigung/logic.js:460 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste.",
+  "src/modules/bestaetigung/logic.js:461 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste.",
   "src/modules/bestaetigung/befehle.js:203 — le refus nach_versand ne s'applique qu'au statut « bestaetigt » ; abgelehnt/pendeln passent la porte client et seront refusés au serveur (asymétrie).",
-  "src/modules/bestaetigung/logic.js:199 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+  "src/modules/bestaetigung/logic.js:200 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
  ]
 }

@@ -23,7 +23,7 @@ import { schalterAn } from "../../schalterKarte.js";
 import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
 import { STUFE } from "../auftraege.js";
 import { zuAuftrag, TUER, bueroAuftraegeAn, BUERO_ZUSATZ } from "../auftragKatalog.js";
-import { tuerNamen } from "../auftragAusSatz.js";
+import { tuerNamen } from "../auftragAusSatz.js"; import { fragenAn } from "./fragen/schalter.js";
 import { lesen as lesenGrammatik } from "../grammatik.js";
 import { isoWeek } from "../../dates.js";
 import { belegFehlt } from "../../../modules/kraftstoff/logic.js";
@@ -147,15 +147,15 @@ export function autonomieAnwenden(befehl, { welt = null, schirm = null } = {}) {
   const noetig = STUFE_NOETIG[a.stufe] || 3;
   const stufeText = `Stufe ${au.stufe} · ${STUFE_NAME[au.stufe] || ""}`.trim();
   const herkunft = au.gelesen ? (au.quelle ? ` (${EINE_SKALA_QUELLE[au.quelle] || au.quelle}${au.netz != null ? ` · Netz ${au.netz} ${NETZ_NAME[au.netz] || ""}`.trimEnd() : ""})` : "") : " (nicht gelesen — es gilt der Startwert)";
-  const zeilen = [["Aktion im Katalog", au.e], ["Selbstständigkeit", `${stufeText}${herkunft}`]];
+  const klar = fragenAn(); const zeilen = klar ? [] : [["Aktion im Katalog", au.e], ["Selbstständigkeit", `${stufeText}${herkunft}`]];   // 24.12 : les mots de la machine (niveau, ligne) ne se lisent plus sur la carte
   if (au.stufe >= noetig) {
     return { ...befehl, autonomie: { ...au, noetig, erlaubt: true }, wartetAufJa: true,
       entwurf: befehl.entwurf || { art: "autonomie", zeilen },
-      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: `Selbstständigkeit: ${stufeText}${au.quelle ? herkunft : ""} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Josan führt ihn nach deinem Ja aus.` }] };
+      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: klar ? "Josan führt das erst nach deinem Ja aus." : `Selbstständigkeit: ${stufeText}${au.quelle ? herkunft : ""} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Josan führt ihn nach deinem Ja aus.` }] };
   }
   const z = auftragZeile(a.id);
   const ziel = txt(schirm) || (z && z.schirm) || null;
-  const grund = `Diese Aktion steht auf ${stufeText}${herkunft}. „Nach Ja ausführen“ braucht Stufe ${noetig}: Josan bereitet nur vor, ausführen tust du selbst. Die Stufe stellt die Geschäftsführung im Regler ein.`;
+  const grund = klar ? "Josan bereitet das nur vor, ausführen tust du selbst. Die Geschäftsführung kann das in der Zwilling-Steuerung ändern." : `Diese Aktion steht auf ${stufeText}${herkunft}. „Nach Ja ausführen“ braucht Stufe ${noetig}: Josan bereitet nur vor, ausführen tust du selbst. Die Stufe stellt die Geschäftsführung im Regler ein.`;
   const geplant = liste(a.schritte).map((s) => txt(s && s.text)).filter(Boolean);
   const vorbereitet = ziel ? {
     id: `${a.id}:vorbereitet`, titel: `${a.titel} (vorbereitet)`, stufe: STUFE.ZEIGEN,
