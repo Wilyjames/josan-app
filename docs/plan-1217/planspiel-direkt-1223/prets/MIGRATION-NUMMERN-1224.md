@@ -77,9 +77,11 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224006200 | plan_wochen_ein_text_1224 (`plan_wochen_lesen` : le texte des semaines écrit une fois, même réponse) | Z1 |
 
-**Prochain libre : 20261224006300**
+| 20261224006300 | glocken_geregelt_1224 (« Dokument läuft ab » : la cloche d'une pièce réglée se retire seule, tout de suite) | Z4 |
 
-| 20261224006300 | kv_politik_einmal_1224 (tables miroirs : le droit demandé une fois par lecture, mêmes droits) | SRV2 |
-| 20261224006400 | realtime_politik_einmal_1224 (règles du direct : le compte demandé une fois par lecture, mêmes droits) | SRV2 |
+**Prochain libre : 20261224006400**
 
-**Prochain libre : 20261224006500**
+| 20261224006400 | kv_politik_einmal_1224 (tables miroirs : le droit demandé une fois par lecture, mêmes droits) | SRV2 |
+| 20261224006500 | realtime_politik_einmal_1224 (règles du direct : le compte demandé une fois par lecture, mêmes droits) | SRV2 |
+
+**Prochain libre : 20261224006600**
