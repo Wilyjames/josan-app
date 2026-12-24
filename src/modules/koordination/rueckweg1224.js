@@ -10,11 +10,11 @@ import { bildVon, zurueckAus, sagbar, RUECK_TEXT } from "../../lib/rueckBild1224
 // ce que le retour ne rejoue pas : les histoires, et la marque « gelesen » (un fait)
 const OHNE = ["updatedAt", "statusVerlauf", "pruefungVerlauf", "leseHistorie", "bearbeitungsHistorie", "gelesenAm", "gelesenVon", "gelesenRolle"];
 const LISTEN = Object.freeze({
-  todos: { aktion: "aufgabe_zurueckgestellt", tueren: ["todoStatus", "todoLoeschen", "todoOrganisation", "todoOrganisationAkzeptieren", "todoOrganisationZurueckziehen", "todoPruefungAufheben"] },
-  ziele: { aktion: "ziel_zurueckgestellt", tueren: ["zielStatus", "zielLoeschen"] },
-  berichte: { aktion: "bericht_zurueckgestellt", tueren: ["berichtStatusSetzen", "berichtLoeschen"] },
-  entscheidungen: { aktion: "entscheidung_zurueckgestellt", tueren: ["entscheidungZuruecknehmen"] },
-  entscheidungAufschuebe: { aktion: "entscheidung_zurueckgestellt", schluessel: "lfd", tueren: ["entscheidungAufschubZuruecknehmen"] },
+  todos: { tueren: ["todoStatus", "todoLoeschen", "todoOrganisation", "todoOrganisationAkzeptieren", "todoOrganisationZurueckziehen", "todoPruefungAufheben"] },
+  ziele: { tueren: ["zielStatus", "zielLoeschen"] },
+  berichte: { tueren: ["berichtStatusSetzen", "berichtLoeschen"] },
+  entscheidungen: { tueren: ["entscheidungZuruecknehmen"] },
+  entscheidungAufschuebe: { schluessel: "lfd", tueren: ["entscheidungAufschubZuruecknehmen"] },
 });
 const txt = (v) => (v == null ? "" : String(v).trim());
 const arr = (x) => (Array.isArray(x) ? x : []);
@@ -60,7 +60,7 @@ export function rueckTueren({ kv, lesen, schreiben, spure, ziehZurueck, jetzt, d
         ...(status && liste === "berichte" ? { bearbeitungsHistorie: [...arr(roh.bearbeitungsHistorie), { ...status, ...spur }] } : {}) };
       const raus = da ? l.map((x, i) => (i === platz ? neu : x)) : (() => { const c = [...l]; c.splice(Number.isInteger(bild.platz) && bild.platz >= 0 ? Math.min(bild.platz, c.length) : c.length, 0, neu); return c; })();
       await schreiben({ ...S, [liste]: raus });
-      await spure({ aktion: art.aktion, akteur: mich, ref: txt(id), grund: txt(grund),
+      await spure({ aktion: liste === "todos" ? "aufgabe_zurueckgestellt" : liste === "ziele" ? "ziel_zurueckgestellt" : liste === "berichte" ? "bericht_zurueckgestellt" : "entscheidung_zurueckgestellt", akteur: mich, ref: txt(id), grund: txt(grund),
         vorher: da ? (da.status || null) : null, nachher: neu.status || null,
         details: { titel: neu.titel || neu.text || null, wiederDa: !da, felder: da ? Object.keys(bild.neu) : [] } });
       for (const g of glocken(liste, neu, txt(id))) await ziehZurueck(g);

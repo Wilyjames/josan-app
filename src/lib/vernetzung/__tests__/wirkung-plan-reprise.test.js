@@ -88,20 +88,20 @@ describe("V6.reprise · plan.r1 · ③ Bestätigung, Anforderung", () => {
   });
 });
 
-describe("V6.reprise · plan.r1 · ④ avec retour depuis le 24.12. ; restent trois pas après Ja", () => {
+describe("V6.reprise · plan.r1 · ④ avec retour depuis le 24.12. ; restent deux pas après Ja", () => {
   it("löschen, Status, Woche zurücknehmen, Genehmigung zurücknehmen : exécutent, plafond 4", async () => {
     await lauf("pl.koordination.aufgabePflegen.aufgabeLoeschen", { id: "t3" }); expect(letzter()[0]).toBe("todoLoeschen");
     await lauf("pl.bestaetigung.wocheZuruecknehmen.wocheZuruecknehmen", { tag: "2026-12-14", name: "M. Muster" });
     expect(letzter()).toEqual(["wocheZurueck", "2026-12-14", "M. Muster", "Vorschlag des Zwillings"]);
     await lauf("pl.antraege.antragKorrigieren.genehmigungZuruecknehmen", { id: "x1" }); expect(letzter()[0]).toBe("genZurueck");
     const drei = PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) === 3);
-    expect(drei.map((x) => x.schritt).sort()).toEqual(["anforderungen.anforderungErinnern", "anforderungen.anforderungZurueckziehen", "koordination.aufgabeKommentieren"]);
+    expect(drei.map((x) => x.schritt).sort()).toEqual(["anforderungen.anforderungErinnern", "koordination.aufgabeKommentieren"]);
     expect(drei.every((x) => typeof x.ausfuehren === "function" && !x.rueckgaengig)).toBe(true);
   });
 });
 
 describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
-  it("les plafonds de la reprise disent une raison technique ou légale ; les 37 à 4 ont un Rückgängig", () => {
+  it("les plafonds de la reprise disent une raison technique ou légale ; les 38 à 4 ont un Rückgängig", () => {
     for (const [id, r] of [...Object.entries(PLAN_REPRISE), ...Object.entries(PLAN_REPRISE_R2)]) {
       const x = g(id); expect(x, id).toBeTruthy();
       if (gesteDeckel(x) < 4) expect(x.deckelGrund, id).toBeTruthy();
@@ -111,7 +111,7 @@ describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
     expect(g("pl.durchfuehrung.praesenzKontrolle.anwesenheitSetzen").deckelGrund).toBe(GRUENDE.VOR_ORT);
     expect(g("pl.app.zwilling.planAnAlleSenden").deckelGrund).toBe(GRUENDE.FENSTER_VERSAND);
     const vier = PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) === 4);
-    expect(vier.length).toBe(37); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
+    expect(vier.length).toBe(38); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
   });
 });
 
@@ -156,7 +156,7 @@ describe("V6.reprise · plan.r2 · ⑥ App.jsx : les pas à porte de module", ()
     expect(g("pl.app.zugangEntziehen.zugangAktivUmschalten").deckelGrund).toBe(GRUENDE.KONTO_DEMO);
     expect(g("pl.app.zugangVergeben.passwortZuruecksetzen").deckelGrund).toBe(GRUENDE.PASSWORT);
     // Toute raison sous 4 est l'une des raisons techniques ou légales nommées (aucune « nur von Hand » par simple prudence).
-    const erlaubt = new Set([...Object.values(GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Eine weitere Erinnerung schickt der Zwilling nur nach Ja",
+    const erlaubt = new Set([...Object.values(GRUENDE), "Der Kommentar ist dann schon bei den Beteiligten und lässt sich nicht zurückholen: nur nach Ja", "Eine weitere Erinnerung schickt der Zwilling nur nach Ja",
       "Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an",
       "Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben)"]);
     expect(PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);

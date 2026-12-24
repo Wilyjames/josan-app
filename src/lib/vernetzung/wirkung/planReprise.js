@@ -26,6 +26,7 @@ import { schreibRollen, schreibRechteFehler } from "../../roles.js";
 import { berlinTag } from "../../dates.js";
 import { grundVon, wer, rolleVon } from "../wer.js";
 import { aufgabePruefbar } from "./aufgabePruefbar1223.js"; import { koordGeste } from "./koordRueck1224.js"; import { packen, auspacken, mitBild, sagbar } from "../../rueckBild1224.js";
+import { kommRueckweg } from "../../../modules/chat/rueckweg1224.js";
 import { dossierRueckweg } from "../../../modules/ln/rueckweg1224.js";
 import { bestaetigungRueckweg } from "../../../modules/bestaetigung/rueckweg1224.js";
 import { projekteRepository, nachtragBild1224, nachtragEinzeln1224 } from "../../../modules/projekte/repository.js";   // JUMEAU-2 24.12 : les gestes de la Koordination savent revenir
@@ -33,7 +34,7 @@ import { projekteRepository, nachtragBild1224, nachtragEinzeln1224 } from "../..
 const txt = (v) => (v == null ? "" : String(v).trim());
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
-const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
+const GELESEN_SCHON = "Der Kommentar ist dann schon bei den Beteiligten und lässt sich nicht zurückholen: nur nach Ja";
 
 // --- raisons (allemand : texte de l'app) ---
 export const GRUENDE = Object.freeze({
@@ -97,7 +98,7 @@ export const PLAN_REPRISE = Object.freeze({
     ausfuehren: async (e, ctx) => { const t = await koordinationRepository.todoSpeichern({ ...e, quelle: "zugewiesen", zugewiesenVon: wer(ctx) }); return { id: t && t.id }; },
     rueckgaengig: async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await koordinationRepository.todoLoeschen(ergebnis.id, RUECK); } },
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabeKommentieren": {
-    entwurf: (c) => ({ id: txt(c.id), text: txt(c.text) }), deckel: 3, deckelGrund: UNWIDERRUF,
+    entwurf: (c) => ({ id: txt(c.id), text: txt(c.text) }), deckel: 3, deckelGrund: GELESEN_SCHON,
     ausfuehren: async (e, ctx) => { await koordinationRepository.todoNachricht({ id: e.id, von: wer(ctx), text: e.text }); return { id: e.id }; } },
   "pl.koordination.aufgabeZuweisenUndPruefen.aufgabePruefen": { vierAugen: true, vorJa: aufgabePruefbar,   // « Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst »
     entwurf: (c) => ({ id: txt(c.id) }),
@@ -204,8 +205,9 @@ export const PLAN_REPRISE = Object.freeze({
     ausfuehren: async (e) => { const r = await anforderungenRepository.stellen({ id: e.id, typ: e.typ, frist: e.frist, an: e.an }); return { id: txt(e.id || (r && (r.id || r))) }; },
     rueckgaengig: async (e, ctx, ergebnis = {}) => { const id = ergebnis.id || e.id; if (id) await anforderungenRepository.zurueckziehen(id); } },
   "pl.anforderungen.anforderungStellen.anforderungZurueckziehen": {
-    entwurf: (c) => ({ id: txt(c.id) }), deckel: 3, deckelGrund: UNWIDERRUF,
-    ausfuehren: async (e) => { await anforderungenRepository.zurueckziehen(e.id); return { id: e.id }; } },
+    entwurf: (c) => ({ id: txt(c.id) }), rueckGeht: mitBild,   // retour : l'Anforderung et ses cloches reviennent, sans nouveau Push
+    ausfuehren: async (e) => ({ id: e.id, wieder: await kommRueckweg.mit("anforderung_zurueckgezogen", e.id, () => anforderungenRepository.zurueckziehen(e.id)) }),
+    rueckgaengig: async (e, ctx, erg = {}) => { await kommRueckweg.zurueck(erg.wieder); } },
   "pl.antraege.antragKorrigieren.genehmigungZuruecknehmen": {
     entwurf: (c) => ({ id: txt(c.id), rolle: txt(c.rolle) || null }),
     ausfuehren: async (e, ctx) => { await sonstigeAntraegeRepository.genehmigungZuruecknehmen({ id: e.id, grund: grundVon(ctx), akteur: wer(ctx), rolle: e.rolle }); return { id: e.id }; },
