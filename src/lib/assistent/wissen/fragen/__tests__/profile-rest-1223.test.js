@@ -70,7 +70,7 @@ describe("Projekte", () => {
 });
 
 describe("Zahlen", () => {
-  it("wi-f8: der Umsatz des Bildschirms ; für einen Monat der des Monats (wi-f34, 24.12.)", () => {
+  it("wi-f8: der Umsatz des Bildschirms ; für einen Monat der des Monats (wi-f18, 24.12.)", () => {
     expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).toBe("Dezember 2026: 7.000,00 € Umsatz.");
     const zu = frag("statistiker", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", () => ({ verborgen: true, hinweis: "Verborgen." }))); expect(zu.refus.code).toBe("kein_recht"); expect(zu.refus.nur).toContain("chefin"); expect(text(zu)).not.toMatch(/€/);
     expect(frag("chefin", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", (b) => ({ ...b, gesamt: { erloes: null } }))).antwort.kopf).toBe("Umsatz: nicht gelesen."); expect(frag("lohn", "Wie hoch ist der Umsatz?").refus.code).toBe("kein_recht");
