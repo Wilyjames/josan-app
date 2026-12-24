@@ -2,6 +2,7 @@
 // Sprungleiste zu den Abschnitten und eine Zeile zu den eigenen Rechten.
 import { STAMM_ORDNUNG, STAMM_SPRUENGE, sprungId, stammRechteZeile } from "./stammSchirm.js";
 import { kundenOhneTyp } from "./kundenOhneTyp.js";
+import StammFalten, { hinMelden } from "./StammFalten.jsx";   // 24.12 : au téléphone, une ligne par section
 import "./stammZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
@@ -14,7 +15,7 @@ export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
     const ziel = STAMM_SPRUENGE.find((x) => x.sprung === s);
     const anker = ziel && ziel.anker && document.querySelector("[data-anker='" + ziel.anker + "']");
     const el = anker ? (anker.closest("section") || anker) : document.getElementById(sprungId(s));
-    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    hinMelden(el); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const rechte = stammRechteZeile(darf);
   return (
@@ -40,6 +41,7 @@ export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
           {tt("Nur lesen:")} {rechte.lesen.map(tt).join(", ")}.
         </div>
       )}
+      <StammFalten />
     </nav>
   );
 }

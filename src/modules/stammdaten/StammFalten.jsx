@@ -1,0 +1,88 @@
+// ============================================================
+//  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE LIGNE PAR SECTION, UN TOUCHER L'OUVRE (ordre du Chef, transmis par COORD4 :
+//  au plus huit écrans ; la page en faisait plus de deux cent cinquante).
+//
+//  La liste des Mitarbeiter reste ouverte, en haut. Les autres sections montrent leur titre ; leur contenu reste monté
+//  (une saisie commencée, une lecture, une ancre : tout est encore là), seulement non affiché. Au-dessus de 620 px et à
+//  l'impression : rien ne change. Un geste qui mène DANS une section l'ouvre d'abord : la barre de sauts, `zumAnker`
+//  d'App.jsx (registre `faltenOeffnenFuer`), et l'événement `josan:hin` des sauts sur place (hinZu, WasFehlt, Liste einlesen).
+//  Aucun <details>, aucun px hors filets et point de rupture. L'en-tête, le menu et la barre ne sont pas touchés.
+// ============================================================
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { tt } from "../../i18n.js";
+import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
+
+export const SCHMAL = "(max-width:620px)";
+export const HIN = "josan:hin";
+/** Avant un saut : « je vais à cet élément ». La section repliée qui le porte s'ouvre. */
+export const hinMelden = (el) => { try { if (el) el.dispatchEvent(new CustomEvent(HIN, { bubbles: true })); } catch { /* vieux moteur : le saut mène au titre */ } };
+
+export const STAMM_FALTEN_CSS = `.sf-ort{display:none}
+@media screen and ${SCHMAL}{
+.sec[data-sf]>.sec-h>.sf-ort{display:flex;flex:none;margin-left:auto}
+.sec[data-sf]>.sec-h{flex-wrap:wrap}.sec[data-sf]>.sec-h>.sec-t{flex:1 1 9rem;min-width:0}
+.sec[data-sf]>.sec-h>:not(.sec-n,.sec-t,.sf-ort){order:1;position:relative;z-index:1}
+.sf-knopf{display:flex;align-items:center;justify-content:center;width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:0;background:none;color:var(--akzent-tx);cursor:pointer}
+.sf-knopf::before{content:"";position:absolute;inset:0}
+.sf-knopf:focus-visible{outline:none}.sf-knopf:focus-visible::before{outline:.15rem solid var(--fokus);outline-offset:-.15rem;border-radius:var(--r-m)}
+.sf-knopf>i{width:.55rem;height:.55rem;border-right:.14rem solid currentColor;border-bottom:.14rem solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
+.sf-knopf[aria-expanded=true]>i{transform:translateY(.12rem) rotate(-135deg)}
+.sec[data-sf=zu]>:not(.sec-h){display:none}
+.sec[data-sf=zu]>.sec-h{border-bottom-color:transparent}.sec[data-sf=zu]>.sec-h::after{display:none}
+.shell .content:has(>.stamm-schirm) .sec[data-sf=zu]{margin-block:0 var(--sp-2)!important;box-shadow:none}
+.shell .content>.stamm-schirm>.sec[data-sf=zu]{margin-block:0 calc(-1*var(--sp-2))!important}
+.stamm-schirm .block-platzhalter{height:var(--tap)!important}
+}`;
+
+const schmal = () => { try { return typeof window !== "undefined" && window.matchMedia(SCHMAL).matches; } catch { return false; } };
+const OFFEN_BLEIBT = "stamm-mitarbeiter", BUERO = "lohn.buero-personal";   // le Büro-Personal est DANS la liste, au-dessus des fiches : il se replie aussi
+/** Les sections du premier rang de l'écran : pas une section dans une autre, pas la liste des Mitarbeiter ; le Büro-Personal en plus. */
+export const abschnitte = (wurzel) => [...wurzel.querySelectorAll(".sec")].filter((s) => s.id !== OFFEN_BLEIBT && s.querySelector(":scope>.sec-h") && (s.getAttribute("data-anker") === BUERO || !(s.parentElement && s.parentElement.closest(".sec"))));
+
+export default function StammFalten() {
+  const marke = useRef(null), offen = useRef(new WeakSet());
+  const [koepfe, setKoepfe] = useState([]);
+  const [, neu] = useState(0);
+  const setzen = (s, auf) => { if (auf) offen.current.add(s); else offen.current.delete(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
+
+  useLayoutEffect(() => {
+    const schirm = marke.current && marke.current.closest(".stamm-schirm"), wurzel = schirm && schirm.parentElement;
+    if (!wurzel) return undefined;
+    const orte = new Map();   // section → l'élément où se pose son bouton
+    const lesen = () => {
+      let anders = false;
+      const da = schmal() ? abschnitte(wurzel) : [];
+      for (const [s, ort] of orte) if (!da.includes(s) || !ort.isConnected) { ort.remove(); s.removeAttribute("data-sf"); orte.delete(s); anders = true; }
+      for (const s of da) if (!orte.has(s)) {
+        const ort = document.createElement("span"); ort.className = "sf-ort no-print";
+        s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", offen.current.has(s) ? "auf" : "zu"); orte.set(s, ort); anders = true;
+      }
+      if (anders) setKoepfe([...orte].map(([s, ort], i) => ({ s, ort, k: `${i}-${s.id || s.getAttribute("data-anker") || ""}` })));
+    };
+    lesen();
+    const mo = typeof MutationObserver === "function" ? new MutationObserver(lesen) : null;
+    if (mo) mo.observe(wurzel, { childList: true, subtree: true });
+    const mq = window.matchMedia ? window.matchMedia(SCHMAL) : null;
+    if (mq && mq.addEventListener) mq.addEventListener("change", lesen);
+    return () => { if (mo) mo.disconnect(); if (mq && mq.removeEventListener) mq.removeEventListener("change", lesen); for (const [s, ort] of orte) { ort.remove(); s.removeAttribute("data-sf"); } };
+  }, []);
+
+  useEffect(() => {
+    const wurzel = marke.current && marke.current.closest(".stamm-schirm") && marke.current.closest(".stamm-schirm").parentElement;
+    if (!wurzel) return undefined;
+    const zuVon = (el) => { const s = el && el.closest && el.closest('.sec[data-sf="zu"]'); return s && wurzel.contains(s) ? s : null; };
+    const auf = (el) => { const s = zuVon(el); if (s) setzen(s, true); };
+    const finde = (a) => { try { const q = CSS.escape(a); return wurzel.querySelector(`[data-anker="${q}"]`) || wurzel.querySelector(`#${q}`); } catch { return null; } };
+    const hin = (e) => auf(e.target);
+    wurzel.addEventListener(HIN, hin);
+    let ziel = null;
+    const ab = falteAnmelden({ enthaelt: (a) => { ziel = finde(a); return !!zuVon(ziel); }, oeffnen: () => auf(ziel) });
+    return () => { wurzel.removeEventListener(HIN, hin); ab(); };
+  }, []);
+
+  return <><span ref={marke} hidden />{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k }) => {
+    const auf = s.getAttribute("data-sf") === "auf"; const t = s.querySelector(":scope>.sec-h>.sec-t");
+    return createPortal(<button type="button" className="sf-knopf" data-anker="stamm.falte" aria-expanded={auf} aria-label={`${(t && t.textContent) || tt("Abschnitt")} — ${tt(auf ? "Weniger" : "Mehr anzeigen")}`} onClick={() => setzen(s, !auf)}><i aria-hidden="true" /></button>, ort, k);
+  })}</>;
+}
