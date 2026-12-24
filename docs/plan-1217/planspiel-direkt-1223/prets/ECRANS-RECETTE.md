@@ -14,14 +14,19 @@
 | Dépend du moment (« nicht gemessen », cas du jour) | 29 | rien |
 | À relire à la main | 45 | relu, ci-dessous |
 
-**Relu un par un : aucun élément perdu.** Il reste des choses plus bas, toutes chez S5 :
+**Relu un par un : aucun élément perdu.** Il restait des choses plus bas, toutes chez S5. Remesuré à 14:15 sur **zug15** (366e4789409), qui contient ddf7bb61794 et fbe13c6ac32 :
 
-| Fenêtre | Page | Ce qui n'est pas comme le 22.12. | Largeur |
-|---|---|---|---|
-| S5 | Lage, Startseite | « Fälle » : 799 → 3.766 px ; « In die Aufgabenliste » : 2.155 → 6.365 px. ddf7bb61794 (S5) et fbe13c6ac32 (CSS-BUERO) ne sont pas dans zug10 : à remesurer avec eux | 1440, 390 |
-| S5 | Lage, Startseite | « Bilanz schließt den Kreis » 980 → 2.747 px, « Regelkreis » 1.553 → 3.441, « Was Stunden kostet » 3.153 → 5.824. Au-dessus : « Heute im Einsatz » et « Jetzt erledigen », qui étaient tout en bas. À 1440 l'ordre est revenu (793 → 1.469) | 390 |
-| S5 | Startseite Teamleiter | « LN fehlt » 1.414 → 3.339 px | 1440, 390 |
-| S5 | Koordination, Cockpit | « Quartal » et « Jahr » 1.131 → 3.138 px, à cause des listes entières au-dessus, surtout le Kompass (4 sortes, puis 22 ; c4/z0-kompass-gruppen-1224 le raccourcit) | 1440 |
+| Page | 22.12. | zug10 | zug15 | État |
+|---|---|---|---|---|
+| Cockpit, « Quartal » et « Jahr », 1440 | 1.131 px | 3.138 | 979 | réglé |
+| Lage, « Bilanz schließt den Kreis », 1440 | 793 | 1.469 | 1.477 | voir dessous |
+| Lage, « Bilanz schließt den Kreis », 390 | 980 | 2.747 | 2.849 | voir dessous |
+| Lage, « In die Aufgabenliste », 390 | 2.155 | 6.365 | 5.463 | voir dessous |
+| Lage, longueur de la page, 1440 / 390 | 19.949 / 34.334 | 18.359 / 32.028 | 20.299 / 30.667 | |
+
+**Lage et Startseite, une seule cause** : « Heute im Einsatz » et « Jetzt erledigen » étaient tout en bas (5.603 px à 1440, 9.088 et 9.663 à 390). Ils sont maintenant tout en haut (1.009 ; 1.658 et 2.335) et poussent le reste d'environ 700 px au bureau et 1.900 px au téléphone. S5 a noté l'ordre reçu : le travail remonte, l'information reste en bas. Donc laissé.
+
+« Fälle » : fausse alerte, l'outil prenait un autre bouton du même nom (bureau : 629, puis 946 px).
 
 **Relu, là ou voulu** : « Fragil » ne se montre que si c'est mesuré (S5) · Stundenlöhne au téléphone : la table est revenue avec son en-tête, elle se dessine quand on y descend (vu, 390) · « Analyse der Woche öffnen » : le bouton est parti parce que les trois lignes sont tout de suite visibles · Chat : « Direkt an die Abteilung » est devenu une phrase propre à chaque service · Ist h, Netto h, Selbst €/h → « Std. » · Ergebnis, Gewinn, Prognose → « … mit Plan », « … bis Projektende » · Tankbeleg fehlt → « fehlt noch » · Dokumente, Wochenrückblick : plus bas parce que la liste du bureau est entière · Statistik-Zuordnung et Fahrgemeinschaft : même place que le 22.12. (deux mesures à la main).
 
