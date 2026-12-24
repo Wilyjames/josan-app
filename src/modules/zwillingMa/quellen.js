@@ -13,7 +13,7 @@ import { useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { sGet, kontoAktuell } from "../../lib/storage.js";
 import { dayDate, isoDay, heuteIso, berlinTagPlus } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { konstatOffen } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js";
 import { useBestaetigung } from "../bestaetigung/hooks.js";
 import { lnRepository } from "../ln/repository.js";
@@ -89,6 +89,9 @@ export function wocheVon(weeks, heute) {
 
 const vorTagen = (heute, n) => { const d = new Date(heute + "T12:00:00"); d.setDate(d.getDate() - n); return isoDay(d); };
 
+/** Ses Schichten pour le fil « Lohn » ; `konstatOffen` : la paie les retient (ni constat, ni Ist-Zeit libérée), le plan n'y compte pas. */
+export const lohnTage = (weeks, istKarte, ich) => weeks.flatMap((w) => weekEinsaetze(w).filter((e) => ich(e.maId, e.name) && (e.wirk ? e.wirk.zaehlt : true))
+  .map((e) => { const datum = isoDay(dayDate(w.monday, e.tag)), ist = istKarte[e.id] || null; return { datum, ist, konstatOffen: konstatOffen(e, ist, datum) }; }));
 /**
  *  Toutes les sources d'UN Mitarbeiter.
  *  @param {{ sicht: "ma"|"buero", ma: {id, name, email?}, daten: {weeks, stammdaten}, konten?: Array|null, jetzt?: Date }} p
@@ -194,7 +197,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       const l = ausQuery(lohnQ), von = `${vormonat(heute)}-01`;
       if (l === undefined || ist === undefined) q.lohn = undefined;
       else {
-        const tage = !weeks || !ist.ok || leseFehlerFuer(["state:ist"]) ? null : weeks.flatMap((w) => weekEinsaetze(w).filter((e) => ich(e.maId, e.name) && (e.wirk ? e.wirk.zaehlt : true)).map((e) => ({ datum: isoDay(dayDate(w.monday, e.tag)), ist: (ist.daten || {})[e.id] || null }))).filter((t) => t.datum && t.datum >= von && t.datum < heute);
+        const tage = !weeks || !ist.ok || leseFehlerFuer(["state:ist"]) ? null : lohnTage(weeks, ist.daten || {}, ich).filter((t) => t.datum && t.datum >= von && t.datum < heute);
         q.lohn = { ok: true, daten: { tage, abrechnungen: l.ok ? l.daten.abrechnungen : null, stand: l.ok ? l.daten.stand : {} } };
       }
     }
