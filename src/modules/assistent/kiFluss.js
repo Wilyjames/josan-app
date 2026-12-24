@@ -117,10 +117,11 @@ export function auswahlAntwort(saetze, sprache) {
   return { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} ${l.map((s) => `„${String(s).replace(/[.\s]+$/, "")}“`).join(` ${t("oder")} `)}?`, quelle: "ki", quelleText: t("KI — nur umformuliert"), kopf: true }],
     vorschlaege: l.map((s) => ({ art: "frage", text: s, ersetzen: s })) };
 }
-/** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : `null`, le refus reste. */
+/** Personne n'a compris, ni Wily ni l'IA : les deux questions du profil les plus proches, au lieu d'un refus seul. Rien de proche : « nicht verstanden » et trois questions à toucher ; le Mitarbeiter garde la sienne (leicht1224.js). */
 export async function nachbarnZeigen({ q, w0, kontext, sprache }) {
-  const { naechsteFragen } = await import("../../lib/ki/beispiele1224.js"); const l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext); if (!l.length) return null;
-  const t = (x) => ttFor(sprache, x); return l.length > 1 ? { ...auswahlAntwort(l, sprache), ausNaehe: true } : { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} „${l[0]}“?`, kopf: true }], vorschlaege: [{ art: "frage", text: l[0], ersetzen: l[0] }] };
+  const { naechsteFragen, AUSWEG } = await import("../../lib/ki/beispiele1224.js"), l = naechsteFragen(pseudonymisieren(q, woerterDerWelt(w0)).text, kontext), t = (x) => ttFor(sprache, x);
+  if (!l.length) return kontext && kontext.drole ? { sprache, art: "refus", ohneWort: true, gesten: [], saetze: [{ schluessel: "ki_unklar", werte: null, text: t("Das habe ich nicht verstanden."), kopf: true }, { schluessel: "ki_unklar2", werte: null, text: t("Sag es bitte mit anderen Worten, oder tippe auf eine Frage."), quelleText: "" }], vorschlaege: AUSWEG.map((x) => ({ art: "frage", text: x, ersetzen: x })) } : null;
+  return l.length > 1 ? { ...auswahlAntwort(l, sprache), ausNaehe: true } : { sprache, art: "praezisierung", gesten: [], saetze: [{ schluessel: "ki_auswahl", werte: null, art: "frage", text: `${t("Meinst du")} „${l[0]}“?`, kopf: true }], vorschlaege: [{ art: "frage", text: l[0], ersetzen: l[0] }] };
 }
 
 /** Wily a répondu, mais la phrase porte un mot qu'il ne connaît pas : l'IA la relit. Elle comprend la même question → `null` ; une autre → la phrase, proposée en bouton. */

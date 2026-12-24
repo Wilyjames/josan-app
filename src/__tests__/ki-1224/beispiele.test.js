@@ -22,7 +22,7 @@ describe("les phrases du catalogue", () => {
   it.each([["Wer hockt morgen in ⟦B1⟧ rum?", "Wer arbeitet morgen?"], ["Schmeiß ⟦P1⟧ morgen raus", "Nimm ⟦P1⟧ morgen aus dem Plan."], ["Kto jutro pracuje?", "Wer arbeitet morgen?"], ["wer hat noch kein bet", "Wer hat für den Plan noch keine Unterkunft?"], ["welche leistngsnachweise feln", "Welche Leistungsnachweise fehlen diese Woche?"]])("« %s » : « %s » est dans le lot", (q, satz) => {
     const l = beispieleFuer(q, ktx("master")); expect(l).toHaveLength(KI_NAH); expect(new Set(l).size).toBe(KI_NAH); expect(l).toContain(satz);
   });
-  it("personne n'a compris : au plus deux questions, sans nom à donner ; hors sujet : rien", () => { expect(naechsteFragen("bla bla xyz", ktx("master"))).toEqual([]); const l = naechsteFragen("irgendwas mit den tankbelegen und so", ktx("master")); expect(l.length).toBeGreaterThan(0); expect(l.length).toBeLessThanOrEqual(2); expect(l.join()).not.toMatch(/⟦/); });
+  it("personne n'a compris : au plus deux questions, sans nom à donner ; hors sujet : rien", () => { for (const q of ["bla bla xyz", "Erzähl mir einen Witz", "Haben wir genug auf der hohen Kante?"]) expect(naechsteFragen(q, ktx("master")), q).toEqual([]); const l = naechsteFragen("irgendwas mit den tankbelegen und so", ktx("master")); expect(l.length).toBeGreaterThan(0); expect(l.length).toBeLessThanOrEqual(2); expect(l.join()).not.toMatch(/⟦/); });
 });
 describe("l'aller et le retour", () => {
   it("sans profil : les modèles d'hier ; avec le profil : 38 phrases proches ; le nom reste à la maison", async () => {

@@ -156,7 +156,8 @@ export function beispieleFuer(frage, kontext = null, max = KI_NAH) {
 
 /** Ce que Wily propose quand personne n'a compris : au plus deux QUESTIONS du profil, qui partagent un sujet avec la phrase et ne demandent aucun nom. */
 export function naechsteFragen(frage, kontext = null) {
-  return punkteVon(frage, kontext).filter((x) => !x.ordre && x.thema && !x.satz.includes("⟦") && x.n > 0.8).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 2).map((x) => x.satz);
+  const kern = teile(frage).filter((w) => !KLEIN.has(w)).join(" "); if (!kern) return [];
+  return punkteVon(kern, kontext).filter((x) => !x.ordre && x.thema && !x.satz.includes("⟦") && x.n > 0.8).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 2).map((x) => x.satz);
 }
 
 /** Les petits mots de tous les jours : ils ne disent rien du sujet, ils ne font pas douter. */
@@ -168,3 +169,5 @@ export function fremdeWorte(text, kontext = null) {
   if (!kennt) { kennt = new Set(); for (const x of vorratFuer(kontext).liste) for (const w of teile(x.satz)) if (w.length >= 4) kennt.add(w.slice(0, 5)); speicherWorte.set(drole, kennt); }
   return [...new Set(teile(String(text).replace(/⟦[A-Z]\d+⟧/g, " ")))].filter((w) => w.length >= 4 && !/\d/.test(w) && !KLEIN.has(w) && !kennt.has(w.slice(0, 5)) && !ideen([w]).size);
 }
+/** Rien de proche du tout (« Erzähl mir einen Witz ») : trois questions de tous les jours, à la place de la liste des « neun Fragen ». */
+export const AUSWEG = Object.freeze(["Was ist heute wichtig?", "Was gibt es Neues?", "Was kannst du?"]);
