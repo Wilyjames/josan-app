@@ -1,15 +1,18 @@
 // ZWILLING NEU — les mots courts d'une ligne (Chef, 23.12., 19:40) : titre, jour, bouton. PUR. Le texte entier reste dans la feuille ouverte et dans le nom du bouton pour la lecture d'écran.
 const s = (x) => String(x ?? "").trim();
 /** « Leistungsnachweis öffnen » → « Öffnen ». Seulement ces verbes-là se comprennent seuls ; un autre geste court reste entier, un très long ne garde que son verbe. */
-const ALLEIN = /(?:^|\s)(öffnen|besetzen|prüfen|buchen|wählen|ansehen|lesen|zuordnen|eintragen|beantragen|bestätigen|freigeben|nachfassen|unterschreiben|erledigen|schicken|hinterlegen|bearbeiten|entscheiden|klären|nachholen|einholen|anfordern|bewerten|nachbestellen)$/i, LANG = 24;
+const ALLEIN = /(?:^|\s)(öffnen|besetzen|prüfen|buchen|wählen|ansehen|lesen|zuordnen|eintragen|beantragen|bestätigen|freigeben|nachfassen|unterschreiben|erledigen|schicken|hinterlegen|bearbeiten|entscheiden|klären|nachholen|einholen|anfordern|bewerten|nachbestellen|vorbereiten)$/i, LANG = 24;
 const FEST = Object.freeze({ "Status der Aufgabe setzen": "Status setzen", "Zusagen oder absagen": "Antworten" });
 export const kurzGeste = (g) => { const w = s(g), m = ALLEIN.exec(w) || (w.length > LANG ? /(?:^|\s)([a-zäöüß]+en)$/.exec(w) : null); return FEST[w] || (m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : w); };
 /** « Sa 26.12.2026, 06:00 Uhr » → « Sa 26.12. » ; sans jour : la Frist de la carte. */
 export function kurzTag(e) {
   const ohneJahr = (x) => s(x).split(",")[0].replace(/(\d\d\.\d\d\.)\d{4}/g, "$1");
   if (s(e.wann)) return ohneJahr(e.wann);
-  return s(e.bis) ? `${e.vorbei || (e.seit && e.seit === e.tag) ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
+  const spaet = e.vorbei || (e.seit && e.seit === e.tag);
+  return s(e.bis) ? `${ZUSTAND.test(kurzTitel(e)) ? (spaet ? "überfällig seit" : "zu erledigen bis") : spaet ? "seit" : "bis"} ${ohneJahr(e.bis)}` : "";
 }
+/** « Führerschein ungültig · bis 04.01. » se lisait « ungültig jusqu'au 04.01. » (ABNAHME-3, 23.12.) : après un état, la Frist se nomme. */
+const ZUSTAND = /ungültig|abgelaufen|gesperrt/i;
 /** Les titres trop longs pour une ligne de téléphone, en court. La feuille garde la phrase entière. */
 const KURZ = Object.freeze({
   "Eine Schicht hat keine Besetzung": "Schicht ohne Besetzung", "Eine Schicht hat ein gemeldetes Problem": "Problem in einer Schicht", "Die Zusage für eine Schicht fehlt": "Zusage fehlt", "Die Einweisung ist nicht unterschrieben": "Einweisung nicht signiert",

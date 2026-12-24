@@ -76,11 +76,14 @@ describe('der Bestand', () => {
     const PAIE = /^(lohn|loehne|gehalt|sozial)|lohn(satz|saetze|konfig|sonderfall|abrechnung)/i, { teile } = await alleTeile()
     // Entschieden (COORD2, 23.12.2026) : die je Baustelle abgelegte Summe ist keine Paie einer Person. Nur sie, nur in diesen Teilen, und ohne Recht auf Beträge wird sie nicht gelesen (Prüfung darunter).
     const SUMME = { bau: ['lohnkosten_kv_perioden', 'state:lohnkosten'], kosten: ['lohnkosten_kv_perioden'], wirtschaft: ['lohnkosten_kv_perioden'] }, ort = (x) => x.replace(/^app_state#/, '')
-    for (const t of teile) for (const x of [...t.tabellen, ...(t.schluessel || [])].map(ort)) if (!(SUMME[t.name] || []).includes(x)) expect(PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)
+    // Ordre du Chef, 23.12.2026, 22:43 (prets/CHEF-2243-LOHN-UND-ALLES.md) : der Lohn-Monat gehört in den Zwilling. Nur Teil `lohn`, nur mit dem Recht des Bildschirms Lohn (geprüft in lohn-1223.test.js), nie abgelegt.
+    const NUR_LOHN = new Set(['lohn']), LOHN_DATEI = new Set(['teile/lohn.js', 'form/lohn.js', 'bauer/rest.js', 'gesten/anschluss.js'])
+    expect(teile.filter((t) => t.liefert.includes('LOHN')).map((t) => t.name)).toEqual(['lohn'])
+    for (const t of teile) if (!NUR_LOHN.has(t.name)) for (const x of [...t.tabellen, ...(t.schluessel || [])].map(ort)) if (!(SUMME[t.name] || []).includes(x)) expect(PAIE.test(x.replace(/^state:/, '')), `${t.name}: ${x}`).toBe(false)
     expect(R.SCHLUESSEL.filter((k) => /lohn/i.test(k))).toEqual([])
     const W = path.resolve('src/modules/planspielFassung/direkt'), dateien = fs.readdirSync(W, { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.includes('__tests__'))
     // lib/lohn.js : seule la fonction pure « ce statut compte-t-il ? » est admise (Teil stunde), aucune lecture de taux
     for (const f of dateien) { const q = fs.readFileSync(path.join(W, f), 'utf8'), lo = /\bLO\.(\w+)/g; if (q.includes('/lib/lohn.js')) expect([...new Set([...q.matchAll(lo)].map((m) => m[1]))], f).toEqual(['statusWirkung']) }
-    for (const f of dateien) expect(/(?:from|import\()\s*["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/)[^"']*["']/.test(fs.readFileSync(path.join(W, f), 'utf8').replace(/import\('[./]*\/lib\/lohn\.js'\)/g, '')), f).toBe(false)
+    for (const f of dateien) if (!LOHN_DATEI.has(f)) expect(/(?:from|import\()\s*["'][^"']*(\/lohn[A-Za-z]*(\.js)?|lohnsaetze|\/modules\/lohn\/)[^"']*["']/.test(fs.readFileSync(path.join(W, f), 'utf8').replace(/import\('[./]*\/lib\/lohn\.js'\)/g, '')), f).toBe(false)
   })
 })

@@ -6,10 +6,10 @@
 //  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
-import { berlinDatum } from "../../../lib/dates.js"; import { abHeute } from "../../../lib/abHeute1223.js";
+import { berlinDatum } from "../../../lib/dates.js"; import { useUrteilMoeglich } from "../../../lib/quellenGelesen1223.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { abHeute } from "../../../lib/abHeute1223.js";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
 import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
@@ -50,7 +50,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
   const uebersicht = bedarfUebersicht(bedarf, wochen);
   const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
-  const [tab, setTab] = useState("bedarf");
+  const [tab, setTab] = useState("bedarf"); const kann = useUrteilMoeglich(data && data.weeks, mitarbeiter);
   const [aufgeloest, setAufgeloest] = useState(() => orteVorab || {});
   const orte = useMemo(() => [...new Map(bedarf.flatMap((b) => b.orte || []).map((o) => [ortSchluessel(o), o])).entries()], [bedarf]);
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err");
     } finally { setBusy(""); }
-  };
+  }; if (!kann.plan || !kann.stamm) return <div className="kf-lt rf-fuhrpark rf-fuhrpark-bedarf" data-anker="fzbedarf"><section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span><span className="sec-t">{tt("Fahrzeugbedarf aus dem Wochenplan")}</span></div><div className="sec-b">{kann.plan ? <LeseFehlerHinweis quelle="app:stammdaten" className="hint" /> : <PlanNichtGelesen weeks={(data && data.weeks) || []} className="hint" />}</div></section></div>;   // A4 23.12 : non lu ≠ « 0/0 gedeckt »
 
   return (
     <div className="kf-lt rf-fuhrpark rf-fuhrpark-bedarf" data-anker="fzbedarf">
@@ -112,7 +112,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
           <section className="sec" key={m} data-anker="fzbedarf-woche" data-montag={m}>
             <div className="sec-h"><span className="sec-t">{tt("KW")} {kw} · {tt("ab")} {datum(m)}</span></div>
             <div className="sec-b">
-              {!liste.length && <div className="hint">{nurOffen ? tt("Kein offener Fahrzeugbedarf in dieser Woche.") : tt("Niemand hat in dieser Woche „Auto“ im Wochenplan.")}</div>}
+              {!liste.length && <div className="hint">{nurOffen ? tt(leerSatz("Kein offener Fahrzeugbedarf in dieser Woche.", QUELLE.fuhrpark)) : tt(leerSatz("Niemand hat in dieser Woche „Auto“ im Wochenplan.", QUELLE.fuhrpark))}</div>}
               {liste.length > 0 && (
                 <div className="table-scroll">
                   <table className="tbl tbl-karten">
@@ -128,7 +128,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                           <td data-label={tt("Status")}>{b.status === "gedeckt" ? <span className="kf-chip gruen">{tt("gedeckt")}</span>
                             : <span className="kf-chip orange">{b.motive.map((x) => tt(BEDARF_MOTIVE[x])).join(" · ")}</span>}</td>
                           <td data-label={tt("Vorschlag")}>
-                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt("Kein freies Fahrzeug im Zeitraum")}</span>}
+                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt(leerSatz("Kein freies Fahrzeug im Zeitraum", QUELLE.fuhrpark))}</span>}
                             {b.vorschlaege.map((v) => (
                               <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
                                 <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
@@ -169,7 +169,7 @@ function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" })
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : <>{String(r.km).replace(".", ",")} km</>}</b></div>}
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : geld(r.kosten.kraftstoff)}</b></div>}
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kfz-Kosten")}</span><b>{euro(r.kosten.kfz)}</b></div>}
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{r.frei.length}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{zahlOderStrich(r.frei.length, QUELLE.fuhrpark)}</b></div>
           </div>
           {i === 0 && r.fahrzeugeGenutzt.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fahrzeuge">{tt("Genutzt")}: {r.fahrzeugeGenutzt.map((f) => `${f.kennzeichen} (${f.fahrten} · ${String(f.km).replace(".", ",")} km)`).join(" · ")}</div>}
           {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">{fzI("⚠")}{tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}

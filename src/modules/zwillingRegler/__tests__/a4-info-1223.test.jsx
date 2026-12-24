@@ -1,13 +1,17 @@
 // A4 · 23.12.2026 — ressourcen:info_1223 : une cause = une ligne, sept réponses, un nombre = sa liste. AUS : rien ne change.
+// Chef, 23.12, 23:05 : la carte d'aujourd'hui reste telle quelle ; la version riche (`unten`) est tout en bas de la page, fermée.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 const AN = vi.hoisted(() => new Set());
 vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => AN.has(k) }));
-const { fuhrparkBefund } = await import("../verhalten/fuhrparkZwilling.js");
-const { fahrgemeinschaftBefund } = await import("../verhalten/fahrgemeinschaftZwilling.js");
-const { materialBefund } = await import("../verhalten/materialZwilling.js");
-const { unterkunftBefund } = await import("../verhalten/unterkunftZwilling.js");
-const { kraftstoffBefund } = await import("../verhalten/kraftstoffZwilling.js");
+const { fuhrparkBefund: fuhrparkBefund0 } = await import("../verhalten/fuhrparkZwilling.js");
+const { fahrgemeinschaftBefund: fahrgemeinschaftBefund0 } = await import("../verhalten/fahrgemeinschaftZwilling.js");
+const { materialBefund: materialBefund0 } = await import("../verhalten/materialZwilling.js");
+const { unterkunftBefund: unterkunftBefund0 } = await import("../verhalten/unterkunftZwilling.js");
+const { kraftstoffBefund: kraftstoffBefund0 } = await import("../verhalten/kraftstoffZwilling.js");
+/** ce que la carte du bas montre ; sans la clé, le Befund d'aujourd'hui */
+const tief = (f) => (d) => { const b = f(d); return (b && b.unten) || b; };
+const fuhrparkBefund = tief(fuhrparkBefund0), fahrgemeinschaftBefund = tief(fahrgemeinschaftBefund0), materialBefund = tief(materialBefund0), unterkunftBefund = tief(unterkunftBefund0), kraftstoffBefund = tief(kraftstoffBefund0);
 const { default: ZwillingBefund } = await import("../verhalten/ZwillingBefund.jsx");
 const { default: KraftstoffMaEingang } = await import("../../kraftstoff/components/KraftstoffMaEingang.jsx");
 const { wann } = await import("../verhalten/ressourcenInfo1223.js");
@@ -31,6 +35,14 @@ describe("Fuhrpark", () => {
     expect(r.titel).toBe("8 von 20 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste morgen");
     for (const k of r.zahlen) expect(k.liste).toHaveLength(k.n);
     r.zeilen[1].knoepfe.liste[0].los(); expect(los).toHaveBeenCalledWith(expect.objectContaining({ maId: "m3", von: "2026-12-24", bis: "2026-12-25" }), lage[3].vorschlaege[0]);
+  });
+  it("dieselbe Zahl mit Grund auf Fahrzeugliste, TÜV & Wartung und Führerschein; ein Tag mit zwei Gründen zählt einmal", () => {
+    an(); const l = [need({}), need({ maId: "m4", name: "Test Vier", fahrzeugId: "f4", kennzeichen: "XX 4", tuevBis: "", motive: ["fuehrerschein"], tage: t("2026-12-26") })]; Object.defineProperty(l, "fahrtage", { value: 20 });
+    const [a, w, f] = ["fzliste", "fzwartung", "fzfuehrerschein"].map((view) => fuhrparkBefund({ lage: l, view, heute: HEUTE }));
+    for (const r of [a, w, f]) { expect(r.titel).toBe("3 von 20 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste morgen"); expect(r.sub).toMatch(/^Davon 2 wegen des Fahrzeugs, 1 wegen des Fahrers\. /); }
+    expect(w.sub).toMatch(/Auf dieser Seite: 1 Ursache/); expect(f.zeilen).toHaveLength(1);
+    const beide = fuhrparkBefund({ lage: [need({ motive: ["tuev", "fuehrerschein"] })], view: "fzfuehrerschein", heute: HEUTE });
+    expect(beide.titel).toMatch(/^2 Fahrtage der/); expect(beide.sub).toMatch(/^Alle wegen beidem\./);
   });
   it("nur die Tage, an denen etwas fehlt, gehen in die Zuordnung", () => {
     an(); const los = vi.fn(), tage = t("2026-12-28", "2026-12-29", "2026-12-31"), x = need({ tage, betroffen: tage.slice(2), tageJe: { tuev: tage.slice(2) }, tuevBis: "2026-12-30", vorschlaege: [{ fahrzeugId: "f9", kennzeichen: "XX 9" }] });
@@ -98,14 +110,15 @@ describe("Kraftstoff", () => {
     an(); const r = kraftstoffBefund(o); reich(r);
     expect(r.zeilen[0]).toMatchObject({ tag: "17.12.", klein: "seit 6 Tagen", wer: "B, A (2)", was: "3 Tankbelege fehlen" }); expect(r.zeilen[0].grund).toMatch(/^3,30\s€ Tankgeld ohne Nachweis für die Buchhaltung, dazu 1 ohne Betrag$/);
   });
-  it("Neu von Mitarbeitern: nur Anfragen → zugeklappt; ein neuer Beleg → offen; AUS → offen", () => {
-    const auf = (ids) => /aria-expanded="true"/.test(renderToStaticMarkup(<KraftstoffMaEingang titel="Neu" eintraege={ids.map((id) => ({ id, titel: "A · B", datum: HEUTE }))} />));
-    expect(auf(["ma:1"])).toBe(true); an(); expect(auf(["ma:1"])).toBe(false); expect(auf(["ma:1", "mb:2"])).toBe(true); expect(auf([])).toBe(true);
+  it("Neu von Mitarbeitern: offen wie immer, mit und ohne die Klappe", () => {
+    const html = (ids) => renderToStaticMarkup(<KraftstoffMaEingang titel="Neu" eintraege={ids.map((id) => ({ id, titel: "A · B", datum: HEUTE }))} />);
+    const aus = html(["ma:1"]); expect(aus).toMatch(/aria-expanded="true"/); an(); expect(html(["ma:1"])).toBe(aus);
   });
 });
 
 it("wann: Tage in Worten", () => { expect(["2026-12-23", "2026-12-24", "2026-12-30", "2026-12-22", "2026-12-17", ""].map((d) => wann(d, HEUTE))).toEqual(["heute", "morgen", "in 7 Tagen", "seit gestern", "seit 6 Tagen", ""]); });
-it("Schirm: « Alles dazu » mit sieben Antworten", () => {
-  an(); const html = renderToStaticMarkup(<ZwillingBefund an rechne={fuhrparkBefund} daten={{ lage: [need({})], heute: HEUTE }} />);
-  expect((html.match(/<dt/g) || []).length).toBe(7); expect(html).toMatch(/Alles dazu/); expect(html).not.toMatch(/Warum\?/);
+it("Schirm: die Karte von heute bleibt gleich, die reiche liegt darunter, zu, mit sieben Antworten", () => {
+  const schirm = () => renderToStaticMarkup(<ZwillingBefund an rechne={fuhrparkBefund0} daten={{ lage: [need({})], heute: HEUTE }} anker="zwilling.fuhrpark" ueber="Zwilling · Fuhrpark" />);
+  const aus = schirm(); an(); const html = schirm(); expect(html.startsWith(aus)).toBe(true); const unten = html.slice(aus.length);
+  expect(unten).toMatch(/^<details class="gu" data-anker="zwilling\.fuhrpark\.info"><summary/); expect((unten.match(/<dt/g) || []).length).toBe(7); expect(unten).toMatch(/Alles dazu/); expect(unten).not.toMatch(/Warum\?/);
 });

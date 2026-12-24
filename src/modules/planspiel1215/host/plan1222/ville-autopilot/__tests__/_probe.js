@@ -32,6 +32,5 @@ export const probe = ({ folge = false } = {}) => ({
     z("k_lohn", { d: "lohn", m: "lohn", verlauf: { ausgefuehrt: 40, korrigiert: 0, fehler: 0, erlaubt: 4 } }), z("k_geld", { d: "geld", m: "finanzen", verlauf: { ausgefuehrt: 40, korrigiert: 0, fehler: 0, erlaubt: 4 } }),
     z("k_info", { art: "signal" })] },
   faelle: { tage: 28, bereiche: { ablaeufe: { losgeschickt: 4, beantwortet: 2, geschlossen: 2, versuche: 6 } } },
-  seit: { an: true, zeilen: [{ id: "k_hoch4", am: "2026-12-10T08:00:00Z", ausgesetzt: false, eigen: null, vorher: 2, ausgefuehrt: 41, korrigiert: 1, fehler: 0 }] },
   regler: { verlauf: [{ art: "autonomie", ziel: "k_hoch4", vorher: { stufe: 2 }, nachher: { stufe: 3 }, grund: null, am: "2026-12-10T08:00:00Z" }, { art: "frist", ziel: "k_hoch4" }] },
 });

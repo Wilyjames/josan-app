@@ -23,6 +23,8 @@ describe("une carte de la file dit depuis quand et ce qui se passe sinon", () =>
     const e = { zustandQuelle: "ereignis", regel: "kette_schritt_wartet", text: "TÜV läuft ab — Erneuerung vorbereiten" };
     expect(titelJetzt(e, JETZT)).toBe("TÜV ist fällig — Erneuerung vorbereiten");
     expect(folgeVon(e)).toBe("Ohne gültigen TÜV darf das Fahrzeug nicht fahren");
+    expect(titelJetzt({ zustandQuelle: "kompass", regel: "schicht_unbestaetigt", text: "Schicht nicht bestätigt", anzahl: 10 }, JETZT)).toBe("Offene Zusagen");   // C2 O5 : 10 Zusagen, pas 10 Schichten
+    expect(titelJetzt({ zustandQuelle: "kompass", regel: "schicht_unbestaetigt", text: "Schicht nicht bestätigt", anzahl: 1 }, JETZT)).toBe("Schicht nicht bestätigt");
     expect(titelJetzt({ zustandQuelle: "kompass", text: "TÜV eines Fahrzeugs läuft ab", frist: "2026-12-17" }, JETZT)).toBe("TÜV eines Fahrzeugs ist abgelaufen");
     expect(regelFuerKarte({ ...e, zustandQuelle: "netz" })).toBe("");
     expect(regelFuerKarte({ ...e, text: "Neuer Auftrag — Baustelle vorbereiten" })).toBe("");

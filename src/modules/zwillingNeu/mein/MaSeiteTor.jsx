@@ -9,7 +9,7 @@ import { geheZu } from "../../zwillingMa/geheZu.js";
 import { NETZ_NICHT_LESBAR } from "../../zwillingMa/quellen.js";
 import { maKetteOhneLohnwort } from "../../zwillingMa/maWortfilter.js";
 import { tagWort } from "../kern/zeit.js";
-import MaSeite from "./MaSeite.jsx";
+import MaSeite from "./MaSeite.jsx"; import { useFreiUngewiss } from "../../ma-design/nichtGeladenStand.js";
 
 /** Ses Schichten à venir, en mots ; plan pas lu : null. */
 // eslint-disable-next-line react-refresh/only-export-components
@@ -21,7 +21,7 @@ export function schichtenVon(daten, name, meId, jetzt = new Date()) {
 const WARTE_MS = 20000;
 export default function MaSeiteTor({ kette, daten, meId, name, onZu = null, jetzt = null, weiteres = null }) {
   const { stand, person, aktiv } = useBeiDirStand(), r = stand && person === meId ? stand : null, sicht = useMemo(() => maKetteOhneLohnwort(kette, { an: true, sicht: "ma" }), [kette]);
-  const schichten = useMemo(() => schichtenVon(daten, name, meId, jetzt || new Date()), [daten, name, meId, jetzt]);
+  const gelesene = useMemo(() => schichtenVon(daten, name, meId, jetzt || new Date()), [daten, name, meId, jetzt]), ungewiss = useFreiUngewiss(daten && daten.weeks), schichten = ungewiss && gelesene && !gelesene.length ? null : gelesene;   // MA-1 24.12 : plan pas lu → jamais « keine Schicht geplant »
   const heute = () => { if (onZu) onZu(); geheZu({ tab: "heute" }); };
   const tun = (z) => { if (!aktiv || !z.tuer) { heute(); return; } if (onZu) onZu(); nachRueck(z.tuer); };   // la feuille rend d'abord son entrée d'historique (EinStand1222.jsx)
   const bereit = !!(r && r.bereit), [zuLange, setZuLange] = useState(false);

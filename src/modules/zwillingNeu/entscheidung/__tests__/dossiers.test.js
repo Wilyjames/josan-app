@@ -11,7 +11,7 @@ describe("les dossiers du bureau", () => {
   });
   it("pas lu n'est pas « rien » ; éteint, sans droit ou pas encore posé : la partie n'est pas montrée", () => {
     expect(dossiersAus(lesung({ dossiers: null }, [{ teil: "dossiers", weil: "fehler" }]))).toBeNull(); expect(dossiersAus(lesung({ dossiers: null }, [{ teil: "dossiers", weil: "kein_recht" }]))).toBeUndefined();
-    expect(dossiersAus({ fehler: true, code: "57014", weil: "fehler" })).toBeNull(); for (const [code, weil] of [["PGRST202", "fehler"], ["55000", "aus"], ["42501", "kein_recht"]]) expect(dossiersAus({ fehler: true, code, weil })).toBeUndefined();
+    expect(dossiersAus({ fehler: true, code: "57014", weil: "fehler" })).toBeNull(); expect(dossiersAus({ fehler: true, code: "", weil: "fehler" })).toBeNull(); /* le réseau ou un 503 n’a pas de code : dit aussi */ for (const [code, weil] of [["PGRST202", "fehler"], ["55000", "aus"], ["42501", "kein_recht"]]) expect(dossiersAus({ fehler: true, code, weil })).toBeUndefined();
     expect(dossiersAus(lesung({ messungen: null }, [{ teil: "messungen", weil: "fehler" }])).gemacht[0].ausgang).toBe("nicht gelesen"); expect(zusammen(null, dossiersAus(lesung()))).toBeNull();
   });
 });

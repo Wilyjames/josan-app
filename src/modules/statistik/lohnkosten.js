@@ -59,7 +59,7 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-12 (41)
+import { sGet, sSet, DEMO, istTeamModus, istVerweigert, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // ST-12 (41)
 import { rechteGeladen, rechteAbonnieren, liveRollen, serverSagtNein } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js"; import { tt } from "../../i18n.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
@@ -413,10 +413,10 @@ export async function lohnkostenLaden(monate = [], { rpc = null, an = lohnkosten
   const ich = verlaufAkteur(), profile = ich ? [ich.drole, ...(Array.isArray(ich.droles) ? ich.droles : [])].filter(Boolean) : [];
   if (profile.length && serverSagtNein(["personalkosten.select", "lohn.select"], profile)) throw new Error("lohnkosten_je_baustelle: " + tt("Keine Berechtigung"));
   const rufe = rpc || (async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args));
-  const out = { ...basis }, antworten = await Promise.all(liste.map((m) => rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() })));   // les mois ensemble (23.12.2026) : l'un derrière l'autre, six mois attendaient six fois le réseau
+  const out = { ...basis }, antworten = await Promise.all(liste.map((m) => vorabRpc("lohnkosten_je_baustelle", REGEL.LOHNKOSTEN, () => rufe("lohnkosten_je_baustelle", { p_monat: m, p_demo: !!istGlobalDemo() }), { warten: true })));   // les mois ensemble (23.12.2026) : l'un derrière l'autre, six mois attendaient six fois le réseau
   for (const [i, m] of liste.entries()) {
     const { data, error } = antworten[i];
-    if (error) throw new Error("lohnkosten_je_baustelle: " + (error.message || String(error)));
+    if (error) throw new Error("lohnkosten_je_baustelle: " + (error.vorab ? tt("Keine Berechtigung") : error.message || String(error)));
     const ag = serverZeilenAgregat(data);
     if (ag) out[m] = ag; else delete out[m];   // « ? » : pas d'agrégat déposé qui parlerait à la place du serveur
   }

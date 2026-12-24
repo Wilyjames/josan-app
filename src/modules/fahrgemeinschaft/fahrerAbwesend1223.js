@@ -64,10 +64,17 @@ const nochOffen = (status) => abwesenheitUnentschieden(status) || clean(status) 
 /** Rouverte puis refusée, annulée ou effacée : aucun accord ne change, mais le passager attend encore la réponse. */
 export const fahrerNachWiederoeffnen = (vorher, nachher) => !!vorher && nochOffen(vorher.status) && !!clean(vorher.entscheidGrund)
   && (!nachher || ["abgelehnt", "storniert"].includes(clean(nachher.status)));
-/** À l'accord d'une absence (« an ») ou à son retrait (« ab »). Ne jette jamais : la décision est déjà écrite. */
+/** Refusée ou annulée, puis remise « → offen » (MA-RECETTE, 23.12) : « Der Fahrer fährt doch » n'est plus vrai, rien n'est décidé. */
+export const fahrerWiederOffen = (vorher, nachher) => !!vorher && !!nachher && ["abgelehnt", "storniert"].includes(clean(vorher.status)) && nochOffen(nachher.status);
+/** À l'accord d'une absence (« an »), à son retrait (« ab ») ou quand un refus est rouvert (« frage »). Ne jette jamais : la décision est déjà écrite. */
 export async function fahrerAbwesendFolge(uebergang, a, { sage = () => {}, liste = null, glocke = null } = {}) {
   if (!fahrerAbwesendAn() || !a || !uebergang) return null;
   try {
+    if (uebergang === "frage") {   // seul un passager à qui l'on a déjà écrit reçoit la suite : sans cloche debout, il n'a jamais rien su et n'apprend rien
+      const n = glocke || await port(); let ersetzt = 0;
+      for (const g of fahrerDochGlocken(a, liste || await fgListe(), undefined, undefined, true)) if (((await n.zurueckziehenAlle([g.id])) || {}).entfernt > 0) { await n.sende(g); ersetzt++; }
+      return { ersetzt };
+    }
     const alle = liste || await fgListe(), l = fahrerAbwesendGlocken(a, alle),
       n = glocke || await port();
     if (!l.length) return { gemeldet: 0 };

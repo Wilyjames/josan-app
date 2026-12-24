@@ -3,7 +3,7 @@
 import { expect } from "vitest";
 import { quelleName } from "../_w1.js";
 import { MOEBEL, vertragFehler } from "../../_vertrag.js";
-const PFLICHT = ["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "innen", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"], DAZU = ["auskunft", "bild", "hand", "kurz", "titel", "unter", "weg"];
+const PFLICHT = ["art", "bedingungen", "frist", "fuenf", "gesten", "grund", "id", "innen", "links", "name", "stufe", "stunden", "tuer", "verantwortlich", "zustand"], DAZU = ["antwortFehlt", "auskunft", "bild", "hand", "kurz", "titel", "unter", "weg"];
 export const HEUTE = "2026-12-16", MO = "2026-12-14", VORHER = "2026-12-07";
 export const BUERO_SICHTEN = ["plan", "ln", "berichte", "projekte", "unbest", "durchfuehrung", "material", "unterkunft", "fahrgemeinschaft", "fzliste", "antr", "fuel", "msgs", "bestaetigungen", "wa"];
 const leer7 = (f) => Array.from({ length: 7 }, (_, d) => f(d));

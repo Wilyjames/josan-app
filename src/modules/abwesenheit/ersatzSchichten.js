@@ -2,12 +2,31 @@
 import { clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { geplanteSchicht } from "../../lib/woche.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+/** La ligne de la personne dans la Schicht (la Ersatzkette la demande) ; null si elle n'est pas sûre. */
+const zeile = (w, e, name) => { const l = ((w && w.blocks && w.blocks[e.block] && w.blocks[e.block].pers) || []).map((p, i) => (p && p.perDay && p.perDay[e.tag] && gleicherName(p.perDay[e.tag].gemeldet, name) ? i : -1)).filter((i) => i >= 0); return l.length === 1 ? l[0] : null; };
 
 export function offeneErsatzSchichten({ antrag, einsaetze = [], wochen = [], heute = heuteIso() }) {
   const von = clean(antrag && antrag.von).slice(0, 10), bis = clean((antrag && (antrag.bis || antrag.von)) || "").slice(0, 10);
   if (!von || !bis || bis < heute) return [];
   return einsaetze.filter((e) => e && geplanteSchicht(e) && gleicherName(e.name, antrag.name))
-    .map((e) => ({ datum: isoDay(dayDate(e.monday, e.tag)) || "", tag: e.tag, bi: e.block, weekTag: (wochen[e.wi] || {}).tag || null, baustelle: clean(e.baustelle), uhrzeit: clean(e.uhrzeit) }))
+    .map((e) => ({ datum: isoDay(dayDate(e.monday, e.tag)) || "", tag: e.tag, bi: e.block, pi: zeile(wochen[e.wi], e, antrag.name), weekTag: (wochen[e.wi] || {}).tag || null, baustelle: clean(e.baustelle), uhrzeit: clean(e.uhrzeit) }))
     .filter((s) => s.datum >= von && s.datum <= bis && s.datum >= heute && s.weekTag)
+    .sort((a, b) => a.datum.localeCompare(b.datum) || a.uhrzeit.localeCompare(b.uhrzeit));
+}
+
+// Z5 (23.12.2026) — joué à 05:15 : après « Ja, bestätigen », la ligne à remplacer passait tout en bas, sous « Genehmigt », et
+// « Ersatz suchen » n'ouvrait que la Baustelle. Clé `antraege:ersatz_oben_1223` (AUS sinon) : heute und morgen zuerst, ganz oben.
+export const ERSATZ_OBEN_SCHALTER = "antraege:ersatz_oben_1223";
+export const ersatzObenAn = () => { try { return schalterAn(ERSATZ_OBEN_SCHALTER) === true; } catch { return false; } };
+/** Où mène « Ersatz suchen ». Clé AN et absence confirmée : la Ersatzkette de cette Schicht ; sinon la Baustelle, comme hier (la Kette refuse une absence pas confirmée). */
+export const ersatzZiel = (antrag, s) => ({ view: "plan", weekTag: s.weekTag, bi: s.bi, ...(s.pi != null && antrag && antrag.status === "genehmigt" && ersatzObenAn() ? { ersatz: { d: s.tag, pi: s.pi } } : {}) });
+/** Les Schichten d'aujourd'hui et de demain qu'un absent confirmé tient encore, la première d'abord : [{ antrag, ...schicht }]. */
+export function ersatzDringend({ antraege, einsaetze = [], wochen = [], heute = heuteIso() }) {
+  const m = new Date(`${heute}T12:00:00`); m.setDate(m.getDate() + 1); const morgen = isoDay(m), vu = new Set();
+  return (Array.isArray(antraege) ? antraege : []).filter((a) => a && (a.typ === "krank" || a.typ === "urlaub") && a.status === "genehmigt")
+    .flatMap((antrag) => offeneErsatzSchichten({ antrag, einsaetze, wochen, heute }).filter((s) => s.datum <= morgen).map((s) => ({ ...s, antrag })))
+    .filter((s) => { const k = `${s.weekTag}|${s.bi}|${s.tag}|${s.pi}|${s.antrag.name}`; return vu.has(k) ? false : vu.add(k); })
     .sort((a, b) => a.datum.localeCompare(b.datum) || a.uhrzeit.localeCompare(b.uhrzeit));
 }

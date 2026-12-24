@@ -94,7 +94,7 @@ export function ReglerZeile({ lage, regler: r, knapp = false }) {
           <div className="e22-vorschlag"><p><b>Der Zwilling schlägt vor: {r.empfohlen.text}.</b> {r.empfohlen.warum}</p><Knopf data-e22-vorschlag onClick={() => waehlen(r.empfohlen.wert)}>Vorschlag nehmen</Knopf></div>
         ) : null}
       {neu && !knapp ? <Wirkung w={Z.wirkung[r.id]} /> : null}
-      {neu && r.grundNoetig ? <label className="e22-grund" htmlFor={grundId}>Grund<input id={grundId} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}
+      {neu && r.grundNoetig ? <label className="e22-grund" htmlFor={grundId}>Grund (freiwillig)<input id={grundId} type="text" autoComplete="off" maxLength={GRUND_MAX} value={Z.grund[r.id] ?? r.grundVorschlag ?? ""} onChange={(e) => lage.grundSetzen(r.id, e.target.value)} /></label> : null}
       {Z.fehler[r.id] ? <p className="e22-fehler" role="alert">{Z.fehler[r.id]}</p> : null}
     </li>
   );

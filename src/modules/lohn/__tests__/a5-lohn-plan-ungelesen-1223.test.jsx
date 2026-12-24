@@ -26,5 +26,11 @@ it("le plan manquant ferme l'export et l'Abschluss ; une semaine qui n'est pas d
 });
 it("les Bestätigungen, la fiche et les taux comptent aussi ; l'écran branche la garde sur export, Freigabe et Abschluss", () => {
   for (const k of ["app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]) expect(LOHN_QUELLEN).toContain(k);
-  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planKw: planFehlt ?"); expect(L).toContain("if (planFehlt && abzugGesperrt()) return;"); expect(L).toContain("sperre={abzugSperre || (planFrueher ?");
+  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"); expect(L).toContain("azk: azkSperre, planFehlt, planKw: planFehlt ?"); expect(L).toContain('"freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; } if (abzugGesperrt()) return;'); expect(L).toContain("sperre={abzugSperre || (planFrueher ?");
+});
+it("24.12 (B5.4) : tant que les absences se lisent, ni Export ni Freigabe ne partent avec un montant sans elles", () => {
+  expect(lohnSperreVon({ laedt: true })).toMatchObject({ art: "laedt", text: "Lohn-Grundlagen werden geladen — gleich noch einmal versuchen." });
+  const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8");
+  expect(L).toContain("const grundlageLaedt = antraegeQ.isLoading || vwQ.isLoading;"); expect(L).toContain("lohnSperreVon({ laedt: grundlageLaedt,");
+  expect(L).toContain("!abzugGesperrt() && planTor(\"Lohn-Freigabe für alle\")");   // « Alle prüfbaren freigeben » : la même porte
 });

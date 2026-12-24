@@ -24,10 +24,11 @@ import { rechnerNeu, VERDECKT } from "./kosten.js";
 import { stilSetzen } from "./stil.js";
 import { quelleNeu } from "./quelle.js";
 import { ohneMedizin } from "./privat.js";
+import { zeigen, sucheVon } from "../kern/zeigen.js";
 import { geldSicht, imMeinZwilling, uebergeben, zeitText, profilJetzt, zielOeffnen } from "./anschluss.js";
 
 const GesteBlatt = faul(() => import("../../planspielFassung/geste/GesteEmpfang.jsx").then((m) => ({ default: m.GesteBlatt })));
-/** La paie : lue seulement pour qui a l'écran Lohn dans son menu (LohnTeil juge encore), et au toucher : le calcul du mois bloque un téléphone lent jusqu'à 0,7 s. */
+/** La paie : lue seulement pour qui a l'écran Lohn dans son menu (LohnTeil juge encore), et après les décisions du plan : la page montre d'abord ce qui presse. */
 const LohnTeil = faul(() => import("./lohn/LohnTeil.jsx"));
 const LEITUNG = ["chefin", "master"];
 const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassungGesteAn(), hier: imMeinZwilling, uebergeben, oeffnen: zielOeffnen, geld: geldSicht, Blatt: GesteBlatt };
@@ -51,8 +52,10 @@ function useNehmen({ p, profil, gelesen, jetzt, nachJa }) {
     if (!r || !r.ok) return "Diesen Weg kann die App nicht selbst eintragen. Bitte im Wochenplan einteilen.";
     return () => { getan.current = false; setSatz(""); if (p.hier()) setWahl(r.wahl); else if (!p.uebergeben(m)) setSatz(tt("Die Liste ließ sich nicht öffnen. Bitte noch einmal versuchen.")); };
   };
-  const ziel = (z) => { if (!p.oeffnen(z, wt)) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
-  const lohn = (z, goto) => { if ((goto ? goto(z.view, z) : p.oeffnen({ ziel: `/?ort=%2F${z.view}` }, wt)) === false) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); };
+  const wo = () => (globalThis.location ? globalThis.location.pathname : null);
+  // l'écran ouvert montre la chose du Fall (véhicule, Baustelle, personne) ; un Kasten du Wochenplan s'ouvre déjà de lui-même
+  const ziel = (z, e = null) => { const von = wo(); if (!p.oeffnen(z, wt)) return setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); const selbst = /kasten-\d/.test(decodeURIComponent(z.ziel || "")); if (von) zeigen(selbst || !e ? [] : sucheVon({ was: e.titel, wo: (/^([^:]{2,60}): \S/.exec(e.titel) || [])[1] || "", person: e.person }), { von, anker: selbst }); };
+  const lohn = (z, goto, f = null) => { const von = wo(); if ((goto ? goto(z.view, z) : p.oeffnen({ ziel: `/?ort=%2F${z.view}` }, wt)) === false) setSatz(tt("Dieser Schirm ist für dein Profil nicht offen.")); else if (von) { const erster = z.name || String((f && f.wer) || "").split(/, | und /)[0]; zeigen(erster && !z.anker ? [erster] : [], { stelle: z.anker || null, von }); } };   // l'écran Lohn se charge après le clic : sa ligne (la première personne nommée) vient sous les yeux quand elle est là
   const zu = () => { setWahl(null); if (getan.current) nachJa(); };   // la sonnette le dirait aussi ; ici la personne attend le résultat
   return { nehmen, ziel, lohn, meldung: satz ? <p role="status" className="zne-ruhe" data-anker="zne.meldung">{satz}</p> : null,
     blatt: wahl ? <Suspense fallback={null}><p.Blatt wahl={wahl} onZu={zu} onStand={(st, text) => { getan.current = true; setSatz(text || ""); }} /></Suspense> : null };
@@ -75,6 +78,7 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), [lohn, setLohn] = useState(false), jetzt = useMinute(p);
   useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
   const B = bild || {}, gelesen = B.gelesen || null, stand = useStand({ ...B, profil, jetzt });
+  const fertig = stand !== undefined; useEffect(() => { if (!fertig) return undefined; const t = setTimeout(() => setLohn(true), 0); return () => clearTimeout(t); }, [fertig]);   // la paie passe après l'affichage des décisions, et reste
   const dossiers = useMemo(() => dossiersAus(B.DOSSIERS, { zeit: zeitText }), [B.DOSSIERS]);
   const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? zusammen(entschieden(B.ENTSCHIEDEN, { zeit: zeitText }), dossiers) : undefined), [B.ENTSCHIEDEN, dossiers, profil]);
   const N = useNehmen({ p, profil, gelesen, jetzt, nachJa: () => { if (Q.current) Q.current.neu(); } });
@@ -82,7 +86,7 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
     <>
       {N.meldung}
       <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} standUm={gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
-      {ansichtenVon(profil).includes("lohnauto") && !NUR_SUIVI_ROLLEN.includes(profil) ? <details className="zne-mehr" data-anker="zne.lohn-auf" onToggle={(ev) => { if (ev.currentTarget.open) setLohn(true); }}><summary>{tt("Entscheidungen im Lohn")}</summary>{lohn ? <Suspense fallback={<p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>}><LohnTeil profil={profil} onZiel={(z) => N.lohn(z, goto)} /></Suspense> : null}</details> : null}
+      {ansichtenVon(profil).includes("lohnauto") && !NUR_SUIVI_ROLLEN.includes(profil) ? <div className="zne-lohn-auf" data-anker="zne.lohn-auf">{lohn ? <Suspense fallback={<p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>}><LohnTeil profil={profil} onZiel={(z, f) => N.lohn(z, goto, f)} /></Suspense> : null}</div> : null}
       {weiteres && ansichtenVon(profil).includes("gfcockpit") ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>

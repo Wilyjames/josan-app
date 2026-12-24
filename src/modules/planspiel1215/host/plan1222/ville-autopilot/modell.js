@@ -10,7 +10,7 @@ import { zeitDe, datumDe, mehrzahl, dauerDe } from "../motor/_form.js";
 import { laufModell } from "../motor/lauf.js";
 import { linkAdresse } from "../../../../../lib/navigation/adresse.js";
 import { spurenVon, jeTag, amTag, TAGE } from "./spuren.js";
-import { aufstiegModell, seitAenderung, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
+import { aufstiegModell, stufenVerlauf, verlaufText, STUFE_WORT } from "./aufstieg.js";
 import { wacheModell } from "./wache.js";
 import { geradeVon } from "./gerade.js";
 import { zahlenVon } from "./zahlen.js";
@@ -45,7 +45,7 @@ function objektVon(k, raum, l, jetzt, vielen) {
       { frage: "Mit welchem Ergebnis?", antwort: s.ergebnis ? [`${s.ergebnis.wort}.`, ...(n > 1 ? [`${geprueft} von ${n} mit Nachweis.`] : [])] : s.art === "getan" ? ["nicht gelesen"] : s.art === "steckt" || s.art === "fehler" ? [s.grund.replace(/\.?$/, ".")] : ["Noch keines."] },
       { frage: n > LETZTE ? `Die letzten ${LETZTE} von ${n} Malen` : "Wann?", antwort: l.slice(0, LETZTE).map((x) => `${x.zeit == null ? "Zeit nicht gelesen" : zeitDe(x.zeit)}: ${x.ergebnis ? x.ergebnis.wort : x.grund ? x.grund.replace(/\.$/, "") : "wartet"}`) },
     ],
-    gesten: [s.art === "offen" || (s.art === "wartet" && !s.vorbei) ? { id: "entscheiden", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Zwilling“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
+    gesten: [s.art === "offen" || (s.art === "wartet" && !s.vorbei) ? { id: "entscheiden", name: "In „Mein Überblick“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Überblick“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
 }
 
 const wort = (n) => STUFE_WORT[n] || "nicht gelesen";
@@ -59,7 +59,7 @@ function stufeObjekt(x, regler) {
     fragen: [
       { frage: hoch ? "Was ändert sich?" : runter ? "Warum eine Stufe tiefer?" : "Was fehlt noch?", antwort: hoch ? [`Bisher: ${wort(x.stufe)}.`, `Künftig: ${wort(x.ziel)}.`] : runter ? [`Der Verlauf trägt Stufe ${x.stufe} nicht: ${verlaufText(v)}.`, `Künftig: ${wort(x.ziel)}.`] : fehlt.map((b) => `${b.name}: ${b.text}.`) },
       { frage: "Was zeigt der Verlauf?", antwort: [`${verlaufText(v)}.`] },
-      { frage: "Wer hat die Stufe zuletzt geändert?", antwort: alt == null ? ["nicht gelesen"] : alt.length ? alt.slice(0, 3).map((a) => `${datumDe(a.am)}: Stufe ${a.von ?? "?"} → ${a.nach ?? "wie der Bereich"}${a.wieBereich ? ", wie der Bereich" : a.ausgesetzt ? ", ausgesetzt" : ""}${a.grund ? ` (${a.grund})` : ""}`) : [x.gesetzt ? "Einzeln eingestellt. Der Tag steht nicht unter den letzten 40 Änderungen." : "Niemand einzeln: Sie folgt dem Bereich."] },
+      { frage: "Wer hat die Stufe zuletzt geändert?", antwort: alt == null ? ["nicht gelesen"] : alt.length ? alt.slice(0, 3).map((a) => `${datumDe(a.am)}: Stufe ${a.von ?? "?"} → ${a.nach ?? "wie der Bereich"}${a.wieBereich ? ", wie der Bereich" : ""}${a.grund ? ` (${a.grund})` : ""}`) : [x.gesetzt ? "Einzeln eingestellt. Der Tag steht nicht unter den letzten 40 Änderungen." : "Niemand einzeln: Sie folgt dem Bereich."] },
       ...(x.ort ? [{ frage: "Wo in der App?", antwort: [x.ort] }] : []),
     ],
     gesten: [{ id: "regler", name: "Alle Stufen ansehen", ziel: linkAdresse("/zwilling_regler") }] };
@@ -68,7 +68,7 @@ function stufeObjekt(x, regler) {
 const satzZahl = (z) => (!z ? null : [mehrzahl(z.getan, "Aktion", "Aktionen"), z.faelle < z.getan ? ` in ${mehrzahl(z.faelle, "Fall", "Fällen")}` : ""].join(""));
 /** @returns { lauf, tage, zahl, aufstieg, faelle, haus } ; `haus` = le modèle à dessiner (Ansicht1222). */
 export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = null } = {}) {
-  const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), seit = seitAenderung(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich, seit });
+  const { bereich, titel } = ort, S = spurenVon(q, { jetzt, bereich }), lauf = laufModell(q, { jetzt }), A = aufstiegModell(q.autonomie, { bereich });
   const alle = S.spuren || [], LAEUFT = new Set(["offen", "wartet"]), hier = tag ? alle.filter((s) => LAEUFT.has(s.art) || amTag(s, tag)) : alle;
   const gruppen = new Map();
   for (const s of hier) { const r = raumVon(s); if (!r) continue; const k = `${r}|${s.von}|${s.ablauf}|${s.was}|${s.schritt || ""}|${s.art}|${s.art === "getan" ? "" : s.grund || ""}${s.art === "offen" ? `|${s.id}` : ""}`; const g = gruppen.get(k); if (g) g.l.push(s); else gruppen.set(k, { raum: r, l: [s] }); }
@@ -87,14 +87,13 @@ export function autopilotModell(q = {}, { jetzt, ort, tag = null, gelesenAm = nu
     bereich === "geld" ? "Geld: Die Stufen bleiben, wie sie sind. Belege gehen nur nach deiner Prüfung an Lexoffice." : null,
     S.lohn ? `${mehrzahl(S.lohn, "Schritt betrifft", "Schritte betreffen")} den Lohn. Sie werden hier nur gezählt.` : null,
     A.zahl && A.zahl.ungemessen ? `${mehrzahl(A.zahl.ungemessen, "Aktion hat", "Aktionen haben")} in ${TAGE} Tagen keinen gemessenen Verlauf: Ihre Stufe bleibt.` : null,
-    A.zahl && A.zahl.neu ? `${mehrzahl(A.zahl.neu, "Aktion wurde", "Aktionen wurden")} neu eingestellt: Ein anderer Vorschlag kommt erst nach neuen Messungen.` : null,
     S.gekuerzt ? "Von den Aufträgen sind nur die letzten 200 gelesen." : null,
   ].filter(Boolean);
   // un seul domaine montré et rien n'y attend : dire où les autres attendent, sinon « Kein Vorschlag offen » contredit la ville
   const anderswo = bereich && !hier.some((s) => s.art === "offen") ? (spurenVon(q, { jetzt }).spuren || []).filter((s) => s.art === "offen").length : 0;
   const raeume = anderswo ? RAEUME.map((r) => (r.id === "vorschlag" ? { ...r, leer: `Hier kein Vorschlag offen, in anderen Bereichen ${anderswo}` } : r)) : RAEUME;
   const stufen = raeume.map((r) => (r.id !== "stufe" ? (!S.spuren || teil ? { ...r, leer: S.spuren ? "nur zum Teil gelesen" : "nicht gelesen" } : r) : !A.gelesen ? { ...r, leer: "nicht gelesen" } : bereich === "geld" ? { ...r, leer: "Stufen bleiben fest" } : r));
-  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm, ausgesetzt: A.ausgesetzt, darfStufe: A.darf, seitUnklar: q.seit === null && A.darf }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
+  return { wache: wacheModell({ S, lauf, seite: q.seite, bereich, jetzt, gelesenAm }), gerade: geradeVon(S, q, { jetzt }), zahlen: zahlenVon(S, { bereich }), S,
     lauf, tage: jeTag(S.spuren, jetzt), teil, zahl, aufstieg: A, haus: { frage: "Was hat der Autopilot getan, und was kam dabei heraus?", antwort, achse: { art: "fluss", stufen }, objekte, nichtGelesen, hinweise,
     ort: { schluessel: `autopilot:${ort.ort}`, titel, von: { titel: "Vorschläge", ziel: "org.vorschlag" }, nach: { titel: "Gedächtnis", ziel: "org.gedaechtnis" } } } };
 }

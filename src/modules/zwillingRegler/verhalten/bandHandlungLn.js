@@ -18,7 +18,7 @@
 //  déjà affiché sur un téléphone ne se rappelle pas ; la Glocke disparaît de l'app.
 //  Imports du module chargés à l'appel seulement (bandHandeln.js reste pur à l'import).
 // ============================================================
-import { bandKontextHolen } from "./bandKontext.js";
+import { bandKontextHolen } from "./bandKontext.js"; import { messungJetzt } from "../../zwillingZustand/zustand.js";
 
 export const LN_UNTERSCHRIFT_REGEL = "ln_unterschrift_fehlt";
 export const LN_UNTERSCHRIFT_KATALOG = "ebf8ef5cfe";
@@ -95,13 +95,20 @@ export const LN_FEHLT_REGEL = "ln_fehlt";
 export const LN_FEHLT_KATALOG = "ba5bb34441";
 export const LN_FEHLT_GRUND = "Vom Zwilling angefordert — mit Rückgängig zurückgenommen";
 
+/** Ce navigateur a mesuré les Schichten une par une, et celle-ci n'est plus sans LN. Pas mesuré, ou seulement un total : false (comme avant). */
+export function hierSchonDa(fakt, messung = messungJetzt()) {
+  if (!fakt || !fakt.sid || !messung || !(messung.gemessen || []).includes(LN_FEHLT_REGEL)) return false;
+  const hier = (messung.fakten || []).filter((f) => f && f.regel === LN_FEHLT_REGEL);
+  return !hier.some((f) => /:gesamt$/.test(String(f.id)) || (f.daten && f.daten.sid === fakt.sid));
+}
 export const LN_FEHLT = Object.freeze({
   views: Object.freeze(["ln"]),
   katalog_id: LN_FEHLT_KATALOG,
   quelle: "src/modules/ln/anfrageRepository.js",
   text: "Leistungsnachweis bei den Zuständigen angefordert",
   grenze: "Rückgängig schließt die Anforderung und entfernt die Glocke in der App; eine Push-Nachricht, die schon angezeigt wurde, lässt sich nicht zurückholen.",
-  bereit: (fakt, view) => bandKontextHolen(view, LN_FEHLT_REGEL, fakt),
+  // 24.12 : la file garde un moment le « LN fehlt » d'un autre compte ; ce navigateur a lu les LN lui-même et ne le voit plus → rien ne part
+  bereit: (fakt, view) => (hierSchonDa(fakt) ? null : bandKontextHolen(view, LN_FEHLT_REGEL, fakt)),
   async schreiben(fakt, ctx = {}) {
     const e = bandKontextHolen(ctx.view, LN_FEHLT_REGEL, fakt);
     if (!e || !e.box || !e.box.key || typeof e.anfordern !== "function") throw new Error("ohne_kontext");

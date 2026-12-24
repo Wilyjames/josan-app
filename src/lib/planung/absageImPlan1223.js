@@ -16,7 +16,7 @@ import { absageOffen, DOCH_KOPF } from "../../modules/maHeute/tagesStand.js";
 export const ABSAGE_IM_PLAN = "planung:absage_im_plan_1223";
 export const absageImPlanAn = () => { try { return schalterAn(ABSAGE_IM_PLAN) === true; } catch { return false; } };
 
-const NIE = Object.assign(() => null, { gibt: false, zelle: () => null });
+const NIE = Object.assign(() => null, { gibt: false, zelle: () => null, statusMap: null });
 /** Le jour comme le message l'écrit : « 23.12.26 » ou « 23.12.2026 » (deux réglages de la maison). */
 const tagTexte = (dd) => { const t = dateLabel(dd), m = /^(\d{2}\.\d{2}\.)(\d{4}|\d{2})$/.exec(t); return m ? [m[1] + m[2].slice(-2), `${m[1]}${dd.getFullYear()}`] : t ? [t] : []; };
 
@@ -37,5 +37,13 @@ export function absagePruefer({ msgs = null, week = null, statusMap = null, maId
     const p = (((week.blocks || [])[bi] || {}).pers || [])[pi], z = effektiveZelle(p && p.perDay && p.perDay[d]);
     return z.name ? pruefe({ name: z.name, maId: z.maId }, bi, d, pi) : null;
   };
-  return Object.assign(pruefe, { gibt: true, zelle });
+  // Pour les comptes (« 12/15 Leute bestätigt », les heures) : la même carte des réponses, où une Absage n'est plus une confirmation.
+  let karte = null;
+  if (statusMap && typeof statusMap.forEach === "function") {
+    karte = new Map(statusMap);
+    (week.blocks || []).forEach((b, bi) => ((b && b.pers) || []).forEach((p, pi) => ((p && p.perDay) || []).forEach((_, d) => {
+      const id = `${week.tag}_${bi}_${d}_${pi}`, s = karte.get(id); if (s && s.st === "bestaetigt" && zelle(bi, d, pi)) karte.set(id, { ...s, st: "abgesagt" });
+    })));
+  }
+  return Object.assign(pruefe, { gibt: true, zelle, statusMap: karte });
 }

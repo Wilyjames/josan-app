@@ -84,6 +84,8 @@
 .zn-rolle .zn-zeile-text{padding:0}
 .zn-rolle .zn-zeile-text strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:var(--fs-md);line-height:1.28;font-weight:620;letter-spacing:-.008em;overflow-wrap:anywhere;hyphens:auto}
 .zn-rolle .zn-zeile-text small{margin-top:.125rem;line-height:1.35}
+/* am Telefon höchstens 56 px, auch wenn der Titel zwei Zeilen braucht (Chef, 23.12., 19:40): nichts abgeschnitten, nur dichter */
+@media(max-width:47.99rem){.zn-rolle .zn-zeile{padding-block:.0625rem}.zn-rolle .zn-zeile-text strong{line-height:1.15}.zn-rolle .zn-zeile-text small{margin-top:0;line-height:1.2}}
 .zn-rolle .zn-zeile>.zn-knopf{min-width:5.75rem;border-color:var(--zn-linie);border-radius:.625rem;background:var(--zn-flaeche);color:var(--zn-taste-tinte);font-weight:600}
 .zn-rolle .zn-zeile>.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf);background:var(--zn-knopf);color:var(--zn-knopf-tinte)}
 .zn-rolle .zn-zwischen{position:sticky;top:0;z-index:1;margin:0;padding:.625rem 1rem .3125rem;background:var(--zn-flaeche);font-size:var(--fs-sm);line-height:1.3;font-weight:620;color:var(--zn-gold)}
@@ -99,6 +101,8 @@
 .zn-zu>summary>span{align-self:end;font-size:var(--fs-md);line-height:1.25;font-weight:620;letter-spacing:-.008em}
 .zn-zu>summary>span:last-child{grid-row:1/3;align-self:center}
 .zn-zu>summary>small{grid-column:2;align-self:start;max-width:none;margin:.125rem 0 0;line-height:1.3;font-weight:460;text-align:start}
+/* QM-Übersicht : ces volets n ont pas de symbole ; le nombre va sous le titre, comme ailleurs, au lieu de se couper à côté (« 1 / Fall » à 360) */
+[data-schirm=qm] .zn-zu>summary>:is(span,small){grid-column:1/3}
 .zn-zu>summary>small[data-wartet]{font-weight:620;color:var(--zn-gold)}
 .zn-zu>summary::after{content:"";grid-column:3;grid-row:1/3;width:.5rem;height:.5rem;margin-inline-end:.25rem;border:solid var(--zn-leise);border-width:0 .125rem .125rem 0;border-radius:.0625rem;transform:rotate(-45deg)}
 .zn-zu[open]>summary::after{transform:rotate(45deg)}
@@ -125,3 +129,4 @@
 .zn-zu[open]{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.zn-rolle .zn-zeile,.zn-zu{transition:none}}
+@media(max-width:47.99rem){.zn-zu+.zn-zu,.zn-zu{padding-block:0}.shell .content .zn .zn-zu.zn-zu>summary{padding-block:.375rem}}   /* 56 au plus, pas 60 : la règle commune des résumés au doigt (styles.js) ajoutait sa marge à deux lignes de texte */

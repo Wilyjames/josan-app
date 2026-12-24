@@ -31,7 +31,7 @@
 //  LES ANCRES. Chaque zone et chaque geste porte un `data-anker` stable ;
 //  la liste et la recette sont dans le rapport (registre F7).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -274,7 +274,7 @@ export default function MaterialLageVerbrauch({
 
       {!bilanz.zeilen.length && (
         <div className="empty mlv-leer" data-anker="mlv-leer">
-          {tt("Für diese Schicht ist kein Material geplant und keine Bewegung erfasst.")}
+          {tt(leerSatz("Für diese Schicht ist kein Material geplant und keine Bewegung erfasst.", QUELLE.material))}
         </div>
       )}
 

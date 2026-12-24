@@ -44,13 +44,13 @@ export const FOKUS_PREMIUM_CSS = `
 .tb-mzf .tb-wbl-grund{display:inline-flex;align-items:center;min-width:0;max-width:100%;min-height:26px;padding:0 var(--tbd-s2);box-sizing:border-box;border-radius:999px;background:var(--tbd-gold-blass);color:var(--tbd-gold-tief);font-size:var(--tbd-t-xs);font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-mzf .tb-wbl-grund[data-vertretung]{background:var(--tbd-info-fl);color:var(--tbd-info)}
 .tb-mzf .tb-wbl-faden{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s1) var(--tbd-s3);min-width:0}
-.tb-mzf .tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-mzf .tb-wbl-ablauf{min-width:0;max-width:100%;font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-body);overflow-wrap:break-word}
 .tb-mzf .tb-wbl-schritte{display:flex;align-items:center;gap:var(--tbd-s2);min-width:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tb-mzf .tb-wbl-punkte{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none;min-width:0;flex:none}
 .tb-mzf .tb-wbl-punkte>li{flex:none;width:16px;height:6px;border-radius:999px;background:var(--tbd-line-weich)}
 .tb-mzf .tb-wbl-punkte>li[data-stand=fertig]{background:color-mix(in oklab,var(--tbd-gold) 55%,var(--tbd-line-weich))}
 .tb-mzf .tb-wbl-punkte>li[data-stand=jetzt]{width:24px;background:var(--tbd-gold)}
-.tb-mzf .tb-wbl-titel{margin:0;font-size:var(--tbd-t-md);font-weight:650;line-height:1.4;color:var(--tbd-ink);overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tb-mzf .tb-wbl-titel{margin:0;font-size:var(--tbd-t-md);font-weight:650;line-height:1.4;color:var(--tbd-ink);overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .tb-mzf .tb-wbl-meta{margin:0;min-width:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-mzf .tb-wbl-fuss{grid-area:fuss;display:flex;align-items:center;gap:var(--tbd-s2);min-width:0;padding-top:var(--tbd-s3);border-top:1px solid var(--tbd-line-weich)}
 .tb-mzf .tb-wbl-fuss>.tb-mzf-aktion{flex:1 1 auto;margin-left:0;min-width:0}

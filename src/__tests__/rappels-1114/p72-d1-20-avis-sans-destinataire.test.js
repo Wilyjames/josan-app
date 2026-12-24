@@ -33,6 +33,7 @@ import { tagSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandNehmen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 
 const TMP = mkdtempSync(join(tmpdir(), "d1-ohne-empfaenger-"));
 const AUS = join(TMP, "drehbuch");
@@ -126,6 +127,9 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
       appels.sendeAlle += 1;
       try { return await vraiSendeAlle(l); } catch (e) { refus.push(String(e && e.message)); throw e; }
     };
+    // 23.12.2026 : depuis bc3e603810f, une cloche émise AVANT que app_config soit lue attend dans la file de l'appareil (il lui faut un
+    //  compte et un navigateur). Le jour joué est celui d'une équipe dont les réglages sont lus : on pose la carte, vide (magasin « kv »).
+    _readFromFuerBank({});
     await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS });
     notificationsRepository.sende = vraiSende;
     notificationsRepository.sendeAlle = vraiSendeAlle;

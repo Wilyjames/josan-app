@@ -61,6 +61,7 @@ const formen = async () => q("select p.proname, l.lanname, p.provolatile, p.pros
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
+  await db.exec(lies("supabase/rollback/20261223636000_netz_schutz_urteil_behalten_1223_inverse.sql"));   // 636000 est posée après : son retour d'abord
   for (const i of [...INV].reverse()) await db.exec(i);
   BASIS = (await q("select value from public.app_config where key = 'read_from'"))[0].value;
   await db.exec("alter table public.tagesbericht_ablaeufe disable trigger user");

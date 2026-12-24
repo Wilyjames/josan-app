@@ -7,12 +7,12 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
+import { leerSatz, zahlOderStrich, zahlenUngewiss } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import InfoLage from "./InfoLage.jsx"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
+import InfoLage from "./InfoLage.jsx"; import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { SPALTEN_WORT, NICHT_GELESEN, fehltSpalte, ohneText } from "../quellenGelesen1224.js"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -187,6 +187,8 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       // unique (`logic.js#kraftstoffModusInfo`), jamais d'une quatrième
       // copie ; le régime qualifie ici TOUTES les semaines qui versent, ce
       // cockpit ne filtrant aucune période (comme le cockpit du patron).
+      for (const k of z.ohne || [])   // 24.12. : nicht gelesen ist ein Mangel der Daten, keine 0
+        f.push({ text: `${tt(SPALTEN_WORT[k])} ${tt(NICHT_GELESEN)}`, gewicht: k === "lohn" ? 6 : k === "kraftstoff" ? 1 : 3 });
       if (z.kraftstoff > 0 && !echt.has(z.baustelle))
         f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege")
           + (kraftstoffModus ? " · " + kraftstoffModusWort(kraftstoffModus) : ""), gewicht: 1 });
@@ -233,6 +235,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   // une absorption silencieuse.
   const doppel = useMemo(() => doppelVerdacht(ctx.st.alleKosten || []), [ctx.st.alleKosten]);
 
+  const quelleFehlt = !!(res.summe && (res.summe.ohne || []).some((k) => k !== "lohn"));   // 24.12. : aus einer Rechnung mit Lücke geht keine Glocke an andere Profile
   const automatik = useAutomatikDarf();   // §P — (23.12 : pas avant que les réglages soient lus) chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
   useEffect(() => { if (!automatik) return;
@@ -240,7 +243,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
     const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
-    for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
+    for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data, quelleFehlt ? undefined : true).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
         lot.push({
           id: `stat-alarm:${drole}:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
@@ -250,7 +253,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
         }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme, qE.data, qR.data, automatik]);
+  }, [alarme, qE.data, qR.data, automatik, quelleFehlt]);
 
   const regelnSpeichern = async () => {
     try {
@@ -349,10 +352,10 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
-      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
+      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-            <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>
+            <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""})</span></div>
           <div className="sec-b">
             {alarme.map((a, i) => {
               const ziel = alarmZiel(a.baustelle);
@@ -388,7 +391,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
-          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {zahlOderStrich(pilot.kennzahlen.rot)} · 🟠 {zahlOderStrich(pilot.kennzahlen.orange)} · ⚪ {zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢 {zahlOderStrich(pilot.kennzahlen.gruen)}</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {zahlOderStrich(pilot.kennzahlen.rot)} · 🟠 {zahlOderStrich(pilot.kennzahlen.orange)} · ⚪ {zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢 {zahlOderStrich(pilot.kennzahlen.gruen)}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
             <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
@@ -415,11 +418,11 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
                   <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
-                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
-                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}<Ohne von={r} /></td>
+                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}<Ohne von={r} /></td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}{r.marge != null ? <Ohne von={r} /> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose bis Projektende")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
-                    {r.prognose ? euro(r.prognose.ergebnis) : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
+                    {r.prognose ? <>{euro(r.prognose.ergebnis)}<Ohne von={r} /></> : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
                   <td data-lbl={tt("Status")}><Hinweis mausDurch={fuenfMaengelAn()} className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
                     title={r.status.gruende.join(" · ")}>
                     {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</Hinweis></td>
@@ -457,7 +460,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                 <span>🟢 {tt("Grün ab Marge")}: <b>{prozent(regeln.margeGruen)}</b></span>
                 <span>🟠 {tt("Orange ab Marge")}: <b>{prozent(regeln.margeOrange)}</b></span>
                 <span>📊 {tt("Qualitäts-Schwelle")}: <b>{regeln.qualitaetMin + " %"}</b></span>
-                <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? tt("keine")
+                <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? (zahlenUngewiss() ? "–" : tt("keine"))
                   : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
                     : regeln.verwaltungMethode === "je_schicht" ? euro(regeln.verwaltungWert) + " " + tt("je Schicht")
                       : euro(regeln.verwaltungWert) + " " + tt("im Monat")}</b></span>
@@ -531,17 +534,17 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   // §G — les indicateurs par unité : la Baustelle en chiffres tenables.
   const direkteKosten = R2(row.kosten - (row.pauschalUmlage || 0) - (row.verwaltung || 0));
   const kennzahlen = [
-    { l: tt("Deckungsbeitrag"), w: euro(R2(row.erloes - direkteKosten)) },
-    { l: tt("Kosten je Schicht"), w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
-    { l: tt("Kosten je Einsatztag"), w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
+    { mitKosten: true, l: tt("Deckungsbeitrag"), w: euro(R2(row.erloes - direkteKosten)) },
+    { mitKosten: true, l: tt("Kosten je Schicht"), w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
+    { mitKosten: true, l: tt("Kosten je Einsatztag"), w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
     { l: tt("Erlös je Schicht"), w: row.anzahl > 0 ? euro(R2(row.erloes / row.anzahl)) : "—" },
-    { l: tt("Kosten je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.kosten / stunden)) : "—" },
+    { mitKosten: true, l: tt("Kosten je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.kosten / stunden)) : "—" },
     { l: tt("Erlös je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.erloes / stunden)) : "—" },
   ];
   // §N — la structure des coûts : Ist par poste, médiane comparable en Soll.
   const struktur = useMemo(() => {
     const d = defizitAnalyse(row, alle);
-    return ((d && d.posten) || []).filter((p) => p.wert > 0 || p.median > 0);
+    return ((d && d.posten) || []).filter((p) => p.wert > 0 || p.median > 0 || fehltSpalte(row, p.key));
   }, [row, alle]);
 
   // §L — la simulation, jamais le réel.
@@ -662,7 +665,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           <span className="sec-t">{tt("KOSTENSTRUKTUR & ERLÖSE")} — {row.baustelle}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
-            {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b></span>)}
+            {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b>{k.mitKosten && row.ohne ? <small className="muted"> ({ohneText(row, tt)})</small> : null}</span>)}
           </div>
           {struktur.length > 0 &&
             <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
@@ -681,10 +684,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                       {p.key === "lohn" && unbestaetigt > 0 &&
                         <span className="fns" title={tt("Schichten nicht bestätigt — Lohn vorläufig")}> · {tt("vorläufig")}</span>}
                     </td>
-                    <td className="r tnum" data-lbl={tt("Ist")}>{euro(p.wert)}</td>
+                    <td className="r tnum" data-lbl={tt("Ist")}><SpalteOderLuecke von={row} spalte={p.key}>{euro(p.wert)}</SpalteOderLuecke></td>
                     <td className="r tnum" data-lbl={tt("Vergleich (Median)")}>{p.median > 0 ? euro(p.median) : "—"}</td>
                     <td data-lbl={tt("Abweichung")} className={"r tnum " + (p.ueberMedian > 0 ? "st-rot" : "")}>
-                      {p.median > 0 ? (p.ueberMedian > 0 ? "+" : "") + euro(p.ueberMedian) : "—"}</td>
+                      {p.median > 0 && !fehltSpalte(row, p.key) ? (p.ueberMedian > 0 ? "+" : "") + euro(p.ueberMedian) : "—"}</td>
                   </tr>))}
                 {(row.verwaltung || 0) > 0 &&
                   <tr><td className="b" data-lbl={tt("Kostenart")}>{tt("Verwaltung (Pauschale)")}</td>
@@ -698,7 +701,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
             <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
             <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
-            {row.prognose && <span>🔮 {tt("Prognose bis Projektende")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}{!row.prognose && row.prognoseVerlauf ? <span data-verlauf-ehrlich="zu_wenig">🔮 {tt("Prognose bis Projektende")}: {tt(row.prognoseVerlauf.text)}</span> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
+            {row.prognose && <span>🔮 {tt("Prognose bis Projektende")}: <b>{euro(row.prognose.ergebnis)}</b>{row.ohne ? ` (${ohneText(row, tt)})` : ""} <span className="fns">({tt("geschätzt")})</span></span>}{!row.prognose && row.prognoseVerlauf ? <span data-verlauf-ehrlich="zu_wenig">🔮 {tt("Prognose bis Projektende")}: {tt(row.prognoseVerlauf.text)}</span> : null}{/* Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : rien) */}
           </div>
         </div>
       </section>
@@ -908,7 +911,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           {sim && <>
             <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
               <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({prozent(sim.vorher.marge)})</span>
-              <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({prozent(sim.nachher.marge)})</span>
+              <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({prozent(sim.nachher.marge)}){row.ohne ? ` · ${ohneText(row, tt)}` : ""}</span>
               <span className={"wchip " + (STATUS_CHIP[sim.nachher.status] || "slate")}>{tt(STATUS_WORT[sim.nachher.status])}</span>
             </div>
             {sim.schritte.map((s, i) => (

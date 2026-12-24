@@ -21,7 +21,7 @@ import { ZEITRAEUME } from "../leitstand/ausnahmen.js"; import WocheNachspielen 
 import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { PremiumStil, Held, Kennzahl, Teil, Balken, Marke, Filter, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
-import { NF, std, anteil } from "../premium/zahlen.js";
+import { NF, std, anteil } from "../premium/zahlen.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { hotfixAnzeigeAn, satzEnde, zrHotfix, zeitraumHotfix, vorwocheZu, vorwocheSatz } from "../../../lib/hotfixAnzeige1214.js"; import { LEITSTAND_CSS } from "./stil.js";   // HOTFIX 14.12 ④
 import { leitstandRechnen, heldSatz } from "./modell.js";
 import { q6An } from "../q6/schalter.js"; import { lesbarAn, basisText, kwText, beauftragtQuelle } from "../../../lib/hotfixLesbar1215.js"; import { gewichtBasis } from "./lesbarHf1215.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { leitstandDetailKurz } from "../../../lib/hotfixEntlasten1215.js"; import { lageRahmen } from "../../../lib/lesbarZahlen1215.js";   // HOTFIX 15.12 hotfix:lesbar_1215 (AUS : rien)
@@ -130,7 +130,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
           : h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {hotfixAnzeigeAn() ? satzEnde(std(h.eng.verlust)) : <>{std(h.eng.verlust)}.</>}</>
           : h.art === "ok" && h.nachSoll ? tt("Kein Glied liegt unter seinem Soll.")
           : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.")
-            : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine Schicht ist zu Ende.")}
+            : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt(leerSatz("Noch keine Schicht ist zu Ende.", QUELLE.plan))}
         text={ph ? <>{tt(ZR.satz)} {ph.text}{chiffresLageAn() ? tt(ohneUhrzeitSatz(r.ohneUhrzeit)) : null}</> : <>{tt(ZR.satz)} {chiffresLageAn() && r.ohneUhrzeit ? <>{tt(ohneUhrzeitSatz(r.ohneUhrzeit).trim())} </> : null}{basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}{h.offen > 0 ? <>; <b>{std(h.offen)}</b> {tt("sind noch nicht erfasst")}</> : null}.</> : h.offen > 0 ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst — sie zählen weder als Verlust noch als angekommen.")}</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={ph ? ph.zahl : h.anteil == null ? null : anteil(h.anteil)} zahlText={ph ? ph.zahlText : h.offen > 0 ? tt("nachgewiesen am Ende der Kette") : tt("bis zum Ende der Kette")}
         zahlFuss={ph ? [ph.fuss, `${tt("Stand")} ${tt(frischeText(f))}`].join(" · ") : lesbarAn() && h.anteil != null ? <>{[basisText(h.anteil * basis, basis, kwText(r.fenster ? r.fenster.montag : null)), `${tt("Stand")} ${tt(frischeText(f))}`].filter(Boolean).join(" · ")}{lageRahmen(r, basis) ? <small data-lesbar="rahmen" style={{ display: "block", maxWidth: "24rem" }}>{lageRahmen(r, basis)}</small> : null}</> : `${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
@@ -211,7 +211,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
                   </li>
                 ))}
               </ul>
-            ) : <p className="zpl-leise">{tt("Noch kein Verlust zu verteilen.")}</p>}
+            ) : <p className="zpl-leise">{tt(leerSatz("Noch kein Verlust zu verteilen."))}</p>}
           </section>
           <section className="zpl-karte" aria-label={tt("Bedingungen")} data-anker="zwilling.leitstand.bedingungen">
             <Teil auge="Bedingungen" titel={bedOffen.length ? `${bedOffen.length} ${tt("offen")}` : tt(faelle == null ? "nicht gelesen" : "Alle in Ordnung")} />

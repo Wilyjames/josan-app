@@ -385,7 +385,7 @@ export function konfigZuletzt() { return letzteKarte; }
 //  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
 //  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
 // ============================================================
-export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache", "ma:heute_block_1219", "start_wiederholt_1223", "fix:sitzung_haengt_1223", "perf:ma_heute_sofort_1223"]);   // + MSK.A (19.12) : lu par la coque MA AVANT la carte (ma/maSchale.js heuteBlockAn)   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
 const GEMERKT_KEY = "v2:schalter_gemerkt";
 export function schalterMerken(karte) {
   try {
@@ -429,7 +429,7 @@ let karteNochmal = null; let lesungLaeuft = null; let lesungEnde = 0; let lesung
 /** Eine stumme Lesung hält die nächste nicht auf : nach 30 s gilt sie als gefallen. */
 function mitFrist(frage) { return frage && typeof frage.abortSignal === "function" && typeof AbortSignal !== "undefined" && AbortSignal.timeout ? frage.abortSignal(AbortSignal.timeout(30_000)) : frage; }
 function lesungBegleiten(p) {
-  if (!netzHoert && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
+  if (!netzHoert && typeof window !== "undefined" && typeof window.addEventListener === "function") { netzHoert = true; window.addEventListener("online", () => { baldZahl = 0; lesungEnde = 0; karteNachholen(); }); }
   lesungLaeuft = p; p.then((r) => r, () => undefined).then((r) => {
     lesungLaeuft = null; lesungEnde = Date.now(); lesung401 = r === true;
     if (konfigHatGeantwortet() || r === true || r === "aus" || baldUhr) return;

@@ -14,7 +14,7 @@ import { messungAn } from "../zwillingRegler/messung/schalter.js";   // MESURE �
 import { materialObjektAn } from "./materialObjekt.js";   // N4 ligne 189
 
 import { kurzHash } from "./kurzHash.js";   // Z1-HF4 (13.12) : sortie à l'identique (conceptReste/objekte.js la lit sans tirer ce module : plus de cycle zwillingRegler ↔ zwillingZustand)
-export { kurzHash };
+export { kurzHash }; import { radarTitel } from "./radarEinmal.js";
 
 const letzte = new Map();
 const gemeldet = new Set();
@@ -96,10 +96,10 @@ export function postfachRadarKonstate(deck) {
   if (!deck || deck.gemessen !== true || !Array.isArray(deck.erwartungen)) return null;
   const jeBaustelle = new Map();
   for (const e of deck.erwartungen) {
-    if (!e || !e.bestaetigt || e.stand === "gedeckt" || e.stand === "ausnahme") continue;   // ERWARTUNG_STAND (postfach.js)
+    if (!e || !e.bestaetigt || e.stand !== "ln_fehlt") continue;   // ERWARTUNG_STAND.LN_FEHLT (postfach.js) : un LN en préparation, attendu ou reçu à contrôler ne « manque » pas
     const k = String(e.baustelleKey || e.baustelle || "ohne");
-    const g = jeBaustelle.get(k) || { titel: e.baustelle || "Baustelle", n: 0, frist: null };
-    g.n += 1;
+    const g = jeBaustelle.get(k) || { titel: e.baustelle || "Baustelle", n: 0, frist: null, sids: [] };
+    g.n += 1; if (e.sid) g.sids.push(kurzHash(e.sid));   // hachées : la file reconnaît la même Schicht dite par le Kompass (radarEinmal.js)
     const d = /^\d{4}-\d{2}-\d{2}/.test(String(e.datum || "")) ? String(e.datum).slice(0, 10) : null;
     if (d && (!g.frist || d < g.frist)) g.frist = d;
     jeBaustelle.set(k, g);
@@ -108,9 +108,9 @@ export function postfachRadarKonstate(deck) {
     const ref = kurzHash(k);
     return {
       id: `baustelle:${ref}`, regel: "ln_fehlt", objekt_art: "baustelle", objekt_ref: ref,
-      titel: `LN fehlt · ${String(g.titel).slice(0, 120)} · ${g.n} ${g.n === 1 ? "Schicht" : "Schichten"}`,
+      titel: radarTitel(g.titel, g.n),
       frist: g.frist, schwere: g.n >= 5 ? "orange" : "info", inhaber: ["lnb"],
-      daten: { text: "Bestätigte Schichten ohne LN", anzahl: g.n },
+      daten: { text: "Bestätigte Schichten ohne LN", anzahl: g.n, nr: g.sids },
     };
   });
 }

@@ -1,6 +1,6 @@
 // G1 (Proprietaire 09.11.2026) : « Lohn/Büro importe le Rechnungsausgang chaque mois ».
 // Le bloc du module Lohn ; la logique vit dans ../rechnungsausgangImport.js.
-import { useState } from "react";
+import { oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { darfImportieren, registerEinlesen } from "../rechnungsausgangImport.js";
@@ -29,7 +29,7 @@ export default function RechnungsausgangImport({ drole, rechnreg, setRechnreg, d
     <section className="sec" data-anker="lohn-rechnungsausgang">
       <div className="sec-b">
         <div className="b">{tt("Rechnungsausgang — monatlicher Import")}</div>
-        <div className="fns">{stand ? `${tt("Stand")} ${stand} · ${anzahl} ${tt("Rechnungen")}` : tt("Noch kein Rechnungsausgang geladen.")}</div>
+        <div className="fns">{stand ? `${tt("Stand")} ${stand} · ${anzahl} ${tt("Rechnungen")}` : tt(oderLuecke("Noch kein Rechnungsausgang geladen.", QUELLE.rechnungen))}</div>
         <label className="btn-dark filebtn" style={{ maxWidth: 360 }} aria-busy={laeuft ? "true" : "false"}>
           <span>{laeuft ? tt("Wird gelesen …") : tt("Rechnungsausgang (.xlsx) wählen")}</span>
           <input type="file" accept=".xlsx" style={{ display: "none" }} onChange={waehlen} disabled={laeuft} />

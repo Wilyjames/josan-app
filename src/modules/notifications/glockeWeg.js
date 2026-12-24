@@ -17,7 +17,7 @@ export const GLOCKE_WEG_SCHALTER = "glocke:weg_ehrlich_1223";
 export function glockeWegAn() { try { return schalterAn(GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }
 
 /** Le nom d'un écran vient du menu de l'app (`who.name`, NAVG) ; ici, seulement ceux que le menu ajoute à part. */
-const NAMEN = Object.freeze({ tagesbericht: "Mein Tagesbericht", tagesberichte_team: "Digitaler Zwilling", mein_zwilling: "Mein digitaler Zwilling" });
+const NAMEN = Object.freeze({ tagesbericht: "Mein Tagesbericht", tagesberichte_team: "Leitwerk", mein_zwilling: "Mein digitaler Zwilling" });
 const ansichtName = (v, who) => { return (who && typeof who.name === "function" && who.name(v)) || NAMEN[v] || null; };
 /** Un ancien nom de vue écrit par le serveur (20261214160000, Lexoffice) : le même écran sous son vrai nom. */
 const UMBENANNT = Object.freeze({ kraftstoff: "fuel" });

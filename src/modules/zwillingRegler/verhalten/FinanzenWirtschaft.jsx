@@ -11,11 +11,13 @@ import { useStatistik } from "../../statistik/hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useRentabilitaet } from "../../statistik/components/StatistikBereich.jsx";
 import GeldZwillingPanel from "./GeldZwilling.jsx";
+import ZvhPlatz from "./ZvhPlatz.jsx";
 
 export default function FinanzenWirtschaft({ data, fin, fuelwk, rechnreg, ist, befund = null }) {
   const st = useStatistik();
   const ks = useLeitstand();
   const anker = useMemo(() => new Date(), []);
   const rentab = useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen, periode: "jahr", anker, sortBy: "gewinn", befund, ablegen: false });
-  return <GeldZwillingPanel an view="rentab" rentab={st.laedt ? null : rentab} periode="jahr" anker={anker} />;
+  // CSS-BUERO (23.12) : la carte arrive 1,5 s après l'écran et le poussait ; sa place est gardée pendant la lecture
+  return <ZvhPlatz name="finanzen" hoehe={616}><GeldZwillingPanel an view="rentab" rentab={st.laedt ? null : rentab} periode="jahr" anker={anker} /></ZvhPlatz>;
 }

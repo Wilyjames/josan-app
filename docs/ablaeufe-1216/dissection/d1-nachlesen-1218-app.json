@@ -6,12 +6,12 @@
     [
      1,
      300,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      301,
      600,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve."
     ],
     [
      601,
@@ -21,7 +21,7 @@
     [
      901,
      1200,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      1201,
@@ -116,7 +116,7 @@
     [
      4332,
      4631,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve."
     ],
     [
      4632,
@@ -136,7 +136,7 @@
     [
      5532,
      5831,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      5832,
@@ -146,7 +146,7 @@
     [
      6132,
      6431,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve."
     ],
     [
      6432,
@@ -186,7 +186,7 @@
     [
      6934,
      6936,
-     "signature de PlanEdit (data, week, updateWeek, addWeek/copyWeek, hinweise, conf, antraege, fin, fuelwk, drole, verf, ist, qualis, lnState, rechnreg…) ; planKonflikte (W5)"
+     "signature de PlanEdit (data, week, updateWeek, addWeek/copyWeek, hinweise, conf, antraege, fin, fuelwk, drole, verf, ist, qualis, lnState, rechnreg…) ; planKonflikte (W5) · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      6937,
@@ -246,7 +246,7 @@
     [
      7237,
      7277,
-     "best (useBestaetigung), planAusser (planAusschluss sous mae:client) ; fpk (useFuhrpark) ; lectures useQuery : unterkunft liste/verträge/zuordnungen, distanz (matrice), barem (historique), faelle (fils de réponses) — lectures seules, repli liste vide"
+     "best (useBestaetigung), planAusser (planAusschluss sous mae:client) ; fpk (useFuhrpark) ; lectures useQuery : unterkunft liste/verträge/zuordnungen, distanz (matrice), barem (historique), faelle (fils de réponses) — lectures seules, repli liste vide · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve."
     ],
     [
      7278,
@@ -586,7 +586,7 @@
     [
      9498,
      9538,
-     "meldeEntfernt : cloches « bitte bestätigen » du retiré éteintes (schichtGlockenErledigen) ; « Aus Schicht entfernt » par ID (jamais le premier homonyme) seulement à qui avait confirmé (ou sous schichtSchutz : entzugMeldung), dédup, motif du retrait"
+     "meldeEntfernt : cloches « bitte bestätigen » du retiré éteintes (schichtGlockenErledigen) ; « Aus Schicht entfernt » par ID (jamais le premier homonyme) seulement à qui avait confirmé (ou sous schichtSchutz : entzugMeldung), dédup, motif du retrait · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      9539,
@@ -656,7 +656,7 @@
     [
      10084,
      10180,
-     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      10181,
@@ -796,7 +796,7 @@
     [
      10744,
      10780,
-     "ligne d'équipe : visible si zeileSichtbarAmTag ; personne effective (effektiveZelle) pour absence, doublon du jour, certificats, ArbZG ; couleur de Bestätigung sur le nom effectif (abgerechnet si rempli), nichtGesendet, uhrzeitMarke ; commentaire de l'ancre du choix de fonction (K16)"
+     "ligne d'équipe : visible si zeileSichtbarAmTag ; personne effective (effektiveZelle) pour absence, doublon du jour, certificats, ArbZG ; couleur de Bestätigung sur le nom effectif (abgerechnet si rempli), nichtGesendet, uhrzeitMarke ; commentaire de l'ancre du choix de fonction (K16) · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      10781,
@@ -816,7 +816,7 @@
     [
      10824,
      10846,
-     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      10847,
@@ -881,7 +881,7 @@
     [
      11126,
      11161,
-     "blocs de la page (planBloecke, ordre de blockReihenfolge) ; barre d'outils : + Baustelle (addB), Woche kopieren avec la porte tuerFuerName, Drucken, Plan als PDF, export Excel, pilule des confirmés verts, + Woche avec trois refus distincts (jahr, ungueltig, existiert schon) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "blocs de la page (planBloecke, ordre de blockReihenfolge) ; barre d'outils : + Baustelle (addB), Woche kopieren avec la porte tuerFuerName, Drucken, Plan als PDF, export Excel, pilule des confirmés verts, + Woche avec trois refus distincts (jahr, ungueltig, existiert schon) · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): « n/m Leute bestätigt » ne compte plus une Absage (statusMap d'absagePruefer) ; la réponse du serveur médical refait le calcul de la liste (medizinStand). Aucune écriture neuve."
     ],
     [
      11162,
@@ -1006,7 +1006,7 @@
     [
      11949,
      11955,
-     "bloc plan : WochenboardGrid (couleurs de Bestätigung, nicht gesendet, Zwilling, Duplizieren, Spuren, Soll, Löschen via delB, Vorwoche, Verschieben, sperreVon par la porte)"
+     "bloc plan : WochenboardGrid (couleurs de Bestätigung, nicht gesendet, Zwilling, Duplizieren, Spuren, Soll, Löschen via delB, Vorwoche, Verschieben, sperreVon par la porte) · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      11956,
@@ -1071,7 +1071,7 @@
     [
      12333,
      12358,
-     "Bilanz : sections par profil (bilanzAbschnitte de roles.js, rien pour un profil inconnu), Einsätze planifiés hors storniert et hors absents (abwP), nom = abgerechnet sinon gemeldet, jours non storniert ; 01 Wochenübersicht (Baustellen-Tage, Schichten) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bilanz : sections par profil (bilanzAbschnitte de roles.js, rien pour un profil inconnu), Einsätze planifiés hors storniert et hors absents (abwP), nom = abgerechnet sinon gemeldet, jours non storniert ; 01 Wochenübersicht (Baustellen-Tage, Schichten) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      12359,
@@ -1081,7 +1081,7 @@
     [
      12360,
      12372,
-     "01 (suite) : Erfolgreich, Kritisch, ohne LN, Doppel ; 02 Stunden pro Funktion (barres, Sakra marqué) ; 03 en-tête Mitarbeiter der Woche (cartes sous 620) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "01 (suite) : Erfolgreich, Kritisch, ohne LN, Doppel ; 02 Stunden pro Funktion (barres, Sakra marqué) ; 03 en-tête Mitarbeiter der Woche (cartes sous 620) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      12373,
@@ -1431,7 +1431,7 @@
     [
      15139,
      15438,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): « kann nicht » reçu dans les messages : la case, sa couleur et la question « Bestätigte Schicht ändern? » en tiennent compte (absagePruefer) ; la Lage reçoit les Absagen et ouvre le Leistungsnachweis de la bonne Schicht (lnZielVon) ; « ohne LN » nomme ses jours ; l'écran vide dit « nicht gelesen » quand il manque des semaines. Aucune écriture neuve."
     ],
     [
      15439,

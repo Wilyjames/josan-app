@@ -9,7 +9,7 @@
 //  entrée renvoie à l'écran qui traite (`zuSchirm`, la porte de la recherche).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../i18n.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
+import { tt } from "../../i18n.js"; import { leerSatz } from "../../lib/planUngelesen.js"; import { ueberlauf } from "../gemeinsam/ueberlauf.js";   // 13.11 hotfix : les rangées d onglets coupées à 390 disent qu elles continuent (fondu : gemeinsam/zentraleBand.css, déjà dans la coque : pas d asset de plus)
 import { ansichtenVon, siehtLohnJePerson } from "../../lib/roles.js";
 import { zuSchirm } from "../suche/ziel.js";
 import { sichtbareDomaenen, quellenLesen, zuErledigen, nachZeitraum, abdeckung,
@@ -84,7 +84,7 @@ export function DomaenenPostfachInhalt({ drole = "", ansichten = null, quellen =
       )}
       {erg && erg.ok && l === "erledigen" && (() => {
         const z = zuErledigen(erg.eintraege, zeit);
-        if (!z.anzahl) return <div className="hint">{tt("Nichts zu erledigen.")}</div>;
+        if (!z.anzahl) return <div className="hint">{tt(leerSatz("Nichts zu erledigen."))}</div>;
         return DRINGLICHKEIT.filter((k) => z.gruppen[k].length).map((k) => (
           <div key={k} data-dringlichkeit={k}>
             <div className="hint"><b>{tt(DRINGLICHKEIT_WORT[k])}</b> ({z.gruppen[k].length})</div>

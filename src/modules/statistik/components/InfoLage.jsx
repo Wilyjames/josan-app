@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { ansichtenVon } from "../../../lib/roles.js";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import GanzUnten from "../../gemeinsam/GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; les tuiles et la liste d'aujourd'hui restent
 import "./wirtschaftLageStil.js";
 
 const ZUERST = 5;
@@ -12,10 +12,13 @@ const GRUPPE = { geld: "Das kostet Geld", unsicher: "Das macht die Zahlen unsich
 
 const Zeile = ({ onClick, children }) => (onClick ? <button type="button" onClick={onClick}>{children}</button> : <div>{children}</div>);
 
+/** Ein einzelner Satz einer Seite : ganz unten, zu. */
+export const InfoSatz = ({ anker, titel, satz }) => <GanzUnten anker={anker} titel={titel} satz={satz}><div className="wl"><p className="wl-satz">{satz}</p></div></GanzUnten>;
+
 /** Ohne Lesart keine Karte ; der Schirm zeigt dann seine bisherigen Kacheln. */
 export default function InfoLage(p) { return p.lage ? <Lage {...p} /> : null; }
 
-function Lage({ lage, drole, goto, oeffnen = null, titel = "WAS JETZT ZÄHLT", nackt = false, children = null }) {
+function Lage({ lage, drole, goto, oeffnen = null, titel = "Was jetzt zählt" }) {
   const [offen, setOffen] = useState(null), [alle, setAlle] = useState(false);
   const sicht = new Set(ansichtenVon(drole)), zeigen = alle ? lage.faelle : lage.faelle.slice(0, ZUERST), rest = lage.faelle.length - zeigen.length;
   const tun = (t) => (t.view ? goto(t.view, t.ziel) : oeffnen(t.baustelle));
@@ -56,13 +59,6 @@ function Lage({ lage, drole, goto, oeffnen = null, titel = "WAS JETZT ZÄHLT", n
             </div>);
         })}
         {(rest > 0 || alle) && lage.faelle.length > ZUERST && <button type="button" className="btn-ghost sm" onClick={() => setAlle(!alle)}>{alle ? tt("Nur die ersten fünf") : `${rest} ${tt(rest === 1 ? "weiterer Fall" : "weitere Fälle")}`}</button>}
-        {children}
   </>);
-  if (nackt) return <div className="wl" data-anker="statistik.wirtschaft-lage">{inhalt}</div>;   // liegt schon in einer Karte
-  return (
-    <section className="sec wl" data-anker="statistik.wirtschaft-lage">
-      <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span><span className="sec-t">{tt(titel)}</span></div>
-      <div className="sec-b">{inhalt}</div>
-    </section>
-  );
+  return <GanzUnten anker="statistik.wirtschaft-lage" titel={titel} satz={lage.satz}><div className="wl">{inhalt}</div></GanzUnten>;
 }

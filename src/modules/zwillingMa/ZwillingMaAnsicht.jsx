@@ -43,15 +43,14 @@ export const ZWMA_CSS = `
 .zwma-wer{font-size:var(--fs-md);line-height:1.35;color:var(--tinte)}
 .zwma-wer em{font-style:normal;font-weight:600}
 .zwma-grund{font-size:var(--fs-md);line-height:1.35;color:var(--st-gefahr)}
-.zwma-geste{align-self:flex-start;font:inherit;font-size:var(--fs-md);font-weight:600;padding:6px 12px;min-height:36px;border-radius:8px;border:1px solid var(--akzent);background:var(--akzent-weich,var(--flaeche));color:var(--akzent-tx,var(--tinte));cursor:pointer}
+.zwma-geste{align-self:flex-start;font:inherit;font-size:var(--fs-md);font-weight:600;padding:6px 12px;min-height:var(--tap,44px);border-radius:8px;border:1px solid var(--akzent);background:var(--akzent-weich,var(--flaeche));color:var(--akzent-tx,var(--tinte));cursor:pointer}
 .zwma-geste:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:2px}
 .zwma-betrag{font-size:var(--fs-md);font-weight:600}
 .zwma details{margin-top:8px}
 .zwma summary{cursor:pointer;font-size:var(--fs-md);color:var(--tx-muted,var(--tinte))}
 .zwma-bruch{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid;font-size:var(--fs-md);line-height:1.4}
 .zwma-bruch b{flex:0 0 auto;font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-.zwma-raster{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:900px){.zwma-raster{grid-template-columns:1fr 1fr}}
+.zwma-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start;gap:10px}
 `;
 export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) { // eslint-disable-line react-refresh/only-export-components
   if (!doc || !doc.head || !doc.createElement) return false;
@@ -157,7 +156,7 @@ function useKonten(drole, aktiv = true) {
       try {
         const { supabase } = await import("../../supabase.js");
         if (!supabase || !supabase.functions) throw new Error("Kein Konten-Server");
-        const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
+        const { data, error } = await (await import("../../lib/kontenListe1223.js")).kontenListeRufen(supabase);
         if (!lebt) return;
         if (error || !data || !Array.isArray(data.profiles)) setKonten({ fehler: "Kontenliste für dieses Profil nicht lesbar" });
         else setKonten(kontenMerken(schl, data.profiles));

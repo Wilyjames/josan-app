@@ -47,3 +47,31 @@ la clé existante `zwilling:freigabe_vorab_1216` (`src/lib/vernetzung/leserRpc.j
   jour et par compte ; le suppléant garde donc ce que le serveur lui donne. Pas lisible : le serveur juge.
 - Démarrage : acteur ou droits inconnus → on attend 10 s au plus, puis le serveur juge.
 - Banc : `src/lib/__tests__/srv1-refus-vorab-1223.test.js`.
+
+## Six demandes refusées, 23.12.2026 soir (même clé, déjà AN : aucune bascule, aucun droit changé)
+
+Relevé en staging. Cause : avec `planspiel:alles_lesen_1223`, le moteur du Planspiel lit comme la Geschäftsführung et déclare la personne « chefin » ;
+la règle disait donc oui. Et la réserve d'ouverture (`arbeiter/vorrat.gen.js`) partait sans regarder les droits.
+L'acteur du moteur garde maintenant la personne (`selbst`). Ce que « alles lesen » n'ouvre pas au serveur (20261223149100) se juge sur elle.
+
+| Demande | Garde serveur | Règle côté client |
+|---|---|---|
+| `admin-accounts`, action `list` | `kontoTor` : `sonder.vollzugriff`, `sonder.mitarbeiter_einladen` ou `ansicht.diagnose` | `KONTEN_LISTE`, par `src/lib/kontenListe1223.js` |
+| `verbandbuch_lesen` | `arbeitsunfall_an` ET `lesen.verbandbuch` | `VERBANDBUCH`, sur la personne |
+| `bautagebuch_liste` | `bautagebuch_an` ET `baustellen.write` | `BAUTAGEBUCH`, sur la personne |
+| `ma_status_lesen` | `schreiben.plan` | `PLAN_SCHREIBEN` |
+| `planspiel_tagesberichte_kurz_1223` | `tagesbericht_konto` = leitung | `TAGESBERICHT_KURZ` |
+| `lohnkosten_je_baustelle` | `personalkosten.select` ou `lohn.select` | `LOHNKOSTEN` |
+
+- Sans le droit : le même refus qu'hier, sans l'appel ; jamais une liste vide, donc jamais un faux 0. La suppléance du jour compte.
+- Réserve d'ouverture : ces demandes n'y partent que si la personne a le droit ; droits pas encore lus : la direction demande, une autre attend.
+- Banc : `src/lib/__tests__/verbotene-anfragen-1223.test.js`, une partie par demande.
+
+## Relevé profil par profil, 24.12.2026 (même clé)
+
+App montée, base inventée : seize profils, chaque entrée du menu, puis le Planspiel ouvert ; un téléphone de Mitarbeiter, chaque onglet. Deux demandes étaient encore refusées :
+
+| Demande | Garde serveur | Règle côté client | Qui la lançait |
+|---|---|---|---|
+| `team_unterweisung_offen_buero` | `schreiben.plan` | `PLAN_SCHREIBEN` | Teamleiter, Verwaltung, Lohn, Quality Manager : le Planspiel d'avant et « Bestätigungen » |
+| `netz_automatik_heute`, `zwilling_automatik_alle_heute` | Leitung | `AUTOMATIK_HEUTE` | Quality Manager, Zahlen-Cockpit |

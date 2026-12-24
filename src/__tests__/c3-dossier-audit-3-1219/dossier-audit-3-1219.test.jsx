@@ -8,6 +8,8 @@
 //    aucun px ; aucun fichier épinglé ; DispoChatFaeden.jsx intouché (garde ma-chat-sprache-ui ⑥ : seul le brouillon y passe).
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
+import { vorMa3Zeilen } from "../_ma3-nicht-gelesen-1223.js";
+import { vorModul1224 } from "../zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05 : le module à trois onglets, liste fermée
 import fs from "node:fs";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
@@ -96,7 +98,7 @@ describe("③ gardes", () => {
   const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}|quellenNamen/;   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
-      const a = amBasis(p).split("\n"), n = lies(p).split("\n");
+      const a = amBasis(p).split("\n"), n = vorMa3Zeilen(p, lies(p)).split("\n");
       expect(n.length).toBe(a.length);
       const ohneA5 = (z) => (p.endsWith("/KommTeam.jsx") ? A5_KOMM.reduce((x, [neu, alt]) => x.replace(neu, () => alt), z) : z);   // A5 (23.12) : liste fermée, à l'octet
       const geaendert = n.map((z, i) => [i + 1, z]).filter(([i, z]) => ohneA5(z) !== a[i - 1]);
@@ -114,7 +116,7 @@ describe("③ gardes", () => {
     const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""], ['>{tt("Leitwerk")}</button>', '>{tt("Planspiel")}</button>']];   // « Leitwerk » : le nouveau nom, ordre du Chef du 23.12.
     const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
     // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
-    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(lies(f), f)), f) !== amBasis(f)).join("\n")).toBe("");
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(vorModul1224(f, lies(f)), f)), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);

@@ -236,4 +236,15 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 @media(min-width:641px){
 .stk .sec-h .st-sortl{flex-direction:row;align-items:center;gap:var(--sp-2)}
 .stk .sec-h .st-sortl>.jw{padding:0}}
+/* 23.12 : les zéros du tableau restent discrets mais lisibles (3,17 avant) */
+.tb-modul.tb-modul[data-design] .tb-cp .tb-spiegel>table td[data-null]{color:color-mix(in oklab,var(--tbd-muted) 94%,var(--tbd-card))}
+/* 23.12 : « Kraftstoff … noch nicht berechnet » au téléphone : la phrase puis son bouton (flex:1 en ligne dans App.jsx) */
+@media(max-width:620px){.co-finanzen .hint:has(>.btn-ghost)>span:first-child{min-width:100%}.co-finanzen .hint:has(>.btn-ghost){flex-wrap:wrap}}
+/* 23.12 · CSS-BUERO : les quatre écrans de Controlling ne sautent plus au chargement (principe de .skel-lade, voir la fin de koordination.js). */
+@media(min-width:768px){.content>.stk:has(>.sec:only-child>.sec-b>.skel-karte[aria-busy="true"]){margin-bottom:100vh;margin-bottom:100svh}}
+/* 23.12 · CSS-BUERO : Rentabilität. Une alarme tient sur une ligne : le nom, répété en entier dans la phrase, prenait quatre lignes dans sa puce ; les réglages DATEV ne collent plus aux notes. */
+@media(min-width:1024px){.stk .drow[data-anker="statistiker-alarme"]>.wchip{flex:0 0 15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:768px){.stk .sec-b>.st-period~details{margin-block:var(--sp-2)}
+.stk .sec-h>.sec-act:has(>.st-sortl){padding-left:14px}
+.co-finanzen .kpi>.kl{hyphens:auto;overflow-wrap:break-word}}
 `;

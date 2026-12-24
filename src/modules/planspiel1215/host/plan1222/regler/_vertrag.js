@@ -32,7 +32,7 @@
 //    empfohlen     { wert, text, warum } | null   (null : pas de conseil honnête ; jamais un conseil inventé)
 //    grenzen       { min, max, schritt, einheit, einheitText, optionen: [{ wert, text, gesperrt? }] | null }
 //    darf          { ja, warum }                  warum : pourquoi ce compte ne règle pas ("" si oui)
-//    grundNoetig   true : une raison (3 à 300 signes) est demandée ; grundVorschlag : la phrase déjà remplie
+//    grundNoetig   true : la case « Grund » est montrée, facultative (24.12) ; grundVorschlag : la phrase déjà remplie
 //    zurueck       { moeglich, text }             ce que fait « Rückgängig »
 //    wirktAuf      [ort…]                         où ce réglage agit ; orte : [ort…] où il s'affiche
 //    rang          nombre (petit = d'abord dans reglerFuer)
@@ -97,7 +97,7 @@ export const TEXT = Object.freeze({
   nichtGespeichert: "Nicht gespeichert. Bitte noch einmal versuchen.",
   gespeichert: "Übernommen. Es steht im Verlauf.",
   zurueck: "Rückgängig gemacht. Auch das steht im Verlauf.",
-  grundFehlt: "Bitte einen Grund angeben (3 bis 300 Zeichen).",
+  grundFehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   geaendert: "Der Wert hat sich seitdem geändert. Bitte neu ansehen.",
   lohn: "Lohn stellst du im Lohnbereich ein, nicht hier.",
   lexoffice: "An Lexoffice sendet immer ein Mensch.",

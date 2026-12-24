@@ -71,7 +71,7 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
 }
 
 /** Ce que la page montre elle-même (le reste se voit à travers lui). */
-const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'QM', 'QM2', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = GRUND_NEU
+const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'QM', 'QM2', 'LOHN', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = GRUND_NEU
 /** Se voit dans une pièce déjà neuve (Z_kern, d3.entschieden) : dit sous son propre nom. */
 const WORT = { KOSTENWELT: 'Kosten', ENTSCHIEDEN: 'Antworten und Entscheidungen', Z_woche: 'Zeitreise', Z_daten: 'Zeitreise', Z_dok: 'Dokumente', DRAN: 'Wer gerade dran ist', VORSCHLAG: 'Fälle', STUNDEOUT: 'Stunden der anderen Wochen' }
 const HAUS = { 'profil/einsatzleiter': 'einsatzleitung', 'profil/projektmanager': 'projektmanager', 'profil/statistiker': 'statistiker', 'profil/chefin': 'chefin', 'profil/master': 'administrator', 'profil/teamleiter': 'teamleiter' }

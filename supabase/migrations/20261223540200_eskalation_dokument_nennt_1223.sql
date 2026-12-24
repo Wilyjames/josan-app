@@ -3,11 +3,12 @@
 -- CONSTAT : la cloche d'escalade (erinnerungen_verarbeiten) ne nommait ni la personne ni la pièce ; Verwaltung devait chercher.
 -- ICI : deux déclencheurs sur notifications, pour ce seul type (eskalation_dokument_ablauf). Le texte commence par
 --   « {Person} · {Nachweis} — bis TT.MM.JJJJ. », la forme de la cloche « Dokument läuft ab » (verwaltung/repository.js), puis le texte d'hier.
--- QUI : seulement un destinataire qui voit déjà cette pièce dans l'écran Nachweise : ansicht.dokumente ET le droit de la table
---   (policy ma_dokumente_select : dokumente.select ; pièce médicale : dokumente.medizinisch.select). Un type que le bureau ne
---   connaît pas comme non médical compte comme médical. Les autres gardent la cloche d'hier, au caractère près.
--- LECTURE PAR UN AUTRE COMPTE DU BUREAU (glocke_meldungen) : la cloche nommée porte la clé « dok-ablauf:<pièce>:… » ; le masque
---   médical en place (glocke_ist_stueck, glocke_med_verdeckt) s'y applique donc comme à la cloche « Dokument läuft ab ».
+-- LES DROITS RESTENT TELS QU'ILS SONT (Chef). glocke_meldungen n'est PAS touchée : chaque profil lit les mêmes cloches qu'hier.
+-- QUI voit le nom : la cloche d'un destinataire qui voit déjà cette pièce dans l'écran Nachweise (ansicht.dokumente ET dokumente.select).
+--   Le bureau lit toutes les cloches ; il lit donc aussi celle-ci, avec le nom qu'il lit déjà aujourd'hui dans « Dokument läuft ab ».
+-- PIÈCE MÉDICALE, ou d'un type que le bureau ne connaît pas comme non médical : la cloche d'hier, au caractère près, pour tous.
+--   La nommer obligerait à la cacher aux autres profils (le masque médical en place), qui la lisent aujourd'hui sans nom.
+-- CLÉ de la cloche nommée : « dok-ablauf:<pièce>:… », comme « Dokument läuft ab » : le masque médical la couvre si le type devient médical.
 -- DEUX DÉCLENCHEURS : trg_00 note la pièce avant que signale_v2 (trg_01) ne recopie la cloche pour un autre profil, sans sa
 --   référence ; trg_02 juge CHAQUE destinataire à part et retire la note.
 -- Destinataires, moments, priorités : inchangés. Les cloches déjà parties ne sont pas réécrites. Aucune donnée du métier. Sans clé. REJOUABLE.
@@ -31,16 +32,15 @@ as $$
     join public.mitarbeiter m on m.id = d.mitarbeiter_id
    where d.id = p_dok and d.deleted_at is null
      and public.hat_recht_fuer(p_profil, 'ansicht.dokumente')
-     and public.hat_recht_fuer(p_profil, case
-           when not public.dokument_ist_medizinisch(d.typ_id)
-            and coalesce(nullif(t.source_key, ''), t.id::text) = any (coalesce(public.app_state_verwaltung_frei_typen(
-                  (select a.value::jsonb from public.app_state a where a.key = 'state:verwaltung')), '{}'))
-           then 'dokumente.select' else 'dokumente.medizinisch.select' end);
+     and public.hat_recht_fuer(p_profil, 'dokumente.select')
+     and not public.dokument_ist_medizinisch(d.typ_id)
+     and coalesce(nullif(t.source_key, ''), t.id::text) = any (coalesce(public.app_state_verwaltung_frei_typen(
+           (select a.value::jsonb from public.app_state a where a.key = 'state:verwaltung')), '{}'));
 $$;
 revoke all on function public.eskalation_dokument_sache_1223(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.eskalation_dokument_sache_1223(uuid, uuid) to service_role;
 comment on function public.eskalation_dokument_sache_1223(uuid, uuid) is
-  'A5 23.12.2026 : Person und Nachweis für die Glocke eskalation_dokument_ablauf, nur für ein Konto, das diesen Nachweis schon sieht.';
+  'A5 23.12.2026 : Person und Nachweis für die Glocke eskalation_dokument_ablauf, nur für ein Konto, das diesen Nachweis schon sieht; nie ein medizinischer.';
 
 create or replace function public.eskalation_dok_merken_1223()
 returns trigger language plpgsql security definer set search_path = public, pg_temp as $$

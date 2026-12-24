@@ -11,7 +11,7 @@
 //     composant tout de suite — le même écran, sans attente de plus.
 //   · Mitarbeiter : la coque (ma/MaSchlank.jsx) charge App seule. Si un écran du bureau s'ouvrait quand même (rôle double, « ansehen
 //     als »…), la porte charge le morceau à cet instant, sous le filet de la maison (`faul`). Rien n'est retiré.
-//   · Le moteur des Abläufe (≈ 295 Ko gz) et l'assistant (≈ 290) ont leur morceau et partent dès que l'app est arrivée (NACH_APP), plus avec elle.
+//   · Le moteur des Abläufe (≈ 295 Ko gz) et l'assistant (≈ 290) ont leur morceau et partent après l'app (NACH_APP) : au bureau dès son arrivée, chez le Mitarbeiter une fois son écran écrit.
 //   · Hors ligne : ces morceaux sont dans la réserve du Service Worker (scripts/lib/ma-vorrat.mjs), comme les écrans faul.
 //  AUS : rien n'est touché, le même découpage, octet pour octet. Les sources ne changent pas : les bancs qui lisent App.jsx lisent la même.
 //

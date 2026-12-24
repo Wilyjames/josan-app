@@ -3,6 +3,9 @@
 import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
 import { readFromKarte } from '../../../../lib/schalterKarte.js'
+import { REGEL, vorabRpc } from '../../../../lib/refusVorab1218.js'
+/** Ce que « alles lesen » n'ouvre pas : sans le droit de la personne, aucune demande, et l'état dit « zu ». */
+const NUR_MIT = { checkin: REGEL.PLAN_SCHREIBEN, berichte: REGEL.TAGESBERICHT_KURZ }
 const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
   durch: 'state:durchfuehrung', abwesenheiten: 'state:antraege', antraege: 'state:sonstige_antraege' }
 /** L'écran de l'app où chacun lit cette source ; il faut l'un d'eux. */
@@ -32,7 +35,7 @@ export const teil = {
       ...[['checkin', 'ma_status_lesen', { p_seit: K.montag }, true], ['berichte', 'planspiel_tagesberichte_kurz_1223', { p_tage: 7 }, LEITUNG.includes(K.profil)], ['team', 'team_alle_lesen', { p_seit: seit }, true], ['gruppe', 'dispo_gruppe_lesen', { p_seit: seit }, sicht.includes('showroom')], ['josan', 'smart_vorbereitungen_lesen', {}, sicht.includes('assistent')]].map(async ([q, rpc, p, darf]) => {
         if (!darf) { stand[q] = 'zu'; return }
         if (q === 'josan' && readFromKarte()['smart.dauerauftrag_server'] !== 'ein') { stand[q] = 'aus'; return }   // die App selbst zeigt es dann nicht
-        try { const { data, error } = await K.sb.rpc(rpc, p); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
+        try { const { data, error } = await (NUR_MIT[q] ? vorabRpc(rpc, NUR_MIT[q], () => K.sb.rpc(rpc, p)) : K.sb.rpc(rpc, p)); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
       }),
     ]
     los.push(bilanzLesen(K, sicht, (k) => sichtVon(rechte, k)).then(([s, w]) => { stand.bilanz = s; wert.bilanz = w }, (e) => { stand.bilanz = zustand(e) }),

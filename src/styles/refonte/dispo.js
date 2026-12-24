@@ -262,7 +262,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .wm .wm-linien .wm-crow .wm-fn{white-space:nowrap}
 .dispo-plan .wm .wm-linien .wm-crow b{overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 .dispo-plan .wm .wm-linien .wm-mat{white-space:normal}
-.dispo-plan .wm .wm-linien .wm-mat>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;line-height:1.3}
+.dispo-plan .wm .wm-linien .wm-mat>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word;line-height:1.3}
 }
 @container wm-karte (max-width:120px){
 .dispo-plan .wm .wm-linien .wm-crew{padding-left:5px;padding-right:8px}
@@ -336,9 +336,19 @@ ${alle(".kf-item", "padding:12px 14px")}
  .shell .dispo-cockpit .kpis>.kpi{flex-basis:calc(50% - 1px)}
  .shell .dispo-cockpit .heute-zeile{grid-template-columns:auto minmax(0,1fr)}
  .shell .dispo-cockpit .heute-zeile .time-pill{overflow:visible;text-overflow:clip}
- .shell .dispo-cockpit .heute-zeile :is(.w150,.grow.fns){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 }
+/* 23.12 : le nom et la Baustelle entiers à toute largeur ; la rangée grandit avec le texte */
+.shell .dispo-cockpit .heute-zeile{grid-template-rows:none;grid-auto-rows:minmax(26px,auto)}
+.shell .dispo-cockpit .heute-zeile :is(.w150,.grow.fns){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 /* ---- fin ANKER-css-seite-cockpit ---- */
+/* 23.12 · textes longs : la Baustelle choisie s'écrit entière dans le Postfach ; la note « noch keine Rechnung »
+   porte son gris en ligne dans App.jsx (2,89 de contraste) ; au téléphone, l'avertissement d'une carte à 12 au moins. */
+.ln-mgmt.rf-dispo-postfach .jw-knopf>.jw-wert{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.dispo-plan .geld-banner>span[style*="136, 148, 162"]{-webkit-text-fill-color:color-mix(in srgb,var(--tinte) 72%,var(--flaeche))}
+@media (max-width:620px){
+ .dispo-plan .wm .wm-warn>small{font-size:max(var(--fs-xs),.75rem)}
+ .shell .content label.chk{min-width:var(--tap,44px)}
+}
 /* == ANKER-css-seite-wochenbilanz == Wochenübersicht : les neuf chiffres en une bande à filets (quatre par
    rangée, la dernière rangée s étire) au lieu de neuf tuiles dont la dernière restait seule. */
 .shell .wb-bilanz .kpis{display:flex;flex-wrap:wrap;gap:1px;padding:0;border:1px solid var(--linie);border-radius:16px;background:var(--linie-weich);overflow:hidden;box-shadow:none}
@@ -418,10 +428,14 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>#geo-lauf+.dist-korr:has(>[data-anker="distanz.korrektur-auf"]){flex:0 0 auto;margin:0 8px 8px}
 .dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex:1 1 calc(50% - 8px)}
 .dispo-plan>.geld-banner:has([data-anker="barem.feinjustierung"])>.jw{flex:0 1 18rem;width:auto;padding:0;border:0;background:none}
-.content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;column-gap:16px}
+.content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;gap:4px 16px;padding:10px 16px}
 .content .dispo-plan>.card.ja>*{flex:1 1 100%}
 .content .dispo-plan>.card.ja>.lbl{order:-1;flex:0 0 auto;margin:0}
 .content .dispo-plan>.card.ja>.ja-eingabe{order:-1;flex:1 1 24rem}
+.dispo-plan>.v2e>.v2e-karte{flex-flow:row wrap;align-items:baseline;gap:2px 16px;margin-top:0;padding:10px 16px}
+.dispo-plan>.v2e>.v2e-karte>:is(.v2e-ueber,.v2e-satz){flex:0 1 auto;margin:0}
+.dispo-plan>.v2e>.v2e-karte>.v2e-satz{font-size:14px;line-height:21px}
+.dispo-plan>.dist-korr{margin-block:0 8px}
 .dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
 `;

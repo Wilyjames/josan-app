@@ -22,7 +22,7 @@ const text = (v, n) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().sl
 /** Relu champ par champ. → { ok: true, wahl: { ruf, gruppe, status, geste, tun } } | { ok: false, grund } */
 export function antwortWahl(roh) {
   if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "antwort") return nein("Das ist keine Antwort.");
-  if (roh.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
+  if (roh.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = text(roh.ruf, 80), m = /^([a-z_]+):([\w.-]{1,160})$/.exec(typeof roh.gruppe === "string" ? roh.gruppe : ""); if (!ruf) return nein("Die Antwort hat keine Kennung.");
   if (!m || !OFFEN.includes(m[1]) || !TUN.includes(roh.tun)) return nein("Diese Frage ist nicht bekannt. Nichts wurde geöffnet.");
   if (!moeglich(m[1], null).includes(roh.tun)) return nein("Diese Antwort passt nicht zu dieser Frage. Nichts wurde geöffnet.");

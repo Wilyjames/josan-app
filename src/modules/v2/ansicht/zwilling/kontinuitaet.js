@@ -53,7 +53,7 @@ export function adresseMerken(param, wert, fenster = fensterStd(), an = v2Kontin
 
 // ---------------------------------------------------------------- 10.6 · recherche sur tous les réglages
 export const PULT_EINTRAG = Object.freeze({ id: "pult", art: "pult", titel: "Stufen je Ablauf, Bereich und Kette · Stopp je Bereich",
-  wo: "Steuerpult des Leitwerks · nur Geschäftsführung", text: "Autonomie Stufe Ablauf Bereich Kette Stopp Pult Leitwerk", tab: null });
+  wo: "Steuerpult des Digitalen Zwillings · nur Geschäftsführung", text: "Autonomie Stufe Ablauf Bereich Kette Stopp Pult Digitaler Zwilling", tab: null });
 
 export const norm = (s) => String(s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "");

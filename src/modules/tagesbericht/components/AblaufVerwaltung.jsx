@@ -12,7 +12,7 @@
 //  nom de porteur n'est affiché. JosanWahl, jamais <select>. Texte brut, jamais HTML.
 // ============================================================
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
 import { tagesberichtRepository, istFehler } from "../repository.js";
@@ -72,6 +72,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [lesefehler, setLesefehler] = useState(false);   // lecture des modèles en erreur (son texte) : sortir de « werden geladen »
   const [netzZahlen, setNetzZahlen] = useState(null);   // HF4 : les chiffres du Netz-Cockpit pour la Lage premium (onLage seulement)
   const [listeFehler, setListeFehler] = useState(false); // lecture des dossiers en erreur : jamais « Kein Ablauf läuft. »
+  const [listeDa, setListeDa] = useState(() => !!start || !keinFalschesGruenAn());   // 24.12.2026 : la première réponse est-elle arrivée ? Avant elle, rien n’est affirmé
 
   const holen = useCallback(() => Promise.all([repo.lesen(), stamm.stammLesen(), gesten.liste()]), [repo, stamm, gesten]);
   const uebernehmen = ([m, s, l]) => {
@@ -80,12 +81,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
     setZuordnungen(!istFehler(s) && s && Array.isArray(s.zuordnungen) ? s.zuordnungen : null);
     const lOk = !!l && !istFehler(l) && Array.isArray(l.ketten);
-    setListeFehler(!lOk);
+    setListeFehler(!lOk); setListeDa(true);
     if (lOk) setLaufend(l.ketten);
   };
   // un dépôt qui LÈVE (Promise.all rejetée) : rien n'est su — ni modèles ni dossiers ; on le dit, jamais avalé
   const verworfen = () => {
-    setLesefehler(GELESEN_NICHT); setListeFehler(true);
+    setLesefehler(GELESEN_NICHT); setListeFehler(true); setListeDa(true);
     setMeldung({ fehler: true, text: tt(GELESEN_NICHT) });
   };
   useEffect(() => {
@@ -108,7 +109,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   // pas sous « Laufende Abläufe » : une seule alerte, le bouton reste.
   const lesefehlerDemo = lesefehler === DEMO_TEXT || lesefehler === tt(DEMO_TEXT);
   const listeSchonGesagt = !!(meldung && meldung.fehler && (meldung.text === GELESEN_NICHT || meldung.text === tt(GELESEN_NICHT)));
-  useEffect(() => { if (typeof onLage === "function") onLage({ modelle, laufend: listeFehler ? null : laufend, netz: netzZahlen, demo: lesefehlerDemo, fehler: lesefehler && !lesefehlerDemo ? String(lesefehler) : null }); }, [onLage, modelle, laufend, listeFehler, lesefehler, lesefehlerDemo, netzZahlen]);   // HF4 (13.12) : la Lage premium (absent : rien)
+  useEffect(() => { if (typeof onLage === "function") onLage({ modelle, laufend: listeFehler || !listeDa ? null : laufend, netz: netzZahlen, demo: lesefehlerDemo, fehler: lesefehler && !lesefehlerDemo ? String(lesefehler) : null }); }, [onLage, modelle, laufend, listeDa, listeFehler, lesefehler, lesefehlerDemo, netzZahlen]);   // HF4 (13.12) : la Lage premium (absent : rien)
 
   const aktiveFunktionen = useMemo(() => funktionen.filter((f) => f && !f.archiviert && !f.archiviert_am), [funktionen]);
   const fname = (id) => (funktionen.find((f) => f && f.id === id) || {}).name || id;
@@ -296,7 +297,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
             {listeSchonGesagt ? null : <p className="tb-fehler" role="alert">{tt(GELESEN_NICHT)}</p>}
             <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden-liste" onClick={erneut}>{tt("Erneut laden")}</button>
           </div>
-        ) : !laufend.length ? <p className="tb-hinweis">{tt("Kein Ablauf läuft.")}</p> : null}
+        ) : !laufend.length ? <p className="tb-hinweis" role={listeDa ? undefined : "status"}>{tt(listeDa ? "Kein Ablauf läuft." : "Wird geladen …")}</p> : null}
         <ul className="tb-ablauf-schritte">
           {laufend.map(({ kette, lage }) => {
             const modell = (kette.kontext && kette.kontext.folge && kette.kontext.folge.modell) || {};
@@ -348,7 +349,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   // M9 (02.12) netz-cockpit-1202 : le Cockpit, puis l'écran d'aujourd'hui (intact) sous « Expertenansicht », replié par défaut
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
-      <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
+      <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendLaedt={!listeDa} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
         ich={ich} gesten={gesten} onNeuLaden={laden} onZahlen={onLage ? setNetzZahlen : undefined} expertenFalte={!!onLage} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
         an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn(), einstufung: netzAn && netzSchutzListeAn(), ...(netzAn && netzVorschlaegeFolgenAn() ? { automatik: true } : {}), ...(wasWaereHier ? { wasWaere: true } : {}), ...(netzAn && messungAn() ? { messung: true } : {}) }}
         {...(wasWaereHier ? { zuordnungen } : {})}

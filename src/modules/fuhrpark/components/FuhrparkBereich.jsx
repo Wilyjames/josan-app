@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js"; import { letzteUebergabeText } from "../letzteUebergabe1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
+import { tt, ttSatz } from "../../../i18n.js"; import LetzteUebergaben from "./LetzteUebergaben1223.jsx"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; /* ressourcen:info_1223 */ import FuhrparkZwillingPanel from "../../zwillingRegler/verhalten/FuhrparkZwilling.jsx";   /* Z1 F5b (13.12) : Fahrzeug aus dem Plan, TÜV/Führerschein/Versicherung vor der Schicht, Schaden, clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import { gf11ReparaturFreigabeAn } from "../reparaturFreigabe.js"; import { fz02An } from "../fz02Schalter.js";   /* FZ-02 */   // 11.11 · Lot E
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js"; import { gleichzeitigAn, istGleichzeitig, gleichzeitigAufloesen, GLEICHZEITIG_MELDUNG } from "../gleichzeitig.js"; import GleichzeitigFrage from "./GleichzeitigFrage.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -76,7 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import { auditFix1208An } from "../auditFix1208.js"; import { stammFehlt, stammUngelesen } from "../../../lib/quellenGelesen1223.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -192,7 +192,7 @@ export function FahrzeugEffizienz({ e }) {
   );
 }
 
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null, protokolle = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null, verbundenWelt = null }) {   // CH5 : le monde du volet Verbunden, lu par la liste
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -223,12 +223,12 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-z">
         <span><LinienIcon name="fuel" size={16} className="zeile-ic" /> {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
-        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
+        <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))) : befristetZugeordnet(zuordnungen, f, heuteIso()) ? tt("kein fester Fahrer") : tt("niemand zugeordnet")}<Befristet f={f} zuordnungen={zuordnungen} />
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
-      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}{infoAn() && letzteUebergabeText(protokolle, f.id) ? <div className="kf-item-g" data-anker="fp.fahrzeug-letzte-uebergabe">{tt(letzteUebergabeText(protokolle, f.id))}</div> : null}<BearbeitetGerade art="fahrzeug" id={f.id} />
+      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>{ik("stift")}{tt("Bearbeiten")}</button>
@@ -537,7 +537,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
         {!fp.laedt && !fp.fahrzeuge.length && !form &&
-          <div className="hint">{tt("Noch keine Fahrzeuge — lege das erste an.")}</div>}
+          <div className="hint">{tt(leerSatz("Noch keine Fahrzeuge — lege das erste an.", QUELLE.fuhrpark))}</div>}
         {fp.fahrzeuge.length > 0 && <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Fahrer …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}<div className="kf-liste">
           {/* Nouveau véhicule : formulaire en tête. ÉDITION : le formulaire
               remplace la carte cliquée (42 véhicules → plus de remontée en
@@ -549,13 +549,13 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt} protokolle={fp.protokolle}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]} verbundenWelt={verbundenWelt}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
         <div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div>
         </div>
-      </section>
+      </section>{infoAn() ? <LetzteUebergaben fahrzeuge={fp.fahrzeuge} protokolle={fp.protokolle} /> : null}
     </div>
   );
 }
@@ -712,7 +712,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const offene = eintraege.find((z) => !z.bis);
   // n°218 : l'id nu ne se montre qu'accompagne de « nicht mehr vorhanden ».
   const maName = (ma && ma.name) || (offene && offene.mitarbeiterName)
-    || (f.mitarbeiterId ? f.mitarbeiterId + " · " + tt("nicht mehr vorhanden") : f.mitarbeiterId);
+    || (f.mitarbeiterId ? (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : f.mitarbeiterId);
 
   // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
   // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
@@ -915,19 +915,19 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
       </div>
       {historie && (
         <div className="fp-hist">
-          {!eintraege.length && <div className="hint">{tt("Keine Zuordnungs-Historie.")}</div>}
+          {!eintraege.length && <div className="hint">{tt(leerSatz("Keine Zuordnungs-Historie.", QUELLE.fuhrpark))}</div>}
           {eintraege.map((z) => (
             <div key={z.id} className="fp-hist-z" data-anker="fuhrpark-periode-bearbeiten" data-id={z.id}>
               {editId === z.id
                 ? <>
-                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
                     <label className="lbl">{tt("Bis")} <DatumFeld className="inp" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
                     <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>{fzI("✓")}{tt("Speichern")}</button>
                     <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
                   </>
                 : <>
-                    <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
+                    <b>{z.mitarbeiterName || (stammUngelesen(mitarbeiter) ? tt("Name nicht gelesen") : z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
                     <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
                     {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
                     {/* Wortlaut 24.07 : nom + date de CELUI qui a attribué. */}
@@ -955,7 +955,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
   const speichern = async () => {
     if (fsBusy) return; setFsBusy(true); try { if (!clean(edit && edit.nummer) && !clean(((fp.fuehrerscheine || {})[edit && edit.maId] || {}).nummer)) throw new Error("Führerschein-Nr. ist Pflicht"); await fp.fuehrerscheinSetzen({ geprueftVon: akteurPerson(verlaufAkteur()) || null, ...edit }); if (clean(edit && edit.nummer)) toast && toast(fz4Toast("✓", tt("Führerschein gespeichert"))); else toast && toast(fz4Toast("⚠", tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung.")), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) + 17 (P099-03/08) : sans numéro ni numéro d'avant → refus ; numéro effacé exprès → enregistré avec l'avertissement « fehlt » ; le contrôleur = la personne connectée
     catch (e) { toast && toast(tt(e.message), "err"); } finally { setFsBusy(false); }
-  };
+  }; if (stammFehlt(mitarbeiter)) return <section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span><span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")}</span></div><div className="sec-b"><LeseFehlerHinweis quelle="app:stammdaten" className="hint" /></div></section>;   // A4 23.12 : non lu ≠ « 0/0 »
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span>
@@ -1176,7 +1176,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                 art: dokArtLabel(d.art), datum: d.ts, wer: d.wer, notiz: d.titel || "",
               }))} />
           </div>
-          {!dokumente.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Dokumente — alles zu diesem Fahrzeug gehört hierher (Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).")}</div>}
+          {!dokumente.length && <div className="hint" style={{ marginTop: 10 }}>{tt(leerSatz("Noch keine Dokumente — alles zu diesem Fahrzeug gehört hierher (Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).", QUELLE.fuhrpark))}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {dokumente.map((d) => (
               <div key={d.id} className="kf-item" data-anker="fuhrpark-postfach-oeffnen" data-id={d.id}>
@@ -1346,14 +1346,14 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
                   <LeseKnopf className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
                     if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>{fzI("🖨")}{tt("Fahrzeug-QR")}</LeseKnopf>{/* audit 10.11 (écrans M3) : imprimer n'écrit rien */}
-                </div><UebergabeKarteAkte f={f} fp={fp} maName={(id) => (maVon(id) || {}).name || null} onAkte={(x) => setAkte({ f: x })} />
+                </div><UebergabeKarteAkte f={f} fp={fp} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} onAkte={(x) => setAkte({ f: x })} />
               </div>
             );
           })}
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || null} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} oeffnenAkte={setAkte} /><UebergabeAkteBereich fp={fp} data={data} maName={(id) => (maVon(id) || {}).name || (stammFehlt(mitarbeiter) ? tt("Name nicht gelesen") : null)} akte={akte} setAkte={setAkte} toast={toast} Eingabe={LeseFeld} drole={drole} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
@@ -1575,7 +1575,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Erinnerung ab 60 Tagen vor dem TÜV. Farbe wie die TÜV-Ampel der Fahrzeugliste: orange ≤ 30 · rot ≤ 7 oder abgelaufen · grau = nur Erinnerung.")}</div>
-          {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
+          {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt(leerSatz("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).", QUELLE.fuhrpark))}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (
               <div key={f.id} className={"kf-item klickbar " + tuev.farbe}
@@ -1602,7 +1602,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
         <div className="sec-b">
-          {!alle.length && <div className="hint">{tt("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.")}</div>}
+          {!alle.length && <div className="hint">{tt(leerSatz("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.", QUELLE.fuhrpark))}</div>}
           {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — QUATRE COLONNES DE
               LECTURE NE SE LISENT PAS EN GLISSANT DU DOIGT. Ce tableau ne
               porte aucun champ ni aucun bouton : sous 620 px, `.tbl-karten`
@@ -1638,7 +1638,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
               laquelle n'a pas encore eu lieu. */}
           <span className="sec-t">{tt("WARTUNGEN & TÜV-EREIGNISSE")} ({wartungen.length})</span></div>
         <div className="sec-b">
-          {!wartungen.length && <div className="hint">{tt("Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen.")}</div>}
+          {!wartungen.length && <div className="hint">{tt(leerSatz("Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen.", QUELLE.fuhrpark))}</div>}
           <div className="kf-liste">
             {wartungen.map((e) => {
               const info = ereignisTypInfo(e.typ);
@@ -1837,7 +1837,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
           </div>
         )}
 
-        {!list.length && <div className="hint">{tt("Keine Ereignisse.")}</div>}
+        {!list.length && <div className="hint">{tt(leerSatz("Keine Ereignisse.", QUELLE.fuhrpark))}</div>}
         <div className="kf-liste">
           {lf.liste.map((e) => {
             const info = ereignisTypInfo(e.typ);
@@ -1933,7 +1933,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
     <div className="kf-lt rf-fuhrpark rf-fuhrpark-fahrten" data-anker="fzfahrten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
-          <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
+          <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")} ({lf.liste.length})</span>
           <span className="grow" />
           <span className="kf-chip grau">{zeitraumLabel}</span>
         </div>
@@ -1961,7 +1961,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
         </div>
       </section>
       <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Mitarbeiter …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
-      {lf.liste.map(({ fahrzeug: f, fahrten, summe }) => (
+      <div className="fp-fahrten-liste">{lf.liste.map(({ fahrzeug: f, fahrten, summe }) => (
         <section className="sec" key={f.id}>
           <div className="sec-h"><span className="sec-n">{secIkone(f.typ === "bus" ? "🚐" : "🚗")}</span>
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
@@ -1970,7 +1970,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
             {(summe.betrag > 0 || (kfMaske && fahrten.some((fa) => fa.quelle === "anfrage"))) && <span className="kf-chip blau">{euroKf(summe.betrag)}</span>}
           </div>
           <div className="sec-b">
-            {!fahrten.length && <div className="hint">{tt("Keine Fahrten in diesem Zeitraum.")}</div>}
+            {!fahrten.length && <div className="hint">{tt(leerSatz("Keine Fahrten in diesem Zeitraum.", QUELLE.fuhrpark))}</div>}
             {/* 04.09.2026, ronde RESPONSIVE — SIX COLONNES SUR 390 px. Ce
                 tableau se LIT (aucun champ, aucun bouton) : sous 620 px il
                 devient une liste de cartes par `.tbl-karten`, chaque fait
@@ -1999,7 +1999,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
             )}
           </div>
         </section>
-      ))}
+      ))}</div>
     </div>
   );
 }
@@ -2058,7 +2058,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
         <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
-      {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt("Noch keine Versicherungsverträge.")}</div>}
+      {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt(leerSatz("Noch keine Versicherungsverträge.", QUELLE.fuhrpark))}</div>}
       {/* 05.09.2026, vague PREMIUM (loi II) — sept colonnes de contrat : sous
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
@@ -2167,7 +2167,7 @@ function KfzKostenTab({ fp, toast }) {
           </div>
         )}
 
-        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Kfz-Kosten.")}</div>}{rows.length > 0 && <ListenFilter lf={lf} label={tt("Kosten filtern")} platzhalter={tt("Kennzeichen, Kostenart, Bezeichnung …")} einheit={["Position", "Positionen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
+        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt(leerSatz("Noch keine Kfz-Kosten.", QUELLE.fuhrpark))}</div>}{rows.length > 0 && <ListenFilter lf={lf} label={tt("Kosten filtern")} platzhalter={tt("Kennzeichen, Kostenart, Bezeichnung …")} einheit={["Position", "Positionen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
         {/* 05.09.2026, vague PREMIUM (loi II) — la colonne qu on vient lire
             ici est le MONTANT, et c etait la derniere du glissement. Sous
             620 px chaque position devient une carte nommee. */}

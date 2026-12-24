@@ -103,7 +103,7 @@ describe("JOSAN-V2-015 · ce que `nurLesen` desactive, lu dans la source", () =>
     // persiste plus a la lecture ; il est DERIVE dans `norm`.
     expect(corps, "aucune ecriture dans la porte de lecture").not.toMatch(/sSet\(/);
     expect(corps, "aucune file d'ecriture non plus").not.toMatch(/sSeriell\(/);
-    expect(corps, "elle lit le magasin par norm").toMatch(/norm\(await sGet\(MATERIAL_KEY/);
+    expect(corps, "elle lit le magasin par norm").toMatch(/const roh = await sGet\(MATERIAL_KEY, null\); const S = norm\(roh\);/);   // 23.12 : la même lecture en deux pas (l'état brut sert aussi plus bas)
     expect(REPO, "et norm derive le catalogue").toMatch(/const norm = \(s\) => mitStammdaten\(/);
   });
 });

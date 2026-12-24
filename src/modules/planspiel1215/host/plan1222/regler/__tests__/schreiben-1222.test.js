@@ -31,7 +31,7 @@ const FAELLE = [
   ["soll.bedingung.unterkunft", 8, "bedingung", { key: "unterkunft", wert: 8 }], ["soll.bedingung.kraftstoff", 2, "bedingung", { key: "kraftstoff", wert: 2 }],
   ["selbst.global", 4, "selbst", { stufe: 4 }], ["selbst.bereich.terrain", "wie_ueberall", "selbst", { stufe: null, bereich: "terrain" }], ["autonomie.z1", 3, "autonomie", { id: "z1", stufe: 3 }],
   ["soll.profil.lnb.ln_3t", 0, "profilziel", { profil: "lnb", ziel: "ln_3t", wert: 0 }], ["soll.profil.qm.nk_5t", 1, "profilziel", { wert: 1 }],
-  ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Leitwerk eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
+  ["ablauf.D1.x", 4, "ablauf", { ablauf: "D1.x", stufe: 4, grund: "Im Digitalen Zwilling eingestellt" }], ["schwelle.s5", { min: 20, max: 40 }, "schwelle", { id: "s5", min: 20, max: 40 }],
 ];
 const stand = (w, id) => { const h = reglerNach(w.katalog(), id).heute; return [h.wert, h.text]; };
 
@@ -62,9 +62,9 @@ describe("ce qui ne part pas", () => {
     expect(await nichts("frist.objektiv.ln_3t", 900)).toMatch(/von 1 bis 20 Werktage/); expect(await nichts("frist.objektiv.ln_3t", "")).toMatch(/Zahl/); expect(await nichts("frist.objektiv.ln_3t", 5)).toMatch(/gilt schon/);
     expect(await nichts("vertretung.lnb", "lohn")).toMatch(/geht hier nicht/); expect(await nichts("verteilung.z1", [])).toMatch(/Mindestens/); expect(await nichts("schwelle.s5", { min: 40, max: 20 })).toMatch(/kleiner/);
   });
-  it("sans droit, Lohn, raison trop courte", async () => {
+  it("sans droit, Lohn, raison trop longue", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, { profil: "lnb" })).toMatch(/Geschäftsführung/); expect(await nichts("selbst.global", 4, { profil: "master" })).toMatch(/nur die Geschäftsführung/);
-    expect(await nichts("frist.objektiv.vorschuss_2t", 3)).toMatch(/Lohn/); expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x" })).toMatch(/Grund/);
+    expect(await nichts("frist.objektiv.vorschuss_2t", 3)).toMatch(/Lohn/); expect(await nichts("vertretung.lohn", "chefin")).toMatch(/Lohn/); expect(await nichts("ablauf.D1.x", 4, { grund: "x".repeat(301) })).toMatch(/Grund/);
   });
   it("quelqu'un a changé la valeur entre-temps, le droit a été retiré, ou la lecture tombe : rien n'est écrit", async () => {
     expect(await nichts("frist.objektiv.ln_3t", 3, {}, (w) => { w.q.regler.fristen[0].wert = 4; })).toMatch(/seitdem geändert/);

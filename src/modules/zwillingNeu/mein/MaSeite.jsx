@@ -31,7 +31,7 @@ export default function MaSeite({ stand, zuLange = false, bereiche, laedt = fals
   // ce qui est bloqué d'abord, puis ce qui attend depuis le plus longtemps
   const buero = L(bereiche).flatMap((b) => L(b.faeden)).filter((f) => !f.erledigt && f.am === "buero").sort((a, b) => Number(!!b.blockiert) - Number(!!a.blockiert) || String(a.seit || "9").localeCompare(String(b.seit || "9")));
   const seit = (f) => { const t = isoTag(f.seit); return t ? `${tt("seit")} ${tagWort(t)}` : ""; };
-  const bueroStand = buero.length || tt(laedt ? "wird gelesen" : luecke ? "nicht alles gelesen" : "nichts");
+  const bueroStand = laedt ? tt("wird gelesen") : buero.length || tt(luecke ? "nicht alles gelesen" : "nichts");
   return (
     <Zn data-schirm="ma" data-anker="ma-zwilling-neu" onKeyDown={nurDasBlatt}>
       <ZnAbschnitt data-anker="zn.ma.jetzt" titel={<ZnTitel>{tt("Was jetzt bei dir liegt")}</ZnTitel>} neben={bereit && nicht.length && zeilen.length ? tt("nicht alles gelesen") : null}>
@@ -48,7 +48,7 @@ export default function MaSeite({ stand, zuLange = false, bereiche, laedt = fals
         <details className="zn-mehr" data-anker="zn.ma.buero"><summary>{tt("Was das Büro für dich macht")}<small>{bueroStand}</small></summary><div>
           {buero.length ? <ul className="zn-reihen">{(auf ? buero : buero.slice(0, VORN)).map((f) => <Reihe key={f.id} data-faden={f.id} was={[tt(f.titel), f.detail].filter(Boolean).join(" · ")} unter={[tt(f.zustand), f.wer ? tt(f.wer) : "", seit(f)].filter(Boolean).join(" · ") + (f.grund ? `. ${tt(f.grund)}` : "")} />)}</ul>
             : laedt ? <Laedt /> : <Hinweis>{tt(luecke ? "Nichts in Arbeit, soweit gelesen." : "Gerade ist nichts in Arbeit.")}</Hinweis>}
-          {!auf && buero.length > VORN ? <ZnKnopf data-geste="zn-ma-buero-alle" onClick={() => setAuf(true)}>{tt("Alle zeigen")} ({buero.length})</ZnKnopf> : null}
+          {!auf && buero.length > VORN ? <ZnKnopf data-geste="zn-ma-buero-alle" onClick={() => setAuf(true)}>{tt("Alle zeigen")}{laedt ? "" : ` (${buero.length})`}</ZnKnopf> : null}
         </div></details>
         {nicht.length ? <details className="zn-mehr" data-anker="zn.ma.ungelesen"><summary>{tt("Nicht gelesen")}<small>{nicht.length}</small></summary><div><ZnUngelesen nichtGelesen={nicht.map((w) => tt(w))} /></div></details> : null}
         {weiteres ? <details key={zuLange ? "auf" : "zu"} open={zuLange || undefined} className="zn-mehr" data-anker="zn.weiteres" onToggle={(e) => { if (e.currentTarget.open) setMehr(true); }}><summary>{tt("Alles, was über dich läuft")}</summary><div>{mehr || zuLange ? weiteres() : null}</div></details> : null}

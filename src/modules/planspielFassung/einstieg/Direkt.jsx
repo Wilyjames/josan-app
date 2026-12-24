@@ -10,6 +10,7 @@ import { useTelefon, MARKE } from "./telefon.js";
 import { stadtZielDa } from "../../planspiel1215/host/plan1222/profile/planZiel.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { schalterAn } from "../../../data/backendFlag.js";
+import { zwillingModulAn, STADT, UEBERBLICK, teilHoeren, teilLesen, teilSetzen } from "../../../lib/zwillingModul1224.js";
 
 export const REITER = '[data-geste="planspiel-reiter-planspiel"]';
 
@@ -25,6 +26,8 @@ export function reiterNehmen(tor, frei, oeffnen) {
 
 function Offen({ Host, profil, onZu }) {
   const schliessen = useTelefon(onZu);
+  // « Mein Überblick » sur la ligne du Ressort : la ville se ferme par le même chemin que son bouton de retour (l'entrée d'historique part avec elle)
+  useEffect(() => teilHoeren(() => { if (teilLesen() === UEBERBLICK) schliessen(); }), [schliessen]);
   return <Host profil={profil} onZu={schliessen} />;
 }
 
@@ -39,7 +42,10 @@ const REIHE = { marginBottom: "1rem" };
 export default function Direkt({ profil, Host }) {
   const ref = useRef(null), frei = useRef(false);
   // « Frage an Josan » quitte l'écran ; au Retour, l'entrée d'historique du cadre (telefon.js) est là : la ville se rouvre
-  const [offen, setOffen] = useState(() => { if (stadtZielDa()) return true; try { return !!window.history.state[MARKE]; } catch { return false; } });   // stadtZielDa : « Im Leitwerk zeigen » d'un écran (host/zielMerken.js)
+  const [offen, setOffen] = useState(() => { if (stadtZielDa() || (zwillingModulAn() && teilLesen() === STADT)) return true; try { return !!window.history.state[MARKE]; } catch { return false; } });   // stadtZielDa : « Im Leitwerk zeigen » d'un écran (host/zielMerken.js)
+  // nav:zwilling_modul_1224 : la ligne du Ressort ouvre et ferme la ville ; ouverte autrement (retour, « Im Digitalen Zwilling zeigen »), elle le dit à la ligne
+  useEffect(() => { if (zwillingModulAn()) teilSetzen(offen || frei.current ? STADT : UEBERBLICK); }, [offen]);
+  useEffect(() => (zwillingModulAn() ? teilHoeren(() => { if (teilLesen() === UEBERBLICK) frei.current = false; else if (!frei.current) setOffen(true); }) : undefined), []);
   useEffect(() => {
     const tor = ref.current && ref.current.closest(".ps1215-tor");
     return tor ? reiterNehmen(tor, frei, () => setOffen(true)) : undefined;
