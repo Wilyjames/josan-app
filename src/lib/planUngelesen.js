@@ -20,13 +20,14 @@ export const PLAN_UNGELESEN_TEXT = "Dein Plan konnte gerade nicht geladen werden
 
 const OFFEN = new Set();   // die Wochen (Tag), die nicht gelesen werden konnten
 const HOERER = new Set();
+let leerGekommen = false, jeGelesen = false;   // siehe planLeerMelden
 let stand = 0, versuch = 0, uhr = null, heuteFehlte = false;
 const sagen = () => { stand += 1; for (const f of [...HOERER]) { try { f(); } catch { /* ein Hörer bricht nichts */ } } };
 const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
 
 /** Eine Uhr für alle Wochen zusammen : ein langsamer Server bekommt nicht siebzehn Versuche auf einmal. */
 function planen() {
-  if (uhr || !OFFEN.size) return;
+  if (uhr || !(OFFEN.size || (leerGekommen && !jeGelesen))) return;
   uhr = setTimeout(async () => {
     versuch += 1;
     if (online()) { try { await planNeuLesen(); } catch { /* der Stand entscheidet */ } }
@@ -61,7 +62,11 @@ export function planTagUngelesen(weeks, datum = new Date()) {
 /** Die Frage der Schirme, BEVOR sie « frei » oder « keine Einsätze » sagen : fehlt der Plan dieses Tages, oder fehlen die
  *  Bestätigungen (ohne sie bleibt eine Schicht unsichtbar) ? Nur fragen, wenn keine Schicht zu sehen ist. */
 const BESTAETIGUNG = ["state:conf", "state:conf2"];
-export const freiUngewiss = (weeks, datum = new Date()) => planTagUngelesen(weeks, datum) || !!leseFehlerFuer(BESTAETIGUNG);
+/** MA-1 24.12 : der Server hat keine einzige Woche gegeben (ein abgelehntes Recht kommt so an : leer, ohne Fehler). Gemeldet von planung.js nach
+ *  jeder Lesung ; der Schirm hält keine Woche und die Lesung kam leer : nicht gelesen, nie « frei ». */
+export function planLeerMelden(leer) { if (!leer) jeGelesen = true; if (leerGekommen === !!leer) return; leerGekommen = !!leer; planen(); sagen(); }   // hat diese Seite schon eine Woche gelesen, liest keine Uhr alles neu
+export const planGanzUngelesen = (weeks) => !(weeks || []).length && (leerGekommen || !!leseFehlerFuer(["plan:index"]));
+export const freiUngewiss = (weeks, datum = new Date()) => planTagUngelesen(weeks, datum) || planGanzUngelesen(weeks) || !!leseFehlerFuer(BESTAETIGUNG);
 /** Fehlt irgendeine Woche zwischen den beiden Tagen (Summen, Monate) ? */
 export function planZeitraumUngelesen(weeks, von, bis) {
   if (leseFehlerFuer(["plan:index"]) && !(weeks || []).length) return true;
@@ -120,7 +125,7 @@ export function planNeuLesen() {
   const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
   if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
   for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
-  return keys.length ? zustandNeuLesen(keys).then((ok) => { zuHeute(); return ok; }) : Promise.resolve(true);
+  return keys.length ? zustandNeuLesen(keys).then((ok) => { zuHeute(); return ok; }) : zustandNeuLesen([]);   // 24.12 (MA-1) : keine Woche beim Namen bekannt (abgelehnt kommt leer an) → der ganze Plan
 }
 /** Die App (App.jsx) stellt hier ihren Schritt « auf die Woche von heute » ein. Die nachgelesenen Wochen kommen eine nach
  *  der anderen ; erst wenn alle da sind, steht fest, an welcher Stelle die von heute liegt. Einmal, dann nie wieder. */
@@ -137,4 +142,4 @@ export const planUngelesenLesen = () => stand + (leseFehlerFuer(["plan:index"]) 
 // Der Hook steht in planUngelesenHook.js : dieses Modul bleibt ohne React (t40 : der Graph der Lohnregel liest planung.js).
 
 /** Für die Bänke. */
-export function _planUngelesenVergessen() { if (uhr) clearTimeout(uhr); uhr = null; versuch = 0; heuteFehlte = false; OFFEN.clear(); sagen(); }
+export function _planUngelesenVergessen() { if (uhr) clearTimeout(uhr); uhr = null; versuch = 0; heuteFehlte = false; leerGekommen = false; jeGelesen = false; OFFEN.clear(); sagen(); }
