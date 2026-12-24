@@ -8,7 +8,7 @@
 //  refus et le problème portent un MOTIF obligatoire ; en lecture seule, rien
 //  ne s'écrit. Le refus ne touche jamais la Schicht, seulement la voiture.
 // ============================================================
-import { useQuery } from "@tanstack/react-query";
+import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -24,7 +24,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
   const gesperrt = nurLesen ? { disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
   const kommen = async () => {
     if (nurLesen) return sperre(); if (KOMMEN_LAEUFT.has(f.fg.id)) return; KOMMEN_LAEUFT.add(f.fg.id);
-    try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.fg.id, { maId: me && me.id, name }, name); toast && toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
+    try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.fg.id, { maId: me && me.id, name }, name); toast && toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }
     catch (e) { toast && toast(tt(e.message), "err"); } finally { KOMMEN_LAEUFT.delete(f.fg.id); }
   };
   const absagen = async () => {
@@ -33,7 +33,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.fg.id, { maId: me && me.id, name }, a.text, name); toast && toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.fg.id, { maId: me && me.id, name }, a.text, name); toast && toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const problem = async () => {
@@ -41,7 +41,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
     const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${tagDe(f.fg.datum)}`,
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${[f.fg.baustelle, f.fg.datum].filter(Boolean).join(" ")}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
+    try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${[f.fg.baustelle, f.fg.datum].filter(Boolean).join(" ")}): ${a.text}` }, name); toast && toast(tt(wortOderWartet("✓ Gemeldet", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"]))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (

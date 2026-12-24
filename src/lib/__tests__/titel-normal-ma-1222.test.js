@@ -80,6 +80,9 @@ describe("③ les hôtes contre h90", () => {
   //  · ma:profil_ohne_akte_1223 (23.12., registre) dans ProfilMaquette.jsx : l'import et la garde devant « Profil nicht gefunden. ».
   const FREMD = {
     "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // MA-TELEFON (24.12.2026) : la Fahrgemeinschaft sans réseau ne dit plus « ✓ » avant d'être partie
+      ['toast(tt(wortOderWartet("✓ Bestätigt — gute Fahrt!", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Bestätigt — gute Fahrt!"));', 1],
+      ['toast(tt(wortOderWartet("✓ Gemeldet — die Einsatzleitung organisiert neu", ["state:fahrgemeinschaften", "state:fahrgemeinschaft_probleme"])));', 'toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu"));', 1],
       // MA-TELEFON (24.12.2026) : plus de quatre Nachweise ou Dokumente dans une boîte qui défile (langeListe.jsx)
       ["lange(meineQ.map(", "meineQ.map(", 1], ["        })) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", "        }) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", 1],
       ["{lange(meineDok.map(", "{meineDok.map(", 1], ["{tt(\"keine Datei\")}</span>}\n      </div>))}", "{tt(\"keine Datei\")}</span>}\n      </div>)}", 1],
