@@ -1,0 +1,513 @@
+{
+ "fichiers": [
+  {
+   "p": "src/components/LohnAusgleichHinweis.jsx",
+   "lignes": 40,
+   "lu": "1-40",
+   "note": "Bandeaux « déjà payé / Ausgleich » dans la sous-vue Lohn-Monat, lecture seule."
+  },
+  {
+   "p": "src/lib/krankTagAntwort1224.js",
+   "lignes": 0,
+   "lu": "",
+   "note": "ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu."
+  },
+  {
+   "p": "src/lib/lohnRecht1223.js",
+   "lignes": 6,
+   "lu": "1-6",
+   "note": "Qui a l'écran Lohn voit la chaîne (sauf Einsatzleitung, QM)."
+  },
+  {
+   "p": "src/lib/pauseRegel.js",
+   "lignes": 7,
+   "lu": "1-7",
+   "note": "La pause déduite des minutes brutes (30/45/60)."
+  },
+  {
+   "p": "src/modules/durchfuehrung/components/KrankAmTag.jsx",
+   "lignes": 0,
+   "lu": "",
+   "note": "ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu."
+  },
+  {
+   "p": "src/modules/durchfuehrung/krankTag1224.js",
+   "lignes": 0,
+   "lu": "",
+   "note": "ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu."
+  },
+  {
+   "p": "src/modules/durchfuehrung/krankZurueck.js",
+   "lignes": 39,
+   "lu": "1-39",
+   "note": "Cloche à la Verwaltung quand un constat « Krank » est corrigé."
+  },
+  {
+   "p": "src/modules/lohn/ausgetretenePersonal.js",
+   "lignes": 60,
+   "lu": "1-60",
+   "note": "Le dernier mois d'une personne partie : absences jusqu'à la sortie."
+  },
+  {
+   "p": "src/modules/lohn/betragLive.jsx",
+   "lignes": 22,
+   "lu": "1-22",
+   "note": "Dit dans la question ouverte que le montant a changé."
+  },
+  {
+   "p": "src/modules/lohn/bueroNachweisEuro.js",
+   "lignes": 49,
+   "lu": "1-49",
+   "note": "Le Nachweis Büro prend l'euro de la paie Büro."
+  },
+  {
+   "p": "src/modules/lohn/components/LohnSperreBand.jsx",
+   "lignes": 27,
+   "lu": "1-27",
+   "note": "Bandeau « lecture tombée » avec relecture."
+  },
+  {
+   "p": "src/modules/lohn/components/MonatRuhig1223.jsx",
+   "lignes": 38,
+   "lu": "1-38",
+   "note": "Prépare le mois en étapes avant de montrer l'écran."
+  },
+  {
+   "p": "src/modules/lohn/exportGesagt.js",
+   "lignes": 24,
+   "lu": "1-24",
+   "note": "Le message d'un export vide ou incomplet."
+  },
+  {
+   "p": "src/modules/lohn/feiertagSchreiben.js",
+   "lignes": 33,
+   "lu": "1-33",
+   "note": "Refuse un Feiertag qui touche un mois clos."
+  },
+  {
+   "p": "src/modules/lohn/freigabeWartet.js",
+   "lignes": 151,
+   "lu": "1-151",
+   "note": "Suit les Freigaben encore dans la file, leurs cloches et refus."
+  },
+  {
+   "p": "src/modules/lohn/grundlageFreigabe.js",
+   "lignes": 43,
+   "lu": "1-43",
+   "note": "Dit qui n'est pas freigegeben avant l'export Grundlage."
+  },
+  {
+   "p": "src/modules/lohn/grundlageTeile.js",
+   "lignes": 37,
+   "lu": "1-37",
+   "note": "Nomme les parts du Brutto (Aufstockung, AZK, Ausgleich)."
+  },
+  {
+   "p": "src/modules/lohn/kette1223/kette.js",
+   "lignes": 180,
+   "lu": "1-180",
+   "note": "Les dix étapes du mois et leur état."
+  },
+  {
+   "p": "src/modules/lohn/kette1223/lesen.js",
+   "lignes": 115,
+   "lu": "1-115",
+   "note": "Lit les magasins et calcule le mois pour la chaîne."
+  },
+  {
+   "p": "src/modules/lohn/kette1223/ohneBetraege.js",
+   "lignes": 35,
+   "lu": "1-35",
+   "note": "Liste blanche sans montant pour les profils sans droit."
+  },
+  {
+   "p": "src/modules/lohn/kette1223/vorbereiten.js",
+   "lignes": 56,
+   "lu": "1-56",
+   "note": "Les ordres que le Zwilling prépare dans la paie (clé éteinte)."
+  },
+  {
+   "p": "src/modules/lohn/krankAmAustritt.js",
+   "lignes": 20,
+   "lu": "1-20",
+   "note": "Avertit si la personne est malade le jour de sa sortie."
+  },
+  {
+   "p": "src/modules/lohn/lohnGeteilt1223.js",
+   "lignes": 20,
+   "lu": "1-20",
+   "note": "Places de cache partagées du mois."
+  },
+  {
+   "p": "src/modules/lohn/lohnSperren1223.js",
+   "lignes": 24,
+   "lu": "1-24",
+   "note": "Qui est bloqué par ses documents."
+  },
+  {
+   "p": "src/modules/lohn/lohnStand.js",
+   "lignes": 21,
+   "lu": "1-21",
+   "note": "Heure de la dernière lecture complète."
+  },
+  {
+   "p": "src/modules/lohn/lohnStandGeaendert.js",
+   "lignes": 27,
+   "lu": "1-27",
+   "note": "Compare montants et Freigaben avant et après la question."
+  },
+  {
+   "p": "src/modules/lohn/monatSchritte1223.js",
+   "lignes": 28,
+   "lu": "1-28",
+   "note": "Le calcul du mois en étapes."
+  },
+  {
+   "p": "src/modules/lohn/monatVorab1223.js",
+   "lignes": 24,
+   "lu": "1-24",
+   "note": "Premier affichage sans AZK-Geld pendant la lecture."
+  },
+  {
+   "p": "src/modules/lohn/monatWunsch1223.js",
+   "lignes": 5,
+   "lu": "1-5",
+   "note": "Retient 30 s le mois demandé par un autre écran."
+  },
+  {
+   "p": "src/modules/lohn/planTor.js",
+   "lignes": 24,
+   "lu": "1-24",
+   "note": "Question quand une semaine antérieure manque."
+  },
+  {
+   "p": "src/modules/lohn/sammelFrisch.js",
+   "lignes": 30,
+   "lu": "1-30",
+   "note": "Retire du Sammel-PDF les Freigaben périmées."
+  },
+  {
+   "p": "src/modules/lohn/satzUngelesen.js",
+   "lignes": 14,
+   "lu": "1-14",
+   "note": "Distingue « sans taux » et « pas lu »."
+  },
+  {
+   "p": "src/modules/lohn/stunden1224/faelle.js",
+   "lignes": 94,
+   "lu": "1-94",
+   "note": "Les Schichten qui diffèrent du plan, en groupes."
+  },
+  {
+   "p": "src/modules/lohn/stunden1224/setzen.js",
+   "lignes": 54,
+   "lu": "1-54",
+   "note": "Décompte ou « vu » pour un groupe, une Schicht après l'autre."
+  },
+  {
+   "p": "src/modules/lohn/tagBezahlt1224.js",
+   "lignes": 44,
+   "lu": "1-44",
+   "note": "Les minutes payées des autres Schichten du jour."
+  },
+  {
+   "p": "src/modules/lohn/vertragAbDatum.js",
+   "lignes": 72,
+   "lu": "1-72",
+   "note": "Date d'effet du contrat, Soll partagé (éteint)."
+  },
+  {
+   "p": "src/modules/lohn/vertragAbFrage.js",
+   "lignes": 31,
+   "lu": "1-31",
+   "note": "Demande « gültig ab » et refuse un mois clos."
+  },
+  {
+   "p": "src/modules/lohn/zeilenLauf1223.js",
+   "lignes": 41,
+   "lu": "1-41",
+   "note": "Cache des lignes pendant un calcul."
+  },
+  {
+   "p": "src/modules/zwillingMa/lohnEigen.js",
+   "lignes": 59,
+   "lu": "1-59",
+   "note": "Ce que le Mitarbeiter lit sur ses heures et son Abrechnung."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/LohnMonat.jsx",
+   "lignes": 117,
+   "lu": "1-117",
+   "note": "La feuille du mois de paie du jumeau."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/LohnStunden.jsx",
+   "lignes": 114,
+   "lu": "1-114",
+   "note": "Écran du décompte par groupe et du « vu »."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js",
+   "lignes": 42,
+   "lu": "1-42",
+   "note": "Ordres de paie préparés, Ja ou Nein (clé éteinte)."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnMonat.css",
+   "lignes": 12,
+   "lu": "1-12",
+   "note": "Style de la feuille."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnSchalter.js",
+   "lignes": 7,
+   "lu": "1-7",
+   "note": "La clé de la chaîne."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnSicht.js",
+   "lignes": 60,
+   "lu": "1-60",
+   "note": "Garde le mois cinq minutes et relit au changement."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnStufen.js",
+   "lignes": 38,
+   "lu": "1-38",
+   "note": "Règle les Stufen des Abläufe de paie (clé éteinte)."
+  },
+  {
+   "p": "src/modules/zwillingNeu/ablaeufe/lohnStunden.css",
+   "lignes": 20,
+   "lu": "1-20",
+   "note": "Style du décompte par groupe."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/LohnEntscheidungen.jsx",
+   "lignes": 46,
+   "lu": "1-46",
+   "note": "Montre les décisions de la paie."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/LohnTeil.jsx",
+   "lignes": 20,
+   "lu": "1-20",
+   "note": "Lit et relit les décisions."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/ausKette.js",
+   "lignes": 50,
+   "lu": "1-50",
+   "note": "Transforme les étapes en décisions."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/faelle.js",
+   "lignes": 136,
+   "lu": "1-136",
+   "note": "Texte de chaque décision du mois."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/quelle.js",
+   "lignes": 45,
+   "lu": "1-45",
+   "note": "Assemble chaîne et détail, dont les Vorschüsse."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohnPerson.js",
+   "lignes": 17,
+   "lu": "1-17",
+   "note": "Ouvre la personne dans Stundenlöhne."
+  },
+  {
+   "p": "src/modules/zwillingRegler/verhalten/jahreslohn1223.js",
+   "lignes": 6,
+   "lu": "1-6",
+   "note": "Lit une clé du Controlling."
+  },
+  {
+   "p": "src/modules/zwillingZustand/lohnStand1223.js",
+   "lignes": 43,
+   "lu": "1-43",
+   "note": "Nombre de points bloquants dit hors de l'écran."
+  },
+  {
+   "p": "supabase/migrations/20261026230800_kvs_zeitbefunde.sql",
+   "lignes": 154,
+   "lu": "1-154",
+   "note": "Miroir de state:zeitbefunde en table (droit de lecture refait par 20261027040400)."
+  },
+  {
+   "p": "supabase/migrations/20261031540000_d9_zeilentabelle_ohne_spiegel.sql",
+   "lignes": 188,
+   "lu": "1-188",
+   "note": "Table et miroirs des sept clés restantes."
+  },
+  {
+   "p": "supabase/migrations/20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql",
+   "lignes": 74,
+   "lu": "1-74",
+   "note": "Part Mitarbeiter des Zeitbefunde (refaite par 20261118150000 et 150300)."
+  },
+  {
+   "p": "supabase/migrations/20261111429943_abschluss_journal_nur_anfuegen.sql",
+   "lignes": 64,
+   "lu": "1-64",
+   "note": "Journaux de clôture en ajout seul (clé allumée)."
+  },
+  {
+   "p": "supabase/migrations/20261112431130_m2_t14_plan_monat_zu_server.sql",
+   "lignes": 481,
+   "lu": "1-481",
+   "note": "Le plan d'un mois clos est fermé au serveur (clé allumée)."
+  },
+  {
+   "p": "supabase/migrations/20261113432280_a2_buero_alter_monat_sperre.sql",
+   "lignes": 96,
+   "lu": "1-96",
+   "note": "Le verrou Büro juge aussi l'ancien mois."
+  },
+  {
+   "p": "supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql",
+   "lignes": 243,
+   "lu": "1-243",
+   "note": "Le Mitarbeiter demande le changement d'un Urlaub accordé."
+  },
+  {
+   "p": "supabase/migrations/20261113432990_e7_w1d1_buero_ueberlappung_server.sql",
+   "lignes": 124,
+   "lu": "1-124",
+   "note": "Refuse deux heures de bureau qui se recouvrent."
+  },
+  {
+   "p": "supabase/migrations/20261113433100_d8_buero_tag_schicht_zeilen.sql",
+   "lignes": 83,
+   "lu": "1-83",
+   "note": "Un jour Büro d'absence n'est pas doublé par une Schicht."
+  },
+  {
+   "p": "supabase/migrations/20261113433305_p26_kvs_azkeinstellungen.sql",
+   "lignes": 62,
+   "lu": "1-62",
+   "note": "Miroir des réglages AZK."
+  },
+  {
+   "p": "supabase/migrations/20261113433310_b5_urlaubkuerzung_entscheidung.sql",
+   "lignes": 144,
+   "lu": "1-144",
+   "note": "Droit et garde de la décision Urlaubkürzung."
+  },
+  {
+   "p": "supabase/migrations/20261119100100_p60b_buero_ma_eigene_tage.sql",
+   "lignes": 90,
+   "lu": "1-90",
+   "note": "Le Mitarbeiter lit ses jours de bureau confirmés."
+  },
+  {
+   "p": "supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql",
+   "lignes": 65,
+   "lu": "1-65",
+   "note": "Rend les Feiertage réglés à qui accorde un congé."
+  },
+  {
+   "p": "supabase/migrations/20261130140000_papierkorb_zeitbefund_monat_zu.sql",
+   "lignes": 118,
+   "lu": "1-118",
+   "note": "La corbeille ne rend pas un Zeitbefund dans un mois clos."
+  },
+  {
+   "p": "supabase/migrations/20261208013200_fuhrpark_abzug_entscheid_status.sql",
+   "lignes": 76,
+   "lu": "1-76",
+   "note": "Le Fuhrpark lit le statut de sa retenue, sans montant."
+  },
+  {
+   "p": "supabase/migrations/20261217200400_fix_eine_abwesenheit.sql",
+   "lignes": 179,
+   "lu": "1-179",
+   "note": "Une seule règle d'absence du bureau (buero_abwesend_am refaite par 20261222125300)."
+  },
+  {
+   "p": "supabase/migrations/20261223147000_abwesenheit_abgleich_server_1223.sql",
+   "lignes": 257,
+   "lu": "1-257",
+   "note": "Abgleich absence et Schicht confirmée au serveur (ticken refaite par 147200)."
+  },
+  {
+   "p": "supabase/migrations/20261223147200_abwesenheit_abgleich_sammelglocke_1223.sql",
+   "lignes": 137,
+   "lu": "1-137",
+   "note": "Même Abgleich avec une cloche groupée."
+  },
+  {
+   "p": "supabase/migrations/20261223460000_lohn_feiertag_namen_1223.sql",
+   "lignes": 31,
+   "lu": "1-31",
+   "note": "Le Lohn peut écrire le nom d'un Feiertag."
+  },
+  {
+   "p": "supabase/migrations/20261223638000_dossier_lohn_einmal_1223.sql",
+   "lignes": 67,
+   "lu": "1-67",
+   "note": "Cache du jugement « étape Lohn » pendant une lecture."
+  }
+ ],
+ "defauts": [
+  {
+   "p": "supabase/migrations/20261106150200_lauf4_d4_abwesenheit_letzte_erinnerung.sql:112 (appelée par 20261223147000_abwesenheit_abgleich_server_1223.sql:135)",
+   "titre": "Abgleich serveur : l'absence se lit par le nom, car la fonction ignore maId ; la Schicht d'un homonyme est annulée",
+   "cas": "Deux « Ali Beispiel » (h-a, h-b). Urlaub accordé de h-a le 11.03.2027, forme de l'app { name, maId: 'h-a' }. h-b a une Schicht confirmée ce jour-là. Le cron met la Schicht de h-b sur « abgelehnt » : « Abwesenheit (Urlaub) am 11.03.2027 — Einsatz abgesagt, Ersatz einplanen ». Inverse : fiche renommée, Antrag à l'ancien nom avec le bon maId : la Schicht reste confirmée, personne n'est prévenu.",
+   "attendu": "Même résultat qu'avec mitarbeiterId (essais B et D) : h-b garde sa Schicht, la personne renommée est reconnue. L'en-tête de 147000 promet « par la maId ; par le nom seulement si la demande n'a pas de maId ».",
+   "effet": "heures",
+   "combien": "Homonymes et personnes renommées. Depuis le 22.11 l'app écrit maId (saisie bureau App.jsx:13303-13305, dépôt Mitarbeiter App.jsx:19720 via antragMitMaId, ausDurchfuehrung.js:27) et je n'ai trouvé aucune écriture de mitarbeiterId sur ces demandes : la lecture par nom est donc le cas courant. Cron toutes les 15 min, 5 h à 21 h. La Schicht perd sa confirmation ; elle ne compte pas dans la paie « nur bestätigt » tant que personne ne la reconfirme ou ne libère une Ist-Zeit (cette suite : lue, pas jouée). Les rappels de confirmation utilisent la même fonction (lu, pas joué).",
+   "cle": "abwesenheit:abgleich_server_1223 = an ; antraege:ma_antrag_maid_1122 = an",
+   "preuve": "joué: lecture/essais-5-serveur-reste/abgleich.mjs (PGlite, toutes les migrations). A) maId : abgeglichen 1, Schicht de h-b « abgelehnt ». B) mitarbeiterId : 0, « bestaetigt ». C) renommé avec maId : 0. D) renommé avec mitarbeiterId : 1.",
+   "sur": "certain",
+   "correction": "Une migration neuve qui recrée bestaetigung_abwesenheiten avec coalesce(nullif(mitarbeiterId,''), maId), comme 20261213640300_q6_ersatz_motor.sql:189 le fait déjà. Aucun montant ne change directement. À part : App.jsx:7634 lit aussi l'absence par le nom quand quelqu'un ouvre la semaine (lu, pas joué)."
+  },
+  {
+   "p": "src/modules/lohn/stunden1224/setzen.js:30",
+   "titre": "Décompte par groupe : une pause changée entre-temps n'est pas vue, l'ancien temps est figé",
+   "cas": "Ist 07:00–17:30, pause 60 : l'écran retient 570 min. Quelqu'un corrige la pause à 120 avant le clic. La relecture ne compare que st, von, bis : 570 min sont écrites, la paie aurait compté 510. À 20 €/h : 20,00 € de trop (hors Zuschläge).",
+   "attendu": "« Die Ist-Zeit hat sich geändert. Bitte neu ansehen. », rien d'écrit. La saisie simple compare déjà la pause (Zeiterfassung.jsx:382 et 395).",
+   "effet": "argent",
+   "combien": "Rare : la pause seule est corrigée pendant que l'écran n'est pas encore relu (relecture 1,5 s après le signal, plus le calcul ; plus long hors ligne). Le décompte passe ensuite devant toute Ist-Zeit et reste.",
+   "cle": "zwilling:lohn_kette_1223 = an ; zeit:lohn_pause_deklariert_1122 = an",
+   "preuve": "joué: lecture/essais-5-serveur-reste/gruppe-pause.mjs (portes simulées) -> fertig ['a'], geschrieben 570, nouvelle Ist-Zeit 510",
+   "sur": "certain",
+   "correction": "faelle.js:56 porte ist.pause (zb.ist.pause), setzen.js:30 la compare aussi. Le montant ne change que dans ce cas."
+  },
+  {
+   "p": "src/modules/zwillingNeu/entscheidung/lohn/quelle.js:14",
+   "titre": "Vorschuss d'un homonyme : le Lohn disponible de l'autre personne",
+   "cas": "h-a Brutto 3.000 €, h-b Brutto 200 €, même nom, Vorschuss de 500 € à h-b. L'écran dit pour h-b : « In Januar 2027 sind 3.000,00 € Lohn verfügbar », « 500,00 € abziehen ». Si h-b n'a pas de Lohn ce mois, la ligne « keinen Lohn » disparaît et seul h-a est nommé.",
+   "attendu": "h-b : höchstens 200,00 €, 300,00 € restent. Sans Lohn : « In Januar 2027 hat die Person keinen Lohn ».",
+   "effet": "texte",
+   "combien": "Seulement des homonymes avec un Vorschuss ouvert. Aucune écriture ici.",
+   "cle": "zwilling:lohn_kette_1223 = an ; zwilling:nach_planspiel_1223 = an",
+   "preuve": "joué: lecture/essais-5-serveur-reste/homonym-quelle.mjs (le doublement du Vorschuss sur h-a vient de lohnZeilenAus, pruefassistent, déjà connu)",
+   "sur": "certain",
+   "correction": "quelle.js:14 : chercher d'abord par maId, par le nom seulement si la ligne ou le Vorschuss n'a pas de maId. Aucun montant payé ne change."
+  },
+  {
+   "p": "src/modules/zwillingMa/lohnEigen.js:52",
+   "titre": "« Bis du sie einträgst, zählt der Plan » alors que la Schicht compte 0",
+   "cas": "Schicht confirmée du 09.12.2026, 07:00–15:30, sans Ist-Zeit et sans constat de Durchführung : la paie compte 0 min et 0,00 € (160,00 € avec un constat, à 20 €/h). Le Mitarbeiter lit « Bis du sie einträgst, zählt der Plan ».",
+   "attendu": "Pour ces Schichten, la phrase de l'écran Stunden (Stunden.jsx:421) : « zählt erst nach Prüfung ».",
+   "effet": "texte",
+   "combien": "Toute Schicht passée sans Ist-Zeit et pas encore constatée, depuis le 01.10.2026 ; courant dans les jours qui suivent la Schicht.",
+   "cle": "règle D2 dans le code (KONSTAT_PFLICHT_AB) ; ma:mein_zwilling_sichtbar_1214 = an (condition exacte d'affichage du fil Lohn pas vérifiée)",
+   "preuve": "joué: lecture/essais-5-serveur-reste/texte-ma.mjs -> kein Konstat : Lohn 0 min 0 ; durchgefuehrt : 160 ; phrase affichée",
+   "sur": "certain",
+   "correction": "quellen.js:197 passe e.konstatOffen dans `tage`, lohnEigen.js:52 choisit la phrase. Aucun montant ne change."
+  }
+ ],
+ "doutes": [
+  "20261112431130 : l'image d'un jour clos ne compte pas l'ordre des Kästen (dit dans l'en-tête). Or Ist-Zeiten et confirmations sont rangées par rang du Kasten : dans une semaine à cheval, retirer un Kasten vide placé avant déplacerait les clés d'un jour clos. Le mois garde sa photo ; l'effet après réouverture n'est pas joué.",
+  "20261113433310 : la garde Urlaubkürzung laisse passer une entrée sans champ `monat`. L'app l'écrit toujours ; il faudrait un appel direct par quelqu'un qui a le droit.",
+  "20261113432320 : « kuerzen » avec von/bis absents passe les comparaisons (NULL). Seulement par un appel direct du Mitarbeiter, et le bureau décide encore. Lu, pas joué.",
+  "20261217200400 : buero_fiche_vorschlag_anwenden pourrait relier deux comptes de même nom à la même fiche dans un seul passage (vue figée de la boucle, pas d'index unique trouvé). Outil de service, lu, pas joué.",
+  "faelle.js:127 (entscheidung) : « Sollstunden … Vertrag am Monatsende » deviendra faux si lohn:vertrag_anteilig_1223 est allumée, dès 01.2027. Clé absente aujourd'hui.",
+  "ausgetretenePersonal.js:28 : une personne partie dont un homonyme est encore là perd ses absences du dernier mois. Le commentaire du fichier dit cette exclusion voulue ; à confirmer.",
+  "lohnAuftraege.js, lohnStufen.js, vorbereiten.js : vernetzung:wirkung_lohn_1217 est absente de stand-prod.json, donc éteinte ; lus, sans défaut trouvé."
+ ]
+}

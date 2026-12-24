@@ -1,0 +1,325 @@
+{
+ "fichiers": [
+  {
+   "p": "src/modules/zeitbefund/abrechnung.js",
+   "lignes": 807,
+   "lu": "1-807",
+   "note": "Règles pures du décompte du Lohn-Manager : motifs, minutes, proposition, écart, regards, Nachtrag."
+  },
+  {
+   "p": "src/modules/zeitbefund/adapter.js",
+   "lignes": 632,
+   "lu": "1-632",
+   "note": "Recompose le Zeitbefund depuis les anciens magasins et retrouve l'entrée du sidecar pour la paie."
+  },
+  {
+   "p": "src/modules/zeitbefund/components/IstOhnePerson.jsx",
+   "lignes": 113,
+   "lu": "1-113",
+   "note": "Fenêtre qui rattache les heures sans personne."
+  },
+  {
+   "p": "src/modules/zeitbefund/components/MindestGrundFeld.jsx",
+   "lignes": 27,
+   "lu": "1-27",
+   "note": "Champ du motif sous 8 h."
+  },
+  {
+   "p": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+   "lignes": 1778,
+   "lu": "1-1778",
+   "note": "L'écran Zeiterfassung et ses gestes."
+  },
+  {
+   "p": "src/modules/zeitbefund/durchfuehrungErwartet.js",
+   "lignes": 29,
+   "lu": "1-29",
+   "note": "Exige l'état vu avant un constat."
+  },
+  {
+   "p": "src/modules/zeitbefund/einbindung.js",
+   "lignes": 240,
+   "lu": "1-240",
+   "note": "Traduit une clé de case en ordre pour les portes."
+  },
+  {
+   "p": "src/modules/zeitbefund/index.js",
+   "lignes": 74,
+   "lu": "1-74",
+   "note": "Exports du module."
+  },
+  {
+   "p": "src/modules/zeitbefund/istAbweichungGlocke.js",
+   "lignes": 80,
+   "lu": "1-80",
+   "note": "Retire la cloche d'écart quand l'Ist est tranché."
+  },
+  {
+   "p": "src/modules/zeitbefund/istDurchfuehrung.js",
+   "lignes": 64,
+   "lu": "1-64",
+   "note": "Textes et règles du constat posé après l'Ist du Lohn."
+  },
+  {
+   "p": "src/modules/zeitbefund/istMaId.js",
+   "lignes": 138,
+   "lu": "1-138",
+   "note": "Quel maId porte une case d'Ist."
+  },
+  {
+   "p": "src/modules/zeitbefund/istOhnePerson.js",
+   "lignes": 108,
+   "lu": "1-108",
+   "note": "Liste et rattachement des heures sans personne."
+  },
+  {
+   "p": "src/modules/zeitbefund/istSchritte.js",
+   "lignes": 70,
+   "lu": "1-70",
+   "note": "Pose la Durchführung manquante après l'Ist libéré par le Lohn."
+  },
+  {
+   "p": "src/modules/zeitbefund/leser.js",
+   "lignes": 236,
+   "lu": "1-236",
+   "note": "Carte de lecture par Einsatz, utilisée par la paie."
+  },
+  {
+   "p": "src/modules/zeitbefund/logic.js",
+   "lignes": 474,
+   "lu": "1-474",
+   "note": "Objet Zeitbefund, identité, gardes et ce qui manque."
+  },
+  {
+   "p": "src/modules/zeitbefund/maIstAnzeige.js",
+   "lignes": 14,
+   "lu": "1-14",
+   "note": "Un libellé."
+  },
+  {
+   "p": "src/modules/zeitbefund/maIstHinweis.js",
+   "lignes": 67,
+   "lu": "1-67",
+   "note": "Phrases tolérance et pauses pour le Mitarbeiter."
+  },
+  {
+   "p": "src/modules/zeitbefund/maLohnSicht.js",
+   "lignes": 171,
+   "lu": "1-171",
+   "note": "Marques et cloches au Mitarbeiter après correction."
+  },
+  {
+   "p": "src/modules/zeitbefund/maRecht.js",
+   "lignes": 90,
+   "lu": "1-90",
+   "note": "Quelles cases un Mitarbeiter ou Sakra peut écrire."
+  },
+  {
+   "p": "src/modules/zeitbefund/maStundenZeitraum.js",
+   "lignes": 84,
+   "lu": "1-84",
+   "note": "Schichten finies et période fixe de l'écran Stunden."
+  },
+  {
+   "p": "src/modules/zeitbefund/maTagesBoden.js",
+   "lignes": 29,
+   "lu": "1-29",
+   "note": "Complément 8 h affiché au Mitarbeiter."
+  },
+  {
+   "p": "src/modules/zeitbefund/namenUmhaengen.js",
+   "lignes": 69,
+   "lu": "1-69",
+   "note": "Recopie les Zeitbefunde lors d'un renommage (démo)."
+  },
+  {
+   "p": "src/modules/zeitbefund/qualifiziertGlocke.js",
+   "lignes": 47,
+   "lu": "1-47",
+   "note": "Retire la cloche d'absence une fois qualifiée."
+  },
+  {
+   "p": "src/modules/zeitbefund/repository.js",
+   "lignes": 1567,
+   "lu": "1-1567",
+   "note": "Toutes les portes d'écriture : présence, Ist, absence, constat, correction, décompte, Nachtrag."
+  },
+  {
+   "p": "src/modules/zeitbefund/sakraRolleKnoepfe.js",
+   "lignes": 42,
+   "lu": "1-42",
+   "note": "Boutons masqués au Sakra."
+  },
+  {
+   "p": "src/modules/zeitbefund/schichtFahrtNachtrag.js",
+   "lignes": 10,
+   "lu": "1-10",
+   "note": "Lecture d'un interrupteur."
+  },
+  {
+   "p": "src/modules/zeitbefund/spaeteKorrektur.js",
+   "lignes": 57,
+   "lu": "1-57",
+   "note": "Demande le motif sur un mois clos."
+  },
+  {
+   "p": "src/modules/zeitbefund/spiegel.js",
+   "lignes": 60,
+   "lu": "1-60",
+   "note": "Heures retenues, vues par le Mitarbeiter."
+  },
+  {
+   "p": "src/modules/zeitbefund/zbMaId.js",
+   "lignes": 50,
+   "lu": "1-50",
+   "note": "Pose le maId manquant sur une entrée du sidecar."
+  },
+  {
+   "p": "src/modules/zeitbefund/zeTeamDesktop.js",
+   "lignes": 16,
+   "lu": "1-16",
+   "note": "Mise en page desktop sous clé."
+  },
+  {
+   "p": "src/modules/zeitbefund/zeitLage.js",
+   "lignes": 61,
+   "lu": "1-61",
+   "note": "Résumé des causes à régler en tête d'écran."
+  },
+  {
+   "p": "src/modules/zeitbefund/zeitTag.js",
+   "lignes": 83,
+   "lu": "1-83",
+   "note": "Jour vécu d'un Ist et formats de date."
+  },
+  {
+   "p": "src/modules/zeitbefund/zeiterfassung.js",
+   "lignes": 770,
+   "lu": "1-770",
+   "note": "Lignes, filtres, gestes de masse, clôture et exports de l'écran."
+  },
+  {
+   "p": "src/modules/zeitbefund/zf06Leser.js",
+   "lignes": 30,
+   "lu": "1-30",
+   "note": "Lecture du miroir ist_zeiten et journal."
+  },
+  {
+   "p": "src/modules/zeitbefund/zf06Spiegel.js",
+   "lignes": 116,
+   "lu": "1-116",
+   "note": "Détecte une case sans ligne miroir."
+  },
+  {
+   "p": "src/modules/zeitbefund/zfMineurs.js",
+   "lignes": 16,
+   "lu": "1-16",
+   "note": "Lecture d'un interrupteur."
+  }
+ ],
+ "defauts": [
+  {
+   "p": "src/modules/zeitbefund/adapter.js:465",
+   "titre": "Une absence saisie dans la Zeiterfassung fait perdre à la paie le décompte du même jour, même une fois l'absence reprise",
+   "cas": "Plan 07:00-15:00 (450 min), décompte du Lohn-Manager 600 min : écran 600, paie 600. Absence d'un jour posée puis reprise : écran 600, paie 450. Il manque 2 h 30.",
+   "attendu": "600 min à la paie dès que l'absence est reprise ; le décompte ne doit jamais être ignoré sans le dire",
+   "effet": "argent",
+   "combien": "Tout jour décompté pour lequel une entrée d'absence `t:<jour>|p:<nom>` existe ou a existé (bouton « Abwesenheit über einen Zeitraum », toute la période). Fréquence en production non mesurée.",
+   "cle": "zeitbefund:abrechnung_ohne_sid = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/a-decompte-perdu.mjs, sortie a-decompte-perdu.out",
+   "sur": "certain",
+   "correction": "adapter.js, zusatzFuerZeitbefund : pour un Zeitbefund qui a un `ort` et une identité `t:`, chercher d'abord zusatzOhneSid et ne prendre l'entrée exacte `t:` que si elle a un `ort` ou si rien n'est trouvé. Oui, un montant change pour les jours touchés."
+  },
+  {
+   "p": "src/legacy/App.jsx:8595 (liste `namen`) ; lu par src/modules/zeitbefund/adapter.js:615",
+   "titre": "Dupliquer un Kasten fait perdre à la paie les décomptes des Kästen suivants de la semaine",
+   "cas": "Bo, Kasten 1, plan 450 min, décompte 600 min : paie 600. Le Kasten 0 est dupliqué juste à côté : écran 600, paie 450.",
+   "attendu": "Le décompte suit son Kasten, comme state:ist et state:durchfuehrung",
+   "effet": "argent",
+   "combien": "Chaque duplication insérée à côté (pas en fin de semaine) dans une semaine déjà décomptée. Si un LN ou une Checkliste avec un état se trouve derrière, la copie va à la fin et rien ne bouge.",
+   "cle": "zeitbefund:abrechnung_ohne_sid = an ; planung:duplikat_neu_zuordnen = an utilise la même fonction",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/e-duplication.mjs, sortie e-duplication.out (vraie fonction nachDuplikationReindexieren ; l'absence de state:zeitbefunde dans la liste d'App.jsx est lue, le clic n'est pas joué)",
+   "sur": "certain",
+   "correction": "Ajouter state:zeitbefunde à la liste d'App.jsx et à celle de lib/duplikatNeuZuordnen.js, et décaler `ort.bi` des entrées de la semaine dans nachDuplikationReindexieren (lib/baustelleCascade.js). Oui, un montant change pour les semaines touchées."
+  },
+  {
+   "p": "src/modules/zeitbefund/repository.js:511",
+   "titre": "Même heure saisie pour une autre personne dans la même case : la porte dit « déjà fait », l'heure reste à l'ancienne personne",
+   "cas": "Ist 06:00-16:00 libéré pour Max, la case passe à Erika, le Lohn enregistre 06:00-16:00 libéré pour Erika sans `erwartet` : réponse `schon`, maId rangé = Max, Erika payée 450 min au lieu de 540. Témoin 06:00-16:01 : 541 min.",
+   "attendu": "540 min pour Erika, la case porte son maId",
+   "effet": "argent",
+   "combien": "Case réattribuée après une saisie d'Ist, mêmes heures, mêmes marques. Chemin : les écrans qui passent par istAuftrag (Präsenz-Kontrolle, App.jsx). Rare.",
+   "cle": "zeitbefund:ist_folgt_person = an",
+   "preuve": "joué au niveau de la porte: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/d-homonymes-et-meme-heure.mjs partie 1 ; le clic dans la Präsenz-Kontrolle n'est pas joué",
+   "sur": "certain",
+   "correction": "repository.js:511 : ne rendre `schon` que si vorher.maId est aussi celui qui serait écrit (zMaId). Oui, un montant change dans ce cas."
+  },
+  {
+   "p": "src/modules/zeitbefund/components/Zeiterfassung.jsx:382 et :360 ; src/modules/zeitbefund/repository.js:497, :452, :1193",
+   "titre": "Après un changement de personne dans une case, la Zeiterfassung ne peut plus rien saisir pour la nouvelle personne",
+   "cas": "Max a Ist 06:00-16:00 et « anwesend », la case passe à Erika : l'écran montre « nicht erfasst » et « offen ». Ist : toujours refusé (« inzwischen geändert »). « anwesend » : l'écran dit « Gespeichert. », rien n'est écrit. « abwesend » : refusé. « Planzeiten übernehmen » : « schon erfasst ».",
+   "attendu": "Les heures et la présence d'Erika se saisissent ; ce qui appartient à Max ne la bloque pas",
+   "effet": "heures",
+   "combien": "Chaque case réattribuée après une première saisie. Recharger n'aide pas. Pour l'Ist, d'autres heures passent par un écran qui n'envoie pas `erwartet` ; pour « anwesend » sur « anwesend », la porte ne réécrit jamais.",
+   "cle": "zeitbefund:ist_folgt_person = an ; zeitbefund:anwesen_folgt_person_1121 = an",
+   "preuve": "joué au niveau des portes, avec les arguments de l'écran: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/b-case-reattribuee.mjs, sortie b-case-reattribuee.out",
+   "sur": "certain",
+   "correction": "repository.js : dans istSetzen, qualifizieren et kastenNachPlan, traiter `vorher` comme vide quand istGehoertZu / anwesenGehoertZu dit que la case est à une autre personne. Aucun montant ne change seul."
+  },
+  {
+   "p": "src/modules/zeitbefund/abrechnung.js:415 et :739",
+   "titre": "Poste « ohne Pause » : le Vorschlag et la file des écarts retirent une pause que la paie ne retire pas",
+   "cas": "Plan « 06:00-18:00 P0 », Ist 06:00-18:00 libéré : plan 720, paie 720, mais Vorschlag 660 et file « écart d'heures » : -60 min alors qu'il n'y a aucun écart. Même chose avec « ohne Pause ».",
+   "attendu": "Vorschlag 720, aucun écart",
+   "effet": "heures",
+   "combien": "Chaque Schicht marquée P0 ou « ohne Pause » avec un Ist libéré. La paie est juste tant que personne ne décompte ; un décompte repris du Vorschlag ôte 1 h.",
+   "cle": "lohn:ohne_pause_schicht = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/c-ohne-pause.mjs, sortie c-ohne-pause.out",
+   "sur": "certain",
+   "correction": "adapter.js : porter `uhrzeit` de l'Einsatz dans zb.plan ; abrechnung.js : la passer à netMinutes comme 4e argument aux deux endroits. La paie ne change pas ; l'écart affiché et les futurs vorschlagMinuten changent."
+  },
+  {
+   "p": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1281",
+   "titre": "« nicht durchgeführt » ne peut pas être choisi dans la Zeiterfassung",
+   "cas": "Ligne « offen », choix « nicht durchgeführt » : la porte part avec grundId null et refuse « Grund ist Pflicht ». Le champ du motif n'apparaît que si la ligne est déjà « nicht durchgeführt ».",
+   "attendu": "Le choix ouvre le champ du motif, comme pour « abwesend »",
+   "effet": "jours",
+   "combien": "Tous les profils, à chaque fois, dans cet écran. Le tableau Durchführung reste un autre chemin (pas joué).",
+   "cle": "-",
+   "preuve": "refus de la porte joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/b-case-reattribuee.mjs (dernière ligne) ; condition d'affichage lue (Zeiterfassung.jsx:1285)",
+   "sur": "certain",
+   "correction": "Zeiterfassung.jsx : un état local comme abwesendOffen, qui montre la liste des motifs sans écrire. Aucun montant ne change seul."
+  },
+  {
+   "p": "src/modules/zeitbefund/logic.js:99 ; src/modules/zeitbefund/adapter.js:337 et :616",
+   "titre": "Deux homonymes dans le même Kasten le même jour : une seule ligne à l'écran, et le décompte de l'un paie les deux",
+   "cas": "Deux « Ali Erfunden » (ma-1, ma-2), plan 450 min chacun. Décompte 600 min pour ma-1 : la paie lit 600 min pour les deux. L'écran montre 1 ligne pour 2 personnes.",
+   "attendu": "600 pour ma-1, 450 pour ma-2, deux lignes",
+   "effet": "argent",
+   "combien": "Seulement si deux personnes de même nom sont dans le même Kasten le même jour. Présence en production non vérifiée.",
+   "cle": "zeitbefund:abrechnung_ohne_sid = an",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/d-homonymes-et-meme-heure.mjs partie 2 (minutes d'istEinsatz ; le Lohn-Monat complet n'est pas joué)",
+   "sur": "certain",
+   "correction": "Au plus petit : zusatzOhneSid compare aussi maId quand les deux le portent, et zeitbefundAus ne fond deux lignes que si le maId est le même. Une vraie réparation demande le maId dans l'identité. Oui, un montant change dans ce cas."
+  },
+  {
+   "p": "src/modules/zeitbefund/zeiterfassung.js:732",
+   "titre": "Absence saisie pour un nom porté par deux fiches : la première fiche est prise sans rien dire",
+   "cas": "Deux fiches « Ali Erfunden » (ma-1, ma-2) : la saisie rend toujours ma-1, sans avertissement.",
+   "attendu": "Refus nommé, ou choix de la personne",
+   "effet": "jours",
+   "combien": "Seulement en cas d'homonymes. L'effet sur le compte d'Urlaub ou la paie n'a pas été suivi.",
+   "cle": "-",
+   "preuve": "joué: /tmp/claude-0/s/596263428233/scratchpad/lecture/essais-1-zeitbefund/d-homonymes-et-meme-heure.mjs partie 3 (la résolution du nom seulement)",
+   "sur": "certain",
+   "correction": "zeiterfassung.js, abwesenheitPerson : plus d'une fiche au même nom = une erreur nommée. Aucun montant ne change seul."
+  }
+ ],
+ "doutes": [
+  "Plan « 16:00-24:00 » et Ist « 16:00-00:00 » : gleicheUhrzeit (logic.js:428) ne lit pas 24:00, l'Ist semble devoir passer « offen » et attendre une décision sans écart. Lu, pas joué ; fréquence des plans à 24:00 inconnue.",
+  "Une pause déclarée (ist.pause) compte dans la paie depuis le 01.12.2026, mais vorschlagVon (abrechnung.js:415) l'ignore : le Vorschlag peut différer de la paie. Le champ Pause de la Zeiterfassung dépend de zeit:zf_mineurs, éteinte ; je n'ai pas cherché tous les autres écrivains.",
+  "zusatzOhneSid (adapter.js:618) rend null si deux entrées du sidecar portent le même jour, la même personne et la même case : le décompte serait perdu. Aucun chemin réel trouvé.",
+  "Je n'ai pas vérifié si un changement de personne dans le plan nettoie quelque part state:ist et state:anwesen ; une recherche par mots n'a rien montré.",
+  "Les essais tournent en mode démo, magasin en mémoire. La carte de production est posée pour lib/schalterKarte.js ; les clés lues par data/backendFlag.js étaient éteintes dans les essais (cloches surtout). Les règles du serveur ne sont pas jouées."
+ ]
+}
