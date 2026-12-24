@@ -56,12 +56,19 @@ export async function hebungHalt(auftrag, { lies = schalterAn, jetzt = Date.now(
   const l = await gelesen.get(auftrag.geste);
   if (!l) return { lief: false, grund: "nicht_gelesen" };   // lecture tombée : ni écrit, ni « weg » ; le prochain passage réessaie
   const e = auftrag.entwurf || {};
-  return l.some((f) => f && h.gleich.every((k) => txt((f.ctx || {})[k]) === txt(e[k]))) ? null : zurueckgeben(auftrag, "fakt_weg", porten);
+  return l.some((f) => f && h.gleich.every((k) => txt((f.ctx || {})[k]) === txt(e[k]))) ? null : schonNotiert(auftrag, jetzt) ? { lief: false, grund: "fakt_weg" } : zurueckgeben(auftrag, "fakt_weg", porten);
 }
 /** Les faits d'aujourd'hui, ou null si une source n'a pas été lue (les déclencheurs gardent null dans leur cache quand une lecture tombe). */
 async function faktenLesen(a) {
   const cache = new Map();
   try { const l = a ? await a.finden(cache) : null; return Array.isArray(l) && (await Promise.all(cache.values())).every((v) => v != null) ? l : null; } catch { return null; }
+}
+/** 24.12. (138 appels toutes les 5 min pour 69 ordres, compté en production) : le serveur a déjà noté depuis quand le fait manque, et ne fera rien avant
+ *  24 h (20261223158000). L'ordre lu porte cette heure : on ne le redit pas. Heure absente, illisible ou passée : l'appel part comme avant. */
+export const FAKT_WEG_MS = 24 * 3600 * 1000;
+export function schonNotiert(auftrag, jetzt = Date.now()) {
+  const seit = Date.parse(String(((auftrag && auftrag.ergebnis) || {}).fakt_fehlt_seit || ""));
+  return Number.isFinite(seit) && jetzt - seit < FAKT_WEG_MS;
 }
 /** L'ordre ne part pas : le serveur le garde visible ou le ferme avec sa raison ; il n'attend jamais sans suite. */
 async function zurueckgeben(auftrag, grund, porten) {
