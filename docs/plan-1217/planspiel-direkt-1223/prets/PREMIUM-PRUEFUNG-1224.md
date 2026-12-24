@@ -83,10 +83,21 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Papierkorb Kfz-Kosten | JUMEAU-3, 042e286783a | **OUI**, 390 clair | | rien |
 | « Rückmeldung abgelehnt » (17) | SMART-2, cdac3e05adf | **OUI**, 390 et 360 clair | rien ne dépasse, « ✕ » de 44 px | peut partir |
 | Jour copié (18) | SMART-2 | **OUI**, 390 clair et sombre | | peut partir |
-| Schichttausch (18) | SMART-2 | **pas encore** | dans la feuille, une deuxième analyse (« Vorschau », pastilles) sous « Schließen » | correction demandée ; les trois boutons en escalier : MA-TELEFON |
 | Ersatzplan sofort : Fahrzeug | SMART-3 | **OUI**, 390 clair | | peut partir |
 | Ersatzplan sofort : Unterkunft | SMART-3 | **pas encore** | aucun lit trouvé, et pourtant « Übernehmen » | question posée à SMART-3 |
 | Wochenplan, Personen einer Schicht | c4/ma-wochenplan-telefon-1224 @ 1b0d6870bc0 | non | « Kein Vertrag hinterlegt » étirée, personnes les unes dans les autres | refait : une carte par personne, 360 clair et sombre, 390 clair |
+| « Frag Wily » dans Team (`team:wily_faden_1224`) | MAQUETTE, eb96a6ec6b9 | **OUI**, 390 et 360, clair et sombre, clavier ouvert (simulé) et fermé, Sakra | « Den Vorgang im Verlauf eintragen » ne dit rien au Mitarbeiter (petit) | peut s'allumer |
+| Schichttausch (21) | SMART-2, 17dd7adee9e | **OUI**, 390 clair et sombre, 360 clair | | peut partir |
+| Ligne supprimée en entier (20) | SMART-2 | **OUI**, 390 clair et sombre | le message brun couvre « Ansehen » quelques secondes (petit) | peut partir |
+| Statistik au téléphone | FONCTIONS-1, 55198d5bbbe | **OUI**, 390 clair et sombre | « Verlauf » : la dernière colonne touche le bord ; noms ouverts hors de la carte (petit) | dit à FONCTIONS-1 |
+| Papierkorb des Vorschläge, Fahrgemeinschaft | JUMEAU-3, 2d83d66a2a5 | **pas encore** | texte serré à côté du bouton | mettre le bouton sous le texte |
+| Papierkorb Material | JUMEAU-3, 01cfdea65bd | **OUI**, 390 clair | | peut partir |
+| Papierkorb Unterkunft | JUMEAU-3 | **pas encore** | à 390, l'image montre la suppression, pas la corbeille | image demandée |
+| Lohn-Monat | c4/ma-buero-telefon-1224 @ 71fd283b620 | non | tableau coupé à droite : les montants ne se voyaient pas | refait : une fiche par personne |
+| Bestätigungen | idem @ 2c1f8c97e03 | non | pastilles éparpillées, filtres et boutons en escalier | refait |
+| Leistungsnachweise | idem @ 6f7e05d71e7 | **oui** | un bouton plus petit que les autres | refait |
+| Lage | idem @ d95c706dbf3 | non | valeurs sur quatre lignes, flèches de semaine l'une sous l'autre, boutons sur deux lignes, ombre grise au bas des listes | refait |
+| Anträge, les trois boutons | idem @ 7bb97b90ebf | non | escalier | refait |
 <!-- /Telefon -->
 
 <!-- Büro -->
