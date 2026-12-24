@@ -37,7 +37,7 @@ export const MA_APP = Object.freeze([
 export const NUR_BUERO = Object.freeze({
   "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1]],
   // 24.12 (5a57d9559c5, planspiel:vorbereiten_1224, AUS) : prépare la ville au repos ; un compte qui n'est pas dans PLANSPIEL_PROFILE s'arrête après schalter.js, prouvé plus bas
-  "src/modules/planspielFassung/vorbereiten/anstoss.js": [['import("../../zwillingNeu/kern/anschluss.js")', 1], ['import("../../zwillingNeu/kern/faelle.js")', 1], ['import("../../planspiel1215/host/fassungRecht1223.js")', 1], ['import("../../planspiel1215/host/schalter.js")', 2], ['import("./stadt.js")', 1]],
+  "src/modules/planspielFassung/vorbereiten/anstoss.js": [['import("../../zwillingNeu/kern/anschluss.js")', 1], ['import("../../zwillingNeu/kern/faelle.js")', 1], ['import("../../planspiel1215/host/fassungRecht1223.js")', 1], ['import("../../planspiel1215/host/schalter.js")', 2], ['import("./stadt.js")', 1], ['import("../direkt/arbeiter/teileVorab.js")', 1], ['import("../../../supabase.js")', 1]],
 });
 const ohneBuero = (rel, t) => (NUR_BUERO[rel] || []).reduce((x, [i]) => x.replaceAll(i, "null"), t);
 const leserMa = { ...leser, lire: (rel) => { const t = leser.lire(rel); return t == null ? t : ohneBuero(rel, t); } };
