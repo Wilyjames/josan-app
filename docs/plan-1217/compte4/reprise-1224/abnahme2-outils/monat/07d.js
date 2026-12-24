@@ -1,0 +1,7 @@
+// Krank am abgerechneten Tag (16.11., 360 Min.) mit Antwort « Hat gearbeitet », dann « krank gegangen »
+const lin=(t)=>t.split("\n").filter(z=>/^Linus/.test(z)).join();let t;{const s=Z.L,p=s.page;log(await Z.k(s,'[data-anker="ze-abwesenheit"]'),await Z.box("Linus Tannreich; Krank; 2026-11-16; 2026-11-16"));}
+t=await Z.monat();log("[ohne Antwort] "+(Z.kopf||"").replace(/\n/g," ")+"\n"+lin(t));
+const s=await Z.auf("einsatzleiter"),p=s.page;await s.geh("/durchfuehrung/kw47-2026");await p.waitForTimeout(5000);await p.locator("main button:visible").filter({hasText:/^Alle$/}).first().click();await p.waitForTimeout(1500);
+const z=()=>p.locator('[data-anker="df.zeile"]').filter({hasText:"Linus Tannreich"}).filter({hasText:"16.11"}).first();
+for(const k of ["gearbeitet","gegangen"]){const b=z().locator(`[data-anker="df.krank-${k}"]`);if(!await b.count()){log("KEIN KNOPF",k);break;}await b.click();await p.waitForTimeout(4000);log(k,(await z().innerText()).replace(/\n+/g," / ").slice(0,420));t=await Z.monat();log(lin(t)+"\n"+(Z.kopf||"").replace(/\n/g," "));if(k==="gearbeitet"){await z().locator('[data-anker="df.zuruecknehmen"]').click();await p.waitForTimeout(1500);if(await Z.dlg(s)){const d=p.locator("[role=dialog]:visible").last(),i=d.locator("textarea,input").first();if(await i.count())await i.fill("Übung");await d.locator("button:visible").last().click();}await p.waitForTimeout(4000);}}
+await s.zu();

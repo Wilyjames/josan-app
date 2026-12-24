@@ -1,0 +1,3 @@
+// Zusatz : (1) Kasten eine Reihe tiefer und zurück, (2) zweimal « Letzten Schritt zurücknehmen » (Krank am 16. und am 17. gesetzt), (3) Krank UND Abrechnung am selben Tag laufend
+const lin=(t)=>t.split("\n").filter(z=>/^Linus/.test(z)).join();let t;
+{const s=Z.A,p=s.page;await s.geh("/konto");await s.geh("/plan/kw47-2026");await p.locator('[data-anker="wochenplan.karte"]').first().waitFor({timeout:40000});await p.waitForTimeout(3000);for(const w of ["runter","hoch"]){log(w,await Z.k(s,`[data-anker="wochenplan.zeile-${w}"]`,null,w==="hoch"?1:0));await p.waitForTimeout(6000);log(await Z.kaesten());t=await Z.monat();log(lin(t));}}

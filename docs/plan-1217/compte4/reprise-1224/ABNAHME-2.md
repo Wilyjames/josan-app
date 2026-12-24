@@ -1,3 +1,39 @@
+# ABNAHME-2 : résultats de la nouvelle fenêtre, 24.12.2026 (session du compte de COORD, dès 11:41)
+
+Essai réuni : h176 (2cb1d990d49) + 285419308ed + 7b48407b725, seuls conflits les deux registres engendrés. App construite, données inventées, clés = `passation-coord2/listes/cles.tsv` moins les six éteintes depuis. Montants de Linus : mois sans rien de faux = 2.980,75 € (un jour décompté à 6 h), 2.915,88 € (deux jours).
+
+## 1. Les deux clés du décompte : BON
+| Geste | Clés éteintes (= production) | Les deux clés |
+|---|---|---|
+| Krank posé puis repris | 3.045,63 €, faux | 2.980,75 € |
+| Kasten placé avant dupliqué | 3.045,63 €, faux | 2.915,88 €, ne bouge pas |
+| Copie supprimée | - | 7 décomptes gardés |
+| « Letzten Schritt zurücknehmen » deux fois (16 et 17 en Krank) | 3.045,63 €, faux | 2.915,88 € |
+
+## 2. `lohn:krank_tag_antwort_1224`, cinq cas à l'écran : montants BON
+| Cas (18.11.) | Sans Krank | Krank sans réponse | Après la réponse |
+|---|---|---|---|
+| Hat gearbeitet | 2.760,00 | 2.832,00 | 2.760,00 |
+| Hat nicht gearbeitet | 2.760,00 | 2.832,00 | 2.760,00 (Krank payé, Schicht non) |
+| Krank gegangen, Ist 2 h | 2.648,00 | 2.776,00 | 2.648,00 (2 h + 6 h) |
+| Krank gegangen, sans Ist-Zeit | 2.648,00 | 2.776,00 | 2.776,00, l'écran dit qu'il manque l'Ist-Zeit, mois bloqué |
+| Nachtschicht, Ist 3 h, Krank dès le lendemain | 2.536,00 | 2.664,00 | 2.664,00 (3 h + 5 h, plus le jour Krank du 19 ; la Schicht du 19 attend encore sa réponse) |
+
+Avec un jour décompté à 6 h : « Hat gearbeitet » 2.915,88 € ; « krank gegangen » 2.950,88 € (6 h + 2 h). À 360 px : trois boutons entiers, rien ne déborde.
+
+## 3. PAS BON : deux points
+1. **Payé deux fois tant que personne n'a répondu**, même avec les trois clés : Linus 3.085,75 € au lieu de 2.980,75 € (production : 3.098,13 €). C'est écrit ainsi dans la fiche ; ce n'est pas ce que COORD4 a tranché. Point bloquant au Prüfassistent, mais « Trotzdem schließen » existe (pas joué).
+2. **Le chemin vers la question** : « Abwesend und trotzdem Stunden » ouvre la semaine EN COURS (KW 52) au lieu de novembre (`lohn/pruefassistent.js:340`, but sans weekTag) ; et dans la bonne semaine l'écran dit « Nichts offen » : la question ne se voit qu'après « Alle » (`DurchfuehrungBoard.jsx:104`, le filtre ne garde que les constats « offen »).
+
+## 4. En cours, pas prouvé
+- « Kasten déplacé d'un jour » : mon essai a touché un autre Kasten, à refaire.
+- Lot 1 neuf d'A6, a07f4e972b5, étapes 01 à 13 : clés éteintes, six clés « Ja », six clés « Nein ».
+- Puis Z3 c457ba53f02.
+
+Outils : `start.sh` ouvre le banc, `seq.sh` joue les étapes à la suite, `krank/` les cinq cas. Trois bancs à la fois au plus, jamais avec un build (mémoire).
+
+---
+
 # ABNAHME-2 (compte 4) : reprise, 24.12.2026, 09 h 10 UTC
 
 ## Mission
