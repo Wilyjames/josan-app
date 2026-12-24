@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
+import { wortOderWartet, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 import { zuordnungPeriodeFehler } from "../../fuhrpark/logic.js";
 import { periodeGrundKlaeren } from "../../fuhrpark/periodeGrund.js";
 import { modulVerhaltenAn } from "./schalter.js";
@@ -30,7 +31,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
       if (!kl.ok) { if (kl.meldung && toast) toast(tt(kl.meldung), "warn"); return; }
       try {
         await fp.zuordnenPeriode({ fahrzeugId: v.fahrzeugId, mitarbeiterId: b.maId, mitarbeiterName: b.name, von: b.von, bis: b.bis, akteur, ...(kl.grund ? { grund: kl.grund } : {}) });
-        if (toast) toast(`✓ ${v.kennzeichen || ""} → ${b.name}`);
+        if (toast) toast(wortOderWartet(`✓ ${v.kennzeichen || ""} → ${b.name}`, "state:fuhrpark", tt(WARTET_TEXT)));
       } catch (e) { if (toast) toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err"); }
     };
     let lage;
