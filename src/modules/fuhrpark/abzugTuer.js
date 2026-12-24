@@ -13,7 +13,7 @@
 //  Interrupteur : read_from["fuhrpark:bussgeld_abzug"] = "an" ; AUS, les deux
 //  portes refusent.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { sperreUnbekanntFehler } from "../../lib/sperrLesung.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
@@ -41,24 +41,24 @@ function abzugRechtFehler(rolle, schreibRechte) {
   return darfSchreiben("fuhrpark", clean(rolle), schreibRechte) ? null
     : "Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen";
 }
+/** A6 24.12 : `istGeschlossen` rend vrai aussi quand le stand est ILLISIBLE — ça se dit, ça ne fait pas glisser la retenue. */
+async function monatZu(m) { if (!(await abschlussRepository.istGeschlossen(m))) return false;
+  if ((await abschlussRepository.sperrStand(m)) === "unbekannt") throw sperreUnbekanntFehler("Lohnabzug", m);
+  return !!(await abschlussRepository.istGeschlossen(m)); }
 async function monatsWache(monat, was) {
   const m = String(monat || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(m)) return;
-  let zu;
-  try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return; }
-  if (zu) throw zuFehler(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
+  if (await monatZu(m)) throw zuFehler(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
 }
 const naechsterMonatFp = (ym) => { const [y, m] = String(ym).split("-").map(Number); return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); };
 /** AUDIT 08.12 (G1) — le PREMIER mois ouvert à partir du mois demandé (12 au
  *  plus) : une retenue proposée sur un mois clos part directement sur le
- *  suivant ouvert, au lieu d'un refus. Lecture illisible : le mois demandé. */
+ *  suivant ouvert, au lieu d'un refus. Lecture illisible : refus (monatZu). */
 async function ersterOffenerMonat(monat) {
   let m = String(monat || "").slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(m)) return m;
   for (let i = 0; i < 12; i++) {
-    let zu;
-    try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return m; }
-    if (!zu) return m;
+    if (!(await monatZu(m))) return m;
     m = naechsterMonatFp(m);
   }
   return m;
@@ -115,7 +115,7 @@ const _roh = {
     if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
     // AUDIT 08.12 (B1) : la décision du Lohn fait foi — une retenue confirmée
     // est dans la paie, un refus est déjà dit au MA. On ne retire plus rien.
-    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id]));
+    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id], undefined, { streng: true }));   // A6 24.12 : illisible = refus
     if (entschieden) throw new Error(entschieden.status === "bestaetigt"
       ? `Die Lohnbuchhaltung hat den Abzug bereits bestätigt (Lohn ${entschieden.monat || "—"}) — Zurückziehen nicht mehr möglich`
       : "Die Lohnbuchhaltung hat den Abzug bereits abgelehnt — es gibt nichts zurückzuziehen");
