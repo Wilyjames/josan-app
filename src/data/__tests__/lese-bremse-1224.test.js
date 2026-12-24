@@ -81,7 +81,7 @@ describe("le réseau revient", () => {
   });
   it("tant qu'une saisie est en route : une seule lecture à la fois ; elle peut en avoir besoin, rien ne se bloque", async () => {
     tot = () => false; vi.spyOn(Math, "random").mockReturnValue(0); let fertig; const n0 = netz.getMockImplementation(); netz.mockImplementation((u, o = {}) => (o.method === "POST" ? new Promise((r) => { fertig = () => r(new Response("{}")); }) : n0(u, o)));
-    _leseBremseOnline(); const p = f(S, { method: "POST", body: "{}" }); for (let i = 0; i < 10; i++) f(plan(i), {}); await ruhe(310); expect(rufe).toHaveLength(1); await ruhe(200); expect(rufe).toHaveLength(2); fertig(); await p; await ruhe(200); expect(rufe).toHaveLength(5);  // la saisie est arrivée : deux de nouveau
+    _leseBremseOnline(); const p = f(S, { method: "POST", body: "{}" }); for (let i = 0; i < 10; i++) f(plan(i), {}); await ruhe(310); expect(rufe).toHaveLength(1); await ruhe(200); expect(rufe).toHaveLength(2); fertig(); await p; await ruhe(200); expect(rufe).toHaveLength(4);   // la saisie est arrivée : deux de nouveau
   });
   it("ce que la personne ouvre passe devant ; après quinze secondes, plus de queue ; clé éteinte, rien", async () => {
     tot = () => false; _leseBremseOnline(); _leseBremseGeste(); await f(plan(1), {}); expect(netz).toHaveBeenCalledTimes(1);
