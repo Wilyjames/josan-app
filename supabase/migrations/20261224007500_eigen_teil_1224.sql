@@ -3,10 +3,11 @@
 -- ÉCRITE SEULEMENT : COORD la pose. Aucun ordre imposé avec les autres migrations du jour.
 --
 -- CONSTAT : qui n'a pas le droit de lire une clé entière reçoit sa part. Pour chaque entrée de la liste, la base lançait plusieurs sous-requêtes, ou relisait
---   les identités de la personne. Au banc, tailles réelles : 40 ms pour rendre une liste vide de messages, 37 ms pour 121 Ko de confirmations.
--- CORRECTIF : app_state_ma_ich, app_state_eigen_ist et app_state_ohne_mein comptent en boucles simples ; app_state_ma_wkarte_sicht et
---   app_state_ma_projektion lisent les identités une fois ; app_state_eigen_lesen_sql regarde d'abord « wenn » (une comparaison), puis « à moi ? ».
--- MESURE (PostgreSQL 17, tailles réelles) : Mitarbeiter msgs 40 → 11 ms, conf 37 → 6, fuelreq 31 → 8 ; Einsatzleiter antraege 35 → 20.
+--   les identités de la personne. Au banc, tailles réelles : 37 ms pour 121 Ko de confirmations, 31 ms pour 350 Ko de commandes.
+-- CORRECTIF : app_state_ma_ich, app_state_eigen_ist et app_state_ohne_mein comptent en boucles simples ; app_state_ma_wkarte_sicht
+--   lit les identités une fois ; app_state_eigen_lesen_sql regarde d'abord « wenn » (une comparaison), puis « à moi ? ».
+-- MESURE (PostgreSQL 17, tailles réelles) : Mitarbeiter conf 37 → 6 ms, fuelreq 31 → 8 ; Einsatzleiter antraege 35 → 20.
+--   Les messages (app_state_ma_projektion) sont déjà réglés par 20261224004600 (SRV2) : cette fonction n'est pas touchée ici.
 -- CE QUI NE CHANGE PAS : la réponse, au caractère ; signatures, volatilité, search_path, SECURITY DEFINER, droits.
 -- SÛRETÉ : chaque corps n'est remplacé que si son md5 est celui attendu ; sinon rien, avec un avertissement. Rejouable.
 -- ROLLBACK : supabase/rollback/20261224007500_eigen_teil_1224_inverse.sql
@@ -172,85 +173,6 @@ begin
     end loop;
   end if;
   return false;
-end;
-$koerper$),
-    -- public.app_state_ma_projektion(text,text,jsonb)
-    ('public.app_state_ma_projektion(text,text,jsonb)', '62f391ce515b51628827e3b332ab8c85', 'plpgsql', $koerper$
-declare
-  v_akte record;
-  v_pf   text := case when p_key like 'demo:%' then 'demo:' else '' end;
-begin
-  select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
-  if p_art = 'plan_woche' then   -- 20261223671000 : erst wählen, dann nur diese eine Sicht rechnen
-    if public.app_state_b6_woche_sichtbar(p_key, v_akte.ma_name) then return public.app_state_ma_plan_sicht(p_wert, v_akte.ma_id, v_akte.ma_name); end if;
-    return public.app_state_b6_woche_leer(p_wert);
-  end if;
-  return case p_art
-    when 'plan_woche'  then case when public.app_state_b6_woche_sichtbar(p_key, v_akte.ma_name)   -- 433655 B6 (14.11.2026) : semaine non envoyée → vide sous read_from["ma:schichten_nur_versendet"] = "an"
-                                 then public.app_state_ma_plan_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-                                 else public.app_state_b6_woche_leer(p_wert) end
-    when 'msgs'        then case when jsonb_typeof(p_wert) = 'array'
-                                 then coalesce((select jsonb_agg(m.e order by m.n) from jsonb_array_elements(p_wert) with ordinality m(e, n)
-                                                 where jsonb_typeof(m.e) = 'object' and btrim(coalesce(m.e ->> 'maId', '')) = v_akte.ma_id), '[]'::jsonb)
-                                 else p_wert end
-    when 'anwesen'     then public.app_state_ma_karte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, array['st', 'grund'])
-    when 'psaq'        then public.app_state_ma_karte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, null)
-    when 'ln'          then public.app_state_ma_ln_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'antraege'    then public.app_state_ma_antraege_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'stammdaten'  then public.app_state_ma_stammdaten_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'material'    then public.app_state_ma_material_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'fahrgem'     then public.app_state_ma_fahrgem_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'fahrt'       then public.app_state_ma_fahrt_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'fg_vorschlaege' then case when jsonb_typeof(p_wert) = 'object'
-                                    then jsonb_build_object('vorschlaege', '[]'::jsonb) else p_wert end
-    when 'fg_probleme' then public.app_state_ma_fg_probleme_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    -- 03.11.2026 (20261103160000) : die Tankbeleg-Zuordnungen der eigenen Belege.
-    when 'tankbeleg'   then public.app_state_ma_tankbeleg_sicht(v_pf, p_wert, v_akte.ma_id)
-    -- DROITS-FUITES B1 (06.11.2026)
-    when 'ist'         then public.app_state_ma_ist_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'wkarte'      then public.app_state_ma_wkarte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, false)
-    when 'wkarte_team' then public.app_state_ma_wkarte_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name, true)
-    when 'verf'        then case when jsonb_typeof(p_wert) = 'object'
-                                 then coalesce((select jsonb_object_agg(x.k, x.v) from jsonb_each(p_wert) x(k, v)
-                                                 where x.k = any ((select array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))::text[])), '{}'::jsonb)
-                                 when p_wert is null then null
-                                 else public.app_state_ma_leer_typ('verf', p_wert, '{}'::jsonb) end
-    when 'qualis'      then case when jsonb_typeof(p_wert) = 'array'
-                                 then coalesce((select jsonb_agg(q.e order by q.n) from jsonb_array_elements(p_wert) with ordinality q(e, n)
-                                                 where jsonb_typeof(q.e) = 'object'
-                                                   and btrim(coalesce(q.e ->> 'maId', '')) = any ((select array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))::text[])), '[]'::jsonb)
-                                 when p_wert is null then null
-                                 else public.app_state_ma_leer_typ('qualis', p_wert, '[]'::jsonb) end
-    -- DROITS-FUITES B2 (06.11.2026) : la part Dispo de state:verwaltung, sans pièce médicale
-    when 'verwaltung_dispo' then public.app_state_verwaltung_dispo_sicht(p_wert)
-    -- NOTATION-BRETT Z-1/Z-2 (07.11.2026)
-    when 'anschlaege'        then public.app_state_ma_anschlaege_sicht(p_wert)
-    when 'anschlag_lesungen' then public.app_state_ma_lesungen_sicht(v_pf, p_wert,
-                                    array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))
-    -- LAUF 4 ln-l123 L-2 (06.11.2026)
-    when 'sakrakanal'  then public.app_state_ma_sakrakanal_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'lnklaerung'  then public.app_state_ma_lnklaerung_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'lnanfragen'  then public.app_state_ma_lnanfragen_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    -- KV-DROITS (06.11.2026)
-    when 'unterkunft'  then public.app_state_ma_unterkunft_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'hinweise'    then public.app_state_ma_hinweise_sicht(v_pf, p_wert, v_akte.ma_id, v_akte.ma_name)
-    -- KV-DROITS A10 (07.11.2026)
-    when 'chatindex'  then public.app_state_ma_kvd_index_sicht(p_art, v_pf, p_wert)
-    when 'fileindex'  then public.app_state_ma_kvd_index_sicht(p_art, v_pf, p_wert)
-    when 'notifstatus' then public.app_state_ma_kvd_notif_sicht(p_art, p_wert, v_akte.ma_id)
-    when 'nichtkonformitaeten' then public.app_state_ma_kvd_nk_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    when 'dokumentregister' then public.app_state_ma_kvd_dok_sicht(p_art, v_pf, p_wert)
-    when 'dokumentregister_zeiger' then public.app_state_ma_kvd_dok_sicht(p_art, v_pf, p_wert)
-    -- LOT L (11.11.2026) : les Zeitbefunde de la session seule
-    when 'zeitbefunde' then public.app_state_ma_zeitbefunde_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    -- M1.ba-01 (12.11.2026) : Unterkunft — ses signalements
-    when 'uk_probleme'  then public.app_state_ma_uk_probleme_sicht(p_wert, v_akte.ma_id, v_akte.ma_name)
-    -- M2 permis (12.11.2026) : la part Dispo de state:fuhrpark, numéro de permis masqué
-    when 'fuhrpark_dispo' then public.app_state_fuhrpark_dispo_sicht(p_wert)
-    when 'fileindex_dispo' then public.app_state_fileindex_dispo_sicht(p_key, p_wert)   -- 20261113432350
-    -- 20261119100100 P60b (19.11.2026) : ses Bürotage confirmés, date seulement
-    when 'buero'       then public.app_state_ma_buero_sicht(p_wert, array_remove(array[v_akte.ma_id], null) || coalesce(public.app_state_eigene_ids(), '{}'::text[]))
-    else null end;
 end;
 $koerper$),
     -- public.app_state_ma_wkarte_sicht(text,jsonb,text,text,boolean)

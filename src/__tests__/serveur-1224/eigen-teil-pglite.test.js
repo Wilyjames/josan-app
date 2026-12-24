@@ -13,7 +13,7 @@ import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 const NAME = "20261224007500_eigen_teil_1224";
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", f), "utf8"));
 const MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`);
-const NEU = ["app_state_eigen_ist", "app_state_eigen_lesen_sql", "app_state_ma_ich", "app_state_ma_projektion", "app_state_ma_wkarte_sicht", "app_state_ohne_mein"];
+const NEU = ["app_state_eigen_ist", "app_state_eigen_lesen_sql", "app_state_ma_ich", "app_state_ma_wkarte_sicht", "app_state_ohne_mein"];
 let db; const q = async (s, p) => (await db.query(s, p)).rows;
 const stand = async () => (await q("select p.oid::regprocedure::text f, p.proname n, md5(pg_get_functiondef(p.oid)) d, md5(p.prosrc) s, p.proacl::text a, p.proowner o, p.prosecdef x, p.provolatile v, p.proconfig::text c from pg_proc p where pronamespace = 'public'::regnamespace and prokind = 'f' order by 1"));
 let s = 7; const zufall = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; const eins = (a) => a[Math.floor(zufall() * a.length)];
