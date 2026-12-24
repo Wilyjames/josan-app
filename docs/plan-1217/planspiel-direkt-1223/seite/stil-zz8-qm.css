@@ -16,3 +16,12 @@
 .qmws .nrb{flex:none}.qmws .zeile.an{background:color-mix(in srgb,var(--t) 14%,transparent)}.qmws .zeile .st{font-size:12px;color:var(--t)}
 .qmnur{margin-top:8px;min-height:44px}.qmnur.an{border-color:#ffcf80;color:#ffcf80}
 #qmvor{margin:12px 0}#qmvor h3{margin-bottom:4px}
+/* Diese und letzte Woche: eine Sorte ist eine Zeile */
+.qmv{width:100%;border-collapse:collapse;table-layout:fixed}
+.qmv th:first-child{width:46%;text-align:left}
+.qmv thead th{font-size:12.5px;font-weight:500;color:var(--txt3);text-align:right;padding:4px 0}
+.qmv tbody tr{height:52px;border-top:1px solid var(--haar)}
+.qmv tbody th{font-size:14px;line-height:18px;font-weight:500;color:var(--txt);padding:6px 8px 6px 0;overflow-wrap:anywhere}
+.qmv td{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;line-height:18px;padding:6px 0}
+.qmv td b{font-weight:600}
+.qmv td small{display:block;font-size:12.5px;color:var(--txt3)}
