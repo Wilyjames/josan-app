@@ -104,6 +104,7 @@ NACH_32.push("20261223639000");   // redéfinit planbar_medizinisch de 202611061
 NACH_32.push("20261223672000");   // greffe zwilling_schirm_rechte_stand de 20261223207000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 NACH_32.push("20261223152000", "20261223655000");   // 152000 greffe waechter_ablauf_stempel_1223 de 20261223135000 ; 655000 reprend zwilling_frist_wirkung de 20261223149100 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261223135000");   // redéfinit dokumente_ablauf_pruefen de 20261130030000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
+NACH_32.push("20261220700000");   // v2_pilot_passage : sa politique est posée en Production longtemps après la 3.2, donc hors de la réécriture « (select auth.uid()) » de la 3.2 — après, comme en Production
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });

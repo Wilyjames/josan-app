@@ -15,7 +15,7 @@ const B = path.join(process.cwd(), "docs/plan-1217/compte3/besoins");
 const ALLER = fs.readFileSync(path.join(B, "concept-v2-dossier-mehrere-auftraege-1220.sql"), "utf8");
 const INVERSE = fs.readFileSync(path.join(B, "concept-v2-dossier-mehrere-auftraege-1220_inverse.sql"), "utf8");
 const ID = "ent-00000000000000c1";
-let W, AUTO, FREMD;
+let W, AUTO, FREMD, NOTIZ;
 const q = async (sql, p) => (await W.query(sql, p)).rows;
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [JSON.stringify(o)]);
@@ -26,8 +26,11 @@ const auftrag = async (schluessel) => (await q(`insert into public.zwilling_auft
 
 beforeAll(async () => {
   W = await weltAufbauen();
+  // le bureau agit sous la clé du Regler (zwilling:regler_1213), allumée en production : sans elle, ses portes refusent 55000 avant tout le reste
+  await schalter({ "zwilling:regler_1213": "an" });
   await q("insert into public.zwilling_entscheidungen (id, objekt, phase) values ($1, 'Baustelle B-7', 'gespeichert')", [ID]);
   AUTO = await auftrag(`v2dossier:${ID}:o1:auto`);
+  NOTIZ = await auftrag(`v2dossier:${ID}:o1:notiz`);
   FREMD = await auftrag("v2dossier:ent-ffffffffffffffff:o1:auto");
   await W.exec(ALLER);
 }, 900000);
@@ -45,7 +48,7 @@ describe("② notes", () => {
     expect(await code(melden("chefin", [{ op: "auto", status: "gesendet", auftrag_id: FREMD }]))).toBe("22023");
     expect(await code(melden("chefin", [{ op: "auto", status: "fertig" }]))).toBe("22023");
     expect(await code(melden("chefin", Array.from({ length: 13 }, (_, i) => ({ op: `o${i}`, status: "ausgesetzt" }))))).toBe("22023");
-    const r = await melden("chefin", [{ op: "auto", status: "gesendet", auftrag_id: AUTO }, { op: "bett", status: "abgelehnt" }, { op: "notiz", status: "ausgesetzt", auftrag_id: AUTO }]);
+    const r = await melden("chefin", [{ op: "auto", status: "gesendet", auftrag_id: AUTO }, { op: "bett", status: "abgelehnt" }, { op: "notiz", status: "ausgesetzt", auftrag_id: NOTIZ }]);   // l'ordre d'une autre opération (AUTO) serait refusé 22023 : la clé porte l'opération
     expect(r.rows[0].r.neu).toBe(3);
     const r2 = await melden("chefin", [{ op: "auto", status: "abgelehnt" }]);
     expect(r2.rows[0].r.neu).toBe(0);
