@@ -159,7 +159,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224009900**
 
-| 20261224009900 | netz_verlauf_schnell_1224 (`netz_zwilling_verlauf` : les verdicts de protection lus ensemble au lieu de 5 000 demandes ; même réponse) | Z1 |
+| 20261224009900 | (rendu par Z1 : le gain était trop petit avec les vraies données, le numéro est libre) | libre |
 
 **Prochain libre : 20261224010000**
 | 20261224010700 | statistik_mietpreise_1224 (Chef 18:44, point 9 : le Statistiker voit les prix du Mietmaterial, sans Kaution ni Mietschein) | A4, c4/kosten-fehlen-1224 |
