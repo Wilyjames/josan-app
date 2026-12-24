@@ -57,6 +57,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 38cef096a40ff3aa6dae110831dafed6330f01a2 | c4/s2-flex-antrag-1224 (sur b57acb64781) | Anträge sur tablette : le texte d'une demande n'est plus écrasé à côté du bouton (109 px, maintenant 281) | — | —
 - **ORDRE DU CHEF** : aace5a9f480203b795d96a4374874a2644d7299e | c4/z5-uebersicht-tabelle-1224 (contient h109 et 5a2db27fc63 de C4, à ne pas poser seul) | Dokumente au téléphone : la table « Alle Mitarbeiter × Dokumenttypen » est de nouveau une table, une ligne par personne ; le registre des types et la Plansperre sont ouverts. Stammdaten au téléphone : toutes les sections ouvertes | — | —
 - 83d08122181b91923716baae3ae948c2ff4d38d8 | c4/k11-css-mitte-prod-1224 (sur e6c08ed7f9b, h137) | Rien à voir : les mêmes styles, posés plus vite (K11 mesure −20 % sur la Lage, −34 % sur le Plan) ; comparé sur 32 états clair et sombre, 0 différence | — | —
+- **ANNONCE, pas encore un sha à poser ; À METTRE EN PRODUCTION AVANT LE 31.12.** | c4/paie-lot2-1224 (juste après c4/paie-lot1-1224) | Congés : le passage d'année 2027 compte les jours de la personne, plus du lundi au vendredi pour tous | — | `urlaub:einheit_jahreswechsel_1224`, `urlaub:rueckgabe_einheit_1224`, `urlaub:prorata_fiche_1224` = an avant le 31.12. : ouvrir une fiche en janvier déclenche déjà le passage. A6 remplace cette ligne par le sha dès que c'est vert
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
