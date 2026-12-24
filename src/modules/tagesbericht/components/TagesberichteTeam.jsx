@@ -363,7 +363,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   //  « gesehen » : les Berichte du jour ouverts dans CETTE session (état d'écran ; l'app n'a pas de trace serveur de lecture).
   const heuteAn = designAn();
   const heuteR = teamAus(useTeam(heuteAn ? heute : null, heuteAn ? heute : null));
-  const heuteDaten = useMemo(() => (heuteAn ? (heuteR.laden && !heuteR.team && keinFalschesGruenAn() ? HEUTE_UNTERWEGS : heuteListe(heuteR.team, heute, namen)) : []), [heuteAn, heuteR.team, heuteR.laden, heute, namen]);
+  const heuteUnterwegs = heuteR.laden && !heuteR.team && keinFalschesGruenAn(); const heuteDaten = useMemo(() => (heuteAn ? (heuteUnterwegs ? HEUTE_UNTERWEGS : heuteListe(heuteR.team, heute, namen)) : []), [heuteAn, heuteR.team, heuteUnterwegs, heute, namen]);
   const [gesehen, setGesehen] = useState(() => new Set());
   const heuteOeffnen = (profil_id) => {
     setGesehen((alt) => (alt.has(profil_id) ? alt : new Set([...alt, profil_id])));
