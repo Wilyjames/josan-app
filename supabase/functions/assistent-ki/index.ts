@@ -148,7 +148,7 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-12-24.1";
+const FUNKTION_VERSION = "assistent-ki 2026-12-24.2";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
