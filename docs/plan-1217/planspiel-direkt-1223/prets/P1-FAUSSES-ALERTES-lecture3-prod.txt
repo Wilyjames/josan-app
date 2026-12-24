@@ -1,0 +1,9 @@
+# Lecture 3 de P1 en production, 24.12. 15:33, lecture seule (COORD). Comptes seuls.
+-- @1 les semaines : combien, et sous quelle forme est leur lundi
+201 [{"semaines":19,"lundi_jour_nu":0,"lundi_lisible":19,"des_90_jours":14}]
+-- @2 chaque cas ouvert d'un seul Kasten : le Kasten aujourd'hui (une ligne par état ; « redit » = redit depuis moins d'un jour)
+201 [{"etat":"7 aucun LN accepté","cas":13,"redits":0,"temoins_max":2},{"etat":"8 vrai, LN accepté au plan","cas":8,"redits":8,"temoins_max":4}]
+-- @3 le monde entier, 90 jours : Kästen sans numéro ni RE, par source du LN accepté (ce que la règle devrait trouver, avant sa règle d'un jour ouvré)
+201 [{"sans_numero":148,"ln_plan":16,"ln_postfach":0,"l_un_ou_l_autre":16}]
+-- @4 le registre : la clé existe-t-elle ? depuis quand vide ? des factures ailleurs (numéros posés aux Kästen, zuordnung) ?
+201 [{"cle_presente":1,"derniere_ecriture":"2026-10-02","kaesten_avec_numero":45}]
