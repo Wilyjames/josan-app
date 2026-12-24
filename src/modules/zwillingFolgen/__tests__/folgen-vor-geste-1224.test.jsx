@@ -18,7 +18,7 @@ import { voll, KARTE, MO, MI, DO, SUED, materialWerkzeuge } from "../../planspie
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { ereignisseAus, personId, GESTEN_NAMEN, ausPlanAenderung } from "../ereignis.js";
-import { folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
+import { eigeneMinuten, folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
 import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
 import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen, tageDesGestes, mitFernenWochen, wocheHolen } from "../rechnen.js";
@@ -492,5 +492,27 @@ describe("T2 · lot 11 · la semaine pas chargée se charge, la ligne ne se tait
       expect(mit.r.lage.danach.minutenOffen).toBe(ganz.r.lage.danach.minutenOffen);
       expect(mit.r.lage.danach.minutenOffen).toBeGreaterThan(mit.r.lage.vorher.minutenOffen);
     } finally { zurueck(); }
+  });
+});
+
+describe("T2 · lot 12 · les heures de la personne ET de l'équipe, chaque nombre avec son mot", () => {
+  it("une personne manque dans une Schicht à deux : sa part est dite à côté de l'heure de l'équipe", () => {
+    const r = spiel("p3", MI, MI), s = folgenSicht(r, { wer: "Person p3" });
+    expect(eigeneMinuten(r.schichten)).toBe(450);
+    expect(s.zahl).toBe("15 Std.");
+    expect(s.was).toBe("im Team offen in 1 Schicht, davon 7,5 Std. von Person p3");
+    expect(s.satz.startsWith("15 Std. im Team offen in 1 Schicht, davon 7,5 Std. von Person p3. ")).toBe(true);
+  });
+  it("sans nom (véhicule, lit, Schicht) : la phrase d'avant, mot pour mot", () => {
+    const r = spiel("p3", MI, MI);
+    expect(folgenSicht(r).was).toBe("offen in 1 Schicht");
+    expect(folgenSicht(r, { wer: "" }).satz).toBe(folgenSicht(r).satz);
+  });
+  it("la part égale à celle de l'équipe (personne seule), ou qui ne tombe pas juste : un seul nombre", () => {
+    expect(eigeneMinuten([{ minuten: 450, personen: [], verloren: ["a"] }])).toBe(450);
+    expect(eigeneMinuten([{ minuten: 100, personen: ["b", "c"], verloren: ["a"] }])).toBe(0);
+    expect(eigeneMinuten([{ minuten: 900, personen: ["b"], verloren: [] }])).toBe(0);
+    const r = spiel("p3", MI, MI), allein = { ...r, schichten: r.schichten.map((x) => ({ ...x, personen: [] })) };
+    expect(folgenSicht(allein, { wer: "Person p3" }).was).toBe("offen in 1 Schicht");
   });
 });
