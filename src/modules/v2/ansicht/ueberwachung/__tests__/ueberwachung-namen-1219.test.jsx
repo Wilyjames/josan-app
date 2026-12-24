@@ -16,8 +16,7 @@ import { SERVER_JOBS } from "../register.js";
 const K = "fix:v2_ueberwachung_namen_1219";
 const karte = (k) => schalterLeserSetzen(() => k);
 afterEach(() => schalterLeserSetzen(null));
-// 24.12 : l’onglet « Mein Zwilling » s’appelle « Mein Überblick » (f3de6b5487f) ; ce nom remis, l’écran reste celui de la prod à l’octet
-const sha = (s) => createHash("sha256").update(String(s).replaceAll("Mein Überblick", "Mein Zwilling")).digest("hex").slice(0, 16);
+const sha = (s) => createHash("sha256").update(String(s)).digest("hex").slice(0, 16);
 const ROH = {
   stand: "2026-12-18T18:00:00Z",
   jobs: [
@@ -30,17 +29,14 @@ const ROH = {
 // le sha de l'écran sur la prod caa573cb95 SANS le lot (UTC et Europe/Berlin), mesuré avant tout changement
 // 24.12 (677000) : une tâche de nuit de plus dans SERVER_JOBS, « zwilling-tag-vorbei » ; avant elle : b57a975f2410e1a3 et 22915ce82f0753e4
 const AUS_SHA = { lu: "a50e1412cc6c8bad", ohneJobs: "187b434368e0f580" };
-// P1 (24.12) : f3de6b5487f nomme la page « Mein Überblick » (hier : « Mein Zwilling »), une phrase, une fois ; tout le reste à l'octet
-const NAME_1224 = ["wenn jemand „Mein Überblick“ öffnet", "wenn jemand „Mein Zwilling“ öffnet"];
-const vorName = (html) => { expect(html.split(NAME_1224[0]).length - 1).toBe(1); return html.replace(...NAME_1224); };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {
   for (const [n, k] of [["absente", {}], ["aus", { [K]: "aus" }], ["AUS", { [K]: "AUS" }], ["vide", { [K]: "" }], ["false", { [K]: false }]]) {
     it(`${n} : même sha que la prod`, () => {
       karte(k);
-      expect(sha(vorName(r(h(UeberwachungAnsicht, { roh: ROH }))))).toBe(AUS_SHA.lu);
-      expect(sha(vorName(r(h(UeberwachungAnsicht, { roh: { ...ROH, jobs: null } }))))).toBe(AUS_SHA.ohneJobs);
+      expect(sha(r(h(UeberwachungAnsicht, { roh: ROH })))).toBe(AUS_SHA.lu);
+      expect(sha(r(h(UeberwachungAnsicht, { roh: { ...ROH, jobs: null } })))).toBe(AUS_SHA.ohneJobs);
     });
   }
 });
