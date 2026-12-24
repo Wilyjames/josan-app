@@ -42,6 +42,10 @@ Les trajets dans le même « Ja » (`fahrten.js`) : seulement des Vorschläge, p
 
 Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
 
+Le calcul hors de l'écran (`hintergrund.js`, `dreiPlaene.worker.js`) : les trois plans se cherchent dans un Worker, à la page comme chez Wily ; l'écran reste vivant. Un but changé ferme le calcul d'avant. Sans Worker ou en panne : le même calcul dans la page. Le droit aux montants est jugé par la page, et le Worker masque avant de rendre. Preuve : `hintergrund-1224.test.js` (même résultat à l'octet, dans un vrai Chromium ; un seul fichier, jamais l'app entière).
+
+Chez Wily : « Mach mir einen Plan für 30 Mann in <Ort> » (semaine facultative : la semaine prise est dite), « Baustelle X, 12 Leute, KW 2 », puis « Nimm Plan B », « Mach es rückgängig ». Les trois plans sont trois lignes calmes : le nom, les heures, la différence ; ce qui est pareil partout est dit une fois. Preuve : `wily-1224.test.js` et le parcours dans l'app montée `scripts/planspiel-direkt-1223/ziel-wily-1224.mjs` (1440 et 390), qui a trouvé un vrai défaut : les boutons « Nimm Plan … » étaient emballés deux fois et faisaient tomber le bloc de Wily.
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
@@ -56,3 +60,4 @@ Le parcours dans l'app montée (24.12., `scripts/planspiel-direkt-1223/ziel-ja-1
 - Un lit réservé mais jamais annoncé se reprend aussi le jour même ; annoncé et commencé, il demande un Auszug, comme avant.
 - « Rückgängig » après « Plan senden » suit la règle du Wochenplan : la demande de confirmation tombe, l'avis « nicht mehr eingeplant » va à qui avait confirmé, et la page dit combien de personnes l'apprennent ou non. Confirmations illisibles : rien n'est repris.
 - L'annonce du lit couvre toute la semaine de Berlin, dimanche compris.
+- « Rückgängig » ne fait plus sonner « Unterkunft-Bedarf offen » au bureau pour un chantier déjà reparti : sous la clé, le gardien de l'Unterkunft attend quatre secondes de calme avant de parler. Un vrai besoin sonne donc quatre secondes plus tard ; clé éteinte, rien ne change.

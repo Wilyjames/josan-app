@@ -561,7 +561,7 @@ export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
 //  ⑤ Verlauf → ⑥ invalider Einsatzplanung/Fuhrpark/Kraftstoff →
 //  ⑦ notifier LES SEULS CONCERNÉS (§21-22).
 // ════════════════════════════════════════════════════════════
-import { notificationsRepository } from "../notifications/repository.js"; import { hfAngelegt, hfGeaendert, hfGeloescht, hfWieder, hfFahrerFehlt, hfFahrerZurueck } from "./handfahrtGlocken1121.js";   // n°188 D
+import { passeAn, passeGlocke, passeSammler } from "./vorschlagPasse1224.js"; import { notificationsRepository } from "../notifications/repository.js"; import { hfAngelegt, hfGeaendert, hfGeloescht, hfWieder, hfFahrerFehlt, hfFahrerZurueck } from "./handfahrtGlocken1121.js";   // n°188 D
 // Lot G du 455 : la cle, les lecteurs et le retrait des cloches vivent dans le
 // module PUR ; l emetteur et le retrait composent leurs ids avec les memes
 // fonctions (n°266).
@@ -683,6 +683,8 @@ export function vorschlaegeStand(wert) {
   return alle.length ? alle.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)) : null;
 }
 
+const fgPasse = passeSammler({ fertig: (faelle, nr) => { for (const drole of FG_VORSCHLAG_EMPFAENGER)
+  melde({ id: `fg-vorschlag-passe:${drole}:${nr}`, an: "dispo:" + drole, typ: "fahrgemeinschaft_vorschlag", prioritaet: "info", ...passeGlocke(faelle, tagDe), ziel: { view: "fahrgemeinschaft" } }); } });
 const _vorschlaege = {
   async liste() {
     const s = await sGet(FAHRG_VORSCHLAG_KEY, {});
@@ -728,6 +730,7 @@ const _vorschlaege = {
     invalidiereAlles();
     // n°60 : « Fahrgemeinschaften vorschlagen & bestätigen » est sa fiche de
     // poste — et les propositions calculées ne lui étaient pas annoncées.
+    if (passeAn()) { if (neu.length) fgPasse.offen(datum, clean(baustelle)); else { await zieheZurueck(fgVorschlagGlockenIds(datum, baustelle, FG_VORSCHLAG_EMPFAENGER)); fgPasse.leer(datum, clean(baustelle)); return neu; } }   // 24.12.2026 : une fin de passe = UNE cloche par personne (vorschlagPasse1224.js)
     for (const drole of FG_VORSCHLAG_EMPFAENGER)
     await melde({ id: `fg-vorschlag:${drole}:${datum}:${slugig(baustelle)}`,
       an: "dispo:" + drole, typ: "fahrgemeinschaft_vorschlag", prioritaet: "info",

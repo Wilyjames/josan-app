@@ -6,7 +6,7 @@ import { schalterAn } from "../schalterKarte.js";
 import { normalisieren, uhrzeitAus } from "../assistent/lesehilfe.js";
 import { postenAus, wochentagAus } from "../planung/planSatz.js";
 import { lehrenFuer } from "./lehren.js";
-import { lehreMeine } from "./lehrenEigen1224.js";
+import { lehreMeine } from "./lehreMeine1224.js";
 
 export const LEHRE_WIRKT_SCHALTER = "erfahrung:lehre_wirkt_1224";
 export const lehreWirktAn = () => { try { return schalterAn(LEHRE_WIRKT_SCHALTER) === true; } catch { return false; } };

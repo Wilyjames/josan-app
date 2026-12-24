@@ -16,17 +16,19 @@ vi.mock("../../../modules/koordination/repository.js", async (orig) => { const e
   for (const n of ["todoSpeichern", "todoStatus", "todoLoeschen", "todoNachricht", "todoPruefungAufheben", "todoOrganisation", "todoOrganisationAkzeptieren",
     "todoOrganisationZurueckziehen", "zielSpeichern", "zielStatus", "zielLoeschen", "berichtStatusSetzen", "berichtArchivieren", "berichtWiederherstellen",
     "berichtLoeschen", "entscheidungVertagen", "entscheidungAufschubZuruecknehmen", "entscheidungZuruecknehmen"]) k[n] = auf(n);
+  k.mitRueckweg = async ({ tuer, args }) => { await k[tuer](...args); return { bild: { alt: {}, neu: { x: 1 } } }; }; k.mitRueckwegZiel = k.mitRueckweg; k.zurueckstellen = auf("zurueckstellen"); k.zielZurueckstellen = auf("zielZurueckstellen");   // rueckweg1224.js : prouvé par les vraies portes dans plan-komm-rueckweg-1224.test.js
   return { ...echt, koordinationRepository: k }; });
 vi.mock("../../../modules/bestaetigung/repository.js", async (orig) => ({ ...(await orig()),
   rueckRepository: { validieren: auf("validieren"), zuruecknehmen: auf("rueckZurueck"), fallErledigt: auf("fallErledigt") },
   bestaetigungRepository: { zuruecknehmen: auf("wocheZurueck") } }));
+vi.mock("../../../modules/bestaetigung/rueckweg1224.js", () => ({ bestaetigungRueckweg: { wocheZuruecknehmen: async (...a) => { R.rufe.push(["wocheZurueck", ...a]); return { k: "x", bild: { weg: {} } }; }, rueckmeldungZuruecknehmen: auf("rueckZurueck"), fallErledigt: auf("fallErledigt") } }));
 vi.mock("../../../modules/anforderungen/anforderungen.js", async (orig) => ({ ...(await orig()),
   anforderungenRepository: { stellen: auf("stellen"), zurueckziehen: auf("zurueckziehen"), erinnern: auf("erinnern"), lesen: async () => [] } }));
 vi.mock("../../../modules/antraege/repository.js", async (orig) => ({ ...(await orig()), sonstigeAntraegeRepository: { genehmigungZuruecknehmen: auf("genZurueck") } }));
 vi.mock("../../../modules/einsatzsteuerung/repository.js", async (orig) => ({ ...(await orig()), faelleRepository: { antwortZuruecknehmen: auf("fallZurueck") },
   baremRepository: { lesen: async () => R.historie, wechseln: async (a, ak) => { R.rufe.push(["wechseln", a.nach, a.wer, ak]); return { ok: true }; } } }));
 vi.mock("../../../modules/ln/dossierRepository.js", async (orig) => ({ ...(await orig()), lnDossierRepository: { phaseSetzen: auf("phaseSetzen"), phaseZuruecknehmen: auf("phaseZurueck") } }));
-vi.mock("../../../data/repositories/planung.js", async (orig) => ({ ...(await orig()), planungRepository: { planKonfliktWahlSetzen: auf("konflikt") } }));
+vi.mock("../../../data/repositories/planung.js", async (orig) => ({ ...(await orig()), planungRepository: { planKonfliktWahlSetzen: auf("konflikt"), offeneKonflikte: () => [{ pfad: "b0.p1", meins: "a", server: "b" }], readWeek: async (tag) => ({ tag, monday: "2026-12-14", blocks: [] }) } }));
 vi.mock("../../befehle.metier.js", async (orig) => ({ ...(await orig()), nachtragEinreichen: auf("nachtrag") }));
 vi.mock("../../rechte.js", async (orig) => ({ ...(await orig()), rechteGeladen: () => R.geladen, schreibListeSetzen: async (_sb, b, alt, neu) => { R.rufe.push(["liste", b, alt, neu]); return true; } }));
 vi.mock("../../roles.js", async (orig) => ({ ...(await orig()), schreibRollen: () => [...R.rollen] }));
@@ -60,7 +62,7 @@ describe("V6.reprise · plan.r1 · ① Aufgaben", () => {
 describe("V6.reprise · plan.r1 · ② Organisation, Ziel, Bericht, Entscheidung", () => {
   it("chaque exécution a son retour inverse", async () => {
     const o = await lauf("pl.koordination.organisationAkzeptieren.organisationAkzeptieren", { id: "t2" });
-    await o.x.rueckgaengig(o.e, {}, o.erg); expect(letzter()[0]).toBe("todoOrganisationZurueckziehen");
+    await o.x.rueckgaengig(o.e, {}, o.erg); expect(letzter()[0]).toBe("zurueckstellen");
     const z = await lauf("pl.koordination.zielSetzenUndPruefen.zielAnlegen", { titel: "10 Kontrollen", periode: "woche", datum: "2026-12-21", rolle: "qm" });
     expect(R.rufe.at(-1)[1]).toEqual({ titel: "10 Kontrollen", periode: "woche", datum: "2026-12-21", rolle: "qm" });
     await z.x.rueckgaengig(z.e, {}, z.erg); expect(letzter()).toEqual(["zielLoeschen", "z9", "Rückgängig (Zwilling)"]);
@@ -77,7 +79,7 @@ describe("V6.reprise · plan.r1 · ② Organisation, Ziel, Bericht, Entscheidung
 describe("V6.reprise · plan.r1 · ③ Bestätigung, Anforderung", () => {
   it("validieren ↔ zurücknehmen ; stellen ↔ zurückziehen ; ≤ 4", async () => {
     const r = await lauf("pl.bestaetigung.einsatzleitungNimmtAuf.rueckmeldungValidieren", { id: "r1", week: "2026-12-14" });
-    expect(letzter()).toEqual(["validieren", { id: "r1", week: "2026-12-14", entschiedenVon: "Zwilling" }]);
+    expect(letzter()).toEqual(["validieren", { id: "r1", week: { tag: "2026-12-14", monday: "2026-12-14", blocks: [] }, entschiedenVon: "Zwilling" }]);   // la semaine, pas son nom
     await r.x.rueckgaengig(r.e, {}, r.erg); expect(letzter()[0]).toBe("rueckZurueck");
     const a = await lauf("pl.anforderungen.anforderungStellen.anforderungStellen", { id: "a1", typ: "nachweis", frist: "2026-12-20", an: "m1" });
     expect(letzter()).toEqual(["stellen", { id: "a1", typ: "nachweis", frist: "2026-12-20", an: "m1" }]);
@@ -86,20 +88,20 @@ describe("V6.reprise · plan.r1 · ③ Bestätigung, Anforderung", () => {
   });
 });
 
-describe("V6.reprise · plan.r1 · ④ sans rückweg : ≤ 3", () => {
-  it("löschen, Status, Woche zurücknehmen, Genehmigung zurücknehmen : exécutent, plafond 3", async () => {
+describe("V6.reprise · plan.r1 · ④ avec retour depuis le 24.12. ; restent deux pas après Ja", () => {
+  it("löschen, Status, Woche zurücknehmen, Genehmigung zurücknehmen : exécutent, plafond 4", async () => {
     await lauf("pl.koordination.aufgabePflegen.aufgabeLoeschen", { id: "t3" }); expect(letzter()[0]).toBe("todoLoeschen");
     await lauf("pl.bestaetigung.wocheZuruecknehmen.wocheZuruecknehmen", { tag: "2026-12-14", name: "M. Muster" });
     expect(letzter()).toEqual(["wocheZurueck", "2026-12-14", "M. Muster", "Vorschlag des Zwillings"]);
     await lauf("pl.antraege.antragKorrigieren.genehmigungZuruecknehmen", { id: "x1" }); expect(letzter()[0]).toBe("genZurueck");
     const drei = PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) === 3);
-    expect(drei.length).toBe(23);
+    expect(drei.map((x) => x.schritt).sort()).toEqual(["anforderungen.anforderungErinnern", "koordination.aufgabeKommentieren"]);
     expect(drei.every((x) => typeof x.ausfuehren === "function" && !x.rueckgaengig)).toBe(true);
   });
 });
 
 describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
-  it("les plafonds de la reprise disent une raison technique ou légale ; les 17 à 4 ont un Rückgängig", () => {
+  it("les plafonds de la reprise disent une raison technique ou légale ; les 38 à 4 ont un Rückgängig", () => {
     for (const [id, r] of [...Object.entries(PLAN_REPRISE), ...Object.entries(PLAN_REPRISE_R2)]) {
       const x = g(id); expect(x, id).toBeTruthy();
       if (gesteDeckel(x) < 4) expect(x.deckelGrund, id).toBeTruthy();
@@ -109,7 +111,7 @@ describe("V6.reprise · plan.r1 · ⑤ raisons", () => {
     expect(g("pl.durchfuehrung.praesenzKontrolle.anwesenheitSetzen").deckelGrund).toBe(GRUENDE.VOR_ORT);
     expect(g("pl.app.zwilling.planAnAlleSenden").deckelGrund).toBe(GRUENDE.FENSTER_VERSAND);
     const vier = PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) === 4);
-    expect(vier.length).toBe(17); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
+    expect(vier.length).toBe(38); expect(vier.every((x) => typeof x.rueckgaengig === "function")).toBe(true);
   });
 });
 
@@ -124,7 +126,7 @@ describe("V6.reprise · plan.r2 · ⑥ App.jsx : les pas à porte de module", ()
     expect(R.rufe).toEqual([]);
     expect([gesteDeckel(g("pl.app.planMitAssistent.baremStrategieWaehlen")), gesteDeckel(g("pl.einsatzsteuerung.planungsregelnEinstellen.strategieWaehlen"))]).toEqual([4, 4]);
   });
-  it("LN-Dossier : Phase setzen ↔ zurücknehmen ; Plankonflikt et Nachtrag : ≤ 3", async () => {
+  it("LN-Dossier : Phase setzen ↔ zurücknehmen ; Plankonflikt : 4 ; Nachtrag genehmigen : 3 (une personne décide de l'argent)", async () => {
     const p = await lauf("pl.app.lnDossier.lnDossierPhaseSetzen", { key: "2026-12-14|0|1", phase: "geprueft", rolle: "einsatzleiter" });
     expect(letzter()).toEqual(["phaseSetzen", { key: "2026-12-14|0|1", phase: "geprueft", akteur: "Zwilling", rolle: "einsatzleiter" }]);
     await p.x.rueckgaengig(p.e, {}, p.erg); expect(letzter()[0]).toBe("phaseZurueck");
@@ -132,7 +134,7 @@ describe("V6.reprise · plan.r2 · ⑥ App.jsx : les pas à porte de module", ()
     expect(letzter()).toEqual(["konflikt", "2026-12-14", "b0.p1", "meins", "Vorschlag des Zwillings"]);
     await lauf("pl.befehle.nachtragEntscheiden.nachtragEntscheiden", { id: "n1", status: "genehmigt", drole: "chefin" });
     expect(letzter()[1]).toMatchObject({ nachtrag: { id: "n1" }, status: "genehmigt", drole: "chefin", akteur: "Zwilling" });
-    expect([gesteDeckel(g("pl.app.planKonflikt.planKonfliktEntscheiden")), gesteDeckel(g("pl.befehle.nachtragEntscheiden.nachtragEntscheiden"))]).toEqual([3, 3]);
+    expect([gesteDeckel(g("pl.app.planKonflikt.planKonfliktEntscheiden")), gesteDeckel(g("pl.befehle.nachtragEntscheiden.nachtragEntscheiden"), { status: "genehmigt" })]).toEqual([4, 3]);
   });
   it("Schreibrecht : une case, master toujours dedans, la liste d'avant revient ; droits hors table ou master retiré : refus", async () => {
     const r = await lauf("pl.app.schreibrechte.schreibrechtUmschalten", { bereich: "plan", drole: "qm", an: true });
@@ -154,7 +156,7 @@ describe("V6.reprise · plan.r2 · ⑥ App.jsx : les pas à porte de module", ()
     expect(g("pl.app.zugangEntziehen.zugangAktivUmschalten").deckelGrund).toBe(GRUENDE.KONTO_DEMO);
     expect(g("pl.app.zugangVergeben.passwortZuruecksetzen").deckelGrund).toBe(GRUENDE.PASSWORT);
     // Toute raison sous 4 est l'une des raisons techniques ou légales nommées (aucune « nur von Hand » par simple prudence).
-    const erlaubt = new Set([...Object.values(GRUENDE), "Ohne Rückweg in der Porte: nur nach Ja", "Eine weitere Erinnerung schickt der Zwilling nur nach Ja",
+    const erlaubt = new Set([...Object.values(GRUENDE), "Der Kommentar ist dann schon bei den Beteiligten und lässt sich nicht zurückholen: nur nach Ja", "Eine weitere Erinnerung schickt der Zwilling nur nach Ja",
       "Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie", "Handlung des Mitarbeiters selbst", "Läuft schon selbst; der Zwilling stellt hier nichts zusätzlich an",
       "Den Tausch entscheidet ein Mensch (automatischer Tausch von der Eigentümerin nicht freigegeben)"]);
     expect(PLAN_GESTEN.filter((x) => gesteDeckel(x, {}) < 4 && !erlaubt.has(x.deckelGrund)).map((x) => [x.id, x.deckelGrund])).toEqual([]);

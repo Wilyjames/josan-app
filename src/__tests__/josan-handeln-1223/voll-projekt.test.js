@@ -35,7 +35,8 @@ beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(fals
 it("les phrases du catalogue ont leur geste et demandent ce qui manque ; AUS : rien ; une question n'est pas un ordre", async () => {
   const satz = (id) => SMART_KATALOG.find((e) => e.id === id).satz;
   for (const [id, g] of [["pro-a2", "projektneu"], ["pro-a3", "projektab"], ["pro-a4", "kundentermin"], ["pro-a5", "nachtrag"], ["ln-a1", "lnbereit"]]) { const b = await karte(satz(id)); expect(b && b.buero && b.buero.id, id).toBe(g); expect(b.blockiert, id).toBe(true); expect(grund(b), id).toContain("Zum Beispiel"); }
-  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Schließ die Abweichung auf der Baustelle Hanau ab", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  for (const s of ["Wer schließt die Baustelle Hanau ab?", "Wie viele Nachträge gibt es für Hanau?", "Lege die Baustelle Hanau im Wochenplan an", "Welche Leistungsnachweise fehlen?"]) expect(bueroBefehl(s, { welt: WELT, kontext: M }), s).toBeNull();
+  expect(bueroBefehl("Schließ die Abweichung auf der Baustelle Hanau ab", { welt: WELT, kontext: M }).buero.id).toBe("nk-schliessen");   // Z3 24.12 : die Abweichung, nicht das Projekt
   expect(alsBefehl("Kannst du bitte die Baustelle Hanau abschließen?")).toMatch(/^Schließ die Baustelle Hanau ab/u);
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl(satz("pro-a3"), { welt: WELT, kontext: M })).toBeNull();
 });

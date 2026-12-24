@@ -64,6 +64,6 @@ describe("C1 · décompte du Lohn-Manager sur une Schicht non « bestätigt »",
   });
   it("les cinq portes qui fabriquent la carte sont câblées", () => {
     for (const f of ["modules/lohn/lohnMonatQuelle.js", "modules/lohn/bueroEinsaetze.js", "modules/statistik/lohnPforte.js", "modules/lohn/lnAbgleichVergleich.js", "modules/dokumentation/repository.js"])
-      expect(quelle(f), f).toMatch(/statusMapMitAbrechnung\(statusMapMitIst\(statusMapAlle\(/);
+      expect(quelle(f), f).toMatch(/statusMapMitAbrechnung\(statusMapMitIst\(statusMapOhneAbwesende\(statusMapAlle\(/);
   });
 });

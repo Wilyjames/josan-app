@@ -10,7 +10,7 @@
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
 import { tt as ttRoh } from "../../../i18n.js"; import { leichteKarte } from "../../../lib/assistent/leicht1224.js";
-import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
+import { VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
 const leichtTt = (s) => leichteKarte(ttRoh(s));   // MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
@@ -90,14 +90,14 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
+                {(befehl.pruefungen || []).filter((p) => stand === "offen" || !/erst nach deinem Ja/.test(p.text)).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
               </ul>
             </div>
           ) : null}
           {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch"))) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
             <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
-              {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
+              {a.vorschau.filter((v) => a.vorschau.length < 2 || v !== VERLAUF).map((v, i) => <li key={i}>{tt(v)}</li>)}
             </ol>
           </>}
           {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (

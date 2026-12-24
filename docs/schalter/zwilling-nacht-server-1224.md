@@ -1,11 +1,11 @@
 # zwilling:nacht_server_1224 — Der Server probt morgen, auch ohne geöffnetes Gerät
 
-**Clé** : `read_from["zwilling:nacht_server_1224"] = "an"` — **livrée AUS** (absente). Lue par la fonction de bord `zwilling-nacht` et par les portes de la migration 20261224016100.
+**Clé** : `read_from["zwilling:nacht_server_1224"] = "an"` — **livrée AUS** (absente). Lue par la fonction de bord `zwilling-nacht` et par les portes de la migration 20261224015900.
 Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_teilen_1224` sont « an ».
 
 **Profil** : kein eigener Bildschirm. In der Lage steht morgens die Zeile « Für morgen liegen … Ersatzpläne bereit », wie heute, nur früher. Kein neues Recht.
 
-**Retour / Rückweg** : clé absente ou ≠ « an » → la fonction ne lit que la carte des clés, l'horloge ne fait rien, l'app calcule comme aujourd'hui. SQL : `update public.app_config set value = value - 'zwilling:nacht_server_1224' where key = 'read_from';` Inverse de la migration : `supabase/rollback/20261224016100_zwilling_nacht_server_1224_inverse.sql`.
+**Retour / Rückweg** : clé absente ou ≠ « an » → la fonction ne lit que la carte des clés, l'horloge ne fait rien, l'app calcule comme aujourd'hui. SQL : `update public.app_config set value = value - 'zwilling:nacht_server_1224' where key = 'read_from';` Inverse de la migration : `supabase/rollback/20261224015900_zwilling_nacht_server_1224_inverse.sql`.
 
 **Empfehlung: aus**, bis das Testprojekt gemessen ist. COORD décide après la mesure.
 
@@ -23,7 +23,7 @@ Le résultat ne se garde que si `zwilling:nacht_probe_1224` et `zwilling:nacht_t
 `{"messen": true}` : lit et calcule une tranche, n'écrit rien, rend des nombres (`ms`, `kb`, `pannen`). `"ab": 10` commence à la onzième panne. Le temps de processeur se lit dans le journal de la fonction.
 
 ## Mettre en place (COORD)
-1. Migration 20261224016100. 2. `node scripts/zwilling-nacht-buendel-1224.mjs --pruefen`, puis déployer `zwilling-nacht` avec `--no-verify-jwt`. 3. Mesurer. 4. Secret `zwilling_nacht_secret` au Vault et `zwilling_nacht_uhr.edge_url`. 5. La clé.
+1. Migration 20261224015900. 2. `node scripts/zwilling-nacht-buendel-1224.mjs --pruefen`, puis déployer `zwilling-nacht` avec `--no-verify-jwt`. 3. Mesurer. 4. Secret `zwilling_nacht_secret` au Vault et `zwilling_nacht_uhr.edge_url`. 5. La clé.
 
 ## Standardwerte
 Aucune valeur à régler.

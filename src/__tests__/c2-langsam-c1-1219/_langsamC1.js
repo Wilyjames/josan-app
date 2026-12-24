@@ -40,7 +40,7 @@ export async function szeneBauenGeteilt({ quelle = null, datei = null, minify = 
         transform(code, id) { return id === szeneOhneCss ? code.replace(/^import \{ css \} from "[./]+\/styles\.js";$/m, 'const css = "";') : null; } },
       { name: "langsam-c1-leer",
         resolveId(id) { return /\?(url|raw|worker|inline)(&|$)/.test(id) ? "\0leer:" + id : null; },
-        load(id) { return /\.(?:css|webp)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
+        load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     });
     const out = await b.generate({ format: "esm", minify, entryFileNames: "[name].js", chunkFileNames: "[name]-[hash].js" });

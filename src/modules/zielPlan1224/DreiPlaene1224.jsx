@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
 import { dreiPlaeneAn, dreiPlaeneSchritte } from "./dreiPlaene.js";
+import { schritteImHintergrund } from "./hintergrund.js";
 import { plusTage, isoWoche } from "../v2/kern/index.js";
 
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -136,11 +137,16 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   //  un plan par tour : le premier affichage n'attend pas la recherche, et un but changé arrête le calcul d'avant
   useEffect(() => {
     if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
-    let lebt = true, uhr = null;
-    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren });
-    const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; setErg((e) => ({ marke, r: x.value, k: x.value.ziel || e.k })); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
-    uhr = setTimeout(schritt, 0);
-    return () => { lebt = false; if (uhr) clearTimeout(uhr); };
+    let lebt = true, uhr = null; const o = { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null, lehren };
+    const zeigen = (x) => setErg((e) => ({ marke, r: x, k: x.ziel || e.k }));
+    //  dans un Worker : l'écran reste vivant ; sans Worker, le même calcul ici, un plan par tour
+    const aufDerSeite = () => {
+      const g = dreiPlaeneSchritte(stand, o);
+      const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; zeigen(x.value); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
+      uhr = setTimeout(schritt, 0);
+    };
+    const halt = schritteImHintergrund(stand, o, (x) => { if (lebt) zeigen(x); }, () => { if (lebt) aufDerSeite(); });
+    return () => { lebt = false; halt(); if (uhr) clearTimeout(uhr); };
   }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon, lehren]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
