@@ -22,6 +22,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 9e66eb150210def875c1d78f41e0e9a26ba235fe | c4/h98-ma-zone-prod-1224 | Mitarbeiter : un téléphone réglé sur Londres ou New York montre la bonne semaine et toutes ses Schichten ; avant 5 h, « Schöne Nacht » partout ; la date d'un changement en TT.MM.JJJJ | — | —
 - 7cc33262f9d2d07452da2712f7a2169812fc6035 | c4/z2-ecrans-1224 (après 3f80f62895e, réuni dedans, et b57acb64781) | Bureau : la liste des chantiers de Kosten & Erlöse et « Erlös je Schicht » de Wirtschaft sont de nouveau entières ; la colonne Potenzial du Pilotage se voit de nouveau ; une ligne en tête mène aux cartes du Zwilling | — | —
 - 9f7b1d06919d194ad61deef5299efa7191d14409 | c4/z2-leerstand-1224 (sur b57acb64781 ; se réunit sans conflit avec 7cc33262f9d) | Kosten-Zuordnung : « Vorschlag annehmen » et « Ablehnen » reviennent sur les lignes Leerstand ; le montant reste une seule fois en Gemeinkosten | — | —
+- d8f53148870d36ce3ebc4125f082ea5c6e8ff36c | c4/lot-bancs-rouges-1224 | Rien de visible : onze bancs du serveur, rouges sur la production, remis au vert (essais et liste des écarts seulement, aucun code de l'app) | — | —
+- **ORDRE DU CHEF** : 7aa0253bf3269e4475389055dcc9f359730da275 | c4/entscheidungen-sichtbar-1224 | Entscheidungen : la recherche, les cinq filtres et Öffnen, Übernehmen, Delegieren, Schließen, Dossier de chaque carte sont de nouveau dans la page, en haut, sans clic ; les décisions avec Lösungsweg et la paie suivent dessous | — | aucune clé neuve ; aucune éteinte
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
