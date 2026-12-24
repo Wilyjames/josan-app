@@ -100,3 +100,13 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     expect(await auf(linkAdresse("/plan"), {})).toContain("Feld");
   });
 });
+
+describe("les images de la scène", () => {
+  it("ne partent qu'à l'appel de « Start », une seule fois, dans les deux ordres d'arrivée", async () => {
+    for (const zuerst of ["ruf", "da"]) {
+      vi.resetModules(); const { lichtRufen, beiRuf } = await import("../teile/lichtRuf.js"), los = vi.fn();
+      if (zuerst === "ruf") { lichtRufen(); beiRuf(los); } else { beiRuf(los); expect(los).not.toHaveBeenCalled(); lichtRufen(); }
+      lichtRufen(); expect(los).toHaveBeenCalledTimes(1);
+    }
+  });
+});

@@ -17,6 +17,7 @@ import { TOR } from "../../lib/oeffnungVorab.js";
 import { startAnsicht } from "../../lib/roles.js";
 import { aufAkteur } from "../../lib/verlauf.js";
 import Warten from "./teile/Warten.jsx";
+import { lichtRufen } from "./teile/lichtRuf.js";
 import { wilyPlattformAn, wilyStartseiteAn } from "./schalter.js";
 
 export { wilyPlattformAn, wilyStartseiteAn, WILY_PLATTFORM_SCHALTER, WILY_STARTSEITE_SCHALTER } from "./schalter.js";
@@ -26,7 +27,7 @@ const Plattform = faul(() => import("./Plattform.jsx"));
 /** Le cadre et le champ de Wily, ENSEMBLE : l'écran se pose une seule fois, entier (sinon : le cadre, puis le champ, puis un saut).
  *  Un téléchargement tombé ne retient rien : l'écran se monte quand même, et `faul` réessaie et dit ce qui manque. */
 let bereit = false, laeuft = null;
-const bereiten = (Feld) => laeuft || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
+const bereiten = (Feld) => (lichtRufen(), laeuft) || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
   .then(() => { bereit = true; }, () => { laeuft = null; }));
 
 /** L'app s'ouvre sur un lien (« Link kopieren » et la ville : `/?ort=…` ; un code QR : `?mat=`, `?fz=`) : « Start », page d'accueil, n'est monté qu'un instant
