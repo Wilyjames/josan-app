@@ -36,7 +36,7 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     const aus = () => setBegruesst(false);
     setBegruesst(vorlesen(`${tt("Hallo")}${vorname ? ` ${vorname}` : ""}. ${tt(WER_ICH_BIN)}`, { sprache: "de", onEnde: aus, onFehler: aus }) === true);
   };
-  // « Das passiert nach deinem Ja » tient sur deux lignes ; un toucher l'ouvre, un autre le replie.
+  // « Das passiert nach deinem Ja » se lit en entier, à la suite ; un toucher le range étape par étape, un autre le remet à la suite.
   const auf = (e) => { const l = e.target.closest && e.target.closest("section.jab .jab-vorschau"); if (l) l.toggleAttribute("data-auf"); };
   return (
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>

@@ -12,7 +12,7 @@
 /* ---------- « Heute im Blick » : toutes sur une ligne, ou toutes l'une sous l'autre ; jamais une seule dessous ---------- */
 .wpl[data-wpl] .wpl-blick{display:flex;flex-wrap:wrap;gap:1rem;min-width:0}
 .wpl[data-wpl] .wpl-blick>*{flex:1 1 calc((42rem - 100%)*999);min-width:0;max-width:100%}
-.wpl[data-wpl] .wpl-karte{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:1px solid var(--linie);border-radius:1.375rem;background:radial-gradient(ellipse 72% 96% at 0 0,var(--wpl-schein),transparent 72%) var(--flaeche);box-shadow:var(--hg-sh-2,var(--sh-2));overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s}
+.wpl[data-wpl] .wpl-karte{container:wpl-karte/inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:1px solid var(--linie);border-radius:1.375rem;background:radial-gradient(ellipse 72% 96% at 0 0,var(--wpl-schein),transparent 72%) var(--flaeche);box-shadow:var(--hg-sh-2,var(--sh-2));overflow:hidden;transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s}
 .wpl[data-wpl] .wpl-karte button{margin:0;border:0;border-radius:0;color:inherit;font:inherit;letter-spacing:inherit;text-align:start;box-shadow:none;cursor:pointer}
 .wpl[data-wpl] .wpl-karte .wpl-karte-tor{position:relative;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;align-content:start;gap:0 .75rem;width:100%;min-height:0;padding:1.125rem 1.25rem 1rem;background:none}
 .wpl[data-wpl] .wpl-karte-tor>*{grid-column:1/-1}
@@ -20,11 +20,14 @@
 .wpl[data-wpl] .wpl-karte-tor>.wpl-karte-bild{grid-column:2;grid-row:1/span 2;align-self:start;display:block;width:3.625rem;height:2.875rem;max-width:none;margin:-.125rem -.25rem 0 0;object-fit:contain;filter:drop-shadow(0 .1875rem .1875rem color-mix(in srgb,var(--akzent-tinte) 12%,transparent));transition:transform .32s cubic-bezier(.2,.7,.3,1)}
 .wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zahl{grid-column:1;display:flex;align-items:flex-end;align-items:last baseline;gap:.6875rem;min-width:0;margin-top:.375rem;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.25;letter-spacing:-.018em}
 .wpl[data-wpl] .wpl-karte-zahl>b{flex:none;font-family:var(--wpl-serif);font-size:calc(var(--fs-5xl)*1.7333);font-weight:var(--wpl-serif-kraft);font-variant-numeric:lining-nums proportional-nums;line-height:.9;letter-spacing:-.03em}
-.wpl[data-wpl] .wpl-karte-zahl>span{min-width:0;overflow-wrap:break-word;hyphens:auto;text-wrap:pretty}
+.wpl[data-wpl] .wpl-karte-zahl>span{min-width:0;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12 5 5;text-wrap:pretty}
 .wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zeile{align-self:start;margin-top:.5rem;color:var(--tx-body);font-size:var(--fs-md);font-weight:400;line-height:1.45;letter-spacing:0;overflow-wrap:break-word;text-wrap:pretty}
 .wpl[data-wpl] .wpl-karte:not([data-stand="gelesen"]) .wpl-karte-zeile{color:var(--tx-muted)}
 /* « Start » : la carte garde sa hauteur, vide, en lecture ou lue ; la place d'une carte pas encore lue (BlickPlatz.jsx) : sa forme, aucun mot */
+.wpl[data-wpl="start"] .wpl-abschnitt{container:wpl-abschnitt/inline-size}
 .wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:10.90625rem}
+@container wpl-abschnitt (min-width:48.13rem) and (max-width:61rem){.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:12.09375rem}}   /* les phrases sur deux lignes */
+@container wpl-abschnitt (min-width:42rem) and (max-width:48.125rem){.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:14.1875rem}}   /* trois cartes étroites (plus bas) */
 .wpl[data-wpl] .wpl-karte-platz{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;align-content:start;padding:1.375rem 1.25rem 0;box-shadow:none}
 .wpl[data-wpl] .wpl-karte-platz>i{grid-column:1/-1;display:block;border-radius:.375rem;background:color-mix(in srgb,var(--tinte) 6%,transparent);animation:wpl-atmet 2.4s ease-in-out infinite}
 .wpl[data-wpl] .wpl-karte-platz>i:nth-child(1){width:5.5rem;height:.5625rem}
@@ -40,6 +43,16 @@
 .wpl[data-wpl] .wpl-karte-smart .linien-icon{color:var(--akzent-tx)}
 .wpl[data-wpl] .wpl-karte-fuss>.linien-icon{margin-inline-start:auto}
 .wpl[data-wpl] :is(.wpl-karte-smart,.wpl-karte-fuss)>.linien-icon:last-child{transition:transform .17s}
+/* une carte étroite (trois côte à côte sur une tablette, ou à côté du menu) : le sur-titre a toute la ligne, l'image se pose à droite du nombre, le mot va dessous. Les trois nombres restent sur une ligne, aucun mot n'est coupé */
+@container wpl-karte (max-width:15.25rem){
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-ueber{grid-column:1/-1}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-bild{grid-row:2;margin-top:.3125rem}
+.wpl[data-wpl] .wpl-karte-tor>:is(.wpl-karte-zahl,.wpl-karte-laedt){grid-row:2}
+.wpl[data-wpl] .wpl-karte-tor>.wpl-karte-zahl{grid-column:1/-1;flex-wrap:wrap;row-gap:.25rem}
+.wpl[data-wpl] .wpl-karte-zahl>b+span{flex:1 0 100%}
+.wpl[data-wpl] .wpl-karte-zahl>span:first-child{max-width:calc(100% - 4.25rem)}
+.wpl[data-wpl] .wpl-karte-smart>.linien-icon:first-child{display:none}
+}
 /* la carte qui a ouvert sa pièce, sous la rangée */
 .wpl[data-wpl] .wpl-karte[data-offen]{border-color:color-mix(in srgb,var(--akzent) 62%,var(--linie))}
 .wpl[data-wpl] .wpl-karte[data-offen] .wpl-karte-fuss>.linien-icon{transform:rotate(90deg)}
@@ -67,9 +80,8 @@
 .wpl[data-wpl] .wpl-smart-taten{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-start:auto}
 .wpl[data-wpl] .wpl-smart-innen{min-width:0;margin:0 1rem;padding:1rem 0;border-top:1px solid var(--linie-weich)}
 
-@media (min-width:40.01rem) and (max-width:64rem){.wpl[data-wpl="start"] .wpl-blick>.wpl-karte{min-height:13.0625rem}}   /* trois cartes étroites : les phrases vont à la ligne */
-
 /* ---------- téléphone ---------- */
+@container wpl-abschnitt (max-width:22rem){.wpl[data-wpl="start"] .wpl-abschnitt-neben{display:none}}   /* à 360 px : le titre et « Alle anzeigen » sur une seule ligne */
 @media (max-width:40rem){
 .wpl[data-wpl] .wpl-abschnitt{margin-top:1.375rem}
 .wpl[data-wpl] .wpl-abschnitt-kopf{gap:0 .5rem;margin-bottom:.5rem}

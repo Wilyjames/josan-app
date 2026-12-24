@@ -28,7 +28,7 @@ import { FUER_DICH_LEER } from "../../maTeamB1/useTeamFuerDich.js";
 import { WILY_FADEN_SCHALTER, wilyFadenAn, wilyFadenSetzen } from "../schalter.js";
 import { mitWilyZeile, mitWilyFuerDich, wilyZeile } from "../imTeam.js";
 import { letzteAntwort, wartetAufJa } from "../vorschau.js";
-import { standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
+import { spalteGeht, standBreit, standWort, wortWeit, zeichenFuer, zeilenRolle, zustandFuer } from "../zeichen.js";
 import { tuerenImTeam } from "../tueren.js";
 import { WILY_BEISPIELE } from "../ersteFragen.js";
 import WilyFaden from "../WilyFaden.jsx";
@@ -106,12 +106,20 @@ describe("⑤ ce que l'habit lit dans une phrase", () => {
     for (const anker of ["assistent.befehl.entwurf", "assistent.befehl.vorschau", "assistent.befehl.ja", "assistent.befehl.nein"]) expect(html).toContain(`data-anker="${anker}"`);
   });
   it("l'icône d'un fait", () => {
-    const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Alles da.": "punkt" };
+    const F = { "07:00–15:00, Musterstadt Gbf, Sicherungsposten": "uhr", "Einstieg in die Fahrgemeinschaft: Lager Musterstadt, 07:00 Uhr": "auto", "Treffpunkt: Tor 2, 05:40 Uhr": "ort", "Mo., 28.12., Musterstadt Gbf": "tag", "38,5 Stunden diese Woche": "uhr", "Nachweis G25 läuft ab": "papier", "Mit Alba Testmann": "person", "Heute bist du mit Alba Testmann da.": "person", "Fahrt: Mit Alba Testmann": "auto", "Sag es bitte mit anderen Worten.": "punkt", "Alles da.": "punkt" };
     for (const [satz, z] of Object.entries(F)) expect(zeichenFuer(satz), satz).toBe(z);
   });
   it("un mot plus large que la carte d'un téléphone se dit, la phrase se fait plus petite ; tout le reste garde sa taille", () => {
     const F = [["Morgen ist der Treffpunkt auf der Baustelle.", null], ["Einstieg in die Fahrgemeinschaft: 06:20 Uhr", null], ["Dein Unterweisungsnachweis fehlt.", null], ["Musterstadt-Obergeschossenhausen, 07:00–15:00", null], ["", null], ["Deine Krankenversicherungsnummer ist hinterlegt.", "1"], ["„Arbeitsunfähigkeitsbescheinigung“ fehlt", "2"]];
     for (const [satz, w] of F) expect(wortWeit(satz), satz).toBe(w);
+  });
+  it("« mot : valeur » en deux colonnes quand le mot est court et que la valeur y tient, mot par mot et en quatre lignes ; sinon la ligne reste comme avant", () => {
+    const F = [["Fahrt:", "Mit Alba Testmann", true], ["Unterkunft:", " Haus Übungsblick · bis So 27.12.", true], ["Danach:", "Montag, 28.12.2026, 07:00–15:00, Musterstadt Gbf, Sicherungsposten", true],
+      ["Erwartetes Material:", "Absperrgitter", false], ["Alba Testmann-Probe:", "Sicherungsposten", false], ["Nachweis:", "Baustelleneinrichtung", false], ["", "Alles da.", false],
+      ["Hinweis:", "Der Schlüssel für den Lagerraum liegt beim Pförtner am Tor 2, bitte vor der Schicht dort abholen und danach zurückgeben.", false]];
+    for (const [wort, wert, ja] of F) { expect(spalteGeht(wort, wert), wort + wert).toBe(ja); expect(spalteGeht(wort, wert, 30), wort + wert).toBe(!!wort && wort.length <= 12); }   // 30 : un écran large
+    expect(spalteGeht("Fahrt:", "Mit Alba Testmann", 4)).toBe(false);   // petit téléphone, grande écriture
+    expect(fs.readFileSync("src/modules/assistent/components/AssistentFrage.jsx", "utf8")).toContain('<span className="ja-satz-w">');   // le mot gris porte vraiment ce nom
   });
 });
 
@@ -155,6 +163,10 @@ describe("⑧ le montage", () => {
   it("Team : clé éteinte, ni ligne, ni chat, ni autre objet ; le chat n'est jamais importé d'office", () => {
     expect(team).toContain("const wilyAn = !!wily && wilyFadenAn();"); expect(team).toContain("wilyAn ? mitWilyZeile(zeilen, { nurLesen }) : zeilen"); expect(team).toContain("const fd = wilyAn ? { ...fdHaus, daten: fdDaten } : fdHaus;");
     expect(team).toContain('const wilyEl = wilyAn && ansicht === "wily" ?'); expect(team).not.toContain("WilyFaden.jsx"); expect(fs.readFileSync("src/modules/wilyTeam1224/imTeam.js", "utf8")).toContain('faul(() => import("./WilyFaden.jsx"))');
+  });
+  it("le téléphone ne tire pas la plateforme du bureau : aucun fichier d'ici ne l'importe (un seul import commun, et son morceau suit, même clé éteinte) ; la sphère est prise par son adresse", () => {
+    for (const f of fs.readdirSync("src/modules/wilyTeam1224").filter((x) => /\.jsx?$/.test(x))) expect(fs.readFileSync(`src/modules/wilyTeam1224/${f}`, "utf8"), f).not.toMatch(/(?:from|import)\s*\(?\s*["'][^"']*wilyPlattform1224/);
+    expect((chat().match(/<img src="[^"]*wilyPlattform1224\/bilder\/kugel\.webp"/g) || []).length).toBe(2); expect(fs.existsSync("src/modules/wilyPlattform1224/bilder/kugel.webp")).toBe(true);
   });
 });
 
