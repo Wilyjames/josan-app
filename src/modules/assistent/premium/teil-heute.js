@@ -3,7 +3,7 @@
 // l'état vide soigné, le formulaire en panneau. Préfixe body[data-ap="1213"] ; jetons de l'app ; --fs-* ; rem.
 const P = 'body[data-ap="1213"] .shell .ja.ja-gross';
 const J = P + " .jah";
-const L = `${J}.jah-liste-eins`;
+const L = `${J}.jah-liste-eins`;   // Z0 24.12 : la liste commune est haute ; au bureau les deux autres cartes se rangent à droite, sans s'étirer
 const KACHELN = `${J} [data-anker="assistent.heute.morgen"] .jah-liste,${J} [data-anker="assistent.heute.abend"] .jah-liste`;
 const K = (s) => `${J} [data-anker="assistent.heute.morgen"] ${s},${J} [data-anker="assistent.heute.abend"] ${s}`;
 const D = (s) => `${J} [data-anker="assistent.heute.dauer"] ${s}`;
@@ -12,7 +12,6 @@ export default `
 ${J}{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:var(--sp-4);padding:var(--sp-2) 0 var(--sp-3);min-width:0}
 @media (min-width:60rem){${J}{grid-template-columns:repeat(2,minmax(0,1fr))}${J}>[data-anker="assistent.heute.dauer"]{grid-column:1/-1}}
 @media (min-width:120rem){${J}{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}${J}>[data-anker="assistent.heute.dauer"]{grid-column:auto}}
-/* Z0 24.12 : la liste commune est haute ; au bureau les deux autres cartes se rangent à droite, sans s'étirer */
 @media (min-width:60rem){${L}{align-items:start;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}${L}>[data-anker="assistent.heute.morgen"]{grid-column:1;grid-row:1/3}${L}>[data-anker="assistent.heute.abend"]{grid-column:2;grid-row:1}${L}>[data-anker="assistent.heute.dauer"]{grid-column:2;grid-row:2}}
 ${J}>.jah-teil{container-type:inline-size;container-name:jah;position:relative;gap:var(--sp-3);min-width:0;padding:1.25rem 1.375rem;border:1px solid var(--linie-weich);border-radius:1.125rem;background:var(--flaeche);box-shadow:0 .0625rem .125rem color-mix(in srgb,var(--tinte) 6%,transparent),0 .625rem 1.75rem color-mix(in srgb,var(--tinte) 7%,transparent)}
 ${J} .jah-h{display:flex;align-items:center;gap:.625rem;margin:0;font-size:var(--fs-lg);font-weight:750;line-height:1.3;letter-spacing:-.005em;text-transform:none;color:var(--tinte)}
