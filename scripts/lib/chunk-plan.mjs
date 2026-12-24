@@ -109,7 +109,7 @@ export function josanEigen(ids, info) {
  *  Le coût : ouvrir l'un charge les 13 (≈ 16 Ko gz en tout), une fois, puis le cache. */
 export const FAUL_KLEIN = [
   "/src/modules/zeitbefund/zf06Leser.js", "/src/lib/kundenmodus-gastgeber.js", "/src/modules/abwesenheit/ausDurchfuehrung.js",
-  "/src/modules/bestaetigung/zurueckGlocke.js", "/src/modules/notifications/notfallSakra.js",
+  "/src/modules/notifications/notfallSakra.js",   // zurueckGlocke.js sorti le 25.12. : rueckweg1224.js le lit d office
   "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
   "/src/modules/assistent/components/AssistentFrageSpaet.jsx",   // 24.12.2026 : KennzahlenSchirm sorti, il lit geteilt-spaet depuis 1221 et le faisait descendre (1,9 Mo gz) avec chacun des 13 autres, au téléphone aussi
@@ -142,6 +142,9 @@ export const HEUTE_WURZEL = "/src/ma/heuteSofort.js";
 export const BEGINN = ["/src/modules/planspiel1215/lesen/innen/modell1222/domaenen/signale.js", "/src/modules/planspiel1215/lesen/innen/modell1222/domaenen/_raeume.js",
   "/src/modules/planspiel1215/host/innenW1Lesen1222.js", "/src/modules/planspiel1215/host/innenW3Lesen1222.js", "/src/modules/planspiel1215/host/qmLesen1220.js", "/src/modules/planspiel1215/host/verwaltungLesen1220.js",
   "/src/modules/zwillingNeu/kern/anschluss.js", "/src/modules/lohn/kette1223/kette.js", "/src/modules/dokumentation/components/DokumentationBereich.jsx"];
+/** START-KERN (25.12.2026) : des fiches qu'un toucher ouvre. Ce qu'elles partagent avec les grands écrans tardifs était dans `geteilt`, chargé d'office ; il part maintenant avec
+ *  `geteilt-beginn`, pour qu'aucune n'attende 1,1 Mo de `geteilt-spaet`. La fiche elle-même garde son fichier. */
+export const NAH = ["/src/modules/einsatzsteuerung/components/SchichtDetail.jsx", "/src/lib/dokument/nachweisPaketDokument.js", "/src/modules/v2/ansicht/stammqualitaet/V2NichtZugeordnet1222.jsx", "/src/modules/planspiel1215/host/plan1222/hand/planPorten.js", "/src/modules/v2/ansicht/tafel/V2Tafel.jsx"];
 export const FRAGE_WURZEL = "/src/modules/assistent/components/AssistentFrage.jsx";
 /** « Start » de Wily, première page du bureau (24.12.2026, josan:wily_startseite_1224) : le cadre de la plateforme et le catalogue des questions posé dessous tiraient geteilt-spaet
  *  (5,2 Mo) et geteilt-mz entiers pour ≈ 50 petits fichiers partagés avec l'onglet « Smart » et le Planspiel (0,1 Mo). Ils ont leur morceau, fermé sur ses dépendances statiques (toutes
@@ -225,7 +228,8 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   const vergeben = new Set(), eigenVon = (wurzeln) => { const s = new Set(); if (leicht) for (const w of ids) if (am(wurzeln)(w)) for (const x of huelleVon(w, info)) if (frei(x) && !vergeben.has(x)) s.add(x); for (const x of s) vergeben.add(x); return s; };
   const frage = eigenVon([FRAGE_WURZEL]), lauf = eigenVon(LAUF_WURZELN), buero = eigenVon(BUERO_WURZELN), wily = eigenVon(WILY_WURZELN);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
   // Ce que la Lage lit juste après son ouverture (BEGINN) : à part, il ne tire ni le Planspiel ni les grands écrans. Puis ces grands écrans.
-  const beginn = eigenVon(BEGINN), blaetter = eigenVon([BLAETTER_BEIDE]), bueroSpaet = eigenVon(BUERO_SPAET);
+  const beginn = eigenVon(BEGINN); for (const x of eigenVon(NAH)) if (am(NAH)(x)) vergeben.delete(x); else beginn.add(x);
+  const blaetter = eigenVon([BLAETTER_BEIDE]), bueroSpaet = eigenVon(BUERO_SPAET);
   geteiltVon(mzWurzeln, mzGeteilt); for (const x of vergeben) mzGeteilt.delete(x);
   // 24.12.2026 (START-ERSTES-LADEN) : le bureau n'attend plus l'assistant, le moteur des Abläufe et les écrans du Mitarbeiter entiers (5,3 Mo de source) pour
   // les 0,6 Mo qu'il partage avec eux. Fermé : la Hülle du bureau l'est, et tout ce qu'elle a hors de ces morceaux est dans `geteilt` ou dans `geteilt-buero`.

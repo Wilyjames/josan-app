@@ -22,6 +22,8 @@ import { maLeichtPlugin } from "./ma-leicht.mjs";
 import { START_DAZU, HUELLE_DAZU, BUERO_WURZELN, BUERO_SPAET, APP_MA, BLAETTER_BEIDE, LAUF_WURZELN, FRAGE_WURZEL } from "./chunk-plan.mjs";
 import { cssDateiAn, laderUmschreiben, LADER } from "./css-datei-1223.mjs";
 
+/** En dessous (signes de source, dépendances neuves comprises), un module ne se coupe pas. */
+export const KRUMEN = 2500;
 export const START_KERN_AN = (env = process.env) => env.VITE_PERF_MA_LEICHT_1223 === "an" && env.VITE_PERF_START_KERN_1224 !== "aus";
 const H = 1, M = 2, B = 4;
 export const teilVon = (z) => (z & H ? "h" : (z & (M | B)) === (M | B) ? "g" : z & M ? "m" : z & B ? "b" : "r");
@@ -77,7 +79,7 @@ export function wirkt(u) {
  * Le rangement. `lies(p)` : le texte du module tel que le build le lit, ou null s'il n'est pas à nous ; `finde(von, quelle)` : son chemin, ou null.
  * `start` : ce que la page charge d'office, laissé entier ; `wurzeln` : { h, m, b } les entrées de chacun ; `halt(p)` : une entrée tardive, pas suivie.
  */
-export function kernPlan({ lies, finde, start, wurzeln, halt = () => false }) {
+export function kernPlan({ lies, finde, start, wurzeln, halt = () => false, krumen = 0 }) {
   const MOD = new Map();
   const modul = (p) => {
     if (MOD.has(p)) return MOD.get(p);
@@ -119,6 +121,19 @@ export function kernPlan({ lies, finde, start, wurzeln, halt = () => false }) {
   const alleExporte = (m, z) => { if ((m.block & z) === z) return; m.block = (m.block || 0) | z; if (m.def) nimm(m.def, z); for (const l of m.G.gibt.keys()) nimmExport(m.p, l, z); for (const l of m.weiter.keys()) nimmExport(m.p, l, z); for (const q of m.sterne) { const t = los(m, q), k = t && modul(t); if (k) alleExporte(k, z); } };
   const lauf = () => { while (offen.length) { const [u, z] = offen.pop(), m = u.m; for (const x of [...u.wert, ...u.balise]) nimm(m.G.oben.get(x), z); for (const w of m.schreiber.get(u) || []) nimm(w, z); for (const l of u.imp) { const i = m.G.importe.get(l), t = los(m, i.quelle); if (t) nimmExport(t, impName(i), z); } } };
 
+  const sieht = (u, z) => !!(u.z & H) || (u.z & z) === z;
+  /** Ces déclarations et tout ce qu'elles appelleraient de neuf tiennent-elles sous `max` signes ? */
+  const billig = (l, z, max) => {
+    const neu = new Set(), st = [...l]; let n = 0;
+    const dazu = (r) => { if (r.u) st.push(r.u); else if (r.m) return false; return true; };
+    while (st.length) {
+      const u = st.pop(); if (neu.has(u) || sieht(u, z)) continue; neu.add(u); n += u.n.end - u.n.start; if (n > max) return false;
+      const m = u.m; for (const x of [...u.wert, ...u.balise]) st.push(m.G.oben.get(x)); for (const w of m.schreiber.get(u) || []) st.push(w);
+      for (const l2 of u.imp) { const i = m.G.importe.get(l2), t = los(m, i.quelle); if (t && !dazu(wo(t, impName(i)))) return false; }
+    }
+    return true;
+  };
+
   // ce que la page charge d'office reste entier, puis ses entrées
   const S = huelle(start), ganz = new Set(S);
   for (const p of S) { const m = modul(p); if (m) { m.ganz = true; for (const u of m.G.einheiten) nimm(u, H); } }
@@ -131,6 +146,13 @@ export function kernPlan({ lies, finde, start, wurzeln, halt = () => false }) {
     for (const p of neu) { const m = modul(p); if (m) for (const u of m.G.einheiten) if (u.wirkt) nimm(u, z); }
     for (const p of [...neu, ...W[t]]) if (t === "h") gewirkt.add(p);
     lauf();
+  }
+  // les miettes : si tout ce qui reste d'un module coûte peu, dépendances comprises, il reste entier dans sa part la plus tôt chargée — un découpage qui ne
+  // gagne rien ferait des fichiers de deux cents octets, et un petit écran tirerait un grand morceau pour une seule fonction.
+  for (const m of [...MOD.values()].filter((x) => x && !x.ganz && x.z).sort((x, y) => x.c.length - y.c.length)) {
+    const gelesen = new Set([...m.G.gibt.values()]), da = m.G.einheiten.filter((u) => !u.weiter), z = [H, M | B, M, B].find((q) => da.some((u) => (u.z & q) === q)); if (!z) continue;
+    const fehlt = da.filter((u) => !sieht(u, z) && (u.z || u.aus || u.wirkt || u.namen.some((x) => gelesen.has(x)))); if (!fehlt.length || !billig(fehlt, z, krumen)) continue;
+    for (const u of fehlt) nimm(u, z); lauf();
   }
   // la forme de chaque module : `ein` (entier, avec ses lectures dirigées), des parts et une façade, ou intact (null)
   const plan = new Map();
@@ -212,7 +234,7 @@ export function startKernPlugin({ wurzel = process.cwd(), an = START_KERN_AN() }
   const da = new Map(), datei = (p) => { if (!da.has(p)) da.set(p, ["", ".js", ".jsx", ".mjs", "/index.js", "/index.jsx"].map((e) => p + e).find((x) => { try { return fs.statSync(W + x).isFile(); } catch { return false; } }) || null); return da.get(p); };
   const finde = (von, q) => { if (!/^\.{0,2}\//.test(q) || q.includes("?")) return null; const g = L.resolveId(q); if (g) return g.slice(W.length); const r = datei(q[0] === "/" ? q : path.posix.resolve(path.posix.dirname(von), q)); return r && r.startsWith("/src/") && /\.(jsx?|mjs|css)$/.test(r) && !FREMD.test(r) ? r : null; };
   const tard = [...BUERO_WURZELN, ...BUERO_SPAET, APP_MA, BLAETTER_BEIDE, ...LAUF_WURZELN, FRAGE_WURZEL];
-  const rechne = () => fertig || (fertig = (() => { const P = kernPlan({ lies, finde, start: ["/src/main.jsx", ...START_DAZU], wurzeln: { h: HUELLE_DAZU, m: [APP_MA], b: BUERO_WURZELN }, halt: (p) => tard.includes(p) }); return { P, ...kernTexte(P) }; })());
+  const rechne = () => fertig || (fertig = (() => { const P = kernPlan({ lies, finde, start: ["/src/main.jsx", ...START_DAZU], wurzeln: { h: HUELLE_DAZU, m: [APP_MA], b: BUERO_WURZELN }, halt: (p) => tard.includes(p), krumen: KRUMEN }); return { P, ...kernTexte(P) }; })());
   return [{
     name: "start-kern-1224", apply: "build", enforce: "pre", rechne,
     resolveId(q, von) { if (!/\.teil-[hgmbr]\.gebaut\.jsx$/.test(q) || !von) return null; const p = path.posix.resolve(path.posix.dirname(von.split("?")[0].split("\\").join("/")), q); return rechne().neu.has(p.slice(W.length)) ? p : null; },

@@ -98,7 +98,17 @@ le démarrage va droit à sa part, tout autre lecteur a le module entier, comme 
 instruction, un appel inconnu, une lecture de la page) s'exécute au même moment et dans le même ordre. Une erreur de rangement ne peut coûter que de la taille.
 Si une entrée de l'app tire quand même un écran tardif, le build le dit (« start-kern : …, chargé avec l'app, tire … »).
 
-@@TABELLE@@
+**Les miettes** : si tout ce qui reste d'un module coûte moins de 2 500 signes, dépendances neuves comprises, il reste entier (`KRUMEN`). Sans cela, seize fichiers de deux
+cents octets, et le téléphone du Mitarbeiter tirait 1,7 Mo pour une seule petite fonction. Ce que des fiches ouvertes d'un toucher partagent avec les grands
+écrans part avec `geteilt-beginn` (`NAH`, `chunk-plan.mjs`).
+
+| 4G lente, appareil vide, connexion immédiate | avant (train 40) | START-KERN |
+|---|---|---|
+| Chefin 360 | 18,0 s | **14,7 s** |
+| Chefin 1440 | 17,8 s | **14,6 s** |
+| Mitarbeiter 360 | 15,5 s | **12,8 s** |
+
+`geteilt` : 1,10 → 0,69 Mo. Avant le premier écran : 3,2 → 2,6 Mo (Chefin), 2,6 → 2,1 Mo (Mitarbeiter). Hors ligne, l'app s'ouvre ; en tout, le téléphone charge autant qu'avant (5,9 Mo).
 
 Éteindre ce seul découpage : `VITE_PERF_START_KERN_1224=aus` au build. Banc : `src/__tests__/start-kern-1224/`.
 

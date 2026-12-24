@@ -10,8 +10,8 @@ import { rolldown } from "rolldown";
 import { kernPlan, kernTexte, startKernPlugin, istRein, wirkt, teilVon, teilDatei, START_KERN_AN } from "../../../scripts/lib/start-kern.mjs";
 import { appGraph } from "../../../scripts/lib/app-teile.mjs";
 
-const welt = (dateien) => { const finde = (von, q) => { if (!/^\./.test(q)) return null; const p = path.posix.resolve(path.posix.dirname(von), q); return p in dateien ? p : null; };
-  const P = kernPlan({ lies: (p) => dateien[p] ?? null, finde, start: ["/src/main.js"], wurzeln: { h: [], m: ["/src/ma.js"], b: ["/src/buero.js"] } }); return { P, ...kernTexte(P) }; };
+const welt = (dateien, mehr = {}) => { const finde = (von, q) => { if (!/^\./.test(q)) return null; const p = path.posix.resolve(path.posix.dirname(von), q); return p in dateien ? p : null; };
+  const P = kernPlan({ lies: (p) => dateien[p] ?? null, finde, start: ["/src/main.js"], wurzeln: { h: [], m: ["/src/ma.js"], b: ["/src/buero.js"] }, ...mehr }); return { P, ...kernTexte(P) }; };
 const LOG = "globalThis.__log.push";
 const KLEIN = {
   "/src/main.js": `import("./app.js").then((m) => { globalThis.__app = m.default(); });`,
@@ -47,6 +47,10 @@ describe("① le rangement", () => {
     expect(texte.get("/src/app.js")).toContain('import { durch } from "./durch.teil-h.gebaut.jsx"'); expect(texte.get("/src/app.js")).toContain('import * as Z from "./namen.js"'); expect([...neu.keys()].some((p) => p.startsWith("/src/namen"))).toBe(false);
   });
   it("ce que le téléphone, le bureau ou les deux emploient", () => { for (const [t, w] of [["m", "nurMa"], ["b", "nurBuero"], ["g", "beide"], ["r", "niemand"]]) expect(neu.get(teilDatei("/src/teilen.js", t))).toContain(`const ${w} `); expect([1, 7, 6, 2, 4, 0].map(teilVon)).toEqual(["h", "h", "g", "m", "b", "r"]); });
+  it("une miette ne se coupe pas : le module reste entier, sauf si son reste tire du neuf trop lourd", () => {
+    const k = welt(KLEIN, { krumen: 60 }); expect(k.texte.get("/src/stand.js")).toContain("fern"); expect([...k.neu.keys()].some((p) => p.startsWith("/src/stand"))).toBe(false);
+    expect(k.neu.has("/src/motor.teil-r.gebaut.jsx")).toBe(true); expect(welt(KLEIN, { krumen: 5000 }).neu.size).toBe(0);
+  });
   it("l'entrée charge en tête, dans l'ordre d'avant, ce qui agit au chargement", () => { expect(texte.get("/src/app.js").trimStart()).toMatch(/^import "\.\/effekt1\.js";\nimport "\.\/tief\.teil-h\.gebaut\.jsx";/); });
 });
 
@@ -75,7 +79,7 @@ describe("④ le vrai dépôt", () => {
   const { P, texte, neu } = startKernPlugin({ an: true })[0].rechne();
   const alle = new Map([...texte, ...neu]), TEIL = /\.teil-[hgmbr]\.gebaut\.jsx$/, RANG = { h: 0, g: 1, m: 2, b: 2, r: 3 };
   it("chaque déclaration d'un module découpé existe exactement une fois ; seules celles que personne ne lit tombent", () => {
-    expect(neu.size).toBeGreaterThan(500);
+    expect(neu.size).toBeGreaterThan(300);
     for (const m of P.plan.values()) {
       const da = m.G.einheiten.filter((u) => !u.weiter).flatMap((u) => u.namen).sort(), tot = new Set((m.tot || []).flatMap((u) => u.namen));
       const jetzt = (m.ein ? [texte.get(m.p)] : [...m.teile.keys()].map((t) => neu.get(teilDatei(m.p, t)))).flatMap((c) => [...appGraph(c).oben.keys()]).sort();
