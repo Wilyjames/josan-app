@@ -19,7 +19,7 @@ const ECRAN = readFileSync(new URL("../components/ProjekteBereich.jsx", import.m
 const tt = (s) => s;
 
 function erfassenKlick({ an, frei, lose = LOSE }) {
-  const m = ECRAN.match(/<button className="btn-dark" disabled=\{([^\n]*?)\} title=\{[^\n]*?\} onClick=\{(async \(\) => \{[\s\S]*?\})\}><LinienIcon name="waage" size=\{16\} \/>\{tt\("Erfassen"\)\}/);   // 04.12 (M11, PROJEKT-FORMAT-1204, M3 : « pas d'emoji, icônes du design system ») : l'emoji devient l'icône au trait de la maison
+  const m = ECRAN.match(/<WarteKnopf disabled=\{([^\n]*?)\} title=\{[^\n]*?\} onClick=\{(async \(\) => \{[\s\S]*?\})\}><LinienIcon name="waage" size=\{16\} \/>\{tt\("Erfassen"\)\}<\/WarteKnopf>/);   // P1 24.12 : le même bouton, qui dit « Wird gespeichert … » (WarteKnopf.jsx) ; 04.12 (M11, PROJEKT-FORMAT-1204, M3 : « pas d'emoji, icônes du design system ») : l'emoji devient l'icône au trait de la maison
   expect(m, "le bouton Erfassen du formulaire libre").toBeTruthy();
   const rufe = [], toasts = [];
   const ctx = {
