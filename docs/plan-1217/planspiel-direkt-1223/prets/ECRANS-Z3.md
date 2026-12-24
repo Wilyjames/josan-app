@@ -25,3 +25,13 @@ h139 : 11 écrans, rien de perdu, tout ouvert. Fahrzeugliste, TÜV & Wartung et 
 ## Koordination, en Administrator (1440 et 390)
 
 Koordination, Alle Aufgaben, Ziele, Überwachung, h139 contre a638160e5ba : aucun bouton de travail parti, aucune liste vidée. Les longues listes défilent dans leur boîte (ordre du Chef du 24.12.) ; le bloc Josan est une ligne (S1 remet la bande et « Lage öffnen »). Rien à remettre.
+
+## Refait avec le bon « avant » et les vraies valeurs des clés, 24.12. 13:33
+
+zug9-stand-1319 (0b265e07fc4) contre a638160e5ba, 11 écrans du Fuhrpark, Geschäftsführung, 1440 et 360. « Avant » : CLES-AVANT-1222-CORRIGE.tsv ; « maintenant » : lots-ville/karte-heute.tsv.
+
+- Rien ne manque, rien n'est plus bas qu'avant (plus de 400 px). Steuerung et ses quatre boutons, « Verbunden », Josan : là, vus aussi en défilant à 360.
+- Changé exprès : l'année entière dans les dates ; « 3 Fahrer » au lieu de 5 (une personne sur deux semaines compte une fois) ; à 360 les longues listes défilent dans leur boîte.
+- Une contradiction réparée : titre « 3 Fahrtage », ligne « 4 Tage » (lot 446d7fb2928).
+- Piège corrigé : l'ancien `z3-outils/k-pz.tsv` écrivait « an » pour 384 clés qui valent « ein » ; « Verbunden » semblait perdu, il ne l'était pas. Le fichier est remplacé par la vraie liste. Qui a mesuré avec l'ancien doit refaire.
+- Pas fait : le profil Fuhrpark, la vraie production.

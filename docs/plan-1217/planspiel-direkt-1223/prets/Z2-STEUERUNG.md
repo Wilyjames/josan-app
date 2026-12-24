@@ -1,9 +1,10 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
 
-## 24.12. · Krank n'est pas « bestätigt » · c4/z2-kette-krank-1224 @ b587748a08b (sur zug5 2c6dc1646e3), prêt
+## 24.12. · Krank n'est pas « bestätigt » · c4/z2-kette-krank-1224 @ 7da7a788436 (sur zug5 2c6dc1646e3), prêt
 Sans clé, sans migration. La règle est celle d'`abwesenheit/deckung.js`, inchangée ; elle est posée sur une copie des semaines lues (`ketteAbwesend1224.js`), « couvert » seulement, jamais le motif. Une Ist-Zeit, une présence ou une Durchführung au nom de la personne l'emporte ; le LN de l'équipe, non.
 App montée, monde inventé, Lage à 1440 : semaine entière 397,5 → 375 Std. bestätigt ; jusqu'à maintenant 240 → 232,5.
-Essais : 673 fichiers autour, trois rouges, les mêmes sur zug5 (vorplan, ecrans-echt-1218, mz-1218). Le reste de la suite n'a pas tourné sur ce lot.
+Planspiel, « Bestätigt, KW 52 » : 397,5 → 375 von 435 Std. Ses trois recomptes (`teile/stunde.js`, `teile/zahlen.js`, `lnGeldRechnen.js`) suivent la même règle.
+Essais : 673 fichiers autour, trois rouges, les mêmes sur zug5 (vorplan, ecrans-echt-1218, mz-1218). Planspiel : 184 fichiers verts. Pas joué jusqu'au bout ici : `regles-ecran-app-1219` (il relit l'histoire de git ligne par ligne, trop long sur un clone partiel ; coupé). Le reste de la suite n'a pas tourné sur ce lot.
 **c4/z2-zahlen-1224, suite entière finie** : un rouge de moi, `audit-schirm-rendu` (FinanzHinweise pas nommé), corrigé dans ce lot ; les autres sont aussi en production.
 
 ## 24.12. · Les chiffres de Finanzen, Statistik et Rentabilität · c4/z2-zahlen-1224 @ 64b2b5e213e (sur h182), essais en cours
