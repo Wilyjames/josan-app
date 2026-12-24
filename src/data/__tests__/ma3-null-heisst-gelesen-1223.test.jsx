@@ -1,7 +1,7 @@
 // MA-3 · 23.12.2026 — EINE Regel für alle Schirme : nicht gelesen ist nicht « 0 » und nicht « keine ».
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { zahlOderStrich, leerSatz, zahlenOhneNull, LUECKE_TEXT } from "../../lib/planUngelesen.js";
+import { zahlOderStrich, leerSatz, zahlenOhneNull, LUECKE_TEXT, QUELLE } from "../../lib/planUngelesen.js";
 import { leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js";
 import KpiKachel from "../../components/KpiKachel.jsx";
 import { berichteLibell } from "../../modules/v2/ansicht/libellen/modell.js";

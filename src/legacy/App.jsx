@@ -912,12 +912,12 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
 // exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).
-const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen,zu}){
+const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen,zu,q}){
   const auf=onOpen?{className:"kpi klickbar",role:"button",tabIndex:0,title:tt("Öffnen"),
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
-  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{zahlOderStrich(v)}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
+  <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={c?{color:kvFarbe(c===C.prim?C.primDeep:c)}:undefined}>{zahlOderStrich(v,q)}</div>{ic&&<span className="kic" style={{color:c?kvFarbe(c===C.prim?C.primDeep:c):kvFarbe(C.slate)}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}{zu?` · ${zu}`:""}</div></div>);}
 function Empty({children,quelle:q=null,schalterQuelle=null,onErneut=null}){const inhalt=typeof children==="string"?tt(children):children;const quelle=q||(schalterQuelle&&fehlerzustandAn()?schalterQuelle:null);return quelle?<LeerOderFehler quelle={quelle} onErneut={onErneut}>{inhalt}</LeerOderFehler>:<div className="empty">{leerSatz(inhalt)}</div>;}   // G6 (30.10) : `quelle` = la clef lue ; tombée, le vide se dit « nicht geladen »   // T28 (12.11) : `schalterQuelle`, lue SEULEMENT sous read_from["ui:fehlerzustand"]="an" (AUS : comme avant)
 // n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,

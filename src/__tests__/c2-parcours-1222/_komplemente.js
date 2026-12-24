@@ -590,6 +590,8 @@ export const K11_APP = Object.freeze([
 const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
+    Object.freeze(["u,q", "u"]),
+    Object.freeze(["(v,q", "(v"]),
     Object.freeze(["k} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "k} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
     Object.freeze(["zahlOderStrich(SZ.geplant,QUELLE.plan)} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "SZ.geplant} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
     Object.freeze(["zahlOderStrich(fmtH(SZ.nettoGeplant),QUELLE.plan)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "fmtH(SZ.nettoGeplant)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
@@ -611,6 +613,11 @@ const MA3_QUELLE = Object.freeze({
     Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
     Object.freeze(["oderLuecke(tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\"),QUELLE.rechnungen", "tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
     Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
+  ]),
+  "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    Object.freeze([" import { leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\";", ""]),
+    Object.freeze(["leerSatz(\"Noch keine Schicht ist zu Ende.\", QUELLE.plan)", "\"Noch keine Schicht ist zu Ende.\""]),
+    Object.freeze(["leerSatz(\"Noch kein Verlust zu verteilen.\")", "\"Noch kein Verlust zu verteilen.\""]),
   ]),
 });
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
