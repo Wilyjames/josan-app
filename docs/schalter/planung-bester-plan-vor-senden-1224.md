@@ -22,3 +22,7 @@
 **Empfehlung: an**, après un regard sur l'écran réel.
 
 Banc : `src/__tests__/bester-plan-vor-senden-1224/bester-plan-vor-senden.test.jsx` ; écran joué au navigateur (1440 et 390), « Übernehmen » jusqu'à la feuille de l'app.
+
+## Josan (24.12.)
+
+Mit demselben Schlüssel beantwortet Josan « Was ist der beste Plan für diese Woche? » (auch « Gibt es einen besseren Plan? »), für wen den Plan schreiben darf. Dieselbe Rechnung, dieselbe Zahl und dieselben Zeilen wie die Karte ; « Übernehmen » öffnet das Blatt der App, das « Ja » fragt. Dateien : `src/modules/einsatzsteuerung/besterPlan/josan.js`, drei Zeilen in `src/modules/planspielFassung/josan/kopf.js`, ein Blocktitel in `src/lib/assistent/lesart.js`. Die Suche rechnet im Hintergrund (`rechnen.worker.js`) ; ohne Worker rechnet die Seite.
