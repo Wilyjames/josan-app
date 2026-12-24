@@ -393,7 +393,7 @@ describe("E3 ⑨ · les fassungen : combien de fois, et quand", () => {
 });
 
 describe("E3 ⑩ · Klassisch est une LECTURE SEULE avec lien vers le dossier", () => {
-  const r = klassischNurLesen({ weekTag: WOCHE.tag, bi: 0, d: 2, ungelesen: 0 });
+  const r = klassischNurLesen({ weekTag: WOCHE.tag, bi: 0, d: 2 });
 
   it("le socle tient : plus aucune écriture possible depuis Klassisch (décision 15)", () => {
     expect(r.nurLesen).toBe(true);
@@ -410,9 +410,8 @@ describe("E3 ⑩ · Klassisch est une LECTURE SEULE avec lien vers le dossier", 
     expect(r.ziel.lnKey).toBe(K(0, 2));
   });
 
-  it("quand des pièces restent à lire, la raison nomme AUSSI le verrou de la décision", () => {
-    const g = klassischNurLesen({ weekTag: WOCHE.tag, bi: 0, d: 2, ungelesen: 2 });
-    expect(g.grund).toContain("geöffnet");
+  it("24.12.2026 (ordre du Chef) : la raison ne parle plus d'ouvrir des fichiers", () => {
+    expect(r.grund).not.toMatch(/öffnen|geöffnet/);
   });
 });
 
