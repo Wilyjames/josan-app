@@ -434,6 +434,18 @@ Vérifié et sans perte : les colonnes « Einnahmen », « Ergebnis », « Progn
 | ma/heute | Ich bin vor Ort | bouton | sur une autre page (ma/antr) | 390 |
 | ma/material | Alles sauber zurück. | titre | parti ou autre mot | 390 |
 
+**Relu par MA-1** (Heute, Plan, Schicht ; 390 et 360, neuf comptes inventés ; détail dans ECRANS-MA-1.md) :
+
+| Page | Élément | Ce qui en est | Lot |
+|---|---|---|---|
+| Heute | Fahrgemeinschaft: Ich komme? | parti pour le conducteur, remis | 36290fc2cb5, à poser |
+| Heute | bis heute Abend | c'est le délai de cette même question, il revient avec elle | 36290fc2cb5 |
+| Heute | Ich bin vor Ort | pas parti : la carte dit « Vor Ort seit … » quand c'est déjà annoncé | rien à faire |
+| Heute | l'ordre des blocs | « Als Nächstes » et « Morgen » poussaient la suite vers le bas ; ils viennent après « Noch offen » | 740abb6dc00, à poser |
+| Material | Alles sauber zurück. | pas parti : visible en haut quand rien n'est chez la personne | rien à faire |
+| Plan, Schicht | SAP-Nr., Share-ID | remis, en ligne depuis 09:45 (h156) | 48af4fdcf21 |
+| Plan | tout le reste | rien n'a disparu, rien n'est replié | |
+
 ## S2, ABNAHME-2 · Stammdaten, Dateien, Konten
 
 | Page | Élément | Sorte | Aujourd'hui | Largeur |
