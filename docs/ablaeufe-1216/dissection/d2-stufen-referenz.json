@@ -451,11 +451,11 @@
    },
    {
     "lot": "projektierung2",
-    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:713, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+    "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:713, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:223, clé zwilling:alle_sinne_1213) touchent le jumeau."
    },
    {
     "lot": "projektierung2",
-    "text": "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:244), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
+    "text": "Le niveau 1 réel du domaine pour la projektierung est la cloche du gardien côté navigateur (src/modules/projektierung/components/SchichtProjektierung.jsx:245), adressée aux profils plan (einsatzleiter) ou au compte Prüfer nommé, pas au projektmanager comme le dit la référence."
    },
    {
     "lot": "projektierung3",

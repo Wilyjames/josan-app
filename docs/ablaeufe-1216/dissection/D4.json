@@ -10904,7 +10904,7 @@
    "id": "zeitMeldung.folgeErledigen",
    "titre_de": "Nachmeldung/Reklamation als erledigt markieren",
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:33",
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:44",
     "src/modules/zeitMeldung/folge.js:135",
     "src/modules/zeitMeldung/folge.js:137",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:37"
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:134)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -28828,7 +28828,7 @@
     "ou": "src/modules/abwesenheit/wirkung.js:323"
    },
    "erkennung": {
-    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39 (minuterie 5 min, écran Dispo ouvert)",
+    "heute": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50 (minuterie 5 min, écran Dispo ouvert)",
     "brancher": "déplacer la vérification Ist ↔ Antrag côté serveur (cron), pour ne plus dépendre d'un écran ouvert"
    },
    "domaene": "plan",
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:186"
+    "src/modules/verwaltung/medizinUrteil.js:189"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:194",
-    "src/modules/verwaltung/medizinUrteil.js:208",
-    "src/modules/verwaltung/medizinUrteil.js:216",
-    "src/modules/verwaltung/medizinUrteil.js:221"
+    "src/modules/verwaltung/medizinUrteil.js:121",
+    "src/modules/verwaltung/medizinUrteil.js:197",
+    "src/modules/verwaltung/medizinUrteil.js:211",
+    "src/modules/verwaltung/medizinUrteil.js:219",
+    "src/modules/verwaltung/medizinUrteil.js:224"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36409,7 +36409,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:101",
+    "src/modules/antraege/checkinStatus.js:123",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -36447,7 +36447,7 @@
   },
   {
    "appels": [
-    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:32"
+    "src/modules/zeitMeldung/components/FolgeWaechter.jsx:43"
    ],
    "raison": "lecture de state:zeitbefunde",
    "lot": "antraege"
@@ -36937,7 +36937,7 @@
    "lot": "antraege"
   },
   {
-   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:39",
+   "ou": "src/modules/zeitMeldung/components/FolgeWaechter.jsx:50",
    "quoi": "La clôture d'une Nachmeldung/Reklamation accordée n'a lieu que si un profil porteur garde l'écran Dispo ouvert.",
    "lot": "antraege"
   },

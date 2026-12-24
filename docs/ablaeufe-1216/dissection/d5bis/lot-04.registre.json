@@ -541,7 +541,7 @@
     [
      1,
      34,
-     "bandMitStunden sortiert Bandfakten nach gemessenen Stunden im Spiel (effekt.js), Lohn-Schirm unverändert (kein Lesen von Schichten/Personen); useBandReste liest Plan/Server-Fakten und ruft useStundenAbgleich (messung/stundenAbgleich.js: Stunden an Server abgelegt, anderer Lot). Sortierung, keine Stufe."
+     "bandMitStunden sortiert Bandfakten nach gemessenen Stunden im Spiel (effekt.js), Lohn-Schirm unverändert (kein Lesen von Schichten/Personen); useBandReste liest Plan/Server-Fakten und ruft useStundenAbgleich (messung/stundenAbgleich.js: Stunden an Server abgelegt, anderer Lot). Sortierung, keine Stufe. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

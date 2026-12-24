@@ -364,6 +364,16 @@
      "Merkt die Nachweis-Zeilen eines Monats während eines Rechenlaufs und vergisst sie danach; gibt Kopien. Nur Tempo."
     ]
    ]
+  },
+  "src/modules/lohn/krankTagBoden1224.js": {
+   "lignes": 11,
+   "tranches": [
+    [
+     1,
+     11,
+     "krankTagBoden: wie viele Minuten das Tagesminimum hinzugefügt hätte, wäre der Tag ganz gearbeitet worden; fragt mindestJeTag, denselben Richter wie der Lohn. Schalter lohn:krank_tag_antwort_1224 (AUS). Rein, schreibt nichts."
+    ]
+   ]
   }
  }
 }

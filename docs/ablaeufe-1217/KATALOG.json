@@ -9051,7 +9051,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Fristen des plans (Ablauf, Prüfung offen, Besetzung fehlt)",
-    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:238"
+    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:239"
    },
    "schritte": [
     {
@@ -9063,7 +9063,7 @@
    ],
    "endSignal": {
     "was": "cloches à jour (sendeAlle + raeumeAuf des obsolètes)",
-    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:245"
+    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:246"
    },
    "weiter": [
     "D2.projektierung.planLesen",
@@ -9205,7 +9205,7 @@
    "ereignis": {
     "art": "signal",
     "was": "endSignal de D2.projektierung.planLesen (zur_pruefung) → cloche Erinnerung",
-    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:238"
+    "beleg": "src/modules/projektierung/components/SchichtProjektierung.jsx:239"
    },
    "schritte": [
     {
@@ -25631,13 +25631,13 @@
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
-     "beleg": "src/modules/lohn/pruefassistent.js:200"
+     "beleg": "src/modules/lohn/pruefassistent.js:201"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
-     "beleg": "src/modules/lohn/pruefassistent.js:590"
+     "beleg": "src/modules/lohn/pruefassistent.js:597"
     },
     {
      "geste": "lohn.pruefungMelden",
@@ -25656,7 +25656,7 @@
    "suite_hors": [],
    "trous": [
     "DL.lohn.freigabe — Wenn lohnBlocker für einen Mitarbeiter 0 meldet, Freigabe vorschlagen (Stufe 2) bzw. nach Ja auslösen.",
-    "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:363) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+    "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
     "Lohn-Klärung (klaerung.js) — Jede hoch-Anomalie als Klärungsfall mit Ziel-Koordinaten vorschlagen.",
     "DL.lohn.monatAbschluss — Bei 0 schweren Punkten Monatsabschluss vorschlagen."
    ],

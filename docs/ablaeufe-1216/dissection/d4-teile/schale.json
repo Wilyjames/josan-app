@@ -187,7 +187,7 @@
     [
      1,
      271,
-     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      272,
@@ -202,7 +202,7 @@
     [
      832,
      1079,
-     "freigabeZurueckziehen l.831. Rendu : état vide motivé ; branche DOKUMENT (DokumentAnsicht avec exportieren l.885, zustand l.912, rueckgabe l.913, versionAnlegen l.914, archivieren l.915) ; AKTE (AkteAnsicht) ; CHECKLISTE (choix d'A-Nummer, gestes passés sous leur droit l.970-975) ; KONTROLLE (onVorbereiten l.1027, kontrolleErfassungSpeichern + saveFile photos l.1027, zustand/rueckgabe/versionAnlegen/archivieren l.1057-1060, freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "freigabeZurueckziehen l.831. Rendu : état vide motivé ; branche DOKUMENT (DokumentAnsicht avec exportieren l.885, zustand l.912, rueckgabe l.913, versionAnlegen l.914, archivieren l.915) ; AKTE (AkteAnsicht) ; CHECKLISTE (choix d'A-Nummer, gestes passés sous leur droit l.970-975) ; KONTROLLE (onVorbereiten l.1027, kontrolleErfassungSpeichern + saveFile photos l.1027, zustand/rueckgabe/versionAnlegen/archivieren l.1057-1060, freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

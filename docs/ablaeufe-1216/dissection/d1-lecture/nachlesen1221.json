@@ -302,7 +302,7 @@
     [
      1,
      131,
-     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): les heures doublées avec Krank ne comptent que les Schichten confirmées ; singulier et pluriel accordés. Pur."
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): les heures doublées avec Krank ne comptent que les Schichten confirmées ; singulier et pluriel accordés. Pur. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -577,12 +577,12 @@
    ]
   },
   "src/modules/ma-design/krankHeute1223.jsx": {
-   "lignes": 52,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     52,
-     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     54,
+     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -728,6 +728,36 @@
      1,
      12,
      "mitVertragJetzt(sk, { sd, ma, jetzt, ziel }) : l'étiquette « Vertrag … h/Woche » du téléphone quand aucune semaine n'est comptée (sk.wochen vide) prend le contrat de la semaine de jetzt, lu à son lundi par vertragsWochenstunden ; sinon sk tel quel. Affichage seul, aucune heure ni écriture."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankTag1224.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "krankTagMelden : après une réponse « hat gearbeitet » ou « ist krank gegangen », une cloche à la Verwaltung (typ krank_tag_gearbeitet, identifiant fixe par semaine, Schicht et personne) ; réponse retirée = cloche reprise. L'Antrag Krank n'est jamais réécrit ; une cloche tombée n'annule pas le constat."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
+   "lignes": 76,
+   "tranches": [
+    [
+     1,
+     34,
+     "Clé lohn:krank_tag_antwort_1224 (AUS : null partout). krankFolgetag : Krank qui commence le lendemain d'une Nachtschicht finie plus tôt que prévu. krankTagFrage : l'état de la question pour une ligne du constat, avec le jugement de la paie pour le jour entier (krankTagUrteil, krankTagRest, krankTagBoden) ; lecture seule."
+    ],
+    [
+     35,
+     47,
+     "ANTWORT, stunden, krankTagFolge : la phrase qui dit ce que la réponse fait dans la paie (heures faites, reste en Krank, Ist-Zeit freigegeben manquante, décompte à 0)."
+    ],
+    [
+     48,
+     76,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus."
     ]
    ]
   }
