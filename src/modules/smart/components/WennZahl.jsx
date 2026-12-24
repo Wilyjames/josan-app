@@ -18,7 +18,7 @@ export default function WennZahl({ view, zahl = "", woche = null }) {
   return (
     <div className="hk-zeile no-print" data-anker="wenn.zahl" data-view={view} style={{ gridColumn: "1 / -1", flex: "1 1 100%", minWidth: 0 }}>
       <button type="button" className="hk-knopf" style={{ fontSize: "var(--fs-sm)" }} data-anker="wenn.knopf" aria-expanded={auf} aria-controls={auf ? id : undefined} aria-label={zahl ? `${tt("Was wäre, wenn …")} ${tt(zahl)}` : undefined} onClick={() => setAuf(!auf)}>{tt("Was wäre, wenn …")}</button>
-      {auf ? <div id={id} style={{ containerType: "inline-size" }}><Panel view={view} drole={(stand && stand.profil) || ""} s={(stand && stand.band) || null} quellen={woche ? { start: { woche } } : null} /></div> : null}
+      {auf ? <div id={id} style={{ containerType: "inline-size", padding: "0 var(--sp-2) var(--sp-2)" }}><Panel view={view} drole={(stand && stand.profil) || ""} s={(stand && stand.band) || null} quellen={woche ? { start: { woche } } : null} /></div> : null}
     </div>
   );
 }
