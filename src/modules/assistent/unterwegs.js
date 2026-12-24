@@ -9,7 +9,7 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { endeInsBild } from "./insBild.js";
-import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
@@ -203,6 +203,7 @@ export function unterwegs(roh, o = {}, folge = false) {
 }
 function lesen(q, z) {
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return null;
 }
 

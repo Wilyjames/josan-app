@@ -46,3 +46,4 @@ Module : `src/modules/assistent/unterwegsMa.js`, appelé par `unterwegs.js` quan
 - « Bin fertig », « Trag meine Stunden ein », « Ich muss tanken », « Das Auto ist kaputt », « Die Schienenzange fehlt », « Wo ist der Leistungsnachweis? » : le bon bouton.
 - Une question que Josan sait déjà lire garde son chemin. « Wer fehlt heute? » : l'absence d'un collègue ne se montre pas ici.
 - Au téléphone, une réponse courte commence sous l'entête ; avant, son début était caché.
+- 24.12.2026 (MA-1) : « Es hat einen Unfall gegeben », au bureau. Josan dit d’abord 112, puis propose de prévenir la Verwaltung (et le Fuhrpark si un véhicule est nommé) ; rien ne part avant le « Ja », ni nom ni blessure dans la tâche (`unterwegsUnfall.js`).
