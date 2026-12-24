@@ -1,5 +1,5 @@
 // Z2, 24.12.2026 (COORD, WILY-TRAINING) — « Was kostet uns die Woche? », « Warum ist der Gewinn kleiner als im November? » : welche Zeiträume der Satz meint und was er wissen will.
-// Eine Stelle für die Frage, die Quelle und den Leser (wi-f34). PUR.
+// Eine Stelle für die Frage, die Quelle und den Leser (wi-f18). PUR.
 import { flach } from "./erkennen.js"; import { berlinTagPlus } from "../../../dates.js";
 
 const WENIGER = /\b(kleiner|weniger|geringer|niedriger|schlechter|gesunken|gefallen|eingebrochen|zuruckgegangen|plus petit\w*|moins|baisse|smaller|lower|less|worse|dropped|dustu|azald\w*|daha az|mniejsz\w*|nizsz\w*|spadl\w*|scazut|mai mic\w*)\b/;

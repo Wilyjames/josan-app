@@ -7,7 +7,7 @@ import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG
 import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
+import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
@@ -73,7 +73,7 @@ export const PERSONEN = {
       const schein = fragtSchein(x), typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie) && !(schein && KEIN_SCHEIN.has(t.kategorie))).map((t) => ({ ...t, warnungTage: [400] }));
       const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ frei: true, maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
-      const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK });
+      const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK, ...ding(!d.frei && txt(d.id) && `dokument:${txt(d.id)}`, `${d.maName}, ${d.typName}`, { id: d.mitarbeiterId, name: d.maName }) });
       // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.
       const wort1 = schein ? "Schein" : "Nachweis", wortN = schein ? "Scheine" : "Nachweise", nachTag = (a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)), kommt = `${bald.length ? zahlWort(bald.length, `${wort1} läuft`, `${wortN} laufen`) : `Kein ${wort1} läuft`} ${z.wort} ab`;
       // Ein Zeitraum ist genannt (Z3 24.12, « Welche Scheine laufen im Dezember ab? ») : erst was in ihm endet, je Sorte gezählt, dann das alte.
@@ -174,9 +174,9 @@ export const PERSONEN = {
       const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
       // Pourquoi ça presse : la personne est encore au plan ces jours-là.
       const imPlan = (a) => { const von = txt(a.von).slice(0, 10), bis = txt(a.bis || a.von).slice(0, 10); if (!von) return ""; const n = einmal(schichtenIn(x, { von, bis }).filter((e) => (txt(e.maId) && txt(a.maId || a.mitarbeiterId) ? txt(e.maId) === txt(a.maId || a.mitarbeiterId) : gleicherName(e.name, a.name))).map((e) => e.iso)).length; return n ? `, steht an ${zahlWort(n, "Tag", "Tagen")} noch im Wochenplan` : ""; };
-      const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}${imPlan(a)}` })),
-        ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}` }))]
-        .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}${wartetSeit(x, l.seit) ? `, ${wartetSeit(x, l.seit)}` : ""}` : ""}`, ziel }));
+      const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}${imPlan(a)}`, ...ding(txt(a.id) && `abwesenheit:${txt(a.id)}`, txt(a.name), { id: a.maId || a.mitarbeiterId, name: a.name }) })),
+        ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}`, ...ding(txt(a.id) && `antrag:${txt(a.id)}`, txt(a.name || a.maName), { id: a.maId || a.mitarbeiterId, name: a.name || a.maName }) }))]
+        .sort((a, b) => a.seit.localeCompare(b.seit)).map(({ ding: d, ...l }) => ({ ...(d ? { ding: d } : {}), text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}${wartetSeit(x, l.seit) ? `, ${wartetSeit(x, l.seit)}` : ""}` : ""}`, ziel }));
       if (!zeilen.length && zu) return siehtNicht("Die offenen Anträge", `Zu Abwesenheiten wartet keiner. ${zu}`, ziel);
       if (!zeilen.length) return satz(nurUrlaub ? "Kein Urlaubsantrag wartet auf eine Entscheidung." : "Kein Antrag wartet auf eine Entscheidung.", [], { ziel, ...(lohn ? { grenze } : {}) });
       return satz(`${zahlWort(zeilen.length, nurUrlaub ? "Urlaubsantrag wartet" : "Antrag wartet", nurUrlaub ? "Urlaubsanträge warten" : "Anträge warten")} auf eine Entscheidung.`, zeilen, { ziel, grenze });

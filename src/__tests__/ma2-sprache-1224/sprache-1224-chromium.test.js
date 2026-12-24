@@ -10,7 +10,7 @@ const SAETZE = {
   fuhrpark: [["tüv caddy", /Caddy.*TÜV.*10\.01\.2028/], ["wer sitzt grad im sprinter", /Sprinter\) fährt mit Max Muster/], ["caddy an anna musterfrau ab montag", /Fahrzeug zuweisen.*Anna Musterfrau/]],
   material: [["hamwa noch absperrband", /Absperrband 3 Rollen im Lager/], ["bestell 20 warnbaken", /Material nachbestellen.*Warnbake/]],
   unterkunft: [["wo pennt max", /Max Muster wohnt.*Haus Muster/], ["is die miete bezahlt", /2 Mieten sind offen/]],
-  fahrgemeinschaft: [["freie plätze", /2 Plätze sind noch frei/], ["anna fährt morgen bei max mit", /Autos zusammenstellen/]],
+  fahrgemeinschaft: [["freie plätze", /2 Plätze sind noch frei/], ["anna fährt morgen bei max mit", /Mitfahrer eintragen/]],
   kraftstoff: [["wer schuldet uns noch geld", /1 Person einen Betrag/], ["max kriegt kein tankgeld", /Tankanfrage entscheiden/]],
   qm: [["wieviel mängel haben wir", /3 Abweichungen sind offen/], ["neue abweichung: helm fehlt, bahnhof muster", /Abweichung erfassen.*Bahnhof Muster.*Helm fehlt/]],
   projektmanager: [["aufträge von muster ag", /Muster AG 1 Projekt ist angelegt/], ["nachtrag für muster-projekt 10 stunden mehr", /Nachtrag erfassen/]],
