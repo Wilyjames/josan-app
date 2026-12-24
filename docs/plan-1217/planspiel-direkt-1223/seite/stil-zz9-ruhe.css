@@ -32,7 +32,8 @@ html.ruhe #schilder .s.ruhe-pt:hover,html.ruhe #schilder .s.ruhe-pt:focus-visibl
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
 html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
 html.ruhe #legL{display:none}
-html.ruhe #meldung{display:none}
+/* Die Blase unten : Sie nennt im Verlauf und in der Wiedergabe den Eintrag, bei dem die Zeit gerade steht. Sonst sagt die Tafel rechts dasselbe, und Neues steht an der Glocke. */
+html.ruhe #rahmen:not([data-modus="1"]):not([data-modus="live"]) #meldung{display:none}
 /* 4 · Vergrößern, Ebenen, Vollbild : eine kleine stehende Gruppe am rechten Rand */
 html.ruhe #werkzeug{left:auto;right:var(--a4);top:var(--a4);flex-direction:column;align-items:stretch;gap:2px;padding:var(--a1);width:auto}
 html.ruhe #werkzeug .wt{width:36px;padding:0;justify-content:center;font-size:0;gap:0}
@@ -98,6 +99,8 @@ html.ruhe #tafelR .ruhe-abc thead button:hover{background:#ffffff0b}
 html.ruhe #tafelR .ruhe-abc thead th.an button{box-shadow:inset 0 2px 0 var(--mode,var(--lila))}
 html.ruhe #tafelR .ruhe-abc thead small{font-size:12px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
+/* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
+html.ruhe #ebenen #ebAn{display:none}
 }
 @media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
 @media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}
