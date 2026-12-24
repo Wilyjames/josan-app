@@ -27,6 +27,8 @@
 .loes-r>.zeile>.st>.ico:last-child{position:absolute;right:0;top:50%;translate:0 -50%}
 .loes-r .loes-z{min-height:36px;padding:0 var(--a3,12px)}
 .loes-r .loes-s{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Am Handy steht der Knopf unter der Zeile: Daneben blieb für den Satz nur ein Wort je Zeile (Z4) */
+@media(max-width:640px){.loes-r{grid-template-columns:minmax(0,1fr)}.loes-r>.loes-p:not(:empty){padding:0 0 var(--a3,12px) 42px}.loes-r .loes-z{min-height:44px}}
 @media(prefers-reduced-motion:reduce){:is(.loes,.loes-r) button{transition:none}}
 /* JUMEAU-1 : ein Wert an Ort und Stelle (Rechnungsnummer, Tag, Baustelle), dann derselbe volle Knopf ; der Platz am Zeilenende */
 .loes-e{display:flex;flex-wrap:wrap;align-items:end;gap:var(--a2,8px)}
