@@ -1,6 +1,8 @@
 // S6-PLANEN (23.12.2026, clé josan:zwilling_eins_1223, AUS) — LA LISTE FERMÉE de mes compléments dans App.jsx, figé à l'octet par d'autres bancs.
 // Paires exactes [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois (vorParcours, src/__tests__/c2-parcours-1222/_komplemente.js). Aucune ligne ajoutée.
 export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
+  // A1 24.12 : das Satzfeld zum Fragen für Teamleiter (Schlüssel planung:frage_lesen_1224)
+  ["sprache={LANG} nurLesen={nurLesen} profil={drole}\n      onUebernehmen", "sprache={LANG} nurLesen={nurLesen}\n      onUebernehmen"],
   // Zug 32 (d91e0d1d502) : la ligne « Lizenzen » de la page du compte, sous la clé josan:wily_stimme_1224
   ["{pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}{/* 24.12.2026 (COORD, voix de Wily) : la page des licences des programmes servis avec l'app (public/lizenzen.html), tout en bas. AUS : rien. */(()=>{try{return schalterAn(\"josan:wily_stimme_1224\");}catch{return false;}})()&&<div className=\"fns\" data-anker=\"konto.lizenzen\" style={{marginTop:18,textAlign:\"center\"}}><a href=\"/lizenzen\" target=\"_blank\" rel=\"noopener\" style={{color:\"inherit\",textDecoration:\"underline\",textUnderlineOffset:3,display:\"inline-block\",padding:\"10px 14px\"}}>{tt(\"Lizenzen\")}</a></div>}", "{pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}"],
   // Zug 32 (4e7ef92ba20) : un seul Ja dans Wily pour copier un jour ou une semaine ; écrit sur six lignes de plus, replié par A1 (24.12) sans changer le code

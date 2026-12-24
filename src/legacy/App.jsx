@@ -11321,7 +11321,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         gardes ; une ligne posee se retire par la meme porte. */}
     <PlanungsPanel falteK="assistent" telefon={telefon} week={week} ctxFuer={assistCtx} gewichte={gewichte} statusVon={best.statusVon}
       onZwillingBereit={(tor)=>{zwillingRef.current=tor;}}
-      stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
+      stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen} profil={drole}
       onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,
         /* Wortlaut 378 : un REMPLACEMENT (ligne de conflit de la porte,
            « Ersetzen ») s'écrit en « abgerechnet als », l'homme qui part ; le
