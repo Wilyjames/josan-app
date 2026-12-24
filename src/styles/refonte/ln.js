@@ -297,9 +297,8 @@ ${V} .lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 }
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.content>.ln-mgmt.rf-ln{margin-bottom:var(--sp-4)}}
-/* CSS-TELEFON 24.12.2026 — Leistungsnachweise › Woche : une personne prenait cinq écrans, la page trente-cinq. Deux cases par rangée, les gestes côte à côte, et les Baustellen défilent dans la boîte commune */
-@media screen and (max-width:40rem){.shell .content .ze-gitter:has(>:nth-child(2)){max-height:80vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
- .shell .content .ze-gitter>*{flex:none}
+/* CSS-TELEFON 24.12.2026 — Leistungsnachweise › Woche : une personne prenait cinq écrans, la page trente-cinq. Deux cases par rangée, les gestes côte à côte. Toute la semaine reste ouverte, sans boîte (ordre du Chef, 24.12. : « tu me les remets ») */
+@media screen and (max-width:40rem){
  .shell .content .ze-gitter .ze-tbl .ze-zeile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
  .shell .content .ze-gitter .ze-tbl .ze-zeile>*{grid-column:1/-1;min-width:0}
  .shell .content .ze-gitter .ze-tbl .ze-zeile>.ze-plan{grid-column:auto}
