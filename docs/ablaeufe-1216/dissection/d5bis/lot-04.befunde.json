@@ -420,12 +420,12 @@
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:218",
+   "beleg": "src/modules/zwillingMa/quellen.js:221",
    "text_de": "Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273).",
    "marke": "Lohn — D-LOHN"
   },
   {
-   "beleg": "src/modules/zwillingMa/quellen.js:145",
+   "beleg": "src/modules/zwillingMa/quellen.js:148",
    "text_de": "abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss).",
    "marke": "Lohn — D-LOHN"
   }

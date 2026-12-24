@@ -28,7 +28,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamai
 import { useVorrat } from "../hooks.js";
 import { demoAktiv } from "../repository.js";
 import { wochenvorrat as vorratGestern, geplantZeile, uebernahmeTage } from "../vorrat.js"; import { einmalVorratZu } from "../../../lib/zwilling/signalEinmal.js"; import { schalterAn as einmalKarteAn } from "../../../lib/schalterKarte.js"; const wochenvorrat = einmalVorratZu(vorratGestern, einmalKarteAn);   // lot T3-bis (M40-T3B, 04.12) : sous netz:signal_einmal_kanaele_1204, un fait déjà repris dans la TodoEcke (id commun, objet identifiant seulement : décision M10 n° 76) dit « Aufgabe läuft » au lieu d'offrir une seconde tâche ; AUS = la réserve d'hier, même objet — même ligne, aucune ligne décalée
-import { themenAmTag } from "../logic.js";
+import { themenAmTag } from "../logic.js"; import { VORN, vorn } from "../vorratKurz1224.js";
 import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 
 const WOCHENTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -107,6 +107,8 @@ export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: 
   const r = useMemo(() => wochenvorrat({ vorrat, bericht, file, todos, heute, datum, planMontag }), [vorrat, bericht, file, todos, heute, datum, planMontag]);
   const [uebernommen, setUebernommen] = useState(() => new Map());   // état du client, tant que l'onglet est ouvert
   const [angelegt, setAngelegt] = useState(() => new Set());
+  const [alle, setAlle] = useState(() => new Set());   // die Listen, die der Leser ganz geöffnet hat
+  const umlegen = (k) => setAlle((m) => { const n = new Set(m); if (!n.delete(k)) n.add(k); return n; });
   const [busy, setBusy] = useState(null);
   const [meldungen, setMeldungen] = useState(() => new Map());
   const melden = (id, text) => setMeldungen((m) => new Map(m).set(id, text));
@@ -149,12 +151,14 @@ export default function WochenVorrat({ bericht = null, heute: heuteProp, datum: 
             <div key={t.thema_id || "ohne"} className="tb-vorrat-thema">
               <p className="tb-vorrat-thema-titel">{t.titel || tt("Ohne feste Aufgabe")}</p>
               <ul className="tb-vorrat-liste">
-                {t.faelle.map((x) => (
+                {vorn(t.faelle, alle.has(`${f.funktion_id}|${t.thema_id}`)).map((x) => (
                   <Fall key={x.id} fall={x} funktion={f} thema={t.thema_id} kw={r.kw} heute={heute} bericht={bericht}
                     uebernommen={uebernommen.get(x.id)} busy={busy} angelegt={angelegt.has(x.id)} meldung={meldungen.get(x.id)}
                     onInGeplant={inGeplant} onAufgabe={aufgabe} />
                 ))}
               </ul>
+              {t.faelle.length > VORN ? <button type="button" className="tb-knopf" data-geste="alle" aria-expanded={alle.has(`${f.funktion_id}|${t.thema_id}`)} onClick={() => umlegen(`${f.funktion_id}|${t.thema_id}`)}>
+                {alle.has(`${f.funktion_id}|${t.thema_id}`) ? tt("Weniger anzeigen") : `${tt("Alle anzeigen")} (${t.faelle.length})`}</button> : null}
             </div>
           ))}
         </div>

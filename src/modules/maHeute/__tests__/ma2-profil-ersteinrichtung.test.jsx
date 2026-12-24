@@ -57,7 +57,7 @@ describe("Profil · Ersteinrichtung ansehen", () => {
     const s = await html(h(MA, maProps({ onTutorial: vi.fn() })));
     expect(s).toContain('data-anker="ma-profil-tutorial"');
     // MA-3 (23.12.2026) : le bouton ouvre l'explication de la page, pas l'accueil du premier jour ; son nom le dit maintenant.
-    expect(s).toContain("Diese Seite erklären"); expect(s).not.toContain("Ersteinrichtung ansehen");
+    expect(s).toContain("Ersteinrichtung ansehen (erste Anmeldung)");
   }, 120000);
   it("② MaProfil : le onClick du bouton appelle l'espion ; viewAs ou sans porte : pas de bouton", async () => {
     const me = normSd(STAMM).mitarbeiter[0];

@@ -117,7 +117,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
+      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };
@@ -160,7 +160,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -208,7 +208,7 @@ const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) ==
 export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
 let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
 const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
-const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
+export const sofortAbgleichAn = () => zustandAn() && sofortAn(); const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
 /** Z0 23.12 (même clé) — ce qui est dit deux fois, et ce qu'un profil ne mesure pas lui-même (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
 export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
@@ -262,4 +262,13 @@ export const abgleichStand = () => ABGLEICH;
 export function ohneDoppelteWarnung(liste) {
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
   return liste.filter((e) => !e.quelleFakt || !(da.has(e.quelleFakt.toLowerCase()) || da.has(e.quelleFakt.replace(/^kompass:/, "").toLowerCase())));
+}
+
+/** Z2 (24.12.2026) — le serveur répond de nouveau (laden.js) : la mesure dont l'envoi était tombé repart, une seule fois, sans attendre la minute.
+ *  Au moins SOFORT_ABSTAND_MS après l'essai précédent : plusieurs sources qui reviennent ensemble ne font pas plusieurs envois. */
+let nachholUhr = null;
+export function meldungNachholen({ jetzt = Date.now(), planen = setTimeout } = {}) {
+  if (MELDUNG !== "fehler" || !wartend || nachholUhr !== null) return false;
+  nachholUhr = planen(() => { nachholUhr = null; if (MELDUNG === "fehler") zustandJetztMelden(); }, Math.max(0, letzteZeit + SOFORT_ABSTAND_MS - jetzt));
+  return true;
 }

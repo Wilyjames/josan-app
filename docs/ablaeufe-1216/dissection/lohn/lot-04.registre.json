@@ -306,12 +306,12 @@
    ]
   },
   "src/modules/lohn/lohnGruppeKategorien.js": {
-   "lignes": 41,
+   "lignes": 42,
    "tranches": [
     [
      1,
-     41,
-     "Unter lohn:gruppe_maid_1122 bei geteiltem Namen: kategorienQuellenJeFiche filtert Anträge/Einsätze auf die maId der Fiche, antragDerFiche, kategorienOffeneAntraege listet Abwesenheitsanträge ohne maId im Monat (nur Anzeige, nie bezahlt; abwesenheitInKraft). Sonst heutiger Weg nach Name. Keine Schreibstelle."
+     42,
+     "Unter lohn:gruppe_maid_1122 bei geteiltem Namen: kategorienQuellenJeFiche filtert Anträge/Einsätze auf die maId der Fiche, antragDerFiche, kategorienOffeneAntraege listet Abwesenheitsanträge ohne maId im Monat (nur Anzeige, nie bezahlt; abwesenheitInKraft). Sonst heutiger Weg nach Name. Keine Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -346,7 +346,7 @@
    ]
   },
   "src/modules/lohn/lohnGruppeMaId.js": {
-   "lignes": 245,
+   "lignes": 258,
    "tranches": [
     [
      1,
@@ -355,8 +355,8 @@
     ],
     [
      123,
-     245,
-     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle."
+     258,
+     "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -606,12 +606,12 @@
    ]
   },
   "src/modules/lohn/nachweisFiche.js": {
-   "lignes": 47,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     47,
-     "Unter lohn:gruppe_maid_1122 bei Homonymen: nachweisFicheWert ('#id'), nachweisFicheVon (Fiche zur Auswahl), nachweisFicheSicht (Stammdaten nur dieser Fiche, Einsätze nach maId gefiltert) für Nachweis und AZK-Saldo. Rein."
+     48,
+     "Unter lohn:gruppe_maid_1122 bei Homonymen: nachweisFicheWert ('#id'), nachweisFicheVon (Fiche zur Auswahl), nachweisFicheSicht (Stammdaten nur dieser Fiche, Einsätze nach maId gefiltert) für Nachweis und AZK-Saldo. Rein. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

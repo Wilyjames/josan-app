@@ -15,7 +15,7 @@ import { wartetInSchlange, wortOderWartet } from "../../../lib/ehrlicheRueckmeld
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { uid } from "../../../lib/format.js";
-import { DAYS, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
+import { DAYS, dateLabel, dayDate, isoDay, monthKey } from "../../../lib/dates.js";
 import { maMeldungSenden } from "../../notifications/maMeldung.js"; import { absageGlockenIds } from "../../notifications/absageZurueck1124.js"; import { DOCH_KOPF } from "../../maHeute/tagesStand.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -111,8 +111,7 @@ export async function ablehnen({ e, antworte }) {
 export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden = statusMeldenEcht, anw = null }) { if (UNTERWEGS.has(e.id)) return; UNTERWEGS.add(e.id); try { await praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }); } finally { UNTERWEGS.delete(e.id); } }
 /** HF11 (17.11.2026) : le même statut redonné garde sa première heure (le serveur fait de même : coalesce) ; sous `ma:status_ehrlich`, un Feierabend que le serveur refuse (« erst vor Ort melden ») n'entre plus dans state:anwesen. */ export const STATUS_EHRLICH_SCHALTER = "ma:status_ehrlich"; const UNTERWEGS = new Set(), ERST_VOR_ORT = "Bitte zuerst „vor Ort“ melden."; export const statusUhr = (ts) => { const d = ts ? new Date(ts) : null; return d && !Number.isNaN(d.getTime()) ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : ""; }; const statusEhrlichAn = () => { try { return readFromKarte()[STATUS_EHRLICH_SCHALTER] === "ein"; } catch { return false; } };
 async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }) { const schreibe = () => mutiereAnwesen(e.id, { st: s, ts: (anw && anw.st === s && anw.ts) || jetzt(), name }).catch(() => {}), erstServer = s === "feierabend" && statusEhrlichAn(); if (!erstServer) schreibe();
-  const dd = week && week.monday ? new Date(week.monday) : null;
-  if (dd) dd.setDate(dd.getDate() + e.tag);
+  const dd = week && week.monday ? dayDate(week.monday, e.tag) : null;   // MA-TELEFON 24.12 : le jour de Berlin, sur tout téléphone
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,

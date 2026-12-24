@@ -37,13 +37,13 @@ function imHaus(x, id) {
   try { lage = entscheidungenFuer(x.drole, x.welt.file).filter((f) => f.regel === regel && !f.nichtGemessen).reduce((n, f) => n + (f.anzahl > 0 ? Math.trunc(f.anzahl) : 1), 0); } catch { lage = 0; }
   const n = Math.max(hier, lage); return n > 0 ? `${zahlWort(n, ein, viele)} ${was}` : null;
 }
-function eigene(x, a, id) {
+export function eigene(x, a, id) {
   if (!a.gemessen || !nurEigene(x)) return a;
   const eng = x.f.baustelle || x.f.auftrag || x.f.person || x.f.zeit.genannt, haus = eng ? null : imHaus(x, id), leer = !(a.zeilen || []).length;
   return { ...a, kopf: haus && leer ? `Im ganzen Haus: ${haus}. Dich betrifft davon keine.` : `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, haus && !leer ? `Im ganzen Haus: ${haus}.` : "", "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") };
 }
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
-const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
+export const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
 const karte = (k, mitOrt = true, dazu = "") => ({ text: `${k.titel || "Ohne Titel"}: ${[mitOrt ? k.ort : "", NK_STATUS_WORT[k.stand] || k.stand, k.schwere ? `Schwere ${klein(NK_SCHWERE_WORT[k.schwere] || k.schwere)}` : "noch nicht bewertet", datum(k.erfasstAm) ? `erfasst am ${datum(k.erfasstAm)}` : "", dazu].filter(Boolean).join(", ")}`, ziel: ABW });
 /** Warum sie noch offen ist : eine Maßnahme über der Frist, die Wirksamkeit, sonst die fehlende Ursache. */

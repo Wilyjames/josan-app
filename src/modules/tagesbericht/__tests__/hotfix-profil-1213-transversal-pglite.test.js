@@ -111,13 +111,14 @@ const KONTO_PROFILE_1223 = {
   "20261223208000_zwilling_schirm_pult.sql · zwilling_schirm_objekte": ["ich", "le nom de la personne : seulement à la Leitung et à qui porte l'étape"],
   "20261223661000_planspiel_rechte_1223.sql · planspiel_darf_fuer": ["recht", "les quatre droits du Planspiel"],
   "20261223661000_planspiel_rechte_1223.sql · planspiel_wer": ["recht", "au nom de quel profil ce compte a réglé (la trace)"],
+  "20261224000600_lohn_auszahlung_1224.sql · lohn_auszahlung_garde": ["ich", "GARDE DE DROIT : 42501 si l'appelant ne porte aucun des profils admis ; aucune distribution"],
   "20261223662000_zwilling_ja_nur_zustaendige_1223.sql · zwilling_ja_darf_fuer": ["recht", "qui peut dire Ja : le profil de l'étape, sa Vertretung, son Träger, la Leitung"],
 };
 const profilZeuge = (art, body) => {
   const f = [], rufe = [...body.matchAll(/zwilling_konto_profile\(([^()]*(?:\(\))?)\)/g)].map((m) => m[1].trim());
   if (/\b(insert\s+into|update\s+public|delete\s+from)\b|glocke_|notif/i.test(body)) f.push("écrit ou sonne");
   if (!rufe.length || rufe.some((a) => a !== (art === "ich" ? "ich" : "p_uid"))) f.push("lit les profils d'un autre compte");
-  if (art === "ich" && !/\bich\s+uuid\s*(?::=\s*public\.zwilling_(?:schirm_konto|zustand_garde)\(\))?\s*;/.test(body)) f.push("« ich » n'est pas l'appelant");
+  if (art === "ich" && !/\bich\s+uuid\s*(?::=\s*(?:public\.zwilling_(?:schirm_konto|zustand_garde)|auth\.uid)\(\))?\s*;/.test(body)) f.push("« ich » n'est pas l'appelant");
   return f;
 };
 // C8 (rouges pose 1217) : depuis C14 37e3fff1a0 le filtre lit les profils de l'appelant comme le corps, par

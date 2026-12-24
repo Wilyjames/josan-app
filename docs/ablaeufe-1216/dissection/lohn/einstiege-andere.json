@@ -452,7 +452,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:728"
+  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:736"
  },
  {
   "quelle": "D4",
@@ -702,7 +702,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) | lot=zeitbefund"
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
@@ -1022,12 +1022,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+  "text": "src/modules/zwillingMa/quellen.js:203 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+  "text": "src/modules/zwillingMa/quellen.js:147 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
  },
  {
   "quelle": "D5bis",

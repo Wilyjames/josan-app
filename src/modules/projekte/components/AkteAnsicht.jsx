@@ -878,7 +878,7 @@ export default function AkteAnsicht({
           ============================================================ */}
       <section className="akt-sek" data-anker="akte.verbunden-schirm">
         <h4 className="akt-h4">{tt("Verbunden")}</h4>
-        {zwillingEinsAn() ? <VerbundenKnopf an objekt={{ art: "baustelle", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}
+        {zwillingEinsAn() ? <VerbundenKnopf an offenAnfang objekt={{ art: "baustelle", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}
         {!mehrQuellen && !zwillingEinsAn() && <button type="button" className="btn-ghost sm" data-anker="akte.verbunden-mehr"
           onClick={() => setMehrQuellen(true)}>{tt("Weitere Quellen lesen (Unterkünfte, Lektionen)")}</button>}
       </section>
