@@ -9,6 +9,8 @@ import { rolldown } from "rolldown";
 const RACINE = fileURLToPath(new URL("..", import.meta.url)), DOSSIER = path.join(RACINE, "supabase/functions/ks-schaetz-waechter");
 export const ZIEL = path.join(DOSSIER, "rechner.gen.js");
 const VIDE = "\0ks-waechter:vide";
+/** Les réglages de construction de l'app (build-schalter.json) : le serveur compte avec les mêmes que l'écran. */
+const BAU = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(RACINE, "build-schalter.json"), "utf8"))).filter(([k]) => k.startsWith("VITE_")));
 export async function buendel() {
   const b = await rolldown({ input: path.join(DOSSIER, "eingang.js"), platform: "neutral", shimMissingExports: true, logLevel: "silent",
     plugins: [{ name: "ks-waechter", resolveId(id, von) {
@@ -18,7 +20,7 @@ export async function buendel() {
         || (!id.startsWith(".") && !path.isAbsolute(id)) || /\.(jsx|css|png|svg)(\?|$)/.test(id) || /\?/.test(id)) return VIDE;
       return null;
     }, resolveDynamicImport() { return VIDE; }, load(id) { return id === VIDE ? "export default undefined;" : null; } }],
-    transform: { define: { "import.meta.env": "({})" } } });
+    transform: { define: { "import.meta.env": `(${JSON.stringify(BAU)})` } } });
   const { output } = await b.generate({ format: "esm", codeSplitting: false, minify: { compress: true, mangle: true, codegen: true }, comments: false });
   await b.close();
   if (process.env.ZEIGEN) for (const o of output) console.log(Math.round(o.code.length / 1024), "KB", Object.entries(o.modules).map(([m, x]) => [Math.round(x.renderedLength / 1024), path.relative(RACINE, m)]).sort((a, c) => c[0] - a[0]).slice(0, 20));
