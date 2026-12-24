@@ -4,6 +4,7 @@
 //  24.12.2026, Chef : « tu me les remets dans tous les modules ». Tout ce qui sert à travailler est revenu à sa place d'avant : la question à
 //  Josan, la matrice des distances et les bandeaux à boutons du Wochenplan ; Alarme, Pilotage et Regeln de Rentabilität ; « Lohnkosten für
 //  die Statistik » de Lohn-Monat ; la Arbeitszeitregelung de Stammdaten ; « jetzt erinnern » de WhatsApp.
+//  Wochenplan (A1, 24.12.) : Entfernungs-Matrix et Tausch-Anträge aussi, pour chaque profil, même quand il ne fait que lire.
 //  Lohn (automatisch) : le Prüfassistent défile dans 24rem ; sans cela, le Lohn-Monat est à 2 170 au lieu de 1 051, sa place d'avant.
 //  Restent en bas les cartes qui informent seulement : les bandeaux sans bouton du Wochenplan (Kosten) et la carte du Zwilling de Wirtschaft,
 //  Kosten & Erlöse et Baustellen-Postfach (dès 768 : elle arrivait en retard et poussait l'écran). Aucun calcul touché.
@@ -24,10 +25,10 @@ export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true;
 
 const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]';
 const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen';   // 24.12. : le Baustellen-Postfach n'y est plus, sa carte des LN attendus reste en haut ; la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
-const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has(button,input,.jw))';
+const BANNER = '.geld-banner:not(.reihe,.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has(button,input,.jw))';
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}>:is(${BANNER},.v2e){order:2}
+${P}>${BANNER}{order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content .fg-bereich{display:flex;flex-direction:column}
 .content .fg-bereich>.v2e{order:1}
