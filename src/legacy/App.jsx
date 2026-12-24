@@ -12390,7 +12390,7 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
         (S04, 05.09 — même piège, trois mille lignes plus haut). */}
     {showSec("06")&&(()=>{const matAktiv=week.blocks.flatMap(b=>b.mat.filter(m=>{
       const D=b.days&&b.days[m.tag??0];return !keinMaterialAusgang(D&&D.status);}));
-      return<SecZu n="06" t="MATERIAL IM EINSATZ" falte>{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
+      return<SecZu n="06" t="MATERIAL IM EINSATZ" falte={false}>{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</SecZu>;})()}
@@ -12461,7 +12461,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
   const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
-  return(<SecZu n="04" t="AUTO · KRAFTSTOFF" falte
+  return(<SecZu n="04" t="AUTO · KRAFTSTOFF" falte={false}
     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${ft3()?(+sd.verbrauch||8):sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
     {canParam&&<div className="fuel-params no-print">
