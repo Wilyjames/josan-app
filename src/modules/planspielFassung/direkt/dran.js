@@ -1,6 +1,6 @@
 // PLANSPIEL-FASSUNG, DIRECT · K5 — « Wer ist dran? », PUR. Ein Vorgang liegt immer bei genau EINEM Profil (oder bei seiner Vertretung).
 // Eingabe: die laufenden Abläufe und Aufgaben, wie die App sie liest. Nicht gelesen heißt null, nie eine leere Liste und nie ein altes Profil.
-import { ergebnisseVon } from '../../planspiel1215/host/plan1222/ville-passation/dossiers.js'
+import { ergebnisseVon } from '../../planspiel1215/host/plan1222/ville-passation/ergebnisse.js'
 import { anlassKlar } from '../../tagesbericht/anlassName.js'
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? '').trim(), ms = (x) => { const t = Date.parse(s(x)); return Number.isFinite(t) ? t : null }
 const ZU = new Set(['erledigt', 'geprueft', 'storniert', 'verworfen'])

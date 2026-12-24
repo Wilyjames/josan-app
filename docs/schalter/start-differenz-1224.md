@@ -52,9 +52,37 @@ Réseau coupé ensuite : l'app s'ouvre dans la nouvelle version, partout.
 | Chefin 360, 15 s pour taper son mot de passe, compté depuis le clic | 15,4 → **2,0 s** |
 | Mitarbeiter 360, pareil | 7,1 → **1,9 s** |
 
-**Ce qui reste, et pourquoi** : `geteilt` pèse toujours 2,0 Mo. Ce n'est plus du code d'ailleurs qui traîne : 65 % de ses octets sont dans des modules
-appelés pendant les neuf premières secondes (relevé sur quatre profils). Les 35 % restants sont 1.200 petits modules qu'App.jsx appelle directement dans ses gestes. Les
-composants qu'on pourrait déplacer sans toucher à ces appels font 4 % (0,66 Mo de source sur 16). Descendre plus bas demande de découper App.jsx lui-même.
+## App.jsx en morceaux — START-APP-TEILE, même jour
+`legacy/App.jsx` (1,8 Mo de source) portait tous les écrans : le premier écran attendait l'éditeur de plan, la paie, les finances et l'app du
+Mitarbeiter. La source ne change pas ; le build range ses déclarations (`scripts/lib/app-teile.mjs`) :
+
+| Morceau | Quoi | Quand il arrive |
+|---|---|---|
+| noyau | l'app et ce que plusieurs morceaux partagent | d'abord |
+| `dispo` | la coque du bureau | au bureau, avec l'app |
+| `ma` | l'app du Mitarbeiter | chez lui, avec l'app ; au bureau, seulement pour « ansehen als » |
+| `spaet` | les grands écrans : plan à éditer, paie, finances, LN, matériel, Stammdaten… | juste après le premier écran ; tout de suite si on ouvre leur adresse |
+| `beide` | ce qu'un geste ouvre : cloche, recherche, aide, document | après le premier écran |
+
+Un écran pas encore arrivé montre l'attente habituelle de l'app (`faul`) et se charge à l'instant. Tous les morceaux sont dans la réserve hors ligne.
+
+**Aussi réparé**
+- « La clé est-elle allumée ? » tirait le catalogue des Abläufe (1,3 Mo de source) dans l'ouverture du bureau : les deux clés vivent à part, `lib/zwilling/jumeauSchalter.js`.
+- Quatre petits modules de clés tiraient tout le dépôt des Tagesberichte et ses données d'exemple, chez tout le monde : `tagesbericht/fehlerAus.js`.
+- Le service worker et les icônes (0,3 Mo) prenaient le réseau pendant la première ouverture : ils attendent que l'app soit là (`main.jsx`).
+- « Mitarbeiter » ou « Disposition », touché avant le mot de passe, charge déjà le bon côté (`maSchlank.js`, `weltGewaehlt`). Aucun droit n'en dépend.
+
+| 4G lente, appareil vide, connexion immédiate | zug15 | START-ERSTES-LADEN | START-APP-TEILE |
+|---|---|---|---|
+| Chefin 360 | 27,4 s | 23,6 s | **18,6 s** |
+| Chefin 1440 | 25,7 s | 23,6 s | **18,4 s** |
+| Mitarbeiter 360 | 19,4 s | 19,3 s | **15,4 s** |
+
+Chargé avant le premier écran : 4,16 → 3,24 Mo (Chefin), 3,16 → 2,57 Mo (Mitarbeiter).
+
+**Les gardes du build** : un écran sorti n'est employé qu'en balise ; une variable n'est écrite que dans son morceau ; un écran de la liste qui n'existe plus
+arrête le build et se nomme. La liste des feuilles (`BLAETTER`, `ma-leicht.mjs`) est souple : une feuille changée reste où elle est, le build le dit et continue.
+Bancs : `src/__tests__/start-app-teile-1224/`.
 
 ## Éteindre
 `"ASSETS_DELTA_1224": "aus"` dans les deux `wrangler` : la porte rend toujours le fichier entier. Aucune migration, aucune donnée, aucun droit.

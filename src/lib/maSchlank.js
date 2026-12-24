@@ -79,12 +79,18 @@ export function _schaleVergessen() { schaleKonto = null; }
 export const MA_TELEFON_MEDIA = "(max-width:620px)";
 const schmalJetzt = () => { try { return typeof globalThis.matchMedia === "function" && !!globalThis.matchMedia(MA_TELEFON_MEDIA).matches; } catch { return false; } };
 
+/** START-APP-TEILE (24.12.2026) : « Mitarbeiter » ou « Disposition », touché sur l'écran de connexion, AVANT le mot de passe — le bon côté de l'app se charge pendant
+ *  la frappe. Ne donne aucun droit : le profil lu après la connexion décide seul de l'écran. */
+let gewaehlt = null;
+export const weltGewaehlt = (welt) => { gewaehlt = welt === "disposition" ? "app" : welt === "mitarbeiter" ? "ma" : null; };
+
 /** Was vor dem Profil vorgeladen wird : "app" (Schalter AUS : immer, wie bisher) oder "ma". Nie null.
  *  LENTEUR 06.11 · point 10 (Entscheid Koordinator) : ohne gemerkte Rolle (neues Gerät) entschied
  *  `null` — nichts lud vor dem Profil, App + `geteilt` warteten (gemessen : MA 390 +638 ms, Dispo
  *  desktop +0,9 bis +1,1 s gegenüber Schalter AUS). Jetzt nach dem Bildschirm : schmal → "ma", breit → "app". */
-export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen(), schmal } = {}) {
+export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen(), schmal, wahl = gewaehlt } = {}) {
   if (!an) return "app";
+  if (wahl) return wahl;
   if (!letzteRolle) return (schmal === undefined ? schmalJetzt() : !!schmal) ? "ma" : "app";
   return letzteRolle === "mitarbeiter" ? "ma" : "app";
 }

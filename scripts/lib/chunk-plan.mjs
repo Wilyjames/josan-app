@@ -128,6 +128,8 @@ export const VILLE_KLEIN = [
   "/src/modules/planspiel1215/host/einstellen/einfach1222/OrtHier.jsx"];
 /** Z4 (23.12.2026) : le module des composants du bureau (scripts/lib/ma-leicht.mjs, TEILE), il n'existe que sous l'interrupteur de build. */
 export const BUERO_TEILE = "/src/legacy/bueroTeile.gebaut.js";
+/** START-APP-TEILE (24.12.2026, scripts/lib/app-teile.mjs, même interrupteur) : ce que le bureau attend avec l'app, et ce qui part après son premier écran. */
+export const BUERO_WURZELN = [BUERO_TEILE, "/src/legacy/appDispo.gebaut.jsx"], BUERO_SPAET = ["/src/legacy/bueroSpaet.gebaut.js", "/src/legacy/appSpaet.gebaut.jsx"], APP_MA = "/src/legacy/appMa.gebaut.jsx", BLAETTER_BEIDE = "/src/legacy/blaetter.gebaut.js";
 /** Même interrupteur : chargés à la demande par le démarrage, mais fondus jusqu'ici dans `geteilt` (≈ 430 Ko gz) — le moteur des Abläufe (laufTakt1221 : au plus tôt
  *  20 s après l'ouverture ; pontHoerer : à la clé) et l'assistant (maStartVorladen : quand « Heute » est debout). */
 export const LAUF_WURZELN = ["/src/lib/vernetzung/lauf.js", "/src/lib/vernetzung/ausfuehren.js", "/src/lib/vernetzung/pont.js"];
@@ -175,7 +177,7 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   for (const id of ids) if (info(id) && info(id).isEntry) huelleVon(id, info, start);
   for (const s of startDazu) for (const id of ids) if (norm(id).endsWith(s)) huelleVon(id, info, start);
   // Z4 (23.12.2026) : sous perf:ma_leicht_1223 seulement (le module du bureau existe) — ce que START charge plus tard, à la demande, sort de la Hülle.
-  const leicht = [...ids].some((id) => norm(id).endsWith(BUERO_TEILE)), am = (liste) => (id) => liste.some((e) => norm(id).endsWith(e)), spaet = am([BUERO_TEILE, ...LAUF_WURZELN, FRAGE_WURZEL]);
+  const leicht = [...ids].some((id) => norm(id).endsWith(BUERO_TEILE)), am = (liste) => (id) => liste.some((e) => norm(id).endsWith(e)), spaet = am([...BUERO_WURZELN, ...BUERO_SPAET, APP_MA, BLAETTER_BEIDE, ...LAUF_WURZELN, FRAGE_WURZEL]);
   const huelle = new Set(start);
   for (const id of start) for (const d of (info(id) && info(id).dynamicallyImportedIds) || []) if (!leicht || !spaet(d)) huelleVon(d, info, huelle);   // Z4 (23.12) : le bureau a son morceau
   for (const h of huelleDazu) for (const id of ids) if (norm(id).endsWith(h)) huelleVon(id, info, huelle);
@@ -186,10 +188,12 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   for (const m of [...maDazu, ...maEigen]) for (const id of ids) if (norm(id).endsWith(m)) {
     wurzeln.add(id); for (const x of huelleVon(id, info)) { ma.add(x); zahl.set(x, (zahl.get(x) || 0) + 1); }
   }
+  // START-APP-TEILE (24.12.2026) : la partie Mitarbeiter d'App.jsx et ce qu'elle seule tire du démarrage, fermé. Vide sous AUS.
+  const maApp = new Set(); if (leicht) for (const w of ids) if (norm(w).endsWith(APP_MA)) for (const x of huelleVon(w, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maApp.add(x);
   const eigen = (id) => maEigen.some((e) => norm(id).endsWith(e));
   const maGeteilt = new Set();
   for (const id of ma) {
-    if (huelle.has(id) || NM.test(id) || !SRC.test(norm(id))) continue;
+    if (huelle.has(id) || maApp.has(id) || NM.test(id) || !SRC.test(norm(id))) continue;
     if (eigen(id)) { maGeteilt.add(id); continue; }
     const j = info(id) || {};
     const aussen = (j.importers || []).some((i) => !ma.has(i));
@@ -198,9 +202,9 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   }
   // fermé sur ses dépendances statiques : un module tiré à la fois par geteilt-ma et par un écran retomberait sinon
   // dans geteilt-spaet (2 morceaux), et l'écran le tirerait de nouveau.
-  for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
+  for (const id of [...maGeteilt]) for (const x of huelleVon(id, info)) if (!huelle.has(x) && !maApp.has(x) && !NM.test(x) && SRC.test(norm(x))) maGeteilt.add(x);
   // geteilt-mz (VITESSE 4, AN seulement : mzWurzeln vide sous AUS → ensemble vide, rien ne change)
-  const mzGeteilt = new Set(); const maSpaetGeteilt = new Set(); const frei = (x) => !huelle.has(x) && !maGeteilt.has(x) && !maSpaetGeteilt.has(x) && !NM.test(x) && SRC.test(norm(x));
+  const mzGeteilt = new Set(); const maSpaetGeteilt = new Set(); const frei = (x) => !huelle.has(x) && !maApp.has(x) && !maGeteilt.has(x) && !maSpaetGeteilt.has(x) && !NM.test(x) && SRC.test(norm(x));
   const geteiltVon = (liste, ziel) => {
     for (const m of liste) for (const w of ids) if (norm(w).endsWith(m)) for (const x of huelleVon(w, info)) {
       const j = info(x) || {};
@@ -212,28 +216,28 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   geteiltVon(maSpaet, maSpaetGeteilt);
   // Z4 (23.12.2026, même interrupteur) : trois morceaux fermés, chacun sans ce qu'un précédent tient déjà. Sous AUS : vides, aucun fichier.
   const vergeben = new Set(), eigenVon = (wurzeln) => { const s = new Set(); if (leicht) for (const w of ids) if (am(wurzeln)(w)) for (const x of huelleVon(w, info)) if (frei(x) && !vergeben.has(x)) s.add(x); for (const x of s) vergeben.add(x); return s; };
-  const frage = eigenVon([FRAGE_WURZEL]), lauf = eigenVon(LAUF_WURZELN), buero = eigenVon([BUERO_TEILE]);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
+  const frage = eigenVon([FRAGE_WURZEL]), lauf = eigenVon(LAUF_WURZELN), buero = eigenVon(BUERO_WURZELN);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
+  // Ce que la Lage lit juste après son ouverture (BEGINN) : à part, il ne tire ni le Planspiel ni les grands écrans. Puis ces grands écrans.
+  const beginn = eigenVon(BEGINN), blaetter = eigenVon([BLAETTER_BEIDE]), bueroSpaet = eigenVon(BUERO_SPAET);
   geteiltVon(mzWurzeln, mzGeteilt); for (const x of vergeben) mzGeteilt.delete(x);
   // 24.12.2026 (START-ERSTES-LADEN) : le bureau n'attend plus l'assistant, le moteur des Abläufe et les écrans du Mitarbeiter entiers (5,3 Mo de source) pour
   // les 0,6 Mo qu'il partage avec eux. Fermé : la Hülle du bureau l'est, et tout ce qu'elle a hors de ces morceaux est dans `geteilt` ou dans `geteilt-buero`.
   // En deux, pour que « Heute » n'attende pas ce qui vient de l'assistant et du moteur.
-  const gemein = new Set(), gemeinMa = new Set(); if (leicht) for (const w of ids) if (am([BUERO_TEILE])(w)) for (const x of huelleVon(w, info)) { if (maGeteilt.has(x)) gemeinMa.add(x); else if (maSpaetGeteilt.has(x) || frage.has(x) || lauf.has(x)) gemein.add(x); }
-  // Et ce que la Lage lit juste après son ouverture (BEGINN) : à part, il ne tire plus tout le Planspiel.
-  const beginn = new Set(); if (leicht) for (const w of ids) if (am(BEGINN)(w)) for (const x of huelleVon(w, info)) if (frei(x) && !vergeben.has(x) && !mzGeteilt.has(x)) beginn.add(x);
+  const gemein = new Set(), gemeinMa = new Set(); if (leicht) for (const w of ids) if (am(BUERO_WURZELN)(w)) for (const x of huelleVon(w, info)) { if (maGeteilt.has(x) || maApp.has(x)) gemeinMa.add(x); else if (maSpaetGeteilt.has(x) || frage.has(x) || lauf.has(x)) gemein.add(x); }
   const heute = new Set(); if (leicht) for (const w of ids) if (am([HEUTE_WURZEL])(w)) for (const x of huelleVon(w, info)) if ((huelle.has(x) || x === w) && !start.has(x) && !NM.test(x) && SRC.test(norm(x))) heute.add(x);   // fermé : tout ce qu'il importe est ici ou dans START
-  return { start, huelle, ma, maGeteilt, maSpaetGeteilt, mzGeteilt, heute, frage, buero, lauf, gemein, gemeinMa, beginn, josan: leicht ? new Set() : josanEigen(ids, info) };   // S1-FRAGEN : sous ma_leicht l'assistant a déjà son morceau (geteilt-frage), avec ce que `geteilt-josan` tiendrait
+  return { start, huelle, ma, maApp, maGeteilt, maSpaetGeteilt, mzGeteilt, heute, frage, buero, lauf, gemein, gemeinMa, beginn, blaetter, bueroSpaet, josan: leicht ? new Set() : josanEigen(ids, info) };   // S1-FRAGEN : sous ma_leicht l'assistant a déjà son morceau (geteilt-frage), avec ce que `geteilt-josan` tiendrait
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), josan: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const leichtAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MA_LEICHT_1223 === "an";   // Z4 : scripts/lib/ma-leicht.mjs, AUS par défaut
   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), josan: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maApp: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), heute: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), gemein: new Set(), gemeinMa: new Set(), beginn: new Set(), blaetter: new Set(), bueroSpaet: new Set(), josan: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
       plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : [], MA_SPAET); plan.stadt = stadtTeile(ids, (id) => this.getModuleInfo(id));
@@ -259,12 +263,12 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     { name: "geteilt-josan", test: (id) => plan.josan.has(id), priority: 14, minShareCount: 2 },   // S1-FRAGEN : APRÈS geteilt, qui a déjà pris leurs dépendances communes
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
-    ...(leichtAn ? [{ name: "geteilt-gemein-ma", test: (id) => plan.gemeinMa.has(id), priority: 12.7 }, { name: "geteilt-gemein", test: (id) => plan.gemein.has(id), priority: 12.5 }] : []),   // START-ERSTES-LADEN : AVANT ceux qui les importent
+    ...(leichtAn ? [{ name: "geteilt-gemein-ma", test: (id) => plan.gemeinMa.has(id), priority: 12.7 }, { name: "geteilt-app-ma", test: (id) => plan.maApp.has(id), priority: 12.6 }, { name: "geteilt-gemein", test: (id) => plan.gemein.has(id), priority: 12.5 }] : []),   // START-ERSTES-LADEN : AVANT ceux qui les importent
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },
     { name: "geteilt-ma-spaet", test: (id) => plan.maSpaetGeteilt.has(id), priority: 11.5 },
-    ...(leichtAn ? [{ name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 }] : []),   // Z4 (23.12, perf:ma_leicht_1223), AN seulement
+    ...(leichtAn ? [{ name: "geteilt-frage", test: (id) => plan.frage.has(id), priority: 11.3 }, { name: "geteilt-lauf", test: (id) => plan.lauf.has(id), priority: 11.2 }, { name: "geteilt-buero", test: (id) => plan.buero.has(id), priority: 11.1 },
+      { name: "geteilt-beginn", test: (id) => plan.beginn.has(id), priority: 11.08 }, { name: "geteilt-blaetter", test: (id) => plan.blaetter.has(id), priority: 11.07 }, { name: "geteilt-app-spaet", test: (id) => plan.bueroSpaet.has(id), priority: 11.05 }] : []),   // START-ERSTES-LADEN, START-APP-TEILE : AVANT geteilt-mz et geteilt-spaet, qui les importent   // Z4 (23.12, perf:ma_leicht_1223), AN seulement
     ...(mzAn ? [{ name: "geteilt-mz", test: (id) => plan.mzGeteilt.has(id), priority: 11 }] : []),   // VITESSE 4 · V2-MZ (AN seulement) : AVANT geteilt-spaet, même raison d'ordre que geteilt-ma
-    ...(leichtAn ? [{ name: "geteilt-beginn", test: (id) => plan.beginn.has(id), priority: 10.7 }] : []),   // START-ERSTES-LADEN : AVANT faul-ville et geteilt-spaet, qui l'importent
     { name: "faul-ville", test: (id) => VILLE_KLEIN.some((k) => norm(id).endsWith(k)), priority: 10.5 },
     { name: "geteilt-spaet", test: (id) => SRC.test(norm(id)) && !NM.test(id), priority: 10, minShareCount: 2 },
     { name: "stadt-teile", test: (id) => !!plan.stadt && plan.stadt.has(id), priority: 6 },   // h97b : après geteilt-spaet, il ne prend que les restes
