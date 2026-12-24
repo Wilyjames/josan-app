@@ -16,7 +16,7 @@ export const MITARBEITER_MEHR = {
     leser(x) {
       const l = liste(x.q.maOffen), eng = l.filter((z) => z.g === 0).length, sauber = (s) => txt(s).replaceAll(" · ", ", ");
       if (!l.length) return satz("Für dich ist gerade nichts offen.", [], { ziel: HEUTE });
-      return satz(`Für dich ${l.length === 1 ? "ist noch 1 Sache" : `sind noch ${l.length} Sachen`} offen${eng ? `, ${eng === l.length ? "" : `${eng} davon `}dringend` : ""}.`, l.map((z) => ({ text: `${sauber(z.verb)}${z.zahl ? ` (${z.zahl})` : ""}${z.sub ? `: ${sauber(z.sub)}` : ""}${z.due ? `, ${sauber(z.due)}` : ""}${GRUPPE[z.g] && z.g === 0 ? " (dringend)" : ""}`, ziel: HEUTE })), { ziel: HEUTE, max: 20 });
+      return satz(`Für dich ${l.length === 1 ? "ist noch 1 Sache" : `sind noch ${l.length} Sachen`} offen${eng ? `, ${eng === l.length ? "" : `${eng} davon `}dringend` : ""}.`, l.map((z) => ({ text: `${sauber(z.verb)}${z.zahl ? ` (${z.zahl})` : ""}${z.sub ? `: ${sauber(z.sub)}` : ""}${z.due ? `, ${sauber(z.due)}` : ""}${GRUPPE[z.g] && z.g === 0 && !/dringend/i.test(`${z.verb} ${z.sub} ${z.due}`) ? " (dringend)" : ""}`, ziel: HEUTE })), { ziel: HEUTE, max: 20 });   // MA-3 : nicht zweimal « dringend » in einer Zeile
     },
   },
   "ma-f25": {   // dieselbe Zeile wie im Plan (« LN: fehlt », « hochgeladen », « geprüft ») : nur für Schichten, deren LN er abgibt

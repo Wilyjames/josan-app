@@ -4,6 +4,8 @@ import { GLOSSAR_MA } from "./wissen/fragen/leser/mitarbeiter.js";
 const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
 const klein = (t) => String(t || "").toLowerCase().replace(/[()]/g, "").trim();
 const imGlossar = (wort) => { const w = klein(wort); return !!w && Object.keys(GLOSSAR_MA).some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
+/** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
+const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => klein(o) === w); };
 const ABT = "(?:verwaltung|einsatzleitung|einsatzleiter|dispo|disposition|lohnbuchhaltung|lohn|lohnbüro|büro|geschäftsführung|chefin|chef|fuhrpark|materialwirtschaft|material|lager|qualitätsmanagement|qm|teamleitung|teamleiter|unterkunft|kraftstoff|fahrgemeinschaft|statistik|statistiker|projektmanager|projektmanagement|administration|ln-management)";
 export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Dossier
@@ -48,6 +50,10 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   [...B(`was (?:bedeutet|heißt)(?: das wort| die abkürzung| der begriff| eine?| der| die| das)? (.+?)(?: genau| eigentlich)?|was ist eine? (.+?)(?: genau| eigentlich)?`, Z("sm-f9", "$1$2")), imGlossar],
   // Einspringen ohne Namen : die offenen Posten des Tages und wer mit der Funktion frei ist
   B(`für welche posten kann((?: heute| morgen| übermorgen| am \\S+)?) jemand einspringen`, Z("plan-f32", "$1")),
+  // Z0 (V5) : alles, was abläuft ; was zu einer Baustelle offen ist ; ein Betrag ohne Namen
+  B(`was läuft(?: alles| bald| demnächst)*(?: in (?:den )?(?:nächsten |kommenden )?\\d+ tagen)?(?: alles)? ab|was läuft(?: alles)? (?:bald|demnächst|in (?:den )?(?:nächsten |kommenden )?\\d+ tagen) aus`, Z("sm-f11", "")),
+  [...B(`was ist(?: noch| alles| gerade)* offen (?:zu|bei|für|auf|in) (?:der baustelle )?(.+)|was (?:blockiert|bremst|behindert|stoppt|hält)(?: gerade| noch)? (?:die baustelle |auf |in |bei )?(.+?)(?: auf)?`, Z("sm-f12", "〔$1$2〕")), istOrt],
+  B(`wie kommt (?:der|dieser|ein) betrag zustande|woher kommt (?:der|dieser) betrag|wie (?:ist|wurde) (?:der|dieser) betrag (?:gerechnet|berechnet)`, Z("sm-f7", "betrag")),
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),

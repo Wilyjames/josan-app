@@ -1,11 +1,13 @@
 // JOSAN · WAS SMART KANN, BEI JOSAN ERFRAGT (S1, 24.12.2026 ; ordre du Chef : « tout Smart dans le Josan-Assistent »). PUR.
-// sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
+// sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f11 Was abläuft · sm-f12 Offen zu einer Baustelle · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
 // Jede Liste ist die des Bildschirms (dossierListe, dauerauftraegeLage, …) ; nichts wird hier neu gezählt. Kein Recht : gesagt, mit wem. Nicht eingeschaltet : gesagt. Nie eine Null für « nicht gelesen ».
 import { dossierListe } from "../../../../smart/dossierBestand.js";
 import { WB_STAND, BEDEUTUNG_ART_TEXT } from "../../../../smart/woerterbuch.js";
 import { dauerauftraegeLage } from "../../../dauerauftraege.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { MITARBEITER } from "./mitarbeiter.js";
+import { PERSONEN } from "./personen.js"; import { FUHRPARK } from "./fuhrpark.js"; import { PLANUNG } from "./planung.js"; import { LN } from "./ln.js"; import { QUALITAET } from "./qualitaet.js";
+import { darfFrage } from "../index.js";   // im Kreis, aber erst beim Aufruf gebraucht
 import { satz, zahlWort, datum, txt, liste, tagVon, zeitpunkt, rueckfrage, nichtGelesen, plusTage, schichtenIn, istOrt, istPerson, einmal, zaehlen, tagWort, uhr, ohnePlan } from "../werkzeug.js";
 
 const LAGE = { view: "lage" }, JOSAN = null, WB = { view: "assistent", anker: "woerterbuch.tor" };   // JOSAN : man ist schon auf diesem Bildschirm, kein Knopf
@@ -25,8 +27,22 @@ const WO = {
   kischalten: ["Die KI schalte ich per Satz nicht um.", "Der Schalter steht in der Lage, für die Profile, die ihn bedienen dürfen.",LAGE, "Lage"],
   spaeter: ["Eine Sache lege ich per Satz noch nicht auf später.", "In deiner Lage hat jede Sache den Knopf „Später“.",LAGE, "Lage"],
   uebergeben: ["Eine Sache übergebe ich per Satz noch nicht.", "Sag mir: „Frag die Einsatzleitung, ob …“. Dann geht die Frage dorthin und die Antwort kommt zu dir zurück. Ein Dossier gibst du in der Lage weiter.",LAGE, "Lage"],
+  betrag: ["Welchen Betrag meinst du?", "Nenne die Person und den Monat, die Rechnung oder die Baustelle. Zum Beispiel: „Wie setzt sich der Lohn von … im November zusammen?“", null],
   herkunft: ["Welche Zahl meinst du?", "Unter jeder Antwort steht „Warum?“ und „Zur Quelle“. Frag mich die Zahl noch einmal, dann zeige ich, woraus sie gerechnet ist.", null],
 };
+
+/** Ein Teil einer zusammengesetzten Antwort : der Leser des Katalogs, mit seinem Recht und seinen Quellen. Kein Recht und nicht gelesen bleiben getrennt. */
+function teil(x, id, L, quellen) {
+  if (!darfFrage(id, x.kontext)) return { recht: true };
+  if (quellen.some((n) => x.q[n] == null)) return { ungelesen: true };
+  try { const a = L[id].leser(x); return a && a.gemessen !== false && !a.rueckfrage ? { a } : a && a.recht ? { recht: true } : { ungelesen: true }; } catch { return { ungelesen: true }; }
+}
+function zusammen(kopf, T, hinweis) {
+  const da = T.filter((t) => t.a), ohne = T.filter((t) => t.recht).map((t) => t.name), tot = T.filter((t) => t.ungelesen).map((t) => t.name);
+  if (!da.length) return tot.length ? nichtGelesen(T.map((t) => t.name).join(", "), `Gerade nicht gelesen: ${tot.join(", ")}.`) : { gemessen: false, recht: true, kopf: `${T.map((t) => t.name).join(", ")}: Das gehört nicht zu deinem Profil.`, zeilen: [] };
+  const zeilen = da.flatMap((t) => [{ text: `${t.name}: ${txt(t.a.kopf)}`, ...(t.a.ziel ? { ziel: t.a.ziel } : {}) }, ...liste(t.a.zeilen).slice(0, 3).map((z) => ({ ...z, text: `· ${txt(z.text)}` }))]);
+  return { gemessen: true, kopf, zeilen, grenze: [ohne.length ? `Nicht in deinem Profil: ${ohne.join(", ")}.` : "", tot.length ? `Gerade nicht gelesen: ${tot.join(", ")}. Das ist keine Null.` : "", hinweis].filter(Boolean).join(" "), ...(tot.length ? { nochmal: true } : {}) };
+}
 
 export const SMART = {
   "sm-f1": {
@@ -140,11 +156,28 @@ export const SMART = {
         ...(m && liste(m.funktionen).length ? [{ text: `Funktionen: ${liste(m.funktionen).map((f) => txt(typeof f === "object" ? f.kuerzel || f.name || f.code : f)).filter(Boolean).join(", ")}` }] : [])], { ziel: PLAN, max: 8, grenze }), titel: "Wochenplan" };
     },
   },
+  "sm-f11": {   // « Was läuft in 30 Tagen ab? » (Z0, V5) : Nachweise, TÜV und Führerscheine zusammen, jeder Teil mit seinem eigenen Leser und seinem eigenen Recht
+    titel: "Was abläuft", quelle: "Nachweise, TÜV und Führerscheine", ansicht: "assistent", braucht: ["stammdaten"], gern: ["verwaltung", "fuhrpark", "plan"],
+    leser(x) {
+      const T = [["pers-f1", PERSONEN, "Nachweise", ["verwaltung"]], ["fz-f3", FUHRPARK, "TÜV", ["fuhrpark"]], ["fz-f4", FUHRPARK, "Führerscheine", ["fuhrpark"]]].map(([id, L, name, q]) => ({ name, ...teil(x, id, L, q) }));
+      return zusammen("Das läuft ab, soweit dein Profil es sieht:", T, "Frag einen Teil einzeln für die ganze Liste, zum Beispiel: „Welche Nachweise laufen ab?“");
+    },
+  },
+  "sm-f12": {   // « Was ist offen zu Musterstadt? », « Was blockiert Musterstadt? » (Z0, V5 §8.4) : Posten, Leistungsnachweise, Abweichungen und Dossiers einer Baustelle
+    titel: "Offen zu einer Baustelle", quelle: "Wochenplan, LN-Management, Abweichungen und Dossiers", ansicht: "assistent", braucht: ["plan"], gern: ["lnMagazin", "smartDossiers"],
+    leser(x) {
+      const ort = x.f.baustelle; if (!ort) return rueckfrage("Zu welcher Baustelle?", einmal(schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 13) }).map((e) => txt(e.baustelle))).slice(0, 6));
+      const T = [["plan-f6", PLANUNG, "Posten", []], ["ln-f1", LN, "Leistungsnachweise", ["lnMagazin"]], ["qm-f1", QUALITAET, "Abweichungen", []]].map(([id, L, name, q]) => ({ name, ...teil(x, id, L, q) }));
+      const D = x.q.smartDossiers == null ? null : dossierListe(x.q.smartDossiers, { profil: x.drole }), dos = D && D.gelesen ? D.offen.filter((z) => z.objekte.some((o) => txt(o).toLowerCase() === ort.toLowerCase())) : null;
+      T.push(dos ? { name: "Dossiers", a: { kopf: dos.length ? `${zahlWort(dos.length, "Dossier ist", "Dossiers sind")} offen.` : "Kein Dossier ist offen.", zeilen: dos.map((z) => ({ text: txt(z.text) || "Dossier ohne Text", ziel: LAGE })) } } : { name: "Dossiers", ungelesen: true });
+      return zusammen(`Offen zu ${ort}, soweit dein Profil es sieht:`, T, "Jeder Teil ist die Liste seines eigenen Bildschirms.");
+    },
+  },
   "sm-f7": {
     titel: "Das tut Wily per Satz noch nicht", quelle: "Smart", ansicht: "assistent", braucht: [],
     leser(x) {
       const e = Object.hasOwn(WO, art(x)) ? WO[art(x)] : null; if (!e) return rueckfrage("Was soll ich für dich tun?", ["Was liegt bei mir?", "Welche Dossiers sind offen?", "Welche Daueraufträge laufen?"]);
-      return art(x) === "herkunft" ? { gemessen: true, rueckfrage: true, kopf: e[0], zeilen: [{ text: "Wie viele Posten sind offen?" }, { text: "Wie viele Leistungsnachweise fehlen?" }], grenze: e[1] } : { gemessen: true, leer: true, kopf: e[0], zeilen: [], grenze: e[1], ...(e[2] && (e[2] !== WB || x.drole === "master") ? { ziel: e[2], titel: e[3] } : {}) };
+      return art(x) === "betrag" ? { gemessen: true, rueckfrage: true, kopf: e[0], zeilen: [], grenze: e[1] } : art(x) === "herkunft" ? { gemessen: true, rueckfrage: true, kopf: e[0], zeilen: [{ text: "Wie viele Posten sind offen?" }, { text: "Wie viele Leistungsnachweise fehlen?" }], grenze: e[1] } : { gemessen: true, leer: true, kopf: e[0], zeilen: [], grenze: e[1], ...(e[2] && (e[2] !== WB || x.drole === "master") ? { ziel: e[2], titel: e[3] } : {}) };
     },
   },
 };

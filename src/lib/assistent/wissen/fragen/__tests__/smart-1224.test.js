@@ -95,3 +95,18 @@ describe("Sperrpausen : wirklich gelesen, nicht nur ein anderer Satz (N1)", () =
     const a = text(frag("projektmanager", "Welche Sperrpausen haben wir diese Woche?", w)); expect(a).toContain("steht eine Sperrpause in den Angaben"); expect(a).toContain("(Hinweis): Sperrpause 01:10 bis 03:40, Gleis 2");
   });
 });
+
+describe("Sätze aus dem Konzept V5, die Z0 ohne Antwort fand", () => {
+  it("Was läuft in 30 Tagen ab? : Nachweise, TÜV und Führerscheine zusammen ; was das Profil nicht sieht, wird genannt", () => {
+    const e = frag("chefin", "Was läuft in 30 Tagen ab?"); expect(id(e)).toBe("sm-f11"); const a = text(e);
+    expect(a).toContain("Nachweise: "); expect(a).toContain("TÜV: "); expect(a).toContain("Führerscheine: ");
+    const l = text(frag("verwaltung", "Was läuft bald ab?")); expect(l).toMatch(/Nicht in deinem Profil: .*TÜV/);
+  });
+  it("Was ist offen zu einer Baustelle? : Posten, Leistungsnachweise, Abweichungen und Dossiers", () => {
+    const e = frag("einsatzleiter", "Was ist offen zu Bahnhof Muster?"); expect(id(e)).toBe("sm-f12"); const a = text(e);
+    expect(a).toContain("Offen zu Bahnhof Muster"); expect(a).toContain("Posten: "); expect(a).toContain("Dossiers: 1 Dossier ist offen."); expect(a).toContain("· Posten ohne Person");
+    expect(id(frag("einsatzleiter", "Was blockiert Bahnhof Muster?"))).toBe("sm-f12");
+    expect(id(frag("einsatzleiter", "Was fehlt auf Bahnhof Muster?"))).not.toBe("sm-f12");
+  });
+  it("ein Betrag ohne Namen : Wily fragt, welcher", () => expect(text(frag("chefin", "Wie kommt der Betrag zustande?"))).toContain("Welchen Betrag meinst du?"));
+});
