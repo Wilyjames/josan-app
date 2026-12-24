@@ -2,7 +2,7 @@
 import { it, expect, vi, beforeEach } from "vitest"; import { renderToStaticMarkup } from "react-dom/server";
 const LAGER = new Map(), kopie = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
 vi.mock("../../lib/storage.js", async (o) => ({ ...(await o()), sGet: async (k, d) => kopie(LAGER.get(k)) ?? d, sGetStand: async (k, d) => ({ wert: kopie(LAGER.get(k)) ?? d, gefallen: LAGER.get("fällt") === k }), sSet: async (k, v) => { LAGER.set(k, kopie(v)); return true; } }));
-const { betragLesen, zeilePruefen, zeileSpeichern, felderVon, hatFeld } = await import("../../modules/statistik/kostenEintragen1224.js");
+const { betragLesen, zeilePruefen, zeileSpeichern, felderVon, hatFeld, kostenListeZeigen, kostenListeNehmen } = await import("../../modules/statistik/kostenEintragen1224.js");
 const { kostenFehlenLesen } = await import("../../modules/statistik/kostenFehlenLesen1224.js"), { statistikDatenLaden } = await import("../../modules/statistik/hooks.js");
 const { KostenSaisieAnsicht } = await import("../../modules/statistik/components/KostenFehlenZeile.jsx");
 const WER = { drole: "master" }, JETZT = new Date("2026-12-24T09:00:00Z");
@@ -56,4 +56,8 @@ it("Schirm : jedes Wort öffnet die Liste, ein Feld je Artikel ; ohne den Bereic
   const h = html({ offenAmAnfang: "material:preis" }); expect(h.match(/<input/g)).toHaveLength(2); expect(h).toContain('aria-label="Preis, Warnweste"'); expect(h).toContain("4 Stück schon ausgegeben"); expect(h).toMatch(/data-ziel="material"[^>]*aria-expanded="true"/);
   const f = html({ offenAmAnfang: "fuhrpark:fahrzeug" }); expect(f).toContain("Neue Fahrzeugrechnung"); expect(f).toContain("XX-UE 103, Bus 8"); const nur = html({ drole: "statistiker", offenAmAnfang: "material:preis" }); expect(nur).toContain("Warnweste"); expect(nur).not.toContain("<input");
   const leer = html({ module: [{ key: "psa", name: "PSA", view: "psakleidung", stand: "leer", eintraege: [], teile: [] }], offenAmAnfang: "psa:neu" }); expect(leer).toContain(">nichts erfasst</button>"); expect(leer).toContain("Neue PSA-Bestellung");
+});
+it("aus der Lage : das Ziel gilt einmal und öffnet die richtige Liste ; ein fremdes Ziel öffnet nichts", async () => {
+  kostenListeZeigen("fuhrpark"); expect([kostenListeNehmen(), kostenListeNehmen()]).toEqual(["fuhrpark", null]); const module = await kostenFehlenLesen({ drole: "chefin", jetzt: JETZT }), html = (ziel, drole = "chefin") => renderToStaticMarkup(<KostenSaisieAnsicht module={module} fehlt={{ liste: [] }} goto={() => {}} drole={drole} ziel={ziel} />);
+  expect(html("fuhrpark")).toContain("Neue Fahrzeugrechnung"); expect(html("material").match(/data-art="preis"/g)).toHaveLength(2); expect(html("lohn")).not.toContain("kosten-eintragen\""); expect(html("material", "statistiker")).not.toContain("<input");
 });
