@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 97 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 98 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -38,6 +38,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["(String(x.anzeige || x.",
     "(String(x."]),
   Object.freeze(["anzeige || x.",
+    ""]),
+  Object.freeze([" + (f.vorschlaege && f.vorschlaege.length && g.bloecke.some((b) => b.id === \"loesung\") ? \" ja-hat-loesung\" : \"\")",
     ""]),
   Object.freeze(["W\")}</span>\n        <span className=\"ja-wer\">Wily",
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),
