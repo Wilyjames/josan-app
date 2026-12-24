@@ -1,5 +1,5 @@
 # A6 · Les gestes jamais cliqués : Kaution, Schlüssel, Protokoll, matériel, Klärung (24.12.2026)
-Branche `c4/a6-gesten-1223` @ 1341fa8bcb8feb99aa7e318a32fa3ed98e2c2ea5, base `c4/next-tout-1223` @ e700281af1d. Sans clé, sans migration, aucun droit touché. App montée, clés de la production, données inventées, vrais clics, serveur en panne puis page rechargée.
+Branche `c4/a6-gesten-1223` @ 1341fa8bcb8feb99aa7e318a32fa3ed98e2c2ea5, base `c4/next-tout-1223` @ e700281af1d. Sans clé, sans migration, aucun droit touché. App montée, clés de la production, données inventées, vrais clics, serveur en panne puis page rechargée. Pour la tête `c4/h98-essai-1224` @ 9ed1a0987f6, prendre `c4/a6-gesten-h98-1224` @ 0a63632a1d1 (même correction, sans conflit).
 
 | Geste | Avant | Après |
 |---|---|---|
