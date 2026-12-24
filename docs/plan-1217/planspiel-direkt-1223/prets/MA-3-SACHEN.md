@@ -255,6 +255,25 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 Joué après correction : Bestätigen, Feierabend, Krank, Urlaub, Tankbeleg et Bautagebuch avec photo, message, Anwesenheit du Team ; app fermée puis rouverte, et deux appareils. Tout est arrivé une fois. Schicht starten : vu sur le bâti d'avant.
 - « Hat gearbeitet » et « Tagesbericht » sont des écrans du bureau (Z3). Au téléphone j'ai joué « Präsenz deines Teams melden » et le Bautagebuch.
 - Un message tapé deux fois reste deux messages.
-- Pas joué : 390, et la clé éteinte à l'écran (seulement par essai).
+- 390, clé allumée, clair et sombre : huit gestes, avec deux appareils et avec l'app fermée puis rouverte, tout arrive une fois. Images : bilder-ma3/01-leiste-390.jpg, 02-anmeldung-390.jpg. L'app du Mitarbeiter n'a pas de version sombre : les deux images sont pareilles.
+- Pas joué : la clé éteinte à l'écran (seulement par essai).
 
 **Trouvé, pas dans ce lot :** deux Bautagebuch différents de la même Schicht sur deux appareils. Le plus ancien, parti après la coupure, remplace le texte et la photo du second sans un mot. Corrigé dans un lot à part, `c4/ma3-bautagebuch-zwei-1224`.
+
+## Lot 17 : Bautagebuch écrit sur deux téléphones (24.12.)
+`c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58ae624bd81fcf42ffca58a8a95711d, contient le lot 16, même clé `ma:zwei_geraete_1224`, aucune migration.
+
+Avant d'envoyer la feuille, l'app relit l'entrée du jour et réunit les deux. Vu dans l'app à 360, monde inventé :
+- premier téléphone sans réseau, le second écrit, le premier revient : deux textes et deux photos au serveur, et la feuille le dit ;
+- deux téléphones avec réseau, Wetter différent : le plus récent reste, « Wetter: Regen statt sonnig. » ;
+- feuille rouverte et une ligne corrigée : la correction remplace, rien en double ;
+- feuille en attente, app fermée puis rouverte : partie seule, une fois, réunie avec ce qui était déjà là.
+
+Limite : si les deux envois arrivent dans la même fraction de seconde, le dernier peut encore remplacer l'autre ; l'ancienne valeur reste dans `korrekturen`. Il faudrait le faire au serveur.
+
+## Ordres de Josan au téléphone, rejoués (24.12., c4/josan-auftraege-voll-1224 @ 52e620991154, 360)
+Tous justes, base relue après chaque « Ja » :
+- « Ich bin seit gestern krank » : 23. au 24.12. ; « Ja, rückgängig machen » dit « Zurückgenommen », et la demande a changé dans la base (son statut n’a pas été relu).
+- « Melde mich für morgen krank », puis « nein, am Montag » : la carte passe au 28.12.
+- « Lade meinen Tankbeleg hoch: 40 € » : après « Ja », « Foto auswählen », et le Beleg est au serveur.
+- Le même, réseau coupé pendant l'envoi : Josan dit « Noch nicht auf dem Server », et le Beleg part seul, une fois.

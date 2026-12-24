@@ -82,6 +82,11 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - Vu en passant, pas à moi : dans un banc neuf, les premières questions à Josan reçoivent la ville SANS les cas (« Die Fälle sind gerade nicht gelesen ») ; « Noch einmal lesen » ne les ramène pas tout de suite, trois ou quatre sessions plus tard ils sont là. La lecture est `josan/lesung.js`. Ma réponse dit alors « mindestens » et propose « Noch einmal lesen ».
 - Ordre du Chef de 17:15 (« Josan s'appelle maintenant Willy », « attention au CSS ») : recopié dans ORDRES-CHEF-1224.md avec la mesure (695 fichiers). Les cartes de ma réponse ont été refaites courtes (cinq lignes au plus).
 - Reste à faire, dans l'ordre : « zeig mir » depuis l'assistant de l'app ouvre la ville et y rejoue la phrase ; « Was wäre, wenn … » ouvre la vue riche (`faelltAus`) ; lot 3 « Mach das » ; lot 4 la voix.
+- 24.12., 18:40 · Lot 3 « Mach das » et la panne jouée seule : app @ 2adfa79caa6, page @ 5712a7018fb. 731 essais verts côté app, 18/18 côté page. Pas prouvé dans l'app montée (le banc ne lit pas les cas). Le nom : Wily (un seul l), S5 renomme l'app ; mes phrases neuves ne disent aucun nom.
+- 24.12., 19:05 · « Zeig mir » dit dans l'assistant ouvre la ville sur le cas et sa chaîne : app @ d9686bfd48c, page @ 07628ccc8b0 (20/20).
+- 24.12., 19:40 · Lot 4, la voix : la réponse finit par sa question ; `satzende` ne met plus « ?. ». App @ 8b3f376af29.
+- 24.12., 20:20 · « Mach weiter » : app @ 8ab5e8eb558. La barre de la ville (« Suchen oder Josan fragen », écrit et micro du téléphone) passe déjà par `JOSAN.schicken` → la même lecture : rien à changer dans les fichiers de JUMEAU-1. Dans l'app montée : « Zeig mir » a ouvert la ville (le champ de l'assistant a disparu ; pas encore d'image).
+- Reste : « Mach das » vu jusqu'à la carte « Ja » dans l'app montée (le banc lit les cas une fois sur deux) ; essai à voix réelle (aucun micro ici) ; jugement des images par CSS-BUERO et MA-TELEFON ; accord de S1, A5 et JUMEAU-1 sur les lignes touchées chez eux.
 
 
 ### T2 · ZWILLING-SMART-2
@@ -179,6 +184,32 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 5 | Un seul compte rendu : « Das hat der Zwilling heute allein erledigt », dans la liste commune, pour chaque profil ce qui le concerne, avec Rückgängig là où il existe. Tout ce qui est fait seul y est, quel que soit le moteur |
 | 6 | Le plan B suit le niveau réglé : 3 = carte « Ja » ; 4 = annoncé, puis fait, puis rendu compte. Niveau lu, jamais écrit |
 | 7 | Les pas prêts mais jamais lancés : la liste au Chef, avec pour chacun ce qui le lancerait ; rien n'est branché sans son mot |
+
+**T3, lot 3 · prêt le 24.12. à 18:44, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha c571cac634f, clé `zwilling:nacht_woche_1224` (éteinte ; ne compte que si `zwilling:nacht_probe_1224` est « an »), fiche `docs/schalter/zwilling-nacht-woche-1224.md`.
+- Lage, sous la phrase de demain : « In den 6 Tagen danach: 50 Ersatzpläne bereit, 8 Ausfälle von Hand zu regeln. » « Ansehen » : un jour par ligne (« Mo., 28.12. · 11 bereit · 2 von Hand ») ; seules les pannes sans solution entière sont nommées.
+- Même calcul : pour chaque jour, l'appel de demain (`probeRechnen` → SIMKERN) ; un essai tient l'égalité jour par jour.
+- Mesuré au banc dans l'app montée (monde inventé, `scripts/zwilling-nacht-1224/messen.mjs`) : 0,35 à 1,95 s de calcul par jour, dans le Worker, hors du fil de l'écran ; sept jours : environ 8,5 s. Pendant le calcul, aucune lecture ni écriture de plus sur le serveur pour lui (les appels vus sont ceux de l'app ouverte).
+- Essais : 50 dans `src/modules/zwillingNacht` (7 neufs). Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-woche.png`, `*-woche-zu.png`.
+- Pas fait : la semaine n'est pas gardée en mémoire de l'appareil (recalculée à chaque ouverture de la Lage) ; la prévision gardée pour T6 ; la nuit sur le serveur.
+
+**T3 · la maison quittée, prêt le 24.12. à 18:49, pas en ligne** — même branche, sha 4129f486c48, sous la clé `zwilling:nacht_probe_1224` (pas de clé neuve).
+- Quand une Unterkunft est supprimée (écran des maisons, après la confirmation) : la carte « Ersatzplan für Unterkunft … » dit les heures qui s'ouvrent et, par Schicht et par personne, « Bett suchen ». L'état est lu AVANT l'écriture (après, le moteur ne connaît plus la maison), la carte vient après l'écriture réussie. Même appel que la nuit.
+- Fichier d'un autre touché : une ligne dans `unterkunft/components/UnterkunftHaeuser.jsx`. Clé éteinte : rien n'est lu.
+- Essais : 53 dans le module ; avec les 48 fichiers d'essais qui regardent cet écran : 555 verts. Images : `bilder-ZWILLING-SMART-3/{1440,390}-hell-haus.png` (la porte est appelée comme l'écran le fait ; la suppression elle-même n'a pas été jouée dans l'app montée).
+- Pas fait : la fin d'un contrat (Vertrag beenden) et la fin d'une Zuordnung ne déclenchent pas la carte ; images sombres.
+
+**Lot 5 · prêt le 24.12. à 18:29, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha 033529f5762, clé `zwilling:autopilot_bericht_1224` (éteinte), fiche `docs/schalter/zwilling-autopilot-bericht-1224.md`.
+- Lage, sous la ligne des Ersatzpläne : « Der Zwilling hat heute 3 Schritte allein erledigt. 1 weiterer nach einem Ja. 1 ist angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 1 ist nicht gelungen. » « Ansehen » : chaque pas avec son heure et son résultat relu, l'annoncé d'abord avec l'heure de fin de l'Einspruch ; « Zur Steuerung » ouvre la Zwilling-Steuerung, où Rückgängig existe déjà.
+- Un seul compte : les traces de la ville (`ville-autopilot/spuren.js spurenVon`) par ses portes (`MOTOR_LESER`). Un essai tient l'égalité des nombres. Moteur du Netz et ordres des domaines sont dans la même liste.
+- Par profil : les ordres pour le Büro ; le Verlauf du Netz pour la Leitung seulement, et la ligne dit ce qui n'est pas lu. Lohn n'est jamais nommé.
+- Coût mesuré au banc (monde inventé, PGlite) : `zwilling_auftraege_lesen` 5 à 9 ms ; `netz_zwilling_verlauf` 170 à 440 ms, pour la Leitung seulement, une fois à l'ouverture de la Lage, après l'affichage. Aucune écriture.
+- Essais : 13 neufs ; avec les voisins (Lage, traces de la ville, registres des clés) 89 fichiers, 1244 verts. Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-bericht-{zu,offen}.png`.
+- Corrigé le 24.12. à 18:55 (sha 2dd4aae4f01) : joué dans l'app montée pour l'Einsatzleitung, le bouton « Zur Steuerung » ne menait nulle part (ce profil n'a pas cet écran). Il n'existe plus que pour la Leitung ; les autres lisent leur compte rendu (une lecture, 6 à 12 ms) avec « Nicht gelesen: Verlauf des Netzes (liest nur die Leitung). ». Image : `1440-hell-bericht-offen-einsatzleitung.png`.
+- Pas fait : Rückgängig directement dans la ligne (pour la Leitung il est dans la Steuerung, un clic ; **les autres profils n'ont aucun endroit pour dire non depuis cette ligne**) ; les journaux hors de ces deux portes (mails classés, cartes des domaines) ; le Büro voit tous les ordres que le serveur lui donne, pas seulement ceux de son Bereich.
+
+**Lot 6 · arrêté sur une décision (24.12., 18:33)** — le geste existe au registre (« Ersatz über die Ersatzkette einplanen », `pl.app.ersatzKette.ersatzSchichtUebernehmen`, `lib/vernetzung/wirkung/plan.js`) mais il est plafonné au niveau 1, motif écrit : « Lebt im Zustand des Planfensters; der Zwilling schreibt dort nie », sans exécuteur ni Rückgängig. Tant que ce plafond tient, le plan B ne part qu'après « Ja » (lots 2 et 2b), quel que soit le niveau réglé. Lever ce plafond est une décision du Chef, dans un fichier de JUMEAU-3 : question posée à COORD et à JUMEAU-3, rien n'est touché.
+
+**Lot 7 · fait (24.12., 18:33)** — la liste pour le Chef : `prets/AUTOPILOT-NIE-GESTARTET-1224.md`. Compté au registre réel : 1167 gestes ; 138 ont exécution et Rückgängig ; 18 ont un déclencheur ; 19 ne partent que comme suite ; **101 ne sont lancés par rien**. Ces nombres remplacent mon estimation de 17:38 (88 / environ 65). Rien n'est branché.
 ### T4 et T6 · ZWILLING-SMART-4
 État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
 

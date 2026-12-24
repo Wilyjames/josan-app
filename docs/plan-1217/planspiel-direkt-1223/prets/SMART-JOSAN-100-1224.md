@@ -121,7 +121,7 @@ Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, perso
 
 <!-- S1-ANFANG -->
 ## Part de S1 : tout Smart, demandé à Josan par une phrase (ordre du Chef, 24.12., 14:15)
-Lot bd70a9b8825 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
+Lot 344d0273cd6 (`c4/josan-fragen-1224`, zug28-stand-1708 réuni), dans « À poser ». Joué dans l'app montée, monde inventé complet, 184 phrases, 6 profils (Geschäftsführung, Einsatzleitung, Qualitätsmanagement, Teamleiter, Lohn, Administrator) et le téléphone du Mitarbeiter. Réponse en 0,13 s au milieu, 0,43 s pour 95 phrases sur 100. Pas essayé sur la vraie base.
 Sur les 138 phrases de départ : 72 n'étaient pas comprises ou répondaient à côté avant ce lot ; il en reste 7 (lignes « non » ci-dessous). Rien n'est ajouté en haut de l'écran, ni menu, ni navigation, ni droit.
 
 « Comprise » = Josan reconnaît la phrase. « Josan le fait » = il répond ou agit lui-même ; « dit où » = il ne le fait pas encore par une phrase, il dit où cela se fait et donne le bouton.
@@ -194,11 +194,12 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 |---|---|---|
 | Wily lit avec la voix d'homme de l'appareil quand il y en a une ; d'abord une voix locale ; jamais une voix de femme sans le dire | écrit, clé `josan:wily_stimme_1224` éteinte, à poser. Pas prouvé sur un vrai appareil (le genre se lit dans le nom de la voix) | 8314192ca97, `c4/fonctions-2-wily-stimme-1224` |
 | Échantillon à écouter | deux enregistrements de 13 s, voix « Thorsten » (Piper, données CC0) | `compte4/captures/fonctions-2/wily-voix-homme-thorsten-medium.mp3`, `-high.mp3` |
-| Notre propre voix d'homme, dans l'app | écrit, à poser (clé `josan:wily_stimme_1224` éteinte). Voix « Thorsten » 60 Mo gardée sur l'appareil après le premier « Vorlesen », moteur 15 Mo, sons 18 Mo. Banc (4 cœurs, sans fils parallèles) : premier mot après 1,3 à 1,8 s quand la voix est sur l'appareil ; 0 demande hors de la maison | ca5fa0dc257, `c4/fonctions-2-wily-thorsten-1224` ; son pris dans l'app : `compte4/captures/fonctions-2/wily-voix-homme-dans-l-app.mp3` |
+| Notre propre voix d'homme, dans l'app | écrit, à poser (clé `josan:wily_stimme_1224` éteinte). Voix « Thorsten » 33 Mo gardée sur l'appareil après le premier « Vorlesen » (code de SRV2), sons 18 Mo. Banc (4 cœurs, sans fils parallèles) : premier mot après 0,8 à 1,1 s, 0,4 à 0,5 s moteur chaud ; 0 demande hors de la maison | 383c9df8368, `c4/fonctions-2-wily-thorsten-1224` ; sons : `compte4/captures/fonctions-2/wily-voix-homme-dans-l-app.mp3`, `wily-willi-630.mp3` |
 | Licence | voix : CC0. espeak-ng (GPL-3) : programme à part, non modifié, dans son Worker, licence et source servies à côté — décidé par COORD (17:27) | `/stimme/LIZENZEN.txt` |
 | Temps avant que Wily parle, sur un téléphone lent | pas mesuré | — |
-| Le nom « Wily » dit par la voix | dit « Wiili » (i long) ; à décider : l'écrire « Willi » pour la voix seulement | — |
-| Charger la voix d'avance en Wi-Fi | pas fait : elle se charge au premier « Vorlesen » | — |
+| Le nom « Wily » dit par la voix | fait : écrit « Wily », dit « Willi » (i court) | 383c9df8368 |
+| Chargement de la voix | fait : seule en Wi-Fi, au câble, sur un ordinateur ; sinon proposée par un bouton qui dit la taille, jamais en silence. Pas prouvé sur un vrai téléphone (l'iPhone ne dit pas son réseau : il demande toujours) | d91e0d1d502 |
+| Page des licences | fait : `public/lizenzen.html`, lien « Lizenzen » en bas de « Mein Konto » | d91e0d1d502 |
 | Autres langues (fr, en, tr, pl, ro) : voix d'homme | pas fait ; la règle du choix vaut pour toutes les langues, les listes de noms sont surtout allemandes | — |
 
 
@@ -960,118 +961,117 @@ En plus des 17 lignes :
 - Teamleiter : ce profil lit le Wochenplan sans pouvoir y écrire, il n'a donc pas le champ de phrase. L'Einsatzleitung lit les leçons mais ne peut pas en écrire. Ce sont les droits d'aujourd'hui : au Chef de dire s'ils changent.
 <!-- A1-ENDE -->
 
-## N2 — chaque ordre jusqu'au bout, par profil (24.12., 18:10, branche @ 5f8fafe69)
+## N2 — chaque ordre jusqu'au bout, par profil (24.12., 19:00, branche c4/josan-auftraege-voll-1224)
 
 Banc : `scripts/josan-handeln-1223/bis-zum-ende.mjs`. Pour chaque ordre : la phrase, la carte, « Ja », comparaison de la base, « rückgängig », comparaison. Monde inventé, aucune vraie personne.
-Lettres : F fait (FR : défait ensuite par « Rückgängig ») · D fini dans le Planungsassistent (second « Ja » là-bas) · – refus dit avant le Ja (pas le droit) · A réponse (calcul) · S ouvre seulement un écran · M la donnée d'essai manque sur le banc · O/X/E/? pas abouti.
-ATTENTION : Chef, Einsatzleitung, Teamleiter, Verwaltung et QM sont rejoués sur l'état corrigé. Les autres lignes datent d'avant (Lohn, LN, PM : banc cassé ou en cours ; Statistik à Admin : monde d'essai abîmé par ma retouche, noms non reconnus) : elles seront remplacées quand le banc a fini.
+Lettres : F fait (FR : défait ensuite par « Rückgängig ») · D fini dans le plan · – refus dit avant le Ja (pas le droit) · A réponse (calcul) · S ouvre seulement un écran · M la donnée d'essai manque sur le banc · E erreur du banc.
+Les 15 profils du bureau sont tous rejoués sur l'état corrigé (17:33 à 18:46, 84 ordres chacun).
+
+**Un seul « Ja » dans Josan (rejoué à 18:50 en Einsatzleitung, app montée)** : « Plane … mit einer SA und zwei SI » → la Baustelle est posée ; « Kopiere … Montag auf Samstag » → le jour est copié, « Rückgängig » le défait ; « Füll die offenen Posten » → 9 postes inscrits ; « Kopiere die Woche … » → la semaine est copiée. « Such einen Ersatz … » : le plan demande encore « Bestätigte Schicht ändern? » ; la ligne sous le champ et la carte le disent, rien n'est annoncé comme fait.
+
+**Mitarbeiter** : ses 12 ordres à lui (krank, Urlaub, Material, Abweichung, Ist-Zeiten, Vorschuss, Tausch, Disposition …) : 10 exécutés dans la donnée, 2 où rien n'était ouvert (aucun Tankbeleg, tout déjà confirmé). Les 84 ordres du bureau dits dans son app : 8 recevaient une carte « Ja » puis un refus de la porte, 19 une carte « kann ich so noch nicht ». Réparé dans ce lot : un ordre du bureau est refusé avant tout « Ja », en une phrase qui dit ce qu'il peut faire lui-même (pas encore rejoué au banc).
 
 | Profil | Ordres | Exécutés (Ja → donnée vérifiée) | dont défaits par « Rückgängig » | Finis dans le Planungsassistent | Refus dit avant le Ja (pas le droit) | Réponse (calcul) | Ouvre un écran | Manque la donnée d'essai | Autre |
 |---|---|---|---|---|---|---|---|---|---|
 | Chef | 84 | 48 | 40 | 0 | 3 | 4 | 10 | 18 | 1 |
-| Admin | 84 | 41 | 34 | 0 | 1 | 4 | 10 | 27 | 1 |
+| Admin | 84 | 51 | 43 | 5 | 1 | 4 | 4 | 19 | 0 |
 | EL | 84 | 27 | 21 | 3 | 35 | 1 | 6 | 11 | 1 |
 | TL | 84 | 28 | 19 | 0 | 41 | 3 | 4 | 8 | 0 |
 | Verw | 84 | 24 | 18 | 0 | 48 | 0 | 4 | 8 | 0 |
 | Lohn | 84 | 20 | 15 | 0 | 49 | 1 | 4 | 10 | 0 |
 | LN | 84 | 25 | 16 | 0 | 50 | 1 | 3 | 5 | 0 |
-| PM | 82 | 0 | 0 | 0 | 0 | 34 | 3 | 7 | 38 |
+| PM | 84 | 26 | 18 | 0 | 49 | 1 | 3 | 5 | 0 |
 | QM | 84 | 22 | 15 | 0 | 49 | 3 | 4 | 5 | 1 |
-| Stat | 82 | 16 | 9 | 0 | 50 | 3 | 3 | 9 | 1 |
-| Mat | 82 | 10 | 6 | 0 | 56 | 2 | 3 | 10 | 1 |
-| Fuhr | 82 | 12 | 7 | 0 | 47 | 3 | 7 | 12 | 1 |
-| Kraft | 84 | 16 | 12 | 0 | 51 | 3 | 4 | 9 | 1 |
-| Unt | 84 | 17 | 13 | 0 | 53 | 2 | 3 | 8 | 1 |
-| FG | 84 | 15 | 11 | 0 | 50 | 3 | 7 | 8 | 1 |
+| Stat | 84 | 25 | 17 | 0 | 50 | 1 | 3 | 5 | 0 |
+| Mat | 84 | 21 | 16 | 0 | 56 | 0 | 3 | 4 | 0 |
+| Fuhr | 84 | 21 | 15 | 0 | 47 | 2 | 7 | 7 | 0 |
+| Kraft | 84 | 21 | 16 | 0 | 51 | 1 | 3 | 8 | 0 |
+| Unt | 84 | 20 | 16 | 1 | 54 | 0 | 3 | 5 | 1 |
+| FG | 84 | 17 | 13 | 2 | 51 | 1 | 6 | 6 | 1 |
 
 | Ordre | Chef | Admin | EL | TL | Verw | Lohn | LN | PM | QM | Stat | Mat | Fuhr | Kraft | Unt | FG |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| plan-a1 | S | S | D | M | M | M | M | M | M | M | M | M | M | M | M |
-| plan-a2 | S | S | D | S | S | S | S | S | S | S | S | S | S | S | S |
-| plan-a3 | FR | FR | FR | – | – | – | – | A | – | – | – | – | – | – | – |
-| plan-a4 | S | S | S | S | S | S | S | S | S | S | S | S | S | S | S |
-| plan-a5 | FR | M | FR | – | – | – | – | M | O | M | M | M | M | M | M |
-| plan-a6 | S | S | S | S | S | S | F0 | A | S | A | A | A | A | A | A |
-| plan-a7 | E | ? | E | FR | FR | FR | FR | A | FR | ? | ? | ? | ? | ? | ? |
-| plan-a8 | Fr? | Fr? | Fr? | FR | – | FR | – | M | FR | – | – | – | – | – | – |
-| plan-a9 | FR | M | FR | FR | Fr? | Fr? | FR | A | FR | – | – | – | – | M | M |
-| plan-a10 | S | S | D | S | S | S | S | S | S | S | S | S | S | S | S |
-| plan-a11 | M | M | M | – | – | – | – | A | – | – | – | – | – | – | – |
-| pers-a1 | FR | FR | FR | FR | FR | FR | FR | M | FR | M | M | M | FR | FR | FR |
-| pers-a2 | F0 | F0 | – | F0 | F0 | – | – | A | – | – | – | – | – | – | – |
-| pers-a3 | – | – | – | – | – | – | – | M | – | – | – | – | – | – | – |
-| pers-a4 | FR | M | FR | FR | FR | FR | FR | A | FR | – | – | – | – | – | – |
-| pers-a5 | FR | FR | – | – | FR | – | – | A | – | – | – | – | – | – | – |
-| pers-a6 | FR | M | – | – | FR | – | – | M | FR | – | – | – | – | – | – |
-| ln-a1 | FR | FR | – | Fr? | – | – | Fr? | A | – | – | – | – | – | – | – |
-| ln-a2 | M | M | M | M | M | M | M | A | – | – | – | M | M | – | – |
-| ln-a3 | FR | FR | – | FR | – | – | FR | A | – | – | – | – | – | – | – |
-| ln-a4 | FR | M | – | FR | – | – | FR | A | – | – | – | – | – | – | – |
-| ln-a5 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
-| ln-a6 | F | F | F0 | F0 | F | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
-| lohn-a1 | FR | FR | FR | – | – | FR | – | A | – | – | – | – | – | – | – |
-| lohn-a2 | M | M | – | – | – | M | – | A | – | – | – | – | M | – | – |
-| lohn-a3 | A | A | – | A | – | A | – | A | – | – | – | – | – | – | – |
-| lohn-a4 | M | M | – | – | – | M | – | A | – | – | – | – | – | – | – |
-| lohn-a5 | FR | M | – | – | – | FR | – | A | – | – | – | – | – | – | – |
-| lohn-a6 | M | M | – | – | – | M | – | A | – | – | – | – | – | – | – |
-| mat-a1 | FR | FR | FR | – | – | – | – | A | – | – | M | – | – | – | – |
-| mat-a2 | FR | FR | FR | – | – | – | – | A | – | – | M | – | – | – | – |
-| mat-a3 | M | M | M | – | – | – | – | A | – | – | M | – | – | – | – |
-| mat-a4 | FR | FR | FR | FR | FR | FR | FR | E | – | FR | FR | FR | FR | FR | FR |
-| fz-a1 | M | M | – | – | – | – | – | A | – | – | – | M | – | – | – |
-| fz-a2 | FR | FR | – | – | – | – | – | A | – | – | – | M | – | – | – |
-| fz-a3 | FR | FR | – | – | – | – | – | A | – | – | – | FR | – | – | – |
-| fz-a4 | S | S | S | – | – | – | – | A | – | – | – | S | – | – | S |
-| fz-a5 | A | A | A | – | – | – | – | A | A | – | – | A | A | – | A |
-| fuel-a1 | S | S | – | – | – | – | – | A | – | – | – | – | S | – | – |
-| fuel-a2 | FR | FR | – | – | – | – | – | A | – | – | – | – | FR | – | – |
-| fuel-a3 | M | M | – | – | – | – | – | A | – | – | – | – | M | – | – |
-| fuel-a4 | M | M | – | – | – | M | – | A | – | – | – | – | M | – | – |
-| unt-a1 | FR | M | FR | – | FR | – | – | A | – | – | – | – | – | M | – |
-| unt-a2 | FR | FR | FR | – | FR | – | – | A | – | – | – | – | – | FR | – |
+| plan-a1 | S | D | D | M | M | M | M | M | M | M | M | M | M | M | M |
+| plan-a2 | S | D | D | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a3 | FR | FR | FR | – | – | – | – | – | – | – | – | – | – | – | – |
+| plan-a4 | S | D | S | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a5 | FR | FR | FR | – | – | – | – | – | O | – | – | – | – | – | – |
+| plan-a6 | S | S | S | S | S | S | F0 | F0 | S | F0 | F0 | F0 | F0 | D | D |
+| plan-a7 | E | FR | E | FR | FR | FR | FR | FR | FR | FR | FR | A | FR | FR | FR |
+| plan-a8 | Fr? | Fr? | Fr? | FR | – | FR | – | – | FR | – | – | – | – | – | – |
+| plan-a9 | FR | FR | FR | FR | Fr? | Fr? | FR | FR | FR | FR | FR | FR | FR | X | X |
+| plan-a10 | S | D | D | S | S | S | S | S | S | S | S | S | S | S | S |
+| plan-a11 | M | M | M | – | – | – | – | – | – | – | – | – | – | – | – |
+| pers-a1 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| pers-a2 | F0 | F0 | – | F0 | F0 | – | – | – | – | – | – | – | – | – | – |
+| pers-a3 | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| pers-a4 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| pers-a5 | FR | FR | – | – | FR | – | – | – | – | – | – | – | – | – | – |
+| pers-a6 | FR | FR | – | – | FR | – | – | – | FR | – | – | – | – | – | – |
+| ln-a1 | FR | FR | – | Fr? | – | – | Fr? | – | – | – | – | – | – | – | – |
+| ln-a2 | M | M | M | M | M | M | M | – | – | – | – | M | M | – | – |
+| ln-a3 | FR | FR | – | FR | – | – | FR | – | – | – | – | – | – | – | – |
+| ln-a4 | FR | FR | – | FR | – | – | FR | – | – | – | – | – | – | – | – |
+| ln-a5 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| ln-a6 | F | F | F0 | F0 | F | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| lohn-a1 | FR | FR | FR | – | – | FR | – | – | – | – | – | – | – | – | – |
+| lohn-a2 | M | M | – | – | – | M | – | – | – | – | – | – | M | – | – |
+| lohn-a3 | A | A | – | A | – | A | – | – | – | – | – | – | – | – | – |
+| lohn-a4 | M | M | – | – | – | M | – | – | – | – | – | – | – | – | – |
+| lohn-a5 | FR | FR | – | – | – | FR | – | – | – | – | – | – | – | – | – |
+| lohn-a6 | M | M | – | – | – | M | – | – | – | – | – | – | – | – | – |
+| mat-a1 | FR | FR | FR | – | – | – | – | – | – | – | FR | – | – | – | – |
+| mat-a2 | FR | FR | FR | – | – | – | – | – | – | – | FR | – | – | – | – |
+| mat-a3 | M | M | M | – | – | – | – | – | – | – | M | – | – | – | – |
+| mat-a4 | FR | FR | FR | FR | FR | FR | FR | FR | – | FR | FR | FR | FR | FR | FR |
+| fz-a1 | M | M | – | – | – | – | – | – | – | – | – | M | – | – | – |
+| fz-a2 | FR | FR | – | – | – | – | – | – | – | – | – | FR | – | – | – |
+| fz-a3 | FR | FR | – | – | – | – | – | – | – | – | – | FR | – | – | – |
+| fz-a4 | S | D | S | – | – | – | – | – | – | – | – | S | – | – | D |
+| fz-a5 | A | A | A | – | – | – | – | – | A | – | – | A | A | – | A |
+| fuel-a1 | S | FR | – | – | – | – | – | – | – | – | – | – | FR | – | – |
+| fuel-a2 | FR | FR | – | – | – | – | – | – | – | – | – | – | FR | – | – |
+| fuel-a3 | M | M | – | – | – | – | – | – | – | – | – | – | M | – | – |
+| fuel-a4 | M | M | – | – | – | M | – | – | – | – | – | – | M | – | – |
+| unt-a1 | FR | FR | FR | – | FR | – | – | – | – | – | – | – | – | FR | – |
+| unt-a2 | FR | FR | FR | – | FR | – | – | – | – | – | – | – | – | FR | – |
 | unt-a3 | M | M | M | M | M | – | – | M | M | M | – | – | – | M | M |
-| unt-a4 | FR | FR | M | – | FR | – | – | A | – | – | – | – | – | FR | – |
-| fg-a1 | S | S | S | – | – | – | – | A | – | – | – | S | – | – | S |
-| fg-a2 | M | M | M | – | – | – | – | E | – | – | – | M | – | – | M |
-| fg-a3 | S | S | S | – | – | – | – | E | – | – | – | S | – | – | S |
-| fg-a4 | S | S | S | – | – | – | – | E | – | – | – | S | – | – | S |
-| wi-a1 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
-| wi-a2 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
-| wi-a3 | M | M | M | M | M | – | – | E | M | M | – | – | – | M | M |
-| wi-a4 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
-| wi-a5 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
-| pro-a1 | A | A | – | A | – | – | A | E | A | A | – | – | – | – | – |
-| pro-a2 | FR | FR | – | – | – | – | – | E | – | Fr? | – | – | – | – | – |
-| pro-a3 | FR | FR | – | – | – | – | – | E | – | FR | – | – | – | – | – |
-| pro-a4 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | Fr? | – | – | – | – | – |
-| pro-a5 | FR | FR | – | – | – | – | – | E | – | – | – | – | – | – | – |
-| qm-a1 | F | F | F | F | F | F | F | E | F | F | F | F | F | F | F |
-| qm-a2 | FR | FR | FR | FR | – | – | – | E | FR | – | – | – | – | – | – |
-| qm-a3 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | – | – | – | – | – | – |
-| qm-a4 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | E | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
-| qm-a5 | M | M | – | M | – | – | – | E | – | – | – | – | – | – | – |
-| qm-a6 | FR | FR | – | Fr? | – | – | Fr? | E | Fr? | Fr? | – | – | – | – | – |
-| koo-a1 | FR | FR | FR | FR | FR | FR | FR | E | – | FR | FR | FR | FR | FR | FR |
-| koo-a2 | M | M | M | M | M | M | M | E | M | M | M | M | M | M | M |
-| koo-a3 | M | M | M | M | M | M | M | E | M | M | M | M | M | M | M |
-| koo-a4 | FR | FR | FR | FR | FR | M | FR | E | FR | FR | FR | FR | FR | FR | FR |
-| koo-a5 | FR | FR | – | FR | – | – | – | E | – | – | – | – | – | – | – |
-| kom-a1 | FR | FR | FR | FR | FR | FR | FR | E | FR | FR | FR | FR | FR | FR | FR |
-| kom-a2 | F | M | F | – | – | – | – | E | – | – | – | – | – | – | – |
-| kom-a3 | FR | FR | FR | FR | FR | FR | FR | E | FR | M | M | M | FR | FR | FR |
-| kom-a4 | FR | FR | FR | FR | FR | FR | FR | E | FR | M | M | M | FR | FR | FR |
-| dok-a1 | M | M | M | M | M | M | M | E | – | – | – | M | M | – | – |
-| dok-a2 | F | F | – | – | – | – | – | E | – | – | – | F | – | – | – |
-| dok-a3 | A | A | – | A | – | – | – | E | A | A | A | A | A | A | A |
-| sys-a1 | M | M | – | – | M | – | – | E | – | – | – | – | – | – | – |
-| sys-a2 | – | FR | – | – | – | – | – | E | – | – | – | – | – | – | – |
-| sys-a3 | – | M | – | – | – | – | – | E | – | – | – | – | – | – | – |
-| sys-a4 | M | M | M | – | – | – | – | E | – | – | – | – | – | – | – |
-| grp-1 | FR | FR | FR | FR | FR | FR | FR |   | FR |   |   |   | FR | FR | FR |
-| grp-2 | FR | FR | FR | FR | FR | FR | FR |   | FR |   |   |   | FR | FR | FR |
-
-Pourquoi pas (mes domaines) :
-- plan-a4 (offene Posten) : le Planungsassistent propose ligne par ligne ; plan-a6 (Ersatz) : « Ersetzen » là-bas n'écrit rien sur le banc, à voir. Un seul « Ja » dans la conversation pour ces ordres : à faire (portes du Wochenplan).
-- M : ln-a2, dok-a1 (aucun scan sans Baustelle dans le monde), qm-a5 (aucun Vorfall), sys-a1 (pas d'e-mail), sys-a4 (pas de nom inconnu), unt-a3, wi-a3 (règle des Fahrtkosten absente), koo-a2, koo-a3 (les deux tâches d'essai ne sont pas vues).
-- S aux autres fenêtres : plan-a9 Krankmeldung, pers-a4 Urlaub (A6) ; fuel-a1, fz-a4 (A4) ; fg-a1, fg-a3, fg-a4 (A5).
+| unt-a4 | FR | FR | M | – | FR | – | – | – | – | – | – | – | – | FR | – |
+| fg-a1 | S | S | S | – | – | – | – | – | – | – | – | S | – | – | S |
+| fg-a2 | M | M | M | – | – | – | – | – | – | – | – | M | – | – | M |
+| fg-a3 | S | S | S | – | – | – | – | – | – | – | – | S | – | – | S |
+| fg-a4 | S | S | S | – | – | – | – | – | – | – | – | S | – | – | S |
+| wi-a1 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| wi-a2 | FR | FR | – | – | – | – | – | – | – | FR | – | – | – | – | – |
+| wi-a3 | M | M | M | M | M | – | – | M | M | M | – | – | – | M | M |
+| wi-a4 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| wi-a5 | FR | FR | – | – | – | – | – | FR | – | FR | – | – | – | – | – |
+| pro-a1 | A | A | – | A | – | – | A | A | A | A | – | – | – | – | – |
+| pro-a2 | FR | FR | – | – | – | – | – | FR | – | Fr? | – | – | – | – | – |
+| pro-a3 | FR | FR | – | – | – | – | – | FR | – | FR | – | – | – | – | – |
+| pro-a4 | FR | FR | – | Fr? | – | – | Fr? | Fr? | Fr? | Fr? | – | – | – | – | – |
+| pro-a5 | FR | FR | – | – | – | – | – | FR | – | – | – | – | – | – | – |
+| qm-a1 | F | F | F | F | F | F | F | F | F | F | F | F | F | F | F |
+| qm-a2 | FR | FR | FR | FR | – | – | – | – | FR | – | – | – | – | – | – |
+| qm-a3 | FR | FR | – | Fr? | – | – | Fr? | Fr? | Fr? | – | – | – | – | – | – |
+| qm-a4 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 | F0 |
+| qm-a5 | M | M | – | M | – | – | – | – | – | – | – | – | – | – | – |
+| qm-a6 | FR | FR | – | Fr? | – | – | Fr? | Fr? | Fr? | Fr? | – | – | – | – | – |
+| koo-a1 | FR | FR | FR | FR | FR | FR | FR | FR | – | FR | FR | FR | FR | FR | FR |
+| koo-a2 | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+| koo-a3 | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+| koo-a4 | FR | FR | FR | FR | FR | M | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| koo-a5 | FR | FR | – | FR | – | – | – | – | – | – | – | – | – | – | – |
+| kom-a1 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| kom-a2 | F | F | F | – | – | – | – | – | – | – | – | – | – | – | – |
+| kom-a3 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| kom-a4 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| dok-a1 | M | M | M | M | M | M | M | – | – | – | – | M | M | – | – |
+| dok-a2 | F | F | – | – | – | – | – | – | – | – | – | F | – | – | – |
+| dok-a3 | A | A | – | A | – | – | – | – | A | – | – | – | – | – | – |
+| sys-a1 | M | M | – | – | M | – | – | – | – | – | – | – | – | – | – |
+| sys-a2 | – | FR | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| sys-a3 | – | M | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| sys-a4 | M | M | M | – | – | – | – | – | – | – | – | – | – | – | – |
+| grp-1 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |
+| grp-2 | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR | FR |

@@ -1,4 +1,4 @@
-# MA-TELEFON : reprise (24.12.2026, 18:10)
+# MA-TELEFON : reprise (24.12.2026, 18:50)
 
 ## Mission
 Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G, coupures. Coordination et mise en ligne : COORD.
@@ -18,7 +18,10 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-bester-plan-b-1224 | b4d287022b9 | repris par FONCTIONS-1 (5f92d6ed473) : ne plus poser |
 | c4/ma-premium-telefon-1224 | f20d38b26cf | dans zug28 : huit écrans refaits au téléphone |
 | c4/ma-wily-telefon-1224 | 8c82df28105 | contenu dans la suivante |
-| c4/ma-tasten-telefon-1224 | 1d46a88b613 | « À poser » : Wily au téléphone, micro, « Folgen », Anträge, Neue Baustelle |
+| c4/ma-tasten-telefon-1224 | 1d46a88b613 | dans zug30 : Wily au téléphone, micro, « Folgen », Anträge, Neue Baustelle |
+| c4/ma-tasten2-telefon-1224 | 4f85e6e706f | « À poser » : « Drei Pläne », sur smart-4 |
+| c4/ma-fenster-telefon-1224 | 7029245b3e8 | « À poser » : Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit, connexion ; sur zug30-stand-1805 |
+| c4/ma-ln-ruecklauf-telefon-1224 | 2f4a1f21973 | « À poser » : carte « Rücklauf », sur jumeau3-ln-ruecklauf-karte |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -28,8 +31,8 @@ Les pages qui ne sont pas des feuilles (Tausch, Vorschuss, Chat, formulaires du 
 Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d7121d. Aucun fichier commun.
 
 ## Reste
-1. La ville calme de LOTS-VILLE au téléphone (images chez lui).
-2. Fenêtres et sous-onglets un par un, puis les autres profils du bureau.
+1. « Folgen » dans Fuhrpark, Unterkunft et Rückmeldung au téléphone.
+2. Fenêtres et sous-onglets : chefin fait (390 clair et sombre) ; les autres profils du bureau.
 3. Chaque écran neuf avant sa clé (ordre du Chef, 15:45 et 17:33) : tableau prets/PREMIUM-PRUEFUNG-1224.md, part « Telefon ».
 
 ## Pièges

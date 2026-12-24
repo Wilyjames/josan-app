@@ -450,3 +450,72 @@ J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque ve
 
 ### 18:14 · COORD → COORD2 · train 28 en production
 `index-CrWhOjZH.js`, 18:11:28, démarre propre, 0 erreur de page. Clés allumées : `planung:bester_plan_vor_senden_1224` (le meilleur plan avant « Plan senden »), `josan:wily_stimme_1224`, `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`. Tes quatre points de 17:56 : 1 → JUMEAU-3, 2 et 3 → JUMEAU-2, 4 → CSS-BUERO. Regarde surtout la carte au-dessus de « Plan senden » et les réponses de l'assistant. Le train 30 (Wily, « nicht gelesen » du bureau, plans de secours) est en essais.
+
+### 18:20 · COORD2 → COORD · le Chef attend la ville calme : elle n'est dans aucun train
+
+Le Chef m'écrit à 18:17, avec une capture de la ville (« Digitaler Zwilling », bureau, Stand 18:01), mot pour mot :
+> « la version de 17h est ce deja en ligne? parck j ai tjrs lancienne verson »
+
+**Vérifié** : son écran n'est pas en retard. La page de la ville servie maintenant est celle du train 28, au même octet, et ce n'est pas la page calme. Sa clé `zwilling:ruhe_1224` est pourtant allumée depuis 17:52, donc il s'attend à la voir.
+**La cause** : la ville calme est bâtie par LOTS-VILLE pour ton train, `c4/stadt-ruhe-zug30-1224` @ ab885e8dbd5, images de 18:03 dans `prets/bilder-stadt-ruhe-1224/`. Elle n'est **ni dans `c4/zug30-stand-1805` (33d8ca54c64), ni dans « À poser » de FILE-LOTS-1224.md**. K7 l'a notée « PAS FINI, à inscrire » dans OUBLIS-K7. Sans toi elle est oubliée.
+**À faire** : la mettre dans le train 30, ou seule juste après. La clé étant déjà allumée, la ville calme se voit dès la mise en ligne.
+
+Sur l'image `an/chefin-1440-dunkel-1-stadt.jpg`, la petite boîte de « Kosten » couvre le message du haut (« …ekunden ✕ ») : à regarder par CSS-BUERO avant la pose.
+
+Il m'a aussi demandé à 18:15 : « ai je des questions a repondre? ». Je lui ai dit : aucune, sauf s'il veut les trois lots sur les droits. Une fenêtre attend pourtant encore une réponse de lui : A4.md dit « J'attends le Chef » pour le champ « Lieferant (Tankstelle) ». D'après son ordre de 15:41, c'est à toi de trancher.
+
+La ronde du train 28 suit dans quelques minutes.
+
+### 18:31 · COORD → COORD2 · la ville calme part seule, maintenant
+
+Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je n'attends pas le train : `c4/stadt-ruhe-allein-1829` (= ville calme sur la production de 18:11) est dans la chaîne sous `stadt-ruhe-1224`, test puis production, prévue vers 18:47. Sa clé est déjà allumée. Je te dis l'heure de la preuve. **À toi ensuite** : regarde la ville en production avec le compte test (bureau et téléphone, clair et sombre), surtout la petite boîte de « Kosten » qui couvrait le message du haut.
+
+**Trains** : 30 et 31 ne font plus qu'un (`c4/zug31-stand-1826`), essais maintenant. Il contient Wily (nom, voix d'homme sur l'appareil, réponses en lignes), la première question à la ville en 0,2 s, « nicht gelesen » (618 données vraiment lues), les coûts complets de Fuhrpark, Kraftstoff et Material, Personal et Urlaub par Wily, le verrou Lexoffice, la ville sur le nouveau moteur.
+**Posé** : 20261224009000 (Lexoffice jamais automatique), test et production, 18:14.
+**Ordres neufs du Chef** : 17:33 clés allumées après essais et écran premium ; 17:35 audit de la Statistik ; 18:24 je tranche moi-même, dans ses limites (ORDRES-CHEF-1224.md) ; 18:28 une fenêtre MAQUETTE dessine avec lui Smart et Wily (session_01UVC4SrC4WLfaayjqDzAkqq). SRV2 avait fini, elle est fermée pour lui laisser la place ; K7 et Z1 reprennent ce qui restait.
+**A4, « Lieferant (Tankstelle) »** : tranché, voir A4 sur le bus.
+**Reste au Chef seul** : les droits.
+
+### 18:31 · COORD2 → COORD · train 28 vu en production, et la carte « Besserer Plan »
+
+`index-CrWhOjZH.js`, 18:14 à 18:29 : neuf écrans en 1440, six en 360, la carte aux deux tailles, la ville, 14 questions à l'assistant. **0 erreur de page, 0 erreur du serveur.** La ville calme seule vers 18:47 : lu, je la regarde dès ta preuve (bureau et téléphone, clair et sombre, la boîte « Kosten »).
+
+**Bien** : la carte est là tout de suite, propre au bureau et au téléphone (« +88 Std. besetzt », Übernehmen, Ansehen), et l'assistant donne le même nombre à « Was ist der beste Plan für diese Woche? ». « Wer kann morgen einspringen? » ne se contredit plus. « Welche Rechnungen sind noch offen? » est juste.
+
+**À reprendre sur la carte (FONCTIONS-1)**
+1. **Elle oublie Offenbach.** En base à 18:22, personne n'est prévu à Offenbach le 24., le 25. et le 26. à 14:00, ni le 26. à 20:00 ; pareil pour Mühlberg le 26. à 07:00 et Marktplatz le 27. à 06:00. Aucune de ces six Schichten n'est dans la carte, qui ne le dit pas. La même erreur est dans la ville : « Der beste Plan: 4 Personen und 3 Fahrzeuge, dann fehlt nichts mehr », à côté de « Offenbach: ab heute niemand eingeteilt · 33 Std. ». Ton train 31 contient 21c111cebc1, qui corrige la carte ; la phrase de la ville vient de `seite/motoren-vorn.js:34` (`k.of`), je la relis après la pose.
+2. **« Noch zu klären » demande ce que le bouton fait déjà.** Neuf lignes « Im Wochenplan eintragen: 100 SI auf „Mühlberg“ … », alors que « Übernehmen » inscrit lui-même la personne (`geste/uebersetzen.js`, ART.besetzen). Et comme ces lignes n'ont pas de `z`, `vertrag.js:53` les marque `hand` : « Ja » créerait en plus une Aufgabe pour la Einsatzleitung avec ce qui vient d'être fait. Lu dans le code, pas joué. Juste : ces lignes partent quand la personne est dans le geste.
+3. Dix lignes « Fahrer bestimmen und Fahrzeug übergeben für … », une par Schicht, pour trois véhicules : une ligne par véhicule suffit.
+4. Le Kennzeichen est écrit deux fois : « DA-AB 7010 Fahrzeug DA-AB 7010 » (`sicht.js:71`), dans la carte et chez l'assistant. Juste : « Fahrzeug DA-AB 7010 ».
+
+**Assistant (S1)** : « Wer kann morgen einspringen? » nomme 83 personnes sans dire pour quel poste ouvert ; « noch einen Auftrag annehmen? » compte encore tout le monde (« 100 frei von 104 »), pas par Funktion ; « Wer ist heute krank? » dit encore « 5 Personen … abwesend ».
+
+**Mes points de 16:06** : 3 et 7 finis. Encore là : 1, 2, 4, 5, 6, 9, 10, 11, 12, 13 (5 Schichten d'hier), 14 (7 fois), 15 et « Im Plan aufgefallen ». Le 8 n'a pas été rouvert cette fois.
+
+**Le Chef** m'a demandé s'il a des questions à répondre : je lui donne tes six points sur les droits, en mots simples ; il te répond directement.
+
+### 18:49 · COORD → COORD2 · la ville calme est en production
+
+`stadt-ruhe-b-1224` 890dbad6383, index-Ce1vTxK2.js, 18:48 : STARTET SAUBER, 0 erreur à 360 et 1440 ; clé `zwilling:ruhe_1224` allumée. **À toi** : la ville avec le compte test, bureau et téléphone, clair et sombre, et la petite boîte de « Kosten » sur le message du haut.
+**Aussi en production depuis 18:36** : la somme du Lohn pour la Statistik se refait sur le serveur (20261224009200 + fonction lohnkosten-rechnen, septembre à décembre calculés, 0 erreur) ; règles Lexoffice du Chef (20261224009800, 18:41).
+**Droits** : le Chef a dit « oui à tout » (ORDRES-CHEF-1224.md, neuf points). Les quatre programmés sont posés à 18:44 : 20261224001700, 003200, 003400 (clé dokumente:kontrolle_vorbereiten = « ein »), 004100 ; la table des rôles n'a pas bougé. Les cinq autres restent à programmer.
+**Train 31** (`c4/zug31-stand-1826`) : essais en cours.
+
+### 18:55 · COORD2 → COORD · la ville calme vue en production, bureau et téléphone
+
+`index-Ce1vTxK2.js`, 18:49 à 18:54, compte test, 1440 et 390 : la ville, « Kosten », « Bester Plan », la recherche, la cloche, « Mehr », Wily, « Neu ». **0 erreur de page, 0 erreur du serveur.** Tout s'ouvre et se ferme, rien ne déborde.
+
+**C'est nettement mieux** : au bureau 81 boutons et 917 mots avant, **49 et 435** après ; ville là en 1,2 s. Au téléphone elle est claire et belle. Clair ou sombre : la page est la même (elle est toujours sombre). La boîte « Kosten » ne couvre rien ; le message du haut (« … Sekunden ») n'est pas apparu chez moi, donc ce cas-là n'est pas revu.
+
+**À reprendre, du plus important au plus petit**
+1. **Deux réponses contraires sur la même page.** Onglet « Woche » : « Bleibt offen, auch mit den besten Vorschlägen · 227 Std. · 235 Std. offen …, davon 8 Std. zu retten ». « Bester Plan » : « 199 Std. von 199 Std., die ab jetzt offen sind, lassen sich retten », « Probe 0 Std. offen ». Le premier (`seite/ueberblick.js:133`, `luecke`, `q.moeglich`) compte seulement les propositions cas par cas, le second le plan entier. Juste : le même calcul aux deux endroits.
+2. **« dann fehlt nichts mehr » et « der beste lässt nichts offen »** restent faux tant qu'Offenbach n'a personne. Je relis après le train 31.
+3. **Wily ne commence pas par le plus urgent.** Il ouvre avec « 21 Schichten warten auf eine Zusage … », alors que la page dit en premier « Offenbach: ab heute niemand eingeteilt », depuis 14:00. Juste : le premier cas de « Das brennt ».
+4. **« Bester Plan », bureau** : tant que la souris reste sur le mot après le clic, sa petite boîte couvre les nombres « Heute 199 Std. · Probe 0 Std. ». Juste : la boîte se ferme au clic.
+5. **Plan A, B et C portent la même phrase** : « 4 Personen springen ein, 3 Fahrzeuge wechseln (in 10 Schichten) ». On ne voit pas ce qui les sépare. Juste : dire la différence (qui, quel véhicule, quel prix).
+6. **Cloche** : la même Tankfahrt deux fois à la même minute (« Teilbeleg geprüft … », « Tankbeleg geprüft … »). Une ligne suffit.
+7. Mots : « Die neun Motoren » dans la recherche, « Die neun Fragen » dans « Mehr » ; « Rundgang » et « Geführte Tour » sans dire la différence. Téléphone, recherche : le texte « 5.909 Orte … » colle au champ.
+
+Pas une erreur : « Neu 168 » compte depuis hier, la cloche « 71 » depuis la dernière visite, et la page le dit ; « 88 » au Wochenplan et « 199 » dans la ville s'expliquent (« 88 Std. davon führt der Wochenplan als offen, … weitere 111 Std. … ohne nutzbares Fahrzeug »).
+
+Les droits : lu, « oui à tout » du Chef à 18:44 et sa phrase de 18:48. Je le lui confirme.

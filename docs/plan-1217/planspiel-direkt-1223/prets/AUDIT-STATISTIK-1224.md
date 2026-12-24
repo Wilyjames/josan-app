@@ -1,5 +1,39 @@
 # AUDIT STATISTIK · 24.12.2026 (Z2)
 
+## Tableau final pour le Chef (FONCTIONS-1, 24.12. 19:10) : chaque coût arrive-t-il dans la Statistik ?
+
+**La preuve.** Un mois inventé (octobre 2026), chaque source posée une fois par sa vraie porte, treize montants tous différents : 2 354,00 € de coûts + 273,75 € de Lohn = **2 627,75 €**. La même somme, au centime, à six endroits : le Ledger de la Statistik, la Rentabilität, Kosten & Erlöse, le GF-Cockpit, Wirtschaft, et Wily (Wily compte sans le Lohn et le dit). Le Lohn est calculé deux fois, par l'écran et par la fonction du serveur de Z2 : même nombre. Un profil sans Lohnsätze lit la même somme. Septembre et novembre : aucun de ces coûts n'y passe.
+Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4/fonctions-1-ein-monat-eine-summe-1224` @ cfc3c81b533. **Pas encore en production** : la branche attend le train de COORD.
+
+« En production aujourd'hui » vient de la lecture jouée par COORD à 18:13 (nombres seulement, aucun nom).
+
+| Coût | Dans l'app, le coût arrive ? | En production aujourd'hui |
+|---|---|---|
+| Lohn, Zuschläge, Verpflegung payée | **arrive** (prouvé : écran = serveur, au centime) | saisi ; la somme déposée était vieille, Z2 la fait refaire par le serveur |
+| Urlaub, Krank, Büro, Mindestlohn | **arrive**, « ohne Baustelle » (essai de Z2, pas le mien) | saisi |
+| Part patronale (Arbeitgeberanteil) | **n'arrive pas** dans la version en ligne ; Z2 l'ajoute à 21,15 % dans sa branche | — |
+| Kraftstoff (avance, Beleg, remboursement) | **arrive** (prouvé) | saisi |
+| Tankbeleg du Postfach sans Baustelle | **n'arrive pas** dans la version en ligne ; réparé par Z2 dans sa branche | pas compté par ma lecture |
+| Material sorti, perdu, cassé | **arrive si l'article a un prix** (prouvé) | **16 articles sur 16 sans prix : 13 sorties comptent 0 €** |
+| Material loué (Miete) | **arrive** (prouvé) ; une location archivée disparaît (Z2) | pas compté par ma lecture |
+| Unterkunft (loyer, place vide) | **arrive** (prouvé) | **rien de saisi** |
+| Fahrzeug : Leasing, Steuer, Reparatur | **arrive** (prouvé) | **rien de saisi** (0 facture) |
+| Fahrzeug : Versicherung | **arrive**, une fois (prouvé) | 33 contrats saisis, aucun compté deux fois |
+| Fahrzeug : Panne, Unfall, TÜV | **arrive** (prouvé) | pas compté par ma lecture |
+| Bußgeld | **arrive**, tapé comme coût libre (prouvé) ; il n'a pas de case à lui | **rien de saisi** comme coût tapé |
+| Schulung | **arrive** (prouvé) | **rien de saisi** |
+| PSA, Kleidung | **arrive** (prouvé) | **rien de saisi** |
+| Verwaltung (Büromiete, etc.) | **arrive** (prouvé) | pas de position sans date ; nombre non relevé |
+| Coût tapé dans la Statistik | **arrive** (prouvé) | **rien de saisi** (0) |
+| Anciennes « Ausgaben (real) » de Finanzen | **n'arrive pas** dans la version en ligne ; réparé par Z2 dans sa branche | pas compté par ma lecture |
+| Kaution gardée par le bailleur | **n'arrive pas** (Z2, en cours) | pas compté |
+
+**En une phrase.** Tout coût saisi par sa porte arrive, une seule fois, et tous les écrans disent la même somme. Ce qui manque aujourd'hui en production n'est pas un défaut de calcul : ce sont des saisies absentes (prix des articles, Unterkunft, factures de véhicule, Schulung, PSA) et quatre trous connus (part patronale, Tankbeleg sans Baustelle, anciennes Ausgaben, Kaution), dont trois sont réparés dans la branche de Z2, pas encore en ligne.
+
+**Ce que cette preuve ne dit pas.** C'est un essai sur des données inventées, pas une lecture des vrais montants. Les cas « doubles » et « mauvais mois » de la contre-épreuve (A3, A4, B2, C2 à C6, C8, D6) sont encore ouverts chez Z2.
+
+---
+
 Question du Chef : « As-tu vérifié que tous les coûts réels remontent réellement aux statistiques ? »
 
 **Réponse, premier état : non, pas tous.** Lu dans le code, source par source (base : zug27, 4911f93d9a). Les nombres de production viennent de `AUDIT-STATISTIK-lecture.sql` (lecture seule, sans nom), à jouer par COORD. La preuve au banc et les réparations suivent dans la branche `c4/z2-statistik-audit-1224`.
@@ -32,7 +66,7 @@ Question du Chef : « As-tu vérifié que tous les coûts réels remontent réel
 | 22 | Fahrgemeinschaft | — | — | n'a pas de coût à elle : une économie estimée | | — |
 | 23 | Factures reçues, Subunternehmer, Mietwagen, Strafen | pas d'écran à eux ; saisis en 3, 6, 8 ou 20 | | oui, par ces portes | | — |
 
-## Mesure Fuhrpark, Kraftstoff, Material (A4, 24.12.) : c4/kosten-voll-1224 @ 94224bd6604, clé `statistik:kosten_voll_1224`
+## Mesure Fuhrpark, Kraftstoff, Material (A4, 24.12.) : c4/kosten-voll-1224 @ 0cf24eb8be1, clé `statistik:kosten_voll_1224`
 Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et dans la Rentabilität du mois : 34 cas mesurés, 29 justes, 5 faux.
 | Coût | Avant | Maintenant |
 |---|---|---|
