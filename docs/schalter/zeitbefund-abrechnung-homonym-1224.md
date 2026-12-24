@@ -26,5 +26,5 @@ Quand on veut ; seuls les décomptes faits après l'allumage changent.
 ## Banc
 `src/modules/zeitbefund/__tests__/abrechnung-homonym-1224.test.js`.
 
-## Revenir
+## Revenir (retour)
 Retirer la clé.
