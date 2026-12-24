@@ -9,6 +9,8 @@ if (arg("vergleich")) {
     console.log(`${k}\t${x.hoehe} → ${y.hoehe}`);
     const neu = y.boxen.filter((q) => !x.boxen.some((p) => p.wer === q.wer)); for (const q of neu) console.log(`   boîte neuve  ${q.wer}  ${q.sicht} / ${q.ganz}`);
     for (const q of x.boxen.filter((p) => !y.boxen.some((r) => r.wer === p.wer))) console.log(`   boîte partie ${q.wer}  ${q.sicht} / ${q.ganz}`);
+    for (const q of (y.mehr || []).filter((m) => !(x.mehr || []).includes(m))) console.log(`   bouton neuf  ${q}`);
+    for (const [n, o] of Object.entries(x.zeilen || {})) if (n in y.zeilen && y.zeilen[n] < o) console.log(`   moins de lignes ${n}  ${o} → ${y.zeilen[n]}`);
     for (const [n, o] of Object.entries(x.anker)) { if (!(n in y.anker)) { if (arg("alles")) console.log(`   partie       ${n} (${o})`); } else if (y.anker[n] - o > Number(arg("ab", 400))) console.log(`   descendue    ${n}  ${o} → ${y.anker[n]}`); } }
   process.exit(0);
 }
@@ -26,7 +28,10 @@ for (const breite of breiten) {
         const name = (e) => { const a = e.closest("[data-anker]"); return (a ? `[${a.dataset.anker}] ` : "") + e.tagName.toLowerCase() + "." + String(e.className?.baseVal ?? e.className).trim().split(/\s+/).slice(0, 3).join("."); };
         for (const e of document.querySelectorAll(".content [data-anker],main [data-anker]")) if (e.checkVisibility() && !(e.dataset.anker in anker)) anker[e.dataset.anker] = oben(e);
         for (const e of document.querySelectorAll(".content *,main *")) if (e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 60 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.checkVisibility() && !boxen.some((q) => q.wer === name(e))) boxen.push({ wer: name(e), sicht: e.clientHeight, ganz: e.scrollHeight });
-        return { hoehe: document.documentElement.scrollHeight, anker, boxen }; });
+        // ce qui se voit de chaque liste (lignes posées, pas seulement en vue) et les boutons qui en cachent une partie
+        const zeilen = {}, mehr = []; for (const e of document.querySelectorAll(".content :is(ul,ol,tbody),.content :is(.kf-liste,.v2t-karten)")) if (e.checkVisibility()) { const n = [...e.children].filter((c) => c.checkVisibility()).length, k = name(e); if (n > 3 && !(k in zeilen)) zeilen[k] = n; }
+        for (const e of document.querySelectorAll(".content :is(button,summary)")) { const w = (e.innerText || "").replace(/\s+/g, " ").trim(); if (/^(alle|mehr|weitere|noch|\+ ?\d)\b.*(zeigen|anzeigen|\d)/i.test(w) && w.length < 70 && e.checkVisibility()) mehr.push(name(e) + " « " + w.replace(/\d+/g, "n") + " »"); }
+        return { zeilen, mehr: [...new Set(mehr)], hoehe: document.documentElement.scrollHeight, anker, boxen }; });
       if (arg("bild")) { fs.mkdirSync(arg("bild"), { recursive: true }); await page.screenshot({ path: path.join(arg("bild"), `${profil}-${seite.replace(/\W/g, "_")}-${breite}.jpg`), type: "jpeg", quality: 60, fullPage: true, clip: { x: 0, y: 0, width: breite, height: Math.min(aus[k].hoehe, 5000) } }); }
     } catch (e) { aus[k] = { fehler: String(e.message).split("\n")[0].slice(0, 200) }; }
     process.stderr.write(`${k} ${aus[k].hoehe || aus[k].fehler}\n`); fs.writeFileSync(arg("aus"), JSON.stringify(aus)); }

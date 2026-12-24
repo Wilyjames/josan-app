@@ -7,7 +7,7 @@
 //  stockage : l'index des dossiers lui est remis (`eintraege`), le calcul est
 //  `tafel()` (wochenplanBindung.js).
 // ============================================================
-import { zahlOderStrich, oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { zahlOderStrich, oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
@@ -17,8 +17,6 @@ import { AUFGABE_WORT, DRINGLICHKEIT_WORT, KLASSE_WORT, MARKE_WORT, datumDe, woc
 const DRINGLICH_CHIP = { ueberfaellig: "orange", sofort: "orange", hoch: "orange", mittel: "blau", normal: "grau", ohne_termin: "grau" };
 const KEINE = Object.freeze({});
 const LEER = Object.freeze([]);
-/** Les Schichten sans Sicherungsplan montrées d'office (les plus proches) ; un geste montre les autres. */
-const OHNE_SIPLA_ZEIGEN = 10;
 const KLASSE_CHIP = { ohne_dossier: "orange", entwurf: "orange", zur_pruefung: "blau", geprueft: "gruen" };
 
 export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, onLesen, oeffneZiel, geoeffnetId }) {
@@ -26,8 +24,6 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
   const tag = heute || berlinTag(new Date());
   const t = useMemo(() => tafel({ weeks: weeks || LEER, eintraege: eintraege || LEER, heute: tag, geltungen: geltungen || KEINE }), [weeks, eintraege, tag, geltungen]);
   const k = t.kpis;
-  const [alle, setAlle] = useState(false);
-  const ohneSipla = alle ? t.ohneSipla : t.ohneSipla.slice(0, OHNE_SIPLA_ZEIGEN);
   const kachel = (anker, wert, wort, farbe, unter) => (
     <div className="kpi" data-null={wert ? undefined : "ja"} data-anker={`projektierung-tafel-${anker}`}><div className="ka" style={{ background: farbe }} />
       <div className="kpi-row"><div className="kv">{zahlOderStrich(wert, QUELLE.projektierung)}</div></div><div className="kl">{tt(wort)}{unter ? ` · ${unter}` : ""}</div></div>);
@@ -71,14 +67,14 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
               </td></tr>))}
           </tbody></table></div>}
 
-        {t.ohneSipla.length > 0 && <><div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl tbl-karten"><thead><tr>
+        {/* 24.12. : toutes les Schichten, comme le 22.12. ; au téléphone elles défilent dans leur boîte */}
+        {t.ohneSipla.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-ohne-sipla-liste"><table className="tbl tbl-karten"><thead><tr>
           <th>{tt("Schicht ohne Sicherungsplan-Nummer")}</th><th>{tt("Baustelle")}</th><th>{tt("Warum ein Sicherungsplan erwartet wird")}</th><th /></tr></thead>
-          <tbody>{ohneSipla.map((s) => (
+          <tbody>{t.ohneSipla.map((s) => (
             <tr key={s.schluessel}><td className="tnum b">{datumDe(s.datum)} {s.uhrzeit}</td><td data-lbl={tt("Baustelle")}>{s.baustelle}</td>
               <td>{s.gruende.map((g) => <div key={g} className="fns">{tt(wochenplanText(g))}</div>)}</td>
               <td className="no-print">{oeffneZiel && <button className="linkbtn" data-anker="projektierung-tafel-schicht-oeffnen" onClick={() => oeffneZiel(s.ziel)}>{tt("Zur Schicht")}</button>}</td></tr>))}
-          </tbody></table></div>
-          {t.ohneSipla.length > OHNE_SIPLA_ZEIGEN && <button type="button" className="pj-knopf no-print" data-anker="projektierung-tafel-ohne-sipla-alle" aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger anzeigen") : `${tt("Alle anzeigen")} (${t.ohneSipla.length})`}</button>}</>}
+          </tbody></table></div>}
       </div>
     </section>
   );
