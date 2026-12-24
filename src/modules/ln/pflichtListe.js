@@ -18,7 +18,7 @@
 //  Interrupteur de l'écran : read_from["ln:pflicht_liste"] = "an" (AUS par
 //  défaut). Fiche : docs/schalter/ln-pflicht-liste.md.
 // ============================================================
-import { offeneErgaenzungen, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
+import { offeneErgaenzungen, letzteFreigabe, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { kundeFuer, kundeSetzen, kundenStammVon, istMusterTyp, refusKunde } from "../../lib/kunden.js";
 
@@ -44,7 +44,7 @@ export function kundenTypSetzen(sd, kunde, typ) {
 }
 
 /** Les natures, dans l'ordre où l'écran les propose. */
-export const PFLICHT_ARTEN = Object.freeze(["lnwTyp", "sakra", "auftraggeber", "anr", "akte", "eigentum", "ausfall", "funktion", "sonst"]);
+export const PFLICHT_ARTEN = Object.freeze(["lnwTyp", "sakra", "auftraggeber", "anr", "akte", "eigentum", "ausfall", "zeit", "funktion", "sonst"]);
 
 const GESTEN = Object.freeze({
   lnwTyp: { titel: "LNW-Typ des Kunden", text: "LNW-Typ in den Kundenstammdaten bestätigen", ziel: "kunde" },
@@ -54,6 +54,7 @@ const GESTEN = Object.freeze({
   akte: { titel: "AKTE", text: "Akte der Baustelle anlegen", ziel: "dokument" },
   eigentum: { titel: "Eigentum der Maßnahme", text: "Im Dokument ausfüllen", ziel: "dokument" },
   ausfall: { titel: "Ausfallschicht", text: "Ausfallschicht im Dokument entscheiden", ziel: "dokument" },
+  zeit: { titel: "Arbeitszeit", text: "Uhrzeit der Schicht im Wochenplan eintragen", ziel: "plan" },   // 24.12 : trois des quatre LN de projets n'attendaient que cela
   funktion: { titel: "Funktionscode", text: "Funktion im Dokument klären", ziel: "dokument" },
   sonst: { titel: "Sonstige Pflichtangabe", text: "Im Dokument ergänzen", ziel: "dokument" },
 });
@@ -70,6 +71,7 @@ export function pflichtArt(z) {
   if (f === "akte" || l === "akte") return "akte";
   if (f === "eigentum" || l.startsWith("eigentum der maßnahme")) return "eigentum";
   if (f.startsWith("ausfall") || l.startsWith("ausfallschicht")) return "ausfall";
+  if (f.startsWith("zeit_") || l.startsWith("arbeitszeit —")) return "zeit";
   if (l.startsWith("funktionscode")) return "funktion";
   if (f === "anr" || l === "a-nummer" || l === "a-nr.") return "anr";
   return "sonst";
@@ -128,4 +130,36 @@ export function pflichtListe(dokumente, { art = null } = {}) {
     .sort((a, b) => b.dokumente.length - a.dokumente.length || a.kasten.localeCompare(b.kasten, "de"));
   return { dokumente: n, gruppen: liste, arten: artenOrdnung(arten),
     kundenOhneTyp: [...kunden.entries()].map(([kunde, anzahl]) => ({ kunde, dokumente: anzahl })).sort((a, b) => a.kunde.localeCompare(b.kunde, "de")) };
+}
+
+// 24.12.2026 · ordre du Chef (« les LN vorbereitet par rapport aux projets, ils sont où ? ») — LES LN PRÉPARÉS DES PROJETS, ENSEMBLE, PAR LEUR NOM.
+// La liste ci-dessus ne montre que des manques. Depuis le 23.12. « Sakra » n'en est plus un pour un LN Büro (objekt.js) : le LN à qui rien d'autre
+// ne manquait en est tombé, sans rien à la place. Ici, tous : avec ce qui leur manque vraiment, ou prêts à signer.
+/** Le LN d'un projet Büro (`lnProjekt` ou variante), tête de chaîne exclue. */
+export const istProjektVorbereitet = (d) => !!d && d.zustand === Z_ZU_ERGAENZEN && !!(txt(d.lnProjekt) || txt(d.variante) === "infrago_buero") && !letzteFreigabe(d);
+/** `[{ id, zustand, nummer, baustelle, projekt, kunde, pflicht, offen, zeitraum, version }]`, par nom, puis la semaine récente d'abord. `zustand` : la clé de
+ *  PROJEKT_ZUSTAND (vorbereitet = un manque, entwurf = à signer, buero = signé au bureau) ; `offen` : vide sans rien bloquer (un numéro tiré ou connu n'y est plus). */
+export function projektVorbereitet(dokumente, bueroProjekte = null) {
+  if (!Array.isArray(dokumente)) return [];
+  const abgeloest = new Set(dokumente.map((d) => txt(d && d.vorgaenger)).filter(Boolean));
+  const projekte = Array.isArray(bueroProjekte) ? bueroProjekte : [];
+  const kurz = (z) => txt(z.label).replace(/^Blatt \d+ · /, "").replace(/\s*-\s*Nr\.:?$/, "-Nr.").replace(/:$/, "");
+  return dokumente.filter((d) => istProjektVorbereitet(d) && txt(d.id) && !abgeloest.has(txt(d.id))).map((d) => {
+    const p = projekte.find((x) => x && txt(x.id) === txt(d.lnProjekt)), projekt = txt(p && p.titel), alle = offeneErgaenzungen(d);
+    const pflicht = alle.filter((z) => z.pflicht && !z.quittung).map((z) => ({ feld: z.feld, label: z.label, grund: z.grund || "", art: pflichtArt(z) }));
+    const bekannt = (z) => (/lnNr$/i.test(z.feld) && txt(d.lnNummer)) || (/projektNr$/i.test(z.feld) && txt(p && p.pnr));
+    const buero = (Array.isArray(d.unterschriften) ? d.unterschriften : []).some((u) => u && u.zone === "ln_management");
+    return { id: txt(d.id), zustand: buero ? "buero" : pflicht.length ? "vorbereitet" : "entwurf", nummer: txt(d.lnNummer), projekt,
+      baustelle: txt(d.felder && d.felder.baustelle && d.felder.baustelle.wert) || projekt || "Projekt", kunde: kundeVon(d) || txt(p && p.kunde), pflicht,
+      offen: [...new Set(alle.filter((z) => !z.pflicht && !bekannt(z)).map(kurz))], zeitraum: d.zeitraum || null, version: d.version || 1 };
+  }).sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de") || txt(b.zeitraum && b.zeitraum.von).localeCompare(txt(a.zeitraum && a.zeitraum.von)));
+}
+/** L'index de la semaine du plan qui contient ce jour (« → Wochenplan » ouvre la semaine du LN, pas celle qu'on regarde) ; inconnue : `sonst`. */
+export function wocheIndexFuer(weeks, von, sonst) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(von));
+  if (!m || !Array.isArray(weeks)) return sonst;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  const tt = (x) => String(x.getUTCDate()).padStart(2, "0") + "." + String(x.getUTCMonth() + 1).padStart(2, "0"), e = new Date(d); e.setUTCDate(e.getUTCDate() + 6);
+  const i = weeks.findIndex((w) => w && txt(w.tag) === `${tt(d)}-${tt(e)}.${String(e.getUTCFullYear()).slice(2)}`);
+  return i < 0 ? sonst : i;
 }

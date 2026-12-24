@@ -84,7 +84,7 @@ const lageWort = (l) => { const u = l.filter((e) => e.vorbei).length, d = l.filt
  * @param nehmen    (entscheidung, weg) => fonction du bouton, null si ce n'est pas à cette personne, ou la phrase qui dit pourquoi l'app ne peut pas
  * @param um        l'heure de la lecture, dite seulement si elle n'est pas de maintenant
  */
-export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", standUm = "", startFall = null }) {
+export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", standUm = "", startFall = null, titel = "Entscheidungen" }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
   const [offenId, setAuf] = useState(startFall), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false);
   const offen = L(stand && stand.offen), sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
@@ -94,7 +94,7 @@ export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers 
   return (
     <div className="zne" data-anker="entscheidungen-neu">
       <section className="zne-teil" data-anker="zne.offen">
-        <header className="zne-kopf"><h2>{tt("Entscheidungen")}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? lageWort(offen) : ""}</span></header>
+        <header className="zne-kopf"><h2>{tt(titel)}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? lageWort(offen) : ""}</span></header>
         {stand === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
           : stand === null ? <p className="zne-nicht" role="status">{tt("nicht gelesen")}: {tt("offene Entscheidungen")}</p>
             : offen.length ? <ol className="zne-liste">{sicht.map((e) => <Fall key={e.id} e={e} auf={e.id === offenId} onAuf={() => setAuf(e.id === offenId ? null : e.id)} onNehmen={nehmen} onZiel={onZiel} um={standUm} />)}</ol>

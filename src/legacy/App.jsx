@@ -13529,7 +13529,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
       </div>}
     </Sec>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
-      return(<SecZu key={st} falte={["genehmigt","abgelehnt","storniert"].includes(st)} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
+      return(<SecZu key={st} falte={false} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
           return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
