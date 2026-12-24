@@ -188,7 +188,8 @@ export function zuordnungStatusInfo(status) {
     case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
     case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
     case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
-    case "gemeinkosten": return { farbe: "grau", label: "Gemeinkosten, keine Entscheidung nötig" };   // A6 (23.12.)
+    case "gemeinkosten": return { farbe: "grau", label: "Gemeinkosten, Entscheidung freiwillig" };   // A6 (23.12.), Z2 (24.12.)
+    case "gemein_abgelehnt": return { farbe: "orange", label: "abgelehnt, bleibt Gemeinkosten" };   // Z2 (24.12.) : ein Leerstand wird durch « Ablehnen » nicht pauschal umgelegt
     case "automatisch": return { farbe: "gruen", label: "automatisch zugeordnet" };   // R3.4 S3
     case "vorschlag":
     default:           return { farbe: "grau",   label: "Vorschlag offen" };
