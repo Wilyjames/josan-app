@@ -19,7 +19,7 @@ export const JA_WARTET = "josan:wily:ja:warten:";
 export const JA_DA = "josan:wily-ja";
 const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "maTankAnfrage", "maTankAnfrageZurueckziehen", "maBelegVerloren", "maUebergabeAntwort", "maMaterialVerlust", "maZeitMeldung", "maAntragWeg", "maVerfuegbar", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maUnfall", "maMeineDaten", "maKollegeFehlt", "maKollegeSchreiben", "maTeamSchreiben", "maNichtStoeren", "maProblem", "maAllesGelesen", "logEreignis"]);
 /** Vor Ort, Feierabend, Team : l'heure du « Ja », pas celle de l'envoi (voll1224/ma3Tueren.js). */
-const MIT_UHR = new Set(["maPraesenz", "maTeamDa", "maKollegeFehlt"]);
+const MIT_UHR = new Set(["maPraesenz", "maTeamDa", "maKollegeFehlt", "maPanne", "maUnfall"]);
 
 /** Peut-il attendre ? Tous ses pas sont des gestes de la personne. */
 export const kannWarten = (auftrag) => !!auftrag && Array.isArray(auftrag.schritte) && auftrag.schritte.length > 0 && auftrag.schritte.every((s) => !!s && TUEREN.has(s.porte));
@@ -48,6 +48,6 @@ export const jaWarten = warteliste({ vor: JA_WARTET, verzug: 3000, karte: true, 
 /** Après un « Ja » que le serveur n'a pas entendu : gardé → le compte rendu « wartet auf Netz » ; sinon null (le refus d'hier). */
 export async function jaBehalten({ id, auftrag, frage = null }) {
   if (!zweiGeraeteAn() || !host || !id || !kannWarten(auftrag)) return null;
-  const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am } } : s));
+  const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am: (s.args && s.args.am) || am } } : s));
   try { const r = await jaWarten.sendenOderWarten({ id, ruf: laufRuf(id), auftrag: { id: auftrag.id || null, titel: auftrag.titel, stufe: auftrag.stufe || null, schritte }, frage }); return r && r.wartet ? wartetLauf(auftrag) : r && r.lauf ? r.lauf : null; } catch { return null; }
 }
