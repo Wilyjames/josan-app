@@ -336,7 +336,7 @@
     [
      1,
      50,
-     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch."
+     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -556,12 +556,12 @@
     [
      1,
      123,
-     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Klaerung-Tab (Lohn-Faelle): Importe (klaerung.js, klaerungSchirm, Monatssperre), Statusfarben, verantwortlichFuer (Ball bei Einsatzleitung nur im Status Frage gesendet), Fakt-Komponente, Zustaende der Formulare, Ein-Geste-Sperre einmal() gegen Doppelklick. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      124,
      248,
-     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rechte: darfZuruecknehmen ueber rechteDienst abschluss, Schreibrecht ueber useSchreibWache(lohn) wie die Porte torWache lohn; Lesen lohnKlaerungRepository.liste, Kandidaten aus dem Plan (klaerungsKandidaten: Ausfall offen, nicht bestaetigt) ohne bereits offene Faelle, anlegen (lohnKlaerungRepository.anlegen, gesperrt im geschlossenen Monat), Zaehler, Sperrhinweis 'Lohn-Freigabe wartet auf Klaerung'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      249,
@@ -576,26 +576,26 @@
    ]
   },
   "src/modules/lohn/components/KonditionenGueltigAb.jsx": {
-   "lignes": 363,
+   "lignes": 366,
    "tranches": [
     [
      1,
-     122,
-     "Kopf und Zustand des Schirms Konditionen mit Gueltig-ab: Recht darfLohnsaetzePflegen und useSchreibWache(lohn, konditionenSetzen), Lesen lohnRepository.konditionen mit konditionenBefund (null ungleich leer), Entwurf, Ruecknahme, Serien, konditionFehler, Sperre fuer geschlossene Monate (useGeschlosseneMonate, lohnMonatZuText)."
+     124,
+     "Kopf und Zustand des Schirms Konditionen mit Gueltig-ab: Recht darfLohnsaetzePflegen und useSchreibWache(lohn, konditionenSetzen), Lesen lohnRepository.konditionen mit konditionenBefund (null ungleich leer), Entwurf, Ruecknahme, Serien, konditionFehler, Sperre fuer geschlossene Monate (useGeschlosseneMonate, lohnMonatZuText). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     123,
-     201,
-     "Mutationen setzen (lohnRepository.konditionenSetzen mit drole, Kollision benannt und Liste neu gelesen) und zurueck (konditionenZuruecknehmen mit Grund), Knopfgrund, Probe des Satzes am Stichtag (satzAm) und des Funktionszusatzes fuer alle; Rendering Kopf, Rechte-Hinweis, Lese-/Leer-/Verworfen-Hinweise."
+     125,
+     204,
+     "Mutationen setzen (lohnRepository.konditionenSetzen mit drole, Kollision benannt und Liste neu gelesen) und zurueck (konditionenZuruecknehmen mit Grund), Knopfgrund, Probe des Satzes am Stichtag (satzAm) und des Funktionszusatzes fuer alle; Rendering Kopf, Rechte-Hinweis, Lese-/Leer-/Verworfen-Hinweise. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     202,
-     293,
-     "Entwurfsformular: Mitarbeiter (entfaellt beim Zusatz fuer alle), Art, Funktion, Betrag je Stunde (GeduldigesFeld mit Pruefung), Gueltig ab, Notiz, Proben-Karte, Speichern-Knopf gesperrt ohne Recht, mit Fehler oder im geschlossenen Monat. Menschliche Satzpflege, wirkt datiert auf die Lohnrechnung."
+     205,
+     296,
+     "Entwurfsformular: Mitarbeiter (entfaellt beim Zusatz fuer alle), Art, Funktion, Betrag je Stunde (GeduldigesFeld mit Pruefung), Gueltig ab, Notiz, Proben-Karte, Speichern-Knopf gesperrt ohne Recht, mit Fehler oder im geschlossenen Monat. Menschliche Satzpflege, wirkt datiert auf die Lohnrechnung. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     294,
-     363,
+     297,
+     366,
      "Serien und Verlauf je Kondition (Status gilt/kuenftig/abgeloest, Spanne, Notiz) mit Zuruecknehmen-Knopf je Version (gesperrt im geschlossenen Monat) und Ruecknahme-Karte mit Pflichtgrund; schreibt nur ueber die Porte des Repositorys (torWache lohn)."
     ]
    ]

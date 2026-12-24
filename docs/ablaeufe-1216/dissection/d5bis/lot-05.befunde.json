@@ -7,10 +7,10 @@
       "ereignis": {
         "art": "frist_cron",
         "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
+        "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
       },
       "erkennung": {
-        "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:362-319",
+        "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:394-319",
         "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
       },
       "signal": {
@@ -22,13 +22,13 @@
           "nr": 1,
           "geste": "leitstand.vorwocheSichern",
           "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
-          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:297",
+          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311",
           "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
           "profil": "chefin",
           "auch": [
             "master"
           ],
-          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362",
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
           "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
           "stufen": {
             "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
@@ -38,16 +38,16 @@
             "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
           },
           "ausfuehrung": {
-            "1": "src/modules/zwillingRegler/leitstand/laden.js:306",
+            "1": "src/modules/zwillingRegler/leitstand/laden.js:320",
             "2": null,
             "3": null,
-            "4": "src/modules/zwillingRegler/leitstand/laden.js:306",
+            "4": "src/modules/zwillingRegler/leitstand/laden.js:320",
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:362"
+            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
           },
           "schutz": null
         },
@@ -55,13 +55,13 @@
           "nr": 2,
           "geste": "leitstand.prognoseSichern",
           "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
-          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:325",
+          "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339",
           "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
           "profil": "chefin",
           "auch": [
             "master"
           ],
-          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363",
+          "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
           "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
           "stufen": {
             "1": "Schreibt still beim Öffnen",
@@ -71,16 +71,16 @@
             "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
           },
           "ausfuehrung": {
-            "1": "src/modules/zwillingRegler/leitstand/laden.js:335",
+            "1": "src/modules/zwillingRegler/leitstand/laden.js:349",
             "2": null,
             "3": null,
-            "4": "src/modules/zwillingRegler/leitstand/laden.js:335",
+            "4": "src/modules/zwillingRegler/leitstand/laden.js:349",
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:363"
+            "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
           },
           "schutz": null
         },
@@ -795,14 +795,14 @@
       "beleg": "src/modules/zwillingRegler/leitstand/laden.js:51",
       "schreibt": "RPC zwilling_kette_woche_schreiben",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:362"
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394"
     },
     {
       "id": "leitstand.prognoseSchreiben",
       "beleg": "src/modules/zwillingRegler/leitstand/laden.js:61",
       "schreibt": "RPC zwilling_prognose_schreiben",
       "profil": "chefin",
-      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:363"
+      "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394"
     },
     {
       "id": "leitstand.vorwarnungMelden",
