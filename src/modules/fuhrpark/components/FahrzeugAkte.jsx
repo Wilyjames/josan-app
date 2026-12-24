@@ -13,10 +13,10 @@
 //  Kraftstoff-Anfragen que « Fahrten je Fahrzeug » lit déjà.
 // ============================================================
 import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { fzI, fzS, fzSec } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
-import { verlaufListe } from "../../../lib/verlauf.js";
+import { verlaufListe } from "../../../lib/verlauf.js"; import { VerlaufFrisch, dazu, istGefallen } from "../../verlauf/frisch.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { datumDe } from "../../unterkunft/logic.js";
@@ -155,12 +155,14 @@ export function AkteUnterkunftKachel({ f, fp, maName = (id) => id, heute = null 
 // ------------------------------------------------------------
 export function AkteJournal({ f, maName = (id) => id }) {
   const q = useQuery({ queryKey: ["eventlog", "fuhrpark"], queryFn: () => verlaufListe("fuhrpark") });
-  const alle = q.data;
+  const alle = q.data, qc = useQueryClient(), gefallen = q.isError || istGefallen(alle);
   const liste = journalFuerFahrzeug(alle, f.id);
   return (<>
     <h4 className="fz-akte-h">{tt("Journal")} ({q.isError && keinFalschesGruenAn() ? "—" : alle && alle.unvollstaendig && dossierAuditAn() ? (liste.length ? `${tt("mind.")} ${liste.length}` : "—") : liste.length})</h4>
     {alle && alle.unvollstaendig && <p className="hint">{tt("Journal unvollständig — Quelle nur teilweise gelesen.")}</p>}
     {q.isError && <p className="hint">{tt("nicht gemessen")}</p>}
+    {gefallen && <LeseFehlerHinweis fehler className="hint" text={tt("Das Journal konnte nicht gelesen werden. Es kann Einträge haben.")} onErneut={q.refetch} />}
+    <VerlaufFrisch domaene="fuhrpark" liste={alle} gefallen={gefallen} bereit={!q.isFetching} neuLesen={q.refetch} mehr={(z) => qc.setQueryData(["eventlog", "fuhrpark"], (l) => dazu(l || [], z))} />
     <ol className="fz-akte-chronik" data-anker="fp.akte-journal" data-id={f.id}>
       {liste.slice(0, 200).map((e, i) => {
         const vor = journalWert(e.vorher, maName), nach = journalWert(e.nachher, maName);

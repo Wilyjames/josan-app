@@ -142,6 +142,15 @@ export const GEWOLLT = Object.freeze({
   ],
   // A4 (5c8c391b2d1) : la voiture attribuée pour une période se dit
   "src/modules/fuhrpark/components/FahrzeugAkte.jsx": [
+    // MA-1 (24.12, ordre de COORD4 : les petits Verlauf) : lecture tombée → « Erneut laden », et seulement les nouvelles lignes, toutes les 30 s
+    [["import { useQuery, useQueryClient } from \"@tanstack/react-query\";"],
+      ["import { useQuery } from \"@tanstack/react-query\";"]],
+    [["import { verlaufListe } from \"../../../lib/verlauf.js\"; import { VerlaufFrisch, dazu, istGefallen } from \"../../verlauf/frisch.js\"; import { LeseFehlerHinweis } from \"../../../components/LeseFehler.jsx\";"],
+      ["import { verlaufListe } from \"../../../lib/verlauf.js\";"]],
+    [["  const alle = q.data, qc = useQueryClient(), gefallen = q.isError || istGefallen(alle);"],
+      ["  const alle = q.data;"]],
+    [["    {q.isError && <p className=\"hint\">{tt(\"nicht gemessen\")}</p>}", "    {gefallen && <LeseFehlerHinweis fehler className=\"hint\" text={tt(\"Das Journal konnte nicht gelesen werden. Es kann Einträge haben.\")} onErneut={q.refetch} />}", "    <VerlaufFrisch domaene=\"fuhrpark\" liste={alle} gefallen={gefallen} bereit={!q.isFetching} neuLesen={q.refetch} mehr={(z) => qc.setQueryData([\"eventlog\", \"fuhrpark\"], (l) => dazu(l || [], z))} />"],
+      ["    {q.isError && <p className=\"hint\">{tt(\"nicht gemessen\")}</p>}"]],
     [["import { berlinTag, heuteIso } from \"../../../lib/dates.js\";"],
       ["import { berlinTag } from \"../../../lib/dates.js\";"]],
     [["import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung, befristetZugeordnet } from \"../logic.js\";"],

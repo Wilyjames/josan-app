@@ -45,7 +45,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { clean, euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { berlinDatum } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -97,7 +97,9 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   const q = useQuery({ queryKey: LOHN_KONDITIONEN_QK, queryFn: () => lohnRepository.konditionen() });
   // `null ≠ []` : tant que la lecture n'a rien rendu, l'écran ne prétend pas
   // que la maison n'a aucune version. `konditionenBefund` tient la nuance.
-  const befund = useMemo(() => konditionenBefund(q.isSuccess ? q.data : null), [q.isSuccess, q.data]);
+  // MA-1 24.12 : gefallen oder abgelehnt kommt hier als [] an ; das ist nicht « keine datierte Kondition ».
+  const gefallen = !!useLeseFehler("state:lohnkonditionen") && !(q.data || []).length;
+  const befund = useMemo(() => konditionenBefund(q.isSuccess && !gefallen ? q.data : null), [q.isSuccess, q.data, gefallen]);
   const liste = befund.liste;
 
   const mitarbeiter = useMemo(
@@ -148,18 +150,18 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   // l'état, pas un zéro muet. Depuis la mission E2b, c'est aussi le taux que
   // la paie applique à une journée de ce jour-là.
   const probe = useMemo(() => {
-    if (!clean(entwurf.mitarbeiterId)) return null;
+    if (gefallen || !clean(entwurf.mitarbeiterId)) return null;
     return satzAm(sd, liste, clean(entwurf.mitarbeiterId), clean(entwurf.schluessel), tag);
-  }, [sd, liste, entwurf.mitarbeiterId, entwurf.schluessel, tag]);
+  }, [sd, liste, entwurf.mitarbeiterId, entwurf.schluessel, tag, gefallen]);
   //  Décision 46 : le supplément de tous pour le code du brouillon, au jour
   //  choisi. `null` = aucun supplément porté pour ce code (l'état, pas 0).
   const alleCode = konditionOhneMitarbeiter(entwurf.art) ? funktionsCode(clean(entwurf.schluessel)) : null;
   const probeAlle = useMemo(() => {
-    if (!alleCode) return null;
+    if (gefallen || !alleCode) return null;
     const t = funktionsZusaetzeAm(sd, liste, tag);
     const w = t && t[alleCode] != null && t[alleCode] !== "" ? Number(t[alleCode]) : null;
     return { code: alleCode, wert: Number.isFinite(w) ? w : null };
-  }, [sd, liste, tag, alleCode]);
+  }, [sd, liste, tag, alleCode, gefallen]);
   const ohneMa = konditionOhneMitarbeiter(entwurf.art);
 
   return (
@@ -187,7 +189,8 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
       {!!ohneRecht && (
         <p className="hint orange" role="status" data-testid="lohn-konditionen-schreibwache-refus">🔒 {ohneRecht}</p>
       )}
-      {befund.stand === "unbekannt" && (
+      {gefallen && <LeseFehlerHinweis quelle="state:lohnkonditionen" className="hint" text={tt("Die Konditionen konnten nicht gelesen werden. Es kann datierte Sätze geben.")} />}
+      {befund.stand === "unbekannt" && !gefallen && (
         <p className="kge-leer" data-anker="kondition.unbekannt">{tt("Noch nicht gemessen — die Konditionen wurden nicht gelesen.")}</p>
       )}
       {befund.stand === "leer" && (
