@@ -15,6 +15,7 @@ const FAELLE = [
   ["Wer hat noch keine Lohnabrechnung für November?", "lohn-f20", "November 2026: Für 1 von 3 Personen"],
   ["Wann wurde die DATEV-Datei zuletzt erstellt?", "lohn-f10", "Die letzte DATEV-Datei ist vom 08.12.2026, 13:00 Uhr (Dezember 2026, Baustelle)."],
   ["Wer war im November krank und bekommt Lohnfortzahlung?", "lohn-f14", "keine bezahlte Abwesenheit"],
+  ["Wer hat Überstunden?", "lohn-f14", "Niemand hat bezahlte Überstunden"],
   ["Wer hat Überstunden im November?", "lohn-f14", "Niemand hat bezahlte Überstunden"],
   ["Welche Schichten zählen mit null Euro?", "lohn-f17", "2 Schichten zählen mit 0 €"],
   ["Welche Schichten zählen mit 0 €?", "lohn-f17", "2 Schichten zählen mit 0 €"],
@@ -61,5 +62,6 @@ describe("Lohn, die Rechte", () => {
     for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
   });
   it("den Stundensatz nennt Josan niemandem", () => { for (const d of ["lohn", "chefin", "master"]) expect(text(frag(d, "Welchen Stundenlohn hat Max Muster?"))).not.toMatch(/€/); });
+  it("fehlt kein Stundensatz, steht auch kein « Was jetzt? » da", () => { expect(frag("lohn", "Welchen Stundenlohn hat Max Muster?").antwort.jetzt).toBeUndefined(); expect(frag("lohn", "Welchen Stundenlohn hat Beispiel Ben?").antwort.jetzt).toHaveLength(2); });
   it("im anderen Beruf behält das Wort seinen Sinn", () => { expect(id(frag("teamleiter", "Wer hat Überstunden im Dezember?"))).toBe("lohn-f8"); expect(id(frag("fuhrpark", "Wer hat noch keine Abrechnung?") || {})).not.toBe("lohn-f2"); });
 });
