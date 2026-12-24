@@ -58,7 +58,7 @@ const VORRANG = 3000;   // l'objet lui-même peut arriver après les autres lign
 export function stelleVon(doc, such) {
   const q = (x) => `"${String(x).replace(/["\\]/g, "\\$&")}"`;   // Urlaub und Krankmeldung (App.jsx) tragen ihre Nummer in data-id
   for (const k of such) for (const el of doc.querySelectorAll([`[data-such-key=${q(k)}]`, `[data-anker=${q(k)}]`, ...(/^antrag:/.test(k) ? [`.antrag-row[data-id=${q(k.slice(7))}]`] : [])].join(","))) {
-    const zu = zuSehen(el) ? [] : zugeklappt(el); if (!zu.length && !zuSehen(el)) continue;
+    const da = zuSehen(el) || (!!el.matches && el.matches("input, textarea") && el.getClientRects().length > 0), zu = da ? [] : zugeklappt(el); if (!zu.length && !da) continue;   // ein Feld im geöffneten Kasten : am Telefon liegt er über der Seite
     for (const d of zu) d.open = true; return el.closest("[data-such-key], .antrag-row") || el;
   }
   return null;

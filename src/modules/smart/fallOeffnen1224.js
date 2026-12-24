@@ -66,7 +66,7 @@ export function fallAusZeile(z, faelle, ereignis = globalThis.window && globalTh
 /** La porte de la Lage, pour toutes ses lignes : `fall` nomme le cas ; sans `fall`, ou l'interrupteur éteint, la porte d'avant, à l'identique. */
 export function fallTuer(onGehZu, drole, heute = null, faelle = null) {
   if (!onGehZu) return onGehZu;
-  return (z) => {
+  const tuer = (z) => {
     if (z && !z.fall && faelle) { const f = fallAusZeile(z, faelle()); if (f) z = { ...z, fall: f }; }
     if (!z || !z.fall) return onGehZu(z);
     const { fall, ...rest } = z;
@@ -80,6 +80,8 @@ export function fallTuer(onGehZu, drole, heute = null, faelle = null) {
       return onGehZu({ ...rest, view: ziel.view, anker: ziel.anker || null, ...(ziel.unteransicht ? { unteransicht: ziel.unteransicht, ...(woche ? { weekTag: woche } : {}) } : {}) });
     }, ding, sucheVon(ding));
   };
+  if (faelle) tuer.nenntFall = (z) => zwillingEinsAn() && !!fallAusZeile(z, faelle());
+  return tuer;
 }
 
 /** « Ketten öffnen » : là où les chaînes en cours se lisent. La Leitung : Leitwerk, onglet « Entscheidungen & Abläufe » ; les autres : « Mein Überblick », qui montre les leurs. Éteint : `null`, le bouton d'avant. */
