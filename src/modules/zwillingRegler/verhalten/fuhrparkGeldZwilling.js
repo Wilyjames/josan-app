@@ -8,7 +8,7 @@
 //  miroir courant `fahrzeuge.mitarbeiterId`). Rien n'est inventé : sans jour mesuré, pas de prévision (« nicht gemessen »).
 //  LA PRÉVISION est une projection : Kosten je gemessenem Einsatztag × Einsatztage geplant (8 semaines), et elle le dit.
 // ============================================================
-import { fahrzeugFuerMitarbeiterAm } from "../../fuhrpark/logic.js";
+import { LUECKE_TEXT, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { fahrzeugFuerMitarbeiterAm } from "../../fuhrpark/logic.js";
 import { istGenehmigt, anfrageZeitpunkt, kmDerAnfrage } from "../../kraftstoff/logic.js";
 import { eur0, PROGNOSE_TAGE } from "./geldZwilling.js";
 
@@ -68,16 +68,18 @@ export function fzKostenBefund({ fahrzeuge = [], kfzKosten = [], ereignisse = []
   const genug = liste.filter((x) => x.satz != null).length >= 3;
   let ohnePlan = 0, teuer = 0;
   const zeilen = sortiert(liste.map((x) => {
+    const luecke = !x.pt && nichtAllesGeladen(QUELLE.plan);   // MA-3 23.12 : ein nicht gelesener Plan ist nicht « 0 Tage geplant »
     let ton = "ok", grund;
-    if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; teuer += 1; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
+    if (luecke) { ton = "info"; grund = LUECKE_TEXT; }
+    else if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; teuer += 1; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.g > 0 && x.pt === 0) { ton = "orange"; ohnePlan += 1; grund = "Kostet weiter, aber kein Einsatztag in den nächsten 8 Wochen geplant"; }
     else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.g > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten für dieses Fahrzeug erfassen, dann kommt die Prognose"; }
     else grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} geplante Tage`;
     return {
-      key: x.f.id, _w: x.prog || x.g, tag: String(x.pt), klein: x.ab ? `${x.pt === 1 ? "Tag" : "Tage"} ab ${kurz(x.ab)}` : "Tage geplant",
+      key: x.f.id, _w: x.prog || x.g, tag: luecke ? "–" : String(x.pt), klein: x.ab ? `${x.pt === 1 ? "Tag" : "Tage"} ab ${kurz(x.ab)}` : "Tage geplant",
       wer: x.f.kennzeichen || x.f.name || "Fahrzeug", was: `gemessen ${eur0(x.g)} · Prognose ${x.prog != null ? eur0(x.prog) : "nicht gemessen"}`,
       grund, ton,
-      warum: [`Gemessen in 12 Monaten: ${eur0(x.g)} (Kfz-Kosten und Ereignisse) an ${x.mt} Einsatztag${x.mt === 1 ? "" : "en"}.`, `Geplant: ${x.pt} Einsatztag${x.pt === 1 ? "" : "e"} mit diesem Fahrzeug in den nächsten 8 Wochen.`],
+      warum: luecke ? [LUECKE_TEXT] : [`Gemessen in 12 Monaten: ${eur0(x.g)} (Kfz-Kosten und Ereignisse) an ${x.mt} Einsatztag${x.mt === 1 ? "" : "en"}.`, `Geplant: ${x.pt} Einsatztag${x.pt === 1 ? "" : "e"} mit diesem Fahrzeug in den nächsten 8 Wochen.`],
     };
   }));
   const summe = liste.reduce((s, x) => s + x.g, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
