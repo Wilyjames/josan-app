@@ -15,4 +15,10 @@ describe("listes longues", () => {
     const z = LISTEN_BOX_1224_CSS.split("\n").filter((l) => l.includes("kraftstoff.belege-phase"));
     expect(z.length).toBe(1); expect(z[0]).toContain("@media screen and (max-width:620px)"); expect(z[0]).toContain(`.kf-liste.ganz${LANG}{max-height:`);
   });
+  it("24.12., ordre du Chef : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont entiers ; leur boîte ne vaut qu'au téléphone", () => {
+    // l'ombre « il y a encore des lignes » peut la nommer partout ; la hauteur, seulement au téléphone
+    const i = LISTEN_BOX_1224_CSS.indexOf(`.co-finanzen .fin-bst-liste${LANG}`); expect(i).toBeGreaterThan(0); expect(LISTEN_BOX_1224_CSS.indexOf(`.fin-bst-liste${LANG}`, i + 30)).toBe(-1);
+    expect(LISTEN_BOX_1224_CSS.slice(0, i).match(/@media [^{]+\{/g).pop()).toBe("@media screen and (max-width:620px){");
+    expect(LISTEN_BOX_1224_CSS).toContain("@media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}");
+  });
 });
