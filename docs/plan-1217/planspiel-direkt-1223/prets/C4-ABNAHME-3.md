@@ -991,3 +991,20 @@ Part de c4/h98-naechste-1224 @ 802bae9121a. Pas de migration, pas de clé, aucun
 - **À corriger dans la fiche de la clé** : elle dit que le Teamleiter n'a pas l'écran Lohn. En production `lohn:teamleiter_lesen` est « an », donc il l'a. Il n'a pas trouvé d'entrée vers la feuille dans mon essai, mais la règle `darfLohnKette` lui dit oui. Il recevrait des noms et des états, sans montant, par un écran qui l'appellerait.
 - **Non fait** : régler un groupe, le Nachtrag d'un mois clos, le bloc « Abgerechnete Stunden zum Ansehen » (aucun décompte dans mon monde), 360, une vraie Freigabe reprise.
 - Banc : `scripts/planspiel-direkt-wege-1223/lohn-stunden-rechte.mjs`.
+
+## 24.12.2026 · chaînes médicales, correction de Z0 @ bd5161337a4 : BON, le défaut est corrigé
+Même banc, types posés avec leur catégorie, cinq cas de plus, données inventées.
+- Lichtbild, Bankverbindung, Schweißer-Zulassung, Hochspannung Zulassung et « Arztwagen Einweisung » : inchangés.
+- « Nachweis Stufe 2 » (catégorie médicale, nom anodin) est rangé, et la garde à l'écriture le cache aussi. De même : type dans le Papierkorb, pièce désignée par son document, type sans catégorie.
+- Seul reste : un type que les Stammdaten ne connaissent pas, avec un nom anodin. Là, le mot décide ; rien ne dit qu'il est médical.
+- 8 rangés, puis 0. Texte libre inchangé, liens suivis. Retour exact, aussi après l'inverse. Copie fermée aux comptes, effacée après 30 jours.
+- App montée : l'ancienne app écrit sans le nom, la nouvelle retrouve la chaîne rangée. L'ordre reste : ranger seulement après la nouvelle version.
+- Inchangé : l'ancien identifiant reste dans `event_log` et `vernetzung_ereignis`.
+
+## 24.12.2026 · KW 50, correction d'A4 : BON, tête @ 797d7dc5737 et production @ 16f4401d10e
+Geschäftsführung, deux fois « Vorherige Woche » jusqu'à la KW 50, puis retour à la Lage. Données inventées, 1440.
+- Avant : les 4 « LN fehlt » de la semaine se fermaient pour tous. Maintenant : 0 fermé, 0 ouvert à tort. Vu deux fois sur la tête, une fois sur la branche de production.
+- L'autre sens, sur la tête : un « LN fehlt » que l'app ne signale plus reste ouvert pendant qu'on feuillette, puis se ferme au retour sur la Lage. Les 4 vrais restent.
+- 684000 n'attend donc plus rien de ce côté. **Ordre** : l'app corrigée d'abord, puis la migration ; une ancienne app encore ouverte peut refermer les cas.
+- Non fait : autres profils avec cette version, 360, requête de comptage corrigée par A4 (pas rejouée).
+- Banc nouveau : `scripts/planspiel-direkt-wege-1223/ln-fehlt-erledigt.mjs`.

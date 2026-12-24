@@ -463,3 +463,16 @@ Au bureau (1440 px) : les mêmes onglets passent de 8 400–20 300 à 2 500–3 
 Cause : une règle de mise en page du téléphone ouvrait toutes les listes de Material, Unterkunft et Kraftstoff ; cinq listes n'avaient pas de boîte. Titre, recherche et formulaire « Neu » restent dehors. Aucune donnée, aucun calcul touché.
 
 Trouvé en route dans la tête commune (c4/h98-naechste-1224 @ 9e23fe3b6a8) : `scripts/lib/css-kritisch-1221.gen.json` contenait des marques de conflit (illisible, donc feuille de style entière au démarrage). Réparé et renouvelé.
+
+## Lot 23 — écritures pendant une panne de lecture (24.12.)
+
+**c4/h98-listen-ressourcen-1224 @ 93448ab07b5** (contient les lots 21 et 22). Aucune clé, aucune migration.
+
+- **Faux Aufträge** : la lecture de la Verwaltung tombe → 24 ordres « Funktion fehlt » pour des gens dont la fonction est connue. Après : 0. Ce qu'un déclencheur trouve pendant qu'une lecture tombe ne part plus ; le passage suivant relit (`src/lib/vernetzung/lauf.js`, une seule place pour tous les déclencheurs).
+- **Auftrag déjà là redemandé** : quand un passage n'avait qu'un seul fait, il ne vérifiait pas s'il existait. Il vérifie.
+- **Heures d'un cas** (`zwilling_messung_stunden_setzen`) : rien ne part si le plan n'est pas entièrement lu.
+- **« Nachweis läuft ab »** : l'événement attend que tout soit relu.
+
+Script de RECETTE (panne-schreiben.js), deux tours sans panne d'abord : Chefin 3 → 1, Verwaltung 1. Il reste `zwilling_vorwarnung_melden`, corps vide : l'app n'envoie aucune donnée, le serveur juge ses propres cas.
+Une lecture en panne à la fois, monde inventé : Fuhrpark, Unterkunft, Fahrgemeinschaft, Material (semaine, Stammdaten, Fuhrpark, Unterkunft) et Kraftstoff (semaine, Stammdaten) : 0 cas fermé ; aucune cloche fausse chez Fuhrpark (semaine), Fahrgemeinschaft, Material et Kraftstoff ; cloches de l'Unterkunft non comparées.
+Bancs voisins : 735 verts, 2 rouges déjà là avant (kette-v4, schutz-v3).

@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T04:25:59.294Z",
- "paket": "index-DLB1xppD.js",
+ "am": "2026-12-24T04:59:01.077Z",
+ "paket": "index-Bytchwim.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -2403,6 +2403,7 @@
   "fix:403_rest_1218": "an",
   "fix:abschluss_ln_dokumente_1213": "an",
   "fix:abwesenheit_fremd_maid_1218": "an",
+  "fix:adressen_server_1224": "an",
   "fix:assistent_ma_abwesend_1219": "an",
   "fix:audit_kennzahlen_quellen_1221": "an",
   "fix:aufgabe_wer_kann_1223": "an",
@@ -2570,6 +2571,8 @@
   "fix:stundenkette_wahrheit_1213": "an",
   "fix:szenarien_ausfall_fahrt_1222": "an",
   "fix:szenarien_ausfall_fenster_1222": "an",
+  "fix:tank_adressen_bekannt_1224": "an",
+  "fix:team_chats_zahl_1224": "an",
   "fix:traeger_profil_1217": "an",
   "fix:ueberholt_neu_lesen_1223": "an",
   "fix:unterkunft_lesen_1217": "an",
@@ -3329,6 +3332,7 @@
   "lohn:vertragwechsel_rueckwirkend": "an",
   "lohn:vma_regel_geschlossen": "an",
   "lohn:vorschuss_grenze_monat_1223": "an",
+  "lohn:vorschuss_neue_faelligkeit_1223": "an",
   "lohn:vws_zeile_eingabe_1121": "an",
   "lohn:wartezeit_krank_baustelle": "an",
   "lohn:wochenstunden_vertrag_am": "an",
@@ -3354,6 +3358,7 @@
   "ma:heute_karte_lesung": "an",
   "ma:homonym_kein_namensrueckfall": "an",
   "ma:homonym_rest_maid_1121": "an",
+  "ma:krank_heute_1223": "an",
   "ma:lohn_neu_marke_1121": "an",
   "ma:mein_zwilling_sichtbar_1214": "an",
   "ma:meine_dokumente": "an",
@@ -3700,6 +3705,7 @@
   "planspiel:ville_terrain_1222": "an",
   "planspiel:ville_terrain_namen_1222": "an",
   "planspiel:ville_uploads_1222": "an",
+  "planspiel:vorbereiten_1224": "an",
   "planspiel:vorlesen_1223": "an",
   "planspiel:wenn_eins_1222": "an",
   "planspiel:wenn_eins_montag_1222": "an",
@@ -4156,6 +4162,7 @@
   "urlaub:op_id_einmal": "an",
   "urlaub:uebertrag_minus_1223": "an",
   "urlaub:uebertrag_verfall_waechter": "an",
+  "urlaub:vertrag_am_1224": "an",
   "urlaub:volles_jahr_1223": "an",
   "v2audit:g3_messung_1218": "an",
   "v2audit:g6_wohnort_1218": "an",
@@ -4371,19 +4378,9 @@
  },
  "funktionen": [
   {
-   "name": "ln-mail",
-   "version": 7,
-   "am": "2026-12-23T19:38:24.404Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
+   "name": "adressen",
+   "version": 3,
+   "am": "2026-12-24T03:03:12.217Z"
   },
   {
    "name": "lexoffice-tankbeleg",
@@ -4391,9 +4388,29 @@
    "am": "2026-12-14T17:20:14.229Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
+  },
+  {
+   "name": "konfig",
+   "version": 17,
+   "am": "2026-12-23T12:35:15.103Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:24.404Z"
   },
   {
    "name": "kartenlink",
@@ -4401,9 +4418,9 @@
    "am": "2026-12-24T03:00:09.338Z"
   },
   {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
   },
   {
    "name": "netz-vorschlaege",
@@ -4416,19 +4433,9 @@
    "am": "2026-12-23T12:35:19.981Z"
   },
   {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
-  },
-  {
-   "name": "adressen",
-   "version": 3,
-   "am": "2026-12-24T03:03:12.217Z"
-  },
-  {
-   "name": "konfig",
-   "version": 17,
-   "am": "2026-12-23T12:35:15.103Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
   }
  ]
 }

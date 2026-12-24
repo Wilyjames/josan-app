@@ -1,0 +1,18 @@
+diff --git a/src/__tests__/p3-projekt-auto-1223/welt-pglite.test.js b/src/__tests__/p3-projekt-auto-1223/welt-pglite.test.js
+index c4cd261ce49..657e10685bb 100644
+--- a/src/__tests__/p3-projekt-auto-1223/welt-pglite.test.js
++++ b/src/__tests__/p3-projekt-auto-1223/welt-pglite.test.js
+@@ -19,6 +19,13 @@ describe("P3 · monde entier", () => {
+     await schalter({ "zwilling:regler_1213": "an", "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an", "vernetzung:kette_1217": "an", "vernetzung:auto_max_1217": "an", "planspiel:eingestellt_real_1221": "an" });
+     expect(await anlegen(4, "p3-1")).toBe("55000");
+     await schalter({ "vernetzung:wirkung_projekte_1217": "an" });
++    // 24.12 : sans ligne propre, un Ablauf des projets vaut 1 au serveur, quel que soit le global → l'app ne demande rien (lauf.js#anfrageQuellen, stufe-ohne-zeile-1224) ; après 422000 : 3, accordé
++    const L = "projekte.ablauf.nachtragBeantragen", los = (k) => als(`select public.zwilling_auftrag_anlegen('los', '${L}', 'projekte.nachtragAusLosBeantragen', '{}'::jsonb, 3, $1) r`, [k]);
++    const niveau = async (a, d) => (await q("select public.vernetzung_stufe($1, null, null, $2, null, 0) r", [a, d]))[0].r;
++    await q("delete from public.zwilling_ablauf_stufe where ablauf_id = $1", [L]);
++    expect(await niveau(L, "projekte")).toMatchObject({ wirksam: 1, quelle: "standard" }); expect(await los("los-0")).toBe("22023");
++    await db.exec((await import("node:fs")).readFileSync("supabase/migrations/20261223422000_projekte_auto_los_stufe.sql", "utf8"));
++    expect(await niveau(L, "projekte")).toMatchObject({ wirksam: 3, quelle: "ablauf" }); expect(await los("los-1")).toMatchObject({ status: "wartet_ja", stufe: 3 });
+     await db.exec((await import("node:fs")).readFileSync("supabase/migrations/20261223421000_projekte_auto_stufen.sql", "utf8"));   // clé AUTO-MAX AN seulement maintenant : la migration rejouée écrit
+     expect((await q("select public.vernetzung_stufe($1, null, null, 'projekte', null, 0) r", [N]))[0].r).toMatchObject({ wirksam: 4 });
+     const a = await anlegen(4, "p3-1"); expect(a).toMatchObject({ status: "einspruch_frist", stufe: 4 }); expect(await anlegen(4, "p3-1")).toMatchObject({ id: a.id, neu: false });

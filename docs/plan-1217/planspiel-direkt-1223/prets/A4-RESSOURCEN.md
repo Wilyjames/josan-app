@@ -133,3 +133,30 @@ Vérifié : 1 512 bancs voisins verts ; reste rouge, déjà avant : ZentraleBand
 - Les profils sans la liste des Leistungsnachweise ne publient plus « LN fehlt » du tout ; leur total reste sur leur écran.
 - `A4-ZU-UNRECHT-GESCHLOSSEN.sql` : même règle de Frist que 684000.
 - Même tête, lot séparé (adefbea4f4b) : une lecture tombée ne crée plus de faux Aufträge « Funktion fehlt » (24 au banc). Mesure finale à suivre.
+
+## Lot 23 — écritures pendant une panne de lecture (24.12.)
+
+**c4/h98-listen-ressourcen-1224 @ 93448ab07b5** (contient les lots 21 et 22). Aucune clé, aucune migration.
+
+- **Faux Aufträge** : la lecture de la Verwaltung tombe → 24 ordres « Funktion fehlt » pour des gens dont la fonction est connue. Après : 0. Ce qu'un déclencheur trouve pendant qu'une lecture tombe ne part plus ; le passage suivant relit (`src/lib/vernetzung/lauf.js`, une seule place pour tous les déclencheurs).
+- **Auftrag déjà là redemandé** : quand un passage n'avait qu'un seul fait, il ne vérifiait pas s'il existait. Il vérifie.
+- **Heures d'un cas** (`zwilling_messung_stunden_setzen`) : rien ne part si le plan n'est pas entièrement lu.
+- **« Nachweis läuft ab »** : l'événement attend que tout soit relu.
+
+Script de RECETTE (panne-schreiben.js), deux tours sans panne d'abord : Chefin 3 → 1, Verwaltung 1. Il reste `zwilling_vorwarnung_melden`, corps vide : l'app n'envoie aucune donnée, le serveur juge ses propres cas.
+Une lecture en panne à la fois, monde inventé : Fuhrpark, Unterkunft, Fahrgemeinschaft, Material (semaine, Stammdaten, Fuhrpark, Unterkunft) et Kraftstoff (semaine, Stammdaten) : 0 cas fermé ; aucune cloche fausse chez Fuhrpark (semaine), Fahrgemeinschaft, Material et Kraftstoff ; cloches de l'Unterkunft non comparées.
+Bancs voisins : 735 verts, 2 rouges déjà là avant (kette-v4, schutz-v3).
+
+## Clés encore éteintes de mon domaine (24.12., 06:20)
+
+Lu : carte de la production (`registre/stand-prod.json`, relevée le 24.12. à 05:30) et toutes les fiches Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, Kraftstoff : 247 allumées, 2 à allumer.
+
+| Clé | État | Ce qui manque |
+|---|---|---|
+| `fix:tank_adressen_bekannt_1224` | **prête** (K7 BON) | la version suivante, puis COORD2 |
+| `ressourcen:platz_1223` | **prête dans la tête B** (K7 BON) | pas dans c4/h98-naechste-1224. Porter les neuf commits à part refait les conflits déjà résolus dans la tête B : à prendre avec elle. À rejouer une fois après la réunion, car les listes ont depuis leur boîte (lot 21) |
+| `unterkunft:nachfassen_nach_recht_1223` | déjà **allumée** | rien |
+| `unterkunft:fristen_server` | absente = elle marche (seul « aus » arrête) | rien, ne pas toucher |
+| `zwilling:material_klassement_1213` | retirée, ne commande plus rien (remplacée par `zwilling:q3_konzept_1213`) | rien |
+
+**Cloches de l'Unterkunft pendant une panne** : tous ses écrans, magasin de cloches de la production, cinq lectures tombées une à une (Unterkunft, Verwaltung, Stammdaten, semaine, Anträge). Sans panne : 3 cloches, toutes de documents qui expirent. Avec chaque panne : les 3 mêmes. Aucune fausse, aucun cas fermé. Pas couvert : une cloche propre à l'Unterkunft (Miete, Vertrag), mon monde inventé n'en produit pas pendant cette visite.

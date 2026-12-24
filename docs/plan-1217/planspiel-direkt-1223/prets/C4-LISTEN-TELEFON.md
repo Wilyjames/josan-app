@@ -44,3 +44,24 @@ Mesuré à 360 et en partie à 390, monde inventé, noms très longs, 60 à 100 
 - Fuhrpark (onze pages) et Nachweise : déjà sous 6 240 px, aucun texte coupé.
 - Resté : « + 68 » dans les Übergabe-Protokolle (FahrzeugAkte.jsx) devrait dire « + 68 weitere » ; deux gardes « ligne à ligne » figent ce fichier. À trancher par COORD4.
 - Tests ciblés verts. Série entière et vrai téléphone : pas faits ici. Le sombre a été regardé sur Leistungsnachweise seulement pour ce lot.
+
+## Lot 3 (24.12.) — 390 et 768, Medizinisch, une seule boîte
+
+Branche `c4/h98-listen-telefon-1224` @ cbb7e24017e (réunion avec naechste b2f5617e3fc dedans).
+
+- « + 68 weitere » dans FahrzeugAkte.jsx ; les deux gardes nomment la ligne et la raison.
+- Anträge à 390 (Chefin, 80 lignes par liste) : 7311 → 6169 px ; Disposition 7230 → 6105.
+- Medizin. Unterlagen (70 pièces inventées) : 2993 px à 390, 2624 à 768 ; à 768, « Öffnen » et la corbeille sont au même endroit pour chaque pièce.
+- « Was jetzt zählt » à la tablette : la phrase passe à la ligne, elle n'est plus coupée.
+- QM à 390 : 6307 → 6159.
+- Unterkünfte, Verträge, Fahrten, Woche, Bedarf : seule reste `lange-liste` (A4), `uk-boxliste` est retirée ; aucune boîte dans une boîte. Au téléphone elle tient dès la 2e carte (3 maisons : 9508 → 4050).
+- Buchhaltung Unterkunft, Wochenbedarf : marge intérieure, tableaux qui glissent au téléphone.
+- Images : `inventaire/listen-telefon-1224/antraege-390-vorher-nachher.png`, `medizinisch-768-vorher-nachher.png`.
+
+Tests visés verts (2274, puis 9284 sur 9285). Les deux fichiers rouges ne viennent pas de ce lot (voir plus bas). Série complète et vrai téléphone : pas faits ici.
+
+### Pas à moi, à donner à quelqu'un
+1. **La page Anträge se fige environ une minute** pour la Chefin avec 80 lignes par liste (mesuré aussi avant ce lot). Profil : `impaktDiff` (`src/modules/zwillingRegler/etape5/impakt.js:61`) refait la liste entière des faits pour chaque demande et chaque profil. Piste : calculer la liste une fois par monde, puis filtrer par profil.
+2. `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` : ne sait pas lire l'écriture `do $kl$ …` de `20261224000500_adressen_gemeinsam_1224.sql`.
+3. `src/lib/__tests__/ressourcen-css-1222.test.jsx` ④ : ZentraleBand.jsx a une ligne de plus que la prod h86 (fichier non touché ici).
+4. Medizin. Unterlagen : la bande dit « Punkte warten 0 · ruhig » alors que la carte dessous compte 40 Schichten gefährdet.

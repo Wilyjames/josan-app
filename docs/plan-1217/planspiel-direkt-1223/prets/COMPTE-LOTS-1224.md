@@ -1,32 +1,57 @@
-# Le compte complet des lots du compte 4 · état du 24.12.2026, 05:25 (LOTS-RESTES)
+# Le compte complet des lots du compte 4 · état du 24.12.2026, 06:00 (LOTS-RESTES)
 
-Comparé avec : **production** 140ac79f4ff (c2/h101-1224) · **prochaine** c4/h98-naechste-1224 @ 97c5790ee50 · **tête B** c4/next-tout-1223 @ f218b7757c6 · **page** c4/seite-1223 @ c5c1ebc40b7.
+Comparé avec : **production** 8e8b22d0e34 (c2/h102-1224) · **h102c** 5252a476ae6 (en route chez COORD2) · **prochaine** c4/h98-naechste-1224 @ 9f5733db22f · **tête B** c4/next-tout-1223 @ b9dbc30d6a8 · **page** c4/seite-1223.
 État de la base : registre, lu le 24.12. à 04:59. Ce tableau est refait à chaque version.
 Preuve pour chaque branche : ancêtre git ; sinon même correctif, sha nommé dans une réunion, ou lignes présentes.
 
-## 1. Les branches c4/* : 543
+## 1. Les branches c4/* : 548
 
-| Où est la tête | 04:35 (521) | 05:25 (543) |
-|---|---|---|
-| En production | 282 | **333** |
-| Dans la prochaine | 40 | 22 |
-| Dans la tête B seulement | 77 | 84 |
-| Dans la source de la page de la ville | 6 | 10 |
-| Pas contenue telle quelle | 116 | **94** |
+| Où est la tête | 04:35 (521) | 05:25 (543) | 06:00 (548) |
+|---|---|---|---|
+| En production | 282 | 333 | 322 (*) |
+| Dans h102c, en route | | | 17 |
+| Dans la prochaine seulement | 40 | 22 | 13 |
+| Dans la tête B seulement | 77 | 84 | 83 |
+| Dans la source de la page de la ville | 6 | 10 | 8 |
+| Nommée dans une réunion | | | 4 |
+| Pas contenue telle quelle | 116 | 94 | **101** |
 
-Les 94 : 74 n'ont pas bougé depuis 04:35, leur jugement du § 2, § 3 ou § 4 reste ; 20 sont neuves ou ont bougé :
-- **Prête, à prendre** : h98-nachtjobs-1224 @ 0eea2e37543 (Überwachung, et le lookbehind d'einBlock.js : la prochaine ne doit pas partir sans lui).
-- **Prête selon LOTS-VILLE** : seite-app-1223 @ 737af3e7174, à remettre sur la tête B du jour.
-- **Bancs, rien pour l'app** : direkt-abnahme3, ma-recette.
-- **En cours dans leurs fenêtres, pas jugées ici** : h98-betrag-frage, h98-erste-oeffnung, h98-ja-erst-server, h98-karte-ruhig, h98-listen-telefon, h98-lohn-entscheidungen, h98-ma-abend, h98-ma-stand, h98-paie-alles, h98-panne-ruhig, h98-stunden-boden, h98-worte-bericht, josan-neu-ma-el, naechste-releves, naechste-releves-2, rouges-p1.
+(*) Compté cette fois par ancêtre git seulement, plus sévère qu'à 05:25 : rien n'est sorti de la production. Les 101 : 86 n'ont pas bougé depuis 04:35, leur jugement des § 2 à § 4 reste ; 15 sont neuves ou ont bougé, jugées ici.
 
-h98-frist-kunde-1224 (§ 2) est maintenant dans la prochaine. fakten-wieder-offen-1224 (684000) : inutile, COORD2 a compté 0 partout ; ne pas poser. Les § 2 à § 6 ci-dessous datent de 04:35, sauf les lignes datées autrement.
+### Le sort des 20 branches de 05:25
+
+| Branche | Sort |
+|---|---|
+| h98-nachtjobs 0eea2e37543 · h98-panne-ruhig 3f10979277e | **Dans h102c**, donc dans la prochaine pose |
+| h98-betrag-frage 778d39ef3d0 · h98-erste-oeffnung eff561c1c73 · h98-ja-erst-server e3c609748b7 · h98-karte-ruhig 2d3c9e473f1 · h98-ma-stand 23580ae1ba2 · h98-worte-bericht 90a52b59994 · naechste-releves-2 8b8e70ba365 | **Dans la prochaine** |
+| seite-app 737af3e7174 | **Dans la tête B** |
+| direkt-abnahme3 e28f0001b4e · ma-recette f5b369a799b | **Bancs seulement**, 0 fichier de l'app : à garder, pas à poser |
+| naechste-releves c88c719790b | **Remplacée** par naechste-releves-2, qui contient les mêmes corrections de bancs. Rien à prendre |
+| **josan-neu-ma-el 8aff9a40c97** | **OUBLIÉE, à prendre.** Trois commits de S1 ne sont dans aucune tête : 9550e349057 (une question sans réponse en reçoit une ; un nom inconnu n'est plus remplacé par une autre Schicht), b9d966188d4 (factures ouvertes, en retard, manquantes : même nombre pour tous), 8aff9a40c97 (vingt questions parlées par profil). **À réunir dans la tête B** : aucun conflit ; dans la prochaine, conflits nombreux |
+| **h98-paie-alles 11ca8bb883f** | À prendre dans la prochaine : un commit de plus que d3954f25cb3 (« Annehmen » d'un LN pendant une panne repart seule). 1 fichier, sans conflit. Paie : après la relecture d'A6 |
+| **h98-stunden-boden 6cbbf414bcf** | À prendre dans la prochaine : le motif sous 8 heures se juge sur le jour payé. 2 fichiers, sans conflit. Paie : après la relecture d'A6 |
+| h98-ma-abend 3d446cada5a | **Dans la prochaine** depuis cd722aa4e0a (05:55) |
+| **h98-listen-telefon 87acb7dc8b3** | À prendre dans la prochaine : « + 68 weitere » au Fuhrpark. 1 fichier, sans conflit |
+| **h98-lohn-entscheidungen 11e74e01f62** | À prendre dans la prochaine : un cas, une seule décision, même à deux personnes. 6 fichiers, un conflit dans GesteEmpfang.jsx ; à demander à sa fenêtre si c'est fini |
+| **rouges-p1 089a9abc62a** | **Seule la migration 20261223680000** manque partout (l'interrupteur de la Plansperre vu tout de suite). Annoncée par COORD4 « avec la tête B », mais son fichier **n'est pas dans la tête B**. Conflits seulement dans des listes calculées |
+
+### Les autres branches neuves ou en mouvement
+
+| Branche | Sort |
+|---|---|
+| **h98-listen 57c1d65fac7** (CSS-BUERO) | Pas réunie : 93795560b24 et e95daf79192, dix écrans de plus au téléphone. 14 fichiers ; dans la prochaine, conflits dans PlansperreJeFunktion.jsx, VerwaltungBereich.jsx et des listes. Pas encore dite PRÊTE dans le bus |
+| **h98-josan-tag 9ff6a46c93a** | Pas réunie : une réponse perdue ne dit plus « Nichts wurde geändert ». 6 fichiers, un conflit dans handgriffe/plan.js. Pas encore dite PRÊTE |
+| **h98-listen-ressourcen 93448ab07b5** (A4) | Pas réunie : un commit après 797d7dc5737, trois lectures tombées qui ne partent plus. 3 fichiers, sans conflit |
+| **h98-ma-schnell 6c8fba86eab** (SRV2) | Pas réunie : migration 20261224001000 (relais des mails, 76 → 18 ms). FAIT au banc selon SRV2 ; un conflit dans une liste de banc |
+| **h98-nachtrag-stufe 32c70a42069** (LOTS-RESTES) | PRÊTE : plus d'ordre demandé au-dessus de la Stufe du serveur. Sans clé, sans migration, sans conflit avec la prochaine |
+
+h98-frist-kunde-1224 (§ 2) est en production. fakten-wieder-offen-1224 (684000) : inutile, COORD2 a compté 0 partout ; ne pas poser. Les § 2 à § 6 ci-dessous datent de 04:35, sauf les lignes datées autrement ; où ils contredisent ce § 1, ce § 1 vaut.
 
 ## 2. Ce qui n'est nulle part et sert
 
 | État | Branches |
 |---|---|
-| **Chez A5** (la paie, COORD4 l'a donnée à A5, A6 relit) | lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5. Les deux sont aussi réunies dans c4/h98-oublies-1224 @ 61a1b0dba1d : elle sert seulement de comparaison |
+| **Dans la prochaine** depuis 9f5733db22f (vérifié par ancêtre git, 06:02) | la paie : lohn-rouges-1224 274cb01913b · zwilling-lohn-1223 83b5ef33cf5, reprises dans h98-paie-alles-1224. **c4/h98-oublies-1224 @ 61a1b0dba1d ne se pose pas** : comparaison seulement ; en cas de conflit, la version de la prochaine vaut |
 | **PRÊT, à prendre** | **c4/h98-frist-kunde-1224 @ 074f23d5682** (sur 99464d27f90) : une Frist pour un client, clé éteinte, 20261224000200 |
 | **PRÊT selon LOTS-VILLE (05:00), à prendre ensemble** | **La page c4/seite-1223 @ c5c1ebc40b7 et l'app c4/seite-app-1223 @ 737af3e7174** (tête B, la page rebâtie, zwilling-lohn-1223 c785c57b130). Vérifié ici : elle contient tête B, seite-eins ba963bcfc7c et la correction 8e71a27816c que `planspiel:neuer_auftrag_1223` attendait (dans la source). Leurs 17 branches « qui ne servent plus » : 9 y sont par ancêtre ou même correctif, les 8 autres sont remplacées (§ 3 ; lots-ville-h97b : lignes comparées par LOTS-VILLE, moi seulement « Ausgesetzt » et des bancs vus). La tête B a avancé depuis (@ f407fe438af) : cette app est à remettre dessus. Détail : LOTS-VILLE-SEITE.md |
 | **Attend la lecture du Chef** | srv2-dateien-zeiger-1223 4db4ce33b8c : 637000 et 664000 ajoutent des règles d'accès aux fichiers |
