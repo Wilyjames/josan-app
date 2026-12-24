@@ -148,3 +148,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224008500 | assistent_heisst_wily_1224 (les textes du serveur qui disent « Josan » pour l'assistant : cloches, droits, catalogues ; l'entreprise reste Josan) | SRV2 |
 
 **Prochain libre : 20261224008400**
+| 20261224008400 | ks_schaetz_waechter_uhr_1224 (étape 6 de l'alarme carburant au serveur : tic pg_cron + HMAC vers `ks-schaetz-waechter`, et « le serveur a-t-il tourné ? » lu par l'écran) | K7 |
+
+**Prochain libre : 20261224008600**
