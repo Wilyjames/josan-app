@@ -7,7 +7,7 @@
 //  un petit cache mémoire évite de réécrire le même lot à chaque render.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js"; import { useSinnMelden, materialKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as berlinHeuteSinn } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
-import { clean } from "../../../lib/format.js"; import { materialWaechterAktiv } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219 (AUS : toujours vrai)
+import { clean } from "../../../lib/format.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js"; import { materialWaechterAktiv } from "../../../lib/waechterGate.js"; import { schreibRechteAktuell } from "../../../lib/roles.js"; import { useAkteurDrole } from "../../../lib/akteurDrole.js";   // fix:lesen_ohne_schreiben_1219 (AUS : toujours vrai)
 import { useMaterial } from "../hooks.js";
 import { artikelStand, baustellenMitMaterialbedarf, offeneRueckgaben, traegerAnteile } from "../logic.js";
 import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
@@ -24,7 +24,7 @@ function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {   // eslint-disabl
   // n'est überfällig ») — c'est même celui du n°266. Partir de `""` faisait
   // taire le tout premier tour dans ce cas précis, donc le balayage de sortie
   // n'avait jamais lieu au chargement.
-  const zuletzt = useRef(null);
+  const zuletzt = useRef(null); const { plan: planGelesen } = useQuellenGelesen({ weeks });   // A4 23.12 : une semaine non lue faisait croire le chantier fini
 
   // BUGS-947 · S174-7 — LE TEMPS QUI PASSE DOIT REVEILLER LE RADAR.
   //
@@ -56,7 +56,7 @@ function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {   // eslint-disabl
     // Le personnel en fait partie : il sert de repli d'identification pour les
     // remises anciennes sans `empfaengerId` — sans lui, ces porteurs-là
     // sortiraient du soll et leur relance serait retirée à tort.
-    if (!darf || mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
+    if (!darf || !planGelesen || mat.laedt || !(mat.inventar || []).length || !(mitarbeiter || []).length) return;
     // n°265 — UN MESSAGE PAR PORTEUR, CHACUN AVEC SA QUANTITÉ.
     // Avant : `letzterEmpfaenger` → un seul nom, le dernier servi, à qui on
     // réclamait le total de la position. La répartition réelle est une règle du
@@ -218,7 +218,7 @@ function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {   // eslint-disabl
     // une sortie qui dépend d'un hasard de rendu n'est pas une sortie. Le
     // garde de signature absorbe les tours superflus.
   }, [offen, darf, mat.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
-    mat.vorschlagEntscheidungen, mitarbeiter, weeks, ruhe]);
+    mat.vorschlagEntscheidungen, planGelesen, mitarbeiter, weeks, ruhe]);
 
   return null;
 } export default nachAnzeige(MaterialWaechter, "MaterialWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)
