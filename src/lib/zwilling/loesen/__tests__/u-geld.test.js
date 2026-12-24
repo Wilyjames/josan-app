@@ -78,6 +78,10 @@ describe("Der Zwilling löst · Geld", () => {
     const z = await T[r.zurueck.porte](r.zurueck.args, { drole: "chefin" }); expect(z.getan).toHaveLength(2); expect(H.tat.slice(3).map((x) => x[0])).toEqual(["aufheben", "aufheben", "weg"]);
   });
   it("Defizit : die Statistik prüft, die Projektleitung den Nachtrag", async () => { const H = haus(), T = geldTueren(H); for (const l of LOESUNGEN.filter((x) => x.ursache === "defizit")) expect((await T[l.porte](l.args(["projekt:p-1", "ergebnis:b-1"]), { drole: "chefin" })).getan, l.id).toHaveLength(2); expect(H.tat.map((x) => [x[1].besitzerRolle, x[1].titel.endsWith(`: ${ORT}`)])).toEqual([["statistiker", true], ["projektmanager", true], ["lnb", true]]); });
+  it("nachfassen nennt nur, was überfällig ist", () => {
+    const D = [{ id: "rechnung:A", grund: "1,00 € offen" }, { id: "rechnung:B", grund: "1,00 € offen, 4 Tage überfällig" }], k = knoepfeFuer("zahlung", D, { drole: "chefin" }).knoepfe; expect(k.map((x) => [x.knopf, x.n])).toEqual([["Beim Kunden nachfassen", 1], ["2 Rechnungen als bezahlt eintragen", 2]]);
+    expect(knoepfeFuer("zahlung", D.slice(0, 1), { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-bezahlt");
+  });
   it("so wie die Stadt es schickt : die Meldung mit ihrem Haus davor, die Zeile mit mehreren Kosten", async () => {
     const id = "stoerungen:kompass:rechnung_fehlt:aelter|test-strecke-nord", H = haus(), T = geldTueren(H); expect(knoepfeFuer("rechnung", [{ id }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "aufgabe-rechnung"]);
     const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-1", woche: "alle" }, LN); expect(r.getan).toEqual([id]); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W1}|0`]); expect(knoepfeFuer("zahlung", [{ id: "stoerungen:kompass:rechnung_ueberfaellig:re-1" }], { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-nachfassen");

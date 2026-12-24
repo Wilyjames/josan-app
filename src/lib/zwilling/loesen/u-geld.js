@@ -30,7 +30,7 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
   // --- Zahlung offen
-  { ...ZAHLUNG, recht: null, id: "zahlung-nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
+  { ...ZAHLUNG, recht: null, passt: (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfällig|überschritten/u.test(d.grund)), id: "zahlung-nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
     knopf: (n) => n1(n, "Beim Kunden nachfassen", (z) => `Bei ${z} Rechnungen nachfassen`), wirkung: () => "Die Verwaltung bekommt eine Aufgabe bis morgen: beim Kunden nach jeder überfälligen Zahlung fragen. An den Kunden geht von hier nichts.",
     args: (dinge) => ({ dinge: ids(dinge), an: "verwaltung", art: "zahlung" }) },
   { ...ZAHLUNG, id: "zahlung-bezahlt", ursache: "zahlung", haupt: false, einzeln: true, porte: GELD_TUER.BEZAHLT, eingabe: { art: "tag", wort: "Bezahlt am", vor: "heute" },
