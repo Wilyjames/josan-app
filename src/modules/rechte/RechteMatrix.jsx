@@ -112,7 +112,7 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
               const an = hat(e.recht, rolle);
               const andere = rollenMitRecht(e.recht).filter((r) => r !== rolle);
               return (
-                <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+                <li key={e.recht} data-such-key={"recht." + e.recht + "." + rolle} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an} aria-label={sicher ? tt(e.label) : undefined}
                     disabled={!darf || (sicher ? laeuftAlle.includes(e.recht) : laeuft === e.recht) || (an && gesperrt(e)) || nurAdministrator(e.recht) || (!an && rolle === "mitarbeiter" && e.recht.startsWith("planspiel.")) || (!an && maSpalteGesperrt(rolle, e.recht, e))}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
@@ -139,12 +139,14 @@ export function RechteMatrixRollen({ supabase, toast = () => {}, tt = (s) => s, 
 //  onglets, « Rollen » (l'écran d'avant) et « Einzelne Personen ».
 //  Ajouté en fin de module : les lignes du haut sont citées par numéro.
 // ============================================================
+const rolleAusAnker = (a) => { const m = /^recht\..+\.([a-z_]+)$/.exec(String(a || "")); return m && ROLLEN.includes(m[1]) ? m[1] : null; };   // « recht.<droit>.<rôle> », l'ancre de chaque ligne
 export default function RechteMatrix(props) {
   const [tab, setTab] = useState("rollen");
   const [, setStand] = useState(0);
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
   const bauAn = baustelleRechteAn();   // concept:v2_baustelle_rechte_1222 (AUS : les onglets d'hier)
-  if (!jeKontoAn() && !bauAn) return <RechteMatrixRollen {...props} />;
+  const [ziel, setZiel] = useState(null); useEffect(() => falteAnmelden({ enthaelt: (a) => !!rolleAusAnker(a), oeffnen: (a) => { setTab("rollen"); setZiel({ rolle: rolleAusAnker(a), t: Date.now() }); } }), []);   // MA-2 23.12 : « Rechte öffnen » nomme le droit et la rôle : la bonne rôle est choisie, aucun droit ne change
+  const rollen = <RechteMatrixRollen {...props} key={ziel ? ziel.t : "start"} {...(ziel ? { rolleStart: ziel.rolle } : {})} />; if (!jeKontoAn() && !bauAn) return rollen;
   const tt = props.tt || ((s) => s);
   const reiter = [["rollen", "Rollen"], ["personen", "Einzelne Personen"], ["baustellen", "Baustellen"]].filter(([k]) => (k === "personen" ? jeKontoAn() : k === "baustellen" ? bauAn : true));
   return (
@@ -156,10 +158,10 @@ export default function RechteMatrix(props) {
       </div>
       {tab === "personen" ? <RechteJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
         : tab === "baustellen" && bauAn ? <BaustellenJeKonto supabase={props.supabase} toast={props.toast} tt={tt} darf={props.darf !== false} />
-        : <RechteMatrixRollen {...props} />}
+        : rollen}
     </div>);
 }
 import RechteJeKonto from "./RechteJeKonto.jsx";   // Q6 : imports en bas — les lignes du haut sont citées par numéro
-import { jeKontoAn } from "../../lib/rechte.js";
+import { jeKontoAn } from "../../lib/rechte.js"; import { falteAnmelden } from "../../lib/hotfixEntlasten1215.js";
 import { maSpalteGesperrt, maSchutzAn } from "../../lib/rechteMaSpalte.js";   // A6 (41) : K1-MA-SCHUTZ, colonne Mitarbeiter sous ma:schutz_kontoart — import en bas (lignes citées)
 import BaustellenJeKonto from "./BaustellenJeKonto.jsx"; import { baustelleRechteAn } from "../v2/anschluss/baustelleRechte1222.js";   // C2-KONZEPT-RECHTE P1 : §16.5

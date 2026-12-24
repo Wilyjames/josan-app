@@ -12,6 +12,7 @@ import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
 import { glockeLesen } from '../hilfe/innenLauf.js'
 import { REST, WIRD } from '../oeffnen.js'
+import { davorVon, worteFuer } from '../hilfe/luecke.js'
 const kv = (...k) => k.map((x) => 'app_state#' + (/^(app|plan):/.test(x) ? x : 'state:' + x))
 const ABWESEND = kv('antraege'), VERTRETUNG = ['zwilling_profil_traeger', 'zwilling_vertretung', 'tagesbericht_fenster', 'tagesbericht_tage', ...ABWESEND]
 const FUNKTIONEN = ['tagesbericht_ablaeufe', 'tagesbericht_funktionen', 'tagesbericht_funktion_abteilungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen']
@@ -45,6 +46,28 @@ export function zuLesen(alle, geaendert, unklar = []) {
   return alle.filter((n) => unklar.includes(n) || !HAENGT_AN[n] || geaendert.some((y) => HAENGT_AN[n].some((x) => trifft(x, y))))
 }
 
+/** Ces clés jugent l'argent, les Nachweise et les demandes, pas le plan : à la première ouverture, une seule d'elles tombée ne ferme plus la ville. Le plan, sa porte (conf, conf2), la
+ *  Durchführung (lib/lesungVollstaendig1222.js l'exige) et les Stammdaten, si : sans eux il n'y a pas de semaine à montrer. */
+const KOPF = ['state:projekte', 'state:nachtraege', 'state:rechnreg', 'state:rechnungzuordnung'], NICHT_PLAN = new Set([...KOPF, 'state:ist', 'state:ln', 'state:anwesen', 'state:monatsabschluss', 'state:sonstige_antraege'])
+/** Rien de la copie de l'appareil ne reste dans la réponse du Leitstand : la source tombée y est `null` (« nicht gelesen »), jamais [] ou 0. null : ces clés-là, on ne sait pas les ôter. */
+export function ohneKopie(L, tot) {
+  if (!L || typeof L !== 'object' || !tot.length || !tot.every((k) => NICHT_PLAN.has(k))) return null
+  const da = (k) => tot.includes('state:' + k), q = { ...(L.quellen || {}) }, w = { ...(L.wahr || {}) }, neu = { ...L, quellen: q, wahr: L.wahr ? w : L.wahr }, weg = []
+  if (tot.some((k) => KOPF.includes(k))) { neu.projekte = null; neu.lvMeldungen = null; for (const n of ['lv_erschoepft', 'ausser_lv', 'wirtschaft']) if (n in q) q[n] = undefined }
+  if (da('sonstige_antraege') && 'vorschuss' in q) q.vorschuss = undefined
+  if (da('ist')) { neu.istState = null; w.ist = null; weg.push('ist') }
+  if (da('anwesen')) { w.anwesen = null; weg.push('anwesen') }
+  if (da('monatsabschluss')) w.abschluss = null
+  if (da('ln')) { neu.lnState = null; weg.push('ln') }
+  if (weg.length) neu.gefallen = [...new Set([...(L.gefallen || []), ...weg])]   // lib/lesungVollstaendig1222.js#ohneHalbeNachweise : une preuve manque, aucune ne juge
+  return neu
+}
+/** Le magasin de l'app pour le Leitstand : une lecture tombée rend `null`, pas la copie de l'appareil (les croix LN des semaines se calculent avec). */
+async function porteOhneKopie() {
+  const [storage, planung, dates, lvCockpit] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../data/repositories/planung.js'), import('../../../../lib/dates.js'), import('../../../projekte/lvCockpit.js')])
+  return { storage: { ...storage, sGet: async (k, fb) => { const aus = {}, w = await storage.sGet(k, fb, aus); return aus.gefallen ? null : w } }, planung, dates, lvCockpit }
+}
+
 /** La table des lecteurs de l'app, sans ses deux gestes d'écriture. */
 export async function leserOhneSchreiben(K, bild = null) {
   const [{ LESER }, { haltendeLeser, QUELLE_NAME, quellenHaltenAn, quellenStand }, { warumNull }, { leitstandLesen, leitstandPorten }, { leitstandVorziehen }, { meinZwillingProfilLesen }, { schlangeSchirmeAn }, { tagesberichtRepository }, { vorabGesperrt, bueroSitzung }] = await Promise.all([
@@ -52,7 +75,7 @@ export async function leserOhneSchreiben(K, bild = null) {
     import('../../../zwillingRegler/q2/meinZwillingProfil.js'), import('../../../zwillingRegler/q2/useSchlange.js'), import('../../../tagesbericht/repository.js'), import('../../../zwillingRegler/freigabe1216.js')])
   const meinRein = { meinZwillingLesen: () => tagesberichtRepository.meinZwillingLesen(), async meinZwillingProfilLesen() { const { data, error } = await K.sb.rpc('zwilling_mein_zwilling_profil_lesen', {}); return error ? { fehler: String(error.message || 'nicht gelesen'), code: error.code || '' } : data } }
   const eigene = haltendeLeser({
-    leitstand: ({ profil, heute }) => leitstandLesen(heute, { profil, vorziehen: leitstandVorziehen, porten: { ...leitstandPorten(), vorwarnungMelden: null }, ...(bild ? { bild } : {}) }),
+    leitstand: async ({ profil, heute }) => { const M = await porteOhneKopie(); return leitstandLesen(heute, { profil, vorziehen: Object.assign((x) => leitstandVorziehen(x), { module: () => M }), porten: { ...leitstandPorten(), vorwarnungMelden: null }, ...(bild ? { bild } : {}) }) },
     meinZwilling: () => (vorabGesperrt('tagesbericht_mein_zwilling_lesen', {}, bueroSitzung) || !schlangeSchirmeAn() ? meinRein.meinZwillingLesen() : meinZwillingProfilLesen(meinRein)),
   }, warumNull)
   return { leser: { ...LESER, ...eigene }, warumNull, QUELLE_NAME, quellenHaltenAn, quellenStand }
@@ -83,11 +106,11 @@ export const teil = {
   // une source tombée ou gardée d'avant est redemandée, elle seule (zuLesen) ; un refus, une clé éteinte ou une fonction absente ne changent pas d'eux-mêmes
   nochmal: (r) => (r.QSTAND || []).some((x) => ['fehler', 'langsam', 'offline'].includes(x.grund)),
   // `welle` (wellen.js, première vague) : le Leitstand seul, il porte le plan ; les autres sources gardent leur réponse jusqu'au passage entier, qui suit
-  async rechne(K, { geaendert = null, alt = null, welle = false } = {}) {
+  async rechne(K, { geaendert = null, alt = null, welle = false, gefallen = () => [], luecke = () => {} } = {}) {
     const sicht = sichtDesPasses(K).catch(() => null)   // tombée : rien n'est su, les sources se lisent quand même ; part tout de suite, attendue à la fin : ce que le serveur donne à cette personne
     glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
     // 24.12 (Z1) : à la première ouverture la ville n'attend que ses sources à elle ; les autres sont en route, et le second temps (REST) les prend là, sans rien relire
-    const halb = !!alt && alt.QSTAND.some((x) => x.quelle === 'rest'), rest = halb && K.erst !== true && 'quellenRest' in K ? K.quellenRest : null; K.quellenRest = null
+    const halb = !!alt && alt.QSTAND.some((x) => x.quelle === 'rest'), rest0 = halb && K.erst !== true && 'quellenRest' in K ? K.quellenRest : null, rest = rest0 && !(rest0.tot || []).length ? rest0 : null; K.quellenRest = null   // une clé est tombée au premier temps : tout se relit, la copie de l'appareil ne revient pas par la lecture en route
     if (alt && !halb && geaendert && geaendert.every((y) => y === REST)) return alt
     // le premier temps n'a pas de suite en route (moteur arrêté entre les deux) : tout se lit ; quelque chose a changé pendant qu'elle était en route : ces sources-là sont relues
     const anders = rest && geaendert ? geaendert.filter((y) => y !== REST) : []
@@ -98,7 +121,10 @@ export const teil = {
     // la porte de confirmation d'abord en place : sans elle « bestätigt » se calcule faux ; elle tombe, le reste se lit quand même
     const lesen = (leser) => quellenLesen({ profil: K.profil, heute: K.heute, leser })
     const [{ Q: Q1, offen = null }, tor, ST] = rest && !anders.length ? [{ Q: await rest.voll }, rest.tor, rest.ST] : await Promise.all([frueh ? ersteSicht(K, frueh, neu, lesen) : rest ? restUndNeues(rest.voll, neu, anders, lesen) : lesen(neu).then((Q) => ({ Q })), torLaden(K).then((t) => t, (e) => ({ e })), !nur || geaendert.some((y) => trifft(STAMM[0], y)) || !alt.ST.mitarbeiter ? I.innenStammdatenLesen() : alt.ST])
-    const Q = nur ? { ...alt.Q, ...Q1 } : Q1; if (offen) K.quellenRest = { voll: offen, tor, ST }
+    const Q = nur ? { ...alt.Q, ...Q1 } : Q1, tot = gefallen()
+    // première ouverture : ce qui est lu se montre ; avec une lecture d'avant, le Teil échoue comme hier et la ville garde la sienne ; le second temps appartient encore à la première ouverture
+    if (tot.length && (halb || !davorVon(K, 'Q').wert)) { const L = ohneKopie(Q.leitstand, tot); if (L) { Q.leitstand = L; luecke(tot, { worte: worteFuer(tot), seit: null }) } }
+    if (offen) K.quellenRest = { voll: offen, tor, ST, tot }
     // « Durchgeführt » se compte dans toute l'app par un état que seul l'écran de la Durchführung pose : sans lui, une maison dirait 0 au lieu de 3 (K9)
     const durch = Q.leitstand && Q.leitstand.wahr && Q.leitstand.wahr.durch
     if (durch) (await import('../../../../lib/woche.js')).setDurchfuehrung(durch)

@@ -474,7 +474,7 @@ function leserRechnungen(p, welt) {
   const wochen = liste.reduce((n, x) => n + (x.zaehlt || 1), 0);   // A2 23.12 : une ligne peut réunir les vieilles semaines d'une Baustelle
   const kopf = `Rechnungen: ${zahlWort(wochen, ...(nachLn ? ["Baustellen-Woche mit angenommenem Leistungsnachweis", "Baustellen-Wochen mit angenommenem Leistungsnachweis"] : ["aktive Baustelle", "aktive Baustellen"]))} ohne Rechnung`;
   if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
-  return antwort(liste.length ? `${kopf}:` : nachLn ? "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung oder den RE-Haken." : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder den RE-Haken.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
+  return antwort(liste.length ? `${kopf}:` : nachLn ? "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung oder das Häkchen „RE“ (Rechnung)." : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder das Häkchen „RE“ (Rechnung).", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
     { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Rechnungsausgang." });
 }
 

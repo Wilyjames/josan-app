@@ -5,6 +5,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { erstNachAntwort } from "../../modules/ln/erstNachAntwort.js";
 
 const Z = readFileSync("src/legacy/App.jsx", "utf8").split("\n");
 function stueck(anfang, ende) {
@@ -71,20 +72,20 @@ describe("n°4 · supprimer : l'entrée d'abord, le fichier ensuite", () => {
 // ------------------------------------------------------------ n°9 / n°10 LN
 const SETREC = stueck("  const setRec=(bi,d,rec)=>{", "setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};");
 const ZAEHLEN = stueck("  const lnAblehnungZaehlen=(r,motiv)=>{", "return anzahl;") + "\n  };";
-const ABLEHNEN = stueck("  const ablehnen=async(r)=>{", 'else toast(tt("Abgelehnt"));};');
-function ln({ an, antwort = true }) {
-  const spur = [];
+const ABLEHNEN = stueck("  const ablehnen=async(r)=>{", 'erstNachAntwort(an,toast,tt("Abgelehnt — Uploader informiert"));else toast(tt("Abgelehnt"));};');   // 23.12 (882971286e2) : « informiert » seulement après la réponse du serveur
+function ln({ an, antwort = true, nachricht = true }) {
+  const spur = [], gesagt = [];
   const deps = {
     ft3: () => an, lnMonatStop: () => false, nurLesenStop: () => false, lnMustRead: () => false,
     lnState: { alt: { st: "x" } }, week: { tag: "KW49" }, lnKey: (t, b, d) => `${t}|${b}|${d}`,
     setLnState: (v) => { spur.push(["schreiben", typeof v === "function" ? v({ fremd: 1 }) : v]); return Promise.resolve(antwort); },
     LN_ESKALATION_SCHWELLE: 2, notificationsRepository: { sende: () => { spur.push(["teamleiter"]); return Promise.resolve(); } },
     lnAblehnungEskalieren: () => { spur.push(["koordination"]); return Promise.resolve(); }, lnAkteur: () => "LN", dateLabel: (d) => String(d),
-    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: () => {}, erstNachAntwort: () => {},
-    updateWeek: () => spur.push(["plan"]), weekTag: "KW49", lnNotify: () => spur.push(["notify"]), lnLog: () => {},
+    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: (t) => gesagt.push(t), erstNachAntwort,
+    updateWeek: () => spur.push(["plan"]), weekTag: "KW49", lnNotify: () => { spur.push(["notify"]); return Promise.resolve(nachricht); }, lnLog: () => {},
   };
   const f = new Function(...Object.keys(deps), `${SETREC}\n${ZAEHLEN}\n${ABLEHNEN}\nreturn ablehnen;`)(...Object.values(deps));
-  return { ablehnen: f, spur };
+  return { ablehnen: f, spur, gesagt };
 }
 const R = { bi: 0, d: 1, title: "Bau", rec: { st: "hochgeladen", wer: "Testa", anzahlAblehnungen: 1 } };
 
@@ -98,6 +99,14 @@ describe("n°9 / n°10 · LN abgelehnt", () => {
   it("AN : écriture refusée → aucune escalade, aucun message", async () => {
     const v = ln({ an: true, antwort: false }); await v.ablehnen(R);
     expect(v.spur.map((x) => x[0])).toEqual(["schreiben"]);
+    expect(v.gesagt).toEqual([]);
+  });
+  it("« Uploader informiert » seulement quand la Nachricht est partie, rien quand elle est refusée", async () => {
+    const warte = () => new Promise((r) => setTimeout(r, 20));
+    const gut = ln({ an: true }); await gut.ablehnen(R); await warte();
+    expect(gut.gesagt).toEqual(["Abgelehnt — Uploader informiert"]);
+    const nein = ln({ an: true, nachricht: false }); await nein.ablehnen(R); await warte();
+    expect(nein.gesagt).toEqual([]);
   });
   it("AUS : la base escalade AVANT d'écrire (le défaut)", async () => {
     const v = ln({ an: false, antwort: false }); await v.ablehnen(R);

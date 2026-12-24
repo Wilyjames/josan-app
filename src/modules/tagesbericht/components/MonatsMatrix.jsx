@@ -14,7 +14,7 @@ import { tagesberichtDesignAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
 export const zahlText = (n) => (n === null || n === undefined || !Number.isFinite(Number(n)) || (!Number(n) && nichtAllesGeladen()) ? "—" : ZAHL.format(Number(n)));
-export const quoteText = (q) => (q === null || q === undefined || !Number.isFinite(Number(q)) ? "—" : Math.round(Math.min(1, Number(q)) * 100) + " %");
+export const quoteText = (q) => (q === null || q === undefined || !Number.isFinite(Number(q)) || (!Number(q) && nichtAllesGeladen()) ? "—" : Math.round(Math.min(1, Number(q)) * 100) + " %");
 
 /** Chaleur d'une case « jours » : la part du Soll du mois qui est saisie. */
 export function heatTage(k) {

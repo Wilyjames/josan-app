@@ -19,7 +19,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { C } from "../.
 import { heuteIso } from "../../../lib/dates.js";
 import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js"; import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
-import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
+import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
 import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "../qrSperren.js";   // AUDIT 08.12 (G2, G3) : les refus de la porte, dits avant la signature
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "../fotoAnhang.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // BA-05 terrain (12.11) : les photos de l'état
@@ -37,7 +37,7 @@ const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" h
 
 export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false, fsRolle = "" }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
-  const startArt = startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle });   // AUDIT 08.12 (G3) : la Rückgabe d'un autre n'est plus proposée d'office
+  const austritt = maVorgabe ? null : rueckholungOffen(fp, fahrzeug.id), startArt = austritt ? "rueckgabe" : startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle });   // A4 23.12 : la personne est partie, la voiture revient — son nom et la Rückgabe sont proposés ; AUDIT 08.12 (G3) : la Rückgabe d'un autre n'est plus proposée d'office
   const [art, setArt] = useState(startArt);
   // AUD-D10-309 (04.11.2026) — LE CONDUCTEUR AFFECTÉ EST DÉJÀ CONNU. Le champ
   // s'ouvrait vide, en texte libre ; un nom mal tapé partait avec maId = null.
@@ -48,7 +48,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     const id = (z && z.mitarbeiterId) || fahrzeug.mitarbeiterId || null;
     return id ? (mitarbeiter || []).find((m) => m.id === id) || null : null;
   })();
-  const [maName, setMaName] = useState(maVorgabe?.name || zugeordnet?.name || "");
+  const [maName, setMaName] = useState(maVorgabe?.name || zugeordnet?.name || (austritt && austritt.mitarbeiterName) || "");
   const [km, setKm] = useState("");
   const [tank, setTank] = useState("voll");
   const [zustand, setZustand] = useState("");
@@ -162,7 +162,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
               <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
               <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>
-              {clean(maName) && !ma && <span className="hint orange" role="status" data-anker="fz-prot-ma-unbekannt">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</label>}
+              {clean(maName) && !ma && austritt && clean(maName) === clean(austritt.mitarbeiterName) ? <span className="hint" role="status" data-anker="fz-prot-ma-austritt">{tt("Nicht mehr Mitarbeiter. Die Rückgabe ist möglich.")}</span> : clean(maName) && !ma && <span className="hint orange" role="status" data-anker="fz-prot-ma-unbekannt">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</label>}
             {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
                 mais avec les mêmes mots pour deux faits différents. Le dossier
                 incomplet nomme désormais l'endroit où compléter ; le document

@@ -7,8 +7,10 @@ import { berlinJetzt, deTag, tagePlus, vorbei } from "./zeit.js";
 
 const s = (x) => String(x ?? "").trim(), QUELLE = Object.freeze({ Lage: "aus der gemeinsamen Lage", Planspiel: "vom Digitalen Zwilling aus dem Wochenplan berechnet", Aufgaben: "aus den Aufgaben", Abläufe: "aus den laufenden Abläufen" });
 const uhr = (iso) => { const ms = Date.parse(iso); if (!Number.isFinite(ms)) return ""; const j = berlinJetzt(ms); return `${deTag(j.tag)}, ${j.uhr} Uhr`; };
-// Z1, 23.12 : en retard = aujourd'hui à régler (cela ne « se passe » pas en ce moment) ; sans date = plus tard, sauf si c'est pressé
-const gruppe = (e, heute) => (e.dringend || (e.tag && e.tag < heute) ? "heute" : !e.tag || e.tag > tagePlus(heute, 7) ? "spaeter" : "woche");
+/** Le groupe d'INFO-STANDARD, pour la Lage (S5). Une chose grave de lundi prochain n'est pas « heute noch zu retten » : la date décide, la gravité seulement quand il n'y a pas de date. */
+export const gruppeVon = (e, heute) => (e.dringend && e.tag && e.tag < heute ? "jetzt" : e.dringend && (!e.tag || e.tag <= tagePlus(heute, 1)) ? "heute" : e.tag && e.tag > tagePlus(heute, 7) ? "spaeter" : "woche");
+// Z1 et Z0, 23.12 : dans la feuille, en retard = aujourd'hui à régler (cela ne « se passe » pas en ce moment) ; sans date = plus tard, sauf si c'est pressé
+const gruppe = (e, heute) => (e.tag && e.tag < heute ? "heute" : !e.tag && !e.dringend ? "spaeter" : gruppeVon(e, heute));
 
 /** Les réponses du Planspiel (`e.lage`) d'abord : elles connaissent le vrai début ; sinon celles de l'entrée. */
 export function punktVon(e, jetzt = Date.now()) {

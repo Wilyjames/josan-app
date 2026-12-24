@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { pultPorten } from "../../../zwillingRegler/vernetzung/pultPorten.js";
 import { stilSetzen } from "./PultRegler.jsx";
-import { PULT_FEHLER } from "./regeln.js";
+import { PULT_FEHLER } from "./regeln.js"; import { nurAnsehen, planspielRechteAn, tiefDarf } from "../../../../lib/planspielRechtPult1223.js";
 import { STOPP_BEREICHE, stoppAus, stoppGrund, seitText, stoppWas, NETZ_MOTOR_SCHALTER, AUFTRAEGE_HALTEN } from "./stopp.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js";   /* Z2 (23.12) : zwilling:nach_planspiel_1223 AN → les phrases du Stopp disent ce qui continue (AUS : à l'octet) */ import { probeAn, probeStopp, PROBE_TEXT } from "./probe.js"; import { ProbeBlick } from "./Probe.jsx";   /* P-A : planspiel:pupitre_probe_1218 (AUS : à l'octet) */
 
 export const STOPP_CSS = `.ps-pult .pp-stopp-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;margin-top:.5rem}
@@ -42,14 +42,14 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
   const lesen = async () => { let r; try { r = await P.stoppLesen(); } catch { r = null; } setStand(stoppAus(r)); };
   useEffect(() => { if (!start) lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const namen = Object.fromEntries(((pult && pult.domaenen) || []).map((d) => [d.id, d.name]));
-  const darf = !!stand && stand.gelesen && stand.darf && profil === "chefin";
+  const rechte = planspielRechteAn(), darf = !!stand && stand.gelesen && stand.darf && (rechte || profil === "chefin"), startDarf = tiefDarf(darf);   // RECHTE-1223 : arrêter = Geschäftsführung et Administrator ; relancer = Administrator
   const ja = async () => {
     if (!frage) return;
     const { art, id, name } = frage;
     setFrage(null); setLaeuft(true); setMeldung(null);
     let r; try { r = await (art === "stopp" ? P.stoppSetzen : P.stoppAufheben)({ bereich: id, grund: stoppGrund(art, tt(name), grund) }); } catch { r = { fehler: true, code: "" }; }
     setLaeuft(false);
-    if (!r || r.fehler) { setMeldung({ ton: "fehler", text: `${tt(name)}: ${tt(STOPP_FEHLER[r && r.code] || "Nicht gespeichert — bitte erneut versuchen.")}` }); return; }
+    if (!r || r.fehler) { setMeldung({ ton: "fehler", text: `${tt(name)}: ${tt((r && r.code === "42501" ? nurAnsehen(STOPP_FEHLER["42501"]) : STOPP_FEHLER[r && r.code]) || "Nicht gespeichert — bitte erneut versuchen.")}` }); return; }
     setMeldung({ ton: "ok", text: `${tt(name)}: ${tt(art === "stopp" ? "gestoppt" : "wieder gestartet, genau wie vorher")}` });
     setGrund("");
     await lesen();
@@ -61,7 +61,7 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
       <p className="pp-unter">{tt(zwillingNeuAn() ? `Der Zwilling beginnt im gestoppten Bereich nichts Neues. Vor dem Ja steht, was trotzdem weiterläuft. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück.` : "Ein Stopp hält alles im Bereich an: der Zwilling startet und erledigt dort nichts mehr. Was schon gesendet ist, bleibt nachprüfbar. Die Einstellungen bleiben gespeichert; „Wieder starten“ gibt genau den Stand von vorher zurück.")}</p>
       {!stand ? <p className="pp-hinweis" role="status">{tt("Wird geladen …")}</p>
         : !stand.gelesen ? <p className="pp-hinweis">{`${tt("Stopp je Bereich")}: ${tt("nicht gemessen")}`}</p>
-          : !darf ? <p className="pp-hinweis">{tt(profil === "chefin" ? "Stoppen gerade nicht möglich: der Server hat das Recht nicht bestätigt." : "Stoppen: nur die Geschäftsführung.")}</p> : (
+          : !darf ? <p className="pp-hinweis">{tt(nurAnsehen(profil === "chefin" ? "Stoppen gerade nicht möglich: der Server hat das Recht nicht bestätigt." : "Stoppen: nur die Geschäftsführung."))}</p> : (
             <div className="pp-zeile2">
               <input className="pp-grund" type="text" value={grund} maxLength={280} onChange={(e) => setGrund(e.target.value)} placeholder={tt("Grund (freiwillig)")} aria-label={tt("Grund")} disabled={laeuft} />
             </div>
@@ -75,7 +75,7 @@ export default function StoppLeiste({ pult, profil, porten = null, neuLesen, sta
               <div key={id} className="pp-stopp" data-bereich={id} data-zustand={aus ? "gestoppt" : "laeuft"}>
                 <div><b>{tt(name)}</b><small>{aus ? `${tt("gestoppt")}${seitText(stand.seit[id]) ? ` · ${tt(seitText(stand.seit[id]))}` : ""}` : tt("läuft")}</small></div>
                 {darf ? (aus
-                  ? <button type="button" className="pp-knopf" data-geste="pupitre-start" disabled={laeuft} onClick={() => { setMeldung(null); setFrage({ art: "start", id, name }); }}>{tt("Wieder starten")}</button>
+                  ? !startDarf ? <small>{tt("Wieder starten kann der Administrator.")}</small> : <button type="button" className="pp-knopf" data-geste="pupitre-start" disabled={laeuft} onClick={() => { setMeldung(null); setFrage({ art: "start", id, name }); }}>{tt("Wieder starten")}</button>
                   : <button type="button" className="pp-knopf stopp" data-geste="pupitre-stopp" disabled={laeuft} onClick={() => { setMeldung(null); setFrage({ art: "stopp", id, name }); }}>{tt("Stopp")}</button>) : null}
               </div>
             );

@@ -112,7 +112,7 @@
     [
      1,
      108,
-     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Cloche unifiée Dispo/MA : darfAufraeumen (l.40-41) = profil Dispo + darfSchreiben('meldungen') ; useNotifications fournit les portes d'écriture ; quittiert=false en vue empruntée ou Postfach étranger (l.60) ; animation d'arrivée (neueAnkuenfte), titre d'onglet et setAppBadge (l.97-105) — affichage navigateur, pas d'écriture métier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      109,

@@ -59,17 +59,17 @@
     {
       "id": "D5.zustand.neuerAuftrag",
       "titel_de": "Projekt angelegt → Ereignis neuer_auftrag",
-      "ereignis": { "art": "app_eingabe", "text_de": "Ein Projekt wird angelegt (projekte/repository.js anlegen).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:136" },
-      "erkennung": { "heute": "projektEreignis + n3Emittieren beim Anlegen src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": null },
+      "ereignis": { "art": "app_eingabe", "text_de": "Ein Projekt wird angelegt (projekte/repository.js anlegen).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:141" },
+      "erkennung": { "heute": "projektEreignis + n3Emittieren beim Anlegen src/modules/zwillingZustand/n3Emittenten1213.js:181", "fehlt_de": null },
       "signal": { "name": "zwilling_ereignis_melden (art neuer_auftrag)", "beleg": "src/modules/zwillingZustand/laden.js:80" },
       "schritte": [
         {
           "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "neuer_auftrag mit gehashter Projekt-Referenz melden (Schalter n3:q2_reste_1213)",
-          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:138", "schreibt": "RPC zwilling_ereignis_melden", "profil": "projektmanager", "auch": ["chefin"],
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:143", "schreibt": "RPC zwilling_ereignis_melden", "profil": "projektmanager", "auch": ["chefin"],
           "rechtZeile": "src/modules/zwillingZustand/laden.js:77", "schirm": null,
           "stufen": { "1": "Startet das Server-Ablauf neuer_auftrag (Migration 20261213661000 laut Kopf).", "2": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "3": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "4": "Regler ohne Wirkung: im Client keine Stufe gelesen.", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
-          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:186", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:127" },
           "schutz": null
         }
       ],
@@ -82,17 +82,17 @@
     {
       "id": "D5.zustand.baustellenende",
       "titel_de": "Baustelle archiviert → Ereignis baustellenende",
-      "ereignis": { "art": "app_eingabe", "text_de": "Geste Archivieren im BaustellenAdressenPanel.", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:142" },
-      "erkennung": { "heute": "baustelleEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": "Erkennung des Baustellenendes aus dem Plan (letzte Schicht vorbei) statt nur durch Archivieren." },
+      "ereignis": { "art": "app_eingabe", "text_de": "Geste Archivieren im BaustellenAdressenPanel.", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:147" },
+      "erkennung": { "heute": "baustelleEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:181", "fehlt_de": "Erkennung des Baustellenendes aus dem Plan (letzte Schicht vorbei) statt nur durch Archivieren." },
       "signal": { "name": "zwilling_ereignis_melden (art baustellenende)", "beleg": "src/modules/zwillingZustand/laden.js:80" },
       "schritte": [
         {
           "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "baustellenende mit gehashtem Baustellennamen melden",
-          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:145", "schreibt": "RPC zwilling_ereignis_melden", "profil": "einsatzleiter", "auch": ["material", "unterkunft", "fuhrpark"],
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:150", "schreibt": "RPC zwilling_ereignis_melden", "profil": "einsatzleiter", "auch": ["material", "unterkunft", "fuhrpark"],
           "rechtZeile": "src/modules/zwillingZustand/laden.js:77", "schirm": null,
           "stufen": { "1": "Startet das Server-Ablauf baustellenende.", "2": "Regler ohne Wirkung: Material-Rückgaben werden nur angezeigt (materialZwilling), nicht ausgelöst.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
-          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:186", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:127" },
           "schutz": null
         }
       ],
@@ -105,17 +105,17 @@
     {
       "id": "D5.zustand.aufnahme",
       "titel_de": "Mitarbeiter-Akte angelegt → Ereignis aufnahme",
-      "ereignis": { "art": "app_eingabe", "text_de": "Eine Mitarbeiter-Akte wird angelegt (neuerMitarbeiterMitSpur).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:149" },
-      "erkennung": { "heute": "ficheEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:176", "fehlt_de": null },
+      "ereignis": { "art": "app_eingabe", "text_de": "Eine Mitarbeiter-Akte wird angelegt (neuerMitarbeiterMitSpur).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:154" },
+      "erkennung": { "heute": "ficheEreignis + n3Emittieren src/modules/zwillingZustand/n3Emittenten1213.js:181", "fehlt_de": null },
       "signal": { "name": "zwilling_ereignis_melden (art aufnahme)", "beleg": "src/modules/zwillingZustand/laden.js:80" },
       "schritte": [
         {
           "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "aufnahme mit gehashter Person melden",
-          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:151", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": [],
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:156", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": [],
           "rechtZeile": "src/modules/zwillingZustand/laden.js:77", "schirm": null,
           "stufen": { "1": "Startet das Server-Ablauf aufnahme; offene Onboarding-Schritte zeigt stammBefund.", "2": "Regler ohne Wirkung: keine Vorschläge im Client.", "3": "Regler ohne Wirkung: Einladung (admin-accounts invite) bleibt Handgeste.", "4": "Regler ohne Wirkung: keine Ausführung.", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:181", "2": null, "3": null, "4": null, "5": null },
-          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:186", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:127" },
           "schutz": null
         }
       ],
@@ -128,17 +128,17 @@
     {
       "id": "D5.zustand.nachweisAblauf",
       "titel_de": "Nachweis läuft ab → Ereignis nachweis_ablauf",
-      "ereignis": { "art": "frist_cron", "text_de": "Gültig-bis eines Nachweises einer Person (frist = gueltigBis).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:166" },
-      "erkennung": { "heute": "useNachweisEreignisse beim Rendern der Nachweis-Vorschau (VerwaltungBereich) src/modules/zwillingZustand/n3Emittenten1213.js:186", "fehlt_de": "Täglicher Server-Cron über Ablaufdaten; heute nur wenn jemand die Vorschau öffnet." },
+      "ereignis": { "art": "frist_cron", "text_de": "Gültig-bis eines Nachweises einer Person (frist = gueltigBis).", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:171" },
+      "erkennung": { "heute": "useNachweisEreignisse beim Rendern der Nachweis-Vorschau (VerwaltungBereich) src/modules/zwillingZustand/n3Emittenten1213.js:191", "fehlt_de": "Täglicher Server-Cron über Ablaufdaten; heute nur wenn jemand die Vorschau öffnet." },
       "signal": { "name": "zwilling_ereignis_melden (art nachweis_ablauf)", "beleg": "src/modules/zwillingZustand/laden.js:80" },
       "schritte": [
         {
           "nr": 1, "geste": "zustand.ereignisMelden", "titel_de": "nachweis_ablauf je Dossier mit Frist melden",
-          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:191", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": ["einsatzleiter"],
+          "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:196", "schreibt": "RPC zwilling_ereignis_melden", "profil": "verwaltung", "auch": ["einsatzleiter"],
           "rechtZeile": "src/modules/zwillingZustand/laden.js:77", "schirm": null,
           "stufen": { "1": "Startet das Server-Ablauf; nachweisBefund zeigt die betroffenen Schichten.", "2": "Regler ohne Wirkung: keine Vorschläge im Client.", "3": "Regler ohne Wirkung: keine Ausführung.", "4": "Regler ohne Wirkung: keine Sperre der Schicht.", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:191", "2": null, "3": null, "4": null, "5": null },
-          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:122" },
+          "ausfuehrung": { "1": "src/modules/zwillingZustand/n3Emittenten1213.js:196", "2": null, "3": null, "4": null, "5": null },
+          "regler": { "wo": "keiner", "ebene": "keine", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:127" },
           "schutz": null
         }
       ],
@@ -326,10 +326,10 @@
   ],
   "katalog_alt": [
     { "id": "abwesenheit_ersatz", "urteil": "ersetzt", "durch": "D5.zustand.ausfallSchichtOffen", "beleg": "src/modules/zwillingZustand/ausfall.js:30" },
-    { "id": "neue_baustelle", "urteil": "ersetzt", "durch": "D5.zustand.neuerAuftrag", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:138" },
-    { "id": "baustellenende", "urteil": "ersetzt", "durch": "D5.zustand.baustellenende", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:145" },
-    { "id": "neueinstellung", "urteil": "ersetzt", "durch": "D5.zustand.aufnahme", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:151" },
-    { "id": "nachweis_ablauf", "urteil": "identisch", "durch": "D5.zustand.nachweisAblauf", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:166" },
+    { "id": "neue_baustelle", "urteil": "ersetzt", "durch": "D5.zustand.neuerAuftrag", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:143" },
+    { "id": "baustellenende", "urteil": "ersetzt", "durch": "D5.zustand.baustellenende", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:150" },
+    { "id": "neueinstellung", "urteil": "ersetzt", "durch": "D5.zustand.aufnahme", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:156" },
+    { "id": "nachweis_ablauf", "urteil": "identisch", "durch": "D5.zustand.nachweisAblauf", "beleg": "src/modules/zwillingZustand/n3Emittenten1213.js:171" },
     { "id": "ln_anforderung", "urteil": "ersetzt", "durch": "D5.zustand.lnPlanUpload", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:137" }
   ],
   "schreibgesten": [

@@ -192,7 +192,7 @@ export function faltenOeffnenFuer(anker) {
   if (!a || !register.size) return 0;
   let n = 0;
   for (const f of [...register]) {
-    try { if (f.enthaelt(a)) { f.oeffnen(); n += 1; } } catch { /* un bloc qui refuse n'empêche pas la navigation */ }
+    try { if (f.enthaelt(a)) { f.oeffnen(a); n += 1; } } catch { /* un bloc qui refuse n'empêche pas la navigation */ }
   }
   return n;
 }

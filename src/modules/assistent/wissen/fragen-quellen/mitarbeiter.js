@@ -54,15 +54,19 @@ export const QUELLEN = {
     const [R, { meineHandFahrten }, { schalterAn }, { berlinTag }] = await Promise.all([import("../../../fahrgemeinschaft/repository.js"), import("../../../fahrgemeinschaft/meineFahrten.js"), import("../../../../lib/schalterKarte.js"), import("../../../../lib/dates.js")]);
     const ich = wer(ctx), heute = berlinTag(new Date()), handAn = schalterAn("fahrgemeinschaft:handfahrten_ma") === true;
     const [l, h] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), handAn ? R.fahrgemeinschaftRepository.liste() : []]); if (!Array.isArray(l) || !gelesen(R.FAHRGN_KEY)) return null;
+    // A4 23.12 : la voiture de chaque trajet peut-elle rouler ce jour-là (TÜV, atelier) ? La règle du bureau ; seul le verdict sort.
+    const [{ fuhrparkRepository, FUHRPARK_KEY }, { wagenDerFahrt }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fahrgemeinschaft/wagenDerFahrt1223.js")]);
+    let bestand = null; try { bestand = await fuhrparkRepository.uebersicht(); if (!gelesen(FUHRPARK_KEY)) bestand = null; } catch { bestand = null; }
+    const wagen = (f) => wagenDerFahrt({ bestand, fg: f, datum: f.datum, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null });
     const ohneGrund = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, a]) => [k, { maId: (a && a.maId) || k, name: a && a.name }]));   // le motif d'une absage ne sort pas
-    const fahrten = eigeneFahrgemeinschaften(l, ich.id, ich.name).filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && f.datum >= heute && (istIch(f.fahrer, ich) || (f.mitfahrer || []).some((m) => istIch(m, ich)))).map((f) => ({ ...f, absagen: ohneGrund(f.absagen), empfangZurueckgezogen: ohneGrund(f.empfangZurueckgezogen) }));
+    const fahrten = eigeneFahrgemeinschaften(l, ich.id, ich.name).filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && f.datum >= heute && (istIch(f.fahrer, ich) || (f.mitfahrer || []).some((m) => istIch(m, ich)))).map((f) => ({ ...f, wagen: wagen(f), absagen: ohneGrund(f.absagen), empfangZurueckgezogen: ohneGrund(f.empfangZurueckgezogen) }));
     return { fahrten, hand: meineHandFahrten(h, { maId: ich.id, name: ich.name }, heute) };
   },
   async maFahrzeug(ctx) {
     const [{ fuhrparkRepository, FUHRPARK_KEY }, { meinFahrzeug }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fuhrpark/logic.js")]);
     const fp = await fuhrparkRepository.uebersicht(), { id, name } = wer(ctx); if (!fp || !gelesen(FUHRPARK_KEY)) return null;
     const f = (eigenesFahrzeug(meinFahrzeug(fp, id ? { id, name } : name), id) || {}).fahrzeug || null;
-    return { fahrzeug: f ? { kennzeichen: f.kennzeichen || "" } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
+    return { fahrzeug: f ? { id: f.id, kennzeichen: f.kennzeichen || "", tuevBis: f.tuevBis || "", status: f.status || "", mitarbeiterId: id } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
   },
   /** Ses Tankanfragen, jugées par la règle de l'écran « Tanken » (belegFehlt) : le jour, le lieu, ce qui manque. Aucun montant ne sort. */
   async maBelege(ctx) {
@@ -77,6 +81,14 @@ export const QUELLEN = {
     if (!ctx.kontoId || !wer(ctx).id) return null;
     const { meineLohnabrechnungen } = await import("../../../lohn/meineAbrechnungen.js"), l = await meineLohnabrechnungen();
     return Array.isArray(l) ? l.map((a) => ({ id: a.id, monat: a.monat, ts: a.ts, datei: !!a.fileId })) : null;
+  },
+  /** Ses propres demandes de Vorschuss : le montant, l'état, les retenues. Rien d'un autre, pas le motif. */
+  async maVorschuss(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"), s = await sonstigeAntraegeRepository.uebersicht();
+    if (!s || !Array.isArray(s.antraege) || leseFehlerFuer("state:sonstige_antraege")) return null;
+    return s.antraege.filter((a) => a && a.typ === "vorschuss" && !a.deletedAt && txt(a.mitarbeiterId) === id).map((a) => ({ typ: "vorschuss", status: a.status || "", betrag: a.betrag, createdAt: a.createdAt || "", erstellt: a.erstellt || "", entschiedenAm: a.entschiedenAm || "", updatedAt: a.updatedAt || "",
+      abzugFaellig: a.abzugFaellig || "", abzugBetrag: a.abzugBetrag ?? null, abzuege: (a.abzuege || []).filter(Boolean).map((z) => ({ monat: z.monat || "", betrag: z.betrag })) }));
   },
   /** « Meine Nachweise » de son Profil : ses titres, le contrôle de la Verwaltung (sans le motif), son Führerschein. */
   async maNachweise(ctx) {
