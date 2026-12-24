@@ -347,13 +347,14 @@ describe("MA-C1 · Profil de la palette", () => {
   it("⑤ classes : palette mx- seulement, chacune définie par la palette ou par le complément", () => {
     const src = readFileSync(new URL("../ProfilMaquette.jsx", import.meta.url), "utf8");
     const erg = readFileSync(new URL("../profilStil.js", import.meta.url), "utf8");
+    const boxen = readFileSync(new URL("../../../styles/listenBox1224.js", import.meta.url), "utf8");   // 24.12 : la boîte des longues listes, commune à l'app
     let pal = "";
     try { pal = execFileSync("git", ["show", "origin/coord/uebergabe:maquettes/palette/files/ma-app-komponenten.css"], { encoding: "utf8" }); } catch { pal = ""; }
     expect(src).not.toMatch(/\b(md|mc1|mq)-[a-z]/);
     expect(erg.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|gradient|!important/i);
     const klassen = new Set([...src.matchAll(/className=\{?"([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((k) => k.startsWith("mx-")));
     if (pal) {
-      const ohne = [...klassen].filter((k) => !pal.includes("." + k) && !erg.includes("." + k));
+      const ohne = [...klassen].filter((k) => !pal.includes("." + k) && !erg.includes("." + k) && !boxen.includes("." + k));
       expect(ohne).toEqual([]);
     }
   });

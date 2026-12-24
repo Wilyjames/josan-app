@@ -33,6 +33,7 @@ describe("lecture tombée : la Freigabe se ferme et le dit", () => {
     const src = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
     const i = src.indexOf('"freigeben", () => freigeben(name, auszahlung, A)'); expect(src.slice(i, i + 200)).toMatch(/if \(abzugGesperrt\(\)\) return;/);
     expect(src).toMatch(/vorher=\{async \(\) => !abzugGesperrt\(\) && planTor\(/);
-    expect(src).toMatch(/lesung=\{abzugSperre && abzugSperre\.art === "fehler" \? tt\(abzugSperre\.text\) : ""\}/); expect(src).toContain("const vorab = lesung || vorabZeile;"); expect(src).toContain("disabled={gesperrt || wartet}");
+    expect(src).toMatch(/lesung=\{abzugSperre && abzugSperre\.art === "fehler" \? tt\(abzugSperre\.text\) : ""\}/); expect(src).toContain("vorab = lesung || (blind && vorabGrund ? tt(SATZ_UNGELESEN) : vorabGrund)");   // Z4 (24.12) : la lecture tombée passe toujours en premier
+    expect(src).toContain("disabled={gesperrt || wartet}");
   });
 });
