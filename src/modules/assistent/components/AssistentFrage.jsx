@@ -296,7 +296,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       ) : null}
       {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
         <div className="ja-rueck" data-anker="assistent.verfeinern">
-          <p className="ja-quelle">{tt("Verfeinern")}</p>
+          <p className="ja-quelle">{tt(f.vorschlagTitel || "Verfeinern")}</p>
           <div className="ja-chips">
             {f.vorschlaege.map((v, i) => (
               <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
