@@ -123,3 +123,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 09:26 | fc109d2b8fa | h151 = Leistungsnachweis, l'heure écrite dans « Bearbeiten » compte @ 66ae8682fd8 |
 | 09:32 | 375269eeb08 | h157 = Tankbeleg, « An Lexoffice senden » toujours visible @ 382e91921ca |
 | 09:38 | ea76396e8d4 | h152 = Planungsassistent, les onglets ne sont plus écrasés @ 3cf8396b4ca |
+| 09:45 | 24770a4dcf7 | h156 = Mitarbeiter, SAP-Nr. et Share-ID sur la feuille de la Schicht @ 48af4fdcf21 |
