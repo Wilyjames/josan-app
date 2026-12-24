@@ -14,7 +14,10 @@ Comparé : a638160e5ba (clés d'alors) et e693a0bb127 (clés d'aujourd'hui), app
 | PSA & Kleidung | Mindestbestand, Bestand, Bestellungen, Ausgabe | les quatre là ; les explications passent sous la liste | info_unten (CSS-BUERO) | rien |
 | Tous, bas de page | bloc « Josan denkt mit », Zwilling | Josan sur une ligne, Zwilling · Material aussi replié en dernière ligne | informations en bas, demande du Chef | rien ; CSS-BUERO juge |
 
+## Joué aussi
+- PSA rempli (6 articles, 5 Bestellungen inventés), profils Chef et Verwaltung, 1440 et 390 : rien de parti. Material sous le profil Materialwirtschaft : pareil que le Chef.
+- Vu en passant, pas touché (S5) : une adresse interdite ramenait la Materialwirtschaft sur « Aufgaben », aujourd'hui sur « Lage ». « Aufgaben » s'ouvre toujours et reste complet.
+- Clôture de mois : D3, D4, D5 jugés BON par ABNAHME-3. « dieses Profil darf … nicht ändern » pendant une panne : déjà corrigé par `fix:monat_ungelesen_1224` (Z5), allumée à 07:10 ; ses essais avaient les clés d'avant. Lu dans le code, pas rejoué.
+
 ## Pas vu
-- Seul le profil Chef est joué ; pas Disposition ni Lager.
-- PSA est vide dans le monde inventé : les tableaux remplis (articles, Bestellungen, Ausgaben) ne sont pas comparés.
-- L'app Mitarbeiter (Material) est chez MA-3.
+- PSA-Ausgaben signées (table du serveur, vide au banc). L'app Mitarbeiter (Material) est chez MA-3.
