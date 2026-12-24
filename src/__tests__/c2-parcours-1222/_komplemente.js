@@ -542,6 +542,11 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
+    Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
+    Object.freeze([".ziel===\"verweigert\";const maStartHilfe=maOhneAkte&&account.role===\"mitarbeiter\"&&!demoOn&&authSchalterAn(\"ma:start_ohne_akte_1224\");   // 24.12.2026 : quoi faire, et son mot de passe ; AUS : le texte d'avant", ".ziel===\"verweigert\";"]),
+    Object.freeze([":maStartHilfe?tt(\"Deine Akte fehlt noch.\"):tt(\"Kein Mitarbeiter-Datensatz\")", ":tt(\"Kein Mitarbeiter-Datensatz\")"]),
+    Object.freeze([":maStartHilfe?<><div style={{fontSize:\"var(--fs-lg)\"}}>{tt(\"Bitte melde dich im Büro.\")}</div><StartOhneAkte email={account.email||\"\"}/></>:<div style", ":<div style"]),
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »

@@ -651,7 +651,7 @@ const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m
 // `sakraMappeFn`), et tant qu'elle n'est pas là la Mappe rend « nicht
 // gemessen », jamais une Mappe vide.
 const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
-const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx")); import { fzZielMerken } from "../modules/fuhrpark/fahrzeugAkte.js";   /* HF 18.11 (AN fuhrpark:fahrzeug_akte) : la cloche d'un protocole véhicule ouvre la pièce au Profil */   // MA-C1 (jetons A cklk/7y0p/j8ie) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
+const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));const MQ_PROFIL=true;const ProfilMaquette=faul(()=>import("../modules/ma-profil/ProfilMaquette.jsx"));const StartOhneAkte=faul(()=>import("../modules/ma-profil/StartOhneAkte.jsx"),{still:true}); import { fzZielMerken } from "../modules/fuhrpark/fahrzeugAkte.js";   /* HF 18.11 (AN fuhrpark:fahrzeug_akte) : la cloche d'un protocole véhicule ouvre la pièce au Profil */   // MA-C1 (jetons A cklk/7y0p/j8ie) : Profil de la palette ; MQ_PROFIL=false = retour à MaProfil et aux trois panneaux
 // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
 // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
 // ce barrel est importé EN DUR plus bas (l.262, pour les seeds et les portes),
@@ -3122,12 +3122,12 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})).ziel)
     // 14.10.2026 · URGENCE — un compte Disposition entré par « Mitarbeiter » sans fiche, quand aucune porte ne le renvoie (banc, harnais)
     ||!!account&&!session&&account.role==="disposition"&&kontoWelt===WELT_MA&&!onWeltVerweigert
-      &&maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="verweigert";
+      &&maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="verweigert";const maStartHilfe=maOhneAkte&&account.role==="mitarbeiter"&&!demoOn&&authSchalterAn("ma:start_ohne_akte_1224");   // 24.12.2026 : quoi faire, et son mot de passe ; AUS : le texte d'avant
   const maLeseFehler=maOhneAkte&&maStartLeseFehler();if(maOhneAkte)
     return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
-        <div data-anker="mitarbeiter-sans-fiche" style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
-        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:kvFarbe(C.slate),maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
+        <div data-anker="mitarbeiter-sans-fiche" style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):maStartHilfe?tt("Deine Akte fehlt noch."):tt("Kein Mitarbeiter-Datensatz")}</div>
+        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:maStartHilfe?<><div style={{fontSize:"var(--fs-lg)"}}>{tt("Bitte melde dich im Büro.")}</div><StartOhneAkte email={account.email||""}/></>:<div style={{color:kvFarbe(C.slate),maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div></div>);
