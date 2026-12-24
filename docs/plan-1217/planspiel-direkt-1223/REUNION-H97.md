@@ -362,6 +362,7 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - 23.12, C4-CSS-TOUT, lot 3 : `c4/css-tout-1223` @ 75b9bb27277 (l'écran ne saute plus au chargement sur 8 écrans). Détail : prets/C4-CSS-TOUT.md
 - 23.12, C4-CSS-TOUT, lot 4 : `c4/css-tout-1223` @ f8cf8cd816a (fenêtres et longs noms ; app-gesamt h99 @ 493e00334e5 dedans ; retire deux lignes du menu refusé restées dans app-gesamt). Détail : prets/C4-CSS-TOUT.md
 - 23.12, C4-CSS-TOUT, lot 5 : `c4/css-tout-1223` @ 68ba1a11afb (Datencenter entier au bureau, recherche au téléphone, 768). Remplace f8cf8cd816a. Et `c4/qm-reste-1223` @ 8a97dc434f7 (deux restes du Quality Manager, base c4/h98-konto-1223). Détail : prets/C4-CSS-TOUT.md
+- 24.12, C4-RENTAB : `c4/h98-rentab-gelesen-1224` @ 2d0b4152b45 (PRÊT, à rejuger par ABNAHME-3), base c4/h98-essai-1224 @ 9ed1a0987f6. Une source de coûts pas lue n'est plus un 0. Aucune clé, aucune migration. Détail : prets/C4-RENTAB-GELESEN.md
 - 24.12, C4-CSS-TOUT, lot 6 : `c4/css-spruenge-tel-1223` @ 3c6d20e3a64 (contient c4/css-tout-1223 et c4/app-css-buero-1223 @ b9c19b9046b). Et `c4/qm-reste-1223` @ 8d7553b9e5e remplace 8a97dc434f7. Détail : prets/C4-CSS-TOUT.md
 - 24.12, C4-CSS-TOUT, pour la tête A : `c4/h98-css-inhalt-1223` @ 35f6cf5a591 (PRÊT), avec c4/h98-essai-1224 @ 9ed1a0987f6 dedans. L'intérieur des pages seulement. Aucune clé, aucune migration. Détail : prets/C4-CSS-TOUT.md
 - C4-CSS-BUERO, lot 21 : `c4/app-css-buero-1223` @ 7a288d54bcb (PRÊT), base `c4/next-tout-1223` @ f21b0020aca. Donné à Z2.
