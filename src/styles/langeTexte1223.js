@@ -326,5 +326,11 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(3){width:17%}
  .shell .content .table-scroll>table.tbl.monat-ist.monat-ist td small{font-size:var(--fs-xs);line-height:1.25;letter-spacing:-.01em}
 }
+/* ㉑ MA-TELEFON 24.12, téléphone, Statistik Zuordnung et Rentabilität : les boutons partagent la largeur */
+@media (max-width:40rem){
+ .shell .content .stk :is(.st-massen,.st-actions)>:is(button,.btn,.btn-ghost,.btn-prim,.inp,.jw){flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .stk .st-massen>.fns{flex:1 1 100%}
+ .shell .content :has(>[data-anker="statistiker-wirtschaftsregeln-aendern"])>.btn-ghost{flex:1 1 auto;justify-content:center;margin:0}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
