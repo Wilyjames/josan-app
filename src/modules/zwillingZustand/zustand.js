@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { pflegt } from "../../lib/regelPflege.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { inhaberFuer } from "./werKann1224.js"; import { pflegt } from "../../lib/regelPflege.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -117,7 +117,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
+      schwere: e.schwere, inhaber: inhaberFuer(e, inhaberVon(e.regel)), ...(e.medizinisch ? { medizinisch: true } : e.typUnbekannt ? { typUnbekannt: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };

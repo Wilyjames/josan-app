@@ -8,7 +8,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx"; import { ohneArt, fehltZiel } from "../lage/fehltWort1224.js";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
 import { useVerdikteRuhig } from "../../anschluss/verdikteRuhig1223.js";   // C2-VITESSE : `useV2Verdikte` (EchtAnsicht.jsx) sur l'état dont le calcul est prêt (perf:app_tempo_1223 AUS : le même appel)
 import { heuteIso } from "../../anschluss/QuellenBand.jsx"; import { repliAn } from "../../repli/schalter.js";   /* I164 §5.5 : fix:v2_constats_repli_1219 + echte_daten AN, rien lu → « nicht gelesen » (AUS : à l'octet) */
@@ -48,7 +48,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
         <NeuMarke />
         <div className="v2t-kopf"><h3>{tt("Heute auf den Baustellen")}</h3>{n ? <span className="v2t-stand">{tt(n)}</span> : null}</div>
         {!online ? <p className="v2t-netz" role="status" data-v2t-offline="">{tt("Offline · letzter Stand, Verdikte nicht neu berechnet")}</p> : null}
-        {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt(laedt ? "wird geladen …" : "nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />}
+        {kopie ? <KopieBand /> : null}{nichtGelesen ? <p className="v2e-chip" role="status" data-v2-arbeitsstand="nicht_gelesen" data-gelesen="nein">{tt("Wochenplan")}: {tt(laedt ? "wird geladen …" : "nicht gelesen")}</p> : <ArbeitsstandMarke stand={kopie ? "kopie" : "real"} wort={kopie ? "" : "Aus dem echten Plan"} />}
         {nichtGelesen ? laedt ? null : <p className="v2e-leise" data-v2t-nicht-gelesen="">{tt("Wochenplan nicht gelesen: keine Aussage über die Einsätze von heute.")}</p> : karten.leer ? <p className="v2e-leise" data-v2t-leer="">{tt("Heute ist kein Einsatz mit Pflichtteam geplant.")}</p> : (
           <div className="v2t-karten">
             {karten.karten.map((k) => (
@@ -59,13 +59,13 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
                 <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
                 {k.fehlend.length || k.nichtGelesen.length ? (
                   <div className="v2e-quellen">
-                    {k.fehlend.map((f) => <span key={f} className="v2e-chip" data-gelesen="nein">{tt("fehlt")}: {f}</span>)}
+                    {k.fehlend.map((f) => <span key={f} className="v2e-chip" data-gelesen="nein">{tt("fehlt")}: {ohneArt(f)}</span>)}
                     {k.nichtGelesen.map((q) => <span key={q} className="v2e-chip" data-gelesen="nein">{tt(q)}: {tt("nicht gelesen")}</span>)}
                   </div>
                 ) : null}
                 {stempelDazu({ Wochenplan: k.nichtGelesen.includes("Wochenplan") ? "nicht gelesen" : "gelesen", ...Object.fromEntries(k.nichtGelesen.map((q) => [q, "nicht gelesen"])) }, { kopie })}
                 <div className="v2t-gesten">
-                  {k.zustand !== "bereit" && onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: "unbest", anker: null })}>{tt("Schichten prüfen")}</button> : null}
+                  {k.zustand !== "bereit" && onGehZu ? <button type="button" className="v2e-knopf" data-haupt="" data-geste="v2-schichten-pruefen" onClick={() => onGehZu({ view: (fehltZiel(k.fehlend) || { view: "unbest" }).view, anker: null })}>{tt((fehltZiel(k.fehlend) || { wort: "Schichten prüfen" }).wort)}</button> : null}
                   {sprung ? <button type="button" className="v2e-knopf" data-geste="v2t-zum-verdikt" onClick={() => zumVerdikt(k.id, ort)}>{tt(sprung.wort)}</button> : null}
                 </div>
               </article>
