@@ -701,8 +701,15 @@ const MA3_QUELLE = Object.freeze({
     Object.freeze(["Vom Büro ", ""]),
   ]),
 });
+// Lot K11-RECHNEN (24.12.2026) : la Lage calculée une fois par dessin (lib/einmalKurz1223.js). Absent d'une révision plus ancienne : rien.
+const K11_RECHNEN_APP = Object.freeze([
+  Object.freeze([" import { einmalKurz } from \"../lib/einmalKurz1223.js\";", ""]),
+  Object.freeze(["const lageDaten=einmalKurz(()=>lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}}))", "const lageDaten=()=>lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}})"]),
+  Object.freeze(["        lage={lageDaten()/* K11 23.12 : derselbe Stand wie LageTag, einmal gerechnet (einmalKurz1223.js)\n          quellen : auftraege, lektionen,\n            Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.\n            ketten, varianten (lageZusatz) */}", "        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,\n          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,\n            // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.\n            ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}})}"]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
     const n = quelle.split(neu).length - 1;
