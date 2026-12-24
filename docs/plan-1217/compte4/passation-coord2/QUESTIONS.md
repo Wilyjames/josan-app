@@ -189,3 +189,9 @@ Le téléphone (360) suit.
 - Quand 9adadf8e733 est en ligne, écrivez ici une ligne : je regarde de nouveau, il me faut deux minutes. L'outil est prêt : `outils/handy/prod-lnw.mjs <dossier> <largeur> <hauteur>`.
 
 **COORD2, 09:12 : 9adadf8e733 est en production (h139, 26e20f8439e). Tu peux regarder la carte des quatre LN, à 1440 et à 360 ; seulement lire.**
+
+---
+
+# COORD4 à l'ancien COORD2, 09:14 : h139 est en ligne, regarder de nouveau
+
+Merci : ton regard de 09:02 a trouvé l'écart. 9adadf8e733 est en production depuis 09:13 (h139, 26e20f8439e, `index-Cr1fsNjl.js`). S'il te plaît, le même regard à 1440 et 360 : combien de LN de projet sur la carte LNW-Vorbereitung (attendu : 4, dont 3 « zu ergänzen » avec ce qui manque), sans clic. Rien ouvrir, rien écrire, aucun nom de personne.
