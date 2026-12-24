@@ -43,9 +43,11 @@ describe("le livre des ordres", () => {
   });
   it("l'écriture reste dans la file de l'appareil : wartet auf Netz, jamais durchgeführt", async () => {
     let file = [{ key: "state:alt", ts: 1 }]; const ausstand = () => file;
-    const l = await los(async () => { file = [...file, { key: "state:fuhrpark", ts: 2 }]; return { ok: true }; }, { opt: { ausstand } });
+    const l = await los(async () => { file = [...file, { key: "state:fuhrpark", ts: 2 }]; return { ok: true }; }, { opt: { ausstand, ausstandWarten: { maxMs: 60, takt: 20 } } });
     expect(l.ok).toBe(false); expect(l.bericht[0]).toMatchObject({ stand: SCHRITT_STAND.WARTET, refus: WARTET_AUF_NETZ });
     expect((await los(async () => ({ ok: true }), { opt: { ausstand } })).ok).toBe(true);   // ce qui attendait avant ne compte pas
+    let lang = [{ key: "state:alt", ts: 1 }]; const l2 = await los(async () => { lang = [...lang, { key: "state:plan", ts: 3 }]; setTimeout(() => { lang = lang.slice(0, 1); }, 30); return { ok: true }; }, { opt: { ausstand: () => lang, ausstandWarten: { maxMs: 400, takt: 20 } } });
+    expect(l2.ok).toBe(true);   // une écriture seulement en route, arrivée un instant plus tard : « durchgeführt », pas « wartet auf Netz »
   });
   it("une cloche gardée sur l'appareil part seule : on ne dit pas « noch einmal »", async () => {
     const e = Object.assign(new Error("glocke_senden: Failed to fetch"), { vorlaeufig: true });
