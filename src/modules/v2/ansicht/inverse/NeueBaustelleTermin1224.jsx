@@ -10,7 +10,7 @@ import { terminAn, terminEcht, datumText } from "./neueBaustelleTermin1224.js";
 const OBEN = 3;
 /** Une grille à colonnes fixes : le mot à gauche, puis « − », le nombre, « + » à droite, centrés en hauteur (jugement MA-TELEFON, 24.12.). */
 const STELLER = { display: "grid", gridTemplateColumns: "minmax(0,1fr) var(--tap,2.75rem) 2.5rem var(--tap,2.75rem)", alignItems: "center", columnGap: "0.5rem", minBlockSize: "var(--tap,2.75rem)", maxInlineSize: "22rem" };
-const RUND = { inlineSize: "var(--tap,2.75rem)", blockSize: "var(--tap,2.75rem)", padding: 0, border: "1px solid var(--linie)", borderRadius: "50%", background: "var(--flaeche)", color: "var(--tinte)", fontSize: "var(--fs-lg)", lineHeight: 1, cursor: "pointer" };
+const RUND = { inlineSize: "var(--tap,2.75rem)", blockSize: "var(--tap,2.75rem)", padding: 0, border: "thin solid var(--linie)", borderRadius: "50%", background: "var(--flaeche)", color: "var(--tinte)", fontSize: "var(--fs-lg)", lineHeight: 1, cursor: "pointer" };
 const MITTE = { textAlign: "center", fontVariantNumeric: "tabular-nums" };
 const GRUPPE = { display: "grid", rowGap: "0.375rem", marginBlock: "0.5rem" };
 const TRENNER = { ...GRUPPE, borderTop: "thin solid color-mix(in srgb, currentColor 16%, transparent)", paddingTop: "0.75rem", marginTop: "0.75rem" };

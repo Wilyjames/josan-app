@@ -48,7 +48,9 @@ ${P} .ja-beispiele>.ja-chip+.ja-chip{border-top:1px solid var(--linie-weich)}`;
 const TELEFON = `
 @media (max-width:40rem){
 ${P}{padding-inline:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
-${P}>:not(.ja-eingabe):not(${KI}){margin-inline:0;padding-inline:0}
+${P}>:not(.ja-eingabe):not(${KI}):not(.ja-zustimmung):not(.ja-hinweis){margin-inline:0;padding-inline:0}
+${P}>.ja-zustimmung,${P}>.ja-hinweis{margin:var(--sp-2) 0;padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche)}
+${P}>.ja-zustimmung .ja-gesten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
 ${P}>.ja-eingabe{margin-inline:0;padding:var(--sp-3) 0;border-top:0;background:var(--grund);box-shadow:0 0 0 var(--sp-5) var(--grund);clip-path:inset(0 calc(var(--sp-5) * -1))}
 ${P}>.ja-eingabe .ja-inp{padding-inline:var(--sp-3)}
 ${P} .jah>[data-anker="assistent.heute.morgen"]{padding:0;border:0;border-radius:0;background:none;box-shadow:none}

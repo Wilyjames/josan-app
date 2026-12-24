@@ -71,7 +71,7 @@ import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatErlaubt, dikatErlauben,
   vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
-import { diktierenWahl, dikatVerfuegbarWahl } from "../stimmeGeraet.js";
+import { diktierenWahl, dikatVerfuegbarWahl, aufGeraet } from "../stimmeGeraet.js";
 
 
 // Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
@@ -404,7 +404,7 @@ export default function AssistentFrage({
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [spricht, setSpricht] = useState(null);
-  const [hoert, setHoert] = useState(false), [laedt, setLaedt] = useState(null);   // `laedt` : 0..1, solange die Sprache beim ersten Mal geladen wird (nie im Feld : dort wäre es eine Frage)
+  const [hoert, setHoert] = useState(false), [laedt, setLaedt] = useState(null), [ladeMb, setLadeMb] = useState(0);   // `laedt` : 0..1, solange die Sprache beim ersten Mal geladen wird (nie im Feld : dort wäre es eine Frage)
   const [zustimmung, setZustimmung] = useState(false);
   // Clause 458 : la raison nommee du silence de la voix, ou null.
   const [stimmFehler, setStimmFehler] = useState(null);
@@ -642,7 +642,7 @@ export default function AssistentFrage({
     setHoert(true);
     diktat.current = diktierenWahl({   // 24.12. : unter josan:stimme_geraet_1224 der Motor auf dem Gerät ; AUS = diktieren, wie vorher
       sprache, speicher: sp,
-      onZustand: (z, mehr) => setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : null),
+      onZustand: (z, mehr) => { setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : z === "denkt" ? 0 : null); if (mehr && mehr.mb) setLadeMb(mehr.mb); },
       onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2, { gesprochen: kontoHandelnAn() }); },
       onEnde: (grund) => {
         setHoert(false); setLaedt(null); diktat.current = null;
@@ -939,7 +939,7 @@ export default function AssistentFrage({
 
       {zustimmung ? (
         <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
-          <p>{tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
+          <p>{aufGeraet(sprache) ? tt("Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.") : tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
           <div className="ja-gesten">
             <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={erlauben}>{tt("Erlauben")}</button>
             <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>
@@ -978,7 +978,7 @@ export default function AssistentFrage({
         </p>
       ) : null}
 
-      <div className="ja-eingabe"><JosanHoert an={hoert} laedt={laedt} text={text} frage={gross || !letzte ? null : letzte.id} />
+      <div className="ja-eingabe"><JosanHoert an={hoert} laedt={laedt} mb={ladeMb} text={text} frage={gross || !letzte ? null : letzte.id} />
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe" onFocus={() => zwillingWaermen(kontext)}
           value={text} placeholder={laedt != null ? ladeWort(laedt) : hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
           aria-label={tt("Frage an Wily")}

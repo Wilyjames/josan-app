@@ -17,7 +17,7 @@ const TELEFON = "(max-width:1023px)";
 
 /** L'habit calme de la réponse chez le Mitarbeiter : posé une fois, avec l'assistant (rien au démarrage de l'app). */
 function maStil(d = document) { if (!d.querySelector(".maapp") || d.getElementById("ja-ruhe-1224")) return; const st = d.createElement("style"); st.id = "ja-ruhe-1224"; st.textContent = RUHE_MA; d.head.appendChild(st); }
-export default function JosanHoert({ an, text, frage = null, laedt = null }) {
+export default function JosanHoert({ an, text, frage = null, laedt = null, mb = 0 }) {
   useEffect(() => { maStil(); }, []);
   useEffect(() => {
     const vv = typeof window !== "undefined" ? window.visualViewport : null; if (!vv || !vv.addEventListener) return undefined;
@@ -37,6 +37,6 @@ export default function JosanHoert({ an, text, frage = null, laedt = null }) {
   }, [frage]);
   if (!an) return null;
   if (laedt != null) return <div className="ja-hoert" data-anker="assistent.hoert" data-laedt=""><i aria-hidden="true" /><b role="status">{tt(laedt > 0 && laedt < 1 ? "Sprache wird geladen …" : "Einen Moment …")}</b>
-    {laedt > 0 && laedt < 1 ? <><small aria-hidden="true">{Math.round(laedt * 100)} %</small><progress max="1" value={laedt} aria-label={tt("Sprache wird geladen …")} /><span>{tt("Nur beim ersten Mal. Sprich, sobald hier „Ich höre zu“ steht.")}</span></> : null}</div>;
+    {laedt > 0 && laedt < 1 ? <><small aria-hidden="true">{Math.round(laedt * 100)} %</small><progress max="1" value={laedt} aria-label={tt("Sprache wird geladen …")} /><span>{tt("Nur beim ersten Mal")}{mb ? ` (${Math.round(mb)} MB)` : ""}. {tt("Sprich, sobald hier „Ich höre zu“ steht.")}</span></> : null}</div>;
   return <div className="ja-hoert" data-anker="assistent.hoert"><i aria-hidden="true" /><b role="status">{tt("Ich höre zu …")}</b>{String(text || "").trim() ? <span><em>{text}</em></span> : null}</div>;
 }
