@@ -43,6 +43,15 @@ export const MA_WURZELN = Object.freeze([
 // quand le compte n'a pas de profil du bureau (banc vorbereiten.test.js, « ein Mitarbeiter ») ; ses imports, tous à la demande, ne sont donc jamais ceux d'un Mitarbeiter.
 const NIE_DURCH = /(^|\/)(legacy\/App\.jsx|planspielFassung\/vorbereiten\/anstoss\.js)$/;
 
+// Un chargement à la demande derrière une porte de rôle DANS LE MÊME FICHIER : nommé mot pour mot (ce fichier-là, ce texte-là ; un autre
+// importeur de la même cible reste atteint). Le banc c2-sicht-ma-tete compte chacun et prouve qu'un Mitarbeiter n'y passe pas.
+export const HINTER_TUER = Object.freeze({
+  // 24.12 (T3) : « Ersatzplan » après une absence ou une panne ; sofortTor.js ne charge la feuille qu'avec le droit sur le Wochenplan
+  "src/modules/zwillingNacht/sofortTor.js": [['import("./sofortZeigen.jsx")', 1]],
+  // 24.12 (JUMEAU-2) : « Schon getan » lit les marques des signaux (droit « plan ») ; jamais pour le profil mitarbeiter
+  "src/modules/signale1216/anbindung.js": [['import("../v2/anschluss/SignalMarken.jsx")', 1]],
+});
+
 // ── Motifs relevés ───────────────────────────────────────────────────────────────────────────────────────────────
 export const GARDEN = Object.freeze({
   profilListe: /\bPROFILE\s*=\s*Object\.freeze\(\[|BUERO_PROFILE|\bBUERO\b\s*=/,
@@ -139,7 +148,7 @@ export function erreichbar(wurzeln, leser) {
     etage--;
     const f = file.shift();
     if (!gelesenWird(f)) continue;
-    const t = leser.lire(f);
+    const t = (HINTER_TUER[f] || []).reduce((x, [i]) => x.replaceAll(i, "null"), leser.lire(f) || "");
     for (const s of importsDe(t)) {
       const z = aufloesen(f, s, (x) => leser.existe(x));
       if (!z || parent.has(z) || NIE_DURCH.test(z)) continue;

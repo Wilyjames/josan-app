@@ -59,7 +59,7 @@ export function glockeKanalAnbringen(repo, an = schalterAn) {
 const LAEUFT = new Set();
 export async function signalMarkenBereit(profil, { warte = 4000 } = {}) {
   try {
-    if (!profil) return;
+    if (!profil || profil === "mitarbeiter") return;   // v2_signal_marken : droit « plan » au serveur, un Mitarbeiter n'y lit rien — l'écran du bureau n'est pas chargé pour lui
     const { markenLage, markenLaden } = await import("../v2/anschluss/marken.js");
     if (markenLage(profil) === "gelesen" || LAEUFT.has(profil)) return;
     LAEUFT.add(profil);
