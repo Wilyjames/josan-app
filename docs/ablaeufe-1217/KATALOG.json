@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:762"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -6771,12 +6771,12 @@
      "geste": "maB3.tankAnfrageKorrigieren",
      "profil": "mitarbeiter",
      "ecran": "Tank · tkDet",
-     "beleg": "src/modules/maB3/TankNachtraeglich.jsx:115"
+     "beleg": "src/modules/maB3/TankNachtraeglich.jsx:122"
     }
    ],
    "endSignal": {
     "was": "cloche kraftstoff_anfrage → dispo:kraftstoff (korrigiert)",
-    "beleg": "src/modules/kraftstoff/maNachtraeglich.js:134",
+    "beleg": "src/modules/kraftstoff/maNachtraeglich.js:136",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -6840,8 +6840,8 @@
    "titel_de": "Notfall-Tankung nachträglich melden",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Senden » — Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:144",
-    "beleg": "src/modules/maB3/TankNachtraeglich.jsx:169",
+    "was": "clic · « Senden » — Tank · Feuille « Notfall-Tankung » (TankBlattNotfall) — src/modules/maB3/TankNachtraeglich.jsx:151",
+    "beleg": "src/modules/maB3/TankNachtraeglich.jsx:176",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6849,7 +6849,7 @@
      "geste": "maB3.tankNotfallEinreichen",
      "profil": "mitarbeiter",
      "ecran": "Tank · Notfall-Tankung",
-     "beleg": "src/modules/maB3/TankNachtraeglich.jsx:169"
+     "beleg": "src/modules/maB3/TankNachtraeglich.jsx:176"
     }
    ],
    "endSignal": {
@@ -8101,7 +8101,7 @@
    "ereignis": {
     "art": "frist",
     "was": "box needsLn après la Schicht",
-    "beleg": "src/modules/ln/management.js:317"
+    "beleg": "src/modules/ln/management.js:315"
    },
    "schritte": [
     {
@@ -8241,7 +8241,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:ln rec st=hochgeladen (eingereicht) sur une clé de Schicht",
-    "beleg": "src/modules/ln/management.js:321"
+    "beleg": "src/modules/ln/management.js:319"
    },
    "schritte": [
     {
@@ -8606,7 +8606,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "box avec LN eingereicht et Vorschlag de période",
-    "beleg": "src/modules/ln/management.js:453"
+    "beleg": "src/modules/ln/management.js:451"
    },
    "schritte": [
     {
@@ -8637,7 +8637,7 @@
    ],
    "suite_hors": [],
    "trous": [
-    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft."
+    "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft."
    ],
    "niveau": {
     "regler": "selbststaendigkeit_bereich « leistung » (supabase/migrations/20261214120200_autopilot_autonomie.sql:177)",
@@ -15097,7 +15097,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
-    "beleg": "src/modules/smart/components/JosanBand.jsx:97"
+    "beleg": "src/modules/smart/components/JosanBand.jsx:98"
    },
    "schritte": [
     {
@@ -27985,7 +27985,7 @@
    "titel_de": "Kraftstoff anfragen (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anfrage senden » — src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
+    "was": "klick · « Anfrage senden » — src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141",
     "beleg": "src/modules/kraftstoff/repository.js:2860",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

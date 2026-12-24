@@ -742,7 +742,7 @@
    ]
   },
   "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
-   "lignes": 79,
+   "lignes": 80,
    "tranches": [
     [
      1,
@@ -756,8 +756,8 @@
     ],
     [
      51,
-     79,
-     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     80,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul."
     ]
    ]
   },
@@ -772,12 +772,12 @@
    ]
   },
   "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
-   "lignes": 19,
+   "lignes": 20,
    "tranches": [
     [
      1,
-     19,
-     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+     20,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture. 24.12 (Z5) : sans cas, rien ne s'affiche."
     ]
    ]
   }
