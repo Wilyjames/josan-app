@@ -11,6 +11,7 @@ import { prognoseJeGare } from "../../../planspiel1215/host/plan1222/optimum/pro
 
 const J = JSON.stringify, lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies("supabase/migrations/20261222188100_planspiel_prognose_datiert_1223.sql"), INV = lies("supabase/rollback/20261222188100_planspiel_prognose_datiert_1223_inverse.sql");
+const N30 = "20261224003000_vorhersage_ab_erster_woche_1224", NEU = lies(`supabase/migrations/${N30}.sql`), NEU_INV = lies(`supabase/rollback/${N30}_inverse.sql`);
 const KEY = "planspiel:prognose_datiert_1223", T = "public.planspiel_prognose_datiert";
 let W, MO; const q = async (sql, p) => (await W.query(sql, p)).rows;
 const als = async (k, sql, p, rolle = "authenticated") => {
@@ -23,10 +24,10 @@ const plus = (t, n) => { const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.ge
 const kette = (woche, glied, stunden) => q("insert into public.zwilling_kette_woche (montag, glied, stunden) values ($1, $2, $3)", [plus(MO, 7 * woche), glied, stunden]);
 const festhalten = async () => (await q("select public.planspiel_prognose_festhalten() r"))[0].r;
 const fehler = async (sql) => { try { await q(sql); return null; } catch (e) { return e.code; } };
-const REIHE = { 1: [500, 900, 610, 620, 640, 600, 580, 630, 700, 660], 2: [null, 400, 410, null, 430, 390], 3: [100, 120] };   // les plus anciennes d'abord, jusqu'à la semaine passée
+const REIHE = { 1: [500, 900, 610, 620, 640, 600, 580, 630, 700, 660], 2: [null, 400, 410, null, 430, 390], 3: [100, 120], 4: [77] };   // les plus anciennes d'abord, jusqu'à la semaine passée
 
 beforeAll(async () => {
-  W = await weltAufbauen(); await W.exec(MIG); await W.exec(MIG); MO = (await q("select public.zwilling_montag_heute()::text t"))[0].t;
+  W = await weltAufbauen(); await W.exec(MIG); await W.exec(MIG); await W.exec(NEU); await W.exec(NEU); MO = (await q("select public.zwilling_montag_heute()::text t"))[0].t;
   for (const [g, l] of Object.entries(REIHE)) for (let i = 0; i < l.length; i += 1) await kette(i - l.length, Number(g), l[i]);
   await kette(0, 1, 9999);   // la semaine en cours, écrite trop tôt : elle ne juge rien et n'entre dans aucune base
 }, 600000);
@@ -41,10 +42,25 @@ describe("planspiel:prognose_datiert_1223 · serveur", () => {
     const { zeilen } = await lesen(), z = (g, h) => zeilen.find((x) => x.glied === g && x.horizont === h);
     expect(z(1, 7)).toMatchObject({ stunden: 625, spanne_von: 580, spanne_bis: 700, einfach: 660, von: plus(MO, 7), bis: plus(MO, 13), faellig: false, ist: null, gemessen: 0 });   // 8 dernières semaines : 900 n'y est plus
     expect(z(1, 30)).toMatchObject({ stunden: 2500, wochen: 4, bis: plus(MO, 34) }); expect(z(1, 90)).toMatchObject({ stunden: 8125, wochen: 13, bis: plus(MO, 97) });
-    expect(z(1, 7).annahmen).toMatchObject({ gelesen: 8, mindestens: 3, fehlend: [] }); expect(z(1, 7).annahmen.basis[7]).toEqual([plus(MO, -7), 660]);
-    expect(z(2, 7).annahmen.fehlend).toEqual([plus(MO, -21)]); expect(z(3, 7)).toMatchObject({ stunden: null, einfach: 120 }); expect(z(7, 90)).toMatchObject({ stunden: null, einfach: null });
+    expect(z(1, 7).annahmen).toMatchObject({ gelesen: 8, mindestens: 1, fehlend: [] }); expect(z(1, 7).regel).toBe("mitte8/2"); expect(z(1, 7).annahmen.basis[7]).toEqual([plus(MO, -7), 660]);
+    expect(z(2, 7).annahmen.fehlend).toEqual([plus(MO, -21)]); expect(z(3, 7)).toMatchObject({ stunden: 110, spanne_von: 100, spanne_bis: 120, einfach: 120 }); expect(z(4, 30)).toMatchObject({ stunden: 308, spanne_von: 308, spanne_bis: 308, einfach: 308, annahmen: { gelesen: 1 } });   // dès la première semaine
+    const g4 = datiertAuswerten(await lesen()).horizonte[1].aufnahmen[0].zeilen.find((x) => x.glied === 4); expect(g4).toMatchObject({ stunden: 308, basis: 1, von: null, bis: null, inSpanne: null });   // à l'écran : « 308 bis 308 » n'est pas une Spanne
+    expect(z(7, 90)).toMatchObject({ stunden: null, einfach: null });
     const E = prognoseJeGare(Object.entries(REIHE).flatMap(([g, l]) => l.map((s, i) => ({ montag: plus(MO, 7 * (i - l.length)), glied: +g, stunden: s }))), { heute: MO });
-    for (const g of [1, 2, 3]) E.gares[g - 1].horizonte.forEach((h, i) => expect(z(g, [7, 30, 90][i]).stunden).toBe(h.wert));
+    for (const g of [1, 2, 3, 4]) E.gares[g - 1].horizonte.forEach((h, i) => { expect(z(g, [7, 30, 90][i]).stunden).toBe(h.wert); expect(z(g, [7, 30, 90][i]).annahmen.gelesen).toBe(h.basis); });
+  });
+  it("20261224003000 : rien sous trois semaines avant ; retour et re-aller ; une ligne d'avant sans heures se lit avec la même règle ; droits inchangés", async () => {
+    const def = async () => q("select proname, md5(pg_get_functiondef(oid)) d, proacl::text a from pg_proc where proname in ('planspiel_prognose_festhalten', 'planspiel_prognose_datiert_lesen') order by 1"), neu = await def();
+    await W.exec("begin");
+    try {
+      await W.exec(NEU_INV); const alt = await def(); expect(alt.map((x) => x.a)).toEqual(neu.map((x) => x.a)); expect(alt.map((x) => x.d)).not.toEqual(neu.map((x) => x.d));
+      await W.exec(`alter table ${T} disable trigger user; delete from ${T}`); await festhalten();
+      expect(await q(`select glied::int g, stunden s from ${T} where horizont_tage = 7 and glied in (3, 4) order by 1`)).toEqual([{ g: 3, s: null }, { g: 4, s: null }]);
+      await W.exec(NEU); expect(await def()).toEqual(neu);
+      const l = (await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })])) && (await q("select public.planspiel_prognose_datiert_lesen() r"))[0].r.zeilen, z = (g) => l.find((x) => x.glied === g && x.horizont === 7);
+      expect(z(3)).toMatchObject({ stunden: 110, spanne_von: 100, spanne_bis: 120, regel: "mitte8/1" }); expect(z(4)).toMatchObject({ stunden: 77 }); expect(z(7).stunden).toBe(null);
+    } finally { await W.exec("rollback"); }
+    expect(await def()).toEqual(neu);
   });
   it("③ une prévision gardée ne change plus : ni update, ni delete, ni truncate ; la base corrigée après ne la touche pas", async () => {
     for (const s of [`update ${T} set stunden = 1`, `delete from ${T}`, `truncate ${T}`]) expect(await fehler(s)).toBe("55000");
