@@ -268,6 +268,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
+  "8a487e6e070381ed8291f68e929c09bbcffcda03",   // A1 24.12 : le statut de la Schicht passe au détail (« Storniert » n'est plus jugée)
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
