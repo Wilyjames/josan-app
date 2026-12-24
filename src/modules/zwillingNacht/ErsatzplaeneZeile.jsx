@@ -106,21 +106,30 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
+    let halt2 = null;
+    // un passage : → true si le calcul a rendu un résultat lu
+    const rechne = async (T, schon) => {
+      const f = holen || (await import("./rechnen.js")).probeHolen, r = await f(jetzt == null ? {} : { jetzt });
+      if (!lebt || !r || !r.probe || !r.probe.gelesen) return false;
+      const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(wer, merk);
+      if (T) T.schreiben(merk, { schon }).catch(() => {});   // seulement s'il dit autre chose que le résultat partagé
+      return true;
+    };
     const los = async () => {
       try {
         // lot 4a : d'abord ce que le serveur garde (une lecture) : la phrase est là avant le calcul de cet appareil
         const T = teilen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => ({ lesen: m.geteiltLesen, schreiben: m.geteiltSchreiben })) : null);
         const schon = T ? await T.lesen(morgenVon(start.ms)).catch(() => null) : null;
         if (lebt && schon) setGeteilt(schon);
-        const f = holen || (await import("./rechnen.js")).probeHolen, r = await f(jetzt == null ? {} : { jetzt });
-        if (lebt && (!r || !r.probe || !r.probe.gelesen)) setLaeuft(false);   // la phrase gardée reste, sans promettre un calcul qui ne vient pas
-        if (!lebt || !r || !r.probe || !r.probe.gelesen) return;
-        const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(wer, merk);
-        if (T) T.schreiben(merk, { schon }).catch(() => {});   // seulement s'il dit autre chose que le résultat partagé
+        // l'état du plan peut ne pas être encore là : on réessaie quand l'app l'annonce (wiederholen.js)
+        const [AS, W] = await Promise.all([import("../v2/anschluss/appStand.js"), import("./wiederholen.js")]);
+        const w = await W.mitWiederholung(() => rechne(T, schon), { abonnieren: AS.appStandAbonnieren, bereit: () => { const st = AS.appStand(); return !!st && Array.isArray(st.weeks); }, lebt: () => lebt });
+        halt2 = w.halt;
+        if (!lebt) w.halt(); else if (!w.erster) setLaeuft(false);   // la phrase gardée reste, sans promettre un calcul qui ne vient pas
       } catch (e) { console.warn("[nacht-probe] nicht gerechnet", e); if (lebt) setLaeuft(false); }
     };
     const halt = imLeerlauf(los, 4000);
-    return () => { lebt = false; if (typeof halt === "function") halt(); };
+    return () => { lebt = false; if (typeof halt === "function") halt(); if (halt2) halt2(); };
   }, [an, wer, holen, jetzt, teilen, start.ms]);
   // lot 3 : la semaine part seulement quand demain est à l'écran, de nouveau au repos
   const da = !!erg;
