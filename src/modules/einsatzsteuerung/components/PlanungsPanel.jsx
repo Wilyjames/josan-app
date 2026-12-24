@@ -568,7 +568,7 @@ export default function PlanungsPanel({
                   {!punkteJetzt.length ? <p className="pa2-stumm">{tt("Ab heute ist in dieser Woche nichts offen.")}</p> : null}
                   {g.tage.map(tagGruppe)}
                   {alt ? (
-                    <details className="pa2-vorbei" data-anker="planung.zutun-vorbei">
+                    <details open className="pa2-vorbei" data-anker="planung.zutun-vorbei">
                       <summary>{tt("Schon vorbei")} <span className="pa2-zahl">{alt.anzahl}</span></summary>
                       {alt.tage.map(tagGruppe)}
                     </details>
