@@ -3,7 +3,7 @@ SRV2-SCHNELL, 24.12.2026. Seulement la base de test. La production garde `dateie
 
 ## À faire d'abord : le lot « stockage muet »
 Branche `c4/lot-stockage-muet-1224` (app seule, sans migration). **Ne pas allumer `storage` sans lui.**
-Le défaut : quand le stockage refuse ou tombe, l'app lit la base. Mais quand il ne répond pas du tout, elle attendait 30 s puis affichait une erreur, sans relire la base. L'enregistrement a le même défaut, aussi en `dual`, donc en production : le fichier est dans la base, et l'app annonce un échec après 30 s.
+Le défaut : quand le stockage refuse ou tombe, l'app lit la base. Mais quand il ne répond pas du tout, elle attendait 30 s puis affichait une erreur, sans relire la base. L'enregistrement a un défaut voisin, aussi en `dual`, donc en production : le fichier est dans la base, mais l'app attend 30 s, le garde « en attente » sur l'appareil et le renvoie sans fin.
 Avec le lot : la lecture passe à la base après 5 à 6 s de silence, puis directement pendant une minute ; l'enregistrement attend 10 s au plus et le dépôt est refait plus tard.
 
 ## Les pas (COORD2)
