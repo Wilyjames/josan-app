@@ -113,3 +113,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007300 | geld_stufe1_behalten_1224 (`netz_zwilling_verlauf` : les gestes d'argent du catalogue jugés une fois, pas à chaque lecture) | SRV2 |
 
 **Prochain libre : 20261224007400**
+
+| 20261224007400 | glocke_einspringen_vertretung_1224 (« kann einspringen » : sans l auteur de la demande, la cloche passe par glocke_empfaenger, la Vertretung la reçoit) | Z4 |
+
+**Prochain libre : 20261224007500**
