@@ -12,7 +12,7 @@
 //     (la panne d'une seconde ne se voit pas) ; ensuite ils reçoivent tout de suite la réponse tombée, sans réseau ;
 //   · une famille déjà tombée par une porte n'est pas essayée en masse par la porte de secours : la première demande part seule ;
 //   · une personne qui touche l'écran (« Erneut laden », un onglet) n'attend pas la fin de l'attente : un essai part, un seul par 2 s ;
-//   · l'essai a réussi : la source s'ouvre pour tous, et `aufLeseWiederDa` le dit (lib/leseWiederDa.js relit ce qui manquait).
+//   · l'essai a réussi : la source s'ouvre pour tous, les autres portes de la famille essaient aussitôt, et `aufLeseWiederDa` le dit (lib/leseWiederDa.js relit ce qui manquait).
 //  LE RÉSEAU REVIENT (tunnel, ascenseur) : une vingtaine d'écrans et de listes écoutent « online » et relisaient tout à la même seconde,
 //  pendant que la saisie gardée essayait de partir. Pendant RUECK_MS, les écritures passent tout de suite ; les lectures font la queue,
 //  dans l'ordre, SCHUB par TAKT_MS, une seule tant qu'une écriture est en route, après un court repos au hasard (tous les téléphones
@@ -27,7 +27,7 @@ export const LESE_BREMSE_SCHALTER = "netz:lese_bremse_1224";
 export const STUFEN_MS = Object.freeze([2000, 5000, 15000, 30000]);
 export const GESTE_MS = 1500, GESTE_PAUSE_MS = 2000;
 
-export const RUECK_MS = 10000, SCHUB = 4, TAKT_MS = 200, RUECK_RUHE_MS = Object.freeze([300, 700]);   // repos : 300 ms, plus 0 à 700 au hasard
+export const RUECK_MS = 15000, SCHUB = 2, TAKT_MS = 200, RUECK_RUHE_MS = Object.freeze([300, 700]);   // repos : 300 ms, plus 0 à 700 au hasard
 
 let schalterLesen = () => false;
 export function leseBremseSchalterSetzen(f) { schalterLesen = typeof f === "function" ? f : () => false; }
@@ -63,7 +63,7 @@ export function quelleVon(url, methode, body) {
     const eq = /^eq\.(.+)$/.exec(k), viele = /^in\.\((.*)\)$/.exec(k);
     keys = eq ? [eq[1]] : viele ? viele[1].split(",").map((x) => x.replace(/^"|"$/g, "")) : [];
   }
-  const fams = [...new Set(keys.map(familie))], fam = fams.length === 1 ? fams[0] : "";
+  const fams = [...new Set(keys.map(familie))], fam = fams.length === 1 ? fams[0] : !fams.length && /^(rpc\/)?plan_/.test(tor) ? "plan" : "";   // plan_wochen_lesen, plan_woche_lesen, plan_wochen : le plan, sans clé app_state (vu par K7)
   return { name: tor + "|" + (fam || (fams.length ? "gemischt" : "")), fam, id: pfad + " " + (typeof body === "string" ? body : "") };
 }
 
@@ -130,6 +130,7 @@ function weg(k) { const t = TORE.get(k); if (!t) return; clearTimeout(t.uhr); TO
 function offenMachen(t, q) {
   const zu = TORE.has("q:" + q.name); FALSCH.delete(q.name);
   if (zu) { for (const [k, x] of [...TORE]) if (x.q.name === q.name) weg(k); } else for (const [k, x] of [...TORE]) if (x === t) weg(k);
+  if (q.fam) for (const x of TORE.values()) if (x.q.fam === q.fam && !x.laeuft) { x.n = 1; planen(x, 0); }   // une porte de la famille répond : les autres essaient tout de suite, et leurs lecteurs attendent ce résultat
   for (const f of [...HOERER]) { try { f(q); } catch { /* un abonné ne casse pas la lecture */ } }
 }
 

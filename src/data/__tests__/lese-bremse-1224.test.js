@@ -14,6 +14,7 @@ describe("la source", () => {
     expect(quelleVon(plan(1), "GET").name).toBe("app_state|plan"); expect(quelleVon(U + "app_state?key=in.(plan:week:a,plan:index)", "GET").name).toBe("app_state|plan");
     expect(quelleVon(U + "rpc/kv_tabellen_lesen", "POST", '{"p_keys":["chat:konv:a","chat:konv:b"]}').name).toBe("rpc/kv_tabellen_lesen|chat");
     expect(quelleVon(U + "rpc/app_state_eigen_viele_lesen", "POST", '{"p_keys":["state:a","plan:index"]}').name).toBe("rpc/app_state_eigen_viele_lesen|gemischt");
+    for (const [u, m, b] of [["rpc/plan_wochen_lesen", "POST", '{"p_tags":["W1"]}'], ["rpc/plan_woche_lesen", "POST", '{"p_tag":"W1"}'], ["plan_wochen?select=tag,monday", "GET"]]) expect(quelleVon(U + u, m, b).fam).toBe("plan");
     expect(quelleVon(U + "rpc/plan_woche_schreiben", "POST", "{}")).toBe(null); expect(quelleVon(U + "app_state", "POST", "{}")).toBe(null); expect(quelleVon(U + "app_state?key=eq.plan:index", "PATCH", "{}")).toBe(null);
     expect(familie("demo:state:conf")).toBe("state:conf"); expect(familie("chat:konv:x")).toBe("chat");
   });
@@ -75,16 +76,16 @@ describe("le réseau revient", () => {
   it("la saisie part tout de suite, les lectures suivent par petits groupes, dans l'ordre", async () => {
     tot = () => false; vi.spyOn(Math, "random").mockReturnValue(0); _leseBremseOnline(); const alle = Promise.all([...Array(20)].map((_, i) => f(plan(i), {})));
     await f(S, { method: "POST", body: "{}" }); expect(rufe).toEqual([S + "{}"]);
-    await ruhe(310); expect(netz).toHaveBeenCalledTimes(1 + 4); await ruhe(200); expect(netz).toHaveBeenCalledTimes(1 + 8); await ruhe(1000); expect(netz).toHaveBeenCalledTimes(21);
+    await ruhe(310); expect(netz).toHaveBeenCalledTimes(1 + 2); await ruhe(200); expect(netz).toHaveBeenCalledTimes(1 + 4); await ruhe(1700); expect(netz).toHaveBeenCalledTimes(21);
     expect((await alle).every((r) => r.status === 200)).toBe(true); expect(rufe[1]).toBe(plan(0));
   });
   it("tant qu'une saisie est en route : une seule lecture à la fois ; elle peut en avoir besoin, rien ne se bloque", async () => {
     tot = () => false; vi.spyOn(Math, "random").mockReturnValue(0); let fertig; const n0 = netz.getMockImplementation(); netz.mockImplementation((u, o = {}) => (o.method === "POST" ? new Promise((r) => { fertig = () => r(new Response("{}")); }) : n0(u, o)));
-    _leseBremseOnline(); const p = f(S, { method: "POST", body: "{}" }); for (let i = 0; i < 10; i++) f(plan(i), {}); await ruhe(310); expect(rufe).toHaveLength(1); await ruhe(200); expect(rufe).toHaveLength(2); fertig(); await p; await ruhe(200); expect(rufe).toHaveLength(6);
+    _leseBremseOnline(); const p = f(S, { method: "POST", body: "{}" }); for (let i = 0; i < 10; i++) f(plan(i), {}); await ruhe(310); expect(rufe).toHaveLength(1); await ruhe(200); expect(rufe).toHaveLength(2); fertig(); await p; await ruhe(200); expect(rufe).toHaveLength(5);  // la saisie est arrivée : deux de nouveau
   });
-  it("ce que la personne ouvre passe devant ; après dix secondes, plus de queue ; clé éteinte, rien", async () => {
+  it("ce que la personne ouvre passe devant ; après quinze secondes, plus de queue ; clé éteinte, rien", async () => {
     tot = () => false; _leseBremseOnline(); _leseBremseGeste(); await f(plan(1), {}); expect(netz).toHaveBeenCalledTimes(1);
-    await ruhe(12000); await f(plan(2), {}); expect(netz).toHaveBeenCalledTimes(2); leseBremseSchalterSetzen(() => false); _leseBremseOnline(); await f(plan(3), {}); expect(netz).toHaveBeenCalledTimes(3);
+    await ruhe(17000); await f(plan(2), {}); expect(netz).toHaveBeenCalledTimes(2); leseBremseSchalterSetzen(() => false); _leseBremseOnline(); await f(plan(3), {}); expect(netz).toHaveBeenCalledTimes(3);
   });
   it("un lecteur qui abandonne libère sa place", async () => {
     tot = () => false; _leseBremseOnline(); const c = new AbortController(), p = expect(f(plan(1), { signal: c.signal })).rejects.toBeTruthy(); c.abort(); await p; await ruhe(2000); expect(netz).toHaveBeenCalledTimes(0);
@@ -95,9 +96,14 @@ describe("le retour", () => {
     const da = vi.fn(), ab = aufLeseWiederDa(da); await Promise.all([f(plan(1), {}), f(plan(2), {})]); await ruhe(2100); tot = () => false; await ruhe(5000); ab();
     expect(da).toHaveBeenCalledTimes(1); expect(da.mock.calls[0][0].fam).toBe("plan"); expect(_leseBremseStand()).toEqual([]); expect((await f(plan(9), {})).status).toBe(200);
   });
+  it("une porte du plan répond : les autres portes essaient tout de suite, pas à la fin de leurs 30 s (K7)", async () => {
+    const rpc = () => f(U + "rpc/plan_wochen_lesen", { method: "POST", body: '{"p_tags":["W1"]}' }); await Promise.all([f(plan(1), {}), f(plan(2), {})]); await ruhe(3000); await rpc(); await ruhe(4200);
+    tot = (u) => u.includes("plan_wochen_lesen"); const n = netz.mock.calls.length; await ruhe(100); while (_leseBremseStand().some((x) => x.k.startsWith("q:app_state"))) await ruhe(100);
+    tot = () => false; const vor = netz.mock.calls.length; expect(vor).toBeGreaterThan(n); await ruhe(2100); expect(_leseBremseStand()).toEqual([]); expect((await rpc()).status).toBe(200);
+  });
   it("les clés tombées de la famille, les semaines et les lectures en erreur sont relues, rien d'autre", async () => {
     const erneut = vi.fn(async () => {}), planNeu = vi.fn(async () => {}), inv = vi.fn(async () => {});
-    const ab = leseWiederDaAnbinden({ invalidateQueries: inv }, { lader: async () => [{ leseFehlerListe: () => [{ key: "plan:index" }, { key: "state:conf" }], leseFehlerFuer: () => ({}), leseFehlerErneut: erneut }, { wochenUngelesen: () => ["W1"], planNeuLesen: planNeu }] });
+    const ab = leseWiederDaAnbinden({ invalidateQueries: inv }, { lader: async () => [{ leseFehlerListe: () => [{ key: "plan:index" }, { key: "state:conf" }], leseFehlerFuer: () => ({}), leseFehlerErneut: erneut }, { wochenUngelesen: () => [], planGanzUngelesen: () => true, planNeuLesen: planNeu }] });
     await Promise.all([f(plan(1), {}), f(plan(2), {})]); tot = () => false; await ruhe(2600); ab();
     expect(planNeu).toHaveBeenCalledTimes(1); expect(erneut).toHaveBeenCalledWith(["plan:index"]);
     const p = inv.mock.calls[0][0].predicate; expect(p({ state: { status: "error" } })).toBe(true); expect(p({ state: { status: "success", error: null } })).toBe(false);
