@@ -63,7 +63,8 @@ export async function weltMitPlan(plan, maxMs = 8000) {
  */
 export async function zwillingAntwort(v, kontext, o = {}) {
   let da = false; const zeig = o.zeig || (() => {}), uhr = setTimeout(() => { if (!da) zeig(NOCH_NICHT) }, o.fristMs || FRIST_MS)
-  try { return await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(f) } }) } finally { da = true; clearTimeout(uhr) }
+  const mitTun = v.q && v.q.art === 'wenn' && stadtSprechenAn() ? await import('../stadtSprechen/antwort.js').then((A) => A.mitErsatz, () => (f) => f) : (f) => f   // « Mach das » après « Was wäre, wenn … ausfällt? » (stadtSprechen, T1)
+  try { return mitTun(await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(mitTun(f)) } })) } finally { da = true; clearTimeout(uhr) }
 }
 async function antwortHolen(v, kontext, { alt, oeffne = stadtOeffnen, pauseMs = null, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'besterPlan') { try { return await (await import('../../einsatzsteuerung/besterPlan/josan.js')).besterPlanAntwort({ text: v.q.roh, jetzt: jetzt() }) } catch { return alt() } }
