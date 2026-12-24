@@ -137,7 +137,7 @@ export const AKTION_LABEL = {
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
   uebernahme_begonnen: "Entscheidung übernommen", uebernahme_fertig: "Übernahme abgeschlossen", planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
   artikel_geaendert: "Artikel geändert",
-  artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
+  artikel_geloescht: "Artikel gelöscht", artikel_wiederhergestellt: "Artikel wiederhergestellt", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_abgelehnt: "Aufgabe abgelehnt (Dispo-Nachricht ohne Recht)",
   aufgabe_angelegt: "Aufgabe angelegt",
@@ -407,7 +407,7 @@ export const AKTION_LABEL = {
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
-  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
+  auditmappe_angelegt: "Audit-Mappe angelegt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt", auditmappe_paket: "Nachweis-Paket der Audit-Mappe fertig",   // P82 (M2, 11.11.2026 · source 57be28b84c) : le CADRE de la Mappe — le type d'audit (AUDIT_ARTEN) et les exigences visées (codes de la matrice DB) — posé au premier pas du parcours guidé ou corrigé plus tard ; émetteur data/repositories/auditMappe.js:463 (`rahmenSetzen`), parcours sous interrupteur AUS
   auditmappe_umfang: "Umfang der Audit-Mappe festgelegt",
   auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
   auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
@@ -438,6 +438,7 @@ export const AKTION_LABEL = {
   // 27.10.2026 R3.3 : zweite gleiche MA-Meldung ergaenzt den offenen Fall (Inhaber-Entscheid).
   nichtkonformitaet_ergaenzt: "Nichtkonformität ergänzt",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_massnahme_ergebnis: "Ergebnis der Maßnahme eingetragen",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
   nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
@@ -721,7 +722,7 @@ export const AKTION_LABEL = {
   lohnklaerung_geklaert: "Fall als entschieden markiert",
   lohnklaerung_verworfen: "Fall verworfen",
   lohnklaerung_verwerfen_zurueckgenommen: "Fall wieder geöffnet",
-  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt",
+  material_dashboard_zurueckgesetzt: "Material-Übersicht zurückgesetzt", material_dashboard_wiederhergestellt: "Material-Übersicht wiederhergestellt",
   medizinisch_geoeffnet: "Medizinische Akte geöffnet",
   mitarbeiter_angelegt: "Mitarbeiter angelegt",
   mitarbeiter_entfernt: "Mitarbeiter entfernt",
@@ -1199,7 +1200,7 @@ export const AKTION_LABEL = {
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
   // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
-  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten", unterkunft_wiederhergestellt: "Unterkunft wiederhergestellt",
   unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
   unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et

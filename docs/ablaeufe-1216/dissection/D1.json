@@ -966,7 +966,7 @@
      "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
+   "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
    "bouton": "Ja, ausführen",
    "declencheur": "clic",
    "suivants": [
@@ -1010,7 +1010,7 @@
      "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"
     }
    ],
-   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:126",
+   "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:128",
    "bouton": "Ja, rückgängig machen",
    "declencheur": "clic",
    "suivants": [],
@@ -3391,7 +3391,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:904",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
      "quoi": "Plan-Nachricht par Mitarbeiter (setMsgs)",
      "devrait": false
     },
@@ -6203,18 +6203,18 @@
     "unterkunft.problemErledigen"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde src/legacy/App.jsx:19573 nurLesen) ; porte src/modules/unterkunft/repository.js:2580",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde src/legacy/App.jsx:19573 nurLesen) ; porte src/modules/unterkunft/repository.js:2592",
    "peutAussi": [],
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:2589",
+     "ou": "src/modules/unterkunft/repository.js:2601",
      "quoi": "an dispo:unterkunft, verwaltung, einsatzleiter (unterkunft_problem)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/unterkunft/repository.js:2584",
+     "ou": "src/modules/unterkunft/repository.js:2596",
      "quoi": "logEreignis unterkunft/problem_gemeldet",
      "devrait": false
     }
@@ -6844,13 +6844,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:904",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
      "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:959",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:963",
      "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
      "devrait": false
     },
@@ -6898,15 +6898,15 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:135",
-    "src/modules/einsatzsteuerung/planSenden.js:904",
-    "src/modules/einsatzsteuerung/planSenden.js:906",
-    "src/modules/einsatzsteuerung/planSenden.js:918",
-    "src/modules/einsatzsteuerung/planSenden.js:925",
+    "src/modules/einsatzsteuerung/planSenden.js:907",
+    "src/modules/einsatzsteuerung/planSenden.js:909",
+    "src/modules/einsatzsteuerung/planSenden.js:921",
+    "src/modules/einsatzsteuerung/planSenden.js:928",
     "src/modules/einsatzsteuerung/planSenden.js:686",
-    "src/modules/einsatzsteuerung/planSenden.js:934",
-    "src/modules/einsatzsteuerung/planSenden.js:1009",
+    "src/modules/einsatzsteuerung/planSenden.js:937",
+    "src/modules/einsatzsteuerung/planSenden.js:1013",
     "src/modules/einsatzsteuerung/planSenden.js:848",
-    "src/modules/einsatzsteuerung/planSenden.js:959"
+    "src/modules/einsatzsteuerung/planSenden.js:963"
    ],
    "ecrit": [
     {
@@ -8407,13 +8407,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:468",
+     "ou": "src/modules/unterkunft/repository.js:479",
      "quoi": "uk-belegt an den Mitarbeiter mit Adresse und Zeitraum",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:433",
+     "ou": "src/modules/unterkunft/repository.js:443",
      "quoi": "uk-bett-doppelt au profil Unterkunft si conflit de lit",
      "devrait": false
     }
@@ -17347,7 +17347,7 @@
    "appels": [
     "src/modules/maB3/MaterialBlattUebergabe.jsx:57",
     "src/modules/maB3/MaterialBlattUebergabe.jsx:58",
-    "src/modules/maB3/MaterialMa.jsx:422"
+    "src/modules/maB3/MaterialMa.jsx:423"
    ],
    "ecrit": [
     {
@@ -24820,8 +24820,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/planSenden.js:929",
-    "src/modules/einsatzsteuerung/planSenden.js:967"
+    "src/modules/einsatzsteuerung/planSenden.js:932",
+    "src/modules/einsatzsteuerung/planSenden.js:971"
    ],
    "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)",
    "teil": "einsatz"
@@ -24852,7 +24852,7 @@
    "appels": [
     "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
     "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
-    "src/modules/einsatzsteuerung/planSenden.js:997"
+    "src/modules/einsatzsteuerung/planSenden.js:1001"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)",
    "teil": "einsatz"
@@ -26941,7 +26941,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:906 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:909 — chemin AUS (mae:client éteint) : setWaState n'est ni attendu ni lu ; un refus de state:wa laisse waOk=true, le toast dit « Plan an N Mitarbeiter gesendet » et la Bestätigung reste verrouillée chez l'homme (le défaut que D2 a corrigé seulement sous mae:client)."
   },
   {
    "lot": "einsatz4",
@@ -26949,7 +26949,7 @@
   },
   {
    "lot": "einsatz4",
-   "text": "src/modules/einsatzsteuerung/planSenden.js:890 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
+   "text": "src/modules/einsatzsteuerung/planSenden.js:893 — le toast « Kein Plan gesendet … Abwesenheit genehmigt oder Schicht abgelehnt » n'évoque pas l'exclusion par nachweisSperre (l.877-878) : motif faux quand c'est un Nachweis échu qui bloque."
   },
   {
    "lot": "einsatz4",

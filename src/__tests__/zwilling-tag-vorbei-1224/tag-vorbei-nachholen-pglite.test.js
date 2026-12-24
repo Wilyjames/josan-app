@@ -76,7 +76,8 @@ describe("« Der Tag ist vorbei » : was die erste Fassung zu viel geschlossen h
       expect(await zaehlen()).toEqual([false, 8, 3]); expect(await alle()).toEqual(zu);
       const glocken = async () => (await q("select count(*)::int n from public.notifications"))[0].n, g = await glocken();
       await db.exec(NEU); const nach = await alle(); expect(await koerper()).toEqual(ziel); expect(await glocken()).toBe(g);
-      for (const x of nach) expect(x, x.id).toEqual((AUF.includes(x.id) ? vorher : zu).find((y) => y.id === x.id));
+      const kern = ({ katalog_id: _k, ...z }) => z;   // 20261224014800 : wieder offen = die Katalogzeile wird gefunden
+      for (const x of nach) expect(kern(x), x.id).toEqual(kern((AUF.includes(x.id) ? vorher : zu).find((y) => y.id === x.id)));
       expect(nach.filter((x) => AUF.includes(x.id)).length).toBe(3); expect(nach.find((x) => x.id === AUTO).daten.abschluss).toBe(SATZ);
       expect(await zaehlen()).toEqual([true, 5, 0]);
       await db.exec(NEU); expect(await alle()).toEqual(nach); expect((await nacht()).geschlossen).toEqual({}); expect(await alle()).toEqual(nach);

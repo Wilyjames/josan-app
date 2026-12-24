@@ -56,6 +56,6 @@ select o.regel, count(*)::int as offen,
                           and exists (select 1 from public.zwilling_melde_puls p where p.quelle = 'kompass' and p.herkunft = o.regel and p.zuletzt >= o.letzte_am + interval '45 minutes')
                           and not exists (select 1 from public.zwilling_zeuge w where w.profil_id = any (o.melder) and w.zuletzt >= now() - interval '45 minutes'))::int as hoechstens,
        case when o.regel = 'abwesenheit_offen' then (select n from abw) end as anfragen_noch,
-       (select md5(replace(p.prosrc, E'\r', '')) = '0a001b21fa5720715c99a7b6ae67075b' from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.n3_traeger_ohne_recht()')) as koerper_ok
+       (select md5(replace(p.prosrc, E'\r', '')) in ('0a001b21fa5720715c99a7b6ae67075b', 'e8ad00283e318363dc600b22c369ebf9') from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.n3_traeger_ohne_recht()')) as koerper_ok
   from offen o group by o.regel order by o.regel;
 commit;

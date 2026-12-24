@@ -6,7 +6,7 @@
 //      ruf       : un identifiant du geste, choisi par la page ; la réponse le répète
 //      fall      : l'id du cas (Entscheidungen) : une seule décision par cas (einmal.js) ; absent : la feuille d'hier
 //      weg       : le titre du chemin seul, avec `fall` (jamais celui du cas : il peut nommer un document)
-//      SCHICHT   : { id: "<week.tag>|<block>|<tag 0–6>", bau, von?, personen: [{ name, id?, funktion }], bleiben?: [Name], fahrzeug?: { name, id?, fahrer?, fahrerId? } }
+//      SCHICHT   : { id: "<week.tag>|<block>|<tag 0–6>", bau, von?, personen: [{ name, id?, funktion }], bleiben?: [Name], platzWeg?: [Funktion], fahrzeug?: { name, id?, fahrer?, fahrerId? } }
 //      AUSFALL   : { name, id?, von: "JJJJ-MM-TT", bis }   qui manque dans la Probe sans absence enregistrée
 //      OFFEN     : { profil, text, z?, name?, titel?, ids? }   ce que la Probe laisse ouvert (lit, trajet, véhicule, qualification, matériel, début)
 //                  z : "w" à confirmer · "f" manque · "x" impossible (NEHMEN.bedingungen de la page) ; sans z : un travail à la main du moteur (Bett : "f")
@@ -45,7 +45,7 @@ export function wahlLesen(roh) {
     const o = ort(s && s.id), personen = liste(s && s.personen, 40).map(person);
     if (!o || personen.includes(null)) return nein("Eine Schicht der Übernahme ist nicht lesbar. Nichts wurde geöffnet.");
     const f = s.fahrzeug && typeof s.fahrzeug === "object" && text(s.fahrzeug.name) ? { name: text(s.fahrzeug.name), id: text(s.fahrzeug.id), fahrer: text(s.fahrzeug.fahrer), fahrerId: text(s.fahrzeug.fahrerId) } : null;
-    schichten.push({ id: s.id, ...o, bau: text(s.bau), von: Number.isFinite(s.von) ? s.von : null, personen, bleiben: Array.isArray(s.bleiben) ? s.bleiben.map((x) => text(x)).filter(Boolean) : null, fahrzeug: f });
+    schichten.push({ id: s.id, ...o, bau: text(s.bau), von: Number.isFinite(s.von) ? s.von : null, personen, bleiben: Array.isArray(s.bleiben) ? s.bleiben.map((x) => text(x)).filter(Boolean) : null, fahrzeug: f, ...(Array.isArray(s.platzWeg) ? { platzWeg: liste(s.platzWeg, 40).map((x) => text(x)).filter(Boolean) } : null) });   // platzWeg (T2, 24.12) : les fonctions des places dont la ligne vient d'être supprimée
   }
   const faelltAus = liste(roh.faelltAus).filter((x) => x && text(x.name) && TAG.test(x.von) && TAG.test(x.bis)).map((x) => ({ name: text(x.name), id: text(x.id), von: x.von, bis: x.bis }));
   if (Array.isArray(roh.offen) && roh.offen.length > MAX_OFFEN) return nein(`Zu viele offene Punkte auf einmal (${roh.offen.length}). Bitte einen kleineren Vorschlag wählen.`);   // jamais une moitié en silence

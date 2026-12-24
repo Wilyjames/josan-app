@@ -40,7 +40,7 @@ describe("① clé et lecture", () => {
     expect((await lnRuecklaufLesen(wirf("42501"), { karte: AN })).text).toBe("nicht gelesen");
     expect((await lnRuecklaufLesen(null, { karte: AN })).text).toBe("nicht gelesen");
   });
-  it("l'app est inchangée : aucun fichier de src (hors bancs) n'importe ruecklauf.js", () => {
+  it("un seul lecteur dans l'app : l'écran « LN-Rücklauf » du Zwilling (lnRuecklauf1224, 24.12)", () => {
     const treffer = [];
     const lauf = (dir) => {
       for (const e of fs.readdirSync(path.join(WURZEL, dir), { withFileTypes: true })) {
@@ -51,7 +51,7 @@ describe("① clé et lecture", () => {
       }
     };
     lauf("src");
-    expect(treffer).toEqual([]);
+    expect(treffer).toEqual(["src/modules/zwillingRegler/lnRuecklauf1224/modell.js"]);
   });
 });
 

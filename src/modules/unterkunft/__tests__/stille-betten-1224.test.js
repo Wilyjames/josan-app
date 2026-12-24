@@ -9,7 +9,8 @@ import { aufenthaltRepository } from "../aufenthaltEntfernen.js";
 import { _ukGlockenRuhe } from "../glockenReihe.js";
 import { ohneStille, stilleVon, stilleMitteilen } from "../stilleBetten.js";
 import { eigeneUnterkuenfte } from "../../maHeute/nurIch1219.js";
-import { ukTueren } from "../../assistent/voll1224/haus-unterkunft.js";
+import * as L2 from "../logic.js";
+import { ukTueren, bild as haeuserBild } from "../../assistent/voll1224/haus-unterkunft.js";
 import { planAnAlleSenden } from "../../einsatzsteuerung/planSenden.js";
 
 const WER = "Testleitung", WEEK = { tag: "02.03-08.03.99", monday: "2099-03-02", blocks: [] }, VON = "2099-03-02", BIS = "2099-03-06";
@@ -41,6 +42,18 @@ describe("le lit réservé en silence", () => {
     expect(await glocken()).toEqual([]);
     await aufenthaltRepository.aufenthaltEntfernen(u.id, b.id, "zurück", WER);
     expect(await glocken()).toEqual([]); expect((await ganz(u.id)).belegungen).toEqual([]);
+  });
+  it("la semaine telle que l'app la garde (lundi 00:00 de Berlin, en UTC) : le lit du seul dimanche est annoncé, celui du dimanche d'avant non", async () => {
+    const u = await haus(); await unterkunftRepository.belegen(u.id, { maId: "ma1", name: "Test Eins", von: "2099-03-08", bis: "2099-03-08", still: true }, WER);
+    await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "Test Zwei", von: "2099-03-01", bis: "2099-03-01", still: true }, WER);
+    expect(await stilleMitteilen({ week: { monday: "2099-03-01T23:00:00.000Z" }, maIds: ["ma1", "ma2"], akteur: WER })).toEqual([]);
+    expect((await glocken()).map((n) => n.an)).toEqual(["ma:ma1"]);
+  });
+  it("commencé aujourd'hui mais jamais annoncé : il se reprend ; annoncé, il demande un Auszug", async () => {
+    const heute = "2099-03-04", u = await haus(), b = await belegt(u), t = ukTueren(), von = "2020-01-01", still = await t.unterkunftBelegen({ unterkunftId: u.id, leute: [{ maId: "ma2", name: "Test Zwei" }], zeit: { von, bis: BIS }, still: true, bild: haeuserBild(await unterkunftRepository.liste(), u.id, [{ maId: "ma2", name: "Test Zwei" }], { von, bis: BIS }, L2), profil: "chefin", von: WER });
+    expect(still.ok, JSON.stringify(still)).toBe(true); expect(await t.unterkunftBelegenZurueck({ ergebnis: still, von: WER })).toEqual({ ok: true });
+    await unterkunftRepository.stilleMelden([{ unterkunftId: u.id, belegungId: b.id }], WER);
+    await expect(aufenthaltRepository.aufenthaltEntfernen(u.id, b.id, "zurück", WER, { heute })).rejects.toThrow(/schon begonnen/);
   });
   it("à l'envoi : la cloche part une fois, avec l'adresse, et seulement chez qui a reçu", async () => {
     const u = await haus(); await belegt(u);

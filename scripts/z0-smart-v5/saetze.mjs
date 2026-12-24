@@ -5,14 +5,14 @@ import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
 const [aus, datei, nur = ""] = process.argv.slice(2), je = new Map();
 for (const l of fs.readFileSync(datei, "utf8").split("\n")) { const i = l.indexOf("|"), p = l.slice(0, i).trim(), q = l.slice(i + 1).trim(); if (i > 0 && q && (!nur || nur.split(",").includes(p))) je.set(p, [...(je.get(p) || []), q]); }
-const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST, an: [] }), bericht = fs.existsSync(aus) ? JSON.parse(fs.readFileSync(aus, "utf8")).filter((x) => !je.has(x.p)) : [];
+const bank = await bankStarten({ karte: process.env.KARTE, dist: process.env.DIST, an: [], ...(process.env.SAAT ? { weltFertig: (db) => db.exec(fs.readFileSync(process.env.SAAT, "utf8")) } : {}) }), bericht = fs.existsSync(aus) ? JSON.parse(fs.readFileSync(aus, "utf8")).filter((x) => !je.has(x.p)) : [];
 const FELD = '[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])', KARTE = '[data-anker="assistent.befehl"]';
 for (const [p, saetze] of je) {
   let s; try {
     const ma = p === "ma"; s = await bank.sitzung({ drole: ma ? "mitarbeiter" : p, breite: ma ? 390 : 1440, hoehe: 900, planspiel: false });
     const hin = async () => { if (!ma) await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); } await s.ruhig(15000, 900); };
     await hin(); const ort = () => new URL(s.page.url()).pathname, daheim = ort();
-    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 700) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
+    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 1600) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
     for (const q of saetze) {
       const z = { p, q }; try {
         if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();

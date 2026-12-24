@@ -31,12 +31,12 @@
    ]
   },
   "src/modules/lohn/azkMonatsentscheidRegel.js": {
-   "lignes": 165,
+   "lignes": 174,
    "tranches": [
     [
      1,
      63,
-     "Kopf und Konstanten des AZK-Monatsentscheids (Lohnmanager entscheidet je MA und Wirkungsmonat Aufbau-Auszahlung/Abbau); Magazin state:azkeinstellungen append-only mit Recht lohn laut Kommentar; azkVorschlagText waehlt den Vorschlagstext ueber azkImKontoGilt (lnOptimierung). Kein Schreiben in dieser Datei."
+     "Kopf und Konstanten des AZK-Monatsentscheids (Lohnmanager entscheidet je MA und Wirkungsmonat Aufbau-Auszahlung/Abbau); Magazin state:azkeinstellungen append-only mit Recht lohn laut Kommentar; azkVorschlagText waehlt den Vorschlagstext ueber azkImKontoGilt (lnOptimierung). Kein Schreiben in dieser Datei. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
@@ -45,8 +45,8 @@
     ],
     [
      121,
-     165,
-     "aufbauAuszahlungStunden, abbauStunden, azkEntscheidAnwenden (mutiert azk.abbau vor azkFolgemonat, Vorschlag 0 wenn imKonto), entscheidAbschliessen (gedeckelte Zahlen in die Info). Ohne Entscheid gilt automatisch die Regel: das ist heute die einzige 'Autonomie' (Vorschlag = Ausfuehrung im Monatslauf)."
+     174,
+     "aufbauAuszahlungStunden, abbauStunden, azkEntscheidAnwenden (mutiert azk.abbau vor azkFolgemonat, Vorschlag 0 wenn imKonto), entscheidAbschliessen (gedeckelte Zahlen in die Info). Ohne Entscheid gilt automatisch die Regel: das ist heute die einzige 'Autonomie' (Vorschlag = Ausfuehrung im Monatslauf). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -91,7 +91,7 @@
     [
      1,
      78,
-     "Kopf und Importe des Buero-Repositorys (storage sGet/sSet, sperrLesung, torWache, notifications, roles darfSchreiben, lohnsaetze); Schluessel state:buero, state:buerokonfig, state:bueroabschluss; Buerolohn ist reine Eingabe des Lohnmanagers, kein Ereignis aus dem Plan. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Importe des Buero-Repositorys (storage sGet/sSet, sperrLesung, torWache, notifications, roles darfSchreiben, lohnsaetze); Schluessel state:buero, state:buerokonfig, state:bueroabschluss; Buerolohn ist reine Eingabe des Lohnmanagers, kein Ereignis aus dem Plan. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      79,
@@ -156,7 +156,7 @@
     [
      1274,
      1425,
-     "Fixgehalt und unbezahlte Tage (bueroArbeitstage, bueroFixAbzug, bueroFixAbzugHinweis unter lohn:buero_fixgehalt_unbezahlt via lohnMineurAn), bueroKategorienGelesen (liest state:antraege, state:verwaltung, Einsaetze), bueroLohnMonatVoll, bueroFixAnteil, bueroSollTag, bueroStundenkonto (nur Anzeige, 24 Monate), bueroMitFoto (geschlossener Monat liest seine Photo). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Fixgehalt und unbezahlte Tage (bueroArbeitstage, bueroFixAbzug, bueroFixAbzugHinweis unter lohn:buero_fixgehalt_unbezahlt via lohnMineurAn), bueroKategorienGelesen (liest state:antraege, state:verwaltung, Einsaetze), bueroLohnMonatVoll, bueroFixAnteil, bueroSollTag, bueroStundenkonto (nur Anzeige, 24 Monate), bueroMitFoto (geschlossener Monat liest seine Photo). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1426,
@@ -361,17 +361,17 @@
    ]
   },
   "src/modules/lohn/components/AzkEinstellungen.jsx": {
-   "lignes": 188,
+   "lignes": 191,
    "tranches": [
     [
      1,
      91,
-     "Schirm AZK-Einstellungen: Recht darfSchreiben lohn (ohne Profil entscheidet die Porte torWache lohn), liest state:azkeinstellungen, berechnet die geltende Einstellung (azkEinstellungAm, Rangfolge MA > Vertrag > Standard), speichern ruft azkEinstellungenRepository.setzen (append-only Zeile), zuruecknehmen mit Pflichtgrund ueber frage(); Felder als Zahl- und Wahlfelder mit Lesbarkeitspruefung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Schirm AZK-Einstellungen: Recht darfSchreiben lohn (ohne Profil entscheidet die Porte torWache lohn), liest state:azkeinstellungen, berechnet die geltende Einstellung (azkEinstellungAm, Rangfolge MA > Vertrag > Standard), speichern ruft azkEinstellungenRepository.setzen (append-only Zeile), zuruecknehmen mit Pflichtgrund ueber frage(); Felder als Zahl- und Wahlfelder mit Lesbarkeitspruefung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      92,
-     188,
-     "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     191,
+     "Rendering: Abschnitte Grundlohn (Monatslohn nur gespeichert, Abrechnung bleibt Stundenlohn), Sollstunden mit Tagesreferenz aus der UEZ-Regel, Konto (Startsaldo, Ober-/Untergrenze nur angezeigt, nicht gekappt), Uebertrag/Ueberstunden, Speichern-Knopf; Tabelle 'Gilt im Monat' und Verlauf mit Zuruecknehmen-Knopf. Rein menschliche Eingabe, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -396,7 +396,7 @@
     [
      52,
      118,
-     "AZK-Monatsentscheid im Lohn-Monat: liest state:azkeinstellungen und die AZK-Kette, rechnet azkEntscheidUebersicht, zeigt je MA Vorschlag der Regel und Wirkung in Stunden/Euro; speichern ruft azkEinstellungenRepository.entscheiden (Zeile art monatsentscheid, Recht lohn) fuer den Wirkungsmonat (Vormonat-Aufbau, Abbau, Aufbau Folgemonat). Nur lesend ohne Recht oder im geschlossenen Monat. Klassische Stufe 2 (Vorschlag) mit Stufe 3 (menschlicher Entscheid); ohne Entscheid gilt der Vorschlag im Monatslauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     "AZK-Monatsentscheid im Lohn-Monat: liest state:azkeinstellungen und die AZK-Kette, rechnet azkEntscheidUebersicht, zeigt je MA Vorschlag der Regel und Wirkung in Stunden/Euro; speichern ruft azkEinstellungenRepository.entscheiden (Zeile art monatsentscheid, Recht lohn) fuer den Wirkungsmonat (Vormonat-Aufbau, Abbau, Aufbau Folgemonat). Nur lesend ohne Recht oder im geschlossenen Monat. Klassische Stufe 2 (Vorschlag) mit Stufe 3 (menschlicher Entscheid); ohne Entscheid gilt der Vorschlag im Monatslauf. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -531,12 +531,12 @@
    ]
   },
   "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx": {
-   "lignes": 106,
+   "lignes": 108,
    "tranches": [
     [
      1,
-     106,
-     "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208."
+     108,
+     "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

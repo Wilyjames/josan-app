@@ -102,7 +102,7 @@
     [
      41,
      78,
-     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -137,12 +137,12 @@
    ]
   },
   "src/modules/statistik/components/StatistikBereich.jsx": {
-   "lignes": 2176,
+   "lignes": 2175,
    "tranches": [
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -152,7 +152,7 @@
     [
      251,
      395,
-     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      396,
@@ -176,38 +176,38 @@
     ],
     [
      1114,
-     1240,
-     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
      1241,
-     1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     "Exports PDF/Excel (erzeugePremiumPdf/Excel, fichiers locaux), datevLohn (l.1195) ne fait que naviguer vers Lohn › Monat (paie, hors dissection), datevBuchungen (l.1215) construit le Buchungsstapel EXTF depuis state:finanzen/rechnreg/Kosten et le télécharge ; analyse (l.1237) pose DEFIZIT_SEL en sessionStorage (l.1238) puis goto('defizit'). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     1242,
      1496,
-     1600,
-     "KostenTab : formulaire eigene Kosten, darf l.1505, clé d'idempotence rufRef ; speichern (l.1521) motif obligatoire si correction puis st.eigeneKostenSpeichern (l.1539 → repository.js:584 sSet state:statistik + tUpsert kosten_positionen sous dualSchreiben) ; loeschen (l.1562) motif → st.eigeneKostenLoeschen (l.1575, corbeille) ; wiederherstellen (l.1579) → st.eigeneKostenWiederherstellen (l.1588)."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     1497,
      1601,
-     1740,
-     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "KostenTab : formulaire eigene Kosten, darf l.1505, clé d'idempotence rufRef ; speichern (l.1521) motif obligatoire si correction puis st.eigeneKostenSpeichern (l.1539 → repository.js:584 sSet state:statistik + tUpsert kosten_positionen sous dualSchreiben) ; loeschen (l.1562) motif → st.eigeneKostenLoeschen (l.1575, corbeille) ; wiederherstellen (l.1579) → st.eigeneKostenWiederherstellen (l.1588). · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     1602,
      1741,
-     1885,
+     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1742,
+     1886,
      "Listes « Eigene Kosten » (boutons Bearbeiten/Löschen si darf), Papierkorb (bouton Wiederherstellen l.1829) et « Kosten aus den Abteilungen » (Verwaltung + Fuhrpark, lecture seule) ; wirkungFuer relu pour dire la règle effective."
     ],
     [
-     1886,
-     2058,
+     1887,
+     2059,
      "DefizitTab (plus monté depuis le 27.10) : lit DEFIZIT_SEL en sessionStorage, défauts classés, defizitAnalyse par poste vs médiane et Maßnahmen chiffrées — pur affichage, aucune écriture, aucun Befund créé ici."
     ],
     [
-     2059,
-     2176,
-     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     2060,
+     2175,
+     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -242,12 +242,12 @@
    ]
   },
   "src/modules/statistik/components/WirtschaftCockpit.jsx": {
-   "lignes": 977,
+   "lignes": 988,
    "tranches": [
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
@@ -262,7 +262,7 @@
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
@@ -276,7 +276,7 @@
     ],
     [
      867,
-     977,
+     988,
      "Simulation locale (« ändert NIE die echten Daten », aucune écriture) ; nextStatus (cycle Vorgeschlagen→In Prüfung→Entschieden→In Umsetzung→Umgesetzt) ; wirkungGeste (l.940) : clé d'idempotence, deux questions Ersparnis/Mehrerlös puis entscheidungRepository.wirkungErfassen (l.970) ; c3oxPaieTag formate un jour de Berlin. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/statistik/firmenkosten.js": {
-   "lignes": 334,
+   "lignes": 336,
    "tranches": [
     [
      1,
      65,
-     "Seaux « ohne Baustelle » (mindest, kategorien, buero, gemeinkosten, offen, azk) calculés par les portes de la paie (mindestAusGeld, kategorienAusDaten, bueroLohnMonat, azkAuszahlungStatistik) ; lohnPforteMarkiert marque les Schichten non payées ; tageDerPeriode, ohneBaustelleVon. Calcul pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Seaux « ohne Baustelle » (mindest, kategorien, buero, gemeinkosten, offen, azk) calculés par les portes de la paie (mindestAusGeld, kategorienAusDaten, bueroLohnMonat, azkAuszahlungStatistik) ; lohnPforteMarkiert marque les Schichten non payées ; tageDerPeriode, ohneBaustelleVon. Calcul pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ],
     [
      66,
@@ -351,8 +351,8 @@
     ],
     [
      171,
-     334,
-     "kostenPositionenFuer (mémo par geld/st/horizon), rentabilitaetGesamt, lohnDatenFehlenIn, lohnOhneSatz, mitFirmenSeaue, firmenErgebnis/ergebnisAusGeld/firmenErgebnisse (une seule règle pour Statistik, Cockpit GF et Finanzen), kostenPostenAus, mitLohnAgregat, ohneLohnKeinGewinn, baustellenVerdikt. Logique pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     336,
+     "kostenPositionenFuer (mémo par geld/st/horizon), rentabilitaetGesamt, lohnDatenFehlenIn, lohnOhneSatz, mitFirmenSeaue, firmenErgebnis/ergebnisAusGeld/firmenErgebnisse (une seule règle pour Statistik, Cockpit GF et Finanzen), kostenPostenAus, mitLohnAgregat, ohneLohnKeinGewinn, baustellenVerdikt. Logique pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -614,8 +614,8 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1539",
-    "src/modules/statistik/components/StatistikBereich.jsx:1731",
+    "src/modules/statistik/components/StatistikBereich.jsx:1540",
+    "src/modules/statistik/components/StatistikBereich.jsx:1732",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926"
    ],
@@ -629,7 +629,7 @@
      "cible": "kosten_positionen (tUpsert sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -637,7 +637,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -649,8 +649,8 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1575",
-    "src/modules/statistik/components/StatistikBereich.jsx:1792",
+    "src/modules/statistik/components/StatistikBereich.jsx:1576",
+    "src/modules/statistik/components/StatistikBereich.jsx:1793",
     "src/modules/statistik/repository.js:683"
    ],
    "ecrit": [
@@ -659,14 +659,14 @@
      "cible": "state:statistik (eigeneKosten → papierkorb)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1792)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1793)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -678,8 +678,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1588",
-    "src/modules/statistik/components/StatistikBereich.jsx:1829",
+    "src/modules/statistik/components/StatistikBereich.jsx:1589",
+    "src/modules/statistik/components/StatistikBereich.jsx:1830",
     "src/modules/statistik/repository.js:738"
    ],
    "ecrit": [
@@ -688,12 +688,12 @@
      "cible": "state:statistik (papierkorb → eigeneKosten)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1807)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1808)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1828",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1829",
    "peutAussi": [
     "chefin",
     "master"
@@ -714,7 +714,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:90",
     "src/modules/statistik/components/KostenInventar.jsx:166",
-    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:275",
     "src/modules/statistik/repository.js:192"
    ],
    "ecrit": [
@@ -751,7 +751,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:132",
     "src/modules/statistik/components/KostenInventar.jsx:182",
-    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/hooks.js:276",
     "src/modules/statistik/repository.js:238"
    ],
    "ecrit": [
@@ -789,12 +789,12 @@
      "cible": "state:statistik.einstellungen.datev"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1274)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1273 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1274 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -1515,7 +1515,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522"
    },
    "erkennung": {
     "heute": null,
@@ -1548,7 +1548,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1530",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1531",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     }
@@ -1569,7 +1569,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1721)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1722)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -1748,7 +1748,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -1775,7 +1775,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     }
@@ -2382,14 +2382,14 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1238"
+    "src/modules/statistik/components/StatistikBereich.jsx:1239"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)"
   },
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2069"
+    "src/modules/statistik/components/StatistikBereich.jsx:2070"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période"
   },
@@ -2487,11 +2487,11 @@
    "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1575",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1576",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1588",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1589",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep"
   },
   {
