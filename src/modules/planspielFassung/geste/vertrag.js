@@ -2,8 +2,10 @@
 //  PLANSPIEL-FASSUNG · GESTE — LE MESSAGE « In der App übernehmen » (page → app) et sa réponse (app → page). PUR.
 //  La page n'écrit rien : elle dit seulement QUEL chemin la personne a choisi. L'app relit tout, montre sa liste, un humain dit Ja.
 //
-//    page → app : { kanal, v: 1, art: "uebernehmen", ruf, titel, grund?, stand?, schichten: [SCHICHT], faelltAus?: [AUSFALL], offen?: [OFFEN] }
+//    page → app : { kanal, v: 1, art: "uebernehmen", ruf, titel, grund?, stand?, fall?, schichten: [SCHICHT], faelltAus?: [AUSFALL], offen?: [OFFEN] }
 //      ruf       : un identifiant du geste, choisi par la page ; la réponse le répète
+//      fall      : l'id du cas (Entscheidungen) : une seule décision par cas (einmal.js) ; absent : la feuille d'hier
+//      weg       : le titre du chemin seul, avec `fall` (jamais celui du cas : il peut nommer un document)
 //      SCHICHT   : { id: "<week.tag>|<block>|<tag 0–6>", bau, von?, personen: [{ name, id?, funktion }], bleiben?: [Name], fahrzeug?: { name, id?, fahrer?, fahrerId? } }
 //      AUSFALL   : { name, id?, von: "JJJJ-MM-TT", bis }   qui manque dans la Probe sans absence enregistrée
 //      OFFEN     : { profil, text, z?, name?, titel?, ids? }   ce que la Probe laisse ouvert (lit, trajet, véhicule, qualification, matériel, début)
@@ -52,7 +54,7 @@ export function wahlLesen(roh) {
     return { profil: x.profil, text: text(x.text, 500), z, hand, name: text(x.name, 60), titel: text(x.titel, 160), ids: Array.isArray(x.ids) ? x.ids.filter((i) => ort(i)) : null, vorSenden: z === "x" || (z === "f" && NOETIG.includes(x.profil)) };
   });
   if (!schichten.length && !offen.length) return nein("Dieser Vorschlag hat keinen Schritt, den die App machen kann.");
-  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Digitalen Zwilling", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Vorschlag aus dem Digitalen Zwilling", grund: ganzeWorte(text(roh.grund, 2000), 400), stand: text(roh.stand, 60), ...(text(roh.fall, 200) ? { fall: text(roh.fall, 200), weg: text(roh.weg, 160) } : null), schichten, faelltAus, offen } };
 }
 /** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
 export function ablageNehmen(sp, jetzt = Date.now()) {
@@ -77,5 +79,5 @@ export function wegFuerVerlauf(wahl) {
   const namen = [...new Set([...wahl.schichten.flatMap((s) => [...s.personen.map((p) => p.name), ...(s.fahrzeug ? [s.fahrzeug.fahrer] : [])]), ...wahl.faelltAus.map((x) => x.name)])].filter((n) => n.length > 2).sort((a, b) => b.length - a.length);
   const rein = (t) => namen.reduce((s, n) => s.split(n).join("die Person"), t);
   const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : ganzeSaetze(g.slice(0, k));
-  return { titel: rein(wahl.titel), grund: rein(kopf) };
+  return { titel: rein(wahl.titel), grund: rein(kopf), ...(wahl.fall ? { nur: rein(wahl.weg || "") } : null) };
 }

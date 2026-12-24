@@ -34,7 +34,12 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze(["<Gezaehlt kurz><span", "<span"]),
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
-export const LAGE_JSX_S5 = Object.freeze([...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
+export const LAGE_JSX_S5 = Object.freeze([
+  // A1 24.12 (antraege:krank_zuerst_1224, AUS : la même liste) : « Ersatz suchen » en premier dans « Jetzt erledigen »
+  Object.freeze([" import { ersatzZuerst } from \"../../../lib/smart/startTag.js\";", ""]),
+  Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),
+  Object.freeze(["erledigen = null, ersatz = null,", "erledigen = null,"]),
+  ...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
   Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),

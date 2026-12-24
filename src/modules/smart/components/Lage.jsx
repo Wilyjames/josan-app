@@ -52,7 +52,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { LUECKE_TEXT, leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { LUECKE_TEXT, leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { ersatzZuerst } from "../../../lib/smart/startTag.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie
@@ -377,7 +377,7 @@ export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
-  dossiers = null, onDossiers = null, heute = null, erledigen = null,
+  dossiers = null, onDossiers = null, heute = null, erledigen = null, ersatz = null,
   radarLaden = radarLageLesen, relaisLaden = relaisLageLesen, warnungen = null,
   ohneTag = false, teil = null, vorausblick = null,   // Z1 étape 6 (13.12) : les sources de l'hôte pour le Vorausblick (clé zwilling:ablauf_kontrolle_1213 ; absent : rien)
 }) {
@@ -396,7 +396,7 @@ export default function Lage({
   const gruppen = startKacheln(k, 5);
   const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
-  const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
+  const zeilen = Array.isArray(erledigen) ? ersatzZuerst(erledigenEhrlich(erledigen), ersatz) : [];
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;

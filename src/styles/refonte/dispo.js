@@ -256,6 +256,38 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .wm .wm-linien .wm-kopf{gap:4px}
 .dispo-plan .wm .wm-linien .wm-kopf .wm-today{letter-spacing:0;font-size:var(--fs-3xs)}
 }
+/* 24.12.2026 · FONCTIONS-1 : UNE ÉQUIPE DE TROIS TIENT DANS SA CASE, COMME LE 22.12. Depuis que les noms, le matériel et le pied passent à la ligne
+   (bloc ci-dessus), la hauteur commune était trop courte : à 1280, 15 cases sur 23 défilaient, jusqu'à 84 px cachés (22.12. : 5 cases, 16 px) ;
+   à 1440, 9 cases (22.12. : 2 cases, 2 px). La case garde la même taille pour toutes (clause 469) ; une équipe plus nombreuse défile toujours dans sa case.
+   Mesuré au navigateur à chaque bord de tranche, monde inventé : densité « Detail » 0 case qui défile ; « Normal » au niveau du 22.12. Le téléphone ne change pas. */
+@media screen and (min-width:621px) and (max-width:767px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:376px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:298px}
+}
+@media screen and (min-width:768px) and (max-width:1149px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:332px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:250px}
+}
+@media screen and (min-width:1150px) and (max-width:1279px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:300px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:230px}
+}
+@media screen and (min-width:1280px) and (max-width:1365px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:288px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:230px}
+}
+@media screen and (min-width:1366px) and (max-width:1439px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:258px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:200px}
+}
+@media screen and (min-width:1440px) and (max-width:1599px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:226px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:202px}
+}
+@media screen and (min-width:1600px) and (max-width:1749px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:212px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:170px}
+}
 @container wm-karte (max-width:170px){
 .dispo-plan .wm .wm-linien .wm-crew{padding-left:6px;padding-right:6px}
 .dispo-plan .wm .wm-linien .wm-crow{column-gap:4px;line-height:1.3;padding-bottom:3px;white-space:normal}
@@ -439,12 +471,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 24.12.2026 — Planungsassistent : quand un jour est ouvert, les onglets gardent leur hauteur ; c'est la liste qui défile. */
 .pa2-koerper>.pa2-reiter{flex:none}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
-/* CSS-TELEFON 24.12.2026 — Leistungsnachweis-Postfach : au téléphone la recherche reste, les dix autres filtres s'ouvrent au toucher ; le bouton dit combien sont posés */
-.lnp-filter>.postfach-filter-mehr{display:none}
-@media (max-width:40rem){.lnp-filter>.postfach-filter-mehr{display:inline-flex;justify-content:center;min-height:var(--tap)}
- .lnp.ln-p1212>.lnp-filter.lnp-filter{grid-template-columns:minmax(0,1fr) auto}.ln-p1212>.lnp-filter>:not([type=search],.postfach-filter-mehr){grid-column:1/-1}
- .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile)>.lnp-kopf .lnp-titel.lnp-titel{display:block;align-content:center;text-align:start}
- .ln-p1212>.lnp-filter:not([data-auf])>:not([type=search],.postfach-filter-mehr){display:none}
+@media (max-width:40rem){ .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile)>.lnp-kopf .lnp-titel.lnp-titel{display:block;align-content:center;text-align:start}
  /* une étiquette sur deux lignes grandit avec son texte */
  .lnp.ln-p1212 .lnp-zeile:not(.p12-zeile) .wchip.wchip{height:auto;min-height:1.375rem;padding-block:.125rem;line-height:1.35;white-space:normal}}
 `;

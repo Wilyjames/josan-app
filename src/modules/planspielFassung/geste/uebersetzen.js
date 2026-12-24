@@ -10,7 +10,8 @@
 // ============================================================
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
 import { txt, gleich, datum, tagIso, TAGE } from "../../planspiel1215/host/plan1222/hand/form.js";
-import { abwesendGemeldet } from "../../planspiel1215/host/plan1222/hand/handgriffe/plan.js";
+import { abwesendGemeldet, planSenden } from "../../planspiel1215/host/plan1222/hand/handgriffe/plan.js";
+import { planFrischJetzt } from "../../planspiel1215/host/plan1222/ville-fristen/planFrisch.js";
 import { fahrzeug as fzGriff } from "../../planspiel1215/host/plan1222/hand/handgriffe/wege.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ort } from "./vertrag.js";
@@ -39,7 +40,7 @@ function aufgabeTitel(wahl, wochen, eigen, n) {
 export async function uebersetzen(wahl, p) {
   const f = p.fenster();
   if (!f || !f.stammdaten || !(f.stammdaten.mitarbeiter || []).length || !(f.weeks || []).length || typeof f.updateWeek !== "function") return { nichtGelesen: "Der Wochenplan und die Stammdaten sind hier noch nicht geladen.", aktionen: [], selbst: [], punkte: [], fehlt: [] };
-  const m = await p.plan(), wochen = new Map(), selbst = [], pas = [], luecken = new Map();   // semaine → ce qui manque encore, dit avant le Ja
+  const m = await p.plan(), wochen = new Map(), selbst = [], pas = [], luecken = new Map(), steht = new Map();   // semaine → ce qui manque encore, dit avant le Ja
   const fehltNoch = (weekTag, was) => luecken.set(weekTag, [...new Set([...(luecken.get(weekTag) || []), was])]);
   const woche = async (tag) => { if (!wochen.has(tag)) wochen.set(tag, (await p.woche(tag)) || null); return wochen.get(tag); };
   const zeilen = (w, block, tag) => (((w.blocks || [])[block] || {}).pers || []).map((_, pi) => { const l = m.lage(w, { block, tag, pi }) || {}; return { pi, wer: txt(l.abwesender), funktion: txt(l.funktion) }; });
@@ -59,7 +60,7 @@ export async function uebersetzen(wahl, p) {
     for (const q of s.personen) {
       const wer = personFinden(f.stammdaten, q);
       if (wer.nein) { von(satz(q), wer.nein); continue; }
-      if (z.some((x) => gleich(x.wer, wer.name))) continue;   // déjà fait, par exemple par quelqu'un d'autre entre-temps
+      if (z.some((x) => gleich(x.wer, wer.name))) { steht.set(s.weekTag, [...(steht.get(s.weekTag) || []), wer.name]); continue; }   // déjà au plan, par exemple par quelqu'un d'autre entre-temps ; l'envoi, lui, manque peut-être encore (plus bas)
       const frei = z.filter((x) => !weg.has(x.pi) && gleicheFunktion(q.funktion, x.funktion) && !springt.has(klein(x.wer)));
       const krank = (x) => abwesendGemeldet(Array.isArray(f.antraege) ? f.antraege : [], x.wer, tag);
       // d'abord la personne que le cas nomme : une autre, malade le même jour dans la même Schicht, n'est pas celle que ce choix remplace
@@ -82,10 +83,17 @@ export async function uebersetzen(wahl, p) {
   aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch));
   for (const o of wahl.offen) if (o.vorSenden) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) fehltNoch(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
-  const warten = [...new Set(fertig.map((x) => x.rein))];
+  const senden = new Set(fertig.map((x) => x.weekTag)), nichtDran = [];
+  // déjà au plan, mais l'app dit que cette personne attend encore son plan : l'envoi est un pas ouvert, il est nommé (panne au milieu, l'autre finit)
+  for (const [weekTag, namen] of steht) {
+    const l = await planFrischJetzt(weekTag, p) ? await planSenden.lesen({ weekTag }, p).catch(() => null) : null, wartet = l ? l.namen.split(", ").filter((n) => namen.some((x) => gleich(x, n))) : [];
+    if (!l && !senden.has(weekTag)) selbst.push({ text: "Plan senden", grund: "Die App weiß gerade nicht, ob der Plan schon gesendet ist. Bitte im Wochenplan prüfen.", ziel: { view: "plan", weekTag } });
+    if (wartet.length) { senden.add(weekTag); nichtDran.push(...wartet); }
+  }
+  const warten = [...new Set([...fertig.map((x) => x.rein), ...nichtDran])];
   if (warten.length) punkte.push({ z: "w", name: "Zusage", titel: `${warten.join(", ")} ${warten.length === 1 ? "hat" : "haben"} noch nicht zugesagt`, text: "Die Anfrage geht erst mit „Plan senden“ hinaus." });
   punkte.push(...wahl.offen.map((o) => ({ z: o.z, hand: o.hand, name: o.name, titel: o.titel || o.text, text: o.titel && o.titel !== o.text ? o.text : "" })));
-  for (const weekTag of new Set(fertig.map((x) => x.weekTag))) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
+  for (const weekTag of senden) aktionen.push({ art: ART.planSenden, objekt: { typ: "woche", id: weekTag }, werte: { weekTag }, basis: {} });
   const erst = Math.min(...wahl.schichten.map((s) => s.von).filter((v) => v != null)), frist = Number.isFinite(erst) && erst * 60000 > p.jetzt().getTime() ? new Date(erst * 60000).toISOString() : "";
   // une Aufgabe pour ce que quelqu'un doit faire ; « noch zu bestätigen » est dit, sans charger personne (sauf le lit : il faut l'attribuer)
   const zuTun = wahl.offen.filter((x) => x.hand || x.z === "f" || (x.z === "w" && x.profil === "unterkunft"));
@@ -94,7 +102,7 @@ export async function uebersetzen(wahl, p) {
     aktionen.push({ art: ART.aufgabe, objekt: { typ: "aufgabe", id: profil }, werte: { besitzerRolle: profil, titel: aufgabeTitel(wahl, wochen, eigen, l.length), beschreibung: `Aus dem Digitalen Zwilling.\n${l.map((t) => `- ${t}`).join("\n")}`, prioritaet: "wichtig", ...(frist ? { deadline: frist } : {}) }, basis: {} });
   }
   aktionen.forEach((a, i) => { a.id = `f${i + 1}`; });
-  return { aktionen, selbst, punkte, fehlt: fertig.length ? [...new Set([...luecken].filter(([t]) => fertig.some((x) => x.weekTag === t)).flatMap(([, l]) => l))] : [] };
+  return { aktionen, selbst, punkte, fehlt: senden.size ? [...new Set([...luecken].filter(([t]) => senden.has(t)).flatMap(([, l]) => l))] : [] };
 }
 
 /** Un véhicule changé → « Fahrzeug zuordnen » à son conducteur ; un même véhicule deux fois dans le choix : la première Schicht décide. */

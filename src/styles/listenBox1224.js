@@ -6,6 +6,7 @@
 //  (overscroll-behavior:auto). À l'impression, tout est ouvert (@media screen). « .ganz » reste entière (Noten, règle du 04.09.).
 //  Rien ici ne vise l'en-tête, le menu ni la barre.
 // ============================================================
+import { BLATT_FUSS_1224_CSS } from "./blattFuss1224.js";
 /** Plus de quatre lignes : ce qui se dit d'une liste, puis d'un tableau (replié en cartes ou non). mobilA.js s'en sert pour laisser ces boîtes en place. */
 export const LANG = ":has(>:nth-child(5))";
 export const LANG_TABELLE = ":has(>table>tbody>tr:nth-child(5))";
@@ -24,6 +25,7 @@ const SCHATTEN = 'content:"";display:block;position:sticky;bottom:var(--lb-unten
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
+${BLATT_FUSS_1224_CSS}
 .shell .content .sec-falte>summary.sec-h{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-2);cursor:pointer;list-style:none;min-height:var(--tap,44px);padding-block:var(--sp-2)}
 .sec-falte>summary::-webkit-details-marker{display:none}
 .shell .content .sec-falte:not([open])>summary.sec-h{border-bottom:0}

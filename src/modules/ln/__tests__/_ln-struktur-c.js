@@ -114,6 +114,13 @@ export const PAARE_C_BOX = Object.freeze([
 ]);
 // C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
 const C4_NULL_1223 = [
+  // 24.12.2026 (MA-1) : l'onglet Verlauf, une lecture tombée n'est pas « keine Aktionen » (ma1-kleine-verlaeufe-1224.test.jsx)
+  [" import { VerlaufFrisch, dazu, istGefallen } from \"../../verlauf/frisch.js\"; import { queryClient } from \"../../../data/queryClient.js\"; import { LN_KEY }",
+    " import { LN_KEY }"],
+  ["getan (${istGefallen(verlauf) ? \"—\" : verlauf.length})`}",
+    "getan (${verlauf.length})`}"],
+  ["quelle={LN_KEY} fehler={istGefallen(verlauf)} onErneut={mgmt.verlaufNeuLesen}><div className=\"empty\">{tt(\"Noch keine Aktionen protokolliert.\")}</div></LeerOderFehlerSchalter>}<VerlaufFrisch domaene=\"ln\" liste={verlauf} gefallen={istGefallen(verlauf)} bereit={!mgmt.laedt} neuLesen={mgmt.verlaufNeuLesen} mehr={(z) => queryClient.setQueryData([\"eventlog\", \"ln\"], (l) => dazu(l || [], z))} />",
+    "quelle={LN_KEY}><div className=\"empty\">{tt(\"Noch keine Aktionen protokolliert.\")}</div></LeerOderFehlerSchalter>}"],
   // 24.12.2026 (ordre du Chef) : l'heure du Wochenplan sur la carte, d'un geste (plan-abgleich-karte-1224.test.jsx)
   ["<PflichtListe plan={data} drole={drole} onZu", "<PflichtListe onZu"],
   // 24.12.2026 (ordre du Chef) : la carte des LN préparés des projets ; « → Wochenplan » ouvre la semaine du LN (projekt-ln-lnw-vorbereitung-1224.test.jsx)
