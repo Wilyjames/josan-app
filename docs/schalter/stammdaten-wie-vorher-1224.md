@@ -6,11 +6,12 @@
 
 | Constat du 24.12. | AN |
 |---|---|
-| « Arbeitszeitregelung an / aus » était passée du haut au bas de la page (`css:info_unten_1223`, dès 1024) | de nouveau en haut : c'est un réglage |
+| « Planung nach Vertrag », avec son « Speichern », était descendue tout en bas (`css:neu_unten_1221`) | de nouveau en haut : c'est un réglage de travail |
 | « Was fehlt » et « Ausgefüllte Liste einlesen » s'étaient posées au milieu : Parameter, Pausenregel, Funktionen, Kunden, Adressen … trois écrans plus bas | ces deux cartes tout en bas, fermées sur une ligne, entières ; le reste remonte à sa place |
 | La colonne « Name » prenait 24rem pour tous : « Eintritt » coupé, « E-Mail » hors du cadre à 1440 | 28 signes comme avant ; seul un nom plus long élargit la colonne |
 
 Un lien qui mène à une des deux cartes l'ouvre. AUS : l'écran d'aujourd'hui, au nœud près.
+« Arbeitszeitregelung an / aus » est remise à part, sans clé (3f80f62895e).
 
 **Rückweg** : `update public.app_config set value = value - 'stammdaten:wie_vorher_1224' where key = 'read_from';`
 
