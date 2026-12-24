@@ -352,3 +352,9 @@ Règles de la page : aucun `data-do` ne disparaît ni ne change de nom ; une ép
 - Joué dans l'app montée, monde inventé : 390 JA, 390 EILT (cloche comprise), 1440 JA, 1440 NEIN, Unterkunft à 1440, 390 et 360 : tout juste. 560 fichiers d'essais voisins et 18 de garde : aucun rouge neuf (les rouges sont ceux du train 38 et de l'historique court de ma copie).
 - Pas prouvé : la cloche par la table `notifications` de la production (le banc la garde ailleurs) ; la règle TÜV dans l'app montée (essais seulement).
 - Images : `bilder-ZWILLING-SMART-3/lot6d/`. Plan « sans bureau ouvert » : `SMART3-OHNE-BUERO-PLAN-1224.md`.
+
+## T5 lot 6e et T3 « la nuit au serveur », à blanc (ZWILLING-SMART-3, 24.12., 23:20) : 51c6b6022bd, base zug39-stand-2230. Pas en ligne.
+- **6e** (MA-TELEFON, CSS-BUERO, Z1) : la carte « Ersatz jetzt entscheiden » nomme le remplaçant, le lieu, l'heure ; bouton « Ansehen » ; après « Nicht einsetzen » : « Nicht eingesetzt. Wily setzt hier niemanden ein. » ; la phrase de la feuille n'a plus de cadre ; « Wily hat heute … » ; le signal `ersatz_eilt` a son nom. Images : `bilder-ZWILLING-SMART-3/lot6e/`.
+- **La nuit au serveur** : fonction de bord `zwilling-nacht` (0,6 Mo), clé `zwilling:nacht_server_1224` éteinte, migration 20261224014900. Un appel = une tranche. Elle n'écrit jamais dans le plan. Sur le monde du banc, elle trouve les mêmes plans que l'app montée (13 pannes sur 13). Mesure à blanc : `{"messen": true}` avec la clé service.
+- Moins lourd qu'écrit plus haut : sans le catalogue des Abläufe et avec 7 semaines au lieu de 26, l'entrée passe de 1,14 Mo à environ 0,16 Mo, un jour de 13 pannes de 3,1 s à environ 1,1 s de processeur, au même résultat.
+- Pas prouvé : le temps chez Supabase, une vraie grande semaine, l'appel par pg_cron et pg_net. À faire par COORD sur le projet de test.
