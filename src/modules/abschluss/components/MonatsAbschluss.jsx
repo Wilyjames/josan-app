@@ -429,7 +429,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Die Auszahlung hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.auszahlungDamals)} → {euro(abweichung.auszahlungJetzt)}
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
-                {" "}{tt(nachtragGleichtAus(ab, abweichung) ? "Der Folgemonat gleicht den Unterschied aus." : "Bitte erklären oder Monat neu abschließen.")}
+                {" "}{nachtragGleichtAus(ab, abweichung) ? tt("Der Folgemonat gleicht den Unterschied aus.") : tt("Bitte erklären oder Monat neu abschließen.")}
               </div>}
             {abweichung && !abweichung.auffaellig && (abweichung.damals != null || abweichung.auszahlungDifferenz != null) &&
               <div className="hint" style={{ color: C.green }}>
