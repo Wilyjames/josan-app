@@ -1,7 +1,7 @@
 // JOSAN · « Woraus besteht die Zahl? », « Zeig mir die Rechnungen dahinter », « Warum ist … im Minus? » (FONCTIONS-1, 24.12.2026 ; COORD 22:18). Schalter statistik:zahl_oeffnet_1224. PUR.
 // Dieselben Teile wie der Klick auf die Zahl (modules/statistik/zahlTeile1224.js), als Sätze ; je Teil ein Knopf zum Eintrag. « Die Zahl » : die zuletzt geöffnete oder zuletzt genannte.
 import { satz, txt, liste, euro, zahl, datum, monatWort, rueckfrage, spanne, plusTage } from "../werkzeug.js";
-import { zahlTeile, SUMME, POSTEN, SPALTEN_WORT, zahlOeffnetAn } from "../../../../../modules/statistik/zahlTeile1224.js";
+import { zahlTeile, SUMME, POSTEN, SPALTEN_WORT } from "../../../../../modules/statistik/zahlTeile1224.js";
 import { letzteZahl, zahlMerken } from "../../../../navigation/zielImFeld1224.js"; import { verborgen } from "./wirtschaft.js"; import { berlinTag } from "../../../../dates.js";
 
 const klein = (s) => txt(s).toLowerCase(), ct = (n) => Math.round((+n || 0) * 100), viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`;
@@ -112,7 +112,7 @@ function warumMinus(x) {
 }
 const VERBORGEN = (x) => verborgen({ ...x, q: { ...x.q, wirtschaftBild: x.q.zahlDetail } }, "Diese Zahl");
 
-const KOPF = { quelle: "Statistik (Rentabilität)", ansicht: "rentab", nenntSelbst: true, braucht: ["zahlDetail"], aus: () => !zahlOeffnetAn() };
+const KOPF = { quelle: "Statistik (Rentabilität)", ansicht: "rentab", nenntSelbst: true, braucht: ["zahlDetail"] };
 export const ZAHL = {
   "wi-f18": { ...KOPF, titel: "Rentabilität", leser: woraus },
   "wi-f19": { ...KOPF, titel: "Rentabilität", leser: dahinter },

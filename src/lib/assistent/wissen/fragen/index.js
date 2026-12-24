@@ -114,7 +114,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   if (!ma && f && !f.person && !f.offen && FUERWORT.test(roh)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
     const alt = vorher || welt.fragenVorher; if (alt && alt.person) { f.person = alt.person; f.unbekannt = null; } else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
   }
-  if (!f || !LESER[f.id] || (LESER[f.id].aus && LESER[f.id].aus())) return null;
+  if (!f || !LESER[f.id]) return null;
   if (f.id === "pro-f1" && f.zeit.genannt && !["auftrag", "baustelle", "kunde", "projekt", "unbekannt"].some((k) => f[k]) && darfFrage("plan-f29", kontext)) f.id = "plan-f29";   // « noch einen Auftrag annehmen » ohne Namen : sind Leute frei ? « Welchen Auftrag meinst du? » half niemandem
   if (f.id === "ma-f15" && krankAuftrag(text)) return null;
   const L = LESER[f.id];

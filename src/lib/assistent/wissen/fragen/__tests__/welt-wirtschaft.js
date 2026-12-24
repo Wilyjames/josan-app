@@ -14,6 +14,8 @@ export const quellen = () => {
   return {
     wirtschaftBild: { baustellen: b.baustellen, jahre: b.jahre, wochenFehlen: 0, gesamt: b.gesamt, quellen: b.quellen },
 mietmaterial: [{ id: "x1", bezeichnung: "Bagger", menge: 2, beginn: "2026-12-07", preisArt: "tag", preis: 10, nebenkosten: [{ art: "lieferung", betrag: 50 }] }, { id: "x2", bezeichnung: "Zaun", menge: 3, beginn: "2026-11-20", rueckgabeIst: "2026-11-30", preisArt: "pauschal", preis: 300, nebenkosten: [] }, { id: "x3", bezeichnung: "Lampe", menge: 1, beginn: "2026-12-01", preisArt: "tag" }],
+    // FONCTIONS-1 24.12 : zwei erfundene Zeilen der Rentabilität
+    zahlDetail: { periode: "jahr", fuer: (periode, anker) => ({ periode, anker, weeks: [], alleKosten: [], geld: { all: [], forderungen: [] }, res: { pauschal: {}, zeilen: [{ baustelle: "Bahnhof Muster", erloes: 100, kosten: 150, material: 150, gewinn: -50, marge: -50, herkunft: [] }], summe: { erloes: 100, kosten: 150, material: 150, gewinn: -50, marge: -50, seaue: [] } } }) },
     kostenFehlen: [{ key: "material", name: "Material", view: "material", stand: "fehlt", da: 2, eintraege: [{ art: "preis", id: "a", name: "Warnweste", einheit: "Stück", raus: 0 }], teile: ["1 Artikel ohne Preis"], text: "1 Artikel ohne Preis" }, { key: "psa", name: "PSA", view: "psakleidung", stand: "leer", da: 0, eintraege: [], teile: [], text: "noch nichts eingetragen" }],
     wirtschaftKosten: {
       positionen: [

@@ -138,7 +138,7 @@
 .shell .zahl-auf{display:inline;margin:0;padding:var(--sp-2) 0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:inherit;cursor:pointer;text-decoration:underline dotted currentColor 1px;text-underline-offset:.3em}
 .shell .zahl-auf:hover,.shell .zahl-auf[aria-expanded=true]{text-decoration-style:solid}
 .shell .stk table.st-rent tr.zt-zeile>td{padding:0 0 var(--sp-3);background:transparent;text-align:left;white-space:normal}
-.shell .zt{scroll-margin-block:5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400}
+.shell .zt{scroll-margin-block:5rem;position:sticky;left:0;box-sizing:border-box;width:min(100%,46rem);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-md,12px);background:var(--flaeche,var(--card));color:var(--tinte);font-weight:400;font-size:.875rem}
 .shell .zt header{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
 .shell .zt header b{min-width:0;overflow-wrap:anywhere}
 .shell .zt p{margin:var(--sp-1) 0 var(--sp-2);color:var(--tx-muted);line-height:1.45}

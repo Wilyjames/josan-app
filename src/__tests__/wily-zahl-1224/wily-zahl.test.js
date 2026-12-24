@@ -19,7 +19,7 @@ describe("die Sätze", () => {
   it("jede Art zu fragen landet bei ihrer Frage ; aus : wie gestern", () => {
     for (const [s, soll] of [["Woraus besteht die Zahl?", "wi-f18"], ["Woraus bestehen die Kosten von Bahnhof Muster?", "wi-f18"], ["Woher kommt diese Zahl?", "wi-f18"], ["Was steckt hinter der Zahl?", "wi-f18"], ["Woraus besteht der Lohn von Bahnhof Muster im Dezember?", "wi-f18"],
       ["Zeig mir die Rechnungen dahinter", "wi-f19"], ["Zeig mir die Rechnungen von Bahnhof Muster", "wi-f19"], ["Warum ist Bahnhof Muster im Minus?", "wi-f20"], ["Warum macht Gleis Beispiel Verlust?", "wi-f20"], ["Welche Baustellen sind im Minus?", "wi-f20"]]) expect([s, id(F(s))]).toEqual([s, soll]);
-    an.wert = false; expect(id(F("Warum ist Bahnhof Muster im Minus?"))).not.toBe("wi-f20"); expect(id(F("Woraus besteht die Zahl?")) || "").not.toBe("wi-f18");
+    an.wert = false; expect(id(F("Warum ist Bahnhof Muster im Minus?"))).not.toBe("wi-f20");
   });
 });
 describe("die Antworten", () => {
