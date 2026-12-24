@@ -67,6 +67,6 @@ describe("Wiederkehr und Radar", () => {
   });
   it("die Zahl und das Wort passen : 1 Aufgabe, 2 Aufgaben", () => {
     const t = (n) => eskalationen({ todosUeberfaellig: n, belegeFehlen: n, bestaetigungOffen: n, kraftstoffOffen: n }).map((x) => x.text).join("|");
-    expect(t(1)).toBe("1 Aufgabe überfällig|1 Schicht nicht bestätigt|1 Kraftstoff-Anfrage offen|1 Tankbeleg fehlt"); expect(t(2)).toBe("2 Aufgaben überfällig|2 Schichten nicht bestätigt|2 Kraftstoff-Anfragen offen|2 Tankbelege fehlen");
+    expect(t(1)).toBe("1 Aufgabe überfällig|1 Bestätigung offen|1 Kraftstoff-Anfrage offen|1 Tankbeleg fehlt"); expect(t(2)).toBe("2 Aufgaben überfällig|2 Bestätigungen offen|2 Kraftstoff-Anfragen offen|2 Tankbelege fehlen");
   });
 });
