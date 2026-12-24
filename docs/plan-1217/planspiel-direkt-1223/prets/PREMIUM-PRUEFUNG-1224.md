@@ -37,7 +37,7 @@ L'image à 1440 ne montre que le bas de la carte. On y voit « FEHLT NOCH » en 
 
 ## Telefon (MA-TELEFON)
 Regardé en images dans l'app montée, données inventées. Images : captures/premium-1224/ et captures/ruhe-1224/.
-**Passage complet** sur zug23 et zug25 : les 68 écrans de la Geschäftsführung à 390, clair et sombre, et à 360 ; onze écrans de l'app du Mitarbeiter à 390, clair et sombre, en partie à 360. Ce qui n'était pas premium est refait ci-dessous ; le reste peut partir. Ensuite : 60 sous-onglets et 8 fenêtres de la Geschäftsführung (390, clair et sombre), puis douze autres profils du bureau (390 clair). Pas regardé : ces douze profils en sombre, un vrai téléphone, Safari.
+**Passage complet** sur zug23 et zug25 : les 68 écrans de la Geschäftsführung à 390, clair et sombre, et à 360 ; onze écrans de l'app du Mitarbeiter à 390, clair et sombre, en partie à 360. Ce qui n'était pas premium est refait ci-dessous ; le reste peut partir. Ensuite : 60 sous-onglets et 8 fenêtres de la Geschäftsführung (390, clair et sombre), puis les treize autres profils du bureau (390, clair et sombre). Pas regardé : un vrai téléphone, Safari.
 
 | Écran | Lot | Premium ? | Ce qui manquait | État |
 |---|---|---|---|---|
@@ -71,6 +71,11 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | « Was wäre, wenn … » dans Finanzen | S5, 7e17228612e | **oui**, 390 clair et sombre | | peut partir |
 | `zwilling:nacht_woche_1224`, `zwilling:schon_ausgefallen_1224` | SMART-3, 97bc6b94c11 | **oui**, 390 clair et sombre | icône à la hauteur de la première ligne (petit) | peut partir |
 | `zwilling:autopilot_bericht_1224` | SMART-3, 97bc6b94c11 | **pas encore** | titres écrits comme dans le code, phrase de cinq lignes | corrections données à SMART-3 |
+| Anfragen, Rentabilität, Kraftstoff, Anträge | c4/ma-profile-telefon-1224 @ d07e34bfc02 | non | date coupée, phrase qui dépasse, « Tag » illisible en sombre, point sans icône | refait |
+| Anträge, une seule voix | SMART-2, dossier 13 | **oui**, 390 clair et sombre | | peut partir |
+| Zwilling dans Fuhrpark, ferne Woche, Urlaub, Material (SMART-2, dossiers 10, 11, 12, 14) | SMART-2 | **oui**, 390 clair et sombre ; 11 et 12 aussi à 360 | un mot : « Geben » → « An Einsatzleitung geben » | peut partir |
+| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, 81055a5ffb9 | **pas encore** | une pastille par compte et par ligne : trop long avec vingt comptes | corrections données à JUMEAU-3 ; sombre et 360 à voir |
+| Saisie des coûts qui manquent (`statistik:kosten_eintragen_1224`) | FONCTIONS-1, 4c7c618d780 | **oui** pour la forme, 390 clair et sombre | deux nombres différents sur le même écran (12 et 13 Artikel) | à égaliser avant la clé |
 <!-- /Telefon -->
 
 <!-- Büro -->
