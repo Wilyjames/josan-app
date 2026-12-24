@@ -14,7 +14,7 @@
 //    knopf(n, dinge)    le mot du bouton, avec son effet et son nombre : « 6 Personen jetzt erinnern »
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
-//    passt(ding)   facultatif : cette solution vaut-elle pour cette chose ? (« pruefen » : anfrage:… ou ln:…)
+//    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
@@ -23,9 +23,10 @@
 //  FELD = { id?, art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
 //    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id] })
 //
-//  DING = { id, name?, leute?, namen?, tag? }
+//  DING = { id, name?, leute?, namen?, tag?, auch?, dran? }
 //    id      l'identifiant du MOTEUR, jamais le numéro de la page : « anfrage:<id> » (Tankbeleg), « ln:<Montag>:<Kasten>-<Tag> », « schicht:<Montag>:<Kasten>-<Tag> » (sans Montag : la semaine en cours),
 //            « mitarbeiter:<id> », « kosten:<id> », « rechnung:<Nr> », « signal:… », « ablauf:… » : tel que l'objet le porte
+//    auch    les id que la page a réunis sur cette ligne (o.auch, « signal:… ») ; dran : le responsable qu'elle montre (o.verantwortlich)
 //    leute   les id de Mitarbeiter liés à la chose ; namen : leurs noms. Ils servent aux MOTS du bouton. Une porte relit toujours, et n'agit que sur les `id` reçus.
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
@@ -51,7 +52,7 @@ export const FELD_ARTEN = Object.freeze(["text", "tag", "uhrzeit", "zahl", "wahl
 export const URSACHEN = Object.freeze({
   lohn: "lohn", niemand: "chefin", person: "einsatzleiter", absage: "einsatzleiter", nachweis: "verwaltung", fahrzeug: "fuhrpark", uebernahme: "fuhrpark", ablauf: "chefin", antwort: "verwaltung", ja: "chefin", zusage: "einsatzleiter",
   abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
-  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
+  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", defizit: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
   unfall: "qm", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
@@ -71,8 +72,8 @@ const texte = (l, n = 20) => (Array.isArray(l) ? l.slice(0, n).map((x) => txt(x)
 /** Une chose reçue, champ par champ ; sans id : null. */
 export function dingRein(d) {
   const id = txt(typeof d === "object" && d ? d.id : d, 300); if (!id) return null;
-  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10);
-  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
+  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10), auch = texte(o.auch, 50), dran = txt(o.dran, 300);
+  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(auch.length ? { auch } : {}), ...(dran ? { dran } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);

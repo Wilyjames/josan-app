@@ -19,7 +19,7 @@ export function alleLoesungen() {
 export const loesungenSetzen = (l) => { ALLE = l; };
 
 export const darf = (l, wer) => { try { return l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined)); } catch { return false; } };
-const passend = (l, dinge) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d); } catch { return false; } }) : dinge);
+const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer); } catch { return false; } }) : dinge);
 
 /**
  * Les solutions d'une cause pour ce profil et ces choses : la principale d'abord. Chaque entrée : { loesung, dinge } ; `dinge` = celles où elle vaut.
@@ -27,7 +27,7 @@ const passend = (l, dinge) => (l.passt ? dinge.filter((d) => { try { return !!l.
  */
 export function loesungenFuer(ursache, dinge, wer, { zeile = false } = {}) {
   const l0 = dingeRein(dinge); if (!l0.length) return [];
-  const l = alleLoesungen().filter((l) => l.ursache === ursache && darf(l, wer) && (zeile ? l.einzeln || l.nurEinzeln : !l.nurEinzeln || l0.length === 1)).map((l) => ({ loesung: l, dinge: passend(l, l0) })).filter((x) => x.dinge.length);
+  const l = alleLoesungen().filter((l) => l.ursache === ursache && darf(l, wer) && (zeile ? l.einzeln || l.nurEinzeln : !l.nurEinzeln || l0.length === 1)).map((l) => ({ loesung: l, dinge: passend(l, l0, wer) })).filter((x) => x.dinge.length);
   const auf = aufgabeFuer(ursache, l0, wer), alle = auf && !l.some((x) => x.loesung.aufgabe) ? [...l, { loesung: auf, dinge: l0 }] : l;
   const h = alle.findIndex((x) => x.loesung.haupt), i = h >= 0 ? h : 0; return alle.map((x, k) => ({ ...x, haupt: k === i })).sort((a, b) => b.haupt - a.haupt);
 }

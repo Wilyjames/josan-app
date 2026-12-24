@@ -6,11 +6,13 @@
 //   · nacht          : zwillingNacht/rechnen.js (clé zwilling:nacht_probe_1224, qui voit le Wochenplan) ;
 //   · entscheidungen : vivantes, le calcul commun de la liste (daten/smartEntscheid.js), jamais un second.
 //  RIEN NE PART AVANT QUE L'ONGLET « SMART » S'OUVRE : « Start » est la première page de l'app, elle ne fait que montrer ce qui est déjà là.
+//  UNE exception (MAQUETTE, 24.12.2026) : la fenêtre « Wily » ouverte sur le Wochenplan demande LE PLAN seul, une fois par ouverture (`usePlanHier`, `nur`) ; les autres
+//  pièces restent « laedt » : tant qu'elles manquent, « Start » n'en montre aucun nombre.
 //  L'une après l'autre, la plus légère d'abord : deux calculs lourds ne courent jamais ensemble. Refait quand le plan a changé, ou quand la
 //  valeur est trop vieille ; pendant ce temps l'ancienne reste, avec SON heure. En mémoire seulement, jamais sur l'appareil.
 //  Une valeur qui ne vaut que jusqu'à une heure donnée (`bis` : la fin d'une Einspruchsfrist, smartFrist.js) est relue dès que cette heure passe.
 // ============================================================
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore } from "react";
 import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -68,7 +70,8 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
     laeuft = true;
     try {
       while (wunsch) {
-        const o = wunsch, dran = teile.filter((t) => an(t, o) && faellig(t, o)); wunsch = null;
+        const o = wunsch, dran = teile.filter((t) => an(t, o) && (!o.nur || o.nur.includes(t.id)) && faellig(t, o)); wunsch = null;
+        if (o.nur) for (const t of dran) setzTeil(o.wer, t.id, { stand: "laedt", wert: null, um: null, plan: o.plan });   // dehors, une valeur périmée ne se montre pas : la ligne calme à sa place
         for (const t of dran) if (!S.teile[t.id]) setzTeil(o.wer, t.id, { stand: "laedt", wert: null, um: null, plan: o.plan });   // tout de suite : tant qu'une pièce manque, aucun nombre d'ensemble
         for (const t of dran) {
           if (S.wer !== o.wer) break;
@@ -82,13 +85,14 @@ export function smartStandNeu({ teile = TEILE, lebende = LEBENDE, uhr = Date.now
     stand: () => S,
     abonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); if (!hoerer.size) for (const id of [...folge.keys()]) los(id); }; },
     /** Faire ce qui manque, ce qui est vieux, ce que le plan a changé. Un autre compte ou profil : tout est oublié d'abord. */
-    holen({ wer, profil, plan = null, frisch = FRISCH_MS }) {
+    holen({ wer, profil, plan = null, frisch = FRISCH_MS, nur = null }) {
       if (!wer || !profil) return null;
       if (S.wer !== wer) { for (const id of [...folge.keys()]) los(id); setz({ wer, teile: {} }); }
-      const o = { wer, profil, plan, frisch }, aus = [...teile, ...lebende].filter((t) => S.teile[t.id] && !an(t, o));
+      const o = { wer, profil, plan, frisch, nur }, aus = [...teile, ...lebende].filter((t) => S.teile[t.id] && !an(t, o));
       if (aus.length) { const da = { ...S.teile }; for (const t of aus) { delete da[t.id]; los(t.id); } setz({ ...S, teile: da }); }   // clé éteinte ou droit retiré entre-temps
-      if (hoerer.size) for (const t of lebende) if (!folge.has(t.id) && an(t, o)) { if (!S.teile[t.id]) setzTeil(wer, t.id, { stand: "laedt", wert: undefined, um: null }); folge.set(t.id, Promise.resolve().then(() => t.folgen({ ...o, melde: (x) => setzTeil(wer, t.id, { ...x, um: uhr() }) })).catch((e) => { console.warn(`[smart] ${t.id} nicht gelesen`, e); setzTeil(wer, t.id, { stand: "nicht", wert: null, um: uhr() }); })); }
-      wunsch = letzter = o; return laeuft ? null : lauf();
+      if (nur) for (const t of [...teile, ...lebende]) if (!S.teile[t.id] && an(t, o)) setzTeil(wer, t.id, { stand: "laedt", wert: null, um: null, plan });   // dites manquantes, pas demandées
+      if (hoerer.size && !nur) for (const t of lebende) if (!folge.has(t.id) && an(t, o)) { if (!S.teile[t.id]) setzTeil(wer, t.id, { stand: "laedt", wert: undefined, um: null }); folge.set(t.id, Promise.resolve().then(() => t.folgen({ ...o, melde: (x) => setzTeil(wer, t.id, { ...x, um: uhr() }) })).catch((e) => { console.warn(`[smart] ${t.id} nicht gelesen`, e); setzTeil(wer, t.id, { stand: "nicht", wert: null, um: uhr() }); })); }
+      wunsch = o; if (!nur) letzter = o; return laeuft ? null : lauf();
     },
     /** L'onglet est quitté : plus rien ne suit ; ce qui est lu reste, avec son heure. */
     still() { for (const id of [...folge.keys()]) los(id); },
@@ -128,4 +132,16 @@ export function useSmartTeile(ctx, { offen = false, halt = false } = {}) {
   useEffect(() => (offen ? () => SMART.still() : undefined), [offen]);
   const teile = useMemo(() => (S.wer !== wer ? LEER.teile : offen ? S.teile : nochGueltig(S.teile, { plan, jetzt })), [S, wer, offen, plan, jetzt]);
   return { teile, jetzt };
+}
+
+/** Le plan seul, pour la fenêtre « Wily » du Wochenplan : { wert, laedt }. `an` : la fenêtre est ouverte sur SA semaine, avec le droit. Demandé une fois par ouverture, au repos, par la même porte
+ *  que l'onglet « Smart » (rechnen.js, dans son Worker) ; déjà calculé et encore valable : rien ne part. Le plan change pendant qu'elle est ouverte : la proposition s'efface, sans second calcul. */
+export function usePlanHier(ctx, an) {
+  useRechtStand();
+  const profil = profilVon(ctx), wer = profil ? werVonAkteur() : "", plan = planVon(ctx)().weeks || null, jetzt = zeitVon(ctx).getTime(), darf = !!an && !!wer && besterPlanVorSendenAn() && siehtPlan();
+  const S = useSyncExternalStore(SMART.abonnieren, SMART.stand, SMART.stand), [gefragt, setGefragt] = useState(false), x = S.wer === wer ? S.teile.plan : null;
+  const fragen = useEffectEvent(() => { SMART.holen({ wer, profil, plan, frisch: STILL_MS, nur: ["plan"] }); setGefragt(true); });
+  useEffect(() => { if (!darf) return undefined; const ab = imLeerlauf(() => fragen(), 800); return () => { if (typeof ab === "function") ab(); setGefragt(false); }; }, [darf, wer]);
+  const wert = darf && x && x.stand === "da" && Object.keys(nochGueltig({ plan: x }, { plan, jetzt })).length ? x.wert : null;
+  return { wert, laedt: darf && !wert && (!gefragt || !x || x.stand === "laedt") };
 }
