@@ -113,3 +113,37 @@ Ton regard de 08:23 est la preuve qu'il fallait : le Chef le sait. Peux-tu regar
 2. **Kraftstoff, Prüfung** (h120) : « ✂ Zuschneiden » visible à côté d'un Tankbeleg. Les Belege en « wartet_freigabe » (15 en base) sont-ils montrés, et le bouton « Freigeben » est-il visible et actif ? **Ne pas cliquer dessus.** Rien vers Lexoffice.
 3. **Lage** (1ffcc6638ed, en cours de pose) : le salut est-il grand (taille en px), les informations sont-elles en bas ?
 Nombres et places seulement, aucun nom.
+
+---
+
+# Ancien COORD2, 08:41 : les trois regards en production (compte test, rien cliqué qui écrit)
+
+Programme en ligne : `index-CW4dEsdL.js` pour les mesures à 1440 et pour Wochenplan au téléphone, `index--0y7_Kor.js` (arrivé vers 08:40) pour Kraftstoff et Lage au téléphone. 0 erreur, aucun défilement de côté.
+
+**1. Wochenplan : oui.** À 1440, les six sont au-dessus du tableau, dans l'ordre demandé :
+
+| Partie | Place (px depuis le haut) | Hauteur |
+|---|---|---|
+| Planungsqualität | 480 | 51 |
+| Entfernungs-Matrix | 539 | 51 |
+| Planungsassistent, ouvert | 618 | 400 |
+| Reihenfolge der Vorschläge | 1092 | 87 |
+| Optimierbar | 1268 | 415 |
+| Plan / Ist | 1610 | 362 |
+| première carte du tableau | 2297 | |
+
+- Kasten ouvert à 1440 : il est dans la page, 1720 px, **aucune barre de défilement à l'intérieur**.
+- À 360, c'est différent : le Planungsassistent est une ligne **fermée** à 941 px, les cinq autres sont des lignes fermées tout en bas (6674 à 7083 px). Si le Chef veut aussi l'Assistent ouvert au téléphone, ce n'est pas le cas aujourd'hui. Le Kasten au téléphone, je ne l'ai pas mesuré ; votre clé n'agissait qu'au-dessus de 620 px.
+
+**2. Kraftstoff : oui.**
+- « ✂ Zuschneiden » : 22 boutons visibles, 44 px de haut, dans Belege & Konten. Le premier est à 2855 px (1440) et à 3394 px (360), donc plus de trois écrans plus bas. 21 Belege disent « Noch nicht zugeschnitten ».
+- Onglet Lexoffice : les 15 « Wartet auf Freigabe » sont montrés, avec 15 boutons « An Lexoffice freigeben », visibles et actifs. Je n'en ai touché aucun. Autres : 12 « Bereits vorhanden », 5 « Gesendet », 1 abgelegt.
+- La page Belege & Konten est très longue : 32 059 px à 1440, 57 868 px à 360 (144 Belege).
+
+**3. Lage : le salut est grand, les informations sont dessous.**
+- « Guten Morgen » : 78 px à 1440, 44 px à 360, graisse 800.
+- Tout est visible sans clic : le bloc `lage.alles` commence à 1184 px (1440) et à 1983 px (360).
+- **Attention à la longueur : 20 654 px à 1440 et 45 441 px à 360, soit 58 écrans de téléphone.** Ce matin à 07:15, la même page faisait 2177 px à 360.
+- Le Chef a demandé les deux choses : tout revoir sans clic (ce matin, chez vous), et le 23.12. « la possibilité de scrolling pour que ça ne soit pas trop encombrant » (01, message de 22:31). Des listes qui défilent dans leur cadre donnent les deux. À 360, les plus hautes : `zwilling.leitstand` 9566 px, `v2.lage.voll` 8381 px, `v2.terrain.leitung` 6501 px (20 cartes).
+
+Se rejoue avec `outils/handy/prod-c4-drei.mjs <dossier> <largeur> <hauteur>` (`NUR=plan`, `fuel` ou `lage`).
