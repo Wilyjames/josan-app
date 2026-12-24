@@ -23,6 +23,12 @@ const ident = (s) => {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
 };
+/** Une colonne de filtre, aussi un chemin JSON comme PostgREST le lit : `daten->>zurueck_grund`, `daten->a->>b` (24.12.2026 : la cloche de la ville filtre ainsi, sans ça ses cas n'étaient jamais lus au banc). */
+const spalte = (s) => {
+  const t = String(s).split(/(->>?)/); if (t.length === 1) return ident(s);
+  let aus = ident(t[0]); for (let i = 1; i < t.length; i += 2) { if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(t[i + 1] || "")) throw new Error("Bezeichner: " + s); aus += t[i] + "'" + t[i + 1] + "'"; }
+  return "(" + aus + ")";
+};
 const json = (v) => JSON.stringify(v, (_k, x) => (typeof x === "bigint" ? Number(x) : x));
 
 /** Ein Wert aus der URL (PostgREST-Literal). */
@@ -52,7 +58,7 @@ function filterSql(params, werte, praefix = "") {
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
     const op = v.slice(0, p); const rest = v.slice(p + 1);
-    const col = praefix + ident(k);
+    const col = /->/.test(k) ? spalte(k).replace(/^\(/, "(" + praefix) : praefix + ident(k);
     let s;
     if (op === "in") { werte.push(inListe(rest)); s = `${col}::text = any($${werte.length}::text[])`; }
     else if (op === "is") { s = `${col} is ${rest === "null" ? "null" : rest === "true" ? "true" : rest === "false" ? "false" : "null"}`; }

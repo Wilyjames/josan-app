@@ -30,7 +30,8 @@ const NEIN = /^(?:(?:nein|nee|nö|ne|halt|stopp|quatsch|falsch|sorry|entschuldig
 const MEINTE = /^(?:ich\s+)?(?:meinte?|meine|wollte|(?:hab|habe)(?=\s.*gemeint))(?:\s+(?:doch|eigentlich|natürlich|aber|den|die))*\s+(.+?)(?:\s+gemeint)?$|^gemeint\s+(?:ist|war|waren|sind)\s+(.+)$|^(?:sondern|lieber|stattdessen|doch)\s+(.+)$/iu;
 const SONDERN = /^nicht\s+.+?[, ]+sondern\s+(.+)$/iu;
 const WARUM = /^(?:warum|wieso|weshalb)(?:\s+(?:das|denn|denn das|nicht|ist das so|ist das denn so|so(?:\s+(?:viele?|wenige?|hoch|niedrig|teuer|spät|früh|lange))?))?$|^(?:woher|wie) (?:weißt du das|kommt das|hast du das|kommst du darauf|kommst du drauf|kommt das zustande)(?: denn)?$/iu;
-const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne|mach)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
+// « Mach das » seul est un OUI (unterwegs.js#JA : la proposition que Wily vient de faire), pas « ouvre-le » ; « Mach das auf » ouvre toujours (T1, 24.12.2026)
+const ZEIG = /^(?:bitte\s+)?(?:zeig|zeige|öffne)\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|auf|an|doch|genauer))*$|^(?:bitte\s+)?mach\s+(?:mir\s+|uns\s+)?(?:das|es|den|die|ihn|sie|dies)(?:\s+(?:mal|bitte|doch))*\s+auf$|^(?:zeig|zeigs|zeig's)(?:\s+(?:mir|uns))?(?:\s+(?:mal|bitte))*$|^(?:das|es)\s+(?:zeigen|öffnen)$/iu;
 const SCHICK = /^(?:kannst du\s+)?(?:schick|schicke|schreib|schreibe|sende|send|sag|sage|leite|teil|teile)\s+(.+)$/iu, SCHICKEN = /^(?:kannst du|bitte)\s+(.+?)\s+(?:schicken|schreiben|senden|sagen|mitteilen|weiterleiten)$/iu;
 const GEGENSTAND = ganz(String.raw`(?:das|es|dies|bescheid|die antwort|diese antwort|diese info|die info|die liste)`, "iu");
 const ALLE = /^(?:ihnen|denen|den beiden|beiden|allen|den leuten|den dreien|allen dreien)$/iu, EINER = /^(?:ihm|ihr|dem|der|dem kollegen|der kollegin|dem mitarbeiter|der mitarbeiterin)$/iu;

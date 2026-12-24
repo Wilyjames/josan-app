@@ -7,7 +7,7 @@ const bank = await bankStarten({ karte: process.env.KARTE, an: ["zwilling:stadt_
 const FELD = '[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])';
 const sag = async (s, t, ms = 8000) => { const feld = s.page.locator(FELD).first(); await feld.fill(t); await feld.press("Enter"); await s.page.waitForTimeout(ms); await s.ruhig(4000, 600); };
 const letzte = async (s, n = 700) => (await s.page.locator(".ja-antwort").last().innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, n);
-for (const breite of [1440, 390]) for (let versuch = 0; versuch < 6; versuch++) {
+for (const breite of (process.env.BREITE ? [+process.env.BREITE] : [1440, 390])) for (let versuch = 0; versuch < 6; versuch++) {
   const s = await bank.sitzung({ drole: "chefin", breite, hoehe: breite === 390 ? 844 : 900, planspiel: false, skala: 2 });
   await s.geh("/plan"); await s.ruhig(15000, 900); await s.geh("/assistent"); await s.ruhig(15000, 900);
   if (process.env.ZEIG !== "nur") {

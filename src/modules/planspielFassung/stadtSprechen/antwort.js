@@ -54,7 +54,9 @@ export function tunVon(s, f, weg, D1) {
   if (!bes.length) return null
   const name = bes.length === 1 && L(o.wahl).length === 1 ? (L(D1 && D1.ma)[bes[0].p] || {}).n : null
   if (name && /^(niemand|posten)(-|$)/.test(String(f.id))) { const fn = String(bes[0].fn || '').trim(); return { text: `Ja, ${name} einplanen`, frage: `Plane ${name} ${wo}${fn ? ` als ${fn}` : ''}`, satz: `Soll ich ${name} ${wo} einplanen?`, dort: `Soll ich ${name} dort einplanen?` } }
-  return { text: 'Ja, Ersatz suchen', frage: `Such einen Ersatz ${wo}`, satz: `Soll ich ${wo} einen Ersatz suchen?`, dort: 'Soll ich dort einen Ersatz suchen?' }
+  // la personne qui manque se nomme : le Planungsassistent demande sinon « Welche Person meinst du? » (vu au banc, app montée). Un nom en double ou inconnu : pas de nom, il demandera.
+  const m = /^(.+?) ist abwesend$/.exec(String(s.grund || '')), weg0 = m && L(D1 && D1.ma).filter((x) => x && x.n === m[1]).length === 1 ? m[1] : null, fuer = weg0 ? ` für ${weg0}` : ''
+  return { text: weg0 ? `Ja, Ersatz für ${weg0} suchen` : 'Ja, Ersatz suchen', frage: `Such einen Ersatz${fuer} ${wo}`, satz: `Soll ich${fuer} ${wo} einen Ersatz suchen?`, dort: `Soll ich dort einen Ersatz${fuer} suchen?` }
 }
 
 /** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran ; le meilleur Weg. */
