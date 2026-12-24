@@ -47,6 +47,8 @@ const JOSAN = (() => {
   function ziel(z) {
     clearInterval(SUCHT); zuF();
     if (z.fall) return act('fallId:' + z.fall);
+    /* « Simulation » auf der Startseite von Wily (24.12.2026): derselbe Weg wie der Finger auf « Simulation » */
+    if (z.modus === 'simulation') { S.haus = ''; return S.modus === 2 ? malen({ alles: true, oben: true }) : modus(2); }
     if (z.haus) { if (!HAUS[z.haus]) return toast('Dieses Haus gibt es hier nicht.', null, 'w'); const r = z.raum ? HAUS[z.haus].r.findIndex(x => x[0] === z.raum) : -1; return oeffnen(z.haus, r < 0 ? null : r); }
     if (!z.ausfall) return;
     S.haus = ''; modus(2); S.sim = 4; S.art4 = 0; S.ph = 0; malen({ alles: true, oben: true });

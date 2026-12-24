@@ -14,6 +14,8 @@ HAUSVON['prof.chefin'] = ['chefin', 'finanzen']; HAUSVON['prof.statistiker'] = [
 const ORGRAUM = { 'org.sinne': 1, 'org.voraus': 3, 'org.vorschlag': 4, 'org.sim': 5, 'org.haende': 6, 'org.stimme': 7, 'org.gedaechtnis': 8, 'zw.tuerme': 2 }; Object.keys(ORGRAUM).forEach(o => { HAUSVON[o] = ['zwilling']; });
 const MODVON = o => Object.keys(HAUS).filter(h => HAUS[h].modul && HAUS[h].o === o);
 Object.values(O).forEach(o => { const l = MODVON(o.id); l.forEach((m, i) => { const w = (i / l.length) * 6.283 + .5, r = l.length > 6 && i % 2 ? 104 : 76; O[m] = { id: m, x: o.x + Math.cos(w) * r * 1.35, y: o.y + Math.sin(w) * r * .7 + 10, aa: 10, hh: 12, f: o.f, art: 'modul', name: HAUS[m].n }; IC[m] = HAUS[m].ic; }); });
+/* Die Farbe eines Bereichs, überall dieselbe: Haus, Schild, Listen, „Alle Orte“ (Ordre du Chef, 24.12.2026, 23:19). Den Zustand sagt der Punkt, nicht die Farbe des Hauses. */
+const ORTF = k => (O[k] || {}).f || C.soft;
 const FAR = h => HAUS[h].f || (O[HAUS[h].o] || {}).f || '#80d6fc';
 /* ---------- Zustand ---------- */
 const DAU = 6.4, FAHRT = 4.4, still = matchMedia('(prefers-reduced-motion: reduce)').matches, NF = FAKT.length, LIVEN = Math.min(60, FAKT.length);
