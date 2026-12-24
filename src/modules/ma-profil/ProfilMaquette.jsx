@@ -126,6 +126,9 @@ const Kopf = ({ n, t, sub }) => (
 //  Fiche : docs/schalter/ma-profil-p57a.md
 // ============================================================
 
+/** Plus de quatre lignes : une boîte qui défile (styles/listenBox1224.js) ; le titre reste au-dessus, le formulaire juste en dessous. Une liste courte ne change pas. */
+const lange = (zeilen) => (zeilen.length > 4 ? <div className="mx-pfs-liste">{zeilen}</div> : zeilen);
+
 export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, onAntrag = null, onTeam = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
@@ -530,13 +533,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const dokBlock = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
     <div id="pf-dok" data-anker="mitarbeiter-meine-dokumente">
       <div className="mx-mat"><span className="mx-tx"><b>{tt("Meine Dokumente")}</b><small>{tt("von der Verwaltung hinterlegt")}</small></span></div>
-      {meineDok.map((d) => <div className="mx-mat" key={d.id}>
+      {lange(meineDok.map((d) => <div className="mx-mat" key={d.id}>
         <span className="mx-tx">
           <b>{d.name}</b>
           <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}
         </span>
         {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
-      </div>)}
+      </div>))}
     </div>) : !viewAs && meineDok === DOK_UNLESBAR ? <div className="mx-none" data-wert="unlesbar">{tt("Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.")}</div> : null;
   const sDaten = (
     <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
@@ -579,7 +582,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
           </span>
         </div>)}
-        {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? meineQ.map((q) => {
+        {meineQ === null ? (leseFehlerFuer(["state:qualis"]) ? <NichtGeladen was="nachweise" quelle="state:qualis" /> : <div className="mx-none">{tt("Deine Nachweise werden geladen …")}</div>) : meineQ.length ? lange(meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
           const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : (p57aAn() ? ttSatz(`noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`) : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`)]   /*  P57 A ⑤ : la phrase ENTIÈRE passe par ttSatz  */ : ["g", "gültig"];
           const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
@@ -594,7 +597,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
-        }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
+        })) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
         <div className="mx-prof-add">
           <label className="mx-fld">
             {tt("Bezeichnung (z. B. Sehtest G25)")}
