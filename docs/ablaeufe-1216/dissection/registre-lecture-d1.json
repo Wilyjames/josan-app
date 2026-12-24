@@ -3347,7 +3347,7 @@
    ]
   },
   "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
-   "lignes": 80,
+   "lignes": 83,
    "tranches": [
     [
      1,
@@ -3361,8 +3361,8 @@
     ],
     [
      51,
-     80,
-     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul."
+     83,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : unbestaetigt : une Schicht pas encore confirmée dit qu'elle sera payée après la confirmation, et que d'ici là Krank compte ; le ⚠ reste tant qu'elle n'est pas payée. Affichage seul. 24.12 (Z5) : bestaetigtMit : la ligne prévient que la réponse confirme aussi la Schicht. Affichage seul."
     ]
    ]
   },
@@ -3373,6 +3373,16 @@
      1,
      18,
      "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankBestaetigt1224.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 24.12 : la réponse sur le jour Krank confirme aussi la Schicht (lohn:krank_tag_antwort_1224, éteinte), seulement pour qui a déjà le droit « bestaetigung » ; elle passe par la commande existante schichtBestaetigen (même droit, même mois clos, même trace) ; une Schicht refusée par la personne n'est jamais confirmée ainsi."
     ]
    ]
   },
@@ -6707,12 +6717,12 @@
    ]
   },
   "src/modules/maHeute/aufgabenQuellen.js": {
-   "lignes": 206,
+   "lignes": 208,
    "tranches": [
     [
      1,
-     206,
-     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     208,
+     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : offenMerken garde en mémoire la liste « Noch offen » que l'écran vient de calculer, pour que Josan lise la même ; rien n'est écrit au serveur."
     ]
    ]
   },
@@ -6963,6 +6973,16 @@
      52,
      82,
      "eigeneEinsaetze(liste, meId, an, maIdVon) : AUS ou non-tableau → la liste telle quelle ; AN → seulement les lignes dont maIdVon(e) est le maId du compte (compte sans id : aucune), même référence si rien n'est retiré. eigeneUnterkuenfte : AN, retire de chaque Unterkunft les Belegungen sans id ou d'une autre fiche (copie de l'objet seulement si besoin). eigeneFahrgemeinschaften : AN, garde les Fahrgemeinschaften où le compte est fahrer ou mitfahrer par l'id seul (le nom n'est plus lu). eigenesFahrzeug(treffer, meId, an) : AN, compte sans id → null ; grund « zugeordnet » → gardé ; sinon gardé seulement si le protocole porte le maId du compte. Pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/maHeute/offenMerken1224.js": {
+   "lignes": 7,
+   "tranches": [
+    [
+     1,
+     7,
+     "Neuf, lu en entier le 24.12 : garde en mémoire la liste « Noch offen » de Heute pour la personne ; null tant que tout n'est pas lu, jamais une liste vide à la place. Aucune écriture au serveur."
     ]
    ]
   },
