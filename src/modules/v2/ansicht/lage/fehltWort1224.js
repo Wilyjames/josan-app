@@ -21,3 +21,5 @@ export function fehltTat(l) {
   const f = liste(l), p = f.filter((x) => !istSache(x)), m = f.filter(istSache).map(ohneArt);
   return [p.length ? `Ersatz für ${p.join(", ")} suchen` : "", m.length ? `${m.join(", ")} beschaffen` : ""].filter(Boolean).join(" und ");
 }
+/** La phrase d'un verdict pour l'écran : « (200: … » est un numéro de Funktion ; « Verfügbarkeit nicht erklärt » = la personne n'a pas encore dit oui. Le verdict lui-même ne change pas. */
+export const satzKlar = (s) => txt(s).replace(/\((\d{3}): /g, "(Funktion $1: ").replaceAll("Verfügbarkeit nicht erklärt", "hat noch nicht zugesagt");

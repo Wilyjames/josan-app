@@ -8,7 +8,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../../i18n.js";
-import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx"; import { ohneArt, fehltZiel } from "../lage/fehltWort1224.js";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
+import { V2Stil, NeuMarke, KopieBand, VerdiktChip } from "../Teile.jsx"; import { ArbeitsstandMarke } from "../ArbeitsstandMarke.jsx"; import { ohneArt, fehltZiel, satzKlar } from "../lage/fehltWort1224.js";   /* C2-AUDIT-RESTE : concept 5.5 (concept:v2_audit_04_05_1219 ; AUS : rien) */
 import { referenzVerdikte } from "../tranche172.js";
 import { useVerdikteRuhig } from "../../anschluss/verdikteRuhig1223.js";   // C2-VITESSE : `useV2Verdikte` (EchtAnsicht.jsx) sur l'état dont le calcul est prêt (perf:app_tempo_1223 AUS : le même appel)
 import { heuteIso } from "../../anschluss/QuellenBand.jsx"; import { repliAn } from "../../repli/schalter.js";   /* I164 §5.5 : fix:v2_constats_repli_1219 + echte_daten AN, rien lu → « nicht gelesen » (AUS : à l'octet) */
@@ -56,7 +56,7 @@ export function TerrainLeitungKarten({ karten, kopie = false, online = true, onG
                 <div className="v2t-vk-kopf"><VerdiktChip v={k} /><span className="v2e-id" title={kennungTitel(k.id)}>{kennungText(k.kurz)}</span></div>
                 <h4>{tt("Baustelle")} {k.baustelle}</h4>
                 {k.zeit || k.team ? <p className="v2e-leise">{[k.zeit, k.team && tt(k.team)].filter(Boolean).join(" · ")}</p> : null}
-                <p className="v2t-satz">{tt(k.satz)}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
+                <p className="v2t-satz">{tt(satzKlar(k.satz))}{k.weitere ? <span className="v2e-leise"> · {k.weitere} {tt(k.weitere === 1 ? "weiterer Grund" : "weitere Gründe")}</span> : null}</p>
                 {k.fehlend.length || k.nichtGelesen.length ? (
                   <div className="v2e-quellen">
                     {k.fehlend.map((f) => <span key={f} className="v2e-chip" data-gelesen="nein">{tt("fehlt")}: {ohneArt(f)}</span>)}
