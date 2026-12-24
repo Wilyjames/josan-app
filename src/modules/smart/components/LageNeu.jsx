@@ -127,7 +127,7 @@ function Auftraege({ auftraege, onAssistent }) {
 const tagVon = (plan, jetzt) => { try { const p = plan && plan(); return p && Array.isArray(p.weeks) && p.weeks.length ? dispoHeute({ weeks: p.weeks, antraege: p.antraege, jetzt }) : null; } catch { return null; } };
 const hatAnker = (a) => { try { return !!document.querySelector(`[data-anker="${CSS.escape(a)}"]`); } catch { return true; } };
 
-const ALLES_MS = 400;
+const ALLES_MS = 1500;   // mesuré (téléphone, processeur ×4) : à 400 ms, le haut venait ≈ 0,6 s plus tard
 /** Un bloc fermé, sur une ligne de hauteur fixe ; ouvert, son contenu, sur place (monté seulement là). `laedt` : une petite marque à droite, sa place est toujours gardée. */
 function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf, setAuf, children }) {
   return (
