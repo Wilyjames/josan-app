@@ -22,6 +22,7 @@ export const FUEHRT_NICHT = Object.freeze({
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
   vertragsende: ["Das Ende eines befristeten Vertrags führt die App nicht.", "In den Stammdaten stehen die Art des Vertrags, der Eintritt und ein eingetragener Austritt."],
+  vertretung: ["Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht.", "Ersatz für eine Schicht suche ich dir. Frag mich zum Beispiel: „Wer kann morgen für Max Muster einspringen?“"],
   krankheit: ["Wie oft eine Person krank war, sage ich nicht.", "Wann jemand fehlt, kann ich dir sagen, ohne den Grund. Die Krankmeldungen stehen unter Abwesenheiten, für alle, die sie dort lesen dürfen."],
   sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
   bewertung: ["Menschen bewerte ich nicht.", "Wer wie viele Stunden arbeitet, kann ich dir sagen. Ein Urteil über eine Person gibt Josan nicht ab."],

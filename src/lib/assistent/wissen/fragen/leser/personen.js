@@ -30,7 +30,7 @@ const gruende = (x, l) => gruendeFuer(x.drole, x.q.verwaltung, l);
 
 /** Was sonst am Urlaubskonto gefragt wird : genommen, Anspruch, Rest aus dem Vorjahr, was verfällt, wer nichts mehr hat. `null` : die Frage nach dem Rest. */
 function urlaubsKonto(x, l, t, tage, ziel) {
-  const art = (/\b(ohne genommen|genommen|anspruch|vorjahr|verfall|aufgebraucht)\b/.exec(t) || [])[1]; if (!art) return null;
+  const art = (/\b(ohne genommen|genommen|anspruch|vorjahr|verfall|aufgebraucht|zuviel)/.exec(t) || [])[1]; if (!art) return null;
   const mit = l.filter((r) => !r.unbekannt), fehlt = l.length - mit.length, grenze = fehlt ? { grenze: `Bei ${zahlWort(fehlt, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}, leute = (k, wort) => k.map((r) => ({ text: `${r.name}: ${wort(r)}`, ziel }));
   if (x.f.person && (art === "genommen" || art === "anspruch")) {
     const r = l[0]; if (!r || r.unbekannt) return null;
@@ -43,6 +43,7 @@ function urlaubsKonto(x, l, t, tage, ziel) {
     return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} Urlaub, der nur bis zum 31.03.${jahr} gilt.` : "Bei niemandem ist Urlaub übrig, der verfallen kann.", leute(k, (r) => tage(rest(r))), { ziel, grenze: ["Ob er dann verfällt, zeigt die Verwaltung unter Urlaub.", grenze.grenze].filter(Boolean).join(" ") });
   }
   if (art === "aufgebraucht") { const k = mit.filter((r) => r.wert <= 0).sort((a, b) => a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} keinen Resturlaub mehr.` : "Alle haben noch Resturlaub.", leute(k, (r) => (r.wert < 0 ? `${tage(-r.wert)} zu viel genommen` : "aufgebraucht")), { ziel, max: 30, ...grenze }); }
+  if (art === "zuviel") { const k = mit.filter((r) => r.wert < 0).sort((a, b) => a.wert - b.wert || a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} mehr Urlaub genommen, als der Anspruch hergibt.` : "Niemand hat mehr Urlaub genommen, als der Anspruch hergibt.", leute(k, (r) => `${tage(-r.wert)} zu viel`), { ziel, max: 30, ...grenze }); }
   if (art === "ohne genommen") { const k = mit.filter((r) => !(r.genommen > 0)).sort((a, b) => a.name.localeCompare(b.name)); return satz(k.length ? `${zahlWort(k.length, "Person hat", "Personen haben")} dieses Jahr noch keinen Urlaub genommen.` : "Alle haben dieses Jahr schon Urlaub genommen.", leute(k, (r) => `noch ${tage(r.wert)}`), { ziel, max: 30, ...grenze }); }
   return null;
 }

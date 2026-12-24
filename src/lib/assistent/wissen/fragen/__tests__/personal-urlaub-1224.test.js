@@ -38,6 +38,12 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Verlängere den Vertrag von Max Muster", "koo-f7", "Das Ende eines befristeten Vertrags"],
   ["Wie viele Stunden stehen im Vertrag von Max Muster?", "pers-f15", "Max Muster: Vollzeit."],
   ["Welche Personalnummer hat Max Muster?", "pers-f15", "Max Muster: Es ist keine Personalnummer eingetragen."],
+  ["Wer hat zu viel Urlaub genommen?", "pers-f5", "Niemand hat mehr Urlaub genommen, als der Anspruch hergibt."],
+  ["Wie viele sind heute krank?", "plan-f8", "16.12.2026"],
+  ["Wer hat noch offene Urlaubsanträge?", "pers-f6", "Kein Urlaubsantrag wartet"],
+  ["Welche Urlaubsanträge muss ich noch genehmigen?", "pers-f6", "Kein Urlaubsantrag wartet"],
+  ["Welche Anträge muss ich entscheiden?", "pers-f6", "2 Anträge warten auf eine Entscheidung."],
+  ["Wer vertritt Max Muster im Urlaub?", "koo-f7", "Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht."],
   ["Wer hat Jubiläum?", "pers-f15", "Jubiläen: nicht gelesen."],
 ]));
 
