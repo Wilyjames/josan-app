@@ -169,10 +169,27 @@ const ohneMedizin = (t, pfad) => {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de M2 (${n.join(", ")})`);
   return MEDIZIN_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 };
+/** Z0 (24.12.2026, COORD4) — une somme pas finie n'est jamais montrée comme un vrai nombre (zwillingNeu/kern/zahlFertig.js) : le menu et le bouton J. Tout ou rien. */
+export const ZAHL_APP = Object.freeze([
+  [" import { ganzOderLetzte, knopfGanz, useZaehlen } from \"../modules/zwillingNeu/kern/zahlFertig.js\";", ""],
+  ["const zaehltNoch=useZaehlen(drole),menueGanz=useMemo(()=>ganzOderLetzte(drole,\"menue\",{f:fileZaehler,a:altZaehler},zaehltNoch)||{f:{},a:{}},[drole,fileZaehler,altZaehler,zaehltNoch]);", ""],
+  ["zaehler=(id)=>menueZaehler(id,menueGanz.f,menueGanz.a)", "zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler)"],
+  ["const zaehlerWort=(id)=>{const z=zaehler(id);if(zaehltNoch)return tt(\"Wird gezählt\");", "const zaehlerWort=(id)=>{const z=zaehler(id);"],
+  ["m.kopf?m:null;const z=zk?gruppenZaehler(zk.glieder,menueGanz.f,menueGanz.a)", "m.kopf?m:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler)"],
+  ["mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,menueGanz.f,menueGanz.a)", "mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler)"],
+  ["JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} ", "JosanKnopf zahl={hier} "],
+  ["it[0]),NAV),menueGanz.f,menueGanz.a);", "it[0]),NAV),fileZaehler,altZaehler);"],
+].map((p) => Object.freeze(p)));
+const ohneZahl = (t, pfad) => {
+  const n = ZAHL_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de zahlFertig (${n.join(", ")})`);
+  return ZAHL_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+};
 const START_ERST = Object.freeze([["import { istOkInWoche } from \"../lib/start1223/istWoche.js\";", ""], START_APP[6]]);
 export function ohneStart(text, pfad) {
   if (!norm(pfad).endsWith("src/legacy/App.jsx")) return String(text);
-  const t = ohneMenueZeile(ohneMedizin(String(text), pfad), pfad);
+  const t = ohneMenueZeile(ohneMedizin(ohneZahl(String(text), pfad), pfad), pfad);
   if (t.includes(START_ERST[0][0]) && !t.includes(START_APP[0][0])) {   // la première écriture (6dfcb148d2c) : deux compléments seulement
     if (START_ERST.some(([neu]) => t.split(neu).length !== 2)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (première écriture)`);
     return START_ERST.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
@@ -182,7 +199,7 @@ export function ohneStart(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
   return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
-const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? [...ZAHL_APP, ...MEDIZIN_APP, ...START_APP, ...MENUE_ZEILE_APP].reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {

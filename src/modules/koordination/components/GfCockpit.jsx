@@ -35,7 +35,7 @@ import { useKoordination } from "../hooks.js"; import { schalterAn } from "../..
 import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
-import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
+import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { Gezaehlt } from "../../zwillingNeu/kern/zahlFertig.js";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
 import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { useWiederkehrMelden } from "../wiederkehrMelden1223.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
@@ -601,7 +601,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 const ziel = ev.currentTarget.closest(".ko-gfcockpit")?.querySelector('[data-anker="kompass-gfcockpit"]');
                 if (ziel) ziel.scrollIntoView({ block: "start" });
               }}>
-              {zeilenFaelle(kompassZahl(kompass), kompassFaelle(kompass))}: {tt("zur Liste")}
+              <Gezaehlt>{zeilenFaelle(kompassZahl(kompass), kompassFaelle(kompass))}</Gezaehlt>: {tt("zur Liste")}
             </button>
           ) : null}
           {/* CE QUE LA FILE NE PORTE PAS — et qui ne disparaît pas pour

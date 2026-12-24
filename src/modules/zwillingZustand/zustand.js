@@ -208,7 +208,7 @@ const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) ==
 export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
 let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
 const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
-const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
+export const sofortAbgleichAn = () => zustandAn() && sofortAn(); const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
 /** Z0 23.12 (même clé) — ce qui est dit deux fois, et ce qu'un profil ne mesure pas lui-même (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
 export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
