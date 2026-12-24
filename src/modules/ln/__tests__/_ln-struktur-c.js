@@ -114,6 +114,20 @@ export const PAARE_C_BOX = Object.freeze([
 ]);
 // C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
 const C4_NULL_1223 = [
+  // 24.12.2026 (ordre du Chef) : la carte des LN préparés des projets ; « → Wochenplan » ouvre la semaine du LN (projekt-ln-lnw-vorbereitung-1224.test.jsx)
+  ["? (k, von) => props.goto(\"plan\", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten", "? () => props.goto(\"plan\", wi) : undefined} stammdaten"],
+  ["import { pflichtListeAn, pflichtTypAn, wocheIndexFuer }", "import { pflichtListeAn, pflichtTypAn }"],
+  // 24.12.2026 (ordre du Chef) : l'onglet « Vorbereitete LN der Projekte » (vorbereitete-ln-projekte-1224.test.jsx)
+  ["tfach from \"./LnPostfach.jsx\"; import { useVorbereitetZahl } from \"../useVorbereitetZahl.js\"; import { lnPostfachDesign1212An } from \"../lnPostfachDesign1212.js\";",
+    "tfach from \"./LnPostfach.jsx\";"],
+  ["siers.lesung.dossiers) : null; const vorbereitetN = useVorbereitetZahl(lnDossiers.lesung, data && data.weeks);   // 24.12.2026 (Chef) : null = pas lu, ou le Postfach sans projets",
+    "siers.lesung.dossiers) : null;"],
+  ["t strukturDa = (x) => (x !== \"projekte\" || lnPostfachDesign1212An()) && (x !== \"dossier\" || !!dossier) && (x !",
+    "t strukturDa = (x) => (x !== \"dossier\" || !!dossier) && (x !"],
+  ["eiterRef={reiterRef} badge={{ projekte: vorbereitetN || 0, ar: arZp.hier, rechnung: (rgBi",
+    "eiterRef={reiterRef} badge={{ ar: arZp.hier, rechnung: (rgBi"],
+  ["ausschliessenDateien={aus} />} projekte={() => <LnPostfach data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten} lnState={props.lnState != null ? props.lnState : null} drole={drole} akteur={akteur} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} toast={toast} sichtAnfang=\"projekte\" nurProjekte />}",
+    "ausschliessenDateien={aus} />}"],
 ];
 /** La vue d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : la phrase nomme qui a envoyé le LN (pas toujours le Sakra) ; les mots d'avant, remis. */

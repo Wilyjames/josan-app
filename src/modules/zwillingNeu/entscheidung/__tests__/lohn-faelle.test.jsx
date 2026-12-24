@@ -89,7 +89,7 @@ describe("Lohn: aus der Kette von Z4", () => {
   it("ohne Recht nichts ; der laufende Monat wird nicht abgeschlossen ; der Export aus lohnFaelle kommt dazu", () => {
     expect(ausKette({ darf: false })).toBe(null); expect(ausKette(null)).toBe(null); expect(aus([st("abschluss", "offen")], { heute: "2030-01-20" })).toMatchObject({ stand: "offen", faelle: [] });
     const mehr = voll({ satz: { status: "geschlossen" }, exporte: { anzahl: 0 } }).faelle; expect(aus([st("abschluss", "fertig")], { mehr })).toMatchObject({ stand: "geschlossen", faelle: [{ art: "export" }] });
-    expect(Object.keys(SCHRITT)).toEqual(["stunden", "abwesenheit", "abzuege", "vorschuss", "azk", "pruefung", "freigabe", "abschluss", "datev", "abrechnung"]);
+    expect(Object.keys(SCHRITT)).toEqual(["stunden", "abwesenheit", "abzuege", "vorschuss", "azk", "pruefung", "freigabe", "abschluss", "datev", "abrechnung", "auszahlung"]);
   });
 });
 

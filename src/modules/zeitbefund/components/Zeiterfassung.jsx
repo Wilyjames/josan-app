@@ -38,7 +38,7 @@ import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js"; import { lohnZeitWunsch } from "../../lohn/monatWunsch1223.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
@@ -196,7 +196,7 @@ export default function Zeiterfassung({
   const heuteIso = useMemo(() => clean(heute), [heute]);
 
   // ---- l'état de l'écran ----
-  const [marken, setMarken] = useState([]); const [nur, setNur] = useState(null);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
+  const [marken, setMarken] = useState(() => (sicht === "lohn" && lohnZeitWunsch() ? ["abweichung"] : [])); const [nur, setNur] = useState(null);   // A2-TERRAIN 1223 : la liste exacte d'une cause (zeitLage.js)
   const [wahl, setWahl] = useState({ baustelle: "", person: "", kanal: "" });
   const [zelle, setZelle] = useState("");            // la case au clavier
   const [offen, setOffen] = useState("");            // la case dépliée

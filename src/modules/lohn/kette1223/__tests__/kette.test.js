@@ -16,7 +16,7 @@ const je = (D, o = {}) => { const k = lohnKette(D, { monat: M, heute: "2026-12-0
 describe("lohnKette", () => {
   it("dix étapes, dans l'ordre ; tout est fait et clos → fertig", () => {
     const { k } = je(welt({ abschluss: { [M]: { status: "geschlossen" } } }));
-    expect(k.schritte.map((v) => v.id)).toEqual(SCHRITTE.map((v) => v.id)); expect(k.fertig).toBe(true); expect(k.aktuell).toBe(null); expect(k.offen).toBe(0);
+    expect(k.schritte.map((v) => v.id)).toEqual(SCHRITTE.map((v) => v.id).slice(0, 10)); expect(k.fertig).toBe(true); expect(k.aktuell).toBe(null); expect(k.offen).toBe(0);
   });
   it("sans droit Lohn : rien", () => expect(lohnKette({ darf: false }, { monat: M, heute: "2026-12-05" })).toBe(null));
   it("une Schicht non confirmée bloque la Prüfung, la Freigabe et la clôture ; la première étape à faire est nommée", () => {
@@ -86,8 +86,37 @@ describe("lohnKette", () => {
     expect(dran({ exporte: [D("2026-10"), D("2026-11")] })).toBe("2026-12"); expect(dran({ exporte: [{ monat: "2026-10", typ: "CSV" }] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
     expect(dran({ abrechnungen: [{ monat: "2026-10" }] })).toBe("2026-11"); expect(dran({ abrechnungen: [{ monat: "2026-10" }, { monat: "2026-11" }] })).toBe("2026-12");
   });
+  it("premier usage : un mois clos il y a peu reste, tant que DATEV, une Abrechnung par personne ou l'Auszahlung manquent ; quatorze jours, puis on n'attend plus", () => {
+    const zu = { "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-24T05:00:00Z" } }, F = { "2026-11|m1": { status: "freigegeben" }, "2026-11|m2": { status: "freigegeben" } }, d = [{ monat: "2026-11", typ: "DATEV", status: "neu" }], A = (n) => Array.from({ length: n }, (_, i) => ({ monat: "2026-11", maId: `m${i + 1}` })), Z = ["m1", "m2"].map((person) => ({ monat: "2026-11", person, zurueck: null }));
+    const dran = (o, heute = "2026-12-24") => monatDran(zu, heute, { exporte: [], abrechnungen: [], freigaben: F, ...o });
+    expect(dran({})).toBe("2026-11"); expect(dran({ exporte: d })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(1) })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(2) })).toBe("2026-12");
+    expect(dran({ exporte: d, abrechnungen: A(2), auszahlungen: [] })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(2), auszahlungen: Z })).toBe("2026-12");
+    expect(monatDran({ "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-02T05:00:00Z" } }, "2026-12-17", { exporte: [], abrechnungen: [] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
+  });
   it("les mois : bords d'année, mois dont il s'agit", () => {
     expect(naechsterMonat("2026-12")).toBe("2027-01"); expect(vorigerMonat("2026-01")).toBe("2025-12");
     expect(monatDran({}, "2026-12-05")).toBe("2026-11"); expect(monatDran({ "2026-11": { status: "geschlossen" } }, "2026-12-05")).toBe("2026-12"); expect(monatDran(null, "2026-12-05")).toBe("2026-11");
+  });
+});
+
+describe("Auszahlung (étape 11, migration 20261224000600)", () => {
+  const Z = (n, x = {}) => ({ monat: M, person: `m${n}`, bezahltAm: "2026-12-15", von: "Admin Erfunden", zurueck: null, ...x }), aus = (D, o) => je(welt(D), o).s.auszahlung;
+  it("le serveur n'a pas la porte : dix étapes, comme hier ; lecture tombée : nicht gelesen", () => {
+    expect(aus({})).toBe(undefined); expect(aus({ auszahlungen: null })).toMatchObject({ stand: "nicht_gelesen", zahl: null });
+  });
+  it("freigegeben et pas confirmé : un cas chez l'Administrator ; confirmé pour tous : fertig", () => {
+    const s = aus({ auszahlungen: [Z(1)] }, { profil: "master" }); expect(s).toMatchObject({ stand: "offen", dran: "master", beiMir: true, zahl: 1, bereite: [{ id: "m2", name: "Muster 2", auszahlung: 180 }], bezahlt: [{ id: "m1", am: "2026-12-15" }], grund: ["Bei 1 Person ist der Lohn freigegeben und noch nicht als bezahlt bestätigt"] });
+    expect(aus({ auszahlungen: [Z(1), Z(2)] }).stand).toBe("fertig"); expect(aus({ auszahlungen: [] }, { heute: "2026-12-16" }).stand).toBe("haengt");
+  });
+  it("pas freigegeben : on attend la Freigabe ; rien à verser : rien à confirmer ; reprise : la raison se lit", () => {
+    expect(aus({ freigaben: {}, auszahlungen: [] })).toMatchObject({ stand: "wartet", blockiert: ["Freigabe je Person"], bereite: [] });
+    expect(aus({ auszahlungen: [Z(1)], res: { rows: [zeile(1), zeile(2, { auszahlung: 0 })] } }).stand).toBe("fertig");
+    // 0 € faute de Stundensatz n'est pas « rien à verser » : nommée, pas à confirmer ; pareil sans les montants
+    for (const x of [{ auszahlung: 0 }, { auszahlung: undefined, nichts: true }]) expect(aus({ auszahlungen: [Z(1)], res: { rows: [zeile(1), zeile(2, { ...x, ohneSatz: 3 })] } })).toMatchObject({ zahl: 1, bereite: [], grund: ["Bei 1 Person fehlt der Stundensatz"], personen: [{ text: "ohne Stundensatz" }] });
+    expect(aus({ auszahlungen: [Z(1), Z(2, { zurueck: { von: "Admin", grund: "Kam zurück" } })] }).personen.map((p) => p.text)).toEqual(["Zahlung zurückgenommen: Kam zurück"]);
+  });
+  it("le mois clos garde l'étape, et reste montré tant qu'une personne freigegeben n'est pas confirmée ; une maison qui n'a jamais confirmé n'attend pas", () => {
+    const zu = { [M]: { status: "geschlossen" } }, F = welt().freigaben; expect(aus({ abschluss: zu, auszahlungen: [Z(1)] }).stand).toBe("offen");
+    expect(monatDran(zu, "2026-12-20", { auszahlungen: [Z(1)], freigaben: F })).toBe(M); expect(monatDran(zu, "2026-12-20", { auszahlungen: [Z(1), Z(2)], freigaben: F })).toBe("2026-12"); expect(monatDran(zu, "2026-12-20", { auszahlungen: [], freigaben: F })).toBe("2026-12"); expect(monatDran(zu, "2026-12-20")).toBe("2026-12");
   });
 });

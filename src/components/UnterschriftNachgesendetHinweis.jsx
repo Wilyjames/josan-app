@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
-import { C } from "../styles.js";
+import { C } from "../styles.js"; import UnfallAbgelehntHinweis from "./UnfallAbgelehntHinweis.jsx";   // MA-TELEFON 24.12 : la même place, un autre refus après coup
 import {
   NACHGESENDET_NICHT_UEBERNOMMEN_TEXT, nichtUebernommeneNachgesendet, nichtUebernommenAusblenden, aufNichtUebernommen,
 } from "../lib/dokument/unterschriftNachpruefen.js";
@@ -23,9 +23,9 @@ export default function UnterschriftNachgesendetHinweis({ ohneAkte = false } = {
       <span className="off-punkt" />
       <b style={{ flex: "1 1 0", minWidth: 0 }}>{tt(KONTO_OHNE_AKTE_TEXT)}</b>
     </div>) : null;
-  if (!Array.isArray(liste) || !liste.length) return akteHinweis;
+  if (!Array.isArray(liste) || !liste.length) return <><UnfallAbgelehntHinweis />{akteHinweis}</>;
   const was = liste.map((e) => `${e.u && e.u.name ? e.u.name : "?"} (${tt("Zone")} ${e.u && e.u.zone ? e.u.zone : "?"})`).join(", ");
-  return (<>{akteHinweis}
+  return (<><UnfallAbgelehntHinweis />{akteHinweis}
     <div className="off-leiste no-print" role="alert" data-testid="unterschrift-nachgesendet-hinweis" style={{ background: C.red }}>
       <span className="off-punkt" />
       <b>{liste.length === 1 ? tt("Unterschrift nicht übernommen") : `${liste.length} ${tt("Unterschriften nicht übernommen")}`}</b>
