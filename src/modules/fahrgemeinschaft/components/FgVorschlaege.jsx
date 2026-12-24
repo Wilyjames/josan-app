@@ -11,7 +11,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
-import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
+import { hav, geoCacheVorladen } from "../../../lib/geo.js"; import { adressenOrten, KARTE_STUMM } from "../adressenOrten1224.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, berlinUhr, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
@@ -46,7 +46,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
   const [laeuft, setLaeuft] = useState(false); const durchVerrou = useRef(new Set()); // 27.10.2026 · audit FG n°14 : un clic à la fois par FG
   // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
-  const [koords, setKoords] = useState({});
+  const [koords, setKoords] = useState({}); const [karteStumm, setKarteStumm] = useState(false);
 
   const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]); const planGeladen = useMemo(() => tagImPlanGeladen(weeks, datum), [weeks, datum]);   // 07-B-11
   const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || "";
@@ -94,12 +94,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       // 04.11.2026 · AUD-D12-007 : le cache de TOUTES les adresses en un aller-retour.
       await geoCacheVorladen([...adressen].filter((a) => a && koords[a] === undefined)).catch(() => 0);
       if (!aktiv) return;
-      for (const a of adressen) {
-        if (!a || koords[a] !== undefined) continue;
-        const g = await geocode(a).catch(() => null);
-        if (!aktiv) return;
-        setKoords((k) => ({ ...k, [a]: g }));
-      }
+      // 24.12.2026 — un refus de la carte (429, « CORS », délai) n'accuse aucune adresse : adressenOrten1224.js
+      const stumm = await adressenOrten(adressen, {
+        bekannt: (a) => koords[a] !== undefined, lebt: () => aktiv,
+        fund: (a, g) => setKoords((k) => ({ ...k, [a]: g })),
+      });
+      if (aktiv && stumm !== null) setKarteStumm(stumm > 0);
     })();
     return () => { aktiv = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé quand la sélection change ; koords s'accumule
@@ -253,7 +253,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>}
         </div>
         <div className="sec-b">
-          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}{karteStumm && <div className="hint" role="status" data-testid="fg.karte-stumm">⚠ {tt(KARTE_STUMM)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
           {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
               useState et etait monte SANS clef. Les scenarios du chantier A
