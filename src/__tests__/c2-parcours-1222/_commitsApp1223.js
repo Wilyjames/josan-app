@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "0d9023274638f22b8f938dd2db2ca7d21bf91198",   // K11, lu le 24.12 : la Lage calculée une fois par dessin (einmalKurz), mêmes sources, même texte
   "5a3621e192b420b169c0018f6ab970312099744a",   // LOTS-RESTES : Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
   "b6d531eedb3653b2a0034d8ad37233112645a2fd",   // LOTS-RESTES : Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur d
   "5a9e0df4d6de387e6be563e8a02886bfd30aa987",   // LOTS-RESTES : Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
