@@ -31,7 +31,7 @@ import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
-/** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
+/** L'emblème de la couche : un « W » (Wily) dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
 export function JosanMarke({ gross = false }) {
   const s = gross ? 28 : 18;
@@ -39,7 +39,7 @@ export function JosanMarke({ gross = false }) {
     <svg className="jd-marke" width={s} height={s} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.14" />
       <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M14.6 6.5v7.2c0 2.3-1.4 3.8-3.6 3.8-1.9 0-3.1-1.1-3.4-2.9l1.9-.5c.2 1 .7 1.6 1.5 1.6.9 0 1.5-.7 1.5-2V6.5h2.1z" fill="currentColor" />
+      <path d="M5.8 7.6h2l1.5 6.1L11 7.6h2l1.7 6.1 1.5-6.1h2l-2.5 8.9h-2L12 10.6l-1.7 5.9h-2z" fill="currentColor" />
     </svg>
   );
 }

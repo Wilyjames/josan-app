@@ -1,16 +1,6 @@
 // Usage : node scripts/wily-1224/umbenennen.mjs [src/…]  — change le nom de l'assistant dans les TEXTES (chaînes, gabarits, JSX), jamais dans le code ni les commentaires.
-import fs from "node:fs"; import path from "node:path"; import { parse } from "@babel/parser"; import { wily } from "./regel.mjs";
+import fs from "node:fs"; import path from "node:path"; import { wily } from "./regel.mjs"; import { texte } from "./texte.mjs";
 const ROOT = path.resolve(import.meta.dirname, "../.."), AB = path.resolve(ROOT, process.argv[2] || "src"), NUR_TESTS = process.argv.includes("--tests"), PROBE = process.argv.includes("--probe");
-/** Les textes d'un fichier : [début, fin, texte brut]. */
-export function texte(src) {
-  const aus = [], st = [parse(src, { sourceType: "module", plugins: ["jsx"], errorRecovery: true }).program];
-  while (st.length) {
-    const n = st.pop(); if (!n || typeof n !== "object") continue; if (Array.isArray(n)) { st.push(...n); continue; }
-    if (["StringLiteral", "TemplateElement", "JSXText"].includes(n.type)) aus.push([n.start, n.end]);
-    for (const k in n) if (!/^(loc|extra|errors|.*[cC]omments)$/.test(k) && n[k] && typeof n[k] === "object") st.push(n[k]);
-  }
-  return aus.sort((a, b) => b[0] - a[0]);
-}
 const roh = (t, datei) => wily(t.replace(/\\n(?=Josan)/g, "\\n\u0001"), datei).replace(/\u0001/g, "");
 let zahl = 0; const dateien = [];
 const lauf = (p) => {

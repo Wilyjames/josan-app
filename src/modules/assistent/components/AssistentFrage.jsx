@@ -244,7 +244,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   return (
     <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
       <header className="ja-antwort-kopf">
-        <span className="ja-marke" aria-hidden="true">{tt("J")}</span>
+        <span className="ja-marke" aria-hidden="true">{tt("W")}</span>
         <span className="ja-wer">Wily</span>
         <span className="ja-zeit">{zeitText(eintrag.zeit)}</span>
         {kannLesen ? (
@@ -764,7 +764,7 @@ export default function AssistentFrage({
     <section className={"card ja" + (gross ? " ja-gross" : "")} data-anker="assistent.feld">
       {gross ? (
         <header className="ja-buehne" data-anker="assistent.buehne">
-          <span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>
+          <span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("W")}</span>
           <div className="ja-buehne-t">
             <h2 className="ja-titel">{tt(grussFuer(jetzt || new Date()))}{name ? `, ${name}` : ""}</h2>
             <p className="ja-beruf">{tt(berufFuer(kontext && kontext.drole))}</p>
