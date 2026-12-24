@@ -21,7 +21,7 @@
 import { maPlanbar, funktionsSchluessel, funktionenVon, psaUnterMindest, PRUEF_LABEL } from "../../verwaltung/logic.js";
 import { antragWartetAufEntscheidung } from "../../antraege/logic.js";
 import { austrittSchichten } from "../../einsatzsteuerung/logic.js";
-import { onboardingListe } from "../../stammdaten/onboardingCheckliste.js";
+import { giltFuer, pflichtThemen, pflichtWort, themaKey } from "../../verwaltung/schulungPflicht1224.js"; import { onboardingListe } from "../../stammdaten/onboardingCheckliste.js";
 import { namensSchluessel } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 
 export const PLAN_HORIZONT = 42;       // six semaines de plan devant soi
@@ -186,6 +186,7 @@ export function psaBefund(daten = {}) {
 // ------------------------------------------------------------
 //  ③ UNTERWEISUNGEN : la validité enregistrée contre la date de la Schicht
 // ------------------------------------------------------------
+const UW_RANG = { fehlt: 0, ablauf: 1, ohne: 2 };
 export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichten = [], heute = "", horizont = PLAN_HORIZONT } = {}) {
   const maById = new Map((mitarbeiter || []).filter(Boolean).map((m) => [m.id, m]));
   const maByName = new Map((mitarbeiter || []).filter(Boolean).map((m) => [namensSchluessel(m.name || ""), m]));
@@ -203,10 +204,14 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     const themen = new Map(); for (const s of lebend) if (s.mitarbeiterId && kollegen.includes(s.mitarbeiterId)) { const t = String(s.thema).trim(); if (!themen.has(t)) themen.set(t, new Set()); themen.get(t).add(s.mitarbeiterId); }
     const l = [...themen].sort((a, b) => b[1].size - a[1].size).slice(0, 4), wort = [...f].slice(0, 2).join(", ") || "derselben Funktion";
     return l.length ? `Kollegen mit ${wort} haben: ${l.map(([t, w]) => `${t} (${w.size} von ${kollegen.length})`).join(", ")}.` : `Auch bei den Kollegen mit ${wort} ist keine eigene Unterweisung eingetragen.`; };
-  const zeilen = [];
+  const zeilen = [], pflicht = pflichtThemen(lebend);
   let ohne = 0;
   for (const { m, schichten: sch } of jePerson.values()) {
-    const eigene = lebend.filter((s) => !s.mitarbeiterId || s.mitarbeiterId === m.id);
+    const eigene = lebend.filter((s) => !s.mitarbeiterId || s.mitarbeiterId === m.id), hat = new Set(eigene.map((s) => themaKey(s.thema)));
+    const fehlt = pflicht.filter((p) => !hat.has(p.key)).map((p) => ({ ...p, sch: sch.filter((s) => giltFuer(p, s.funktion)) })).filter((p) => p.sch.length);
+    for (const p of fehlt) zeilen.push({ key: `uw|${m.id}|fehlt|${p.key}`, tag: tagKurz(p.sch[0].datum), klein: n1(p.sch.length, "Schicht", "Schichten"), wer: m.name || "Person", was: p.thema, ton: "orange", art: "fehlt", datum: p.sch[0].datum, anzahl: p.sch.length, maId: m.id,
+      grund: `Pflicht-Unterweisung fehlt — erste Schicht ${tagKurz(p.sch[0].datum)}`, warum: [`${p.thema} ist Pflicht für ${p.fuer.map((x) => pflichtWort({ pflichtFuer: x })).join(", ")}.`, "Eintragen unter Schulungen. Gesperrt ist die Person dadurch nicht."] });
+    if (!eigene.length && fehlt.length) continue;   // der genaue Satz steht schon da
     if (!eigene.length) {
       ohne++;
       zeilen.push({ key: `uw|${m.id}|ohne`, tag: tagKurz(sch[0].datum), klein: n1(sch.length, "Schicht", "Schichten"), wer: m.name || "Person", was: "", ton: "orange", art: "ohne", datum: sch[0].datum, anzahl: 0, maId: m.id,
@@ -229,16 +234,18 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
         warum: ["Die Unterweisung ist vor dieser Schicht zu erneuern. Gesperrt ist die Person dadurch nicht.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
     }
   }
-  zeilen.sort((a, b) => (a.art === b.art ? 0 : a.art === "ablauf" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
+  zeilen.sort((a, b) => (UW_RANG[a.art] - UW_RANG[b.art]) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
   const abl = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
-  const gefaehrdet = abl.reduce((s, z) => s + z.anzahl, 0);
+  const gefaehrdet = abl.reduce((s, z) => s + z.anzahl, 0), fehl = zeilen.filter((z) => z.art === "fehlt");
   return {
-    titel: abl.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
+    titel: fehl.length ? `${n1(fehl.length, "Pflicht-Unterweisung fehlt", "Pflicht-Unterweisungen fehlen")} vor der Schicht` : abl.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
     ruhig: !zeilen.length,
     ruhigText: `Jede erfasste Unterweisung gilt bis zu den geplanten Schichten (${horizont} Tage)`,
-    ruhigSub: "Geprüft ist jede eingetragene Unterweisung. Eine Liste der Pflicht-Themen ist in der App nicht eingetragen.",
-    sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Eine Liste der Pflicht-Themen ist in der App nicht eingetragen; darum steht je Person, was Kollegen mit derselben Funktion haben.",
+    ruhigSub: pflicht.length ? `Geprüft: jede eingetragene Unterweisung und ${n1(pflicht.length, "Pflicht-Thema", "Pflicht-Themen")}.` : "Geprüft ist jede eingetragene Unterweisung. Noch kein Thema ist als Pflicht markiert (Schulungen, Feld „Pflicht für“).",
+    sub: pflicht.length ? `Unterweisungen gegen den Tag der Schicht, dazu ${n1(pflicht.length, "Pflicht-Thema", "Pflicht-Themen")}: ${pflicht.slice(0, 4).map((p) => p.thema).join(", ")}${pflicht.length > 4 ? " …" : ""}.`
+      : "Erfasste Unterweisungen gegen den Tag der Schicht. Noch kein Thema ist als Pflicht markiert (Schulungen, Feld „Pflicht für“); darum steht je Person, was Kollegen mit derselben Funktion haben.",
     zahlen: [
+      ...(pflicht.length ? [{ n: fehl.length, text: "Pflicht fehlt", ton: fehl.length ? "orange" : "ok" }] : []),
       { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
       { n: new Set(abl.map((z) => z.maId)).size, text: new Set(abl.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: abl.length ? "orange" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },

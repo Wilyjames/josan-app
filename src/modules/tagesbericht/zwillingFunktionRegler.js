@@ -11,7 +11,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./fehlerAus.js";
 
 export const FUNKTION_REGLER_SCHALTER = "zwilling:funktion_regler_1204";
 /** Vrai seulement si `tagesbericht:netz` ET `zwilling:funktion_regler_1204` disent « an » ; toute erreur = AUS. */

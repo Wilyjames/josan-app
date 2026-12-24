@@ -9,7 +9,8 @@ import { readFileSync } from "node:fs";
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
 const bloc = (debut, fin) => { const i = APP.indexOf(debut); expect(i, debut).toBeGreaterThan(0); return APP.slice(i, APP.indexOf(fin, i) + fin.length); };
 // perf-plan-1 (M3) charge le Wochenplan par `AssistentFrageSpaet` (même composant, chargé tard) : les deux noms comptent.
-const kontexte = [...APP.matchAll(/<AssistentFrage(?:Spaet)?\b[\s\S]*?kontext=\{\{([\s\S]*?)\}\}\}?/g)].map((m) => m[1]);
+// 24.12.2026 : `<WilyTor Feld={AssistentFrage} …>` est ce même composant derrière la porte de la plateforme (josan:wily_plattform_1224), mêmes props.
+const kontexte = [...APP.matchAll(/<(?:AssistentFrage(?:Spaet)?\b|WilyTor Feld=\{AssistentFrage\})[\s\S]*?kontext=\{\{([\s\S]*?)\}\}\}?/g)].map((m) => m[1]);
 
 describe("477-7.3 · le compte qui demande est passé au relais", () => {
   it("les quatre AssistentFrage portent kontoId dans leur kontext", () => {
@@ -26,6 +27,8 @@ describe("477-7.3 · le compte qui demande est passé au relais", () => {
     const ma = kontexte.find((k) => k.includes("maPerson"));
     expect(ma).toMatch(/kontoId:kontoId\|\|null/);
     expect(APP).toContain("kontoId={(account&&account.id)||null}");
+    // 24.12.2026 : le chat « Frag Wily » de Team (team:wily_faden_1224) porte le même compte que « Heute »
+    expect(APP).toMatch(/wily=\{\{Feld:AssistentFrage,[^\n]*kontext:\{drole:null,person:\{[^{}]*\},kontoId:kontoId\|\|null\}/);
   });
   it("le relais du PlanungsPanel porte kontoId, et PlanEdit reçoit account de Dispo", () => {
     const r = bloc("relais:nurLesen?null:{profil:drole||null,", "}}}}/>");

@@ -38,7 +38,7 @@ export function relativeImporte(src, datei = "") {
 }
 
 // le seul module fabriqué par le build (scripts/lib/ma-leicht.mjs, resolveId et load) : il n'existe jamais sur le disque
-const GEBAUT = { "src/legacy/bueroTor.jsx ./bueroTeile.gebaut.js": "scripts/lib/ma-leicht.mjs" };
+const GEBAUT = Object.fromEntries(["bueroTeile.gebaut.js", "bueroSpaet.gebaut.js", "blaetter.gebaut.js", "appDispo.gebaut.jsx", "appMa.gebaut.jsx", "appSpaet.gebaut.jsx"].map((f) => [`src/legacy/bueroTor.jsx ./${f}`, "scripts/lib/ma-leicht.mjs"]));
 
 describe("T36 · imports relatifs résolus (statiques et import())", () => {
   it("le banc voit bien un import() dynamique (témoin)", () => {
@@ -54,8 +54,8 @@ describe("T36 · imports relatifs résolus (statiques et import())", () => {
     for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8"), f))
       if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0])) && !GEBAUT[`${f} ${spec}`]) fehlt.push(`${f}:${zeile} ${spec}`);
     // Z4 (23.12, perf:ma_leicht_1223) : fichier VIRTUEL, écrit par scripts/lib/ma-leicht.mjs au build ; bueroTor.jsx n'entre dans l'app que sous cette clé
-    expect(readFileSync(path.join(WURZEL, "scripts/lib/ma-leicht.mjs"), "utf8")).toContain('resolveId(q) { return q.endsWith("/bueroTeile.gebaut.js")');
+    expect(readFileSync(path.join(WURZEL, "scripts/lib/ma-leicht.mjs"), "utf8")).toContain("resolveId(q) { for (const t of GEBAUT.keys())");
     expect(fehlt).toEqual([]);   // ce fichier virtuel est la seule entrée de GEBAUT
-    for (const [k, baut] of Object.entries(GEBAUT)) expect(readFileSync(path.join(WURZEL, baut), "utf8"), k).toContain(k.split("/").pop());   // l'exception tombe avec son fabricant
+    for (const [k, baut] of Object.entries(GEBAUT)) expect(readFileSync(path.join(WURZEL, baut), "utf8") + readFileSync(path.join(WURZEL, "scripts/lib/app-teile.mjs"), "utf8"), k).toContain(k.split("/").pop());   // l'exception tombe avec son fabricant
   }, 120000);   // 23.12 : 12 à 17 s mesurées seul, plus de 20 s à côté d'une autre série ; le délai, pas la mesure
 });

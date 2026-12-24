@@ -10,7 +10,7 @@ describe("anfahrtDesPlans", () => {
   it("somme sur les Einsätze, la plus longue, et ce qui n'est pas calculé — jamais zéro pour une absence", () => {
     const km = { a: 40, b: 86 }, r = anfahrtDesPlans(TAGE, (id) => (km[id] != null ? { km: km[id] } : { km: null, grund: "Startadresse der Person fehlt" }));
     expect(r).toMatchObject({ gelesen: true, km: 166, weiteste: 86, einsaetze: 4, ohne: 1 });
-    expect(r.text).toBe("166 km in der Woche · weiteste 86 km · 1 ohne Strecke");
+    expect(r.text).toBe("166\u00a0km in der Woche · weiteste 86\u00a0km · 1 ohne Strecke");
   });
   it("matrice pas lue, adresse absente, plan sans personne", () => {
     expect(anfahrtDesPlans(TAGE, null)).toMatchObject({ gelesen: false, text: "nicht gelesen" });

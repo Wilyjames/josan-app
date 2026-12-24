@@ -329,25 +329,29 @@ const KLARTEXT = [
   [/^datei:nicht_zugeschnitten/, "Beleg ist noch nicht zugeschnitten, nicht gesendet"],
   [/^datei:typ/, "Dateityp wird von Lexoffice nicht angenommen"],
   [/^datei:zu_gross/, "Datei zu groß für Lexoffice (höchstens 5 MB)"],
-  [/^daten:name_fehlt/, "Bezeichnung fehlt"],
+  [/^daten:name_fehlt/, "Der Name der Person fehlt"],
   [/^daten:betrag_ungueltig/, "Betrag ungültig"],
-  [/^[a-z]+:(401|403):/, "Lexoffice lehnt den Zugang ab — API-Schlüssel prüfen"],
+  [/^daten:/, "Die Angaben zum Beleg sind unvollständig"],
+  [/^[a-z]+:(401|403):/, "Lexoffice nimmt den API-Schlüssel nicht an. Ein Administrator hinterlegt ihn im Reiter Lexoffice unter Werkzeuge"],
+  // 24.12 : après la création, seule la pièce manque ; pendant la création, la réponse a pu se perdre (le prochain essai cherche le numéro d'abord)
+  [/^datei:(netz:|zeit$|408:|429:|5\d\d:)/, "Der Beleg ist in Lexoffice angelegt, der Anhang fehlt noch"],
+  [/^datei:\d{3}:/, "Der Beleg ist in Lexoffice angelegt, aber Lexoffice lehnt den Anhang ab"],
+  [/^voucher:(netz:|zeit$|408:|5\d\d:)/, "Lexoffice hat nicht geantwortet. Vor dem nächsten Versuch wird geprüft, ob der Beleg schon angekommen ist"],
   [/^[a-z]+:429:/, "Lexoffice: zu viele Anfragen"],
-  [/^[a-z]+:(zeit$|408:)/, "Zeitüberschreitung bei Lexoffice"],
-  [/^[a-z]+:netz:/, "Keine Verbindung zu Lexoffice"],
-  [/^[a-z]+:5\d\d:/, "Lexoffice gerade nicht erreichbar"],
-  [/^voucher:(400|406|422):/, "Lexoffice lehnt den Beleg ab"],
+  [/^suche:(zeit$|408:|netz:|5\d\d:)/, "Lexoffice war bei der Prüfung nicht erreichbar, nichts wurde gesendet"],
   [/^suche:mehrdeutig/, "Mehrere passende Belege in Lexoffice gefunden"],
+  [/^suche:/, "Die Prüfung, ob der Beleg schon in Lexoffice liegt, ging nicht. Nichts wurde gesendet"],
+  [/^voucher:\d{3}:/, "Lexoffice lehnt den Beleg ab. Bitte die Angaben prüfen"],
   [/^lauf:abgebrochen/, "Versand abgebrochen"],
   [/^ergebnis:unvollstaendig/, "Versand unvollständig"],
 ];
-/** letzter_fehler → une phrase allemande, le code d'origine entre parenthèses (le support le retrouve) ; null = rien. */
+/** letzter_fehler → une phrase du bureau ; null = rien. Le code du serveur n'y est plus (24.12) : il reste sur la ligne, et l'onglet
+ *  Lexoffice le porte en infobulle pour le support (lxDetails). */
 export function fehlerKlartext(code) {
   const c = String(code == null ? "" : code).trim();
   if (!c) return null;
-  const roh = c.length > 120 ? c.slice(0, 119) + "…" : c;
   const t = KLARTEXT.find(([re]) => re.test(c));
-  return t ? `${t[1]} (${roh})` : roh;
+  return t ? t[1] : "Unbekannter Fehler. Bitte in Lexoffice prüfen, ob der Beleg dort liegt";
 }
 
 /** lexofficeAnzeige + le temps du Versand et le motif d'une erreur (clé AN seulement). Pure (jetzt injectable). */
@@ -480,7 +484,8 @@ export function lexofficeSchonDaAnzeige(z, basis = lexofficeAnzeige, jetzt = Dat
     // un voucher existe mais il reste à vérifier ou à finir : l'état d'avant, et la pastille à côté
     return { ...a, imLexofficeChip: imLexofficeText(z), hinweis };
   }
-  if (z.abgleich_am && z.abgleich_treffer === false && ABGLEICHBAR.has(z.status))
+  // 24.12 : après un envoi tenté, « noch nicht in Lexoffice » n'est plus su (la réponse a pu se perdre) — la phrase se tait
+  if (z.abgleich_am && z.abgleich_treffer === false && !z.post_versucht && ABGLEICHBAR.has(z.status))
     return { ...a, abgleich: schalterAn("hotfix:lexoffice_vorschau_1214") === true ? "Noch nicht in Lexoffice — wird beim Senden angelegt (geprüft " + tsLabel(z.abgleich_am) + ")" : "Mit Lexoffice abgeglichen: nicht vorhanden (" + tsLabel(z.abgleich_am) + ")" };   /* AUTO-GELD 14.12 HOTFIX : la phrase claire sous la clé (AUS : celle d'hier) */
   return a;
 }

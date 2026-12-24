@@ -72,7 +72,7 @@ describe("perf:zwilling_satz_1221", () => {
       expect(diff[0].n, name).toBe(0);
     }
     const z = JSON.parse((await rpc("zwilling_autonomie_einheitlich")).r).zeilen;
-    expect(z.length).toBe(1535);
+    expect(z.length).toBe(1539);
     expect(z.some((x) => x.quelle === "netz") && z.some((x) => x.quelle === "leitung")).toBe(true);
   }, 900000);
   it("② clé AN plus rapide (médiane de 5)", async () => {

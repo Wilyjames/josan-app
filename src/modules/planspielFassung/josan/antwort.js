@@ -9,6 +9,7 @@ import { faelleVon, fallVon, fallZurSchicht, siehtGanzes, beiDir } from './stadt
 import { finde, flach, imSatz, tagAus, andereWoche, plusTage } from './frage.js'
 import { zahlAntwort } from './zahlen.js'
 import { wasJetzt } from '../../../lib/assistent/wissen/fragen/folgen.js'
+import { loesungFuer } from '../../../lib/assistent/wissen/fragen/loesung1224.js'
 import { ersatzName, nichtGefunden, aehnliche } from '../../../lib/assistent/wissen/fragen/personFrage.js'
 import { erfahrungSatz, entschiedenAntwort } from './gedaechtnis.js'
 
@@ -190,7 +191,8 @@ function zahlF(q, b) {
   const knopf = r.fall ? [offnen({ fall: r.fall }, 'Im Digitalen Zwilling öffnen')] : r.haus ? [offnen({ haus: r.haus, ...(r.raum ? { raum: r.raum } : {}) }, 'Im Digitalen Zwilling öffnen')] : []
   if (r.zahl == null) return fertig([satz(`Diese Zahl ist gerade ${/^(nicht|für)/.test(r.grund) ? r.grund : 'nicht gelesen'}.`)], knopf)
   const jetzt = r.zahl ? wasJetzt(q.id, { gemessen: true, zeilen: [r.zahl] }, b.k === 'ad' ? 'master' : b.k === 'gf' ? 'chefin' : null) : []
-  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : [])], knopf)
+  const h0 = b.kern && b.kern.heute, tun = jetzt.length && b.k === 'gf' && h0 ? loesungFuer(q.id, { gemessen: true, zeilen: [r.zahl] }, { kontext: { drole: 'chefin' }, morgen: T(plusTage(h0, 1)), tag: T(h0) }) : null   // josan:loesung_knopf_1224 : der Knopf, der es löst
+  return fertig([satz(r.satz), ...karten(jetzt, 'was_jetzt'), ...r.dinge.map((d) => ({ text: '', block: 'fakten', karte: { name: d.n, pastille: '', zeile: d.k } })), ...L(r.karten).map((k) => ({ text: '', block: 'fakten', karte: { name: k.name, pastille: k.pastille, zeile: k.zeile } })), ...(r.regel ? [grenze(r.regel)] : []), ...(r.mehr ? [grenze(`${zahl(r.mehr, 'weiterer Eintrag steht', 'weitere Einträge stehen')} im Digitalen Zwilling.`)] : []), ...(r.fehlt ? [grenze(`Nicht gelesen: ${r.fehlt.join(', ')}. Die Zahl kann höher sein.`)] : []), ...(tun ? [{ text: tun.frage, block: 'loesung' }] : [])], knopf, tun ? { kurz: true, ohneWort: true, vorschlaege: [{ text: tun.text, frage: tun.satz }] } : {})
 }
 
 /**

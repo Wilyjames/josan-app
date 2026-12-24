@@ -100,7 +100,7 @@ export const NK_REFUS = {
   schwere_unbekannt: "Unbekannte Schwere: gering, mittel oder hoch.",
   ohne_wesentlich: "Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist.",
   ohne_warum: "Die Ursachenanalyse ist leer: mindestens ein „Warum“ muss geschrieben sein.",
-  ohne_verantwortlich: "Ohne verantwortliche Person: eine Maßnahme ohne Namen wird nicht nachgehalten.",
+  ohne_ergebnis: "Bitte wählen: besser, unverändert oder schlechter.", ergebnis_zukunft: "Der Tag liegt in der Zukunft: eingetragen wird, was schon zu sehen ist.", ergebnis_zu_frueh: "Diese Maßnahme ist noch nicht erledigt gemeldet: ein Ergebnis gibt es erst danach.", ohne_verantwortlich: "Ohne verantwortliche Person: eine Maßnahme ohne Namen wird nicht nachgehalten.",
   ohne_frist: "Ohne Frist: eine Maßnahme ohne Termin wird nicht nachgehalten.",
   unbekannte_art: "Unbekannte Art der Maßnahme: Korrektur oder Vorbeugung.",
   massnahme_unbekannt: "Diese Maßnahme steht nicht in diesem Dossier.",
@@ -1259,3 +1259,38 @@ function nkNeueKennung(rangId, rolle = null) {
   if (!nkTeilGelesen() && rolle !== "mitarbeiter") return { id: rangId, sid };
   return { id: `${rangId}~${sid.slice(ELEMENT_SID_PRAEFIX.length).replace(/-/g, "").slice(0, 8)}`, sid };
 }
+
+// ------------------------------------------------------------
+//  N6 · 24.12.2026 (Z3) — DAS ERGEBNIS JE MASSNAHME : was nach der erledigten Maßnahme zu sehen ist, an welchem Tag, womit belegt.
+//  Die geprüfte Wirksamkeit gilt für das ganze Dossier ; hier steht die einzelne Maßnahme. Es schließt nichts und ersetzt keine Prüfung.
+//  Ein zweiter Eintrag ersetzt den ersten, der Verlauf hält beide. Dasselbe Recht wie « Erledigt melden ».
+// ------------------------------------------------------------
+export const NK_ERGEBNIS_WORT = Object.freeze({ besser: "Besser", gleich: "Unverändert", schlechter: "Schlechter" });
+/** Der Eintrag einer Maßnahme, wenn er zählt : { wert, am, nachweis } oder null. */
+export const nkErgebnis = (m) => { const e = m && m.ergebnis; return e && Object.prototype.hasOwnProperty.call(NK_ERGEBNIS_WORT, e.wert) ? e : null; };
+async function ergebnisFesthalten({ id, massnahmeId, ergebnis = "", beobachtetAm = "", nachweis = "", von = null, drole = null, jetzt = null } = {}) {
+  const mid = txt(massnahmeId), wert = txt(ergebnis), tag = txt(beobachtetAm);
+  if (!Object.prototype.hasOwnProperty.call(NK_ERGEBNIS_WORT, wert)) return nkRefus("ohne_ergebnis");
+  if (!txt(nachweis)) return nkRefus("ohne_nachweis");
+  return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+    if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
+    const m = liste(n.massnahmen).find((x) => x && x.id === mid);
+    if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+    if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
+    if (!m.gemeldetAm) return { refus: nkRefus("ergebnis_zu_frueh").refus };
+    const heute = berlinTag(am), gesehen = /^\d{4}-\d{2}-\d{2}$/.test(tag) ? tag : heute;
+    if (gesehen > heute) return { refus: nkRefus("ergebnis_zukunft").refus };
+    if (gesehen < berlinTag(m.gemeldetAm)) return { refus: nkRefus("ergebnis_zu_frueh").refus };
+    const alt = nkErgebnis(m);
+    if (alt && alt.wert === wert && alt.beobachtetAm === gesehen && alt.nachweis === txt(nachweis)) return { unveraendert: true, art: "ergebnis" };
+    return {
+      neu: { ...n, massnahmen: liste(n.massnahmen).map((x) => (x.id === mid ? { ...x, ergebnis: { wert, beobachtetAm: gesehen, nachweis: txt(nachweis), am, von: person } } : x)) },
+      spur: { aktion: "nichtkonformitaet_massnahme_ergebnis", vorher: alt ? NK_ERGEBNIS_WORT[alt.wert] : null, nachher: NK_ERGEBNIS_WORT[wert], details: { massnahme: mid } },
+      art: "ergebnis", rolleDesAktes: rolle,
+    };
+  });
+}
+nichtkonformitaetenRepository.ergebnisFesthalten = seriellesRepository(NK_KEY, { ergebnisFesthalten }, {
+  wache: torWache("nichtkonformitaet", { je: { ergebnisFesthalten: "nichtkonformitaet_massnahme" } }),
+  verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
+}).ergebnisFesthalten;

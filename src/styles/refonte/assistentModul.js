@@ -92,6 +92,8 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab) .ja-gesten{gap:8px;margin:4px 0 0;padding:0;border:0}
 .shell .ja.ja.ja.ja.ja :is(.ja-antwort,section.jab,.ja-faden) .ja-btn.ja-btn{min-height:40px;padding:0 16px;border:1px solid var(--linie);border-radius:8px;background:var(--flaeche);box-shadow:none;font-size:14px;line-height:21px;font-weight:600;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled),.shell .ja.ja.ja.ja.ja section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort:has([data-block=loesung]) .ja-rueck :is(.ja-btn.ja-btn-stark,.ja-chip):first-child:not(:disabled){border-color:var(--rfa-nacht,var(--tinte));background:var(--rfa-nacht,var(--tinte));color:var(--rfa-nacht-tx,var(--flaeche))}
+.shell .ja.ja.ja.ja.ja .ja-antwort.ja-antwort:has([data-block=loesung]) .ja-gesten>.ja-btn.ja-btn:first-child:not(:disabled){border-color:var(--linie);background:var(--flaeche);color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab{display:flex;flex-direction:column;gap:12px}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-t{margin:0;font-size:18px;line-height:26px;font-weight:650;letter-spacing:-.01em;color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab .jab-sub{margin:0;padding:0;font-size:12.5px;line-height:18px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx-muted)}
@@ -102,7 +104,7 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja section.jab.jab dl dd{color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-anker="assistent.befehl.pruefungen"]{display:flex;flex-direction:column;gap:2px;margin:0;padding:9px 0 0;border-top:1px solid var(--linie-weich);list-style:none;font-size:14px;line-height:21px;color:var(--tx-body)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]{position:relative;padding-left:16px}
-.shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--tx-muted)}
+.shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;color:var(--tx-muted);background:currentColor}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung][data-stand=ok]::before{background:var(--st-ok)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung][data-stand=warn]::before{background:var(--st-warn)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]:is([data-stand=gefahr],[data-stand=blockiert])::before{background:var(--st-gefahr)}

@@ -94,7 +94,7 @@ function rechnungAntwort(x) {
       return satz(`${wo}Die letzte Zahlung kam am ${datum(mit[0].bezahltAm)}.`, mit.map(zeile), { ziel, max: 20, grenze: geldGrenze(mit, rest) });
     }
     const z = zeitraum(x.f), d = mit.filter((r) => inZeit(r.bezahltAm, z));
-    if (!d.length && rest) return { gemessen: false, kopf: `${z.wort}: Das lässt sich nicht sicher sagen.`, zeilen: [], ziel, grenze: `${rest} Das ist keine Null.` };
+    if (!d.length && rest) return { gemessen: true, leer: true, kopf: `${z.wort}: Das lässt sich nicht sicher sagen.`, zeilen: [], ziel, grenze: `${rest} Das ist keine Null.` };
     return satz(`${z.wort}: ${d.length ? `${zahlWort(d.length, "Rechnung ist", "Rechnungen sind")} bezahlt worden${zusammen(d)}` : "Es ist keine Zahlung eingetragen"}.`, d.map(zeile), { ziel, max: 20, grenze: geldGrenze(d, rest) });
   }
   const o = l.filter(offen).sort((a, b) => (a.faellig || "9").localeCompare(b.faellig || "9")), spaet = o.filter((r) => r.stufe === "ueberfaellig").length, zu = l.filter((r) => !offen(r)).sort(nachTag("gestellt"));

@@ -22,8 +22,7 @@ import { personenEindeutig, vielleichtDa } from "../../v2/anschluss/personEindeu
 import { v2Werkzeuge } from "../../v2/anschluss/werkzeugTor.js";
 import { fahrerAusApp } from "../../v2/ressourcen/lesen/fahrzeugeLesen.js";
 import { hausAktiv } from "../../v2/ressourcen/betten.js";
-import { qualifikationAm } from "../../v2/anschluss/juges/richter.js";
-import { pruefungDeckt } from "../../v2/anschluss/juges/abdeckung.js";
+import { pruefungDeckt, qualifikationAm } from "../../v2/anschluss/juges/richter.js";   // pruefungDeckt par la porte connue du cercle (c2-cycles)
 import { textFuer, verdiktFuerLeser, verweigertText } from "../../v2/anschluss/sicht.js";
 import { namenTafel, namenFuer, EINE_PERSON } from "../../v2/anschluss/namenSicht.js";
 import { mitJahr, funktionText, nichtGelesen, doppelt, ZUSTAND_WORT } from "../../v2/ansicht/szenarienEcht/modell.js";

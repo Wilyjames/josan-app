@@ -36,6 +36,7 @@ import design from "./design/teil.js";
 import wenn from "./wenn/teil.js";
 import fragen from "./fragen/teil.js";
 import zugang from "./zugang/teil.js";
+import { teileMelden } from "./sammeln.js";
 
 export const TEILE = Object.freeze([stunde, dinge, ablaeufe, motor, profile, simkern, hand, design, wenn, fragen, zugang].filter(Boolean));
 
@@ -55,18 +56,6 @@ export function modelleSammeln(k, teile = TEILE) {
   return aus;
 }
 
-const LETZTER = new WeakMap();
-/** L'état commun : la fusion des `stand(app)` ; null tant que personne n'a rien rendu. */
-export function standSammeln(app, teile = TEILE) {
-  let stand = null;
-  for (const t of teile) {
-    if (typeof t.stand !== "function") continue;
-    try { const s = t.stand(app); if (s && typeof s === "object") stand = { ...(stand || {}), ...s }; } catch (e) { console.error(e); }
-  }
-  if (!stand || !app || typeof app !== "object") return stand;
-  // le même contenu → le même objet : qui garde son calcul par état (profile/quellen1222.js) le reconnaît, la ville ne refait plus la semaine à chaque étiquette
-  const v = LETZTER.get(app), n = Object.keys(stand);
-  if (v && Object.keys(v).length === n.length && n.every((k) => k in v && Object.is(v[k], stand[k]))) return v;
-  LETZTER.set(app, stand);
-  return stand;
-}
+/** L'état commun vit dans sammeln.js : un morceau (ablaeufe/stadt.jsx) peut le lire sans importer ce registre, qui l'importe déjà. */
+teileMelden(TEILE);
+export { standSammeln } from "./sammeln.js";
