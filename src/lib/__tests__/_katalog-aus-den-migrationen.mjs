@@ -194,8 +194,6 @@ export function migrationsBild() {
       //  (anweisungen() ne connaît que « $$ » : un bloc « $kl$ » arrive coupé au premier « ; », l'insert en est la fin)
       //  C2-VITESSE-SERVEUR (23.12) : le même « if » plus loin dans le bloc (après un create table) arrive sans l'en-tête « do … begin »
       // Z5 (24.12, 20261224000500) : « delete … where k.tabelle in ('a', 'b') » gardé par le même « if » : ces tables quittent le catalogue
-      const weg = /^(?:do \$[a-z_]+\$ begin )?if to_regclass\('public\.tabellen_klassen'\) is not null then delete from public\.tabellen_klassen k where k\.tabelle in \(((?:'[a-z0-9_]+'(?:, )?)+)\)$/i.exec(norm);
-      if (weg) { for (const t of weg[1].match(/[a-z0-9_]+/gi)) klassen.delete(t); continue; }
       const gekapselt = /^(?:do \$[a-z_]+\$ begin )?if to_regclass\('public\.tabellen_klassen'\) is not null then (insert into public\.tabellen_klassen\b[\s\S]*)$/i.exec(norm);
       const ins = /^insert\s+into\s+public\.tabellen_klassen\s*\(([^)]*)\)\s*values\s*(.*)$/i.exec(gekapselt ? gekapselt[1] : norm) || auswahlWerte(norm);   // C24b : + la forme « select … from (values …) v(…) where to_regclass » de 20261217200600
       if (ins) {
