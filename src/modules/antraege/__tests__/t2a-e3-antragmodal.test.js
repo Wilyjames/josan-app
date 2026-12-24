@@ -120,8 +120,9 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     // remplacée et non insérée ; rien sur les contrôles ni sur l'envoi, qui restent ceux de fa50f0de3
     // (l'empreinte de ok(), 21936–21983, est intacte ci-dessus). Les deux empreintes suivent cette ligne.
     // Anciennes empreintes, avant le 41 : cbafba75a16a6b7e et 3781478ee724589d.
-    expect(hash(21912, 21935)).toBe("aeb592c9e23040a6");   // les lignes 21912–21935 : à l'octet celles du 41
-    expect(hash(21911, 21935)).toBe("a78134ee8250d420");
+    // 24.12.2026 (MA-3) : la ligne 21919 seule, `von` et `bis` s'ouvrent avec le jour que Josan a compris (vorgabeFuer, vide sinon) ; rien sur les contrôles ni l'envoi. Avant : aeb592c9e23040a6.
+    expect(hash(21912, 21935)).toBe("e135c7243850dfc7");   // les lignes 21912–21935 : à l'octet celles du 41
+    expect(hash(21911, 21935)).toBe("40abc1cfa1e012db");
     // la 21920 est bien la SEULE qui bouge : les deux bornes de l'intervalle sont épinglées en clair.
     expect(ligne(21912)).toBe("  const M=ANTRAG_META[typ];");
   });

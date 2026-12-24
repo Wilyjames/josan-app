@@ -167,7 +167,7 @@ describe("T44.9 P57 A — le portage est dans l'écran VIVANT, derrière ma:prof
     //  App.jsx branche l'ouverture sur le même modal que le reste.
     expect(APP).toMatch(/onAntrag=\{\(t\)=>setModal\(t\)\}/);
     //  Le C2 lit le relais UNE fois, à l'ouverture, et seulement pour « sonstige ».
-    expect(C2).toMatch(/useState\(\(\) => \(typ === "sonstige" && p57aAn\(\) \? antragVorlageNehmen\(\) : ""\)\)/);
+    expect(C2).toMatch(/useState\(\(\) => \(typ === "sonstige" \? vorgabeFuer\(typ\)\.text \|\| \(p57aAn\(\) \? antragVorlageNehmen\(\) : ""\) : ""\)\)/);
     expect(C2).toMatch(/textAnfang=\{textAnfang\}/);
     expect(C2E).toMatch(/<textarea id="wf-anl" rows="2" defaultValue=\{textAnfang\}/);
   });

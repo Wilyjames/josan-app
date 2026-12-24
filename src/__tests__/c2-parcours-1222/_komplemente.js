@@ -500,6 +500,13 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // JOSAN HANDELN 12 (24.12, ordre du Chef) : Josan dans l'app du Mitarbeiter reçoit ses données et ses portes ; MA-3 : le formulaire s'ouvre avec les jours que Josan a compris, Tankbeleg sur l'onglet Tank
+  Object.freeze(["import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\"; ", ""]),
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze(["/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */", ""]),
+  Object.freeze(["if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
+  Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),
   // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
   Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
   // 24.12 (ordre du Chef, LN préparés des projets) : « → Wochenplan » ouvre la semaine du LN ; « Kundenstammdaten öffnen » de la même carte marche aussi

@@ -71,6 +71,10 @@ export function qualisVerstoesse(roh) {
 // Les fichiers qui ont le droit d'une forme interdite, et POURQUOI. Chaque
 // entrée est un fait écrit, pas une commodité.
 const ERLAUBT = {
+  // JOSAN HANDELN (24.12) : `lies` (projektHilfe.js) rend `null` quand la clé n'est pas lue ou que le serveur ne confirme pas le vide ; le `[]` n'est
+  // que la valeur d'un magasin LU et vide. `null` reste `null`, et la probe / la Machbarkeit le nomment « nicht gelesen ».
+  "modules/assistent/voll1224/projektQm.js": ["lecture-repli-liste-vide"],
+  "modules/assistent/voll1224/projektVariante.js": ["lecture-repli-liste-vide"],
   // `[...qualis, neu]` APRÈS `Array.isArray(qualis)` : c'est la porte elle-même.
   "lib/qualisStand.js": ["ecrivain-sans-lecture"],
   "modules/einsatzsteuerung/saat.js": ["ecrivain-sans-lecture"],
