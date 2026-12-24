@@ -66,3 +66,12 @@ L'acteur du moteur garde maintenant la personne (`selbst`). Ce que « alles lese
 - Sans le droit : le même refus qu'hier, sans l'appel ; jamais une liste vide, donc jamais un faux 0. La suppléance du jour compte.
 - Réserve d'ouverture : ces demandes n'y partent que si la personne a le droit ; droits pas encore lus : la direction demande, une autre attend.
 - Banc : `src/lib/__tests__/verbotene-anfragen-1223.test.js`, une partie par demande.
+
+## Relevé profil par profil, 24.12.2026 (même clé)
+
+App montée, base inventée : seize profils, chaque entrée du menu, puis le Planspiel ouvert ; un téléphone de Mitarbeiter, chaque onglet. Deux demandes étaient encore refusées :
+
+| Demande | Garde serveur | Règle côté client | Qui la lançait |
+|---|---|---|---|
+| `team_unterweisung_offen_buero` | `schreiben.plan` | `PLAN_SCHREIBEN` | Teamleiter, Verwaltung, Lohn, Quality Manager : le Planspiel d'avant et « Bestätigungen » |
+| `netz_automatik_heute`, `zwilling_automatik_alle_heute` | Leitung | `AUTOMATIK_HEUTE` | Quality Manager, Zahlen-Cockpit |

@@ -6,7 +6,7 @@
 //  renvoie à l'onglet du Leitstand qui fait le geste (`onOeffnen(seg)`).
 //  Lecture seule : rien n'est écrit d'ici.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { kraftstoffPostfach } from "../kraftstoffPostfach.js";
@@ -45,14 +45,14 @@ export default function KraftstoffPostfach({ anfragen, zuordnungListe = null, ru
         {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
         {!laedt && lesart === "offen" && (pf.eintraege.length
           ? <div className="kf-liste">{pf.eintraege.map(Zeile)}</div>
-          : <div className="hint" data-anker="kraftstoff.postfach-leer">{tt("Nichts offen — alle geladenen Quellen sind erledigt.")}</div>)}
+          : <div className="hint" data-anker="kraftstoff.postfach-leer">{tt(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.kraftstoff))}</div>)}
         {!laedt && lesart === "woche" && (pf.perioden.length
           ? pf.perioden.map((p) => (
             <div key={p.kw} data-anker="kraftstoff.postfach-woche">
               <div className="kf-k"><b>{p.kw === "ohne Datum" ? tt("ohne Datum") : p.kw}</b> · {p.eintraege.length}</div>
               <div className="kf-liste">{p.eintraege.map(Zeile)}</div>
             </div>))
-          : <div className="hint">{tt("Nichts offen — alle geladenen Quellen sind erledigt.")}</div>)}
+          : <div className="hint">{tt(leerSatz("Nichts offen — alle geladenen Quellen sind erledigt.", QUELLE.kraftstoff))}</div>)}
         {!laedt && lesart === "abdeckung" && (
           <div className="table-scroll"><table className="tbl" data-anker="kraftstoff.postfach-abdeckung">
             <thead><tr><th>{tt("Quelle")}</th><th>{tt("Offen")}</th><th /></tr></thead>

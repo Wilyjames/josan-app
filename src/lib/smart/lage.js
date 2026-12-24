@@ -19,7 +19,7 @@
 //  TROIS ÉTATS, COMME PARTOUT : monde absent → `gelesen: false` ; une
 //  source présente et vide → zéro mesuré ; une source présente → compte.
 // ============================================================
-import { kompassFuerProfil } from "../kompass.js";
+import { kompassFuerProfil } from "../kompass.js"; import { kompassZahl } from "../entscheidungZeilen.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel, REGEL_DIMENSION } from "./dimensionen.js";
 import { satzVon } from "./beifahrer.js";
 import { STAND as AUFTRAG_STAND } from "../assistent/auftraege.js";
@@ -160,7 +160,7 @@ export function lageFuer(profil, welt, opt = {}) {
   const zahlFuer = (dim) => {
     switch (dim) {
       case DIMENSION.KOMPASS:
-        return k.gelesen ? { zahl: k.aufgaben.length, grund: null } : { zahl: null, grund: OHNE_ZAHL.FILE_NICHT_GELESEN };
+        return k.gelesen ? { zahl: kompassZahl(k), grund: null } : { zahl: null, grund: OHNE_ZAHL.FILE_NICHT_GELESEN };
       case DIMENSION.VORSCHAU:
       case DIMENSION.RADAR:
       case DIMENSION.KETTE: {

@@ -15,7 +15,7 @@ describe("LOT C · rev-ma-profil — la mutation par id arrive au Profil", () =>
     const a = z.indexOf("<ProfilMaquette ");
     let i = a; for (; i < z.length; i++) { if (z[i] === "{") i += klammerAb(z, i).length - 1; else if (z[i] === "/" && z[i + 1] === ">") break; }
     const mut = () => {}, set = () => {};
-    const el = await jsxAusfuehren(z.slice(a, i + 2), { ProfilMaquette: "PM", mutiereStammdaten: mut, setStammdaten: set, tab: "x" });
+    const el = await jsxAusfuehren(z.slice(a, i + 2), { ProfilMaquette: "PM", zuTeam: () => {}, mutiereStammdaten: mut, setStammdaten: set, tab: "x" });
     expect(el.typ).toBe("PM");
     expect(el.props.mutiereStammdaten).toBe(mut);
     expect(el.props.setStammdaten).toBe(set);

@@ -376,7 +376,7 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1"];
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports)
 const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((x) => c.startsWith(x));
 const ABW_PAARE = [
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],

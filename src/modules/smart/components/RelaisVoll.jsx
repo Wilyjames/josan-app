@@ -1,7 +1,7 @@
 // JOSAN HANDELN 2 (S2-HANDELN, 23.12.2026) — le relais entre profils dans la Lage : un seul dossier, vu des deux côtés (V5 §7.3).
 // À gauche ce qu'on me demande : la question, les faits déjà réunis, l'écran concerné, et trois réponses (Antworten, Erledigt, Ablehnen avec
 // motif). À droite mes questions : ouverte depuis quand, chez qui, qui a répondu ; une question ouverte se retire.
-import { useState } from "react";
+import { useState } from "react"; import { leerSatz } from "../../../lib/planUngelesen.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { profilWort } from "../../../lib/assistent/staffelstab.js";
 import { josanRelaisBeantworten, josanRelaisZurueckziehen, RELAIS_AUSGANG } from "../relaisRepository.js";
@@ -67,7 +67,7 @@ export default function RelaisVoll({ r, onGehZu = null, antworten = josanRelaisB
       <h3 className="rlv-h">{tt("Wartet auf dich")}</h3>
       {r === null ? <p className="rlv-klein" data-anker="lage.relais.stumm">{tt("nicht gelesen")}</p>
         : r.wartet.length ? <ul className="rlv-liste">{r.wartet.map((x) => <Offen key={x.id + (x.runde || 1)} x={x} onGehZu={onGehZu} antworten={antworten} />)}</ul>
-          : <p className="rlv-klein" data-anker="lage.relais.leer">{tt("Keine Frage wartet auf dich.")}</p>}
+          : <p className="rlv-klein" data-anker="lage.relais.leer">{tt(leerSatz("Keine Frage wartet auf dich."))}</p>}
       {r && r.meine.length ? <><h3 className="rlv-h">{tt("Deine Fragen")}</h3><ul className="rlv-liste">{r.meine.map((x) => <Meine key={x.id} x={x} zurueck={zurueck} />)}</ul></> : null}
     </section>
   );

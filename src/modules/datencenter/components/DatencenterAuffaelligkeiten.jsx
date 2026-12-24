@@ -13,7 +13,7 @@
 //  local et l'écran le dit (« nur auf diesem Gerät »). Lecture à l'ouverture,
 //  écriture sur un clic seulement.
 // ============================================================
-import { useState, useEffect } from "react";
+import { useState, useEffect } from "react"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { planFuerAuffaelligkeit } from "../../../lib/dokument/aktionsplan.js";
@@ -81,12 +81,12 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
     <section className="dc-teil" data-anker="datencenter.situationen.auffaelligkeiten">
       <div className="dc-teil-h">
         <b>{tt("Auffälligkeiten der Veille")}</b>
-        <span className="dc-zahl">{liste ? sichtbar.length : "—"}</span>
+        <span className="dc-zahl">{liste ? zahlOderStrich(sichtbar.length) : "—"}</span>
       </div>
       {liste === null
         ? <div className="empty vw-leer">{tt("Nicht gemessen: die Veille hat noch nicht alle Quellen gelesen.")}</div>
         : !sichtbar.length
-          ? <div className="empty vw-leer">{tt("Die Veille findet nichts Auffälliges.")}</div>
+          ? <div className="empty vw-leer">{tt(leerSatz("Die Veille findet nichts Auffälliges."))}</div>
           : <ul className="dc-liste">
             {sichtbar.map((a) => (
               <li key={a.id} className="dc-zeile" data-anker="datencenter.auffaelligkeit" data-art={a.art}>

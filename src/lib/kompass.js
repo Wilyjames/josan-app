@@ -48,7 +48,7 @@ import {
 } from "./entscheidungen.js";
 import { zielMitAnker, fileGelesen } from "../modules/koordination/sichten.js";
 import { DROLE_LABEL } from "./roles.js";
-import { gleicherName } from "./format.js";
+import { gleicherName } from "./format.js"; import { lohnMinuten } from "./entscheidungZeilen.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => text(v).toLowerCase();
@@ -319,6 +319,13 @@ export function aufschubFuer(e, aufschuebe, jetzt) {
   };
 }
 
+/** S5 (24.12) — la file partagée comme le Kompass la partage : ce qui attend, et ce qui est vertagt. Reports pas lus : tout attend. */
+export function ohneVertagte(fakten, aufschuebe, jetzt) {
+  const dran = [], vertagt = [];
+  for (const e of Array.isArray(fakten) ? fakten : []) { const a = aufschubFuer(e, aufschuebe, jetzt); (a && a.vertagt ? vertagt : dran).push(e); }
+  return { dran, vertagt };
+}
+
 // ------------------------------------------------------------
 //  LA TÂCHE DU KOMPASS — un fait de la file, habillé des quatre choses que le
 //  §9 exige, et de rien d'autre.
@@ -414,6 +421,7 @@ export function kompassFuerProfil(profil, welt, opt = {}) {
     aufgaben,
     vertagt,
     stumm,
+    lohnMinuten: lohnMinuten(welt),   // S5 (24.12) : les heures en plus et en moins, pour la ligne du mois (entscheidungZeilen.js)
     // Le §9 veut que l'absence SE VOIE : on la compte, l'écran la nomme.
     ohneVerantwortlichen: aufgaben.filter((a) => a.verantwortlichFehlt).length,
     ohneFrist: aufgaben.filter((a) => a.fristFehlt).length,

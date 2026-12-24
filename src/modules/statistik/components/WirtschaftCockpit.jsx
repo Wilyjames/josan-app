@@ -7,7 +7,7 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
+import { leerSatz, zahlOderStrich, zahlenUngewiss } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
@@ -460,7 +460,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                 <span>🟢 {tt("Grün ab Marge")}: <b>{prozent(regeln.margeGruen)}</b></span>
                 <span>🟠 {tt("Orange ab Marge")}: <b>{prozent(regeln.margeOrange)}</b></span>
                 <span>📊 {tt("Qualitäts-Schwelle")}: <b>{regeln.qualitaetMin + " %"}</b></span>
-                <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? tt("keine")
+                <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? (zahlenUngewiss() ? "–" : tt("keine"))
                   : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
                     : regeln.verwaltungMethode === "je_schicht" ? euro(regeln.verwaltungWert) + " " + tt("je Schicht")
                       : euro(regeln.verwaltungWert) + " " + tt("im Monat")}</b></span>

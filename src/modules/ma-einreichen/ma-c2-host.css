@@ -111,6 +111,8 @@
    (« Vorschuss beantragen » coupé sur deux lignes hors du bouton) ; le bouton garde sa largeur, le texte se replie. */
 .maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden]){flex:1 1 0;min-width:0}
 .maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden])+.mx-btn{flex:none}
+/* 23.12 : au téléphone, le bouton prenait toute la place et le refus restait dans une colonne de quelques lettres ; le texte passe au-dessus, en pleine largeur */
+@media (max-width:767px){.maapp .ma-c2-hote .mx-sh-f:has(>#wferr:not([hidden])){flex-wrap:wrap}.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden]){flex:1 0 100%}.maapp .ma-c2-hote .mx-sh-f>#wferr:not([hidden])+.mx-btn{flex:1 1 100%}}
 /* MA-CSS 23.12 : la case « Arbeitsunfall » prenait la largeur et la hauteur d'un champ, son texte sortait de l'écran */
 .maapp.maapp.maapp.maapp .mx-fld label.chk{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--mx-ziel);color:var(--tinte)}
 .maapp.maapp.maapp.maapp .mx-fld label.chk>input:is([type=checkbox],[type=radio]){flex:none;width:var(--sp-5);height:var(--sp-5);min-width:var(--sp-5);min-height:var(--sp-5);padding:0;border-radius:var(--sp-1);box-shadow:none;accent-color:var(--akzent)}
