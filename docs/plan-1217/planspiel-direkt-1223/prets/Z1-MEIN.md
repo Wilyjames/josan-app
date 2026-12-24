@@ -1,5 +1,18 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
+**PRÊT · Première ouverture de la ville et de « Mein Überblick »** · `c4/h98-erste-oeffnung-app-1224` @ 9d5144ffccd16aa1db26260a06b46effb168223e · 24.12 · contient `c4/h98-naechste-1224` @ 27ec79023e6, `c4/h98-erste-oeffnung-1224` (SRV2) @ 0cc8e990558 et 7c865b7a2a0. De moi : aucune migration ; de SRV2 : 667000. Clé neuve `planspiel:vorbereiten_1224` (fiche dans docs/schalter).
+
+- **Préparer au repos** : un compte sans lecture gardée la calcule une fois, 12 s après le démarrage, sur n'importe quelle page du bureau. D'abord « Mein Überblick », puis la ville. Quelqu'un ouvre au milieu : il reprend le calcul en route.
+- **Catalogue de SRV2 reçu d'avance**, seulement pour qui la ville est ouverte.
+- **Un seul plan** : trois demandes à `plan_wochen_lesen` (15, 26 et 3 semaines) deviennent une, partie en premier.
+- **Documents** : « Mein Überblick » lit les têtes, plus la ligne entière. Avec `perf:start_lesen_1223` (Z5), la ville ne redemande que ce qui a changé. **Cette clé est à allumer** : sans elle, la liste des têtes descend en entier à chaque fois.
+- Mesuré au banc (Direction, 360 px, 0,3 s par trajet, données inventées) : ville 5,6 s sans préparation, 0,6 s avec. Pas mesuré en production.
+- **Point « première image d'abord » : essayé, pas livré.** Retenir 26 petites lectures jusqu'à ce que les autres soient là ne gagne rien (9,1 à 11,3 s avant, 9,2 à 10,5 s après, serveur ralenti exprès). La première image a besoin de presque tout, parce que le Teil `quellen` lit presque tout d'un coup. Il faudrait le couper en deux.
+- Ligne facultative pour COORD2 dans `einstieg/Direkt.jsx`, à la place de l'appel à `vorlesen` : `await (await import("../vorbereiten/stadt.js")).stadtVorbereiten({ profil, gelesen })`. La lecture d'avance se range alors aussi.
+
+**PRÊT · « wird gelesen … » ne reste plus** · `c4/h98-ueberblick-1224` @ 7c865b7a2a0ee4073c4f831607888156e7f77ecc · 24.12 · refus, réseau tombé, serveur sans réponse, relecture tombée : le nombre mesuré par l'appareil reste, un essai par minute ensuite. Dedans aussi : Material dit « für dein Profil nicht sichtbar » (8edf96d058e), le nombre ne recule plus (64f83a8e677).
+- Limite : si un autre poste a mesuré zéro « Fehlende Rechnungen », Material lit encore « nicht gelesen ». Il faudrait un signal du serveur.
+
 **PRÊT · Ordre du Chef, 19:40 : la page n'est plus encombrée** · `c4/h98-mein-platz-1223` @ a7ea80f8b1274ac980cee618c8775ee8bffb3407 · 23.12 · contient `c4/h98-zeile-1223` @ 9bdb8c6354b (Z0, avec h98-konto). Aucune migration, aucune clé nouvelle ; `zwilling:nach_planspiel_1223` éteinte : comme hier.
 
 - La liste est la page, une ligne par chose. Toucher la ligne ouvre la feuille avec l'ancienne carte entière.
