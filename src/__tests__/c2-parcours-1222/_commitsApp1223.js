@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "e1d03fdfe0e2340a1b07e1cf21bc81609f1f9288",   // MA-3 24.12 : ligne 3039, l'ordre des deux
   "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
   "785efcfa2c1fc75f9aef2011f3afd5fcb2a9647d",   // MA-3 : les fenêtres de Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter et Disposition ne disent plus 

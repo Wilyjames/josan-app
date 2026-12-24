@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T03:23:05.661Z",
+ "erzeugtAm": "2026-12-24T04:14:30.182Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -208863,7 +208863,7 @@
     "schreiber": "LohnBereich.setLohnSatz"
    },
    "definiEn": [
-    "src/modules/planspiel1215/host/plan1222/hand/index.js:45"
+    "src/modules/planspiel1215/host/plan1222/hand/index.js:46"
    ],
    "parCeQuElleAppelle": [
     "h.satz",
