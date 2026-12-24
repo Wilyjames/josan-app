@@ -14,6 +14,8 @@ import { adresseBauen } from "../../lib/navigation/adresse.js";
 export const ZIEL_EREIGNIS = "josan:modul-suchziel";
 export const ZIEL_FRIST_MS = 10000;
 export const MARKE_MS = 2600;
+/** La ligne d'une personne dans « Vertragliche Wochenstunden » : une table de l'écran « loehne », avec sa propre cible. */
+export const VERTRAG_ZIEL = "loehne.vertrag";
 
 let wartend = null;
 

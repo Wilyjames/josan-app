@@ -20,10 +20,11 @@ export const hinMelden = (el) => { try { if (el) el.dispatchEvent(new CustomEven
 
 export const STAMM_FALTEN_CSS = `.sf-ort{display:none}
 @media screen and ${SCHMAL}{
-.sec[data-sf]>.sec-h>.sf-ort{display:flex;flex:none;margin-left:auto}
+.sec[data-sf]>.sec-h>.sf-ort{display:contents}
+.sf-offen{order:2;flex:none;margin:0 var(--sp-3) var(--sp-3) auto}
 .sec[data-sf]>.sec-h{flex-wrap:wrap}.sec[data-sf]>.sec-h>.sec-t{flex:1 1 9rem;min-width:0}
 .sec[data-sf]>.sec-h>:not(.sec-n,.sec-t,.sf-ort){order:1;position:relative;z-index:1}
-.sf-knopf{display:flex;align-items:center;justify-content:center;width:var(--tap);min-height:var(--tap);margin:0;padding:0;border:0;background:none;color:var(--akzent-tx);cursor:pointer}
+.sf-knopf{display:flex;flex:none;margin:0 0 0 auto;align-items:center;justify-content:center;width:var(--tap);min-height:var(--tap);padding:0;border:0;background:none;color:var(--akzent-tx);cursor:pointer}
 .sf-knopf::before{content:"";position:absolute;inset:0}
 .sf-knopf:focus-visible{outline:none}.sf-knopf:focus-visible::before{outline:.15rem solid var(--fokus);outline-offset:-.15rem;border-radius:var(--r-m)}
 .sf-knopf>i{width:.55rem;height:.55rem;border-right:.14rem solid currentColor;border-bottom:.14rem solid currentColor;transform:translateY(-.12rem) rotate(45deg)}
@@ -40,9 +41,23 @@ const OFFEN_BLEIBT = "stamm-mitarbeiter", BUERO = "lohn.buero-personal";   // le
 /** Les sections du premier rang de l'écran : pas une section dans une autre, pas la liste des Mitarbeiter ; le Büro-Personal en plus. */
 export const abschnitte = (wurzel) => [...wurzel.querySelectorAll(".sec")].filter((s) => s.id !== OFFEN_BLEIBT && s.querySelector(":scope>.sec-h") && (s.getAttribute("data-anker") === BUERO || !(s.parentElement && s.parentElement.closest(".sec"))));
 
+/** Ce qui manque dans une section fermée (COORD4, 24.12.), lu là où l'écran le dit déjà ; rien à faire, ou pas lu : « ». */
+export function offenVon(s, ohneTyp = 0) {
+  if (s.id === "stamm-kunden") return ohneTyp ? `${ohneTyp} ${tt("ohne LNW-Typ")}` : "";
+  if (s.id === "stamm-adressen") {
+    if (!s.querySelector('[data-anker="baustellen-adressen.stand"]')) return tt("nicht gelesen");
+    const n = s.querySelectorAll('tr[data-status]:not([data-status="vollstaendig"])').length; return n ? `${n} ${tt("unvollständig")}` : "";
+  }
+  if (s.getAttribute("data-anker") === "stammdaten.was_fehlt_abschnitt") {
+    const n = s.querySelectorAll('[data-anker="stammdaten.was_fehlt.zeile"][data-stand="fehlt"]').length; return n ? `${n} ${tt(n === 1 ? "fehlt" : "fehlen")}` : "";
+  }
+  return "";
+}
+
 /** `marke` : la référence d'un élément que l'APPELANT rend (la barre de sauts). Un crochet, pas un composant enfant : les effets
  *  d'un enfant passent avant que la référence de son parent soit posée, et rien ne se repliait. Rend ce que l'appelant affiche. */
-export function useStammFalten(marke) {
+export function useStammFalten(marke, ohneTyp = 0) {
+  const typ = useRef(ohneTyp), lies = useRef(null); typ.current = ohneTyp;
   const offen = useRef(new WeakSet());
   const [koepfe, setKoepfe] = useState([]);
   const [, neu] = useState(0);
@@ -60,15 +75,18 @@ export function useStammFalten(marke) {
         const ort = document.createElement("span"); ort.className = "sf-ort no-print";
         s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", offen.current.has(s) ? "auf" : "zu"); orte.set(s, ort); anders = true;
       }
-      if (anders) setKoepfe([...orte].map(([s, ort], i) => ({ s, ort, k: `${i}-${s.id || s.getAttribute("data-anker") || ""}` })));
+      const l = [...orte].map(([s, ort], i) => ({ s, ort, k: `${i}-${s.id || s.getAttribute("data-anker") || ""}`, offen: offenVon(s, typ.current) }));
+      setKoepfe((alt) => (!anders && alt.length === l.length && alt.every((x, i) => x.offen === l[i].offen) ? alt : l));
     };
-    lesen();
+    lies.current = lesen; lesen();
     const mo = typeof MutationObserver === "function" ? new MutationObserver(lesen) : null;
     if (mo) mo.observe(wurzel, { childList: true, subtree: true });
     const mq = window.matchMedia ? window.matchMedia(SCHMAL) : null;
     if (mq && mq.addEventListener) mq.addEventListener("change", lesen);
     return () => { if (mo) mo.disconnect(); if (mq && mq.removeEventListener) mq.removeEventListener("change", lesen); for (const [s, ort] of orte) { ort.remove(); s.removeAttribute("data-sf"); } };
   }, []);
+
+  useEffect(() => { if (lies.current) lies.current(); }, [ohneTyp]);
 
   useEffect(() => {
     const wurzel = marke.current && marke.current.closest(".stamm-schirm") && marke.current.closest(".stamm-schirm").parentElement;
@@ -83,8 +101,8 @@ export function useStammFalten(marke) {
     return () => { wurzel.removeEventListener(HIN, hin); ab(); };
   }, []);
 
-  return <>{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k }) => {
+  return <>{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k, offen: fehlt }) => {
     const auf = s.getAttribute("data-sf") === "auf"; const t = s.querySelector(":scope>.sec-h>.sec-t");
-    return createPortal(<button type="button" className="sf-knopf" data-anker="stamm.falte" aria-expanded={auf} aria-label={`${(t && t.textContent) || tt("Abschnitt")} — ${tt(auf ? "Weniger" : "Mehr anzeigen")}`} onClick={() => setzen(s, !auf)}><i aria-hidden="true" /></button>, ort, k);
+    return createPortal(<><button type="button" className="sf-knopf" data-anker="stamm.falte" aria-expanded={auf} aria-label={`${(t && t.textContent) || tt("Abschnitt")}${fehlt ? ` · ${fehlt}` : ""} — ${tt(auf ? "Weniger" : "Mehr anzeigen")}`} onClick={() => setzen(s, !auf)}><i aria-hidden="true" /></button>{fehlt && !auf ? <span className="wchip amber sf-offen" data-anker="stamm.falte.offen">{fehlt}</span> : null}</>, ort, k);
   })}</>;
 }
