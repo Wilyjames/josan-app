@@ -74,7 +74,7 @@ describe("le build : scripts/pose/brotli-vorab-1221.mjs", () => {
     expect(brotliBuildAn({ [BROTLI_BUILD_SCHALTER]: "aus" }, datei)).toBe(false);
     for (const v of ["ein", "true", "AN", "1"]) expect(brotliBuildAn({ [BROTLI_BUILD_SCHALTER]: v }, path.join(tmp, "absent.json"))).toBe(false);
     expect(brotliBuildAn({}, path.join(tmp, "absent.json"))).toBe(false);
-    expect(brotliBuildAn({}, path.join(RACINE, "build-schalter.json"))).toBe(false);   // aujourd'hui : AUS
+    expect(brotliBuildAn({}, path.join(RACINE, "build-schalter.json"))).toBe(true);   // 24.12.2026 : allumée (ordre du Chef, « aucune clé ne doit être oubliée »)
   });
 });
 
@@ -153,9 +153,9 @@ describe("le câblage", () => {
   it("npm run build finit par l'étape .br", () => {
     expect(JSON.parse(lies("package.json")).scripts.build).toBe("vite build && node scripts/ocr-assets.mjs && node scripts/sw-version.mjs && node scripts/pose/brotli-vorab-1221.mjs");
   });
-  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : ASSETS_BROTLI_1221 « aus » (une fois)", (f) => {
+  it.each(["wrangler.jsonc", "wrangler.staging.jsonc"])("%s : ASSETS_BROTLI_1221 « an » depuis le 24.12.2026 (une fois)", (f) => {
     const t = lies(f);
-    expect(t).toMatch(/"ASSETS_BROTLI_1221":\s*"aus"/);
+    expect(t).toMatch(/"ASSETS_BROTLI_1221":\s*"an"/);
     expect((t.match(/"ASSETS_BROTLI_1221"/g) || []).length).toBe(1);
   });
 });
