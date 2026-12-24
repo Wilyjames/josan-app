@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-23T20:26:54.853Z",
+ "erzeugtAm": "2026-12-24T01:52:24.854Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,19 +28,19 @@
   ]
  },
  "summe": {
-  "liens": 9641,
+  "liens": 9665,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
   "gestesPorteurs": 6103,
-  "liensOuverts": 9641,
-  "liensFermes": 1006,
+  "liensOuverts": 9665,
+  "liensFermes": 1008,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 622,
   "chaines": 17,
   "portesCiteesInconnues": 54,
-  "lectures": 14210,
+  "lectures": 14208,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -561,6 +561,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -780,6 +781,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -891,6 +893,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -1048,6 +1051,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -1584,6 +1588,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -1695,6 +1700,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -13749,6 +13755,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -13860,6 +13867,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -16259,7 +16267,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -17890,6 +17902,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -17913,6 +17926,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -17936,6 +17950,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -17959,6 +17974,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -17982,6 +17998,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18005,6 +18022,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18028,6 +18046,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18051,6 +18070,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18074,6 +18094,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18097,6 +18118,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18120,6 +18142,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18143,6 +18166,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18166,6 +18190,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18189,6 +18214,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18212,6 +18238,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18235,6 +18262,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -18258,6 +18286,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -21638,6 +21667,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -23162,6 +23192,10 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
     "fuhrparkRepository.protokollAnlegen>lokal:josan.glocke.rueckzug",
@@ -24303,6 +24337,7 @@
     "notificationsRepository.zurueckziehenAlle>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -24372,6 +24407,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -25860,6 +25896,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -33140,6 +33177,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33163,6 +33201,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33186,6 +33225,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33209,6 +33249,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33232,6 +33273,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33255,6 +33297,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33278,6 +33321,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33301,6 +33345,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33324,6 +33369,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33347,6 +33393,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33370,6 +33417,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33393,6 +33441,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33416,6 +33465,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33439,6 +33489,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33462,6 +33513,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33485,6 +33537,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -33508,6 +33561,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -38079,6 +38133,7 @@
     "notificationsRepository.sendeAlle>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -38093,6 +38148,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -38790,6 +38846,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -40442,6 +40499,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -40553,6 +40611,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -41592,7 +41651,24 @@
      "tor": "koordinationRepository.faktenGesehen",
      "akteur": "gf",
      "deckt": [
-      "lien:koordinationRepository.faktenGesehen>kv:state:koordination"
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog",
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
+      "lien:koordinationRepository.faktenGesehen>kv:state:koordination",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+      "lien:koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_config",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+      "lien:koordinationRepository.faktenGesehen>tabelle:event_log",
+      "lien:koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+      "lien:koordinationRepository.faktenGesehen>tabelle:notifications",
+      "lien:koordinationRepository.faktenGesehen>tabelle:papierkorb",
+      "lien:koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+      "lien:koordinationRepository.faktenGesehen>tabelle:role_permissions",
+      "lien:koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:koordinationRepository.faktenGesehen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -41699,7 +41775,24 @@
      "tor": "koordinationRepository.faktenGesehen",
      "akteur": "gf",
      "deckt": [
-      "lien:koordinationRepository.faktenGesehen>kv:state:koordination"
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog",
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
+      "lien:koordinationRepository.faktenGesehen>kv:state:koordination",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+      "lien:koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_config",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+      "lien:koordinationRepository.faktenGesehen>tabelle:event_log",
+      "lien:koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+      "lien:koordinationRepository.faktenGesehen>tabelle:notifications",
+      "lien:koordinationRepository.faktenGesehen>tabelle:papierkorb",
+      "lien:koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+      "lien:koordinationRepository.faktenGesehen>tabelle:role_permissions",
+      "lien:koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:koordinationRepository.faktenGesehen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -48174,7 +48267,24 @@
      "tor": "koordinationRepository.faktenGesehen",
      "akteur": "mitarbeiter",
      "deckt": [
-      "lien:koordinationRepository.faktenGesehen>kv:state:koordination"
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog",
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
+      "lien:koordinationRepository.faktenGesehen>kv:state:koordination",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+      "lien:koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_config",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+      "lien:koordinationRepository.faktenGesehen>tabelle:event_log",
+      "lien:koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+      "lien:koordinationRepository.faktenGesehen>tabelle:notifications",
+      "lien:koordinationRepository.faktenGesehen>tabelle:papierkorb",
+      "lien:koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+      "lien:koordinationRepository.faktenGesehen>tabelle:role_permissions",
+      "lien:koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:koordinationRepository.faktenGesehen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -51798,6 +51908,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52323,6 +52434,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52344,6 +52456,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52365,6 +52478,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52386,6 +52500,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52407,6 +52522,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52428,6 +52544,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52449,6 +52566,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52470,6 +52588,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52503,6 +52622,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52526,6 +52646,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52549,6 +52670,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52572,6 +52694,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52595,6 +52718,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52618,6 +52742,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52641,6 +52766,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52664,6 +52790,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52687,6 +52814,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52710,6 +52838,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52733,6 +52862,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52756,6 +52886,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52779,6 +52910,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -52802,6 +52934,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -54299,6 +54432,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -57214,7 +57348,24 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
     "koordinationRepository.faktenGesehen>kv:state:koordination",
+    "koordinationRepository.faktenGesehen>kv:state:notifv2",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+    "koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoOrganisationZurueckziehen>kv:state:eventlog",
     "koordinationRepository.todoOrganisationZurueckziehen>kv:state:eventlog_stand",
     "koordinationRepository.todoOrganisationZurueckziehen>kv:state:koordination",
@@ -58326,6 +58477,7 @@
     "notationRepository.stellungnahmeStatus>tabelle:zwilling_fakten",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -58395,6 +58547,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70169,6 +70322,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70445,6 +70599,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70468,6 +70623,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70491,6 +70647,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70514,6 +70671,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70537,6 +70695,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70560,6 +70719,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70583,6 +70743,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70606,6 +70767,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70629,6 +70791,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70652,6 +70815,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70675,6 +70839,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70698,6 +70863,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70721,6 +70887,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70744,6 +70911,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -70767,6 +70935,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -75912,6 +76081,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -76994,6 +77164,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -87977,6 +88148,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88000,6 +88172,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88023,6 +88196,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88046,6 +88220,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88069,6 +88244,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88092,6 +88268,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88115,6 +88292,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88138,6 +88316,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88161,6 +88340,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88184,6 +88364,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88207,6 +88388,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88230,6 +88412,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -88253,6 +88436,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -90153,6 +90337,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -94344,6 +94529,7 @@
     "notificationsRepository.sendeAlle>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -94381,6 +94567,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97151,6 +97338,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97174,6 +97362,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97197,6 +97386,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97220,6 +97410,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97243,6 +97434,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97266,6 +97458,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97289,6 +97482,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97312,6 +97506,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -97335,6 +97530,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -99535,6 +99731,7 @@
     "nichtkonformitaetenRepository.wirksamkeitPruefen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -100015,6 +100212,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -100337,6 +100535,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -100542,6 +100741,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -100748,6 +100948,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -100973,6 +101174,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -103329,6 +103531,7 @@
       "lien:fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:notifv2",
       "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:notifv2",
       "lien:fuhrparkRepository.loeschen>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:fuhrparkRepository.panneMelden>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
@@ -103353,6 +103556,7 @@
       "lien:koordinationRepository.entscheidungSchliessen>kv:state:notifv2",
       "lien:koordinationRepository.entscheidungVertagen>kv:state:notifv2",
       "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
       "lien:koordinationRepository.todoLoeschen>kv:state:notifv2",
       "lien:koordinationRepository.todoOrganisation>kv:state:notifv2",
       "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:notifv2",
@@ -103652,6 +103856,7 @@
       "lien:fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:notifv2",
       "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:notifv2",
       "lien:fuhrparkRepository.loeschen>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:fuhrparkRepository.panneMelden>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
@@ -103676,6 +103881,7 @@
       "lien:koordinationRepository.entscheidungSchliessen>kv:state:notifv2",
       "lien:koordinationRepository.entscheidungVertagen>kv:state:notifv2",
       "lien:koordinationRepository.entscheidungZuruecknehmen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
       "lien:koordinationRepository.todoLoeschen>kv:state:notifv2",
       "lien:koordinationRepository.todoOrganisation>kv:state:notifv2",
       "lien:koordinationRepository.todoOrganisationAkzeptieren>kv:state:notifv2",
@@ -104636,6 +104842,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -104888,6 +105095,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105130,6 +105338,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105153,6 +105362,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105176,6 +105386,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105199,6 +105410,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105222,6 +105434,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105245,6 +105458,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105266,6 +105480,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105289,6 +105504,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105615,6 +105831,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -105731,6 +105948,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -107135,6 +107353,7 @@
     "kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
     "kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
     "kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+    "kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
     "kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
     "kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
     "kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -107583,6 +107802,7 @@
     "notationRepository.bewertungHinzufuegen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -108122,6 +108342,7 @@
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:notifv2",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
     "fuhrparkRepository.panneMelden>kv:state:fuhrpark",
     "fuhrparkRepository.panneMelden>kv:state:notifv2",
     "fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
@@ -108195,6 +108416,7 @@
     "koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
     "koordinationRepository.entscheidungZuruecknehmen>kv:state:notifv2",
     "koordinationRepository.faktenGesehen>kv:state:koordination",
+    "koordinationRepository.faktenGesehen>kv:state:notifv2",
     "koordinationRepository.todoLoeschen>kv:state:koordination",
     "koordinationRepository.todoLoeschen>kv:state:notifv2",
     "koordinationRepository.todoNachricht>kv:state:koordination",
@@ -109069,6 +109291,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -117469,6 +117692,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117490,6 +117714,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117511,6 +117736,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117532,6 +117758,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117553,6 +117780,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117574,6 +117802,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117595,6 +117824,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117616,6 +117846,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117637,6 +117868,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117658,6 +117890,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117679,6 +117912,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117700,6 +117934,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117721,6 +117956,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -117742,6 +117978,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -123784,6 +124021,7 @@
     "notationRepository.stellungnahmeSpeichern>tabelle:zwilling_fakten",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -123799,6 +124037,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -125536,6 +125775,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -125633,6 +125873,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -126571,6 +126812,7 @@
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
       "lien:kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+      "lien:kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
       "lien:kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
       "lien:kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
       "lien:kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -126933,6 +127175,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -127044,6 +127287,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -128435,7 +128679,24 @@
      "tor": "koordinationRepository.faktenGesehen",
      "akteur": "gf",
      "deckt": [
-      "lien:koordinationRepository.faktenGesehen>kv:state:koordination"
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog",
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
+      "lien:koordinationRepository.faktenGesehen>kv:state:koordination",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+      "lien:koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_config",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+      "lien:koordinationRepository.faktenGesehen>tabelle:event_log",
+      "lien:koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+      "lien:koordinationRepository.faktenGesehen>tabelle:notifications",
+      "lien:koordinationRepository.faktenGesehen>tabelle:papierkorb",
+      "lien:koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+      "lien:koordinationRepository.faktenGesehen>tabelle:role_permissions",
+      "lien:koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:koordinationRepository.faktenGesehen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -136304,6 +136565,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -136325,6 +136587,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -136346,6 +136609,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -136367,6 +136631,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -136388,6 +136653,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -136409,6 +136675,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -139733,6 +140000,7 @@
     "kettenRepository.schrittZurueckziehen>lokal:josan.glocke.rueckzug",
     "kettenRepository.schrittZurueckziehen>lokal:josan.glocke.warteschlange",
     "kettenRepository.schrittZurueckziehen>lokal:v2:boot_auto_neu_laden",
+    "kettenRepository.schrittZurueckziehen>lokal:v2:planung:rejeu_offen",
     "kettenRepository.schrittZurueckziehen>lokal:v2:schalter_gemerkt",
     "kettenRepository.schrittZurueckziehen>lokal:verlauf:offen",
     "kettenRepository.schrittZurueckziehen>tabelle:app_config",
@@ -140070,7 +140338,24 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
     "koordinationRepository.faktenGesehen>kv:state:koordination",
+    "koordinationRepository.faktenGesehen>kv:state:notifv2",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+    "koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>kv:state:eventlog",
     "koordinationRepository.todoLoeschen>kv:state:eventlog_stand",
     "koordinationRepository.todoLoeschen>kv:state:koordination",
@@ -141661,6 +141946,7 @@
     "notificationsRepository.zurueckziehenAlle>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -141730,6 +142016,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -143486,6 +143773,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145286,6 +145574,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145307,6 +145596,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145328,6 +145618,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145349,6 +145640,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145370,6 +145662,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145391,6 +145684,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145412,6 +145706,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145433,6 +145728,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145454,6 +145750,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145475,6 +145772,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145496,6 +145794,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145517,6 +145816,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145538,6 +145838,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145559,6 +145860,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -145580,6 +145882,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -148160,6 +148463,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150727,6 +151031,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150748,6 +151053,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150769,6 +151075,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150790,6 +151097,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150811,6 +151119,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150832,6 +151141,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150853,6 +151163,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150874,6 +151185,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150895,6 +151207,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150916,6 +151229,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150937,6 +151251,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150958,6 +151273,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -150979,6 +151295,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -151000,6 +151317,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -151021,6 +151339,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -154006,6 +154325,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -154747,7 +155067,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -154789,7 +155113,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "gf",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -157557,6 +157885,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -157578,6 +157907,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -159003,6 +159333,10 @@
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
     "fuhrparkRepository.protokollAnlegen>lokal:josan.glocke.rueckzug",
@@ -159298,6 +159632,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -160771,6 +161106,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -162041,7 +162377,24 @@
      "tor": "koordinationRepository.faktenGesehen",
      "akteur": "teamleiter",
      "deckt": [
-      "lien:koordinationRepository.faktenGesehen>kv:state:koordination"
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog",
+      "lien:koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
+      "lien:koordinationRepository.faktenGesehen>kv:state:koordination",
+      "lien:koordinationRepository.faktenGesehen>kv:state:notifv2",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+      "lien:koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+      "lien:koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_config",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state",
+      "lien:koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+      "lien:koordinationRepository.faktenGesehen>tabelle:event_log",
+      "lien:koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+      "lien:koordinationRepository.faktenGesehen>tabelle:notifications",
+      "lien:koordinationRepository.faktenGesehen>tabelle:papierkorb",
+      "lien:koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+      "lien:koordinationRepository.faktenGesehen>tabelle:role_permissions",
+      "lien:koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+      "lien:koordinationRepository.faktenGesehen>tabelle:zwilling_fakten"
      ]
     },
     {
@@ -162830,6 +163183,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162851,6 +163205,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162872,6 +163227,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162893,6 +163249,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162914,6 +163271,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162935,6 +163293,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162956,6 +163315,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162977,6 +163337,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -162998,6 +163359,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -163019,6 +163381,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -163040,6 +163403,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -165134,7 +165498,24 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog",
+    "koordinationRepository.faktenGesehen>kv:state:eventlog_stand",
     "koordinationRepository.faktenGesehen>kv:state:koordination",
+    "koordinationRepository.faktenGesehen>kv:state:notifv2",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.rueckzug",
+    "koordinationRepository.faktenGesehen>lokal:josan.glocke.warteschlange",
+    "koordinationRepository.faktenGesehen>lokal:verlauf:offen",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>kv:state:eventlog",
     "koordinationRepository.todoLoeschen>kv:state:eventlog_stand",
     "koordinationRepository.todoLoeschen>kv:state:koordination",
@@ -165523,6 +165904,7 @@
     "notationRepository.bewertungHinzufuegen>tabelle:zwilling_fakten",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -165537,6 +165919,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -166031,6 +166414,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -167547,6 +167931,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167568,6 +167953,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167589,6 +167975,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167610,6 +167997,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167631,6 +168019,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167652,6 +168041,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167673,6 +168063,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167694,6 +168085,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167715,6 +168107,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167736,6 +168129,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167757,6 +168151,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167778,6 +168173,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167799,6 +168195,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -167820,6 +168217,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -170015,6 +170413,7 @@
     "notificationsRepository.zurueckziehenAlle>tabelle:notifications",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -170029,6 +170428,7 @@
     "planungRepository.planKonfliktWahlSetzen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -172838,6 +173238,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -172957,6 +173358,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -173029,6 +173431,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -173492,6 +173895,7 @@
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+      "lien:planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
       "lien:planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -174357,6 +174761,7 @@
     "notificationsRepository.sendeAlle>tabelle:notifications",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -176323,6 +176728,7 @@
      "deckt": [
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
       "lien:planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+      "lien:planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
       "lien:planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
       "lien:planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -177179,6 +177585,7 @@
     "nichtkonformitaetenRepository.schliessen>tabelle:zwilling_fakten",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog_stand",
+    "planungRepository.planKonfliktWahlSetzen>lokal:v2:planung:rejeu_offen",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_config",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -183106,7 +183513,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -183456,6 +183867,10 @@
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:tagesbericht_netz_vorschlaege",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:zwilling_fakten",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
     "lohnRepository.freigabeZuruecknehmen>kv:state:eventlog",
     "lohnRepository.freigabeZuruecknehmen>kv:state:eventlog_stand",
@@ -183711,6 +184126,7 @@
     "durchfuehrungRepository.setzen>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -183904,6 +184320,7 @@
    "liens": [
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -184407,6 +184824,7 @@
     "planungRepository.writeWeek>tabelle:zwilling_fakten",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -184561,6 +184979,7 @@
     "planungRepository.writeIndex>kv:plan:index",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -184931,6 +185350,7 @@
    "liens": [
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog_stand",
+    "planungRepository.writeWeekZusammengefuehrt>lokal:v2:planung:rejeu_offen",
     "planungRepository.writeWeekZusammengefuehrt>lokal:verlauf:offen",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_config",
     "planungRepository.writeWeekZusammengefuehrt>tabelle:app_state",
@@ -187905,6 +188325,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -188264,6 +188685,17 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>tabelle:app_config",
     "koordinationRepository.todoLoeschen>tabelle:app_state",
     "koordinationRepository.todoLoeschen>tabelle:app_state_eigen_spec",
@@ -192175,13 +192607,18 @@
     "AUSFALL_REGELN.includes",
     "LNW_TYPEN.includes",
     "PERIODIZITAETEN.includes",
+    "erstNachAntwort",
     "gross",
     "kundeSetzen",
     "melde",
     "normKundenStamm",
     "normUezAb",
-    "refusKunde",
-    "txt"
+    "refusKunde"
+   ],
+   "liensParCeQuElleAppelle": [
+    "backup.dashboardsZuruecksetzen>kv:state:msgs",
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (KundenStammdaten.speichern), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -192234,7 +192671,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2071"
+    "src/modules/lohn/components/LohnBereich.jsx:2056"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -192267,7 +192704,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2001"
+    "src/modules/lohn/components/LohnBereich.jsx:1986"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -192305,7 +192742,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1986"
+    "src/modules/lohn/components/LohnBereich.jsx:1971"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",
@@ -194263,6 +194700,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -194622,6 +195060,17 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>tabelle:app_config",
     "koordinationRepository.todoLoeschen>tabelle:app_state",
     "koordinationRepository.todoLoeschen>tabelle:app_state_eigen_spec",
@@ -200210,6 +200659,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -200569,6 +201019,17 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>tabelle:app_config",
     "koordinationRepository.todoLoeschen>tabelle:app_state",
     "koordinationRepository.todoLoeschen>tabelle:app_state_eigen_spec",
@@ -204433,6 +204894,7 @@
     "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
     "fuhrparkRepository.fahrzeugAnfrageStellen>tabelle:notifications",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:notifications",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:notifications",
     "fuhrparkRepository.panneStatusSetzen>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
@@ -204469,6 +204931,7 @@
     "koordinationRepository.entscheidungSchliessen>tabelle:notifications",
     "koordinationRepository.entscheidungVertagen>tabelle:notifications",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
     "koordinationRepository.todoLoeschen>tabelle:notifications",
     "koordinationRepository.todoNachricht>tabelle:notifications",
     "koordinationRepository.todoOrganisation>tabelle:notifications",
@@ -205008,6 +205471,7 @@
     "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
     "fuhrparkRepository.fahrzeugAnfrageStellen>tabelle:notifications",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:notifications",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:notifications",
     "fuhrparkRepository.panneStatusSetzen>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
@@ -205044,6 +205508,7 @@
     "koordinationRepository.entscheidungSchliessen>tabelle:notifications",
     "koordinationRepository.entscheidungVertagen>tabelle:notifications",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
     "koordinationRepository.todoLoeschen>tabelle:notifications",
     "koordinationRepository.todoNachricht>tabelle:notifications",
     "koordinationRepository.todoOrganisation>tabelle:notifications",
@@ -207563,6 +208028,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -207922,6 +208388,17 @@
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:role_permissions",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:tagesbericht_netz_vorschlaege",
     "koordinationRepository.entscheidungZuruecknehmen>tabelle:zwilling_fakten",
+    "koordinationRepository.faktenGesehen>tabelle:app_config",
+    "koordinationRepository.faktenGesehen>tabelle:app_state",
+    "koordinationRepository.faktenGesehen>tabelle:app_state_eigen_spec",
+    "koordinationRepository.faktenGesehen>tabelle:event_log",
+    "koordinationRepository.faktenGesehen>tabelle:kv_dateien_stand",
+    "koordinationRepository.faktenGesehen>tabelle:notifications",
+    "koordinationRepository.faktenGesehen>tabelle:papierkorb",
+    "koordinationRepository.faktenGesehen>tabelle:rechte_katalog",
+    "koordinationRepository.faktenGesehen>tabelle:role_permissions",
+    "koordinationRepository.faktenGesehen>tabelle:tagesbericht_netz_vorschlaege",
+    "koordinationRepository.faktenGesehen>tabelle:zwilling_fakten",
     "koordinationRepository.todoLoeschen>tabelle:app_config",
     "koordinationRepository.todoLoeschen>tabelle:app_state",
     "koordinationRepository.todoLoeschen>tabelle:app_state_eigen_spec",
@@ -211615,7 +212092,7 @@
    ],
    "orte": [
     "src/lib/storage.js:824",
-    "src/modules/material/repository.js:3231"
+    "src/modules/material/repository.js:3232"
    ],
    "liensDuMemeFait": [
     "backup.adminProtokolleLoeschen>kv:state:material",
