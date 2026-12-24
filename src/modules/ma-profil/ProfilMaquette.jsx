@@ -38,7 +38,7 @@ import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrech
 import { meineDokumente, DOK_UNLESBAR } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
 import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
-import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js"; import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from "./profilWarten.js";   // MA-TELEFON 23.12 : sans réseau, les deux attendent
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js"; import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from "./profilWarten.js"; import { lange } from "./langeListe.jsx";   // MA-TELEFON 23.12 : sans réseau, les deux attendent
 import { notificationsRepository } from "../notifications/repository.js";
 import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
@@ -125,9 +125,6 @@ const Kopf = ({ n, t, sub }) => (
 //  carte jette, on reste AUS — le profil ne tombe pas à cause d'une clé.
 //  Fiche : docs/schalter/ma-profil-p57a.md
 // ============================================================
-
-/** Plus de quatre lignes : une boîte qui défile (styles/listenBox1224.js) ; le titre reste au-dessus, le formulaire juste en dessous. Une liste courte ne change pas. */
-const lange = (zeilen) => (zeilen.length > 4 ? <div className="mx-pfs-liste">{zeilen}</div> : zeilen);
 
 export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, onAntrag = null, onTeam = null, unterschriften = null}) {
   const ui = uiRoh || {};
