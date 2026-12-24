@@ -8,7 +8,28 @@ const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], T
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
+const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [
+  // Über das Ganze (leser/ueberblick.js) : der Tag ist ein Tag, nie ein Name
+  B(`(?:ist|sind|haben wir)(?: das| die)?(?: für)?${ZEIT}(?: schon| denn| wirklich| auch)*(?: alles| alle schichten| wir)(?: schon| denn| wirklich)* (?:bereit|fertig|vorbereitet|startklar|gut vorbereitet|geplant|komplett|ok|okay|in ordnung)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
+  B(`(?:ist|sind)(?: alles| wir)(?: schon)?(?: für)?${ZEIT}(?: schon)? (?:bereit|fertig|vorbereitet|startklar)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
+  B(`was fehlt(?: uns)?(?: noch)?(?: alles)?(?: für)? (heute|morgen|übermorgen|diese woche|nächste woche|am \\S+)(?: noch)?`, Z("plan-f28", "$1"), ["teamleiter", "einsatzleiter", "chefin", "master"]),
+  B(`(?:haben|sind) wir${ZEIT}(?: noch| überhaupt| auch)* genug (${LEUTE}|personal|${FU})${ZEIT}(?: für alles| frei| da)?`, Z("plan-f29", "$1$3 $2")),
+  B(`(?:reichen|reicht|langen|langt)(?: uns)?${ZEIT}(?: unsere| die| das| unser)? (${LEUTE}|personal|${FU})${ZEIT}(?: aus| noch| für alles)*${ZEIT}`, Z("plan-f29", "$1$3$4 $2")),
+  B(`(?!können wir einen auftrag annehmen$)(?:können|könnten|schaffen|dürfen|sollen|sollten) wir${ZEIT}(?: noch| überhaupt| auch)*(?: für)?${ZEIT}(?: noch)? (?:einen|einen neuen|neue|weitere|einen weiteren|mehr|eine|eine neue|eine weitere|ein) (?:auftrag|aufträge|baustelle|baustellen|projekt|schicht)${ZEIT}(?: noch)?(?: annehmen| übernehmen| machen| schaffen| zusagen| nehmen)?${ZEIT}`, Z("plan-f29", "$1$2$3$4 auftrag annehmen")),
+  B(`haben wir${ZEIT}(?: noch)* (?:kapazität|kapazitäten|luft|platz)(?: frei)?(?: für (?:einen|einen neuen|neue|weitere|mehr) (?:auftrag|aufträge))?${ZEIT}`, Z("plan-f29", "$1$2 auftrag annehmen")),
+  B(`wer (?:arbeitet|schafft|ackert|macht|hat)${ZEIT}(?: denn| hier| bei uns)? (?:zu viel|zu lange?|zu viele stunden|zu viele schichten|zu viel gearbeitet)${ZEIT}(?: gearbeitet| geplant| im plan)?`, Z("plan-f30", "$1$2")),
+  B(`(?:wer|welcher mitarbeiter|welche (?:leute|mitarbeiter)) (?:ist|sind)${ZEIT} (?:überlastet|überplant|zu viel eingeplant|zu oft eingeplant|zu viel eingeteilt)${ZEIT}`, Z("plan-f30", "$1$2")),
+  P(`arbeitet (.+?)${ZEIT} zu (?:viel|lange?)${ZEIT}`, Z("plan-f30", "〔$1〕$2$3"), 1),
+  B(`(?:welche[rs]?|bei welche[rm]) (kunden?|auftraggeber|baustellen?) (?:macht|machen|hat|haben|gibt es|läuft es|bereitet|sind)(?: uns| wir)?${ZEIT}(?: denn| gerade| zurzeit| am)*(?: die)? (?:meisten|größten|viele|am meisten|meiste)? ?(?:probleme?|ärger|sorgen|schwierigkeiten|schlecht|schlechtesten|nicht gut)${ZEIT}`, Z("plan-f31", "$1 $2$3")),
+  B(`(?:mit|bei|auf) (?:welchem|welcher) (kunden|auftraggeber|baustelle) (?:gibt es|haben wir|läuft es|läufts|ist es)${ZEIT}(?: gerade| zurzeit| denn)*(?: am| die)? ?(?:meisten |größten |viele |viel )?(?:probleme?|ärger|sorgen|schwierigkeiten|schlecht|schlechtesten|nicht gut|schwierig)${ZEIT}`, Z("plan-f31", "$1 $2$3")),
+  B(`(?:ist|sind|klappt|geht) (?:die |unsere |alle )?(?:schichten|schicht|das|der plan|einsätze|einsatz)${ZEIT}(?: so| denn| wirklich)*(?: möglich| machbar| zu schaffen| durchführbar| abgesichert| gesichert| besetzt und bereit)`, Z("plan-f28", "$1"), GANZ),
+  // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
+  B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),
+  B(`(?:sind|ist)(?: schon| jetzt)*(?: alle| der| die)? ${NACHWEIS}(?: aus| von| der| für)*${ZEIT}(?: aus| von)?((?: kw ?\\d+)?)(?: schon| alle)*(?: vom| von den| durch den| durch die)?(?: kunden?)? (?:unterschrieben|unterzeichnet)`, Z("ln-f9", "$1$2")),
+  B(`(?:zeig(?: mir)? |wo ist |gib mir )?(?:den |der |die )?${NACHWEIS} (?:vom|von)(?: letzten)? (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?: (?:für|von|auf|in) (.+))?`, Z("ln-f4", "am letzten $1 〔$2〕")),
+  B("(?:welche|was für|gibt es|wie viele) (?:dateien|dokumente|scans|unterlagen|dateien im datencenter) (?:sind|ist|haben|die)?(?: noch)?(?: nicht| keiner?| ohne)(?: sind)? ?(?:zugeordnet|baustelle zugeordnet|zuordnung|sortiert|eingeordnet)(?: sind)?", Z("dok-f6")),
+  B(`(?:was|welche (?:dateien|dokumente|scans)|wie viele (?:dateien|dokumente|scans)) (?:wurden?|ist|sind|haben wir|kam|kamen)${ZEIT}(?: alles| neu)* (?:hochgeladen|abgelegt|reingestellt|gescannt|dazugekommen|hinzugekommen)(?: worden)?`, Z("dok-f7", "$1")),
   // Teamleiter
   P(`(?:kann|könnte|darf|soll) (.+?)${ZEIT} (?:arbeiten|kommen|einspringen|eingeplant werden)`, Z("plan-f17", "〔$1〕$2"), 1),
   P(`ist (.+?)${ZEIT}(?: schon| noch| wieder)? (?:auf (?:der|einer) baustelle|auf (?:der )?arbeit|im dienst|eingeteilt)${ZEIT}`, Z("plan-f17", "〔$1〕$2$3"), 1),
