@@ -373,18 +373,18 @@ export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {},
 /**
  * Ce que l'historique dit d'un Soll (parts 0..1, les plus récentes à la fin) :
  *   erreichbar  : la médiane des meilleures (4 au plus) des 12 dernières semaines (historienSoll), null sans 2 semaines ; `wochen` dit combien ;
- *   gehalten    : le Soll tenu les 4 dernières semaines → proposition de resserrer (vers l'atteignable, au plus +2 points) ;
- *   nieErreicht : 8 semaines ou plus, jamais atteint → signal.
+ *   gehalten    : le Soll tenu les dernières semaines (4 au plus, dès 2 ; `gehaltenWochen` dit combien) → proposition de resserrer (au plus +2 points) ;
+ *   nieErreicht : dès 2 semaines, jamais atteint → signal (`wochen` dit combien). JUMEAU-3 24.12.2026, décision COORD 18:21.
  */
 export function sollBewertung(werte = [], soll) {
   const w = (Array.isArray(werte) ? werte : []).map(num).filter((x) => x != null).slice(-12);
   const erreichbar = historienSoll(w);
   const s = num(soll);
-  const gehalten = s != null && w.length >= 4 && w.slice(-4).every((x) => x >= s);
-  const nieErreicht = s != null && w.length >= 8 && w.every((x) => x < s);
+  const k = Math.min(4, w.length), gehalten = s != null && w.length >= 2 && w.slice(-k).every((x) => x >= s);
+  const nieErreicht = s != null && w.length >= 2 && w.every((x) => x < s);
   let vorschlag = null;
   if (gehalten && erreichbar != null && erreichbar > s) vorschlag = Math.round(Math.min(1, erreichbar, s + 0.02) * 10000) / 10000;
-  return { erreichbar, gehalten, nieErreicht, vorschlag, wochen: w.length };
+  return { erreichbar, gehalten, nieErreicht, vorschlag, wochen: w.length, gehaltenWochen: gehalten ? k : 0 };
 }
 
 /**
