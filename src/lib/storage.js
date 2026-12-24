@@ -204,7 +204,7 @@ const SPIEGELSTAND=(k)=>"spiegelstand:"+k;
 const spiegelStandMerken=(k,erw)=>{
   if(SPIEGEL_AUS(k)||!erw||typeof erw!=="object")return;
   try{localStorage.setItem(SPIEGELSTAND(k),
-    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v}));}catch{/* quota plein → tant pis */}
+    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v,am:Date.now()}));}catch{/* quota plein → tant pis */}
 };
 /** La version que portait le dernier état LU ou ÉCRIT avec succès sur cet
  *  appareil — `null` quand cette clef n'a jamais abouti ici. */
@@ -505,7 +505,7 @@ const ohneNetzJetzt=()=>(typeof navigator!=="undefined"&&navigator.onLine===fals
  *  distingue pas « absent » de « injoignable ». Ici : `{ wert, gefallen }` — `wert` est exactement ce que `sGet`
  *  rend ; `gefallen` vaut `null` (lue au serveur, ou démo / poste seul), `"netz"` (lecture tombée : `wert` est le
  *  miroir ou le repli) ou `"sitzung"` (session morte). Banc : src/__tests__/l-storage-1111/f27-sget-stand-sagt-gefallen.test.js */
-export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}function kopieDa(key){try{return MEM[key]!=null||ausstandWert(key)!=null||spiegelLesen(key,undefined)!=null;}catch{return false;}}   // MA-1 24.12 : la lecture tombée dit s'il reste une copie sur l'appareil (sans copie, l'écran ne montre que le repli)
+export async function sGetStand(rohKey,fb){const aus={gefallen:null};const wert=await sGet(rohKey,fb,aus);return{wert,gefallen:aus.gefallen};}/** MA-1 24.12 : l'heure du dernier échange réussi (lu ou écrit) de cette clé sur cet appareil, en ms ; `null` si inconnue. */export function kopieVom(rohKey){const key=echteKey(rohKey);if(SPIEGEL_AUS(key))return null;try{const o=JSON.parse(localStorage.getItem(SPIEGELSTAND(key))||"null");return o&&Number.isFinite(o.am)?o.am:null;}catch{return null;}}function kopieDa(key){try{return MEM[key]!=null||ausstandWert(key)!=null||spiegelLesen(key,undefined)!=null;}catch{return false;}}   // MA-1 24.12 : la lecture tombée dit s'il reste une copie sur l'appareil (sans copie, l'écran ne montre que le repli)
 // ============================================================
 //  26.10.2026 · PERF WP3 — LIRE PLUSIEURS CLEFS NOMMÉES D'UN COUP.
 //
