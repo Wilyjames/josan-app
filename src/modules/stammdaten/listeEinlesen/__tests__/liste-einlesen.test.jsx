@@ -17,7 +17,7 @@ import { standardSatz } from "../../../standardwerte/katalog.js";
 import { heuteIso } from "../../../../lib/dates.js";
 import { listeLesen, mappeAusDatei, tagLesen, zahlLesen } from "../lesen.js";
 import { listePruefen } from "../pruefen.js";
-import { blattSchreiben, INZWISCHEN, umkehren } from "../schreiben.js";
+import { blattSchreiben, INZWISCHEN, NICHT_ANGENOMMEN, umkehren } from "../schreiben.js"; import { portale as echtePortale } from "../tueren.js";
 import { darfBlatt, listeEinlesenAn, LISTE_SCHALTER } from "../schalter.js";
 import ListeEinlesen from "../ListeEinlesen.jsx";
 
@@ -133,6 +133,14 @@ it("wer inzwischen geändert hat, behält recht ; was der Server still weglässt
   expect(ma.find((x) => x.id.endsWith("Eintritt")).grund).toBe(INZWISCHEN); expect(sd.mitarbeiter[0].eintritt).toBe("2020-01-01"); expect(fz[0].grund).toBe(INZWISCHEN); expect(fz[1].ok).toBe(true);
   const taub = { ...p, mutiereStammdaten: async (fn) => { fn(sd); return sd; } }, bs = await blattSchreiben(je(l, "baustellen").filter((a) => a.tat), taub);
   expect(bs.map((x) => x.ok)).toEqual([false, false]);
+});
+
+it("die echte Tür liest nach dem Ja neu : Vertrag und Stunden, die der Server für dieses Profil weglässt, heißen nicht übernommen und stehen nicht im Verlauf", async () => {
+  const l = await pruefe(), echt = await echtePortale({ drole: "verwaltung", heute: HEUTE });
+  const p = { ...(await P()), stammdatenLesen: echt.stammdatenLesen, mutiereStammdaten: async (fn) => { const alles = fn(sd), { vertragsWochenstunden, ...rest } = alles; void vertragsWochenstunden; await sSet("app:stammdaten", { ...rest, mitarbeiter: rest.mitarbeiter.map(({ vertrag, ...m }) => (void vertrag, m)) }); return alles; } };   // comme l'app : la mutation rend ce qu'elle a envoyé
+  const r = await blattSchreiben(je(l, "mitarbeiter").filter((a) => a.tat && a.feld !== "Funktion"), p);
+  expect(r.map((x) => [x.id.split(".").pop(), x.ok])).toEqual([["Eintritt", true], ["Vertragsart", false], ["Stunden je Woche", false], ["DATEV-Nummer", true]]); expect(r[1].grund).toBe(NICHT_ANGENOMMEN);
+  expect(spuren.map((x) => x.aktion).sort()).toEqual(["datev_personalnr_geaendert", "mitarbeiter_geaendert"]);
 });
 
 it("wer Ja sagen darf, je Blatt ; die Schalter-Fiche: AUS = nicht da", () => {
