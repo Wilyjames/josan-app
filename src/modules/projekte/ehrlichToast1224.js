@@ -9,7 +9,7 @@ import { MEHRLEISTUNG_KEY } from "./nachtragTerrain.js";
 
 export const PROJEKTE_SCHLUESSEL = Object.freeze([PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, MEHRLEISTUNG_KEY]);
 /** Kontrollbogen, QM-Freigabe, Nichtkonformitäten : les clés que la carte « Kontrolle » écrit. */
-export const KONTROLLE_SCHLUESSEL = Object.freeze(["state:dokumente", "state:qm_freigaben", "state:nichtkonformitaeten"]);
+export const KONTROLLE_SCHLUESSEL = Object.freeze(["dokumente", "qm_freigaben", "nichtkonformitaeten"].map((k) => `state:${k}`));   // composées : ce module ne LIT pas ces clés (echtzeit-karte.mjs)
 /** Les phrases sans écriture : elles restent vraies pendant la panne. */
 export const NUR_GESAGT = Object.freeze(["PDF exportiert", "Keine Änderung", "Keine Änderung — dieser Nachweis ist schon beigefügt."]);
 
