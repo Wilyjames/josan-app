@@ -138,3 +138,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224008000 | verlauf_direkt_schnell_1224 (`verlauf_direkt_verdeckt` : les lignes sans montant ni personne répondent tout de suite ; même réponse) | Z1 |
 
 **Prochain libre : 20261224008100**
+
+| 20261224008100 | auftrag_typ_mit_regel_1224 (ordres « Dokumenttyp in den Papierkorb » ouverts : retirés par le système ; l'app rouvre les vrais) | Z2 |
+
+**Prochain libre : 20261224008200**
