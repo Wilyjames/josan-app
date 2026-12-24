@@ -8,10 +8,9 @@ const welt = () => {
   const rufe = [];
   const porte = {
     darf: (profile) => profile.includes("chefin"),
-    stammdaten: async () => ({ baustellenAdr: { "Übung Nord": "Musterweg 1, 12345 Musterstadt" }, mitarbeiter: [{ id: "m1", start: "Beispielallee 2, 54321 Beispielhausen" }, { id: "m2" }] }),
+    stammdaten: async () => ({ baustellenAdr: { "Übung Nord": "Musterweg 1, 12345 Musterstadt" }, mitarbeiter: [{ id: "m1", start: "Beispielallee 2, 54321 Beispielhausen" }, { id: "m2" }, { id: "m3", start: "Probeweg 3, 11111 Probeheim" }] }),
     wochen: async () => [{ monday: "2026-12-21" }],
     einsaetze: () => [{ baustelle: "Übung Nord", maId: "m1" }, { baustelle: "Übung Nord", maId: "m2" }, { baustelle: "Ohne Adresse", maId: "m1" }],
-    personenDer: (name, { einsaetze, mitarbeiter }) => { const da = new Set(einsaetze.filter((e) => e.baustelle === name).map((e) => e.maId)), l = mitarbeiter.filter((m) => da.has(m.id)); return { mit: l.filter((m) => m.start), ohne: l.filter((m) => !m.start).length }; },
     adresse: (buch, name) => buch[name] || "",
     werkzeug: async () => ({ name: "T" }),
     messen: async (o) => { rufe.push(o); return { gemessen: 1, geschaetzt: 0, unbekannt: 0, offen: 0 }; },
@@ -29,13 +28,13 @@ describe("planspielFassung · direkt · wegeMessen1224", () => {
     expect(rufe).toEqual([]);
   });
 
-  it("clé allumée : chaque Baustelle planifiée qui a une adresse est mesurée pour les personnes qui ont une adresse de départ", async () => {
+  it("clé allumée : chaque Baustelle planifiée qui a une adresse est mesurée pour toutes les personnes qui ont une adresse de départ", async () => {
     const { porte, rufe } = welt();
     const b = await wegeMessenAnstossen({ profile: ["chefin"], an, porte });
     expect(b).toEqual({ orte: 1, gemessen: 1, geschaetzt: 0, unbekannt: 0, offen: 0 });
     expect(rufe).toHaveLength(1);
     expect(rufe[0].adresse).toBe("Musterweg 1, 12345 Musterstadt");
-    expect(rufe[0].personen.map((p) => p.id)).toEqual(["m1"]);
+    expect(rufe[0].personen.map((p) => p.id)).toEqual(["m1", "m3"]);   // m3 n'y est pas planifiée : elle peut remplacer
   });
 
   it("sans le droit d'écrire le Wochenplan : rien n'est mesuré", async () => {

@@ -1,7 +1,7 @@
 // JUMEAU-1 · 24.12.2026 (N8, ordre du Chef de 16:19) — LA VILLE MESURE ELLE-MÊME LES DISTANCES QUI MANQUENT.
 // Avant : sans Tankanfrage et sans case dans la matrice du Wochenplan, la ville disait « Fahrzeit nicht gelesen » alors que l'app a les deux adresses.
 // Maintenant : après une lecture, pour chaque personne planifiée et sa Baustelle, la distance se mesure par LA MÊME PORTE que le Wochenplan
-// (« Matrix füllen ») et que l'adresse confirmée (stammdaten/adressEntfernungen.js) : une par seconde, écrite dans la matrice des distances,
+// (« Matrix füllen », toutes les personnes vers les Baustellen planifiées) et que l'adresse confirmée (stammdaten/adressEntfernungen.js) : une par seconde, écrite dans la matrice des distances,
 // donc lue ensuite par la ville, le Wochenplan et Josan. Seulement pour qui a déjà le droit d'écrire le Wochenplan ; sinon rien n'est demandé.
 // Une carte qui ne répond pas n'écrit rien. Clé zwilling:wege_messen_1224, livrée AUS (fiche docs/schalter/zwilling-wege-messen-1224.md).
 import { schalterAn } from "../../../data/backendFlag.js";
@@ -27,7 +27,7 @@ async function porten() {
     wochen: async () => { const da = new Set(L(await P.planungRepository.listWeeks())), h = new Date(), mo = new Date(h.getFullYear(), h.getMonth(), h.getDate() - ((h.getDay() + 6) % 7));
       const tags = [0, 7].map((n) => { const d = new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + n); return K.tagFuerMontag(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`); }).filter((t) => t && da.has(t));
       return (await Promise.all(tags.map((t) => P.planungRepository.readWeek(t).catch(() => null)))).filter(Boolean); },
-    einsaetze: (weeks) => V.einsaetzeAus(weeks, W.weekEinsaetze), personenDer: V.personenDer, adresse: BA.baustellenAdresse, messen: A.entfernungenMessen, werkzeug: A.werkzeug,
+    einsaetze: (weeks) => V.einsaetzeAus(weeks, W.weekEinsaetze), adresse: BA.baustellenAdresse, messen: A.entfernungenMessen, werkzeug: A.werkzeug,
   };
 }
 
@@ -49,7 +49,8 @@ export function wegeMessenAnstossen({ profile = [], an = schalterAn, porte = nul
     const b = { orte: 0, gemessen: 0, geschaetzt: 0, unbekannt: 0, offen: 0 }; let T = null;
     for (const name of namen) {
       if (!weiter()) break;
-      const adresse = txt(P.adresse(S.baustellenAdr || {}, name)), mit = P.personenDer(name, { einsaetze, mitarbeiter: S.mitarbeiter }).mit;
+      // toutes les personnes qui ont une adresse de départ, pas seulement celles qui y sont planifiées : la ville cherche aussi qui peut REMPLACER (comme « Matrix füllen »)
+      const adresse = txt(P.adresse(S.baustellenAdr || {}, name)), mit = L(S.mitarbeiter).filter((m) => m && txt(m.start || m.adresse));
       if (!adresse || !L(mit).length) continue;
       T = T || await P.werkzeug();
       const r = await P.messen({ adresse, personen: mit, T, weiter });
