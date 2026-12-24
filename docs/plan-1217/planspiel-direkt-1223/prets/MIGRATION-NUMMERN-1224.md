@@ -55,4 +55,6 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224005500 | falsche_alarme_sachen_1224 (LV, Unterkunft, Fahrt, Fahrzeug, Material : plus d'alerte fausse côté serveur) | P1 |
 
-**Prochain libre : 20261224005600**
+| 20261224005600 | falsche_alarme_personen_1224 (Ausfall, Planungsfall, Dokument läuft ab, AU fehlt : plus d'alerte fausse côté serveur) | Z4 |
+
+**Prochain libre : 20261224005700**
