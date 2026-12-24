@@ -196,7 +196,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!offen && laedt.length > 0 && zeig.length > 0 && zeig.length < (ruhe ? VORN_RUHE : VORN) ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: (ruhe ? VORN_RUHE : VORN) - zeig.length }, (_, i) => <li key={i} className="zn-zeile zn-platz" />)}</ul> : null}
         {eilig.length && !ruhe && !eiligVorn && !offen ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null}
-        {!offen && !wartet && karten.length > zeig.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")}{ganz ? ` (${karten.length})` : ""}</ZnKnopf> : null}
+        {!offen && !wartet && karten.length > zeig.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")}{ganz && !(satzDa && bestand && bestand.offen !== karten.length) ? ` (${karten.length})` : ""}</ZnKnopf> : null}
         </div>
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}

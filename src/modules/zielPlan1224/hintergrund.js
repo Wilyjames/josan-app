@@ -10,6 +10,7 @@ import { v2Werkzeuge } from "../v2/anschluss/werkzeugTor.js";
 import { betraegeDarf } from "../v2/ansicht/inverse/reelSchalter.js";
 import { uhrVon } from "./uhr.js";
 import { dreiPlaene } from "./dreiPlaene.js";
+import { lehrenMarkiert } from "../../lib/erfahrung/lehreKonto1224.js";
 
 export const STILL_MAX_MS = 30000;   // aucun plan pendant ce temps : la page reprend le calcul
 let fabrik = () => new Worker(new URL("./dreiPlaene.worker.js", import.meta.url), { type: "module" });
@@ -39,7 +40,7 @@ export function schritteImHintergrund(stand, { heute, ziel = {}, rolle = null, a
     w = fabrik(); wach();
     w.onmessage = (e) => { if (aus) return; const d = e.data || {}; if (d.fehler || !d.wert) { weg(); return; } if (d.wert.fertig) zu(); else wach(); je(d.wert); };
     w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); weg(); }; w.onmessageerror = weg;
-    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, lehren }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) });
+    w.postMessage({ stand, o: { heute, uhrJetzt: uhrVon(heute), ziel, rolle, lehren: lehrenMarkiert(lehren) }, betraege: betraegeDarf(rolle) === true, wege: wegeAus(anfahrt, stand), karte: { ...readFromKarte() }, werkzeuge: Object.keys(v2Werkzeuge()) });
   } catch (e) { console.warn("[ziel] ohne Worker gerechnet", e); clearTimeout(uhr); uhr = setTimeout(weg, 0); }
   return zu;
 }

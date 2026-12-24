@@ -28,6 +28,7 @@ describe("der gehörte Text wird für Josan lesbar", () => {
     expect(textAufbereiten("wir achten auf die nächsten schichten")).toBe("Wir achten auf die nächsten schichten");
     expect(textAufbereiten("")).toBe("");
     expect(textAufbereiten("ich brauche einen vorschlag von zweihundert euro")).toBe("Ich brauche einen Vorschuss von 200 Euro");
+    expect(textAufbereiten("ich bin kann")).toBe("Ich bin krank"); expect(textAufbereiten("ich bin kann und komme nicht")).toBe("Ich bin krank und komme nicht"); expect(textAufbereiten("wer ist da und kann helfen")).toBe("Wer ist da und kann helfen");
     expect(textAufbereiten("ich habe einen vorschlag für das büro")).toBe("Ich habe einen vorschlag für das büro");
   });
 });

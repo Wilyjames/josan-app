@@ -6,7 +6,7 @@
 //  DIE BREMSE : eine Verneinung, « hat sich erledigt » oder ein Kollege dreht den Sinn. Dann wird nichts gemeldet, und Wily sagt es (`NICHTS`). Jede Meldung öffnet nur ihre Karte mit « Ja ».
 //  Die Worte stehen in EINER Tabelle, woerterbuch1224.js. PUR.
 // ============================================================
-import { falten } from "./handelnSprachen.js"; import { BREIT } from "./woerterbuch1224.js";
+import { falten } from "./handelnSprachen.js"; import { BREIT } from "./woerterbuch1224.js"; import { zahlWort } from "./namen1224.js";
 export const SPRACHEN6 = Object.freeze(["de", "fr", "en", "tr", "pl", "ro"]);
 /** Die Antwort auf « hat sich erledigt » : unterwegsMa.js kennt diesen Satz. */
 export const NICHTS = "Es ist nichts zu melden";
@@ -198,8 +198,12 @@ const WIE_GEHT = /^(?:wie (?!viel|lang|weit|hoch)|how (?:do|can|to)|comment |nas
 
 /** « Krankenschein gilt bis 30.12. », « chory do piątku », « hastayım cumaya kadar » : das Ende geht mit, der Anfang ist heute. */
 const BIS_WORT = /\b(?:bis|till|til|until|jusqu\S*|kadar|pana|do)\b/u, KRANKTAG = /\b(?:bis|till|til|until|do|pana (?:pe|la|in)|jusqu\S*(?: au)?)\s+(?:zum |einschl\S* |inkl\S* |the )?(\d{1,2})\.?\s/u;
+/** Z0 24.12 (Prüfung, Durchgang 2) : « bis dreißig dezember », « bis zum dritten januar ». Das Ende ging verloren, die Karte nahm nur heute. */
+const ORDNUNG = { ersten: 1, dritten: 3, siebten: 7, siebenten: 7, achten: 8 };
+const tagesZahl = (w0) => { const w = w0.replace("dreisig", "dreissig"), n = ORDNUNG[w] ?? zahlWort(w) ?? zahlWort(w.replace(/s?ten?$/u, "")); return n >= 1 && n <= 31 ? n : null; };
+const inZiffern = (f) => f.replace(/\b(bis (?:zum |einschl\S* |inkl\S* )?)([a-z]{3,})(?=\s)/gu, (ganz, vor, w) => { const n = tagesZahl(w); return n ? `${vor}${n}` : ganz; });
 const krankBis = (roh, x) => {
-  const f = `${flach(roh)} `; if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
+  const f = inZiffern(`${flach(roh)} `); if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
   const m = KRANKTAG.exec(f); if (m && x.monate.length === 1 && Number(m[1]) >= 1 && Number(m[1]) <= 31) return `${Number(m[1])}.${x.monate[0]}.`;
   const tag = x.zeit.filter((t) => /^(?:am |übermorgen|morgen)/u.test(t)); return tag.length && tag.length < 3 && !x.monate.length ? tag.map((s) => s.replace(/^am /u, "")).join("|") : null;
 };
@@ -241,7 +245,7 @@ function eins(ganz) {
   if (da.has("KRANK") && x.zeit.includes("gestern") || x.zeit.some((t) => /^letzte/u.test(t) && !/Monat/u.test(t)) && (!x.frage || da.has("UNFALL")) && MELDBAR.some((k) => da.has(k))) return NICHTS;
   const vonSich = (meldung) => (!andere || vonMir(x) || (da.has("WILL") && (da.has("FREI") || da.has("URLAUB"))) || da.has("MITWEM") || da.has("WER")) && (!(meldung ? x.fremdOrt.some((i) => i < 2) : x.fremd.length) || ICH[x.l].test(`${flach(roh)} ${x.w.join(" ")}`)); if (da.has("SONST") && !da.has("URLAUB") && !da.has("FREI")) return null; da.delete("SONST"); if (x.zeit.includes("gestern") && ["SPAET", "NKOMM", "FREI", "ORT", "FERTIG"].some((k) => da.has(k)) && !da.has("GEARB")) return x.frage ? null : NICHTS;
   if (da.has("UEBER") && da.has("URLAUB") && x.frage) return null;
-  if (da.has("KRANK") && !x.frage) { const bis = krankBis(roh, x); if (bis) return bis.includes("|") ? `Ich bin krank von ${bis.replace("|", " bis ")}` : `Ich bin krank bis ${bis}`; }
+  if (da.has("KRANK") && (!x.frage || (/^(?:ich )?(?:bin|bleibe?) (?!ich\b)/u.test(flach(roh)) && !/\?\s*$/u.test(String(roh))))) { const bis = krankBis(roh, x); if (bis) return bis.includes("|") ? `Ich bin krank von ${bis.replace("|", " bis ")}` : `Ich bin krank bis ${bis}`; }
   const wieGeht = WIE_GEHT.test(flach(roh)); let best = null; const z = x.zeit.find((t) => t !== "heute") || x.zeit[0] || "";
   for (const r of REGELN) {
     if ((wieGeht && r.art === melden) || !r.noetig.every((g) => g.some((k) => da.has(k)))) continue; const zusatz = [...da].filter((k) => !r.darf.has(k)); if (zusatz.some((k) => SCHWER.includes(k))) continue; let kosten = zusatz.reduce((s, k) => s + (LEICHTGEWICHT.has(k) ? 1 : /^(?:URLAUB|VOR|LOHN|NACHTZ)$/u.test(k) ? 3 : 2), 0); if (!r.zahl && x.zahlen.length > 1) kosten += 1; if (r.art === frage && !x.frage && r.noetig.length === 1 && !z) kosten += 0.5; if (r.art === melden && x.frage && !["VOR", "URLAUB"].some((k) => da.has(k))) kosten += 1.5;

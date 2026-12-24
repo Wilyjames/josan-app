@@ -1,0 +1,55 @@
+// ============================================================
+//  DER ZWILLING LÖST · DER APPUI (JUMEAU-1, 24.12.2026) — une solution, sur exactement les choses reçues. Contrat : vertrag.js.
+//  Ici : le droit relu, la porte trouvée, le résultat mis en forme, le retour gardé dans l'app (la page ne reçoit que « il y a un retour »).
+//  La porte écrit par le repository de l'écran : mêmes contrôles, même trace au Verlauf. Un appui en cours n'est pas rejoué.
+// ============================================================
+import { darf, loesungMit } from "./register.js";
+import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
+import { schreibRechteAktuell } from "../../roles.js";
+import { verlaufAkteur } from "../../akteurKarte.js";
+
+let LADER = {}; try { LADER = import.meta.glob("./u-*-tueren.js"); } catch { /* sans Vite : tuerenSetzen */ }
+let TUEREN = null;
+/** Toutes les portes, chargées au premier appui. Un fichier cassé n'arrête pas les autres ; un échec de réseau n'est pas gardé. */
+async function tueren() {
+  if (TUEREN) return TUEREN; const aus = {}; let ganz = true;
+  await Promise.all(Object.entries(LADER).map(async ([k, f]) => { try { Object.assign(aus, (await f()).TUEREN || {}); } catch (e) { ganz = false; console.warn("[zwilling-loesen]", k, e && e.message); } }));
+  if (ganz) TUEREN = aus; return aus;
+}
+/** Pour les bancs. */
+export const tuerenSetzen = (t) => { TUEREN = t; };
+
+const txt = (v) => String(v ?? "").trim();
+/** Qui appuie : la session, jamais la page. */
+export function werJetzt(jetzt = new Date()) { const a = verlaufAkteur() || {}; return { drole: a.drole || null, name: txt(a.name || a.akteur), id: a.id || a.userId || null, schreibRechte: schreibRechteAktuell(), jetzt }; }
+
+const paare = (l) => (Array.isArray(l) ? l : []).filter((x) => Array.isArray(x) && x[0]).map(([d, g]) => [String(d), txt(g) || "Nicht geändert."]);
+function ergebnisRein(r, dinge) {
+  const da = new Set(ids(dinge)), getan = [...new Set((Array.isArray(r && r.getan) ? r.getan : []).map(String))].filter((x) => da.has(x)), nicht = paare(r && r.nicht).filter(([d]) => da.has(d) && !getan.includes(d));
+  for (const d of da) if (!getan.includes(d) && !nicht.some(([x]) => x === d)) nicht.push([d, "Nicht geändert."]);   // une chose dont la porte ne dit rien n'est jamais comptée comme faite
+  return { ok: getan.length > 0, getan, nicht, text: txt(r && r.text) || (getan.length ? `Erledigt, ${uhr()}` : (nicht[0] || [])[1] || "Nichts geändert."), namen: (Array.isArray(r && r.namen) ? r.namen : []).map(txt).filter(Boolean), zurueck: (getan.length && r && r.zurueck && r.zurueck.porte && r.zurueck) || null };
+}
+const wort = (e) => { const t = txt(e && e.message); return !t || /fetch|network|timeout/iu.test(t) ? "Keine Verbindung. Ob es geschrieben ist, steht nach dem Neuladen hier." : t; };
+async function rufen(name, args, wer, dinge) {
+  const f = (await tueren())[name]; if (typeof f !== "function") return ergebnisRein(nichts(dinge, "Dieser Schritt ist gerade nicht erreichbar. Es wurde nichts geändert."), dinge);
+  try { return ergebnisRein(await f(args, wer), dinge); } catch (e) { console.warn("[zwilling-loesen]", name, e && e.message); return ergebnisRein(nichts(dinge, wort(e)), dinge); }
+}
+
+const LAEUFT = new Set();
+/** L'appui. → { ok, getan, nicht, text, namen, zurueck: { porte, args } | null } ; `zurueck` reste dans l'app. */
+export async function ausfuehren({ ursache, loesung, dinge: roh, eingabe = "", wer = werJetzt() }) {
+  const dinge = dingeRein(roh); if (!dinge.length) return ergebnisRein({ text: "Es ist keine Sache gewählt." }, []);
+  if (!wer.drole) return ergebnisRein(nichts(dinge, "Du bist nicht angemeldet. Es wurde nichts geändert."), dinge);
+  const q = loesungMit(loesung, ursache, dinge, wer); if (!q || !darf(q.loesung, wer)) return ergebnisRein(nichts(dinge, "Dein Profil darf das nicht schreiben. Gib es als Aufgabe weiter."), dinge);
+  const l = q.loesung, F = felder(l), leer = F.find((f, i) => !f.frei && !txt(Array.isArray(l.eingabe) ? (eingabe || {})[f.id || `f${i}`] : eingabe)); if (leer) return ergebnisRein(nichts(dinge, `Es fehlt: ${leer.wort}.`), dinge);
+  const k = `${l.id}|${ids(q.dinge).sort().join("|")}`; if (LAEUFT.has(k)) return ergebnisRein(nichts(dinge, "Das läuft schon."), dinge);
+  LAEUFT.add(k); try { return await rufen(l.porte, l.args ? l.args(q.dinge, { eingabe }) : { dinge: ids(q.dinge), eingabe }, wer, dinge); } finally { LAEUFT.delete(k); }
+}
+/** Le retour d'un appui : `zurueck` tel que ausfuehren l'a rendu, `getan` ses choses. */
+export const zuruecknehmen = async (zurueck, getan, wer = werJetzt()) => ({ ...(await rufen(zurueck.porte, zurueck.args, wer, dingeRein(getan))), zurueckgenommen: true });
+/** Les choix d'un FELD « wahl » : [[valeur, mot, raison?]] */
+export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = werJetzt() }) {
+  const dinge = dingeRein(roh), q = loesungMit(loesung, ursache, dinge, wer), l = q && felder(q.loesung), f = l && (l.find((x, i) => (x.id || `f${i}`) === feld) || l[0]); if (!f) return [];
+  if (f.wahl) return f.wahl(q.dinge); const t = (await tueren())[f.quelle]; if (typeof t !== "function") return [];
+  try { const r = await t({ dinge: ids(q.dinge) }, wer); return Array.isArray(r) ? r : (r && r.wahl) || []; } catch (e) { console.warn("[zwilling-loesen]", f.quelle, e && e.message); return []; }
+}

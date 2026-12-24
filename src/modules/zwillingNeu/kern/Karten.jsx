@@ -79,12 +79,13 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
     </li>
   );
 }
-/** Les lignes d'une liste : `vorn` d'abord (cinq), puis « Alle zeigen (n) » ; même ordre, rien ne se perd. `gesamt` + `onAlle` : l'écran tient lui-même la liste entière. */
-export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = null }) {
+/** Les lignes d'une liste : `vorn` d'abord (cinq), puis « Alle zeigen (n) » ; même ordre, rien ne se perd. `gesamt` + `onAlle` : l'écran tient lui-même la liste entière.
+ *  `satzZahl` (JUMEAU-1, 24.12.) : le nombre de la phrase au-dessus (« Bei dir liegen 37 Sachen »). La liste réunie a souvent moins ou plus de lignes : un autre nombre sur le bouton se lit comme une erreur, il dit alors seulement « Alle zeigen ». */
+export function ZnListe({ eintraege, oeffnen, vorn = 5, gesamt = null, onAlle = null, satzZahl = null }) {
   const [alle, setAlle] = useState(false), sicht = alle ? eintraege : eintraege.slice(0, vorn), n = gesamt ?? eintraege.length;
   return <>
     <ol className="zn-liste">{sicht.map((e, i) => <ZnEintrag key={e.id} eintrag={e} erste={i === 0} oeffnen={oeffnen} />)}</ol>
-    {n > sicht.length && (onAlle || eintraege.length > sicht.length) ? <ZnKnopf data-geste="zn-alle-zeilen" onClick={onAlle || (() => setAlle(true))}>{tt("Alle zeigen")} ({n})</ZnKnopf> : null}
+    {n > sicht.length && (onAlle || eintraege.length > sicht.length) ? <ZnKnopf data-geste="zn-alle-zeilen" onClick={onAlle || (() => setAlle(true))}>{tt("Alle zeigen")}{satzZahl === null || satzZahl === n ? ` (${n})` : ""}</ZnKnopf> : null}
   </>;
 }
 /** Un sujet. Son écran fermé à ce profil, il n'y a pas de liste à ouvrir : « Fall öffnen » ne montrait que le dernier cas. Plusieurs cas : ils se déplient ici, chacun avec sa ligne. */

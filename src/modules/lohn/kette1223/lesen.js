@@ -65,8 +65,9 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
   await atem();
   const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs);
   const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
+  const { statusMapOhneAbwesende } = await import("../abwesendSofort1224.js"), weg = { antraege, freigaben: verwaltung.urlaubFreigaben, abschluesse: abschluss, durchfuehrung, ist };
   // une semaine après l'autre : la même carte que d'un seul coup (les clés portent la semaine)
-  const map = await inRuhe((function* () { const alle = new Map(); for (const w of weeks) { for (const [k, v] of L.statusMapAlle({ weeks: [w] }, conf || {}, conf2 || {})) alle.set(k, v); yield; } return alle; })());
+  const map = await inRuhe((function* () { const alle = new Map(); for (const w of weeks) { for (const [k, v] of statusMapOhneAbwesende(L.statusMapAlle({ weeks: [w] }, conf || {}, conf2 || {}), { weeks: [w] }, weg)) alle.set(k, v); yield; } return alle; })());
   const statusMap = konfig.nurBestaetigt ? istGilt.statusMapMitAbrechnung(istGilt.statusMapMitIst(map, ist || {}), zeitbefunde || {}, { weeks }) : null;
   // une semaine à la fois ; `wi` est son rang dans le plan
   const roheE = await inRuhe((function* () { const l = []; for (let i = 0; i < weeks.length; i += 1) { l.push(...quelle.lohnEinsaetzeAus({ weeks: [weeks[i]], stammdaten: sd }).map((e) => ({ ...e, wi: i }))); yield; } return l; })());
@@ -83,7 +84,7 @@ async function einmalLesen({ monat = null, profil = null, heute = berlinTag(new 
     () => L.berechneLohnMonat(quelle.lohnMonatArgumente({ einsaetze, sd, konfig, ist: q.ist, monat, statusMap, kategorienJeMaFuer, befund, sonderfaelle: q.sonderfaelle, azkAuszahlungFuer, ausgleichFuer })));
   const roh = rechne(m);
   await atem();
-  const pfaend = await oder(() => import("../pfaendung.js").then((p) => p.pfaendungRepository.stand())), pfOk = !leseFehlerFuer("state:lohnpfaendung"); D.res = sonst && kraft && fuhr && pfOk ? (await import("../pfaendungRegel.js")).pfaendungNeutral(L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd, pfaendungen: pfaend })), kontoProfile(profil).includes("lohn")) : null;
+  const pfaend = await oder(() => import("../pfaendung.js").then((p) => p.pfaendungRepository.stand().then((x) => x || { aus: true }))), pfOk = !!pfaend && !leseFehlerFuer("state:lohnpfaendung"); D.res = sonst && kraft && fuhr && pfOk ? (await import("../pfaendungRegel.js")).pfaendungNeutral(L.mitAbzuegen(roh, L.abzuegeJeMitarbeiter({ antraege: sonst, kraftstoff: kraft.filter((l) => l.monat === m), monat: m, fuhrpark: (fuhr.entscheidungen || []).filter((d) => d && d.status === "bestaetigt"), sd, pfaendungen: pfaend.aus ? null : pfaend })), kontoProfile(profil).includes("lohn")) : null;
   // qui est gesperrt : le jugement même de l'écran Lohn-Monat. Un profil sans le droit médical a sa réponse du serveur : on pose les questions, on l'attend, puis on juge (comme la porte).
   const urteil = () => sperren.lohnSperrenImMonat({ verwaltung, sd, res: roh, jetzt: new Date(jetztMs) });
   D.sperren = urteil();

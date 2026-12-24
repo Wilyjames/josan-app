@@ -10,7 +10,7 @@
 //  quand quelque chose se défait, l'aperçu du retour et son propre oui.
 // ============================================================
 import { tt as ttRoh } from "../../../i18n.js"; import { leichteKarte } from "../../../lib/assistent/leicht1224.js";
-import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
+import { VERLAUF } from "../handelnBueroHilfe.js"; import { fehltWort } from "../../../lib/assistent/auftragAusSatz.js";
 import { rueckgaengigPlan, SCHRITT_STAND, gefallenerSchritt } from "../../../lib/assistent/auftragLauf.js"; import { kontoHandelnAn } from "../handelnKonto.js";
 
 const leichtTt = (s) => leichteKarte(ttRoh(s));   // MA-1 24.12 : `leicht`, für jemanden, der wenig Deutsch kann
@@ -97,7 +97,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
           {(stand !== "offen" && kontoHandelnAn()) || (befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch"))) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
             <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
-              {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
+              {a.vorschau.filter((v) => a.vorschau.length < 2 || v !== VERLAUF).map((v, i) => <li key={i}>{tt(v)}</li>)}
             </ol>
           </>}
           {stand === "offen" && !(befehl.blockiert && (befehl.pruefungen || []).some((p) => p && p.fertig)) ? (
