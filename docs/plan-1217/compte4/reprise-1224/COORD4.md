@@ -24,7 +24,7 @@ h123 Lage, h124 Entscheidungen, h112b Team, h136 et h139 carte des quatre LN d'O
 
 ## Promis au Chef, pas encore livré
 1. **Offenbach** (LOTS-RESTES, le plus attendu) : aucune heure ne manque au Wochenplan du 14.12. ; trois LN gardent un vieux manque. Bouton « Uhrzeit aus dem Wochenplan · Übernehmen » sur la carte et dans le LN, un geste, avec retour ; Kaiserlei : 6 lignes au LN, 7 personnes au plan, « Plan seither geändert ». Marktplatz est prêt à signer ; Mühlberg demande aussi le Funktionscode 275. Ensuite : akzeptieren, Archiv, signature au doigt.
-2. **Lage** (S5) : Fünf Fragen, Kennzahlen, Kette der Stunde de nouveau tout en bas ; base c7f0b8fb76b (h173). Puis les cases grises quand les Bestätigungen ne se lisent pas.
+2. **Lage** (S5) : Fünf Fragen, Kennzahlen, Kette der Stunde de nouveau tout en bas ; base c7f0b8fb76b (h173). Puis la carte « Heute zuerst », visible le 22.12. chez les 15 profils du bureau et cachée depuis derrière un clic (`josan:zwilling_eins_1223`, vu par RECETTE) : à remontrer. Puis les cases grises quand les Bestätigungen ne se lisent pas.
 3. **Bureau sans boîtes** (CSS-BUERO) : tête refaite sur `coord2/buero-c-1224` ; elle passe devant.
 4. **Wochenplan** (A1) : fe28966acf6, une seule tête ; elle contient aussi la bande « Josan denkt mit » de S1 (168c4e86904).
 5. **Paie, deux défauts de production** (décompte oublié après une absence annulée ou un Kasten dupliqué, +64,88 € dans l'essai) : poser 285419308ed (Z5, par-dessus d7450a53be7). Les deux clés `abrechnung_trotz_abwesenheit_1224` et `abrechnung_folgt_schicht_1224` s'allument ensemble, après le « bon » d'A6, d'ABNAHME-2 et de Z5. Question ouverte pour A6 : absence en cours et décompte le même jour, jamais payé deux fois. En production : 0 décompte, donc personne n'est touché.
@@ -64,7 +64,7 @@ Kompass par sorte (pas « quatre groupes ») · tables au téléphone exactement
 | MA-RECETTE | prets/ECRANS-MA-RECETTE.md | refaire l'« avant », Mitarbeiter et Teamleiter |
 | MA-TELEFON | a8b3d83c40d | feuilles /ma/ dont le bouton final est hors de l'écran |
 | P1 | 7b4bff24135, 40a3cabcc74 | un projet de bout en bout, projekte-panne à l'écran |
-| RECETTE | prets/ECRANS-RECETTE.md | recompter avec le bon « avant » ; les 64 « partis » un par un |
+| RECETTE | prets/ECRANS-RECETTE.md | recompter avec le bon « avant » ; les 64 « partis » sont relus (un seul vraiment caché : « Heute zuerst ») |
 | S1 | 1f0a59207b9, 3cbf5028f3e | Leitwerk, recherche et Assistent en panne, registres sur la tête réunie |
 | S2 | be91c3880f6 | revérifier l'« avant » ; écrans du bureau en panne, module par module |
 | S5 | 8593747c503 | point 2 ci-dessus |
