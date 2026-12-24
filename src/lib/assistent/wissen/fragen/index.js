@@ -16,7 +16,7 @@ import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
-import { txt, liste, zeitpunkt, sehenKann } from "./werkzeug.js";
+import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
 import { wasJetzt } from "./folgen.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
@@ -136,9 +136,9 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
-  const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;
+  const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
-    const w = quelleLesen(n, f, welt, ms);
+    const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
     if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
     q[n] = w == null ? null : w;
     const e = welt.fragen && welt.fragen[quellenSchluessel(n, f)]; if (e && e.stand && (!stand || e.stand < stand)) stand = e.stand;
@@ -153,6 +153,8 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id));
     if (f.wenig && !KANN_WENIG.has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „am wenigsten“ kann ich hier nicht ordnen. ${a.kopf}` };
     for (const w of ["zuletzt", "zuerst"]) if (f[w] && !KANN_ZEIT[w].has(f.id) && a && a.gemessen !== false && !a.rueckfrage) a = { ...a, kopf: `Nach „${w}“ kann ich hier nicht ordnen. ${a.kopf}` }; } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
+  if (teile.length) a = { ...a, grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }

@@ -7,7 +7,7 @@
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
-import { fragenVorrat } from "./fragenLaden.js";
+import { fragenVorrat } from "./fragenLaden.js"; import { fragenUngelesen } from "./ungelesen1224.js";
 
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
 const RUNDEN = 3;
@@ -22,7 +22,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
   let vorher = null; const runden = new Map();
   return {
     an,
-    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher } : w),
+    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher, ungelesen: fragenUngelesen(w) } : w),
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
     zeigen: () => { let n = 0; const z = () => { if (an() && n++ < 2) zeigen(); }; z(); return z; },
     wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
