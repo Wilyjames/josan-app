@@ -137,7 +137,7 @@ ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button svg{display:none}
 }
 @container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;order:3;font-size:var(--psd-t-klein);color:var(--psd-leise)}}`;
 
-const RUHE = `${R}:not([data-seite],[data-spielt],.pl-voll)`;
+const RUHE = `${R}:not([data-seite],.pl-voll)`;
 // 3b. aucun panneau sur un autre : les modes de K12 ont leur rangée, la bande d'une autre semaine descend sous l'en-tête
 const RAENGE = `
 ${R} .pl-kopf>.vm-leiste{grid-column:1/-1;grid-row:4;order:0;min-width:0}
@@ -151,7 +151,8 @@ ${R} .pl-kopf:has(>.vm-leiste)>.vm-leiste{grid-column:2/-1;grid-row:2;justify-se
 ${R} .pl-kopf:has(>.vm-leiste)>.pl-seit-platz{position:relative;grid-column:1;grid-row:2;top:auto;align-self:center}
 }
 /* au téléphone, ville au repos (24.12., ordre du 22.12. rétabli) : la ville d'abord ; les six questions, les modes et « So geht's » dessous.
-   Un panneau ouvert, le Rundgang ou le plein écran : la scène tient dans la fenêtre, questions en tête, comme avant ce lot. */
+   Le Rundgang garde cette place : sa carte vient sur « So geht's », la ville reste visible au-dessus.
+   Un panneau ouvert ou le plein écran : la scène tient dans la fenêtre, questions en tête, comme avant ce lot. */
 @media (max-width:47.5rem){
 ${RUHE}{--ps-scene:max(var(--psd-stadt-h,26rem),46.25rem);height:var(--ps-scene)}
 ${RUHE} .pl-kopf{top:.5rem}
