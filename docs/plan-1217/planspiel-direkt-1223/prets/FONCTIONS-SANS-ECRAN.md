@@ -68,7 +68,6 @@ Banc : production h176 (2cb1d990d49) avec les clés de production (KARTE-Z2 sans
 | Team : rappel « notifications désactivées sur cet appareil » (`TeamPushHinweis.jsx`) | déjà pas branché ; le bandeau est dans la page Team elle-même | pareil : `KommTeam.jsx` (l. 465) montre le même bandeau avec le même geste « aktivieren » | code, les deux versions | **fermé** : existe sous un autre fichier, rien à doubler | — |
 | Team : Aufgaben, quatre filtres Für mich, Von mir vergeben, An Abteilungen, Alle (`TeamAufgaben.jsx`) | rubrique « Aufgaben » du rail de Team | pareil : `AufgabenPanel` dans `KommRubriken.jsx`, mêmes quatre filtres (`TEAM_AUFGABEN_FILTER`), même « Für meine Abteilung übernehmen » | code, les deux versions | **fermé** : existe sous un autre nom | — |
 | La marque « Richtigstellung » sur un jour corrigé du Wochenplan (`RichtigstellungMarke.jsx`) | déjà partie | partie | code ; essai `n160-die-richtigstellung-erreicht-den-schirm` ⑧ | **fermé** : retirée par le Chef lui-même le 15.11. (« Retire » : chaque marque relisait le Verlauf, 3,5 s). Ne pas remettre. La correction se lit toujours dans le Verlauf | — |
-| Le bouton « 📊 Quartalsbilanz » (fiche `statistik.quartal_sprung`) | vue Quartal, à côté de « Übersicht · MA · Wochen », pour qui a Rentabilität ; clé `gf:cockpit_periode` allumée | pareil dans le code (`App.jsx` l. 12727) ; à voir à l'écran | code ; écran à faire | ouvert (écran) | — |
 
 ---
 
