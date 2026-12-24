@@ -24,6 +24,8 @@ describe("Leistungsnachweise : was jetzt zählt", () => {
   });
   it("une heure illisible ne devient pas 0 ; pas lu : rien ; Postfach pas lu : dit", () => {
     expect(lnLage({ liste: [e("1", 0, "fehlt", { uhrzeit: "früh" })] }).punkte[0].folge).toBe("Ohne Nachweis gibt es keine Rechnung"); expect(lnLage({ liste: null })).toBe(null);
+    const l = lnLage({ liste, file: { ...file, karten: [{ ...liste[4], key: "07.01-13.01.30|2|1", fileId: "x-1" }] } }); expect(l.deckt.ln_ruecklauf_zu_pruefen).toEqual({ n: 1, ids: ["kl:07.01-13.01.30|2#x-1"] });
+    expect(l.menue).toEqual([{ n: 5, dazu: ["Eingänge ohne Tag", "ohne Rechnung"] }, { n: 4, dazu: ["Nachweise zu entscheiden", "Eingänge ohne Tag", "ohne Rechnung"] }]);
     expect(lnLage({ liste, gelesen: false }).hinweis).toContain("noch nicht gelesen"); expect(lnLage({ liste: [] })).toMatchObject({ punkte: [], satz: "In dieser Woche ist kein Leistungsnachweis nötig." });
   });
   it("à l'écran : la phrase, puis les lignes", () => { const h = renderToStaticMarkup(<LnLage liste={liste} file={file} gelesen onSeg={() => {}} />); expect(h.indexOf("ln-lage-satz")).toBeLessThan(h.indexOf("data-info=\"fehlt:Mio Muster\"")); expect(h).toContain("2 Leistungsnachweise fehlen"); });

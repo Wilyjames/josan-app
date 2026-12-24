@@ -4,6 +4,7 @@
 //  Chaque lecture passe par la porte que l'écran du module emploie déjà : mêmes droits, même serveur, aucune écriture. undefined ou une chute → null (« nicht gelesen »).
 // ============================================================
 import { berlinTag, berlinTagPlus } from "../../../../lib/dates.js";
+import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
 
 const L = (x) => (Array.isArray(x) ? x : null);
 const O = (x) => (x && typeof x === "object" ? x : null);
@@ -11,12 +12,12 @@ const O = (x) => (x && typeof x === "object" ? x : null);
 export async function kv(k, leer) { const { schluesselLesen } = await import("../../../statistik/baustellenKosten1222.js"); return schluesselLesen(k, leer); }
 
 export const QUELLEN = {
-  async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
+  async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && !leseFehlerFuer("state:verwaltung") && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
   /** Le Verzeichnis que « Büro-Personal » lit déjà (Stammdaten) ; seulement nom, compte et profil. */
   async bueroProfile() { return O(await kv("state:dispoprofiles", {})); },
   async antraege() { return L(await kv("state:antraege", [])); },
   async buero() { return L(await kv("state:buero", [])); },
-  async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s ? L(s.antraege) : null; },
+  async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s && !leseFehlerFuer("state:sonstige_antraege") ? L(s.antraege) : null; },
   async verlauf(ctx, f) {
     const { verlaufListe } = await import("../../../../lib/verlauf.js");
     const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : berlinTagPlus(heute, -1);

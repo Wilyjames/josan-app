@@ -10,7 +10,7 @@ L'app écrit les Nachträge et leurs pas dans `state:nachtraege`. Trois lecteurs
 - AN :
   1. « Vor dem Speichern: die letzten vier Wochen » (Frist Nachtrag) compte les Nachträge vraiment en attente et ceux qui auraient été relancés ;
   2. Stufe 5 mesure la vraie durée jusqu'à la décision du client ;
-  3. « Auftrag geändert » voit les Nachträge accordés (lecteur client, aucun écran ne l'appelle encore).
+  3. « Auftrag geändert » voit les Nachträge accordés (lecteur client, aucun écran ne l'appelle encore). Depuis le 24.12.2026 (P1), ce lecteur prend toujours `state:nachtraege`, clé allumée ou non : les deux tables vides n'y sont plus lues.
 - Un Nachtrag storniert n'est pas compté : il a été retiré, personne n'a rien décidé.
 - Seuls l'identifiant, l'état et le moment sortent : ni montant, ni nom, ni remarque.
 

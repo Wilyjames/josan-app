@@ -11,6 +11,7 @@
 // ============================================================
 import { GLIEDER } from "../stundenKette.js"; import { chiffresC1217An, sollEinheitText } from "../../../lib/hotfixChiffresC1217.js";
 import { isoWeek } from "../../../lib/dates.js";
+import { verlaufWas, verlaufWasWert } from "./verlaufWas1224.js";   // JUMEAU-3 (24.12) : le Dossier dit ce qui a été réglé
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const R4 = (x) => Math.round(x * 10000) / 10000;
@@ -252,8 +253,9 @@ export const VERLAUF_ARTEN = Object.freeze({ frist: "Frist geändert", soll: "So
 /** Le nom lisible de ce qu'une trace a réglé — jamais l'identifiant technique. */
 export function verlaufZiel(h, namen = {}) {
   const z = String((h && h.ziel) || "");
-  const art = h && h.art;
+  const art = h && h.art, was = verlaufWas(h);
   if (z.startsWith("zahl:stufe")) return `Ab wie vielen Fällen: Stufe ${z.charAt(10)}`;
+  if (was) return was;
   if (art === "autonomie") return "Eine Zeile des Katalogs";
   if (art === "szenario") return (h.nachher && h.nachher.titel) || "Gespeichertes Szenario";
   const glied = /^glied:(\d)$/.exec(z);
@@ -282,7 +284,7 @@ export function verlaufWert(x) {
 export function verlaufGruppen(liste = [], { heute, filter = "alle", namen = {} } = {}) {
   const gestern = (() => { const d = new Date(`${heute}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
   const zeilen = (liste || []).filter((h) => filter === "alle" || h.art === filter)
-    .map((h) => ({ ...h, tag: berlinTag(h.am), uhr: berlinUhr(h.am), titel: VERLAUF_ARTEN[h.art] || "Einstellung", was: verlaufZiel(h, namen), vorherText: verlaufWert(h.vorher), nachherText: verlaufWert(h.nachher), neu: !h.vorher, wechsel: h.art !== "szenario" }))
+    .map((h) => ({ ...h, tag: berlinTag(h.am), uhr: berlinUhr(h.am), titel: VERLAUF_ARTEN[h.art] || "Einstellung", was: verlaufZiel(h, namen), vorherText: verlaufWasWert(h, h.vorher) ?? verlaufWert(h.vorher), nachherText: verlaufWasWert(h, h.nachher) ?? verlaufWert(h.nachher), neu: !h.vorher, wechsel: h.art !== "szenario" }))
     .sort((a, b) => String(b.am).localeCompare(String(a.am)));
   const gruppen = [];
   for (const z of zeilen) {

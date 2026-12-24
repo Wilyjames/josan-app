@@ -452,7 +452,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // ============================================================
       A.katTage = (kats || [])
         .filter((x) => x && x.datum)
-        .map((x) => ({ datum: String(x.datum), kuerzel: x.kuerzel, stunden: +x.stunden || 0, ...(x.krankRest ? { krankRest: true } : {}) }));
+        .map((x) => ({ datum: String(x.datum), kuerzel: x.kuerzel, stunden: +x.stunden || 0, ...(x.krankRest ? { krankRest: true } : {}), ...(x.krankFrage ? { krankFrage: true } : {}) }));
       A.brutto += kl.betrag;
     }
   }

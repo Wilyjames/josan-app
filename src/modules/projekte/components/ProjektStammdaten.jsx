@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import WarteKnopf from "./WarteKnopf.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import { stammdatenForm, stammdatenPatch } from "../projektStammdaten.js";
 
@@ -26,6 +27,6 @@ export default function ProjektStammdaten({ projekt, kunden = [], speichern, toa
       <label>{tt("Auftragssumme (netto)")}<ZahlFeld className="inp" min="0" geld value={f.summe} data-testid="pj-auftragssumme-feld" onChange={(e) => setF({ ...f, summe: e.target.value })} /></label>
       <div className="fns f2">{tt("Projekt-Nr. und A-Nummern bestimmen, welche Schichten des Plans zum Projekt zählen. Der Kunde bestimmt den Preiskatalog.")} {tt("Ohne Auftragssumme rechnet die Marge mit den gestellten Rechnungen.")}</div>
       <div className="fakt"><button type="button" className="btn-ghost sm" disabled={laeuft} onClick={() => setF(null)}>{tt("Abbrechen")}</button>
-        <button type="button" className="btn-dark" disabled={laeuft || leer} title={leer ? tt("Titel oder Projekt-Nr angeben") : undefined} onClick={sichern}>{tt("Speichern")}</button></div>
+        <WarteKnopf laeuft={laeuft} disabled={leer} title={leer ? tt("Titel oder Projekt-Nr angeben") : undefined} onClick={sichern}>{tt("Speichern")}</WarteKnopf></div>
     </div>);
 }

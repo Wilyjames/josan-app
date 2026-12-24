@@ -113,9 +113,11 @@ export function vorschauFehler(f, o, person = "") {
   return null;
 }
 
-/** (c) La Bemerkung qui part : « … · Person: <nom> » quand la case est cochée (par défaut) et qu'une personne est connue. */
+/** (c) La Bemerkung qui part : « … · Person: <nom> » quand la case est cochée (par défaut) et qu'une personne est connue.
+ *  24.12 (A4) : le Leistungsdatum s'y écrit aussi — Lexware refuse `shippingDate` sur une facture d'achat (doc « Voucher Properties » : ventes seulement). */
 export function bemerkungMitPerson(f, person = "") {
-  const b = String(f.bemerkung || "").trim();
+  const l = echtesDatum(String(f.leistung_datum || "")) ? " · Leistungsdatum: " + datumAnzeige(f.leistung_datum) : "";
+  const b = String(f.bemerkung || "").trim() + l;
   const p = String(person || "").trim();
   return f.personInBemerkung && p ? b + " · Person: " + p : b;
 }
@@ -126,7 +128,6 @@ export function vorschauAuftrag(f, o, person = "") {
   const g = vorschauGeaendert(f, o);
   const werte = {};
   if ("datum" in g) werte.datum = f.datum;
-  if ("leistung_datum" in g && f.leistung_datum) werte.leistung_datum = f.leistung_datum;
   if ("mwst_satz" in g) werte.mwst_satz = Number(f.mwst_satz);
   const steuer = steuerLesen(f.steuer);
   const b = betragLesen(f.brutto);

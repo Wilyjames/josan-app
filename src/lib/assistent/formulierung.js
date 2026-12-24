@@ -305,7 +305,7 @@ export function formulieren(ergebnis, sprache = "de") {
     // LA PHRASE DE TÊTE porte ce qui est LU : le nombre de personnes libres
     // n'y entre que si la liste des Mitarbeiter a été lue.
     const n = a.geplant.length;
-    const freiZahl = Array.isArray(a.frei) ? a.frei.length : null;
+    const freiZahl = Array.isArray(a.frei) && a.abwesend !== null ? a.frei.length : null;   // S1 24.12 : ohne gelesene Abwesenheiten ist « frei » keine Zahl
     if (a.blick === "kann" && a.kann) { kannSaetze(a, w); return; }
     //  BUGS-947/S035-6 — « ist eine Person eingeplant und 1 sind frei ». La
     //  phrase à une personne planifiée porte « sind frei », un pluriel écrit en
