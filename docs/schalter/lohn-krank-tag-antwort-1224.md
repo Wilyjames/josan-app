@@ -31,6 +31,21 @@ Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat
 - Si la Krankmeldung est retirée après la réponse, le Prüfassistent le dit : le reste de la Schicht n'est pas payé, et le mois ne se clôt pas.
 - Un mois clos ne change pas.
 
+## Zuschläge et week-end : ce que l'app paie aujourd'hui (mesuré, rien changé)
+Un jour Krank entier ne reçoit **aucun** Zuschlag, et le reste d'une Schicht interrompue non plus : les deux font pareil. Trois cas possibles avec les règles standard. Mesure avec des données inventées, 20 € l'heure, Vollzeit :
+
+| Cas | Zuschläge, Schicht faite en entier | Zuschläge, partie malade | Zuschläge, jour Krank entier |
+|---|---|---|---|
+| Nachtschicht 22:00-06:00 (25 %), partie à 01:00 | 87,50 € | 65,00 € | 0 € |
+| Feiertag 08:00-16:00 (125 %), partie à 10:00 | 187,50 € | 50,00 € | 0 € |
+| Dimanche 08:00-16:00 (50 %), partie à 10:00 | 75,00 € | 20,00 € | 0 € |
+
+Une règle ajoutée par le Lohn-Manager (samedi, Überstunden) suit le même chemin.
+
+**Différence sur un samedi ou un dimanche prévu** : le jour Krank entier n'y est pas payé du tout (0 h), tant que `zeit:zf_mineurs` est éteinte (clé verrouillée). Le reste d'une Schicht commencée ce jour-là, lui, est payé.
+
+Ces montants peuvent être dus (§ 4 EFZG, à confirmer par le Lohnbüro). Décision du Chef.
+
 ## Droits
 Ceux du constat, rien de plus.
 

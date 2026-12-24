@@ -17,6 +17,7 @@ import { abwesenheitsTage, stundenkontoGutschrift } from "../../lohn/stundenkont
 import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { durchfuehrungRepository } from "../repository.js";
+import { ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
 import KrankAmTag, { krankFolgetag, krankTagFolge, krankTagFrage } from "../components/KrankAmTag.jsx";
 
@@ -140,6 +141,17 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     await antworte({ tagAntwort: "frueher_weg" }); expect(await zeile(ist("01:00"))).toContain("bis dahin zählt die ganze Schicht"); expect(await zeile(ist("01:00", "ok"))).toContain("5:00 Std. als Krank");
     const m = monat({ week, antraege: [danach], ist: { von: "22:00", bis: "01:00" } }); expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 5, azkStunden: 4.5, krankRest: true }]); expect(m.ganz).toEqual(["2026-11-18", "2026-11-19"]); expect(m.anomalien).not.toContain("krank_rest_offen");
     await sSet("state:durchfuehrung", {}); gesendet.length = 0; await antworte({ tagAntwort: "gearbeitet", tagOhneGlocke: true }); expect(gesendet.filter((n) => n.typ === "krank_tag_gearbeitet")).toHaveLength(0); expect(await zeile(ist("01:00", "ok"))).toContain("Die Schicht war früher zu Ende");
+  });
+  // Constat, pas une règle neuve : aujourd'hui l'app ne paie aucun Zuschlag sur un jour Krank entier ; le reste d'une Schicht interrompue fait pareil.
+  it("Zuschläge (nuit, dimanche, Feiertag) : payés pour le travail, jamais sur un jour Krank entier ni sur le reste", async () => {
+    const stamm = { ...sd, zuschlaege: { ...ZUSCHLAG_DEF, feiertage: ["2026-11-17"] } }, voll = { ...krank, von: "2026-11-16", bis: "2026-11-22" };
+    for (const [spalte, uhrzeit, tag, bis] of [["nz", "22:00-06:00", D, "01:00"], ["fz", "08:00-16:00", D, "10:00"], ["sz", "08:00-16:00", 6, "10:00"]]) {
+      const datum = `2026-11-${16 + tag}`, wahl = { schichtKey: `b0:t${tag}:p0`, schichtDatum: datum }, lauf = (ist) => monat({ uhrzeit, tag, stamm, antraege: [voll], ist: ist && { von: uhrzeit.slice(0, 5), bis: ist } });
+      const krankStunden = (m) => m.n.zeilen.filter((z) => z.art === "kategorie").map((z) => z.nz + z.sz + z.fz).reduce((a, b) => a + b, 0);
+      await sSet("state:durchfuehrung", {}); await antworte({ tagAntwort: "gearbeitet", ...wahl }); const ganz = lauf(uhrzeit.slice(6)); expect(ganz.z.zuschlagSum, spalte).toBeGreaterThan(0);
+      await antworte({ tagAntwort: "frueher_weg", ...wahl }); const ab = lauf(bis); expect(ab.rest, spalte).toHaveLength(1); expect(krankStunden(ab), spalte).toBe(0); expect(ab.z.zuschlagSum, spalte).toBeGreaterThan(0); expect(ab.z.zuschlagSum, spalte).toBeLessThan(ganz.z.zuschlagSum);
+      await sSet("state:durchfuehrung", {}); await antworte({ status: "nicht_durchgefuehrt", grundId: "krank", ...wahl }); const krankGanz = lauf(null); expect(krankStunden(krankGanz), spalte).toBe(0); expect(krankGanz.z.zuschlagSum || 0, spalte).toBe(0);
+    }
   });
   it("contrat sans Krank payé : le reste est écrit, sans argent ; clé éteinte : la paie d'hier, Aufstockung comprise", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const ist = { von: "08:00", bis: "10:00" }, mini = { ...sd, mitarbeiter: [{ ...sd.mitarbeiter[0], vertrag: "teilzeit_80" }] };
