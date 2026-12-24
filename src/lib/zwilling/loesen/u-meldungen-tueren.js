@@ -4,6 +4,8 @@
 //  Portes de la maison : notifications/repository.js · koordination/repository.js · tagesbericht/ablaufRepository.js · dispoteam/gruppe.js · chat/teamRechte.js.
 // ============================================================
 import { berlinTag, berlinTagPlus } from "../../dates.js";
+import { verlaufAkteur } from "../../akteurKarte.js";
+import { kontoAktuell } from "../../storage.js";
 import { PROFIL_NAME, glockenIds, jeProfil, nachrichtVon, namen, schrittVon } from "./u-meldungen.js";
 import { uhr } from "./vertrag.js";
 
@@ -11,7 +13,9 @@ const txt = (v) => (v == null ? "" : String(v)).trim(), L = (x) => (Array.isArra
 const wieviel = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`, zeit = (t, wer) => `${t}, ${uhr(wer.jetzt)}`, heute = (wer) => berlinTag(wer.jetzt);
 const RUECK = "Im Zwilling zurückgenommen", NICHT_GELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", FREMD = "Diese Meldung gehört jemand anderem.", ANTWORT_FEHLT = "Nicht bestätigt: Die Antwort des Servers fehlt.", OHNE_WEG = "Diese Nachricht erledigt sich, wenn die anderen sie lesen.", NIEMAND = "Hier ist niemand genannt.";
 const glocke = async () => (await import("../../../modules/notifications/repository.js")).notificationsRepository, koordination = async () => (await import("../../../modules/koordination/repository.js")).koordinationRepository;
-const werVon = (wer) => ({ art: "dispo", drole: wer.drole, name: wer.name, ...(wer.id ? { kontoId: wer.id } : {}) }), ids = (l) => l.map((d) => d.id);
+/** Das Konto der Sitzung, wie « Mein Zwilling » es liest : ohne es weist die Tür der Abläufe jeden Schritt ab. */
+const konto = () => { try { return txt(kontoAktuell()) || null; } catch { return null; } };
+const werVon = (wer) => ({ art: "dispo", drole: wer.drole, name: wer.name, kontoId: konto() }), ids = (l) => l.map((d) => d.id);
 /** Kurze Kennung derselben Zeilen : zweimal derselbe Druck am selben Tag ist eine Nachricht, eine Aufgabe. */
 const kennung = (l) => { let h = 5381; for (const c of einmal(ids(l).map(txt)).sort().join("|")) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 const grundVon = (e) => txt(e && (e.text || (e.refus && e.refus.text) || e.message || e.fehler)).slice(0, 160) || ANTWORT_FEHLT;
@@ -106,19 +110,20 @@ export const TUEREN = {
   },
   async meldungAufgabeZurueck({ aufgaben, dinge }, wer) {
     const repo = await koordination(), u = await repo.uebersicht({ drole: wer.drole }); if (!u || u.leseFehler) return { getan: [], nicht: dinge.map((d) => [d, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
-    let blieb = 0; for (const id of L(aufgaben)) { const t = L(u.todos).find((x) => x.id === id); if (!t) continue; if (!["offen", "zugewiesen"].includes(t.status)) blieb++; else await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); }
+    const { aufgabeZugewiesenId } = await import("../../../modules/notifications/aufgabeZugewiesenId.js"), weg = []; let blieb = 0; for (const id of L(aufgaben)) { const t = L(u.todos).find((x) => x.id === id); if (!t) continue; if (!["offen", "zugewiesen"].includes(t.status)) blieb++; else { await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); weg.push(aufgabeZugewiesenId(id, t.besitzerRolle)); } }
+    if (weg.length) await (await glocke()).zurueckziehenAlle(weg.filter(Boolean));   // « Neue Aufgabe zugewiesen » ne rouvre pas une Aufgabe disparue
     const g = `${wieviel(blieb, "Aufgabe wird", "Aufgaben werden")} schon bearbeitet. Sprich bitte mit der Abteilung.`; return blieb ? { getan: [], nicht: dinge.map((d) => [d, g]), text: g, zurueck: null } : { getan: dinge, nicht: [], text: zeit("Aufgabe zurückgenommen", wer), zurueck: null };
   },
 
   /** « Schritt erledigt » : la porte de « Mein Zwilling » (ablaufGesten.weitergeben) ferme l'étape de qui la porte et donne la suivante. L'étape d'un autre : refusée par elle, avec sa raison. */
   async schrittErledigen({ zeilen }, wer) {
-    const G = (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten, s = await G.liste().catch(() => null); if (!s || s.fehler || !Array.isArray(s.ketten)) return { getan: [], nicht: zeilen.map((d) => [d.id, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
-    const r = await jeZeile(zeilen, async (d) => {
+    const G = (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten, { sitzungsIch } = await import("../../../modules/tagesbericht/ablaufSicht.js"), ich = { ...sitzungsIch(konto(), verlaufAkteur()), drole: wer.drole, name: wer.name }, s = await G.liste().catch(() => null); if (!s || s.fehler || !Array.isArray(s.ketten)) return { getan: [], nicht: zeilen.map((d) => [d.id, NICHT_GELESEN]), text: NICHT_GELESEN, zurueck: null };
+    let weiter = 0; const r = await jeZeile(zeilen, async (d) => {
       const w = schrittVon(d), k = w && s.ketten.find((x) => x && x.kette && txt(x.kette.id) === w.ketteId), z = k && L(k.lage).find((x) => x && Number(x.nr) === w.nr); if (!z) return "Diesen Schritt gibt es nicht mehr.";
       const l = z.teile && z.teile.length ? L(z.teile).filter((t) => t && !["erledigt", "geprueft", "storniert"].includes(t.stand) && txt(t.profil) === wer.drole).map((t) => t.aufgabe) : [z.aufgabe], a = l.find((x) => x && x.id); if (!a) return "Zu diesem Schritt steht bei dir keine Aufgabe offen.";
-      const x = await G.weitergeben({ aufgabeId: a.id, ich: werVon(wer), heute: heute(wer) }); return x && x.erledigt ? null : grundVon(x);
+      const x = await G.weitergeben({ aufgabeId: a.id, ich, heute: heute(wer) }); if (x && x.erledigt) { if (x.weitergegeben) weiter++; return null; } return grundVon(x);
     });
-    return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Schritt", "Schritte")} erledigt und weitergegeben`, wer) : "Nichts geändert", zurueck: null };
+    return { ...r, text: r.getan.length ? zeit(`${wieviel(r.getan.length, "Schritt", "Schritte")} erledigt${weiter ? " und weitergegeben" : ""}`, wer) : "Nichts geändert", zurueck: null };
   },
 
   async nachrichtLesen({ zeilen }, wer) {
