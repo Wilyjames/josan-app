@@ -11,16 +11,17 @@ import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et 
 import { gesendetZahl } from "./gesendetGruppen.js";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
-import TeamKopf from "./TeamKopf.jsx";
+import TeamKopf from "./TeamKopf.jsx"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx";
 import { tt } from "../../i18n.js";
 
-export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, onTab = () => {}, onSeg = () => {}, onOeffne = () => {}, onAntraege = () => {}, onZurueck = () => {}, nurLesen = false }) {
+export default function TeamGesendet({ gruppen = [], fehlt = null, zahlen = {}, offen = null, onTab = () => {}, onSeg = () => {}, onOeffne = () => {}, onAntraege = () => {}, onZurueck = () => {}, nurLesen = false }) {
   return (
     <div className="mx-tph mx-team">
-      <TeamKopf zahlen={zahlen} seg2="sent" offen={offen} gesendet={gesendetZahl(gruppen)} nurLesen={nurLesen}
+      <TeamKopf zahlen={zahlen} seg2="sent" offen={offen} gesendet={fehlt ? null : gesendetZahl(gruppen)} nurLesen={nurLesen}
         onZurueck={onZurueck} onTab={onTab} onSeg={onSeg} onAntraege={onAntraege} />
       <div className="mx-tl-body">
-        {gruppen.length === 0 && <div className="mx-tempty" data-anker="ma-team-b1.gesendet-leer"><I d={P.antrag} /><b>{tt("Noch nichts gesendet")}</b><small>{tt("Deine Anträge und Belege erscheinen hier, sobald du sie eingereicht hast.")}</small></div>}
+        {fehlt && (fehlt.laedt ? <div className="mx-sysm" role="status">{tt("Wird geladen …")}</div> : <NichtGeladen was="gesendet" onErneut={fehlt.neu} className="mx-tempty mx-nichtgeladen" />)}
+        {!fehlt && gruppen.length === 0 && <div className="mx-tempty" data-anker="ma-team-b1.gesendet-leer"><I d={P.antrag} /><b>{tt("Noch nichts gesendet")}</b><small>{tt("Deine Anträge und Belege erscheinen hier, sobald du sie eingereicht hast.")}</small></div>}
         {gruppen.map((g) => (
           <Fragment key={g.label || "-"}>
             <div className="mx-sec-h mx-team-abt">

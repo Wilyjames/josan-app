@@ -8,6 +8,9 @@ export const NICHT_GELADEN = Object.freeze({
   material: "Dein Material konnte gerade nicht geladen werden. Es kann trotzdem etwas bei dir sein.",
   lohn: "Deine Lohnabrechnungen konnten gerade nicht geladen werden.",
   nachweise: "Deine Nachweise konnten gerade nicht geladen werden.",
+  mitteilungen: "Deine Mitteilungen konnten gerade nicht geladen werden. Es kann etwas Neues da sein.",
+  gesendet: "Deine Anträge konnten gerade nicht vollständig geladen werden. Was du gesendet hast, ist nicht verloren.",
+  stunden: "Deine Stunden konnten gerade nicht geladen werden. Sie sind nicht verloren.",
   verfuegbarkeit: "Deine Verfügbarkeit konnte gerade nicht geladen werden. Du kannst sie ändern, sobald sie da ist.",
 });
 /** Statt einer Zahl, die niemand gelesen hat. */

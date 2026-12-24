@@ -5,7 +5,7 @@
 //  .table-scroll, .uke-liste…) + une bande Zwilling (.zvh, apport d'une autre clé), données inventées.
 //  Pour chaque paquet, 390 et 1280, clair et sombre :
 //   ① AN : cartes au rayon V2 (1.125rem) avec bord 1px ; titre de carte en var(--fs-lg), plus grand que le texte des
-//      consignes ; blocs intérieurs au rayon .875rem ; au téléphone aucun second défilement vertical (au bureau, la borne
+//      consignes ; blocs intérieurs au rayon .875rem ; au téléphone seule une liste de plus de quatre lignes défile dans sa boîte (24.12.) (au bureau, la borne
 //      des listes longues, décision du 25.10, est gardée telle quelle) ; aucun défilement en largeur ;
 //      la bande Zwilling (autre clé) inchangée ; aucune erreur de page ;
 //   ② CONTRE-ÉPREUVE AUS : sans la feuille, des rayons d'origine (14 / 20 / 10 px, pas ceux de V2) et, au téléphone, une liste
@@ -70,7 +70,7 @@ describe.each(PAKETE.map((p) => [p.modul, p]))("%s", (_, p) => {
       expect(m.titel).toBe(m.fsLg);
       expect(parseFloat(m.titel)).toBeGreaterThan(parseFloat(m.hint));
       expect(m.hintR).toBe("14px");
-      if (breite < 600) { expect(m.tabelle).toBe(false); expect(m.zweitL).toEqual([]); }
+      if (breite < 600) { expect(m.tabelle).toBe(true); expect(m.zweitL.map((x) => x.split(":")[0])).toEqual(["table-scroll"]); }   // 24.12., ordre du Chef : 60 lignes défilent dans leur boîte au téléphone aussi ; la liste de quatre reste ouverte
       else expect(m.zweitL.map((x) => x.split(":")[0])).toEqual(aus.zweitL.map((x) => x.split(":")[0]));   // au bureau : la borne des listes longues (25.10) est gardée
       expect(m.breit).toBe(false);
       expect(m.zvh).toBe(aus.zvh);   // bande d'une autre clé : intacte
