@@ -58,3 +58,4 @@ Le parcours dans l'app montée (24.12., `scripts/planspiel-direkt-1223/ziel-ja-1
 - Un lit réservé mais jamais annoncé se reprend aussi le jour même ; annoncé et commencé, il demande un Auszug, comme avant.
 - « Rückgängig » après « Plan senden » suit la règle du Wochenplan : la demande de confirmation tombe, l'avis « nicht mehr eingeplant » va à qui avait confirmé, et la page dit combien de personnes l'apprennent ou non. Confirmations illisibles : rien n'est repris.
 - L'annonce du lit couvre toute la semaine de Berlin, dimanche compris.
+- « Rückgängig » ne fait plus sonner « Unterkunft-Bedarf offen » au bureau pour un chantier déjà reparti : sous la clé, le gardien de l'Unterkunft attend quatre secondes de calme avant de parler. Un vrai besoin sonne donc quatre secondes plus tard ; clé éteinte, rien ne change.
