@@ -111,3 +111,13 @@ Aussi dans ce lot : une lecture tombée est relue une fois toute seule ; les tro
 - Zuschläge par sorte (Nacht, Sonntag, Feiertag) : heures et montant, pour une personne ou pour tous. Jamais un taux par heure.
 - « Zeig mir den Lohn-Monat November » ouvre l'écran.
 - Dit clairement, avec ce qu'il y a à la place : Urlaubsgeld, « Abrechnung gelesen », Brutto et Auszahlung, la Pause dans le Lohn, les Stundensätze changés (ils sont sous « Stundenlöhne » avec leur date ; Josan ne les lit pas encore en liste).
+
+## Cinquième et sixième salves (24.12., 18:00 et 19:00) : sur c4/josan-haus-a5-1224
+Deux fois 20 à 25 phrases neuves dans l'app montée, profil Lohn. Salve 5 : 12 mal prises, toutes réglées sauf une. Salve 6 : 5 mal prises, toutes réglées.
+- Réponses neuves : Lohnkosten et heures du mois, Zuschläge par sorte (Nacht, Sonntag, Feiertag), Abzüge par sorte, Feiertage du mois, « Wer ist freigegeben? », « Hat jeder seinen Lohn bekommen? », « Was muss ich vor dem Abschluss noch machen? », « Wie viel haben wir im … an Löhnen gezahlt? », « Wie viele Überstunden hat …? ».
+- Le Stundensatz d'une personne est dit à qui a l'écran « Stundenlöhne » ; aux autres, non.
+- La suite : « Und im Oktober? », « Nein, ich meinte den Oktober », « Warum ist das weniger? », « Und wer nicht? », « Gib sie alle frei » (après la liste des Löhne pas freigegeben).
+- Après un « Ja », la question suivante lit l'état d'après (avant : la lecture gardée une minute).
+- « Ja » menés dans l'app : Vorschuss genehmigen, Vorschuss abziehen, Abzug zurück, Lohn freigeben, Freigabe zurück.
+- Dit franchement : « Zahl … die Überstunden aus » n'est pas encore un ordre. Josan dit où cela se décide (Lohn-Monat, Monatsentscheid du Arbeitszeitkonto). Le geste existe à l'écran ; l'ordre est le prochain lot. « Minusstunden / Arbeitszeitkonto » : pas encore de réponse chiffrée.
+- DATEV et Monatsabschluss : la carte s'arrête sur les données du monde d'essai (pas de DATEV-Personalnummer, Stundensätze manquants). Pas menés jusqu'au « Ja ».

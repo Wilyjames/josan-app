@@ -53,3 +53,26 @@ Messages dictés : « Sag …, dass er am Freitag ausziehen muss » s'écrit « 
 - Dans le monde d'essai, « Auszug heute » répond « Noch nicht auf dem Server, wartet auf Netz », et le séjour finit bien aujourd'hui dans l'app. Pas cherché plus loin : c'est le banc.
 - « Wessen Führerschein läuft bald ab? » : le profil Fahrgemeinschaft reçoit « gehört nicht zu deinem Bereich, soll ich fragen? ». C'est le droit d'aujourd'hui, pas touché.
 - Après la réunion avec zug28, « Sag allen Fahrern Bescheid » partait dans l'ordre « Team benachrichtigen » (fichier `teamBescheid.js`). Une condition ajoutée dans ce fichier : les Fahrer restent à l'ordre de la Fahrgemeinschaft.
+
+## Troisième rangée (24.12., 19:00) : la conversation
+Mesure : deux conversations de 15 phrases dans l'app montée (Unterkunft, Fahrgemeinschaft), chaque phrase s'appuie sur la réponse d'avant. Avant : 8 phrases mal prises pour Unterkunft, 3 pour Fahrgemeinschaft. Après : toutes justes.
+
+Ordres neufs (carte, « Ja », retour) :
+| Ordre | Phrase | Ce que Josan fait |
+|---|---|---|
+| Mietvertrag verlängern | Verlängere den Vertrag von … um einen Monat / bis … | change la fin du contrat ; sans contrat à part, la fin écrite sur la fiche de la maison |
+| Mietvertrag beenden | Kündige … zum …: Grund | termine le contrat à ce jour ; la carte dit le délai de préavis et qui habite encore là ; la lettre au bailleur reste à l'humain |
+
+La suite d'une conversation :
+- « Wo schläft …? » puis « Bis wann? », « Schick ihm die Adresse », « Verlängere seine Unterkunft bis … » : la personne d'avant est gardée.
+- « Wer wohnt in …? » puis « Und in Haus …? », « Wie viele Betten sind dort frei? », « Buche … dort ein Bett » : la maison d'avant est gardée.
+- « Setz … in das Auto von … » puis « Und … auch » : le même ordre, avec cette personne en plus, une seule carte.
+- « Schreib den Mitfahrern, dass es morgen um fünf losgeht » : le texte dit part tel quel (« Es geht morgen um fünf los »).
+- « Wie komme ich morgen zur Baustelle? », « Wann muss ich morgen los? » : les Fahrten du jour, plus le Handbuch.
+
+Défauts trouvés et réparés :
+- Une maison nommée en entier (« Pension … ») était lue comme une personne quand un nom de famille lui ressemblait.
+- Un ordre précis (« Setz … in das Auto von … ») était réécrit en « Stell die Fahrgemeinschaft zusammen » avant d'arriver à son geste : il n'est plus réécrit.
+- Mes règles prenaient mal quatre phrases du banc de MA-2 (`ma2-sprache-1224`), rouge sur la tête 19b8aae3e8 : corrigé. Sept attentes de ce banc sont élargies là où le geste précis répond mieux (Mitfahrer eintragen, Abfahrt mitteilen, Mietvertrag beenden, fin du séjour d'une personne). MA-2 : à relire si tu veux.
+
+Reste, dit franchement : « Buche … dort ein Bett ab Montag » demande encore la fin du séjour (c'est voulu : pas de nuit devinée).

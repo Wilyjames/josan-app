@@ -21,7 +21,7 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-tasten-telefon-1224 | 1d46a88b613 | dans zug30 : Wily au téléphone, micro, « Folgen », Anträge, Neue Baustelle |
 | c4/ma-tasten2-telefon-1224 | 4f85e6e706f | « À poser » : « Drei Pläne », sur smart-4 |
 | c4/ma-fenster-telefon-1224 | 7029245b3e8 | « À poser » : Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit, connexion ; sur zug30-stand-1805 |
-| c4/ma-ln-ruecklauf-telefon-1224 | 2f4a1f21973 | « À poser » : carte « Rücklauf », sur jumeau3-ln-ruecklauf-karte |
+| c4/ma-ln-ruecklauf-b-telefon-1224 | 46e5189eb42 | « À poser » : carte « Rücklauf », sur buero-jumeau3-karten |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 

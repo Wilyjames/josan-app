@@ -136,7 +136,7 @@ Droits : empreinte des droits, tables et politiques identique avant, après et a
 - **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
 - 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
-**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Détail : MA-3-SACHEN.md, lots 16 et 17.
+**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Stunden et Anwesenheit : `c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a. Leistungsnachweis sans réseau : encore perdu, correction en cours. Détail : MA-3-SACHEN.md, lots 16 à 18.
 
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
@@ -339,3 +339,8 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - `planspiel_buendel_teile_1224_lesen` (production : 56 × 1,3 s). Le serveur construisait 1,2 Mo, puis constatait que l'appareil avait déjà tout. Il compare maintenant une empreinte des sources. Au banc : appareil à jour 105 → 18 ms, appareil vide 165 → 90 ms.
 - `zwilling_messung_q_notenpunkte` relisait toutes les transactions et tous les reçus pour chaque demande de carburant : 112 → 8 ms. `zwilling_stufe5_lesen` : 16,5 → 14 ms.
 - Preuve : ancien et nouveau corps côte à côte, 19 sortes de comptes, 60 changements et 150 mondes tirés au sort, même texte au caractère.
+
+**Z1 · V5, l'ouverture (24.12., 19:20)** — `c4/z1-oeffnung-wochen-1224` @ 3491aa2b7de. Migration 20261224010000.
+- Lecture n° 13 en production : l'ouverture entière prend 1,0 s ; la part « wochen » 0,6 s, dont le plan rangé seulement 0,09. Le reste est la copie ancienne des semaines.
+- Cause : `key = any (select …)` n'utilise pas la clé. La base lisait tout `app_state` et demandait le droit de lire pour chaque ligne. Avec `any (array(select …))` elle ne juge que les semaines voulues : 53 → 0,8 ms au banc.
+- Suite de la même lecture : `kv_zeilen_neu_lesen` 0,22 s et `kv_tabellen_lesen` 0,20 s de l'ouverture ; `netz_eskalation_lesen` 0,64 s et `netz_zwilling_verlauf` 0,44 s du Planspiel.

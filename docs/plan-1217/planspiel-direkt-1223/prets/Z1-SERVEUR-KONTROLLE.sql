@@ -54,3 +54,7 @@ select w.n as quoi, case when exists (select 1 from pg_proc p where p.proname = 
 union all
 select 'planspiel_teile_kurz_1224', case when not has_function_privilege('anon', 'public.planspiel_teile_kurz_1224(text,text[])', 'execute')
          and not has_table_privilege('authenticated', 'public.planspiel_teile_stand_1224', 'select') then 'ok' else 'FEHLT' end;
+
+-- 20261224010000 (oeffnung_wochen_index_1224) : la part « wochen » cherche par la clé. Attendu : une ligne « ok ».
+select case when position('any (array(select ''plan:week:'' || x' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_wochen
+  from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
