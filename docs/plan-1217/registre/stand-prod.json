@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T23:24:30.518Z",
- "paket": "index-DCoadeaD.js",
+ "am": "2026-12-24T00:31:28.692Z",
+ "paket": "index-D8awg5KP.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1810,6 +1810,8 @@
   "20261223655000",
   "20261223656000",
   "20261223657000",
+  "20261223658000",
+  "20261223659000",
   "20261223659100",
   "20261223661000",
   "20261223661100",
@@ -1819,7 +1821,8 @@
   "20261223662200",
   "20261223663000",
   "20261223672000",
-  "20261223673100"
+  "20261223673100",
+  "20261223675000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -1884,6 +1887,7 @@
   "arbeitsunfall:bearbeitung_1130": "an",
   "arbeitsunfall:foto": "an",
   "arbeitsunfall:foto_nur_verbandbuch": "an",
+  "arbeitsunfall:lage_zuerst_1223": "an",
   "arbeitsunfall:nk_auto_1130": "an",
   "arbeitsunfall:unfall_ohne_fileindex": "an",
   "assistent:handbuch_deutsch_titel_1121": "an",
@@ -2225,6 +2229,7 @@
   "concept:vernetzung_1217": "an",
   "concept:zeitbefund_ln_1214": "an",
   "concept:ziel_hebel_klick_1214": "an",
+  "controlling:info_standard_1223": "an",
   "css:neu_unten_1221": "an",
   "css:v2_feinschliff_1219": "an",
   "css:v2_kraftstoff_1222": "an",
@@ -2291,6 +2296,7 @@
   "dokumente:umlauf_natur": "ein",
   "durchfuehrung:abschluss_eine_frage_1223": "an",
   "durchfuehrung:krank_zurueck_melden": "an",
+  "durchfuehrung:lage_zuerst_1223": "an",
   "durchfuehrung:masse_ohne_abwesende_1223": "an",
   "durchfuehrung:plan_tor_1121": "an",
   "durchfuehrung.abschluss_pruefung": "an",
@@ -2371,6 +2377,7 @@
   "fix:ein_fenster_1222": "an",
   "fix:eine_abwesenheit_1217": "an",
   "fix:ereignis_frist_vorwaerts_1219": "an",
+  "fix:ersatz_echte_personen_1222": "an",
   "fix:ersatz_schicht_ref_1222": "an",
   "fix:exklusiv_ressource_1219": "an",
   "fix:feld_cursor_1223": "an",
@@ -2413,6 +2420,7 @@
   "fix:nur_hauptprofil_1213": "an",
   "fix:pilot_kopie_wort_1219": "an",
   "fix:plan_funkloch_1223": "an",
+  "fix:plan_kopie_ursprung_1222": "an",
   "fix:planspiel_ablauf_ohne_pfad_1220": "an",
   "fix:planspiel_antraege_tuer_1219": "an",
   "fix:planspiel_belege_heute_1222": "an",
@@ -2424,6 +2432,7 @@
   "fix:planspiel_flux_lesen_1221": "an",
   "fix:planspiel_flux_sinn_1221": "an",
   "fix:planspiel_gesten_null_1219": "an",
+  "fix:planspiel_herkunft_1222": "an",
   "fix:planspiel_innen_ablaeufe_zahl_1220": "an",
   "fix:planspiel_innen_ablauf_oeffnen_1220": "an",
   "fix:planspiel_innen_antraege_lesen_1220": "an",
@@ -3107,6 +3116,7 @@
   "ln:in_korrektur_glocke_1130": "an",
   "ln:klaerung_frist_1130": "an",
   "ln:kompass_nur_gelesen": "an",
+  "ln:lage_zuerst_1223": "an",
   "ln:ma_eingang_glocke_1128": "an",
   "ln:mail_baustelle_1204": "an",
   "ln:mail_einzeln_1223": "an",
@@ -3211,6 +3221,7 @@
   "lohn:gutschrift_personentage": "an",
   "lohn:ist_durchfuehrung_schreiben_1118": "an",
   "lohn:ist_gilt_bestaetigt_1117": "an",
+  "lohn:ist_schritte_schreiben_1117": "an",
   "lohn:klaerung_monat_real": "an",
   "lohn:krank_kette_feiertag_1117": "an",
   "lohn:ln_versionen_marke_1117": "an",
@@ -3366,6 +3377,7 @@
   "n3:q2_reste_1213": "an",
   "nachrichten_nur_eigene": "ein",
   "nav:ordnung_premium_1214": "an",
+  "nav:zwilling_modul_1224": "an",
   "netz:antrag_art_1204": "an",
   "netz:app_config_wache": "an",
   "netz:audit_bild_1205": "an",
@@ -3493,6 +3505,7 @@
   "perf:zwilling_schnell_1216": "an",
   "perf:zwilling_stufe5_1222": "an",
   "personal": "kv",
+  "personal:lage_zuerst_1223": "an",
   "personal:lese_reprise_1122": "an",
   "personal:medizin_dokument_maske": "an",
   "personalakte_datei_folgt": "ein",
@@ -3523,6 +3536,7 @@
   "planspiel:app_ruht_1223": "an",
   "planspiel:audit_1218": "an",
   "planspiel:autopilot_netz_1217": "an",
+  "planspiel:baustelle_weg_1222": "an",
   "planspiel:baustellen_1218": "an",
   "planspiel:design_premium_1218": "an",
   "planspiel:eingestellt_1221": "an",
@@ -3535,6 +3549,7 @@
   "planspiel:fassung_geste_1223": "an",
   "planspiel:fassung_projekt_1223": "an",
   "planspiel:fassung_stopp_1223": "an",
+  "planspiel:fiche_sechs_gesten_1222": "an",
   "planspiel:fiche_vertrag_1221": "an",
   "planspiel:gruppen_namen_1222": "an",
   "planspiel:innen_ansicht_1218": "an",
@@ -3548,6 +3563,7 @@
   "planspiel:innen_kraftstoff_1218": "an",
   "planspiel:innen_material_1218": "an",
   "planspiel:innen_mitarbeiter_1218": "an",
+  "planspiel:innen_modell_1222": "an",
   "planspiel:innen_profile_1218": "an",
   "planspiel:innen_projekte_1218": "an",
   "planspiel:innen_qm_1218": "an",
@@ -3578,6 +3594,7 @@
   "planspiel:liste_1218": "an",
   "planspiel:machbarkeit_1221": "an",
   "planspiel:ohne_maquette_1218": "an",
+  "planspiel:plan_konzept_1222": "an",
   "planspiel:prognose_datiert_1223": "an",
   "planspiel:pupitre_1217": "an",
   "planspiel:pupitre_motor_1217": "an",
@@ -3613,10 +3630,12 @@
   "planspiel:v2_wenn_r3_1221": "an",
   "planspiel:v2_zeit_ort_1221": "an",
   "planspiel:ville_autopilot_1222": "an",
+  "planspiel:ville_autopilot_bild_1222": "an",
   "planspiel:ville_chiffres_1222": "an",
   "planspiel:ville_entscheidungen_1222": "an",
   "planspiel:ville_fristen_1222": "an",
   "planspiel:ville_modi_1222": "an",
+  "planspiel:ville_modi_netz_1223": "an",
   "planspiel:ville_module_ln_geld_1222": "an",
   "planspiel:ville_module_planung_1222": "an",
   "planspiel:ville_module_ressourcen_1222": "an",
@@ -3624,13 +3643,18 @@
   "planspiel:ville_prognose_1222": "an",
   "planspiel:ville_propagation_1222": "an",
   "planspiel:ville_terrain_1222": "an",
+  "planspiel:ville_terrain_namen_1222": "an",
   "planspiel:ville_uploads_1222": "an",
   "planspiel:vorlesen_1223": "an",
+  "planspiel:wenn_eins_1222": "an",
   "planspiel:wenn_eins_montag_1222": "an",
+  "planspiel:wenn_eins_optionen_1222": "an",
+  "planspiel:wenn_geld_frisch_1223": "an",
   "planspiel:wenn_neues_projekt_1222": "an",
   "planspiel:wenn_simulation_1221": "an",
   "planspiel:wirtschaft_1222": "an",
   "planspiel:zeit_1218": "an",
+  "planspiel:zugang_1222": "an",
   "planung": "tables",
   "planung:absage_im_plan_1223": "an",
   "planung:arbzg_streng": "aus",
@@ -3672,6 +3696,7 @@
   "projekte:budget_bestellt_referenz_1204": "an",
   "projekte:dokumentation_1214": "an",
   "projekte:fix_gros3_1208": "an",
+  "projekte:info_standard_1223": "an",
   "projekte:ist_korrektur_perioden": "an",
   "projekte:ln_abruf_vorschlag_1204": "an",
   "projekte:ln_menge_ab_null_1204": "an",
@@ -3688,11 +3713,13 @@
   "projekte:nachtrag_modell_1203": "an",
   "projekte:nachtrag_motiv_server_1203": "an",
   "projekte:nachtrag_premium_1213": "an",
+  "projekte:nachtrag_spur_1223": "an",
   "projekte:nachtrag_storno": "an",
   "projekte:nachtrag_terrain_1208": "an",
   "projekte:nachtrag_tracker": "an",
   "projekte:nachtrag_zahlung": "an",
   "projekte:pdf-ohne-namen": "an",
+  "projekte:plan_ab_morgen_1223": "an",
   "projekte:premium_1208": "an",
   "projekte:rechnung_mehrere_ln_1204": "an",
   "projekte:soll_lv_gruppen_1212": "an",
@@ -3726,6 +3753,7 @@
   "pwa:update_pruefung_bfcache_1206": "an",
   "qm:erklaerung_glocke_faellt_1121": "an",
   "qm:kontrolle_je_besuch": "an",
+  "qm:lage_zuerst_1223": "an",
   "qm:massnahme_ma_glocke_1130": "an",
   "qm:nk_bewertung_offen": "an",
   "qm:nk_eigene_glocke": "an",
@@ -3737,6 +3765,7 @@
   "rechte:rt_wieder_lesen_1204": "an",
   "rechte:verdienst_eigen_leer": "an",
   "rechte.je_konto": "ein",
+  "ressourcen:info_1223": "an",
   "ressourcen:zuweisen_ab_heute_1223": "an",
   "rls_namensfang_fest": "ein",
   "rollen:loehne_nur_saetze_lesen": "ein",
@@ -3956,6 +3985,7 @@
   "tagesbericht:fristen": "an",
   "tagesbericht:josan": "an",
   "tagesbericht:kompakt": "an",
+  "tagesbericht:lage_zuerst_1223": "an",
   "tagesbericht:lernen": "an",
   "tagesbericht:modul": "an",
   "tagesbericht:netz": "an",
@@ -4050,6 +4080,7 @@
   "unterkunft:meldung_status": "an",
   "unterkunft:miete_anteilig": "an",
   "unterkunft:monat_garde": "an",
+  "unterkunft:nachfassen_nach_recht_1223": "an",
   "unterkunft:plan_kreis_1208": "an",
   "unterkunft:problem_keine_dublette": "an",
   "unterkunft:schreibrechte": "an",
@@ -4170,6 +4201,7 @@
   "zeitbefund:qualifiziert_glocke_1121": "an",
   "zeitbefund:zf06_restrisiken": "an",
   "zeiten:ist_offen_bis_antwort": "an",
+  "zeiterfassung:lage_zuerst_1223": "an",
   "zuordnung:suchen_server_1223": "an",
   "zwilling:ablaeufe_neu_1214": "an",
   "zwilling:ablauf_kontrolle_1213": "an",
@@ -4288,24 +4320,9 @@
    "am": "2026-11-11T17:02:03.910Z"
   },
   {
-   "name": "notify",
-   "version": 22,
-   "am": "2026-12-23T12:37:06.443Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 34,
-   "am": "2026-12-23T15:19:42.688Z"
+   "name": "konfig",
+   "version": 20,
+   "am": "2026-12-23T12:37:02.954Z"
   },
   {
    "name": "ln-mail",
@@ -4313,14 +4330,19 @@
    "am": "2026-12-23T19:38:42.631Z"
   },
   {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 10,
+   "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:57.840Z"
-  },
-  {
-   "name": "konfig",
-   "version": 20,
-   "am": "2026-12-23T12:37:02.954Z"
   },
   {
    "name": "kartenlink",
@@ -4328,9 +4350,19 @@
    "am": "2026-12-23T12:36:58.419Z"
   },
   {
-   "name": "lexoffice-tankbeleg",
-   "version": 10,
-   "am": "2026-12-14T17:20:18.086Z"
+   "name": "notify",
+   "version": 22,
+   "am": "2026-12-23T12:37:06.443Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 34,
+   "am": "2026-12-23T15:19:42.688Z"
+  },
+  {
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
   }
  ]
 }

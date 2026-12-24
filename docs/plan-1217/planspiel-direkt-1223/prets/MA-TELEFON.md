@@ -185,3 +185,15 @@ Aucune clé, aucune migration, rien posé.
 - **Après** : 1re ligne, à elle, bouton « Prüfen » qui ouvre le Wochenplan. La Verwaltung garde « Nachweis öffnen ». Si la Schicht est passée : comme avant.
 - **La ligne courte** dit le Nachweis (« Abgelaufen: SiPo-Schein ») ; la phrase entière est dans la feuille ouverte.
 - **Aucun ancien Ablauf rallumé, aucun droit changé.** Pas prouvé : un vrai téléphone.
+
+## Tour du téléphone en sombre, 360 · c4/ma-dunkel-1223
+
+- **Où** : `c4/ma-dunkel-1223` @ 6fe99976030, posé sur h98-konto 9b38214723a.
+- **Vu en sombre à 360** : Heute, Plan, Stunden, Team, Tank, Material, Anträge, Profil ; puis 21 écrans du deuxième niveau (discussions, Schwarzes Brett, demandes, feuille du jour, cloche, Kontakte, scan, Verlust, Panne, Schaden, Notfall-Tankung).
+- **Lisibilité mesurée** : sur les huit écrans, aucun texte sous 4,5 de contraste, rien ne dépasse à droite.
+- **Trouvé et corrigé** : « Zurück » laissait « Urlaub » et « Panne melden » ouvertes et quittait « Verlust melden » en perdant la saisie ; lueur claire sous les cartes du Plan ; coupure entre l'étiquette et le champ ; pastille LN décalée. Aucune clé, aucune migration.
+- **`App.jsx`** : deux morceaux de ligne, nombre de lignes inchangé, nommés dans les listes fermées. Entête, menu, barre du bas : pas touchés.
+- **Rejoué** : « Zurück » dans « Panne melden » n'envoie rien ; « Melden » enregistre ; un seul « Zurück » quitte ensuite la page.
+- **Tests** : 1155 fichiers qui lisent ce que j'ai changé : 9 rouges, déjà là sur la base sans mon travail. Trois rouges à moi trouvés et corrigés ; 394 fichiers rejoués après la correction, pas les 1155.
+- **Pas prouvé** : un vrai téléphone.
+- **À décider (Chef)** : de minuit à 5 h l'entête dit « Schöne Nacht » sur deux écrans et « Guten Abend » sur les autres. Pas touché.

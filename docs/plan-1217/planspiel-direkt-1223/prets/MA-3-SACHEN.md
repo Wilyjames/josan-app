@@ -167,7 +167,7 @@ Affichage seulement : aucun calcul, droit, clé ou migration. Remplace `c4/ma-sa
 ## Lot 9 : `c4/ma-sachen-panne3-1223` @ adf1f64717f (PRIS par COORD4)
 LN-Management, « Umfang » du GF-Cockpit et compte des semaines des Stammdaten disent « nicht geladen / nicht gelesen » au lieu de 0. Vu à 1440 et 360, plan coupé puis lu. Lignes nommées dans `src/__tests__/_ma3-nicht-gelesen-1223.js`.
 
-## Lot 10 : `c4/ma-sachen-lage-1223` @ da5e058c008, tête `c4/app-gesamt-next-1223` ab3cbbd9952 intégrée (PRÊT À REPRENDRE)
+## Lot 10 : `c4/ma-sachen-lage-1223` @ da5e058c008, tête `c4/app-gesamt-next-1223` ab3cbbd9952 intégrée (REÇU ; remplacé par le lot 11, qui corrige aussi deux gardes rouges de ce lot : `n305` et `b3-das-zentrum-liest-nur-was-es-zeigen-darf`)
 Affichage seulement : aucun calcul, droit, clé ou migration.
 1. **La Lage en panne** : plan absent, « Keine offenen Aufgaben », « Heute zuerst », les compteurs, les portes (Anträge, Bestätigungen, Leistungsnachweise, Nachrichten), le soir, les Ketten, les tuiles du profil, le Leitstand et le Vorausblick. Chaque porte ne dépend que de sa propre lecture ; un nombre lu reste.
 2. **Fahrgemeinschaft** : Probleme et Statistik. **Material** : Lager & Bestand. **Datencenter** : tuiles, compteur Dossiers, liste vide.
@@ -177,3 +177,13 @@ Affichage seulement : aucun calcul, droit, clé ou migration.
 
 **Mesure, lectures en 500 :** Lage à 1440 chez six profils, à 360 chez trois (direction, Einsatzleiter, Verwaltung). Fahrgemeinschaft et Material à 1440 et 360, Datencenter, Fuhrpark et Disposition à 1440, chez la direction seulement. Restent affichés et vrais : « Bleibt offen 0 » (liste de l'appareil) et « keine Momentaufnahme » dans la Wochenbilanz. Les fenêtres qui s'ouvrent depuis ces écrans ne sont pas mesurées.
 **Tests :** 2 244 fichiers voisins, 17 rouges ; 16 sont aussi sur la tête sans ce lot. Le dernier (`kein-falsches-gruen-basis-km-1219`) a été rouge une fois dans la série, puis vert seul et vert avec les autres ; cause pas trouvée. Nouveau test : `lage-nicht-gelesen-1223`. Suite entière pas jouée.
+
+## Lot 11 : `c4/ma-sachen-fenster-1223` @ c6736a6237b, tête `c4/app-gesamt-next-1223` 084f3df40cb intégrée (PRÊT À REPRENDRE, contient le lot 10)
+Affichage seulement : aucun calcul, droit, clé ou migration.
+1. **Fenêtres en panne** (Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter, Disposition) : environ 95 phrases « keine … », les « 0 » et les coches vertes d'une source non lue disent « – » ou « Gerade ist nicht alles geladen. Hier kann etwas fehlen. ». Chaque phrase suit sa propre lecture. La Quartalsbilanz ne dit plus « Kosten 0 €, kein Erlös » ni « 0 Tage geplant ».
+2. **Krank** : après le retrait, seul « zurückgezogen » se lit (avant : « Eingereicht » et « noch nicht bestätigt » à côté). Un refus d'envoi se lit en pleine largeur au téléphone.
+3. **Meine Unterschriften** : un document fini dit « Fertig unterschrieben. Du musst nichts mehr tun. », sans bouton mort ni « verkettete Version ». Le bureau garde ses phrases.
+4. **Forme** : dates, nom du véhicule sur deux lignes, bouton du vocal rond.
+
+**Mesure, lectures en 500, 1440 :** direction et Einsatzleiter, une fois sans et une fois avec la panne ; environ 500 fenêtres ouvertes. Celles qui n'existent plus en panne n'ont pas été comparées. La phrase de la Quartalsbilanz est prouvée par le test, pas revue à l'écran. Points 2 à 4 vus à 360, le document et le véhicule aussi à 1440.
+**Tests :** 5 437 fichiers, 80 rouges, les mêmes sur la tête sans ce lot. Les derniers changements (Quartalsbilanz) : fichiers voisins seulement. Suite entière pas jouée.

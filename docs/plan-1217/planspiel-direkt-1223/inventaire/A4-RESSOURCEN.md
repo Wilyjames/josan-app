@@ -399,3 +399,13 @@ Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, über
 
 - Fahrgemeinschaft et Einsatzleiter voyaient « Szenario A … », puis lisaient « Dafür fehlt dir das Recht ». Le bouton ne leur est plus offert ; chefin l'a toujours. Si la question du droit reste sans réponse (panne), il reste et le serveur juge.
 - Reste ouvert, pour le Chef : faut-il donner ce droit à ces deux profils ? Aujourd'hui : non.
+
+## Lot 17 : une source qui n'est pas lue n'est pas une source vide (24.12., 7ebba436372)
+
+**Trouvés 14 · réparés 14 · restants 0** (1 écriture fausse, 13 phrases fausses). Une lecture à la fois mise en panne, sur dix écrans, Einsatzleiter.
+
+- **Écriture fausse, la plus grave** : seule la semaine en cours n'est pas lue, quelqu'un ouvre « Fahrgemeinschaft ». Le contrôle du jour passait chaque trajet confirmé du jour sur « Problem » et prévenait la Dispo et les passagers que le chauffeur était absent. Joué au banc : 3 trajets changés avant, 0 après ; aucun avis après.
+- Même jugement sur un plan incomplet : les veilleurs du Material (Rückgabe fällig), de l'Unterkunft (Kandidaten, Bedarf) et deux cloches du Fuhrpark. Lu dans le code, pas provoqué un par un au banc. Ils attendent que le plan et les personnes soient lus, puis encore 5 secondes.
+- Personnes non lues : « nicht mehr vorhanden », « Mitarbeiter nicht in der Stammliste », « Zugeordnet an — », « Führerschein-Datenbank (0/0) », « Einträge ohne Mitarbeiter », « Keine Kontaktdaten hinterlegt », « Angaben fehlen (11 …) », « Adresse nicht gefunden ». Maintenant : « Name nicht gelesen », ou « Konnte nicht geladen werden » avec « Erneut laden ».
+- Plan non lu : « 0/0 gedeckt », « Niemand hat … „Auto“ », « Jedes geplante Fahrzeug hat … », « 0 Stück pro Tag erwartet », « 7 Fahrgemeinschaften müssen neu zusammengesetzt werden ». Maintenant : ces cartes se taisent, le bandeau du plan le dit.
+- Boutons qui refusent après le clic (Teamleiter et QM, 14 écrans) : 0 trouvé. Pas encore finis : Fahrgemeinschaft ; pas joués : Kraftstoff, Material, Unterkunft, Fuhrpark, Verwaltung.

@@ -142,3 +142,25 @@ Joués : les morceaux 17, 18 et 19 sur 48 (696 fichiers), 5 rouges, tous des ban
 | `keine-quelle-1221` | trois lignes de LAGE KLAR (d898b1f2907) pas reconnues | corrigé |
 | `autopilot-1214-interface` | cherchait `konfigSetzen` à un numéro de ligne fixe | corrigé |
 | `audit-1011-m11-ocr-dev` | `maVorrat()` prend une liste depuis 26548733537 | corrigé |
+
+## P1, grande série UTC finie : 56 parts sur 56 (24.12., 01:30 Berlin)
+**Trouvés 50 fichiers · réparés 47 · restants 3**, mesurés sur `c4/rouges-p1-next-1223` @ 3ea26a76d25 (next-tout b09e61e9e98 réuni). Chaque fichier compte une fois, avec les réparations des autres fenêtres.
+
+Restants :
+- `lauf4/kontrollen`, `lauf4/leser-anker-poser` : relevés calculés, périmés à chaque réunion ; à refaire une seule fois, sur la dernière tête (chaîne LAUF-4, Z2)
+- `parcours-015-1111/garde-p015` : dépend de la machine, rouge aussi en production
+
+La série a tourné sur 507db24decc ; seuls les 50 fichiers rouges ont été rejoués sur la nouvelle tête, pas la série entière.
+
+### Projekte, Projektierung, migrations (bancs de base, hors de la grande série)
+Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs de base : verts.
+**Trouvés 9 fichiers · réparés 8 · restant 1**, sur `c4/rouges-p1-1223` @ bef8276ebc1 :
+- cause commune de `pont-projekte`, `ba24-fileindex-dispo`, `dialog-pglite` : les migrations strictes du 21 au 23.12. refusent le monde d'essai « sans » une migration. Réglé à un seul endroit, onze mondes
+- `m3-lv-db-laden` (montants à l'allemande), `regler-messung-1217` (heure de construction du monde), `zwilling-stopp-haelt`, `zwilling-schirm`, `zwilling-direkt` (retour de 20261223213000)
+- restant : `b55-bout-en-bout`, l'Abzug du Lohn répond « kein_recht » depuis 009a8d45492 ; c'est la paie, pour Z4
+- 414 bancs de base comparent « avec » et « sans » : environ un tiers rejoué, la suite tourne
+
+## Part 5/6 sur next-tout a258cf61913 (A4, 24.12.)
+**Trouvés 11 fichiers · réparés 11 · restants 0**, sur `c4/rouges-5-suite-1223` @ a7307df0ac9. Série : 18 259 verts, 44 rouges ; les 11 fichiers rejoués seuls : verts. La série entière n'a pas été rejouée après.
+- Cause commune de 7 fichiers (38 rouges), un vrai défaut de l'app : `platzStil1223.jsx` tirait la paie dans chaque vue V2 ; il lit maintenant la carte des clés par le fichier léger.
+- `liens-format` : comparaison par morceaux (limite de taille d'un texte) ; `sicht-ma-hors-v2` : une fuite de moins dans la liste ; `signale` : 82 migrations de paie ; WORTLAUT-ABDECKUNG recalculé.

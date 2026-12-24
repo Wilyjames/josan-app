@@ -48,8 +48,31 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 
 | Étape | Qui | Comment vérifier |
 |---|---|---|
-| **1. Sauvegarder le stockage.** La sauvegarde de nuit ne prend pas les fichiers du stockage (`docs/sicherung/WIEDERHERSTELLUNG.md`, ligne 91). Il faut une copie du casier `kv-dateien` hors de Supabase, refaite régulièrement | Le Chef choisit l'endroit ; COORD2 l'installe. **Rien n'est encore écrit pour cela** | 1. Autant de fichiers dans la copie que dans `kv-dateien`. 2. Cinq fichiers repris de la copie ont la même empreinte (sha256) que dans la base |
+| **1. Sauvegarder le stockage.** La sauvegarde de nuit ne prend pas les fichiers du stockage (`docs/sicherung/WIEDERHERSTELLUNG.md`, ligne 91). Il faut une copie du casier `kv-dateien` hors de Supabase, refaite régulièrement | Le Chef choisit l'endroit ; COORD2 la lance avec `scripts/sicherung/speicher-kopie.mjs` (70addb2b2df, écrit, jamais lancé sur les vrais fichiers) | Le même script avec `--pruefen` : autant de fichiers des deux côtés, chaque copie ouverte, même empreinte. Il doit répondre `"ok": true` |
 | **2. L'app de ce lot sur tous les postes.** Une app plus ancienne n'ouvre pas un fichier sorti | COORD2, au déploiement | L'app se recharge seule : au démarrage, puis toutes les 5 minutes (`versionsWache.js`). Attendre 7 jours après la mise en ligne. Je n'ai trouvé aucune liste des versions par poste : c'est l'attente qui protège |
+
+### Question au Chef : où ranger la copie des fichiers ?
+
+Les fichiers (photos, documents) seraient copiés en plus à un autre endroit. Si Supabase a un problème, rien n'est perdu.
+
+| | Choix 1 : Cloudflare | Choix 2 : un disque au bureau |
+|---|---|---|
+| Où | Un rangement en ligne en Union européenne, celui prévu pour la sauvegarde de nuit | Un disque dur branché à un ordinateur du bureau |
+| Prix | 0 € jusqu'à 10 Go. Au-dessus, environ 0,015 $ par Go et par mois | Le prix du disque, une seule fois |
+| Travail | Peut être programmé chaque nuit | Quelqu'un doit le brancher et lancer la copie chaque semaine |
+| Risque | Dépend de Cloudflare. Pour copier chaque nuit, Cloudflare garde aussi une clé qui ouvre toute la base | Oubli, vol, panne ou feu au bureau |
+
+**Notre conseil : le choix 1.** Dans les deux cas, la copie est fermée par une clé. Le Chef garde cette clé chez lui : sans elle, personne ne peut ouvrir la copie, lui non plus.
+
+**À savoir :** le script n'efface jamais rien. Un fichier supprimé dans l'app reste donc dans la copie. Il faudra décider combien de temps on le garde.
+
+**Pour COORD2 :**
+- La source n'est que lue. La copie est chiffrée, jamais écrasée, et chaque fichier est relu après l'écriture.
+- Ordre : sans option (compter), puis `--oeffentlich <clé> --ja`, puis `--pruefen --privat <clé>`. Staging d'abord.
+- Je n'ai pas vérifié si le rangement Cloudflare `josan-sicherung` existe déjà. La marche à suivre est dans `docs/sicherung/WORKER-EINRICHTUNG.md`.
+- La copie de nuit (`workers/dateien-kopie`, choix 1 seulement) et la remise (`--zurueck`) sont écrites, pas lancées : 70addb2b2df. Marche à suivre : `docs/sicherung/DATEIEN-KOPIE.md`.
+- La copie de nuit demande de confier à Cloudflare la clé `SUPABASE_SERVICE_ROLE_KEY`, qui ouvre toute la base. Le programme ne fait que lire. À dire au Chef avec le choix 1.
+- Prix lu le 24.12.2026 : https://developers.cloudflare.com/r2/pricing/. Taille des fichiers dans la base : 148 Mo.
 
 Ensuite seulement : b) terminé et stable quelques jours, clé allumée, script à blanc, puis 20 fichiers, puis le reste.
 
@@ -103,12 +126,28 @@ Chaque rouge est comparé à la même base sans la migration (636000, 638000 et 
 
 | Migration | Branche, sha | Joué | Résultat |
 |---|---|---|---|
-| 636000, 638000 | `c4/srv2-leitwerk-1223` e26772d1c12 | 208 fichiers | 1 rouge vu seulement avec elles : un chronomètre (`netz-wortliste`, 554 ms pour 538 permis), sur une fonction non touchée ; à rejouer au calme |
-| 663000 | `c4/srv2-verlauf-brut-1223` 67db859a4a9 | 69 fichiers | aucun rouge neuf |
-| 639000 | `c4/srv2-planbar-medizin-1223` 7d5c86bb1c7 | 12 fichiers sur 36 | aucun rouge neuf ; reste en cours |
-| 637000 | `c4/srv2-dateien-zeiger-1223` d4964a5dece | 282 fichiers | en cours |
+| 636000, 638000 | `c4/srv2-leitwerk-1223` 7dad68dac2c | 208 fichiers | aucun rouge neuf. `netz-wortliste` comparait avant et après une ancienne accélération ; avec 636000, « avant » est déjà rapide (240 → 42 ms). Le banc garde « pas plus lent », avec une marge |
+| 663000 | `c4/srv2-verlauf-brut-1223` 03d51778c2a | 69 fichiers | aucun rouge neuf |
+| 639000 | `c4/srv2-planbar-medizin-1223` b8b40f36574 | les 36 fichiers | aucun rouge venu de 639000. Essai ④ : il attend un signal, plus quelques millisecondes |
+| 637000 | `c4/srv2-dateien-zeiger-1223` 1aa157b28d1 | 282 fichiers | 1 rouge neuf, un vrai oubli : corrigé (la sonde des gardes) et rejoué vert |
 
-## 7. Pas fait
+Rouge ailleurs, pas de moi : la liste de `vertretung-pglite` n'a pas `20261222180710_planspiel_buendel_lesen_1223` (K7) ; `t40-regel-graph-rein` refuse `urlaubAnteilig.js`, qui charge `backendFlag.js`.
+
+`fakten-melden-auf-einmal` (rouge depuis h98) : corrigé dans 03d51778c2a. 672000 donne à chaque ligne un numéro au hasard, que le banc comparait. L'app ne perd rien : `zwilling_fakten_melden` n'a pas changé, et une ligne garde son numéro.
+
+## 7. App du Mitarbeiter : `state:antraege` et `state:unterkunft` (point 35 de MA-3)
+
+Mesuré sur PostgreSQL 17 avec un Mitarbeiter inventé et beaucoup de données (4 000 demandes, 80 logements, 4 800 séjours) :
+
+| Lecture | Durée |
+|---|---|
+| `state:antraege` | environ 50 ms |
+| `state:unterkunft` | environ 28 ms |
+| les deux en une demande | environ 75 ms |
+
+Le calcul est donc court. Si ces lectures sont lentes en vrai, elles attendent probablement derrière d'autres demandes, comme au Leitwerk ; ce n'est pas mesuré. Pour le savoir, COORD2 lance `prets/SRV2-SCHNELL-ma-lectures.sql` (lecture seule) : une moyenne sous 100 ms confirme l'attente. Rien n'est changé.
+
+## 8. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).

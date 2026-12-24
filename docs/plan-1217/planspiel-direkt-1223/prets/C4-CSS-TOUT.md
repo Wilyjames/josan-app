@@ -97,10 +97,10 @@ Tests : 3197 verts, 4 rouges, déjà rouges sur la branche de CSS-BUERO seule.
 
 ## L'intérieur des pages, pour la tête A (24.12.)
 
-`c4/h98-css-inhalt-1223` @ 0b909e4c3d1, base `c4/h98-konto-1223` @ 8f0c2c781f1. Aucune clé, aucune migration. Image : `inventaire/css-1223/css-inhalt-tete-a.jpg`.
+`c4/h98-css-inhalt-1223` @ 6e32ec8f7d1, base `c4/h98-konto-1223` @ 8f0c2c781f1. Aucune clé, aucune migration. Image : `inventaire/css-1223/css-inhalt-tete-a.jpg`.
 Dedans : Datencenter (« Von », « Stand », boutons), « Favoriten » dans la recherche, quatre chiffres et deux filtres à 768, les Kontakte du Mitarbeiter, et les sauts à 390 : Kosten & Erlöse 0,01, Meine Aufgaben 0, Mein digitaler Zwilling 0,06.
 En-tête, menu, barre du bas, Begrüßung : aucune règle ne les touche (vérifié ligne par ligne ; pas mesuré contre h98j).
-Tests : 5891 verts, 2 rouges (`train11`, `band-handeln-1213`), rouges aussi sur la base sans ce lot.
+Réuni avec la tête A du moment (6e32ec8f7d1). Tests avant cette réunion : 5891 verts, 2 rouges (`train11`, `band-handeln-1213`) ; après, série plus courte : 4943 verts, 2 rouges (`tutorial-seiten-auf-jedem-schirm`, `band-handeln-1213`). Tous rouges aussi sur la tête A sans ce lot.
 À la réunion des deux têtes : `langeTexte1223.js` existe des deux côtés ; prendre celui de la tête B, qui contient tout.
 
 ## Vérification de l'en-tête, du menu et de la barre, pour la tête B
