@@ -87,6 +87,8 @@ const name = (wer, art, k) => `${wer}\t${art}\t${k}`, schluesselAus = (n) => n.s
 export const BUENDEL_MS = 4000;
 const WOCHEN_LISTE = "~wochenliste", WOCHEN = "~wochen", KV_WOCHE = "plan:week:";
 const istWochenListe = (url) => /\/rest\/v1\/plan_wochen\?/.test(url) && (() => { try { return [...new URL(url, "http://x").searchParams].map((x) => x.join("=")).sort().join("&") === "deleted_at=is.null&kopf=not.is.null&order=monday.asc&select=tag,monday"; } catch { return false; } })();
+/** Z1 24.12 (20261224010900) : « gleich » : die alte Kopie dieser Woche sagt dasselbe wie der Plan und reist nicht mit ; hier entsteht ihre Zeile wieder aus ihm. Eine verschiedene kommt ganz (und ist am Server vermerkt). null : passt nicht zusammen, jeder liest selbst. */
+export const kopienVoll = (plan, kv) => { const l = []; for (const z of Array.isArray(kv) ? kv : []) { if (!z || z.gleich !== true) { l.push(z); continue; } const w = plan && plan[z.key.slice(KV_WOCHE.length)]; if (!w || !w.woche) return null; l.push({ key: z.key, value: JSON.stringify(w.woche), version: z.version, updated_at: z.updated_at }); } return l; };
 const zeilenKarte = (keys, d) => { const w = new Map(keys.map((x) => [x, null])); for (const z of Array.isArray(d) ? d : []) if (z) w.set(z.key, z); return w; };
 
 /** Der Wortlaut einer Lesung ohne eigene Tür, oder null : keine Lesung. */
@@ -124,7 +126,7 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
       const teil = teile.then((l) => (l && l[i] && l[i].ok === true ? l[i] : null)), namen = [], e = { seit, p: null }, leg = (n, x = e) => { if (!merk.has(n)) { merk.set(n, x); namen.push(n); } };
       if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f === "kv_zeilen_neu_lesen" ? "zeilen" : r.f; e.p = teil.then((x) => (x && Array.isArray(x.ohne) && x.ohne.forEach((k) => { const n = name(wer, art, k); if (merk.get(n) === e) merk.delete(n); }), !x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
       else if (r.f === "wochen") {
-        e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan, kv } = x.d, fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
+        e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan } = x.d, kv = kopienVoll(plan, x.d.kv); if (!kv) return null; const fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
           const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); return true; });
         leg(name(wer, WOCHEN, ""));
       } else {
