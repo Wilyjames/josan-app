@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 96 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 97 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\"; import { useWilyLernt } from \"../lernt1224/useWilyLernt.js\"; import { lerntSatz } from \"../lernt1224/speicher.js\"; import LerntFrage from \"../lernt1224/LerntFrage.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -177,13 +177,15 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "relaisSenden"]),
   Object.freeze(["&& !zeigen(x).leicht ",
     ""]),
+  Object.freeze(["              {i === faden.length - 1 ? <LerntFrage paar={lernt.paar} ja={lernt.ja} nein={lernt.nein} /> : null}\n",
+    ""]),
   Object.freeze(["aufGeraet(sprache) ? tt(\"Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.\") : tt(\"Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily",
     "tt(\"Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Josan"]),
   Object.freeze(["beispielSatz(id, weltBasis)))}>\n                {tt(beispielSatz(id, weltBasis)",
     "FRAGEN[id].beispiel))}>\n                {tt(FRAGEN[id].beispiel"]),
   Object.freeze(["beispielSatz(id, weltBasis)",
     "FRAGEN[id].beispiel"]),
-  Object.freeze(["      {reiter === \"gespraech\" ? <LerntFrage paar={lernt.paar} ja={lernt.ja} nein={lernt.nein} /> : null}\n      {reiter === \"gespraech\" ? <GelerntHost profil={lernProfil} drole={lernProfil} wo=\"wily\" /> : null}\n",
+  Object.freeze(["      {reiter === \"gespraech\" ? <GelerntHost profil={lernProfil} drole={lernProfil} wo=\"wily\" /> : null}\n",
     ""]),
   Object.freeze(["{\"ja-eingabe\" + klasse(\"eingabe\")}><JosanHoert an={hoert} laedt={laedt} mb={ladeMb} text={text} frage={viel || !letzte ? null : letzte.id} />\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\" onFocus={() => zwillingWaermen(kontext)}\n          value={text} placeholder={laedt != null ? ladeWort(laedt) : hoert ? tt(\"Ich höre zu …\") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}\n          aria-label={tt(\"Frage an Wily",
     "\"ja-eingabe\">\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\"\n          value={text} placeholder={hoert ? tt(\"Ich höre zu …\") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}\n          aria-label={tt(\"Frage an Josan"]),

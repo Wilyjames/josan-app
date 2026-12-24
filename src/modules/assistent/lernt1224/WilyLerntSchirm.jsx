@@ -39,7 +39,7 @@ export default function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe
       <p className="wb-hinweis">{tt("Sag Wily, was gemeint war. Danach verstehen es alle in der Firma.")}</p>
       {liste === undefined ? <p className="wb-leer">{tt("Wird gelesen …")}</p> : liste === null ? <p className="wb-leer" data-anker="wily-lernt.ungelesen">{tt("Die Liste ist gerade nicht gelesen.")} <button type="button" className="btn-ghost" onClick={laden}>{tt("Noch einmal")}</button></p>
         : !auf.length ? <p className="wb-leer" data-anker="wily-lernt.leer">{tt("Gerade ist kein Satz offen.")}</p>
-          : <ul className="wb-liste">{zeigt.map((e) => {
+          : <ul className="wl-liste">{zeigt.map((e) => {
             const wert = feld[e.kern] ?? (e.vorschlag ? lesbar(e.vorschlag) : ""), auf1 = offen === e.kern;
             return (
               <li key={e.kern} className="wl-zeile" data-anker="wily-lernt.zeile">
@@ -53,7 +53,7 @@ export default function WilyLerntSchirm({ drole, welt = null, lesen = lerntListe
                 {meldung[e.kern] ? <p className="wl-meldung" role="status">{tt(meldung[e.kern])}</p> : null}
               </li>); })}</ul>}
       {auf.length > zeigt.length ? <button type="button" className="btn-ghost" onClick={() => setAlle(true)}>{tt("Alle zeigen")} ({auf.length})</button> : null}
-      {da.length ? <details className="wl-da"><summary>{tt("Gelernt")} ({da.length})</summary><ul className="wb-liste">{da.map((e) => (
+      {da.length ? <details className="wl-da"><summary>{tt("Gelernt")} ({da.length})</summary><ul className="wl-liste">{da.map((e) => (
         <li key={e.kern} className="wl-zeile"><div className="wl-kopf"><span className="wb-wort">„{lesbar(e.satz)}“</span><span className="wb-bed">{tt("heißt")} „{lesbar(e.heisst)}“</span></div><div className="wl-akt"><button type="button" className="btn-ghost" data-anker="wily-lernt.zurueck" onClick={() => stellen(e, "offen")}>{tt("Rückgängig")}</button></div>{meldung[e.kern] ? <p className="wl-meldung" role="status">{tt(meldung[e.kern])}</p> : null}</li>))}</ul></details> : null}
       <datalist id="wily-lernt-saetze">{saetze.map((s) => <option key={s} value={s} />)}</datalist>
     </section>
