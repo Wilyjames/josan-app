@@ -962,7 +962,7 @@ export const ZS2_APP = Object.freeze([
   Object.freeze([" import FolgenTor from \"../modules/zwillingFolgen/FolgenTor.jsx\";", ""]),
   Object.freeze(["{!nurLesen&&D.status!==\"Storniert\"&&<FolgenTor geste=\"schicht_absagen\" frage=\"Was löst eine Absage aus?\" sonst=\"Diese Schicht liest der Zwilling gerade nicht.\" daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||\"\"}}/>}", ""]),
   // lot 21 (clé wochenplan:zwei_orte_1224) : la même personne à la même heure sur deux Baustellen se dit en rouge ; clé éteinte : un objet vide, la ligne d'avant.
-  Object.freeze([" import { zweiOrteWarnung } from \"../lib/planung/zweiOrte1224.js\";", ""]),
+  Object.freeze(["import { zweiOrteWarnung } from \"../lib/planung/zweiOrte1224.js\"; ", ""]),
   Object.freeze([",...zweiOrteWarnung(d,{rot:C.red,tagWort:tt(DAYS[d.tag]),nach:doppelOrte(d)})", ""]),
 ]);
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */

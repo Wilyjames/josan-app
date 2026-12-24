@@ -12,7 +12,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { FolgenZeile, rechteJetzt, geldVon } from "./FolgenVorGeste.jsx";
 import { ohneAbwesenheitSchritt, tagDerSchicht, nachGeste, gesteStelle } from "./kette.js";
-import { berlinTag } from "../../lib/dates.js"; import { tageKurz } from "../../lib/tageKurz1224.js"; import { zweiOrteDerWoche, zweiOrteGruppen, zweiOrteTage } from "../../lib/planung/zweiOrte1224.js"; import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
+import { tageKurz } from "../../lib/tageKurz1224.js"; import { zweiOrteKommend, zweiOrteGruppen, zweiOrteTage } from "../../lib/planung/zweiOrte1224.js"; import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 
 const keinEintrag = (x) => !/^Im Wochenplan eintragen/.test(String((x && x.text) || ""));
 /** Le calcul après l'affichage, une fois par empreinte. → { e } : undefined (en route) | null (pas lu, ou pas le droit) | { sicht, r, stand, titelVon } */
@@ -65,11 +65,9 @@ export function zweiOrteGeste(e, plan, gruppe, ruf) {
   return { g: { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus: e.tage.map((t) => ({ name: gruppe.name, id: gruppe.maId || "", von: t, bis: t })) },
     saetze: [`${gruppe.name} bleibt auf ${e.bleibt.baustelle}.`, ...[...wer].map(([n, d]) => `${n} übernimmt ${e.frei.baustelle}, ${tageKurz(d, tt)}, von ${gruppe.name}.`), ...[...dazu].map(([n, d]) => `${n} springt dort außerdem ein, ${tageKurz(d, tt)}.`)] };
 }
-/** Une Schicht commencée ne se règle plus ici. */
-const kommtNoch = (k, jetzt) => { const n = jetzt || new Date(), tag = berlinTag(n), uhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n); return k.datum > tag || (k.datum === tag && k.b.zeit.padStart(11, "0").slice(0, 5) > uhr); };
 /** « Zu tun » (Planungsassistent) : une ligne par personne et par paire de Baustellen, les jours qui viennent (le passé se lit, il ne se règle plus ici). */
-export function FolgenZweiOrte({ week, jetzt = null, rechnen = null, rechte = null, uebergeben = null, toast = () => {} }) {
-  const gruppen = useMemo(() => zweiOrteGruppen(zweiOrteDerWoche({ week }).filter((k) => kommtNoch(k, jetzt))), [week, jetzt]);
+export function FolgenZweiOrte({ week, nur = null, jetzt = null, rechnen = null, rechte = null, uebergeben = null, toast = () => {} }) {
+  const gruppen = useMemo(() => zweiOrteGruppen(zweiOrteKommend({ week, nur, jetzt })), [week, nur, jetzt]);
   return gruppen.map((g) => <EinKonflikt key={g.id} g={g} week={week} {...{ rechnen, rechte, uebergeben, toast }} />);
 }
 function EinKonflikt({ g, week, rechnen, rechte, uebergeben, toast }) {

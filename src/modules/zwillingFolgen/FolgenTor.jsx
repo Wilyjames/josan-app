@@ -10,7 +10,7 @@ import { useMemo, useState } from "react"; import { faul } from "../../component
 import "./reihen1224.css";
 import { tt } from "../../i18n.js";
 import { folgenVorGesteAn } from "./schalter.js";
-import { zweiOrteDerWoche } from "../../lib/planung/zweiOrte1224.js";
+import { zweiOrteKommend } from "../../lib/planung/zweiOrte1224.js";
 import { ausPlanAenderung, kopierteZellen } from "./ereignis.js";
 
 const FolgenVorGeste = faul(() => import("./FolgenVorGeste.jsx"), { warte: (p) => p.mehr || null });
@@ -32,7 +32,7 @@ function Offen(props) {
 
 /** « Zu tun » (Planungsassistent) : la solution d'une personne inscrite sur deux Baustellen à la même heure (wochenplan:zwei_orte_1224). Une des deux clés éteinte, ou aucun cas : rien, rien de chargé. */
 const ZweiOrte = faul(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenZweiOrte })), { still: true });
-export const FolgenZweiOrte = (p) => (folgenVorGesteAn() && zweiOrteDerWoche({ week: p.week }).length ? <ZweiOrte {...p} /> : null);
+export const FolgenZweiOrte = (p) => (folgenVorGesteAn() && zweiOrteKommend(p).length ? <ZweiOrte {...p} /> : null);
 
 /** « Schichttausch genehmigen » (Anträge) : `mehr`, l'aperçu d'hier, reste là tant que rien n'est lu. */
 const FolgenTausch = faul(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })), { warte: (p) => p.mehr || null });
