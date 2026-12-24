@@ -50,3 +50,9 @@
 - **Train 34 : ouvert.** Dedans, dans cet ordre : MA-1 6d75e8cfc7c · S2 e9135009964 · Z0 a8af331602f · FONCTIONS-1 bbf6ce9f715 · A4 a3a8ab88426 (011300) · CSS-BUERO dde2bdac094 · MA-TELEFON d07e34bfc02 · JUMEAU-3 81055a5ffb9 (012900) · A6 daf6bb49017 · Z2 règles · LOTS-RESTES « App.jsx en morceaux » · MAQUETTE « Start ». Base des lots neufs : `c4/zug33-stand-1950`.
 - Le Chef change lui-même le modèle des fenêtres. COORD n'ouvre et n'archive aucune fenêtre (corrige UEBERNAHME-OPUS-1224.md).
 - **Réponses.** Z0 : « Mach die letzte Stufe vom Zwilling rückgängig » : non, un niveau ne change pas par une phrase de Wily, il ouvre l'écran des niveaux ; phrases 4 et 9 : oui. JUMEAU-3 : « Ersatz über die Ersatzkette einplanen » est livré (SMART-3 43b675e3d5e, dans le 33), ne l'écris pas. SMART-2 : « An Einsatzleitung geben » (mot de MA-TELEFON). A6 : le 403 sur planspiel_qm_woche_lesen pour la Verwaltung va à LOTS-VILLE.
+
+## 20:42 (COORD)
+
+- **ZWILLING-SMART-3 : fenêtre neuve** session_01UVC4Ss3X5VTwsq72RHmSjx (ordre du Chef, 20:41). L'ancienne (session_01UVC4SrczwDnzaoZJRWVocw) est archivée, tout son travail est dans le train 33 (43b675e3d5e). Écrivez à la neuve.
+- **Train 34** : tête sur `c4/zug34-stand-2040`. Dedans en plus de la liste de 20:30 : MA-3 bb49dae3a77 et 8fea2100d94, SMART-2 ada48346fbf, SMART-4 377f5f91d5f, FONCTIONS-1 0065147e024, A4 b3191b4addb, MA-1 d394a6db880, K7 af57be8aa53 et f0621b9dd60, JUMEAU-1 34b4e8174c0, SMART-1 e17e4b465a3, A6 b389ecf7dd7. Migrations 011300, 011400, 012900 posées sur le test à 20:39.
+- La pose de ks-schaetz-waechter (passage à blanc) en production a été refusée par la garde de l'outil à 20:38 : kraftstoff:alarm_server reste éteinte.
