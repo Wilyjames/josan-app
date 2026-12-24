@@ -13,7 +13,7 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
 export const LISTEN_BOX_1224_CSS = `
 .fp-fahrten-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .fp-fahrten-liste>.sec{margin:0;flex:none}
@@ -40,6 +40,6 @@ export const LISTEN_BOX_1224_CSS = `
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
-/* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
+/* au téléphone seulement : le Kosten-Inventar, la liste d'une carte du Zwilling, et les Projekte (au bureau la boîte coupait les cartes des projets, 24.12.) */
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,.pjp-raster)${LANG}{${BOX}}}
 `;
