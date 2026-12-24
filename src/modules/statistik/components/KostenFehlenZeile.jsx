@@ -37,11 +37,11 @@ export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, 
   const liste = roh.map((x) => { const m = von(x.key), Z = zieleVon(x); if (Z.length) return { ...x, grund: "", teile: [{ key: `hin:${x.key}`, text: grundText(x, tt), view: x.view }], saisie: `hin:${x.key}` }; if (!m || x.grund === "nicht gelesen" || (!kann(m) && !x.teile)) return x;
     const A = artenVon(m); if (!kann(m)) return { ...x, teile: x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) };   // nur lesen : die Namen, keine Felder
     const teile = x.teile ? x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) : [{ key: `${m.key}:neu`, text: x.grund, view: m.view }]; return { ...x, grund: "", teile, saisie: teile[0].key }; });
-  const [alle, setAlle] = useState(false), um = (k) => { setAlle(false); setOffen(offen && offen.k === k ? null : k.startsWith("hin:") ? { k, hin: true } : saisie(k)); };
+  const [alle, setAlle] = useState(false), [telAuf, setTelAuf] = useState(false), um = (k) => { setAlle(false); setOffen(offen && offen.k === k ? null : k.startsWith("hin:") ? { k, hin: true } : saisie(k)); };
   const hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); const z = e.art === "preis" ? null : eintragZiel(e); goto(eintragView(e, offen.m.view)); if (z) feldZiel(z); };   // le nom mène à SA ligne ou à son formulaire, pas en haut de l'écran
   const xHin = offen && offen.hin ? roh.find((x) => `hin:${x.key}` === offen.k) : null, Z = xHin ? zieleVon(xHin) : [];
   return <>
-    <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} genau />
+    <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} tel={{ auf: telAuf, um: setTelAuf }} />
     {Z.length ? <ul className="kfz-fehlt" data-anker="statistik.kosten-fehlen-ziele">
       {Z.slice(0, alle ? Z.length : ZEIGT).map((z) => <li key={z.id}><button type="button" title={tt("Hier eintragen")} onClick={() => { goto(z.view, z.ziel); feldZiel(z); }}>{z.name}</button></li>)}
       {!alle && Z.length > ZEIGT ? <li><button type="button" className="muted" onClick={() => setAlle(true)}>{tt("Alle zeigen")} (+{Z.length - ZEIGT})</button></li> : null}

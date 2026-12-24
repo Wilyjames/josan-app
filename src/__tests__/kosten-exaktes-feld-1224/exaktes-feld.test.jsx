@@ -78,6 +78,10 @@ describe("die Zeile", () => {
     const ohne = bild(<KostenSaisieAnsicht fehlt={{ liste: [{ ...liste[0], personen: undefined }] }} module={[]} drole="chefin" goto={() => {}} />); expect(ohne).toMatch(/data-ziel="loehne"[^>]*>Lohnsätze</); expect(ohne).toMatch(/2 Personen ohne Satz/);
     expect(zielListe(liste[0])[1]).toEqual({ id: "m2", name: "Marco Muster", view: "loehne", ziel: { genau: true, name: "Marco Muster" }, feld: '[data-lohnfeld="m2:std"]' });
   });
+  it("am Telefon steht zuerst « 2 Bereiche » ; ohne die Liste (Schalter aus) nichts davon", () => {
+    const an = bild(<KostenSaisieAnsicht fehlt={{ liste }} module={[]} drole="chefin" goto={() => {}} />), aus = bild(<FehltInKosten fehlt={{ liste }} drole="chefin" goto={() => {}} />);
+    expect(an).toMatch(/fk-tel" data-auf="nein"/); expect(an).toMatch(/class="fk-mehr" aria-expanded="false">2 Bereiche</); expect(aus).not.toMatch(/fk-|data-auf/); expect(aus.replace(/<[^>]+>/g, "")).toBe(an.replace(/<button type="button" class="fk-mehr"[^>]*>2 Bereiche<\/button>/, "").replace(/<[^>]+>/g, ""));
+  });
   it("Weitere Ausgaben : « Eigene Kosten » statt der geschlossenen « Finanzen » ; Schalter aus : wie gestern", () => {
     expect(bild(<KostenSaisieAnsicht fehlt={{ liste }} module={[]} drole="chefin" goto={() => {}} />)).toMatch(/data-ziel="statkosten"[^>]*>Weitere Ausgaben</);
     expect(bild(<FehltInKosten fehlt={{ liste }} drole="chefin" goto={() => {}} />)).toMatch(/data-ziel="finanzen"[^>]*>Weitere Ausgaben</);
