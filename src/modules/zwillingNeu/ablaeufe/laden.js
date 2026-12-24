@@ -3,7 +3,7 @@
 //     Migration pas encore posée, partie refusée ou liste coupée : les lectures d'aujourd'hui, une par une, comme avant.
 //  ② « heute niemand da » (netz_zwilling_verlauf, lent) et les modèles arrivent APRÈS, sans rien retarder. `funktionen` dans ① : ② ne le relit plus.
 //  Une lecture tombée = null (« nicht gelesen »), jamais une liste vide.
-import { schirmLesen } from "../server/schirm.js";
+import { schirmLesen } from "../server/schirm.js"; import { istAltesDossier } from "../../../lib/altWeg1217.js";
 const oderNull = (p) => Promise.resolve().then(p).then((r) => (r && !r.fehler ? r : null), () => null);
 const FOLGE = "funktion_folge", FEHLT = new Set(["PGRST202", "42883"]);
 let ohneServer = false;   // la fonction n'est pas posée : on ne redemande pas à chaque réveil
@@ -18,7 +18,7 @@ export async function vomServer(lesen = schirmLesen) {
   const [{ folgeLage }, { dossierProfilAn, ketteMitModell }, { dossierModellLesen }] = await Promise.all([import("../../tagesbericht/ablauf.js"), import("../../tagesbericht/dossierProfil.js"), import("../../tagesbericht/ablaufKette.js")]);
   const fertig = l.fertig_heute && Array.isArray(l.fertig_heute.ketten) && Array.isArray(l.fertig_heute.todos) ? l.fertig_heute : null;
   const dm = dossierProfilAn() ? r.teile.dossier_modell || await dossierModellLesen(null) : null;
-  const folge = (ketten, todos) => ketten.filter((k) => k && k.kette === FOLGE).map((k) => ketteMitModell(k, dm)).map((k) => ({ kette: k, lage: folgeLage(k, todos) }));
+  const folge = (ketten, todos) => ketten.filter((k) => k && k.kette === FOLGE && !istAltesDossier(k)).map((k) => ketteMitModell(k, dm)).map((k) => ({ kette: k, lage: folgeLage(k, todos) }));
   return { dossiers: { ketten: [...folge(l.ketten, l.todos), ...(fertig ? folge(fertig.ketten, fertig.todos) : [])] }, kettenDossiers: l.ketten.filter((k) => k && k.kette !== FOLGE), fertigGelesen: !!fertig,
     ...(Array.isArray(r.teile.funktionen) ? { netzVerlauf: { stichtag: r.tag, funktionen: r.teile.funktionen } } : {}) };
 }

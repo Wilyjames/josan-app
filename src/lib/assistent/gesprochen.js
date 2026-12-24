@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
+import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -347,6 +347,8 @@ const BUERO = [
 ];
 /** « Kosten im November » : ohne Verb, und doch deutsch. */
 const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben)(?: |$)/;
+/** Kraftstoff (Belege) und Projektmanager (Prozessketten) haben zu diesen Sätzen ihre eigene Liste ; die Zeile vom Zwilling kommt darunter. */
+const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 export function schriftlich(text, woerter = null, drole = null) {
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
@@ -366,6 +368,6 @@ export function schriftlich(text, woerter = null, drole = null) {
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   satz = satz.replace(/\b(der|den|dem|das) (\d{2,4})er(?=\s|$|[?!.,])/giu, "$1 $2");   // « der 103er » : das Auto mit der 103 im Kennzeichen
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
+  for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); if (/^⇢zw-f[14]\b/.test(f) && istSieben(drole) && zwillingDazu(kern)) { const s = siebenFrage(satz, woerter, drole); if (EIGENE_LISTE.test(s)) return s; } return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
   return siebenFrage(satz, woerter, drole);   // was keine Regel davor kennt
 }

@@ -26,7 +26,7 @@ const leer = () => db.exec("delete from public.zwilling_fakten; delete from publ
 const zaehlen = async () => Object.fromEntries((await db.exec(ZAEHLEN)).flatMap((r) => r.rows || []).filter((x) => x.regel).map((x) => [x.regel, x]));
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db; await db.exec(MIG); await db.exec(MIG);
+  db = (await weltBauen({ log: () => {} })).db; await db.exec(MIG); await db.exec(MIG); await db.exec(lies("supabase/migrations/20261224014700_zwilling_nachpruefung_traeger_1224.sql"));   // 24.12, abends : der neue Körper des Schirms ist bekannt
   for (const k of ["zwilling:ein_zustand_1213", "concept:v2_ueberwachung_1218", "n3:q2_reste_1213", "zwilling:nachpruefung_1224"]) await an(k, "an");
 }, 300000);
 afterAll(async () => { await db?.close(); });

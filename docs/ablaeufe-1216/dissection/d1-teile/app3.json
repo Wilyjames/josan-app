@@ -116,7 +116,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:904",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
      "quoi": "Plan-Nachricht par Mitarbeiter (setMsgs)",
      "devrait": false
     },

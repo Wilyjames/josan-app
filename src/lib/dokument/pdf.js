@@ -50,7 +50,7 @@
 //  · AUCUNE CASE « OK » N'EST COCHÉE. Une case se dessine vide ; seul un
 //    contrôle humain la remplit, et il le fait hors de l'application.
 // ============================================================
-import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
+import { FARBEN, FIRMA, rgb, exJetzt } from "../export/brandText.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
 // 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
 // l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
@@ -737,7 +737,7 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
 
   let logoBild = null;
   try {
-    const p = doc.getImageProperties(LOGO_GOLD);
+    const { LOGO_GOLD } = await import("../logo.js"), p = doc.getImageProperties(LOGO_GOLD);   // 24.12 : l'image arrive avec le PDF, plus au démarrage
     logoBild = { data: LOGO_GOLD, width: p.width, height: p.height };
   } catch { /* logo absent */ }
 

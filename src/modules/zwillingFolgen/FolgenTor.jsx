@@ -30,8 +30,8 @@ function Offen(props) {
 }
 
 /** « Schichttausch genehmigen » (Anträge) : `mehr`, l'aperçu d'hier, reste là tant que rien n'est lu. */
-const FolgenTausch = lazy(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })));
-export const FolgenTauschTor = ({ antrag, mehr = null }) => <Suspense fallback={mehr}><FolgenTausch antrag={antrag} mehr={mehr} /></Suspense>;
+const FolgenTausch = faul(() => import("./FolgenKopie.jsx").then((m) => ({ default: m.FolgenTausch })), { warte: (p) => p.mehr || null });
+export const FolgenTauschTor = ({ antrag, mehr = null }) => <FolgenTausch antrag={antrag} mehr={mehr} />;
 
 /**
  * Dans le bandeau « Wirkung dieser Änderung » du Wochenplan (einsatzsteuerung/planWirkung) : le geste vient d'être fait, le bandeau porte déjà

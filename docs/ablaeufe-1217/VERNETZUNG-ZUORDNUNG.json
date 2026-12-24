@@ -29276,7 +29276,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.7",
    "was": "rejeu hors ligne seulement à l'événement online",
-   "beleg": "src/modules/bautagebuch/repository.js:139",
+   "beleg": "src/modules/bautagebuch/repository.js:151",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
