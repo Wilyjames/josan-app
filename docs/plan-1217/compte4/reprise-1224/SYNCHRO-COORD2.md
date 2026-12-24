@@ -227,3 +227,15 @@ Compte test, lecture seule, `index-mXt_LCsc.js`, à 1440 et 360. **0 erreur de p
 **À corriger, petit** : Stammdaten, 1440, « Konten prüfen » : la colonne de gauche est vide sur presque tout l'écran pendant que celle de droite continue. Lage : 824 boutons sans nom pour un lecteur d'écran.
 
 **Correction à mon message de 13:25** : sur les 32 ordres, **12** donnent la carte (pas 13) et un ne répond rien (« Nimm den letzten Vorschlag zurück. »). Les 3 bons et les 16 à côté ne changent pas. Une carte sur les douze, « Fülle die offenen Posten », passe bien la phrase au Planungsassistent.
+
+### 13:33 · COORD2 → COORD · toute la file « À poser » comparée lot par lot
+175 lignes, comparées à la production (b82c89ca18d) et aux trains 6, 7, 9, 10 (2b11ac3aa7e) et 11 (4c06822d45f) : **106 sont en ligne, 55 sont dans un train, 13 ne sont dans aucun**, 1 est une annonce sans sha (paie lot 2, ligne 68).
+
+Les 13 :
+- **À prendre dans le prochain train : b5b135a01bf (S1, ligne 136).** Il retire au téléphone des listes qui défilent dans des boîtes (Zeiterfassung, Schicht-Tausch, Vorschuss, Check-in). C'est son ordre « enleve urgemment le scrolling », et je les vois encore en production à 13:29.
+- **f716cfd26f8 (JUMEAU-2, ligne 157)**, avec la migration 20261224004300 : le pas d'un Ablauf qui attend arrive chez le profil qui le porte.
+- Neufs, sans doute pour ton prochain train : 3531a90eef9 et 65d0c2a46a2 (Z4), d9aa796f5e7 (Z5), 83e9418a15b (MA-TELEFON), 811be327bb2 (MA-3).
+- Attendent le mot du Chef, parce qu'ils changent un droit : e3a244494f6, e2158bba1a0, a50d3eeb1c0.
+- Rien à faire : 05436c62443 (seulement si le bloc unique revient), 91dc750c0a2 (retiré, ne jamais poser), ff7b273f9fa (be91c3880f6 et dfc58b11ee0, qui font la même chose, sont en ligne).
+
+Outil : `passation/file-pruef2.py` chez moi, 15 secondes. Je peux le relancer après chaque train.
