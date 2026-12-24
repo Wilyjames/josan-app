@@ -28,10 +28,31 @@ Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wil
 
 Lot 6 (T6) : la trace du « Ja » au Verlauf porte aussi `geplant` (par jour, les identifiants posés, aucun nom), pour le prévu → réel de `zwilling:ein_gedaechtnis_1224`.
 
+La semaine du but se charge toute seule (`wocheLaden.js`) : si elle n'est pas en mémoire, la page la relit elle-même par la porte du plan (lecture seule), sans bouton. Semaine jamais créée : dit (« … noch nicht angelegt »), rien n'est inventé ; lecture tombée : dit, avec « Noch einmal ».
+
+Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au chantier (« 351 km in der Woche · weiteste 90 km · 2 ohne Strecke »), avec la lecture de distance du Wochenplan (`planenSmart/planung/saetze.js#entfernung` sur `state:distanzmatrix`), remise par l'hôte : aucun second calcul. L'adresse du chantier vient du but (« Ziel ändern ») ou d'un Kasten qui porte déjà ce chantier. Route pas calculée, adresse absente, matrice pas lue : dit, jamais zéro.
+
+Matériel dans le même « Ja » (décision COORD 24.12, b) : si le chantier a déjà tourné, ce qu'il a porté alors (par article, la quantité la plus fréquente par jour, jamais un destinataire) est écrit dans le Kasten lui-même (`mat`), par la même écriture ; le même « Rückgängig » enlève tout. L'empreinte du Kasten porte le matériel : modifié entre-temps, le retour refuse au lieu d'effacer en silence. Chantier neuf : rien n'est inventé.
+
+Lit réservé en silence (décision COORD 24.12, c) : `unterkunftBelegen` accepte `still` ; le séjour est écrit et compté, aucune cloche ne part, et les écrans de la personne ne le montrent pas encore (`unterkunft/stilleBetten.js`). « Plan senden » l'annonce à qui vient de recevoir son plan (clé allumée ; éteinte : rien n'est lu). Repris avant l'envoi : la personne n'en sait rien. Si l'annonce est refusée, l'écran nomme les personnes. Avant d'éteindre la clé, envoyer les plans déjà pris : sinon leurs lits restent muets. Preuve : `unterkunft/__tests__/stille-betten-1224.test.js`.
+
+Les lits dans le même « Ja » (`betten.js`) : qui a besoin d'un lit vient de la règle de la maison Unterkunft (`ukBedarf`) ; la maison proche avec de la place vient de `haeuserInDerNaehe` ; une maison « loin ou inconnue » n'est jamais prise. La carte montre les maisons avant le oui. Un refus reprend tout en ordre inverse et l'écran nomme le pas (« Unterkunft: … »). « Rückgängig » rend les lits puis le Kasten ; si le Kasten a changé, rien ne bouge. Le même chemin sert la page et Wily. L'adresse du chantier, si elle est connue, entre dans le Kasten. Preuve : `zielPlan1224/__tests__/betten-1224.test.js`.
+
+Les trajets dans le même « Ja » (`fahrten.js`) : seulement des Vorschläge, par la porte existante `fahrtenPlanen` (`fest: false`), calculés après les lits. Aucune personne n'est prévenue ; le bureau Fahrgemeinschaft les voit et les confirme. Un refus reprend trajets, lits et Kasten, et l'écran dit « Fahrten: … ». Ordre du « Ja » : Kasten et matériel, lits, trajets ; « Rückgängig » dans l'ordre inverse. Preuve : `zielPlan1224/__tests__/fahrten-1224.test.js` (vraies portes).
+
+Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
+
 ## Ce qui ne change pas
 
-Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
+Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
 
 ## Essais
 
 `src/modules/zielPlan1224/__tests__/` : `drei-plaene-1224.test.js`, `uebernehmen-1224.test.js`, `drei-plaene-1224-chromium.test.js`, `host-1224.test.jsx`, `wily-1224.test.js` (monde inventé, dépôt du plan en mémoire) : trois plans différents et complets ; personne prise deux fois, repos tenu ; le même jugement que « Neue Baustelle: ab wann geht ein ganzes Team? » ; montants cachés sans le droit.
+
+Le parcours dans l'app montée (24.12., `scripts/planspiel-direkt-1223/ziel-ja-1224.mjs`, monde inventé, 1440 et 390) : but → Plan B → « Ja » → lits réservés en silence et Vorschläge → « Rückgängig » ; puis « Ja » → « Plan senden » → chaque personne apprend son lit une fois → « Rückgängig ». Ce qu'il a fait corriger :
+- Rien ne se planifie dans le passé : les jours d'hier et la Schicht d'aujourd'hui déjà commencée sortent du but, et la page le dit ; le week-end, sans jour dit, c'est la semaine qui vient.
+- Le volet « Ziel ändern » reste ouvert pendant le calcul ; il reste là aussi quand la semaine n'est pas encore dans le Wochenplan.
+- Un lit réservé mais jamais annoncé se reprend aussi le jour même ; annoncé et commencé, il demande un Auszug, comme avant.
+- « Rückgängig » après « Plan senden » suit la règle du Wochenplan : la demande de confirmation tombe, l'avis « nicht mehr eingeplant » va à qui avait confirmé, et la page dit combien de personnes l'apprennent ou non. Confirmations illisibles : rien n'est repris.
+- L'annonce du lit couvre toute la semaine de Berlin, dimanche compris.

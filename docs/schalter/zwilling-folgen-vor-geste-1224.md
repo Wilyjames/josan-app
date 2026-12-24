@@ -19,8 +19,21 @@
 - Lot 2a : Krankmeldung bestätigen (Anträge) ; Rückmeldung erfassen, « Wenn abgelehnt » (Bestätigungen).
 - Lot 3 : Fuhrpark, un véhicule passe en Werkstatt ou stillgelegt (au-dessus de « Fahrzeug speichern ») ; Unterkunft, « Vertrag beenden » (seulement quand une Schicht est touchée). Par `FolgenTor`.
 
-## Ce qu'elle ne fait pas encore
-- Les autres gestes (lots suivants) ; une semaine que l'app n'a pas chargée (la ligne se tait).
-- Genehmigen et Ersatz en un seul « Ja » : aujourd'hui « Übernehmen » ouvre la feuille, qui demande d'abord l'absence.
+- Lot 4 : Wochenplan, « Schicht absagen » : une question discrète sous le statut du Kasten (« Was löst eine Absage aus? »), rien n'est calculé avant le clic.
+- Lots 5, 5b, 6 : Anträge, « Genehmigen und Ersatz übernehmen » : l'app pose sa question, puis la feuille s'ouvre seule avec le remplacement (il faut aussi `planspiel:fassung_geste_1223`).
+- Lot 7 : « Plan senden » : la phrase dans la carte « bester Plan », une seule boîte.
+- Lot 9 : Wochenplan, l'heure d'une Schicht changée : la phrase dans le bandeau « Wirkung dieser Änderung », à côté de « Rückgängig ».
+- Lot 10 : le profil qui n'écrit pas au plan : « An die Einsatzleitung geben » (une Aufgabe, par la porte des Aufgaben ; la Frist est demandée quand cette porte l'exige).
+- Lot 11 : un geste sur des jours hors des semaines chargées : les semaines du plan sont lues pour ce calcul (lecture pure).
+- Lot 12 : une personne manque : l'heure de l'équipe et sa part (« 15 Std. im Team …, davon 7,5 Std. von … ») ; l'ancien panneau « Auswirkungen » du même Antrag se retire.
+- Lot 13 : Material, « Ausgabe » d'un article : la ligne dit si une Schicht du jour n'a plus assez de cet article après la sortie (stock du module Material, besoin du plan, juge `v2/ressourcen/material.js` ; aucun événement).
+- Lot 14 : Wochenplan, dans le même bandeau : une personne retirée (« Ohne <Name> », avec la solution ; pas d'« Übernehmen » si sa ligne est supprimée, il n'y a plus de place) ; un jour copié, seulement s'il laisse des heures ouvertes.
+- Lot 15 : Bestätigungen, « Ablehnen und Ersatz übernehmen » : l'app inscrit le refus (Grund obligatoire, comme hier), puis la feuille s'ouvre avec le remplacement. « Schicht absagen » : la question dit qui devient libre et à quoi cela sert ; l'absage faite, le bandeau porte « Übernehmen ». Une Schicht « Storniert » n'occupe plus personne à la réception du geste (`planspielFassung/geste/uebersetzen.js`, règle `lib/woche.js#niemandVorOrt`).
+- Lot 16 : Schichttausch (Anträge) : l'échange est posé sur une copie de la semaine par la règle de l'app (`antraege/logic.js#tauschImPlan`), le moteur juge avant et après. « Mit <Name> bleibt der Plan so besetzt wie jetzt. », ou les heures ouvertes avec la meilleure solution (jamais la personne qui rend sa Schicht), ou le motif quand l'app refuserait d'inscrire l'échange. Quand la ligne parle, l'ancienne carte « Wirkung auf den Plan » de la même demande se retire. Un jour copié propose maintenant la meilleure solution, avec « Übernehmen ».
+- Lot 17 : une ligne supprimée en entier a son « Übernehmen » : avec le « Ja », la ligne revient libre au bout du Kasten, avec sa fonction, et le remplaçant y est inscrit (`platzWeg` dans `planspielFassung/geste/vertrag.js`, `neueZeile` dans `hand/handgriffe/besetzen.js`). « Rückgängig » enlève la personne ; la place libre reste.
+- Lot 18 : Schichttausch : « Übernehmen » met la solution directement à la place de la personne qui rend sa Schicht ; l'Antrag reste ouvert, la ligne dit de le refuser ensuite. Une seule analyse : l'aperçu d'hier et la carte « Wirkung auf den Plan » se retirent dès que la ligne parle.
 
-Banc : `src/modules/zwillingFolgen/__tests__/folgen-vor-geste-1224.test.jsx`.
+## Ce qu'elle ne fait pas encore
+- Schichttausch : une solution qui toucherait aussi une autre Schicht se lit, sans bouton. L'Antrag n'est pas refusé d'office.
+
+Bancs : `src/modules/zwillingFolgen/__tests__/` (folgen-vor-geste-1224, eine-zahl-1224, material-ausgabe-1224).

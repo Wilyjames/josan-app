@@ -7,7 +7,7 @@
 // ============================================================
 import { isoWoche, plusTage } from "../v2/kern/index.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
-import { montagVon } from "./uebernehmen.js";
+import { montagVon } from "./montag.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim(), L = (x) => (Array.isArray(x) ? x : []);
 /** La valeur la plus fréquente ; à égalité, la plus grande (on ne propose pas moins que ce qui a été demandé). */
@@ -36,6 +36,22 @@ export function gebrauchtAus(weeks, baustelle, heute) {
       von: uhr ? uhr.slice(0, 5) : null, bis: uhr ? uhr.slice(6) : null, schichten: jeTag.length };
   }
   return null;
+}
+
+/**
+ * Le matériel que ce chantier a porté la dernière fois qu'il a tourné : par article, la quantité la plus fréquente par jour.
+ * @returns null (jamais tourné, ou sans matériel) ou { montag, kw, artikel: [{ artikelId, name, menge, einheit }] } — jamais un destinataire.
+ */
+export function materialGebrauchtAus(weeks, baustelle, heute) {
+  const g = gebrauchtAus(weeks, baustelle, heute); if (!g) return null;
+  const w = L(weeks).map(wocheEntpacken).filter(Boolean).find((x) => montagVon(x) === g.montag), name = txt(baustelle), je = new Map();
+  for (const b of L(w && w.blocks)) for (const m of L(b && b.mat)) {
+    const d = Number(m && m.tag); if (!m || !txt(m.name) || !g.tage.includes(d) || txt(L(b.titles)[d]) !== name) continue;
+    const k = txt(m.artikelId) || txt(m.name).toLowerCase(), e = je.get(k) || { artikelId: txt(m.artikelId), name: txt(m.name), einheit: txt(m.einheit), mengen: [] };
+    e.mengen.push(txt(m.menge)); je.set(k, e);
+  }
+  const artikel = [...je.values()].map((e) => ({ artikelId: e.artikelId, name: e.name, einheit: e.einheit, menge: haeufigste(e.mengen, (a, b) => (Number(a) || 0) - (Number(b) || 0)) })).filter((a) => txt(a.menge)).sort((a, b) => a.name.localeCompare(b.name));
+  return artikel.length ? { montag: g.montag, kw: g.kw, artikel } : null;
 }
 
 const TAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];

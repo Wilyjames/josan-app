@@ -1,5 +1,5 @@
 // Z1 · D1 (13.12.2026), 24.12 : les lignes de la bande du module, dans leur propre fichier — BandPremium.jsx et BandImBlock.jsx (seite:ein_block_1224) dessinent les mêmes.
-import { useState } from "react";
+import { genauHin } from "../etape5/genauHin1224.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js"; import { ausfallVorbei } from "../../../lib/ausfallVorbei1224.js";   // A1 24.12 : pas de remplaçant pour un jour passé
 import { warumKette, fadenObjekt } from "../etape5/gesten.js"; import { BandFaden } from "../conceptReste/FadenPremium.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
@@ -35,7 +35,7 @@ const objektNamen = (e) => { const l = (Array.isArray(e.objekte) ? e.objekte : [
 /** Les cas de cet écran, l'un sous l'autre, chacun avec ses gestes : la bande et EinBlock.jsx dessinent les mêmes lignes. */
 export function BandFaelle({ s, faelle, view, drole, welt, go, reste = null, faden = null, gesten = null, mitObjekt = false }) {
   const [alle, setAlle] = useState(false), lohn = s.schutz === "lohn", sicht = alle ? faelle : faelle.slice(0, MAX);
-  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
+  const hin = (e) => genauHin(e, view, drole), fuehrt = (e) => { const [v, z] = hin(e); return typeof go === "function" && (!!z || (v !== view && v !== ((e && e.sicht) || view))); }, gehe = (e) => { if (typeof go === "function") go(...hin(e)); };   // 24.12 : l'endroit exact (genauHin1224.js) ; sans endroit, pas de bouton, comme hier
   return (
     <>
       <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>
@@ -46,7 +46,7 @@ export function BandFaelle({ s, faelle, view, drole, welt, go, reste = null, fad
             <ZpZeile key={e.id} erst={i === 0} data-regel={e.regel} vorne={<ZpStatus stand={stand} />}
               titel={`${tt(e.text)}${e.anzahl > 1 && !lohn ? ` ×${e.anzahl}` : ""}`}
               meta={[mitObjekt && !lohn && !e.baustelle ? objektNamen(e) : "", !lohn && (e.baustelle || e.tag) ? [e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ") : e.nichtGemessen ? tt("nicht gemessen") : "", ohneStundenwert(e, lohn) ? tt("ohne Stundenwert") : ""].filter(Boolean).join(" · ")}
-              rechts={e.anker && typeof go === "function" ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
+              rechts={fuehrt(e) ? <ZpAktion art="leise" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</ZpAktion> : null}
               mehr={<div className="zp-chips">{reste && reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={reste.jetzt} /> : <ZpWarum e={e} schutz={s.schutz} />}{e.regel === "ausfall" && e.zwillingVia === "zustand" && !lohn && !ausfallVorbei(e) ? <AbwesenheitErsatz faktId={e.id} /> : null}{objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}{gesten ? <BandGesten g={gesten(e)} /> : null}{faden && !(mitObjekt && reste && reste.an) ? <BandFaden e={e} schutz={s.schutz} reste={faden} faelle={s.faelle} go={go} /> : null}</div>} />
           );
         })}

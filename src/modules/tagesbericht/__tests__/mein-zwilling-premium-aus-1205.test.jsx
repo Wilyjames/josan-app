@@ -9,7 +9,6 @@
 //  ZP_EMPREINTES=1 ZP_AUSGABE=<fichier> : écrit les empreintes (prises une fois, sur la prod, puis figées ci-dessous).
 //  Données inventées.
 // ============================================================
-import { leerWorteVorher } from "./_leerWorte1224.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
@@ -21,6 +20,8 @@ import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 import { ZUSTAENDE } from "./mein-zwilling-premium-daten.js";
 
 afterEach(() => { schalterLeserSetzen(null); });
+/* 24.12.2026 (zug 33) : deux textes de l'état vide ont changé (« Heute keine Funktion »), dits ici un par un ; tout le reste se compare comme avant, à l'octet. */
+const worteVorher = (h) => h.replaceAll("Heute keine Funktion", "Heute nichts für dich").replaceAll("stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.", "erscheint hier, was bei dir liegt.");
 const md5 = (s) => createHash("md5").update(s).digest("hex");
 const P = "ui:mein_zwilling_premium_1205";
 const KARTEN_AUS = [["sans carte", null], ["clé absente", {}], ["aus", { [P]: "aus" }], ["ein", { [P]: "ein" }], ["illisible", "kaputt"]];
@@ -50,7 +51,7 @@ describe("① AUS : l'écran de la prod à l'octet", () => {
       expect(schalter.meinZwillingPremiumAn()).toBe(false);
       for (const n of NOMS) {
         const h = rendu(n);
-        expect(md5(leerWorteVorher(h)), n).toBe(EMPREINTES[n]);
+        expect(md5(worteVorher(h)), n).toBe(EMPREINTES[n]);
         expect(h, n).not.toContain("tb-mzp");
         expect(h, n).not.toContain("data-premium");
       }

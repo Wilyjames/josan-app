@@ -3426,18 +3426,18 @@
           "an": [
             "kraftstoff"
           ],
-          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255"
+          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:256"
         },
         {
           "art": "raeumen",
           "typ": "préfixe de la semaine",
           "an": [],
-          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+          "fundstelle": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:258"
         }
       ],
       "fundstellen": [
-        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:255",
-        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:257"
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:256",
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx:258"
       ],
       "zweifel": "Destinataires KS_SCHAETZ_EMPFAENGER = [kraftstoff] (src/modules/kraftstoff/verbrauchSchaetzung.js:468)."
     },

@@ -20,6 +20,9 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { PFLICHT_ALLE, pflichtWort } from "../schulungPflicht1224.js";
 import { unterweisungStand } from "../../../lib/unterweisung-stand.js";
 
 export default function SchulungOrtFeld({ form, setForm }) {
@@ -36,12 +39,21 @@ export default function SchulungOrtFeld({ form, setForm }) {
       <DatumFeld className="inp" data-testid="schulung-gueltig" value={String(form.ablaufAm || "").slice(0, 10)}
         onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} />
     </label>
+    {/* N6, 24.12.2026 : wer dieses Thema braucht. Freiwillig ; daraus liest der Zwilling, wem es vor der Schicht fehlt. */}
+    <label className="lbl" data-anker="verwaltung.schulung-pflicht">
+      {tt("Pflicht für (optional)")}
+      <JosanWahl className="inp" data-testid="schulung-pflicht" value={form.pflichtFuer || ""} onChange={(e) => setForm({ ...form, pflichtFuer: e.target.value })}>
+        <option value="">{tt("— keine Pflicht —")}</option>
+        <option value={PFLICHT_ALLE}>{tt("alle im Plan")}</option>
+        {FUNKTIONS_KATALOG.map((f) => <option key={f.code} value={f.code}>{f.name && f.name !== f.code ? `${f.code} · ${f.name}` : f.code}</option>)}
+      </JosanWahl>
+    </label>
   </>);
 }
 
 /** « gültig bis » neben dem Zeitraum in der Liste ; ohne Datum nichts. Nur eine Erinnerung, der Wochenplan sperrt dafür nicht. */
 export function SchulungGueltig({ s, tag }) {
-  const { stand } = unterweisungStand(s && s.ablaufAm);
-  if (stand === "ohne_ablauf") return null;
-  return <span className={stand === "gueltig" ? "kf-item-g" : "kf-chip orange"} data-testid="schulung-gueltig-liste"> · {tt(stand === "abgelaufen" ? "abgelaufen seit" : "gültig bis")} {tag(s.ablaufAm)}</span>;
+  const { stand } = unterweisungStand(s && s.ablaufAm), p = pflichtWort(s), pflicht = p ? <span className="kf-item-g" data-testid="schulung-pflicht-liste"> · {tt("Pflicht für")} {tt(p)}</span> : null;
+  if (stand === "ohne_ablauf") return pflicht;
+  return <>{pflicht}<span className={stand === "gueltig" ? "kf-item-g" : "kf-chip orange"} data-testid="schulung-gueltig-liste"> · {tt(stand === "abgelaufen" ? "abgelaufen seit" : "gültig bis")} {tag(s.ablaufAm)}</span></>;
 }

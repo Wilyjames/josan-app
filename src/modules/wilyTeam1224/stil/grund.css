@@ -1,0 +1,55 @@
+/* « FRAG WILY » IM TEAM · LE SOCLE (24.12.2026) — jetons, nuit, en-tête. Tout vit sous #wily-faden (un seul chat ouvert à la fois) : ni « Heute », ni le
+   bureau, ni les autres fils ne changent. La nuit, la sphère et le fil d'or sont la signature de Wily : en-tête et accueil, de nuit dans les deux thèmes ;
+   la conversation, claire en clair, sombre en sombre. Une seule police, celle de la maison (--jf, ou celle que la personne a choisie) : la voix de Wily se lit à la taille et à la graisse, jamais à une autre écriture.
+   La racine garde une règle faible (.wtm) : clavier ouvert, tastaturRand.js la fixe dans la partie visible. Tailles : --fs-md de l'app, donc le réglage de la personne. */
+
+/* bord à bord : la nuit touche l'en-tête de l'app et les deux bords, comme la barre d'onglets */
+.maapp .macontent:has(>#wily-faden){max-width:none;padding:0}
+@media (max-width:63.99em){.maapp .macontent:has(>#wily-faden){margin-bottom:-.375rem}}   /* la barre d'onglets est un peu moins haute que la place gardée pour elle : pas de filet clair sous la nuit */
+
+.maapp .wtm{
+--wtm-12:calc(var(--fs-md)*.893);--wtm-13:calc(var(--fs-md)*.929);--wtm-14:var(--fs-md);--wtm-15:calc(var(--fs-md)*1.107);--wtm-16:calc(var(--fs-md)*1.179);--wtm-17:max(1rem,calc(var(--fs-md)*1.2143));
+--wtm-18:calc(var(--fs-md)*1.314);--wtm-20:calc(var(--fs-md)*1.4286);--wtm-21:calc(var(--fs-md)*1.5);--wtm-25:calc(var(--fs-md)*1.786);
+--wtm-nacht:#071120;--wtm-nacht-karte:#0a1628;--wtm-nacht-text:#f7f3e8;--wtm-nacht-leise:#c6d0de;--wtm-nacht-gold:#ebd9a6;
+--wtm-stadt:url("../bilder/stadt-telefon.webp");--wtm-luft:max(1rem,calc(50% - 21rem));
+--wtm-champagner:linear-gradient(100deg,#f8ecc6 0%,#e4c77c 46%,#c39a45 100%);
+--wtm-goldknopf:linear-gradient(180deg,#f3dc98 0%,#d4ae55 100%);--wtm-goldknopf-text:#231a07;
+--wtm-blatt:#fbf8f1;--wtm-karte:#fff;--wtm-tinte:#16243a;--wtm-neben:#566173;--wtm-blass:#667080;--wtm-haar:#ece6d9;--wtm-gold:#8a6a24;
+--wtm-rand:linear-gradient(135deg,#cdae62 0%,#ebe2cb 30%,#e9e3d6 55%,#e7d7ae 80%,#c9a44c 100%);
+--wtm-ich:linear-gradient(160deg,#22354f 0%,#13223a 100%);--wtm-ich-text:#f8f4ea;
+--wtm-voll:linear-gradient(180deg,#24374f 0%,#14243b 100%);--wtm-voll-text:#f8f4ea;
+--wtm-schatten:0 1px 2px #1a27380d,0 1.25rem 2.5rem -1.6rem #1a27384d;
+position:relative;isolation:isolate;overflow:hidden;background:var(--wtm-blatt);color:var(--wtm-tinte);font-family:var(--jf,Inter,sans-serif);-webkit-tap-highlight-color:transparent}
+[data-theme="dark"] .maapp .wtm{
+--wtm-blatt:#121923;--wtm-karte:#1a232f;--wtm-tinte:#eaf0f6;--wtm-neben:#b0bac7;--wtm-blass:#98a3b2;--wtm-haar:#293444;--wtm-gold:#dcc38a;
+--wtm-rand:linear-gradient(135deg,#9b8448 0%,#3e485a 30%,#364153 55%,#5e5944 80%,#a88d4e 100%);
+--wtm-ich:linear-gradient(160deg,#33475f 0%,#26384f 100%);--wtm-ich-text:#f4f7fa;
+--wtm-voll:linear-gradient(180deg,#e9d49a 0%,#cdae68 100%);--wtm-voll-text:#1e1706;
+--wtm-schatten:0 1px 2px #00000040,0 1.25rem 2.5rem -1.5rem #000000a6}
+/* le filet d'or d'une carte : un seul dessin, partout */
+#wily-faden :is(.ja-antwort,.ja-eingabe,section.jab)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--wtm-rand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+
+/* ---------- l'en-tête, 86 px, toujours de nuit ---------- */
+#wily-faden .wtm-kopf{position:relative;z-index:6;flex:none;display:flex;align-items:center;gap:.75rem;height:5.375rem;margin:0;padding:0 .875rem;border-radius:0;box-shadow:none;color:var(--wtm-nacht-text);background:linear-gradient(90deg,#071120eb 0%,#071120c7 55%,#071120a3 100%),var(--wtm-stadt) 50% 12%/max(100%,33rem) auto no-repeat var(--wtm-nacht)}
+#wily-faden .wtm-kopf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.094rem;background:linear-gradient(90deg,transparent,#d9b867 30%,#f3e0ab 50%,#d9b867 70%,transparent)}
+#wily-faden .wtm-glas{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:0;padding:0;border:1px solid #ffffff24;border-radius:.94rem;background:#0d1c31a6;color:#f4ebd2;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#wily-faden .wtm-glas svg{width:1.25rem;height:1.25rem;display:block}
+#wily-faden .wtm-glas:active{background:#1b2c45d9}
+#wily-faden .wtm-glas-leer{border-color:transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#wily-faden .wtm-kopf-kugel{position:relative;flex:none;width:2.875rem;height:2.875rem}
+#wily-faden .wtm-kopf-kugel::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,#f3d88e4d 0%,transparent 62%)}
+#wily-faden .wtm-kopf-kugel img{position:relative;display:block;width:100%;height:100%}
+#wily-faden .wtm-kopf-t{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:.0625rem;text-align:left}
+#wily-faden .wtm-kopf-t b{display:block;font-size:var(--wtm-16);font-weight:650;line-height:1.25;letter-spacing:-.012em;color:inherit;white-space:nowrap}
+#wily-faden .wtm-kopf-t small{display:flex;flex-wrap:wrap;column-gap:.28em;height:1.4em;overflow:hidden;font-size:var(--wtm-12);line-height:1.4;color:#cfc29b}
+#wily-faden .wtm-kopf-t small span{white-space:nowrap}
+#wily-faden :is(button,input,a):focus-visible{outline:.125rem solid #d9b867;outline-offset:.125rem}
+
+/* la section d'AssistentFrage : le corps du chat */
+#wily-faden>.ja{position:static;display:flex;flex-direction:column;flex:1 1 0;min-height:0;gap:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+#wily-faden[data-wtm="start"]>.ja{flex:none}
+#wily-faden .ja-fuss{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ce que le champ montre sur « Heute » autour de lui : son étiquette et sa note restent pour les lecteurs d'écran ; le vers du jour et ses quatre exemples restent sur « Heute » */
+#wily-faden>.ja>.lbl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wily-faden>.ja>:is(.ja-beispiele,[data-anker="assistent.vers"]){display:none}
+.maapp:has(#wily-faden) .jd-knopf{display:none}

@@ -21,7 +21,7 @@
 // ============================================================
 import { weekEinsaetze, weekEinsaetzeSichtbar, geplanteSchicht, buildAbsences, isAbsent } from "../woche.js"; import { weekEinsaetzeGemerkt } from "../weekEinsaetzeCache.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js"; import { nichtAllesGeladen, QUELLE } from "../planUngelesen.js";
-import { splitUhrzeit } from "../format.js";
+import { splitUhrzeit } from "../format.js"; import { schichtBestaetigt } from "../abwesendGedeckt1224.js";
 import { istKeinName } from "../dispo/wocheErsetzenPlan.js"; import { ungelesenMarkieren, ungelesenVon } from "../lesbarErledigt1215.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
@@ -88,6 +88,9 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null, absage 
   };
 }
 
+/** A1 24.12 : `baustellen` porte une ligne par Kasten ; le même lieu peut y être trois fois (Früh, Spät, Nacht). Combien de Baustellen, vraiment. */
+export const orteZahl = (baustellen) => new Set((baustellen || []).map((b, i) => txt(b && b.name).toLowerCase() || i)).size;   // ohne Namen : jede für sich
+
 /** Index (0 = Montag) des Tages `tagIso` in der Woche `w`, sonst -1. */
 const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tagIso) return d; } return -1; };
 /** P071-1 — DER EINE RICHTER « heute im Einsatz » (Lage UND Cockpit) : die Schichten des
@@ -119,13 +122,15 @@ export function dispoBestaetigung(ub, week) {
     abgelehnt += Array.isArray(z.abgelehnt) ? z.abgelehnt.length : 0;
     if (z.ueberfaellig) ueberfaellig += 1;
   }
-  const gesamt = weekEinsaetze(week).filter((e) => e && geplanteSchicht(e) && !istKeinName(e.name)).length;
+  const plan = weekEinsaetze(week).filter((e) => e && geplanteSchicht(e) && !istKeinName(e.name)), gesamt = plan.length;
   const offen = wartend + abgelehnt;
+  // JUMEAU-1 24.12. : « offen » = à relancer (une absence n'y est pas) ; « bestätigt » = la même règle que la Kette et le Wochenplan. Une place ni confirmée ni à relancer n'est pas « bestätigt ».
+  const ohneJa = plan.filter((e) => !schichtBestaetigt(e, true)).length;
   const mo = dayDate(week.monday, 0);
   const kw = mo ? isoWeek(mo) : NaN;
   return {
     wocheTag: Number.isFinite(kw) ? `KW ${kw}` : (txt(week.tag) || null), leute: ub.zeilen.length, schichten: offen, abgelehnt, ueberfaellig,
-    gesamt, bestaetigt: Math.max(0, gesamt - offen),
+    gesamt, bestaetigt: Math.max(0, gesamt - Math.max(offen, ohneJa)),
     rueckmeldungen: Array.isArray(ub.offeneRueck) ? ub.offeneRueck.length : 0,
   };
 }

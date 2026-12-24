@@ -5,13 +5,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:904",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:907",
      "quoi": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/planSenden.js:959",
+     "ou": "src/modules/einsatzsteuerung/planSenden.js:963",
      "quoi": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
      "devrait": false
     },
@@ -59,15 +59,15 @@
    "titre_de": "Plan an alle Eingeplanten senden",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:150",
-    "src/modules/einsatzsteuerung/planSenden.js:904",
-    "src/modules/einsatzsteuerung/planSenden.js:906",
-    "src/modules/einsatzsteuerung/planSenden.js:918",
-    "src/modules/einsatzsteuerung/planSenden.js:925",
+    "src/modules/einsatzsteuerung/planSenden.js:907",
+    "src/modules/einsatzsteuerung/planSenden.js:909",
+    "src/modules/einsatzsteuerung/planSenden.js:921",
+    "src/modules/einsatzsteuerung/planSenden.js:928",
     "src/modules/einsatzsteuerung/planSenden.js:686",
-    "src/modules/einsatzsteuerung/planSenden.js:934",
-    "src/modules/einsatzsteuerung/planSenden.js:1009",
+    "src/modules/einsatzsteuerung/planSenden.js:937",
+    "src/modules/einsatzsteuerung/planSenden.js:1013",
     "src/modules/einsatzsteuerung/planSenden.js:848",
-    "src/modules/einsatzsteuerung/planSenden.js:959"
+    "src/modules/einsatzsteuerung/planSenden.js:963"
    ],
    "ecrit": [
     {
@@ -325,7 +325,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:764",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:774",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -462,7 +462,7 @@
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
     "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:295"
    ],
    "ecrit": [
     {
@@ -516,7 +516,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:327"
    ],
    "ecrit": [
     {
@@ -534,7 +534,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -547,8 +547,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:344"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:352",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:353"
    ],
    "ecrit": [
     {
@@ -799,7 +799,7 @@
    "bouton": "Für diese Woche freigeben",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+   "droit": "src/lib/rechteKatalog.js:242 (sonder.vertrag_kontingent_freigabe : master, chefin, einsatzleiter) ; garde KontingentPanel.jsx:56 hatRecht ; serveur supabase/migrations/20261119142000_hf_vertrag_kontingent_freigabe_recht.sql:39 et 20261120094200_hf_vertrag_kontingent_durchgehend.sql"
   },
   {
    "signaux": [],
@@ -825,7 +825,7 @@
    "bouton": "Freigabe zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
-   "droit": "src/lib/rechteKatalog.js:241 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql"
+   "droit": "src/lib/rechteKatalog.js:242 (sonder.vertrag_kontingent_freigabe) ; serveur supabase/migrations/20261120094200_hf_vertrag_kontingent_durchgehend.sql"
   },
   {
    "signaux": [],
@@ -1520,13 +1520,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:468",
+     "ou": "src/modules/unterkunft/repository.js:479",
      "quoi": "uk-belegt an den Mitarbeiter mit Adresse und Zeitraum",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:433",
+     "ou": "src/modules/unterkunft/repository.js:443",
      "quoi": "uk-bett-doppelt au profil Unterkunft si conflit de lit",
      "devrait": false
     }
@@ -2135,8 +2135,8 @@
   },
   {
    "appels": [
-    "src/modules/einsatzsteuerung/planSenden.js:929",
-    "src/modules/einsatzsteuerung/planSenden.js:967"
+    "src/modules/einsatzsteuerung/planSenden.js:932",
+    "src/modules/einsatzsteuerung/planSenden.js:971"
    ],
    "raison": "Map/Set.delete d'un état mémoire (envoi incomplet, verrou du double clic)"
   },
@@ -2163,7 +2163,7 @@
    "appels": [
     "src/modules/einsatzsteuerung/planSendenGespeichert.js:52",
     "src/modules/einsatzsteuerung/aviseNurOffen.js:54",
-    "src/modules/einsatzsteuerung/planSenden.js:997"
+    "src/modules/einsatzsteuerung/planSenden.js:1001"
    ],
    "raison": "lectures (readWeek, bestaetigungRepository.list)"
   },

@@ -3,6 +3,19 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+
+  "91a74750a06f8e58f6ec0aefa19b3e561865970b",   // lu le 24.12 (Z3) : T2 lot 4 : la question « Was löst eine Absage aus? » sous le statut du Kasten, l.266 et 11069
+  "012f4bd4db94eca2e1529673a7539f0c801b3342",   // lu le 24.12 (Z3) : une Absage après un Ja n'est plus comptée bestätigt, l.431, 4351, 6267, 6320
+  "40951644295c408ef4821a96c13d7e259e4cd83d",   // lu le 24.12 (Z3) : « Rechnung fehlt » ouvre la semaine de la carte, l.4690
+  "c95715797775660cb34414c4e465649e8a5b3059",   // lu le 24.12 (Z3) : l'assistant s'appelle Wily (ordre du Chef), l.3440, 6140, 11170, 11214
+  "2986081cec58d70e00add0222d7ee703c95e7aba",   // lu le 24.12 (Z3) : « Was wäre, wenn … » depuis un nombre du Cockpit, l.80 et 6361
+  "224bae19d21ceab8bc8477ea4236757d9d66a328",   // lu le 24.12 (Z3) : MitBedingungen autour d'une carte, l.4590
+  "38b31810384de14b9bc71a6a942c6dde143533c0",   // N6 « nicht gelesen » (24.12, Z3) : la source de l'Ist-Zeit et les semaines de Kraftstoff, l.6430 et 17027
+  "c1fc1d9d8c5cf22ae0cdf50357d126d9bc317e59",   // lu le 24.12 (Z3) : Krank und Schicht im geschlossenen Monat, le chemin vers le Monatsabschluss, l.5770
+  "d91e0d1d5022d79500141ef85824b066b43b6a47",   // lu le 24.12 (Z3) : la ligne « Lizenzen » de Konto, l.18127
+  "4e7ef92ba20deae2c66ccd907659844050fc5873",   // lu le 24.12 (Z3) : un seul Ja dans Wily, l.6958, 8301, 11339 ; ses 6 lignes de plus remises sur les lignes existantes
+  "ebcff833120dcaad716ba56464685c4fb514aa91",   // Z3 (24.12) : les 6 lignes de 4e7ef92ba20 remises sur les lignes existantes ; App.jsx de nouveau à 22521 lignes
+  "543fa3d424b08b7ac9907e527cc0b4c5041071b8",   // Statistik-Gegenprobe (24.12.2026) : la paie prise dans la photo du mois se dit ; l.584, 17527, 17538, liste fermée ZUG25_APP
   "ca8acf40072f5362e1baf9ff59f0823036c4b83a",   // lu le 24.12 (Z5) : Wochenplan, les Hinweise lisent planSaetze seulement sur le Plan
   "f552d172a1d9e8926a0bfe3adc7c04506725987a",   // lu le 24.12 (Z5) : Wochenplan, même appel derrière view===plan
   "6db332ade97b81999e03275e5e98195fc2130ef7",   // lu le 24.12 (Z5) : planHinweiseMelden renommé wochenHinweiseMelden
@@ -240,6 +253,11 @@ export const COMMITS_APP_1223 = Object.freeze([
   "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
   "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
   "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
+  "0c302055a1ad6dccec347563cb8abc65a7cf64ba",   // Gardes : les lignes neuves nommées une par une, le rappel du Nachweis en dernier
+  "3c470aeafbc912932946cadca498e290ddc840dc",   // Lage, Plan, Bereitschaft : chaque chiffre dit ce qu'il compte et ce qui manque (points 10,
+  "1cbf138d3e90651eda65d057c8d557158c98c6b1",   // Wochenplan : une ligne de cinq jours supprimée, un seul message ; véhicule : le changement
+  "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
+  "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -326,4 +344,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // réunion de h98-konto (23.12, 23:35)
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // réunion « Kann nicht » (23.12, 23:15)
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
+  "8f798c3edf1879d17291668b8bd945df00c90b55",   // Wily : « Welche Kosten fehlen? » öffnet den Artikel (24.12, zug33)
 ]);

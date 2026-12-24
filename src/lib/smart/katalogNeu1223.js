@@ -118,6 +118,8 @@ export const FRAGEN_NEU = Object.freeze([
   E("pro-f13", "projekte", "Welche Betra steht im Plan?", "plan"),
   // Rechnungen, LV, Aufträge und Nachträge, wie das Büro fragt (P1, 24.12.).
   E("wi-f14", "wirtschaft", "Welche Rechnung ist am längsten offen?", "finanzen"),
+  E("wi-f16", "wirtschaft", "Welche Kosten fehlen noch?", "statkosten"),
+  E("wi-f17", "wirtschaft", "Was kostet das Mietmaterial?", "rentab"),
   E("wi-f15", "wirtschaft", "Was hat eine Baustelle im Monat gekostet?", "statkosten"),
   E("pro-f14", "projekte", "Welches LV wird knapp?", "projekte"),
   E("pro-f15", "projekte", "Welche Aufträge haben wir von einem Kunden?", "projekte"),
@@ -149,6 +151,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("ma-f26", "mitarbeiter", "Wurde mein Antrag genehmigt?", null),
   E("ma-f27", "mitarbeiter", "Ist mein Tankgeld genehmigt?", null),
   E("ma-f28", "mitarbeiter", "Wann ist meine nächste Schulung?", null),
+  E("ma-f29", "mitarbeiter", "Welche PSA brauche ich?", null),
   E("ma-f17", "mitarbeiter", "Mit wem arbeite ich?", null),
   E("ma-f18", "mitarbeiter", "Welches Auto habe ich?", null),
   E("ma-f19", "mitarbeiter", "Wann habe ich wieder frei?", null),

@@ -52,7 +52,7 @@ export const STAND = Object.freeze({
 /** Les champs de `werte` par action (« ? » : facultatif). weekTag = week.tag (« 21.12-27.12.26 ») ; block, tag (0–6) et pi = la case du Wochenplan. */
 export const WERTE = Object.freeze({
   "plan.ersatz": "weekTag block tag pi abwesender ersatz ersatzMaId?",
-  "plan.besetzen": "weekTag block tag pi name maId? statt?",      // Zelle frei, oder `statt` = die Person, die raus geht ; keine gemeldete Abwesenheit nötig
+  "plan.besetzen": "weekTag block tag pi name maId? statt? neueZeile?",      // `neueZeile` (24.12) = die Funktion eines Platzes, dessen Zeile gerade gelöscht wurde : sie kommt mit dem Ja zurück ; Zelle frei, oder `statt` = die Person, die raus geht ; keine gemeldete Abwesenheit nötig
   "ablauf.weitergeben": "ketteId nr",                            // nr = der Schritt, der « wartet » oder den ich gerade trage
   "kette.schritt": "ketteId schritt", "kette.abbrechen": "ketteId grund",   // schritt = der Code (« bestaetigung_anfordern ») ; ein Ja gilt nur für diesen Schritt
   "plan.senden": "weekTag",

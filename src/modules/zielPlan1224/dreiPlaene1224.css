@@ -1,0 +1,20 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium, clé allumée).
+   « Ein Ziel, drei Pläne » : trois cartes calmes. Le chiffre est posé sur la carte ; avant, la feuille de la Steuerung (même nom de classe) lui mettait une boîte grise dans la boîte. */
+.zp.zp.zp .zp-plan { gap: 12px; padding: 16px; border-radius: 12px; }
+.zp.zp.zp .zp-plan > header { align-items: flex-start; gap: 12px; }
+.zp.zp.zp .zp-buchstabe { width: 28px; height: 28px; font-size: 14px; font-weight: 650; }
+.zp.zp.zp .zp-titel { font-size: 15px; font-weight: 450; line-height: 20px; letter-spacing: 0; }
+.zp.zp.zp .zp-titel b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.zp.zp.zp .zp-titel small { font-size: 12.5px; line-height: 18px; font-weight: 450; }
+.zp.zp.zp .zp-plan > .zp-zahl { display: block; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; }
+.zp.zp.zp .zp-plan > .zp-zahl > b { font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: 0; }
+.zp.zp.zp .zp-zeilen > div { gap: 4px; padding: 8px 0; font-size: 12.5px; line-height: 18px; }
+.zp.zp.zp .zp-zeilen dd { text-wrap: balance; }
+.zp.zp.zp .zp-zeilen dt { font-weight: 450; }
+.zp.zp.zp .zp-plan > .v2e-knopf { min-height: 36px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+.zp.zp.zp .zp-gelernt { padding: 0; border: 0; border-radius: 0; background: none; }
+@media (max-width: 640px) { .zp.zp.zp .zp-plan > .v2e-knopf { min-height: 44px; } }
+/* ZWILLING-SMART-4 · la partie qui se recalcule, au-dessus du volet « Ziel ändern » : mêmes écarts que la carte */
+.zp.zp.zp .zp-mitte { display: grid; gap: inherit; align-content: start; min-width: 0; }
+.zp.zp.zp .zp-mitte > * { min-width: 0; }
+.zp.zp.zp .zp-getan > .v2e-satz { font-weight: 600; }

@@ -11,7 +11,6 @@
 //   ④ Träger : bandeau « ohne Hauptträger » qui nomme les profils, profils sans Träger en tête, marques (von der Inhaberin
 //      gewählt / Hauptprofil / Über Zweitprofil), choix par puces (jamais <select>), refus en allemand ; onglet absent clé AUS.
 // ============================================================
-import { leerWorteVorher } from "./_leerWorte1224.js";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -26,7 +25,9 @@ import { VerteilungPanel, TraegerTab } from "../../zwillingRegler/components/Ver
 import { traegerOrdnung, traegerLesen, traegerSetzen, nurHauptprofilAn, NUR_HAUPTPROFIL_SCHALTER } from "../../zwillingRegler/traeger.js";
 
 const FIX = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/hotfix-profil-1213-aus.json"), "utf8"));
-const ohneCss = (h) => leerWorteVorher(h).replace(/<style>([\s\S]*?)<\/style>/g, (m, c) => `<style>§${FIX.css.indexOf(c)}§</style>`);
+/* 24.12.2026 (zug 33) : deux textes de l'état vide ont changé (« Heute keine Funktion »), dits ici un par un ; tout le reste se compare comme avant, à l'octet. */
+const worteVorher = (h) => h.replaceAll("Heute keine Funktion", "Heute nichts für dich").replaceAll("stehen hier ihre Schritte. Deine übrigen Aufgaben zeigt die Lage unter „Bei dir“.", "erscheint hier, was bei dir liegt.");
+const ohneCss = (h) => worteVorher(h).replace(/<style>([\s\S]*?)<\/style>/g, (m, c) => `<style>§${FIX.css.indexOf(c)}§</style>`);
 const rendu = (p, extra = {}) => renderToStaticMarkup(<MeinZwillingFokus heute={H} titel="T" satz="S" leerText="L" {...p} {...extra} />);
 afterEach(() => { schalterLeserSetzen(null); });
 

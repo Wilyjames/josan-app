@@ -15,7 +15,7 @@ import { planFrischJetzt } from "../../planspiel1215/host/plan1222/ville-fristen
 import { fahrzeug as fzGriff } from "../../planspiel1215/host/plan1222/hand/handgriffe/wege.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ort } from "./vertrag.js";
-import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js";
+import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js"; import { niemandVorOrt } from "../../../lib/woche.js";
 
 const klein = (s) => txt(s).toLowerCase().replace(/\s+/g, " "), kennz = (s) => txt(s).toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, "");
 /** La fonction dite par la page (code, sigle ou nom) = celle de la ligne ? Sans fonction dite : on ne sait pas → non. */
@@ -44,7 +44,7 @@ export async function uebersetzen(wahl, p) {
   const fehltNoch = (weekTag, was) => luecken.set(weekTag, [...new Set([...(luecken.get(weekTag) || []), was])]);
   const woche = async (tag) => { if (!wochen.has(tag)) wochen.set(tag, (await p.woche(tag)) || null); return wochen.get(tag); };
   const zeilen = (w, block, tag) => (((w.blocks || [])[block] || {}).pers || []).map((_, pi) => { const l = m.lage(w, { block, tag, pi }) || {}; return { pi, wer: txt(l.abwesender), funktion: txt(l.funktion) }; });
-  const amTag = (w, tag, name) => (w.blocks || []).some((_, b) => zeilen(w, b, tag).some((z) => gleich(z.wer, name)));
+  const amTag = (w, tag, name) => (w.blocks || []).some((x, b) => !niemandVorOrt((((x || {}).days || [])[tag] || {}).status) && zeilen(w, b, tag).some((z) => gleich(z.wer, name)));   // T2 (24.12) : une Schicht « Storniert » n'occupe personne, la règle de l'app (antraege/logic.js#schonEingeplantAmTag)
 
   for (const s of wahl.schichten) {
     const w = await woche(s.weekTag), tag = w ? tagIso(w.monday, s.tag) : "", wo = `${s.bau || "Schicht"}, ${TAGE[s.tag]}${tag ? `, ${datum(tag)}` : ""}`, schirm = { view: "plan", weekTag: s.weekTag, bi: s.block };
@@ -54,7 +54,7 @@ export async function uebersetzen(wahl, p) {
     if (!w) { s.personen.forEach((q) => von(satz(q), "Diese Woche ist nicht gelesen.")); continue; }
     const titel = txt((((w.blocks || [])[s.block] || {}).titles || [])[s.tag]);
     if (!titel || (s.bau && klein(titel) !== klein(s.bau))) { s.personen.forEach((q) => von(satz(q), titel ? `An dieser Stelle steht im Wochenplan jetzt ${titel}.` : "An dieser Stelle steht im Wochenplan keine Schicht mehr.")); continue; }
-    const z = zeilen(w, s.block, s.tag), weg = new Set();
+    const z = zeilen(w, s.block, s.tag), weg = new Set(), wegF = [...(s.platzWeg || [])]; let neuN = 0;
     const fehlt = (n) => wahl.faelltAus.some((x) => gleich(x.name, n) && x.von <= tag && tag <= x.bis), bleibt = (n) => s.bleiben && s.bleiben.some((x) => gleich(x, n));
     const springt = new Set(s.personen.map((q) => klein(q.name)));
     for (const q of s.personen) {
@@ -65,6 +65,14 @@ export async function uebersetzen(wahl, p) {
       const krank = (x) => abwesendGemeldet(Array.isArray(f.antraege) ? f.antraege : [], x.wer, tag);
       // d'abord la personne que le cas nomme : une autre, malade le même jour dans la même Schicht, n'est pas celle que ce choix remplace
       const x = frei.find((y) => y.wer && fehlt(y.wer)) || frei.find((y) => y.wer && krank(y)) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
+      // T2 (24.12) : la ligne de ce poste vient d'être supprimée en entier : elle revient libre au bout du Kasten, avec le même Ja (hand/handgriffe/besetzen.js#zeileZurueck)
+      const neu = x ? -1 : wegF.findIndex((fkt) => gleicheFunktion(q.funktion, fkt));
+      if (neu >= 0) {
+        const neueZeile = wegF.splice(neu, 1)[0], pi = z.length + neuN; neuN += 1;
+        pas.push({ text: satz(q), ziel: schirm, rein: wer.name, raus: "", wt: `${s.weekTag}|${s.tag}`, weekTag: s.weekTag, drin: amTag(w, s.tag, wer.name),
+          aktion: { art: ART.besetzen, objekt: { typ: "schicht", id: s.id, name: s.bau }, werte: { weekTag: s.weekTag, block: s.block, tag: s.tag, pi, name: wer.name, maId: wer.maId, neueZeile }, basis: { person: "" } } });
+        continue;
+      }
       if (!x) { von(satz(q), "Die App findet dafür keinen eindeutigen Platz im Wochenplan."); continue; }
       weg.add(x.pi);
       const platz = { weekTag: s.weekTag, block: s.block, tag: s.tag, pi: x.pi }, objekt = { typ: "schicht", id: s.id, name: s.bau };
@@ -80,7 +88,7 @@ export async function uebersetzen(wahl, p) {
 
   const aktionen = fertig.map((x) => x.aktion);
   const alle = [...new Set(wahl.schichten.map((s) => s.weekTag))], punkte = [];
-  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch));
+  aktionen.push(...await fahrzeuge(wahl, p, f, selbst, fehltNoch, woche));
   for (const o of wahl.offen) if (o.vorSenden) for (const t of o.ids && o.ids.length ? new Set(o.ids.map((i) => ort(i).weekTag)) : alle) fehltNoch(t, o.titel || o.text);
   // l'app sait elle-même qu'aucune de ces personnes n'a répondu à cette place : la demande part avec le plan
   const senden = new Set(fertig.map((x) => x.weekTag)), nichtDran = [];
@@ -106,7 +114,7 @@ export async function uebersetzen(wahl, p) {
 }
 
 /** Un véhicule changé → « Fahrzeug zuordnen » à son conducteur ; un même véhicule deux fois dans le choix : la première Schicht décide. */
-async function fahrzeuge(wahl, p, f, selbst, fehltNoch) {
+async function fahrzeuge(wahl, p, f, selbst, fehltNoch, woche) {
   const mit = wahl.schichten.filter((s) => s.fahrzeug); if (!mit.length) return [];
   const u = await Promise.resolve().then(async () => (await p.fuhrpark()).uebersicht()).catch(() => null), l = u && Array.isArray(u.fahrzeuge) ? u.fahrzeuge : null, aus = [], je = new Map();
   for (const s of mit) {
@@ -121,10 +129,11 @@ async function fahrzeuge(wahl, p, f, selbst, fehltNoch) {
     je.set(t[0].id, wer.maId);
     if (txt(t[0].mitarbeiterId) === wer.maId) continue;   // il l'a déjà
     // le Fuhrpark le refusera (droit, TÜV, permis, deuxième véhicule) : c'est dit avant le Ja
-    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
+    const pw = await woche(s.weekTag), fuer = pw ? tagIso(pw.monday, s.tag) : "", tagW = fuer ? { fuer } : {};   // der Tag, für den der Weg das Fahrzeug will : das Blatt sagt ihn, der Wechsel selbst gilt sofort
+    const w = { fahrzeugId: t[0].id, mitarbeiterId: wer.maId, mitarbeiterName: wer.name, ...tagW }, lage = await fzGriff.lesen(w, { ...p, accord: true }).catch(() => null);
     // la personne tient encore un véhicule qui ne peut plus rouler (TÜV) : c'est lui que ce choix remplace, il est rendu d'abord. Un véhicule en règle reste : le refus est dit
     const alt = lage && lage.zweites ? l.find((x) => txt(x.id) === lage.zweitesId && txt(x.mitarbeiterId) === wer.maId && fahrzeugNutzungssperre(x, p.jetzt())) : null;
-    const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "" }, basis: { maId: wer.maId } } : null;
+    const frei = alt ? { art: ART.fahrzeug, objekt: { typ: "fahrzeug", id: alt.id, name: txt(alt.kennzeichen) }, werte: { fahrzeugId: alt.id, mitarbeiterId: "", mitarbeiterName: "", ...tagW }, basis: { maId: wer.maId } } : null;
     if (frei) aus.push(frei);
     const refus = lage ? fzGriff.pruefen(w, lage, { davor: frei ? [frei] : [] }) : "nicht gelesen";
     if (refus || !p.darf("fuhrpark", p.wer().drole)) fehltNoch(s.weekTag, `Fahrzeug ${q.name} kann nicht übergeben werden`);

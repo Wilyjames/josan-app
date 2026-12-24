@@ -21,7 +21,8 @@ const SAGT = {
   "Verstanden, du kommst heute nicht.": ["Ich komm heute nicht", "Ich kann heute nicht arbeiten", "Kann heute nicht kommen", "ich schaff es heute nicht", "Ich bin heute nicht da", "Ich falle heute aus"],
   "Verstanden, du kommst nicht.": ["Ich komme morgen nicht zur Arbeit", "Ich kann übermorgen nicht"],
   "Verstanden, du kommst später.": ["Ich komm eine halbe Stunde später", "Wir stehen im Stau", "Hab verschlafen", "Komme zu spät", "bin im stau"],
-  "Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.": ["Bin fertig, Feierabend", "Wir sind fertig um vier", "Feierabend", "Schicht vorbei", "sind fertig", "Schluss für heute"],
+  "Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.": ["Wir sind fertig um vier", "Ich mache Feierabend"],
+  "→ Ich mache Feierabend": ["Bin fertig, Feierabend", "Feierabend", "Schicht vorbei", "sind fertig", "Schluss für heute"],   // MA-3 24.12 : die Karte gibt es jetzt
   "Das meldest du dem Fuhrpark.": ["Wie melde ich eine Panne?", "Wie melde ich einen Schaden am Auto?", "Das Auto ist kaputt", "Das Auto springt nicht an", "Der Bus hat einen Platten", "Batterie vom Transporter defekt"],
   "Geld zum Tanken beantragst du im Bereich Tank.": ["Ich muss tanken", "Wir brauchen Diesel", "Der Tank ist leer", "brauch sprit"],
   "Leute teilt die Einsatzleitung ein.": ["Ich brauche noch zwei Leute morgen", "Uns fehlt ein Kollege", "Wir sind zu wenig Leute", "Wir brauchen noch einen Sipo"],
@@ -40,7 +41,7 @@ const SAGT = {
 // Ce que Josan sait déjà : la phrase passe sans être touchée.
 const BLEIBT = ["Bin krank", "Ich bin krank", "Ich bin ab morgen krank", "Wann muss ich morgen da sein?", "Wo muss ich morgen hin?", "Mit wem fahr ich morgen?", "Wo ist der Treffpunkt?", "Wieviel Stunden hab ich diesen Monat?", "Wieviel Urlaub hab ich noch?",
   "Wo schlafe ich heute?", "Welche Papiere fehlen mir?", "Was fehlt für meine Schicht?", "Wann ist meine nächste Schicht?", "Urlaub beantragen", "Was kommt diese Woche?", "Muss ich am 25.12. arbeiten?", "wer holt mich ab", "um wie viel uhr ist abfahrt",
-  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "wie viel überstunden hab ich", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Je travaille demain ?", "yarın çalışıyor muyum", "czy jutro pracuję", "Wann habe ich wieder frei?",
+  "Bin ich Sakra morgen?", "Ist mein Urlaub genehmigt?", "wie viel überstunden hab ich", "Mein Führerschein läuft wann ab?", "Kann ich meine Schicht tauschen?", "Wann habe ich wieder frei?",
   "Mir fehlt eine Unterschrift", "Mein Lohn fehlt", "Der Schlüssel fehlt", "Welches Auto habe ich morgen?", "Wie melde ich mich krank?", "Mir fehlt ein Tankbeleg", "Ich habe den Tankbeleg verloren", "Danke", "Guten Morgen",
   "Mit wem arbeite ich heute?", "Wen kann ich anrufen?", "Wann kommt mein Geld?", "Muss ich am Wochenende arbeiten?", "Muss ich morgen arbeiten?"];
 

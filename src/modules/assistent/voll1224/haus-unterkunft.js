@@ -24,7 +24,7 @@ const gleiche = (b, p) => (txt(b.maId) && txt(p.maId) ? txt(b.maId) === txt(p.ma
 // ---- unt-a1 : loger ------------------------------------------------------------------
 const BSP_BUCHEN = "Zum Beispiel: Buche Max Muster und Erika Beispiel in die Pension Linde, vom 12.01.2027 bis 15.01.2027";
 /** Ce que la carte a vu : les séjours qui touchent ces nuits. Changé avant le oui → rien ne s'écrit. */
-function bild(haeuser, hausId, leute, v, L, ohne = []) {
+export function bild(haeuser, hausId, leute, v, L, ohne = []) {
   const quer = (b) => b && !ohne.includes(b.clientRequestId) && L.zeitraumUeberlappt(b.von, b.bis, v.von, v.bis || "");
   return haeuser.flatMap((u) => (u.belegungen || []).filter((b) => quer(b) && (u.id === hausId || leute.some((p) => gleiche(b, p)))).map((b) => [u.id, b.id, b.von, b.bis || "", txt(b.bett)].join("|"))).sort().join(";");
 }
@@ -80,12 +80,12 @@ export const UK_LESEN = Object.freeze({ unterkuenfte: haeuserLesen });
 export function ukTueren() {
   const repo = async () => (await import("../../unterkunft/repository.js")).unterkunftRepository;
   return {
-    [UK_TUER.BUCHEN]: async ({ unterkunftId, leute = [], zeit = {}, bett = "", ruf, bild: gesehen, profil: drole, von: wer } = {}) => {
+    [UK_TUER.BUCHEN]: async ({ unterkunftId, leute = [], zeit = {}, bett = "", ruf, bild: gesehen, still = false, profil: drole, von: wer } = {}) => {   // `still` : le lit est tenu, la personne l'apprend avec « Plan senden » (unterkunft/stilleBetten.js)
       const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); if (!lebend(q).some((u) => u.id === unterkunftId)) return nein("weg", "Diese Unterkunft gibt es nicht mehr.");
       const [L, { unterkunftZuordnen }] = await Promise.all([import("../../unterkunft/logic.js"), import("../../../lib/befehle.metier.js")]); const rufe = leute.map((p) => `${ruf}:${p.maId || klein(p.name)}`); const schon = new Set(q.flatMap((u) => (u.belegungen || []).map((b) => b && b.clientRequestId)).filter((x) => rufe.includes(x)));
       if (schon.size === rufe.length) return { ok: true, neu: [], hinweis: "Das war schon eingetragen." }; if (bild(q, unterkunftId, leute, zeit, L, rufe) !== gesehen) return nein("geaendert", "In dieser Unterkunft hat sich inzwischen etwas geändert. Es wird nichts gebucht: bitte noch einmal fragen.");
       const neu = []; const weg = []; const unklar = []; let grund = null;
-      for (const [i, p] of leute.entries()) { if (schon.has(rufe[i])) continue; const ab = spurJetzt(); try { const { ergebnis: b } = await unterkunftZuordnen({ unterkunftId, akteur: wer, drole, belegung: { maId: p.maId || null, name: p.name, von: zeit.von, bis: zeit.bis || "", bett, clientRequestId: rufe[i] } }); neu.push({ unterkunftId, id: b.id, name: p.name, von: b.von, bis: b.bis || "", bett: b.bett || "" }); } catch (e) { if (urteil(e, ab).art !== "nein") { unklar.push(p.name); continue; } weg.push(p.name); grund = txt(e && e.message); } }
+      for (const [i, p] of leute.entries()) { if (schon.has(rufe[i])) continue; const ab = spurJetzt(); try { const { ergebnis: b } = await unterkunftZuordnen({ unterkunftId, akteur: wer, drole, belegung: { maId: p.maId || null, name: p.name, von: zeit.von, bis: zeit.bis || "", bett, clientRequestId: rufe[i], ...(still === true ? { still: true } : {}) } }); neu.push({ unterkunftId, id: b.id, name: p.name, von: b.von, bis: b.bis || "", bett: b.bett || "" }); } catch (e) { if (urteil(e, ab).art !== "nein") { unklar.push(p.name); continue; } weg.push(p.name); grund = txt(e && e.message); } }
       if (unklar.length) return { ...nein(ANTWORT_FEHLT.code, `Nicht bestätigt: ${unklar.join(", ")}. ${ANTWORT_FEHLT.text}`), neu, teil: neu.length > 0 };
       if (weg.length) return { ...nein("nicht_gebucht", `${neu.length ? `Eingetragen: ${neu.map((x) => x.name).join(", ")}. ` : ""}Nicht eingetragen: ${weg.join(", ")}. ${grund || ""}`.trim()), neu, teil: neu.length > 0 }; return { ok: true, neu };
     },
@@ -93,7 +93,7 @@ export function ukTueren() {
       const l = (ergebnis && ergebnis.neu) || []; if (!l.length) return nein("nichts", "Hier ist nichts zurückzunehmen: das war schon vorher eingetragen."); const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); const { aufenthaltRepository, aufenthaltKuenftig } = await import("../../unterkunft/aufenthaltEntfernen.js");
       const jetzt = l.map((x) => ({ x, b: ((q.find((u) => u.id === x.unterkunftId) || {}).belegungen || []).find((b) => b && b.id === x.id) })); const da = jetzt.filter((j) => j.b); if (!da.length) return nein("weg", "Diese Einträge sind nicht mehr da.");
       const anders = da.filter(({ x, b }) => b.von !== x.von || (b.bis || "") !== x.bis || (b.bett || "") !== x.bett); if (anders.length) return nein("geaendert", `Inzwischen geändert: ${anders.map(({ x }) => x.name).join(", ")}. Es wird nichts entfernt.`);
-      if (da.some(({ b }) => !aufenthaltKuenftig(b))) return nein("begonnen", "Der Aufenthalt hat schon begonnen. Trag bitte einen Auszug ein."); for (const { x } of da) await aufenthaltRepository.aufenthaltEntfernen(x.unterkunftId, x.id, RUECKNAHME, wer); return { ok: true };
+      if (da.some(({ b }) => !b.still && !aufenthaltKuenftig(b))) return nein("begonnen", "Der Aufenthalt hat schon begonnen. Trag bitte einen Auszug ein."); for (const { x } of da) await aufenthaltRepository.aufenthaltEntfernen(x.unterkunftId, x.id, RUECKNAHME, wer); return { ok: true };
     },
     [UK_TUER.AUSZUG]: async ({ unterkunftId, belegungId, tag, vorher = {}, von: wer } = {}) => {
       const q = await haeuserLesen(); if (!q) return nein("nicht_gelesen", NICHT); const b = ((q.find((u) => u.id === unterkunftId) || {}).belegungen || []).find((x) => x && x.id === belegungId); if (!b) return nein("weg", "Diesen Aufenthalt gibt es nicht mehr.");

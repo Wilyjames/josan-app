@@ -37,4 +37,4 @@ export function ortKarte(liste) {
 }
 
 /** Le résumé lisible d'une tuile (mot, jamais la couleur seule). */
-export const ortZeile = (t) => ZUSTAENDE.filter((z) => t.zaehler[z] > 0).map((z) => `${t.zaehler[z]} ${z}`).join(" · ") || "kein Einsatz";
+export const ortZeile = (t) => ZUSTAENDE.filter((z) => t.zaehler[z] > 0).map((z) => `${t.zaehler[z]} ${z === "blockiert" ? "nicht möglich" : z}`).join(" · ") || "kein Einsatz";

@@ -9,7 +9,7 @@
 // ============================================================
 import { STUFE } from "../../lib/assistent/auftraege.js"; import { wegnehmenLesen, kaputtLesen, ganzLesen, fzTueren } from "./voll1224/rsFuhrpark.js"; import { tankLesen, lohnLesen, kfTueren } from "./voll1224/rsKraft.js";
 import { zurueckLesen, defektLesen, bestellenLesen, nichtErhaltenLesen, mtTueren } from "./voll1224/rsMaterial.js"; import { RS_LESEN } from "./voll1224/rsLesen.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { preisLesen, kostenLesen, policeLesen, koTueren, KOSTEN_WORT, POLICE_WORT } from "./voll1224/rsKosten.js"; import { ansichtenVon } from "../../lib/roles.js";
 import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js";
 import { personenImSatz } from "./handelnEmpfaenger.js";
 import { txt, klein, homonym, maVon } from "./handelnBueroHilfe.js";
@@ -57,10 +57,14 @@ const HILFE = Object.freeze({ person: werIm, artikel: artikelIm, fehlt: artikelF
 /** Les gestes de handelnBueroMehr.js qui appartiennent à ces trois domaines. */
 export const tankEntscheidenLesen = (o) => tankLesen(o, HILFE), nichtErhalten = (o) => nichtErhaltenLesen(o);
 export const RESSOURCEN_LESEN = RS_LESEN;
-export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren() });
+export const ressourcenTueren = () => ({ ...fzTueren(), ...kfTueren(), ...mtTueren(), ...koTueren() });
 
 const ZEIGEN = { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }, FZ = { auftrag: "fahrzeug-zuweisen", recht: ["fuhrpark"] }, KF = { ansichten: ["fuel"], recht: ["kraftstoff"] }, MT = { auftrag: "aufgabe-zuweisen", recht: ["material"] };
+const KEIN_BEFEHL = /^(?:bitte\s+)?(?:wer|wie|was|wann|wo|welche\p{L}*|ist|hat|haben|warum|zeig\p{L}*|schreib\p{L}*|schick\p{L}*|sag|frag|informier\p{L}*|weise)(?!\p{L})/iu, EINTRAGEN = /^(?:bitte\s+)?(?:trag\p{L}*|setz\p{L}*|buch\p{L}*|erfass\p{L}*|notier\p{L}*|gib)(?!\p{L})/iu;
 export const GESTEN_RESSOURCEN = Object.freeze([
+  { id: "mt_preis", titel: "Preis eintragen", ...MT, ansichten: ["material"], re: /\bpreise?\b|\bkostet\b/iu, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (artikelIm(s, w).length > 0 || (/\bpreis\s+(?:von|vom|für|bei|der|des)\b/iu.test(s) && DING.test(s))) && !hatWagen(s, w), lesen: (o) => preisLesen(o, HILFE) },
+  { id: "fz_versicherung", titel: "Versicherung eintragen", ...FZ, ansichten: ["fzversicherung"], re: POLICE_WORT, passt: (s, w) => EINFACH(s) && !KEIN_BEFEHL.test(s) && (/^(?:bitte\s+)?versicherung/iu.test(s) || EINTRAGEN.test(s)) && hatWagen(s, w), lesen: policeLesen },
+  { id: "fz_kosten", titel: "Fahrzeugkosten eintragen", ...FZ, ansichten: ["fzkosten"], re: EINTRAGEN, passt: (s, w) => EINFACH(s) && !/tank|sprit|diesel|benzin|panne|termin/iu.test(s) && KOSTEN_WORT.test(s) && hatWagen(s, w), lesen: kostenLesen },
   { id: "fz_weg", titel: "Fahrzeug wegnehmen", ...FZ, ansichten: ["fzzuord"], re: ab("(?:nimm|entzieh\\S*|hol\\S*)\\s.*\\b(?:weg|ab|zurück)[.!]*$"), passt: (s, w) => EINFACH(s) && hatWagen(s, w), lesen: (o) => wegnehmenLesen(o, HILFE) },
   { id: "fz_kaputt", titel: "Panne eintragen", ...FZ, ansichten: ["fzereignis"], re: /\b(?:springt\s+nicht\s+an|kaputt|defekt|panne|liegen\s*geblieben|platten|streikt|qualmt)\b/iu, passt: (s, w, k) => rolle(k, "fuhrpark") && EINFACH(s) && !/^(?:wer|wie|was|wann|wo|welche|ist|is\b|hat|war|warum)/iu.test(s) && !/^(?:bitte\s+)?(?:schreib|schick|sag|informier)/iu.test(s) && hatWagen(s, w), lesen: kaputtLesen },
   { id: "fz_ganz", titel: "Fahrzeug wieder verfügbar", ...FZ, ansichten: ["fzliste"], re: /\b(?:wieder\s+(?:ganz|heil|fertig|da|in\s+ordnung|fahrbereit|ok|einsatzbereit)|repariert|aus\s+der\s+werkstatt\s+zurück)\b/iu, passt: (s, w) => EINFACH(s) && !/^(?:wer|wie|was|wann|wo|welche|ist|hat|war|warum|schreib|schick|sag)/iu.test(s) && hatWagen(s, w), lesen: ganzLesen },

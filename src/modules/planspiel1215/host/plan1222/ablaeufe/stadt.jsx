@@ -6,7 +6,7 @@
 //  La ville récrit ses panneaux en HTML : une vue garde son élément, un observateur le remet à sa place (choix et défilement gardés).
 // ============================================================
 import { createRoot } from "react-dom/client";
-import { standSammeln } from "../register.js";
+import { standSammeln } from "../sammeln.js";
 import { ablaeufeAus, gleichNachladen } from "./daten.js";
 import { beiTagebuch } from "../hand/tagebuchNeu.js";
 import { pastillen } from "./pastillen.js";

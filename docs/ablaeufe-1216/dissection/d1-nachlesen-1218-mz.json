@@ -548,7 +548,7 @@
    ]
   },
   "src/modules/abwesenheit/wirkung.js": {
-   "lignes": 358,
+   "lignes": 361,
    "tranches": [
     [
      1,
@@ -569,6 +569,11 @@
      283,
      358,
      "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): le conducteur malade ou en congé : ses passagers l'apprennent par fahrerAbwesendFolge, avec le `sage` du même geste ; clé éteinte : null, comme avant. · Lignes réancrées le 23.12 (diff depuis 05920ee298f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     359,
+     361,
+     "Relu 24.12 : abwesenheitWirkung appelle ausfallSofort quand une absence krank/urlaub entre en vigueur (plan de rechange proposé, clé zwilling:nacht_probe_1224 éteinte) ; la fin du fichier (message, cloche, fériés) est décalée de trois lignes."
     ]
    ]
   },
@@ -643,7 +648,7 @@
    ]
   },
   "src/modules/bestaetigung/rueck.js": {
-   "lignes": 252,
+   "lignes": 275,
    "tranches": [
     [
      1,
@@ -654,6 +659,11 @@
      120,
      252,
      "Retours WhatsApp : neueRueckmeldung (id, umfang woche/schicht, source parmi BESTAETIGUNG_QUELLEN, empfangen_am), istRueckwirkend, gedeckteEinsaetze, wendeRueckAn (last-write-wins par horodatage, empreinte pour bestaetigt, stellvertretend, rueck_id, état d'avant à un niveau), zuruecknehmbar, nimmRueckZurueck (seulement les Schichten encore écrites par ce retour). Pur."
+    ],
+    [
+     253,
+     275,
+     "Relu 24.12 : unbestaetigteZeilen saute les personnes absentes ou parties (nichtAntreten) ; faelleZuTun, pure, ne compte que les cas qui demandent encore un geste."
     ]
    ]
   },
@@ -963,7 +973,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 836,
+   "lignes": 846,
    "tranches": [
     [
      1,
@@ -999,6 +1009,11 @@
      675,
      836,
      "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : « Was ist optimierbar » ouvre les réparations de la semaine (la même liste que « Prüfen »), LehrenDerWoche dans « Zu tun », istDaten et stammdaten passés aux réponses et à la comparaison ; aucune écriture neuve ici."
+    ],
+    [
+     837,
+     846,
+     "Relu 24.12 : « un seul Ja » : le Ja donné dans Wily applique les lignes une à une par la porte de l'écran jusqu'au premier Nein et dit le résultat."
     ]
    ]
   },
@@ -1149,6 +1164,246 @@
      1,
      9,
      "Constante MQ_SUCHE { blatt: true } : la recherche en feuille est câblée en dur, pas derrière une clé de schalter. · Nachgelesen 21.12 (Diff seit 563cd74026): fix:ma_suche_ersatz_1218 (f79f50541d, caa66962ea ; AUS) : MQ_SUCHE.blatt n'est plus câblé à true : getter suchBlattAn() qui lit readFromKarte()[« fix:ma_suche_ersatz_1218 »] (lib/schalterKarte.js) — « an » → false (repli MaSearch), clé absente, autre valeur ou carte illisible → true comme hier. Lecture de la carte des clés seulement."
+    ]
+   ]
+  },
+  "src/modules/dispoteam/logic.js": {
+   "lignes": 829,
+   "tranches": [
+    [
+     827,
+     829,
+     "Relu 24.12 : dtZielFaden accepte « anf:<id> » et dtZielAnfrage en rend l'id (ouvre la carte de la demande) ; pur, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
+   "lignes": 90,
+   "tranches": [
+    [
+     84,
+     90,
+     "Relu 24.12 : mois clos et question encore ouverte : phrase dédiée, bouton « Zum Monatsabschluss » seulement pour qui a le droit ; affichage, rien n'est rouvert ici."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx": {
+   "lignes": 158,
+   "tranches": [
+    [
+     158,
+     158,
+     "Relu 24.12 : l'envoi est réuni dans senden() (appelé aussi par « So senden » de la proposition du dessus) ; la phrase dit « gesendet » et non « erhalten »."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/WochePruefen.jsx": {
+   "lignes": 91,
+   "tranches": [
+    [
+     83,
+     91,
+     "Relu 24.12 : les Schichten sans personne et sans fonction sont nommées à côté du verdict ; affichage seul."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/wochePruefen.js": {
+   "lignes": 206,
+   "tranches": [
+    [
+     203,
+     206,
+     "Relu 24.12 : wochePruefen rend aussi ohneFunktion (schichtenOhneFunktion) ; pur."
+    ]
+   ]
+  },
+  "src/modules/koordination/components/KostenJeAbteilung.jsx": {
+   "lignes": 117,
+   "tranches": [
+    [
+     111,
+     117,
+     "Relu 24.12 : distingue pas de droit, lecture en cours et lecture tombée ; une relance automatique et un bouton « Nochmal lesen » ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/koordination/kostenAbteilung.js": {
+   "lignes": 219,
+   "tranches": [
+    [
+     219,
+     219,
+     "Relu 24.12 : sous statistik:kosten_voll_1224, Fuhrpark et Material comptent tous leurs coûts (kostenAbteilungVoll1224.js) ; calcul pur."
+    ]
+   ]
+  },
+  "src/modules/koordination/wiederkehrMelden1223.js": {
+   "lignes": 97,
+   "tranches": [
+    [
+     97,
+     97,
+     "Relu 24.12 : les préavis frist_droht ne comptent plus dans punkteJeRegel."
+    ]
+   ]
+  },
+  "src/modules/ma-design/letzterPlan.js": {
+   "lignes": 50,
+   "tranches": [
+    [
+     49,
+     50,
+     "Relu 24.12 : useLetzterPlan appelle usePlanGeoeffnet (trace d'ouverture du plan, clé ma:plan_geoeffnet_1224 éteinte)."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/plan/Plan.jsx": {
+   "lignes": 891,
+   "tranches": [
+    [
+     891,
+     891,
+     "Relu 24.12 : PlanGeoeffnetHinweis sous la semaine (rien si la clé est éteinte) ; le reste du fichier est décalé d'une ligne."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/ohneSchirm1224.js": {
+   "lignes": 137,
+   "tranches": [
+    [
+     1,
+     58,
+     "Relu 24.12 : en-tête et imports ; droit de décider (mêmes listes que l'écran), données relues au magasin, écrivains state:antraege et state:msgs."
+    ],
+    [
+     59,
+     95,
+     "Relu 24.12 : suites : relecture des écrans, verrou du mois (monatsFrage), message et cloche du refus, Ist remis à « offen » après une AU confirmée."
+    ],
+    [
+     96,
+     137,
+     "Relu 24.12 : entscheideAbwesenheit et erfasseAbwesenheit : même ordre que l'écran (droit, statut vu, mois, abwesenheitTor, abwesenheitWirkung, Verlauf), appelées après le « Ja »."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/trittAn1224.js": {
+   "lignes": 67,
+   "tranches": [
+    [
+     1,
+     67,
+     "Relu 24.12 : « vient-elle vraiment ? » : magasin en mémoire (abonnés) et prédicats purs (partie, absente, Schicht finie) ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/usePersonenLage1224.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Relu 24.12 : côté React de trittAn1224 : lit les Einsatzfreigaben et les dépose avec les Anträge et le personnel ; lecture seule."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankMonatZu1224.js": {
+   "lignes": 10,
+   "tranches": [
+    [
+     1,
+     10,
+     "Relu 24.12 : pur : mot du mois, profils qui peuvent rouvrir, bouton seulement avec le droit abschluss."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx": {
+   "lignes": 175,
+   "tranches": [
+    [
+     1,
+     56,
+     "Relu 24.12 : en-tête, imports et feuille de style de la carte du meilleur plan."
+    ],
+    [
+     57,
+     131,
+     "Relu 24.12 : BesterPlanZeile : affichage seul (chiffre, Übernehmen, Ansehen, So senden, lignes à cocher, points à clarifier)."
+    ],
+    [
+     132,
+     175,
+     "Relu 24.12 : calcul différé ; Übernehmen ouvre la feuille de l'app (qui demande Ja) ; la carte n'écrit rien elle-même."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/josan.js": {
+   "lignes": 53,
+   "tranches": [
+    [
+     1,
+     53,
+     "Relu 24.12 : réponse de Wily à « der beste Plan » : mêmes calcul et mots ; rien n'est écrit, Übernehmen ouvre la feuille de l'app."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/rechnen.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "Relu 24.12 : calcul du meilleur plan (Worker ou page) et dépôt du choix pour la feuille Übernehmen ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Relu 24.12 : la même recherche dans un Worker ; ni réseau ni écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/schalter.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Relu 24.12 : clé planung:bester_plan_vor_senden_1224, éteinte ; lecture de la carte des clés."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
+   "lignes": 160,
+   "tranches": [
+    [
+     1,
+     160,
+     "Relu 24.12 : pur : phrases, lignes par personne et jour, message pour la feuille Übernehmen ; rien n'est recalculé ni écrit. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/koordination/kostenAbteilungVoll1224.js": {
+   "lignes": 20,
+   "tranches": [
+    [
+     1,
+     20,
+     "Relu 24.12 : pur : sommes Fuhrpark et Material d'une période à partir des positions de la Statistik."
+    ]
+   ]
+  },
+  "src/modules/ma-design/planGeoeffnet1224.js": {
+   "lignes": 55,
+   "tranches": [
+    [
+     1,
+     55,
+     "Relu 24.12 : rpc ma_plan_geoeffnet_melden à l'ouverture de Heute / Woche (au plus une par heure, clé éteinte) et phrase d'information."
     ]
    ]
   }

@@ -9,6 +9,7 @@ import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentati
 import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, wochenJeBaustelle, plusTage } from "../werkzeug.js";
 import { verlaufZeile } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
+import { imBereichVerwaltung } from "../../verlaufVerwaltung1224.js";
 import { gleicherName } from "../../../../format.js";
 
 const DC = { view: "datencenter" };
@@ -40,6 +41,14 @@ function dokuAbteilung(text) {
   const id = Object.keys(MEHR).find((k) => new RegExp(`\\b(${MEHR[k]})`).test(t)) || (abteilungIn(text) || {}).id;
   return ABTEILUNGEN.find((a) => a.id === id) || null;
 }
+
+export { imBereichVerwaltung };
+/** Recht 6 : wen ein Eintrag betrifft, mit Namen ; eine Kennung ohne Namen wird nicht gezeigt. */
+const betroffen = (x, e) => { const id = txt(e.maId) || txt(e.ref), m = liste(x.leute).find((y) => txt(y.id) && txt(y.id) === id); return (m && txt(m.name)) || txt(e.maName); };
+const betrifft = (x, e, person) => { const n = betroffen(x, e); return n ? gleicherName(n, person) : txt(person).toLowerCase().split(/\s+/).filter((w) => w.length >= 3).every((w) => txt(e.ref).toLowerCase().includes(w)); };
+const KENNUNG = /^[a-z0-9:_-]*(?:\d|[-_:])[a-z0-9:_-]*$/i;
+const vwZeile = (x, e) => { const n = betroffen(x, e), ref = n || (KENNUNG.test(txt(e.ref)) ? "" : txt(e.ref)); return verlaufZeile({ ...e, ref: [ref, e.von ? `Urlaub ${datum(e.von)}${e.bis && e.bis !== e.von ? ` bis ${datum(e.bis)}` : ""}` : ""].filter(Boolean).join(", ") }); };
+const VW_THEMA = [[/urlaub/i, "Urlaub"], [/schulung/i, "Schulungen"], [/psa|schutzkleidung/i, "PSA"], [/unterkunft|quartier/i, "Unterkunft"]];
 
 export const DOKUMENTE = {
   "dok-f1": {
@@ -87,10 +96,16 @@ export const DOKUMENTE = {
     },
   },
   "dok-f3": {
-    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"],
+    titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
-      const ziel = { view: "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) };
-      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : vw ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }, thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
+      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      if (vw) {
+        const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;
+        const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
+        if (!l.length) return satz(`${z.wort}: In deinem Bereich steht keine Änderung${zu} im Verlauf.`, [], { ziel, grenze });
+        return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} in deinem Bereich${zu}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
+      }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
       return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
     },

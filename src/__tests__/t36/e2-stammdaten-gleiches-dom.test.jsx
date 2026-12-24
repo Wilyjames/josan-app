@@ -99,10 +99,13 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
         ['<div class="sec-sub">Das Stundenkonto folgt dem Vertrag', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag'],
         ["nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.", "nur ein abgelaufener Nachweis sperrt."],   // A3 (23.12), ordre du Chef : ohne Sperre kein Blockieren
         ["Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard)", "Nur bei abgelaufenem Nachweis (Standard)"],
+        ['Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.</div>', 'Entscheidet, ob ein fehlender Nachweis einen Mitarbeiter für die Planung sperrt.</div><div class="muted" data-c15="ohne-server" style="font-size:0.8em">⚠ Ohne Serverprüfung: ein Entzug blendet nur die Oberfläche aus.</div>'],   // K7 (24.12) : sonder.dokumentregel est vérifié par le serveur, la phrase « Ohne Serverprüfung » n'y est plus
         ["ohne Funktion: ", "ohne_funktion: "],   // A3 (23.12) : le nom de code ne se montre pas
       ].reduce((h, [neu, alt]) => h.replace(neu, alt), nameVorher(html))
         // 24.12 (A6) : Stundenlöhne au téléphone, chaque champ porte son nom ; dans ces trois tableaux seulement, l'étiquette et la classe d'une case vide.
-        .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'));
+        .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'))
+        // 24.12 (FONCTIONS-1) : chaque champ de paie porte une marque invisible, pour que « 397:30 » ouvre le champ exact ; rien d'autre ne bouge.
+        .replace(/ data-lohnfeld="[^"]*"/g, "");
       if (sha(hier) !== soll.sha) writeFileSync(path.join(tmpdir(), `t36-e2-${name}.html`), html);   // l'écart se lit à côté
       expect(hier.length).toBe(soll.laenge);
       expect(sha(hier)).toBe(soll.sha);

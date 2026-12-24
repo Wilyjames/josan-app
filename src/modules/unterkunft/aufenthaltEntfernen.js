@@ -32,14 +32,14 @@ const _roh = {
     const u = alt.find((x) => x && x.id === id);
     const b = u && (u.belegungen || []).find((x) => x && x.id === belegungId);
     if (!b) return null;   // déjà retiré : un rejeu n'écrit rien
-    if (!aufenthaltKuenftig(b, heute))
+    if (!b.still && !aufenthaltKuenftig(b, heute))   // T4 24.12 : réservé, jamais annoncé → personne n'y a dormi sur ordre, il se reprend aussi le jour même
       throw new Error("Der Aufenthalt hat schon begonnen — Auszug setzen statt entfernen.");
     const neu = { ...u, belegungen: u.belegungen.filter((x) => x.id !== belegungId) };
     await sSet(UNTERKUNFT_KEY, { ...s, unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "aufenthalt_entfernt", akteur,
       grund: clean(grund), ref: id, vorher: `${b.von}→${b.bis || "offen"}`, nachher: null,
       details: { wer: b.name || b.maId || "", haus: u.name } });
-    if (b.maId) {
+    if (b.maId && !b.still) {   // T4 24.12 : jamais annoncé (stilleBetten.js) → rien à retirer chez la personne
       try {
         imHintergrund(() => notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
           typ: "unterkunft_zugewiesen", prioritaet: "wichtig", titel: "Aufenthalt entfernt",
