@@ -12,10 +12,11 @@
 //    haupt         true : le bouton plein. Un seul par cause et par sorte de Ding ; les autres sont les autres chemins
 //    einzeln       true : aussi sur chaque ligne            nurEinzeln: true : seulement sur une ligne ou sur la carte d'une chose
 //    knopf(n, dinge)    le mot du bouton, avec son effet et son nombre : « 6 Personen jetzt erinnern »
+//    kurz          facultatif : le mot sur une ligne, « Erinnern »
 //    wirkung(n, dinge)  une phrase : ce que l'appui fait
 //    recht         ['kraftstoff', …] un de ces droits d'écriture suffit (lib/roles.js#darfSchreiben) ; null : tout profil du bureau
 //    darf(wer)     facultatif : un droit qui n'est pas un domaine d'écriture (le Stand des Tagesberichte), en plus de `recht`
-//    passt(ding)   facultatif : cette solution vaut-elle pour cette chose ? (« pruefen » : anfrage:… ou ln:…)
+//    passt(ding, wer)   facultatif : cette solution vaut-elle pour cette chose (et pour ce profil) ? (« pruefen » : anfrage:… ou ln:…)
 //    porte         le nom d'une porte de TUEREN
 //    args(dinge, { eingabe })   ce que la porte reçoit. Absent : { dinge: [id] , eingabe }
 //    eingabe       facultatif : une valeur donnée sur place. Un FELD, ou une liste de FELD (alors eingabe = { [id]: valeur })
@@ -24,44 +25,46 @@
 //  FELD = { id?, art: 'text' | 'tag' | 'uhrzeit' | 'zahl' | 'wahl', wort, vor?(dinge) → valeur proposée | 'heute', wahl?(dinge) → [[valeur, mot, raison?]], quelle?: nom d'une porte qui rend { wahl: [[valeur, mot, raison?]] } }
 //    « Andere Baustelle », « Wer springt ein » : art 'wahl' avec quelle (la porte reçoit { dinge: [id] })
 //
-//  DING = { id, name?, leute?, namen?, tag? }
-//    id      l'identifiant du MOTEUR, jamais le numéro de la page : « anfrage:<id> » (Tankbeleg), « ln:<Montag>:<Kasten>-<Tag> », « schicht:<Montag>:<Kasten>-<Tag> » (sans Montag : la semaine en cours),
+//  DING = { id, name?, leute?, namen?, tag?, auch?, dran? }
+//    id      l'identifiant du MOTEUR, jamais le numéro de la page : « anfrage:<id> » (Tankbeleg), « ln:<Montag>:<Kasten>-<Tag> », « ln-woche:<Montag>:<Kasten>:… » (une Baustelle, sa semaine), « schicht:<Montag>:<Kasten>-<Tag> » (sans Montag : la semaine en cours),
 //            « mitarbeiter:<id> », « kosten:<id> », « rechnung:<Nr> », « signal:… », « ablauf:… » : tel que l'objet le porte
+//    auch    les id que la page a réunis sur cette ligne (o.auch, « signal:… ») ; dran : le responsable qu'elle montre (o.verantwortlich)
 //    leute   les id de Mitarbeiter liés à la chose ; namen : leurs noms. Ils servent aux MOTS du bouton. Une porte relit toujours, et n'agit que sur les `id` reçus.
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
-//  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], zurueck: { porte, args } | null }
-//    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
+//  ERGEBNIS = { getan: [ding.id], nicht: [[ding.id, raison]], text, namen?: [nom], hinweis?, zurueck: { porte, args } | null }
+//    text    « 6 Personen erinnert, 23:12 » ; namen : la petite ligne dessous ; hinweis : une phrase de plus (« Ohne Zugang zur App … ») ; zurueck : une porte de TUEREN, gardée par l'app (la page ne reçoit que « il y a un retour »)
 //
 //  LA PAGE ↔ L'APP (kanal « josan-planspiel », v 1 ; loesen/empfang.js) :
 //    page → app  { art: 'loesung-lesen', nr, ursache, dinge: [DING] }                    demande les boutons ; n'écrit rien
-//    app → page  { art: 'loesung-knoepfe', nr, ursache, knoepfe: [KNOPF], zeilen: { [ding.id]: [KNOPF] }, schon: { [ding.id]: { wort, am, von } } }
+//    app → page  { art: 'loesung-knoepfe', nr, ursache, knoepfe: [KNOPF], zeilen: { [ding.id]: [KNOPF] } }
 //    page → app  { art: 'loesung-wahl', nr, loesung, feld?, dinge }                       les choix d'un FELD « wahl »
 //    app → page  { art: 'loesung-wahl-da', nr, wahl: [[valeur, mot, raison?]] }
 //    page → app  { art: 'loesung-tun', nr, ursache, loesung, dinge, eingabe? }            L'APPUI. Agit sur exactement ces Dinge
-//    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, zurueck: true | false }
+//    app → page  { art: 'loesung-stand', nr, ok, getan, nicht, text, namen, hinweis, zurueck: true | false }
 //    page → app  { art: 'loesung-zurueck', nr, von: <nr de l'appui> }                     → 'loesung-stand' avec zurueckgenommen: true
-//  KNOPF = { id, knopf, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen? }
-//  Dans la page : data-do="loesung:<id>" (tout le groupe), "loesungZ:<id>:<Ding>" (une ligne), "loesungZurueck:<nr>".
+//    app → page  { art: 'loesung-schon', nr, schon: { [ding.id]: { wort: 'erinnert, 23:12', am, von } } }      après « loesung-knoepfe », quand le serveur a répondu
+//  KNOPF = { id, knopf, kurz, wirkung, haupt, n, dinge: [ding.id], eingabe?: [{ id, art, wort, vor, wahl? , quelle: bool }], bestaetigen? }
+//  Dans la page : data-do="loesung:<Zone>:<id>" (tout le groupe), "loesungZ:<Zone>:<Ding>:<id>" (une ligne), "loesungZurueck:<nr>".
 // ============================================================
 export const LOEST_SCHALTER = "zwilling:loest_alles_1224";
-export const KANAL = "josan-planspiel", VERSION = 1, MAX_DINGE = 500;
+export const KANAL = "josan-planspiel", VERSION = 1, MAX_DINGE = 2000;
 export const FELD_ARTEN = Object.freeze(["text", "tag", "uhrzeit", "zahl", "wahl"]);
 
 /** Les causes de la ville (stau.js, U) → le service qui les règle : à lui va la tâche quand le profil ne peut pas écrire. */
 export const URSACHEN = Object.freeze({
   lohn: "lohn", niemand: "chefin", person: "einsatzleiter", absage: "einsatzleiter", nachweis: "verwaltung", fahrzeug: "fuhrpark", uebernahme: "fuhrpark", ablauf: "chefin", antwort: "verwaltung", ja: "chefin", zusage: "einsatzleiter",
   abwesend: "verwaltung", bett: "unterkunft", aufenthalt: "unterkunft", fahrt: "fahrgemeinschaft", doppelt: "einsatzleiter", sakra: "einsatzleiter", plan: "einsatzleiter", durch: "einsatzleiter", uhrzeit: "einsatzleiter", ln: "lnb", bericht: "teamleiter",
-  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
+  pruefen: "verwaltung", beleg: "kraftstoff", rechnung: "lnb", zahlung: "verwaltung", zuordnung: "statistiker", defizit: "statistiker", projekt: "projektmanager", adresse: "verwaltung", konto: "chefin", recht: "chefin", lager: "material", nachricht: "verwaltung", abweichung: "qm",
   unfall: "qm", bestand: "material", material: "material", rueckgabe: "material", defekt: "material", bau: "chefin", anders: "chefin", termin: "chefin", spaet: "chefin", offen: "chefin", alt: "chefin", stunden: "lohn", kenntnis: "chefin",
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
-const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln:/, "lnb"]];
+const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln(-woche)?:/, "lnb"]];
 export const dienstVon = (ursache, dinge = []) => { const l = new Set(dinge.map((d) => (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (ursache === "pruefen" && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
 /** Les sortes de cas de la ville (« Das brennt », c7-zahlen.js SO) → leur cause. */
 export const SORTE_URSACHE = Object.freeze({
   niemand: "person", posten: "person", abwesend: "abwesend", "absage-gemeldet": "absage", abgesagt: "absage", "fahrzeug-bedarf": "fahrzeug", fahrzeug: "fahrzeug", tuev: "fahrzeug", schaden: "fahrzeug", pflicht: "nachweis", nachweis: "nachweis", zusage: "zusage",
-  material: "material", unterkunft: "bett", antrag: "ja", "ln-fehlt": "ln", "ln-pruefen": "pruefen", feierabend: "stunden", rechnung: "rechnung", tankanfrage: "pruefen", tankbeleg: "beleg",
+  material: "material", unterkunft: "bett", antrag: "ja", "ln-fehlt": "ln", "ln-pruefen": "pruefen", feierabend: "stunden", rechnung: "rechnung", tankanfrage: "pruefen", tankbeleg: "beleg", traeger: "recht", aufgabe: "ablauf", stunden: "projekt", dokument: "nachweis", planaenderung: "plan",
 });
 /** « Aufgabe an die Lohnbuchhaltung » */
 export const DIENST = Object.freeze({ lohn: "die Lohnbuchhaltung", verwaltung: "die Verwaltung", einsatzleiter: "die Einsatzleitung", fuhrpark: "den Fuhrpark", kraftstoff: "Kraftstoff", material: "die Materialwirtschaft", lnb: "das LN-Management",
@@ -72,8 +75,8 @@ const texte = (l, n = 20) => (Array.isArray(l) ? l.slice(0, n).map((x) => txt(x)
 /** Une chose reçue, champ par champ ; sans id : null. */
 export function dingRein(d) {
   const id = txt(typeof d === "object" && d ? d.id : d, 300); if (!id) return null;
-  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10);
-  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
+  const o = typeof d === "object" ? d : {}, leute = texte(o.leute), namen = texte(o.namen), name = txt(o.name), tag = txt(o.tag, 10), auch = texte(o.auch, 50), dran = txt(o.dran, 300);
+  return { id, ...(name ? { name } : {}), ...(leute.length ? { leute } : {}), ...(namen.length ? { namen } : {}), ...(auch.length ? { auch } : {}), ...(dran ? { dran } : {}), ...(/^\d{4}-\d\d-\d\d$/.test(tag) ? { tag } : {}) };
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);
@@ -87,7 +90,7 @@ export const nichts = (dinge, grund) => ({ getan: [], nicht: (dinge || []).map((
 /** Une solution mal écrite est dite au premier essai, jamais à l'écran. → [défaut] */
 export function loesungFehler(l) {
   const f = []; if (!l || typeof l !== "object") return ["keine Lösung"]; const w = l.id || "?";
-  if (!/^[a-z][a-z0-9-]{2,60}$/.test(l.id || "")) f.push(`${w}: id`); if (!(l.ursache in URSACHEN)) f.push(`${w}: ursache „${l.ursache}“`);
+  if (!/^[a-z][a-z0-9-]{2,60}$/.test(l.id || "")) f.push(`${w}: id`); if (!Object.hasOwn(URSACHEN, l.ursache || "")) f.push(`${w}: ursache „${l.ursache}“`);
   if (typeof l.knopf !== "function") f.push(`${w}: knopf`); if (typeof l.wirkung !== "function") f.push(`${w}: wirkung`); if (typeof l.porte !== "string" || !l.porte) f.push(`${w}: porte`);
   if (!(l.recht === null || (Array.isArray(l.recht) && l.recht.length))) f.push(`${w}: recht`); for (const e of felder(l)) if (!FELD_ARTEN.includes(e.art) || !e.wort || (e.art === "wahl" && !e.wahl && !e.quelle)) f.push(`${w}: eingabe`);
   return f;

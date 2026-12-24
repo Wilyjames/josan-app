@@ -133,11 +133,11 @@ export const PLANUNG = {
       const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
       const alle = wochenIn(x, z).flatMap((w) => (wocheLuecken(w) || []).map((e) => {
         const b = w.blocks[e.bi] || {}, T = b.titles || [];
-        return { ...e, iso: isoDay(dayDate(w.monday, e.d)), baustelle: txt(T[e.d]) || txt(T.find(Boolean)) };
+        return { ...e, weekTag: w.tag, iso: isoDay(dayDate(w.monday, e.d)), baustelle: txt(T[e.d]) || txt(T.find(Boolean)) };
       })).filter((e) => inZeit(e.iso, z) && istOrt(x, e.baustelle)).sort((a, b) => a.iso.localeCompare(b.iso)), l = erstKommend(x, alle);
       if (!l.length) return satz(`${z.wort}${ortWort(x)}: Alle Schichten sind vollständig.`, [], { ziel: PLAN });
       return satz(`${z.wort}${ortWort(x)}: ${zahlWort(l.length, "Schicht ist", "Schichten sind")} unvollständig${davonAbHeute(x, z, l)}.`,
-        l.map((e) => ({ text: `${tagWort(e.iso)}, ${e.baustelle || "ohne Baustelle"}: ${einmal(e.luecken.map((y) => lueckeKurz(y))).join(", ")}`, ziel: PLAN })), { ziel: PLAN });
+        l.map((e) => ({ text: `${tagWort(e.iso)}, ${e.baustelle || "ohne Baustelle"}: ${einmal(e.luecken.map((y) => lueckeKurz(y))).join(", ")}`, ziel: { view: "plan", weekTag: e.weekTag, bi: e.bi } })), { ziel: PLAN });
     },
   },
   "plan-f8": {

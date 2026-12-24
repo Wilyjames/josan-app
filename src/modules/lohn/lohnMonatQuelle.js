@@ -29,7 +29,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const statusMapGeteilt = merkPlaetze(2);   // 23.12 : la carte des confirmations, une fois pour tous les écrans
 import { allEinsaetze } from "../../lib/woche.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; import { istEntwurf } from "../../lib/wocheEntwurf.js"; const LOHN_E_CACHE = new WeakMap(); function allEinsaetzeLohn(data) { const weeks = data && data.weeks; if (!data || typeof data !== "object" || !Array.isArray(weeks) || weeks.some((w) => !w || typeof w !== "object" || istEntwurf(w))) return allEinsaetze(data); const stand = einsatzWeltStand(); const bn = (w) => (Array.isArray(w.blocks) ? w.blocks.length : -1); const c = LOHN_E_CACHE.get(data); if (c && c.stand === stand && c.weeks === weeks && c.w.length === weeks.length && weeks.every((w, i) => c.w[i] === w && c.b[i] === w.blocks && c.n[i] === bn(w))) return c.liste; const liste = allEinsaetze(data); LOHN_E_CACHE.set(data, { stand, weeks, w: weeks.slice(), b: weeks.map((w) => w.blocks), n: weeks.map(bn), liste }); return liste; }   // PR-lohn-l-01 (12.11, verdict A (b) …hd2y) : le chemin Lohn ne redéplie plus le plan à chaque appel (8 par ouverture). Cache par `data` : resservi seulement si les MÊMES semaines (objets), leurs `blocks`, leur nombre et les réglages (einsatzWeltStand) n'ont pas bougé ; une semaine en brouillon → pas de cache. Paie identique : banc profils-1111/lohn-l-01-paie-gleich-mit-cache.test.js.
-import { dayDate, heuteIso } from "../../lib/dates.js";
+import { dayDate, heuteIso } from "../../lib/dates.js"; import { abwesendSofortAn, statusMapOhneAbwesende } from "./abwesendSofort1224.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { doppelzeilenVon } from "./doppelzeile.js"; import { istGiltAn, statusMapMitIst, abrechnungGiltAn, statusMapMitAbrechnung } from "./istGilt.js";
 import { monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js";
 import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
@@ -151,10 +151,15 @@ export function lohnAusgleichBauer({ abschluesse = null, bezahltAlt = undefined,
 export const LOHN_CONFMAP_QK = ["lohn", "confmap"]; export const LOHN_IST_GILT_QK = ["lohn", "ist-gilt"]; export const LOHN_ABR_GILT_QK = ["lohn", "abrechnung-gilt"];
 /** D2 (24.12.2026) — was zählt (bestätigt, erfasst, abgerechnet), neu gelesen. Diese drei Karten blieben 30 s stehen (staleTime) : ein Monat, der gleich nach einer
  *  Änderung geschlossen wurde, hielt den alten Betrag fest, mit « Unverändert seit dem Abschluss ». */
-export const geltungFrisch = () => [LOHN_CONFMAP_QK, LOHN_IST_GILT_QK, LOHN_ABR_GILT_QK].map((queryKey) => queryClient.refetchQueries({ queryKey, type: "active" }));
-export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"];
+export const geltungFrisch = () => [LOHN_CONFMAP_QK, LOHN_IST_GILT_QK, LOHN_ABR_GILT_QK, ...(abwesendSofortAn() ? [LOHN_ANTRAEGE_QK, LOHN_FREIGABEN_QK, LOHN_ABSCHLUSS_QK] : [])].map((queryKey) => queryClient.refetchQueries({ queryKey, type: "active" }));
+export const LOHN_ANTRAEGE_QK = ["antraege", "lohn"]; const LOHN_FREIGABEN_QK = ["verwaltung", "einsatzfreigaben"], LOHN_ABSCHLUSS_QK = ["abschluss", "abwesend-sofort"];   // lohn:abwesend_sofort_1224 : dieselben Lesungen wie useAbwesende (Statistik), dazu die Abschlüsse
 export const LOHN_VERWALTUNG_QK = ["verwaltung", "uebersicht"];   // W2 P12 : la clé canonique de useVerwaltung
 
+/** 24.12.2026 — was statusMapOhneAbwesende braucht. Solange eine Lesung fehlt (oder fällt), bleibt die Karte, wie sie ist. */
+function useAbwesendQuellen(an, ist) {
+  const a = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []), enabled: an }), f = useQuery({ queryKey: LOHN_FREIGABEN_QK, queryFn: () => verwaltungRepository.einsatzFreigaben(), retry: false, enabled: an }), z = useQuery({ queryKey: LOHN_ABSCHLUSS_QK, queryFn: () => sGet("state:monatsabschluss", {}), enabled: an });
+  return useMemo(() => (!an || f.isLoading || !ist ? {} : { antraege: Array.isArray(a.data) && !leseFehlerFuer("state:antraege") ? a.data : null, freigaben: f.data || null, abschluesse: leseFehlerFuer("state:monatsabschluss") ? null : z.data || null, ist }), [an, a.data, f.data, f.isLoading, z.data, ist]);
+}
 /** La carte des confirmations (S011 : quand « nur bestätigt » est actif, elle
  *  existe TOUJOURS — vide tant que la lecture n'est pas là : le verrou échoue
  *  fermé). Rend aussi la lecture brute (Smoke R3 : `fremdJeWoche`). */
@@ -163,12 +168,12 @@ export function useLohnStatusMap(data, kfg) {
     queryKey: LOHN_CONFMAP_QK,
     queryFn: async () => { const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]); return { conf, conf2 }; },   // R3.4 : ensemble, plus l'une après l'autre
     enabled: !!(kfg && kfg.nurBestaetigt),
-  }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && istGiltAn() }); const abrGiltQ = useQuery({ queryKey: LOHN_ABR_GILT_QK, queryFn: () => sGet("state:zeitbefunde", {}), enabled: !!(kfg && kfg.nurBestaetigt) && abrechnungGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 / lohn:abrechnung_gilt_bestaetigt_1117 ; AUS = keine Lesung
+  }); const istGiltQ = useQuery({ queryKey: LOHN_IST_GILT_QK, queryFn: () => sGet("state:ist", {}), enabled: !!(kfg && kfg.nurBestaetigt) && (istGiltAn() || abwesendSofortAn()) }), weg = useAbwesendQuellen(!!(kfg && kfg.nurBestaetigt) && abwesendSofortAn(), istGiltQ.data); const abrGiltQ = useQuery({ queryKey: LOHN_ABR_GILT_QK, queryFn: () => sGet("state:zeitbefunde", {}), enabled: !!(kfg && kfg.nurBestaetigt) && abrechnungGiltAn() });   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117 / lohn:abrechnung_gilt_bestaetigt_1117 ; AUS = keine Lesung
   const statusMap = useMemo(
     () => (kfg && kfg.nurBestaetigt
-      ? statusMapGeteilt([data, confQ.data, istGiltQ.data, abrGiltQ.data], () => statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), istGiltQ.data), abrGiltQ.data, data))
+      ? statusMapGeteilt([data, confQ.data, istGiltQ.data, abrGiltQ.data, weg.antraege, weg.freigaben, weg.abschluesse], () => statusMapMitAbrechnung(statusMapMitIst(statusMapOhneAbwesende(statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), data, weg), istGiltQ.data), abrGiltQ.data, data))
       : null),
-    [kfg, confQ.data, data, istGiltQ.data, abrGiltQ.data]);
+    [kfg, confQ.data, data, istGiltQ.data, abrGiltQ.data, weg]);
   return { statusMap, confQ };
 }
 

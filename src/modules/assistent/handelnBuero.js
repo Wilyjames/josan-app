@@ -17,12 +17,12 @@ import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAGE_GESTEN, lageTueren } from "./voll1224/lageGesten.js"; import { weitergeben, fragenStatt, PLAN_GESTE } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
-import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
+import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAGE_GESTEN, lageTueren } from "./voll1224/lageGesten.js"; import { NACHT_GESTEN, nachtTueren } from "./voll1224/zwillingNacht.js"; import { weitergeben, fragenStatt, PLAN_GESTE } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, QM_VOR, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { korbFrage } from "./voll1224/korb1224.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
 import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js";
-import { TEAM_GESTEN } from "./voll1224/teamBescheid.js";
+import { TEAM_GESTEN } from "./voll1224/teamBescheid.js"; import { PO_GESTEN, freiFuerAndere } from "./voll1224/planOrdres.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
@@ -222,6 +222,7 @@ export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
+  ...PO_GESTEN,   // A1 24.12 : die Plan-Aufträge, wie man sie sagt (voll1224/planOrdres.js)
   ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
   { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: mitQuelle("r_kraftstoff", belegLesen) },
@@ -235,9 +236,9 @@ const GESTEN = Object.freeze([
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: mitQuelle("r_fuhrpark", fahrzeugLesen) },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: mitQuelle("r_material", rueckgabeLesen) },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: mitQuelle("r_fahrgemeinschaften", besatzungLesen) },
-  ...TEAM_GESTEN, ...SELBST_GESTEN, ...LAGE_GESTEN,   // Wily über sich selbst : Verlauf, Favoriten, Daueraufträge, KI, Wörterbuch (voll1224/selbst.js)
+  ...TEAM_GESTEN, ...SELBST_GESTEN, ...LAGE_GESTEN, ...NACHT_GESTEN,   // Wily über sich selbst : Verlauf, Favoriten, Daueraufträge, KI, Wörterbuch (voll1224/selbst.js)
     // « Sag allen in … Bescheid: … », « Schick dem Team die Adresse » (voll1224/teamBescheid.js)
-  ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
+  ...QM_VOR, ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
 ]);
 
 /** « Kopiere Montag, den 28.12. … » : le Plan s'ouvre sur la semaine du premier jour dit, pas sur la semaine en cours. */
@@ -255,7 +256,7 @@ export function planSatzFuer(satz, w) {
 /** « Valable dans tous les profils » (Chef, 24.12.) : dans l'app du Mitarbeiter, un ordre du bureau (un geste qui a son écran ou son droit au bureau, ou un ordre du plan) se refuse AVANT tout « Ja », en une phrase calme qui dit ce que la personne peut faire elle-même. */
 const MA_NICHT = "Das ist ein Auftrag für das Büro. In deiner App machst du deine eigenen Dinge: dich krank melden, Urlaub beantragen, deine Ist-Zeiten melden, Material melden, der Disposition schreiben.";
 function bueroFuerMa(satz) {
-  if (ICH.test(satz)) return null; const g = GESTEN.find((x) => (x.ansichten || x.recht) && x.re && x.re.test(satz) && (!x.passt || (() => { try { return x.passt(satz, null, { drole: null }); } catch { return true; } })())); const was = g ? g.titel : planWas(satz) || (/^(?:bitte\s+)?plan/iu.test(satz) && bedarfSatz(satz, null) ? "Baustelle planen" : null); if (!was) return null;
+  if (ICH.test(satz)) return null; const g = GESTEN.find((x) => (x.ansichten || x.recht) && x.re && x.re.test(satz) && (!x.passt || (() => { try { return x.passt(satz, null, { drole: null }); } catch { return true; } })())); const was = g ? g.titel : planWas(satz) || (/^(?:bitte\s+)?plan/iu.test(satz) && bedarfSatz(satz, null) ? "Baustelle planen" : null) || (freiFuerAndere(satz) ? "Aus dem Plan nehmen" : null); if (!was) return null;
   return { titel: was, fehlt: [], lesart: { roh: satz }, buero: { id: "ma-buero", satz, unklar: null, fremd: false, zu: MA_NICHT }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
     auftrag: { id: "oeffnen", titel: was, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: was }], vorschau: [was, VERLAUF] } };
 }
@@ -335,7 +336,7 @@ export function mitBueroTueren(tueren) {
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren, ...selbstTueren(), ...lageTueren(), ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...ressourcenTueren(), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
+    ...tueren, ...selbstTueren(), ...lageTueren(), ...nachtTueren(), ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...ressourcenTueren(), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });

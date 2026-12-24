@@ -18,7 +18,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { tt, ttFor } from "../../i18n.js";
 import { abwesenheitTor, ABWESENHEIT_KEY, ANTRAG_FEHLT_MELDUNG, ANTRAG_UEBERHOLT_MELDUNG } from "./repository.js";
 import { abwesenheitWirkung, maVonAntrag, nachrichtEinfuegen } from "./wirkung.js";
-import { ueberschneidungWort, ueberschneidungZeitraum } from "./logic.js";
+import { antragEntscheidetWirklich } from "../antraege/logic.js"; import { ueberschneidungWort, ueberschneidungZeitraum } from "./logic.js";
 import { ausfallMotiv } from "./regeln.js"; import { krankIstKonflikte, krankIstZuruecksetzen } from "./krankIst.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -30,15 +30,18 @@ export const ENTSCHEIDER = Object.freeze({
   krank: Object.freeze({ recht: "sonder.antrag_krank", rollen: Object.freeze(["einsatzleiter", "chefin", "teamleiter", "master"]) }),
   urlaub: Object.freeze({ recht: "sonder.antrag_urlaub", rollen: Object.freeze(["chefin", "teamleiter", "master", "lohn", "verwaltung"]) }),
 });
-export const LABEL = Object.freeze({ krank: "Krankmeldung (AU)", urlaub: "Urlaub / Abwesenheit" });
+/** « Gespräch » et « Sonstiges » : la règle de l'écran (antraege/logic.js, antragEntscheidetWirklich), jamais une seconde liste. */
+export const ANDERE_ARTEN = Object.freeze(["gespraech", "sonstige"]);
+export const LABEL = Object.freeze({ krank: "Krankmeldung (AU)", urlaub: "Urlaub / Abwesenheit", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiges" });
 /** L'absence s'écrit dans `state:antraege` : le serveur demande donc AUSSI le droit « antraege ». Unterkunft et Fahrgemeinschaft ont « abwesenheit » sans lui ;
  *  leur carte promettait l'inscription et le serveur la refusait après le « Ja » (mesuré le 24.12). Sans les deux, la demande part au service qui décide. */
 export function darfAbwesenheitErfassen(drole) { return !!drole && ["abwesenheit", "antraege"].every((b) => darfSchreiben(b, drole, schreibRechteAktuell())); }
 export function darfAbwesenheitEntscheiden(drole, typ) {
-  const e = ENTSCHEIDER[typ]; return !!e && darfAbwesenheitErfassen(drole) && rechtOderStandard(e.recht, drole, [...e.rollen]);
+  if (ANDERE_ARTEN.includes(typ)) return !!drole && antragEntscheidetWirklich(drole, typ); const e = ENTSCHEIDER[typ]; return !!e && darfAbwesenheitErfassen(drole) && rechtOderStandard(e.recht, drole, [...e.rollen]);
 }
 /** À qui passer la demande quand ce profil n'a pas le droit : le service d'abord, la direction ensuite. */
 export function werEntscheidet(typ, ausser = null) {
+  if (ANDERE_ARTEN.includes(typ)) return ["chefin", "teamleiter"].find((d) => d !== ausser && darfAbwesenheitEntscheiden(d, typ)) || null;
   return (typ === "krank" ? ["einsatzleiter", "teamleiter", "chefin"] : ["verwaltung", "lohn", "teamleiter", "chefin"]).find((d) => d !== ausser && darfAbwesenheitEntscheiden(d, typ)) || null;
 }
 
@@ -104,7 +107,7 @@ export async function entscheideAbwesenheit({ id, status, grund = "", erwartet, 
   const alt = (await abwesenheitTor.liste()).find((x) => x && x.id === id);
   if (!alt) return nein("weg", ANTRAG_FEHLT_MELDUNG); if (alt.status !== erwartet) return nein("geaendert", ANTRAG_UEBERHOLT_MELDUNG);
   if (!darfAbwesenheitEntscheiden(drole, alt.typ)) return nein("recht", "Das entscheidet eine andere Abteilung.");
-  if ((status === "genehmigt") !== (alt.status === "genehmigt")) { const zu = await monatsFrage({ von: alt.von, bis: alt.bis, drole, grund }); if (zu) return nein("monat_zu", zu.text); }
+  if (ENTSCHEIDER[alt.typ] && (status === "genehmigt") !== (alt.status === "genehmigt")) { const zu = await monatsFrage({ von: alt.von, bis: alt.bis, drole, grund }); if (zu) return nein("monat_zu", zu.text); }
   const tor = await abwesenheitTor.entscheiden({ id, status, grund, schreibe: antraegeSchreiben }, { vorher: erwartet });
   if (tor.ueberholt || tor.fehlt) return nein("geaendert", tor.meldung);
   if (tor.rueckfrage) return nein("doppelt", `${ueberschneidungZeitraum(tor.konflikt)}: ${ueberschneidungWort(tor.konflikt)}. Es ist nichts geändert.`);

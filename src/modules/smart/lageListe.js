@@ -143,7 +143,8 @@ export function bandVon(liste, view, { zusatz = [], stumm = false } = {}) {
   if (stumm) return { ...leer, grund: BEIFAHRER_GRUND.KOMPASS_HIER, anderswo: alle.length };
   const reihe = [...hier.map((e) => satzAus(e)), ...L(zusatz).filter((x) => x && !da.has(x.id))];
   if (reihe.length) return { ...leer, saetze: reihe.slice(0, BEIFAHRER_MAX), weitere: Math.max(0, hier.length - BEIFAHRER_MAX), anderswo: alle.length - hier.length };
-  if (alle.length) return { ...leer, saetze: [satzAus(alle[0], { anderswo: true })], weitere: 0, anderswo: alle.length };
+  // JUMEAU-1 24.12. : rien ici, la bande renvoie à la Lage ; elle dit donc le nombre de la Lage (« Bei dir liegen 21 Sachen »), plus les 75 cas que ces 21 lignes réunissent
+  if (alle.length) return { ...leer, saetze: [satzAus(alle[0], { anderswo: true })], weitere: 0, anderswo: zahlenVon(liste).offen || alle.length };
   return { ...leer, grund: BEIFAHRER_GRUND.NICHTS };
 }
 

@@ -105,6 +105,7 @@ function zeigen(x, weeks) {
   const e = x.ergebnis; const uhr = ["Eingetragen um", new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date(x.um))];
   if (x.porte === PL_TUER.SCHICHT) return { text: `Die ${SPUREN[x.args.spur].name} für ${x.args.baustelle} wieder entfernen`, zeilen: [["Was", `${SPUREN[x.args.spur].name} angelegt`], ["Baustelle", x.args.baustelle], uhr] };
   if (e.art === "raus") { const q = e.raus; return { text: `${q.person} am ${anzeigeTag(q.iso)} wieder nach ${q.seiten[0].baustelle} einplanen`, zeilen: [["Was", q.seiten.length > 1 ? "Versetzt" : "Aus dem Plan genommen"], ["Person", q.person], ["Tag", anzeigeTag(q.iso)], uhr] }; }
+  if (e.art === "ordre") { const t = (e.ordre || {}).text || "Letzte Änderung im Plan"; return { text: `Zurücknehmen: ${t}`, zeilen: [["Was", t], uhr] }; }
   if (e.art === "tausch") { const t = e.tausch || {}; const n = (t.seiten || []).map((s) => txt(s.name)).join(" und "); return { text: `Den Tausch von ${n} zurücknehmen`, zeilen: [["Was", "Tausch"], ["Personen", n], uhr] }; }
   const r = planRueckgabeVorbereiten({ weeks, ergebnis: e }); if (!r.ok) return { halt: r.refus.text, zeilen: [["Person", txt(e.person)], uhr] };
   const tag = anzeigeTag(isoDay(dayDate(weeks[r.wi].monday, r.tag))); return { text: `${r.person} am ${tag} wieder aus dem Plan nehmen`, zeilen: [["Was", "Einplanung"], ["Person", r.person], ["Tag", tag], ["Baustelle", r.baustelle || "offen"], uhr] };
@@ -118,7 +119,7 @@ async function letztesLesen(o) {
 
 // ---- S5 24.12 : « Nimm Max morgen aus dem Plan », « Verschiebe Max morgen nach Kandel » (lib/assistent/planRaus1224.js) ----------
 const ANDERS = /\b(?:fahr\p{L}*|auto|bus|unterkunft|bett|zimmer|haus|wohnung|pension|gruppe|chat|verteiler|liste|aufgabe|antrag|urlaub|abwesenheit|krankmeldung|dokument|nachweis|termin|frist|nachricht)\b/iu;
-const RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)$/iu;
+const RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)[.!\s]*$/iu;
 const VERSETZE = /^(?:bitte\s+)?(?:verschieb|versetz|verleg|umsetz|setz|schieb|zieh|nimm|plan)\S*\s.*\b(?:nach|auf|zu[rm]?|in)\s+\S/iu, NACH = /\b(?:nach|auf|zu[rm]?|in)\s+(?!(?:heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|den|\d))(?=\S)/giu;
 const nurEiner = (s, welt) => !/\?\s*$/u.test(s) && !ANDERS.test(s) && ((p) => p.personen.length === 1 || (!p.personen.length && p.mehrdeutig.length > 0))(personenImSatz(s, maVon(welt)));
 const zielIn = (s, welt) => { const t = [...s.matchAll(NACH)].at(-1); return t ? orteImSatz(s.slice(t.index + t[0].length), welt) : []; };

@@ -36,14 +36,13 @@ const DreiPlaene = faul(() => import("../zielPlan1224/ZielPlanHost.jsx").then((m
 const Schritte = faul(() => import("../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx").then((m) => ({ default: m.BesterPlanZeile })), { still: true });
 
 const wahr = (f) => { try { return f() === true; } catch { return false; } };
+/** Les vrais noms des plans viennent du moteur, dans la pièce ouverte ; le dessin de la porte ne dit que « Plan A, Plan B, Plan C ». */
+const DREI = [{ wort: "Plan A" }, { wort: "Plan B" }, { wort: "Plan C" }];
 /** Les portes de cet écran, chacune avec sa clé et son droit. « Ein Ziel, drei Pläne » : zielPlan1224 (son moteur ne se charge qu'à l'ouverture, d'où la clé en toutes lettres). */
 const TORE = [
-  { id: "ziel", da: () => schalterAn("zwilling:ziel_drei_plaene_1224") === true && siehtPlan(), titel: "Ein Ziel, drei Pläne", satz: "Sag, was stehen soll. Smart rechnet drei ganze Pläne, du nimmst einen.", tat: "Ziel nennen", bild: "drei", wege: [{ zeichen: "A", wort: "Sparsam" }, { zeichen: "B", wort: "Robust" }, { zeichen: "C", wort: "Festes Team" }] },
+  { id: "ziel", da: () => schalterAn("zwilling:ziel_drei_plaene_1224") === true && siehtPlan(), titel: "Ein Ziel, drei Pläne", satz: "Sag, was stehen soll. Smart rechnet drei ganze Pläne, du nimmst einen.", tat: "Ziel nennen", bild: "drei", wege: DREI },
   { id: "probe", da: (profil) => planspielDarf(profil) === true, titel: "Was wäre, wenn …", satz: "Nur eine Probe im Zwilling. Am echten Plan ändert sich nichts.", tat: "Probe starten", bild: "wenn", wege: [{ wort: "jemand ausfällt?" }, { wort: "ein Fahrzeug fehlt?" }, { wort: "Plan von heute", leise: true }] },
 ];
-
-/** « Ein Ziel, drei Pläne » est ouvert : les vrais noms sont dans la pièce, dessous ; le dessin ne dit plus que « Plan A, Plan B, Plan C ». */
-const DREI = [{ wort: "Plan A" }, { wort: "Plan B" }, { wort: "Plan C" }];
 
 /** Un nombre ne se sépare pas de son mot en fin de ligne (« 1 | Bett nötig », « 07–15 | Uhr », « 27. | Dez. ») : une espace insécable, à l'écran seulement. */
 const fest = (t) => (typeof t === "string" ? t.replace(/(\d\.?) (?=\p{L})/gu, "$1\u00a0") : t);
@@ -112,7 +111,7 @@ function Smart(ctx) {
         </Abschnitt>
       ) : null}
       {stueck && auf !== "ziel" ? <Offen id={auf}>{stueck}</Offen> : null}
-      {tore.length ? <div className="wpl-tore">{tore.map(({ id, titel, satz, tat, bild, wege }) => <Tor key={id} titel={tt(titel)} satz={tt(satz)} tat={tt(id === "ziel" && auf === "ziel" ? "Schließen" : tat)} bild={bild} wege={(id === "ziel" && auf === "ziel" ? DREI : wege).map((w) => ({ ...w, wort: tt(w.wort) }))} onTat={id === "ziel" ? () => um("ziel") : () => stadtTuer(ctx)} />)}</div> : null}
+      {tore.length ? <div className="wpl-tore">{tore.map(({ id, titel, satz, tat, bild, wege }) => <Tor key={id} titel={tt(titel)} satz={tt(satz)} tat={tt(id === "ziel" && auf === "ziel" ? "Schließen" : tat)} bild={bild} wege={wege.map((w) => ({ ...w, wort: tt(w.wort) }))} onTat={id === "ziel" ? () => um("ziel") : () => stadtTuer(ctx)} />)}</div> : null}
       {stueck && auf === "ziel" ? <Offen id="ziel">{stueck}</Offen> : null}
     </div>
   );

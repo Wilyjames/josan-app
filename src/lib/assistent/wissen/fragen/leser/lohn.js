@@ -3,7 +3,7 @@
 import { abschlussPruefung, monatLaeuftNoch, abschliessbarAb } from "../../../../../modules/abschluss/logic.js";
 import { lohnEinsaetzeAus, lohnMonatKonfig, lohnZaehltMarkiert } from "../../../../../modules/lohn/lohnMonatQuelle.js";
 import { statusMapAlle, konstatOffenImMonat } from "../../../../../modules/lohn/logic.js";
-import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js";
+import { statusMapMitIst, statusMapMitAbrechnung, abrechnungGiltAn } from "../../../../../modules/lohn/istGilt.js"; import { statusMapOhneAbwesende } from "../../../../../modules/lohn/abwesendSofort1224.js";
 import { punktText, schichtBeendet } from "../../../../../modules/abschluss/offen.js";
 import { offeneFaelleImMonat, LOHN_KLAERUNG_STATUS } from "../../../../../modules/lohn/klaerung.js";
 import { lohnSperrenBaustelle } from "../../../../../modules/lohn/lohnSperrenBaustelle.js";
@@ -38,7 +38,7 @@ function monatVon(x, alle) {
 const NICHT_HIER = ["belege", "kosten", "lohnpruefung"];
 function lage(x) {
   const P = x.q.lohnPruefung, roh = einsaetzeRoh(x), mk = monatVon(x, roh), weeks = wochenDes(x, mk), data = { weeks, stammdaten: x.sd }, konfig = lohnMonatKonfig(P.konfig, x.heute, x.jetzt.getTime());
-  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapAlle(data, P.conf, P.conf2), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
+  const statusMap = konfig.nurBestaetigt ? statusMapMitAbrechnung(statusMapMitIst(statusMapOhneAbwesende(statusMapAlle(data, P.conf, P.conf2), data, { antraege: x.q.antraege, freigaben: P.freigaben, abschluesse: P.abschluss, durchfuehrung: P.durchfuehrung, ist: P.ist }), P.ist), abrechnungGiltAn() ? P.zeitbefunde : null, data) : null;
   const einsaetze = lohnZaehltMarkiert(roh, konfig, statusMap), im = einsaetze.filter((e) => imMonat(isoDay(e.date), mk)), je = new Map(im.map((e) => [e.id, e]));
   const istOffen = Object.entries(P.ist).filter(([id, r]) => r && je.has(id) && istUnentschieden({ ist: r, plan: { von: je.get(id).von, bis: je.get(id).bis } })).map(([id]) => je.get(id));
   const nachweisTage = weeks.flatMap((w) => blockDays(w).filter((t) => txt(t.status) !== "Storniert").map((t) => ({ key: `${w.tag}|${t.block}|${t.tag}`, date: dayDate(w.monday, t.tag) })).filter((t) => t.date));

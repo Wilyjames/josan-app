@@ -23,3 +23,8 @@ let stand = []; const hoerer = new Set();
 export const eiltStand = () => stand;
 export function eiltSetzen(l) { if (!l.length && !stand.length) return; stand = l; for (const f of [...hoerer]) f(); }
 export function eiltAbonnieren(f) { hoerer.add(f); return () => { hoerer.delete(f); }; }
+// Lot 6f : la carte vient de changer le plan ; la ligne « Schon ausgefallen » dit encore l'ancien état. Elle écoute ce compteur et relit.
+let getan = 0; const leser = new Set();
+export const eiltGetan = () => getan;
+export function eiltGetanMelden() { getan += 1; for (const f of [...leser]) f(); }
+export function eiltGetanAbonnieren(f) { leser.add(f); return () => { leser.delete(f); }; }

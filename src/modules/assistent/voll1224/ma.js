@@ -10,7 +10,7 @@
 import { euro } from "../../../lib/format.js"; import { weekEinsaetze } from "../../../lib/woche.js"; import { netMinutes } from "../../../lib/lohn.js";
 import { dayDate, isoDay, anzeigeTag, berlinTag, monthKey } from "../../../lib/dates.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
-import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag } from "./ma6.js"; import { kurzdeutsch, tageGerade } from "./ma7.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
+import { txt, klein, rufNeu, periodeLesen, tagLesen, TAGWORT, EIN_TAG } from "../handelnBueroHilfe.js"; import { MA2_GESTEN, MA2_LESEN } from "./ma2.js"; import { MA3_GESTEN } from "./ma3.js"; import { MA4_GESTEN, MA4_LESEN } from "./ma4.js"; import { MA5_GESTEN, MA5_LESEN } from "./ma5.js"; import { MA6_VORNE, MA6_HINTEN, MA6_LESEN, KOLLEGE_GESTE, anKollege, vergangenerTag } from "./ma6.js"; import { kurzdeutsch, tageGerade, gesprochenGerade, laengerMinuten, alsMeldung } from "./ma7.js"; import { vorrangSetzen } from "./vorrang.js"; import { uhrWorte, nahAmPlan } from "../../../lib/assistent/uhrWorte1224.js";
 
 export const MA_TUER = Object.freeze({ JA: "maSchichtBestaetigen", IST: "maIstZeit", BELEG: "maTankbeleg", ANTRAG: "maAntragSenden", MATERIAL: "maMaterialFehlt", ABWEICHUNG: "maAbweichung" });
 const NUR_LESEN = "Du siehst hier die App einer anderen Person. Wily schreibt in dieser Ansicht nichts.";
@@ -56,7 +56,9 @@ async function istLesen(roh) { const o = { ...roh, satz: uhrWorte(roh.satz) };
   const l = nachTag(alle, wann); const bsp = "Zum Beispiel: Melde meine Ist-Zeiten für heute: 7:00 bis 15:30"; const nennt = klein(o.satz); const passend = l.length > 1 ? l.filter((x) => nennt.includes(klein(x.e.baustelle))) : l; const x = passend.length === 1 ? passend[0] : null;
   if (!x) return l.length ? { halt: "An diesem Tag hast du mehrere Schichten. Nenn bitte die Baustelle dazu.", zeilen: l.map((y) => ["Schicht", nenn(y)]) } : { halt: `Für ${anzeigeTag(wann.von)} steht keine Schicht von dir im Plan. Einen Tag ohne Schicht meldest du unter Stunden nach.` };
   if (x.tag > heute) return { halt: "Diese Schicht liegt noch vor dir. Ist-Zeiten meldest du danach.", zeilen: [["Schicht", nenn(x)]] };
-  const z = ZEITEN.exec(o.satz.replace(new RegExp(`\\b\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?`, "gu"), " ")); const wiePlan = /\bwie\s+(?:im\s+)?(?:plan|geplant)\b/iu.test(o.satz); const nachts = !!z && Number(z[1]) >= 18 && Number(z[3]) < 12, nah = nachts ? (t) => t : nahAmPlan;   /* MA-1 24.12 : « 22 bis 6 » ist die Nacht, nicht 22:00 bis 18:00 */ const von = wiePlan ? txt(x.e.von) : z ? nah(hm(z[1], z[2]), x.e.von, z[1]) : null, bis = wiePlan ? txt(x.e.bis) : z ? nah(hm(z[3], z[4]), x.e.bis, z[3]) : null;
+  const z = ZEITEN.exec(o.satz.replace(new RegExp(`\\b\\d{1,2}\\.\\d{1,2}\\.(?:\\d{2,4})?`, "gu"), " ")); const nurBis = z ? null : /\bbis\s+(\d{1,2})(?:[:.]([0-5]\d))?(?![\d.])/iu.exec(o.satz), nurAb = z || nurBis ? null : /\b(?:ab|von|erst\s+um)\s+(\d{1,2})(?:[:.]([0-5]\d))?(?![\d.])/iu.exec(o.satz), mehr = z || nurBis || nurAb ? null : laengerMinuten(o.satz);   /* MA-3 : la fin seule, le début seul, « eine Stunde länger » : le reste vient du plan, et la carte le montre */
+  const spaeter = (h, n) => { const m = /^(\d{1,2}):(\d{2})/u.exec(txt(h)); if (!m) return null; const t = (Number(m[1]) * 60 + Number(m[2]) + n) % 1440; return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
+  const wiePlan = /\bwie\s+(?:im\s+)?(?:plan|geplant)\b/iu.test(o.satz); const nachts = !!z && Number(z[1]) >= 18 && Number(z[3]) < 12, nah = nachts ? (t) => t : nahAmPlan;   /* MA-1 24.12 : « 22 bis 6 » ist die Nacht, nicht 22:00 bis 18:00 */ const von = wiePlan ? txt(x.e.von) : z ? nah(hm(z[1], z[2]), x.e.von, z[1]) : nurAb ? nahAmPlan(hm(nurAb[1], nurAb[2]), x.e.von, nurAb[1]) : nurBis || mehr ? txt(x.e.von) || null : null, bis = wiePlan ? txt(x.e.bis) : z ? nah(hm(z[3], z[4]), x.e.bis, z[3]) : nurBis ? nahAmPlan(hm(nurBis[1], nurBis[2]), x.e.bis, nurBis[1]) : nurAb ? txt(x.e.bis) || null : mehr ? spaeter(x.e.bis, mehr) : null;
   const zeilen = [["Schicht", nenn(x)], ["Deine Zeit", von && bis ? `${von} bis ${bis}` : "fehlt"]]; if (!von || !bis) return { halt: `Von wann bis wann hast du gearbeitet? ${bsp}`, zeilen };
   const [{ istRueckfrage }, zu] = await Promise.all([o.lesen.maIstRegel(), o.lesen.maMonatZu(monthKey(dayDate(x.week.monday, x.e.tag)))]); if (zu === null) return { halt: "Ob dieser Monat schon abgeschlossen ist, ist gerade nicht gelesen. Es wird nichts gesendet.", zeilen };
   if (zu) return { halt: "Dieser Monat ist abgeschlossen. Eine Korrektur fragst du auf der Schichtkarte bei der Lohnabteilung an.", zeilen };
@@ -131,14 +133,16 @@ export const MA_GESTEN = Object.freeze([
   ...MA6_HINTEN,
 ]);
 /** La phrase telle que les gestes la lisent : jours en chiffres, allemand court complété (ma7.js). */
-const lesbar = (satz) => { const s = tageGerade(satz); return kurzdeutsch(s) || s; };
+const lesbar = (satz) => { const s = tageGerade(gesprochenGerade(satz)); return kurzdeutsch(s) || s; };
 /** Un ordre dont les mots ne doivent pas être réécrits avant lecture (unterwegs.js) : les gestes de ma5, ma6 et l'allemand court. */
-const EIGEN = new Set([...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN].map((g) => g.id));
-export function maVorrang(satz, M = null) { const s = tageGerade(satz); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
+const EIGEN = new Set([...MA4_GESTEN, ...MA5_GESTEN, ...MA6_VORNE, ...MA6_HINTEN].map((g) => g.id));
+export function maVorrang(satz, M = null) { const g0 = gesprochenGerade(satz), s = tageGerade(g0); if (kurzdeutsch(s)) return true; const g = geste(s, M); return !!g && (g0 !== txt(satz).replace(/\s+/gu, " ") || g === KOLLEGE_GESTE || EIGEN.has(g.id)); }
 /** `M` (welt.ma) : seulement pour reconnaître le nom d'un collègue. */
 const geste = (satz, M = null) => (M && anKollege(satz, M) ? KOLLEGE_GESTE : MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null);
 export const maGeste = (satz, M = null) => geste(lesbar(satz), M);
-vorrangSetzen(maVorrang);
+/** Une phrase courte ou en dialecte → la phrase entière, montrée comme elle a été dite (unterwegs.js) ; sinon null. */
+export const maKurz = (satz) => { const s = kurzdeutsch(tageGerade(gesprochenGerade(satz))); return s && klein(s) !== klein(satz) ? s : null; };
+vorrangSetzen(maVorrang, maKurz, alsMeldung);
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */
 export function maBefehl(roh, { welt = null } = {}, { STUFE, VERLAUF }) {
   const satz = lesbar(roh), g = geste(satz, welt && welt.ma); if (!g) return null; const platz = `${g.titel}: was passiert, steht auf der Karte`;
