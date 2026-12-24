@@ -132,10 +132,10 @@ describe("freie Fragen der Verwaltung, die daneben gingen", () => {
     ["Wer hat keine Warnweste bekommen?", "pers-f17", "Warnweste: Bei 2 Personen ist keine Ausgabe eingetragen.", "Beispiel Ben"],
     ["Welche Schulungen sind im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen.", "Erste Hilfe, Anna Musterfrau: 15.12.2026 bis 18.12.2026"],
     ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
-    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
+    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "Beim Personal fehlt bei 1 Person ein Pflicht-Nachweis"],
   ]);
   it("eine Frage bleibt beim eigenen Bildschirm : fehlende Dokumente einer Person, neue Unterweisung, Ausgaben für Kraftstoff", () => {
-    expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
+    expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f2"); expect(id(frag("chefin", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
     expect(id(frag("verwaltung", "Wer braucht eine neue Unterweisung?"))).toBe("pers-f8"); expect(id(frag("kraftstoff", "Wie viel haben wir letzte Woche ausgegeben?"))).toBe("fuel-f4");
   });
   it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));

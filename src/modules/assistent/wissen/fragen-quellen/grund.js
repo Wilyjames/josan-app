@@ -27,13 +27,15 @@ export const QUELLEN = {
   async antraege() { return L(await kv("state:antraege", [])); },
   async buero() { return L(await kv("state:buero", [])); },
   async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s && !leseFehlerFuer("state:sonstige_antraege") ? L(s.antraege) : null; },
-  /** Z0 24.12 : nur was DIESE Person getan hat. Ein Konto ohne Namen schreibt den Namen seines Profils in den Verlauf : dann ist es nicht von anderen zu trennen, und es wird gesagt. */
+  /** Z0 24.12 : nur was DIESE Person getan hat. Der Verlauf kennt sie unter dem Vornamen oder dem ganzen Namen ; heißt noch jemand so, wird es gesagt. Ohne eigenen Namen (gemeinsames Konto) ist sie nicht zu trennen. */
   async meinVerlauf(ctx, f) {
-    const [{ verlaufListe, verlaufAkteur, akteurPerson }, { imBereichVerwaltung }] = await Promise.all([import("../../../../lib/verlauf.js"), import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js")]);
-    const a = verlaufAkteur(), ich = akteurPerson(a), post = String((a && a.email) || "").toLowerCase(); if (!ich || /\S+@\S+/.test(ich)) return { ohneNamen: true, liste: [] };
+    const [{ verlaufListe, verlaufAkteur, akteurPerson }, { imBereichVerwaltung }, { personName, GEMEINSAMES_KONTO }] = await Promise.all([import("../../../../lib/verlauf.js"), import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js"), import("../../../../lib/roles.js")]);
+    const klein = (s) => String(s || "").trim().toLowerCase(), a = verlaufAkteur() || {}, post = klein(a.email), profile = O(await kv("state:dispoprofiles", {})), eigen = (e) => { const n = personName(e, profile); return n === GEMEINSAMES_KONTO || n === "Kollege" ? "" : n; };
+    const namen = new Set([akteurPerson(a.name), post && eigen(post)].map(klein).filter((n) => n && !/@/.test(n))); if (!namen.size) return { ohneNamen: true, liste: [] };
+    const gleich = Object.keys(profile).some((e) => klein(e) !== post && [eigen(e), eigen(e).split(/\s+/)[0]].some((n) => namen.has(klein(n))));
     const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : heute, l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
-    const vw = ctx && ctx.drole === "verwaltung";
-    return { liste: l.filter((e) => e && (e.akteur === ich || (post && String(e.akteur).toLowerCase() === post)) && e.domaene !== "lohn" && (!vw || imBereichVerwaltung(e))).map((e) => ({ ts: e.ts || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "" })) };
+    const vw = ctx && ctx.drole === "verwaltung", ich = (w) => namen.has(klein(w)) || (!!post && klein(w) === post);
+    return { gleich, liste: l.filter((e) => e && ich(typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name)) && e.domaene !== "lohn" && (!vw || imBereichVerwaltung(e))).map((e) => ({ ts: e.ts || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "" })) };
   },
   async verlauf(ctx, f) {
     const { verlaufListe } = await import("../../../../lib/verlauf.js");

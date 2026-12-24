@@ -8,6 +8,6 @@ describe("dok-f8", () => {
   });
   it("nichts, nicht gelesen, Konto ohne Namen : gesagt, nie eine falsche 0", () => {
     expect(frag("qm", "Was habe ich heute gemacht?", mit("meinVerlauf", { liste: [] })).antwort.kopf).toContain("Von dir steht nichts im Verlauf"); expect(frag("qm", "Was habe ich heute gemacht?", mit("meinVerlauf", null)).antwort.kopf).toContain("nicht gelesen");
-    const e = frag("qm", "Was habe ich heute gemacht?", mit("meinVerlauf", { ohneNamen: true, liste: [] })); expect(e.antwort.kopf).toContain("keinen Namen"); expect(e.antwort.gemessen).toBe(false);
+    const e = frag("qm", "Was habe ich heute gemacht?", mit("meinVerlauf", { ohneNamen: true, liste: [] })); expect(e.antwort.kopf).toContain("keinen eigenen Namen"); expect(e.antwort.gemessen).toBe(false);
   });
 });

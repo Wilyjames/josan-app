@@ -114,8 +114,8 @@ export const DOKUMENTE = {
     titel: "Was du gemacht hast", quelle: "Verlauf (nur deine Einträge)", braucht: ["meinVerlauf"], ansichtFrei: BUERO_PROFILE,
     leser(x) {
       const q = x.q.meinVerlauf, z = zeitraum(x.f, "tag"), ziel = x.menu.includes("verlauf") ? { view: "verlauf" } : undefined;
-      if (q.ohneNamen) return { ...satz("Dein Konto hat keinen Namen. Deshalb kann ich deine Einträge nicht von anderen trennen.", [], { ziel }), gemessen: false };
-      const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = "Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht.";
+      if (q.ohneNamen) return { ...satz("Dein Konto hat keinen eigenen Namen. Deshalb kann ich deine Einträge nicht von anderen trennen.", [], { ziel }), gemessen: false };
+      const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht.${q.gleich ? " Noch jemand im Büro heißt so wie du: Seine Einträge können dabei sein." : ""}`;
       if (!l.length) return satz(`${z.wort}: Von dir steht nichts im Verlauf.`, [], { ziel, grenze });
       return satz(`${z.wort}: Du hast ${zahlWort(l.length, "Änderung", "Änderungen")} gemacht.`, l.map((e) => ({ text: verlaufZeile({ ...e, ref: KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : e.ref, akteur: "" }), ziel })), { ziel, grenze });
     },
