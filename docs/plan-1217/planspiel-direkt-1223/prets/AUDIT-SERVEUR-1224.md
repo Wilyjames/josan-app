@@ -95,6 +95,30 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
 Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
 
+**A4 · G1, la sauvegarde (24.12., 15:45)** — banc PostgreSQL 17, monde inventé de taille réelle : 635 tables, 346 000 lignes, 483 Mo, dont 309 000 lignes de journal sur six mois. Photo de nuit prise comme la vraie, base vidée, remise avec les outils livrés, puis empreinte de chaque table avant et après. Lot `20261224005900`, 45a956b67c4ef3424b9e4dffaac91b8cf80b87dd.
+| Essai | Avant | Après |
+|---|---|---|
+| **A. Données perdues, la base existe** : les tables | « Diese Rolle darf keine Tabellen wiederherstellen » : le mode d'emploi disait les tables d'abord, mais les droits sont perdus eux aussi | un seul fichier, `scripts/sicherung/notfall-innen.sql` : **6,6 s** |
+| A : comptes, droits, réglages | dans la photo, mais aucun outil pour les remettre | 84 tables remises, égales à la photo |
+| A : copies par ligne de l'ancien magasin (`kv_zeilen`) | vides après la remise | 1 337 lignes sur 1 337, égales à l'octet |
+| A : « geändert am / von » | changé par les déclencheurs pendant la remise | ramené à la photo |
+| **B. Base entière perdue** : la copie extérieure | **la nuit échoue** dès que le journal couvre plusieurs mois (« 309171 Zeilen gelesen, Plan 309290 ») | nuit 40 s, copie chiffrée 76 Mo, SQL écrit en 4 s, remise en **19 s** |
+| B : compteurs | 2 compteurs repartaient de 1 | tous égaux |
+| B : tables du schéma `archiv` | dans aucune copie | dans la copie |
+| **La photo rate ou grossit trop** : qui est averti | **personne** ; une table trop grosse (budget 256 Mo) était seulement notée dans la photo | une Glocke par jour, à 04:47 UTC, aux comptes qui portent `config.write` (Administrator, Geschäftsführung) |
+
+Comparé un par un, égal après remise : Stammdaten, LN, Projekte, Lohn, Dokumente et fichiers de l'ancien magasin (423 clés sur 423), profils, droits, réglages. En B, 699 tables et compteurs comparés, 6 différents : les comptes de connexion, les secrets de `vault` et les quatre tables de photos.
+
+Ce qui avertit, essayé un par un : photo absente, table trop grosse, ancien magasin en erreur, réglages en erreur, table remplie sans classe, copie extérieure arrêtée. Photo entière : aucun avis.
+
+**Ce qui ne revient toujours pas :**
+1. **La copie extérieure n'est pas branchée.** Les photos de nuit vivent dans la même base : si la base entière est perdue, il ne reste que la sauvegarde de Supabase, que je n'ai ni lue ni essayée. Le Worker est prêt, il manque le geste du Chef (`docs/sicherung/INSTALLATION-SIMPLE.md`, environ 15 min, abonnement Cloudflare payant).
+2. Les fichiers de Storage ne sont dans aucune copie. D'après le compte de COORD2, chacun existe aussi dans l'ancien magasin, donc rien ne manque aujourd'hui. `dateien:zeiger_1223` doit rester éteinte tant que Storage n'a pas sa copie.
+3. Les comptes de connexion : `scripts/sicherung/konten-zurueck.sql` les recrée avec le même id, sans mot de passe (« Passwort vergessen »). Essayé au banc seulement, **pas sur un vrai Supabase** : à jouer d'abord sur le staging.
+4. En A, le journal d'avant : exprès hors de la photo de nuit, il n'est que dans la copie extérieure.
+
+Droits : empreinte des droits, tables et politiques identique avant, après et après le retour. Limite honnête : monde inventé, rien n'a été lu ni rejoué en production.
+
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
 - **S4 (K7)** : 38 fonctions sans `search_path` fixe (`function_search_path_mutable`) → une migration qui le fixe sans changer les corps. 3 vues qui lisent avec les droits du propriétaire (filtrées par `authorize`) → prouver ou passer en `security_invoker`.
