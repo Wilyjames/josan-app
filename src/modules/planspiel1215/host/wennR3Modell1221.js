@@ -47,7 +47,7 @@ export const TEILE = Object.freeze([
     schalter: ["concept:v2_ecran_selbst_1217", "concept:v2_kataloge_vergleich_1220"] }),
   Object.freeze({ id: "modi", tab: null, teile: ["10.3", "10.7"], titel: "Digitaler Zwilling: vier Ansichten und Organisation",
     satz: "Unternehmen, Karte, Szenarien, Organisation: derselbe Zwilling aus vier Blickwinkeln.",
-    blockiert: "Hier noch nicht zu sehen: diese Ansicht steht heute nur unter „Digitaler Zwilling › Übersicht“. Sie kommt in den Digitalen Zwilling, sobald ein Weg ohne neue Verbindung zur V2 freigegeben ist.",
+    blockiert: "Hier noch nicht zu sehen: diese Ansicht steht heute nur unter „Leitwerk › Übersicht“. Sie kommt in den Digitalen Zwilling, sobald ein Weg ohne neue Verbindung zur V2 freigegeben ist.",
     schalter: ["concept:v2_ecran_modi_1218", "concept:v2_zwilling_reel_1219", "concept:v2_profile15_ecran_1220"] }),
 ]);
 

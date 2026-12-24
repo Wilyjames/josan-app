@@ -2,7 +2,8 @@
 -- 20261223675000 · FALSCHE FAKTEN « Nachweis fehlt » ZU MEDIZINISCHEN TYPEN SCHLIESSEN (Auftrag COORD4, 24.12.2026 ; gemessen von ABNAHME-3)
 -- VORHER : wer medizinische Dokumente nicht lesen darf, sah die Pflicht, aber nicht das Dokument ; sein Gerät meldete « fehlt » in die gemeinsame Bank.
 --   Die App von Z0 meldet das nicht mehr. Was schon da steht, schließt erst, wenn derselbe Melder die App wieder öffnet.
--- NACHHER : ein offener Fakt pflicht_vor_einsatz schließt sich, wenn ALLES zutrifft :
+-- NACHHER : ein offener Fakt « fehlt » (pflicht_vor_einsatz, oder nachweis_laeuft_ab mit Stand « fehlt » : so meldet ihn die App, wenn keine Sperre greift) schließt sich,
+--   wenn ALLES zutrifft ; « läuft ab » und « unbekannt » bleiben :
 --   · sein Name nennt eine Person und einen Typ, der medizinisch ist (oder ohne Kategorie, dieselbe Regel wie 20261106120500) ;
 --   · die Person hat dafür ein Dokument, das geprüft ist und am Tag des Bedarfs noch gilt (die Rechnung von planbar_medizinisch) ;
 --   · kein Melder hat dokumente.medizinisch.select : wer das Dokument lesen darf, dem glaubt die Datei.
@@ -35,9 +36,10 @@ declare v_vw jsonb; v_heute date := (now() at time zone 'Europe/Berlin')::date; 
   v_p046 boolean := coalesce((select c.value ->> 'verwaltung:pruefung_nach_aenderung' = 'an' from public.app_config c where c.key = 'read_from' and jsonb_typeof(c.value) = 'object'), false);
 begin
   begin select a.value::jsonb into v_vw from public.app_state a where a.key = 'state:verwaltung'; exception when others then v_vw := null; end;
-  select count(*) into v_vor from public.zwilling_fakten where offen and quelle = 'kompass' and regel = 'pflicht_vor_einsatz';
+  select count(*) into v_vor from public.zwilling_fakten where offen and quelle = 'kompass'
+     and (regel = 'pflicht_vor_einsatz' or regel = 'nachweis_laeuft_ab' and daten ->> 'stand' = 'fehlt');
   with doku as (
-    select 'kompass:pflicht_vor_einsatz:dokument:person-' || lower(d.e ->> 'mitarbeiterId') || ':' || lower(d.e ->> 'typId') as id,
+    select 'dokument:person-' || lower(d.e ->> 'mitarbeiterId') || ':' || lower(d.e ->> 'typId') as id,
            case when public.app_state_js_wahr(d.e -> 'ablaufAm') then public.app_state_js_tag(d.e -> 'ablaufAm') else 'infinity'::date end as bis
       from jsonb_array_elements(case when jsonb_typeof(v_vw -> 'maDokumente') = 'array' then v_vw -> 'maDokumente' else '[]'::jsonb end) d(e)
      where jsonb_typeof(d.e) = 'object' and coalesce(d.e ->> 'mitarbeiterId', '') <> '' and not public.app_state_js_wahr(d.e -> 'deletedAt')
@@ -50,9 +52,9 @@ begin
   )
   select coalesce(array_agg(z.id order by z.id), '{}') into v_ids
     from public.zwilling_fakten z
-   where z.offen and z.quelle = 'kompass' and z.regel = 'pflicht_vor_einsatz'
-     and exists (select 1 from doku where doku.id = z.id
-                  and doku.bis >= greatest(v_heute, case when coalesce(z.daten ->> 'tag', '') ~ '^\d{4}-\d{2}-\d{2}' then public.app_state_js_tag(z.daten -> 'tag') end))   -- ein unlesbares Datum schließt nichts
+   where z.offen and z.quelle = 'kompass' and (z.regel = 'pflicht_vor_einsatz' or z.regel = 'nachweis_laeuft_ab' and z.daten ->> 'stand' = 'fehlt')
+     and exists (select 1 from doku where 'kompass:' || z.regel || ':' || doku.id = z.id
+                  and doku.bis >= greatest(v_heute, case when coalesce(z.daten ->> 'tag', '') ~ '^\d{4}-\d{2}-\d{2}' then public.app_state_js_tag(z.daten -> 'tag') end, z.frist))   -- ein unlesbares Datum schließt nichts
      and not exists (select 1 from unnest(z.melder) m where public.hat_recht_fuer(m, 'dokumente.medizinisch.select'));
   insert into public.zwilling_fakt_bereinigt_675 (fakt_id, melder) select z.id, z.melder from public.zwilling_fakten z where z.id = any (v_ids)
     on conflict (fakt_id) do update set melder = excluded.melder, am = now();
