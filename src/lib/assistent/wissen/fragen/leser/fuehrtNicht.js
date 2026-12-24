@@ -1,6 +1,13 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
+import { schalterAn } from "../../../../schalterKarte.js";
+import { kontoProfile } from "../../../../lohnKontoProfile.js";
+
+/** 24.12.2026 (lohn:pfaendung_1224) : la Pfändung existe. Où elle se saisit se dit à la Lohnbuchhaltung ; aux autres, seulement qui les voit. */
+const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null : kontoProfile(x.drole).includes("lohn")
+  ? satz("Pfändungen stehen im Lohn unter „Abzüge“.", [], { grenze: "Dort trägst du den Betrag vom Steuerbüro ein und siehst, was noch offen ist." })
+  : satz("Pfändungen sieht nur die Lohnbuchhaltung.", [], { grenze: "Dazu sage ich hier nichts." }));
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
@@ -66,6 +73,7 @@ export const FUEHRT_NICHT = Object.freeze({
 });
 const antwort = (x) => {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {

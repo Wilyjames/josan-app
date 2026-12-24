@@ -722,7 +722,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
   await luft(); const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
   // T07 : retenues Fuhrpark CONFIRMÉES par le Lohn (toutes, filtrées par mois plus bas) ; bestaetigte() rend [] sans lecture quand fuhrpark:bussgeld_abzug est AUS
   let fpa, fpaFehlt = false; try { const fpm = await import("../lohn/fuhrparkAbzug.js"); fpa = (await fpm.fuhrparkAbzugRepository.bestaetigte()) || []; } catch { fpa = []; fpaFehlt = true; }   // M3 08.12 (audit Lohn n°12) : lecture tombée ≠ « aucune retenue » — marquée plus bas
-  let m = spanne.von.slice(0, 7); let schutz = 0;
+  let pfaend = null, pfFehlt = false; const { pfaendungNeutral } = await import("../lohn/pfaendungRegel.js"); try { pfaend = await (await import("../lohn/pfaendung.js")).pfaendungRepository.stand(); } catch { pfFehlt = true; } let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
     // catégories à sa façon (avec les jours Büro, que l'écran ne paie pas ici — n°143) et appelait berechneLohnMonat sans
@@ -734,7 +734,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
       res = rechne(m);
       let ks = [];
       let ksFehlt = false; try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; ksFehlt = true; }
-      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd })); const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : [])]; if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet · M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
+      res = pfaendungNeutral(mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd, pfaendungen: pfaend })), false); const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : []), ...(pfFehlt ? ["Lohn"] : [])]; if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet · M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));

@@ -7,13 +7,16 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
-import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
+import { ausfallMotiveAn } from "../../lohn/ausfallMotiv1224.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
 const UNGELESEN = { halt: "Die Anträge sind nicht gelesen: Der Server hat zweimal nicht geantwortet. Es wird nichts geändert." };
 /** Rien d'enregistré n'est pas « pas lu » : le premier Antrag d'une maison neuve doit pouvoir s'écrire. */
 const antraegeLesen = async (o) => (await selbstLesen(async () => { const l = await o.lesen.antraege(); return Array.isArray(l) ? l : stand("state:antraege", []); }, { gut: Array.isArray })).wert;
 const kern = () => import("../../abwesenheit/ohneSchirm1224.js");
+/** 24.12.2026 (lohn:ausfall_motive_1224) : le motif dit, et ses heures par jour (« 6 Stunden »), 8 sans rien. */
+const motivIm = (s) => { const m = ausfallMotiveAn() ? /\b(kurzarbeit|schlechtwetter)(?![\p{L}])/iu.exec(s) : null; return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : null; };
+const stundenIm = (s) => { const m = /\b(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:stunden|std|h)\b/iu.exec(s), n = m ? +m[1].replace(",", ".") : 8; return n > 0 && n <= 24 ? n : 8; };
 const gehZu = (view, text) => ({ porte: "gehZu", args: { ziel: view, view }, text });
 const WORT = Object.freeze({ genehmigt: "genehmigen", abgelehnt: "ablehnen", storniert: "stornieren", eingereicht: "wieder öffnen" });
 const GETAN = Object.freeze({ genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", storniert: "Storniert", eingereicht: "Wieder offen" });
@@ -112,16 +115,16 @@ async function eintragenLesen(o) {
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Wily braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
-  const art = typ === "urlaub" && /\bunbezahlt/iu.test(kopf) ? "Unbezahlt frei" : typ === "urlaub" && /\b(?:fort|weiter)bildung/iu.test(kopf) ? "Fortbildung" : "", offen = [], l = [];
+  const motiv = typ === "urlaub" ? motivIm(kopf) : null, std = motiv ? stundenIm(kopf) : null, art = motiv || (typ === "urlaub" && /\bunbezahlt/iu.test(kopf) ? "Unbezahlt frei" : typ === "urlaub" && /\b(?:fort|weiter)bildung/iu.test(kopf) ? "Fortbildung" : ""), offen = [], l = [];
   for (const x of leute) { const f = abwesenheitUeberschneidung(roh, { typ, name: x.name, maId: x.maId || null, von: v.von, bis: v.bis }); if (f) offen.push(`${x.name}, ${ueberschneidungZeitraum(f)}: ${ueberschneidungWort(f)}`); else l.push(x); }
   if (!l.length) return { halt: offen.join(" · "), zeilen }; const sofort = k.darfAbwesenheitEntscheiden(drole, typ);
   if (sofort) { const z = await k.monatsFrage({ von: v.von, bis: v.bis, drole, grund }); if (z) return { halt: `${z.text}${z.mitGrund ? ". Mit einem Grund geht es, zum Beispiel: … wegen Nachtrag" : ""}`, zeilen }; }
   const muster = (x) => ({ id: `neu:${x.maId || x.name}`, typ, name: x.name, maId: x.maId || null, von: v.von, bis: v.bis, status: "eingereicht", ...(art ? { art } : {}) }), konto = typ === "urlaub" && sofort ? await kontoZeilen(l.map(muster), await kontoVorschau(o, roh)) : null;
-  if (art) zeilen.push(["Art", art]); if (l.length === 1) { const z = konto ? konto.zeile(muster(l[0])) : ""; if (z) zeilen.push(["Urlaubskonto", z]); zeilen.push(schichtZeile(schichten(o, l[0].name, v.von, v.bis))); } else for (const x of l) { const n = schichten(o, x.name, v.von, v.bis).length, z = konto ? konto.zeile(muster(x)) : ""; zeilen.push([x.name, [z, n ? `${n} ${n === 1 ? "Schicht" : "Schichten"}` : "keine Schicht"].filter(Boolean).join(" · ")]); }
+  if (art) zeilen.push(["Art", motiv ? `${motiv} (zahlt die Firma nicht)` : art]); if (motiv) zeilen.push(["Stunden je Tag", String(std).replace(".", ",")]); if (l.length === 1) { const z = konto ? konto.zeile(muster(l[0])) : ""; if (z) zeilen.push(["Urlaubskonto", z]); zeilen.push(schichtZeile(schichten(o, l[0].name, v.von, v.bis))); } else for (const x of l) { const n = schichten(o, x.name, v.von, v.bis).length, z = konto ? konto.zeile(muster(x)) : ""; zeilen.push([x.name, [z, n ? `${n} ${n === 1 ? "Schicht" : "Schichten"}` : "keine Schicht"].filter(Boolean).join(" · ")]); }
   if (typ === "urlaub") { const weg = await auchWeg(roh, l.map((x) => klein(x.name)), v); zeilen.push(["Gleichzeitig abwesend", weg.length ? kurz(weg) : "niemand"]); } if (grund) zeilen.push(["Notiz", grund]);
-  if (konto && konto.minus) offen.push("Achtung: das Urlaubskonto geht ins Minus."); if (typ === "urlaub" && v.von < berlinTag(o.jetzt)) offen.push("Der Urlaub beginnt vor heute. An Tagen mit Arbeit zählt die Arbeit.");
+  if (konto && konto.minus) offen.push("Achtung: das Urlaubskonto geht ins Minus."); if (typ === "urlaub" && !motiv && v.von < berlinTag(o.jetzt)) offen.push("Der Urlaub beginnt vor heute. An Tagen mit Arbeit zählt die Arbeit.");
   offen.push(sofort ? "Das gilt sofort, und die Person bekommt eine Nachricht." : `Das wartet danach auf die Entscheidung: ${DROLE_LABEL[k.werEntscheidet(typ, drole)] || "Geschäftsführung"}.`); if (typ === "krank" && v.von === v.bis) offen.push(`Nur für den ${anzeigeTag(v.von)}. Dauert es länger, nenn auch das Ende.`);
-  const lauf = rufNeu(); return { zeilen, offen, schritt: { porte: ABWESEND_TUER.EINTRAGEN, args: { typ, ab: v.von, bis: v.bis, notiz: grund, art, profil: drole, faelle: l.map((x, i) => ({ id: `${lauf}${i ? `x${i}` : ""}`, maId: x.maId || null, name: x.name })) }, text: `${typ === "krank" ? "Krankmeldung" : "Urlaub"} für ${namen(l.map((x) => x.name))} eintragen, ${spanne(v)}` } };
+  const lauf = rufNeu(); return { zeilen, offen, schritt: { porte: ABWESEND_TUER.EINTRAGEN, args: { typ, ab: v.von, bis: v.bis, notiz: grund, art, ...(motiv ? { std } : {}), profil: drole, faelle: l.map((x, i) => ({ id: `${lauf}${i ? `x${i}` : ""}`, maId: x.maId || null, name: x.name })) }, text: `${typ === "krank" ? "Krankmeldung" : motiv || "Urlaub"} für ${namen(l.map((x) => x.name))} eintragen, ${spanne(v)}` } };
 }
 
 // ---- les portes ---------------------------------------------------------------
@@ -146,7 +149,7 @@ export const abwesenheitTueren = () => ({
     const getan = ((ergebnis && ergebnis.getan) || []).filter((g) => g.vorher && g.vorher !== g.nachher); if (!getan.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const k = await kern(), je = new Map(faelle.map((f) => [f.id, f]));
     return jeFall(getan.map((g) => ({ ...je.get(g.id), ...g })), { ...rand(getan.map((g) => je.get(g.id))), wort: "Zurückgenommen" }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status: f.vorher, grund: RUECKNAHME, erwartet: f.nachher, drole: profil, data }));
   },
-  [ABWESEND_TUER.EINTRAGEN]: async ({ faelle = [], typ, ab, bis, notiz = "", art = "", profil } = {}) => { const k = await kern(); return jeFall(faelle, { von: ab, bis, wort: "Eingetragen" }, (f, data) => k.erfasseAbwesenheit({ id: f.id, typ, maId: f.maId, name: f.name, von: ab, bis, notiz, art, drole: profil, data })); },
+  [ABWESEND_TUER.EINTRAGEN]: async ({ faelle = [], typ, ab, bis, notiz = "", art = "", std = null, profil } = {}) => { const k = await kern(); return jeFall(faelle, { von: ab, bis, wort: "Eingetragen" }, (f, data) => k.erfasseAbwesenheit({ id: f.id, typ, maId: f.maId, name: f.name, von: ab, bis, notiz, art, std, drole: profil, data })); },
   abwesenheitEintragenZurueck: async ({ ab, bis, profil, ergebnis } = {}) => {
     const getan = (ergebnis && ergebnis.getan) || []; if (!getan.length) return nein("nichts", "Hier ist nichts zurückzunehmen."); const k = await kern();
     return jeFall(getan, { von: ab, bis, wort: "Zurückgenommen" }, (f, data) => k.entscheideAbwesenheit({ id: f.id, status: "storniert", grund: RUECKNAHME, erwartet: f.nachher, drole: profil, data }));
@@ -161,6 +164,7 @@ const IST_KRANK = /^(?!(?:wer|wie|wann|warum|was|welche\p{L}*|ist|sind|hat|wo|ob
 const ANSICHT = ["antr", "urlaubverw", "abwesenheiten"];   // pour « vorbereitet » seulement ; le droit se juge dans `lesen`, par la même règle que l'écran
 const g = (id, titel, muster, lesen, mehr = {}) => ({ id, titel, auftrag: "aufgabe-zuweisen", ansichten: null, schirme: ANSICHT, passt, re: muster, lesen, ...mehr });
 export const ABWESENHEIT_GESTEN = Object.freeze([
+  g("motiv_eintragen", "Kurzarbeit oder Schlechtwetter eintragen", re("trag\\S*|erfass\\S*|buch\\S*", "\\b.*\\b(?:kurzarbeit|schlechtwetter)(?![\\p{L}])"), eintragenLesen, { passt: (s) => ausfallMotiveAn() && passt(s) }),
   g("urlaub_entscheiden", "Antrag entscheiden", re("genehmig\\S*|bewillig\\S*|bestätig\\S*|lehn\\S*", DING), entscheidenLesen),
   g("urlaub_oeffnen", "Entscheidung zurücknehmen", new RegExp(`${BITTE}(?:(?:öffne|mach\\S*)${DING}.*\\b(?:wieder|erneut)\\b|nimm\\b.*\\bentscheidung${DING}.*\\bzurück\\b)`, "iu"), entscheidenLesen),
   g("urlaub_stornieren", "Antrag stornieren", re("stornier\\S*|widerruf\\S*|lösch\\S*|streich\\S*|nimm", DING), entscheidenLesen),

@@ -1039,7 +1039,7 @@ export { URLAUB_ARTEN } from "../antraege/logic.js"; import { krankVerdraengtUrl
 const URLAUB_NICHT_ANGERECHNET = new Set([
   "unbezahlt frei", "unbezahlt", "unbezahlter urlaub",
   "fortbildung", "weiterbildung", "schulung",
-  "sonstiges", "sonstige",
+  "sonstiges", "sonstige", "kurzarbeit", "schlechtwetter",
 ]);
 /** La nature d'absence se prend-elle sur le solde de congés PAYÉS ? */
 export function istUrlaubAnrechenbar(art) {
