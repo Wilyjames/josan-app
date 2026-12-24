@@ -30,3 +30,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004300 | ablauf_schritt_an_traeger_1224 (le fait « Ein Schritt wartet » va aussi au profil qui porte le pas) | JUMEAU-2 |
 
 **Prochain libre : 20261224004400**
+
+| 20261224004400 | ablauf_schritt_teile_1224 (un pas partagé en parties a enfin son fait « Ein Schritt wartet », chez les porteurs des parties ouvertes) | JUMEAU-2 |
+
+**Prochain libre : 20261224004500**

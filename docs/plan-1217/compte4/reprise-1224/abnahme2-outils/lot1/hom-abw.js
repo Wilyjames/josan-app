@@ -1,0 +1,6 @@
+// abwesenheit:nach_maid_1224 : zwei « Alba Testmann » im selben Kasten (pa-ma-01 = p1, pa-ma-02 = p2). Krank nur für pa-ma-02 am 16.11. ; dann öffnet die Einsatzleitung den Wochenplan
+const st=async(w)=>{const c=await G("state:conf2");for(const k of Object.keys(c).filter(k=>k.includes("alba testmann")&&k.includes("16.11")))log(w,k,JSON.stringify(Object.entries(c[k].schichten||{}).filter(([a])=>/t0/.test(a)).map(([a,b])=>a+"="+b.st)));log(w,"Fälle",((await G("state:planungsfaelle"))||[]).map(f=>[f.name,f.schichtKey,f.status]));};
+const nur=(t)=>t.split("\n").filter(z=>/^Alba/.test(z)).join("\n");await st("vorher");let t=await Z.monat();log(nur(t));
+const a=await G("state:antraege");a.push({id:"kh2",typ:"krank",status:"genehmigt",name:"Alba Testmann",maId:"pa-ma-02",mitarbeiterId:"pa-ma-02",von:"2026-11-16",bis:"2026-11-16",createdAt:"2026-11-16T05:00:00.000Z",updatedAt:"2026-11-16T05:00:00.000Z"});await W("state:antraege",a);
+t=await Z.monat();log("[Krank pa-ma-02]\n"+nur(t));
+const e=await Z.auf("einsatzleiter"),p=e.page;await e.geh("/plan/kw47-2026");await p.waitForTimeout(3000);await p.mouse.click(700,500).catch(()=>{});await p.waitForTimeout(20000);await e.zu();await st("nach Wochenplan");t=await Z.monat();log("[nach Wochenplan] "+(Z.kopf||"").replace(/\n/g," ")+"\n"+nur(t));

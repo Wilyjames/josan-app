@@ -44,3 +44,7 @@ Quatre feuilles de liste_einlesen ; écran Administrator de rechte_1223 (pas de 
 ## Dernier ordre de COORD4 (08:50 UTC, avant l'arrêt), pas commencé
 Dans cet ordre : 1. liste_einlesen, les quatre autres feuilles, avec Rückgängig ; 2. vorlesen, comparée clé éteinte ; 3. QM et Leitwerk, autres profils et téléphone. app_ruht : la laisser comme elle est. Administrator au banc : prendre le compte de banc de K7.
 Le « bon » pour ee42844390c est donné à COORD2, A5 et COORD4.
+
+## 24.12., 13:25 : reprise par Z4
+Fait : Leitwerk et QM pour tous les profils du bureau, les cinq feuilles de liste_einlesen, vorlesen. Preuves : fin de `prets/ECRANS-ABNAHME-3.md`. Deux lots « À poser » : 3531a90eef9 et 65d0c2a46a2. Reste : la ligne « Pas joué » de ces preuves.
+13:45 : le reste est joué aussi (Unfall, Audit 5 et 6, Unterkunft, fassung_geste) : tout BON, voir la fin de `prets/ECRANS-ABNAHME-3.md`. Liste vide.

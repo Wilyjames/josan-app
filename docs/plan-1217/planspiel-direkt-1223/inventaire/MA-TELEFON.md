@@ -145,3 +145,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 |---|---|---|
 | 128 | J3 : un geste dont la réponse s'est perdue restait bloqué ; il est réessayé après 1, 2, 4, 8 puis 15 minutes | fait, dffd2504fa7 |
 | 129 | J6 : une ligne de Verlauf en attente était vue par la personne connectée ensuite ; elle porte maintenant son compte et attend son retour | fait, dffd2504fa7 |
+| 130 | Feuilles « Krankmeldung » et « Abweichung melden » (360 px, clavier ouvert) : le champ était caché ou le bouton final sous le bord ; la feuille défile en entier, le bouton colle en bas | fait, c4/ma-blatt-ende-1224 |
+| 131 | Heute, Schicht de nuit : le téléphone jugeait la fin, la phase, l'Einweisung « vor Beginn » et le départ de la voiture à sa propre heure ; tout à l'heure de Berlin | fait, c4/ma-nacht-berlin-1224 |
+| 132 | Lohn (ABNAHME-2) : « Einzelne in der Zeiterfassung entscheiden » n'ouvre que les Schichten à régler ; les minutes sont déjà proposées et « Abrechnen » suit la frappe ; « Abwesend und trotzdem Stunden » ouvre le mois, la personne et ses jours | fait, c4/ma-lohn-wege-b-1224 |
+| 133 | Meine Anträge : « 📎 AU » pour n'importe quelle pièce (A3) | fait, c4/ma-au-wort-1224 : « AU » pour une Krankmeldung, « Dokument » sinon |

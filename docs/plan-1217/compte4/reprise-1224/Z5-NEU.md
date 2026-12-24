@@ -13,6 +13,7 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 | 12:38 | 85b7a206b38 | ma-design, maDesign2, statistik, v2 (début) | 4451 | 2, lot h125 (essais) ; 2 gardes d'App.jsx rouges aussi sur h176 |
 | 12:46 à 13:05 | 2c6dc1646e3 (zug5) | r00 à r04, dossiers jamais joués | 11620 | 7, lot h125 (essais), réparés |
 | 13:17 | 2c6dc1646e3 (zug5) | r05, r06 | 6571 | 0 (3 rouges des registres et 1 limite de temps, réparés) |
+| 13:31 | 2c6dc1646e3 (zug5) | r07, r08 | 5519 | cloche krank_tag_gearbeitet (d515571c0e4) et bancs du jumeau (683a9f62337), réparés |
 
 - **h125** : l'app a raison, les essais figeaient l'ancien défaut hors de l'heure de Berlin. Remède 471011292e7 (`c4/zug-h125-1224`), cinq fichiers d'essais et le jeu d'essai heuteSeed.js. Le mois d'essai rend en UTC les valeurs de Berlin au centime.
 - Avant une série : rapporter les branches que des essais lisent (`coord/train-ecrans-5` et autres), sinon faux rouges.
@@ -23,8 +24,8 @@ Essais de `src/modules` sur les réunions de COORD ; COORD prend `src/__tests__`
 
 ## Rouges anciens, 13:20
 
-- `c4/z5-rouges-1224` @ d9aa796f5e7 (sur zug7) : 21 fichiers rouges anciens sur 21 verts, UTC et Berlin.
+- `c4/z5-rouges-1224` @ 33ae5dd7ead (réuni avec zug12) : 21 fichiers rouges anciens sur 21 verts, UTC et Berlin.
 - `mehrere-belege-pglite` : 103 s, vert. La coupure venait de l'ancienne version, 8 s par écriture, mesurée 56 fois.
 - `netz-eskalation-1204-pglite` : 59 s, vert. Avec 50 ms par tranche il y en avait 3064 ; avec 300 ms, 8.
-- Registres : base du recalage 26aece06856. Encore rouges, à faire une seule fois sur la dernière tête : 12 appels d'écriture neufs à décrire (D1, D2, D5) et les tranches de lecture des fichiers allongés (tests/ablaeufe-1216).
+- Registres (tests/ablaeufe-1216) : 75 verts sur zug12. Pour une tête neuve : recaler les lignes citées par le diff de git depuis 33ae5dd7ead, lire et inscrire les fichiers neufs, puis relancer les scripts ; ne jamais relancer `d1-zusammenfuehren.mjs` (D1.json est tenu à la main, il perdrait des entrées).
 - Reste de h125, pour MA-TELEFON : `schichtVorbei` (maHeute/logic.js) juge le jour à l'horloge du téléphone.
