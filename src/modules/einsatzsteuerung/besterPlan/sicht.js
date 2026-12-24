@@ -49,14 +49,17 @@ export function besterPlanSicht(V, { name = () => "", fahrzeug = () => "", titel
  */
 export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
   const o = L(V && V.optionen)[0]; if (!o || !sicht || sicht.art !== "besser") return null;
-  const wahl = new Map(L(o._o && o._o.wahl).map((x) => [txt(x.engagementId), x])), woche = new Map(L(o.woche).map((x) => [txt(x.schichtId), x]));
+  // l'option rendue ne porte plus son détail (`_o` est retiré par SIMKERN) : la Baustelle et la fonction sont dans la phrase du pas,
+  // écrite par le moteur (« 200 HELFER auf „Ort“, Fr 25.12.2026, … ») ; l'heure vient de la semaine quand la Schicht y est.
+  const woche = new Map(L(o.woche).map((x) => [txt(x.schichtId), x]));
+  const bauVon = (s) => { const m = /„([^“]+)“/.exec(s.text), z = woche.get(s.schichtId); return txt(m ? m[1] : z && z.baustelle); };
   const je = new Map(), offen = [];
   for (const s of sicht.schritte) {
     if (aus.has(s.nr) || !s.schichtId) continue;
     if (!ORT.test(s.schichtId)) return null;
-    const w = wahl.get(s.schichtId), z = woche.get(s.schichtId), bau = txt((w && w.baustelle) || (z && z.baustelle));
+    const z = woche.get(s.schichtId), bau = bauVon(s);
     if (!bau) return null;
-    if (!je.has(s.schichtId)) je.set(s.schichtId, { id: s.schichtId, bau, von: w && w.segment ? w.segment.von : z && z.segment ? z.segment.von : null, personen: [], fahrzeug: null });
+    if (!je.has(s.schichtId)) je.set(s.schichtId, { id: s.schichtId, bau, von: z && z.segment ? z.segment.von : null, personen: [], fahrzeug: null });
     const e = je.get(s.schichtId);
     if (s.fahrzeugId) {   // le pas d'un véhicule : sa personne est le conducteur, jamais une case de l'équipe
       if (!s.fahrzeug) return null;
@@ -64,10 +67,14 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
       for (const t of s.offen) offen.push({ profil: "fuhrpark", name: "Fahrzeug", z: "w", titel: `${s.fahrzeug}: ${t}`, text: `${s.fahrzeug}: ${t}`, ids: [s.schichtId] });
       continue;
     }
-    if (!s.personId || /^Bett /.test(s.text)) continue;   // un lit : l'app le dit à côté de « Plan senden », pas une case du plan
+    if (!s.personId) continue;
+    if (/^Bett /.test(s.text)) {   // un lit n'est pas une case du plan : l'app le dit avant le Ja, et à côté de « Plan senden » s'il manque
+      if (/^Bett suchen/.test(s.text)) offen.push({ profil: "unterkunft", name: "Unterkunft", z: "f", titel: "Bett fehlt", text: `${s.person || "Die Person"}: ${s.text}.`, ids: [s.schichtId] });
+      continue;
+    }
     if (!s.person) return null;
-    const b = L(w && w.besetzung).find((y) => txt(y.personId) === s.personId && y.neu && !y.zweitfunktion);
-    if (!e.personen.some((p) => p.id === s.personId)) e.personen.push({ name: s.person, id: s.personId.startsWith("name:") ? "" : s.personId, funktion: txt(b && b.funktion) });
+    const fm = /^(.+?) auf „/.exec(s.text);
+    if (!e.personen.some((p) => p.name === s.person)) e.personen.push({ name: s.person, id: s.personId.startsWith("name:") ? "" : s.personId, funktion: txt(fm && fm[1]) });
     for (const t of s.offen) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: `${s.person}: ${t}`, text: `${s.person}: ${t}` });
   }
   for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text });

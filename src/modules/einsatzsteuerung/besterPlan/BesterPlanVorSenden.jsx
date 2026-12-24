@@ -36,6 +36,35 @@ export function montagHeute(jetzt = Date.now()) {
   return d.toISOString().slice(0, 10);
 }
 
+/** Ce qui se voit, sans état : la ligne, ses trois gestes, et sous « Ansehen » les pas à cocher. */
+export function BesterPlanZeile({ sicht, auf = false, aus = new Set(), onAuf, onUm, onNehmen, onSoSenden = null }) {
+  if (!sicht) return null;
+  if (sicht.art === "bester") return (
+    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="bester" role="status">
+      <span className="fns bpvs-satz">✓ {tt(sicht.satz)}</span>
+    </div>);
+  const [kopf, ...rest] = sicht.satz.split(": ");
+  const alleAus = sicht.schritte.length > 0 && sicht.schritte.every((s) => aus.has(s.nr));
+  return (<>
+    <style>{CSS}</style>
+    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="besser" role="status">
+      <span className="fns bpvs-satz"><b>💡 {tt(kopf)}:</b> {tt(rest.join(": "))}</span>
+      <button type="button" className="linkbtn" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+      <button type="button" className="linkbtn" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={onNehmen}>{tt("Übernehmen")}</button>
+      {onSoSenden && <button type="button" className="linkbtn" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
+    </div>
+    {auf && <div className="bpvs-liste no-print" data-anker="plan.bester-plan-schritte">
+      <ul>{sicht.schritte.map((s) => (
+        <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
+          <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => onUm(s.nr)} />
+          <span>{s.fahrzeugId ? <><b>{s.fahrzeug || tt("Fahrzeug")}: </b>{tt(s.text)}{s.person ? <> · {tt("Fahrer")}: {s.person}</> : null}</> : <>{s.person ? <b>{s.person}: </b> : null}{tt(s.text)}</>}
+            {s.offen.length > 0 && <span className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</span>}</span>
+        </label></li>))}</ul>
+      {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
+    </div>}
+  </>);
+}
+
 /**
  * @param week        la semaine affichée (seule la semaine en cours a un meilleur plan : celle que le Zwilling calcule)
  * @param darf        le profil envoie le plan (schreiben.plan) ; sinon rien
@@ -60,37 +89,14 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
   }, [dieseWoche, week, rechnen, jetzt]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel) }) : null), [erg]);
   if (!dieseWoche || !sicht) return null;
-  if (sicht.art === "bester") return (
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="bester" role="status">
-      <span className="fns bpvs-satz">✓ {tt(sicht.satz)}</span>
-    </div>);
-  const [kopf, ...rest] = sicht.satz.split(": ");
   const nehmen = async () => {
     const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}`, stand: new Date().toISOString().slice(0, 16) });
-    if (!geste) { setAuf(true); toast(tt("Diesen Plan kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
+    if (!geste) { console.warn("[bester-plan] kein Schritt für die App", sicht.schritte.map((s) => [s.schichtId, !!s.person, !!s.fahrzeug, s.fahrzeugId ? "fz" : "ma"])); setAuf(true); toast(tt("Diesen Plan kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).besterPlanUebergeben;
       if (!(await f(geste))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (e) { toast(e && e.message ? e.message : String(e), "err"); }
   };
   const um = (nr) => setAus((a) => { const n = new Set(a); if (n.has(nr)) n.delete(nr); else n.add(nr); return n; });
-  const alleAus = sicht.schritte.length > 0 && sicht.schritte.every((s) => aus.has(s.nr));
-  return (<>
-    <style>{CSS}</style>
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="besser" role="status">
-      <span className="fns bpvs-satz"><b>💡 {tt(kopf)}:</b> {tt(rest.join(": "))}</span>
-      <button type="button" className="linkbtn" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={() => setAuf(!auf)}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
-      <button type="button" className="linkbtn" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={nehmen}>{tt("Übernehmen")}</button>
-      {onSoSenden && <button type="button" className="linkbtn" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
-    </div>
-    {auf && <div className="bpvs-liste no-print" data-anker="plan.bester-plan-schritte">
-      <ul>{sicht.schritte.map((s) => (
-        <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
-          <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => um(s.nr)} />
-          <span>{s.fahrzeugId ? <><b>{s.fahrzeug || tt("Fahrzeug")}: </b>{tt(s.text)}{s.person ? <> · {tt("Fahrer")}: {s.person}</> : null}</> : <>{s.person ? <b>{s.person}: </b> : null}{tt(s.text)}</>}
-            {s.offen.length > 0 && <span className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</span>}</span>
-        </label></li>))}</ul>
-      {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
-    </div>}
-  </>);
+  return <BesterPlanZeile sicht={sicht} auf={auf} aus={aus} onAuf={() => setAuf(!auf)} onUm={um} onNehmen={nehmen} onSoSenden={onSoSenden} />;
 }
