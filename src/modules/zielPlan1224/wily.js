@@ -96,7 +96,7 @@ async function zielLesen(o, mit = null) {
   merken(o.kontext && o.kontext.person && o.kontext.person.name, { r, stand }, jetzt);
   const k = r.ziel, zeilen = [["Baustelle", k.baustelle], ["Woche", k.woche.text], ["Tage", k.tage.map((t) => t.name).join(", ")], ["Schicht", k.schicht.text], ["Team", k.team.map((p) => `${p.anzahl} × ${p.funktion}`).join(", ")]];
   if (!r.plaene.length) return { zeilen, antwort: antwortBauen(r.satz, { mehr: k.annahmen.map((a) => a.text) }) };
-  return { zeilen, antwort: antwortBauen(r.satz, { mehr: [...r.plaene.map(planSatz), ...k.annahmen.map((a) => a.text), "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => `Nimm Plan ${p.buchstabe}`) }) };
+  return { zeilen, antwort: antwortBauen(r.satz, { mehr: [...r.plaene.map(planSatz), ...k.annahmen.map((a) => a.text), "Der Wochenplan ändert sich erst, wenn du einen Plan nimmst und Ja sagst"], chips: r.plaene.map((p) => { const t = `Nimm Plan ${p.buchstabe}`; return { text: t, frage: t }; }) }) };
 }
 
 async function nimmLesen(o) {
