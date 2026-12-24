@@ -432,7 +432,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             <span className="grow">🏠 {fokusTreffer[0].name}</span>
             {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
           </div>}
-        <div className="lange-liste">{gezeigt.map((u) => {
+        <div className="lange-liste" data-ganz="">{gezeigt.map((u) => {
           const belegt = belegungAm(u, heute());
           // AUDIT G05 : meme source de verite que la carte du dessous.
           const quote = auslastungAm(u, heute(), zuordnungen);
