@@ -14,6 +14,9 @@ import { SINNE_SCHALTER, assistentAbgleichen, useSinnMelden, _bruckeZuruecksetze
 import { prognoseIstNachziehen, _merkerLeeren } from "../modules/zwillingRegler/q2rest/prognoseIstLaden.js";
 import { prognoseSichern, vorwocheSichern } from "../modules/zwillingRegler/leitstand/laden.js";
 
+import { offeneWocheMelden, weltZumMelden, WOCHEN_QUELLEN } from "../lib/offeneWoche1224.js";
+import { entscheidungenFuer } from "../lib/entscheidungen.js";
+import { BEKANNTE_QUELLEN } from "../modules/koordination/sichten.js";
 import { lohnkostenAblegen } from "../modules/statistik/lohnkosten.js";
 
 const KW = "21.12-27.12.26", ANTRAEGE = "state:antraege", AN = Object.fromEntries([ZUSTAND_SCHALTER, SINNE_SCHALTER].map((k) => [k, "an"]));
@@ -51,6 +54,24 @@ describe("la file du Zwilling : ce qui n'est plus redit se ferme au serveur", ()
     await act(async () => { vi.advanceTimersByTime(200); }); expect(gesendet()).toBe(1);
     await act(async () => { w.unmount(); }); spion.mockRestore(); vi.unstubAllGlobals();
   });
+});
+
+describe("feuilleter vers une autre semaine ne règle rien", () => {
+  const W = [{ tag: "21.12-27.12.26" }, { tag: "28.12-03.01.27" }], welt = { jetzt: "2026-12-24T09:00:00Z", problemSchichten: [], lnFehlt: 0, bestandNiedrig: [] };
+  afterEach(() => offeneWocheMelden(null, null, -1));
+  it("semaine d'aujourd'hui, ou aucune : le même monde ; une autre : les règles de la semaine ne sont pas mesurées", () => {
+    offeneWocheMelden(W[0], W, 0); expect(weltZumMelden(welt)).toBe(welt);
+    offeneWocheMelden(W[1], W, -1); expect(weltZumMelden(welt)).toBe(welt);
+    offeneWocheMelden(W[1], W, 0); expect(weltZumMelden(welt)).toEqual({ jetzt: welt.jetzt, bestandNiedrig: [] });
+  });
+  it("la file publie sans elles, donc le serveur ne les ferme pas", async () => {
+    const tor = vi.fn(async () => ({})); zustandTorSetzen(tor);
+    offeneWocheMelden(W[1], W, 0); entscheidungenFuer("chefin", { ...welt }); await zustandJetztMelden();
+    const h1 = tor.mock.calls.length ? tor.mock.calls[0][1].p_herkunft : []; expect(h1).not.toContain("ln_fehlt"); expect(h1).not.toContain("schicht_problem");
+    offeneWocheMelden(W[0], W, 0); entscheidungenFuer("chefin", { ...welt }); await zustandJetztMelden();
+    expect(tor.mock.calls.at(-1)[1].p_herkunft).toEqual(expect.arrayContaining(["ln_fehlt", "schicht_problem"]));
+  });
+  it("chaque source de la liste existe dans la file", () => { for (const k of WOCHEN_QUELLEN) expect(BEKANNTE_QUELLEN).toContain(k); });
 });
 
 describe("ce qui ne s'écrit qu'une fois attend une lecture entière", () => {
