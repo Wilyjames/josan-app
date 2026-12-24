@@ -22,7 +22,8 @@ const teileEcht = async () => {
 };
 const schon = new Set();
 export async function glockenRaeumen(weeks, { teile = teileEcht } = {}) {
-  const T = await teile(), ids = erledigteGlocken(T.liste(), weeks, T.zelle).filter((i) => !schon.has(i)); if (!ids.length) return [];
+  const T = await teile(), fertig = erledigteGlocken(T.liste(), weeks, T.zelle); for (const i of [...schon]) if (!fertig.includes(i)) schon.delete(i);   // « Rückgängig » puis de nouveau pressé : la même cloche peut revenir, elle doit pouvoir se retirer encore
+  const ids = fertig.filter((i) => !schon.has(i)); if (!ids.length) return [];
   ids.forEach((i) => schon.add(i)); try { await T.weg(ids); } catch (e) { ids.forEach((i) => schon.delete(i)); throw e; } return ids;
 }
 /** Un passage calme toutes les 30 s, tant que la coque prête son plan. */
