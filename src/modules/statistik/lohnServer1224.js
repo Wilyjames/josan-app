@@ -12,7 +12,7 @@ import { verschmelzen } from "../../lib/lohnsaetze.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 import { azkAuszahlungEinstellungen } from "../lohn/azkAuszahlungRegel.js";
 import { lohnQuellenLesen } from "./lohnPforte.js";
-import { rentabilitaetGesamt, mitFirmenSeaue, lohnDatenFehlenIn } from "./firmenkosten.js";
+import { rentabilitaetGesamt, mitFirmenSeaue, lohnDatenFehlenIn, lohnOhneSatz } from "./firmenkosten.js";
 import { agregatVon } from "./lohnkosten.js";
 import { periodenKey } from "./logic.js";
 
@@ -65,5 +65,5 @@ export async function lohnkostenMonat({ monat, weeks, lesen, heute }) {
   };
   const perioden = { [monat]: eine("monat", `${monat}-15`) };
   for (const t of wochenDesMonats(monat)) perioden[periodenKey(t, "woche")] = eine("woche", t);
-  return { perioden, einsaetze: geld.all.length };
+  return { perioden, einsaetze: geld.all.length, ohneSatz: lohnOhneSatz(geld, { periode: "monat", anker: `${monat}-15` }) };
 }

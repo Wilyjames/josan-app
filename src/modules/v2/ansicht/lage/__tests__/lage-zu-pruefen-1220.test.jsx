@@ -70,7 +70,7 @@ describe("① clé AN : quatre groupes et le chemin de résolution", () => {
   });
   it("avec concept:v2_fuenf_fragen_1220 AN : la question 2 compte les quatre groupes", () => {
     const html = bild({ [K]: "an", "concept:v2_fuenf_fragen_1220": "an" }, { quelle: echt(VERDIKTE) });
-    expect(html).toContain('data-frage="zusammen" data-zustand="gelesen">1 blockiert · 2 zu prüfen · 1 fragil · 1 bereit<');
+    expect(html).toContain('data-frage="zusammen" data-zustand="gelesen">Einsätze: 1 nicht möglich · 2 zu prüfen · 1 fragil · 1 bereit<');
   });
 });
 

@@ -38,7 +38,7 @@ describe("① clé AN : cinq questions, dans l'ordre du concept", () => {
     expect(f.map((x) => x.frage)).toEqual(["Was müssen wir sicherstellen?", "Was können wir zusammen halten?", "Was kann den Plan noch scheitern lassen?", "Was ändert jede Option?", "Was ist wirklich passiert?"]);
     const n = kopieVerdikte().filter((v) => v.segment && v.segment.von > KOPIE_JETZT).length;   // Prognose : les Einsätze à venir
     expect(f[0].antwort).toBe(`Geplant: 280,5 Std. · ${n} ${n === 1 ? "Einsatz" : "Einsätze"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`);
-    expect(f[1].antwort).toMatch(/^\d+ blockiert · \d+ fragil · \d+ bereit$/);
+    expect(f[1].antwort).toMatch(/^Einsätze: \d+ nicht möglich · \d+ fragil · \d+ bereit$/);
     expect(f[2].antwort).toMatch(/^Baustelle [^·]+ · /);
     expect(f[3]).toMatchObject({ key: "optionen", zustand: "gelesen", antwort: "Wird gerechnet, sobald du unten bei einem Einsatz „Varianten öffnen“ wählst." });   // LAGE KLAR 23.12
     expect(f[4]).toMatchObject({ key: "ergebnis", zustand: "gelesen", antwort: "69 Std. noch zu klären · 211,5 von 280,5 Std. bestätigt · Durchführung nicht gemessen · Nachweis nicht gemessen" });
@@ -53,7 +53,7 @@ describe("① clé AN : cinq questions, dans l'ordre du concept", () => {
   it("Lage réelle lue, vide : « 0 Einsätze » (vrai 0) et « Kein Hindernis in diesem Umfang »", () => {
     const f = fragenAus(bild({ [K]: "an" }, { quelle: echt({ quellen: { Wochenplan: "gelesen" } }), kette: null }));
     expect(f[0].antwort).toBe("Geplant: nicht gemessen · 0 Einsätze · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen");
-    expect(f[1].antwort).toBe("0 blockiert · 0 fragil · 0 bereit");
+    expect(f[1].antwort).toBe("Einsätze: 0 nicht möglich · 0 fragil · 0 bereit");
     expect(f[2].antwort).toBe("Kein Hindernis in diesem Umfang");
     expect(f[4].antwort).toBe("nicht gelesen");
   });
@@ -80,7 +80,7 @@ describe("② moteur pur", () => {
   });
   it("groupe non mesuré : pas montré, jamais 0 (LAGE KLAR 23.12)", () => {
     const f = lageFuenfFragen({ gelesen: true, liste: { gesamt: 1, gruppen: [{ key: "bereit", text: "bereit", eintraege: [{}] }, { key: "fragil", text: "fragil", gemessen: false, eintraege: [] }] } });
-    expect(f[1].antwort).toBe("1 bereit");
+    expect(f[1].antwort).toBe("Einsätze: 1 bereit");
   });
 });
 

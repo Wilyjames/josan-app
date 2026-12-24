@@ -29,11 +29,11 @@ export default function VertragListe({ g, mehr = 0, onGehZu = undefined }) {
       <h4>{tt(lw("Soll je Projekt und Funktion"))}</h4>
       {g.vertrag.slice(0, 8).map((p) => (
         <ul key={p.projekt} className="kvl-projekt" data-projekt={p.projekt}>
-          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={projektZiel(p, onGehZu)} /> : null}</li>
+          <li className="kvl-kopf"><span title={p.projekt}>{p.projekt}</span><b>{tt(hfTexteAn() ? "laut Auftrag" : "Soll")} {h(p.soll)} · {tt("geplant")} {h(p.plan)}</b>{onGehZu !== undefined && hfTexteAn() ? <ZeilenKnopf ziel={projektZiel(p, onGehZu)} /> : null}</li>
           <li>
             <ul className="kvl-posten">
               {p.posten.map((x) => (
-                <li key={x.key} data-posten={x.key}><span title={fnKlar(x.label)}>{fnKlar(x.label)}</span><b>{tt(hfTexteAn() ? "beauftragt" : "Soll")} {h(x.soll)} · {tt("geplant")} {h(x.plan)}</b></li>
+                <li key={x.key} data-posten={x.key}><span title={fnKlar(x.label)}>{fnKlar(x.label)}</span><b>{tt(hfTexteAn() ? "laut Auftrag" : "Soll")} {h(x.soll)} · {tt("geplant")} {h(x.plan)}</b></li>
               ))}
               {p.ohneSoll > 0 ? <li data-posten="ohne"><span>{tt(lw("Funktionen ohne Soll"))}</span><b>{tt(lw("geplant"))} {h(p.ohneSoll)}</b></li> : null}
             </ul>

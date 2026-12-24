@@ -117,6 +117,18 @@ describe("Aufgaben, Abteilung, Fahrzeug", () => {
     const l2 = await ja(b); await koordinationRepository.todoSpeichern({ id: a.id, deadline: "2027-01-05" }); expect((await zurueck(l2)).ok).toBe(false); expect(await frist()).toBe("2027-01-05");
     expect(grund(await karte("Verschieb die Aufgabe Fremd auf Dienstag", { lesen }))).toContain("jemand anderes"); await neu({ titel: "Vertrag drucken" }); expect(grund(await karte("Verschieb die Aufgabe Vertrag auf Dienstag", { lesen }))).toContain("Mehrere Aufgaben passen");
   });
+  it("Z0 24.12 : « Verschieb das auf Freitag » : sans IA quand « das » est la tâche que la conversation vient de nommer ; sinon ce geste ne prend pas la phrase", async () => {
+    const { dasMerken, dasAusAntwort, dasBekannt } = await import("../../lib/assistent/dasBezug1224.js");
+    const neu = (x) => koordinationRepository.todoSpeichern({ besitzerRolle: "verwaltung", quelle: "zugewiesen", zugewiesenVon: "master", deadline: "2026-12-24", ...x }); const lesen = { todos: async () => (await koordinationRepository.uebersicht({})).todos };
+    await neu({ titel: "Vertrag prüfen" }); await neu({ titel: "Vertrag drucken" });
+    dasMerken(""); expect(bueroBefehl("Verschieb das auf Freitag", { welt: WELT, kontext: M, jetzt: JETZT })).toBe(null);   // « das » inconnu : rien n'est deviné
+    dasAusAntwort({ zeilen: [{ text: "Vertrag prüfen: seit 24.12.2026", aufgabe: "Vertrag prüfen" }] }); expect(dasBekannt()).toBe("Vertrag prüfen");
+    const b = await karte("Verschieb das auf Dienstag", { lesen }); expect(b.entwurf.zeilen).toEqual([["Aufgabe", "Vertrag prüfen"], ["Bisher", "24.12.2026"], ["Neu", "29.12.2026"]]);
+    dasAusAntwort({ zeilen: [{ text: "a", aufgabe: "Vertrag prüfen" }, { text: "b", aufgabe: "Vertrag drucken" }] }); expect(dasBekannt()).toBe(null);   // deux tâches nommées : « das » n'est plus connu
+    await karte("Verschieb die Aufgabe „Vertrag drucken“ auf Dienstag", { lesen }); expect(dasBekannt()).toBe("Vertrag drucken");   // la carte d'une tâche : c'est elle, « das »
+    expect((await karte("Verleg die bitte auf Mittwoch", { lesen })).entwurf.zeilen[0]).toEqual(["Aufgabe", "Vertrag drucken"]);
+    dasMerken("Vertrag prüfen", Date.now() - 16 * 60000); expect(dasBekannt()).toBe(null);   // après un quart d'heure, plus rien
+  });
   it("demander à une autre Abteilung : le relais entier du serveur, et son retour", async () => {
     const b = await karte("Frag die Lohnbuchhaltung: sind alle Zeiten der KW 51 da?", { kontext: EL }); expect(b.entwurf.zeilen).toEqual([["An", "Lohnbuchhaltung"], ["Frage", "Sind alle Zeiten der KW 51 da?"]]);
     const lauf = await ja(b, EL); expect(lauf.ok).toBe(true); const gestellt = rpcs.find(([n]) => n === "josan_relais_stellen"); expect(gestellt).toEqual(["josan_relais_stellen", expect.objectContaining({ p_an_profil: "lohn", p_frage: "Sind alle Zeiten der KW 51 da?", p_von_label: "Eva Einsatz" })]);

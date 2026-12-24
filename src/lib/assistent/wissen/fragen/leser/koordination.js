@@ -32,7 +32,7 @@ export const KOORDINATION = {
     leser(x) {
       const ziel = { view: "todos" }, z = zeitraum(x.f, "tag");
       const T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt);
-      const zeile = (t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"} (${fristWort(x, t)})`, ziel });
+      const zeile = (t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"} (${fristWort(x, t)})`, ziel, aufgabe: txt(t.titel) });
       if (x.f.zeit.genannt && z.von !== x.heute) {
         const l = [...T.ueberfaellig, ...T.heute, ...T.spaeter].filter((t) => { const f = tagVon(massgeblicheFrist(t)); return f >= z.von && f <= z.bis; });
         return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} fällig.` : `${z.wort}: Keine Aufgabe von dir ist fällig.`, l.map(zeile), { ziel });
@@ -58,17 +58,24 @@ export const KOORDINATION = {
       if (nurMeine(x)) {
         const ziel = { view: "todos" }, T = meinArbeitstag(meineTodos(x.q.kooListe.todos.filter(lebt), { rolle: x.drole, id: x.kontext.kontoId }), x.jetzt), l = T.ueberfaellig, ohne = T.ohneFrist.length;
         const grenze = [ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : "", "Das sind nur deine Aufgaben. Die der anderen siehst du nicht."].filter(Boolean).join(" ");
-        return satz(l.length ? `${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} überfällig.` : "Keine Aufgabe von dir ist überfällig.", l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel })), { ziel, grenze });
+        return satz(l.length ? `${zahlWort(l.length, "Aufgabe von dir ist", "Aufgaben von dir sind")} überfällig.` : "Keine Aufgabe von dir ist überfällig.", l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel, aufgabe: txt(t.titel) })), { ziel, grenze });
       }
       const ab = abteilungIn(x.f.text), alle = offene(x).filter((t) => !ab || ab.rollen.includes(t.besitzerRolle)), l = alle.filter((t) => istUeberfaellig(t, x.jetzt)), ohne = alle.filter((t) => !massgeblicheFrist(t)).length;
       const grenze = ohne ? `${zahlWort(ohne, "offene Aufgabe hat", "offene Aufgaben haben")} keine Frist und ${ohne === 1 ? "kann" : "können"} nicht überfällig sein.` : undefined, ort = ab ? ` bei ${ab.label}` : wer(x);
       if (!l.length) return satz(`Keine Aufgabe ist überfällig${ort}.`, [], { ziel: ALLE, grenze });
-      return satz(`${zahlWort(l.length, "Aufgabe ist", "Aufgaben sind")} überfällig${ort}.`, l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: ${traeger(t)}, seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel: ALLE })), { ziel: ALLE, grenze });
+      return satz(`${zahlWort(l.length, "Aufgabe ist", "Aufgaben sind")} überfällig${ort}.`, l.map((t) => ({ text: `${txt(t.titel) || "Aufgabe ohne Titel"}: ${traeger(t)}, seit ${datum(tagVon(massgeblicheFrist(t)))}`, ziel: ALLE, aufgabe: txt(t.titel) })), { ziel: ALLE, grenze });
     },
   },
   "koo-f4": {
-    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"],
+    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"], gern: ["gfWartet"], gernNur: { gfWartet: ["teamleiter"] }, ansichtFrei: ["teamleiter"],   // Chef 24.12., 18:44, Recht 8
     leser(x) {
+      // RECHT 8 : der Teamleiter hat die Ansicht « Entscheidungen » nicht. Er bekommt die Zahl und die Titel, vom Server begrenzt (nie Lohn, nie Gesundheit, kein Inhalt) ; nicht gelesen : gesagt, keine Null.
+      if (x.drole === "teamleiter") {
+        const g = x.q.gfWartet, zielT = { view: "koord" }; if (!Array.isArray(g)) return nichtGelesen(this.titel, "Die Liste der Geschäftsführung ist gerade nicht gelesen. Das ist keine Null.", zielT);
+        const n = g.reduce((s, z) => s + z.anzahl, 0), grenzeT = "Du siehst die Zahl und den Titel. Den Inhalt, Lohn und Gesundheit sieht nur die Geschäftsführung.";
+        if (!n) return satz("Auf die Geschäftsführung wartet gerade keine Entscheidung.", [], { ziel: zielT, grenze: grenzeT });
+        return satz(`${zahlWort(n, "Entscheidung wartet", "Entscheidungen warten")} auf die Geschäftsführung.`, g.map((z) => ({ text: `${z.titel}${z.anzahl > 1 ? ` (${z.anzahl})` : ""}${datum(z.frist) ? `, Frist ${datum(z.frist)}` : ""}`, ziel: zielT })), { ziel: zielT, grenze: grenzeT });
+      }
       // Une seule file, un seul nombre : celle de l'écran « Entscheidungen » de ce profil (Entscheidungsfeld, « Alle »), avec qui décide sur chaque ligne.
       const ziel = { view: "entscheidungen" }, L = liste(entscheidungenFuer(x.drole, x.q.file)), alle = L.filter((e) => !e.nichtGemessen), gf = alle.filter((e) => e.besitzer === "chefin"); const chef = x.drole === "chefin" || x.drole === "master";
       const stumm = L.filter((e) => e.nichtGemessen && (chef || e.besitzer === "chefin")).length, l = chef ? [...gf, ...alle.filter((e) => e.besitzer !== "chefin")] : gf, andere = alle.length - gf.length;
