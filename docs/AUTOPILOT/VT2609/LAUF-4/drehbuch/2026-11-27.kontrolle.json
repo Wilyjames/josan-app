@@ -6266,7 +6266,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:635"
+      "clefQuelle": "src/lib/dokument/ablage.js:636"
      },
      {
       "was": "état final",
@@ -6290,7 +6290,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:635"
+      "clefQuelle": "src/lib/dokument/ablage.js:636"
      },
      "endzustand": "les deux brouillons sont au magasin (dok-vt2609-ln-b01-kw48 et dok-vt2609-ln-b02-kw48) : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -6494,7 +6494,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1257"
+      "clefQuelle": "src/lib/dokument/ablage.js:1259"
      },
      {
       "was": "état final",
@@ -6531,7 +6531,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1257"
+      "clefQuelle": "src/lib/dokument/ablage.js:1259"
      },
      "endzustand": "umlauf porte deux entrées geoeffnet, celle de M01 et celle de M03 : la seconde écriture, rejouée sur la fiche fraîche, ajoute sa personne à côté de la première, rien de perdu"
     }
@@ -6584,7 +6584,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1257"
+     "quelle": "src/lib/dokument/ablage.js:1259"
     }
    },
    "erwartet": {
@@ -7012,7 +7012,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:709"
+      "clefQuelle": "src/lib/dokument/ablage.js:710"
      },
      {
       "was": "état final",
@@ -7049,7 +7049,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:709"
+      "clefQuelle": "src/lib/dokument/ablage.js:710"
      },
      "endzustand": "les deux chaînes sont au magasin, B01 et B02 : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -7311,7 +7311,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:761"
+      "clefQuelle": "src/lib/dokument/ablage.js:762"
      },
      {
       "was": "état final",
@@ -7335,7 +7335,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:761"
+      "clefQuelle": "src/lib/dokument/ablage.js:762"
      },
      "endzustand": "la fiche porte l'écriture du second onglet ENTIÈRE : la porte remplace la fiche passée par l'écran, elle ne la fusionne pas avec la fiche fraîche, donc la modification du premier onglet (baustelle) est perdue ; la liste des autres fiches est, elle, protégée"
     }
@@ -7575,7 +7575,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:2319"
+     "quelle": "src/lib/dokument/ablage.js:2321"
     }
    },
    "erwartet": {
@@ -7680,7 +7680,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:2319"
+      "clefQuelle": "src/lib/dokument/ablage.js:2321"
      },
      {
       "was": "état final",
@@ -7717,7 +7717,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:2319"
+      "clefQuelle": "src/lib/dokument/ablage.js:2321"
      },
      "endzustand": "le LN porte les deux signatures, zone sakra du premier onglet et zone auftraggeber du second : la porte rejuge la zone sur le document frais, la dernière zone rend le LN au manager (retour automatique, cloche chez lnb), rien n'est perdu"
     }
@@ -14494,7 +14494,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1257"
+     "quelle": "src/lib/dokument/ablage.js:1259"
     }
    },
    "erwartet": {
@@ -14979,7 +14979,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:2319"
+     "quelle": "src/lib/dokument/ablage.js:2321"
     }
    },
    "erwartet": {
@@ -18702,7 +18702,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le rejeu ne réécrit pas le billet de corbeille déjà posé : le Beleg garde sa première pièce, son premier motif et dateiGeloescht true ; une ligne de Verlauf s'ajoute",
-     "quelle": "src/modules/ln/managementRepository.js:1064"
+     "quelle": "src/modules/ln/managementRepository.js:1078"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
@@ -18712,7 +18712,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_geloescht",
-     "quelle": "src/modules/ln/managementRepository.js:1087"
+     "quelle": "src/modules/ln/managementRepository.js:1101"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
@@ -22755,7 +22755,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte retrouve le Beleg avec sa pièce raccrochée et SON BILLET VIDE : korb est null et dateiId est posé, donc r vaut « schon » et elle rend { ok: true, unveraendert: true }, aucune écriture, aucune ligne de journal. Le second clic est NOMMÉ, pas avalé (la porte le dit elle-même : « second clic : rien », commentaire AB-122)",
-     "quelle": "src/modules/ln/managementRepository.js:1109"
+     "quelle": "src/modules/ln/managementRepository.js:1123"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",
@@ -22765,7 +22765,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "datei_wiederhergestellt",
-     "quelle": "src/modules/ln/managementRepository.js:1109"
+     "quelle": "src/modules/ln/managementRepository.js:1123"
     },
     {
      "porte": "lnManagementRepository.tankbelegDateiWiederherstellen",

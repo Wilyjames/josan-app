@@ -2895,7 +2895,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:684 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -4636,7 +4636,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:667 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:660 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -4721,7 +4721,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1494 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -5009,7 +5009,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1869"
+     "quelle": "src/lib/dokument/ablage.js:1871"
     }
    },
    "erwartet": {
@@ -5092,7 +5092,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1059"
+     "quelle": "src/lib/dokument/ablage.js:1061"
     }
    },
    "erwartet": {
@@ -5477,7 +5477,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1595"
+     "quelle": "src/lib/dokument/ablage.js:1597"
     }
    },
    "erwartet": {
@@ -5569,7 +5569,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1828"
+     "quelle": "src/lib/dokument/ablage.js:1830"
     }
    },
    "erwartet": {
@@ -6218,7 +6218,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -7269,7 +7269,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -7365,7 +7365,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1469 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1462 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -11911,7 +11911,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:684 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:677 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -30292,7 +30292,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -33047,7 +33047,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1395 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"

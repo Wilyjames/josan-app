@@ -31,7 +31,7 @@ import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js
 import { HANDLUNG, handlungsbedarf } from "./handlungsbedarf.js";
 import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
-import { verlaufEhrlichAn, PROJEKT_MINDEST_LN, projektVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)
+import { verlaufEhrlichAn, PROJEKT_OHNE_LN, projektBasisText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : hier)
 
 export const NACHTRAG_MODELL_SCHALTER = "projekte:nachtrag_modell_1203";
 /** D5 : un Nachtrag « Beantragt » sans décision depuis plus de N jours → nachfassen. */
@@ -214,7 +214,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   if (lnTag !== null) daten.push(lnTag);
   const letzterTag = daten.length ? Math.max(...daten) : null;
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
-  const zuKurz = daten.length < PROJEKT_MINDEST_LN && verlaufEhrlichAn();   // Z1 V394 (13.12) : sous la clé, pas de projection sans rythme (voir tracker.js)
+  const zuKurz = !daten.length && verlaufEhrlichAn();   // Z1 V394 (13.12) : sous la clé, pas de projection sans rythme (voir tracker.js)
   const restMonate = ende === null || heuteTag === null ? 0 : Math.max(0, (ende - heuteTag) / MOIS);   // D8 : depuis heute
   const summe = (gruppe, nr) => gruppe.reduce((s, x) => s + (x.mengen[nr] || 0), 0);
   const lnSchon = lnV ? new Set((lnV.lnNummern || []).map(schluessel)) : null;   // ln_stand_massgeblich_1211 : une LN-Nr. envoyée ne compte qu'une fois, par son LN
@@ -284,7 +284,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     balken: balken(restAnteil, 86) };
   kpi.genehmigtBruttoCt = brutto(kpi.genehmigtCt, P.mwst);
   kpi.ohnePosition = new Set(reg.filter((r) => r.ohnePosition).map((r) => r.nachtragId)).size;   // revue M3 (7)
-  if (zuKurz) kpi.prognoseVerlauf = { ln: daten.length, mindest: PROJEKT_MINDEST_LN, text: projektVerlaufText(daten.length) };   // Z1 V394 (AN seulement)
+  if (zuKurz) kpi.prognoseVerlauf = { ln: 0, text: PROJEKT_OHNE_LN }; else if (verlaufEhrlichAn()) kpi.prognoseBasis = { ln: daten.length, text: projektBasisText(daten.length) };   // Z1 V394 (AN seulement)
   // La ligne SUMME du tableau des positions (§1.3 H28/J28/L28) : en quantités × prix, comme le classeur.
   const sRestCt = budgetCt - lnWertBezahltCt, sAnteil = budgetCt === 0 ? 0 : sRestCt / budgetCt;
   const summeZeile = { betragGesamt: kpi.budget, betragBezahlt: eur(lnWertBezahltCt), betragRest: eur(sRestCt), restAnteil: sAnteil, status: statusVon(sAnteil, budgetCt, P) };
@@ -296,7 +296,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const block = { id: L.id, projektNr: txt(L.projektNr), titel, parameter: { ...P, firma: txt(param.auftraggeber) || "Auftraggeber" }, letzterBezahlt: kpi.letzterBezahlterLN,
     monateAbStart, budget: { soll: kpi.budget, restQuote: restAnteil, status: kpi.status }, zeilen, ohneMenge: positionen.filter((p) => p.ohneMenge).map((p) => p.nr),
     ln, abrufe: L.abrufe || [], posAlarm: kpi.posAlarm, posAchtung: kpi.posAchtung };
-  if (kpi.prognoseVerlauf) block.prognoseVerlauf = kpi.prognoseVerlauf;   // Z1 V394 (AN seulement)
+  if (kpi.prognoseVerlauf) block.prognoseVerlauf = kpi.prognoseVerlauf; if (kpi.prognoseBasis) block.prognoseBasis = kpi.prognoseBasis;   // Z1 V394 (AN seulement)
   block.handlungsbedarf = handlungsbedarf(block);
   return { losId: L.id, rang, code: losCode(L, rang), titel, projektNr: txt(L.projektNr), bestellNr: txt(L.bestellNr), zeitraum: L.zeitraum || null,
     ln, positionen, summe: summeZeile, kpi, kachel: kachelText(kpi), register: reg, alarm: block };

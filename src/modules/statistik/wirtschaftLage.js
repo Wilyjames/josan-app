@@ -79,7 +79,7 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
       woher: "aus Erlös minus Kosten je Baustelle und den Wirtschafts-Regeln" });
   }
   { // 3 · Prognose fällt unter die Grenze
-    const l = rows.filter((r) => r.prognose && r.prognose.marge != null && r.prognose.marge < R.margeOrange && r.marge != null && r.marge >= R.margeOrange && !(r.status && r.status.stufe === "rot" && !r.entscheidungenOffen))
+    const l = rows.filter((r) => r.prognose && !(r.prognoseBasis && r.prognoseBasis.ohneSignal) && r.prognose.marge != null && r.prognose.marge < R.margeOrange && r.marge != null && r.marge >= R.margeOrange && !(r.status && r.status.stufe === "rot" && !r.entscheidungenOffen))
       .map((r) => ({ baustelle: r.baustelle, betrag: R2(r.prognose.ergebnis), tag: "", text: `heute ${prozent(r.marge)}, bis Projektende geschätzt ${prozent(r.prognose.marge)}` }));
     fall({ typ: "prognose", gruppe: "geld", liste: l, betrag: Math.abs(Math.min(0, summe(l))),
       was: `${zahl(l.length, "Baustelle rutscht", "Baustellen rutschen")} bis Projektende unter ${prozent(R.margeOrange)}: ${namen(l)}`, seit: "geschätzt bis Projektende",

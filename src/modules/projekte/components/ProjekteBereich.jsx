@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query"; import { premiumAn, mitLvBudge
 import { tt } from "../../../i18n.js"; import { infoProjekteAn } from "../lage1223.js"; import ProjekteLage from "./ProjekteLage.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { nachtragGruppeAn } from "../nachtragGruppe1223.js"; import { gruppeErfassen } from "../nachtragGruppeGeste1223.js"; import { ProjekteZwillingPanel } from "../../zwillingRegler/verhalten/ProjekteZwilling.jsx"; /* Z1 F5b (13.12) : LV-Hülle vorhergesagt, Nachtrag rechtzeitig, Funktion außerhalb LV beim Planen, clé zwilling:modul_verhalten_1213 (AUS : rien) */  import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js";
+import { euro, prozent, stunden } from "../../../lib/format.js"; import { ehrlichToast } from "../ehrlichToast1224.js"; import WarteKnopf from "./WarteKnopf.jsx"; import MargeAusRechnungen from "./MargeAusRechnungen.jsx"; import { auftragssumme } from "../auftragssumme1224.js";
 import { FUNKTIONEN } from "../../../lib/woche.js"; import { useProjektVorlage, ProjektVorlageNotiz } from "../../zwillingRegler/q6/projektVorlage.js";   // Z1 · Q6 l.166 (13.12) : « Neue Baustelle » übernommen (clé zwilling:q6_konzept_1213 ; AUS : rien)
 import { berlinDatum, berlinTag } from "../../../lib/dates.js"; // AUD-D14-007 (04.11.2026) : weekEinsaetze, dayDate, isoDay servaient au seul istRand — il vit dans logic.js (projektIstRand) ; AUD-D14-009 : berlinDatum
 import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../repository.js";
@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import { sollLvGruppenAn, sollLvGruppen, sollGesamtLv } from "../sollLvGruppen1212.js"; import SollLvMatrix from "./SollLvMatrix.jsx";   /* 12.12 · projekte:soll_lv_gruppen_1212 */   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import ProjektLnListe from "./ProjektLnListe.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import ProjektAuftrag, { auftragDatenAn, darfVertragsdaten } from "./ProjektAuftrag.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { preisLueckeText } from "../preisLuecke.js"; import ProjektStammdaten from "./ProjektStammdaten.jsx"; import { stammdatenAn } from "../projektStammdaten.js"; import KandidatenListe, { AlleZeigen } from "./KandidatenListe.jsx"; import { betreffAnzeige } from "../kandidatenGruppen.js"; import { PN19_SCHALTER } from "../logic.js"; /* P1 23.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import ProjektLnListe from "./ProjektLnListe.jsx"; import SchrittZumPlan from "./SchrittZumPlan.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import ProjektAuftrag, { auftragDatenAn, darfVertragsdaten } from "./ProjektAuftrag.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { preisLueckeText } from "../preisLuecke.js"; import ProjektStammdaten from "./ProjektStammdaten.jsx"; import { stammdatenAn } from "../projektStammdaten.js"; import KandidatenListe, { AlleZeigen } from "./KandidatenListe.jsx"; import { betreffAnzeige } from "../kandidatenGruppen.js"; import { PN19_SCHALTER } from "../logic.js"; /* P1 23.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -138,7 +138,7 @@ function MetaZahl({ label, wert, titel, hinweis = null, hinweisAnker }) {
 // ce sont des états de l'application, pas des magasins que ce module lit.
 // Absents, ils entrent à `null` dans « Machbarkeit prüfen », qui dit alors
 // « nicht gelesen » au lieu de rendre « faisable ».
-export default function ProjekteBereich({ data, drole, akteur: akteurName, toast, verf = null, antraege = null, qualis = null }) {
+export default function ProjekteBereich({ data, drole, akteur: akteurName, toast: rohToast, verf = null, antraege = null, qualis = null }) { const toast = useMemo(() => ehrlichToast(rohToast), [rohToast]);   // P1 24.12 : « ✓ » seulement quand le serveur a la saisie
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   // 01.10.2026 · QUI DÉCIDE A UN NOM (Wortlaut 260, n°159).
   //  Cette ligne déduisait l'acteur du PROFIL : « Administrator »,
@@ -472,7 +472,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <ZahlFeld className="inp" geld min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
-              <button className="btn-dark" onClick={() => anlegen(null)} {...(fixGros3An() && !form.titel.trim() && !form.pnr.trim() ? { disabled: true, title: tt("Titel oder Projekt-Nr angeben") } : {})}>{tt("Anlegen")}</button>
+              <WarteKnopf onClick={() => anlegen(null)} {...(fixGros3An() && !form.titel.trim() && !form.pnr.trim() ? { disabled: true, title: tt("Titel oder Projekt-Nr angeben") } : {})}>{tt("Anlegen")}</WarteKnopf>
             </div>
           </div>}
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
@@ -657,7 +657,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div></div>}
           </div>
         </div>
-      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
+      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={rohToast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={rohToast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
     </div>
   ); }
 
@@ -742,7 +742,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
-          {!modell && (() => {
+          {modell && auftragssumme(projekt) != null && <div className="kf-item-z pj-abstand"><span className="pa2-hinweis" data-testid="pj-auftragssumme">{tt("Auftragssumme (netto)")}: {euro(auftragssumme(projekt))}</span></div>}{!modell && (() => {
             // audit 11.11 — LE CADRE COMPTAIT LES AVENANTS DEUX FOIS : on passait
             // `stand.gesamt` (commande + Nachträge genehmigt) à `forecast`, qui
             // rajoute les Nachträge genehmigt. Budget 600 €, 1 450 € accordés,
@@ -757,9 +757,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 {f.erloesFehlt
                   /* AUD-D14-003 (04.11.2026) : sans Erlös, une marge négative n'est pas un fait. */
                   ? <span className="pa2-hinweis" data-anker="projekte.marge.nicht-messbar">
-                    {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
+                    <MargeAusRechnungen projekt={projekt} kostenCt={f.kostenGesamtCt} /></span>
                   : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                    {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>}
+                    {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>}{auftragssumme(projekt) != null && <span className="pa2-hinweis" data-testid="pj-auftragssumme">{tt("Auftragssumme (netto)")}: {euro(auftragssumme(projekt))}</span>}
                 {f.erloesMoeglichCt > 0 && !f.erloesFehlt &&   /* revue 11.11 (P-15) : sans Erlös, « möglich bis » non plus */
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
@@ -910,7 +910,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) }); }} /></label>
           </div>
         </div>
-      </section>{lnProjektBueroAn() && <ProjektLnModus projekt={projekt} darf={istAdmin(drole)} setzen={sollSetzen} />}{/* M9 (03.12) OF-1 : AUS = rien */}{auftragDatenAn() && <ProjektAuftrag key={"auftrag-" + projekt.id} projekt={projekt} darf={darfVertragsdaten(drole)} />}{/* C2 22.12 Konzept-Daten : Art des Auftrags + Vertragspriorität, clé planspiel:konzept_auftrag_daten_1222 (AUS = rien) */}
+      </section>{lnProjektBueroAn() && <ProjektLnModus projekt={projekt} darf={istAdmin(drole)} setzen={async (patch) => { const ok = await sollSetzen(patch); if (ok && toast) toast(tt("Gespeichert ✓")); return ok; }} />}{/* M9 (03.12) OF-1 : AUS = rien */}{auftragDatenAn() && <ProjektAuftrag key={"auftrag-" + projekt.id} projekt={projekt} darf={darfVertragsdaten(drole)} />}{/* C2 22.12 Konzept-Daten : Art des Auftrags + Vertragspriorität, clé planspiel:konzept_auftrag_daten_1222 (AUS = rien) */}
 
       {/* ---- ÉTAGE 2/3 : le tableau par période, dépliable ---- */}
       <section className="sec">
@@ -924,7 +924,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         </div>
         <div className="sec-b">
           {ist.korrigiert && <div className="fns pj-erkl">{tt(schalterAn(PN19_SCHALTER) ? "Das Ist wurde von Hand korrigiert — Budget, Kandidaten und die Perioden unten folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
-          {!perioden.length && <PlanNichtGelesen weeks={weeks} className="hint"><div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div></PlanNichtGelesen>}
+          {!perioden.length && <PlanNichtGelesen weeks={weeks} className="hint"><div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")} <SchrittZumPlan projekt={projekt} /></div></PlanNichtGelesen>}
           {!!perioden.length && <div className="table-scroll ts-karten">
             {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
                 LISTE DE LECTURE : sous 620 px chaque periode devient une carte
@@ -1045,7 +1045,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
-                  <button className="btn-dark" disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
+                  <WarteKnopf disabled={schalterAn(NACHTRAG_TRACKER_SCHALTER) && !!losPflicht(frei, projekt.lose)} title={schalterAn(NACHTRAG_TRACKER_SCHALTER) && losPflicht(frei, projekt.lose) ? tt(losPflicht(frei, projekt.lose)) : undefined} onClick={async () => {
                     try { const trackerAn = schalterAn(NACHTRAG_TRACKER_SCHALTER), losFehler = trackerAn ? losPflicht(frei, projekt.lose) : null; if (losFehler) throw new Error(tt(losFehler));   /* T51 W3 · E16 : AUS = la création d'aujourd'hui, sans Los */
                       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei", ...(trackerAn ? { ref: `lv:${frei.losId}` } : {}),
                         betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
@@ -1055,7 +1055,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
                         : tt("Nachtrag erfasst ✓"));
                     } catch (e) { toast && toast(e.message, "err"); }
-                  }}><LinienIcon name="waage" size={16} />{tt("Erfassen")}</button>
+                  }}><LinienIcon name="waage" size={16} />{tt("Erfassen")}</WarteKnopf>
                 </div>
               </div>}
           </div>}

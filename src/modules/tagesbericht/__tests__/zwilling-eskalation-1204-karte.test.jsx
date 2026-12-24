@@ -250,7 +250,7 @@ describe("④ règles pures", () => {
         if (z.ablaufId === "monatsabschluss_lohn" || z.ablaufId === "auslagen") expect(z.entwurf.wert, z.ablaufId).toEqual([{ palier: "erinnerung", nach_werktagen: 1 }]);
         expect(Object.isFrozen(z.entwurf.wert[0])).toBe(true);
       }
-      const z = l.liste.find((x) => x.ablaufId === "baustelle_vorbereiten");
+      const z = l.liste.find((x) => x.ablaufId === "baustelle_vorbereiten" && x.nr === 1);
       expect(eskalationZeile(z)).toContain("Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4");
     } finally { schalterLeserSetzen(null); }
   });

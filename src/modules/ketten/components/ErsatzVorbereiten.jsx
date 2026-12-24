@@ -37,7 +37,7 @@
 //  LE STATUT EST DANS SA PASTILLE, jamais dans un pictogramme de bouton (le
 //  « faux vert du pictogramme » a déjà coûté une revue).
 // ============================================================
-import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx"; import ErsatzWeiter, { GewaehltHier } from "./ErsatzWeiter1223.jsx";
+import KundeFrage from "./KundeFrage1224.jsx"; import { KUNDE } from "../naechster1224.js"; import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx"; import ErsatzWeiter, { GewaehltHier } from "./ErsatzWeiter1223.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { gleicherName } from "../../../lib/format.js";
 import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
@@ -78,9 +78,9 @@ const quelle = (q) => (q ? tt(QUELLE_WORT[q] || QUELLE_WORT.plan) : tt(QUELLE_UN
 export default function ErsatzVorbereiten({
   kontext = null, vorschau = null, kandidaten = null, kette = null, dossier = null,
   onErsatzWaehlen = null, onStart = null, onJa = null,
-  onSchrittAusfuehren = null, onSchrittZurueckziehen = null,
+  onSchrittAusfuehren = null, onSchrittZurueckziehen = null, onKunde = null,
   // 02.10.2026 · le titre de la chaîne montrée, quand ce n est pas l absence.
-  titel = null, weiter = null, laeuft = false,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
+  titel = null, weiter = null, laeuft = false, ns = false /* ketten:naechster_schritt_1224 */,   // A1 23.12 : un geste s'enregistre → les boutons se grisent (l'hôte ignorait le clic sans un mot)
 }) {
   const ktx = kontext && typeof kontext === "object" ? kontext : null;
   const schritte = (vorschau && Array.isArray(vorschau.schritte)) ? vorschau.schritte : [];
@@ -195,7 +195,7 @@ export default function ErsatzVorbereiten({
                   {/* LE NUMÉRO EST UNE DONNÉE, dans son propre élément. */}
                   <b className="kf-item-t">{s.nr} · {wort(SCHRITT_WORT, s.label)}</b>
                   <span className={"kf-chip " + (STAND_FARBE[stand] || "grau")}>
-                    {tt(STAND_WORT[stand] || stand)}
+                    {tt(ns && stand === "zu_genehmigen" && st.freigabe ? "freigegeben, noch nicht ausgeführt" : STAND_WORT[stand] || stand)}
                   </span>
                 </div>
                 <div className="kf-item-g">{wort(WIRKUNG_WORT, s.wirkung)}</div>
@@ -241,13 +241,14 @@ export default function ErsatzVorbereiten({
                 {/* LES GESTES. Aucun n'est posé sans son effet (S38), et
                     « Zurückziehen » n'apparaît que là où la porte est
                     réellement réversible (§10). */}
+                {s.code === KUNDE && kette ? <KundeFrage stand={st} planDa={(standVon("plan_ersetzen") || {}).stand === "erledigt"} laeuft={laeuft} onAntwort={ns ? null : onKunde} /> : null}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-                  {!!onJa && !(st && st.freigabe) && (
+                  {!!onJa && !(st && st.freigabe) && s.code !== KUNDE && (
                     <button className="btn-ghost sm" disabled={laeuft} onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
                   {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
-                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
+                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && s.code !== KUNDE && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
                     <button className="btn-ghost sm" disabled={laeuft} onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
@@ -318,7 +319,7 @@ export default function ErsatzVorbereiten({
           <div className="kf-item-h"><b className="kf-item-t">{tt(SCHIRM_WORT.stand)}</b></div>
           {["erledigt", "fehlgeschlagen", "blockiert", "zu_genehmigen"].map((st) => (
             <div key={st} className="kf-item-h">
-              <span className="kf-item-t">{tt(STAND_WORT[st])}</span>
+              <span className="kf-item-t">{tt(ns && st === "zu_genehmigen" ? "freigegeben, noch nicht ausgeführt" : STAND_WORT[st])}</span>
               <span className={"kf-chip " + (STAND_FARBE[st] || "grau")}>{zaehler[st].anzahl}</span>
             </div>))}
         </div>)}

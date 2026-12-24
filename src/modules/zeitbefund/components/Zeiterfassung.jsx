@@ -46,7 +46,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import Zeit
 // Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
-import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
+import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js"; import { VerlaufFrisch, dazu, istGefallen } from "../../verlauf/frisch.js";
 import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";   // P022-2
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
@@ -201,7 +201,7 @@ export default function Zeiterfassung({
   const [zelle, setZelle] = useState("");            // la case au clavier
   const [offen, setOffen] = useState("");            // la case dépliée
   const [historie, setHistorie] = useState("");      // la ligne dont on lit l'historique
-  const [verlauf, setVerlauf] = useState(null);      // null = pas encore lu
+  const [verlauf, setVerlauf] = useState(null); const [verlaufLiest, setVerlaufLiest] = useState(false), [verlaufTakt, setVerlaufTakt] = useState(0), verlaufNeuLesen = () => setVerlaufTakt((n) => n + 1);     // null = pas encore lu
   const [laeuft, setLaeuft] = useState(false);
   const [ruecknahmen, setRuecknahmen] = useState([]); // la pile d'annulation de la session
   const [meldung, setMeldung] = useState("");
@@ -313,10 +313,11 @@ export default function Zeiterfassung({
   useEffect(() => {
     if (!historie) return undefined;
     let vivant = true;
-    verlaufListe("zeitbefund").then((l) => { if (vivant) setVerlauf(l || []); })
-      .catch(() => { if (vivant) setVerlauf(null); });
+    setVerlaufLiest(true);
+    verlaufListe("zeitbefund").then((l) => { if (vivant) setVerlauf(istGefallen(l) ? null : l || []); })
+      .catch(() => { if (vivant) setVerlauf(null); }).finally(() => { if (vivant) setVerlaufLiest(false); });
     return () => { vivant = false; };
-  }, [historie]);
+  }, [historie, verlaufTakt]);
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
@@ -1048,7 +1049,7 @@ export default function Zeiterfassung({
       )}
 
       {historie ? (
-        <HistorieTafel zeile={zeileVon(historie)} verlauf={verlauf}
+        <HistorieTafel zeile={zeileVon(historie)} verlauf={verlauf} liest={verlaufLiest} onErneut={verlaufNeuLesen} onMehr={(z) => setVerlauf((l) => dazu(l || [], z))}
           onSchliessen={() => setHistorie("")} />
       ) : null}
 
@@ -1695,7 +1696,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = 
 //  Un panneau qui afficherait « aucune entrée » sur un journal illisible
 //  serait le n°450 une seconde fois.
 // ============================================================
-export function HistorieTafel({ zeile, verlauf, onSchliessen }) {
+export function HistorieTafel({ zeile, verlauf, onSchliessen, liest = false, onErneut = null, onMehr = null }) {
   const h = historieVon(zeile, verlauf);
   return (
     <aside className="card hoch ze-historie" data-anker="ze-historie-tafel"
@@ -1762,9 +1763,11 @@ export function HistorieTafel({ zeile, verlauf, onSchliessen }) {
             </ul>
           ) : <p className="ze-unbekannt">{tt("Keine Klärung auf dieser Zelle.")}</p>}
           <h4 className="ze-h4">{tt("Journal")}{!h.verlaufUnbekannt && h.verlauf.length ? <span className="ze-zahl"> ({h.verlauf.length})</span> : null}</h4>
-          {h.verlaufUnbekannt ? (
+          {onMehr && <VerlaufFrisch domaene="zeitbefund" liste={verlauf} gefallen={verlauf == null} bereit={!liest} neuLesen={onErneut} mehr={onMehr} />}
+          {h.verlaufUnbekannt && liest ? <p className="ze-unbekannt">{tt("Wird geladen …")}</p> : h.verlaufUnbekannt ? (
             <p className="ze-unbekannt" data-anker="ze-journal-ungemessen">
               {tt("Das Journal konnte nicht gelesen werden — nicht gemessen, nicht „keine“.")}
+              {onErneut && <> <button type="button" className="btn-ghost ze-mini" onClick={onErneut} title="">{tt("Erneut laden")}</button></>}
             </p>
           ) : h.verlauf.length ? (
             <ul className="ze-liste">

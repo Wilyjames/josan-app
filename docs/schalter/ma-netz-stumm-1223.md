@@ -18,3 +18,7 @@ Tunnel, chantier au bord de la couverture : le téléphone se croit en ligne, ma
 ## Ce que la clé ne change pas
 
 L'envoi, la file, les conflits, le bureau. Si le serveur refuse le message plus tard, l'app le dit comme aujourd'hui ; le texte n'est alors plus dans le champ.
+
+## 24.12 (A4) : « Unterwegs / Vor Ort / Feierabend » aussi
+Ces trois gestes passent par un autre chemin que les saisies : réseau muet, le bouton restait là, sans un mot. Maintenant, après 4 secondes, le geste est gardé avec son heure (« wartet auf Netz »), la ligne du haut le dit, et il repart de lui-même toutes les 15 secondes. Vu à 390 : `src/modules/antraege/checkinStatus.js`.
+Banc : `src/modules/antraege/__tests__/status-netz-stumm-1224.test.js`.

@@ -22,7 +22,7 @@
 //  normalise avant de comparer — une virgule corrigée n'est pas un
 //  changement de Schicht, un changement de fonction en est un.
 // ============================================================
-import { dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
+import { alsBerlin, dayDate, berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js"; import { zellEintrag, mitFicheEintrag } from "./zellnameFiche.js";   // CONF2-2 (21.11) ; M9 (01.12) F4 e2 : + berlinTag, berlinTagPlus, berlinInstant (hier : dayDate seul)
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { sKey, gehoertZu, alleSchichtenVonKern, leseLegacyConf, statusFuer, vergleicheSchnappschuss, wochenStatusKern } from "../../lib/schichtKern.js"; export { sKey, gehoertZu, leseLegacyConf, statusFuer, vergleicheSchnappschuss };   // L9 SCHICHT-KERN (21.12) : réexport à l'identique
 import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
@@ -98,9 +98,10 @@ export function schichtEnde(e, monday) {
   //  rien ne bouge les 363 autres jours.
   // ------------------------------------------------------------
   const en = new Date(d);
+  if (en.getHours() !== 0 && berlinTag(new Date(en.getTime() - 1)) !== berlinTag(en)) en.setHours(0, 0, 0, 0);   // MA-TELEFON 24.12 : téléphone à l'est de Berlin — « minuit à Berlin » y est 02:00 ; jamais vrai sur un appareil à l'heure de Berlin
   en.setMinutes(en.getMinutes() + b);
   if (a != null && b <= a) en.setDate(en.getDate() + 1); // franchit minuit
-  return en;
+  return alsBerlin(en);
 }
 /** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
  *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
@@ -174,6 +175,7 @@ export function wochenStatus(week, conf, conf2) { return wochenStatusKern(week, 
 //     (`stand`, planAm) postérieure au refus — la piste de C.
 //  Un refus avec empreinte suit la règle de PS-02 ci-dessus (statusFuer).
 // ------------------------------------------------------------
+const nochGefragt = (i, k) => { const r = (i && Array.isArray(i.r) && i.r) || []; return !r.length || r.some((x) => namensSchluessel(x[2] || x[1]) === k); };   // ligne de copie : [Funktion, gemeldet, abgerechnet als, …]
 function altesNeinNeuGefragt(week, e, E) {
   if (!E || (E.st !== "abgelehnt" && E.st !== "pendeln") || (E.v != null && E.snap) || !E.ts) return false;
   const b = (week.blocks || [])[e.block];
@@ -182,7 +184,7 @@ function altesNeinNeuGefragt(week, e, E) {
   const k = namensSchluessel(e.name);
   const kopie = kopieVon(D, k);
   if (kopie) {
-    if (kopie.am > E.ts) return true;
+    if (kopie.am > E.ts) return nochGefragt(kopie.i, k);   // 24.12.2026 : une copie qui le montre remplacé lui disait « tu n'y vas plus » ; revenu au plan (« Rückgängig »), son refus vaut toujours
     if (/^Abwesenheit \(/.test(E.grund || "")) return false;   // 23.12.2026 : krank ou en congé (abwesenheitAbgleichen) — une retouche du Kasten ne redemande rien à cette personne
     return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
   }
