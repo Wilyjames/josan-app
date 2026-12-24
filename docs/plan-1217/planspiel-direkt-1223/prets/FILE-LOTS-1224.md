@@ -146,6 +146,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - ae1525c4698 | c4/ma-geaendert-karte-1224 | Heute : « Geändert seit deiner Bestätigung » est dans le cadre comme les autres cartes, et un clic ouvre cette Schicht (vu à 360, 768, 1440) | — | —
 - fdd8318167f | c4/ma-checkin-uhrzeit-1224 | Check-in : « Vor Ort gemeldet » dit le jour et l'heure, 23.12.2026, 08:00 (vu à 360) | — | —
 - 7b8a2454a92 (contient la production e5acfea4572 et 08acdc77901 ; remplace c2e043351c1) | c4/ma-kleine-verlaeufe-1224 | Fahrzeug-Akte, Verlauf des LN, Historie der Zeiterfassung, « gültig ab » der Konditionen : en panne « nicht gelesen » et « Erneut laden », plus jamais « keine Einträge » ; vu à 1440 | — | —
+- 5a88c66025bb2095b6e6c2f6a9bd99b5f91d9303 | c4/ma3-beleg-sicher-1224 (sur e5acfea4572, h198 ; rien d'autre dedans) | Mitarbeiter : un Tankbeleg envoyé pendant une panne du serveur n'est plus perdu. Il reste sur le téléphone, l'écran le dit, et il part seul quand le serveur répond, même si l'app a été fermée ; plus de « Monat abgeschlossen » ni de refus à tort. Une photo qui attend part sous le compte qui l'a prise (téléphone partagé). Écran comme le 22.12. en dehors d'une panne (MA-3) | — | `tank:beleg_ausgang_1224` = an, avec le lot (éteinte, rien ne change et le Beleg reste perdu)
 
 ## Posés (production, heure de Berlin)
 | Heure | Version | Lot |
