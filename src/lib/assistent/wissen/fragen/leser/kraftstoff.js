@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : KRAFTSTOFF (fuel-f1 … fuel-f7). Les calculs sont ceux du Leitstand (belegFehlt, rueckzahlungsFaelle, kraftstoffProBaustelle, plausibilitaet).
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
-import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, rueckzahlungsFaelle, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js";
+import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js"; import { faelleHeute } from "../../../../../modules/kraftstoff/teilRueckforderung1224.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
@@ -37,7 +37,7 @@ export const KRAFTSTOFF = {
       const K = x.q.kraftstoff, { l, wo } = auswahl(x), drin = new Set(l.map((a) => a.id)), je = new Map(l.map((a) => [a.id, a]));
       const durch = ({ tag: w, bi, d, pi, name }) => { const r = ((K.durchfuehrung || {})[`${w}_${name}`] || {}).schichten; return !!(r && r[`b${bi}:t${d}:p${pi}`] && r[`b${bi}:t${d}:p${pi}`].status === "nicht_durchgefuehrt"); };
       const belege = l.filter((a) => belegFehlt(a, x.jetzt));
-      const neu = rueckzahlungsFaelle({ anfragen: l, weeks: x.weeks, rueckzahlungen: K.rueckzahlungen, durchfuehrungNicht: durch });
+      const neu = faelleHeute({ anfragen: l, weeks: x.weeks, rueckzahlungen: K.rueckzahlungen, durchfuehrungNicht: durch });
       const posten = [
         ...belege.map((a) => ({ a, was: `Tankbeleg${seit(x, a)}`, geld: false })),
         ...K.rueckzahlungen.filter((r) => r.status === "offen" && drin.has(r.anfrageId)).map((r) => ({ a: je.get(r.anfrageId), was: "Rückzahlung ist gefordert und offen", geld: true })),
