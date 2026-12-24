@@ -1033,3 +1033,23 @@ App c4/h98-naechste-1224 @ 02feb39159f, 1440, employé à 390. 15 personnes et m
 **Non fait** : Vorschuss et Krank en novembre, panne pendant la Freigabe et la clôture (fait par A5), 360 pour la Lohn, effet en argent des Nachträge d'octobre (mon octobre n'avait pas de photo de clôture), les 13 autres dépôts.
 **Limites du banc** : cloche dans l'ancien rangement (en production : tables) ; table du personnel complétée à la main pour deux personnes.
 - Banc : `scripts/planspiel-direkt-wege-1223/offener-stand.mjs` et `lohn-november/01.txt` et suivants.
+
+## 24.12.2026 · COMPTE-CLES § 4, les clés où le serveur agit seul (ma part : les quatre `zwilling:`)
+Tête c4/h98-naechste-1224 @ e95490ce4d8, app montée, données inventées. Partage avec A4 : lui les 27 premières, `server_lauf` et `abgleich_server` ; moi les 27 dernières.
+
+| Clé | Verdict | Ce que j'ai vu |
+|---|---|---|
+| `zwilling:vertretung_lauf_1223` | **PAS BON, santé** | Verwaltung absente : le QM lit le nom d'un examen médical dans sa cloche |
+| `zwilling:vorschlag_ja_1223` | **PAS BON sur la page de production** | « Ja, ausführen » n'y est pas pour une proposition ; la suite après le Ja est bonne |
+| `zwilling:unfall_alarm_1223` | BON côté serveur | une alarme à la Geschäftsführung, sans nom ni blessure ; compte GF désactivé : la Vertretung. Pas jouée depuis le téléphone |
+| `zwilling:selbst_aufraeumen_1223` | BON côté serveur | 34 tests sur 34 rejoués, retrait avec la raison, retour si le fait revient ; pas suivi dans l'app sur plusieurs jours |
+
+**vertretung_lauf, deux chemins.** (1) Le serveur copie « Dokument läuft ab » avec le nom de l'examen : `zwilling_glocke_geschuetzt` ne connaît pas Untersuchung, Arzt, Eignung, G25, AU, schwanger. (2) Plus ancien : l'app envoie la cloche au remplaçant (`zwilling:katalog_ueberall_1213`, `ueberall.js`), avec le nom de la personne ET de l'examen. Le QM n'a pas `personal.gesundheit_lesen` ; son écran Dokumente lui cache ces documents. Contre-essai, Verwaltung présente : rien au QM. Correction proposée : la catégorie du type décide, et la copie dit « Ein Nachweis läuft ab ».
+Petit : la cloche d'origine passe de « 1 offen » à « 5 offen », la copie garde l'ancien texte et ne sonne plus.
+
+**vorschlag_ja, page « Mein digitaler Zwilling » avec les clés de production** (`zwillingNeu/mein/Auftraege.jsx`) :
+- une proposition n'a que « Verwerfen » ; un ordre « nicht gelungen » n'a aucun bouton (ni « Noch einmal » ni « Verwerfen ») ;
+- **le Ja se demande à l'aveugle** : « Auftrag 1 — Der Zwilling hat dazu nichts weiter notiert — Ja, ausführen », alors que l'ordre vise « Prüfungsschein 100 SI ». Ailleurs, des numéros internes à la place des noms (« pa-ma-19 »). `zwilling:auftrag_klartext_1223` est allumée, mais ne sert que l'ancienne carte, où les noms sont justes.
+- Bon, sur l'ancienne carte : double clic, deux personnes en même temps, serveur coupé après le Ja : une seule exécution. Type utilisé entre-temps : refusé, rien d'effacé, mais la raison n'est pas dite.
+- Bon, sur la page neuve : la réponse finale se perd, l'app dit « Der Schritt ist gemacht, aber der Server hat das Ergebnis nicht bestätigt ».
+- Banc : `scripts/planspiel-direkt-wege-1223/server-allein/`.

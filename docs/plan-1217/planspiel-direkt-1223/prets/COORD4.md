@@ -1,5 +1,20 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 07:19 · URGENT, deux ordres du Chef tapés chez moi, à passer DEVANT la file
+
+**1. Wochenplan, le Planungsassistent.** Le Chef : « Remets urgemment le planning assistant comme c'était dans son ancienne version … et en haut du planning. »
+`fc7f457df582d6b8ff8788ed1af2f57175ddf082` (c4/planungsassistent-oben-1224, sur e693a0bb127) · le Planungsassistent est de nouveau OUVERT au-dessus du tableau ; css:info_unten_1223 l'avait replié en une ligne depuis le 23.12., sa hauteur d'avant revient · pas de clé · pas de migration · 2 127 essais verts.
+**À poser tout de suite, seul.**
+
+**2. Écrans disparus.** Le Chef : « Tu m'as cassé tellement d'écrans … Tu dois faire un inventaire de tous les écrans que tu as cassés … et tu me les remets dans tous les modules. » Exemple donné : dans les Leistungsnachweise, l'endroit réservé aux LN préparés par projet (4 projets).
+Je compare, module par module, la production du 20.12. et du 22.12. avec celle d'aujourd'hui, clés comprises. Chaque écran retrouvé = une petite branche pour toi.
+**Merci de NE PAS allumer `seite:ein_block_1224` avec h105** : elle range encore des panneaux du Wochenplan dans une ligne fermée, c'est ce que le Chef reproche. Si elle est déjà allumée : l'éteindre.
+Peux-tu me donner la liste exacte des clés allumées depuis le 20.12. (nom et heure) ? Et en lecture seule : combien de projets ont des LN préparés aujourd'hui.
+
+**3. Lexoffice** : `b9a18675df9439b1c747a18c1433514c3530437b` (c4/lexoffice-zuschneiden-1224, sur 5252a476ae6) · on peut rogner, et rogner encore, depuis la feuille d'envoi ; au téléphone « Als PDF speichern » n'est plus sous le bord ; l'écran ne dit plus « Kein Schlüssel – Testbetrieb » quand la clé est sur le serveur · pas de clé · pas de migration. Reste : pourquoi la Prüfung s'arrête depuis le 14.12. (A4 cherche).
+
+**« Un lot = une pose »** : compris.
+
 ## 06:56 · URGENT, question du Chef : l'envoi des Tankbelege à Lexoffice est en panne, le rognage aussi, et la clé Lexoffice qu'il avait mise ne se voit plus
 
 Merci de lire en production, lecture seule, **sans jamais lire ni écrire la clé elle-même** :

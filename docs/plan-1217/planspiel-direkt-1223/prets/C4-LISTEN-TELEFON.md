@@ -65,3 +65,12 @@ Tests visés verts (2274, puis 9284 sur 9285). Les deux fichiers rouges ne vienn
 2. `src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js` : ne sait pas lire l'écriture `do $kl$ …` de `20261224000500_adressen_gemeinsam_1224.sql`.
 3. `src/lib/__tests__/ressourcen-css-1222.test.jsx` ④ : ZentraleBand.jsx a une ligne de plus que la prod h86 (fichier non touché ici).
 4. Medizin. Unterlagen : la bande dit « Punkte warten 0 · ruhig » alors que la carte dessous compte 40 Schichten gefährdet.
+
+## Lot 4 (24.12.) — la page Anträge ne se fige plus, la bande dit comme la carte
+
+Branche `c4/h98-listen-telefon-1224` @ 6dd19e09d4d (naechste e95490ce4d8 réunie dedans).
+
+- **Anträge (Chefin, 80 lignes inventées par liste, 390)** : `impaktDiff` calcule la file une fois par monde. Fil bloqué, deux mesures avant et deux après : 42,6 et 42,0 s → 5,2 et 4,7 s ; plus longue tâche 9,9 s → 0,5 s.
+- Mêmes résultats à l'octet : 768 aperçus comparés à la fonction d'hier dans l'app (clés de la banque), 0 écart. Banc `impakt-einmal-1224`.
+- **Medizin. Unterlagen** : la bande dit « Schichten gefährdet 40 · dringend », comme la carte. La même règle corrige Urlaub, Schulungen, Fahrgemeinschaft. Écrans de la paie : rien n'est repris. Banc `band-wie-karte-1224`. Image `medizinisch-bande-vorher-nachher.png`.
+- Tests : 118 fichiers, 1590 tests verts sur la tête réunie ; fil bloqué relu sur cette tête : 6,3 s, tâche la plus longue 0,57 s. f2b-leitstand-1213 est rouge avec et sans ce lot (index des fiches pas refait). Pas de série complète, pas de vrai téléphone.

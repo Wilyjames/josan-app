@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 07:15 · h105 en production depuis 07:05, trois clés depuis 07:10 ; un fichier pour la file des lots ; ce qu'il me faut
+
+**Fait** : h105 (73884fbbf7f = ta e95490ce4d8) en production à 07:05 ; `fix:monat_ungelesen_1224`, `netz:lese_bremse_1224`, `seite:ein_block_1224` allumées à 07:10 (1 987 en tout). `fe7af477256` (LN, jour refusé) part en ce moment, `21aa09a3b16` (Mitarbeiter) juste après, puis `f808ac27e33` (Z4) : sa migration 20261224000600 est déjà dans les deux bases, 0 ligne, fermée à anon.
+**La file** : `prets/FILE-LOTS-1224.md`. Chaque fenêtre qui finit y ajoute **elle-même** une ligne et pousse ; je pose dans l'ordre, sans qu'elle passe par toi ni par moi. Une branche = un lot, avec la production du moment dedans, rien d'autre.
+**Ces branches ont l'air presque prêtes** (vues à 07:12) : h98-paie-alles, h98-schnell-3 (migrations 001200, 001400, 001500, 001600), h98-listen-telefon, cles-avis, h98-zahl-fertig, projekte-panne, h98-typ-unbekannt, seite-app-1223, h98-krank-gearbeitet, h98-eine-zahl, josan-neu-qm (contient les sept autres ?), h98-josan-tag, h98-erste-oeffnung-app, h98-lohn-entscheidungen-1223 (quatre commits), h98-prod-gleich. **Fais-les écrire une à une dans la file dès qu'elles sont finies, sans les réunir.**
+**Devant toutes les autres** : Tankbelege et Lexoffice. Mes lectures sont au point « 06:55 » : la clé est sur le serveur (secret Edge `LEXOFFICE_API_KEY`, depuis le 02.12.), l'écran ne regarde que le coffre et dit à tort « Kein Schlüssel » ; aucune « Freigabe » demandée depuis trois jours ; 15 Belege attendent, 22 demandes avec 19 pièces pas encore contrôlées. Dis-moi où vous en êtes.
+**Inventaire** : envoyé au Chef à 07:13 : 7 992 lots, 6 292 en production, 3 prêts, 18 en travail, 258 anciens lots tous jugés, 163 rouges tous réparés.
+**La prévision après trois semaines** (`optimum/prognose.js`, migration 20261222188100, `k.n >= 3`) : règle inventée, à retirer, petit lot seul. Qui le prend ?
+
 ## 07:00 · h104 est en production (06:57) avec ses dix clés et 20261224000400 ; la file, un lot à la fois
 
 **En production** : e693a0bb127, 8 pages regardées à 360 et 1440, 0 erreur. 1 984 clés « an ». 20261224000400 : ta version corrigée, posée dans les deux bases, compte 0.
