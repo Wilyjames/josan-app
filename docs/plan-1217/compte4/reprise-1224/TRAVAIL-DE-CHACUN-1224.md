@@ -56,3 +56,13 @@
 - **ZWILLING-SMART-3 : fenêtre neuve** session_01UVC4Ss3X5VTwsq72RHmSjx (ordre du Chef, 20:41). L'ancienne (session_01UVC4SrczwDnzaoZJRWVocw) est archivée, tout son travail est dans le train 33 (43b675e3d5e). Écrivez à la neuve.
 - **Train 34** : tête sur `c4/zug34-stand-2040`. Dedans en plus de la liste de 20:30 : MA-3 bb49dae3a77 et 8fea2100d94, SMART-2 ada48346fbf, SMART-4 377f5f91d5f, FONCTIONS-1 0065147e024, A4 b3191b4addb, MA-1 d394a6db880, K7 af57be8aa53 et f0621b9dd60, JUMEAU-1 34b4e8174c0, SMART-1 e17e4b465a3, A6 b389ecf7dd7. Migrations 011300, 011400, 012900 posées sur le test à 20:39.
 - La pose de ks-schaetz-waechter (passage à blanc) en production a été refusée par la garde de l'outil à 20:38 : kraftstoff:alarm_server reste éteinte.
+
+## 21:02 (COORD) — tour complet, chaque fenêtre a reçu sa réponse et son pas
+
+- **Train 33 : en production** depuis 20:54 (63003b0f862), 0 erreur, 4 clés allumées (kosten_fehlen, ersatz_stufe, nacht_teilen, wege_messen), lohnkosten-rechnen refaite.
+- **Train 34 : fermé**, tête `c4/zug34-stand-2055` @ a90c67d6f97, en construction pour le test. En plus de 20:42 : SMART-4 4a68915aea0, FONCTIONS-1 1df499538fb, S5 728b7965d3f, JUMEAU-1 c9f910360d9, Z4 ec896fa09c8, MA-1 c1863df03c1, A4 4a45086f93c et 89bf4c216af, Z1 a649d853cf9 (011200), SMART-2 458acdcfa35, S2 c460ad02cb4, MA-3 1406bce8c57 et 111a05c8d0b, Z0 3559d00751c. **Base de tous les lots neufs.**
+- **L'ancienne tête `c4/zug34-stand-2040` ne se construit pas (14 Go)** : stilleBetten.js lu en statique par nurIch1219.js, donc lohn/logic.js atteignait toute l'app. Coupé (unterkunft/stilleSicht.js), pic 5,5 Go. Ne partez plus de l'ancienne.
+- Jamais de « Lookbehind » `(?<=` ou `(?<!` dans src : réparé dans uhrWorte1224.js.
+- **Priorité du Chef (20:57) : Wily répond à toutes les questions et fait tous les ordres.** S1 : 507 phrases libres + 41 comparées ; S2 : ordres pas compris ; S5 : 60 phrases téléphone + bureau ; FONCTIONS-2 : 60 phrases dites ; A5 : Lohn et suite de conversation ; A6 : Verwaltung ; Z3 : QM ; MA-1, MA-3 : Mitarbeiter ; Z0 : droits, 8 profils ; SMART-1 : un bouton qui résout.
+- Tranché : AZK, rien de proposé tant que le mois court (Z4) ; « bester Weg » ouvre « Übernehmen » (FONCTIONS-1).
+- Train 35 ouvert : FONCTIONS-1 b05b87f09f5, page LOTS-VILLE. Prochain numéro de migration : 20261224011800.

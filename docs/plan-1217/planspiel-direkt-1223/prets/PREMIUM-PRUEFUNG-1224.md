@@ -77,6 +77,8 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, 81055a5ffb9 | **pas encore** | une pastille par compte et par ligne : trop long avec vingt comptes | corrections données à JUMEAU-3 ; sombre et 360 à voir |
 | Saisie des coûts qui manquent (`statistik:kosten_eintragen_1224`) | FONCTIONS-1, 4c7c618d780 | **oui** pour la forme, 390 clair et sombre | deux nombres différents sur le même écran (12 et 13 Artikel) | à égaliser avant la clé |
 | « Ein Ziel, drei Pläne », ligne de différence | SMART-4, f65e936adf0 | **oui**, 390 clair et sombre | bouton à 44 px, « 90 km » sans coupure (petit) | peut partir |
+| Personne retirée, jour copié (16), « Schicht absagen » (17) | SMART-2, 458acdcfa35 | **oui**, 390 clair et sombre | | peut partir |
+| « Rückmeldung abgelehnt » (17) | SMART-2, 458acdcfa35 | **pas encore** | le bouton long élargit la carte, « ✕ » coupés à droite | corrections données |
 <!-- /Telefon -->
 
 <!-- Büro -->

@@ -173,7 +173,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 (voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 
-| 20261224010700 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
+| 20261224011500 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
 
 (voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 
