@@ -188,7 +188,13 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     { const ist = sch["C1.b"]["state:antraege"];
       const motiv = (ist.spec.ohne || []).filter((r) => r && r.motiv1117);
       expect(motiv.map((r) => [r.wenn && r.wenn.typ, r.recht, r.durch])).toEqual([["urlaub", "antraege.motiv_urlaub", "state:antraege"], ["gespraech", "antraege.motiv_sonstige", "state:antraege"], ["sonstige", "antraege.motiv_sonstige", "state:antraege"]]);
-      const ohneMotiv = { ...ist, spec: { ...ist.spec, ohne: ist.spec.ohne.filter((r) => !(r && r.motiv1117)) } };
+      // 20261223520000 (A3-PERSONAL, 23.12.) cache APRÈS le Stichtag treize champs de plus d'une Krankmeldung d'autrui : nommés mot pour mot,
+      // au bout de la règle, et rien d'autre. Le Rückweg ne les rouvre pas.
+      const RESTFELDER_1223 = [["antragGrund"], ["entscheidGrund"], ["zurueckGrund"], ["aenderung", "grund"], ["aenderung", "entscheidGrund"], ["kommentar"], ["begruendung"], ["text"], ["thema"], ["notiz"],
+        ["dateien"], ["rueckfrage"], ["antwort"]].map((x) => ["*fremd", ...x]);
+      const krank = ist.spec.ohne.filter((r) => r && r.wenn && r.wenn.typ === "krank" && r.durch === "state:antraege"); expect(krank.length).toBe(1);
+      expect(krank[0].pfade.slice(-RESTFELDER_1223.length)).toEqual(RESTFELDER_1223);
+      const ohneMotiv = { ...ist, spec: { ...ist.spec, ohne: ist.spec.ohne.filter((r) => !(r && r.motiv1117)).map((r) => (r === krank[0] ? { ...r, pfade: r.pfade.slice(0, -RESTFELDER_1223.length) } : r)) } };
       expect(["state:antraege", ohneDispo(ohneMotiv)]).toEqual(["state:antraege", W.S27.schalter["C1.b"]["state:antraege"]]); }
     for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : k === "state:fuelreq" ? "(20261111422100)" : "LOT L 11.11.2026");
     // A.mig (train 32) : la note ne suffit pas — lot L n'ajoute QUE la part « ma » (statut seul) et sa clé d'interrupteur ;
