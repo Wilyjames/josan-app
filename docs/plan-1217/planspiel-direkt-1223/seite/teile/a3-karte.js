@@ -26,9 +26,9 @@ const KOPFZ = document.querySelector('header');
 const UMLAND_X = 2600, randlos = (mx, breit) => Math.max(mx, breit - mx) / UMLAND_X;
 const lageMass = () => {
   const w = $('szene').clientWidth, h = $('szene').clientHeight, kl = w < 620, v = !!S.voll, flach = v && h < 520, p = v && !S.blp && VOLL.offen() ? $('seite') : null, rechts = p && p.offsetWidth < w * .8 ? p.offsetWidth + 24 : 0, blatt = S.blp || (p && !rechts ? p.offsetHeight : 0);   /* S.blp: Telefon, blatt.js */
-  const mv = v && document.getElementById('motoren'), ob = v ? KOPFZ.offsetHeight + (mv ? mv.offsetHeight : 0) : 0, oben = ob + (S.blp ? 62 : kl ? (v ? 112 : 46) : flach ? 24 : v ? 64 : 76), unten = blatt ? blatt + 14 + ($('zeit').offsetHeight ? $('zeit').offsetHeight + 8 : 0) : kl ? 82 : flach ? 76 : 102, f = w - rechts;
+  const mv = v && document.getElementById('motoren'), ob = v ? KOPFZ.offsetHeight + (mv ? mv.offsetHeight : 0) : 0, oben = ob + (S.blp ? RUHE.oben() : kl ? (v ? 112 : 46) : flach ? 24 : v ? 64 : 76), unten = blatt ? blatt + 14 + ($('zeit').offsetHeight ? $('zeit').offsetHeight + 8 : 0) : kl ? 82 : flach ? 76 : 102, f = w - rechts;
   const m = kl ? KARTE_T : KARTE, rand = kl ? 0 : 124, luft = S.blp && h - oben - unten - 34 > f / KARTE_T.b * KARTE_T.h ? 34 : 0 /* Telefon: Platz für die Meldung, solange die Stadt dafür nicht kleiner wird */, frei = Math.max(120, h - oben - unten - luft);
-  return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten - luft) / 2, k: Math.max(.08, randlos(f / 2, w), Math.min((f - rand) / m.b, frei / m.h)) };
+  return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten - luft) / 2, k: Math.max(.08, randlos(f / 2, w), Math.min((f - rand) / m.b, frei / m.h) * RUHE.karte()) };
 };
 /* Wie weit man die Karte ziehen kann: bis zum Rand der Stadt und ein Stück ins Umland */
 const lageGrenze = ({ mx, my, w, rechts }) => [Math.max(0, Math.min(Math.max(0, 1300 * S.scale - mx) + 60, UMLAND_X * (S.scale - randlos(mx, w + rechts)))), Math.max(0, 860 * S.scale - my) + 60];
@@ -121,6 +121,7 @@ function schilder(w, h, kl, M = lageMass()) {
   for (const k of keys) {
     const o = O[k], X0 = S.ox + o.x * S.scale, Y0 = S.oy + o.y * S.scale; if (X0 < -40 || X0 > w + 40 || Y0 < -80 || Y0 > h + 80) continue; if (n > (kl ? 60 : 130)) break;
     const st = /^g\d$/.test(k), bed = k.startsWith('bed.'), mod = o.art === 'modul', ma = o.art === 'person', bau = o.art === 'baustelle', hot = k === fokus || k === zi, nr = st ? +k[1] : 0; if (tel && !hot && !st && !wichtig.has(k) && !TEL_NAME.includes(k) && !TEL_ZEICHEN.has(k) && k !== fb) continue; if (!S.eb.alle && !hot && !st && RANG.indexOf(k) > 14) continue; if (st && !S.eb.kette) continue; if (k === 'bs' && (weit > .82 || fb || zi.startsWith('bs.') || fokus.startsWith('bs.'))) continue;
+    if (RUHE.weg(k, { hot, dein: k === dein, rot: st && nr === z.n && z.a === '!', steht: !!zahlHaus[k] })) continue;   /* ruhe.js, ruhe-telefon.js */
     let c = hot ? (k === fokus ? Z.c : C.gelb) : o.f, zus = '', rotp = 0; const dran = k === org; if (dran && !hot) c = MODI[S.modus][2];
     if (st) { const d = durch(nr - 1), a = d / GES, ng = nr === 3 && (S.live || S.modus === 1) ? 0 : ungelesen(nr - 1); /* nicht gelesen ist kein 0 */ zus = ng && !d ? (ng < GES ? ng + ' von ' + GES + ' Schichten ' : '') + NGW : d + ' von ' + GES + ' Schichten'; c = a > .94 ? C.mint : a > 0 ? C.gelb : '#8fa9bb'; if (nr === z.n && z.a === '!') c = C.rot; }
     if (bed) { const v = Z.b[k.slice(4)], r = DATEN.bruecke[k.slice(4)].r; c = v ? TC[v] : r[1].length ? C.gelb : r[2].length ? C.mint : C.soft; if (r[1].length) zus = zahl(r[1].length, 'Schicht wartet', 'Schichten warten'); }

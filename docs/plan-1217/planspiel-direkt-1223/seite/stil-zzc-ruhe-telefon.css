@@ -1,0 +1,56 @@
+/* ---- RUHE am Telefon (24.12.2026, Schalter zwilling:ruhe_1224): Stadt oben, ein Blatt mit drei Höhen, eine Suche ----
+   Gilt nur mit html.ruhe (ruhe.js). Gegenstück: ruhe-telefon.js, blatt.js. Maße und Farben aus stil-zz0-grund.css. */
+#ruheSuche{display:none}
+@media(max-width:950px){
+/* Kopf: Tour und Legende stehen in „Mehr“ */
+html.ruhe #rahmen .rechts>.tour:not(.an),html.ruhe #rahmen .rechts>.legk{display:none}
+/* Die neun Fragen: ein Punkt, ein Wort. Zahl und Satz liest die Stimme, und die Ansicht zeigt sie */
+html.ruhe #rahmen>#motoren .mvz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.ruhe #rahmen #zurApp{min-width:44px;justify-content:center}
+html.ruhe #rahmen>#motoren button{height:44px;min-height:44px;padding:0 9px;gap:0;min-width:44px;justify-content:center}
+html.ruhe #rahmen>#motoren .mvn b{font-size:13px}
+/* Auf der Stadt: keine Blase, keine Einladung, keine Zahl, die schon im Blatt steht */
+html.ruhe #rahmen #meldung,html.ruhe #rahmen.voll.tafel #meldung,html.ruhe #rahmen #folgK,html.ruhe #rgEin{display:none!important}
+html.ruhe #rahmen[data-modus="0"] #werte{display:none}
+html.ruhe #rahmen[data-modus="0"]:not(.rzeit) #zeit{display:none}
+html.ruhe #rahmen #werkzeug :is([data-do=suche],[data-do=ebenen],[data-do=voll]){display:none}
+html.ruhe #rahmen #werkzeug,html.ruhe #rahmen.voll #werkzeug{flex-direction:column;right:var(--a2)}
+html.ruhe #rahmen[data-modus="0"] #werkzeug,html.ruhe #rahmen.voll[data-modus="0"] #werkzeug{top:calc(var(--ob,0px) + var(--a2))}
+html.ruhe #rahmen #werkzeug button{background:#0b1724cc;border:1px solid var(--haar)}
+html.ruhe #rahmen #werkzeug [data-do=mitte]{order:2;margin-top:var(--a2)}html.ruhe #rahmen:not(.rnah) #werkzeug [data-do=mitte]{display:none}
+html.ruhe #rahmen[data-modus="0"]:not(.rnah) #schilder :is(.wl,.wls):not(.jz){display:none}
+html.ruhe #ebAn{display:none}   /* steht in „Mehr“ */
+/* Ein Ort auf der Karte: der Finger trifft 44 Punkte, auch wenn das Zeichen klein ist */
+html.ruhe #rahmen #schilder .s:before{content:"";padding:0;background:none;position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+html.ruhe #rahmen #zband.direkt :is(.dwas,.dda){top:calc(var(--ob) + var(--a2))}
+}
+@media(max-width:950px) and (min-height:521px){
+/* Das Blatt: Griff, Suche, dann die Tafel */
+html.ruhe #rahmen #griff,html.ruhe #rahmen[data-blatt=zeile] #griff{height:20px;padding:0;flex-direction:row;justify-content:center;gap:0}
+html.ruhe #rahmen #griff:after{inset:-14px 0 0}
+html.ruhe #rahmen[data-blatt=zeile] #griff span{display:none}
+html.ruhe #ruheSuche{display:flex;position:sticky;top:20px;z-index:8;align-items:center;gap:var(--a1);padding:0 var(--rand) var(--a2);background:var(--p1)}
+html.ruhe #ruheSuche .rsuch{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:0;border-radius:var(--r2);background:var(--p2);color:var(--txt2);font-size:15px;font-weight:450;justify-content:flex-start;text-align:left}
+html.ruhe #ruheSuche .rsuch .ico{width:18px;height:18px;flex:none}
+html.ruhe #ruheSuche .rsuch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.ruhe #ruheSuche .rmik{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}
+html.ruhe #ruheSuche .ico{width:20px;height:20px}
+html.ruhe #rahmen #tafelR{min-height:calc(100% - 72px)}
+html.ruhe #rahmen[data-blatt=zeile] #tafelR{visibility:visible}
+html.ruhe #rahmen[data-blatt=zeile] #tafelR .tun>*,html.ruhe #rahmen[data-blatt=zeile] #tafelR .uebkopf>.uebeins,html.ruhe #rahmen[data-blatt=zeile] #tafelR .uebkopf>.uebbar{display:none}
+/* Höhe „Fall“: ein Satz, der Balken, der dringendste Fall, ein voller Knopf */
+html.ruhe #rahmen #tafelR .uebkopf{display:flex;flex-direction:column;padding-top:var(--a1)}
+html.ruhe #rahmen #tafelR .uebkopf>.chip{display:none}
+html.ruhe #rahmen #tafelR .uebkopf>h2{margin:0;font-size:20px;line-height:26px;letter-spacing:-.2px}
+html.ruhe #rahmen #tafelR .uebkopf>.uebbar{order:1;margin:var(--a3) 0 0;height:4px}
+html.ruhe #rahmen #tafelR .uebkopf>.uebeins{order:2;margin:var(--a2) 0 0}
+html.ruhe #rahmen #tafelR .uebkopf>:not(h2,.chip,.uebbar,.uebeins){order:3}
+html.ruhe #rahmen:not([data-blatt=gross]) #tafelR .uebkopf>.uebd3{display:none}
+html.ruhe #rahmen:not([data-blatt=gross]) #tafelR .uebers>:not(.uebkopf,.tun){visibility:hidden}
+}
+@media(max-width:379px) and (min-height:521px){html.ruhe #rahmen #tafelR .uebkopf>h2{font-size:18px;line-height:24px}}
+/* Das Fenster der Suche und „Mehr“ */
+html.ruhe #fenster .rfeld{display:flex;gap:var(--a2);align-items:center}html.ruhe #fenster .rfeld #suche{flex:1;min-width:0;margin:0}
+html.ruhe #fenster .rfeld .rmik{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--r2);background:var(--p2);color:var(--mint)}html.ruhe #fenster .rfeld .rmik .ico{width:20px;height:20px}
+html.ruhe #ruheHoert{margin:var(--a2) 0 0;font-size:14px;line-height:20px;color:var(--mint)}html.ruhe #josanSagt:empty{display:none}
+html.ruhe #ruheMehr .ico,html.ruhe .rmik .ico{stroke-linecap:round}html.ruhe #ruheMehr .ico{stroke-width:3}

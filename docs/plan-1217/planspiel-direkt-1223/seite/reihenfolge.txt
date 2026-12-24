@@ -15,6 +15,7 @@ echt.js
 klar.js
 lage.js
 teile/a1-grund.js
+ruhe.js
 stand.js
 teile/a2-szene.js
 teile/a3-karte.js
@@ -131,6 +132,7 @@ von-der-app.js
 auffaellig.js
 bisherige.js
 kurz.js
+ruhe-telefon.js
 blatt.js
 drehen.js
 rundgang.js
