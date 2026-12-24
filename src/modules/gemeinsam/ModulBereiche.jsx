@@ -28,11 +28,6 @@ export function aktivZeigen(leiste, wahl = ".mod-bereich.an") {   // MA-TELEFON 
   leiste.scrollLeft += (b.left - l.left) - (l.width - b.width) / 2;
 }
 
-/** La même chose pour une rangée d'onglets d'un module (`role="tab"`, classe « on ») : l'onglet ouvert est ramené dans le cadre. */
-export function useReiterSichtbar(wahl, offen) {
-  useEffect(() => { const t = setTimeout(() => aktivZeigen(document.querySelector(wahl), "[role=tab].on"), 60); return () => clearTimeout(t); }, [wahl, offen]);
-}
-
 export default function ModulBereiche({ bereiche = [], aktiv, zahlen = {}, zahlReiter = null, da = () => true, onWahl, reiterLabel = {}, anker = "modul" }) {
   const leisteRef = useRef(null);
   useEffect(() => {
