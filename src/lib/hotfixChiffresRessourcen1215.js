@@ -59,13 +59,13 @@ export function kraftstoffKachel1215(u, w) {
 // ------------------------------------------------------------ R2 · Deckung je KW (VorausblickPremium.jsx)
 /** Le mot du chiffre fort et du pied de la tuile Deckung : `alt` (« Posten fehlen ») sous AUS. */
 export function deckungWort1215(n, alt) {
-  try { return ressourcenAn() ? "Posten ohne sichere Person" : alt; } catch { return alt; }
+  try { return ressourcenAn() ? "Posten noch nicht sicher besetzt" : alt; } catch { return alt; }
 }
-/** Le pied de la tuile Deckung : la même unité que la Machbarkeit (« ohne sichere Person »), sous AUS `alt`. */
+/** Le pied de la tuile Deckung : la même unité que la Machbarkeit (« noch nicht sicher besetzt »), sous AUS `alt`. */
 export function deckungFuss1215(w, alt) {
   try {
     if (!ressourcenAn() || !w || !(w.defizit > 0)) return alt;
-    return [`Posten ohne sichere Person · Bedarf ${w.bedarf} Posten`, (w.funktionen || []).slice(0, 2).map((f) => f.funktion).join(", ")].filter(Boolean).join(" · ");
+    return [`Posten noch nicht sicher besetzt · Bedarf ${w.bedarf} Posten`, (w.funktionen || []).slice(0, 2).map((f) => f.funktion).join(", ")].filter(Boolean).join(" · ");
   } catch { return alt; }
 }
 

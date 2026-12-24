@@ -27,9 +27,11 @@ export const GESTEN = Object.freeze({
   /** Rückmeldung erfassen : si la personne REFUSE sa semaine, elle manque à chacune de ses Schichten encore ouvertes (un événement par jour). */
   bestaetigung({ einsaetze } = {}) {
     const l = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => e && txt(e.status) !== "Storniert"), wer = [...new Set(l.map((e) => txt(e.name)).filter(Boolean))];
-    const id = wer.length === 1 ? personId({ maId: l[0].maId, name: wer[0] }) : "", tage = [...new Set(l.map(einsatzTag).filter(Boolean))].sort();
-    if (!id || !tage.length) return null;
-    return { ereignisse: tage.map((t) => ({ art: "ausfall", personId: id, von: t, bis: t })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
+    const id = wer.length === 1 ? personId({ maId: l[0].maId, name: wer[0] }) : "";
+    // l'Einsatz de l'écran porte sa semaine (week.tag) et son jour (0 = lundi), pas de date : rechnen.js#mitZelle la lit dans la semaine chargée
+    const tage = new Map(); for (const e of l) { const d = einsatzTag(e), z = !d && txt(e.weekTag) && Number.isInteger(e.tag) && e.tag >= 0 && e.tag <= 6 ? { woche: txt(e.weekTag), tag: e.tag } : null; if (d) tage.set(d, { von: d, bis: d }); else if (z) tage.set(`${z.woche}|${z.tag}`, { zelle: z }); }
+    if (!id || !tage.size) return null;
+    return { ereignisse: [...tage.keys()].sort().map((k) => ({ art: "ausfall", personId: id, ...tage.get(k) })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
   },
   /** Fuhrpark · ein Fahrzeug geht in die Werkstatt oder wird stillgelegt : il manque à partir d'aujourd'hui (ou de `von`), comme une panne. */
   fahrzeug_aus({ fahrzeugId, kennzeichen = "", von = "", bis = "" } = {}) {

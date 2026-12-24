@@ -11,7 +11,8 @@ import { abteilungIn } from "./koordination.js";
 const MSGS = { view: "msgs" };
 const autor = (m) => (txt(m.rolle) ? DROLE_LABEL[m.rolle] || "Büro" : txt(m.von).includes("@") ? "Büro" : txt(m.von) || "ohne Namen");
 /** « seit 5 Stunden » : le nombre dit, sinon une heure. */
-const stundenIn = (text) => { const m = /(\d{1,3})\s*(?:std|stunden?|heures?|h\b|hours?|saat|godzin|ore\b)/i.exec(txt(text)); return m ? Math.max(1, +m[1]) : 1; };
+const ZAHLWORT = { zwei: 2, drei: 3, vier: 4, funf: 5, fuenf: 5, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, "zwölf": 12, zwolf: 12, zwoelf: 12 };   // Z0 24.12 : « seit zwei Stunden » wurde als eine Stunde gelesen
+const stundenIn = (text) => { const m = /(\d{1,3})\s*(?:std|stunden?|heures?|h\b|hours?|saat|godzin|ore\b)/i.exec(txt(text)); if (m) return Math.max(1, +m[1]); const w = /\b(zwei|drei|vier|f(?:ü|ue|u)nf|sechs|sieben|acht|neun|zehn|elf|zw(?:ö|oe|o)lf)\s+stunden\b/i.exec(txt(text)); return w ? ZAHLWORT[w[1].toLowerCase()] || 1 : 1; };
 const wartezeit = (min) => (min >= 2880 ? `${Math.floor(min / 1440)} Tagen` : min >= 120 ? `${Math.floor(min / 60)} Stunden` : "einer Stunde");
 
 export const KOMMUNIKATION = {
@@ -31,13 +32,15 @@ export const KOMMUNIKATION = {
     },
   },
   "kom-f2": {
-    titel: "Unbeantwortete Nachrichten", quelle: "Postfächer der Abteilungen, die dein Profil lesen darf", braucht: ["chatFaeden"],
+    titel: "Unbeantwortete Nachrichten", quelle: "Postfächer der Abteilungen, die dein Profil lesen darf, und Mitarbeiter-Nachrichten", braucht: ["chatFaeden"], gern: ["maNachrichten"],
     leser(x) {
       const { faeden, abteilungen } = x.q.chatFaeden, ab = abteilungIn(x.f.text), h = stundenIn(x.f.text), ms = x.jetzt.getTime();
-      if (!liste(abteilungen).length) return { gemessen: false, recht: true, kopf: "Dein Profil hat kein eigenes Postfach für Mitarbeiter.", zeilen: [], ziel: MSGS };
-      const l = liste(faeden).filter((f) => !f.archiviert && !f.vomBuero && (!ab || f.abteilungId === ab.id) && (!x.f.person || istPerson(x, f.wer, f.maId)))
+      // Z0 24.12 : die Mitarbeiter-Nachrichten (state:msgs), die das Büro noch nicht gelesen hat, zählen mit : « Jetzt erledigen » zählte 3, Wily sagte « keine ». Nach einer Abteilung gefragt : nur ihr Postfach.
+      const post = ab ? [] : liste(x.q.maNachrichten).map((m) => ({ wer: m.wer, maId: m.maId, abteilung: "das Büro (Mitarbeiter-Nachrichten)", letzteTs: m.letzteTs }));
+      if (!liste(abteilungen).length && !post.length) return { gemessen: false, recht: true, kopf: "Dein Profil hat kein eigenes Postfach für Mitarbeiter.", zeilen: [], ziel: MSGS };
+      const l = [...liste(faeden).filter((f) => !f.archiviert && !f.vomBuero && (!ab || f.abteilungId === ab.id)), ...post].filter((f) => !x.f.person || istPerson(x, f.wer, f.maId))
         .map((f) => ({ ...f, min: (ms - Date.parse(f.letzteTs)) / 60000 })).filter((f) => f.min >= h * 60).sort((a, b) => b.min - a.min);
-      const grenze = "Gezählt ist jede letzte Nachricht eines Mitarbeiters ohne Antwort danach, auch wenn sie keine Frage ist.", wo = ab ? ` an ${ab.label}` : "";
+      const grenze = `Gezählt ist jede letzte Nachricht eines Mitarbeiters ohne Antwort danach, auch wenn sie keine Frage ist.${x.q.maNachrichten == null && !ab ? " Die Mitarbeiter-Nachrichten sind nicht gelesen." : " Bei den Mitarbeiter-Nachrichten zählt, was das Büro noch nicht gelesen hat."}`, wo = ab ? ` an ${ab.label}` : "";
       if (!l.length) return satz(`Keine Nachricht${wo} wartet seit mehr als ${wartezeit(h * 60)} auf Antwort.`, [], { ziel: MSGS, grenze });
       return satz(`${zahlWort(l.length, "Nachricht wartet", "Nachrichten warten")}${wo} seit mehr als ${wartezeit(h * 60)} auf Antwort, die älteste seit ${wartezeit(l[0].min)}.`,
         l.map((f) => ({ text: `${txt(f.wer)} an ${txt(f.abteilung)}: seit ${zeitpunkt(f.letzteTs)}`, ziel: MSGS })), { ziel: MSGS, grenze });

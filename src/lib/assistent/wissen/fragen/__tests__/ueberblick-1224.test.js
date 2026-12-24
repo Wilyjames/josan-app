@@ -22,7 +22,7 @@ describe("Genug Leute, noch ein Auftrag (plan-f29)", () => {
   jede("chefin", [
     ["Haben wir nächste Woche genug Leute?", "plan-f29", "KW 52 (21.12.2026 bis 27.12.2026): Ja, an jedem Tag ist mindestens 1 Person noch frei."],
     ["Können wir nächste Woche noch einen Auftrag annehmen?", "plan-f29", "KW 52"],
-    ["Können wir am Freitag noch einen Auftrag annehmen?", "plan-f29", "Freitag, 18.12.2026: Ja, 2 Personen sind noch frei."],
+    ["Können wir am Freitag noch einen Auftrag annehmen?", "plan-f29", "Freitag, 18.12.2026: Ja, 1 Person ist noch frei, die offenen Posten schon abgezogen."],
     ["Reichen unsere Leute nächste Woche?", "plan-f29", "KW 52"],
     ["Haben wir am Montag genug Sakras?", "plan-f29", "Montag, 21.12.2026: Ja, 1 Person mit 150 SA ist noch frei."],
     ["Haben wir morgen genug Leute?", "plan-f29", "Knapp, niemand ist noch frei, die offenen Posten schon abgezogen."],
@@ -45,9 +45,9 @@ describe("Wer arbeitet zu viel (plan-f30)", () => {
 });
 describe("Wo die Probleme liegen (plan-f31)", () => {
   jede("chefin", [
-    ["Welcher Kunde macht uns gerade die meisten Probleme?", "plan-f31", "Muster AG hat die meisten Probleme: 1 Posten ohne Person"],
+    ["Welcher Kunde macht uns gerade die meisten Probleme?", "plan-f31", "Muster AG hat die meisten Probleme: 2 Posten ohne Person"],
     ["Bei welchem Kunden läuft es schlecht?", "plan-f31", "Muster AG"],
-    ["Welche Baustelle macht die meisten Probleme?", "plan-f31", "Bahnhof Muster und Gleis Beispiel haben die meisten Probleme, je 2."],
+    ["Welche Baustelle macht die meisten Probleme?", "plan-f31", "Bahnhof Muster hat die meisten Probleme: 2 Posten ohne Person"],
   ]);
   it("ohne Register sagt die Antwort es", () => expect(text(frag("chefin", "Welcher Kunde macht die meisten Probleme?", { ...welt(), abweichungen: null }))).toContain("Die Abweichungen sind nicht gelesen."));
 });

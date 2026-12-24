@@ -12,6 +12,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
 import { LN_AKZEPTIERT_ST } from "../ln/logic.js";
 import { txt, klein } from "./handelnBueroHilfe.js";
+import { warumDa } from "./maWarumDa1224.js";
 
 const F = (kopf, { mehr = [], frage = "", chips = [], gesten = [] } = {}) => ({ sprache: "de", art: frage ? "praezisierung" : "antwort", kurz: true,
   saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: t })), ...(frage ? [{ text: frage }] : [])], gesten: gesten.filter(Boolean), ...(chips.length ? { vorschlaege: chips } : {}) });
@@ -70,6 +71,7 @@ const DING_FEHLT = /\b(?:fehlt|fehlen|(?:ist|sind)\s+(?:weg|kaputt|defekt|leer|v
 const WIE_TUN = /^(?:wie\s+(?:melde|bekomm\S*|krieg\S*|beantrag\S*|mach\S*|geht)|was\s+(?:mach\S*|muss|soll|tu\S*)|wo\s+(?:melde|beantrag\S*|bekomm\S*|krieg\S*))\b/iu;
 const POST = /^(?:hab\S*\s+ich\s+(?:eine\s+|neue\s+|noch\s+)*(?:nachricht(?:en)?|post)|gibt\s+es\s+(?:neue\s+)?nachrichten(?:\s+für\s+mich)?|was\s+hat\s+(?:mir\s+)?(?:das\s+büro|die\s+\S+)\s+(?:mir\s+)?geschrieben|wo\s+(?:sind|finde\s+ich)\s+(?:meine\s+|die\s+)?nachrichten)\b/iu;
 const DATEN = /\b(?:adresse|anschrift|startpunkt|telefonnummer|handynummer|nummer|bankverbindung|iban|name\S*)\b/iu, AENDERN = /(?:^|[^\p{L}])(?:änder|aender|umgezogen|neue|wechsel)/iu, DOKUMENTE = /^wo\s+(?:sind|find\S*\s+ich|seh\S*\s+ich|steh\S*)\s+(?:meine\s+|die\s+)?(?:dokumente|papiere|unterlagen|nachweise)\b/iu, SPRACHE = /\bsprache\b/iu;   // « Meine Daten », « Meine Nachweise » : là où son Profil les porte
+const VERTRAG = /\b(?:arbeits)?vertrag\S*\b/iu, KOMME = /^(?:ich\s+)?(?:komme?|bin)\s+(?:am\s+|)((?:über)?morgen|heute|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)(?:\s+(?:dabei|da|zur\s+(?:arbeit|schicht)))?$/iu;
 const LOHN_WIEVIEL = /^(?:wie\s*viel\s+(?:geld|lohn|gehalt|verdien\S*)\b.*|was\s+verdien\S*\s+ich\b.*|wie\s+hoch\s+ist\s+mein\S*\s+(?:stundenlohn|lohn|gehalt)\b.*|was\s+ist\s+mein\s+(?:stundenlohn|lohn|gehalt)\b.*)/iu;
 export const MA_WORTE = Object.freeze({ FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB });   // les mêmes mots au bureau (unterwegsBaustelle.js)
 const KEIN_DING = /^(?:Kolleg\S*|Mann|Leute|Person\S*|Sakra|Sipo\S*|Unterschrift\S*|Plan|Schicht\S*|Geld|Lohn\S*|Gehalt|Vorschuss|Pause|Kunde\S*|Unterkunft|Zimmer|Bett|Heizung|Wohnung|Schlüssel|Adresse|Treffpunkt|Nachweis\S*|Papiere?|Dokument\S*|Tankbeleg\S*|Beleg\S*|Leistungsnachweis\S*|Stunden?|Zeit\S*|Urlaub\S*|Internet|Netz|App|Handy|Nachricht\S*|Führerschein|Bescheinigung|Krankmeldung|Personalausweis|weg|kaputt|leer|nicht|was|etwas|alles|nichts)$/iu;
@@ -86,7 +88,10 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date() } = {}
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
   if (UNFALL.test(q) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
+  const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
+  const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
   if (FRAGE.test(q)) {
+    if (VERTRAG.test(q) && /^(?:wo|was|wie|wann|welche\S*|hab\S*|ist|kann)\b/iu.test(q)) return { f: F("Deinen Vertrag hat die Verwaltung. In der App steht er nicht.", { frage: "Soll ich das Büro fragen?", chips: [{ text: "Ja, Büro fragen", frage: "Frag das Büro nach meinem Vertrag", sofort: true }] }) };
     if (WIE_TUN.test(q) && UNFALL.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
     if (WIE_TUN.test(q) && /\b(?:panne|schaden|unfallschaden|kratzer|beule)\b/iu.test(q)) return { f: F("Das meldest du dem Fuhrpark.", { mehr: ["Tippe im Bereich Team oben auf „Panne“."], gesten: [TEAM] }) };
     if (WIE_TUN.test(q) && /\bvorschuss\b/iu.test(q)) return { f: F("Einen Vorschuss beantragst du im Bereich Team.", { mehr: ["Tippe dort oben auf „Vorschuss“."], gesten: [TEAM] }) };

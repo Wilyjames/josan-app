@@ -186,3 +186,20 @@ describe("⑦ les conditions", () => {
     expect(BEDINGUNGEN).toHaveLength(8);
   });
 });
+
+// JUMEAU-3 24.12.2026 (COORD 18:21) — la règle « Historie » une seule fois : le Regler et le Planspiel donnent le même nombre ; la tendance dès trois semaines.
+describe("une seule règle, partagée", () => {
+  it("Planspiel (einstellung1221.historie) = Regler (historienSoll), dès deux semaines", async () => {
+    const { historie, zielOhneEinstellung } = await import("../../planspiel1215/lesen/einstellung1221.js");
+    for (const w of [[0.9], [0.9, 0.8], [0.9, 0.8, 0.7], [0.5, 0.6, 0.9, 0.95, 0.7, 0.92, 0.94]]) expect(historie(w)).toBe(historienSoll(w));
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9, 0.8] } })).toMatchObject({ wert: 0.85, grund: "aus 2 Wochen" });
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9, 0.8, 0.7, 0.6, 0.5] } }).grund).toBe("aus den besten 4 von 12 Wochen");
+    expect(zielOhneEinstellung("gesamt", { anteile: { 7: [0.9] } }).grund).toBe("Startwert");
+  });
+  it("trendAus : rien avec deux semaines ; trois → les deux dernières contre celle d'avant ; huit → 4 contre 4", async () => {
+    const { trendAus } = await import("../reglerPremium/modell.js"), q = (a) => a.map((quote) => ({ quote }));
+    expect(trendAus(q([80, 90]))).toBeNull();
+    expect(trendAus(q([80, 90, 94]))).toMatchObject({ delta: 12, letzte: 2, davor: 1 });
+    expect(trendAus(q([80, 80, 80, 80, 90, 90, 90, 90]))).toMatchObject({ delta: 10, letzte: 4, davor: 4 });
+  });
+});

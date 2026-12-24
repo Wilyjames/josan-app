@@ -60,9 +60,12 @@ function pruefen(x, projekt, a) {
 }
 const RANG = [ZEILEN_STAND.LUECKE, ZEILEN_STAND.NICHT_BEURTEILBAR, ZEILEN_STAND.ZU_BESTAETIGEN, ZEILEN_STAND.GEDECKT];
 const tage = (n) => zahlWort(n, "Tag", "Tage");
+const HAEUSER = (x) => { const M = x.q.projekteMachbarkeit; return M && M.unterkuenfte ? M.unterkuenfte.haeuser : null; };
 const QUELLE_WORT = { weeks: "Wochenplan", stammdaten: "Stammdaten", antraege: "Abwesenheiten", schulungen: "Schulungen", maDokumente: "Dokumente", qualis: "Qualifikationen", verf: "Verfügbarkeiten" };
+/** Z0 24.12 : ein Haus, das für diese Baustelle eingetragen ist und dessen Vertrag am ersten Tag noch läuft, wird genannt : « keine gebucht » allein verschwieg es. Belegung und freie Betten sage ich hier nicht. */
+const hausWort = (a, haeuser) => { const ort = txt(a && a.baustelle).toLowerCase(), von = txt(a && a.von).slice(0, 10), l = ort ? liste(haeuser).filter((h) => txt(h.baustelle).toLowerCase() === ort && (!h.vertragsEnde || !von || h.vertragsEnde >= von)) : []; return l.length ? `; eingetragen ist für die Baustelle: ${l.slice(0, 3).map((h) => `${h.name}${h.plaetze ? ` (${zahlWort(h.plaetze, "Platz", "Plätze")})` : ""}`).join(", ")}` : ""; };
 /** Was fehlt, je Anfrage: Personen (Funktion und Tage), Material, Unterkunft. Kein Grund einer Person: er kann ihre Gesundheit betreffen. */
-function fehltZeilen(a, r) {
+function fehltZeilen(a, r, haeuser = null) {
   const wo = a.baustelle ? `${a.baustelle}: ` : "", aus = [];
   for (const f of liste(r.zeilen).filter((k) => k.art === "funktion")) {
     const offen = f.naechte.filter((n) => n.fehlt > 0), wartet = einmal(f.naechte.flatMap((n) => n.zuBestaetigen.map((p) => p.name)));
@@ -72,7 +75,7 @@ function fehltZeilen(a, r) {
   const m = liste(r.zeilen).find((k) => k.art === "material"), u = liste(r.zeilen).find((k) => k.art === "unterkunft");
   if (m && m.status === ZEILEN_STAND.NICHT_BEURTEILBAR && !liste(m.positionen).some((p) => p.status)) aus.push(`${wo}Material: nicht gelesen`);
   else if (m) for (const p of liste(m.positionen)) { if (p.status === "gebunden") aus.push(`${wo}Material ${p.name}: nicht genug frei`); if (p.status === "unbekannt") aus.push(`${wo}Material ${p.name}: ${p.artikelId ? "Menge nicht lesbar" : "nicht im Inventar"}`); }
-  if (u) aus.push(`${wo}Unterkunft: ${{ [ZEILEN_STAND.GEDECKT]: "", [ZEILEN_STAND.ZU_BESTAETIGEN]: "Angebot noch bestätigen", [ZEILEN_STAND.NICHT_BEURTEILBAR]: "nicht gelesen" }[u.status] ?? "keine gebucht, falls ihr eine braucht"}`);
+  if (u) aus.push(`${wo}Unterkunft: ${{ [ZEILEN_STAND.GEDECKT]: "", [ZEILEN_STAND.ZU_BESTAETIGEN]: "Angebot noch bestätigen", [ZEILEN_STAND.NICHT_BEURTEILBAR]: "nicht gelesen" }[u.status] ?? `keine gebucht, falls ihr eine braucht${hausWort(a, haeuser)}`}`);
   return aus.filter((t) => !/: $/.test(t));
 }
 const MENSCH = "Wily prüft nur. Annehmen entscheidet ein Mensch, der Wochenplan bleibt unverändert.";
@@ -115,7 +118,7 @@ export const PROJEKTE = {
       const l = auftragLage(x); if (l.ende) return l.ende;
       if (l.ohneAngaben) return satz(`${l.name}: Das lässt sich noch nicht sagen, es fehlen Angaben.`, l.ohneAngaben.map((t) => ({ text: `Fehlt im Projekt: ${t}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: MENSCH });
       const funktionen = l.laeufe.flatMap(({ a, r }) => liste(r.zeilen).filter((k) => k.art === "funktion").map((k) => ({ ...k, wo: l.laeufe.length > 1 ? `${a.baustelle}, ` : "" }))), n = new Set(l.laeufe.flatMap(({ a }) => a.naechte)).size;
-      const stand = RANG.find((s) => funktionen.some((k) => k.status === s)) || ZEILEN_STAND.NICHT_BEURTEILBAR, fehlt = l.laeufe.flatMap(({ a, r }) => fehltZeilen(a, r));
+      const stand = RANG.find((s) => funktionen.some((k) => k.status === s)) || ZEILEN_STAND.NICHT_BEURTEILBAR, fehlt = l.laeufe.flatMap(({ a, r }) => fehltZeilen(a, r, HAEUSER(x)));
       const kopf = { [ZEILEN_STAND.GEDECKT]: `Ja, ${l.name} ist machbar: ${tage(n)}, die Besetzung reicht.`, [ZEILEN_STAND.ZU_BESTAETIGEN]: `${l.name} ist machbar, wenn noch Personen zusagen: ${tage(n)} geprüft.`,
         [ZEILEN_STAND.LUECKE]: `Nein, so noch nicht: Für ${l.name} fehlen Personen.`, [ZEILEN_STAND.NICHT_BEURTEILBAR]: `${l.name}: Das lässt sich gerade nicht sicher sagen.` }[stand];
       const da = funktionen.map((k) => ({ text: `${k.wo}${funktionsLabel(k.code)}: ${k.anzahl} nötig, ${k.status === ZEILEN_STAND.GEDECKT ? "gedeckt" : k.luecken.length ? `${tage(k.luecken.length)} offen` : k.status === ZEILEN_STAND.ZU_BESTAETIGEN ? "noch zu bestätigen" : "nicht beurteilbar"}`, ziel: PROJEKTE_ZIEL }));
@@ -127,7 +130,7 @@ export const PROJEKTE = {
     leser(x) {
       const l = auftragLage(x); if (l.ende) return l.ende;
       if (l.ohneAngaben) return satz(`Für ${l.name} fehlen zuerst Angaben im Projekt.`, l.ohneAngaben.map((t) => ({ text: t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Danach prüft Wily Personen, Material und Unterkunft." });
-      const fehlt = l.laeufe.flatMap(({ a, r }) => fehltZeilen(a, r)), n = nichtGelesenWort(l.laeufe);
+      const fehlt = l.laeufe.flatMap(({ a, r }) => fehltZeilen(a, r, HAEUSER(x))), n = nichtGelesenWort(l.laeufe);
       return satz(fehlt.length ? `Für ${l.name} ${fehlt.length === 1 ? "ist noch 1 Punkt" : `sind noch ${fehlt.length} Punkte`} offen.` : n.length ? `Für ${l.name} fehlt nichts Bekanntes, aber nicht alles ist gelesen.` : `Für ${l.name} fehlt nichts.`, fehlt.map((t) => ({ text: t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: grenzeVon(l.laeufe) });
     },
   },
