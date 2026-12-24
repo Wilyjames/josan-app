@@ -51,5 +51,5 @@ export const zuruecknehmen = async (zurueck, getan, wer = werJetzt()) => ({ ...(
 export async function wahlLesen({ ursache, loesung, feld = 0, dinge: roh, wer = werJetzt() }) {
   const dinge = dingeRein(roh), q = loesungMit(loesung, ursache, dinge, wer), l = q && felder(q.loesung), f = l && (l.find((x, i) => (x.id || `f${i}`) === feld) || l[0]); if (!f) return [];
   if (f.wahl) return f.wahl(q.dinge); const t = (await tueren())[f.quelle]; if (typeof t !== "function") return [];
-  try { const r = await t({ dinge: ids(q.dinge) }, wer); return Array.isArray(r) ? r : (r && r.wahl) || []; } catch (e) { console.warn("[zwilling-loesen]", f.quelle, e && e.message); return []; }
+  try { const r = await t({ dinge: ids(q.dinge), namen: Object.fromEntries(q.dinge.filter((d) => d.name).map((d) => [d.id, d.name])) }, wer); return Array.isArray(r) ? r : (r && r.wahl) || []; } catch (e) { console.warn("[zwilling-loesen]", f.quelle, e && e.message); return []; }
 }
