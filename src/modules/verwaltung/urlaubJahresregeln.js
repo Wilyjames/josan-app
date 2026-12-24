@@ -34,6 +34,7 @@ export function vollesJahrOpt(ma, jahr, standardFuer) {
   if (!an(VOLLES_JAHR) || !ma || !(+jahr > 0)) return {};
   const n = volleMonate(ma.eintritt, null, +jahr);
   const voll = n != null && n < 12 ? standardFuer(ma, +jahr + 1) : null;
+  if (voll == null && (leer(ma.austritt) ? 9999 : +String(ma.austritt).slice(0, 4)) <= +jahr && +standardFuer(ma, +jahr + 1) === 0 && standardFuer(ma, +jahr + 1) !== null) return { vollesJahr: 0 };   // 24.12. : ausgetreten, das nächste Jahr gibt nichts mehr
   return leer(voll) || !Number.isFinite(+voll) ? {} : { vollesJahr: +voll };
 }
 
@@ -54,7 +55,7 @@ export function mitJahresregeln(erg, konto, opts, verdraengteTage) {
     k.dezemberStand = { jahr: von, rest: rund(erg.restVorjahr), verdraengt: opts && opts.belegtDurch ? verdraengteTage(alt, opts.belegtDurch).map((x) => x.tag) : [] }; neu = true;
   } else if ("dezemberStand" in k) { delete k.dezemberStand; neu = true; }
   const voll = opts ? opts.vollesJahr : null;
-  if (nach === von + 1 && an(VOLLES_JAHR) && voll != null && !leer(alt.anspruch) && +alt.anspruch < +voll) {
+  if (nach === von + 1 && an(VOLLES_JAHR) && voll != null && !leer(alt.anspruch) && (+alt.anspruch < +voll || (+voll === 0 && +alt.anspruch > 0))) {
     k.anspruchJahre = { ...(k.anspruchJahre || {}), [String(von)]: alt.anspruch }; k.anspruch = ""; neu = true;
   }
   return neu ? { ...erg, konto: k } : erg;

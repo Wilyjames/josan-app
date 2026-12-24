@@ -28206,7 +28206,7 @@
    "lot": "tagesbericht2"
   },
   {
-   "was": "Filtre de paie de Wily : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
+   "was": "Filtre de paie de Josan : aucune ligne portant une racine de paie/absence n'est proposée au Tagesbericht",
    "beleg": "src/modules/tagesbericht/josan.js:90",
    "lot": "tagesbericht3"
   },
