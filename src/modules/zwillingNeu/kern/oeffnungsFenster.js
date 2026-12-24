@@ -125,23 +125,23 @@ export function schluesselFensterAuf(sb, { jetzt = Date.now, vorrat = null, schr
     rufe.forEach((r, i) => {
       const teil = teile.then((l) => (l && l[i] && l[i].ok === true ? l[i] : null)), namen = [], e = { seit, p: null }, leg = (n, x = e) => { if (!merk.has(n)) { merk.set(n, x); namen.push(n); } };
       if (r.k) { const art = r.f === "kv_tabellen_lesen" ? "kv" : r.f === "kv_zeilen_neu_lesen" ? "zeilen" : r.f; e.p = teil.then((x) => (x && Array.isArray(x.ohne) && x.ohne.forEach((k) => { const n = name(wer, art, k); if (merk.get(n) === e) merk.delete(n); }), !x ? null : r.f === "app_state_eigen_viele_lesen" ? wieObjekt.lies(x.d, r.k) : zeilenKarte(r.k, x.d))); for (const k of r.k) leg(name(wer, art, k)); }
-      else if (r.f === "wochen") {
+      else if (r.f === "wochen" || r.f === "wochen_teil") {
         e.p = teil.then((x) => { if (!x || merk.get(name(wer, WOCHEN, "")) !== e) return null; const { tags, plan } = x.d, kv = kopienVoll(plan, x.d.kv); if (!kv) return null; const fertig = (m) => ({ seit, p: Promise.resolve(m), fertig: { m } }), w = fertig(wieObjekt.lies(plan, tags)), ks = tags.map((t) => KV_WOCHE + t), v = fertig(zeilenKarte(ks, kv));
-          const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); return true; });
+          const leg0 = (n, x0) => { if (!merk.has(n)) merk.set(n, x0); }; for (const t of tags) leg0(name(wer, "plan_wochen_lesen", t), w); for (const k of ks) leg0(name(wer, "app_state", k), v); if (x.d.eigen) { const t1 = fertig(wieObjekt.lies(x.d.eigen, ks)); for (const k of ks) leg0(name(wer, "app_state_eigen_viele_lesen", k), t1); } return true; });   // « wochen_teil » : das Telefon des Mitarbeiters (lib/oeffnungMa1224.js)
         leg(name(wer, WOCHEN, ""));
       } else {
         e.p = teil.then((x) => (x ? { text: JSON.stringify(x.d ?? null), status: 200, statusText: "OK", headers: [["content-type", "application/json; charset=utf-8"]] } : null));
         leg(r.f === "plan_wochen" ? `${WOCHEN_LISTE} ${wer}` : `= ${wortSchluessel(basis + r.f, { ...o, body: "{}" }, wer)}`);
       }
       // ein Teil, der fehlt, darf nicht liegen bleiben : der Nächste liest selbst
-      e.p.then((x) => { if (x && r.k) e.fertig = { m: x }; else if (x && r.f !== "wochen" && r.f !== "plan_wochen") e.fertig = { a: x };   // fertig : darf dem Worker geliehen werden
+      e.p.then((x) => { if (x && r.k) e.fertig = { m: x }; else if (x && r.f !== "wochen" && r.f !== "wochen_teil" && r.f !== "plan_wochen") e.fertig = { a: x };   // fertig : darf dem Worker geliehen werden
         if (!x) for (const n of namen) if (merk.get(n) === e) merk.delete(n); });
     });
     if (vor) return antwortAus({ text: "[]", status: 200, headers: [["content-type", "application/json"]] });   // den Rufer kümmert die Antwort nicht : jeder nimmt seinen Teil
     return antwortAus(await roh);
   }
   async function antworten(u, o, t, wer) {
-    const w = merk.get(name(wer, WOCHEN, "")), eine = t.art === "plan_wochen_lesen" || (t.art === "app_state" && t.keys.some((k) => k.startsWith(KV_WOCHE)));
+    const w = merk.get(name(wer, WOCHEN, "")), eine = t.art === "plan_wochen_lesen" || ((t.art === "app_state" || t.art === "app_state_eigen_viele_lesen") && t.keys.some((k) => k.startsWith(KV_WOCHE)));
     if (w && eine) await w.p;   // welche Wochen dabei sind, sagt erst die Antwort
     const da = t.keys.map((k) => merk.get(name(wer, t.art, k)));
     if (da.every((e) => e && jetzt() - e.seit <= FENSTER_MS)) {

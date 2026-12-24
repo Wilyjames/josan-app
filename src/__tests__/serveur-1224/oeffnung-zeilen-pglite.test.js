@@ -20,7 +20,7 @@ const buendel = async (r) => (await q("select public.oeffnung_buendel_lesen($1::
 const stand = async () => JSON.stringify(await q("select oid::regprocedure::text f, md5(pg_get_functiondef(oid)) d, proacl::text a from pg_proc where pronamespace = 'public'::regnamespace and prokind = 'f' order by 1"));
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db; for (const n of ["20261224010900_oeffnung_wochen_kopie_1224", "20261224010100_oeffnung_teil_nur_wo_noetig_1224", "20261224010000_oeffnung_wochen_index_1224"]) await db.exec(lies(`rollback/${n}_inverse.sql`)); await db.exec(INV);   // posées après : leur retour d'abord
+  db = (await weltBauen({ log: () => {} })).db; for (const n of ["20261224011200_oeffnung_telefon_1224", "20261224010900_oeffnung_wochen_kopie_1224", "20261224010100_oeffnung_teil_nur_wo_noetig_1224", "20261224010000_oeffnung_wochen_index_1224"]) await db.exec(lies(`rollback/${n}_inverse.sql`)); await db.exec(INV);   // posées après : leur retour d'abord
   const d = (await q("select domaene d from public.kv_zeilen_domaenen")).flatMap((r) => [["lies_zeile." + r.d, "ein"], ["schreib_zeile." + r.d, "ein"]]);
   await q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(Object.fromEntries(d))]);
   await db.exec("begin; select set_config('request.jwt.claims', '{\"role\":\"service_role\"}', true); update public.app_state set value = value || ' ', version = version + 1 where key in ('state:ln','state:msgs','state:antraege','state:conf','state:conf2','state:fuelreq','app:stammdaten') and value is not null; commit");

@@ -9,6 +9,7 @@
 // ============================================================
 import { maStartPlan, wennMaSteht, MA_HEUTE_SCHALTER } from "./maStartPlan.js";
 import { perfSchalterAn } from "./imLeerlauf.js";
+import { schalterWertGemerkt } from "./schalterKarte.js"; import { MA_BUENDEL_SCHALTER } from "./oeffnungVorab.js";
 
 export const MA_START_MODULE = Object.freeze([
   "components/SakraMappe.jsx",
@@ -32,6 +33,7 @@ export function maStartCodeVorladen(lade = (m) => LADER[m]()) {
   if (codeGestartet) return false;
   codeGestartet = true;
   for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {});
+  if (schalterWertGemerkt(MA_BUENDEL_SCHALTER) === "an") Promise.resolve().then(() => import("./oeffnungMa1224.js")).catch(() => {});   // Z1 24.12 : der Code der einen Anfrage liegt bereit, bevor das Profil da ist
   return true;
 }
 

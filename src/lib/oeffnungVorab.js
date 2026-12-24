@@ -6,7 +6,7 @@
 // ============================================================
 import { schalterAn } from "./schalterKarte.js";
 
-export const BUENDEL = "oeffnung_buendel_lesen", BUENDEL_SCHALTER = "josan:oeffnung_buendel_1223", VORAB_MS = 10000;
+export const BUENDEL = "oeffnung_buendel_lesen", BUENDEL_SCHALTER = "josan:oeffnung_buendel_1223", VORAB_MS = 10000, MA_BUENDEL_SCHALTER = "ma:oeffnung_buendel_1224";
 const st = (t) => t.split(" ").map((x) => "state:" + x);
 /** Gemessen in der montierten App, fünf Profile, fast gleich. Nicht dabei : der Katalog der Dokumente (zu groß), was schreibt oder klingelt, die erste Lesung der Lage (sie soll allein zuerst da sein). */
 const TEILE = [
@@ -34,12 +34,13 @@ export const FENSTER = { holen: null };
 export const TOR = { drole: "" };
 let LAUF = null;   // { seit, rufe, p } : die Anfrage dieses Kontos
 /** Vom Tor bei jedem gelesenen Profil. Ein anderes Konto wirft weg, was für das vorige unterwegs war. */
-export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigAbwarten()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, uhr = Date.now } = {}) {
+export async function oeffnungVorab(profil, { karte = () => import("../data/backendFlag.js").then((m) => m.appConfigAbwarten()), client = () => import("../supabase.js").then((m) => m.supabase), an = vorabAn, maAn = () => schalterAn(MA_BUENDEL_SCHALTER), maCode = () => import("./oeffnungMa1224.js"), uhr = Date.now } = {}) {
   TOR.drole = (profil && profil.drole) || ""; const l = (LAUF = { seit: 0, rufe: null, p: null });
   try {
-    if (!profil || profil.role === "mitarbeiter" || profil.role === "ma") return false;
-    await karte(); if (an() !== true) return false;
+    if (!profil) return false; const ma = profil.role === "mitarbeiter" || profil.role === "ma";
+    await karte(); if ((ma ? maAn() : an()) !== true) return false;
     const sb = await client(); if (LAUF !== l) return false;
+    if (ma) { const m = await maCode(); return LAUF === l && m.maOeffnen(sb, uhr()); }   // Z1 24.12 : das Telefon des Mitarbeiters, seine eigene Liste
     if (FENSTER.holen) return FENSTER.holen() === true;
     l.seit = uhr(); l.rufe = buendelRufe(l.seit);
     l.p = Promise.resolve(sb.rpc(BUENDEL, { p_rufe: l.rufe })).then((r) => ({ daten: r && !r.error && Array.isArray(r.data) ? r.data : null }), () => ({ daten: null }));
@@ -48,5 +49,5 @@ export async function oeffnungVorab(profil, { karte = () => import("../data/back
 }
 /** Einmal, und nur solange sie frisch ist ; null : keine unterwegs. */
 export function vorabNehmen(jetzt = Date.now()) { const l = LAUF; LAUF = null; return l && l.p && jetzt - l.seit <= VORAB_MS ? l : null; }
-/** Hat das Tor sie losgeschickt ? (nie für ein Mitarbeiter-Konto, nie bei ausgeschaltetem Schlüssel) */
+/** Hat das Tor sie losgeschickt ? (nie für ein Mitarbeiter-Konto : das hat seine eigene Anfrage, oeffnungMa1224.js ; nie bei ausgeschaltetem Schlüssel) */
 export const vorabUnterwegs = () => !!(LAUF && LAUF.p);
