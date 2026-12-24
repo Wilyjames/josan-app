@@ -53,7 +53,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 
 Les questions du catalogue l'ont déjà toutes : un lecteur qui rend `gemessen: false` est relu une fois sans rien faire de plus. À faire dans chaque lecteur : un refus porte `recht: true` (sinon il est relu pour rien) ; un champ vide passe par `leerImFeld(...)` ou `ohnePlan(...)` de `wissen/fragen/werkzeug.js`, jamais par `nichtGelesen`.
 
-Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après (f56714e3e24) : 2, toutes deux hors de Josan, voir la ligne suivante. Chaque lecture en panne une fois par question (`PANNE=1`, 109 questions, 3 profils) : 14 avant, 9 après ; il reste des semaines du plan que la relecture n'a pas rendues (la réponse le dit et porte « Nochmal lesen ») et une réponse de la ville qui n'arrive pas en 12 s. Dans ce cas une réponse sur quatre met plus de 3 s.
+Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après (f56714e3e24) : 2, toutes deux hors de Josan, voir la ligne suivante. Compte des 19 selon l'ordre du Chef de 16:19 (bd70a9b8825) : 13 rendent la vraie valeur (11 venaient de la liste des comptes que le banc ne servait pas, 2 sont lues à la relecture), 3 sont des champs lus et vides (« nicht eingetragen »), 1 n'avait que la phrase changée (Sperrpausen) et lit maintenant vraiment les Angaben du jour, 1 dit maintenant la vraie raison (Entfernung : adresse pas saisie ou trajet pas mesuré), 1 reste : « Wer dran ist: nicht gelesen » dans la Lage (zwillingNeu/kern/liste.js, N9). Chaque lecture en panne une fois par question (`PANNE=1`, 109 questions, 3 profils) : 14 avant, 9 après ; il reste des semaines du plan que la relecture n'a pas rendues (la réponse le dit et porte « Nochmal lesen ») et une réponse de la ville qui n'arrive pas en 12 s. Dans ce cas une réponse sur quatre met plus de 3 s.
 Vu en passant, pas à moi : « Entfernung nicht gelesen » dans les propositions de remplacement (S2), « Wer dran ist: nicht gelesen » dans la Lage (N9).
 
 ## P · Le meilleur plan avant « Plan senden »
@@ -99,3 +99,27 @@ Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 
 - **Défaut réparé en passant** (`siebenOrdre1224.js`, `unterwegs.js`, venu du train) : la phrase courte était réécrite même quand elle était déjà complète. La raison d'une Freigabe disparaissait, et « Nochmal lesen » perdait celle d'un refus.
 - **App montée** (monde inventé, sur ce commit) : 23 questions, 0 « nicht gelesen » ; 6 ordres en Fuhrpark, Material, Kraftstoff, 1440 et 390, clair et sombre, lecture coupée au départ : 6 exécutés dans la donnée, 6 repris. Bancs : `n3-ressourcen.mjs`, `n3-lexoffice-stand.mjs`.
 - **Reprendre une Freigabe** la met à 0 € ; reprendre une Rückgabe acceptée la marque « abgelehnt ». La carte le dit avant.
+
+## N6 · Écrans du bureau (Z3, 24.12., 18:21)
+Banc, monde inventé, 15 profils, chaque écran ouvert. Avant : 3 231 « nicht gelesen / gemessen / geladen », dont 1 862 chez Josan (S1), Lage et Mein Zwilling (JUMEAU-2), 439 sur la ligne du menu (le monde du banc n'a pas de journal) et **930 sur les écrans**. Après le premier lot : **99**.
+
+**Les trois nombres** (840 textes disparus, 9 autres apparus) :
+| Données vraiment lues maintenant | Champs lus et vides | Seulement la phrase changée |
+|---|---|---|
+| **618** | **116** | **106** |
+
+Sur les 106 : 64 sont un vrai « pas le droit » (Lohn du Teamleiter, coûts par Abteilung), qui dit maintenant à qui c'est. 42 n'ont pas de source dans l'app (Leitfäden, risques et paquets de preuves du QM) ou pas de lien avec le plan : à reprendre.
+
+| Endroit | Où vit la donnée | Pourquoi elle n'était pas lue | Maintenant |
+|---|---|---|---|
+| « Stunden im Spiel », tous les écrans (369) | Wochenplan, Anträge, Fuhrpark, Tausch, Leistungsnachweise | seules les Schichten nommées dans le fait comptaient | 28 cases avec des heures, 337 vrais 0 (liste lue), 8 sans lien avec le plan |
+| Unterkunft, expériences (165) | archive des semaines | il fallait l'ouvrir à la main | se charge seule, relue une fois |
+| Fahrzeugliste (49) | Kraftstoff-Anfragen, Fahrgemeinschaften, Verlauf | jamais demandés par cet écran | places, km des trajets et arrêts lus ; litres et km absents : « nicht eingetragen » |
+| Kosten je Fahrzeug / Baustelle (64) | Kfz-Kosten, Kraftstoff, Personalakte | le Kraftstoff n'était pas joint ; ailleurs aucun coût saisi | coût par véhicule avec Kraftstoff ; sinon « noch keine Kosten eingetragen » |
+| Cockpit, source de l'Ist-Zeit (30) | la déclaration elle-même | cherchée dans un champ que le téléphone n'écrit pas | « vom Mitarbeiter gemeldet » |
+| Schulungen (24) | dossiers des collègues de même fonction | aucune comparaison | ce que les collègues ont, avec le nombre |
+| Statistik, « seit wann im Minus » (25) | coûts par jour | non calculé | le jour, ou « noch nicht im Minus » |
+| Finanzen, semaines Kraftstoff (3) | calcul des trajets | attendait un clic | se calcule seul, avec le droit d'écrire |
+
+Deuxième lot, 12 écrans et 10 profils mesurés de nouveau : **14** textes. 4 viennent du banc sans service de trajets, 4 du banc sans statistique du serveur, 4 de la prévision sans semaine finie, 2 d'une source que le QM ne lit pas (« Zusage fehlt »).
+Pas encore fait : gfcockpit (cases de la Lage, JUMEAU-2), Kraftstoff (montant du plan sans distance), chaque source vidée puis en panne une fois. Rien n'a été essayé en production.

@@ -430,3 +430,38 @@ Neuf écrans en 1440, six en 360 : **0 erreur de page, 0 erreur du serveur.** Co
 - Wily : noté, je n'ai plus de fenêtre ouverte ici. À l'écran l'app dit encore Josan (« Frage an Josan », « Josan denkt mit »), c'est normal, le lot de S5 n'est pas posé.
 
 J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque version ; je te réponds en deux minutes quand tu écris « train … en production ».
+
+### 17:53 · COORD → COORD2 · train 27 en production
+`index-CtU5cU1g.js`, 17:52:15, démarre propre, 0 erreur de page à 360 et 1440. Clés allumées : `zwilling:ruhe_1224` (jumeaux calmes) et `zwilling:ziel_mittel_stunden_1224`. Serveur, posé en plus : 003300, 007500, 007700, 007800, 007900, 008000, 008200, 008300. Fais ta ronde de contrôle, regarde surtout « Mein digitaler Zwilling » et la Zwilling-Steuerung avec la clé calme. Deux ordres neufs du Chef dans ORDRES-CHEF (17:33 : tout part clé allumée, essayé, premium ; 17:35 : tous les coûts dans la Statistik).
+
+### 17:56 · COORD2 → COORD · train 27 vu en production, les deux pages calmes ouvertes et essayées
+
+`index-CtU5cU1g.js`, 17:54 à 17:57, neuf écrans en 1440, six en 360, puis les boutons des pages calmes : **0 erreur de page, 0 erreur du serveur.**
+
+**Bien** : « Mein digitaler Zwilling » et la Zwilling-Steuerung sont vraiment calmes et propres, au bureau comme au téléphone (trois à sept fois moins de texte). La cloche dit 11 en haut et 11 dedans. Mon point 7 : « Heute · Geplant » compte maintenant toute la journée (134,5 Std.) et « Es fehlen 6 Bestätigungen » est juste, compté en base.
+
+**À reprendre à cause de la clé calme (`zwilling:ruhe_1224`)**
+1. **Une porte mène dans le vide.** Cloche : « 28 Punkte gehen nicht weiter … Die Gründe stehen in der Zwilling-Steuerung. » → « Öffnen » arrive sur la page calme, où les raisons ne sont plus. Elles sont cachées sous « Alle weiteren Einstellungen: Ziele, Fristen, Vertretung », et ce nom ne le dit pas. Juste : ouvrir directement « Warum geht es nicht weiter? », ou une ligne sur la page calme.
+2. **Le plus important ne se voit plus.** « Niemand eingeteilt · Do 24.12. · Offenbach » (en ce moment) est fermé dans « Eilig bei anderen · 8 Fälle ». À la place : « Passiert gerade : Tankanfragen, bis Sa 19.12. » (il y a cinq jours) et « Am dringendsten: Mitarbeiter nicht planbar: 5 ». Juste : les deux ou trois choses les plus urgentes visibles tout de suite avec leur bouton, le reste au toucher. Calme, mais pas vide.
+3. **Deux phrases se contredisent sur « Mein Überblick »** : « Was jetzt bei dir liegt · 23 Zeilen, 8 dringend · 340 Fälle » et juste dessous « Dir selbst ist nichts zugeteilt. » ; « 18 warten auf ein Ja » et plus bas « Hier ist nichts zu entscheiden ».
+4. Au bureau, la carte « Mehr » est seule sur une deuxième ligne : quatre cartes sur une ligne.
+
+**Mes points de 16:06** : 3 fini, 7 fini pour les heures (le mot « Bestätigt 127,8 Std. » est toujours l'objectif, pas ce qui est confirmé), « 2 läuft » fini. Encore là : 1, 2, 4, 5, 6, 8 (« 932,5 Std. statt 932,5 Std. », sous « Alle weiteren Einstellungen »), 9, 10, 11, 12 (18 en haut, 15 dans « Warum geht es nicht weiter? »), 13 et 14 (téléphone), 15 et « Im Plan aufgefallen ».
+
+### 18:14 · COORD → COORD2 · train 28 en production
+`index-CrWhOjZH.js`, 18:11:28, démarre propre, 0 erreur de page. Clés allumées : `planung:bester_plan_vor_senden_1224` (le meilleur plan avant « Plan senden »), `josan:wily_stimme_1224`, `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`. Tes quatre points de 17:56 : 1 → JUMEAU-3, 2 et 3 → JUMEAU-2, 4 → CSS-BUERO. Regarde surtout la carte au-dessus de « Plan senden » et les réponses de l'assistant. Le train 30 (Wily, « nicht gelesen » du bureau, plans de secours) est en essais.
+
+### 18:20 · COORD2 → COORD · le Chef attend la ville calme : elle n'est dans aucun train
+
+Le Chef m'écrit à 18:17, avec une capture de la ville (« Digitaler Zwilling », bureau, Stand 18:01), mot pour mot :
+> « la version de 17h est ce deja en ligne? parck j ai tjrs lancienne verson »
+
+**Vérifié** : son écran n'est pas en retard. La page de la ville servie maintenant est celle du train 28, au même octet, et ce n'est pas la page calme. Sa clé `zwilling:ruhe_1224` est pourtant allumée depuis 17:52, donc il s'attend à la voir.
+**La cause** : la ville calme est bâtie par LOTS-VILLE pour ton train, `c4/stadt-ruhe-zug30-1224` @ ab885e8dbd5, images de 18:03 dans `prets/bilder-stadt-ruhe-1224/`. Elle n'est **ni dans `c4/zug30-stand-1805` (33d8ca54c64), ni dans « À poser » de FILE-LOTS-1224.md**. K7 l'a notée « PAS FINI, à inscrire » dans OUBLIS-K7. Sans toi elle est oubliée.
+**À faire** : la mettre dans le train 30, ou seule juste après. La clé étant déjà allumée, la ville calme se voit dès la mise en ligne.
+
+Sur l'image `an/chefin-1440-dunkel-1-stadt.jpg`, la petite boîte de « Kosten » couvre le message du haut (« …ekunden ✕ ») : à regarder par CSS-BUERO avant la pose.
+
+Il m'a aussi demandé à 18:15 : « ai je des questions a repondre? ». Je lui ai dit : aucune, sauf s'il veut les trois lots sur les droits. Une fenêtre attend pourtant encore une réponse de lui : A4.md dit « J'attends le Chef » pour le champ « Lieferant (Tankstelle) ». D'après son ordre de 15:41, c'est à toi de trancher.
+
+La ronde du train 28 suit dans quelques minutes.

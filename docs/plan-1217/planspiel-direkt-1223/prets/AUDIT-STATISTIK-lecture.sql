@@ -1,5 +1,6 @@
 -- AUDIT STATISTIK · 24.12.2026 (Z2) — LECTURE SEULE. Rend par source : nombre de lignes, somme, mois. Aucun nom, aucun libellé, aucun id.
 -- `zaehlt_heute` : la Statistik compte-t-elle déjà cette ligne ? (nein = le trou mesuré ; kein_kosten = ce n'est pas une dépense, donné pour contrôle)
+-- 24.12., 18 h : la ligne 23 est gardée en CENTIMES dans la base ; elle sort maintenant en euros (la première lecture la disait 100 fois trop haute).
 -- `unlesbar` : lignes dont le montant n'est pas un nombre.
 begin transaction read only;
 with s as (
@@ -77,7 +78,7 @@ with s as (
     from k, jsonb_array_elements(case when jsonb_typeof(st->'eigeneKosten')='array' then st->'eigeneKosten' else '[]' end) a
   union all select '22 Vorschuss · ' || coalesce(a->>'status','?'), a->>'betrag', 1, a->>'createdAt', 'kein_kosten'
     from k, jsonb_array_elements(case when jsonb_typeof(sa)='array' then sa when jsonb_typeof(sa->'antraege')='array' then sa->'antraege' else '[]' end) a where a->>'typ' = 'vorschuss'
-  union all select '23 Lohn · abgelegte Summe der Baustellen · ' || p.key, w.value #>> '{}', 1, null, 'ja'
+  union all select '23 Lohn · abgelegte Summe der Baustellen · ' || p.key || case when w.key like '#ohneBaustelle:%' then ' · ohne Baustelle' else '' end, w.value #>> '{}', 0.01, null, 'ja'
     from k, jsonb_each(case when jsonb_typeof(lk)='object' then lk else '{}' end) p, jsonb_each(case when jsonb_typeof(p.value)='object' then p.value else '{}' end) w where jsonb_typeof(w.value) = 'number'
 ), n as (
   select quelle, zaehlt, mal * case when replace(b, ',', '.') ~ '^\s*-?\d+(\.\d+)?\s*$' then replace(b, ',', '.')::numeric end as eur, b,

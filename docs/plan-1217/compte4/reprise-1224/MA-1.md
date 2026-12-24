@@ -95,3 +95,5 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - Panne : chaque lecture tombe une fois, 17 réponses justes sur 17. Coupure de 3 secondes, 16 sur 17 ; la Lohnabrechnung demande parfois « Nochmal lesen ».
 - selbstLesen1224.js (S1) : 3e essai après le signal de la Lese-Bremse (MA-3). La phrase dit « mehrmals versucht ».
 - Pas essayé : vrai téléphone, Safari, voix, vraie base.
+- 66878659662 (17:56) : c4/ma-rueckkehr-rouges-1224. Coupure de 3 secondes, 17 réponses sur 17, la Lohnabrechnung comprise. Coupure de 15 secondes : la réponse revient seule à la 22e seconde. Cinq fichiers d'essais rouges réparés.
+- WebKit : le moteur n'est pas dans ce conteneur (seulement Chromium), et l'environnement interdit d'installer un autre navigateur. Safari reste à essayer ailleurs.
