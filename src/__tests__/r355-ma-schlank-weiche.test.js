@@ -55,7 +55,7 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
     // aber einmal für ein Konto gewählt bleibt die Schale — sonst sprang ein Neurendern unter der laufenden App auf App.
     expect(a).toMatch(/const Einstieg = schaleNehmen\(\{ role: profile\.role, konto: profile\.id, appBereit \}\) \? MaSchlank : App;/);
     expect(a).toMatch(/return <Einstieg account=\{profile\} onSignOut=\{signOut\} welt=\{sitzungWelt\} onWeltVerweigert=\{weltVerweigern\} \/>;/);
-    expect(a).toMatch(/const MaSchlank = faul\(\(\) => import\("\.\/ma\/MaSchlank\.jsx"\)\);/);
+    expect(a).toMatch(/const MaSchlank = faul\(\(\) => import\("\.\/ma\/MaSchlank\.jsx"\), \{ warte \}\);/);
     // Maske und Token rufen appVorladen wie bisher ; bei AN entscheidet darin der Merker
     expect(a).toMatch(/if \(MA_SCHLANK_AN && vorladenZiel\(\) !== "app"\) \{ appVorgeladen = false; if \(vorladenZiel\(\) === "ma"\) maVorladen\(\); return; \}/);
     expect(a).toMatch(/const maSchlankNachProfil = \(role\) => \{ letzteRolleMerken\(role\); weltGewaehlt\(null\); if \(MA_SCHLANK_AN\) \(maSchlankFuer\(role\) \? maVorladen : appVorladen\)\(\); \};/);

@@ -56,7 +56,7 @@ export async function szeneBauen() {
   try {
     return await einSkript((zusatz) => rolldown({ input: eingang, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.BASE_URL": '"/"', "import.meta.env": "({})" } },
-      plugins: [{ name: "welt-statt-server", load(id) { const p = id.split("\\\\").join("/"), t = ERSATZ.find(([re]) => re.test(p)); return t ? { code: t[1], moduleType: "js" } : /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "welt-statt-server", load(id) { const p = id.split("\\\\").join("/"), t = ERSATZ.find(([re]) => re.test(p)); return t ? { code: t[1], moduleType: "js" } : /\.(?:css|webp)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz] }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

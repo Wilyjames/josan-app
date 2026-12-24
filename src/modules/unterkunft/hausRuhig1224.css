@@ -1,0 +1,67 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : Unterkunft et Fahrgemeinschaft au bureau.
+   Une maison, une fahrt, un contrat : un titre, ses faits en une ligne de texte, ses gestes à la même hauteur. Pas de carte dans la carte, pas de pastille autour d'un mot. */
+@media screen and (min-width: 641px) {
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte.uk-karte { position: relative; margin: 0; padding: 20px 0 !important; border: 0 !important; border-top: 1px solid var(--linie-weich) !important; border-radius: 0; background: none !important; box-shadow: none !important; opacity: 1; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .sec-b > .hint + .uk-karte { margin-top: 12px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-kopf { gap: 4px 16px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-name { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte:has(> .vb-leiste) > :is(.uk-kopf, .uk-fakten) { padding-inline-end: 140px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte > .vb-leiste:not(:has(> :nth-child(2))) { position: absolute; inset-block-start: 12px; inset-inline-end: 0; width: auto; margin: 0; padding: 0; border: 0; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte > .vb-leiste > button { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte :is(.uk-kopf, .uk-fakten, .uk-zahlungen) > span:not(.grow, .uk-name) { min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-fakten { gap: 4px 16px; margin-top: 4px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte .uk-fakten > span { color: var(--tx-body); }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-akt { align-items: center; gap: 8px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-akt :is(button, .btn-ghost.sm, .linkbtn).btn-ghost.btn-ghost { min-height: 36px; height: auto; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .uk-bereich .uk-akt > .lbl { flex-direction: row; align-items: center; gap: 8px; margin-inline-start: 8px; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+  .shell .content .uk-bereich .uk-karte .tbl td.tnum:first-child { text-align: start; }
+
+  /* dans les tableaux et les lignes, l'état est un mot de couleur */
+  .shell .content .uk-bereich :is(.tbl td, .drow) .wchip { min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .uk-bereich .tbl td.b { font-weight: 600; }
+  .shell .content .uk-bereich .drow { font-size: 14px; line-height: 21px; }
+  .shell .content .uk-bereich .drow b { font-weight: 600; }
+  .shell .content .uk-bereich .drow .fns { font-size: 12.5px; line-height: 18px; }
+  .shell .content .uk-bereich .drow .mono { font-family: inherit; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .shell .content .uk-bereich .drow .btn-ghost { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .shell .content .uk-bereich .tbl td .btn-ghost.sm { min-height: 36px; padding: 0 12px; border-radius: 8px; white-space: nowrap; font-size: 12.5px; font-weight: 600; }
+  .shell .content .uk-bereich .linkbtn { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--tx-body); }
+  .shell .content .uk-bereich .linkbtn:hover { color: var(--tinte); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* « Eingeplant, noch ohne Unterkunft » : autant de colonnes que de Baustellen, sans boîte */
+  .shell .content .ukb-anfragen.ukb-anfragen { border-radius: 12px; box-shadow: none; }
+  .shell .content .ukb-anfragen-titel { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .ukb-unter { font-size: 12.5px; line-height: 18px; }
+  .shell .content .ukb-anfragen-liste { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px !important; }
+  .shell .content .ukb-anfrage-gruppe { padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; }
+  .shell .content .ukb-anfrage-bau { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .ukb-anfrage .ukb-kw { background: none !important; padding: 0 !important; font-size: 12.5px; line-height: 18px; font-weight: 450; justify-items: start; color: var(--tx-muted); }
+  .shell .content .ukb-anfrage .ukb-name { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .ukb-anfrage .wchip { min-height: 0; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .uk-bereich .ukb-anfragen-fuss .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+
+  /* Unterkunft-Entscheidung : une ligne par personne */
+  .shell .content .uke .uke-fall.card { padding: 16px 18px; border-radius: 12px; box-shadow: none; }
+  .shell .content .uke .uke-fall-wer { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .uke :is(.uke-fall-wo, .uke-motiv) { font-size: 12.5px; line-height: 18px; }
+  .shell .content .uke .uke-fall-kopf .wchip { margin-inline-start: auto; padding: 0 !important; border: 0 !important; background: none !important; font-size: 12.5px; line-height: 18px; font-weight: 600; }
+  .shell .content .uke .uke-fall-mehr-auf { min-height: 28px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .uke .uke-neu { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+
+  /* la semaine : chaque maison respire */
+  .shell .content .uk-bereich .uk-wochen-haus { padding: 16px 18px; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); }
+  .shell .content .uk-bereich .uk-wochen-haus .uk-kopf { margin-bottom: 8px; }
+  .shell .content .uk-bereich .uk-wochen-haus :is(.uk-name, .tnum) { font-size: 14px; line-height: 21px; }
+  .shell .content .uk-bereich .uk-wochen-haus .uk-name { font-size: 15px; font-weight: 600; }
+  .shell .content .uk-bereich .uk-wochen-haus .uk-kopf :is(.fns, .wchip) { padding: 0 !important; border: 0 !important; background: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+
+  /* une carte sans contenu dit sa phrase, sans grand vide */
+  .shell .content .sec-b > .empty.empty { padding: 4px 0; text-align: start; }
+  .shell .content .sec-b > .empty > .empty-ic { display: none; }
+  .shell .content .uke .uke-liste.uke-liste { gap: 12px; }
+  .shell .content .uk-bereich .ukb-buchhaltung > .row { align-items: center; gap: 8px 16px !important; }
+  .shell .content .ukb-buchhaltung > .row > label { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 18px; color: var(--tx-muted); }
+  .shell .content :is(.uk-bereich, .fg-bereich) .uk-karte > div:not([class]) { font-size: 14px; line-height: 21px; }
+  .shell .content :is(.uk-bereich, .fg-bereich) .sec .btn-ghost.sm.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .fg-bereich .kf-item .kf-item-t { font-weight: 600; }
+}

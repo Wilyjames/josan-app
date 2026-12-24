@@ -86,7 +86,8 @@ ${A} p{margin:0;overflow-wrap:anywhere}
 ${A} .bn-nowrap{white-space:nowrap}
 ${A} .bn-v{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0}
 ${A} .bn-v+.bn-v{border-top:1px solid var(--linie-weich)}
-${A} .bn-v .v2e-knopf{flex:none;border-radius:.5rem}
+${A} .bn-v .v2e-knopf{flex:none;border-radius:.5rem;min-height:2.25rem;font-size:var(--fs-md);font-weight:600}
+${A} .bn-v .v2e-knopf[data-haupt]{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
 .v2e [data-buero-neu] .bn-mehr{appearance:none;background:none;border:0;padding:0;margin:0;min-height:2.75rem;font:inherit;font-size:var(--fs-sm);color:inherit;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer;box-shadow:none}
-@container v2e (max-width:33.99rem){${A} .bn-v{flex-direction:column;align-items:stretch;gap:.625rem}}
+@container v2e (max-width:33.99rem){${A} .bn-v{flex-direction:column;align-items:stretch;gap:.625rem}${A} .bn-v .v2e-knopf{min-height:2.75rem}}
 `;
