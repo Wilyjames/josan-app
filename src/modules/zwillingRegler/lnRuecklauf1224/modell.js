@@ -1,7 +1,7 @@
 // ============================================================
 //  JUMEAU-3 (24.12.2026) — « Leistungsnachweise: wie schnell kommen sie zurück? » dans l'onglet « Glieder » du Regler.
 //  Deux moteurs existaient et n'étaient appelés par aucun écran : v2/ln/ruecklauf.js (délai médian, parts à 7, 14, 28 jours) et
-//  v2/gedaechtnis/lernenLn1220.js (par semaine de prestation). Leurs clés (concept:v2_ln_ruecklauf_1219, concept:v2_lernen_ln_1220)
+//  lernenLn1220.js du même gedaechtnis (par semaine de prestation). Leurs clés (concept:v2_ln_ruecklauf_1219, concept:v2_lernen_ln_1220)
 //  sont allumées en production ; la lecture du serveur (v2_ln_ruecklauf_lesen) n'était jamais demandée.
 //  Clé zwilling:ln_ruecklauf_karte_1224 (éteinte : rien n'est lu, la carte ne rend rien). Lecture seule ; ni nom, ni montant.
 // ============================================================
