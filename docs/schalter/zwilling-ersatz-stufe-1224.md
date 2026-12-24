@@ -24,5 +24,5 @@
 
 **Empfehlung: an**, après la pose de la migration 20261224011100 et le contrôle du niveau enregistré.
 
-Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (44 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
+Banc : `src/__tests__/zwilling-nacht-1224/ersatz-deckel-pglite.test.js` (clé, niveau déjà enregistré, 1 → 4 pour cet Ablauf seul, inverse), `src/modules/zwillingNacht/__tests__/ersatz-stufe-1224.test.jsx` (46 essais), `src/modules/zwillingBericht/__tests__/bericht-1224.test.jsx`.
 De bout en bout dans l'app montée, monde inventé : `scripts/zwilling-nacht-1224/stufe.mjs` (annonce, délai, exécution, Rückgängig ; `NEIN=1` : « Nicht einsetzen » ; `EILT=1` : trop tard pour un délai ; trois postes ouverts, un seul écrit).
