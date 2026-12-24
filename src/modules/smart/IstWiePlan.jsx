@@ -9,7 +9,7 @@ export default function IstWiePlan({ an = false, zahl = 0, children }) {
   return (
     <details data-ist-wie-plan>
       <summary className="fns" style={{ cursor: "pointer", padding: "10px 0", minHeight: 44, boxSizing: "border-box" }}>
-        <b>{zahl}</b> {tt(zahl === 1 ? "Ist-Zeit genau wie geplant, wartet auf Ihr Ja" : "Ist-Zeiten genau wie geplant, warten auf Ihr Ja")}
+        <b>{zahl}</b> {tt(zahl === 1 ? "Ist-Zeit genau wie geplant" : "Ist-Zeiten genau wie geplant")}
       </summary>
       {children}
     </details>

@@ -7,7 +7,7 @@ import { offeneSchichtenPlan, antraegeDerSeite } from "../../modules/v2/ansicht/
 describe("les chiffres de la première page", () => {
   it("trois Kästen du même lieu sont une Baustelle", () => {
     expect(orteZahl([{ name: "Halle A" }, { name: "halle a " }, { name: "Halle B" }])).toBe(2);
-    expect(orteZahl(null)).toBe(0);
+    expect(orteZahl([{ name: "" }, {}])).toBe(2); expect(orteZahl(null)).toBe(0);
   });
   it("une Absage passée sort, aujourd'hui et sans date restent", () => {
     const h = new Date(2026, 11, 24, 12);
