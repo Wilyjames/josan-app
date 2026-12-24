@@ -33,6 +33,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   // 6085a7fa674 (24.12) : l'exemple dans le champ vide de Josan vient du plan d'aujourd'hui (beispielSatz) ; deux mots
   "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
+    // la voix au choix de l'appareil (24.12., stimmeGeraet.js, FONCTIONS-2) : le même essai du micro, par l'autre fichier
+    Object.freeze(['import { dikatVerfuegbarWahl } from "../stimmeGeraet.js";', 'import { dikatVerfuegbar } from "../stimme.js";']),
+    Object.freeze(["const kannDiktieren = dikatVerfuegbarWahl() === true;", "const kannDiktieren = dikatVerfuegbar() === true;"]),
     Object.freeze([" import { beispielSatz } from \"../platzhalter.js\";", ""]),
     Object.freeze(["tt(beispielSatz(liste[0], props.welt))", "tt(FRAGEN[liste[0]].beispiel)"]),
   ]),
@@ -1021,22 +1024,12 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["const fuelSelbst=useRef(\"\");useEffect(()=>{const k=fuelMissing.map(w=>w.tag).join(\"|\");if(!k||fuelSelbst.current===k||busyFuel||!setFuelwk||!darfSchreiben(\"kraftstoff\",drole||\"\",(sd&&sd.schreibrechte)||null))return undefined;return imLeerlauf(()=>{fuelSelbst.current=k;computeFuel();},1500);},[fuelMissing,busyFuel]);   /* N6 24.12 : die fehlenden Wochen rechnet der Schirm selbst, einmal je Stand ; ohne Schreibrecht Kraftstoff bleibt der Hinweis */", ""]),   // N6 (24.12.2026, « nicht gelesen ») : fehlende Kraftstoff-Wochen rechnen sich selbst
   Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}})}/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen}),maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}","})}\n        tueren={{gehZu:(z)=>{if(!z)return;if(!z.dokument&&!z.tab&&!z.bereich&&!z.modal&&!z.weekTag&&z.block==null)return false;/* P083-W2 : une cible que cette porte ne sait pas ouvrir se dit (false = refus, auftragLauf) */if(z.dokument){setMaDokId(z.dokument);return;}if(z.bereich===\"kraftstoff\"){setTab(\"tank\");return;}if(z.tab)setTab(z.tab);if(z.bereich||z.modal)setAntrOeffne({bereich:z.bereich,modal:z.modal,t:Date.now()});if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});},...antragTuer({oeffne:(m)=>setModal(ANTRAG_TUER_ARTEN.includes(m)?m:\"urlaub\"),nurLesen:()=>nurLesen})"]),
 ]);
-/** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier ; toute autre ligne reste rouge. */
+/** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
   Object.freeze(['["assistent","Wily",I.chat]', '["assistent","Josan-Assistent",I.chat]']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBeifahrer&&', 'titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&']),
   Object.freeze(['titel={tt("Wily denkt mit")} zahl={josanBandZahl}', 'titel={tt("Josan denkt mit")} zahl={josanBandZahl}']),
   Object.freeze(['titel={tt("Frage an Wily")}', 'titel={tt("Frage an Josan")}']),
-]), "src/modules/assistent/components/AssistentFrage.jsx": Object.freeze([
-  Object.freeze(['namenDavor } from "../namenDavor.js"; import { ohneAnrede, rufNamen } from "../../../lib/assistent/anrede1224.js";', 'namenDavor } from "../namenDavor.js";']),
-  Object.freeze(['<span className="ja-marke" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['<span className="ja-wer">Wily</span>', '<span className="ja-wer">Josan</span>']),
-  Object.freeze(['const q0 = ohneAnrede(String(frage == null ? text : frage).trim(), rufNamen(weltJetzt())), nam', 'const q0 = String(frage == null ? text : frage).trim(), nam']),
-  Object.freeze(['"Wily hat den Satz nicht verstanden."', '"Josan hat den Satz nicht verstanden."']),
-  Object.freeze(['<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("W")}</span>', '<span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>']),
-  Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
-  Object.freeze(['Wily selbst sendet nichts.', 'Josan selbst sendet nichts.']),
-  Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
 ]), "src/modules/assistent/components/AssistentFrageSpaet.jsx": Object.freeze([
   Object.freeze(['htmlFor="assistent-eingabe">{tt("Frage an Wily")}', 'htmlFor="assistent-eingabe">{tt("Frage an Josan")}']),
   Object.freeze(['aria-label={tt("Frage an Wily")}', 'aria-label={tt("Frage an Josan")}']),
