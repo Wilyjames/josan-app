@@ -28,6 +28,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 18d8c994e72f8987138010a0fc7d713f3e5cbe59 | c4/lot-lese-sicht-1224 (premier commit) | La ville s'ouvre plus vite : la question des droits ne compte plus 2 001 lignes du Verlauf | 20261224001100, seule (supabase/migrations) | aucune clé
 - edef1252ab8473a11744932ddb343348f70ada07 | c4/lot-lese-sicht-1224 (second commit, après la ligne au-dessus) | La ville s'ouvre plus vite : la question des droits ne lit plus les valeurs de 91 clés | 20261224001200, APRÈS 20261224001100 (sinon elle avertit et ne change rien) | aucune clé
 - 835f7297cc9c9cbff714a4c3a91faad98ca9f69e | c4/lot-planspiel-zeit-1224 | La ligne du temps du Planspiel arrive plus vite (134 ms en production aujourd'hui, environ huit fois moins au banc) | 20261224001500, seule (supabase/migrations) | aucune clé
+- f5afe7c26bf3a34fb9e1b6b0232b513213cbf04c | c4/lohn-ecrans-1224 | Lohn-Monat : « Aggregat ablegen » et ses périodes de nouveau en haut ; Lohn (automatisch) : le Prüfassistent de nouveau entier. Contient les écrans remis par CSS-BUERO (3f80f62895e) : poser celui-ci suffit | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
