@@ -24,7 +24,12 @@ const GELESEN_3 = Object.freeze([
   Object.freeze(["{tt(l.unvollstaendig ? LUECKE_TEXT : \"Für diesen Horizont steht nichts an.\")}", "{tt(\"Für diesen Horizont steht nichts an.\")}"]),
   Object.freeze(["{zahlOderStrich(dossiers.zahlen[k], [\"state:dossiers\"])}", "{dossiers.zahlen[k]}"]),
 ]);
-export const LAGE_JSX_S5 = Object.freeze([...GELESEN_3, ...LAGE_JSX_WAHR,
+export const LAGE_JSX_S5 = Object.freeze([
+  // A1 24.12 (antraege:krank_zuerst_1224, AUS : la même liste) : « Ersatz suchen » en premier dans « Jetzt erledigen »
+  Object.freeze([" import { ersatzZuerst } from \"../../../lib/smart/startTag.js\";", ""]),
+  Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),
+  Object.freeze(["erledigen = null, ersatz = null,", "erledigen = null,"]),
+  ...GELESEN_3, ...LAGE_JSX_WAHR,
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
   Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),

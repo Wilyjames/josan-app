@@ -67,12 +67,22 @@ export function wartetFolge(liste, josan = []) {
   return [...listen.filter((x) => x.rot), ...karten.map(stueck), ...rest.filter((x) => x.art === "faelle"), ...befunde.map(stueck), ...rest.filter((x) => x.art === "josan")];
 }
 /** Pur : ce que dit la ligne fermée : des lignes et les cas derrière elles, avec les mots de tout le monde (Wortlaut 294 ; zeilenWorte.js). */
-export function kopfZeile(liste, josan = []) {
+/** « 7 Fälle wie im Menü · 10 weitere: Nachweise zu entscheiden, ohne Rechnung » ; seulement si les deux nombres diffèrent et si la carte sait ce que sont les autres. */
+function wieImMenue(liste, faelle, menue) {
+  const k = liste.find((t) => t.art === "karte" && t.menue && t.zahl > 0), n = menue, m = k && n > 0 && n < faelle ? k.menue.find((x) => x.n === n && x.dazu.length) : null;
+  if (!m) return "";
+  return `${n} ${n === 1 ? "Fall" : "Fälle"} wie im Menü · ${faelle - n} weitere: ${[...m.dazu, ...(faelle > (k.faelle || 0) ? ["andere Punkte dieser Seite"] : [])].join(", ")} · `;
+}
+export function kopfZeile(liste, josan = [], menue = null) {
   const band = liste.find((t) => t.art === "faelle"), folge = wartetFolge(liste, josan), zahl = folge.reduce((n, x) => n + x.zahl, 0), text = folge.length ? folge[0].text : "";
-  if (zahl) return { zahl, titel: `Hier wartet: ${zeilenFaelle(zahl, folge.reduce((n, x) => n + x.faelle, 0))}`, text: `Zuerst: ${text}` };
+  const faelle = folge.reduce((n, x) => n + x.faelle, 0);
+  if (zahl) return { zahl, titel: `Hier wartet: ${zeilenFaelle(zahl, faelle)}`, text: `${wieImMenue(liste, faelle, menue)}Zuerst: ${text}` };
   if (band && band.laedt) return { zahl: null, titel: "Was hier wartet", text: band.laedt === "fehler" ? "Nicht alles ist gelesen." : "Wird noch gelesen …" };
   // La page a sa propre liste au-dessus : on ne dit pas « rien n'attend ici », seulement que rien ne s'y ajoute.
   const stand = liste.find((t) => t.art === "karte" && t.satz) || liste.find((t) => t.art === "befund" && t.satz) || liste.find((t) => t.satz);
+  // Des panneaux avec leurs boutons (Matrix füllen, Ist-Zeiten anfordern) ne se rangent pas sous « rien » (COORD4, 24.12) : la ligne les nomme.
+  const mehr = liste.filter((t) => t.art === "mehr").sort((a, b) => a.rang - b.rang), namen = mehr.map((t) => t.titel).filter(Boolean);
+  if (mehr.length) return { zahl: 0, titel: "Mehr zu dieser Seite", text: namen.slice(0, 4).join(" · ") + (namen.length > 4 ? ` · +${namen.length - 4}` : "") };
   return { zahl: 0, titel: "Keine weiteren Punkte", text: stand ? stand.satz : "" };
 }
 

@@ -250,7 +250,7 @@ describe("fn-kette · ⑤ l'hôte câble le tout", () => {
   const host = readFileSync(join(SRC, "modules/ketten/components/ErsatzKetteHost.jsx"), "utf8");
   it("les gestes passent par la confirmation et par le verrou anti double clic", () => {
     expect(host).toMatch(/<KetteAbbrechen[\s\S]{0,200}mitVerrou\(async \(grund\) => nachGeste\(await abbrechenGeste\(/);
-    expect(host).toMatch(/<FehlgeschlageneSchritte[\s\S]{0,200}mitVerrou\(async \(code\) => nachGeste\(await wiederholenGeste\(/);
+    expect(host).toMatch(/<FehlgeschlageneSchritte[\s\S]{0,200}mitVerrou\(\(code\) => einSchritt\(code, \{ wiederholen: code !== KUNDE/); expect(host).toMatch(/if \(wiederholen\) return nachGeste\(await wiederholenGeste\(/);
   });
   it("aucune écriture automatique : les deux gestes ne sont pas dans un useEffect", () => {
     const effekt = host.slice(host.indexOf("useEffect(() => {"), host.indexOf("// S139-3"));
