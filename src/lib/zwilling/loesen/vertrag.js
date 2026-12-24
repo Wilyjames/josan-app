@@ -31,7 +31,7 @@
 //    id      l'identifiant du MOTEUR, jamais le numéro de la page : « anfrage:<id> » (Tankbeleg), « ln:<Montag>:<Kasten>-<Tag> », « ln-woche:<Montag>:<Kasten>:… » (une Baustelle, sa semaine), « schicht:<Montag>:<Kasten>-<Tag> » (sans Montag : la semaine en cours),
 //            « mitarbeiter:<id> », « kosten:<id> », « rechnung:<Nr> », « signal:… », « ablauf:… » : tel que l'objet le porte
 //    auch    les id que la page a réunis sur cette ligne (o.auch, « signal:… ») ; dran : le responsable qu'elle montre (o.verantwortlich)
-//    grund   la phrase que la ligne montre (« TÜV abgelaufen seit … ») ; tag : le jour de la Schicht (ISO), seulement quand l'app le sait
+//    grund   la phrase que la ligne montre (« Der TÜV endet in 5 Tagen ») : elle choisit les boutons qui conviennent ; tag : le jour de la Schicht (ISO), seulement quand l'app le sait
 //    leute   les id de Mitarbeiter liés à la chose ; namen : leurs noms. Ils servent aux MOTS du bouton. Une porte relit toujours, et n'agit que sur les `id` reçus.
 //
 //  WER = { drole, name, id, schreibRechte, jetzt: Date }      donné par ausfuehren.js, jamais par la page
@@ -67,7 +67,7 @@ export const URSACHEN = Object.freeze({
 });
 /** Une chose dit mieux que sa cause à qui elle est : « pruefen » d'un Tankbeleg va au Kraftstoff, d'un Leistungsnachweis au LN-Management. */
 const NACH_DING = [[/^anfrage:/, "kraftstoff"], [/^ln(-woche)?:/, "lnb"], [/^rueckgabe:/, "material"], [/^(fahrzeug|panne|schein):/, "fuhrpark"]];
-export const dienstVon = (ursache, dinge = []) => { const l = new Set(dinge.map((d) => (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (["pruefen", "termin"].includes(ursache) && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
+export const dienstVon = (ursache, dinge = []) => { const l = new Set(dinge.map((d) => (NACH_DING.find(([re]) => re.test(d.id)) || [])[1] || null)); return (["pruefen", "termin", "ja", "antwort"].includes(ursache) && l.size === 1 && [...l][0]) || URSACHEN[ursache] || "chefin"; };
 /** Les sortes de cas de la ville (« Das brennt », c7-zahlen.js SO) → leur cause. */
 export const SORTE_URSACHE = Object.freeze({
   niemand: "person", posten: "person", abwesend: "abwesend", "absage-gemeldet": "absage", abgesagt: "absage", "fahrzeug-bedarf": "fahrzeug", fahrzeug: "fahrzeug", tuev: "fahrzeug", schaden: "fahrzeug", pflicht: "nachweis", nachweis: "nachweis", zusage: "zusage",

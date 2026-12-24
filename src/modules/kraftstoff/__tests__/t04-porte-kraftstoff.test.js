@@ -56,7 +56,7 @@ describe("T04 · porte kraftstoff : aucun droit retiré, rôle par rôle", () =>
     console.log("[T04 porte] " + tabelle.map((z) => `${z.r}:${z.t04}`).join(" "));
   });
 
-  it("les gestes T04 ne sont appelés que par l'écran du Mitarbeiter (maB3), derrière l'interrupteur AUS", () => {
+  it("les gestes T04 ne sont appelés que par l'écran du Mitarbeiter (maB3) et par Wily pour la personne connectée", () => {
     // Ordre n°18 / règle 13:18Z : /lohn/i sur le chemin ENTIER (relatif au dépôt) écarte AVANT toute lecture ; seules ces 2 exceptions exactes (« digita·lOhne », « signa·lOhne », pas de la paie) sont lues.
     const LOHN_EXAKT = new Set(["src/modules/ln/digitalOhneDokument.js", "src/modules/planspiel1215/lesen/innen/signalOhneAblauf.js"]);
     const rufer = fs.readdirSync("src", { recursive: true })
@@ -65,7 +65,10 @@ describe("T04 · porte kraftstoff : aucun droit retiré, rôle par rôle", () =>
       // Le pont (B57, chargé seulement clé vernetzung:pont_1218 AN) NOMME l'objet dans sa table (`objekt: "…"`, texte, jamais un appel) : seule cette ligne-là est écartée, comptée plus bas.
       .filter((f) => { const t = fs.readFileSync("src/" + f, "utf8"); return (String(f).split("\\").join("/") === "lib/vernetzung/pontDomaenen/res.js" ? t.replace(/objekt:\s*"maNachtraeglichRepository"/g, "") : t).includes("maNachtraeglichRepository"); })   // l'effacement vaut SEULEMENT pour pontDomaenen/res.js (réserve A3)
       .map((f) => f.split("\\").join("/"));
-    expect(rufer).toEqual(["modules/maB3/TankNachtraeglich.jsx"]);
+    // 25.12. (A4) : Wily, dans l'app du Mitarbeiter, dit les mêmes gestes (ma5Tueren.js) ; chaque appel porte le maId de la personne connectée, jamais celui d'un autre.
+    expect(rufer.sort()).toEqual(["modules/assistent/voll1224/ma5Tueren.js", "modules/maB3/TankNachtraeglich.jsx"]);
+    const rufe = fs.readFileSync("src/modules/assistent/voll1224/ma5Tueren.js", "utf8").split("maNachtraeglichRepository.").slice(1).map((t) => t.slice(0, t.indexOf("})")));
+    expect(rufe.length).toBeGreaterThan(0); for (const r of rufe) expect(r, r).toContain("maId: ich().maId");
     // la ligne du pont : UNE seule, en texte, dans la table du domaine res ; elle n'appelle rien (le pont est AUS par défaut)
     const pontRes = fs.readFileSync("src/lib/vernetzung/pontDomaenen/res.js", "utf8");
     expect(pontRes.split("maNachtraeglichRepository").length - 1).toBe(1);

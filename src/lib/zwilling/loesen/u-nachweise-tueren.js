@@ -33,7 +33,6 @@ export const NACHWEIS_HAUS = Object.freeze({
   async antraege() { const [{ sGet }, { leseFehlerFuer }] = await Promise.all([import("../../storage.js"), import("../../leseFehler.js")]), a = await sGet("state:antraege", []); return leseFehlerFuer(["state:antraege"]) ? null : L(a); },
   async projekte() { return (await import("../../../modules/projekte/repository.js")).projekteRepository; },
   async baustellen() { const { supabase } = await import("../../../supabase.js"), aus = []; for (let ab = 0; ; ab += 1000) { const { data, error } = await supabase.from("baustellen").select("id,name").order("id").range(ab, ab + 999); if (error) throw error; aus.push(...L(data)); if (L(data).length < 1000) return aus; } },
-  async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 
 /** Der Montag einer Woche ist ein Augenblick : sein Tag liest sich in Berlin. */
@@ -156,7 +155,7 @@ async function projektErgaenzen({ dinge }, wer, H) {
 }
 async function projektZurueck({ dinge, davor }, wer, H) {
   if (!darf(["projekte"], wer)) return nichts(dinge, KEIN_RECHT); const repo = await H.projekte(), gleich = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b); let grund = "";
-  for (const x of [...L(davor)].reverse()) { try { await repo.aendern(x.id, (p) => { if (Object.keys(x.nach).some((k) => !gleich(p[k], x.nach[k]))) throw new Error("Dieses Projekt wurde inzwischen geändert. Es wird nichts überschrieben."); return Object.fromEntries(Object.entries(x.vor).map(([k, v]) => [k, v == null ? (["anrs", "baustellen"].includes(k) ? [] : k === "zeitraum" ? {} : "") : v])); }, wer.name); } catch (e) { grund = wort(e); break; } }
+  for (const x of [...L(davor)].reverse()) { try { await repo.aendern(x.id, (p) => { if (Object.keys(x.nach).some((k) => !gleich(p[k], x.nach[k]))) throw new Error("Dieses Projekt wurde inzwischen geändert. Es wird nichts überschrieben."); return Object.fromEntries(Object.entries(x.vor).map(([k, v]) => [k, v == null ? (["anrs", "baustellen"].includes(k) ? [] : ["zeitraum", "budget", "sollStunden"].includes(k) ? {} : "") : v])); }, wer.name); } catch (e) { grund = wort(e); break; } }
   return grund ? nichts(dinge, grund) : { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
 async function nachtrag({ dinge }, wer, H) {
@@ -166,28 +165,31 @@ async function nachtrag({ dinge }, wer, H) {
     const l = nachtragKandidaten({ projekt: p, ist, katalogKunde, vorhandene: L(alle) }).filter((k) => ["stunden", "funktion_fremd", "material"].includes(k.typ)); if (!l.length) return "Hier liegt nichts über dem Vertrag. Es fehlt eher eine Angabe im Projekt.";
     for (const k of l) { const n = await repo.nachtragErfassen({ projektId: p.id, ref: k.ref, typ: k.typ, betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag, begruendung: k.detail || "" }, wer.name); if (!n.schonVorhanden) neu.push({ id: n.id, nr: n.nr }); } return "";
   });
-  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${neu.length ? `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}` : ""}`);
+  return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${neu.length ? `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}` : ""}`, neu.length ? { porte: "nwNachtragWeg", args: { dinge: r.getan, neu } } : null);
+}
+/** Zurück : nur, was seither niemand weitergeführt hat. */
+async function nachtragWeg({ dinge, neu }, wer, H) {
+  if (!darf(["nachtrag"], wer)) return nichts(dinge, KEIN_RECHT); const repo = await H.projekte(); let alle, grund = "", weg = 0; try { alle = L(await repo.nachtraege()); } catch { return nichts(dinge, UNGELESEN); }
+  for (const x of L(neu)) { const n = alle.find((y) => y && y.id === x.id); if (!n || n.status !== "erfasst") { grund = `${txt(x.nr) || "Der Nachtrag"} ist schon weitergeführt.`; continue; } try { await repo.nachtragStatus(x.id, "storniert", wer.name, RUECK); weg += 1; } catch (e) { grund = wort(e); } }
+  return weg === L(neu).length ? { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhr()}`, zurueck: null } : nichts(dinge, `${neu.length - weg} von ${neu.length} ließen sich nicht zurücknehmen. ${grund}`.trim());
+}
+/** Ein Wert des Vertrags, vor Ort eingegeben : Ende, Stunden oder Betrag. */
+async function projektWert({ dinge, feld, wert }, wer, H) {
+  if (!darf(["projekte"], wer)) return nichts(dinge, KEIN_RECHT); const zahl = Number(txt(wert).replace(",", ".")), tag = /^\d{4}-\d\d-\d\d$/u.test(txt(wert)); if (feld === "bis" ? !tag : !(txt(wert) && Number.isFinite(zahl) && zahl > 0)) return nichts(dinge, feld === "bis" ? "Bitte einen Tag wählen." : "Bitte eine Zahl über null eintragen.");
+  const repo = await H.projekte(), davor = [], P = feld === "stunden" ? await H.plan() : null; if (feld === "stunden" && !P) return nichts(dinge, UNGELESEN); const { projektIst } = await import("../../../modules/projekte/logic.js"), kataloge = feld === "stunden" ? (await repo.kataloge()) || {} : {};
+  const r = await einzeln(dinge, async (id) => {
+    const p = L(await repo.liste()).find((x) => txt(x.id) === dingLesen(id).schluessel); if (!p) return "Dieses Projekt gibt es nicht mehr."; const z = p.zeitraum || {};
+    if (feld === "bis") { if (z.von && txt(wert) < txt(z.von)) return `Das Projekt beginnt erst am ${anzeigeTag(z.von)}.`; await patch(repo, p.id, (x) => ({ zeitraum: { ...(x.zeitraum || {}), bis: txt(wert) } }), wer, davor); return ""; }
+    if (feld === "budget") { await patch(repo, p.id, (x) => ({ budget: { ...(x.budget || {}), gesamt: zahl } }), wer, davor); return ""; }
+    const codes = Object.keys(projektIst({ weeks: P.weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(H.jetzt()) }).stunden || {}); if (codes.length !== 1) return codes.length ? `Hier arbeiten mehrere Funktionen: ${codes.join(", ")}. Trag die Stunden je Funktion im Projekt ein.` : "Im Plan steht noch keine Funktion zu diesem Projekt. Trag die Stunden im Projekt ein.";
+    await patch(repo, p.id, (x) => ({ sollStunden: { ...(x.sollStunden || {}), [codes[0]]: zahl } }), wer, davor); return "";
+  });
+  return fertig(r, feld === "bis" ? `Läuft jetzt bis ${anzeigeTag(txt(wert))}` : feld === "budget" ? "Vertragswert eingetragen" : "Vertragsstunden eingetragen", { porte: "nwProjektZurueck", args: { dinge: r.getan, davor } });
 }
 
-// ---------- Aufgabe ----------
-const DIENST = { lnb: "das LN-Management", qm: "das Qualitätsmanagement", einsatzleiter: "die Einsatzleitung", projektmanager: "das Projektmanagement" }, TITEL = { ln: "Fehlende Leistungsnachweise einholen", bericht: "An offene Tagesberichte erinnern", durch: "Eintragen, ob die Schicht stattgefunden hat", projekt: "Projekt ergänzen oder anlegen" };
-/** Eine Aufgabe für alles, was gezeigt ist : sie nennt jeden Ort und jeden Tag. */
-async function aufgabe({ dinge, an, was }, wer, H) {
-  if (!DIENST[an] || !TITEL[was]) return nichts(dinge, "Dafür gibt es keine Aufgabe."); const namen = new Set(), P = await H.plan(), nicht = [], gut = []; const PJ = was === "projekt" ? L(await (await H.projekte()).liste()) : [], ort = was === "projekt" ? await baustelleVon(dinge, H) : null;
-  for (const id of L(dinge)) { const t = dingLesen(id); let n = "";
-    if (was === "bericht") n = "–"; else if (t && t.montag) { const w = P && wocheVon(P, t.montag); n = w && ortVon(w, t.bi, t.d) ? `${ortVon(w, t.bi, t.d)} ${t.d != null ? anzeigeTag(isoDay(dayDate(w.monday, t.d))) : `KW ${kw(t.montag)}`}` : ""; } else if (t && t.art === "projekt") n = txt((PJ.find((p) => txt(p.id) === t.schluessel) || {}).titel); else if (t && t.art === "ohne-projekt") n = ort(id); else if (t && t.art === "lnanfrage") { const a = L(await (await H.anfragen()).list()).find((x) => txt(x.id) === t.schluessel); n = a ? txt(a.titel) : ""; }
-    if (n) { namen.add(n); gut.push(id); } else nicht.push([id, WEG]); }
-  if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || UNGELESEN, zurueck: null }; const l = [...namen], titel = was === "bericht" ? `${TITEL.bericht}: ${viele(gut.length, "Person", "Personen")}` : `${TITEL[was]}: ${l.slice(0, 20).join(", ")}${l.length > 20 ? ` und ${l.length - 20} weitere` : ""}`;
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(H.jetzt()), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: gut, nicht, text: `Aufgabe an ${DIENST[an]}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "nwAufgabeZurueck", args: { id: t.id, dinge: gut } } : null };
-}
-async function aufgabeZurueck({ id, dinge }, wer, H) {
-  try { const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }); if (s.leseFehler) return nichts(dinge, UNGELESEN); const t = L(s.todos).find((x) => x.id === id); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
-}
-
-const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.LN_PLAN]: lnVorbereiten, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, [N.AUFGABE]: aufgabe, nwAufgabeZurueck: aufgabeZurueck };
+const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.LN_PLAN]: lnVorbereiten, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwNachtragWeg: nachtragWeg, [N.WERT]: projektWert, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
+export const TUEREN = nachweisTueren();
 /** Die Projekte zur Wahl, wie im Schirm Projekte : [{ id, name }]. */
 export const projektWahl = async (H = NACHWEIS_HAUS) => L(await (await H.projekte()).liste()).filter((p) => !p.archiviert && !p.geloescht).map((p) => ({ id: txt(p.id), name: [txt(p.titel) || txt(p.pnr), txt(p.kunde)].filter(Boolean).join(", ") })).sort((a, b) => a.name.localeCompare(b.name, "de"));
