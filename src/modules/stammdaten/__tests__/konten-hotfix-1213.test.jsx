@@ -41,7 +41,8 @@ describe("① la clé", () => {
 
 describe("② AUS = l'écran d'hier, à l'octet", () => {
   it("les six ajouts ramenés, StammdatenSchirm.jsx est le fichier d'avant (empreinte)", () => {
-    let s = SCHIRM; for (const r of MA3_STAMM) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); } s = vorA3(s);   // 23.12 : A3-PERSONAL ramené d abord
+    let s = SCHIRM; { const neu = "!!(vwFn.laedt||vwFn.lesefehler||vwFn.ohneWert)"; expect(s.split(neu).length - 1).toBe(2); s = s.split(neu).join("!!vwFn.laedt"); }   // S2 24.12 : nicht gelesene Verwaltung zählt nicht als « Funktion fehlt »
+    for (const r of MA3_STAMM) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); } s = vorA3(s);   // 23.12 : A3-PERSONAL ramené d abord
     for (const { neu } of WAS_FEHLT_1223_STAMM_TEXT) { expect(s.split(neu).length - 1, neu.slice(0, 60)).toBe(1); s = s.split(neu).join(""); }   // 23.12 : « was fehlt » (clé AUS)
     for (const r of [{ neu: ' import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx"; import { zahlOderStrich } from "../../lib/planUngelesen.js";', alt: "" }, { neu: ' import { LeseFehlerHinweis } from "../../components/LeseFehler.jsx"; import { UNGELESENE_LISTE } from "../verwaltung/leseFehlerUrteil.js";', alt: "" }, ...C4_NULL_1223_STAMM_TEXT, ...ROLLEN16_STAMM_TEXT, ...P6_MAIL_1223_STAMM_TEXT, ...MA_ANLAGE_1218_STAMM_TEXT]) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(1); s = s.split(r.neu).join(r.alt); }   // 18.12 : le panel MA (clé AUS) ramené d abord
     for (const r of KONTEN_HOTFIX_1213_STAMM_TEXT) { expect(s.split(r.neu).length - 1, r.neu.slice(0, 60)).toBe(r.anzahl); s = s.split(r.neu).join(r.alt); }

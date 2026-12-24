@@ -20,3 +20,10 @@ export function antragGehoertZu(a, ma) {
   if (id && ma.id) return String(id) === String(ma.id);
   return gleicherName(a.name, ma.name);
 }
+
+/** MA-2 24.12.2026 — dieselbe Regel für die Schichten: die Arbeit einer anderen Person gleichen Namens gibt keinen Urlaubstag zurück.
+ *  Trägt die Schicht eine andere maId als die Person, ist sie nicht ihre. Ohne maId (alte Schicht) entscheidet der Name, wie bisher. */
+export function schichtenOhneNamensgleiche(einsaetze, maId) {
+  const id = String(maId || "");
+  return id ? (einsaetze || []).filter((e) => !(e && e.maId && String(e.maId) !== id)) : einsaetze;
+}

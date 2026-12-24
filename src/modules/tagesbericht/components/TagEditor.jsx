@@ -540,7 +540,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
         if (designKonflikt && z.neuLaden) z.neuLaden();          // n° 13 : relire tout de suite, puis proposer
         return;
       }
-      if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); return; }
+      if (out.ohneNetz || (!out.code && offline())) { setStand("offline"); if (!offline() && !z.timer) z.timer = setTimeout(() => { z.timer = null; if (z.dirty && !z.konflikt && z.speichern) z.speichern(); }, 30000); return; }   // MA-3 24.12 : serveur en panne, « online » ne viendra pas : on repasse après 30 s
       z.fertig = false;
       const text = out.fehler || tt("Nicht gespeichert");
       setFehler({ ziel: out.code === UNGUELTIG ? fehlerZiel(text, z.letztes) : "", text });

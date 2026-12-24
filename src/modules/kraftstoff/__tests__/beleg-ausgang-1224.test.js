@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const ort = new Map(); globalThis.localStorage = { getItem: (k) => (ort.has(k) ? ort.get(k) : null), setItem: (k, v) => { if (welt.voll) throw new Error("QuotaExceededError"); ort.set(k, String(v)); }, removeItem: (k) => ort.delete(k) };
 const welt = { konto: "k1", an: true, tot: new Set(), voll: false };
 vi.mock("../../../lib/storage.js", async (o) => ({ ...(await o()), kontoAktuell: () => welt.konto }));
-vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => k === "tank:beleg_ausgang_1224" && welt.an }));
+vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterWertGemerkt: (k) => (k === "tank:beleg_ausgang_1224" && welt.an ? "an" : undefined) }));
 vi.mock("../../../lib/leseFehler.js", async (o) => ({ ...(await o()), leseFehlerFuer: (k) => (welt.tot.has(k) ? { key: k } : null) }));
 const A = await import("../belegAusgang.js");
 let bilder; const lager = () => { bilder = new Map(); return { get: async (k) => bilder.get(k), set: async (k, v) => { if (welt.fotoVoll) throw new Error("QuotaExceededError"); bilder.set(k, v); }, del: async (k) => { bilder.delete(k); }, keys: async () => [...bilder.keys()] }; };

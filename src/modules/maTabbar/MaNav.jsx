@@ -10,6 +10,7 @@
 //  le module ne sait rien des données, il ne fait que les placer.
 //  Classes : seulement celles de la palette (mx-*), sous .maapp (feuille de A1).
 // ============================================================
+import { hfTexteMa } from "../gemeinsam/hfTexte1214.js";
 import { useState } from "react";
 import { tt } from "../../i18n.js";
 import { MaTabIcon } from "./MaTabIcon.jsx";
@@ -20,6 +21,7 @@ import { grosszielAttr } from "./navGrossziel.js";   /* T44 P58 (b) : la cible t
 import LinienLogo from "../../components/LinienLogo.jsx";   // 08.11 2c (Proprietaire) : le logo au trait blanc et or, « JOSAN COCKPIT », comme la barre de l'admin
 
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
+  hfTexteMa();   // « 37:30 Std. », jamais « h » (hotfix:texte_1214)
   const breitMedia = useMaNavBreit();
   const breit = breitVorgabe == null ? breitMedia : !!breitVorgabe;
   // 09.11 HOTFIX (Proprietaire) : dans Team, le menu se retire ; après un clic dans le menu, il RESTE retiré même sous la souris,

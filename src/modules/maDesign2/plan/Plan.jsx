@@ -178,7 +178,7 @@ export function Plan({ k }) {
       {" "}
       <span className="mx-wk-c mx-q-wk">
         <b>KW {kwNr}{dieseWoche ? <>{" "}<i>{tt("diese Woche")}</i></> : vorbeiWoche ? <>{" "}<i>{tt("vorbei")}</i></> : null}</b>
-        <small>{spanne(montag, sonntag)}{geplantN && !antwortFehlt ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} h` : ""}</small>
+        <small>{spanne(montag, sonntag)}{geplantN && !antwortFehlt ? ` · ${geplantN} ${geplantN === 1 ? tt("Einsatz") : tt("Einsätze")} · ${fmtH(kopfMin)} Std.` : ""}</small>
       </span>
       {" "}
       <button className="mx-ib mx-q-wkziel" aria-label={tt("Nächste Woche")} disabled={wi >= data.weeks.length - 1} title={wi >= data.weeks.length - 1 ? tt("Keine spätere Woche im Plan") : tt("Nächste Woche")} onClick={() => zuWoche(1)}><I d={CHEV} /><span className="mx-q-sr">{tt("Nächste Woche")}</span></button>

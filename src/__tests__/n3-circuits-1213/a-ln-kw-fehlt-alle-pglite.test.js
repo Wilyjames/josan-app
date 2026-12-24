@@ -122,6 +122,25 @@ describe("③ la couverture classique ; le retrait quand le LN arrive", () => {
   });
 });
 
+describe("③b un jour refusé dans une carte acceptée (20261224004000)", () => {
+  const nein = { st: "abgelehnt", ts: "2026-12-15T08:00:00.000Z", pruefTs: "2026-12-15T09:00:00.000Z" }, box = { st: "geprueft", bestaetigt: true, tage: [0, 2], abgelehnteTage: [1], ts: "2026-12-16T08:00:00.000Z" };
+  const lauf = (ln) => probe(async () => { await welt({ [KEY]: "an" }, { ln: Object.fromEntries(Object.entries(ln).map(([k, v]) => [`${WTAG}|0|${k}`, v])) }); await pruefen(); const g = (await glocken()).find((x) => x.quelle_id.endsWith(":b0") && !x.weg); return g ? g.text : null; });
+  it("le jour refusé est relancé, lui seul", async () => { expect(await lauf({ box, 1: nein })).toBe("Ort Gamma · KW 51/2026 · 1 Tag ohne LN"); });
+  it("le nouveau LN du jour, ou un LN plus neuf qui le couvre par sa période : plus rien", async () => {
+    expect(await lauf({ box, 1: { st: "hochgeladen", ts: "2026-12-17T08:00:00.000Z" } })).toBeNull();
+    const z = { von: "2026-12-14", bis: "2026-12-16" };
+    expect(await lauf({ box, 1: nein, 2: { st: "hochgeladen", ts: "2026-12-17T08:00:00.000Z", zeitraum: z } })).toBeNull();
+    expect(await lauf({ box, 1: nein, 2: { st: "hochgeladen", ts: "2026-12-14T08:00:00.000Z", zeitraum: z } })).toContain("1 Tag ohne LN");   // plus vieux que le refus
+  });
+  it("une carte sans note se lit comme hier", async () => { expect(await lauf({ box: { st: "geprueft", bestaetigt: true }, 1: nein })).toBeNull(); });
+  it("aller, retour, aller : rejouable, droits inchangés", async () => {
+    const sql = (o, n) => fs.readFileSync(path.join(process.cwd(), `supabase/${o}/20261224004000_ln_kw_fehlt_abgelehnter_tag_1224${n}.sql`), "utf8"), fn = async () => (await q("select prosrc s, proacl::text a from pg_proc where proname = 'n3_ln_kw_fehlt_alle_kaesten'"))[0];
+    await probe(async () => { const neu = await fn(); expect(neu.s).toContain("abgelehnteTage"); await db.exec(sql("rollback", "_inverse")); const alt = await fn(); expect(alt.s).not.toContain("abgelehnteTage"); await db.exec(sql("rollback", "_inverse"));
+      await db.exec(sql("migrations", "")); await db.exec(sql("migrations", "")); expect(await fn()).toEqual(neu);
+      const roh = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261213200600_n3_ln_kw_fehlt_alle.sql"), "utf8"); expect(roh.replace(/\r/g, "")).toContain(alt.s.trim()); });
+  });
+});
+
 describe("④ droits, migration, inverse", () => {
   it("personne côté client : MA, LN-Management, Leitung refusés (42501) ; anon non plus", async () => {
     for (const k of ["ma", "lnb", "chefin"]) {

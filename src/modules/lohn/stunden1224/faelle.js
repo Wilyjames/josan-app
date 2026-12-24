@@ -53,7 +53,7 @@ export function* stundenFaelle({ weeks, magazine, einsaetze, befund, sd, abschlu
     const ok = min > 0 && r.ist === true, st = sd ? { ...sd, mindestGrundAb: undefined } : null;   // le Stichtag du motif ne dit rien du plancher : on juge le plancher
     const satz = mitSatz && maId ? rateFor(sd, maId, "", zb.tag || undefined) : null;
     aus.push({ id, istKey: r.istKey, sid: s(zb.sid) || null, tag: zb.tag, monat, person: { name, maId }, ort: zb.ort || null, baustelle: x.baustelle || "ohne Baustelle", funktion,
-      plan: { von: s(zb.plan && zb.plan.von), bis: s(zb.plan && zb.plan.bis) }, ist: { von: s(zb.ist.von), bis: s(zb.ist.bis) }, minuten: ok ? min : null, vorschlag: vorschlagVon(zb).minuten, diff: x.minuten, andere,
+      plan: { von: s(zb.plan && zb.plan.von), bis: s(zb.plan && zb.plan.bis) }, ist: { von: s(zb.ist.von), bis: s(zb.ist.bis), pause: s(zb.ist.pause) }, minuten: ok ? min : null, vorschlag: vorschlagVon(zb).minuten, diff: x.minuten, andere,
       einzeln: !ok ? EINZELN.leer : zeilen.get(kasten(r.istKey, name)) > 1 ? EINZELN.doppelt : !selbst || selbst.min !== min ? EINZELN.anders
         : (baustelle && mindestGrundPflicht({ tag: zb.tag, minuten: jetzt, sd: st, name })) || mindestGrundPflicht({ tag: zb.tag, minuten: min, funktion, sd: st, name, andereMinuten: andere }) ? EINZELN.boden : "",
       zu: abschluss == null ? null : !!(abschluss[monat] && abschluss[monat].status === "geschlossen"), satzCent: satz > 0 ? Math.round(satz * 100) : null });

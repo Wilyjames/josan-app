@@ -7,13 +7,13 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
-import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import RueckfrageAntworten from "./RueckfrageAntworten.jsx"; import { RUECKFRAGE_AN_DICH } from "../sonstigeKurz.js";
 // TERRAIN Tausch (M1.ba-04, 12.11.2026) — SANS RÉSEAU, L'ÉCRAN DIT CE QUI S'EST PASSÉ. Le dépôt et le « ja » du collègue partent en
 // file (storage n°404) : l'écran disait « gesendet ». Et un document joint sans réseau faisait jeter `saveFile` (n°416) : message
 // brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
 // Banc : src/modules/antraege/__tests__/ba04-tausch-ohne-netz-ehrlich.test.js
 const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
-import { uid, gleicherName, euro } from "../../../lib/format.js";
+import { uid, euro } from "../../../lib/format.js"; import { istMeineZelle } from "../../../lib/sakraMaIdRein.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay, berlinZeit } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -36,7 +36,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     return weekEinsaetze(week)
       // n°244 : une Schicht qui n'a pas lieu n'a pas de « vor Ort ».
       // n°321 : `me.name` vient des Stammdaten, `e.name` de la cellule du plan.
-      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
+      .filter((e) => istMeineZelle(e, me.id, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -217,7 +217,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
     return weekEinsaetze(week)
       // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
       // règle et même autorité que le Check-in ci-dessus — n°321 compris.
-      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
+      .filter((e) => istMeineZelle(e, me.id, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -359,7 +359,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
 //  de Check-in : le Check-in dit « je suis SUR PLACE », un fait de présence
 //  que seule sa présence peut créer. Ses demandes déjà déposées, elles,
 //  restent listées et lues.
-export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks = null, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
+export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks = null, toast, onZurueck, ansicht = "checkin", nurLesen = false, onAntworten = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
     .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
@@ -543,10 +543,10 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                         « orange ») : une recette qui la lisait ne pouvait pas
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
-                    <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></WartetAufNetz></div>
+                    <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.key === "rueckfrage" ? RUECKFRAGE_AN_DICH : st.label)}</span></WartetAufNetz></div>
                   {antragWorum(a, mitarbeiter) && <div className="kf-item-z" data-testid="antrag-worum"><span>{antragWorum(a, mitarbeiter)}</span></div>}{/* MA-3 (23.12) : quelle Schicht, avec qui, demandé quand */}
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
-                  {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}</div>}
+                  {a.bearbeitungNotiz && <div className="kf-item-g">{a.status === "rueckfrage" ? <b>{tt("Rückfrage")}: </b> : "📝 "}{a.bearbeitungNotiz}</div>}<RueckfrageAntworten antrag={a} onAntworten={onAntworten} nurLesen={nurLesen} />
                   {/* 03.09.2026 — « entfallen » SANS SON MOTIF ne dirait rien :
                       le Mitarbeiter lirait une fin sans savoir si on l'a
                       refusé. Le motif vient du magasin (donc traduit par

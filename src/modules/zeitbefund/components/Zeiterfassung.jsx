@@ -1101,7 +1101,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   // « abwesend » OUVRE le champ sans rien écrire, et c'est le motif saisi qui
   // pose l'absence par la même porte. Aucune règle n'est assouplie : sans
   // motif, rien ne part.
-  const [abwesendOffen, setAbwesendOffen] = useState(false);
+  const [abwesendOffen, setAbwesendOffen] = useState(false); const [ausfallOffen, setAusfallOffen] = useState(false);   // même verrou mort pour « nicht durchgeführt » : le choix ouvre les motifs, le motif écrit
   const zeigtAbwesend = z.praesenz.status === "abwesend" || abwesendOffen;
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
@@ -1276,18 +1276,18 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
         </span>}
         <div className="ze-zeit" data-zelle={zid("durchfuehrung")} tabIndex={0}
           onFocus={() => setZelle(zid("durchfuehrung"))}>
-          {rolleAus ? <span className={`wchip ${z.durchfuehrung.chip} ze-chip ze-durch-lesen`} data-anker="ze-durch-lesen">{z.durchfuehrung.status === "offen" ? tt("trägt das Büro ein") : durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
+          {rolleAus ? <span className={`wchip ${z.durchfuehrung.chip} ze-chip ze-durch-lesen`} data-anker="ze-durch-lesen">{z.durchfuehrung.status === "offen" ? tt("trägt das Büro ein") : durchfuehrungLesen(z.durchfuehrung, tt)}</span> : <JosanWahl className="inp ze-inp" value={ausfallOffen ? "nicht_durchgefuehrt" : z.durchfuehrung.status}
             aria-label={tt("Durchführung")} data-anker="ze-durch-wahl"
             disabled={!!sperrGrund || laeuft} title={sperrGrund}
-            onChange={(e) => onDurchfuehrung(z, e.target.value, z.durchfuehrung.grundId)}>
+            onChange={(e) => { const wert = e.target.value, ohneGrund = wert === "nicht_durchgefuehrt" && !z.durchfuehrung.grundId; setAusfallOffen(ohneGrund); if (!ohneGrund && !(ausfallOffen && wert === z.durchfuehrung.status)) onDurchfuehrung(z, wert, z.durchfuehrung.grundId); }}>
             {DURCH_STATUS.map((s) =>
               <option key={s} value={s}>{tt(durchMeta(s).label)}</option>)}
           </JosanWahl>}
-          {z.durchfuehrung.status === "nicht_durchgefuehrt" && !rolleAus ? (
+          {(z.durchfuehrung.status === "nicht_durchgefuehrt" || ausfallOffen) && !rolleAus ? (
             <JosanWahl className="inp ze-inp" value={z.durchfuehrung.grundId || ""}
               aria-label={tt("Grund")} data-anker="ze-durch-grund"
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
-              onChange={(e) => onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value)}>
+              onChange={(e) => { if (ausfallOffen && !e.target.value) return; setAusfallOffen(false); onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value); }}>
               <option value="">{tt("Grund wählen")}</option>
               {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}{z.durchfuehrung.grundId === GRUND_NEUTRAL.id ? <option value={GRUND_NEUTRAL.id} disabled>{tt(GRUND_NEUTRAL.label)}</option> : null}{/* 22.11 sakra:grund_neutral_1122 (serveur) : le motif neutre d'un collègue s'affiche, il ne se choisit pas */}
             </JosanWahl>
@@ -1379,7 +1379,7 @@ function stundenWort(min, datum = null) {
   if (m == null) return null;
   const h = Math.floor(m / MIN_JE_STUNDE);
   const r = m % MIN_JE_STUNDE;
-  return `${h} h ${String(r).padStart(2, "0")}`;
+  return `${h}:${String(r).padStart(2, "0")} Std.`;
 }
 
 /** D'où vient la proposition, dit en un mot. `null` n'est pas « zéro heure » :

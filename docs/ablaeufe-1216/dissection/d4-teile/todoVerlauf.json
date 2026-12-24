@@ -287,12 +287,12 @@
     [
      1,
      119,
-     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      120,
      419,
-     "Suite de la table : Bericht (archiviert, status, anlage, gelesen), aufgabe_* (angelegt, blockiert, erinnert, erinnerung_zurueckgenommen, status…), Ausgangsdokument/LN-Postfach, Dokumentregister, AZK, Baustelle (benannt/umbenannt…), Bestätigung, Dispo, Dokument, Nichtkonformität, Dossier. Pure. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
+     "Suite de la table : Bericht (archiviert, status, anlage, gelesen), aufgabe_* (angelegt, blockiert, erinnert, erinnerung_zurueckgenommen, status…), Ausgangsdokument/LN-Postfach, Dokumentregister, AZK, Baustelle (benannt/umbenannt…), Bestätigung, Dispo, Dokument, Nichtkonformität, Dossier. Pure. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      420,
@@ -362,12 +362,12 @@
     [
      1,
      234,
-     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      235,
      343,
-     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "État de l'écran, lecture bornée (verlaufListe/verlaufArchiv/archivStandNur/verlaufListeGezielt l.267), masque gehaltMaskieren ; correction : darfKorrigieren (!erlaubt, richtigstellenErlaubt sous clé) l.322, korrigieren → verlaufRepository.richtigstellen (l.328) avec garde ref anti double clic, relecture de la période. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      344,
@@ -377,7 +377,7 @@
     [
      410,
      670,
-     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

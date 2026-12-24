@@ -97,11 +97,11 @@ describe("S096-1 · la relance groupée : l'ordre et le refus", () => {
 });
 
 describe("S096-2 · la clef de l'envoi survit au second essai", () => {
-  const k = korpus(SRC, "const erfasse = async (name, umfang, antwort, schichtKey) => {");
+  const k = korpus(SRC, "const erfasse = async (name, umfang, antwort, schichtKey, maId) => {");
   it("la fonction existe", () => expect(k).not.toBe(""));
   it("DÉFAUT · la clef est gardée par (semaine · nom · étendue · Schicht)", () => {
     // revue 11.11 (D1) : la clef vit dans sendeSchluessel.js et porte en plus la RÉPONSE — (semaine · nom · étendue · Schicht) restent exigés, au comportement (src/__tests__/rev-bestaetigung-1111/r5-*).
-    expect(k).toMatch(/const rufSchluessel = rufSchluesselFuer\(\{ tag: week\.tag, name, umfang, schichtKey, antwort \}\);/);
+    expect(k).toMatch(/const rufSchluessel = rufSchluesselFuer\(\{ tag: week\.tag, name, maId, umfang, schichtKey, antwort \}\);/);
     expect(k).toContain('OFFENE_RUFE.set(rufSchluessel,');
     expect(k).toContain("clientRequestId: OFFENE_RUFE.get(rufSchluessel),");
   });

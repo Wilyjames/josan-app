@@ -113,7 +113,7 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     // Wochenbilanz §03 (Mitarbeiter de la semaine) et Lohn-Monat
     // (Wochen-Verlauf) : le brief prefere la carte au defilement lateral.
     expect(CORPS.Bilanz).toMatch(/table-scroll ts-karten/);
-    expect(CORPS.Bilanz).toMatch(/data-lbl=\{tt\("Netto h"\)\}/);
+    expect(CORPS.Bilanz).toMatch(/data-lbl=\{tt\("Netto Std\."\)\}/);
     expect(CORPS.LohnMonatView).toMatch(/table-scroll ts-karten/);
     expect(CORPS.LohnMonatView).toMatch(/data-lbl=\{tt\("Brutto €"\)\}/);
   });

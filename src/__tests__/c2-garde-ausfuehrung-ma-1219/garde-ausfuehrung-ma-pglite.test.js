@@ -79,7 +79,8 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     // ensuite, non exécutable par authenticated) : l'exception 42501 annule tout, rien n'est rendu (④ le prouve)
     // Les chiffres du Planspiel ont leur propre garde, en premier : zwilling_darf_regeln, ou planspiel_alles_lesen (149100) ; sinon 42501.
     const planspiel = ["planspiel_gedaechtnis_zahlen(date)", "planspiel_regler_zahlen()"];
-    expect(ohne).toEqual([...planspiel, "zwilling_auftrag_nein(uuid,text)"]);
+    // « Ja » : depuis 20261220700600 (texte de la production) la même forme que « Nein » : il lit d'abord si le Ja est tombé, puis la garde refuse (⑤).
+    expect(ohne).toEqual([...planspiel, "zwilling_auftrag_ja(uuid)", "zwilling_auftrag_nein(uuid,text)"]);
     for (const x of f.filter((y) => planspiel.includes(y.sig))) {
       expect(x.src, x.sig).toMatch(/begin\s+if ich is null or not \(public\.zwilling_darf_regeln\(ich\) or public\.planspiel_alles_lesen\(\)\)[^\n]*then\s+raise exception '[^']*' using errcode = '42501'/);
       for (const wer of ["ma", "ma2", "anon"]) expect(await als(wer, `select public.${x.sig.replace("date", "null")} r`), `${wer} ${x.sig}`).toBe("42501");
@@ -95,5 +96,15 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
       expect(await als(wer, "select public.zwilling_auftrag_nein($1, 'x') r", ["00000000-0000-4000-8000-0000000000ff"])).toBe("42501");
     }
     expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
+  });
+  it("⑤ « Ja » par un MA : 42501 pour un ordre existant ou inconnu, rien changé ; un ordre dont le Ja est tombé répond PT409, comme en production", async () => {
+    const vorher = await q("select * from public.zwilling_auftraege order by id"), id = vorher[0].id, JA = "select public.zwilling_auftrag_ja($1) r", FREMD = "00000000-0000-4000-8000-0000000000ff";
+    const runde = async () => { const o = {}; for (const wer of ["chefin", "ma", "ma2", "anon"]) o[wer] = [await als(wer, JA, [id]), await als(wer, JA, [FREMD])]; return o; };
+    expect(await runde()).toEqual({ chefin: ["22023", "22023"], ma: ["42501", "42501"], ma2: ["42501", "42501"], anon: ["42501", "42501"] });
+    // état de la production, prouvé tel quel : le droit d'abord, c'est 20261224001700 (c4/lot-ja-recht-1224), qui attend le mot du Chef
+    await schalter("fix:v2_ja_veraltet_1220", "an"); await q("update public.zwilling_auftraege set ja_ungueltig_am = now() where id = $1", [id]);
+    expect(await runde()).toEqual({ chefin: ["PT409", "22023"], ma: ["PT409", "42501"], ma2: ["PT409", "42501"], anon: ["42501", "42501"] });
+    await q("update public.zwilling_auftraege set ja_ungueltig_am = null where id = $1", [id]); await schalter("fix:v2_ja_veraltet_1220", "aus");
+    expect(await q("select * from public.zwilling_auftraege order by id")).toEqual(vorher);
   });
 });

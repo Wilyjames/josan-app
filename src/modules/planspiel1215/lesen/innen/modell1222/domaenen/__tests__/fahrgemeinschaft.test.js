@@ -46,6 +46,19 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
     expect(gesten(m({ simulation: true }))).toEqual(["fahrgemeinschaft.ablehnen"]);
     expect(m({ simulation: true }).verantwortlich).toBe("Einsatzleitung");
   });
+  it("un absent n'est plus « Fahrer » ni « zugesagt » : la fahrt le dit ; absence non lue ou présent : rien ne change", () => {
+    const weg = (ma) => ({ ...sch(ma, "2026-12-23"), abwesend: true }), hier = (ma) => ({ ...sch(ma, "2026-12-23"), abwesend: false });
+    const f = eine({}, { schichten: [weg("m1"), hier("m2")] });
+    expect(f).toMatchObject({ zustand: "blockiert", grund: "Anna Muster ist an diesem Tag abwesend, die Fahrt braucht einen anderen Fahrer." });
+    expect(f.plaetze.map((x) => x.zustand)).toEqual(["abwesend", "zugesagt", "frei", "frei", "frei"]);
+    expect(f.bedingungen.find((b) => /^Fahrer/.test(b.name))).toMatchObject({ name: "Fahrer: Anna Muster, abwesend", zustand: "blockiert" });
+    expect(JSON.stringify(f)).not.toMatch(/nicht auf BS Nord eingeplant|Nicht eingeplant/);
+    const m = eine({}, { schichten: [hier("m1"), weg("m2")] });
+    expect(m).toMatchObject({ zustand: "offen", grund: "Bert Beispiel ist an diesem Tag abwesend und fährt nicht mit." });
+    expect(m.plaetze.map((x) => x.zustand)).toEqual(["fahrer", "abwesend", "frei", "frei", "frei"]);
+    expect(eine({}, { schichten: [hier("m1"), hier("m2")] })).toEqual(eine());
+    haeltVertrag(modell({ gelesen: Q({ schichten: [weg("m1"), weg("m2")] }), ...O }));
+  });
   it("causes de blocage : véhicule, TÜV au jour du trajet, places, fahrer, deux trajets", () => {
     expect(eine({ fahrzeugId: "f3" })).toMatchObject({ zustand: "blockiert", verantwortlich: "Fuhrpark", grund: "Fahrzeug ist in der Werkstatt." });
     expect(eine({ fahrzeugId: "f2" }).grund).toMatch(/TÜV endet am 22\.12\.2026/);

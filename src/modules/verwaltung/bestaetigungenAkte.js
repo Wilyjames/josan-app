@@ -8,7 +8,7 @@
 //  ces deux fonctions se jouent au banc sans monter quoi que ce soit.
 // ============================================================
 import { schluesselGehoertZu, a22LesenAn } from "../../lib/wochenEintrag.js";
-import { gleicherName, namensSchluessel, schluesselKarteNormalisieren } from "../../lib/format.js"; import { dayDate, isoDay } from "../../lib/dates.js";
+import { namensSchluessel, schluesselKarteNormalisieren } from "../../lib/format.js"; import { dayDate, isoDay } from "../../lib/dates.js";
 // 22.10.2026 · A16 — LE JUGE DE L'ETAT, ET LUI SEUL. Cette lecture prenait
 // l'etat BRUT du magasin (`e.st`), donc SANS la verification de version : une
 // Schicht confirmee PUIS DEPLACEE se lisait encore « bestätigt » dans le
@@ -16,7 +16,7 @@ import { gleicherName, namensSchluessel, schluesselKarteNormalisieren } from "..
 // plus tard quand la Schicht est contestee, et que l'en-tete de ce fichier
 // revendique. `wochenStatus` / `statusFuer` (bestaetigung/logic.js) rendent
 // `geaendert` pour ce cas : on les LIT au lieu de refaire leur calcul.
-import { wochenStatus, sKey } from "../bestaetigung/logic.js";
+import { wochenStatus, sKey } from "../bestaetigung/logic.js"; import { gehoertPerson } from "../bestaetigung/rueckMaId.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 
 /** L'etat JUGE de chaque Schicht d'une semaine, par la cle de Schicht que
@@ -78,8 +78,8 @@ export function bestaetigungenVon(conf2, name, { weeks = null, maId = null } = {
 /** Les retours transcrits pour CE Mitarbeiter (WhatsApp, téléphone), y
  *  compris ceux que personne n'a encore validés — c'est justement ceux-là
  *  qu'aucun autre écran ne montre au dossier. */
-export function rueckmeldungenVon(rueck, name) {
+export function rueckmeldungenVon(rueck, name, maId = null) {
   return (Array.isArray(rueck) ? rueck : [])
-    .filter((r) => r && gleicherName(r.name, name))
+    .filter((r) => r && gehoertPerson(r, { name, maId }))
     .sort((a, b) => String(b.empfangen_am || b.ts || "").localeCompare(String(a.empfangen_am || a.ts || "")));
 }

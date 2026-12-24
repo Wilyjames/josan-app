@@ -92,7 +92,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeNachPlan",
-  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | decl"
+  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | decl"
  },
  {
   "quelle": "D4",
@@ -102,7 +102,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenDurchgefuehrt",
-  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998) | bouton=Kasten durchgeführt | declencheur=clic |"
+  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999) | bouton=Kasten durchgeführt | declencheur=clic |"
  },
  {
   "quelle": "D4",
@@ -112,12 +112,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeAbwesenheit",
-  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | declencheu"
+  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | declencheu"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.korrigieren",
-  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301) | bouton=Korrektur | declencheur=clic | profil"
+  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302) | bouton=Korrektur | declencheur=clic | profil"
  },
  {
   "quelle": "D4",
@@ -137,22 +137,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungSetzen",
-  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
+  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungZuruecknehmen",
-  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
+  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungNachtragen",
-  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
+  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.stundenZuordnen",
-  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
+  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
  },
  {
   "quelle": "D4",
@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2834) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2836) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -307,22 +307,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatSchliessen",
-  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:207 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
+  "text": "type=verlauf | ou=src/modules/abschluss/components/MonatsAbschluss.jsx:212 | quoi=lohn/lohn_ausgleich_vorgemerkt (si ausgleich)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatsbuecherArchivieren",
-  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/li"
+  "text": "id=abschluss.monatsbuecherArchivieren | titre_de=Monatsbücher aller Abteilungen archivieren | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture) | declencheur=geste:abschluss.monatSchliessen | profil=lohn | droit=src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/li"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:364 | quoi=lohn/lohn_monat_wieder_geoeffnet"
+  "text": "type=verlauf | ou=src/modules/abschluss/repository.js:365 | quoi=lohn/lohn_monat_wieder_geoeffnet"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "abschluss.monatOeffnen",
-  "text": "type=glocke | ou=src/modules/abschluss/repository.js:381 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
+  "text": "type=glocke | ou=src/modules/abschluss/repository.js:382 | quoi=lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)"
  },
  {
   "quelle": "D4",
@@ -427,7 +427,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
-  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207) | auto=automatisierbar"
+  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
@@ -442,17 +442,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:728"
+  "text": "art=signal | quoi=file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung | ou=src/modules/zeitbefund/abrechnung.js:736"
  },
  {
   "quelle": "D4",
@@ -467,7 +467,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.blick",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
  },
  {
   "quelle": "D4",
@@ -477,12 +477,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.nachtrag",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.stundenOhnePerson",
-  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | auto=automatisierbar"
+  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
@@ -577,17 +577,17 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatSchliessen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
+  "text": "geste=abschluss.monatsbuecherArchivieren | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=automatisch | auto_beleg=src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatSchliessen",
-  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+  "text": "brancher=un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
  },
  {
   "quelle": "D4",
@@ -602,7 +602,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 | auto=Lohn — à disséquer après décision de la Chefin"
+  "text": "geste=abschluss.monatOeffnen | profil=lohn | ecran=MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 | auto=Lohn — à disséquer après décision de la Chefin"
  },
  {
   "quelle": "D4",
@@ -612,12 +612,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:381"
+  "text": "art=glocke | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:382"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.abschluss.monatOeffnen",
-  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:364"
+  "text": "art=verlauf | typ=lohn_monat_wieder_geoeffnet | ou=src/modules/abschluss/repository.js:365"
  },
  {
   "quelle": "D4",
@@ -672,7 +672,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:208 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
+  "text": "ort=src/modules/abschluss/components/MonatsAbschluss.jsx:213 | raison=lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu) | lot=schale"
  },
  {
   "quelle": "D4",
@@ -702,7 +702,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": null,
-  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728) | lot=zeitbefund"
+  "text": "ou=supabase/migrations/20261214120200_autopilot_autonomie.sql:113 | plafond=ancres de paie 2 | quoi=lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
@@ -807,17 +807,17 @@
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.dateiLoeschen",
-  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:924 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
+  "text": "doutes=Domaine « dateien », plus large que ln. Appelé aussi par le Baustellen-Postfach (BaustellenPostfach.jsx:1100). | profil=lnb | declencheur=clic | id=ln.dateiLoeschen | titre_de=LN-Datei in den Papierkorb legen (mit Grund) | fichier_ligne=src/modules/ln/hooks.js:929 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:227 | bouton=🗑 + Grund (frage) | droit=src/modules/ln/ma"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnAusDatencenterZuordnen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:769 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1014 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnAusDatencenterZuordnen | titre_de=LN aus dem Datencenter einer Box zuordnen | fichier_ligne=src/modules/ln/hooks.js:774 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:1014 | bouton=Datencenter-Auswahl « Zuordnen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, ch"
  },
  {
   "quelle": "D2/ln2.json",
   "ablauf_oder_id": "ln.lnSelbstHochladen",
-  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:804 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
+  "text": "profil=lnb | declencheur=clic | id=ln.lnSelbstHochladen | titre_de=LN selbst hochladen (LN-Management, Quelle c) | fichier_ligne=src/modules/ln/hooks.js:809 | ecran=LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked) | bouton=« 🗂 LN selbst hochladen » | droit=src/modules/ln/managementRepository.js:1311 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master"
  },
  {
   "quelle": "D2/ln2.json",
@@ -1022,12 +1022,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:200 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
+  "text": "src/modules/zwillingMa/quellen.js:203 Kraftstoff-Lohnabzüge des MA werden gelesen und als Faden 'Lohnabzug Kraftstoff' angezeigt (kette.js:273)."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "src/modules/zwillingMa/quellen.js:144 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
+  "text": "src/modules/zwillingMa/quellen.js:147 abschlussRepository.istGeschlossen(Monat) für die letzten 3 Monate (Monatsabschluss)."
  },
  {
   "quelle": "D5bis",

@@ -10,13 +10,13 @@
 // ============================================================
 import { namensSchluessel } from "../../lib/format.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { baustellenPersonal } from "../../lib/einsatzbereich.js";
+import { baustellenPersonal } from "../../lib/einsatzbereich.js"; import { lohnGruppeMaIdAn } from "./lohnGruppeMaId.js";
 import { austritte, ausgeschiedenerStamm, austrittAbwesenheitAn } from "../../lib/stammdaten.js";
 
 const tag = (v) => String(v || "").slice(0, 10);
 
 /** Les sortis dont la sortie tombe au plus tôt dans `abMonat` (AAAA-MM), comme des fiches de chantier.
- *  Exclus : le Büro (gardé au registre), celui dont une fiche vivante porte le nom, celui qui n'a aucun Einsatz. */
+ *  Exclus : le Büro (gardé au registre), celui dont une fiche vivante porte le nom (sauf lohn:gruppe_maid_1122 et SES Einsätze, MA-2 24.12), celui sans aucun Einsatz. */
 export function ausgetretenesPersonal({ sd, abMonat, einsaetze = [] }) {
   if (!austrittAbwesenheitAn() || !abMonat) return [];
   const kandidaten = Object.entries(austritte(sd)).filter(([id, e]) => e && e.name && e.einsatzbereich !== "buero"
@@ -25,7 +25,7 @@ export function ausgetretenesPersonal({ sd, abMonat, einsaetze = [] }) {
   const lebend = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.name).map((m) => namensSchluessel(m.name)));
   const imPlan = new Set((einsaetze || []).filter((e) => e && e.name).map((e) => namensSchluessel(e.name)));
   return kandidaten
-    .filter(([, e]) => !lebend.has(namensSchluessel(e.name)) && imPlan.has(namensSchluessel(e.name)))
+    .filter(([id, e]) => (lebend.has(namensSchluessel(e.name)) ? lohnGruppeMaIdAn() && (einsaetze || []).some((x) => x && x.maId === id) : imPlan.has(namensSchluessel(e.name))))
     .map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", austritt: tag(e.datum), ausgeschieden: true,
       ...(e.eintritt ? { eintritt: e.eintritt } : {}), ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}) }));
 }

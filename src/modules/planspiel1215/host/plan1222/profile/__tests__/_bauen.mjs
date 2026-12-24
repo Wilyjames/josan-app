@@ -7,7 +7,7 @@ export async function buehneBauen() {
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), "p22b-"));
   const vorher = process.env.NODE_ENV; process.env.NODE_ENV = "production";   // sinon baut @vitejs/plugin-react unter vitest die Entwicklungsfassung
   try { await build({ configFile: false, logLevel: "error", mode: "production", plugins: [react()], define: { "process.env.NODE_ENV": '"production"', "import.meta.env.VITE_SUPABASE_URL": '"https://bank.supabase.co"', "import.meta.env.VITE_SUPABASE_ANON_KEY": '"x"' },
-    worker: { format: "es", plugins: () => [workerOhneNetz()] },   // comme l’app (vite.config.js) : sans cette règle, chaque Worker emporte l'app entière, et deux Workers s'importent en boucle
+    worker: { format: "es", plugins: () => [workerOhneNetz()] },   // comme l’app (vite.config.js) : la ville calcule aussi dans un Worker de module
     build: { outDir: aus, emptyOutDir: true, minify: false, lib: { entry: path.resolve("src/modules/planspiel1215/host/plan1222/profile/__tests__/_buehne.jsx"), formats: ["es"], fileName: () => "b.js" } } }); } finally { process.env.NODE_ENV = vorher; }
   return aus;
 }

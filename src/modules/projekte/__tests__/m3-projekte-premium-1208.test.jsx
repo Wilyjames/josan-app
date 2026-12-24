@@ -58,7 +58,9 @@ describe("① AUS : l'écran d'hier, octet pour octet", () => {
     expect(html).toContain("-22500,0 h");
   });
   it("md5 du balisage = celui de 4e584ef31b (même monde, même rendu)", () => {
-    expect(md5(liste())).toBe(AUS_MD5_4E584EF31B);
+    // 24.12 (Chef) : « Std. », jamais « h ». Ces mots remis comme avant, le balisage est celui de 4e584ef31b.
+    const vorher = liste().replaceAll("Soll (Std.)", "Soll (h)").replaceAll("Ist (Std.)", "Ist (h)").replaceAll("Preis €/Std.", "Preis €/h").replaceAll("(€/Std. Verkauf)", "(€/h Verkauf)");
+    expect(md5(vorher)).toBe(AUS_MD5_4E584EF31B);
   });
 });
 

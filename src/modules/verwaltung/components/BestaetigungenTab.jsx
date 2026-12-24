@@ -87,7 +87,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
   const ma = (mitarbeiter || []).find((m) => m.id === maId) || null;
   const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks, maId: ma.id || null }) : [];   // HF 19.11 : la clé A22 par maId
   const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
-  const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name) : [];
+  const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name, ma.id) : [];
   const vertreten = zeilen.filter((z) => z.stellvertretend && z.rohStand === "bestaetigt");   // P042-3 : un refus saisi par procuration n'est pas une confirmation
 
   return (

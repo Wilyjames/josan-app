@@ -50,6 +50,6 @@ describe("D1 · ✓ échoué puis ✕ : c'est le refus qui part", () => {
 
   it("le board fabrique sa clef avec la réponse (même fonction)", () => {
     const ub = readFileSync(new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
-    expect(ub).toContain("const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort });");
+    expect(ub).toContain("const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, maId, umfang, schichtKey, antwort });");
   });
 });
