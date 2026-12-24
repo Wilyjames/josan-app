@@ -37,7 +37,8 @@ export const lageOrdreAn = () => { try { return schalterAn(V2_LAGE_DESKTOP_ORDRE
 export const V2_LAGE_ORDRE_MOBIL = "css:v2_lage_ordre_mobil_1221";
 export const lageOrdreMobilAn = () => { try { return schalterAn(V2_LAGE_ORDRE_MOBIL) === true; } catch { return false; } };
 
-const S = '[data-anker="lage.schirm"]';
+/** Le haut (lage.schirm) et, sous josan:zwilling_eins_1223, le bas de la même page (lage.rest) : un seul ordre (24.12). */
+const S = ':is([data-anker="lage.schirm"],[data-anker="lage.rest"])';
 const V2 = `${S} [data-anker="v2.lage.voll"]`;
 /** Le conteneur de la page : l'ancre quadruplée, pour passer devant les feuilles de la coque (.lage.start-seite.sx…). */
 const S4 = S.repeat(4);

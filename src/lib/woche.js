@@ -49,9 +49,9 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   // n°323 : la clé est POSÉE par `dwKey` (durchfuehrung/logic.js) et DEMANDÉE
   // ici. Deux fabricants d'une même clé finissent toujours par diverger — le
   // piège exact du n°319. Une seule autorité des deux côtés.
-  const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];
-  const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
+  const e=durchfuehrungEintrag(weekTag,name,block,tag,pi);
   return (e&&e.st)||"offen";}
+export function durchfuehrungEintrag(weekTag,name,block,tag,pi){const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];return (w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`])||null;} export function durchfuehrungTag(weekTag,name,tag){const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];return Object.entries((w&&w.schichten)||{}).filter(([k])=>k.split(":")[1]===`t${tag}`).map(([,v])=>v);}   // A6 1224 : le constat entier, et ceux du jour (krankTagAntwort1224.js)
 // 29.09.2026 · Z3 — EXPORTÉE, et c'est tout ce qui change ici. Le Zeitbefund
 // doit pouvoir dire la MÊME Wirkung que cette ligne quand son constat vaut
 // `nicht_durchgefuehrt`. La recopier là-bas en aurait fait une seconde

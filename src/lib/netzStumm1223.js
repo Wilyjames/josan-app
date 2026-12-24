@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { aufSchreiben, ausstehendeSchreibungen } from "./storage.js";
-import { schalterAn } from "./schalterKarte.js";
+import { schalterAn } from "./schalterKarte.js"; import { statusHierWartend } from "../modules/antraege/statusWarteschlange.js";
 
 export const NETZ_STUMM_SCHALTER = "ma:netz_stumm_1223";
 export const STUMM_AB_MS = 5000;
@@ -20,7 +20,7 @@ const imMaSchirm = () => typeof document !== "undefined" && !!document.querySele
 export function useNetzStumm() {
   const [stumm, setStumm] = useState(false);
   useEffect(() => {
-    const pruefen = () => { try { setStumm(netzStummAn() && imMaSchirm() && stummWartet(ausstehendeSchreibungen())); } catch { setStumm(false); } };
+    const pruefen = () => { try { setStumm(netzStummAn() && imMaSchirm() && stummWartet([...ausstehendeSchreibungen(), ...statusHierWartend().map((x) => ({ grund: "netz", ts: new Date(x.am).getTime() }))])); } catch { setStumm(false); } };
     const uhr = setInterval(pruefen, 1000); const ab = aufSchreiben(pruefen);
     return () => { clearInterval(uhr); ab(); };
   }, []);

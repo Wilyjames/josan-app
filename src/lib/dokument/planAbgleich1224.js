@@ -53,9 +53,10 @@ export function* planEntwurfSchritte(data, dok, bueroProjekte = null) {
   const f = yield* lnwPlanFassungSchritte({ ...data, weeks, ...(Array.isArray(bueroProjekte) && bueroProjekte.length ? { bueroProjekte, ...(projekt ? { bueroProjektId: projekt } : {}) } : {}) }, g);
   const l = f.vorbereitungen.filter((v) => tage(v.periode).some((t) => lnTage.includes(t)));
   if (!l.length) return null;
-  if (l.length === 1 && tage(l[0].periode).every((t) => lnTage.includes(t))) return l[0].entwurf;
+  const schichten = l.flatMap((v) => v.zeilen || []).map((x) => ({ sid: txt(x.sid), name: txt(x.name), tag: txt(x.datum).slice(0, 10), zeit: `${txt(x.von)}–${txt(x.bis)}` })).filter((x) => x.sid);   // la Schicht de chaque ligne, pour « Zeile aufnehmen »
+  if (l.length === 1 && tage(l[0].periode).every((t) => lnTage.includes(t))) return { ...l[0].entwurf, schichten };
   const nurTage = new Set(lnTage.flatMap((t) => [`${t.slice(8, 10)}.`, `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`]));
-  return { ...l[0].entwurf, zuErgaenzen: l.flatMap((v) => v.entwurf.zuErgaenzen || []),
+  return { ...l[0].entwurf, schichten, zuErgaenzen: l.flatMap((v) => v.entwurf.zuErgaenzen || []),
     tabellen: { blatt1: l.flatMap((v) => zeilenVon(v.entwurf.tabellen).map((x) => x.r)).filter((r) => nurTage.has(txt(r.datumLang))) },
     felder: Object.assign({}, ...l.slice().reverse().map((v) => v.entwurf.felder || {})) };
 }
@@ -145,6 +146,12 @@ export function zeitUebernehmen(dok, posten, { am, von }) {
     `Uhrzeit aus dem Wochenplan übernommen: ${posten.name}, ${posten.tag} ${posten.plan}`);
 }
 
+/** Les Schichten que couvre une ligne prise du plan : par elles l'écran sait que ce jour a son LN (`sids`, lib/dokument/abgeleitet.js). */
+const schichtenVon = (entwurf, n, z) => { const l = (entwurf.schichten || []).filter((x) => x.name === n.name && tage(z).includes(x.tag) && `${x.tag.slice(8, 10)}.${x.tag.slice(5, 7)}.` === n.tag);
+  const genau = l.filter((x) => x.zeit === `${txt(n.planZeile.von)}–${txt(n.planZeile.bis)}`); return [...new Set((genau.length ? genau : l).map((x) => x.sid))]; };
+/** Les Schichten entrées avec une ligne prise du plan, encore au LN. */
+const genommeneSids = (zeilen) => new Set(zeilen.flatMap((r) => { const q = marke(r, "name"); return (q && q.ausPlan && q.sids) || []; }));
+
 /** PUR : une ligne du plan entre au LN, à sa place dans le jour (l'ordre du plan). Un jour hors de la période du LN refuse : la période ne change pas ici. */
 export function zeileAufnehmen(dok, posten, entwurf, { am, von }) {
   const d = normDokument(dok); if (!planGesteMoeglich(d)) return nein("zustand", "Dieser Leistungsnachweis ist schon unterschrieben oder freigegeben.");
@@ -159,6 +166,8 @@ export function zeileAufnehmen(dok, posten, entwurf, { am, von }) {
   const schon = new Set((d.zuErgaenzen || []).map((o) => txt(o && o.feld)));
   const dazu = (entwurf.zuErgaenzen || []).filter((o) => o && o.pflicht && !schon.has(txt(o.feld)) && ((/^funktion_/.test(txt(o.feld)) && !txt(neu.taetigkeit)) || (/^(zeit|ausfall)_/.test(txt(o.feld)) && txt(o.label).includes(` — ${n.name}, `))));
   if (dazu.length) neu.quellen.name.manques = dazu.map((o) => txt(o.feld));
+  if (Array.isArray(d.sids)) { const schonDa = genommeneSids(zeilenVon(d.tabellen).map((x) => x.r)), dazuSids = schichtenVon(entwurf, n, d.zeitraum).filter((s) => !d.sids.includes(s) || schonDa.has(s));
+    if (dazuSids.length) { neu.quellen.name.sids = dazuSids; d.sids = [...new Set([...d.sids, ...dazuSids])]; } }
   const b = neuBlaettern(d, hier, entwurf); if (!b) return nein("blatt_voll", "Dafür braucht der Leistungsnachweis ein weiteres Blatt. Bitte im Postfach „Nach Plan aktualisieren“ nehmen.");
   return fertig(b.d, b.tabellen, [...b.zu, ...dazu], { am, von }, `Zeile aus dem Wochenplan aufgenommen: ${n.name}, ${n.tag} ${n.plan}`);
 }
@@ -170,7 +179,8 @@ export function planZurueck(dok, posten, { am, von }) {
   if (!r || zeilenSchluessel(r) !== posten.schluessel) return nein("veraltet", VERALTET);
   const grund = `Übernahme aus dem Wochenplan zurückgenommen: ${posten.name}, ${posten.tag}`, zu = d.zuErgaenzen || [];
   if (qn && qn.ausPlan) {
-    const b = neuBlaettern(d, zeilenVon(d.tabellen).filter((x) => x.r !== r).map((x) => x.r), null); if (!b) return nein("veraltet", VERALTET);
+    const bleibt = zeilenVon(d.tabellen).filter((x) => x.r !== r).map((x) => x.r), b = neuBlaettern(d, bleibt, null); if (!b) return nein("veraltet", VERALTET);
+    if (Array.isArray(d.sids) && qn.sids) { const noch = genommeneSids(bleibt); b.d.sids = d.sids.filter((s) => !qn.sids.includes(s) || noch.has(s)); }   // la Schicht s'en va avec sa dernière ligne
     return fertig(b.d, b.tabellen, b.zu.filter((o) => !(qn.manques || []).includes(txt(o && o.feld))), { am, von }, grund);
   }
   if (!qv || !qv.ausPlan || !qv.vorher) return nein("veraltet", VERALTET);
