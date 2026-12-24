@@ -11,6 +11,16 @@ import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_kom
 import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
+// 24.12.2026 (gelesen-2) : pendant la première lecture, ou après une lecture tombée, le Netz-Cockpit ne dit ni « 0 », ni « Gerade läuft kein Ablauf », ni « Nichts hängt »
+const GELESEN_COCKPIT = Object.freeze([
+  Object.freeze(["import { keinFalschesGruenAn } from \"../../../lib/keinFalschesGruen1219.js\"; ", ""]),
+  Object.freeze([" laufendLaedt = false,", ""]),
+  Object.freeze(["const unklar = !keinFalschesGruenAn() ? null : daten === null || laufendLaedt ? \"laedt\" : sicht && sicht.gelesen && (!sicht.gelesen.warten || !sicht.gelesen.laufen) ? \"nicht\" : null; ", ""]),
+  Object.freeze(["`${unklar || \"\"}|${sicht.zahlen.erledigt}", "`${sicht.zahlen.erledigt}"]),
+  Object.freeze(["onZahlen({ ...sicht.zahlen, ...(unklar ? { unklar } : {}) })", "onZahlen({ ...sicht.zahlen })"]),
+  Object.freeze(["unklar === \"laedt\" ? leereZeile(\"🔄\", T.laufen_titel, \"–\", \"Wird geladen …\", \"laufen\") : ", ""]),
+  Object.freeze(["unklar ? leereZeile(\"🚧\", T.probleme_titel, \"–\", unklar === \"laedt\" ? \"Wird geladen …\" : \"Nicht alles gelesen — ob etwas hängt, ist gerade unbekannt.\", \"probleme\") : ", ""]),
+]);
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
@@ -57,7 +67,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
     ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
-  "src/modules/tagesbericht/components/NetzCockpit.jsx": RECHTE_COCKPIT,
+  "src/modules/tagesbericht/components/NetzCockpit.jsx": Object.freeze([...RECHTE_COCKPIT, ...GELESEN_COCKPIT]),
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
     [" import ZeitbefundZumLn from \"./ZeitbefundZumLn.jsx\";   // V2 §4.2 [T10] concept:v2_parcours_1222 (AUS : null)", ""],
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
