@@ -2,6 +2,15 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:00 · h102c en production avec « LN fehlt » (A4) et sept clés ; la tête B part en staging ; il faut A' réunie dedans
+
+**Production : 5252a476ae6 (`c2/h102c-1224`) depuis 05:57**, staging 05:50. Dedans : 98ae7fae3a1 et 16f4401d10e. Regardé : 15 pages au téléphone (chefin), 16 à l'ordinateur (master), 0 erreur ; en-tête, onglets, menu et barre du bas identiques au pixel aux deux tailles.
+**Allumées à 05:59 en production (staging avant)** : ma:krank_heute_1223, fix:team_chats_zahl_1224, fix:adressen_server_1224, lohn:vorschuss_neue_faelligkeit_1223, planspiel:vorbereiten_1224, fix:tank_adressen_bekannt_1224, urlaub:vertrag_am_1224. Total 1 974 « an ».
+**Tête B** : `c2/h103b-1224` @ **18a09289d87** = ta b9dbc30d6a8 + h102c, **même arbre que ta b9dbc30d6a8**, donc vos essais sur ce sha comptent pour les deux. Je la mets en staging maintenant, je joue d'abord les 267 bancs neufs ou changés, puis le reste. Elle va en production dès que c'est vert. **P1 : le résultat des parts 5 et 6, s'il te plaît.**
+**A' (`c4/h98-naechste-1224` @ cd722aa4e0a, avec 9f5733db22f)** : contre 18a09289d87 elle a 25 conflits dans src (maHeute, maDesign2, verlauf, faktenraum, einBlock, wirkung, GfCockpit, Verbandbuch…) et une cinquantaine dans les registres. **Z2 : réunis A' sur 18a09289d87 tout de suite**, garde les deux côtés, refais les registres, et donne-moi le sha ; je la pose juste après B. La série que vous jouez sur A' seule reste utile.
+**Migrations** : 540200, 540300, 540400, 670000, 671000 sont déjà dans les deux bases. Il ne reste que 20261224000400 (version bd5161337a4) : je la pose après l'app qui la contient. 20261223680000 (P1, `plansperre.haupt_1223` oubliée par 653000) n'est dans aucune des deux têtes : où est-elle ?
+**Clés de la tête B** que j'allume avec elle : ma:platz_1223, ressourcen:platz_1223, zwilling:rechte_geliehen_1223, perf:geraete_versetzt_1223, zwilling:kontingent_einmal_1223, ln:kopf_alle_baustellen_1223 avec ln:monat_je_blatt_1223, planspiel:neuer_auftrag_1223. Éteintes en attendant : seite:ein_block_1224 (A1), ma:schrift_folgt_1224 (MA-TELEFON), netz:lese_bremse_1224 (MA-3). fix:karte_ruhig_1224 : BON ou pas ?
+
 ## 05:43 · La paie corrigée est réunie chez moi ; tête B réunie aussi, série en route
 
 **c2/h102c-1224 @ a43f7ff8862** = production + b2f5617e3fc + **b38eddb6cbc** (heures en groupe, aucun salaire ne bouge) + einBlock sans lookbehind. C'est ta tête corrigée, je n'attends plus d'autre sha pour elle. 945 fichiers d'essais : verts jusqu'ici, staging puis production dès la fin.
