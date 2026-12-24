@@ -263,6 +263,11 @@ export function leseFehlerRelesenSetzen(fn) { relesen = typeof fn === "function"
 /** M3 10.12 (sync:server_gewonnen_neu_lesen_1210) : remet l'état de l'écran sur ces clés (la même relecture ciblée). */
 export function zustandNeuLesen(keys) { if (!relesen) return Promise.resolve(false); return Promise.resolve().then(() => relesen(keys)).then(() => true, () => false); }
 
+/** 24.12.2026 (A6) — nach dem eigenen Schreiben : der Schirm liest einen Schlüssel 1,6 s lang nicht neu (`kuerzlichGeschrieben`, gegen das eigene Echo). Sofort gelesen
+ *  blieb darum das Alte stehen : Wily nannte nach der Änderung noch die alte Telefonnummer. Also gleich (für die anderen Schlüssel) und noch einmal nach dieser Frist. */
+export const NACH_SCHREIBEN_MS = 1800;
+export function nachSchreibenNeuLesen(keys) { const jetzt = zustandNeuLesen(keys); setTimeout(() => { zustandNeuLesen(keys); }, NACH_SCHREIBEN_MS); return jetzt; }
+
 /** `storage.js` setzt hier `sGet` ein (kein Importkreis). */
 export function leseFehlerLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }
 

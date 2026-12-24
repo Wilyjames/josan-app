@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../design/Bauteile.jsx";
 import { handPlan, handAusfuehren, handZurueck, handSchonFertig, handNachziehen, kannZurueck, STAND } from "./index.js";
 import { echtePorten } from "./porten.js";
-import { handStilSetzen } from "./stil.js";
+import { handStilSetzen } from "./stil.js"; import "./handRuhig1224.css";
 import { villeFristenAn } from "../ville-fristen/schalter.js"; import { wasGeht, accordSatz } from "../ville-fristen/accord.js"; import AccordTeil from "../ville-fristen/AccordTeil.jsx";   // VILLE-FRISTEN 22.12 (planspiel:ville_fristen_1222 ; AUS : la carte d'avant)
 import { lehreAus, messungJetzt } from "./tagebuch.js";
 import { tagebuchNeu } from "./tagebuchNeu.js";

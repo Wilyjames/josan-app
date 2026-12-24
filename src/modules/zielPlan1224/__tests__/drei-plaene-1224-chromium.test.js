@@ -107,6 +107,9 @@ describe("zwilling:ziel_drei_plaene_1224 · la page · Chromium", () => {
       expect(m.voll, "aucun bouton plein avant le choix").toBe(0);
       expect(m.kosten, "chefin : la ligne Kosten sur chaque plan").toBe(3);
       expect(await page.evaluate(() => [...document.querySelectorAll("[data-anfahrt] dd")].map((d) => /^\d[\d.]* km in der Woche · weiteste \d+ km/.test(d.textContent))), "la ligne Anfahrt sur chaque plan").toEqual([true, true, true]);
+      const anders = await page.evaluate(() => [...document.querySelectorAll("[data-unterschied]")].filter((e) => e.getClientRects().length).map((e) => e.textContent));
+      expect(anders.length, "chaque plan dit SA différence").toBe(3); expect(new Set(anders).size).toBe(3);
+      expect(anders.slice(1).every((x) => /^Anders als Plan [AB]: /.test(x)), anders.join(" / ")).toBe(true); expect(anders.join(" ")).not.toMatch(/€/);
       await bild(page, `drei-plaene-${breite}-${dunkel ? "dunkel" : "hell"}`);
       //  un choix : un seul bouton plein, et il remet le plan choisi
       await page.click('[data-plan-wahl="B"]');

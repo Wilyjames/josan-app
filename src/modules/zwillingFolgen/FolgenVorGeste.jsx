@@ -95,7 +95,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const tun = <div className="zfg-tun">
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
-    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "Geben" : "An die Einsatzleitung geben")}</button> : null}
+    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
@@ -163,9 +163,12 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   }, [schluessel, rechnen, jetzt]);
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
-  const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const ohnePlatz = geste === "person_weg" && !!daten && daten.platz === false;
+  // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
+  const plan = useMemo(() => (planRoh && geste === "person_weg" ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, geste, ohnePlatz]);
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
-  const kann = useMemo(() => { try { return !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan]);
+  const kann = useMemo(() => { try { return !ohnePlatz && !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan, ohnePlatz]);
   const mitKette = kette && (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
@@ -185,7 +188,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
         if (k.art === "offen" && !k.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
         return;
       }
-      if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
+      if (!(await f({ ...(geste === "person_weg" ? ohneAbwesenheitSchritt(g) : g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
   // le profil n'écrit pas au plan : la solution part comme Aufgabe à la Einsatzleitung (les règles des Aufgaben jugent ; aucun droit n'est changé)
@@ -206,7 +209,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   };
   // une seule voix par Antrag : quand cette ligne dit les suites, l'ancien panneau « Auswirkungen » de la même demande se retire (il reste dans le code, clé éteinte : intact)
   const altWeg = sicht.art === "folgen" && daten && daten.antrag && daten.antrag.id != null ? <style>{`[data-anker="einsatzleiter-antr-krank-decider"][data-id=${JSON.stringify(String(daten.antrag.id))}]{display:none}`}</style> : null;
-  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <>{altWeg}<FolgenZeile onWeiter={!R.nehmen && plan && plan.art === "besser" ? geben : null} weiter={weiter} frist={{ wert: fristWert, onWert: setFristWert }} onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={sicht.art === "ruhig" ? null : mehr /* rien de touché : l'aperçu d'hier dirait la même chose une deuxième fois */}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} /></>;
 }
 

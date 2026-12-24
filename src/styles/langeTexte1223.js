@@ -157,11 +157,17 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ⑪ MA-TELEFON 24.12 : une rangée de filtres se plie au téléphone, « Suche » reste ; au bureau le bouton n'existe pas */
 .shell .tel-filter-knopf.tel-filter-knopf{display:none}
+/* textes sous 4,5 : 1 (mesurés) : « Σ Pauschale », la phrase d'un groupe du Postfach, le zéro d'une case Lexoffice (gros chiffre, 3 : 1) */
+.shell .content :is(.kf-vorschlag>.kf-vt,.lnp-g-kopf.lnp-g-kopf.lnp-g-kopf.lnp-g-kopf>.lnp-hinweis.lnp-hinweis){color:var(--tx-body)}
+.shell .content [data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-leer] .kflx-kachel-n{color:var(--tx-muted)}
 @media (max-width:40rem){
  .shell .content [data-tel-filter]>.tel-filter-knopf.tel-filter-knopf{display:flex;align-items:center;justify-content:space-between;order:1;flex:1 1 100%;width:100%;min-height:var(--tap,44px);margin:0}
  .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg)}
  .shell .content [data-tel-filter]>.tel-filter-knopf[aria-expanded="true"]::after{transform:rotate(225deg)}
  .shell .content [data-tel-filter]>*{order:2}
+ body .kf-lt-akt.kf-lt-akt:has(>.btn-prim+.btn-ghost)>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
+ .shell .content .wis-pilot.tbl-karten td>small.muted{white-space:normal;min-width:0;overflow-wrap:break-word}
+ #komm-maquette.teamapp .km-anf-row .pv>.km-anf-txt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
  .shell .content .ko-aufgaben .sec-act.taa-kopf-akt{flex:1 1 100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:0}
  .shell .content .ko-aufgaben .taa-kopf-akt>*{width:100%;margin:0;justify-content:center}
  .shell .content .ko-aufgaben .taa-kopf-akt>.td-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

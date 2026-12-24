@@ -8,7 +8,8 @@ describe("« Was ist am Freitag? »", () => {
   beforeAll(() => schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })));
   it("so gesagt, wird der Tag gefragt ; « heute » und eine Person bleiben, was sie waren", () => {
     for (const q of ["Was ist am Freitag?", "Was ist am Freitag los?", "Was läuft morgen?", "Wie sieht es am Donnerstag aus?", "Was haben wir übermorgen?", "Zeig mir den Tag für Freitag"]) expect([q, schriftlich(q, null, "einsatzleiter")]).toEqual([q, expect.stringMatching(/^⇢plan-f28 tageslage /)]);
-    expect(schriftlich("was steht morgen an", null, "chefin")).toBe("Wer arbeitet morgen?");   // schon vergeben (S1) : bleibt
+    for (const q of ["Was steht morgen an?", "Was steht heute an?"]) expect(schriftlich(q, null, "chefin")).toMatch(/tageslage/);   // COORD 24.12. : eine Frage, eine Antwort, welcher Tag auch immer
+    expect(schriftlich("Wer arbeitet morgen?", null, "chefin")).not.toMatch(/tageslage/);
     for (const q of ["Was ist heute wichtig?", "Was ist mit Max Muster am Freitag?", "Was ist offen?"]) expect([q, schriftlich(q, null, "einsatzleiter")]).toEqual([q, expect.not.stringMatching(/tageslage/)]);
     expect(schriftlich("Was ist am Freitag?", null, "kraftstoff")).not.toMatch(/tageslage/);
   });

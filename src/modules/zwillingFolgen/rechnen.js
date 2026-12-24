@@ -55,6 +55,11 @@ export function mitSchichtId(ereignisse, stand) {
 export function vorherSetzen(stand, ereignisse) {
   let st = stand;
   const ev = ereignisse.map((e) => {
+    if (e && e.zeilen) {   // une personne retirée : l'équipe d'avant revient dans son Kasten, pour ce calcul seulement
+      const { zeilen: z, ...ohne } = e;
+      if (Array.isArray(st && st.weeks)) st = { ...st, weeks: st.weeks.map((w) => (w && txt(w.tag) === z.woche && Array.isArray(w.blocks) && w.blocks[z.block] ? { ...w, blocks: w.blocks.map((b, i) => (i === z.block ? { ...b, pers: z.pers } : b)) } : w)) };
+      return ohne;
+    }
     if (!e || e.vorher == null) return e;
     const { vorher, ...ohne } = e, c = e.schicht;
     if (c && Array.isArray(st && st.weeks)) st = { ...st, weeks: st.weeks.map((w) => (w && Array.isArray(w.blocks) && w.blocks[c.block] && Array.isArray(w.blocks[c.block].days) && mitSchichtId([{ schicht: c }], { weeks: [w] })[0].schichtId
@@ -130,6 +135,32 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };
+}
+/** « Material ausgeben » : l'état que l'app a lu (stock, mouvements, semaines — celle du jour visé comprise) et ses outils, passés au juge (material.js). Pas lu : null. */
+export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon = null, fernLaden = null, jetzt = Date.now() } = {}) {
+  const [AS, ZF, WT, MA] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js"), import("../v2/anschluss/werkzeugTor.js"), import("./material.js")]);
+  if (!standVon) { await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }); try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks)) return null;
+  const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, [{ datum: ausgabe && ausgabe.datum }], { laden: fernLaden, heute: new Date(jetzt) });
+  if (!weit) return null;
+  return MA.ausgabeSicht({ material: weit.material || null, weeks: weit.weeks, werkzeuge: werkzeugeVon ? werkzeugeVon() : WT.v2Werkzeuge(), ausgabe });
+}
+/** « Jour copié » : pas un événement du moteur. La semaine d'avant et celle d'après passent par le même moteur, sans événement ; la ligne dit la différence (sicht.js#kopieSicht).
+ *  @param k { woche, alt, neu, zellen } : la semaine avant et après le geste, les cases copiées */
+export async function kopieRechnen(k, { standVon = null, jetzt = Date.now() } = {}) {
+  const [AS, EI, SK, TL, KG, ZF, SI] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"), import("../planspiel1215/host/plan1222/simkern/index.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("./sicht.js")]);
+  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks) || !roh.weeks.some((w) => w && txt(w.tag) === k.woche)) return null;
+  const mit = async (woche) => {
+    const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke({ ...roh, weeks: roh.weeks.map((w) => (w && txt(w.tag) === k.woche ? woche : w)) }, jetzt), katalog: KG.default || KG, jetzt });
+    const r = await imHintergrund(EIN, []); if (r) return r;
+    await new Promise((ok) => setTimeout(ok, 0)); return SK.rechnen(EIN, []);
+  };
+  const vor = await mit(k.alt), nach = await mit(k.neu);
+  return SI.kopieSicht(vor, nach, k.zellen.map((z) => `${k.woche}|${z.block}|${z.tag}`));
 }
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {

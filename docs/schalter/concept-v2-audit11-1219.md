@@ -31,3 +31,11 @@ Jamais de montant, de motif d'absence, de ville ni de nom : seuls des profils, d
 ## 24.12.2026 (JUMEAU-3) — « Erste Frist in Gefahr » à l'écran « Büro »
 
 La porte `arbeit11Tor.js` n'était appelée par aucun écran. `v2/ansicht/zwilling/echt.js` (`bueroBild`) appelle maintenant `risikoFrist` : la première échéance en danger compte « ohne Empfänger » ET « Kapazität offen » (la Vertretung est là, mais sa capacité n'est pas mesurée). Quand la plus proche vient de « Kapazität offen », `BueroEcht.jsx` écrit sous « Erste Frist ohne Empfänger » : « Erste Frist in Gefahr: … · die Vertretung ist da, ihre Kapazität ist nicht gemessen ». Clé éteinte : le résultat d'hier, sans le champ `risiko`. Rien n'est écrit, aucun droit touché. Essai : `v2/ansicht/zwilling/__tests__/risiko-frist-1224.test.jsx`.
+
+## 24.12.2026 (JUMEAU-3) — §11.2 « une personne à plusieurs comptes » sur l'écran Büro et l'écran Organisation
+
+- Serveur : migration `20261224012900_buero_konten_person_1224.sql` — `zwilling_buero_offen_lesen` rend pour chaque compte « person » (clé interne de la personne, `profiles.mitarbeiter_id`, ou l'id du compte quand il n'est relié à personne). Aucun nom de plus, aucune paie, aucune absence lue. Inverse : `supabase/rollback/20261224012900_buero_konten_person_1224_inverse.sql`.
+- Écran « Wer fehlt im Büro? » (`echt.js` `bueroWeg`, `BueroEcht.jsx` `BueroMit1224`) : choisir un compte fait manquer tous les comptes de la même personne (`kontenAbwesend`) ; une phrase le dit sous le choix. Clé éteinte ou serveur d'avant : le choix tel quel.
+- Écran « Organisation » (`organisationKonten1220.js`) : avec « person », « Personen » et « mit mehreren Funktionen » sont comptés au lieu de « nicht gelesen ».
+- Restent sans source dans l'app : les plages de travail du bureau (`kapazitaet` → « nicht gemessen ») et les dossiers avec attestation (`pilot`).
+- Bancs : `ansicht/zwilling/__tests__/buero-person-1224.test.jsx`, `buero-person-1224-pglite.test.js`.

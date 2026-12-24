@@ -189,7 +189,7 @@ describe("oeffnung_buendel_lesen", () => {
   it("die Liste : was der Server erlaubt, höchstens 40 Teile und 60 Schlüssel ; die Wochen der ersten Ladung", () => {
     const sql = readFileSync("supabase/migrations/20261224006900_oeffnung_buendel_zeilen_1224.sql", "utf8"), l = buendelRufe(Date.parse("2026-12-23T12:00:00Z"));
     expect(l.length).toBeLessThan(41); for (const r of l) { expect(sql).toContain(`f = '${r.f}'`); expect((r.k || []).length).toBeLessThan(61); }
-    expect(l.at(-1)).toEqual({ f: "wochen", von: "2026-04-26", bis: "2028-02-17" });
+    expect(l.at(-1)).toEqual({ f: "wochen", von: "2026-04-26", bis: "2028-02-17", gleich_ohne: true });
     const k = BUENDEL_RUFE.filter((r) => r.f === "app_state").flatMap((r) => r.k); expect(new Set(k).size).toBe(k.length);
   });
 });

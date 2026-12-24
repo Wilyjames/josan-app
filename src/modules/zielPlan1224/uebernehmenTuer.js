@@ -14,10 +14,11 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 const nein = (code, text) => ({ ok: false, refus: { code, text } });
 
 /** Le Kasten à poser : une ligne de Baustelle, une Schicht par jour, une ligne par poste. */
-export function kastenAus({ baustelle, uhrzeit, tage, zeilen }) {
+export function kastenAus({ baustelle, uhrzeit, tage, zeilen, material = [] }) {
   const b = emptyBlock();
   for (const d of tage) { b.titles[d] = baustelle; b.days[d] = { ...b.days[d], uhrzeit }; }
   for (const z of zeilen) b.pers.push({ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d) ? { gemeldet: txt(z.perDay[d] && z.perDay[d].name), funktion: z.funktion, abgerechnet: "", maId: txt(z.perDay[d] && z.perDay[d].maId) } : {})) });
+  for (const m of liste(material)) if (m && txt(m.name)) for (const d of tage) b.mat.push({ tag: d, name: txt(m.name), menge: txt(m.menge), status: "", standort: "", ...(txt(m.artikelId) ? { artikelId: txt(m.artikelId) } : {}), ...(txt(m.einheit) ? { einheit: txt(m.einheit) } : {}) });
   return b;
 }
 
@@ -55,19 +56,19 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     } catch (e) { if (grund) return grund; return nein(FEHLT.code, txt(e && e.message) ? `${FEHLT.text} (${txt(e.message).slice(0, 120)})` : FEHLT.text); }
   }
   return {
-    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, gesehen, plan = "", von: wer } = {}) => {
+    [ZP_TUER.NEHMEN]: async ({ weekTag, baustelle, uhrzeit, tage, zeilen, material = [], gesehen, plan = "", von: wer } = {}) => {
       if (!txt(weekTag) || !txt(baustelle) || !liste(tage).length || !liste(zeilen).length) return nein("unvollstaendig", "Der Plan ist nicht vollständig. Es wird nichts eingetragen.");
       const w = await (await repo()).readWeek(weekTag, { basis: false });
       if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
       if (wocheBild(w) !== gesehen) return nein("geaendert", GEAENDERT);
       const zu = await monatZu(monate(w, tage)); if (zu) return nein("monat_geschlossen", zu);
       let neu = null;
-      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); s.blocks.push(kastenAus({ baustelle, uhrzeit, tage, zeilen })); neu = s.blocks.length - 1; return s; });
+      const r = await schreiben(weekTag, (s) => { if (wocheBild(s) !== gesehen) return nein("geaendert", GEAENDERT); s.blocks.push(kastenAus({ baustelle, uhrzeit, tage, zeilen, material })); neu = s.blocks.length - 1; return s; });
       if (!r.ok) return r;
       const n = r.woche.blocks[neu];
       if (!n || !liste(n.titles).some((t) => txt(t) === txt(baustelle))) return nein(FEHLT.code, FEHLT.text);
       const offen = liste(n.pers).reduce((s, p) => s + tage.filter((d) => !txt(p.perDay && p.perDay[d] && (p.perDay[d].abgerechnet || p.perDay[d].gemeldet))).length, 0);
-      await verlauf({ aktion: "schichten_angelegt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: neu, neu: [neu], zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), ueber: "zwilling", freigegebenVon: txt(wer) || null } });
+      await verlauf({ aktion: "schichten_angelegt", ref: weekTag, nachher: baustelle, details: { woche: weekTag, block: neu, neu: [neu], zielPlan: plan, tage, posten: zeilen.length, offen, geplant: geplantAus(tage, zeilen), material: liste(material).length, ueber: "zwilling", freigegebenVon: txt(wer) || null } });
       return { ok: true, neu, inhalt: kastenBild(n), offen, hinweis: offen ? `${offen} ${offen === 1 ? "Posten ist" : "Posten sind"} offen geblieben.` : null };
     },
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {

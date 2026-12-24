@@ -67,19 +67,31 @@ async function meldungenSenden(r) {
 // réunit (zusammen1224.js). `basis` = ce que la feuille montrait à l'ouverture ; `vorher` = les envois de CET appareil restés sans réponse.
 const vereint = new Map();   // Schicht → { verworfen } : ce que la feuille dit après une réunion (tant que l'app est ouverte)
 export const vereintHinweis = (schluessel) => vereint.get(`${kontoJetzt()}|${schluessel}`) || null;
-async function vereinen(x) {
-  if (!zweiGeraeteAn()) return x.eintrag;
-  const dort = await rpc("bautagebuch_schicht_lesen", { p_week: x.weekTag, p_bi: x.block, p_d: x.tag });
+const RUNDEN = 6;   // autant de fois qu'un autre téléphone peut passer devant entre ma lecture et mon envoi
+function vereinen(x, dort) {
   const eigen = (x.vorher || []).find((v) => gleicherEintrag(v, dort));
   const v = eintragVereinen(eigen || x.basis, x.eintrag, dort, { meinsNeuer: !(dort && Date.parse(dort.geaendert_am) > Date.parse(x.ts)) });
-  if (v.zusammen) x.vereint = { verworfen: v.verworfen };
+  x.vereint = v.zusammen ? { verworfen: v.verworfen } : null;
   return v.eintrag;
+}
+/** Le serveur n'écrit que si l'entrée est encore celle qu'on a lue (20261224011400) ; sinon il rend la sienne, on réunit et on renvoie. */
+async function schreiben(x) {
+  const p = (eintrag) => ({ p_id: x.id, p_week: x.weekTag, p_bi: x.block, p_d: x.tag, p_eintrag: eintrag });
+  if (!zweiGeraeteAn()) return rpc("bautagebuch_schreiben", p(x.eintrag));
+  let dort = await rpc("bautagebuch_schicht_lesen", { p_week: x.weekTag, p_bi: x.block, p_d: x.tag });
+  for (let n = 0; n < RUNDEN; n += 1) {
+    const eintrag = vereinen(x, dort); let r;
+    try { r = await rpc("bautagebuch_schreiben_stand", { ...p(eintrag), p_stand: (dort && dort.geaendert_am) || null }); }
+    catch (e) { if (!e || !["PGRST202", "42883"].includes(e.code)) throw e; return rpc("bautagebuch_schreiben", p(eintrag)); }   // migration pas encore posée : la porte d'hier
+    if (!r || r.veraltet !== true) return r;
+    dort = r.eintrag || null;
+  }
+  throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true });   // toujours devancé : la feuille attend et repart seule, rien n'est remplacé
 }
 const vereintMerken = (x) => { const k = `${x.konto || null}|${ortSchluessel(x)}`; if (x.vereint) vereint.set(k, x.vereint); else vereint.delete(k); };
 
 async function einmalSenden(x) {
-  const eintrag = await vereinen(x);
-  const r = await rpc("bautagebuch_schreiben", { p_id: x.id, p_week: x.weekTag, p_bi: x.block, p_d: x.tag, p_eintrag: eintrag });
+  const r = await schreiben(x);
   vereintMerken(x);
   await meldungenSenden(r);
   return r;
