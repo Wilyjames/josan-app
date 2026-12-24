@@ -131,6 +131,14 @@ export function statFrage(f, woerter = null) {
   spec.stark = (massen.length > 1 && !verdient) || !!spec.pro || spec.keinUmsatz || (vergleich && zeiten.length > 1 && !geld) || (je === "monat" && !/\bkosten je monat\b|\bje monat\b/.test(t)) || namen.filter((n) => n.art !== "person").length > 1 || !!spec.anteil || !!spec.schnitt || teilung || spec.datei || lang || (!!je && warZeit && je !== "baustelle" && zeiten.some((p) => !["tag", "woche"].includes(p.art))) || (!!top && (massen[0] !== "stunden" || warZeit)) || (je === "art" && am) || ohne.length > 0 || funktionen.length > 1 || (massen[0] === "schichten" && spec.nacht && spec.bisHeute);
   return spec.stark || warZeit || FRAGT.test(t) ? spec : null;
 }
+/** « und letztes Jahr? », « und je Kunde? », « und die Kosten? » : die Frage davor mit dem einen Teil, der neu ist. null : ein anderer Satz. */
+export function statFolge(alt, f, woerter = null) {
+  const t = satz(f); if (!alt || !/^(?:und|oder|nur|aber|auch)\b/.test(t) || nurAnders(t)) return null; const w = woerter || {}, worte = teile(t);
+  const zeiten = zeitenLesen(t, f.zeit), massen = MASS.filter(([, re]) => re.test(t)).map(([m]) => m).filter((m) => m !== "leute"), arten = ARTEN.filter(([, re]) => re.test(t)).map(([a]) => a), je = (JE.find(([, re]) => re.test(t)) || [])[0] || null, namen = namenAlle(worte, [["baustelle", w.baustellen], ["kunde", w.kunden]], STOPP, new Set(f.person && teile(f.person).every((p) => worte.includes(p)) ? teile(f.person) : [])); if (f.person && !alt.massen.some((m) => ["umsatz", "kosten", "gewinn"].includes(m)) && !namen.length) namen.push({ art: "person", n: f.person });
+  if (!(zeiten.length || massen.length || arten.length || je || namen.length) || uebrigeWorte(t, namen).length) return null; const neu = massen.length ? massen : arten.length ? ["kosten"] : alt.massen; if (namen.some((n) => n.art === "person") && neu.some((m) => m !== "stunden" && m !== "schichten")) return null;
+  if ((arten.includes("lohn") || (alt.art.includes("lohn") && !massen.length && !arten.length)) && (je || namen.length)) return null;
+  return { ...alt, massen: neu, art: arten.length ? arten : massen.length ? [] : alt.art, ...(massen.length || arten.length ? { ohne: [], anteil: null, teilung: false } : {}), je: je || (namen.length ? null : alt.je), zeiten: zeiten.length ? zeiten : alt.zeiten, vergleich: (zeiten.length ? zeiten : alt.zeiten).length > 1 && (je || alt.je) !== "monat", namen: namen.length ? namen : alt.namen, warZeit: zeiten.length > 0 || alt.warZeit, stark: true };
+}
 const GELD = new Set(["umsatz", "kosten", "gewinn"]);
 export const brauchtGeld = (s) => s.massen.some((m) => GELD.has(m)), brauchtStunden = (s) => !!s.pro || s.massen.some((m) => !GELD.has(m));
 /** Die Zeiten, die gerechnet werden müssen, jede einmal. */
