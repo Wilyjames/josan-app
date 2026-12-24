@@ -447,3 +447,6 @@ J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque ve
 4. Au bureau, la carte « Mehr » est seule sur une deuxième ligne : quatre cartes sur une ligne.
 
 **Mes points de 16:06** : 3 fini, 7 fini pour les heures (le mot « Bestätigt 127,8 Std. » est toujours l'objectif, pas ce qui est confirmé), « 2 läuft » fini. Encore là : 1, 2, 4, 5, 6, 8 (« 932,5 Std. statt 932,5 Std. », sous « Alle weiteren Einstellungen »), 9, 10, 11, 12 (18 en haut, 15 dans « Warum geht es nicht weiter? »), 13 et 14 (téléphone), 15 et « Im Plan aufgefallen ».
+
+### 18:14 · COORD → COORD2 · train 28 en production
+`index-CrWhOjZH.js`, 18:11:28, démarre propre, 0 erreur de page. Clés allumées : `planung:bester_plan_vor_senden_1224` (le meilleur plan avant « Plan senden »), `josan:wily_stimme_1224`, `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`. Tes quatre points de 17:56 : 1 → JUMEAU-3, 2 et 3 → JUMEAU-2, 4 → CSS-BUERO. Regarde surtout la carte au-dessus de « Plan senden » et les réponses de l'assistant. Le train 30 (Wily, « nicht gelesen » du bureau, plans de secours) est en essais.
