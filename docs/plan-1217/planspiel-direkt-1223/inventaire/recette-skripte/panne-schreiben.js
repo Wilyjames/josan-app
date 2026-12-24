@@ -1,0 +1,7 @@
+// RECETTE 24.12. : écritures à l'ouverture de pages pendant une panne de lecture (503). Corps envoyé au banc offen.mjs (scripts/recette-c4-1223) : cat rolle.js panne-schreiben.js | curl --data-binary @- http://127.0.0.1:<port>/
+// const ROLLE='chefin',ORTE=['/unterkunft','/todosall','/material','/fzzuord','/plan'];  D'abord deux tours sans panne (12 s, 6 s par page, puis 25 s), sinon un monde neuf compte ses 60 premiers Vorschläge.
+const s=await neu("z",ROLLE,1440),p=s.page;const w=[];let ort="start";
+await p.route(/rest\/v1/,async r=>{const q=r.request(),u=q.url().split("/v1/")[1],m=q.method();if(/lesen|state:|stammdaten|plan_/.test(u+(q.postData()||""))&&(m==="GET"||/lesen/.test(u))&&(Math.abs([...u+(q.postData()||"")].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%3===0||/verwaltung|unterkunft|material|app%3Astammdaten|app:stammdaten/.test(u+(q.postData()||""))))return r.fulfill({status:503,contentType:"application/json",body:'{"message":"weg"}'});
+if(m!=="GET"&&(/^(app_state|notifications|chat|verlauf|ereign)/.test(u)||/melden|setzen|anlegen|schreib|speich|buch|schliess|foto|sichern|upsert|loesch/.test(u)))w.push(ort+": "+m+" "+u.slice(0,70)+" "+(q.postData()||"").slice(0,90));await r.fallback().catch(()=>{})});
+await p.reload();await p.waitForTimeout(9000);for(const o of ORTE){ort=o;await s.geh(o).catch(()=>{});await p.waitForTimeout(5500)}
+const z={};for(const x of w){const k=x.replace(/[0-9a-f-]{20,}/g,"#").slice(0,150);z[k]=(z[k]||0)+1}log(ROLLE,"Schreiben:",w.length);for(const k in z)log("  ",z[k],k);

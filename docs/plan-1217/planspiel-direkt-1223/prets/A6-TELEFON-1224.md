@@ -46,7 +46,7 @@ Images : `bilder-A6-LOHN/stamm-360-nachher.jpg`, `bilder-A6-LOHN/lohnmonat-360-v
 
 **Vu en passant, pas corrigé.** La Lage du profil Master fait 50 427 px à 360 ; « Fristen, die eine Kette brauchen » en prend 19 180. Restent aussi à glisser : Lohn (automatisch) 1 462 px, Dokumente 5 679 px, Stundenlöhne 1 092 et 1 167 px.
 
-## Stammdaten, Lohn (automatisch), Dokumente, Stundenlöhne (24.12., 04:50Z), sans clé
+## Stammdaten, Lohn (automatisch), Dokumente, Stundenlöhne (24.12., 03:35Z), sans clé
 **À prendre : `c4/h98-tabellen-telefon-1224` @ 75b87512236**, posée sur `c4/h98-naechste-1224` @ d50031850de. Elle contient aussi `c4/h98-stamm-fehlt-1224` @ 82868d2c00e (la ligne fermée de Stammdaten dit « 12 fehlen », « 4 ohne LNW-Typ », « 6 unvollständig »).
 Mesuré à 360, avec les clés de production (`registre/stand-prod.json`) et 24 personnes inventées, le tableau « après » dans l'app montée.
 

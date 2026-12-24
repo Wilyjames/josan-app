@@ -56,3 +56,16 @@ Nominatim demande qu'un programme se nomme et donne un contact. La fonction dit 
 - `node scripts/ablaeufe-1216/rassembler.mjs` ajoute aujourd'hui un Ablauf (« material_repository ») au registre. Mes deux lots réunis l'ont apporté sans le vouloir, et cela rend rouge `motor-id-1217`. Correction : 1698d7e241c et 122a7e33ebd remettent les deux fichiers (CATALOGUE-RASSEMBLE.md, ablaeufeV2_1216.gen.json) de la base.
 - Sur 55c4988151f, la liste NACH de `vertretung-pglite` manque huit migrations (500000, 640000, 641000, 647000, 648000, 649000, 652000, 653000) et en a une en trop (150700).
 - `planspiel_fassung` trop lent (2) : cause déjà trouvée par SRV2 (149000 avait annulé 629000), réparée par 20261223665000, dans la tête.
+
+# La frappe dans l'Anfrage Kraftstoff
+
+`c4/h98-tank-frappe-1224` @ f477ba979d5, base c4/h98-naechste-1224 @ 802bae9121a. Clé `fix:tank_adressen_bekannt_1224`, éteinte, aucune migration.
+
+À la frappe, l'app propose d'abord les adresses déjà lues sur l'appareil : Schichten et Baustellen (aussi par leur nom), logement d'aujourd'hui, demandes d'avant, départ. photon seulement si rien ne correspond, après 0,9 s sans frappe.
+
+| App montée, Mitarbeiter, 390 | Éteinte | Allumée |
+|---|---|---|
+| la rue ou le nom d'une Baustelle connue | 1 demande au dehors | **0**, l'adresse est proposée |
+| une adresse inconnue | 1 | 1 |
+
+**Limite** : la fiche exige une rue et un numéro. Une Baustelle « Bahnhof X » n'est donc pas proposée, et la frappe part encore au dehors. Les véhicules n'ont pas d'adresse dans l'app.
