@@ -905,7 +905,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {modus === "lf" && (lfAn ? <LfAbschnitt1Frei toast={toast} firma={firma} akteurName={akteur ? akteur.name : undefined} /> : <LfBereich toast={toast} firma={firma} />)}
       {/* Après le résultat : au téléphone, ce panneau tenait tout le premier écran. */}
-      {dossier && (aktiv === "uebersicht" || aktiv === "personal") && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
+      {dossier && <ProjektierungZwillingPanel bedarf={bedarf} schichten={schichten} titel={(dossier.modell && dossier.modell.kopf && (dossier.modell.kopf.baustelle || dossier.modell.kopf.titel)) || ""} />}
     </div>
   );
 }
