@@ -42,15 +42,20 @@ const ergebnis = (dinge, { gut, schlecht }, was, name, zurueck = null) => (gut.l
   : nichts(dinge, schlecht.length ? kurz(schlecht, 3) : "Hier ist nichts mehr offen."));
 
 // ---------- Prüfung : der fehlende Stundensatz ----------
+const ALLE_OHNE = "alle";
 async function ohneSatz(H, D) { const l = []; for (const A of L(D.res && D.res.rows).filter((x) => +x.ohneSatz > 0)) l.push({ maId: txt(await H.personId(D.sd, A)), name: txt(A.name), n: +A.ohneSatz }); return l.filter((x) => x.maId).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)); }
-async function satzWahl(_a, wer, H) { const g = await lage(H, wer, "pruefung"); return g.halt ? [] : (await ohneSatz(H, g.D)).map((x) => [x.maId, x.name, viele(x.n, "Schicht", "Schichten")]); }
+async function satzWahl(_a, wer, H) { const g = await lage(H, wer, "pruefung"); if (g.halt) return []; const l = await ohneSatz(H, g.D); return [...l.map((x) => [x.maId, x.name, viele(x.n, "Schicht", "Schichten")]), ...(l.length > 1 ? [[ALLE_OHNE, `Alle ${l.length} mit demselben Stundensatz`, viele(l.reduce((n, x) => n + x.n, 0), "Schicht", "Schichten")]] : [])]; }
 async function satzEintragen({ dinge, person, satz }, wer, H) {
-  const g = await lage(H, wer, "pruefung"); if (g.halt) return nichts(dinge, g.halt); const l = await ohneSatz(H, g.D), p = l.find((x) => x.maId === txt(person)); if (!p) return nichts(dinge, "Diese Person hat inzwischen einen Stundensatz.");
-  const wert = Math.round(Number(txt(satz).replace(",", ".")) * 100) / 100; if (!(wert > 0)) return nichts(dinge, "Bitte einen Betrag je Stunde eingeben."); const S = await H.satz(), k = await karte(S.lesen, { wer, D: g.D, fest: { maId: p.maId, name: p.name, wert, ab: `${g.D.monat}-01` } });
-  if (k.halt) return nichts(dinge, k.halt); const args = { ...k.schritt.args, ...wer3(wer) }, r = await S.tueren[k.schritt.porte](args); if (!r || !r.ok) return nichts(dinge, nein(r)); const rest = l.length - 1;
-  return { getan: L(dinge), nicht: [], text: `Stundensatz für ${p.name} eingetragen, ${uhr()}`, hinweis: rest ? `Noch ${viele(rest, "Person", "Personen")} ohne Stundensatz.` : "", zurueck: r.neu ? { porte: "lohnSatzZurueck", args: { dinge: L(dinge), schritt: { maId: args.maId, wert, ab: args.ab }, ergebnis: r } } : null };
+  const g = await lage(H, wer, "pruefung"); if (g.halt) return nichts(dinge, g.halt); const l = await ohneSatz(H, g.D), p = txt(person) === ALLE_OHNE ? l : l.filter((x) => x.maId === txt(person)); if (!p.length) return nichts(dinge, "Diese Person hat inzwischen einen Stundensatz.");
+  const wert = Math.round(Number(txt(satz).replace(",", ".")) * 100) / 100, ab = `${g.D.monat}-01`; if (!(wert > 0)) return nichts(dinge, "Bitte einen Betrag je Stunde eingeben."); const S = await H.satz();
+  const r = await einzeln(p, (x) => x.name, async (x) => { const k = await karte(S.lesen, { wer, D: g.D, fest: { maId: x.maId, name: x.name, wert, ab } }); if (k.halt) throw new Error(k.halt); const y = await S.tueren[k.schritt.porte]({ ...k.schritt.args, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); return y.neu ? { maId: x.maId, wert, ab, ergebnis: y } : null; });
+  const rest = l.length - r.gut.length, weg = r.gut.map(([, x]) => x).filter(Boolean), e = ergebnis(dinge, r, (n) => `${viele(n, "Stundensatz", "Stundensätze")} eingetragen`, (x) => x.name, weg.length ? { porte: "lohnSatzZurueck", args: { dinge: L(dinge), l: weg } } : null);
+  return r.gut.length && rest && !r.schlecht.length ? { ...e, hinweis: `Noch ${viele(rest, "Person", "Personen")} ohne Stundensatz.` } : e;
 }
-async function satzZurueck({ dinge, schritt, ergebnis: r0 }, wer, H) { if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.satz()).tueren.stundensatzZurueck({ ...schritt, ergebnis: r0, ...wer3(wer) }); return r && r.ok ? { getan: L(dinge), nicht: [], text: `Stundensatz wieder entfernt, ${uhr()}`, zurueck: null } : nichts(dinge, nein(r)); }
+async function satzZurueck({ dinge, l }, wer, H) {
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const { tueren } = await H.satz(), r = await einzeln(L(l), () => "Stundensatz", async ({ ergebnis: e, ...x }) => { const y = await tueren.stundensatzZurueck({ ...x, ergebnis: e, ...wer3(wer) }); if (!y || !y.ok) throw new Error(nein(y)); });
+  return r.schlecht.length ? nichts(dinge, kurz(r.schlecht, 3)) : { getan: L(dinge), nicht: [], text: `${viele(r.gut.length, "Stundensatz", "Stundensätze")} wieder entfernt, ${uhr()}`, zurueck: null };
+}
 
 // ---------- Abzüge aus Kraftstoff, Fuhrpark und Material ----------
 async function abzuege({ dinge, wahl, grund }, wer, H) {

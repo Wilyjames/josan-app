@@ -32,8 +32,10 @@ describe("die Schritte des Lohn-Monats lösen, bis in den Speicher", () => {
     const d = ding("pruefung", "2 Schichten haben keinen Stundensatz"), l = async () => ((await sGet("state:lohnkonditionen", [])) || []).filter((x) => !x.zurueckgenommen);
     expect(await wahlLesen({ ursache: "lohn", loesung: "lohn-satz", feld: "person", dinge: [d], wer: wer() })).toEqual([["ma-1", "Timo Erfunden", "2 Schichten"]]);
     expect((await druck("lohn-satz", d, { person: "ma-1" })).text).toContain("Es fehlt"); expect((await druck("lohn-satz", d, { person: "ma-1", satz: "900" })).ok).toBe(false); expect(await l()).toEqual([]);
-    const r = await druck("lohn-satz", d, { person: "ma-1", satz: "18.5" }); expect(r.text).toContain("Stundensatz für Timo Erfunden eingetragen"); expect(await l()).toMatchObject([{ mitarbeiterId: "ma-1", wert: 18.5, gueltigAb: "2026-12-01" }]);
+    const r = await druck("lohn-satz", d, { person: "ma-1", satz: "18.5" }); expect(r.text).toContain("1 Stundensatz eingetragen"); expect(r.namen).toEqual([LEUTE[1]]); expect(await l()).toMatchObject([{ mitarbeiterId: "ma-1", wert: 18.5, gueltigAb: "2026-12-01" }]);
     expect((await druck("lohn-satz", d, { person: "ma-1", satz: "19" })).text).toContain("inzwischen einen Stundensatz"); expect((await zurueck(r, d)).ok).toBe(true); expect(await l()).toEqual([]);
+    const sd = await sGet("app:stammdaten", {}); await sSet("app:stammdaten", { ...sd, loehne: {} }); expect((await wahlLesen({ ursache: "lohn", loesung: "lohn-satz", feld: "person", dinge: [d], wer: wer() })).at(-1)).toEqual(["alle", "Alle 2 mit demselben Stundensatz", "4 Schichten"]);
+    const a = await druck("lohn-satz", d, { person: "alle", satz: "17" }); expect(a.text).toContain("2 Stundensätze eingetragen"); expect(await l()).toHaveLength(2); expect((await zurueck(a, d)).ok).toBe(true); expect(await l()).toEqual([]);
   });
   it("Abzüge : alle offenen bestätigt, dann storniert ; ablehnen braucht einen Grund", async () => {
     // der echte Weg : Anfrage, freigegeben, kleinerer Beleg, die Differenz wird vorgeschlagen

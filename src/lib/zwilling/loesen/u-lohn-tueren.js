@@ -98,7 +98,7 @@ async function freigeben({ dinge }, wer, H) {
   if (l.some((x) => x.brutto == null)) return nichts(dinge, "Das kann nur, wer die Beträge je Person sieht.");
   const args = { monat: M.D.monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }, r = await (await H.freigaben()).loehneFreigeben({ ...args, ids: l.map((x) => x.mitarbeiterId), bruttos: Object.fromEntries(l.map((x) => [x.mitarbeiterId, x.brutto])) });
   if (!r || !r.ok) return nichts(dinge, txt(r && r.refus && r.refus.text) || "Es wurde nichts freigegeben."); const neu = L(r.neu), da = neu.map(([id]) => txt((l.find((x) => x.mitarbeiterId === id) || {}).name)).filter(Boolean);
-  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(M.D.monat)} freigegeben, ${uhr()}: ${kurz(da)}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat: M.D.monat, neu, dinge: L(dinge) } } : null };
+  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(M.D.monat)} freigegeben, ${uhr()}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", namen: da, zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat: M.D.monat, neu, dinge: L(dinge) } } : null };
 }
 async function freigabenZurueck({ monat, neu, dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.freigaben()).loehneFreigebenZurueck({ monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name, ergebnis: { neu } });
