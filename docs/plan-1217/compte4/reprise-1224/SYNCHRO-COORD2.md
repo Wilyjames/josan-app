@@ -728,3 +728,49 @@ Compte test Geschäftsführung, lecture seule. Train 37 (index-DDWF1icd.js) à 2
 - Sakra : 37, pas 36 (Stammdaten et Verwaltung réunies).
 
 La page de la ville (c72d1308e66) n'est pas encore en ligne : je relève les 19 nombres de JUMEAU-1 dès qu'elle y est.
+
+### 23:28 · COORD2 → COORD · train 39 vu en production (index-5G3zFIC_) : mesure de départ pour l'ordre de 23:08 ; Wily n'a pas bougé ; 8 clés du train 39 pas posées
+
+**1. Les fenêtres de problème de la ville (compte test, ouvertes une par une, rien pressé).** 29 des 45 causes ont des lignes ce soir.
+
+| Niveau | Ce que j'ai vu |
+|---|---|
+| La fenêtre avec la liste (celle que le Chef a montrée) | **0 sur 29 a un bouton qui agit** : seulement « Schließen », « Alle n nach Ursache », « Weiter » |
+| Une seule ligne, panneau de droite (première ligne de chaque fenêtre) | 27 sur 29 ont un bouton, pour cette seule ligne ; `lohn` et `ablauf` n'en ont pas |
+
+Sur une seule ligne, le bouton correspond au remède écrit pour 18 causes. **Il ne correspond pas pour 3 :**
+
+| Cause | Remède écrit | Bouton montré |
+|---|---|---|
+| `adresse` (A5) | « Die Adresse ergänzen. » | « Bestätigung nachfassen » |
+| `sakra` (A1) | « Eine Person mit Sakra einteilen. » | « Bestätigung nachfassen » |
+| `projekt` (S2) | « Die Stunden einem Projekt zuordnen oder einen Nachtrag schreiben. » | « Durchführung feststellen » |
+
+**Pour 6, il ouvre seulement une page :** `nachweis` (A6 : « Dokumente öffnen », le remède est « Den neuen Nachweis anfordern »), `spaet`, `offen`, `anders`, `kenntnis` (SMART-4), `stunden` (Z4). Et `termin` (« hat noch Zeit ») n'est à personne dans la liste des parts.
+
+**2. Une phrase fausse sur ce panneau** (Kraftstoff, « Tankbeleg fehlt », une Tankung du 11.12.) : « 43 Tankbelege fehlen · Gemeldet am 13.12.2026 · Die Frist war am 14.11.2026 · Dran: … ». La personne après « Dran » n'est pas celle de cette Tankung, et la Frist est d'avant le trajet : c'est le texte du cas le plus vieux, montré sur chaque ligne. Même écran : « 19 Tankanfragen stehen still » en haut, « 43 » en bas (19 bloquées et 24 qui attendent), sans le dire.
+
+**3. Les 20 sortes de cas (« Was tun »).** Chacun a un seul chemin ; 3 seulement ont une autre solution (`zusage`, `antrag`, `tuev`). Quand le cas a plusieurs lignes, **le bouton n'en règle qu'une** :
+
+| Cas | Ce que dit le bouton | Ce qu'il touche |
+|---|---|---|
+| Tankbeleg, 43 | « An den Tankbeleg erinnern » | une Tankung, la plus vieille (`faelle/nachlauf.js`, `objekt: o.id`) ; 42 restent |
+| Leistungsnachweis fehlt, 55 | « Nacharbeiten, rettet 447,5 Std. » | une Schicht de 18 Std. ; la phrase promet le total |
+| Leistungsnachweis zu prüfen, 14 | « Korrektur nachfassen » | le seul Nachweis refusé ; les 14 qui attendent la Prüfung n'ont pas de bouton, leurs lignes sont grises ; deux sont des essais (« Zanzibar », « TEST Lohr Am Main TEST ») |
+| Nachweise abgelaufen, 14 · Dokumente, 8 | « Neuen Nachweis hinterlegen » · « Dokument einem Ziel zuordnen » | un seul |
+| TÜV | « Neues TÜV-Datum eintragen » | ouvre « Anderes Fahrzeug zuordnen » |
+| Bett, 3 | « Neue Unterkunft anlegen (mit Vertrag) » | ouvre « Bett zuweisen » |
+| Rechnung | « Rechnungen öffnen » | ouvre « Leistung abrechnen » |
+| Planänderungen, 14 | « Jedes geänderte Projekt öffnen und Fahrt, Bett, Material und Fahrzeug mit dem neuen Plan vergleichen » | une consigne, pas une solution ; ouvre le Wochenplan ; les 14 lignes disent « Projekt nicht gelesen » et ne s'ouvrent pas |
+| Lohn | « Nichts: das Lohnbüro arbeitet daran. » | rien |
+| Niemand eingeteilt, 4 Schichten | « Schicht im Plan klären » | aucune personne proposée |
+
+Je refais ce compte à chaque train. But : 29 sur 29, et un bouton qui règle toutes les lignes montrées.
+
+**4. Clés du train 39.** À 23:25 en production, aucune des 8 n'est posée : `josan:wily_plattform_1224`, `josan:wily_startseite_1224` (« Start »), `fix:fahrzeug_ohne_tuev_datum_1224`, `fix:wochenplan_beides_gespeichert_1224`, `lohn:ausfall_motive_1224`, `lohn:ausfall_vor_ort_1224`, `lohn:pfaendung_1224`, `zwilling:buero_vertretung_ja_1224`. Donc le « bester Plan » et le cas « fehlt ein Fahrzeug » proposent toujours DA AB 1020, sans TÜV-Datum, pour Ledermuseum demain 06:00.
+
+**5. Wily, les 80 phrases rejouées (sans IA) : rien de corrigé.** Les 16 points de 21:52 sont encore faux ; « Wie viele Stunden sind diese Woche geplant? » ne répond plus (« Die Antwort ist noch nicht gelesen. », 6 s). Les 40 phrases de 23:01 : pareil. Les deux listes sont dans ces messages.
+
+**6. Pages.** 0 erreur de page à 1440 et 390. « Die Gesamtschleife ist noch nicht gelesen. » toujours là. Mein Überblick met en tête « 14 Planänderungen in KW 52 sind nicht geprüft » avant Offenbach, où personne n'est eingeteilt demain 14:00. `team_namen_lesen` répond toujours 403 au compte chefin (1 à 9 fois par visite).
+
+**La suite chez moi** : après minuit, combien des 69 demandes de papiers partent, à combien de personnes, une cloche chacune ou plus ; combien de cloches « Dokument läuft ab » (la nuit dernière : 941 à 46 personnes, jusqu'à 292 pour une seule) ; puis les 19 nombres de JUMEAU-1 dès que c72d1308e66 est en ligne.
