@@ -34,6 +34,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "60856a9234f8d375244a1fc286a52374c7cdfa33",   // Z5 : Monatsabschluss pas lu (fix:monat_ungelesen_1224)
   "e1d03fdfe0e2340a1b07e1cf21bc81609f1f9288",   // MA-3 24.12 : ligne 3039, l'ordre des deux
   "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
@@ -239,6 +240,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
+  "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
   "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 (c4/app-a1-union-1223) dans la grande version
   "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 (grande version du compte 4) dans h98 ; 14 conflits, les deux côtés
   "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 (h97d, vitesse de Z4) dans la grande version

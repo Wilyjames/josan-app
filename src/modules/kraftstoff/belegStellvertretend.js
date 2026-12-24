@@ -13,7 +13,7 @@
 //  ③ écriture KV de state:fuelreq avec la marque `stellvertretend.protokollId` — la garde
 //  serveur refuse une marque sans ligne de protocole, et une marque qui s'efface.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
@@ -280,7 +280,7 @@ async function monatsTorVorab(monat) {
   let zu;
   try { zu = await (await import("../abschluss/repository.js")).abschlussRepository.istGeschlossen(monat); }
   catch { return; } // magasin illisible : on ne fabrique pas un refus
-  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+  if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
 }
 export async function einreichVorpruefen({ repo = null, transaktionId, maId = null, dateiId, sha256, belegBetrag = null }) {
   const S = await (await import("./repository.js")).fuelreqSicht();

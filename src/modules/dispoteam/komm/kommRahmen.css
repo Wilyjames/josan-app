@@ -1970,3 +1970,5 @@ body:has(#komm-maquette #form.comp) .toasts{bottom:calc(112px + env(safe-area-in
 /* 23.12 · CSS-BUERO : « Dringend » en sombre, bordeaux sur bleu nuit ne se lisait pas (1,54 et 1,37). */
 [data-theme=dark] #komm-maquette.teamapp :is(.km-anf-dringend,.km-anf-band.dringend b){color:color-mix(in srgb,var(--tm-bordeaux) 35%,white)}
 [data-theme=dark] #komm-maquette.teamapp .km-anf-dringend{background:color-mix(in srgb,var(--tm-bordeaux) 45%,transparent)}
+/* 24.12. : le Team remplit l'écran. Le bouton « Im Digitalen Zwilling zeigen », posé dessous, faisait glisser toute la page et cachait l'en-tête du chat. */
+body:has(#komm-maquette.teamapp) :has(>[data-anker="planspiel.modul-link"]){display:none}

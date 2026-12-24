@@ -133,7 +133,7 @@ describe("① PlanEdit — le mois clôturé refuse la cellule, le statut et la 
 
   it("la question n'est posée qu'UNE fois par semaine affichée, et par mois touché (une KW chevauche deux mois)", () => {
     expect(APP).toMatch(/const monate=\[\.\.\.new Set\(\[0,1,2,3,4,5,6\]\.map\(d=>\{const dd=dayDate\(week\.monday,d\)/);
-    expect(APP, "l'effet doit se rejouer quand la semaine change").toMatch(/\},\[week&&week\.tag\]\);\s*const monatVonTag=/);
+    expect(APP, "l'effet doit se rejouer quand la semaine change").toMatch(/\},\[week&&week\.tag(?:,monatRundeN)?\]\);\s*const monatVonTag=/);
   });
 
   it("on ne refuse JAMAIS sur une ignorance : sans réponse, le jour n'est pas verrouillé", () => {

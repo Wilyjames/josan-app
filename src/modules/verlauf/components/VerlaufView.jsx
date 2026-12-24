@@ -17,7 +17,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { VerlaufZwillingPanel } from "../../zwillingRegler/verhalten/GedaechtnisZwilling.jsx";   /* Z1 F5b (13.12) : nachspielen, belegen, rückgängig — clé zwilling:modul_verhalten_1213 (AUS : rien) */
-import KwWahl from "./KwWahl.jsx";   // MOBIL-B · P2-8
+import { dazu, useVerlaufFrisch } from "../frisch.js"; import KwWahl from "./KwWahl.jsx";   // MOBIL-B · P2-8
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren, lohnsatzMaskeAn } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, heuteIso } from "../../../lib/dates.js";
@@ -259,7 +259,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
-  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false);    // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
+  const [voll, setVoll] = useState(false);  const [unvollstaendig, setUnvollstaendig] = useState(false); const [takt, setTakt] = useState(0); const neuLesen = () => setTakt((n) => n + 1);   // W2 P16 : une lecture coupée ou tombée se DIT à l'écran (verlauf.js#verlaufMarkiert), pas seulement à la console
 
   useEffect(() => {
     let ok = true;
@@ -286,12 +286,12 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setSpaeteKorr(nur(korr));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false); setLiest(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => { if (ok) { setUnvollstaendig(true); setLaedt(false); setLiest(false); } });   // mod-verlauf 11.11 : une lecture TOMBÉE se dit (« unvollständig gelesen »), elle ne se déguise plus en journal vide
     return () => { ok = false; };
-  }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
+  }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis, takt]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
-  const drole = (verlaufAkteur() || {}).drole || "";  const lsm = lohnsatzMaskeAn();
+  const nichtGelesen = unvollstaendig && !alle.length && !archiv.length;   /* MA-1 24.12 : nicht gelesen ist nicht 0 */ useVerlaufFrisch({ liste: alle, gefallen: unvollstaendig, bereit: !laedt && !liest, neuLesen, mehr: (z) => setAlle((l) => dazu(l, erlaubt ? ohneVerdeckteInEngerSicht(z.filter((e) => erlaubt.has(String(e.domaene || "")))) : z)) }); const drole = (verlaufAkteur() || {}).drole || "";  const lsm = lohnsatzMaskeAn();
   const quelle = useMemo(() => mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole, lsm)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
     [alle, archiv, mitArchiv, drole, spaeteKorr, lsm]);   // n° 26 : l'interrupteur relu (5 min) refait le masque
 
@@ -408,19 +408,19 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   if (laedt) return <VerlaufSkelett />;
 
   return (
-    <div className="kf-lt vlf" data-anker="verlauf"><VerlaufZwillingPanel eintraege={quelle} nachspielen={setQ} />
+    <div className="kf-lt vlf" data-anker="verlauf">{!nichtGelesen && <VerlaufZwillingPanel eintraege={quelle} nachspielen={setQ} />}
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
           <span className="sec-n">{secIkone("🧾")}</span>
           <span className="sec-t">{tt("VERLAUF — WER HAT WAS GETAN")}</span>
           <span className="grow" />
           <span className="sec-act no-print">
-            <button className="btn-ghost sm" onClick={csvExport}>⬇ {tt("CSV")}</button>
+            <button className="btn-ghost sm" disabled={nichtGelesen} title={nichtGelesen ? tt("Der Verlauf ist gerade nicht geladen.") : undefined} onClick={csvExport}>⬇ {tt("CSV")}</button>
           </span>
         </div>
         <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu.")}</div>
         <div className="sec-b">
-          <div className="kpis">
+          {nichtGelesen ? <div className="hint orange" role="alert" data-anker="verlauf.nicht-gelesen">⚠ {tt("Der Verlauf ist gerade nicht geladen.")}{" "}<button type="button" className="btn-ghost sm" data-anker="verlauf.erneut" disabled={liest} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></div> : <div className="kpis">
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
@@ -428,7 +428,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : unvollstaendig && !heute ? "–" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{unvollstaendig && !domaenen.length ? "–" : domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
-          </div>
+          </div>}
 
           {/* Les filtres — domaine, personne, période, recherche libre.
               04.09.2026 : chaque champ porte enfin son ÉTIQUETTE (`.lbl`). Un
@@ -491,22 +491,22 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               </button>}
           </div>
 
-          <div className="vlf-zahl fns">
+          {!nichtGelesen && <div className="vlf-zahl fns">
             {/* DÉCISION 42, le MÊME nombre trois lignes plus bas. Ce compte-là
                 sort de `quelle` : tant que l'archive n'est pas dépliée, sa
                 source est la fenêtre vive, et une fenêtre PLEINE n'en rend
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
+            <b>{unvollstaendig && !gefiltert.length ? "–" : eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}{" "}<button type="button" className="btn-ghost sm no-print" data-anker="verlauf.erneut" disabled={liest} onClick={neuLesen}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
-          </div>
+          </div>}
 
           {/* 05.09.2026 — L'ÉTAT VIDE EST UNE FORME, pas une phrase perdue au
               milieu du blanc (langue de design premium, §7). Le mot ne bouge
               pas : c'est la surface qui dit « il n'y a rien ici ». */}
-          {!gefiltert.length &&
+          {!gefiltert.length && !nichtGelesen &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">🧾</span>
               {liest ? tt("Wird geladen …") : tt(unvollstaendig && !alle.length ? "Der Verlauf konnte gerade nicht gelesen werden." : "Keine Einträge für diese Auswahl.")}
