@@ -65,7 +65,7 @@ import {
   urteilFuer,
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
-import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert, { ladeWort } from "./JosanHoert.jsx"; import OhrSprache from "./OhrSprache.jsx"; import { useOhr } from "../ohrSprache.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
 import { teileOrdre, teileOrdnen } from "../korrektur1224.js"; import { gewacht } from "../voll1224/kartenWache.js"; import { mitTelefon } from "../telefonLink.jsx"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, nichtsBereit, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
@@ -375,7 +375,7 @@ export default function AssistentFrage({
   lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false, ganzerFaden = false, klassen = null, diktatAus = null,   // `ganzerFaden` : ohne `gross` bleibt jede Frage und Antwort des Besuchs stehen (« Frag Wily » in Team › Chats) ; `klassen` { faden, eingabe } : Klassen des Wirts // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
-  const sp = speicher === undefined ? geraeteSpeicher() : speicher;
+  const sp = speicher === undefined ? geraeteSpeicher() : speicher; const ohrWahl = useOhr(sprache, kontext, sp), ohr = ohrWahl.ohr;   // josan:stimme_sprachen_1224 : dans quelle langue le Mitarbeiter parle
   const zeigen = (x) => leichterEintrag(x, !(kontext && kontext.drole)), viel = gross || ganzerFaden, klasse = (k) => (klassen && klassen[k] ? ` ${klassen[k]}` : ""), maModus = maHeuteAn() && istMaHeute({ gross, kontext });   // SMART-JA09 : AUS → false, l'écran d'hier
   const [text, setText] = useState(startText);
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
@@ -658,7 +658,7 @@ export default function AssistentFrage({
     setStimmCode(null);
     setHoert(true);
     diktat.current = diktierenWahl({   // 24.12. : unter josan:stimme_geraet_1224 der Motor auf dem Gerät ; AUS = diktieren, wie vorher
-      sprache, speicher: sp, namen: () => (kontext && kontext.drole ? namenDerWelt(weltJetzt(), kontext.drole) : null),   // josan:stimme_haus_1224 : nur Namen, die dieser Schirm schon zeigt
+      sprache: ohr, speicher: sp, namen: () => (kontext && kontext.drole ? namenDerWelt(weltJetzt(), kontext.drole) : null),   // josan:stimme_haus_1224 : nur Namen, die dieser Schirm schon zeigt
       onZustand: (z, mehr) => { setLaedt(z === "laedt" ? (mehr && mehr.anteil) || 0 : z === "denkt" ? 0 : null); if (z === "laedt" && mehr && mehr.mb) setLadeMb(mehr.mb);
         if (z === "genauer") { setHoert(false); setGenauer(true); if (mehr && mehr.text) setText(mehr.text); } else if (z === "zweit_fehlt") setZweitFehlt((x) => x || { mb: (mehr && mehr.mb) || 280, anteil: null }); },
       onText: (t2, endgueltig, mehr) => { setText(t2); if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn(), gleich: (mehr && mehr.gleich) || null }); } },
@@ -672,12 +672,12 @@ export default function AssistentFrage({
   };
   const mikro = () => {
     if (hoert) { if (diktat.current) diktat.current.stop(); return; }
-    if (dikatErlaubt(sp) !== true) { setZustimmung(true); return; }
+    if (dikatErlaubt(sp) !== true || ohrWahl.offen) { setZustimmung(true); return; }
     diktatStarten();
   };
   //  Wer nicht auf den zweiten Hörer warten will, fragt sofort mit dem Text im Feld : das Nachhören wird verworfen (nie zwei Fragen).
   const jetztFragen = () => { if (genauer) { const d = diktat.current; if (d && d.verwerfen) d.verwerfen(); setGenauer(false); } stellen(); };
-  const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); else { setStimmFehler("diktat_speicher"); setStimmCode(null); } };   // TRANCHÉ 11.11 (D1) : le refus du stockage se dit
+  const erlauben = () => { setZustimmung(false); ohrWahl.merken(); if (dikatErlauben(sp, true)) diktatStarten(); else { setStimmFehler("diktat_speicher"); setStimmCode(null); } };   // TRANCHÉ 11.11 (D1) : le refus du stockage se dit
 
   // SMART §7.3 — LE RELAIS ENTRE PROFILS. Un refus de DROIT n'est plus un mur :
   // Josan nomme qui peut, et propose de lui passer la question avec ce qu'il a
@@ -960,7 +960,7 @@ export default function AssistentFrage({
 
       {zustimmung ? (
         <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
-          <p>{aufGeraet(sprache) ? tt("Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.") : tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
+          <p>{aufGeraet(ohr) ? tt("Deine Stimme wird auf diesem Gerät erkannt. Nur wenn das nicht geht, hilft der Dienst deines Browsers; er kann die Aufnahme an seinen Anbieter senden. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.") : tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Wily selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>{ohrWahl.kann ? <OhrSprache ohr={ohr} waehlen={ohrWahl.waehlen} /> : null}
           <div className="ja-gesten">
             <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={erlauben}>{tt("Erlauben")}</button>
             <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>
@@ -1016,7 +1016,7 @@ export default function AssistentFrage({
         ) : null}
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
           disabled={!String(text).trim()} onClick={jetztFragen}>{tt("Fragen")}</button>
-      </div>
+      </div>{ohrWahl.kann && kannDiktieren && !ohrWahl.offen ? <OhrSprache ohr={ohr} waehlen={ohrWahl.merken} stumm={hoert || genauer} /> : null}
       {/* Clause 458 : LA VOIX DIT POURQUOI ELLE SE TAIT. Avant, `vorlesen`
           rendait false et l'écran ne montrait rien : le bouton paraissait
           mort et personne ne pouvait rapporter autre chose que « ça ne
