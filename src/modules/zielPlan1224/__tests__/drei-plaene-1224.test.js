@@ -5,7 +5,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { welt4Wochen } from "../../v2/ziel/__tests__/_welt4wochen.js";
 import { realZustand } from "../../v2/ziel/lesen/realZustand.js";
 import { terminEcht } from "../../v2/ansicht/inverse/neueBaustelleTermin1224.js";
-import { dreiPlaene, dreiPlaeneAn, DREI_PLAENE_SCHALTER, kwAb, montagDerKw, teamVerteilen, mittelDesPlans, mittelZeilen } from "../dreiPlaene.js";
+import { dreiPlaene, dreiPlaeneSchritte, dreiPlaeneAn, DREI_PLAENE_SCHALTER, kwAb, montagDerKw, teamVerteilen, mittelDesPlans, mittelZeilen } from "../dreiPlaene.js";
 
 afterEach(() => schalterLeserSetzen(null));
 const W = welt4Wochen({ wochen: 2 });
@@ -113,6 +113,14 @@ describe("un but, trois plans", () => {
     expect(gf.plaene[0].betraegeVerborgen).toBe(false);
     expect(gf.plaene[0].externPosten).toBeGreaterThan(0);
     expect(gf.plaene[0].kosten).toMatch(/nicht gemessen/);
+  });
+  it("pas à pas : un plan de plus à chaque pas, le dernier pas est le résultat entier", () => {
+    const pas = [...dreiPlaeneSchritte(STAND, { heute: W.von, ziel: ZIEL, rolle: "chefin" })];
+    expect(pas.map((x) => x.plaene.length)).toEqual([1, 2, 3]);
+    expect(pas.map((x) => x.fertig)).toEqual([false, false, true]);
+    expect(pas[0].satz).toBe("Ein Plan für Baustelle X, KW 49: 3 Personen je Schicht, 5 Schichten.");
+    expect(JSON.stringify(pas[2])).toBe(JSON.stringify(drei()));
+    expect([...dreiPlaeneSchritte(null, { heute: W.von, ziel: ZIEL })]).toEqual([{ gelesen: false, grund: "nicht gelesen: der Wochenplan dieser Woche ist noch nicht geladen.", schreibt: false, fertig: true }]);
   });
   it("un but dit en entier ne porte aucune hypothèse ; aucune personne demandée : dit tel quel", () => {
     const r = dreiPlaene(STAND, { heute: W.von, ziel: { baustelle: "Baustelle X", montag: MONTAG, tage: [0, 1], von: "06:00", bis: "14:00", posten: [{ funktion: "150", anzahl: 2 }] }, rolle: "chefin" });

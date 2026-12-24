@@ -105,6 +105,7 @@ function nachweisVon(r, rolle, seg) {
   return liste(q.gueltig).some((s) => s.von <= seg.von && s.bis >= seg.bis) ? "gueltig" : "offen";
 }
 
+const MITTEL = Object.freeze([["fahrzeug", "Fahrzeug", "Fahrzeuge"], ["bett", "Unterkunft", "Unterkunft"], ["material", "Material", "Material"]]);
 const teamSignatur = (v) => liste(v && v.zuteilungen).filter((z) => istNeu(z.engagementId)).map((z) => `${z.ressourceId}|${z.engagementId}|${z.rolle}`).sort().join(";");
 
 /**
@@ -112,7 +113,7 @@ const teamSignatur = (v) => liste(v && v.zuteilungen).filter((z) => istNeu(z.eng
  * neueBaustelleTermin1224.js `fahrzeugJeTag`). → null : les sources ne sont pas lues.
  */
 export function mittelDesPlans(mittel, engagements, variante, rechnen) {
-  if (!mittel || !mittel.lesung) return null;
+  if (!mittel || !mittel.lesung || !mittel.quellen || !MITTEL.some(([, , q]) => mittel.quellen[q] === "gelesen")) return null;
   try {
     const e0 = mittel.lesung.eingabe, nur = new Set(liste(variante.abgedeckt));
     const bedarfe = engagements.filter((e) => nur.has(e.engagementId)).map((e) => ({ engagementId: e.engagementId, baustelle: e.baustelle, segment: { ...e.segment }, posten: e.posten.map((p) => ({ ...p })) }));
@@ -129,7 +130,6 @@ export function mittelDesPlans(mittel, engagements, variante, rechnen) {
   } catch { return null; }
 }
 
-const MITTEL = Object.freeze([["fahrzeug", "Fahrzeug", "Fahrzeuge"], ["bett", "Unterkunft", "Unterkunft"], ["material", "Material", "Material"]]);
 /** Une ligne par domaine pour tout le plan : « Fahrzeug: 4 bereit, 1 zu bestätigen » ; non lu → « nicht gelesen » ; rien à juger → « nichts eingetragen ». */
 export function mittelZeilen(je, quellen, schichten) {
   return MITTEL.map(([k, name, quelle]) => {
@@ -150,15 +150,22 @@ export function mittelZeilen(je, quellen, schichten) {
  * @param o.rolle        profil qui regarde (montants)
  * @param o.suche        la recherche (défaut : celle de la maison) ; o.rechnen : le moteur véhicule/lit/matériel (essais)
  */
-export function dreiPlaene(stand, { heute, ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true } = {}) {
-  if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
+export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPlaeneSchritte(stand, o)) r = x; return r; }
+
+/**
+ * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
+ * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
+ */
+export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true } = {}) {
+  const ende1 = (x) => Object.freeze({ ...x, fertig: true });
+  if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
   const wo = z.montag && istIsoTag(z.montag) ? { montag: isoWoche(z.montag).montag, jahr: Number(plusTage(isoWoche(z.montag).montag, 3).slice(0, 4)) }
     : Number.isFinite(Number(z.kw)) && Number(z.kw) >= 1 && Number(z.kw) <= 53 ? (z.jahr ? { montag: montagDerKw(z.kw, z.jahr), jahr: Number(z.jahr) } : kwAb(Number(z.kw), heute))
       : { montag: isoWoche(heute).montag, jahr: Number(plusTage(isoWoche(heute).montag, 3).slice(0, 4)) };
   const kw = isoWoche(wo.montag).woche, bis = plusTage(wo.montag, 7);
   const wocheText = `KW ${kw} (${datumText(wo.montag)} bis ${datumText(plusTage(wo.montag, 6))})`;
-  if (!geladen(stand.weeks).has(wo.montag)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false, fehlt: [wo.montag], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText } });
+  if (!geladen(stand.weeks).has(wo.montag)) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false, fehlt: [wo.montag], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText } });
 
   // 1. le plan lu, sur la semaine du but (un jour de marge de chaque côté : le repos se juge contre la veille et le lendemain)
   const von = plusTage(wo.montag, -1), ende = plusTage(bis, 1);
@@ -171,7 +178,7 @@ export function dreiPlaene(stand, { heute, ziel = {}, rolle = null, suche = such
   const muster = haeufigsteSchicht(eigene.length ? eigene : rz.zustand.engagements);
   const uhr = /^\d{2}:\d{2}$/;
   const sVon = uhr.test(txt(z.von)) ? txt(z.von) : muster ? muster.von : null, sBis = uhr.test(txt(z.bis)) ? txt(z.bis) : muster ? muster.bis : null;
-  if (!sVon || !sBis) return Object.freeze({ gelesen: true, schreibt: false, kopie: true, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: "Keine Schichtzeit: im geladenen Plan steht keine Schicht, sag die Uhrzeit dazu." });
+  if (!sVon || !sBis) return yield ende1({ gelesen: true, schreibt: false, kopie: true, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: "Keine Schichtzeit: im geladenen Plan steht keine Schicht, sag die Uhrzeit dazu." });
   if (!uhr.test(txt(z.von)) || !uhr.test(txt(z.bis))) annahmen.push({ feld: "zeit", text: `Annahme: ${sVon}–${sBis} Uhr, ${eigene.length ? "wie die häufigste Schicht dieser Baustelle" : "wie die häufigste Schicht im Plan"}.` });
   const wt = liste(z.tage).map((d) => Math.trunc(d)).filter((d) => d >= 0 && d <= 6);
   const tageIdx = wt.length ? [...new Set(wt)].sort((a, b) => a - b) : [0, 1, 2, 3, 4];
@@ -182,7 +189,7 @@ export function dreiPlaene(stand, { heute, ziel = {}, rolle = null, suche = such
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => liste(e.posten).map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const kopf = { baustelle, woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, tage: tageIdx.map((d) => ({ index: d, tag: plusTage(wo.montag, d), name: WOCHENTAG[d] })),
     schicht: { von: sVon, bis: sBis, text: `${sVon}–${sBis} Uhr` }, team, personenJeSchicht: team.reduce((s, p) => s + p.anzahl, 0), funktionen, annahmen };
-  if (!team.length) return Object.freeze({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Kein Posten gewählt: sag, wie viele Personen gebraucht werden." });
+  if (!team.length) return yield ende1({ gelesen: true, schreibt: false, kopie: true, ziel: kopf, plaene: [], satz: "Kein Posten gewählt: sag, wie viele Personen gebraucht werden." });
 
   // 3. le mandat : une Schicht par jour, équipe entière ; le plan tenu reste en place (le juge refuse qui est pris ou sans repos)
   const neu = kopf.tage.map(({ tag }) => ({ engagementId: `neu:${tag}`, baustelle, segment: schichtSegment(tag, sVon, sBis), posten: team.map((p) => ({ ...p, pflicht: true })), fest: false }));
@@ -224,12 +231,9 @@ export function dreiPlaene(stand, { heute, ziel = {}, rolle = null, suche = such
     () => { const x = lauf({ ...mandat, vorzug: gleich }); return x && x.sparsam && { art: "gleichmaessig", titel: "Gleichmäßig verteilt", bevorzugt: "zuerst Personen mit den wenigsten Stunden im Plan", roh: x, v: x.sparsam }; },
     () => { const x = lauf({ ...mandat, vorzug: erfahren }); return x && x.sparsam && { art: "erfahren", titel: "Erfahren", bevorzugt: "zuerst Personen, die diese Funktion am häufigsten tragen", roh: x, v: x.sparsam }; },
   ];
-  const gesehen = new Set(), wahl = [];
-  for (const q of quellen) { const k = q(); if (!k) continue; const s = teamSignatur(k.v); if (!s || gesehen.has(s)) continue; gesehen.add(s); wahl.push(k); if (wahl.length === 3) break; }
-
   // 5. chaque plan, complet
   const rid = new Map(zustand.ressourcen.map((r) => [r.id, r])), gefragt = neu.reduce((s, e) => s + serviceMinuten(e), 0);
-  const plaene = wahl.map((k, i) => {
+  const planBauen = (k, i) => {
     const sicht = betraegeFuer(k.roh, { rolle, darf: betraegeDarf }), v = k.v, vSicht = (sicht && sicht[v.key]) || v;
     const ab = new Set(v.abgedeckt), zt = v.zuteilungen.filter((x) => istNeu(x.engagementId)), alle = [...rz.zustand.bestehend, ...zt];
     const je = mittelDesPlans(mittel, neu, v, rechnen);
@@ -253,14 +257,24 @@ export function dreiPlaene(stand, { heute, ziel = {}, rolle = null, suche = such
       kosten: vSicht.kosten && vSicht.kosten.text ? vSicht.kosten.text : null, betraegeVerborgen: !!(sicht && sicht.betraegeVerborgen),
       mittel: mz, tage, abgedeckt: [...v.abgedeckt], zuteilungen: zt.map((x) => ({ ressourceId: x.ressourceId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: x.rolle })),
       satz: `${stundenText(minuten)} von ${stundenText(gefragt)} besetzt, ${besetzt} von ${neu.length} Schichten mit ganzem Team. ${intern.size} eigene Personen${externPosten ? `, ${externPosten} Posten mit externer Verstärkung` : ""}.` };
-  });
-
+  };
+  const ergebnis = (plaene, fertig) => {
   const wortZahl = ["Kein Plan", "Ein Plan", "Zwei Pläne", "Drei Pläne"][plaene.length];
-  const satz = !plaene.length ? `Für ${baustelle} in KW ${kw} geht kein ganzes Team: an keinem der ${neu.length} Tage sind ${kopf.personenJeSchicht} Personen frei, auch nicht mit Verstärkung.`
-    : `${wortZahl} für ${baustelle}, KW ${kw}: ${kopf.personenJeSchicht} Personen je Schicht, ${neu.length} Schichten.${plaene.length < 3 ? " Mehr verschiedene Pläne hat die Suche nicht gefunden." : ""}`;
-  return Object.freeze({ gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, ziel: kopf, plaene, satz, gefragtMinuten: gefragt,
+  const satz = !plaene.length ? !fertig ? "" : `Für ${baustelle} in KW ${kw} geht kein ganzes Team: an keinem der ${neu.length} Tage sind ${kopf.personenJeSchicht} Personen frei, auch nicht mit Verstärkung.`
+    : `${wortZahl} für ${baustelle}, KW ${kw}: ${kopf.personenJeSchicht} Personen je Schicht, ${neu.length} Schichten.${fertig && plaene.length < 3 ? " Mehr verschiedene Pläne hat die Suche nicht gefunden." : ""}`;
+  return Object.freeze({ fertig, gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, ziel: kopf, plaene, satz, gefragtMinuten: gefragt,
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),
     hinweise: basis ? liste(basis.hinweise) : [],
     grenzen: ["Anfahrt: hier noch nicht gerechnet.", "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
+  };
+  const gesehen = new Set(), plaene = [];
+  for (const q of quellen) {
+    const k = q(); if (!k) continue;
+    const sg = teamSignatur(k.v); if (!sg || gesehen.has(sg)) continue;
+    gesehen.add(sg); plaene.push(planBauen(k, plaene.length));
+    if (plaene.length === 3) break;
+    yield ergebnis([...plaene], false);
+  }
+  yield ergebnis(plaene, true);
 }
