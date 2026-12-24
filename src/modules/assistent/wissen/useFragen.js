@@ -2,7 +2,8 @@
 //  JOSAN · LES QUESTIONS DU CATALOGUE DANS L'ÉCRAN (S1-FRAGEN, 23.12.2026). Clé josan:zwilling_eins_1223.
 //  AUS : `welt` rend le monde reçu, le même objet ; `nach` ne fait rien ; aucune lecture.
 //  AN  : la question comprise lit SEULEMENT ce qu'il lui faut (« wird gelesen … »), puis sa réponse prend la place de l'attente.
-//        La question d'avant reste en mémoire le temps de l'écran, pour « und am Samstag? ».
+//        La dernière question et sa réponse restent en mémoire, pour « und am Samstag? », « warum? », « schick ihm das » (faden1224.js). UNE mémoire par compte et
+//        profil pour toute l'app : l'écran de l'Assistent, le téléphone, le champ du Wochenplan et la question venue du Zwilling. Aucun stockage, aucune écriture.
 // ============================================================
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
@@ -18,19 +19,30 @@ function zeigen() {
   requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel"), e = l[l.length - 1]; insBild(e); }));
 }
 
-export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
-  let vorher = null; const runden = new Map();
+const GEMEINSAM = new Map();
+const leute = (kontext) => { const k = kontext || {}, p = k.person || {}; return (k.kontoId ? [k.kontoId, k.drole] : [k.drole, p.maId, p.name]).map((x) => String(x || "")).join("|"); };
+
+export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtnis = new Map(), wer = () => "" } = {}) {
+  const runden = new Map(); let davor = null, wartet = null, stand = null;
+  const G = () => gedaechtnis.get(wer()) || null, setzen = (g) => { if (g) gedaechtnis.set(wer(), g); else gedaechtnis.delete(wer()); };
   return {
     an,
-    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: vorher, ungelesen: fragenUngelesen(w) } : w),
+    welt: (w) => (an() ? { ...(w || {}), fragen: vorrat.welt, fragenVorher: (G() || {}).stand || null, ungelesen: fragenUngelesen(w) } : w),
+    /** La suite d'une conversation → { satz } | { f } | { geste } | null (une phrase entière, ou la clé éteinte). */
+    folge: (q, o) => (an() && fragenTuer() ? fragenTuer().folgeLesen(q, G(), o) : null),
+    /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
+    beginnt(q, statt = null) { if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
+    vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
+    antwort(q, f, woerter) { if (!an() || !fragenTuer() || !f || f.folge || (G() && G().satz && G().satz !== q)) return;   // une réponse en retard ne remplace pas la question qui a suivi
+      if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
     zeigen: () => { let n = 0; const z = () => { if (an() && n++ < 2) zeigen(); }; z(); return z; },
     wartet: (e) => an() && (!fragenTuer() || !!(e && e.laedt && e.laedt.length)),
     /** Après chaque réponse : retient la question, lit ce qui manque, puis `nochmal()` la repose à la même place. */
-    nach(e, { id, kontext, nochmal, welt = null }) {
+    nach(e, { id, kontext, nochmal, welt = null, satz = null }) {
       if (!an() || !e) return null;
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
-      vorher = e.frageStand || null;
+      const alt = G(); if (!satz || !alt || !alt.satz || alt.satz === satz) { stand = e.frageStand || null; if (stand) { const neu = { ...(alt || {}), stand }; if (alt && alt === wartet) wartet = neu; setzen(neu); } else if (alt && alt !== wartet) setzen(null); }
       if (!e.laedt || !e.laedt.length) { runden.delete(id); zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
@@ -38,7 +50,8 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
     },
   };
 }
-export function useFragen() {
+export function useFragen(kontext = null) {
+  const wer = leute(kontext), vorrat = useMemo(() => fragenVorrat(), []);
   useEffect(() => { if (fragenAn()) { fragenTuerLaden().catch(() => {}); import("./fragen.css").catch(() => {}); } }, []);
-  return useMemo(() => fragenFaden(), []);
+  return useMemo(() => fragenFaden({ vorrat, gedaechtnis: GEMEINSAM, wer: () => wer }), [vorrat, wer]);
 }

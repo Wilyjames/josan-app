@@ -81,7 +81,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
     let n = 0; seh(); const t = setInterval(() => { n += 1; if (n % 5 === 0 || (zu.current && zu.current.art === "laeuft")) seh(); }, 3000); document.addEventListener("visibilitychange", seh); return () => { lebt = false; clearInterval(t); document.removeEventListener("visibilitychange", seh); }; }, [E, sperren]);   // eslint-disable-line react-hooks/exhaustive-deps
   const tor = async () => { const n = await recht("simulieren"); if (n === ENTZOGEN && onWeg && !ergebnis()) onWeg(n); if (n || !E) return n; const s = await E.nehmen(); if (s && E.sperre() && !ergebnis()) sperren(E.sperre()); return s; };
   const rest = () => { Promise.resolve(porten.neuLesen([["plan"], ["whatsapp"], ["koordination"], ["fuhrpark"]])).catch(() => {}).then(() => { E.weiter(); sperren(null); }); };   // ce que l'autre a fait : relu avant de nommer le reste
-  const gehen = () => { if (sperre) onStand("abgelehnt", `${sperre.titel}: ${sperre.satz}`); onZu(); };
+  const gehen = () => { if (sperre) onStand(sperre.art === "entschieden" ? "entschieden" : "abgelehnt", `${sperre.titel}: ${sperre.satz}`); onZu(); };
   const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) gehen(); };
   const zuGeste = () => { if (!laeuft()) gehen(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »

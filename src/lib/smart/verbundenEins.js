@@ -1,5 +1,5 @@
 // ============================================================
-//  S4-VERBUNDEN · 23.12.2026 — « VERBUNDEN », LES HUIT OBJETS AU COMPLET.
+//  S4-VERBUNDEN · 23.12.2026 — « VERBUNDEN », LES HUIT OBJETS AU COMPLET (et, le 24.12., quatre de plus : haus, fahrt, projekt, artikel).
 //  (Concept Assistent V5 + SMART §2.4 ; ordre du Chef du 23.12., « à 100 % ».)
 //
 //  CE FICHIER EST PUR : aucune lecture, aucun React, aucune horloge (le jour vient de `welt.jetzt`). Il range en
@@ -31,6 +31,8 @@ import { belegFehlt } from "../../modules/kraftstoff/logic.js";
 import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
 import { belegungAm } from "../../modules/unterkunft/logic.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm } from "../../modules/fuhrpark/logic.js";
+import { gehoertZuProjekt } from "../../modules/projekte/logic.js";
+import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logic.js";
 import { nkStatus } from "../audit/nichtkonformitaeten.js";
 import { ketteWartetAuf, KETTE_KOMPASS_DEFINITIONEN } from "../ketten/ketteKompass.js";
 import { SCHRITT_WORT, KETTE_STAND_WORT } from "../../modules/ketten/wortlaut.js";
@@ -249,10 +251,11 @@ const NENNT = Object.freeze({
   schicht: (c, e) => { const E = dieseSchicht(c)[0]; return txt(e.sid) ? txt(e.sid) === c.objekt.sid : !!E && betrifftSchicht(e, { sid: c.objekt.sid, baustelle: E.baustelle, tag: E.iso }); },
   monat: (c, e) => /^lohn/.test(txt(e.regel)),
   dokument: (c, e) => { const d = dokument(c), n = d && personDes(c, d); return !!n && !!txt(e.person) && gleicherName(e.person, n); },
+  projekt: (c, e) => !!txt(e.baustelle) && projektOrte(c).has(klein(e.baustelle)),
 });
 const aufgaben = ["aufgaben", "Offene Aufgaben", "kompass", ["file"], (c) => kurz(fileVon(c)
   .filter((e) => e && !e.nichtGemessen && NENNT[c.objekt.art](c, e))
-  .map((e) => zeile(txt(e.text), { haupt: c.objekt.art === "person" ? e.baustelle : e.person, neben: [c.objekt.art === "monat" ? e.baustelle : ""], zahl: e.anzahl, ton: e.schwere === "rot" ? "rot" : "gelb",
+  .map((e) => zeile(txt(e.text), { haupt: c.objekt.art === "person" ? e.baustelle : e.person, neben: [["monat", "projekt"].includes(c.objekt.art) ? e.baustelle : ""], zahl: e.anzahl, ton: e.schwere === "rot" ? "rot" : "gelb",
     ziel: txt(e.id) ? { dossierId: txt(e.id) } : { view: txt(e.ziel) } })))];
 const lohnLink = (monat) => ["lohn", "Lohn", "radar", ["recht:lohnauto"], () => [zeile("im Lohn ansehen", { ziel: { view: "lohnauto", tab: "monat", ...(monat ? { monat } : {}) } })]];
 const lektionen = ["lektionen", "Lektionen", "erfahrung", ["lehren"], (c) => ausBasis(c, "Lektionen", (e) => (e.ziel && e.ziel.view ? { view: e.ziel.view } : null))];
@@ -420,7 +423,86 @@ const GRUPPEN = Object.freeze({
         .map((e) => zeile(bis && bis < e.iso ? "dann abgelaufen" : "gültig an diesem Tag", { haupt: e.baustelle, wann: e.iso, neben: [e.funktion], ton: bis && bis < e.iso ? "rot" : "ok", ziel: kasten(e) }))); }],
     aufgaben,
   ],
+  // 24.12. : quatre objets de plus, chacun a sa carte dans son module (Unterkunft, Fahrgemeinschaft, Projekte, Material).
+  haus: [
+    ["bewohner", "Wer hier wohnt", "zwilling", ["unterkuenfte"], (c) => { const u = hausVon(c), t = heuteVon(c.welt); if (!u) return null;
+      return kurz([...belegungAm(u, t).map((b) => zeile("wohnt hier", { haupt: b.name, neben: [b.bett], ziel: personZiel(c.welt, b.name) })),
+        ...liste(u.belegungen).filter((b) => b && txt(b.von).slice(0, 10) > t).sort((a, b) => txt(a.von).localeCompare(txt(b.von))).map((b) => zeile("zieht ein", { haupt: b.name, wann: txt(b.von).slice(0, 10), neben: [b.bett], ziel: personZiel(c.welt, b.name) }))], 8); }],
+    ["auszug", "Auszug in den nächsten 14 Tagen", "vorschau", ["unterkuenfte"], (c) => { const u = hausVon(c), t = heuteVon(c.welt); if (!u) return null;
+      return kurz(belegungAm(u, t).filter((b) => TAG.test(txt(b.bis).slice(0, 10)) && txt(b.bis).slice(0, 10) <= plusTage(t, 14)).map((b) => zeile("zieht aus", { haupt: b.name, wann: txt(b.bis).slice(0, 10), neben: [b.bett], ton: "gelb", ziel: hausZiel(u.id) }))); }],
+    ["schichten", "Schichten der Bewohner", "zwilling", ["unterkuenfte", "weeks"], (c) => { const u = hausVon(c), t = heuteVon(c.welt); if (!u) return null;
+      return kurz(planEinsaetze(c.welt.weeks).filter((e) => e.iso >= t && belegungAm(u, e.iso).some((b) => gleicherName(b.name, e.name))).map((e) => zeile("eingeplant", { haupt: e.name, wann: e.iso, neben: [e.zeit, e.baustelle], ziel: kasten(e) }))); }],
+    ["ohne", "Bewohner ohne Schicht", "vorschau", ["unterkuenfte", "weeks"], (c) => { const u = hausVon(c), t = heuteVon(c.welt), bis = planBis(c.welt, t, 7); if (!u || !bis) return null;
+      const E = planEinsaetze(c.welt.weeks).filter((e) => e.iso >= t && e.iso <= bis);
+      return kurz(belegungAm(u, t).filter((b) => txt(b.name) && !E.some((e) => gleicherName(e.name, b.name))).map((b) => zeile("nicht eingeplant bis", { haupt: b.name, wann: bis, ton: "gelb", ziel: personZiel(c.welt, b.name) }))); }],
+    ["baustelle", "Baustelle", "zwilling", ["unterkuenfte", "weeks", "recht:plan"], (c) => { const u = hausVon(c); return !u ? null : txt(u.baustelle) ? [akteZeile(c.welt, u.baustelle)] : []; }],
+  ],
+  fahrt: [
+    ["schicht", "Schicht", "zwilling", ["weeks"], (c) => { const { datum, baustelle } = c.objekt; if (!planHat(c.welt, datum)) return null; const je = new Map();
+      for (const e of planEinsaetze(c.welt.weeks)) if (e.iso === datum && klein(e.baustelle) === klein(baustelle)) { if (!je.has(e.block)) je.set(e.block, { e, namen: new Set() }); je.get(e.block).namen.add(e.name); }
+      return [...je.values()].map(({ e, namen }) => zeile("eingeplant", { haupt: e.baustelle, wann: e.iso, neben: [e.zeit], zahl: namen.size, ziel: kasten(e) })); }],
+    ["leute", "Fahrer und Mitfahrer", "kompass", ["weeks"], (c) => { const { datum, baustelle, leute } = c.objekt; if (!planHat(c.welt, datum)) return null;
+      const E = planEinsaetze(c.welt.weeks).filter((e) => e.iso === datum);
+      return leute.map((n) => { const M = E.filter((e) => gleicherName(e.name, n)), hier = M.find((e) => klein(e.baustelle) === klein(baustelle)), e = hier || M[0];
+        return e ? zeile(hier ? "eingeplant" : "an diesem Tag woanders eingeplant", { haupt: n, neben: [e.zeit, hier ? "" : e.baustelle], ton: hier ? "ok" : "rot", ziel: kasten(e) }) : zeile("an diesem Tag nicht eingeplant", { haupt: n, ton: "rot", ziel: personZiel(c.welt, n) }); }); }],
+    ["fahrzeug", "Fahrzeug", "radar", ["fahrzeuge"], (c) => { const id = c.objekt.fahrzeugId; if (!id || id === "privat") return []; const f = liste(c.welt.fahrzeuge).find((x) => x && x.id === id);
+      const tuev = f ? txt(f.tuevBis).slice(0, 10) : "", ab = TAG.test(tuev) && tuev < c.objekt.datum;
+      return [zeile(!f ? "Fahrzeug nicht gefunden" : ab ? "TÜV dann abgelaufen" : "zugeordnet", { haupt: f && (f.kennzeichen || f.name), wann: ab ? tuev : "", ton: !f || ab ? "rot" : null, ziel: fzZiel("fzliste", id) })]; }],
+    ["unterkunft", "Unterkunft", "zwilling", ["unterkuenfte"], (c) => haeuserAm(c.welt, (b) => c.objekt.leute.some((n) => gleicherName(n, b.name)), [c.objekt.datum]).map(({ u, namen }) => zeile("untergebracht", { haupt: u.name, neben: namen, ziel: hausZiel(u.id) }))],
+    ["ketten", "Ketten", "kette", ["ketten"], (c) => ketten(c.welt, (x) => txt(x.datum).slice(0, 10) === c.objekt.datum && (klein(x.baustelle) === klein(c.objekt.baustelle) || c.objekt.leute.some((n) => gleicherName(n, x.abwesender))))],
+    ["baustelle", "Baustelle", "zwilling", ["weeks", "recht:plan"], (c) => [akteZeile(c.welt, c.objekt.baustelle)]],
+  ],
+  projekt: [
+    ["aufgaben", "Offene Aufgaben", "kompass", ["file", "projekte", "weeks"], aufgaben[4]],
+    ["schichten", "Schichten", "zwilling", ["projekte", "weeks"], (c) => { const E = projektPlan(c), t = heuteVon(c.welt); if (!E) return null; const je = new Map();
+      for (const e of E) if (e.iso >= t) { const k = `${e.iso}|${e.weekTag}|${e.block}`; if (!je.has(k)) je.set(k, { e, namen: new Set() }); je.get(k).namen.add(e.name); }
+      return kurz([...je.values()].map(({ e, namen }) => zeile("eingeplant", { haupt: e.baustelle, wann: e.iso, neben: [e.zeit], zahl: namen.size, ziel: kasten(e) }))); }],
+    ["baustellen", "Baustellen", "zwilling", ["projekte", "weeks", "recht:plan"], (c) => { const E = projektPlan(c); if (!E) return null; const je = new Map();
+      for (const e of E) if (e.baustelle && !je.has(klein(e.baustelle))) je.set(klein(e.baustelle), e.baustelle);
+      return kurz([...je.values()].map((n) => akteZeile(c.welt, n))); }],
+    ["personen", "Personen", "zwilling", ["projekte", "weeks"], (c) => { const E = projektPlan(c), t = heuteVon(c.welt); if (!E) return null; const je = new Map();
+      for (const e of E) if (e.iso >= t) je.set(e.name, (je.get(e.name) || new Set()).add(e.iso));
+      return kurz([...je].sort((a, b) => b[1].size - a[1].size).map(([n, T]) => zeile("Tage geplant", { haupt: n, zahl: T.size, ziel: personZiel(c.welt, n) }))); }],
+    ["ln", "Offene Leistungsnachweise", "kette", ["projekte", "weeks", "lnState"], (c) => { if (!projektPlan(c)) return null; const O = projektOrte(c); return lnZeilen(c.welt, (b) => liste(b.titles).some((x) => O.has(klein(x))), (d) => O.has(klein(d.titel))); }],
+    ["ketten", "Ketten", "kette", ["projekte", "weeks", "ketten"], (c) => { if (!projektPlan(c)) return null; const O = projektOrte(c); return ketten(c.welt, (x) => O.has(klein(x.baustelle))); }],
+    ["maengel", "Abweichungen", "radar", ["projekte", "weeks", "nichtkonformitaeten"], (c) => { if (!projektPlan(c)) return null; const O = projektOrte(c);
+      return kurz(liste(c.welt.nichtkonformitaeten).filter((n) => n && n.ziel && (txt(n.ziel.id) === c.objekt.id || O.has(klein(n.ziel.id)) || O.has(klein(n.ziel.bezeichnung))) && !NK_ZU.includes(nkStatus(n)))
+        .map((n) => zeile(NK_WORT[nkStatus(n)] || "offen", { haupt: n.titel, wann: berlinTag(n.erfasstAm) || "", ton: "rot", ziel: { view: "abweichungen" } }))); }],
+  ],
+  artikel: [
+    ["draussen", "Auf Baustellen", "zwilling", ["materialVerlauf"], (c) => kurz(bestandJeBaustelle(liste(c.welt.materialVerlauf).filter((v) => istArtikel(c, v))).filter((v) => DRAUSSEN_STATUS.includes(txt(v.status)))
+      .map((v) => zeile("draußen", { haupt: v.baustelle, wann: txt(v.dateIso), neben: [v.einheit, txt(v.status) === "bei Mitarbeiter" ? v.standort : ""], zahl: menge(v), ziel: materialKasten(v) })))],
+    ["geplant", "Geplant", "vorschau", ["materialVerlauf"], (c) => { const t = heuteVon(c.welt);
+      return kurz(liste(c.welt.materialVerlauf).filter((v) => istArtikel(c, v) && txt(v.dateIso) >= t && !DRAUSSEN_STATUS.includes(txt(v.status))).sort((a, b) => txt(a.dateIso).localeCompare(txt(b.dateIso)))
+        .map((v) => zeile("eingeplant", { haupt: v.baustelle, wann: v.dateIso, neben: [v.einheit], zahl: menge(v), ziel: materialKasten(v) }))); }],
+    ["zuletzt", "Zuletzt gebraucht", "erfahrung", ["materialVerlauf"], (c) => { const t = heuteVon(c.welt);
+      return liste(c.welt.materialVerlauf).filter((v) => istArtikel(c, v) && txt(v.dateIso) && txt(v.dateIso) < t).slice(0, 3).map((v) => zeile("im Plan", { haupt: v.baustelle, wann: v.dateIso, neben: [v.einheit], zahl: menge(v), ziel: materialKasten(v) })); }],
+  ],
 });
+
+const hausVon = (c) => liste(c.welt.unterkuenfte).find((u) => u && txt(u.id) === c.objekt.id && !u.deletedAt) || null;
+/** Le dernier jour lu du plan, au plus `n` jours après `t` ; "" quand le jour même n'est pas lu. Au-delà, « nicht eingeplant » serait inventé. */
+function planBis(w, t, n) {
+  if (!planHat(w, t)) return "";
+  let bis = t;
+  for (let i = 1; i <= n && planHat(w, plusTage(t, i)); i++) bis = plusTage(t, i);
+  return bis;
+}
+const planHat = (w, iso) => liste(w.weeks).some((x) => x && x.monday && iso >= isoDay(dayDate(x.monday, 0)) && iso <= isoDay(dayDate(x.monday, 6)));
+/** L'Akte d'une Baustelle nommée : par sa prochaine Schicht, sinon la dernière ; jamais planifiée : son nom, sans clic. */
+function akteZeile(w, name) {
+  const t = heuteVon(w), E = planEinsaetze(w.weeks).filter((e) => klein(e.baustelle) === klein(name)), e = E.find((x) => x.iso >= t) || E[E.length - 1];
+  return zeile(e ? "Akte öffnen" : "nicht im Plan", { haupt: name, wann: e ? e.iso : "", ziel: e ? { akte: `${e.weekTag}|${e.block}` } : null });
+}
+/** Les Einsätze du projet (la règle de l'écran Projekte : Projekt-Nr., A-Nr., nom rattaché) ; `null` : projet pas trouvé. */
+function projektPlan(c) {
+  if (c.projektPlan === undefined) { const p = liste(c.welt.projekte).find((x) => x && txt(x.id) === c.objekt.id); c.projektPlan = p ? planEinsaetze(c.welt.weeks).filter((e) => gehoertZuProjekt(p, e)) : null; }
+  return c.projektPlan;
+}
+const projektOrte = (c) => c.projektOrte || (c.projektOrte = new Set((projektPlan(c) || []).map((e) => klein(e.baustelle)).filter(Boolean)));
+const istArtikel = (c, v) => !!v && (txt(v.artikelId) ? txt(v.artikelId) === c.objekt.id : klein(v.name) === klein(c.objekt.name));
+const menge = (v) => { const n = Number(String(v.menge == null ? "" : v.menge).replace(",", ".")); return v.menge === "" || v.menge == null || !Number.isFinite(n) ? null : n; };
+const materialKasten = (v) => (txt(v.tag) ? { view: "plan", weekTag: v.tag, bi: v.bi } : null);
 
 const BEST_WORT = Object.freeze({ bestaetigt: "bestätigt", abgelehnt: "abgelehnt", offen: "noch nicht bestätigt", geaendert: "Schicht hat sich geändert", pendeln: "Rückfrage offen" });
 const NK_WORT = Object.freeze({ erfasst: "erfasst", bewertet: "bewertet", massnahmen: "Maßnahme läuft", korrektur_gemeldet: "Behebung gemeldet",
@@ -533,7 +615,9 @@ export function objektEins(o) {
   if ((art === "person" || art === "baustelle") && txt(x.name)) return { art, name: txt(x.name), key: txt(x.key), anr: txt(x.anr) };
   if (art === "schicht" && txt(x.sid)) return { art, sid: txt(x.sid) };
   if (art === "ln" && txt(x.baustelle) && txt(x.weekTag)) return { art, baustelle: txt(x.baustelle), weekTag: txt(x.weekTag) };
-  if (["fahrzeug", "dossier", "dokument"].includes(art) && txt(x.id)) return { art, id: txt(x.id) };
+  if (["fahrzeug", "dossier", "dokument", "haus", "projekt"].includes(art) && txt(x.id)) return { art, id: txt(x.id) };
+  if (art === "artikel" && txt(x.id) && txt(x.name)) return { art, id: txt(x.id), name: txt(x.name) };
+  if (art === "fahrt" && TAG.test(txt(x.datum)) && txt(x.baustelle)) return { art, datum: txt(x.datum), baustelle: txt(x.baustelle), fahrzeugId: txt(x.fahrzeugId), leute: [...new Set(liste(x.leute).map(txt).filter(Boolean))] };
   if (art === "monat" && /^\d{4}-\d{2}$/.test(txt(x.monat))) return { art, monat: txt(x.monat) };
   return null;
 }

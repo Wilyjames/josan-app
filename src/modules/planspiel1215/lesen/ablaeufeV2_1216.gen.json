@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -7729,7 +7729,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:763",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
@@ -7791,7 +7791,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
       }
      ],
      "quelle": "D1"
@@ -15883,8 +15883,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankAnfrageKorrigieren",
-     "geste": "src/modules/maB3/TankNachtraeglich.jsx:115",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
+     "geste": "src/modules/maB3/TankNachtraeglich.jsx:122",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:107",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15894,7 +15894,7 @@
        "art": "cloche",
        "typ": "kraftstoff_anfrage → dispo:kraftstoff (korrigiert)",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:134"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:136"
       }
      ],
      "quelle": "D1"
@@ -15929,8 +15929,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankAnfrageZurueckziehen",
-     "geste": "src/modules/maB3/TankNachtraeglich.jsx:122",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
+     "geste": "src/modules/maB3/TankNachtraeglich.jsx:129",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:107",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15940,7 +15940,7 @@
        "art": "cloche",
        "typ": "kraftstoff_anfrage → dispo:kraftstoff (zurückgezogen)",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:150"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:152"
       }
      ],
      "quelle": "D1"
@@ -16080,8 +16080,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankBelegVerlorenMelden",
-     "geste": "src/modules/maB3/TankNachtraeglich.jsx:128",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
+     "geste": "src/modules/maB3/TankNachtraeglich.jsx:135",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:107",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16091,13 +16091,13 @@
        "art": "cloche",
        "typ": "tankbeleg_verloren_gemeldet → dispo:kraftstoff",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:169"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:171"
       },
       {
        "art": "verlauf",
        "typ": "belegverlust_gemeldet",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:167"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:169"
       }
      ],
      "quelle": "D1"
@@ -16132,8 +16132,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankNotfallEinreichen",
-     "geste": "src/modules/maB3/TankNachtraeglich.jsx:169",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:144",
+     "geste": "src/modules/maB3/TankNachtraeglich.jsx:176",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:151",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -17477,8 +17477,8 @@
       "chefin"
      ],
      "gesteId": "ln.klaerungFragen",
-     "geste": "src/modules/ln/components/EintragKarte.jsx:287",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:278",
+     "geste": "src/modules/ln/components/EintragKarte.jsx:284",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:275",
      "rechtZeile": "src/modules/ln/klaerung.js:177",
      "ausloeser": {
       "art": "klick"
@@ -17514,8 +17514,8 @@
       "chefin"
      ],
      "gesteId": "ln.klaerungAbschliessen",
-     "geste": "src/modules/ln/components/EintragKarte.jsx:267",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:254",
+     "geste": "src/modules/ln/components/EintragKarte.jsx:264",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:251",
      "rechtZeile": "src/modules/ln/klaerung.js:177",
      "ausloeser": {
       "art": "klick"
@@ -18398,7 +18398,7 @@
      ],
      "gesteId": "ln.lnAkzeptieren",
      "geste": "src/modules/ln/hooks.js:334",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:98",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:95",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18447,7 +18447,7 @@
      ],
      "gesteId": "ln.lnAlsErhalten",
      "geste": "src/modules/ln/hooks.js:848",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:115",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:112",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18484,7 +18484,7 @@
      ],
      "gesteId": "ln.lnNeuZuordnen",
      "geste": "src/modules/ln/hooks.js:429",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:476",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:473",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18564,7 +18564,7 @@
      ],
      "gesteId": "ln.dateiWiederherstellen",
      "geste": "src/modules/ln/hooks.js:607",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:916",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:913",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18595,7 +18595,7 @@
      ],
      "gesteId": "ln.lnAkzeptanzZuruecknehmen",
      "geste": "src/modules/ln/hooks.js:366",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:171",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:168",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18632,7 +18632,7 @@
      ],
      "gesteId": "ln.lnEntkoppeln",
      "geste": "src/modules/ln/hooks.js:387",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:190",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:187",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18732,7 +18732,7 @@
      ],
      "gesteId": "ln.boxManuellZuordnen",
      "geste": "src/modules/ln/hooks.js:497",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:498",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:495",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -18763,7 +18763,7 @@
      ],
      "gesteId": "ln.zeitraumAlleZuordnen",
      "geste": "src/modules/ln/hooks.js:557",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:507",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:504",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18794,7 +18794,7 @@
      ],
      "gesteId": "ln.boxNeuZuordnen",
      "geste": "src/modules/ln/hooks.js:624",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:534",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:531",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -18880,7 +18880,7 @@
      ],
      "gesteId": "ln.lnArtWaehlen",
      "geste": "src/modules/ln/managementRepository.js:1702",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:159",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:156",
      "rechtZeile": "src/modules/ln/managementRepository.js:1694",
      "ausloeser": {
       "art": "klick"
@@ -18917,7 +18917,7 @@
      ],
      "gesteId": "ln.lnSelbstHochladen",
      "geste": "src/modules/ln/hooks.js:809",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:545",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:542",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -18960,7 +18960,7 @@
      ],
      "gesteId": "ln.lnAusDatencenterZuordnen",
      "geste": "src/modules/ln/hooks.js:774",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1014",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1011",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -19081,7 +19081,7 @@
      ],
      "gesteId": "ln.anmahnen",
      "geste": "src/modules/ln/hooks.js:918",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:657",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:654",
      "ausloeser": {
       "art": "klick"
      },
@@ -19128,7 +19128,7 @@
      ],
      "gesteId": "ln.reSetzen",
      "geste": "src/modules/ln/hooks.js:873",
-     "schirm": "src/modules/ln/components/EintragKarte.jsx:147",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:144",
      "rechtZeile": "src/modules/ln/hooks.js:866",
      "ausloeser": {
       "art": "klick"
@@ -19343,7 +19343,7 @@
      ],
      "gesteId": "ln.tankbelegZuordnungFreigeben",
      "geste": "src/modules/ln/hooks.js:1019",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1242",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1239",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -19380,7 +19380,7 @@
      ],
      "gesteId": "ln.tankbelegZuordnungVerwerfen",
      "geste": "src/modules/ln/hooks.js:1036",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1244",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1241",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -19412,7 +19412,7 @@
      ],
      "gesteId": "ln.tankbelegZuordnen",
      "geste": "src/modules/ln/hooks.js:963",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1079",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1076",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -19455,7 +19455,7 @@
      ],
      "gesteId": "ln.tankbelegMehrfachZuordnen",
      "geste": "src/modules/ln/hooks.js:1050",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1082",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1079",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -19492,7 +19492,7 @@
      ],
      "gesteId": "ln.tankbelegAufheben",
      "geste": "src/modules/ln/hooks.js:997",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:1191",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:1188",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -19529,7 +19529,7 @@
      ],
      "gesteId": "ln.tankbelegDateiLoeschen",
      "geste": "src/modules/ln/hooks.js:951",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:934",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:931",
      "rechtZeile": "src/modules/ln/managementRepository.js:1311",
      "ausloeser": {
       "art": "klick"
@@ -19566,7 +19566,7 @@
      ],
      "gesteId": "ln.tankbelegDateiWiederherstellen",
      "geste": "src/modules/ln/hooks.js:957",
-     "schirm": "src/modules/ln/components/LnManagementView.jsx:936",
+     "schirm": "src/modules/ln/components/LnManagementView.jsx:933",
      "rechtZeile": "src/modules/ln/managementRepository.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -26394,7 +26394,7 @@
      ],
      "gesteId": "kraftstoff.einreichen",
      "geste": "src/modules/kraftstoff/repository.js:2860",
-     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
+     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26448,7 +26448,7 @@
      ],
      "gesteId": "kraftstoff.notfallEinreichen",
      "geste": "src/modules/kraftstoff/maNachtraeglich.js:87",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:94",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:101",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26528,7 +26528,7 @@
      ],
      "gesteId": "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren",
      "geste": "src/modules/kraftstoff/repository.js:3948",
-     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
+     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26581,8 +26581,8 @@
       "kraftstoff"
      ],
      "gesteId": "kraftstoff.maNachtraeglich.anfrageKorrigieren",
-     "geste": "src/modules/kraftstoff/maNachtraeglich.js:110",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:137",
+     "geste": "src/modules/kraftstoff/maNachtraeglich.js:112",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:144",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26594,13 +26594,13 @@
        "an": [
         "kraftstoff"
        ],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:134"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:136"
       },
       {
        "art": "verlauf",
        "typ": "anfrage_ma_korrigiert",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:131"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:133"
       }
      ],
      "quelle": "D3"
@@ -26621,8 +26621,8 @@
       "kraftstoff"
      ],
      "gesteId": "kraftstoff.anfrageZurueckziehen",
-     "geste": "src/modules/kraftstoff/maNachtraeglich.js:141",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:138",
+     "geste": "src/modules/kraftstoff/maNachtraeglich.js:143",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:145",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26634,13 +26634,13 @@
        "an": [
         "kraftstoff"
        ],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:150"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:152"
       },
       {
        "art": "verlauf",
        "typ": "anfrage_ma_zurueckgezogen",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:148"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:150"
       }
      ],
      "quelle": "D3"
@@ -27176,8 +27176,8 @@
       "kraftstoff"
      ],
      "gesteId": "kraftstoff.belegVerlustMelden",
-     "geste": "src/modules/kraftstoff/maNachtraeglich.js:157",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:139",
+     "geste": "src/modules/kraftstoff/maNachtraeglich.js:159",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:146",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -27189,13 +27189,13 @@
        "an": [
         "kraftstoff"
        ],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:169"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:171"
       },
       {
        "art": "verlauf",
        "typ": "belegverlust_gemeldet",
        "an": [],
-       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:167"
+       "beleg": "src/modules/kraftstoff/maNachtraeglich.js:169"
       }
      ],
      "quelle": "D3"

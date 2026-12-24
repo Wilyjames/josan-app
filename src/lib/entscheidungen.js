@@ -1789,10 +1789,10 @@ export const N3_REGELN = Object.freeze([
   // Z1 N3 « reste Q2 » (13.12) · 6.V5 : clé n3:q2_reste_1213 ; source n3_traeger_ohne_recht (20261213660700), Administrator et GF seulement
   n3({ regel: "traeger_ohne_recht", schalter: "n3:q2_reste_1213", quellen: ["traegerOhneRecht"],
     schwere: "orange", ic: "🔑", impakt: "termin", schicht: "befund", ziel: "stamm", besitzer: "master",
-    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Das Konto hat das Recht des Schritts (Hauptprofil), oder die Zuordnung ist geändert.",
-    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Kommt der Schritt zu ihr, bleibt er liegen.",
+    text: "Träger ohne Recht für den Ablauf-Schritt", abschluss: "Ein Profil des Kontos hat das Recht des Schritts, oder die Zuordnung ist geändert.",
+    ursache: "Eine Person trägt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber keines ihrer Profile öffnet den Bildschirm dieses Schritts. Kommt der Schritt zu ihr, bleibt er liegen.",
     textJeStand: { vertretung: { text: "Vertretung ohne Recht für den Ablauf-Schritt",
-      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber ihr Konto (Hauptprofil) öffnet den Bildschirm dieses Schritts nicht. Im Vertretungsfall bleibt der Schritt liegen." } } }),
+      ursache: "Eine Person vertritt eine Funktion, die in einem aktiven Ablauf ein Schritt ist, aber keines ihrer Profile öffnet den Bildschirm dieses Schritts. Im Vertretungsfall bleibt der Schritt liegen." } } }),
 ]);
 import { fristWirkt, fristOrt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 (13.12) : clé zwilling:fristen_wirken_1213 — import en bas (aucune ligne décalée)
 

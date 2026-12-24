@@ -38,7 +38,7 @@ export function istFehltImMonat({ einsaetze = [], befund = null, monat, jetztMs 
 
 const MIT_ZAHL = {
   bestaetigt: ["Schicht ist nicht bestätigt", "Schichten sind nicht bestätigt"], ist: ["Ist-Zeit ist nicht entschieden", "Ist-Zeiten sind nicht entschieden"], ln: ["Leistungsnachweis fehlt oder ist nicht angenommen", "Leistungsnachweise fehlen oder sind nicht angenommen"],
-  klaerung: ["Lohn-Klärung ist offen", "Lohn-Klärungen sind offen"], konstat: ["Schicht ist ohne Feststellung der Durchführung", "Schichten sind ohne Feststellung der Durchführung"],
+  belege: ["Tankbeleg fehlt", "Tankbelege fehlen"], klaerung: ["Lohn-Klärung ist offen", "Lohn-Klärungen sind offen"], konstat: ["Schicht ist ohne Feststellung der Durchführung", "Schichten sind ohne Feststellung der Durchführung"],
 };
 /** Le mot d'un point ouvert, avec son nombre : « 24 Schichten sind nicht bestätigt ». Une phrase, la même chez Josan et au Lohn-Monat. */
 export const punktText = (p) => (MIT_ZAHL[p.id] ? `${p.offen} ${MIT_ZAHL[p.id][p.offen === 1 ? 0 : 1]}` : `${clean(p.label)}: ${p.offen} offen`);

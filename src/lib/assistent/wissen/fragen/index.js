@@ -17,7 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
-import { wasJetzt } from "./folgen.js";
+import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -79,7 +79,7 @@ function quelleLesen(name, f, welt, ms) {
   return e.wert === undefined ? null : e.wert;
 }
 
-const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
+const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null, text = "", suite = false, vorText = "" }) => ({ text: suite ? vorText : text, id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
 
 /** « Ich bin krank » est un ordre dès que josan.antrag_arten est allumé (il ouvre le formulaire) : la question lui laisse la place, sauf « Wie … ? » et « Wo … ? ». */
 const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !/\?|^\s*(wie|wo|comment|how|nasıl|jak|cum)\b/i.test(String(t));

@@ -57,6 +57,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("(?:was|wie viel) kosten(?: uns)? die (?:fahrten|fahrgemeinschaften)(?: .*)?", Z("koo-f7", "fahrtkosten")),
   B(`welche (?:autos|fahrzeuge|fahrten)(?: haben| machen| mit)${ZEIT} (?:probleme|ein problem|ärger)`, Z("frei-f6", "problem$1"), ["fahrgemeinschaft"]),
   // Leistungsnachweise
+  B("(?:welche|gibt es) (?:lns?|leistungsnachweise) (?:sind |die )?(?:älter als|länger offen als|seit mehr als) (\\S+) (tage?n?|wochen?|monate?n?)(?: sind| offen)*", Z("frei-f3", "ln älter als $1 $2")),
   B("was (?:kann|darf|soll) ich (?:dem|den|unserem|unseren) kunden? (?:schicken|senden|vorlegen|geben)", Z("ln-f7")),
   B("wer hat (?:den ln (?:von|für) |die ln (?:von|für) )?(.+?) geprüft", Z("koo-f7", "lnpruefer"), ["lnb", "chefin", "master", "teamleiter", "einsatzleiter"]),
   B("(?:ist|sind)(?: die)? (kw ?\\d+)(?: schon)? (?:komplett|vollständig|fertig|durch|erledigt)", Z("ln-f4", "$1"), ["lnb"]),
@@ -71,6 +72,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B("(?:welche lehren|was) (?:haben wir|hat die firma) (?:gezogen|gelernt|daraus gelernt|aus (?:den )?fehlern gelernt)", Z("frei-f4", "ursachen der abweichungen")),
   B(`(?:wurde|wurden|ist|war|wird)(?: überall| immer)? die ruhezeit(?:en)?${ZEIT}(?: überall| immer)*(?: eingehalten| ok| in ordnung)${ZEIT}`, Z("plan-f5", "$1$2")),
   // Projekte
+  B("welche (?:projekte|aufträge) (?:laufen|sind)(?: gerade| aktuell| zurzeit| im moment| jetzt| noch| am)* ?(?:laufen|offen|aktiv|im gange)?", Z("frei-f5", "welche projekte laufen gerade")),
   B("welche projekte (?:haben|sind)(?: noch)? (?:keinen plan|ohne plan|nicht geplant|noch nicht geplant|keine schichten|ohne schichten)", Z("frei-f5", "projekte ohne plan")),
   B("welche betra(?: gilt| haben wir| ist gültig)? (?:für|auf|bei|in) (.+)", Z("pro-f13", "〔$1〕")),
   B("(?:wie (?:ist|weit ist|steht es um)(?: der| den)? (?:baufortschritt|fortschritt|bauarbeiten)|welche meilensteine (?:kommen|gibt es|stehen an|haben wir))(?: .*)?", Z("koo-f7", "meilenstein")),
