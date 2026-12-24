@@ -247,11 +247,14 @@ export const LANGE_TEXTE_1223_CSS = `
 }
 /* ⑮ MA-TELEFON 24.12, téléphone, Bestätigungen : la personne et son compte sur une ligne, le risque dessous ; les gestes sur toute la largeur */
 @media (max-width:40rem){
- .shell .content .sec-act:has(>[data-anker^="best-stand.filter"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding:.25rem}
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"]){display:grid;flex:1 1 100%;width:100%;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding:.25rem}
  .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button{width:100%;min-width:0;margin:0;padding-inline:.25rem;justify-content:center;text-align:center;font-size:var(--fs-sm)}
  .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button:first-child{grid-column:1/-1}
  .shell .content .ub-row .ub-name.ub-name>.zvh-warum{order:9;flex:1 1 100%}
  .shell .content .ub-row .ub-name.ub-name{row-gap:.25rem}
+ .shell .content .ub-row .ub-btns.ub-btns>*{flex:1 1 100%;min-height:0;justify-content:center}
+ .shell .content .ub-row .ub-btns.ub-btns>button{min-height:var(--tap,44px)}
+ .shell .content .ub-row .ub-btns.ub-btns>span{text-align:left}
  .shell .content [data-anker="bestaetigung.ablehnung-korrigieren"] .btn-ghost.btn-ghost,.shell .content .ub-meta.ub-meta>.linkbtn:only-child{flex:1 1 100%;width:100%;margin:0;justify-content:center;text-align:center}
 }
 /* ⑯ MA-TELEFON 24.12, téléphone, Leistungsnachweise : les trois gestes de la carte ont la même forme */
