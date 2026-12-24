@@ -16,3 +16,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 **Prochain libre : 20261224003900**
 
 **12:40, COORD : 20261224003900 est à JUMEAU-3. Prochain numéro libre : 20261224004000.**
+
+| 20261224004000 | ln_kw_fehlt_abgelehnter_tag_1224 (le job « LN fehlt » voit un jour refusé dans une carte acceptée) | LOTS-RESTES |
+
+**Prochain libre : 20261224004100**
