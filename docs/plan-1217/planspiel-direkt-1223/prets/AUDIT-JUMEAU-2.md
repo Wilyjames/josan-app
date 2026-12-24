@@ -113,3 +113,17 @@ Mesure au banc (monde inventé complet, 15 profils, 1440, 9 secondes après l'ou
 
 Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noch nichts ») · seulement la phrase changée 0.**
 
+## 6. Ordres de COORD arrivés à 18:57 (onze messages) — état
+
+| Ordre | Ce que j'ai vu | Ce que j'ai fait | sha | État |
+|---|---|---|---|---|
+| URGENT (COORD2, production 17:56) : « Mein digitaler Zwilling » calme cache « Niemand eingeteilt · heute » dans « Eilig bei anderen » | banc, Geschäftsführung, clé `zwilling:ruhe_1224` allumée : les trois lignes du haut ne prenaient que son propre travail ; « Handlampe ist nicht bereit · Do 24.12. » (aujourd'hui, chez la Materialwirtschaft, pris par personne) restait dans la ligne fermée | les trois premières = son propre travail ET ce qui presse chez un autre, par ce qui arrive en premier (aujourd'hui, puis retard ou demain, puis la semaine) ; une chose d'un autre dit « zuständig: … » ; bouton sur chaque ligne. Banc après : « Handlampe … Do 24.12. · zuständig: Materialwirtschaft » est la 2e ligne. Images `bilder-JUMEAU-2/ruhe-vorn-avant/apres.png` | 3b61bf4abf7 | **fermé** (à voir en production par COORD2) |
+| Même écran : « 23 Zeilen, 8 dringend » puis « Dir selbst ist nichts zugeteilt. » | la phrase simple (Z0) comptait toutes les lignes, aussi celles qu'on ne fait que voir | rien à soi : la phrase dit « Dir selbst ist nichts zugeteilt. Du siehst 23 Sachen mit, zuständig sind andere. 8 davon sind dringend. », une seule fois (`einfachSatz(bestand, { mitlesen })`, dit à Z0). Pas rejoué sur le banc : aucun profil du banc n'a zéro ligne à soi ; essai `ruhe-dringendstes-vorn` | 3b61bf4abf7 | **fermé côté code**, à voir en production |
+| Même écran : « 18 warten auf ein Ja » et « Hier ist nichts zu entscheiden » | la deuxième phrase est la bande de Wily (`lib/smart/beifahrer.js`) : elle ne sait pas que cette page porte la liste | la bande se tait sur `mein_zwilling`, comme sur la Lage et sur Entscheidungen | 3b61bf4abf7 | **fermé** |
+| « warten auf dein Ja » : 18 en haut, 15 plus bas | banc : 13 en haut, 12 + 1 dessous, les nombres tombent juste ; je ne trouve pas le 15 | demandé à COORD : à quel endroit de la page est le 15 (quelle ligne, quel titre) | — | **ouvert, attend le lieu exact** |
+| Lage : le profil connecté demande sa propre mesure | — | à faire maintenant (`zwillingRegler/leitstand/laden.js`, puis `vorab.js`) | — | **ouvert** |
+| Lage : Bedarfsdeckung, deux sources des Ziele, Posten im Plan, « Nicht lesbar für dein Profil », écran de démarrage | — | après la mesure | — | **ouvert** |
+| Abläufe : « + Neu » sans les 52 anciens modèles ; une seule règle « Laufend » ; 83 faits sans katalog_id | — | après la Lage | — | **ouvert** |
+| « Im Plan aufgefallen » dit trois fois la même Baustelle (avec Z2) | — | — | — | **ouvert** |
+| Wily dans les pages du Zwilling (ordre du Chef 13:19) ; Koordination : kv_zeilen d'abord | — | — | — | **ouvert** |
+
