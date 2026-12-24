@@ -126,7 +126,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                 <li key={p.baustelle} data-stufe="projekt"><span>{tt("Woche")} · {p.baustelle}</span><b>{std(p.soll_h)}</b><small>{`${tt("von")} ${std(p.beauftragt_h)} ${tt("beauftragt")}`}</small></li>
               ))}
               {k.tag.basis_h > 0 && k.tag.profile.length ? k.tag.profile.map((p) => (
-                <li key={p.nr} data-stufe="tag" data-glied={p.nr}><span>{tt("Heute")} · {tt(p.label)}</span><b>{std(p.soll_h)}</b><small>{`${tt(DROLE_LABEL[p.profil] || p.profil)} · ${pz(p.anteil)} ${tt("von")} ${std(k.tag.basis_h)}`}</small></li>
+                <li key={p.nr} data-stufe="tag" data-glied={p.nr}><span>{tt("Ziel heute")} · {tt(p.label)}</span><b>{std(p.soll_h)}</b><small>{`${tt(DROLE_LABEL[p.profil] || p.profil)} · ${pz(p.anteil)} ${tt("von")} ${std(k.tag.basis_h)}`}</small></li>
               )) : <li data-stufe="tag"><span>{tt("Heute")}</span><b>—</b><small>{tt(planTagUngelesen([]) ? "Der Plan von heute ist nicht gelesen." : leerSatz("Heute ist keine Schicht geplant.", GELESEN.plan))}</small></li>}
               <li data-stufe="schicht"><span>{tt("Schichten bestätigen")}</span><b>{k.schicht.mussBestaetigt == null || !k.schicht.schichten ? "—" : `${k.schicht.bestaetigt} / ${k.schicht.mussBestaetigt}`}</b>
                 <small>{!k.schicht.schichten ? tt(planTagUngelesen([]) ? "Der Plan von heute ist nicht gelesen." : leerSatz("Heute ist keine Schicht geplant.", GELESEN.plan)) : k.schicht.fehlen ? `${tt("Es fehlen")} ${k.schicht.fehlen} ${tt(k.schicht.fehlen === 1 ? "Bestätigung" : "Bestätigungen")} ${tt("für heute")}` : tt("Für heute erreicht")}</small></li>

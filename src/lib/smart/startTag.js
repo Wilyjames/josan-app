@@ -88,6 +88,9 @@ export function dispoHeute({ weeks, jetzt = new Date(), antraege = null, absage 
   };
 }
 
+/** A1 24.12 : `baustellen` porte une ligne par Kasten ; le même lieu peut y être trois fois (Früh, Spät, Nacht). Combien de Baustellen, vraiment. */
+export const orteZahl = (baustellen) => new Set((baustellen || []).map((b) => txt(b && b.name).toLowerCase())).size;
+
 /** Index (0 = Montag) des Tages `tagIso` in der Woche `w`, sonst -1. */
 const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tagIso) return d; } return -1; };
 /** P071-1 — DER EINE RICHTER « heute im Einsatz » (Lage UND Cockpit) : die Schichten des

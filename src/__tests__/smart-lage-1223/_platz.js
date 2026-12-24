@@ -35,6 +35,13 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([
+  // A1 24.12 : « 14 Baustellen » étaient 14 Kästen de 5 Baustellen ; un seul nombre d'Anträge sur la page
+  Object.freeze(["<Stat zahl={orteZahl(h.baustellen)} wort={orteZahl(h.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\"}", "<Stat zahl={h.baustellen.length} wort={h.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\"}"]),
+  Object.freeze(["{tt(h.baustellen.length - MAX === 1 ? \"weiterer Einsatz\" : \"weitere Einsätze\")}", "{tt(h.baustellen.length - MAX === 1 ? \"weitere Baustelle\" : \"weitere Baustellen\")}"]),
+  Object.freeze(["<b>{orteZahl(heute.baustellen)}</b> {tt(orteZahl(heute.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\")}.", "<b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\")}."]),
+  Object.freeze(["darf drole={drole} onGehZu={onGehZu} /> : null, zeilen) : heuteBueroDazu(", "darf drole={drole} onGehZu={onGehZu} /> : null) : heuteBueroDazu("]),
+  Object.freeze(["heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null, zeilen)}{/* Z1 étape 3", "heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3"]),
+  Object.freeze(["import { orteZahl } from \"../../../lib/smart/startTag.js\"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from \"../fallOeffnen1224.js\"; ", "import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from \"../fallOeffnen1224.js\"; "]),
   Object.freeze(["const namen = a ? [a.baustelle, sacheVon(a), a.tag", "const namen = a ? [a.baustelle, a.tag"]),
   Object.freeze(["new Set([e.baustelle, sacheVon(e), e.tag", "new Set([e.baustelle, e.tag"]),
   // A1 24.12 (josan:zwilling_eins_1223) : la porte de chaque ligne va au cas nommé (modules/smart/fallOeffnen1224.js)

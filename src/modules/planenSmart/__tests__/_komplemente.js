@@ -1,6 +1,13 @@
 // S6-PLANEN (23.12.2026, clé josan:zwilling_eins_1223, AUS) — LA LISTE FERMÉE de mes compléments dans App.jsx, figé à l'octet par d'autres bancs.
 // Paires exactes [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois (vorParcours, src/__tests__/c2-parcours-1222/_komplemente.js). Aucune ligne ajoutée.
 export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
+  // A1 24.12 : Tagesübersicht, seulement ce qui demande une décision (lib/cockpitIst1224.js) ; d'abord, elles touchent des lignes des paires suivantes
+  ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; import { absageKommt, istTeilen } from \"../lib/cockpitIst1224.js\"; import IstWiePlan from \"../modules/smart/IstWiePlan.jsx\"; ", "import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; "],
+  ["m.text.startsWith(\"✋ ABSAGE\")&&absageKommt(m.text,now)).forEach(", "m.text.startsWith(\"✋ ABSAGE\")).forEach("],
+  ["const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st===\"offen\");const istPlan=istOffen.length?allEinsaetze(data):[],istTeil=istTeilen(istOffen,(id)=>istPlan.find(x=>x.id===id));", "const istOffen=Object.entries(ist||{}).filter(([,r])=>r&&r.st===\"offen\");"],
+  ["t={`Ist-Zeiten bestätigen (${istTeil.abweichend.length})`}", "t={`Ist-Zeiten bestätigen (${istOffen.length})`}"],
+  ["{[istTeil.abweichend,istTeil.gleich].map((teil,nr)=><IstWiePlan key={nr} an={nr===1} zahl={teil.length}>{teil.map(([id,r])=>{const e=istPlan.find(x=>x.id===id);", "{istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);"],
+  ["istEntscheidGlockeNach(istZusage,notificationsRepository,id,{st:\"abgelehnt\"});}}>{tt(\"ablehnen\")}</button></div>);})}</IstWiePlan>)}", "istEntscheidGlockeNach(istZusage,notificationsRepository,id,{st:\"abgelehnt\"});}}>{tt(\"ablehnen\")}</button></div>);})}"],
   ["planenSmartAn } from \"../modules/planenSmart/schalter.js\"; import { wochenHinweiseMelden } from \"../modules/planenSmart/planung/planHinweise.js\"; import { UnklarGruppen, IstLuecken } from \"../modules/planenSmart/planung/Luecken.jsx\"; /* S6-PLANEN */ import { ", ""],   // l.281
   [" kontoId={(props.account&&props.account.id)||null}", ""],   // l.5891
   [" machbar={planenSmartAn()?{week,matrix:distQ.data||null,posten:{bi,d,funktion:zielFn,adresse:bAddr,baustelle:b.titles[d]||\"\"},onBett:oeffneZiel?()=>oeffneZiel({view:\"unterkunft\"}):null}:null}", ""],   // l.10512
