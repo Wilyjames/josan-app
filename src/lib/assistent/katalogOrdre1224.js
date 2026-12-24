@@ -31,7 +31,7 @@ const index = () => (_index = _index || SMART_KATALOG.filter((e) => e.art === AR
 export function katalogOrdre(text) {
   if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t)) return null;
   const erstes = normalisieren(t).split(/[^a-z0-9]+/).filter(Boolean)[0]; if (!erstes || FRAGE.test(erstes)) return null;
-  const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
+  const auf = schirmWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
@@ -46,6 +46,18 @@ export const SCHIRM_NAME = Object.freeze({
   material: "Material", matverfolgung: "Material-QR", fuel: "Kraftstoff", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", fzliste: "Fahrzeugliste", fzzuord: "Auto ↔ Mitarbeiter", fzprotokoll: "Übergabe-Protokolle", fzpostfach: "Fahrzeugpostfach", fzfuehrerschein: "Führerscheine", fzadac: "ADAC", fzwartung: "TÜV & Wartung", fzereignis: "Ereignisse", fzfahrten: "Fahrten je Fahrzeug", fzversicherung: "Versicherung", fzkosten: "Kfz-Kosten",
   berichte: "Berichte", rentab: "Rentabilität je Baustelle", statzuord: "Kosten-Zuordnung", finanzen: "Kosten & Erlöse", projekte: "Projekte & Nachträge", qmcockpit: "QM-Übersicht", abweichungen: "Abweichungen & Maßnahmen", notation: "Notation",
 });
+
+/** D'autres mots pour le même écran, comme on les dit. */
+const AUCH = Object.freeze({ plan: ["Plan", "Dienstplan", "Einsatzplan"], fzliste: ["Fahrzeuge", "Fuhrpark", "Autos"], todos: ["Aufgaben"], ln: ["LN", "LNW"], msgs: ["Nachrichten"], projekte: ["Projekte", "Nachträge", "Projekt"], fuel: ["Tanken"], stamm: ["Personal", "Mitarbeiter"], dokumente: ["Dokumente"], qmcockpit: ["Qualität"], finanzen: ["Finanzen", "Erlöse"], unbest: ["Unbestätigt"], rentab: ["Rentabilität"], statzuord: ["Kostenzuordnung"], abweichungen: ["Abweichungen", "Maßnahmen"], lohn: ["Lohn", "Löhne"], fzprotokoll: ["Protokolle"], fzwartung: ["TÜV", "Wartung"], unterkunft: ["Unterkünfte"], fahrgemeinschaft: ["Fahrgemeinschaften"], postfach: ["Postfach"], medizinisch: ["Medizinische Unterlagen"], psakleidung: ["PSA"], berichte: ["Bericht"] });
+const eng = (s) => normalisieren(txt(s)).replace(/[^a-z0-9]+/g, "");
+let _schirme = null;
+const OEFFNE = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich|mach\w*|starte?)\s+(?:bitte\s+)?(?:mir\s+)?(?:(?:zu|zum|zur|in|ins|auf|nach|den|die|das|dem|der|meine?n?|bereich|seite|schirm|bildschirm)\s+)*(.+?)(?:\s+(?:auf|bitte))*[.!]*$/iu;
+/** « Öffne den Lohn-Monat », « Geh zum Wochenplan » : l'écran nommé, tel qu'il s'appelle dans le menu. Un mot de plus, et ce n'est plus seulement un écran. */
+function schirmWort(t) {
+  const m = OEFFNE.exec(t); if (!m || (/^mach/iu.test(t) && !/\sauf[.!]*$/iu.test(t))) return null;
+  if (!_schirme) { _schirme = new Map(); for (const [v, l] of Object.entries(AUCH)) for (const w of l) _schirme.set(eng(w), v); for (const [v, n] of Object.entries(SCHIRM_NAME)) _schirme.set(eng(n), v); }
+  const v = _schirme.get(eng(m[1])); return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
+}
 
 /** Un ordre du catalogue que rien d'autre ne prépare : son écran, plutôt qu'une réponse à côté. */
 export const katalogSchirm = (kat) => (kat ? { titel: "Öffnen und zeigen", fehlt: [], lesart: { roh: kat.satz }, auftrag: { id: "oeffnen", titel: "Öffnen und zeigen", stufe: "zeigen", schritte: [{ porte: "gehZu", args: { ziel: kat.ansicht, view: kat.ansicht }, text: "Den Bereich öffnen" }], vorschau: ["Den Bereich öffnen"] } } : null);
@@ -62,5 +74,5 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],
-    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat ? [satz("Dort machst du es selbst. Josan hat nichts geändert.")] : [])] } };
+    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Josan hat nichts geändert.")] : [])] } };
 }

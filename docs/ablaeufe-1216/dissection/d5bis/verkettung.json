@@ -4,7 +4,7 @@
       "von": "D5.zwilling.netzVorschlagRechnen",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "tagesbericht_netz_vorschlaege (stand offen, tun starten/melden) — der Motor liest jede offene Zeile"
     },
@@ -12,7 +12,7 @@
       "von": "D5.zwilling.netzVorschlagRechnen",
       "nach": "D5.tagesbericht.naturAlleBestaetigen",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "src/modules/tagesbericht/netzVorschlaege.js:61",
       "signal": "tagesbericht_netz_vorschlaege → RPC tagesbericht_netz_vorschlaege_lesen → Karten im Netz-Cockpit (Bündelung nach Natur)"
     },
@@ -189,7 +189,7 @@
       "nach": "D5.zwilling.netzVorschlagRechnen",
       "art": "code",
       "schreibt": "supabase/migrations/20261204200120_fuhrpark_adac_frist.sql:308",
-      "liest": "supabase/functions/netz-vorschlaege/index.ts:58",
+      "liest": "supabase/functions/netz-vorschlaege/index.ts:96",
       "signal": "Fakt ereignis:fuhrpark:adac_faellig (Gruppe fuhrpark) → S100 startet fahrzeug (src/lib/zwilling/drahtVorschlaege.js:284)"
     },
     {
@@ -284,7 +284,7 @@
       "von": "D5.ln.lnMailVersand",
       "nach": "D5.ln.ruecklaufSignal",
       "art": "code",
-      "schreibt": "supabase/functions/ln-mail/index.ts:447",
+      "schreibt": "supabase/functions/ln-mail/index.ts:505",
       "liest": "supabase/migrations/20261208003400_ln_offenbach_signal.sql:150",
       "signal": "RPC ln_mail_eingang_ablegen → INSERT ln_mail_eingang → Trigger trg_ln_mail_eingang_signal_ins"
     },
@@ -308,7 +308,7 @@
       "von": "D5.kraftstoff.schaetzWaechter",
       "nach": "D5.kraftstoff.schaetzAlarm",
       "art": "code",
-      "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+      "schreibt": "supabase/functions/ks-schaetz-waechter/index.ts:94",
       "liest": "supabase/migrations/20261130198000_g4_meneurs_garde_1064.sql:178",
       "signal": "RPC ks_schaetz_glocken_fuehren(p) mit lot/jeWoche"
     },
@@ -317,7 +317,7 @@
       "nach": "D5.kraftstoff.tankbelegLexoffice",
       "art": "code",
       "schreibt": "supabase/migrations/20261214160100_geld_autopilot_lot2.sql:229",
-      "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:157",
+      "liest": "supabase/functions/lexoffice-tankbeleg/index.ts:260",
       "signal": "net.http_post {aktion: abgleichen} an Edge lexoffice-tankbeleg (Abgleich ohne POST)"
     },
     {
@@ -365,14 +365,14 @@
       "nach": "D5.notify.glockeZustellen",
       "art": "code",
       "schreibt": "supabase/migrations/20261106140000_dispoteam_erinnerung_sichtbar_ab.sql:315",
-      "liest": "supabase/functions/push-dispatch/index.ts:296",
+      "liest": "supabase/functions/push-dispatch/index.ts:336",
       "signal": "push_uhr_ticken → net.http_post an push-dispatch → push_faellige_beanspruchen (sichtbar_ab erreicht)"
     },
     {
       "von": "D5.zwilling.fuehrerscheinD2",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     },
@@ -380,7 +380,7 @@
       "von": "D5.zwilling.lnRuecklaufRechnung",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     },
@@ -388,7 +388,7 @@
       "von": "D5.zwilling.nkRelance",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     },
@@ -396,7 +396,7 @@
       "von": "D5.zwilling.planSignaleServer",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     },
@@ -404,7 +404,7 @@
       "von": "D5.zwilling.psaBestellung",
       "nach": "D5.netz.motorTick",
       "art": "code",
-      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "schreibt": "supabase/functions/netz-vorschlaege/index.ts:139",
       "liest": "supabase/migrations/20261208022000_netz_dossier_frist_vorgaenger.sql:445",
       "signal": "Draht dieses Ablaufs → Netz-Vorschlag in tagesbericht_netz_vorschlaege → Motor (Start ab Stufe 2, Draht-Entscheidung Ja)"
     }
@@ -620,7 +620,7 @@
     {
       "behalten": "D5.zwilling.netzVorschlagRechnen",
       "fusionner_in": "D5.netz.vorschlaegeBerechnen",
-      "grund_de": "Gleicher Tick alle 15 Min (Edge netz-vorschlaege); netzLauf.js trägt die Logik, die Edge nur Lesen und Schreiben (supabase/functions/netz-vorschlaege/index.ts:101)."
+      "grund_de": "Gleicher Tick alle 15 Min (Edge netz-vorschlaege); netzLauf.js trägt die Logik, die Edge nur Lesen und Schreiben (supabase/functions/netz-vorschlaege/index.ts:139)."
     },
     {
       "behalten": "D5.ketten.ersatzVorbereiten",

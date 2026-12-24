@@ -137,8 +137,9 @@ export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
     wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle, darf: betraegeDarf }),
     ...(mittel ? { mittel: mittel.zeilen } : {}),
-    ...(mittel && mittel.quellen.Fahrzeuge === "gelesen" && !opt.some((o) => o.art === "langzeitmiete") ? { nichtGerechnet: ["Langzeitmiete (die Fahrzeuge sind gelesen; als Option wird sie noch nicht gerechnet)"] } : {}),
-    nichtGelesen: [...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? [] : ["Langzeitmiete (Fahrzeuge nicht gelesen)"]), "Umorganisation (Standorte nicht gelesen)"] });
+    //  24.12 (COORD, ligne 31) : l'app n'a pas de Standorte à lire. Avec les 15 sources lues, ce n'est donc pas « nicht gelesen » : rien n'est inscrit.
+    ...(mittel ? { nichtGerechnet: [...(mittel.quellen.Fahrzeuge === "gelesen" && !opt.some((o) => o.art === "langzeitmiete") ? ["Langzeitmiete (die Fahrzeuge sind gelesen; als Option wird sie noch nicht gerechnet)"] : []), "Umorganisation (keine Standorte eingetragen)"] } : {}),
+    nichtGelesen: [...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? [] : ["Langzeitmiete (Fahrzeuge nicht gelesen)"]), ...(mittel ? [] : ["Umorganisation (Standorte nicht gelesen)"])] });
 }
 
 /** « AAAA-MM-JJ » → « JJ.MM.AAAA ». */

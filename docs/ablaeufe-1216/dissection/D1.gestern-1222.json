@@ -5446,7 +5446,7 @@
     "app.rollenSpeichern"
    ],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:112 (kontoTor ; EINLADE_ROLLEN l.409)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; serveur supabase/functions/admin-accounts/index.ts:151 (kontoTor ; EINLADE_ROLLEN l.409)",
    "peutAussi": [
     "master"
    ],
@@ -5459,7 +5459,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "supabase/functions/admin-accounts/index.ts:112",
+     "ou": "supabase/functions/admin-accounts/index.ts:151",
      "quoi": "trace côté serveur (verlauf_anhaengen, AUD-D01-G1-009)",
      "devrait": false
     }
@@ -5485,7 +5485,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5517,7 +5517,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -5549,7 +5549,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:297 (passwortTor : chefin/lohn réservés à l'Administrator)",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:336 (passwortTor : chefin/lohn réservés à l'Administrator)",
    "peutAussi": [
     "master"
    ],
@@ -5581,7 +5581,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:112",
+   "droit": "src/legacy/App.jsx:17759 (istAdmin) ; supabase/functions/admin-accounts/index.ts:151",
    "peutAussi": [
     "master"
    ],
@@ -26333,11 +26333,11 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
+   "text": "src/modules/einsatzsteuerung/logic.js:4255 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change."
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
+   "text": "src/modules/einsatzsteuerung/logic.js:5452 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4."
   },
   {
    "lot": "einsatz3",
@@ -26353,7 +26353,7 @@
   },
   {
    "lot": "einsatz3",
-   "text": "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
+   "text": "src/modules/einsatzsteuerung/logic.js:4590 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date."
   },
   {
    "lot": "einsatz3",

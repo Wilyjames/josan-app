@@ -150,7 +150,22 @@ export async function buendelAusSegmenten(m, obj, privatJwk) {
   for (const t of plan.tabellen) {
     const z = zeilen[t.tabelle] || [];
     if (z.length !== t.anzahl) throw new Error(`T18: Tabelle ${t.tabelle}: ${z.length} Zeilen, Plan ${t.anzahl}`);
-    tabellen[t.tabelle] = { anzahl: t.anzahl, md5: t.md5, zeilen: z };
+    tabellen[t.tabelle] = { anzahl: t.anzahl, md5: t.md5, ...(t.summe ? { summe: t.summe } : {}), zeilen: z };
   }
   return { format: "josan-sicherung", version: 1, erstellt_am: plan.erstellt_am, schema: plan.schema, tabellen };
+}
+
+/** G1 (24.12) — lecture en flux : `beiPlan(plan)` d'abord, puis `beiZeilen(tabelle, texte)` par segment (une ligne JSON par ligne). Rien n'est gardé. */
+export async function segmenteOeffnen(m, obj, privatJwk, { beiPlan, beiZeilen }) {
+  manifestPruefen(m);
+  const aes = await umschlagOeffnen(m.umschlag, privatJwk);
+  let plan = null;
+  await segmenteLesen(obj, m, async (s, bytes) => {
+    const text = await segmentEntschluesseln(aes, { lauf: m.lauf, nr: s.nr, tabelle: s.tabelle }, bytes);
+    if (s.tabelle === PLAN) { plan = JSON.parse(text); await beiPlan(plan); return; }
+    if (!plan || !plan.tabellen.some((t) => t.tabelle === s.tabelle)) throw new Error(`T18: Segment ${s.nr}: Tabelle ${s.tabelle} nicht im Plan`);
+    if (text) await beiZeilen(s.tabelle, text);
+  });
+  if (!plan) throw new Error("T18: kein Plan in der Sicherung");
+  return plan;
 }

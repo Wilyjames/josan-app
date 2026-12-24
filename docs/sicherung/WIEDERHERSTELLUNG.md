@@ -1,5 +1,23 @@
 # T18 — Sauvegardes automatiques, copie chiffrée, restauration
 
+## 0. D'abord ici : que s'est-il passé ? (G1, 24.12.2026, migration 20261224005900)
+| Cas | Quoi faire | Mesuré au banc (PostgreSQL 17, monde inventé de taille réelle : 635 tables, 346 000 lignes, 483 Mo) |
+|---|---|---|
+| **A. La base existe, ses données sont perdues ou abîmées** | `scripts/sicherung/notfall-innen.sql` dans l'éditeur SQL : trois lignes à remplir, une seule transaction | 7 s ; données, comptes, droits, réglages et ancien magasin égaux à la photo |
+| **B. La base entière est perdue** | base neuve + migrations, puis le § 4 avec la copie extérieure, puis `scripts/sicherung/konten-zurueck.sql` | 23 s ; tout égal, sauf ce qui est nommé dessous |
+
+**Ce qui ne revient pas, et pourquoi**
+- A : le journal d'avant (`event_log`) n'est pas dans la photo de nuit, exprès (sa taille). Il n'est que dans la copie extérieure. La chaîne de contrôle du journal repart d'un maillon « reprise ».
+- B : les comptes de connexion (`auth`) restent chez Supabase. `konten-zurueck.sql` les recrée avec le même id, sans mot de passe : chacun passe par « Passwort vergessen ». À essayer d'abord sur le staging (le format d'`auth` appartient à Supabase).
+- B : les secrets de `vault` se remettent à la main ; les photos de nuit repartent de zéro.
+- A et B : **les fichiers de Storage ne sont dans aucune copie.** Aujourd'hui chaque fichier existe aussi dans l'ancien magasin, donc rien ne se perd. Cela change le jour où `dateien:zeiger_1223` s'allume : pas avant que Storage ait sa propre copie.
+- **Tant que le Worker n'est pas installé (`INSTALLATION-SIMPLE.md`), la copie extérieure n'existe pas : le cas B n'est pas couvert.**
+
+**Qui est prévenu.** Chaque matin à 04:47 UTC, `sicherung_waechter()` regarde la photo de la nuit. Une Glocke par jour aux comptes qui portent `config.write` si : la photo manque ; une table, l'ancien magasin ou les réglages n'y sont pas (trop gros ou erreur) ; une table remplie n'a pas de classe ; la copie extérieure, une fois installée, a plus de deux jours.
+À la main : `select public.sicherung_waechter();`
+
+**Comparer sans rien écrire** : `select * from public.wiederherstellung_abgleich('<photo>') where fehlt + anders + nur_heute > 0;`
+
 Migration : `supabase/migrations/20261113432690_t18_sicherung_taeglich_und_aussen.sql`
 Scripts : `scripts/sicherung/` (krypto, exportieren, wiederherstellen, aufbewahrung)
 Banc : `src/__tests__/t18/t18-sicherung-pglite.test.js` (aller-retour prouvé sur PGlite)
@@ -41,6 +59,7 @@ Chiffrement : AES-256-GCM (authentifié), gzip avant ; un octet touché ou une m
 ```sh
 umask 077; T=$(mktemp -d)
 node scripts/sicherung/wiederherstellen.mjs --datei josan-sicherung-AAAA-MM-JJ.jsc --pruefen
+# copie du Worker (v3) : --manifest X.manifest.json --datei X.<lauf>.daten --privat CLE.jwk --sql … ; écrite en flux, sans limite de taille
 node scripts/sicherung/wiederherstellen.mjs --datei josan-sicherung-AAAA-MM-JJ.jsc --sql "${T:?}/restore.sql"
 psql "$ZIEL_DB_URL" -X -v ON_ERROR_STOP=1 -f "${T:?}/restore.sql"
 shred -u "${T:?}/restore.sql"; rmdir "${T:?}"
@@ -83,7 +102,7 @@ Tout se fait en SQL, rôle `service_role` ou `postgres`. **D'abord les tables (�
 select * from public.wiederherstellung_kv('<photo>') where stand <> 'gleich';
 -- remettre les clés nommées ; leur état du moment est gardé d'abord dans une photo « vor_wiederherstellung »
 select * from public.wiederherstellung_kv('<photo>', array['state:ln'], false);
--- comptes, droits, réglages : lire et comparer ; rien ne les réécrit tout seul
+-- comptes, droits, réglages : lire et comparer ; wiederherstellung_abgleich(photo, tables, false) les remet (§ 0)
 select * from jsonb_populate_recordset(null::public.role_permissions, public.sicherung_einstellung_lesen('<photo>', 'role_permissions'));
 ```
 - Toutes les gardes d'`app_state` restent actives : un mois clos refuse aussi la restauration.

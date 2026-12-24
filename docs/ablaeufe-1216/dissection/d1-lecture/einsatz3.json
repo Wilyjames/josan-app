@@ -62,7 +62,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/logic.js": {
-   "lignes": 5464,
+   "lignes": 5472,
    "tranches": [
     [
      1,
@@ -176,8 +176,8 @@
     ],
     [
      5203,
-     5464,
-     "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt)."
+     5472,
+     "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt). 24.12 (Z5) : une septième Reihenfolge, « Zuerst die kürzesten Wege » : la proximité compte trois fois ; au poids 1 le classement et l'empreinte d'hier. Pur."
     ]
    ]
   }
@@ -200,12 +200,12 @@
   }
  ],
  "bugs": [
-  "src/modules/einsatzsteuerung/logic.js:4251 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
-  "src/modules/einsatzsteuerung/logic.js:5446 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
+  "src/modules/einsatzsteuerung/logic.js:4257 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
+  "src/modules/einsatzsteuerung/logic.js:5454 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
   "src/modules/einsatzsteuerung/logic.js:1519 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score.",
   "src/modules/einsatzsteuerung/meineSchicht.js:63 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier.",
   "src/modules/einsatzsteuerung/logic.js:3817 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés.",
-  "src/modules/einsatzsteuerung/logic.js:4584 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
+  "src/modules/einsatzsteuerung/logic.js:4592 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
   "src/modules/einsatzsteuerung/logic.js:3389 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente.",
   "src/modules/einsatzsteuerung/logic.js:1828 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
  ]
