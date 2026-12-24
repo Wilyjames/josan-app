@@ -13,14 +13,14 @@ const S = '(\\d[\\d.]*(?:,\\d+)?(?::\\d\\d)? Std\\.)', BUERO = [
 ];
 /* Jedes Profil gegen seinen eigenen Bildschirm: [Profil, Adresse, Name, Zahl aus dem Text des Bildschirms, Gesten in der Stadt, wo dort, Muster dort] */
 const z1 = m => t => { const q = new RegExp(m).exec(t); return q ? +q[1] : null; }, plus = (...m) => t => { const l = m.map(x => z1(x)(t)); return l.some(x => x == null) ? null : l.reduce((a, b) => a + b, 0); }, BETRIEB = ['modus:0', 'uebHin:b'];
-const faehrtAm = (t, tag) => { const iso = d => d.split('.').reverse().join('-'), k = new Set(); if (!/Fahrzeugbedarf aus dem Wochenplan/.test(t)) return null; for (const m of t.matchAll(/(\d\d\.\d\d\.\d{4})–(\d\d\.\d\d\.\d{4}) · \d+ Pl[^\n\t]*\t(\S+ \d+|\S+ \S+ \d+)/g)) if (iso(m[1]) <= tag && tag <= iso(m[2])) k.add(m[3]); return k.size; };
+const faehrtAm = (t, tag) => { const iso = d => d.split('.').reverse().join('-'), k = new Set(); if (!/Fahrzeugbedarf aus dem Wochenplan/.test(t)) return null; for (const m of t.matchAll(/(\d\d\.\d\d\.\d{4})–(\d\d\.\d\d\.\d{4}) · \d+ Pl[^\n\t]*[\n\t]+(\S+ \S+ \d+|\S+ \d+)/g /* am Telefon steht jede Zelle auf einer eigenen Zeile */)) if (iso(m[1]) <= tag && tag <= iso(m[2])) k.add(m[3]); return k.size; };
 export const SCHIRME = [
   ['verwaltung', '/antr', 'Anträge warten', plus('OFFEN \\((\\d+)\\)', '(\\d+)\\s*Tausch offen'), BETRIEB, '#ueb-b', '(\\d+) Antr[aä]ge? warte'],
   ['verwaltung', '/abwesenheiten', 'Heute abwesend', z1('Heute abwesend \\((\\d+)\\)'), BETRIEB, '#ueb-b', 'Abwesend\\s*(\\d+)'],
   ['verwaltung', '/dokumente', 'Nachweise abgelaufen oder bald', z1('ABGELAUFEN ODER BALD ABLAUFEND \\((\\d+)\\)'), ['modus:0', 'haus:verwaltung'], '#tafelR', 'Alle (\\d+) nach Ursache'],
-  ['fuhrpark', '/fzzuord', 'Fahrzeuge, die heute fahren', faehrtAm, BETRIEB, '#ueb-b', 'Fahrzeuge heute im Einsatz\\s*(\\d+)'],
+  ['fuhrpark', '/fzzuord', 'Fahrzeuge, die heute fahren', faehrtAm, BETRIEB, '#ueb-b', 'Fahrzeuge heute\\s*(\\d+)'],
   ['fuhrpark', '/fzwartung', 'Fahrzeuge mit TÜV-Frist', z1('TÜV FÄLLIG / DEMNÄCHST \\((\\d+)\\)'), BETRIEB, '#ueb-b', '(\\d+) mit Frist oder Mangel'],
-  ['fuhrpark', '/fzwartung', 'Fahrzeuge in der Werkstatt', t => (/ALLE TÜV-TERMINE/.test(t) ? (t.match(/\tWerkstatt\t/g) || []).length : null), BETRIEB, '#ueb-b', '(\\d+) in der Werkstatt'],
+  ['fuhrpark', '/fzwartung', 'Fahrzeuge in der Werkstatt', t => (/ALLE TÜV-TERMINE/.test(t) ? (t.match(/[\t\n]Werkstatt[\t\n]/g) || []).length : null), BETRIEB, '#ueb-b', '(\\d+) in der Werkstatt'],
   ['material', '/material', 'Artikel unter Minimum', z1('(\\d+)\\s*unter Minimum'), ['modus:0', 'haus:material'], '#tafelR', '(\\d+) Artikel warte[nt]*: Bestand'],
   ['material', '/material', 'Artikel, die einer Baustelle fehlen', t => (/Material-Postfach/.test(t) ? (t.match(/FEHLT \d+ STÜCK/gi) || []).length : null), BETRIEB, '#ueb-b', 'Material zu klären\\s*(\\d+)'],
 ];
