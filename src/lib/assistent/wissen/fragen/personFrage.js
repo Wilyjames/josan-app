@@ -28,7 +28,7 @@ material lager gerat gerate werkzeug funk helm weste handschuhe schuhe jacke kle
 haus hauser hotel pension wohnung unterkunft unterkunfte zimmer bett betten miete kaution
 fehler problem probleme frage fragen antwort meldung meldungen aufgabe aufgaben termin termine frist fristen risiko risiken grund grunde hilfe recht rechte zugriff erlaubnis genehmigung freigabe freigaben unterschrift unterschriften stempel dokument dokumente nachweis nachweise schein scheine ausweis schulung kurs prufung audit norm
 ja nein ok hallo danke bitte guten morgen gestern heute ubermorgen abend mittag ln datev sokabau bg vbg krank krankheit krankenschein urlaub resturlaub frei einsatzleitung einsatzleiter teamleiter geschaftsfuhrung verwaltung fuhrpark lohn lohnbuchhaltung statistik abschluss administrator projektmanager qualitat bedarf angst lust hunger platz platze erste ersatz wort zucker hand geburtstag geburtstage eintritt nachgewiesen klarung klarungen reklamation reklamationen`.split(/\s+/));
-const fachWort = (w) => KEIN_NAME.has(w) || [...ideen([w])].some(([, g]) => g >= Math.min(w.length, 4));
+export const fachWort = (w) => KEIN_NAME.has(w) || [...ideen([w])].some(([, g]) => g >= Math.min(w.length, 4));
 const inNamen = (w, personen) => (personen || []).some((p) => teile(p).includes(w));
 /** Ce mot, à cette place, est-il un nom ? `gross` : écrit avec une majuscule ; `verb` : juste après « hat, ist … » (un mois n'y est jamais). */
 function istNamensWort(w, { gross, verb, personen }) {

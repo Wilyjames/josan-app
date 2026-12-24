@@ -8,6 +8,7 @@ declare
   e int;
 begin
   if a = 0 then return; end if;
+  if position('JUMEAU-2 1224 teile' in d) > 0 then raise exception 'JUMEAU-2 1224 inverse : jouer d''abord l''inverse de 20261224004400' using errcode = 'P0001'; end if;
   e := position(c_ende in d);
   if e < a then raise exception 'JUMEAU-2 1224 inverse : fin du bloc introuvable' using errcode = 'P0001'; end if;
   execute substr(d, 1, a - 1) || substr(d, e + length(c_ende));

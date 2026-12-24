@@ -13,7 +13,7 @@ import DatumFeld from "../../components/DatumFeld.jsx"; import { auditFix1208An 
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
-import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
+import { belegLegen, belegErledigt, belegSollWarten, belegWartenLassen, ANFRAGE_BLEIBT_TEXT } from "../kraftstoff/belegAusgang.js"; import { notfallEinreichen, notfallAnfrage, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js";   // MA-TELEFON 24.12 : « Gesendet » n'est vrai que parti
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9)
 import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast · n°189 (AUS) : mitVorbehalt
@@ -46,14 +46,21 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const senden = async () => {
     if (fehler) { toast && toast(tt(fehler), "warn"); return; } if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // G9
     if (!sperre.current.nehmen()) return;   // AUDIT 08.12 (G9) : double appui
-    setBusy(true);
+    setBusy(true); let gelegt = null, wartet = false;
     try {
-      const d = ids();
-      for (let i = 0; i < fotos.length; i++) await saveFile(d[i], fotos[i]);
-      await einreichen({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, motiv, getanktAm, dateiIds: d, clientRequestId: "ks-notfall:" + d[0] });
-      toast && toast(tt(wortOderWartet("Gesendet — der Kraftstoff-Manager prüft die Tankung.", "state:fuelreq")));
+      const d = ids(), schluessel = "ks-notfall:" + d[0];
+      try {
+        if (await belegLegen({ schluessel, art: "anfrage", maId: me && me.id, args: notfallAnfrage({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, motiv, getanktAm, dateiIds: d, clientRequestId: schluessel }), fotos })) gelegt = schluessel;   // MA-1 24.12 : gardé AVANT le premier essai, comme le Tankbeleg
+        for (let i = 0; i < fotos.length; i++) await saveFile(d[i], fotos[i]);
+        await einreichen({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, motiv, getanktAm, dateiIds: d, clientRequestId: "ks-notfall:" + d[0] });
+        if (gelegt) belegErledigt(gelegt);
+      } catch (fehlschlag) {
+        if (!gelegt || !belegSollWarten(fehlschlag)) { if (gelegt) belegErledigt(gelegt); throw fehlschlag; }
+        belegWartenLassen(gelegt); wartet = true;
+      }
+      toast && toast(tt(wartet ? ANFRAGE_BLEIBT_TEXT : wortOderWartet("Gesendet — der Kraftstoff-Manager prüft die Tankung.", "state:fuelreq")));
       idsRef.current = null;
-      onFertig && onFertig();
+      if (!wartet) onFertig && onFertig();
       onClose && onClose();
     } catch (err) { toast && toast(...tankFehlerMeldung(err, { uebersetzt: true })); }
     sperre.current.geben();

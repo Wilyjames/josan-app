@@ -58,6 +58,29 @@ describe("③ « akzeptiert » sans rec accepté : dans « Zu prüfen », jamais
   });
 });
 
+describe("24.12.2026 (ordre du Chef) : la carte entière acceptée vaut décision, jour par jour", () => {
+  const boxRec = { bestaetigt: true, akteur: "LNB", ts: "2026-12-24T10:00:00.000Z", tage: [0, 1, 2] };
+  const mitDatei = { key: "k1", bi: 0, title: "B1", d: 1, lnStatus: "akzeptiert", rec: { st: "hochgeladen" }, durchBox: boxRec };
+  const kommt = { key: "k2", bi: 0, title: "B1", d: 2, lnStatus: "akzeptiert", rec: null, durchBox: boxRec };
+  it("ni « Zu prüfen » ni « Entscheidung fehlt » ; les jours sont dans « ✓ Erledigt », avec qui et quand", () => {
+    const liste = [mitDatei, kommt], f = zuPruefenFile({ liste });
+    expect(f.anzahl).toBe(0);
+    const h = renderToStaticMarkup(createElement(LnStrukturSicht, { seg: "pruefen", wocheTag: "KW 52", file: f, liste, karte: () => null, postfachGelesen: true }));
+    expect(h).not.toContain("Entscheidung fehlt");
+    for (const k of ["k1", "k2"]) expect(h.match(new RegExp(`data-key="${k}"`, "g"))).toHaveLength(1);
+    expect(h).toContain("LNB");
+  });
+  it("une pièce déjà décidée ne revient pas par l'Eingang ; une autre pièce, si", () => {
+    const liste = [{ ...mitDatei, rec: { st: "hochgeladen", fileId: "f1" } }, { key: "k3", bi: 0, d: 3, lnStatus: "abgelehnt", fileId: "f3", rec: { st: "abgelehnt", fileId: "f3" } }];
+    const f = zuPruefenFile({ liste, dossiers: [{ id: "a", fileId: "f1" }, { id: "b", fileId: "f3" }, { id: "c", fileId: "neu" }] });
+    expect(f.dossiers.map((d) => d.id)).toEqual(["c"]);
+    expect(f.anzahl).toBe(1);
+  });
+  it("sans carte acceptée, la croix du plan seule reste « Entscheidung fehlt »", () => {
+    expect(entscheidungFehlt({ ...kommt, durchBox: null })).toBe(true);
+  });
+});
+
 describe("④ perf", () => {
   it("même contenu → mêmes tableaux d'un calcul à l'autre", () => {
     const e = { key: "k", lnStatus: "eingereicht" }; const d = { id: "d", fileId: "f" }; const liste = [e];

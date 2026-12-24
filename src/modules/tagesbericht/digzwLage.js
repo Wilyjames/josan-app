@@ -235,7 +235,7 @@ export function lernenLage(lage) {
   return {
     anker: "digzw.lage.lernen", ueber: "Lernen · letzte 4 Wochen",
     titel: lage.laedt ? "Berichte werden gelesen" : n ? `${n} ${wort(n, "Vorschlag wartet", "Vorschläge warten")} auf deine Entscheidung` : "Nichts wiederholt sich gerade",
-    satz: "Texte, die in den Berichten einer Funktion an 3 Tagen in 4 Wochen wiederkehren, werden zur festen Aufgabe vorgeschlagen.",
+    satz: "Texte, die in den Berichten einer Funktion an 2 Tagen in 4 Wochen wiederkehren, werden zur festen Aufgabe vorgeschlagen.",
     status: { ton: ton === "info" ? "orange" : ton, text: n ? (lage.darf ? "Entscheidung offen" : "Nur die Geschäftsführung entscheidet") : ton === "grau" ? "Noch nichts gemessen" : "Kein Vorschlag" },
     zahlen: lage.laedt || !n ? [] : jeFunktion(lage.vorschlaege).slice(0, 4).map((g) => ({ key: g.funktion_id, label: g.funktion || "Funktion", wert: zahl(g.n), ton: "orange" })),
     haupt: n ? { label: "Ersten Vorschlag prüfen", anker: "digzw.haupt", onClick: () => zuAnker('[data-digzw="premium"][data-panel="vorschlaege"] button') } : null,

@@ -66,7 +66,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/modules/anschlaege/repository.js:441` | migriereVomLegacy | D2 | Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : a… |
 | `src/modules/antraege/repository.js:1248` | antragLoeschen | D4 | porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais |
 | `src/modules/antraege/repository.js:1833` | seedeDemoSonstigeAntraege | D4 | semis démo de state:sonstige_antraege (src/legacy/App.jsx:1475 et :3011, mode démo seulement) |
-| `src/modules/bestaetigung/repository.js:1115` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
+| `src/modules/bestaetigung/repository.js:1118` | vor | D1 | semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner |
 | `src/modules/dateien/repository.js:743` | seedeDemoDateien | D4 | seedeDemoDateien : binaires, photos et statuts de DÉMO (idempotent), pas un geste métier. |
 | `src/modules/datencenter/registerRepository.js:230` | ablegen | D4 | porte partagée du registre ; son seul appelant d'app est hors lot (src/modules/projektierung/ablage.js:264) |
 | `src/modules/einsatzsteuerung/repository.js:255` | entfernenWo | D1 | démo/prüfdaten : purge du semis (faelleRepository.entfernenWo, distanzRepository.entfernenWo : seuls appelants) (mot tapé PURGIEREN), master seul |
@@ -651,7 +651,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | kraftstoff.kraftstoffKorrektur.anfrageKorrigieren | `src/modules/kraftstoff/repository.js:3948` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.belegEinreichen | `src/modules/kraftstoff/repository.js:2906` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.belegTeilHinzufuegen | `src/modules/kraftstoff/repository.js:3140` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| kraftstoff.chatSendenMa | `src/modules/kraftstoff/hooks.js:60` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| kraftstoff.chatSendenMa | `src/modules/kraftstoff/hooks.js:66` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | kraftstoff.anfrageWiederOeffnen | `src/modules/kraftstoff/repository.js:3134` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.freigabeKorrigieren | `src/modules/kraftstoff/repository.js:3135` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | kraftstoff.chatSenden | `src/modules/kraftstoff/repository.js:3120` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
@@ -744,7 +744,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | verwaltung.austrittDokumenteNachholen | `src/modules/verwaltung/austrittDokumente.js:43` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.sicherheitsrisikoMelden | `src/modules/verwaltung/autopilot/sicherheit.js:20` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.kundenStammSetzen | `src/modules/verwaltung/components/KundenStammdaten.jsx:118` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| verwaltung.plansperreZelleSetzen | `src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| verwaltung.plansperreZelleSetzen | `src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.dokumentAnfordern | `src/modules/verwaltung/components/VerwaltungBereich.jsx:198` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.dokumentAnfordernAuto | `src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | verwaltung.nachweisUebernehmen | `src/modules/verwaltung/BefaehigungFelder.jsx:40` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -820,24 +820,24 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | chat.gruppeZurueckziehen | `src/modules/chat/components/TeamGruppen.jsx:126` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.gruppeBestaetigen | `src/modules/chat/components/TeamGruppen.jsx:122` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.faktFadenSenden | `src/modules/koordination/components/Entscheidungsfeld.jsx:622` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.praesenzMelden | `src/modules/zeitbefund/components/Zeiterfassung.jsx:360` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.istSakraMelden | `src/modules/zeitbefund/components/Zeiterfassung.jsx:378` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.praesenzQualifizieren | `src/modules/zeitbefund/components/Zeiterfassung.jsx:364` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.kastenAlleAnwesend | `src/modules/zeitbefund/components/Zeiterfassung.jsx:560` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.ruecknahmeQualifizierung | `src/modules/zeitbefund/components/Zeiterfassung.jsx:694` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.istSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:372` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.kastenNachPlan | `src/modules/zeitbefund/components/Zeiterfassung.jsx:604` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.ruecknahmeNachPlan | `src/modules/zeitbefund/components/Zeiterfassung.jsx:689` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.durchfuehrungSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:402` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.kastenDurchgefuehrt | `src/modules/zeitbefund/components/Zeiterfassung.jsx:617` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.abwesenheitEintragen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:648` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.korrigieren | `src/modules/zeitbefund/components/Zeiterfassung.jsx:422` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.istFreigeben | `src/modules/zeitbefund/components/Zeiterfassung.jsx:391` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.praesenzMelden | `src/modules/zeitbefund/components/Zeiterfassung.jsx:362` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.istSakraMelden | `src/modules/zeitbefund/components/Zeiterfassung.jsx:380` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.praesenzQualifizieren | `src/modules/zeitbefund/components/Zeiterfassung.jsx:366` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.kastenAlleAnwesend | `src/modules/zeitbefund/components/Zeiterfassung.jsx:562` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.ruecknahmeQualifizierung | `src/modules/zeitbefund/components/Zeiterfassung.jsx:696` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.istSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:374` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.kastenNachPlan | `src/modules/zeitbefund/components/Zeiterfassung.jsx:606` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.ruecknahmeNachPlan | `src/modules/zeitbefund/components/Zeiterfassung.jsx:691` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.durchfuehrungSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:404` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.kastenDurchgefuehrt | `src/modules/zeitbefund/components/Zeiterfassung.jsx:619` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.abwesenheitEintragen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:650` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.korrigieren | `src/modules/zeitbefund/components/Zeiterfassung.jsx:424` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.istFreigeben | `src/modules/zeitbefund/components/Zeiterfassung.jsx:393` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | zeitbefund.istSchritteNachholen | `src/modules/zeitbefund/repository.js:557` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| zeitbefund.abrechnungSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:463` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.abrechnungZuruecknehmen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:487` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.korrekturGesehen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:496` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| zeitbefund.abrechnungNachtragen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:452` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.abrechnungSetzen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:465` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.abrechnungZuruecknehmen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:489` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.korrekturGesehen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:498` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| zeitbefund.abrechnungNachtragen | `src/modules/zeitbefund/components/Zeiterfassung.jsx:454` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | zeitbefund.stundenZuordnen | `src/modules/zeitbefund/components/IstOhnePerson.jsx:56` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | datencenter.standSetzen | `src/modules/datencenter/components/DatencenterView.jsx:719` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | datencenter.pruefungSpeichern | `src/modules/datencenter/components/DokumentPruefDialog.jsx:173` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1063,7 +1063,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | zwillingZustand.ln_plan_verbinden | `src/modules/zwillingZustand/uploadsVerbunden1214.js:39` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | zwillingZustand.abweichung_foto_ablegen | `src/modules/zwillingZustand/uploadsVerbunden1214.js:67` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ketten.vorbereiten | `src/lib/ketten/repository.js:175` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
-| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:269` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ketten.freigeben | `src/lib/ketten/repository.js:567` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | ketten.schritt_ausfuehren | `src/lib/ketten/eineHand.js:104` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | ketten.schritt.plan_ersetzen | `src/lib/ketten/repository.js:352` | D5 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
@@ -1311,7 +1311,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | komm.weitergabeEntscheiden | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:278` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | komm.spur | `supabase/migrations/20261214190000_komm_autopilot_1214.sql:90` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | abwesenheit.auFehltGlocke | `supabase/migrations/20261130191000_f1_au_fehlt_sortie_geurteilt.sql:138` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:171` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:179` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | system.aufbewahrungPurgen | `supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:109` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | bestaetigung.erinnerungsPlan | `src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | bestaetigung.maErinnern | `supabase/migrations/20261130198600_g4fix_glocke_neues_senden.sql:192` | D5 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
@@ -1521,7 +1521,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | zeitMeldung.folgeAufgabe | `src/modules/zeitMeldung/folge.js:119` | D4 | aucun (suite de la décision) |
 | assistent.jaMessen | `src/modules/assistent/vollHandelnTueren.js:41` | D4 | arrière-plan du livre des ordres (aucun écran) |
 | assistent.dauerauftraegeSichern | `src/modules/assistent/dauerauftragServer.js:33` | D4 | Heute › Vom Server vorbereitet (VorbereitungenServer.jsx:41) |
-| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:171` | D5 |  |
+| antraege.antrBefund | `src/modules/zwillingRegler/verhalten/appZwilling.js:179` | D5 |  |
 | assistent.dauerauftragSetzen | `supabase/migrations/20261112420400_smart_dauerauftrag_server.sql:224` | D5 |  |
 | planung.tauschUmsetzen | `src/modules/autopilotPlanung/tauschAuto.js:54` | D5 |  |
 | autopilot.planungMelden | `src/modules/autopilotPlanung/tauschAuto.js:45` | D5 |  |
@@ -1546,7 +1546,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | ketten.bestaetigung_anfordern | `src/lib/ketten/repository.js:392` | D5 |  |
 | ketten.informationen | `src/lib/ketten/repository.js:420` | D5 |  |
 | ketten.dokumente_pruefen | `src/lib/ketten/repository.js:444` | D5 |  |
-| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:269` | D5 | ErsatzKetteHost.jsx (« Starten ») |
+| ketten.starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:279` | D5 | ErsatzKetteHost.jsx (« Starten ») |
 | ketten.schrittAusfuehren | `src/lib/ketten/repository.js:861` | D5 |  |
 | ketten.schrittZurueckziehen | `src/lib/ketten/repository.js:981` | D5 |  |
 | ketten.abbrechen | `src/lib/ketten/repository.js:1107` | D5 | ErsatzKetteHost.jsx (« Kette abbrechen ») |
@@ -2020,7 +2020,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | weiter | d4_zeitbefund_ist_freigabe | Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js) | weiterOffen |
 | weiter | d4_zeitbefund_lohn_abrechnung | paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:784) fait commander le décompte | weiterOffen |
 | weiter | d4_zeitbefund_lohn_abrechnung | MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169) | weiterOffen |
-| weiter | d4_zeitbefund_blick | clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante | weiterOffen |
+| weiter | d4_zeitbefund_blick | clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante | weiterOffen |
 | weiter | d4_zeitbefund_nachtrag | export : colonne Nachtrag et écart à la photo du mois (lohn/logic.js, non lu) | weiterOffen |
 | weiter | d4_zeitbefund_stunden_ohne_person | paie et vue MA lisent la case par son maId (fenêtre app_state_ma_woche_im_fenster) | weiterOffen |
 | weiter | d4_zeitbefund_namen_umhaengen | en équipe : mitarbeiter_umbenennen côté serveur (src/lib/bugs947/umbenennenServer.js) | weiterOffen |

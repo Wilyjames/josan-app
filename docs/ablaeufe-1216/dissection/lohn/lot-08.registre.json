@@ -131,7 +131,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 209,
+   "lignes": 220,
    "tranches": [
     [
      1,
@@ -145,8 +145,8 @@
     ],
     [
      111,
-     209,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     220,
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur."
     ]
    ]
   },
@@ -256,12 +256,12 @@
    ]
   },
   "src/modules/lohn/monatWunsch1223.js": {
-   "lignes": 9,
+   "lignes": 16,
    "tranches": [
     [
      1,
-     9,
-     "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster."
+     16,
+     "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster. 24.12 (Z5) : les Schichten à régler une par une (lohnZeitIds) et le souhait d'ouvrir les Abwesenheiten sur un mois, une personne et des jours, trente secondes, en mémoire."
     ]
    ]
   },

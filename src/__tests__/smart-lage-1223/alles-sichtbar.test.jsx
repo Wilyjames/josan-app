@@ -11,6 +11,11 @@ describe("rien de replié dans la Lage", () => {
     expect(ort.every((x) => x > 0)).toBe(true); expect([...ort].sort((x, y) => x - y)).toEqual(ort);
     expect(s).not.toContain("Alle Zahlen und Ansichten");   // plus de clic en trop
   });
+  it("« Josan denkt mit » (ce qui vient, les sept dimensions, les ordres, la mesure) se lit sans clic, tout en bas, jamais dans le bloc fermé", () => {
+    const s = lies("src/modules/smart/components/LageNeu.jsx"), denkt = s.indexOf('data-anker="lage.denkt"'), zu = s.indexOf("</Block>", s.indexOf('anker="lage.mehr"'));
+    expect(denkt).toBeGreaterThan(zu); expect(s).toContain("{zahlen || mehr ? <div");   // après le premier dessin
+    for (const x of ["<Horizonte liste", "<Dimensionen dimensionen", "<Auftraege auftraege", "{messung}"]) { expect(s.indexOf(x), x).toBeGreaterThan(denkt); expect(s.indexOf(x, s.indexOf(x) + 1), x).toBe(-1); }
+  });
   it("une Frist montre ses Ketten sans clic ; plusieurs réunies tiennent sur une ligne", () => { expect(lies("src/modules/ketten/components/ErneuerungVorschlaege.jsx")).toContain("<details open={g.fristen.length === 1}>"); });
   it("l'ordre du 22.12. vaut aussi pour le bas de la page (lage.rest) : l'information tout en bas, « Mehr » en dernier, le travail du jour d'abord", () => {
     const rest = /lage\.rest/, css = neuUntenCss().split("\n"), info = css.find((z) => z.includes("v2.lage.voll"));

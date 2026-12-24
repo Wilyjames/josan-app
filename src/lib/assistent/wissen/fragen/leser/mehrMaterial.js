@@ -2,8 +2,11 @@
 import { artikelStand, offeneRueckgaben, traegerAnteile } from "../../../../../modules/material/logic.js";
 import { mengeMitEinheit } from "../../../../../modules/material/lagerBedarf.js";
 import { mieteGeldSicht } from "../../../../../modules/material/miete.js";
+import { ansichtenVon } from "../../../../roles.js";
 import { teile } from "../erkennen.js";
-import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, tagVon, plusTage, txt, liste, lebt, einmal, euro, rueckfrage } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, inZeit, istOrt, datum, tagVon, plusTage, txt, liste, lebt, einmal, euro, rueckfrage, schichtenIn } from "../werkzeug.js";
+import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
+import { lebend, projektName } from "./projekte.js";
 
 const MAT = { view: "material" }, VER = { view: "matverfolgung" };
 const name = (a) => txt(a.name || a.bezeichnung) || "Artikel ohne Namen", stueck = (n, e) => mengeMitEinheit(n, e || "Stück"), inventar = (x) => liste(x.q.material.inventar).filter(lebt);
@@ -67,6 +70,26 @@ export const MEHR_MATERIAL = {
       const r = [...je].map(([k, l]) => ({ k, n: einmal(l.map((e) => e.artikelId)).length, l })).sort((a, b) => (x.f.wenig ? a.n - b.n : b.n - a.n) || a.k.localeCompare(b.k)); if (!r.length) return satz("Es ist gerade kein Material ausgegeben.", [], { ziel: VER });
       const oben = r.filter((e) => e.n === r[0].n);
       return satz(oben.length > 1 && oben.length === r.length ? `Alle ${r.length} Baustellen haben gleich viele Artikel, je ${r[0].n}.` : `Die ${x.f.wenig ? "wenigsten" : "meisten"} Artikel ${oben.length > 1 ? "haben" : "hat"} ${oben.map((e) => e.k).join(" und ")}, ${oben.length > 1 ? "je " : ""}${zahlWort(r[0].n, "Artikel", "Artikel")}.`, r.map((e) => ({ text: `${e.k}: ${e.l.map((p) => `${stueck(p.menge, einheit(x, p))} ${txt(p.name)}`).join(", ")}`, ziel: VER })), { ziel: VER, max: 20 });
+    },
+  },
+  "mat-f16": {   // MA-2, 24.12 : Projekte und Lager zusammen ; nur für Profile, die beides sehen (im Projekt stehen Preise)
+    titel: "Material für Aufträge ohne Plan", quelle: "Projekte (geplantes Material), Wochenplan und Lager (Bestand)", ansicht: "projekte", darf: (drole) => ["projekte", "material"].every((v) => (ansichtenVon(drole) || []).includes(v)), braucht: ["projekteListe", "plan", "material"],
+    leser(x) {
+      const PRO = { view: "projekte" }, plan = schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 365) }), inv = inventar(x), B = liste(x.q.material.bewegungen), gleich = (a, b) => txt(a).toLowerCase() === txt(b).toLowerCase();
+      const alle = lebend(x.q.projekteListe.projekte).filter((p) => !(p.zeitraum && txt(p.zeitraum.bis) && txt(p.zeitraum.bis) < x.heute)); if (!alle.length) return satz("Es ist kein laufendes und kein kommendes Projekt angelegt.", [], { ziel: PRO });
+      const l = alle.filter((p) => !plan.some((e) => gehoertZuProjekt(p, e))).sort((a, b) => (txt((a.zeitraum || {}).von) || "9").localeCompare(txt((b.zeitraum || {}).von) || "9") || projektName(a).localeCompare(projektName(b)));
+      if (!l.length) return satz("Alle laufenden und kommenden Projekte stehen im Wochenplan.", [], { ziel: PRO });
+      const braucht = (p) => { const v = liste(p.varianten).filter((k) => k.anfrage && k.status !== "verworfen").sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm)))[0], soll = liste(p.sollMaterial).filter((m) => txt(m.name)); return soll.length ? soll : liste(v && v.anfrage.material).filter((m) => txt(m.name)); };
+      const summe = new Map(); for (const p of l) for (const m of braucht(p)) summe.set(txt(m.name).toLowerCase(), (summe.get(txt(m.name).toLowerCase()) || 0) + (+m.menge || 0));
+      const zeilen = [], knapp = new Set(); let ohne = 0;
+      for (const p of l) {
+        const M = braucht(p), ab = p.zeitraum && txt(p.zeitraum.von) ? `, ab ${datum(p.zeitraum.von)}` : ", ohne Datum"; if (!M.length) { ohne += 1; zeilen.push({ text: `${projektName(p)}${ab}: kein Material eingetragen`, ziel: PRO }); }
+        for (const m of M) {
+          const a = inv.find((k) => gleich(name(k), m.name)), da = a ? artikelStand(a, B).imLager : null, muss = summe.get(txt(m.name).toLowerCase()), fehlt = !a || da < muss; if (fehlt) knapp.add(txt(m.name).toLowerCase());
+          zeilen.push({ text: `${projektName(p)}${ab}: ${+m.menge > 0 ? stueck(+m.menge, a && a.einheit) : "Menge fehlt"} ${txt(m.name)}, ${!a ? "steht nicht im Bestand" : `im Lager ${stueck(da, a.einheit)}${fehlt ? `, zusammen gebraucht ${stueck(muss, a.einheit)}` : ""}`}`, ziel: a ? MAT : PRO });
+        }
+      }
+      return satz(`${zahlWort(l.length, "Projekt steht", "Projekte stehen")} noch nicht im Wochenplan. ${knapp.size ? `Dafür ${knapp.size === 1 ? "fehlt ein Artikel" : `fehlen ${knapp.size} Artikel`}` : ohne === l.length ? "Material ist bei keinem eingetragen" : "Das eingetragene Material ist im Lager"}.`, zeilen, { ziel: PRO, max: 20, grenze: "Was Baustellen aus dem Wochenplan noch holen, ist vom Lager nicht abgezogen." });
     },
   },
 };

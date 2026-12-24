@@ -9,7 +9,7 @@
 //  Lecture : `useWochenPrognose`, `useWochenBuch` ; écriture : le magasin du
 //  module (porte de droit kraftstoff). Rien n'est bloqué ailleurs.
 // ============================================================
-import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
+import { useMemo, useState } from "react"; import { kfWort } from "../kfWort.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -88,7 +88,7 @@ function BegruendungFeld({ si, buch, drole, schreibRechte, wer, werId, toast }) 
     try {
       await kraftstoffRepository.wochenBegruendungSpeichern({ weekTag: si.weekTag, text, akteur: wer, akteurId: werId, rolle: drole, schreibRechte });
       await qc.invalidateQueries({ queryKey: WOCHEN_BUCH_QK });
-      if (toast) toast(tt("Begründung gespeichert"));
+      if (toast) toast(kfWort(tt("Begründung gespeichert")));
     } catch (e) { if (toast) toast(tt(e.message || "Fehler"), auditFix1208An() ? "err" : undefined); } finally { setLaeuft(false); }   // C6 (clé) : un refus se lit comme un refus
   };
   return (
@@ -109,7 +109,7 @@ function KlasseWahl({ a, drole, schreibRechte, wer, werId, toast }) {
     try {
       await kraftstoffRepository.ausgabeKlassieren({ anfrageId: a.id, typ, akteur: wer, akteurId: werId, rolle: drole, schreibRechte });
       await qc.invalidateQueries({ queryKey: WOCHEN_BUCH_QK });
-      if (toast && auditFix1208An()) toast(tt("Zugeordnet"));   // C6 (clé) : le geste se confirme
+      if (toast && auditFix1208An()) toast(kfWort(tt("Zugeordnet")));   // C6 (clé) : le geste se confirme
     } catch (e) { if (toast) toast(tt(e.message || "Fehler"), auditFix1208An() ? "err" : undefined); }
   };
   return (
