@@ -81,3 +81,9 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - En cours : relectures en double au démarrage (branche locale c4/start-relecture-1224, `zwilling_fakten_lesen` et `zwilling_schirm_mein_lesen`), convenu avec Z1. Puis `geteilt` sous 1 Mo.
 - Pièges : jamais d'essais ni de build pendant un inventaire (la mémoire manque, Chromium tombe). `git checkout --theirs` prend le fichier entier, pas seulement l'endroit en conflit.
 - Rouge du train 36, pas de moi : `t36/e2-stammdaten-gleiches-dom` (5).
+
+## 24.12., 23:10
+- **0de3d856fa1** (c4/start-relecture-1224), dans « À poser » : page blanche du démarrage, relectures en double.
+- Mémoire du build : 6,59 Go au sommet avec le découpage, 6,56 sans (zug36), 134 et 132 s, machine de 16 Go. Le découpage n'y change rien.
+- En cours : `geteilt` sous 1 Mo, puis les 186 vues sur le dernier train.
+- Piège : un build de mesure sans l'étape du Service Worker (`vite build` seul) recharge la page une fois : mesurer avec `npm run build`.
