@@ -1,0 +1,37 @@
+# Audit du serveur, 24.12.2026, 14:45 (COORD)
+
+Ordre du Chef, 14:36 : « Tu dois faire un audit du serveur. […] le serveur doit être corrigé en profondeur. La rapidité, la flexibilité, la sécurité, tout doit être corrigé en profondeur. »
+Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une partie est déjà corrigée (h9x à h18x). Le 24.12. presque personne ne travaille : la charge d'un jour normal se mesure au banc, puis lundi en production.
+
+## Ce qui est bon (ne pas refaire)
+- 649 tables sur 649 avec RLS. Aucune table lisible ni écrivable sans compte. Aucune politique d'écriture `true`.
+- 2 893 fonctions SECURITY DEFINER, toutes avec un `search_path` figé. Une seule appelable sans compte : `konto_vor_anfrage` (le contrôle avant chaque demande, voulu).
+- Les quatre vues sans `security_invoker` : trois filtrent par `authorize()` ou par la personne, la quatrième n'est pas lisible par les comptes.
+- Trois dépôts de fichiers, tous privés. En-têtes du site : CSP, HSTS, X-Frame DENY, nosniff. Brotli actif, 92 ms jusqu'au premier octet.
+- 68 tâches automatiques, 7 042 passages en 24 h, 0 échec. Cache 100 %. 2 interblocages en deux mois.
+
+## Ce qui est à corriger
+| N° | Mesure | Part de |
+|---|---|---|
+| V1 | Temps réel : 7,8 millions de lectures du journal WAL, 9 ms chacune, 73 800 s. Le plus gros poste du serveur. Publiées : `app_state_signal`, `role_permissions` | SRV2 |
+| V2 | Lectures lentes : `netz_zwilling_verlauf` 3,3 s, `dokument_version_archivieren` 3,5 s, `netz_eskalation_lesen` 2,5 s, `dokumente_ketten_der_ids` 1,2 s, `zwilling_regler_lesen` 1,0 s, `zwilling_mein_zwilling_spiegeln` 0,7 s, `dokument_setzen` 0,6 s, `tagesbericht_vertretungsplan` 0,6 s, `planspiel_buendel_lesen_1223` 0,6 s, `app_state_eigen_schreiben` 0,6 s | SRV2 |
+| V3 | Droits relus sans cesse : `role_permissions` 6,3 millions de parcours entiers (4,9 milliards de lignes), `profiles` 5,7 millions, `app_state_lesematrix` 7,1 millions, `dokument_typen` 3,2 millions ; `konto_vor_anfrage` 2 à 3 ms à chaque demande (1,4 million) | Z1 |
+| V4 | `kv_zeilen_lesen` 103 ms, `kv_tabellen_lesen` 148 ms, `app_state_eigen_viele_lesen` 160 ms, `app_state_eigen_lesen` 122 ms, pointes à 8 s ; 433 Go de fichiers temporaires (tris hors mémoire) | Z1 |
+| F1 | 1,4 million de transactions annulées sur 17,4 (8 %) : quelles demandes sont refusées ou coupées à 8 s, et que voit la personne | Z3 |
+| F2 | Panne, réseau lent, coupure pendant une écriture, deux appareils : rien de perdu, l'app reprend seule | Z3 |
+| F3 | 11 fonctions Edge sur 12 sans délai maximum vers l'extérieur | MA-2 |
+| S1 | 969 fonctions SECURITY DEFINER appelables par tout compte ; 275 sans contrôle visible dans leur texte. Les jouer une par une avec un compte Mitarbeiter | K7 |
+| S2 | Les 12 fonctions Edge : qui peut appeler, essais répétés, entrées fausses, erreurs qui en disent trop ; `lexoffice-tankbeleg` répond à toute origine (`*`) | MA-2 |
+| S3 | Paquets avec une faille connue (`npm audit`), Cloudflare, réglages des comptes | COORD |
+| G1 | Sauvegarde : restaurer pour de vrai dans une base vide, chronométrer, compter | ABNAHME-2, après la paie |
+
+## Règles pour toutes
+1. Mesurer avant et après, au banc PostgreSQL 17 (`scripts/srv2-schnell/`), sur un monde de taille réelle. Écrire les deux chiffres ici.
+2. Mêmes réponses à l'octet près, prouvé par tirage au sort, comme dans C2-VITESSE-SERVEUR.
+3. Les droits des personnes ne changent pas : ni la matrice, ni ce que l'app permet à un rôle. Une porte par laquelle un compte lit ce que l'écran lui refuse déjà est une faille : elle se ferme. Un cas où l'on hésite entre les deux : l'écrire ici, COORD le dit au Chef.
+4. Migration + inverse + contrôle avant et après. Numéros : MIGRATION-NUMMERN-1224.md. Personne ne pose : COORD pose, test puis production.
+5. Une faille trouvée : pas de recette d'attaque sur le bus, seulement le nom de la fonction et la correction.
+6. Lots petits, rendus un par un, dès qu'ils sont verts.
+
+## Résultats
+(chaque fenêtre ajoute ses lignes ici)
