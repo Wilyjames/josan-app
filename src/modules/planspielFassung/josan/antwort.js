@@ -140,7 +140,7 @@ export async function wennOhneStadt(q, liste, alt, { heute, namen }) {
   if (andereWoche(q.wer)) return null
   const g = finde(q.wer, namen); if (!g || g.mehrere) return null
   const sonntag = plusTage(heute, (7 - new Date(heute + 'T12:00:00Z').getUTCDay()) % 7), r = await liste({ person: namen[g.i], von: heute, bis: sonntag }); if (!r || !r.gelesen || !r.stellen.length) return null
-  const f = alt(); if (!f || f.art !== 'antwort') return fertig([satz(`Fällt ${namen[g.i]} aus (${heute === sonntag ? `heute, ${T(heute)}` : `von heute bis Sonntag, ${T(sonntag)}`}), ${r.stellen.length === 1 ? 'wird eine Schicht' : `werden ${r.stellen.length} Schichten`} offen. ${ersatzZahl(r.stellen)}`), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)]); return { ...f, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
+  const f = alt(); return { ...f, saetze: [...L(f.saetze).filter((s) => !/Planungsassistent/.test(s.text || '')).map((s) => (s.kopf ? { ...s, text: `${s.text} ${ersatzZahl(r.stellen)}` } : s)), ...karten(r.stellen.map((s) => ersatzKarte(s)), LISTE), grenze(NUR_GERECHNET)] }
 }
 
 async function wenn(q, b, rechne, { heute, echt = heute, liste }) {
