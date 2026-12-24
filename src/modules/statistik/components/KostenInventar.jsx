@@ -16,10 +16,10 @@
 //  il y a de l'argent.
 // ============================================================
 import { controllingInfoAn } from "../wirtschaftLage.js"; import { inventarSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke } from "../../gemeinsam/wurzelMarke.js";
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euro } from "../../../lib/format.js"; import ZahlTeile, { Zahl } from "./ZahlAuf.jsx"; import { useZahlAuf } from "../zahlAuf1224.js"; import { SUMME } from "../zahlTeile1224.js"; import { inventarTeile } from "../kostenTeile1224.js"; import { siehtLohnJePerson } from "../../../lib/roles.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (règle 1 de Proprietaire, 13 h 30 · audit A1-9 / A1-10) — la boîte de
 // la maison, jamais la fenêtre système : ce panneau déplace des milliers
@@ -41,7 +41,7 @@ import {
 const katLabel = (k) => KAT_LABEL[k]
   || String(k || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
-function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, monat = null }) {
+function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, monat = null, zt }) {
   const [busy, setBusy] = useState(false);
   // BEFUND LNS-010 — DEUX COLONNES, DEUX VÉRITÉS, ET ELLES NE SONT PAS LA
   // MÊME. « Wirkung einstellen » pose la règle de la CATÉGORIE (`modellWirkung`,
@@ -204,7 +204,7 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
       {/* 06.09.2026 — LA COLONNE DE L'ARGENT. Seule en gras de toute la ligne,
           à droite, en chiffres tabulaires : neuf montants qui s'alignent sur
           la virgule et se lisent en descendant. */}
-      <b className="ki-betrag" data-lbl={tt("Betrag")}>{zahlOderStrich(euro(z.summe))}</b>
+      <b className="ki-betrag" data-lbl={tt("Betrag")}><Zahl za={zt.za} k={z.kategorie} s="summe" leer={!z.summe || !zt.rechne({ k: z.kategorie })}>{zahlOderStrich(euro(z.summe))}</Zahl></b>
     </div>
   );
 }
@@ -222,7 +222,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   // troisième. Deux moitiés d'un même écran ne peuvent pas répondre deux
   // choses à la même question. Absente, la surcharge retombe sur le standard :
   // le comportement d'hier, mot pour mot.
-  schreibRechte = null }) { const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
+  schreibRechte = null, goto = null }) { const za = useZahlAuf(); const kinvMarke = useWurzelMarke("data-rf-kinv"); /* M3 11.11 PR-verw-l-06 : remplace .kf-lt.stk:has(.ki-tabelle) */
   const darf = darfSchreiben("kosten", drole, schreibRechte);
   // Le mois AFFICHÉ : quand la vue est posée sur un mois clos, le réglage se
   // refuse à la porte au lieu de rejouer une paie déjà versée.
@@ -234,8 +234,8 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
   const inv = kostenInventar({
     kostenPositionen: st.alleKosten || [],
     einstellungen: st.einstellungen,
-    periode, ankerIso: ankerIso || new Date(), satzBasis: satzBasis || {},
-  });
+    periode, ankerIso: ankerIso || new Date(), satzBasis: satzBasis || {}, mitPosten: za.an,
+  }), zt = { za, drole, goto, rechne: inventarTeile(inv, { wort: katLabel, jePerson: siehtLohnJePerson(drole) }) };
   const gesamt = inv.reduce((s, z) => s + z.summe, 0);
   const geregelt = inv.filter((z) => !z.istStandard).length;
 
@@ -255,7 +255,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             la même hauteur, la même graisse et le même thème sombre. */}
         {periode && <span className="wchip slate">
           {periodenTitel(periodenKey(ankerIso || new Date(), periode), periode)}</span>}
-        <span className="wchip slate ki-summe">{zahlOderStrich(euro(gesamt))}</span>
+        <span className="wchip slate ki-summe"><Zahl za={za} k={SUMME} s="summe" leer={!gesamt}>{zahlOderStrich(euro(gesamt))}</Zahl></span>
         {geregelt > 0 &&
           <span className="wchip gold">{geregelt} {tt("angepasst")}</span>}
       </div>
@@ -273,7 +273,7 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             l'œil devait recoller pour lire une colonne. Un seul cadre, une
             seule ombre, des lignes séparées par un filet — l'en-tête tient
             au-dessus des mêmes gouttières. */}
-        <div className="ki-tabelle" ref={kinvMarke}>
+        <ZahlTeile {...zt} k={SUMME} /><div className="ki-tabelle" ref={kinvMarke}>
           {/* 06.09.2026 — CINQ EN-TÊTES COURTS. « Wirkung einstellen » faisait
               dix-huit capitales dans une colonne de 176 px : le verbe est dans
               le geste (la liste s'ouvre), le nom suffit à l'en-tête. Et la
@@ -283,11 +283,11 @@ export default function KostenInventar({ st, toast, periode = null, ankerIso = n
             <span>{tt("Status")}</span><span>{tt("Ergebnis")}</span>
             <span>{tt("Betrag")}</span>
           </div>
-          {inv.map((z) => (
-            <Zeile key={z.kategorie} z={z} toast={toast}
+          {inv.map((z) => (<Fragment key={z.kategorie}>
+            <Zeile z={z} zt={zt} toast={toast}
               akteur={akteur} drole={drole} darf={darf} monat={monat}
-              setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />
-          ))}
+              setzen={st.kostenmodellSetzen} zuruecksetzen={st.kostenmodellZuruecksetzen} />{za.auf && za.auf.z === z.kategorie ? <div className="ki-teile"><ZahlTeile {...zt} k={z.kategorie} /></div> : null}
+          </Fragment>))}
         </div>
         {/* Les deux règles qu'un mot seul ne dit pas — en deux phrases
             courtes. Le reste (l'A-Nr. qui prime sur le nom) est la règle du

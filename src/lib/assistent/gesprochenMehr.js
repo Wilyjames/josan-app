@@ -42,6 +42,9 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   [...B(`(?:welche|was für) (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?) fehl(?:en|t)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
   [...B(`fehl(?:en|t)(?: noch)? (?:bei )?(.+?)(?: noch)?(?: ein| eine| etwas| irgendein)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
   [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "verlauf wer geaendert 〔$2〕$1$3"), JOURNAL), 2],
+  // A6 24.12 : « Welche Dokumente wurden heute geändert? » bekam die ablaufenden Nachweise, « Wer hat heute eine Schulung eingetragen? » die freien Leute
+  B(`(?:welche|was für|wie viele) (dokumente|nachweise|unterlagen|papiere|schulungen)(?: wurden| sind| haben wir)${ZEIT}(?: alles| neu)* (?:geändert|eingetragen|gelöscht|ersetzt|bearbeitet)(?: worden)?`, Z("dok-f3", "verlauf wer geaendert $1$2"), VERW),
+  B(`wer hat${ZEIT} (?:(?:ein|eine|einen|das|die|den|neue|alle) )?(dokumente?|nachweise?|unterlagen?|papiere?|schulung(?:en)?|unterweisung(?:en)?|schutzausrüstung|psa)${ZEIT} (?:geändert|eingetragen|angelegt|gelöscht|ersetzt|bearbeitet|hochgeladen|geprüft)`, Z("dok-f3", "verlauf wer geaendert $2$1$3"), VERW),
   // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
   B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),
   B(`(?:sind|ist)(?: schon| jetzt)*(?: alle| der| die)? ${NACHWEIS}(?: aus| von| der| für)*${ZEIT}(?: aus| von)?((?: kw ?\\d+)?)(?: schon| alle)*(?: vom| von den| durch den| durch die)?(?: kunden?)? (?:unterschrieben|unterzeichnet)`, Z("ln-f9", "$1$2")),
