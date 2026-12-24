@@ -1,4 +1,4 @@
--- INVERSE de 20261224005500_fehlalarme_ablaeufe_1224 : les corps d'avant, mot pour mot ; les deux déclencheurs et leur fonction partent. Aucune donnée touchée.
+-- INVERSE de 20261224005800_fehlalarme_ablaeufe_1224 : les corps d'avant, mot pour mot ; les deux déclencheurs et leur fonction partent. Aucune donnée touchée.
 drop trigger if exists fehlalarm_kette_woche_1224 on public.zwilling_kette_woche;
 drop trigger if exists fehlalarm_sicherheit_1224 on public.zwilling_fakten;
 drop function if exists public.fehlalarm_glocke_weg_1224();

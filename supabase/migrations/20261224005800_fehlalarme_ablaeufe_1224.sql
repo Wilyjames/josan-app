@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224005500_fehlalarme_ablaeufe_1224 · Z2 (24.12.2026, ordre du Chef de 14:43 : « Corrige toutes les erreurs. »). Les fausses alertes des Abläufe, des Aufgaben et du Zwilling.
+-- 20261224005800_fehlalarme_ablaeufe_1224 · Z2 (24.12.2026, ordre du Chef de 14:43 : « Corrige toutes les erreurs. »). Les fausses alertes des Abläufe, des Aufgaben et du Zwilling.
 -- Chaque fonction est le corps vivant, avec une seule phrase de plus :
 --  ① Funktion ungedeckt : demandait un titulaire inscrit ; le moteur, lui, prend la personne du profil. Elle sonnait pour une fonction portée.
 --     Elle sonnait aussi pour une fonction que rien n'emploie. Son nom est maintenant dans la phrase.
@@ -8,7 +8,7 @@
 --  ④ Auftrag : restait « offen » quand l'Aufgabe était prise, finie ou storniert depuis la liste des Aufgaben.
 --  ⑤ Warum geht es nicht weiter : le même fait comptait deux fois.
 --  ⑥ Kettenwoche, Sicherheitsrisiko : la cloche restait après le règlement ; un risque revenu ne sonnait plus.
--- Aucun droit, aucune table, aucun effacement. INVERSE : supabase/rollback/20261224005500_fehlalarme_ablaeufe_1224_inverse.sql
+-- Aucun droit, aucune table, aucun effacement. INVERSE : supabase/rollback/20261224005800_fehlalarme_ablaeufe_1224_inverse.sql
 -- BANC : src/__tests__/fehlalarme-1224/fehlalarme-ablaeufe-pglite.test.js
 -- =============================================================================
 CREATE OR REPLACE FUNCTION public.v2_befund_l2_ticken(p_jetzt timestamp with time zone DEFAULT now())

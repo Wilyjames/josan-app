@@ -1,4 +1,4 @@
-# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 255, B : 3, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 44
+# bancs qui créent un serveur (noms seulement) — K-SERVEUR-BOUCHON, ordre n°52 — A : 256, B : 5, C : 79, D : 48 (dont assemblage natif : 45) ; http neutre : 2 ; P (serveur possible, lancement non suivi) : 45
 # A = vite + config du dépôt (paieBouchonVite) ; B = configFile:false / config hors dépôt (NON PROUVÉ) ; C = processus fils (K-WACHE-FILS, noms) ; D = http(s) qui sert src/ ou dist/ (NON PROUVÉ) ; Dnatif = ceux de D qui assemblent aussi en natif (K-NATIF-GARDE, noms) ; P = lancement de processus non suivi (K-REVUE-4 D1)
 # À LA FUSION DANS UN TRAIN : régénérer (--graphe, puis sans argument) — l'arbre du train diffère de cette branche (ex. c2-langsam-c1-1219/langsam-c1-1219-chromium, absent ici)
 # LIMITES (décision C3, K-REVUE-4 00:13Z) : après L1 et L2, une NOUVELLE forme de lancement de la même famille va en réserve R (ici), sans bloquer, SAUF si un VRAI banc du dépôt s'échappe.
@@ -37,6 +37,7 @@ src/__tests__/hotfix-fuhrpark-kw-1111/kw-kacheln-ohne-ueberlauf.test.js
 src/__tests__/hotfix-kraft-css-1111/ma-eingang-css.test.js
 src/__tests__/hotfix-kraft-scroll-css-1111/kopf-klebt-deckend.test.js
 src/__tests__/hotfix-lexoffice-vorschau-1214/vorschau-browser.test.js
+src/__tests__/hotfix-lexoffice-vorschau-1214/zuschneiden-im-blatt-1224.test.js
 src/__tests__/hotfix-ln-css-1113/ln-kopf-browser.test.js
 src/__tests__/hotfix-plan-update-1113/plan-saisie-browser.test.js
 src/__tests__/hotfix-sakra-team-1113/sakra-team-browser.test.js
@@ -265,9 +266,11 @@ src/modules/zwillingRegler/premium/__tests__/browser/band-premium-breite-1219-br
 src/modules/zwillingRegler/premium/__tests__/browser/band-premium-reste-1214-browser.test.js
 src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-browser.test.js
 ## B
+src/modules/gemeinsam/__tests__/ein-block-1224.test.jsx
 src/modules/planspiel1215/__tests__/pruefung/app-pruefung-1215.test.js
 src/modules/planspiel1215/__tests__/pruefung/probe-streng-1219.test.js
 src/modules/planspiel1215/host/plan1222/zugang/__tests__/zugang-1222-browser.test.js
+src/modules/zwillingRegler/selbst/__tests__/schwellen-zahlen-1224-browser.test.js
 ## C
 scripts/v10/kampagne/__tests__/verdrahtung-lauf3.test.mjs
 scripts/v10/oeil/__tests__/logout-fix-welt-der-porte.test.mjs
@@ -420,6 +423,7 @@ src/__tests__/lauf4/portes-menage.test.js
 src/__tests__/lauf4/profile.test.js
 src/__tests__/n398-marqueur-destructif.test.js
 src/__tests__/paie-stack-filter-1219d.test.js
+src/__tests__/parcours-015-1111/garde-p015.test.js
 src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js
 src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js
 src/__tests__/perf-0511/diagnose-register-projektion-lecteurs.test.jsx

@@ -1,7 +1,7 @@
 {
  "regel": "n°52 + D4/D5 (COORD3 23:10Z) — NON PROUVÉ (serveur : bouchon, scan natif de vite) : TOUS les bancs à serveur hors suite par défaut, sauf exceptions prouvées (AUSNAHMEN)",
  "quelle": "docs/c3/serveur-bouchon-1219-bancs.txt",
- "anzahl": 431,
+ "anzahl": 435,
  "pfade": [
   "scripts/m3-css/sticky-peinture.test.js",
   "scripts/v10/kampagne/__tests__/j0-lauf3.test.mjs",
@@ -69,6 +69,7 @@
   "src/__tests__/hotfix-kraft-css-1111/ma-eingang-css.test.js",
   "src/__tests__/hotfix-kraft-scroll-css-1111/kopf-klebt-deckend.test.js",
   "src/__tests__/hotfix-lexoffice-vorschau-1214/vorschau-browser.test.js",
+  "src/__tests__/hotfix-lexoffice-vorschau-1214/zuschneiden-im-blatt-1224.test.js",
   "src/__tests__/hotfix-ln-css-1113/ln-kopf-browser.test.js",
   "src/__tests__/hotfix-ln-papier-3-1113/sicht/lnp3-sicht-browser.test.js",
   "src/__tests__/hotfix-plan-update-1113/plan-saisie-browser.test.js",
@@ -212,6 +213,7 @@
   "src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js",
   "src/__tests__/p31-sonde-1114/sonde-15-fils-390-820-1440.test.js",
   "src/__tests__/paie-stack-filter-1219d.test.js",
+  "src/__tests__/parcours-015-1111/garde-p015.test.js",
   "src/__tests__/parcours-015-1111/tl-abwesenheiten-schirm.test.js",
   "src/__tests__/parcours-015-1111/tl-antraege-schirm.test.js",
   "src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js",
@@ -329,6 +331,7 @@
   "src/modules/durchfuehrung/__tests__/mod-durchfuehrung-1111-browser.test.js",
   "src/modules/durchfuehrung/__tests__/rev-durchfuehrung-1111-browser.test.js",
   "src/modules/gemeinsam/__tests__/band-aktiv-sichtbar-1204-browser.test.js",
+  "src/modules/gemeinsam/__tests__/ein-block-1224.test.jsx",
   "src/modules/gemeinsam/__tests__/josanwahl-ref-1203-chromium.test.js",
   "src/modules/gemeinsam/__tests__/perf-rendu-1111-zentraleband-browser.test.js",
   "src/modules/kraftstoff/__tests__/b2-porte-visuelle-1204-browser.test.js",
@@ -432,6 +435,7 @@
   "src/modules/zwillingRegler/messung/__tests__/messung-alles-1213.test.jsx",
   "src/modules/zwillingRegler/premium/__tests__/browser/band-premium-breite-1219-browser.test.js",
   "src/modules/zwillingRegler/premium/__tests__/browser/band-premium-reste-1214-browser.test.js",
+  "src/modules/zwillingRegler/selbst/__tests__/schwellen-zahlen-1224-browser.test.js",
   "src/modules/zwillingRegler/selbst/__tests__/selbst-wahl-browser.test.js",
   "tests/ablaeufe-1216/d5bis-autonomie.test.mjs"
  ]
