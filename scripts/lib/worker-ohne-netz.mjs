@@ -23,7 +23,7 @@ export const NIE = /node_modules\/(jspdf|html2canvas|exceljs|pdfjs-dist|canvg|js
 /** Ce qu'il faut pour demander avant que le moteur soit là (arbeiter/vorab.js et ses feuilles) : un petit morceau à lui. Banc : vorab-1224.test.js (tout ce que vorab.js importe est ici). */
 export const VORAB = /arbeiter\/(vorab|vorrat|vorratTor|vorratDatum|vorrat\.gen|buendel|gemeinsam|klient|leseRufe\.gen)\.js|direkt\/(kontext|lesesicht|rechte)\.js|src\/lib\/(schalterKarte|akteurKarte|rechteSpeicher|rechteModulKarte|refusVorab1218|leseAufrufe|geraetTeile1224)\.js|node_modules\/(@supabase|tslib|iceberg-js)\//;
 /** 24.12 (Z1) : portes d'écran qu'un calcul nomme sans les ouvrir : montrer une feuille, dessiner la ville, fabriquer un PDF. Un écran (.jsx) demandé à la demande en est une aussi, sauf KanalOrt1221.jsx : le calcul y lit (rueckzugLesen). */
-export const SCHIRM_TUER = /(?<!KanalOrt1221)\.jsx$|node_modules\/react-dom\/|planspiel1215\/host\/(spaet|einstellen\/einfach1222\/montage)\.js$|src\/lib\/dokument\/original\/index\.js$/;
+export const SCHIRM_TUER = /^(?!.*KanalOrt1221\.jsx$).*(?:\.jsx$|node_modules\/react-dom\/|planspiel1215\/host\/(spaet|einstellen\/einfach1222\/montage)\.js$|src\/lib\/dokument\/original\/index\.js$)/;
 /** Ce que le moteur peut atteindre sans passer une porte d'écran. Le reste est « kalt » : même code, dans des morceaux à part, qui ne descendent que si quelqu'un les demande.
  *  Fermé par les imports fixes : rien de chaud n'importe du froid, donc aucun morceau froid ne vient avec un chaud. `infos(id)` : { importedIds, dynamicallyImportedIds }. */
 export function warmeModule(start, infos) {
