@@ -101,3 +101,4 @@
 - Posé sur h98-konto 8f0c2c781f1. Joué au banc avant et après (quatre profils pour les écritures, Einsatzleiter pour les phrases). Tests voisins : 5 633 verts.
 - Rouges déjà là sans mon lot : `n301` ④ (GanzUnten, PlanLink pas dans la liste des portails), `q9-textes-garde` (`ganzUnten.css:6`, .875rem), `band-handeln-1213` ⑥ (81 migrations de paie, 80 attendues).
 - Pas joué : la suite entière du dépôt, la vraie base.
+- **Pour next-tout (tête B)** : conflits déjà réglés dans `c4/ressourcen-ungelesen-next-1223` @ dd463df8d75 (sur 683ad3103c1), 3 472 tests voisins verts.
