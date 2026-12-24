@@ -16,7 +16,7 @@
 Abschluss et DATEV restent des propositions : ne rien régler.
 
 ## Ordre
-1. **La décision d'allumer.** La fiche `docs/schalter/vernetzung-wirkung-1217.md` dit encore que `vernetzung:wirkung_lohn_1217` reste éteinte « auf Wunsch des Chefs ». COORD4 rapporte le 24.12 (02:25 UTC) : COORD2 a décidé que l'ordre du Chef du 23.12 remplace cela, et allume après l'avoir vue en staging. Je n'ai pas vu cet ordre moi-même ; COORD2 en répond et met la fiche à jour.
+1. **La décision d'allumer : prise.** COORD4 rapporte le 24.12 (03:00 UTC) l'ordre du Chef : aucune clé ne reste éteinte sauf celles qu'il a interdites, et le concept est complet aussi pour la paie. COORD2 allume `vernetzung:wirkung_lohn_1217` après son essai en staging. La phrase « bleibt AUS » dans `docs/schalter/vernetzung-wirkung-1217.md` n'est plus à jour.
 2. Clés : `vernetzung:kette_1217` (déjà allumée), `vernetzung:wirkung_lohn_1217`, `zwilling:lohn_kette_1223`. Sans la deuxième, le serveur refuse le réglage (0A000).
 3. Les cinq réglages, par la Geschäftsführung (ci-dessous).
 
@@ -35,6 +35,7 @@ Porte utilisée, inchangée : `zwilling_ablauf_stufe_setzen(p_ablauf, p_stufe, p
 | après le Ja, avant l'exécution : Abzug Kraftstoff, repris par la Geschäftsführung | exécuté une fois, « bestätigt von » = la personne du Ja |
 | pareil : Freigabe, reprise par la Geschäftsführung | **défaut trouvé et corrigé** : hier refusée (« Rolle fehlt ») et le Ja perdu ; maintenant exécutée une fois, « freigegebenVon » = la personne du Ja |
 | pareil : Freigabe, reprise par la Lohnbuchhaltung | exécutée une fois |
+| pareil : Abzug Fuhrpark, Vorschuss, geklärter Fall, repris par la Geschäftsführung (joués à 03:15 UTC) | exécutés une fois ; « entschiedenVon », « abgezogenVon », « freigegebenVon » = la personne du Ja |
 | pareil : reprise par un QM (joué avec l'Abzug, avant la correction) | rien, l'ordre attend |
 | pendant l'exécution (réservé, rien d'écrit) | rien n'est refait tout seul : après 5 minutes l'ordre passe à « unklar » et une personne regarde |
 
