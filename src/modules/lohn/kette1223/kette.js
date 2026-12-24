@@ -65,7 +65,7 @@ const JE = {
     const erster = punkte[0] ? punkte[0].id : "ist";
     return {
       offen: punkte.reduce((n, p) => n + p.offen, 0) + fehlt.length,
-      grund: [...punkte.map(punktText), ...(fehlt.length ? [mz(fehlt.length, "beendete Schicht ist ohne Ist-Zeit", "beendete Schichten sind ohne Ist-Zeit")] : [])],
+      grund: [...punkte.map(punktText), ...(fehlt.length ? [mz(fehlt.length, "beendete Schicht ist ohne Ist-Zeit", "beendete Schichten sind ohne Ist-Zeit")] : [])].map((t) => (laeuft ? `${t} (bis gestern)` : t)),
       personen: jeName(D, [...best, ...istO, ...fehlt], (n) => mz(n, "Schicht", "Schichten")),
       geste: { text: { bestaetigt: "Bestätigungen öffnen", ist: "Ist-Zeiten entscheiden", ln: "Leistungsnachweise öffnen", konstat: "Durchführung feststellen" }[erster], view: PUNKT_ZIEL[erster].view, anker: null },
     };

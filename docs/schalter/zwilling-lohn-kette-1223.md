@@ -14,6 +14,8 @@ Chaque étape dit son état, ce qui manque, ce qu'elle attend, qui est dran, qui
 - Qui est gesperrt pour ses documents : le jugement même de l'écran Lohn-Monat (`lohn/lohnSperren1223.js`, appelé par les deux). Un profil sans le droit médical attend la réponse du serveur ; sans elle, « Dokumente nicht geprüft », jamais « fehlen », et la réponse qui arrive fait relire.
 - Une semaine du plan pas lue est nommée (« Nicht gelesen: KW … ») et le mois reste bloqué.
 - Un ordre que le Zwilling a préparé (`vernetzung:wirkung_lohn_1217`) se tient à son étape, avec la personne et le montant ; Ja ou Nein se dit là.
+- Sans « Beträge je Person », la lecture elle-même ne rend aucun montant (`kette1223/ohneBetraege.js`, liste blanche), et aucun ordre de paie n'est montré.
+- Le mois en cours ne compte que les jours passés, et le dit : « (bis gestern) ».
 - Une source tombée : « nicht gelesen », jamais 0 ni « Fertig ».
 - Le mois montré : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent (si la maison les fait ici d'habitude), sinon le mois en cours. L'Abschluss attend aussi la Prüfung. Après le 15 (jour du salaire), une étape encore ouverte « hängt ».
 - Rien de la paie n'est gardé sur l'appareil.
