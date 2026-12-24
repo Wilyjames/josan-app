@@ -3,6 +3,8 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "3c4fb23a9decef70fa8634b334f38d3fcf4f14e3",   // T5 lot 6c (24.12, ZWILLING-SMART-3) : la coque prête le plan au Zwilling, l.28, 4510, 4514, 4515
+  "911111362ebc6dcd6d9451a4d72bb979a6eed602",   // T5 lot 6c : le même import, sorti de derrière un commentaire, l.28
 
   "91a74750a06f8e58f6ec0aefa19b3e561865970b",   // lu le 24.12 (Z3) : T2 lot 4 : la question « Was löst eine Absage aus? » sous le statut du Kasten, l.266 et 11069
   "012f4bd4db94eca2e1529673a7539f0c801b3342",   // lu le 24.12 (Z3) : une Absage après un Ja n'est plus comptée bestätigt, l.431, 4351, 6267, 6320
