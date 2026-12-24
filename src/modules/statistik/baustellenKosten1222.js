@@ -15,7 +15,6 @@ import { ERLOES_SCHICHT_KEY, schichtRechnungKarte } from "../ln/erloesSchicht.js
 import { statistikDatenLaden } from "./hooks.js";
 import { firmenErgebnisse } from "./firmenkosten.js";
 import { lohnkostenRepository, lohnkostenLaden, lohnkostenServerAn } from "./lohnkosten.js";
-import { istVerborgen, personalkostenJeJahr } from "./personalkostenSumme1223.js";
 
 /** Une clé lue pour de vrai : sa valeur, `leer` si elle n'existe pas encore, null si la lecture n'a pas abouti (jamais le repli). */
 export async function schluesselLesen(k, leer) { const v = await sGet(k, null); return !frischGelesen(k) || leseFehlerFuer(k) ? null : v ?? leer; }
@@ -28,8 +27,6 @@ export const KOSTEN_TUEREN = Object.freeze({
   arbeit: () => lohnkostenRepository.liste(),
   arbeitMonate: (monate) => (lohnkostenServerAn() ? lohnkostenLaden(monate) : null),
 });
-/** Außerhalb der Leitung (planspiel:personalkosten_summe_1223) : nie die Ablage selbst, nur die Tür « ab drei Personen ». */
-export const GRUPPEN_TUEREN = Object.freeze({ arbeit: async () => ({}), arbeitJahre: (jahre) => personalkostenJeJahr(jahre) });
 
 /** Les mois (AAAA-MM) où le Wochenplan a une ligne qui compte, par année. */
 export function monateJeJahr(einsaetze = []) {
@@ -54,7 +51,7 @@ export function jahresSumme(agregate, jahr, monate = []) {
 function ohneArbeit(z, summe) {
   const { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } = z._ct || {};
   return { baustelle: z.baustelle, anr: z.anr, kunde: z.kunde, anzahl: z.anzahl, kosten: z.kosten, erloes: z.erloes, eingegangen: z.eingegangen, margeBasis: z.margeBasis,
-    arbeitFehlt: (+z.anzahl || 0) > 0 && !Number.isFinite(summe && summe[String(z.baustelle).trim()]), ...(istVerborgen(summe, z.baustelle) ? { arbeitVerborgen: true } : {}), _ct: { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } };
+    arbeitFehlt: (+z.anzahl || 0) > 0 && !Number.isFinite(summe && summe[String(z.baustelle).trim()]), _ct: { kosten, erloes, kraftstoff, material, unterkunft, kfz, pauschal, sonstigeRest } };
 }
 
 /** → { jahre: [{ jahr, zeilen }], forderungen } ; null = une source des coûts n'est pas lue. Aucune année à venir. */
@@ -68,8 +65,7 @@ export async function baustellenKostenLesen({ weeks, rechnreg = null, heute = nu
   const M = monateJeJahr(geld.all), J = [...M.keys()].filter((j) => !heute || j <= String(heute).slice(0, 4));
   let agregate = arbeit || {};
   const fehlend = J.filter((j) => !agregate[j]).flatMap((j) => M.get(j));   // l'année n'est pas déposée : ses mois, par la fonction serveur (sommes par Baustelle)
-  if (T.arbeitJahre) agregate = (await oder(() => T.arbeitJahre(J))) || {};
-  else if (fehlend.length) agregate = (await oder(() => T.arbeitMonate(fehlend))) || agregate;
+  if (fehlend.length) agregate = (await oder(() => T.arbeitMonate(fehlend))) || agregate;
   const jeJahr = {}; for (const j of J) { const s = jahresSumme(agregate, j, M.get(j)); if (s) jeJahr[j] = s; }
   const R = firmenErgebnisse({ data, ist, st, quellen: null, lohnAgregate: jeJahr, geld, perioden: J.map((j) => ({ periode: "jahr", anker: new Date(+j, 6, 1, 12) })) });
   return { jahre: R.map((r, i) => ({ jahr: J[i], zeilen: r.res.zeilen.map((z) => ohneArbeit(z, jeJahr[J[i]])) })), forderungen: geld.forderungen };

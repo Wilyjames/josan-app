@@ -6,7 +6,7 @@
 //  Une lecture tombée → null (« nicht gelesen »). Le résultat est gardé pour la session (« Neu lesen » le refait).
 // ============================================================
 import { planungRepository, wochenLesen } from "../../../data/repositories/planung.js";
-import { KOSTEN_TUEREN, GRUPPEN_TUEREN, baustellenKostenLesen, oder } from "../../statistik/baustellenKosten1222.js";
+import { KOSTEN_TUEREN, baustellenKostenLesen, oder } from "../../statistik/baustellenKosten1222.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../../statistik/entscheidungen.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY } from "../../projekte/logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
@@ -31,8 +31,7 @@ async function wochenAlle(T) {
 /** `gleich(name, valeur)` : en direct, rend l'objet déjà lu dans ce passage si le contenu est le même (leseMerk1223.js). */
 /** `kosten: false` (un profil sans l'écran des coûts) : ni la Statistik, ni les finances, ni les décisions ne sont lues ; Kosten et Erlös
  *  restent « nicht gelesen », seul le contrat du projet est calculé. */
-/** `gruppe` : die Personalkosten nur über die Tür « ab drei Personen » (Profile außerhalb der Leitung). */
-export async function wirtschaftLesen({ heute, gruppe = false, tueren = gruppe ? { ...TUEREN, ...GRUPPEN_TUEREN } : TUEREN, kosten = true, gleich = (_, x) => x } = {}) {
+export async function wirtschaftLesen({ heute, tueren = TUEREN, kosten = true, gleich = (_, x) => x } = {}) {
   const T = tueren, nurK = (f) => (kosten ? oder(f) : null);
   const [{ weeks: weeks0, wochenFehlen }, rechnreg, projekte0, nachtraege, zuordnung, kataloge0, entscheidungen, regeln] = await Promise.all([wochenAlle(T),
     oder(() => T.kv("state:rechnreg", { stand: "", rows: [] })), oder(() => T.kv(PROJEKTE_KEY, [])), oder(() => T.kv(NACHTRAG_KEY, [])), oder(() => T.kv(RECHNUNG_ZUORDNUNG_KEY, {})), oder(() => T.kv(KATALOG_KEY, {})),
@@ -45,10 +44,10 @@ export async function wirtschaftLesen({ heute, gruppe = false, tueren = gruppe ?
 }
 
 const MERK = new Map();   // kosten → { heute, p } — une lecture par session et par jour ; un échec ne se garde pas
-export function wirtschaftGemerkt({ heute, neu = false, kosten = true, gruppe = false, lesen = wirtschaftLesen } = {}) {
-  const platz = gruppe ? `gruppe:${kosten}` : kosten, da = MERK.get(platz); if (!neu && da && da.heute === heute) return da.p;
-  const p = lesen({ heute, kosten, ...(gruppe ? { gruppe } : {}) }); MERK.set(platz, { heute, p });
-  p.catch(() => { const x = MERK.get(platz); if (x && x.p === p) MERK.delete(platz); });
+export function wirtschaftGemerkt({ heute, neu = false, kosten = true, lesen = wirtschaftLesen } = {}) {
+  const da = MERK.get(kosten); if (!neu && da && da.heute === heute) return da.p;
+  const p = lesen({ heute, kosten }); MERK.set(kosten, { heute, p });
+  p.catch(() => { const x = MERK.get(kosten); if (x && x.p === p) MERK.delete(kosten); });
   return p;
 }
 export function _wirtschaftVergessen() { MERK.clear(); }

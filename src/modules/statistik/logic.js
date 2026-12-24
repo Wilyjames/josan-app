@@ -786,7 +786,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
       lohnLinie(row, lohnMonat, teile.vmaLohnart || VMA_LOHNART, teile.vma, eTag);   if (lohnSchalterAn(RENTABILITAET_WIE_PAIE)) (row._vmaLa || (row._vmaLa = new Set())).add(String(teile.vmaLohnart || VMA_LOHNART));   // audit-1111 ⑩ : la Lohnart du VMA, pour le dire à l'écran (« inkl. VMA »)
     } else {
       lohnLinie(row, lohnMonat, "GRUND", lohnBy[e.id], eTag);
-    } if (teile ? +teile.grund > 0 || +teile.vma > 0 || (teile.zu || []).some((z) => +z.eur > 0) : +lohnBy[e.id] > 0) (row._bezahlt || (row._bezahlt = new Set())).add(clean(e.name).toLowerCase());   // A5 23.12 : wie viele Personen die Lohnsumme tragen (personalkostenSumme1223.js) ; Zeilen ohne Namen zählen zusammen als eine
+    }
     // LAUF 4 · R3 : le réel ne remplace l'estimation que dans le MOIS où il existe (`echtMonate`,
     // Baustelle → mois) — un ticket d'octobre n'efface plus septembre. Sans carte : comme avant.
     if (!(echt && echt.has(row.baustelle) && (!(echtMonate instanceof Map) || !echtMonate.has(row.baustelle) || echtMonate.get(row.baustelle).has(lohnMonat)))) {
@@ -1567,7 +1567,7 @@ export function rentabilitaetJeBaustelle({
       defizit: r.erloesCt > 0 && gewinnCt < 0,
       // …et ce qui attend une facture se compte à part, sous son vrai nom.
       erloesFehlt: r.erloesCt === 0 && kostenCt > 0,
-      anzahl: r.anzahl, tage: r.tage, personen: r._personen ? r._personen.size : 0, bezahltePersonen: r._bezahlt ? r._bezahlt.size : 0, kleineGruppe: istKleineGruppe(r._personen ? r._personen.size : 0, r.lohnCt),
+      anzahl: r.anzahl, tage: r.tage, personen: r._personen ? r._personen.size : 0, kleineGruppe: istKleineGruppe(r._personen ? r._personen.size : 0, r.lohnCt),
       _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
         sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
         unterkunft: unterkunftCt, kfz: kfzCt, sonstigeRest: sonstigeRestCt,

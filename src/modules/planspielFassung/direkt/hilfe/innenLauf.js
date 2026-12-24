@@ -5,7 +5,7 @@
 //    rechne() : gardé plus longtemps, le passage suivant montrerait les valeurs du précédent.
 // Rien n'est écrit. Deux lectures simultanées de la même clé partagent déjà leur requête (src/supabase.js) : lire ensemble les réunit.
 
-import { direktAn } from "../schalterDirekt.js"; import { liestGruppe } from "../lesesicht.js";
+import { direktAn } from "../schalterDirekt.js";
 import { zeugeNeu, kopieFehler } from "../frisch.js";
 import { leseAnsichten } from "../../../planspiel1215/host/serverSicht1223.js";
 
@@ -36,7 +36,7 @@ export function jeMerken(jeLaden, { modellAn }) {
 /** La mémoire de lecture de CE passage, une pour tous les Teile ; le suivant repart de zéro (un contexte neuf). */
 export const merkVon = (K) => K.einmal("leseMerk", async () => (await import("../../../planspiel1215/host/leseMerk1223.js")).leseMerkNeu({
   // sous le même nom que `wirtschaft`, `kosten` et `kern` : un seul bilan par passage, qui n'arrête personne s'il tombe
-  wirtschaft: ({ heute, kosten = true }) => K.einmal(`wirtschaft:${kosten}`, async () => { try { return (await (await import("../../../planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute, kosten, gruppe: liestGruppe(K.wer ?? K.profil), gleich: (await merkVon(K)).gleich })) ?? null; } catch { return null; } }) }));
+  wirtschaft: ({ heute, kosten = true }) => K.einmal(`wirtschaft:${kosten}`, async () => { try { return (await (await import("../../../planspiel1215/host/wirtschaftLesen1222.js")).wirtschaftLesen({ heute, kosten, gleich: (await merkVon(K)).gleich })) ?? null; } catch { return null; } }) }));
 
 /** La cloche de la personne connectée, une fois par passage → [] | null. Trois lectures l'une après l'autre : le Teil « quellen » la demande dès le début, sans l'attendre. */
 export const glockeLesen = (K, modul = () => import("../../../planspiel1215/host/innenMeldungen1220.js")) => K.einmal("glockeLesen", async () => {
