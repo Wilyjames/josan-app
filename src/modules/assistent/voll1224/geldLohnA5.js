@@ -27,7 +27,7 @@ async function zeilenVon(D) { const { lohnZeileFreigabeId } = await import("../.
 // ---- 1. den Lohn freigeben -------------------------------------------------
 const pruefen = async (D, l) => (await import("../../lohn/sammelfreigabe.js")).lohnSammelRepository.sammelPruefen({ monat: D.monat, kandidaten: l.map((x) => ({ name: x.name, mitarbeiterId: x.id, auszahlung: x.A.auszahlung })), stammdaten: D.sd, lohnRes: D.res });
 const stempelVon = (l) => JSON.stringify(l.map((x) => [x.id, cent(x.A.brutto), cent(x.A.auszahlung)]).sort((a, b) => a[0].localeCompare(b[0])));
-/** « Lohn-Freigabe gesperrt (Schicht ohne Stundensatz): Max Muster — 21× ohne Satz » → « Schicht ohne Stundensatz, 21× ohne Satz » : der Name steht schon davor. */
+/** « Lohn-Freigabe gesperrt (Schicht ohne Stundensatz): Max Muster — 21× ohne Satz » → « Schicht ohne Stundensatz (21×) » : der Name steht schon davor. */
 const grundKurz = ({ name, grund }) => { const m = /^Lohn-Freigabe gesperrt \((.+?)\):\s*(.*)$/u.exec(txt(grund)); if (!m) return txt(grund); const rest = txt(m[2].replace(txt(name), "")).replace(/^[\s—–:,-]+/u, ""); return rest ? `${m[1]}, ${rest}` : m[1]; };
 async function freiLesen(o) {
   const p = eine(o.satz, o); if (p.halt) return p; const alle = /\b(?:alle\w*|löhne\w*|abrechnungen)\b/iu.test(o.satz);
