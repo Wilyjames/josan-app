@@ -8,7 +8,7 @@
 //    aucun px ; aucun fichier épinglé ; DispoChatFaeden.jsx intouché (garde ma-chat-sprache-ui ⑥ : seul le brouillon y passe).
 //  Données inventées. Paie : jamais lue (attrape par nom, surveillant de C).
 // ============================================================
-import { vorMa3Zeilen } from "../_ma3-nicht-gelesen-1223.js"; import fs from "node:fs";
+import { vorMa3Zeilen } from "../_ma3-nicht-gelesen-1223.js";
 import { vorModul1224 } from "../zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05 : le module à trois onglets, liste fermée
 import fs from "node:fs";
 import { vorParcours } from "../c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
