@@ -1,5 +1,9 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
+**Rejoué sur la base neuve, 768 et 1440** · `c4/h98-lohn-entscheidungen-1223` @ acd027e70e9 (contient `c4/h98-essai-1224` @ c0149f8d123)
+- Geschäftsführung, tous les boutons à 768 et 1440 : l'écran montre la chose. « Stundenlöhne öffnen » et « Vertragsstunden eintragen » restaient en haut ; `kern/zeigen.js` sautait les noms d'une colonne collée sur le côté. Corrigé, avec un test. Reste : à 360, « Vertragsstunden eintragen » reste en haut (la liste du téléphone ne montre pas cette personne).
+- **Migration 20261223658000 mal rangée** (COMPTE2) : elle lit deux fonctions créées par 661000 et 661100. Une base neuve s'arrête là : la fausse base ne démarre pas, 10 fichiers de tests du Lohn sont rouges. Rangée après 661100 dans une copie d'essai, tout passe. À COORD2.
+
 **Vitesse, écriture, chaque bouton** · `c4/h98-lohn-entscheidungen-1223` @ a5f4564782c
 - **Blocage vers 13 s (265 à 510 ms), trouvé et retiré** : l'autopilote des documents (`lib/vernetzung/wirkung/verwDokumente.js`) lisait `state:dokumente` en entier (8,3 Mo au banc), sur tous les écrans du bureau. Il lit les têtes, déjà en mémoire ; mêmes faits (test). Plus vu ensuite.
 - **Autres blocages** : le démarrage de l'app. `planFolger` (préparation des LN) calcule jusqu'à 777 ms d'un bloc par Baustelle (`planAbleiten`). Pas touché : il écrit de vraies pièces. À découper par qui tient les LN.

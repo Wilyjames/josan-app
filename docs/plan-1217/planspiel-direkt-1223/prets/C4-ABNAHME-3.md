@@ -879,3 +879,26 @@ Statistik, Bilanz, Zahlen-Cockpit, Kosten, Kraftstoff, Fuhrpark, Datencenter, Au
 - Datencenter « Alle (0) » pour Verwaltung, Lohn, Kraftstoff, Fuhrpark, Einsatzleitung : juste, l'écran dit « In deinem Bereich liegt nichts. Ganzes Haus zeigen (536) ».
 - Bilanz : dit elle-même « nur für die Profile der Bilanz ». Montants des Fahrten masqués « ••• » pour l'Einsatzleitung.
 - Limite : seuls les nombres au même libellé sont comparés ; un bloc absent chez un profil n'est pas signalé. Pages Lohn exclues.
+
+## 24.12.2026 · migration 20261223500000 (A1, 36fe7043d77), vieux faux « LN fehlt » : BON
+Neuf lignes vraiment écrites par l'app d'avant, données inventées.
+- 3 fermées (Modellingen deux fois, Übungstal : tous les LN sont là). 6 restent ouvertes : au moins un LN y manque vraiment.
+- Reste ouverte si un seul LN est refusé, supprimé, seulement demandé, ou envoyé sans fichier. Se ferme si la Schicht sans LN est annulée. Kasten sorti du plan : reste ouverte. Lignes de la nouvelle app : pas touchées.
+- Rejouée : 0 de plus. Retour : les lignes fermées rouvrent toutes, avec leurs Melder.
+- Nombre attendu avant la pose : `prets/ABNAHME-3-ln-fehlt-erwartet.sql` (lecture seule, sans nom). Même nombre que la migration dans les neuf essais.
+
+## 24.12.2026 · Rentabilität (CSS-TELEFON, c4/h98-rentab-gelesen-1224 @ c050a888ab5) : BON
+- Projektmanager, 360 et 1440 : « nicht gelesen » à la place de 0,00 €, « nicht alles gelesen » sous un montant partiel, « ohne Kraftstoff » sous Kosten, Gewinn, Marge et Prognose. 15 alarmes comme la Geschäftsführung (13 avant). Rien ne déborde à 360.
+- Geschäftsführung : pas une ligne de différence avec la production a969fa5e268.
+- Non essayé : PDF, Excel et CSV.
+
+## 24.12.2026 · c4/h98-suite-1224 @ 7c9e7a34607, essayée avec les clés nach_planspiel, zwilling_eins et ressourcen:info
+- **Mein Überblick : BON pour le cadre.** Avant, à 360, une ligne coupée en bas chez la Geschäftsführung ; maintenant aucune (Geschäftsführung 360 et 1440, LN-Beauftragte 360, Einsatzleitung 1440). Rien ne déborde. **Vitesse « 5 s au lieu de 14 » : non jugée**, mon serveur d'essai répond trop vite pour le voir.
+- **Fahrtage : BON.** Fahrzeugliste, TÜV & Wartung, Führerschein : « 19 von 55 », « 16 wegen des Fahrzeugs, 3 wegen des Fahrers », partout, à 360 et 1440. Chaque page dit ensuite combien de causes elle montre.
+- **Lage, gestes de l'Einsatzleitung à 360** : Bestätigungen nachfassen, Bei dir, Diese Woche, Schichten ohne Zusage, Schicht nicht bestätigt et TÜV arrivent. Non retrouvés par mon outil, donc non jugés : Heute, Zwilling, Kompass, Alle Aufgaben, « Woher kommt diese Zahl? ».
+
+## 24.12.2026 · migration 20261223677000 « Der Tag ist vorbei » (P1) : BON
+- Sur les cas publiés par l'app, clé allumée, quatre nuits jouées : ne ferme que les cas dont le dernier jour est passé, aucun d'aujourd'hui ou de plus tard. Une période de Fahrzeugbedarf attend son dernier jour. Clé éteinte : rien. Sa requête de comptage donne le même nombre à chaque fois.
+- Un cas encore vrai revient quand un poste du bureau rouvre l'app : 2 sur 2, sans la phrase « Der Tag ist vorbei ».
+- **À savoir** : pflicht_vor_einsatz se ferme après le premier jour, même si la personne travaille aussi le lendemain sans le papier. Le cas manque donc dans la file de la nuit jusqu'à la première ouverture de l'app.
+- Non essayé : material_nicht_bereit et planaenderung (aucun cas dans mon monde), et si la cloche sonne une seconde fois au retour.

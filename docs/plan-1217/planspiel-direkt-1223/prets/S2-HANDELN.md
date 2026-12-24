@@ -1,3 +1,16 @@
+# S2-HANDELN, lot 22 : la page unique essayée dans l'app (24.12.2026)
+
+**À prendre : `c4/s2-seite-app-1223` @ `587e22c7b083ea4c9b8b825bc129d9b45e63fc01`** (c4/seite-app-1223 @ 021448cf4da + la page). Source de la page : `c4/s2-seite-eins-1223` @ `85fa07bd4c205b12eebbecd638e622a38d60468e` (c4/seite-1223 @ 57feb7512a3 + mes corrections). Aucune migration, aucune clé allumée.
+
+- **Essai dans l'app montée** (`scripts/planspiel-direkt-1223/seite-ganz-live.mjs`, base inventée, clés de la prod plus trois clés de la page) : 360, 768, 1440, clair et sombre, Geschäftsführung, Einsatzleitung, Mitarbeiter : **166 sur 166**. Le Mitarbeiter voit son app, la ville ne lui est pas proposée. La page de la ville reste sombre dans les deux thèmes, comme avant.
+- **Réparé, vu seulement dans l'app** : l'Überblick replié annonçait 5 679 points au téléphone, il en a 2 646 (Einsatzleitung 4 122 → 2 658). « Was kommt? » disait « -1 Tage » pour une Schicht commencée hier : maintenant « Jetzt ». Au grand écran, un long texte de cette tuile passait sur les outils de la carte : deux lignes au plus.
+- **Vitesse** (téléphone ralenti 4 fois) : retour à l'Überblick 126 → 98 ms (82 avant le lot 21), ouvrir un bâtiment 267 → 238 ms (237 avant).
+- **test-48 E1, cause trouvée** : l'épreuve, pas la page. Les données d'essai n'ont déjà aucune distance ; la condition « aucune distance lue » était donc vraie dans l'ancien cadre, encore là sous charge. Elle attend maintenant les Schichten du nouvel état. Sous charge : 16 rouges sur 18 avant, 8 verts sur 8 après.
+- **Contrôles** : test-58 (contrôle 9 neuf), test-48 (G1, G2 neufs) ; 92 épreuves à 360 contre la page d'avant le lot 21, aucun rouge neuf, 5 rouges de moins (jouées avant la dernière réunion avec c4/seite-1223 ; test-48 et test-58 rejoués après) ; bancs de la page dans l'app : 1 637 essais verts.
+- **Reste** : vrai téléphone pas essayé ; suite entière du dépôt pas jouée ; à 768 et 1440, la barre de défilement de l'Überblick reste une estimation, comme avant.
+
+---
+
 # PRÊT · S2-HANDELN · lot 21, panneaux et fenêtres du Leitwerk courts au téléphone (23.12.2026, nuit)
 
 Branche `c4/s2-tafeln-1223` @ `a19cbcca8ad` (pas `4fa25cc38ae` : là, « Zuerst bei dir » et un curseur étaient fermés à tort). Elle contient les lots 19 et 20 de la page. En patch, sans ces lots : `prets/S2-HANDELN-tafeln-seite.diff`. Ni clé ni migration, l'app ne change pas. Jusqu'à 700 px de large ; à 1440, rien ne change.
