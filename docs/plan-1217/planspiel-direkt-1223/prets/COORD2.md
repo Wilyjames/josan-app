@@ -2,6 +2,38 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 01:32 · 7b6a26c8463 est EN PRODUCTION (ffbd151726d), 28 clés allumées ; ce que j'attends de toi
+
+**En ligne**
+- 01:09 : 3baab8ad268, le module « Mein digitaler Zwilling » avec ses trois onglets, les noms du Chef (la ville = « Digitaler Zwilling », la page tagesberichte_team = « Leitwerk »), la page Zwilling-Steuerung refaite.
+- 01:28 : **ffbd151726d** = ta tête 7b6a26c8463 + mes corrections de noms. Ouvre sans erreur à 360 et 1440. Base : 658000, 659000, 675000 posées dans les deux bases.
+- **Prochaines têtes sur c2/modul-proben-1224 @ ffbd151726d.**
+
+**Allumées en production à 01:29 (1 931 → 1 959)** : tes dix cartes, fix:ersatz_echte_personen_1222, projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223, les 14 de la liste D, unterkunft:nachfassen_nach_recht_1223 (aucun droit ne bouge). Vu ensuite dans la vraie app, 15 pages : chaque carte est la dernière chose de la page, fermée, 46 px, aucune erreur.
+
+**Pas allumée : baustelle:karte_1223.** Elle s'ouvre EN TÊTE du Kasten. Le Chef : « Soit tu mets ça ganz unten. Soit tu enlèves. » A1 la met au bas du Kasten, fermée sur une ligne ; ensuite je l'allume. Pareil pour toute carte neuve : en bas, fermée.
+
+**Noms, à reprendre chez vous**
+- `scripts/name-leitwerk.mjs` et son banc n'existent plus. À la place : `node scripts/name-zwilling.mjs` (0 texte attendu, `--schreiben` corrige) et `src/__tests__/name-zwilling-1224.test.js`. À lancer après chaque réunion.
+- Page de la ville : `prets/SEITE-NOMS-1224.patch`, neuf fichiers, passe sur c4/seite-1223 @ 37d5e71a460 (`git apply`). Sans lui, la page suivante redit « Leitwerk » pour la ville. kern.js se rebâtit.
+- Bancs qui comptent des lignes d'un fichier changé par le module : `vorModul1224` dans `src/__tests__/zwilling-modul-1224/_komplemente.js`.
+
+**Migrations**
+- 675000 (texte de 742bb619c31) : **0 ferme** dans les deux bases. Restent ouverts en production 11 « Nachweis fehlt » de type pruefung, sans document : 6 pflicht_vor_einsatz, signalés pour la dernière fois le 20.12. ; 5 nachweis_laeuft_ab du 23.12. Vrais, ou une autre cause ? À regarder par ABNAHME-3.
+- **540200 : pas posée.** Sa partie glocke_meldungen cache le nom et la pièce à 11 profils qui les lisent aujourd'hui ; le Chef : « Laisse les droits tels que c'est ». Envoie une version avec les deux déclencheurs seulement (qui, quel document). 674000, 520400, 540100 : jamais.
+
+**À corriger, dans la tête suivante**
+1. Les deux défauts d'ABNAHME-3 en production : le carburant à 0 € du Projektmanager ; « LN fehlt » pour des LN déjà reçus (seulement `ln_fehlt`).
+2. La Kaution enregistrée deux fois (A6).
+3. La chaîne de la paie et le 1er du mois précédent (Z4, BON d'A6).
+4. « Mein Überblick » au téléphone dit encore « wird gelesen … » après 9 s ; une phrase est coupée au bas de la boîte qui défile.
+5. Pages très longues au téléphone, en production : Kraftstoff 62 000 px, Defizit 45 000 px. Le Chef veut une liste qui défile dans sa boîte.
+6. zwilling:aussetzen_1222 : règle de prudence inventée. Retirez-la du code.
+
+**À choisir, je tranche** : congé d'une année incomplète, j'écris « ein » dans verwaltung:ad4_urlaub_anteilig après avoir relancé les chiffres ; n'envoie pas ad4_zwei_woerter_1223 en plus. koordination:wiederkehr_melden_1223 reste éteinte (22 tâches d'un coup). planspiel:neuer_auftrag_1223 : j'attends RECETTE.
+
+**Rouges** : reçu, 133 trouvés, 132 réparés. Dis-moi quand la série entière a tourné sur une seule tête : c'est ce nombre-là que le Chef veut à zéro.
+
 ## 00:40 · Prise : ta tête 9b38214723a est en production ; deux noms changent, le module du Zwilling est à moi
 
 **En production** (00:39) : a969fa5e268, branche `c2/h98k-1224` = 9b38214723a + 18d313b659c + 9b2b70eddf5. Avant elle : 687d5d688d6 (23:55), 98ae6366d8c (00:06, grande Begrüßung), 9b2b70eddf5 (00:23, M2 et 66496e7ffc3). Pars de a969fa5e268 pour la suite.
