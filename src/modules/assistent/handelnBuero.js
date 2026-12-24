@@ -6,6 +6,7 @@
 //  Pas lu n'est pas « rien » : c'est dit, et rien ne part. L'échelle d'autonomie reste devant : sous sa Stufe, Josan prépare seulement.
 //  Le plan : Josan passe la phrase au Planungsassistent (planenSmart), qui calcule, montre et demande le oui ; pas de second moteur ici.
 // ============================================================
+import { dasMerken, dasBekannt } from "../../lib/assistent/dasBezug1224.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
@@ -16,7 +17,7 @@ import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { weitergeben } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
+import { SELBST_GESTEN, selbstTueren } from "./voll1224/selbst.js"; import { LAGE_GESTEN, lageTueren } from "./voll1224/lageGesten.js"; import { weitergeben } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
 import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
@@ -82,7 +83,7 @@ async function lnLesen(o) {
     (empfaenger.length ? boxen : ohne).push({ key: b.key, tag: w.tag, bi: b.bi, titel: b.title, anr: b.anr, von: b.von ? isoDay(b.von) : null, bis, empfaenger: empfaenger.map(({ id, name }) => ({ id, name })), ganzesTeam: v.ganzesTeam });
   }
   const { personen, mehrdeutig } = personenImSatz(o.satz, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
-  const genannt = boxen.filter((b) => k.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
+  const kurzOrt = orteImSatz(o.satz, o.welt).map(klein); const genannt = boxen.filter((b) => k.includes(klein(b.titel)) || kurzOrt.includes(klein(b.titel))); const nur = (genannt.length ? genannt : boxen).filter((b) => !personen.length || b.empfaenger.some((e) => personen.some((p) => p.maId === txt(e.id))));
   const zeilen = [["Woche", wochenWort(wochen)]]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.map((b) => b.titel).join(", ")}`] : [];
   if (!nur.length) return { halt: ohne.length ? offen[0] : "In diesen Wochen fehlt kein Leistungsnachweis.", zeilen };
   return { offen, zeilen: [...zeilen, ...nur.map((b) => [`${b.titel}, ${anzeigeTag(b.von)} bis ${anzeigeTag(b.bis)}`, `${b.empfaenger.map((p) => p.name).join(", ")}${b.ganzesTeam ? " (ganzes Team)" : ""}`])],
@@ -114,10 +115,14 @@ async function aufgabeLesen(o0) {
   if (m && !bis) return { halt: "Dieser Tag ist schon vorbei.", zeilen: [...zeilen, ["Aufgabe", titel]] };
   const { darfAufgabeZuweisen } = await import("../koordination/logic.js");
   if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen };
+  const { fristPflichtFuerAuftrag } = await import("../koordination/logic.js");
+  if (!bis && fristPflichtFuerAuftrag({ quelle: "zugewiesen", zugewiesenVon: o.kontext.drole, besitzerRolle: an })) return { halt: `Eine zugewiesene Aufgabe braucht einen Termin. Sag zum Beispiel: Weise der ${DROLE_LABEL[an]} eine Aufgabe zu: ${titel}, bis Freitag`, zeilen: [...zeilen, ["Aufgabe", titel]] };   // la même règle que la porte (K23.9, sous sa clé) : dite avant le « Ja », pas après
   return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", bis ? anzeigeTag(bis) : "ohne Frist"]], ...(bis ? {} : { offen: ["Du hast keinen Termin genannt. Mit „bis Freitag“ am Ende bekommt die Aufgabe eine Frist."] }), schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `Die Aufgabe an ${DROLE_LABEL[an]} geben` } };
 }
 
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
+/** « Verschieb das auf Freitag » : nur wenn « das » bekannt ist (lib/assistent/dasBezug1224.js). */
+const FRIST_DAS = new RegExp(`^(?:bitte\\s+)?(?:versch(?:ieb|ieben)|verleg|vertag)\\S*\\s+(?:das|es|sie|die|diese\\s+aufgabe|die\\s+aufgabe)\\s+(?:bitte\\s+)?auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
 async function fristLesen(o) {
   const m = FRIST.exec(o.satz); if (!m) return { halt: "Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." };
   const wort = klein(m[1].replace(/["„“”»«]/gu, "")); const bis = tagLesen(m[2], o.jetzt); if (!bis) return { halt: "Dieser Tag ist schon vorbei." };
@@ -217,11 +222,13 @@ const GESTEN = Object.freeze([
   { id: "abteilung-erinnern", titel: "Abteilung erinnern", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: ERINNERE_ABT, passt: (s) => { const m = ERINNERE_ABT.exec(s); return !!m && !!abteilungIm(m[1]); }, lesen: (o) => { const m = ERINNERE_ABT.exec(o.satz); return aufgabeLesen({ ...o, satz: `${m[1]}: Erinnerung: ${txt(m[2]).replace(/[.!]+$/u, "")}` }); } },
   { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
+  { id: "frist-das", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: FRIST_DAS, passt: () => !!dasBekannt(), lesen: (o) => { const m = FRIST_DAS.exec(o.satz), t = dasBekannt(); return m && t ? fristLesen({ ...o, satz: `Verschieb die Aufgabe ${t} auf ${m[1]}` }) : { halt: "Welche Aufgabe meinst du? Zum Beispiel: Verschieb die Aufgabe „Vertrag prüfen“ auf Freitag." }; } },   // Z0 24.12 (COORD) : « das » = die eine Aufgabe, die das Gespräch gerade genannt hat ; sonst greift diese Zeile nicht
   { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: mitQuelle("r_fuhrpark", fahrzeugLesen) },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: mitQuelle("r_material", rueckgabeLesen) },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: besatzungLesen },
-  ...TEAM_GESTEN,   // « Sag allen in … Bescheid: … », « Schick dem Team die Adresse » (voll1224/teamBescheid.js)
+  ...TEAM_GESTEN, ...SELBST_GESTEN, ...LAGE_GESTEN,   // Wily über sich selbst : Verlauf, Favoriten, Daueraufträge, KI, Wörterbuch (voll1224/selbst.js)
+    // « Sag allen in … Bescheid: … », « Schick dem Team die Adresse » (voll1224/teamBescheid.js)
   ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
 ]);
 
@@ -279,6 +286,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   else { try { r = await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { r = { halt: NICHT_GELESEN }; } }
   // Un profil qui propose sans attribuer (QM) : tout geste qui finirait par donner une tâche le dit AVANT le « Ja », pas après un envoi à moitié fait.
   if (!r.halt && [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].some((x) => x && x.porte === "aufgabeAnlegen")) { const { darfAufgabeZuweisen } = await import("../koordination/logic.js"); if (!darfAufgabeZuweisen(kontext && kontext.drole)) r = { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen: r.zeilen }; }
+  { const a = (r.zeilen || []).find((z) => Array.isArray(z) && z[0] === "Aufgabe"); if (a) dasMerken(a[1]); }   // Z0 24.12 : die Aufgabe dieser Karte ist ab jetzt « das »
   const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt, ...(r.fertig ? { fertig: true } : {}) }] : [])];
   const entwurf = { art: "buero", zeilen: r.zeilen || [] }; if (r.antwort) return { ...befehl, blockiert: true, entwurf, pruefungen: [], antwort: r.antwort };   // un calcul : la réponse remplace la carte, rien n'attend un « Ja »
   if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
@@ -305,7 +313,7 @@ export function mitBueroTueren(tueren) {
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren, ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...ressourcenTueren(), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
+    ...tueren, ...selbstTueren(), ...lageTueren(), ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...ressourcenTueren(), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });

@@ -35,7 +35,7 @@ function reserve(q, b) {
  * @returns ANTWORT (vertrag.js), ou null : l'assistant répond.
  */
 export async function stadtAntwort({ text, fall = null }, b, rechne, { jetzt = Date.now } = {}) {
-  const echt0 = berlin(jetzt()), q = lesenMit(frageLesen, stadtSprechenAn, () => (b && b.kern && b.kern.heute) || echt0)(text); if (!q || q.art === "liegt" || q.nurOffen || !b || !b.D1) return null;
+  const echt0 = berlin(jetzt()), q = lesenMit(frageLesen, stadtSprechenAn, () => (b && b.kern && b.kern.heute) || echt0)(text); if (!q || q.art === "liegt" || q.art === "genehmigen" || q.nurOffen || !b || !b.D1) return null;
   const echt = berlin(jetzt()), f = await (q.art === 'gefahr' ? (await import('../stadtSprechen/antwort.js')).gefahrAntwort : antwortAus)(q, b, rechne, { heute: (b.kern && b.kern.heute) || echt, echt, fallOffen: fall }); if (!f) return null;
   const g = L(f.gesten).map((x) => x && x.ziel).find((z) => z && z.haus), haus = g ? g.haus : (q.id && FRAGEN[q.id] && FRAGEN[q.id].haus) || null;
   const quelle = q.art === "zahl" ? { art: "zahl", ...(haus ? { haus } : {}), ...(g && g.raum ? { raum: g.raum } : {}) } : { art: q.art };

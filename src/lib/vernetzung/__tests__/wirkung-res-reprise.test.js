@@ -21,7 +21,7 @@ vi.mock("../../../modules/kraftstoff/repository.js", async (orig) => ({ ...(awai
 vi.mock("../../../modules/kraftstoff/lexofficeStatus.js", async (orig) => ({ ...(await orig()), lexofficeFreigeben: async (...a) => { R.rufe.push(["lex.freigeben", ...a]); return {}; } }));
 vi.mock("../../../modules/material/repository.js", async (orig) => ({ ...(await orig()), materialRepository: porte("mat", ["mieteArchivieren", "mieteWiederherstellen"]) }));
 vi.mock("../../../modules/unterkunft/repository.js", async (orig) => ({ ...(await orig()),
-  unterkunftRepository: porte("uk", ["belegen", "aendern"]), unterkunftZuordnungRepository: porte("ukz", ["beenden", "wiederOeffnen"]) }));
+  unterkunftRepository: { ...porte("uk", ["belegen", "aendern"]), liste: async () => [{ id: "u1", betten: 2 }] }, unterkunftZuordnungRepository: porte("ukz", ["beenden", "wiederOeffnen"]) }));
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { registrieren, RES_GESTEN } from "../wirkung/res.js";
 import { RES_REPRISE, RES_GRUENDE } from "../wirkung/resReprise.js";
@@ -58,12 +58,15 @@ describe("V6.reprise · res · ① paires inverses ≤ 4", () => {
 
 describe("V6.reprise · res · ② sans rückweg ≤ 3", () => {
   it("un champ de patch (jamais vide) ; Lexoffice ; Belegung", async () => {
-    await lauf("rs.unterkunft.ablauf.haus.unterkunft.aendern", { id: "u1", feld: "betten", wert: 4 });
+    const feldLauf = await lauf("rs.unterkunft.ablauf.haus.unterkunft.aendern", { id: "u1", feld: "betten", wert: 4 });
     expect(letzter()).toEqual(["uk.aendern", "u1", { betten: "4" }, "Zwilling"]);
+    expect(feldLauf.erg).toEqual({ id: "u1", feld: "betten", vorherDa: true, vorher: 2 });   // JUMEAU-3 24.12.2026 (famille B) : la valeur d'avant est gardée
+    await feldLauf.x.rueckgaengig(feldLauf.e, {}, feldLauf.erg); expect(letzter()).toEqual(["uk.aendern", "u1", { betten: 2 }, "Zwilling"]);
     await expect(lauf("rs.unterkunft.ablauf.haus.unterkunft.aendern", { id: "u1", wert: 4 })).rejects.toThrow(/Feld/);
     await lauf("rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben", { belegId: "b1" }); expect(letzter()).toEqual(["lex.freigeben", "b1", null]);
     await lauf("rs.unterkunft.ablauf.belegung.belegen", { id: "u1", maId: "m1", name: "M. Muster", von: "2027-01-04" }); expect(letzter()[0]).toBe("uk.belegen");
-    for (const id of ["rs.unterkunft.ablauf.haus.unterkunft.aendern", "rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben", "rs.unterkunft.ablauf.belegung.belegen"]) expect(gesteDeckel(g(id))).toBe(3);
+    expect(gesteDeckel(g("rs.unterkunft.ablauf.haus.unterkunft.aendern"))).toBe(4);   // avec son retour, le champ monte à ce que le code permet
+    for (const id of ["rs.kraftstoff.ablauf.lexoffice.lexofficeFreigeben", "rs.unterkunft.ablauf.belegung.belegen"]) expect(gesteDeckel(g(id))).toBe(3);
     expect(RES_GESTEN.filter((x) => gesteDeckel(x, {}) === 3).every((x) => typeof x.ausfuehren === "function" && !x.rueckgaengig)).toBe(true);
   });
 });

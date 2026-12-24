@@ -23,7 +23,7 @@ import { SzenarienEcht } from "../szenarienEcht/SzenarienEcht.jsx"; import { v2S
 import { UnternehmenEcht, KarteEcht } from "./ReelModi.jsx";   // F28 C2-ZWILLING-REEL : Unternehmen et Karte sur le plan réel (clé concept:v2_zwilling_reel_1219)
 import { strategieEcht, OPTION_WAHL, AB_WAHL } from "./echt.js";
 import { appStand } from "../../anschluss/appStand.js";
-import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
+import { BueroEcht } from "./BueroEcht.jsx"; import { echtZugangDazu } from "./echtZugang.jsx"; import { bueroFrageDazu } from "./bueroFrage1224.jsx";   /* C2-ZWILLING-ECHT-ZUGANG (I167b) */
 import { stundenText } from "../../kern/index.js";
 import { kriseVollAn } from "../krise/schalter.js";
 import { Krise1640 } from "../krise/Krise1640.jsx";
@@ -311,7 +311,7 @@ function SzenarienInhalt({ zuTab = null, hier = false }) {
 
 /** `zuTab` : ouvre un onglet de l'hôte (Vergleich) ; `hier` : l'écran Krise est rendu ici (il n'est pas déjà dessous). */
 export function V2Szenarien({ zuTab = null, hier = false }) {
-  if (v2SzenarienEchtAn()) return <SzenarienEcht zuTab={zuTab} />;   // c3 K-SZENARIEN-ECHT : la semaine réelle, sans les clés d'exercice ; AUS → la suite, à l'octet
+  if (v2SzenarienEchtAn()) return bueroFrageDazu(<SzenarienEcht zuTab={zuTab} />, BueroEcht);   // c3 K-SZENARIEN-ECHT : la semaine réelle, sans les clés d'exercice ; AUS → la suite, à l'octet
   if (!v2SzenarienAn()) return null; if (kopieGesperrt()) return echtZugangDazu(<section className="v2e" data-anker="v2.szenarien"><V2Stil />{szenarienKnopfStilAn() ? <style>{V2Z_CSS}</style> : null}<OhneKopie was="Szenarien" /></section>, { Strategie: StrategieEcht, Buero: BueroEcht });   /* C2-ZWILLING-ECHT-ZUGANG (I167b) : fix:v2_zwilling_echt_zugang_1219 ; AUS : l'élément lui-même */
   return <SzenarienInhalt zuTab={zuTab} hier={hier} />;
 }

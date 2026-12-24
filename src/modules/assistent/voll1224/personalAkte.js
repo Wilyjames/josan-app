@@ -82,11 +82,11 @@ async function entfernenLesen(o) {
 const zahl = (v) => (v === "" || v == null ? "" : Number(v)), gleich = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
 /** La fiche fraîche, un seul changement, la porte de l'écran (`stammdatenSchreiben`) ; `aendern` rend la nouvelle fiche ou un refus. */
 async function stammAendern(profil, darf, aendern) {
-  const [{ sSet, sSeriell }, { normSd }, { zustandNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
+  const [{ sSet, sSeriell }, { normSd }, { nachSchreibenNeuLesen }] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/lohn.js"), import("../../../lib/leseFehler.js")]);
   const r = await sSeriell("app:stammdaten", async () => {
     const { wert: s } = await selbstLesen(() => stand("app:stammdaten")); if (!s || !Array.isArray(s.mitarbeiter)) return nein("nicht_gelesen", PANNE); const frisch = normSd(await stammdatenLesen()); if (!darf(frisch.schreibrechte || null)) return nein("recht", "Das gehört nicht zu deinem Bereich.");
     const neu = aendern(frisch); if (neu.refus) return neu; const ok = await stammdatenSchreiben(neu, { schreiben: sSet, drole: profil }); return ok === false ? nein("nicht_gespeichert", "Der Server hat die Änderung abgelehnt.") : { ok: true };
-  }); zustandNeuLesen(["app:stammdaten"]); return r;
+  }); nachSchreibenNeuLesen(["app:stammdaten"]); return r;
 }
 const GEAENDERT = nein("geaendert", "Das wurde inzwischen geändert. Es wird nichts überschrieben.");
 const spur = async (zeile) => { const { logEreignis } = await import("../../../lib/verlauf.js"); await logEreignis(zeile).catch(() => {}); };

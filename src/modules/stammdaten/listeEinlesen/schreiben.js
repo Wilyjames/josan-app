@@ -62,7 +62,7 @@ const EINZELN = {
   },
   async material(t, p) {
     const a = liste((await p.material.uebersicht()).inventar).find((x) => x && x.id === t.id); if (!a || (Number(a.preis) > 0 ? Number(a.preis) : null) !== t.alt) throw new Error(INZWISCHEN);
-    await p.material.inventarFeld(t.id, "preis", t.neu, { rolle: p.drole, schreibRechte: p.schreibRechte }); return t;
+    await p.material.inventarFeld(t.id, "preis", t.neu, { rolle: p.drole, schreibRechte: p.schreibRechte, ...(t.zurueck ? { ohneEinfrieren: true } : {}) }); return t;
   },
   async kostenmodell(t, p) {
     if (kostenmodell((await p.statistik.uebersicht()).einstellungen)[t.kategorie] !== t.alt) throw new Error(INZWISCHEN);

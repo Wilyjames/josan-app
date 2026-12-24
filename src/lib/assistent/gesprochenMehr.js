@@ -9,8 +9,14 @@ const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], T
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
+const VERW = ["verwaltung"];
+const TAG = "(heute|morgen|übermorgen|(?:am |an diesem |diesen |nächsten |am nächsten |kommenden |am kommenden )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag))";
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+  // Z0 24.12 (COORD) : « Was ist am Freitag? » : der wirkliche Tag (Plan, Abwesende, Löcher) statt « Diese Frage kenne ich nicht »
+  B(`was (?:ist|steht|liegt|läuft|passiert|haben wir|gibt es|geht)(?: denn| so| alles| bei uns)* ${TAG}(?: los| an| geplant| im plan| alles| so| bei uns| denn)*`, Z("plan-f28", "tageslage $1"), GANZ),
+  B(`wie (?:sieht|schaut)(?: es| der plan| der tag)?(?: denn)? ${TAG}(?: denn)? aus`, Z("plan-f28", "tageslage $1"), GANZ),
+  B(`(?:zeig(?:e)?(?: mir)?|gib mir)(?: bitte)?(?: den| die)? (?:tag|tageslage|lage|überblick|übersicht)(?: für| von| vom)? ${TAG}`, Z("plan-f28", "tageslage $1"), GANZ),
   // Über das Ganze (leser/ueberblick.js) : der Tag ist ein Tag, nie ein Name
   B(`(?:ist|sind|haben wir)(?: das| die)?(?: für)?${ZEIT}(?: schon| denn| wirklich| auch)*(?: alles| alle schichten| wir)(?: schon| denn| wirklich)* (?:bereit|fertig|vorbereitet|startklar|gut vorbereitet|geplant|komplett|ok|okay|in ordnung)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
   B(`(?:ist|sind)(?: alles| wir)(?: schon)?(?: für)?${ZEIT}(?: schon)? (?:bereit|fertig|vorbereitet|startklar)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
@@ -25,6 +31,11 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`(?:welche[rs]?|bei welche[rm]) (kunden?|auftraggeber|baustellen?) (?:macht|machen|hat|haben|gibt es|läuft es|bereitet|sind)(?: uns| wir)?${ZEIT}(?: denn| gerade| zurzeit| am)*(?: die)? (?:meisten|größten|viele|am meisten|meiste)? ?(?:probleme?|ärger|sorgen|schwierigkeiten|schlecht|schlechtesten|nicht gut)${ZEIT}`, Z("plan-f31", "$1 $2$3")),
   B(`(?:mit|bei|auf) (?:welchem|welcher) (kunden|auftraggeber|baustelle) (?:gibt es|haben wir|läuft es|läufts|ist es)${ZEIT}(?: gerade| zurzeit| denn)*(?: am| die)? ?(?:meisten |größten |viele |viel )?(?:probleme?|ärger|sorgen|schwierigkeiten|schlecht|schlechtesten|nicht gut|schwierig)${ZEIT}`, Z("plan-f31", "$1 $2$3")),
   B(`(?:ist|sind|klappt|geht) (?:die |unsere |alle )?(?:schichten|schicht|das|der plan|einsätze|einsatz)${ZEIT}(?: so| denn| wirklich)*(?: möglich| machbar| zu schaffen| durchführbar| abgesichert| gesichert| besetzt und bereit)`, Z("plan-f28", "$1"), GANZ),
+  // Chef 24.12., 18:44, Recht 6 : die Verwaltung fragt nach den fehlenden Dokumenten des PERSONALS (nicht der Audit-Mappe) und nach dem Verlauf einer Person in IHREM Bereich
+  B(`(?:welche|was für|wo|bei wem|wem)(?: sind)? ?(?:dokumente|unterlagen|papiere|nachweise|scheine|pflichtnachweise|pflicht-nachweise) fehl(?:en|t)(?: uns| noch| gerade| denn| bei uns| beim personal| im personal| bei den mitarbeitern| bei den leuten| vom personal| in der personalakte| in den personalakten| in den akten| dokumente| unterlagen| nachweise)*`, Z("pers-f2", "dokumente personal"), VERW),
+  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
+  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
+  [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
   // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
   B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),
   B(`(?:sind|ist)(?: schon| jetzt)*(?: alle| der| die)? ${NACHWEIS}(?: aus| von| der| für)*${ZEIT}(?: aus| von)?((?: kw ?\\d+)?)(?: schon| alle)*(?: vom| von den| durch den| durch die)?(?: kunden?)? (?:unterschrieben|unterzeichnet)`, Z("ln-f9", "$1$2")),

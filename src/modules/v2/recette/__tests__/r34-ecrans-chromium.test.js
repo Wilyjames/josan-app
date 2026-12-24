@@ -68,7 +68,7 @@ const SPIONE = `(() => {
   const log = (w, x = "") => { (window.__schreiben = window.__schreiben || []).push(w + (x ? " " + String(x).slice(0, 80) : "")); };
   window.__schreiben = [];
   const f = window.fetch; window.fetch = function (u, o) { log("fetch", u); return f.apply(this, arguments); };
-  const xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { log("xhr " + m, u); return xo.apply(this, arguments); };
+  const xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { if (!(/^get$/i.test(m) && new URL(u, location.href).origin === location.origin && /\\.js$/.test(new URL(u, location.href).pathname))) log("xhr " + m, u); /* lire un morceau de l'app (GET de son propre .js) n'écrit rien */ return xo.apply(this, arguments); };
   const WS = window.WebSocket; window.WebSocket = function (u) { log("websocket", u); return new WS(u); };
   if (navigator.sendBeacon) { const b = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = (u, d) => { log("beacon", u); return b(u, d); }; }
   const BC = window.BroadcastChannel; if (BC) { const p = BC.prototype.postMessage; BC.prototype.postMessage = function (m) { log("broadcast", this.name); return p.call(this, m); }; }

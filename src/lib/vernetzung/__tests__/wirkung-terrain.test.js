@@ -42,7 +42,7 @@ describe("V6.terrain · ② ③ gestes, plafonds, couverture", () => {
     expect(TERRAIN_AUSLOESER).toEqual([]);
     const stufen = {}; for (const g of TERRAIN_GESTEN) stufen[gesteDeckel(g, {})] = (stufen[gesteDeckel(g, {})] || 0) + 1;
     expect(stufen).toEqual({ 1: 72, 2: 1, 3: 3, 4: 2 });   // V6.reprise : voir wirkung-terrain-reprise.test.js
-    expect(TERRAIN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund)).toBe(true);
+    expect(TERRAIN_GESTEN.filter((g) => gesteDeckel(g, {}) < 4).every((g) => g.deckelGrund || g.deckelFuerGrund)).toBe(true);   // 24.12. : « Zustand setzen » plafonne selon le pas (terrain-rueckweg-1224)
     expect(gesteGrenzeText(TERRAIN_GESTEN.find((g) => g.id === "te.zeitbefund.istErfassung.istSetzen"))).toBe("Ein Fakt vor Ort (Anwesenheit, Ist-Zeit, Durchführung, Kontrolle): nur wer dort war, stellt ihn fest: höchstens Stufe 1");
     const lot = new Set(ZUORDNUNG.regler_ohne_wirkung.filter((e) => e.ablauf && /^V6\.terrain\./.test(String(e.lot || ""))).map((e) => e.ablauf));
     const haben = new Set(TERRAIN_GESTEN.map((g) => `${g.ablauf}|${g.schritt}`));
