@@ -12,6 +12,7 @@ it("un matériel qui manque se commande, une personne se remplace", () => {
   expect([fehltTitel(["1 × SI"]), fehltTat(["1 × SI"])]).toEqual(["Offene Rolle", "Ersatz für 1 × SI suchen"]);
   expect([fehltTitel(["1 × SI", "2 × Material: Funkgerät"]), fehltTat(["1 × SI", "2 × Material: Funkgerät"])]).toEqual(["Es fehlt", "Ersatz für 1 × SI suchen und 2 × Funkgerät beschaffen"]);
   expect(fehltTitel([])).toBe("Offene Rolle");
+  expect([fehltTitel(["1 × Fahrzeug: Fahrer"]), fehltText(["1 × Fahrzeug: Fahrer"]), fehltTat(["1 × Fahrzeug: Fahrer"])]).toEqual(["Es fehlt", "1 Fahrer", "Ersatz für 1 Fahrer suchen"]);
 });
 
 it("les Schichten qui tournent encore comptent dans la journée ; un jour vide reste vide", () => {

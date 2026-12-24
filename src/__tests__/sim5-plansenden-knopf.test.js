@@ -106,7 +106,7 @@ describe("Plan senden ③ — le compteur dit la vérité, pas un total", () => 
 
   it("quand tout le monde a reçu, la ligne le dit et l'action se tait", () => {
     expect(ZEILE, "la phrase du cas « tout le monde a reçu »")
-      .toMatch(/Alle Eingeplanten haben den Plan erhalten/);
+      .toMatch(/An alle Eingeplanten gesendet/);
     expect(ZEILE, "l'action n'apparaît que s'il reste quelqu'un à servir")
       .toMatch(/\{n > 0 && <button/);
   });
@@ -166,7 +166,7 @@ describe("Plan senden ⑤ — la digue du Wortlaut 444 tient", () => {
 
   it("tous les mots visibles passent par `tt()` — aucun littéral nu à l'écran", () => {
     for (const mot of ["Plan senden", "haben den Plan noch nicht erhalten",
-      "Alle Eingeplanten haben den Plan erhalten", "Änderungen noch nicht gesendet",
+      "An alle Eingeplanten gesendet", "Änderungen noch nicht gesendet",
       "Plan an alle senden"]) {
       expect(ZEILE, `« ${mot} » doit passer par tt()`)
         .toMatch(new RegExp('tt\\("' + mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"\\)'));
