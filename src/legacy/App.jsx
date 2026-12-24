@@ -12627,7 +12627,7 @@ function MonatView({data,drole,toast,goto,
         <div className="table-scroll"><table className={istH?"tbl monat-ist":"tbl"}>
           <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto Std.")}</th>{istH&&<th className="r">{tt("Ist Std.")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
-            <React.Fragment key={n}><tr><td className="b">{v.name||n}</td><td className="r"><Zahl za={za} k={"ma:"+n} s="n">{v.count}</Zahl></td>
+            <React.Fragment key={n}><tr key={n}><td className="b">{v.name||n}</td><td className="r"><Zahl za={za} k={"ma:"+n} s="n">{v.count}</Zahl></td>
               <td className="r pet"><Zahl za={za} k={"ma:"+n} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl></td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className="muted" style={{display:"block"}}>{istH.perMA[n].mitIst} {tt("von")} {v.count} {tt("erfasst")}</small>}</td>}</tr><ZahlTeileZeile spalten={istH?4:3} {...zp} k={"ma:"+n}/></React.Fragment>))}</tbody></table></div>
         <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}{istH&&istH.ohneIst>0&&<> <b>{tt("Ist Std.")}</b>: {istH.ohneIst} {tt("von")} {agg.count} {tt("Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.")}</>}</div>
       </Sec>
@@ -17498,7 +17498,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green} {...(sum.ein?zk("ein",ZL):{})}/>
       <Kpi l={(pe.some(e=>e.date>today0())?"GEWINN MIT PLAN ":"GEWINN ")+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined} {...(SE?zk("gewinn"):{})}/>
-      <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} c={SE&&SE.gewinn<0?C.red:C.green} {...(SE&&SE.marge!=null?zk("marge"):{})}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber} {...(SE.zuKassieren?zk("zuKassieren"):{})}/>}
+      <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} {...(SE&&SE.marge!=null?zk("marge"):{})} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} {...(SE.zuKassieren?zk("zuKassieren"):{})} c={C.amber}/>}
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"} {...(SE&&SE.lohn?zk("lohn"):{})}/>
       <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):SE&&(SE.ohne||[]).includes("kraftstoff")?tt("nicht gelesen"):"–"} c={C.amber} {...(SE&&SE.kraftstoff?zk("kraftstoff"):{})}/>
       <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac} {...(SE?zk(ZR):{})}/>
