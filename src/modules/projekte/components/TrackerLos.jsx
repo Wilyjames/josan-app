@@ -232,7 +232,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
             })}
           </tbody>
         </table>
-      </div>
+      </div>{rechnungBezahltAn() && t.ln.some((x) => x.status === "RE offen") && <div className="fns" data-testid="trl-zahlung-wo">{tt("Den Zahlungseingang trägt das LN-Management unter Leistungsnachweise, Abrechnung, Rechnungen ein; er erscheint dann hier.")}</div>}
       {korrAn && korr && (
         <div className="trl-korr" data-testid="trl-korrektur" style={{ border: "1px solid var(--linie)", borderRadius: "var(--r-m, 14px)", background: "var(--flaeche)", padding: "12px 14px", marginTop: 12, minWidth: 0 }}>
           <div className="sec-t" style={{ marginTop: 0 }}>{tt("LN-Zeile korrigieren")}: {korrLn}</div>

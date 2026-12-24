@@ -17,7 +17,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT } from "../../fuhrpark/fotoAnhang.js";
 import { einsatzAusKasten, einsatzProjektLos } from "../einsatzProjekt.js";
 import { useWochenplanProjekte } from "../wochenplanProjekte.js";
-import { nachtragTerrainAn, darfNachweisTerrain, mehrleistungFehler, mehrleistungenDesEinsatzes, MEHRLEISTUNG_FOTOS_MAX, MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
+import { nachtragTerrainAn, darfNachweisTerrain, mehrleistungFehler, mehrleistungenDesEinsatzes, tagDesKastens, MEHRLEISTUNG_FOTOS_MAX, MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx";
 
 const ML_STATUS_WORT = { gemeldet: "gemeldet — wartet auf den Projektmanager", uebernommen: "als Nachtrag erfasst" };
@@ -34,25 +34,25 @@ export default function MehrleistungMelden({ block, d, drole, tt = (x) => x, toa
 }
 
 function MehrleistungKnopf({ block, d, drole, tt, toast }) {
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(false); const [tag, setTag] = useState("");
   return (
     <span data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
       <button type="button" className="wchip" data-anker="kasten.mehrleistung-melden" aria-expanded={offen}
         title={tt("Mehrleistung melden (Menge, Fotos) — der Projektmanager macht daraus einen Nachtrag")}
-        onClick={() => setOffen((o) => !o)}>＋ {tt("Mehrleistung")}</button>
-      {offen && <MehrleistungPanel block={block} d={d} drole={drole} tt={tt} toast={toast} zu={() => setOffen(false)} />}
+        onClick={(e) => { setTag(tagDesKastens(e.currentTarget, d)); setOffen((o) => !o); }}>＋ {tt("Mehrleistung")}</button>
+      {offen && <MehrleistungPanel block={block} d={d} drole={drole} tt={tt} toast={toast} tag={tag || heuteIso()} zu={() => setOffen(false)} />}
     </span>
   );
 }
 
-function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
+function MehrleistungPanel({ block, d, drole, tt, toast, tag, zu }) {
   const einsatz = einsatzAusKasten(block, d);
   const projekte = useWochenplanProjekte();
   const r = projekte ? einsatzProjektLos(einsatz, projekte) : { art: "kein_projekt", projekt: null, los: null };
   const projektId = r.projekt ? r.projekt.id : null;
   const ml = useQuery({ queryKey: MEHRLEISTUNG_QK, queryFn: async () => (await repo()).mehrleistungen(), staleTime: 15000 });
   const nt = useQuery({ queryKey: ["projekte", "nachtraege-terrain"], queryFn: async () => (await projekteRepo()).nachtraege(), staleTime: 15000 });
-  const [form, setForm] = useState({ tag: heuteIso(), menge: "", einheit: "h", beschreibung: "" });
+  const [form, setForm] = useState({ tag, menge: "", einheit: "h", beschreibung: "" });
   const [fotos, setFotos] = useState([]);
   const [laeuft, setLaeuft] = useState(false);
   const crid = useRef(null);
@@ -74,7 +74,7 @@ function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
       melde(m && m.schonVorhanden ? tt("Diese Mehrleistung ist schon gemeldet.")
         : fa.ohneNetz ? "⚠ " + tt("Mehrleistung gemeldet") + " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT)
           : tt("Mehrleistung gemeldet — der Projektmanager wurde benachrichtigt ✓"), fa.ohneNetz ? "warn" : undefined);
-      setForm({ tag: heuteIso(), menge: "", einheit: "h", beschreibung: "" }); setFotos([]);
+      setForm({ tag, menge: "", einheit: "h", beschreibung: "" }); setFotos([]);
       crid.current = null;
     } catch (e) { melde(e.message, "err"); }
     finally { setLaeuft(false); }
