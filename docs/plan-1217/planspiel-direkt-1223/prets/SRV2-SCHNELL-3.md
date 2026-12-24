@@ -225,7 +225,7 @@ Ouverture du Leitwerk par la Geschäftsführung rejouée au banc : 264 demandes,
 
 - À poser : 665000, puis 666000. Les deux sans clé neuve.
 - La liste de `vertretung-pglite` est complète : 723 migrations, dans l'ordre.
-- Voisins : 62 fichiers. 14 rouges au premier passage, les mêmes 14 sur `55c4988151f`. Mon rouge neuf (un ancien banc qui ne connaissait pas 666000) est corrigé ; deux rouges de la base deviennent verts. Un essai de `t18` dépasse ses 20 s, sur la base aussi.
+- Voisins : 62 fichiers. 14 fichiers rouges au premier passage, 13 d'entre eux aussi sur `55c4988151f` ; le 14e (`t18-worker-nacht`) avait dépassé son délai sous charge, vert rejoué. Mon rouge neuf (un ancien banc qui ne connaissait pas 666000) est corrigé ; deux rouges de la base deviennent verts. Un essai de `t18` dépasse ses 20 s, sur la base aussi.
 - **Attention aux retours :** jouer aujourd'hui l'inverse de 651000, 652000 ou 655000 effacerait aussi ce que 149100 et 152100 ont ajouté au même texte. Il faut alors rejouer ces deux-là ensuite.
 
 ## 10. Les demandes coupées après 8 secondes (« Rechnung » des erreurs)
