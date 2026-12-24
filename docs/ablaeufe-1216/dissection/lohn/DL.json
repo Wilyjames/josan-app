@@ -307,7 +307,10 @@
   "src/modules/lohn/tagBezahlt1224.js",
   "src/modules/lohn/krankTagBoden1224.js",
   "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx",
-  "src/modules/lohn/klaerungPerson.js"
+  "src/modules/lohn/klaerungPerson.js",
+  "src/modules/lohn/abrechnungMonat.js",
+  "src/modules/lohn/verlaufTor.js",
+  "src/modules/lohn/zuschlagMonatSchutz.js"
  ],
  "stufen": [
   {
@@ -342,8 +345,8 @@
    7,
    8
   ],
-  "fichiers": 306,
-  "lignes": 55955
+  "fichiers": 309,
+  "lignes": 56107
  },
  "gestes": [
   {
@@ -9763,7 +9766,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9837,7 +9840,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",

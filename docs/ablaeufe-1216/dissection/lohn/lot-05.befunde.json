@@ -861,7 +861,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
@@ -925,7 +925,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "schirm": null,
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
@@ -1757,14 +1757,14 @@
    "beleg": "src/modules/lohn/sonderfall.js:84",
    "schreibt": "state:lohnsonderfall + Verlauf + Glocke ma",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/sonderfall.js:145"
+   "rechtZeile": "src/modules/lohn/sonderfall.js:151"
   },
   {
    "id": "lohn.sonderfallAufheben",
    "beleg": "src/modules/lohn/sonderfall.js:128",
    "schreibt": "state:lohnsonderfall + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/sonderfall.js:145"
+   "rechtZeile": "src/modules/lohn/sonderfall.js:151"
   },
   {
    "id": "lohn.sonderfaelleUmhaengen",
