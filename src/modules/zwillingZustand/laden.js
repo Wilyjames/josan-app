@@ -61,13 +61,14 @@ export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
 
 /** 24.12 : le serveur n'a rien ajouté, rien fermé, et la file lue montre déjà ces constats mot pour mot : la relire n'apprendrait rien. À chaque ouverture, les
  *  assistants redisent les constats de la veille ; chaque fois la file (et derrière elle « Mein Zwilling ») se relisait en entier. Au moindre doute : relire. */
-const HAELT_ER_NICHT = new Set(["menge", "einheit"]);   // zwilling_daten_filtern les laisse tomber : jamais dans la file
+const HAELT_ER = new Set(["ic", "text", "ursache", "baustelle", "sid", "tag", "wochentag", "beginn", "ziel", "anker", "anzahl", "objekte", "person", "stand", "rolle", "typ", "modul", "funktion", "name", "nr", "vertretung", "stunden", "geschaetzt"]);   // la liste de zwilling_daten_filtern (20261213120000) : le reste n'est jamais dans la file
 export function schonInDerDatei(fakten, r, stand = zustandStand()) {
   if (!r || r.neu !== 0 || r.geschlossen !== 0 || !stand || !Array.isArray(stand.roh)) return false;
-  const da = new Map(stand.roh.map((f) => [f.id, f])), tag = (x) => (x ? String(x).slice(0, 10) : null);
+  const da = new Map(stand.roh.map((f) => [f.id, f])), tag = (x) => (x ? String(x).slice(0, 10) : null), meine = [...(stand.ich || []), ...(stand.vertreten || [])];
   return fakten.every((k) => {
     const f = da.get(`assistent:${k.id}`), d = (f && f.daten) || {};
-    return !!f && f.titel === k.titel && tag(f.frist) === tag(k.frist) && f.schwere === k.schwere && Object.entries(k.daten || {}).every(([n, w]) => HAELT_ER_NICHT.has(n) || JSON.stringify(d[n] ?? null) === JSON.stringify(w ?? null));
+    if (!f) return meine.length > 0 && k.inhaber.length > 0 && !k.inhaber.some((p) => meine.includes(p));   // pour d'autres profils : le serveur ne me le montre pas, relu ou non
+    return f.titel === k.titel && tag(f.frist) === tag(k.frist) && f.schwere === k.schwere && Object.entries(k.daten || {}).every(([n, w]) => !HAELT_ER.has(n) || JSON.stringify(d[n] ?? null) === JSON.stringify(w ?? null));
   });
 }
 
