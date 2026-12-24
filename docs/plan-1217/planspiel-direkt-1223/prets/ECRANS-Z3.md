@@ -2,6 +2,8 @@
 
 Comparé dans l'app montée, données inventées : a638160e5ba (clés du 22.12. 08:16) contre b57acb64781 (clés de h96, corrigées par COMPTE-CLES-1224, sans `css:info_unten_1223`). 11 écrans, Geschäftsführung et Fuhrpark, 1440 et 390. Chaque titre, bouton, champ et ligne relevé puis cherché.
 
+**Attention (24.12.)** : la liste des clés du 22.12. utilisée ici était incomplète (654 clés allumées manquaient). Les « avant » sont à refaire avec CLES-AVANT-1222-CORRIGE.tsv ; voir compte4/reprise-1224/Z3.md.
+
 | Écran | Avant | Aujourd'hui | Cause | Remis |
 |---|---|---|---|---|
 | Fahrten je Fahrzeug, 1440 et 390 | tous les véhicules l'un sous l'autre | un seul véhicule visible à la fois, dans une boîte qui défile autour d'autres boîtes qui défilent | listenBox1224.js (24.12.) | 8cba47decc3af36fd9a29602da21254f12c92076 |
