@@ -24,7 +24,8 @@ Au bureau, donc, rien n'a été ajouté : pas touché. Mesuré avec 30 lignes pa
 
 **Troisième lot, PRÊT : `c4/buero-boxen-1224` @ 5f7887e1e10** (sur zug15). 576 vues mesurées à 768, 1024 et 1906, clair et sombre, chaque écran une fois : montants coupés, texte trop pâle et saut du Lohn-Monat corrigés.
 Vu, pas corrigé : Lohn (automatisch) à 1024, « Kommt wieder » n'a que 153 px et les noms y prennent trois lignes (`lohnAutoZiele.css`, A5) ; Leitwerk, la page saute une fois quand les Dienste arrivent (`ReelModi.jsx`, Z1) ; Wochenplan à 1024, la ligne du matériel est coupée dans la carte ; « App installieren » (menu) à 4,27 de contraste, le menu ne se touche pas.
-En cours : les treize autres profils à 768 et 1440.
+**Les treize autres profils à 768 et 1440, clair et sombre : 1 604 vues, fini.** Deux défauts corrigés : `c4/buero-boxen-1224` @ 457000850ad (Team › Anfragen, Mein digitaler Zwilling).
+Reste : fenêtres ouvertes des autres profils à 1906 ; remesurer quand le train est en ligne.
 
 Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), grand monde inventé, 22.12. → fbe13c6ac32 :
 

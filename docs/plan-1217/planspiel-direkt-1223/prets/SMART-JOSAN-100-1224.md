@@ -131,6 +131,7 @@ Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans
 | « Dein Tag » (matin) et « Dein Abend » (dès 16 h) dans la Lage et maintenant chez Josan, avec gestes | la carte oui, les gestes non | FAIT | matin 15 profils, soir 3 | |
 | « Wartet auf morgen » compté dans la même liste | non | FAIT | oui | |
 | Un seul chiffre pour « hilft Josan ? » : « 30 % der Hinweise von Josan führten dazu, dass die Sache erledigt wurde » | les quatre nombres oui, le chiffre non | FAIT ; l'onglet « Heute » compte aussi | aux essais | des semaines de vraies données |
+| Matin de l'Administrator : invitations qui attendent et santé du serveur (sauvegarde, tâches, envois), réglées depuis la Lage | non, trois écrans à ouvrir | FAIT, lot b130274892a (`c4/z0-admin-morgen-1224`) : « Erneut senden » sur place | 390 et 1440 | relancer une tâche du serveur : aucun geste n'existe, l'écran s'ouvre |
 | Rien en haut de l'écran (ordre 556) | oui | inchangé : la Lage garde sa place et sa hauteur | oui | |
 
 ### Par profil : le geste que Josan fait d'une chose qui attend
