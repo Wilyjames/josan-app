@@ -9,7 +9,7 @@
 //  `anwendungPruefen` — Josan n'exécute rien (ausgefuehrt: false). Aucun nom inventé, aucun montant, aucune paie.
 //  PUR (l'heure vient de welt.jetzt).
 // ============================================================
-import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf } from "./echt.js";   // NICHT_GEPRUEFT : avant tout calcul (semaine non lue)
+import { echteDoppelbelegungen, echterVergleich, NICHT_GEPRUEFT, lauf, wocheWaehlen } from "./echt.js";   // NICHT_GEPRUEFT : avant tout calcul (semaine non lue)
 import { v2Lage } from "./lage.js";
 import { antwortRahmen, absichtErkennen, frageTyp } from "../gedaechtnis/assistent.js";
 import { berlinTeile } from "../kern/index.js";
@@ -37,6 +37,12 @@ export function standAusWelt(welt) {
 }
 
 const jetztMin = (welt) => { const j = welt && welt.jetzt; const t = j instanceof Date ? j.getTime() : typeof j === "number" ? j : null; return t == null || Number.isNaN(t) ? null : Math.floor(t / 60000); };
+
+/** Kein Urteil heißt nicht « keine Schicht » : steht jemand im Wochenplan dieser Woche, sagt der Satz es ; gezählt wird hier nichts (dieser Leser kennt woche.js nicht). */
+function ohneUrteil(stand, heute) {
+  const w = wocheWaehlen(stand, heute).week, da = liste(w && w.blocks).some((b) => liste(b && b.pers).some((p) => Object.values((p && p.perDay) || {}).some((d) => d && String(d.gemeldet || "").trim())));
+  return da ? "Für diese Woche hat der Zwilling noch kein Urteil. Die geplanten Schichten stehen im Wochenplan." : "Diese Woche ist keine Schicht geplant.";
+}
 
 /** La réponse au contrat Antwort (+ `rahmen`, le cadre T-D). */
 export function v2Antworten(p = {}, welt = {}) { const a = v2AntwortenRoh(p, welt); return v2SichtKanalAn() ? kanalSicht(a, (welt && welt.leser) || aktuellerLeser(), "assistent") : a; } function v2AntwortenRoh(p = {}, welt = {}) {   // concept:v2_sicht_kanal_1220 : la réponse passe la MÊME règle par chantier (AUS : le même objet) ; AssistentFrage* (épinglé) n'est pas touché : filtre en amont
@@ -74,7 +80,7 @@ export function v2Antworten(p = {}, welt = {}) { const a = v2AntwortenRoh(p, wel
   }
   const kopf = v.length
     ? `Diese Woche: ${v.length} Schichten · ${offen.length} nicht möglich · ${zuBest.length} zu bestätigen · ${doppelt.length} Doppelbelegung${doppelt.length === 1 ? "" : "en"}.`
-    : "Diese Woche ist keine Schicht mit Uhrzeit geplant.";
+    : ohneUrteil(stand, heute);
   const rahmen = antwortRahmen({
     datum: jm, umfang: "Wochenplan dieser Woche", quelle: "Wochenplan, Stammdaten, Verfügbarkeit (gelesen)", rechnung: "V2 personal: gemeinsame Besetzung aller Schichten",
     fehlendeDaten: ungelesen.map((q) => `${q} nicht gelesen`), aktion: { text: "Im Wochenplan ansehen", geste: null },
@@ -82,7 +88,7 @@ export function v2Antworten(p = {}, welt = {}) { const a = v2AntwortenRoh(p, wel
   });
   return kontextMit(mitAnwendung(mitUebung(mitOption({
     gemessen: true, kopf: absicht === "anwendung" ? `${kopf} Ausführen kann ich das nicht: du entscheidest im Wochenplan.` : kopf,
-    zeilen: [...(zeilen.length ? zeilen : [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }]),
+    zeilen: [...(zeilen.length ? zeilen : v.length ? [{ text: "Keine Schicht ist nicht möglich, niemand doppelt eingeplant.", ziel: PLAN }] : []),
       ...(lage.kopf.v1 ? [{ text: lage.kopf.v1, ziel: PLAN, v1: true }] : [])],   // LOT 4f : la réponse V1 (Machbarkeit) à côté
     grenze, ziel: PLAN, rahmen, lage: lage.kopf,
   }, typ, welt), typ, absicht), absicht, typ, { welt, L, ungelesen }), { profil: L.profil || "", erlaubt: v.map((x) => x.baustelle),
