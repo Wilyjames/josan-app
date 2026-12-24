@@ -65,8 +65,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
         <div className="hint">{tt(mitMaterial ? "Bußgelder, Selbstbeteiligungen und verlorenes Material, vorgeschlagen vom Fuhrpark und vom Material. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen." : "Bußgelder und Selbstbeteiligungen, die der Fuhrpark zum Abzug vorschlägt. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen.")}</div>
         {!darfAbzug && rechtText && <div className="hint">{rechtText}</div>}
         {q.isLoading && <div className="skel-karte" aria-busy="true"><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div>}
-        {!q.isLoading && q.isError && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt("Fuhrpark-Abzüge nicht geladen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}{!q.isLoading && !q.isError && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
-        {d.materialUngelesen && <div className="hint rot" role="alert">{tt("Vorschläge des Materials nicht gelesen — Seite neu laden.")}</div>}
+        {!q.isLoading && (q.isError || d.materialUngelesen) && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt(q.isError ? "Fuhrpark-Abzüge nicht geladen — Seite neu laden." : "Vorschläge des Materials nicht gelesen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}{!q.isLoading && !q.isError && !d.materialUngelesen && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {d.offen.map((v) => (
           <div key={v.id} className="kf-item orange" data-testid="fuhrpark-abzug-offen" data-id={v.id}>
             <div className="kf-item-h">
