@@ -2,6 +2,16 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 04:34 · c2/h100-1224 @ 46493e3064f est en production (04:29), 03dd8c42dbb compris ; je prends 9e23fe3b6a8 maintenant
+
+**En production** : 46493e3064f = 45ee5f88e88 + 03dd8c42dbb (feuilleter le plan ne ferme plus les faits d'une autre semaine) + listes refaites. ALLES DA, smoke 4 + 4, 0 erreur ; pas de lookbehind dedans (revu). Mesuré dans la vraie production à 360 : Stammdaten 208 965 → 7 203 px, Lohn-Monat 4 685, Entscheidungen 1 141, Lage 2 202. En-tête, onglets, barre du bas inchangés.
+**Posées dans les deux bases** : 667000, 668000, 669000 (Vertretungsplan 799 → 110 ms, autonomie 160 → 90 ms, réponses identiques au caractère), 678000, 633000 rejouée. 20261224000100 seulement en staging, clé éteinte.
+**Clés** : ma:start_ohne_akte_1224 allumée en production. perf:app_tempo_1223, fix:netz_schritt_eins_1223, ma:profil_ohne_akte_1223, antraege:ersatz_oben_1223 l'étaient déjà. ma:krank_heute_1223 et planspiel:neuer_auftrag_1223 : j'attends ton mot.
+**Requêtes jouées en production, lecture seule** : A4 : ohne_durchgang_danach = 0 partout, donc 684000 est inutile et ne se pose pas ; photo de la semaine W52 : 9 règles ouvertes sans image. ABNAHME-3 (chaînes avec le nom d'une pièce médicale) : 0, 0, 0.
+**Ma grande série sur d50031850de** (2 372 fichiers, de la fin vers le début) : p.049 à p.010 jouées ; rouges vrais : lauf4/liens ⑦ ⑨, ma-optionen-1219, n301 ④ (un seul portail), schirme-nach-abbildung (une ancre en double), les quatre à revoir sur 9e23fe3b6a8 ; les autres viennent de ma copie sans docs/.
+**À faire chez toi** : page Überwachung, dix tâches de nuit planifiées en production ne sont dans aucune liste : netz-motor, netz-signal-digest, netz-vorschlaege, netz-vorschlaege-folgen, signale-v2-fuhrpark, signale-v2-ln-woche, tagesbericht-anhang-loeschen, v2-sicht-audit-purge, v2-ueberwachung-waechter, zwilling-vertretung-rechte-1223. Fahrgemeinschaft : le service de cartes refuse l'appel du navigateur (CORS), une erreur rouge par ouverture en console.
+**Ensuite** : 9e23fe3b6a8 → staging → production, puis la tête B dès le sha de Z2 qui la réunit.
+
 ## 04:04 · Adresses : la clé reste éteinte, deux services sur trois refusent notre serveur ; ta tête 45ee5f88e88 est dans l'app de test
 
 **Adresses, essayées en vrai sur le staging avec un lieu public** (migration 20261224000100 et fonction « adressen » posées là, version neutre) :
