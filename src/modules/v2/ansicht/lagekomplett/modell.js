@@ -34,7 +34,7 @@ const quelleSatz = (g) => /^Quelle nicht gelesen/.test(String(g));
 //  SOUS-LOT 1 · CLASSEMENT — prêt / fragile / bloqué, avec la raison en clair (concept 10.2, 1.2)
 // ============================================================
 export const KLASSEN = Object.freeze([
-  { key: "blockiert", text: "blockiert" },
+  { key: "blockiert", text: "nicht möglich" },
   { key: "fragil", text: "fragil" },
   { key: "bereit", text: "bereit" },
 ]);
@@ -46,9 +46,9 @@ export function klasse(v) {
   const gruende = ARRAY(v.gruende).map(String);
   const offenQ = ungelesen(v);
   if (v.zustand === "nicht_moeglich") {
-    if (fehlend.length) return { key: "blockiert", text: "blockiert", grund: sauber(`Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
+    if (fehlend.length) return { key: "blockiert", text: "nicht möglich", grund: sauber(`Team nicht vollständig: ${fehlend.join(", ")} fehlt`) };
     const g = gruende.find((x) => !nurPersonal(x) && !quelleSatz(x));
-    return { key: "blockiert", text: "blockiert", grund: g ? sauber(g) : "Nicht möglich · Grund nicht gelesen" };
+    return { key: "blockiert", text: "nicht möglich", grund: g ? sauber(g) : "Nicht möglich · Grund nicht gelesen" };
   }
   const punkte = ARRAY(v.einzelpunkte).map(String).filter(Boolean);
   if (v.zustand === "zu_bestaetigen" || punkte.length) {

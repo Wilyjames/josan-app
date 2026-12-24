@@ -32,7 +32,7 @@ export function lageFuenfFragen({ kopf = null, liste = null, glieder = [], hinde
     const geplant = g2 && g2.gemessen ? txt(g2.wert) : "nicht gemessen";
     a.zusichern = { text: ((s) => (typeof art === "string" && art ? `${s}${art}` : ohneQuelle(`${s}Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`)))(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? "Einsatz" : "Einsätze"} · `), quelle: LAGE };
     const teile = (Array.isArray(liste.gruppen) ? liste.gruppen : []).filter((g) => g.gemessen !== false).map((g) => `${g.eintraege.length} ${txt(g.text)}`);
-    if (teile.length) a.zusammen = { text: teile.join(" · "), quelle: LAGE };
+    if (teile.length) a.zusammen = { text: `Einsätze: ${teile.join(" · ")}`, quelle: LAGE };
     a.hindernis = hindernis
       ? { text: [`Baustelle ${txt(hindernis.ort)}`, txt(hindernis.zeit), hindernis.rolleTitel ? `${hindernis.rolleTitel}: ${txt(hindernis.rolle)}` : `Offene Rolle: ${txt(hindernis.rolle)}`, txt(hindernis.frist)].filter(Boolean).join(" · "), quelle: LAGE }
       : { text: "Kein Hindernis in diesem Umfang", quelle: LAGE };

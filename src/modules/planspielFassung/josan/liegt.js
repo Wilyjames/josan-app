@@ -8,6 +8,9 @@ import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
 import { werVon } from '../../zwillingNeu/kern/konto.js'
 import { wortVon } from '../../zwillingNeu/kern/worte.js'
 import { themaForm } from './thema.js'
+import { zahlenVon } from '../../zwillingNeu/kern/bestand.js'
+import { tonVon } from '../../zwillingNeu/kern/ton.js'
+import { spaeterFaelle, zeilenFaelle } from '../../../components/zeilenWorte.js'
 import { rechtOderStandard } from '../../../lib/rechteSpeicher.js'
 import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
@@ -28,15 +31,18 @@ const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_li
 /** Une question sur une sorte (thema.js) : la même liste, seulement ses entrées. */
 export const themaVon = (id, tag = null, profil = null) => (l) => themaForm(id, l, { tag, profil, offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
 
+/** S5, 24.12 : les nombres de la page Lage (smart/lageStand.js), mot pour mot : « 38 Zeilen, 14 dringend · 168 Fälle ». Sans file du Kompass : null, la liste se compte elle-même. */
+export const lageZahlen = (l) => { if (!Array.isArray(l.zeilen)) return null; const z = zahlenVon(l, (e) => tonVon(e) === 'rot'); return !z.offen || !z.faelle ? null : `${zeilenFaelle(z.offen, z.faelle, z.rot)}${spaeterFaelle(z.spaeter)}${z.weitere ? ` · ${Z(z.weitere, 'weiterer Punkt', 'weitere Punkte')}` : ''}` }
+
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {
   // le nombre est celui de la Lage (le bouton y mène) ; « von dir » : ce que ce profil porte (meins), le reste, il le voit seulement
   const n = l.eintraege.length, fremd = l.eintraege.filter((e) => e.meins === false).length, wessen = !fremd ? (n === 1 ? 'von dir' : 'alle von dir') : fremd === n ? 'keine von dir, du siehst sie nur' : `${n - fremd} von dir, ${fremd} bei anderen im Betrieb`, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
-  const nochAb = nochOffen(l)
-  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
+  const nochAb = nochOffen(l), stand = n ? lageZahlen(l) : null
+  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${stand ? `${stand}${fremd === n ? `, ${wessen}` : ''}` : `${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}`}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: n && fremd === n ? 'zwilling_sieht' : 'zwilling_liegt', karte: karte(e) })),
-    ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Wily hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
+    ...[l.hinweis, rest > 0 && stand ? 'Alles Weitere steht in deiner Lage.' : rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Wily hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
       l.nichtGelesen.length ? `Nicht gelesen: ${l.nichtGelesen.join(', ')}.` : '', l.stand && l.stand.text ? punkt(l.stand.text) : ''].filter(Boolean).map((text) => ({ text, grenze: true })),
   ], gesten: gestenVon(l, vorn, n) }
 }
