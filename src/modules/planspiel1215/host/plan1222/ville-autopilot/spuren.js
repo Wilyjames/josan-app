@@ -2,7 +2,7 @@
 //  PLANSPIEL 1222 · K7 — LES TRACES de l'autopilote, sur 28 jours, en une seule forme. PUR (`jetzt` est donné, rien n'est lu ici).
 //  Deux sources déjà lues par le moteur (../motor/lesen.js) :
 //   · netzVerlauf : netz_zwilling_verlauf(28) → aktionen, vorgaenge, vorschlaege (Leitung) ;
-//   · auftraege   : zwilling_auftraege_lesen → les 200 derniers ordres (Büro).
+//   · auftraege   : auftraegeGanz (lib/vernetzung) → les ordres ouverts et terminés, au plus 1000 de chaque (Büro).
 //  Une trace : ce qui a été fait, POURQUOI (l'occasion, puis le niveau), et le RÉSULTAT RELU — un envoi n'est pas un résultat
 //  (concept V2 §14.7). Le résultat vient du Vorgang suivi (netz_motor_vorgaenge), jamais du seul départ.
 //  Jamais repris : entwurf, grund libre et ergebnis d'un ordre (noms ou montants possibles). Lohn : compté, jamais nommé.
@@ -12,9 +12,9 @@ import { offeneNetz, istLohnAuftrag, istLohnNetz } from "../motor/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";
 import { BEREICH } from "../../../../v2/autonomie/zulaessigkeit.js";
 import { SIGNALE } from "../../../../signale1216/signalPlan.js";
+import { istGekuerzt } from "../../../../../lib/vernetzung/auftraegeGanz.js";
 
 export const TAGE = 28;
-export const HOECHSTENS_AUFTRAEGE = 200;   // zwilling_auftraege_lesen : limit 200
 const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
 const SIGNAL_NAME = new Map();
@@ -120,7 +120,7 @@ export function spurenVon(q = {}, { jetzt, bereich = null } = {}) {
   for (const s of alle) if (s.art === "wartet" && (s.faellig || (s.bis != null && s.bis <= jetzt))) { s.vorbei = true; s.grund = "Frist vorbei, noch nicht ausgeführt"; s.weg = s.weg.map((w) => (w.name === "Einspruch" ? { ...w, text: s.bis == null ? "Frist ist vorbei" : `war möglich bis ${zeitDe(s.bis)}`, zustand: "ja" } : w.name === "Ausführung" ? { ...w, text: "noch nicht geschehen" } : w)); }
   const spuren = alle.filter((s) => (bereich == null || s.bereich === bereich) && (LAUFEND.has(s.art) || (s.zeit != null && s.zeit <= jetzt && jetzt - s.zeit <= TAGE * TAG)))
     .sort((a, b) => (b.zeit ?? 0) - (a.zeit ?? 0) || a.id.localeCompare(b.id));   // garde:null-ok tri seulement
-  return { spuren, lohn, gekuerzt: !!A && A.length >= HOECHSTENS_AUFTRAEGE, nichtGelesen };
+  return { spuren, lohn, gekuerzt: istGekuerzt(A), nichtGelesen };
 }
 
 /** Les 28 jours de Berlin, le plus ancien d'abord : { tag, text, getan, korrigiert, fehler }. */

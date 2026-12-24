@@ -217,7 +217,7 @@ import {
   funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { jahresregelFelder, uebertragNachDezember, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
+import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { ANFORDERUNG_TYP, dokumenteAnfordernGesammelt } from "./anforderungSammeln.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -871,7 +871,7 @@ const kv = {
       vorher: heikel ? null : (alt ? (alt.ablaufAm || "—") : null), nachher: heikel ? "Nachweis erfasst" : (neu.ablaufAm || "—"),   // DROITS-FUITES B2 tour 2 : une pièce médicale ne dit au journal ni son échéance ni son type
       details: { mitarbeiterId: neu.mitarbeiterId, ...(heikel ? { medizinisch: true } : { typId: neu.typId }),
         fname: heikel ? null : sensibel.fname,
-        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (q2An()) void anforderungErfuellen(neu, alt, S.maDokumente, { repo: notificationsRepository, spure, heikel }); else { if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository); anforderungErledigen.unterlage(neu, alt, S.maDokumente, notificationsRepository); }   /* Z1 Q2 6.V2 : la pièce ferme ses demandes ouvertes et le dit au Verlauf (AUS : l'appel d'hier) */   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
+        ...(heikel ? { datei: sensibel.fname ? "vorhanden" : "keine" } : {}) } }); if (q2An()) void anforderungErfuellen(neu, alt, S.maDokumente, { repo: notificationsRepository, spure, heikel }); else { if (anforderungErledigtAn()) void anforderungErledigen(neu, alt, notificationsRepository, S.maDokumente); anforderungErledigen.unterlage(neu, alt, S.maDokumente, notificationsRepository); }   /* Z1 Q2 6.V2 : la pièce ferme ses demandes ouvertes et le dit au Verlauf (AUS : l'appel d'hier) */   // nuit 21.11 : la pièce enregistrée solde « Dokument angefordert » chez le Mitarbeiter (anforderungGlocke.js), en tâche de fond
     return gesteFertig(dok, { ...neu, ...sensibel, ...(pruefung ? { pruefung } : {}) });
   },
 
@@ -1379,7 +1379,7 @@ const kv = {
         ...(dokumentId ? { dokumentId } : {}), ...(grund ? { notiz: grund } : {}) } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { angefordert: true, an: maId, typId: tId };
-  },
+  }, /** Mehrere Stücke, EINE Glocke (anforderungSammeln.js). */ async dokumenteAnfordern(o = {}) { return dokumenteAnfordernGesammelt(o, { stand: async () => { const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft(); return S; }, glocken: () => notificationsRepository.meldungenVomTyp([ANFORDERUNG_TYP]).catch(() => []), melde, spure, einzeln: (a) => this.dokumentAnfordern(a), fertig: () => { try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ } } }); },
 
   /** Pose les types standard UNE FOIS. Auparavant, cette méthode cherchait les
    *  noms à chaque montage et recréait donc un standard supprimé ou renommé au
@@ -3509,7 +3509,7 @@ const _verwaltungRepositoryRoh = {
   // n°483 : la demande d'une pièce ne touche PAS les tables (ni document ni
   // type ne changent) — elle sonne et elle trace. Le magasin KV la porte,
   // dans les deux modes.
-  async dokumentAnfordern(args) { return kv.dokumentAnfordern(args); },
+  async dokumentAnfordern(args) { return kv.dokumentAnfordern(args); }, async dokumenteAnfordern(a) { return kv.dokumenteAnfordern(a); },
   async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
   async dokumentTypenDublettenZusammenfuehren() { return kv.dokumentTypenDublettenZusammenfuehren(); },
   async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },

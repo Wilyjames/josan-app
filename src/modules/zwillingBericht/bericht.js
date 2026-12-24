@@ -69,7 +69,7 @@ export function berichtSicht(b) {
   const gruppen = GRUPPEN.map(([k, titel]) => ({ k, titel, zeilen: gleicheZusammen(b[k]) })).filter((g) => g.zeilen.length);
   const fuss = [];
   if (b.nichtGelesen.length) fuss.push(`Nicht gelesen: ${b.nichtGelesen.join(", ")}.`);
-  if (b.gekuerzt) fuss.push("Nur die letzten 200 Aufträge sind gelesen.");
+  if (b.gekuerzt) fuss.push("Die ältesten Aufträge sind nicht gelesen.");
   if (b.lohn) fuss.push("Schritte der Lohnabrechnung sind hier nicht aufgeführt.");
   return { satz, tag: b.tag, gruppen, fuss: fuss.join(" "), zahl: { allein: b.allein.length, nachJa: b.nachJa.length, angekuendigt: b.angekuendigt.length, zurueck: b.zurueck.length, fehler: b.fehler.length } };
 }

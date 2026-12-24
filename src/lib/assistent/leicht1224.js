@@ -32,29 +32,31 @@ const ERSETZEN = [
   [new RegExp(`\\bVerwaltung, Lohn und Leitung bekommen\\b`, "u"), "das Büro bekommt"], [/\bVerwaltung und Lohn entscheiden\b/u, "das Büro entscheidet"],
   [new RegExp(`\\b(?:die|der) ${AMT}(?= bekommt| hat| prüft| trägt| macht| entscheidet)`, "gu"), "das Büro"], [new RegExp(`\\bDie ${AMT}\\b`, "gu"), "Das Büro"],
   [new RegExp(`(\\b(?:an|hat|frag|Frag|dann entscheidet|sagt dir|beantwortet)) die ${AMT}\\b`, "gu"), "$1 das Büro"], [new RegExp(`\\b(?:mit|bei|von|es(?: auch| gleich)?|Sag es|du) der ${AMT}\\b`, "gu"), (m) => m.replace(/der \S+$/u, "dem Büro")],
+  [/^Zuständig: .+$/u, "Das macht das Büro."], [/^Diese Frage ist für dein Profil nicht freigegeben\.$/u, "Das kann ich dir nicht sagen."], [/^„.+“ gehört nicht zu deinem Bereich\.$/u, "Das kann ich dir nicht sagen."], [/^Das darf ich für dich nicht\. Soll ich fragen\?$/u, "Soll ich das Büro fragen?"],
   [/^Den Vorgang im Verlauf eintragen$/u, "Das wird gespeichert"], [/(\d) Std\.(?=\.?$)/u, "$1 Stunden."], [/(\d) Std\./gu, "$1 Stunden"], [/Stunden\.\.$/u, "Stunden."], [/(\d) h\b/gu, "$1 Stunden"],
 ];
 /** Ein Satz in einfachen Worten ; was nicht in der Liste steht, bleibt Wort für Wort. */
 export function leichtText(s) { if (typeof s !== "string") return s; let t = s; for (const [re, neu] of ERSETZEN) t = t.replace(re, neu); return t; }
 
-const GELD = /Wann das Geld kommt/u, WICHTIG = /\b112\b/u, WOCHE = /^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag), \d{2}\.\d{2}\.\d{4}: /u;
+const DU_FAEHRST = /^\p{L}+, (\d{2}\.\d{2}\.\d{4}): du fährst(?:, mit dir [^.]+)?\. (?=\S)/u;
+const GELD = /Wann das Geld kommt/u, WICHTIG = /\b112\b|Pause regelt/u, WOCHE = /^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag), \d{2}\.\d{2}\.\d{4}: /u;
 /** Die Antwort zum Zeigen und Vorlesen : Kopf, höchstens drei Einzelheiten, die Frage, die Knöpfe. */
 export function leichteAntwort(f) {
   if (!f || !Array.isArray(f.saetze) || f.wartet) return f; const kopf = f.saetze.find((s) => s && s.kopf) || f.saetze[0]; if (!kopf) return f;
   const rest = f.saetze.filter((s) => s && s !== kopf), letzte = f.saetze.at(-1), frage = letzte !== kopf && /\?$/u.test(String(letzte.text || "")) ? letzte : null, fakten = rest.filter((s) => s !== frage && !s.grenze), woche = fakten.length <= 7 && fakten.every((s) => WOCHE.test(String(s.text || "")));
   const geld = rest.some((s) => s.grenze && GELD.test(String(s.text || ""))), wichtig = rest.filter((s) => s.grenze && WICHTIG.test(String(s.text || "")));
-  const zeig = (s) => ({ ...s, text: leichtText(s.text), quelleText: "", ...(s.kopf || s.karte ? {} : { block: "leicht", grenze: false }) });
+  const tage = new Set(fakten.map((s) => (DU_FAEHRST.exec(String(s.text || "")) || [])[1])), einTag = /\bDu fährst\b/u.test(kopf.text) && tage.size === 1 && !tage.has(undefined), kurz = (t) => (einTag ? String(t).replace(DU_FAEHRST, "") : t);   // « Heute: Du fährst, mit dir … » stand dreimal da
+  const zeig = (s) => ({ ...s, text: leichtText(s === kopf ? s.text : kurz(s.text)), quelleText: "", ...(s.kopf || s.karte ? {} : { block: "leicht", grenze: false }) });
   return { ...f, herkunft: null, saetze: [geld ? { ...zeig(kopf), text: `Wann dein Geld kommt, steht nicht in der App. ${leichtText(kopf.text)}` } : zeig(kopf), ...(geld ? fakten.filter((s) => /Büro|Lohnbuchhaltung/u.test(String(s.text || ""))) : woche || /brauchst du \d+ Sachen/u.test(kopf.text) ? fakten : fakten.slice(0, 3)).map(zeig), ...wichtig.map(zeig), ...(frage ? [zeig(frage)] : [])] };
 }
 const T0 = (f) => String(((f.saetze || []).find((s) => s && s.kopf) || (f.saetze || [])[0] || {}).text || "");
 /** Niemand in der App des Mitarbeiters braucht « Bekannt sind neun Fragen … KW » : drei Fragen zum Antippen. */
 const FRAGEN = ["Wo arbeite ich morgen?", "Wie viele Stunden habe ich?", "Wann habe ich wieder frei?"];
 const NICHT_VERSTANDEN = Object.freeze({ sprache: "de", art: "refus", ohneWort: true, gesten: [], saetze: [{ text: "Das habe ich nicht verstanden.", kopf: true }, { text: "Sag es bitte mit anderen Worten, oder tippe auf eine Frage.", block: "leicht" }], vorschlaege: FRAGEN.map((t) => ({ text: t, frage: t })) });
-const KURZWORT = /^(?:ja|nein|ok|okay|oui|non|yes|yeah|no|evet|hayır|tak|nie|da|nu|bitte|danke)(?![\p{L}])[^?]{0,20}$/iu;
-/** « Ja » oder der Knopf unter einer leichten Antwort : auch die Karte danach spricht leicht. */
+/** Wer einmal in seiner Sprache oder in gebrochenem Deutsch gefragt hat, bekommt auch die nächsten Antworten dieses Gesprächs leicht : « wann kommt mein geld » nach sechs gebrochenen Sätzen war wieder lang. */
 export function leichtErbt(neu, alt) {
-  if (!Array.isArray(neu) || !Array.isArray(alt)) return neu; const vor = alt.at(-1); if (!vor || !(vor.leichtVor || sprichtLeicht(vor.text))) return neu; const worte = ((vor.f && vor.f.vorschlaege) || []).flatMap((v) => (v ? [v.frage, v.text, v.ersetzen] : [])).filter(Boolean);
-  return neu.map((x) => (!x || x.leichtVor || alt.includes(x) || !(KURZWORT.test(String(x.text || "").trim()) || worte.includes(x.text) || worte.includes(x.satz) || (x.id === vor.id && vor.leichtVor)) ? x : { ...x, leichtVor: true }));
+  if (!Array.isArray(neu) || !Array.isArray(alt)) return neu; const vor = alt.at(-1); if (!vor || !(vor.leichtVor || sprichtLeicht(vor.text))) return neu;
+  return neu.map((x) => (!x || x.leichtVor || alt.includes(x) || (x.id === vor.id && !vor.leichtVor) ? x : { ...x, leichtVor: true }));
 }
 /** Der Eintrag, wie ihn die App des Mitarbeiters zeigt und vorliest ; sonst derselbe Eintrag. */
 export function leichterEintrag(x, an) {

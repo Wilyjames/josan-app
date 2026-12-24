@@ -53,6 +53,19 @@ describe("Büro · une personne, plusieurs comptes", () => {
     expect(r(h(BueroMit1224, { mit: [{ id: "a", name: "Konto A" }, { id: "b", name: "Konto B" }] }))).toContain("Dieselbe Person hat noch 2 Konten, sie fehlen mit: <b>Konto A, Konto B</b>");
     expect(r(h(BueroMit1224, { mit: bueroBild(antwort(), ["k4"]).mitPerson }))).toBe("");
   });
+  it("③b la présentation relue (CSS-BUERO, MA-TELEFON) : quatre comptes en boutons ; plus : la liste de la maison, les choisis dessous ; vide = data-leer", async () => {
+    schalterLeserSetzen(() => AN);
+    const { BueroAnsicht1224 } = await import("../bueroAnsicht1224.jsx");
+    const P = { setWeg: () => {}, um: new Date("2026-12-24T18:56:00Z"), erneut: () => {}, profilName: (p) => p, fristText: (f) => f };
+    const zeig = (konten, weg) => r(h(BueroAnsicht1224, { ...P, konten, weg, bild: bueroBild(antwort(), weg) }));
+    const vier = bueroKonten(antwort()), a4 = zeig(vier, ["k1"]);
+    expect(vier).toHaveLength(4); expect(a4.match(/data-konto=/g)).toHaveLength(4); expect(a4).not.toContain("v2-buero-wer");
+    expect(a4).toContain("Gelesen um 19:56"); expect(a4).toContain("Dieselbe Person hat noch ein Konto, es fehlt mit: <b>Konto Zwei</b>");
+    expect(a4).toContain('data-buero-liste="ohne" data-leer=""><h3>Ohne Empfänger</h3><p>keine</p>');
+    expect(a4).toContain("<h3>Vertretung da · 1</h3>"); expect(a4).toContain("Konto Drei · Kapazität offen");
+    const viele = [...vier, { id: "k5", name: "Konto Fünf" }], a5 = zeig(viele, ["k1"]);
+    expect(a5).toContain("Noch jemand fehlt …"); expect(a5.match(/data-konto=/g)).toHaveLength(1); expect(zeig(viele, [])).not.toContain("data-konto=");
+  });
   it("④ Organisation : personnes et « mit mehreren Funktionen » comptées avec « person » ; sans : nicht gelesen", () => {
     const P = ["einsatzleiter", "teamleiter", "fuhrpark", "chefin"];
     expect(kontenAusBuero(antwort(), P)).toEqual({
