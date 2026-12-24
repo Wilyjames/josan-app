@@ -25,6 +25,27 @@ Sonnette du serveur coupée, autre compte, plus de 8 s : Josan lit lui-même, co
 - **Plus de 5 minutes après la préparation** : la réponse gardée vient en 0,5 à 2,1 s avec son heure, la fraîche en 6 s environ.
 - Le serveur ne peut pas calculer la ville à la place de l'appareil : le moteur est du code de l'app.
 
+## Suite du lot : 526d1b344cb4f3dda8ccf5366ae1355b65de282a (même branche, même clé)
+Un compte sans lecture gardée : la ville se prépare 5 s après l'ouverture (au lieu de 12), avant « Mein Überblick ». Josan et le moteur lisent ensemble si le moteur tarde ; le premier arrivé répond.
+| Compte vierge, app rechargée, une mesure par case | clé éteinte | clé allumée |
+|---|---|---|
+| Ville prête, après l'ouverture (trois fois) | 20,8 à 22,0 s | 15,0 à 16,4 s |
+| Écran bloqué, total des 20 premières secondes (trois fois) | 3,4 à 5,0 s | 4,1 à 4,5 s |
+| Question dès que le champ est là | 7,4 s | 6,9 s |
+| Question 4 s après | 5,5 s | **7,7 s, plus lent** |
+| Question 9 s après | 8,0 s | 4,4 s |
+
+La question posée pendant que la ville se prépare peut donc attendre 2 s de plus, une seule fois par compte.
+
+## Josan partout (toutes les autres questions), sur zug15-stand-1405
+| Qui | Question dès que le champ est là | Les suivantes |
+|---|---|---|
+| Geschäftsführung, Einsatzleitung, Lohn, Teamleitung, Verwaltung, 1440 | 1,0 à 1,7 s | 0,1 à 1,1 s |
+| Lohn, « is die abrechnung für dezember fertig », app calme | 1,6 s | |
+| Mitarbeiter, 360, processeur quatre fois plus lent, 120 ms par aller-retour | 0,5 s | 0,2 à 0,4 s |
+
+But de 2 s tenu. Une question demande 2 à 5 lectures ; les 20 à 60 autres comptées pendant ce temps sont le travail de fond de l'app après l'ouverture, elles partent aussi sans question. Sur ce téléphone lent, le champ de Josan n'est là que 7,8 s après l'ouverture : c'est le démarrage de l'app. `scripts/srv2-schnell/josan-tempo.mjs` et `josan-voraus.mjs`.
+
 ## Coût
 Une lecture de la ville par session de bureau quand la lecture gardée a plus de 30 minutes. En face, une relecture complète de moins par question posée dans les 5 minutes.
 

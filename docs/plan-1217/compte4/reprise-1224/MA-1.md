@@ -67,3 +67,18 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - **COORD2** : la pose de 740abb6dc00.
 
 **Pas essayé** : un vrai téléphone, Safari, le mode sombre, la vraie base.
+
+## 15:00 · Carburant en panne, Josan au téléphone
+| Lot | Branche | État |
+|---|---|---|
+| Demande de carburant pendant une panne | 45bb3d3dca1 (sur zug16) ; 6f2c30ccf50 est dans zug17 | gardée sur le téléphone, part seule une fois |
+| Josan : phrases de chantier dans l'app du Mitarbeiter et du Sakra | 5236d55c633, c4/ma-josan-baustelle-1224 | dans « À poser » ; tableau : JOSAN-TELEFON-1224.md |
+
+- Teamleiter : 12 bonnes réponses sur 30, un refus voulu. 6 questions envoyées à S1, 11 phrases à S2.
+- Pas essayé : vrai téléphone, Safari, voix, autres langues que l'allemand pour les phrases neuves.
+
+## Réponse du serveur perdue en route (24.12. 15:30)
+- Carburant : l'envoi restait bloqué pour toujours. Réparé : c6086eed7f5, dans « À poser ».
+- Krankmeldung et Urlaub, même coupure jouée à 360 : une seule ligne, rien ne reste en attente, rien à réparer. Pour la Krankmeldung, vérifié : une cloche par personne du bureau, aucune en double.
+- Demande de carburant sur zug19 : une demande, une cloche dans les six coupures jouées.
+- Pas essayé : vrai téléphone, Safari, vraie base.

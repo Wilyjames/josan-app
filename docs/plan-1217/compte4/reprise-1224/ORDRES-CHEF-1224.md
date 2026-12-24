@@ -1,0 +1,32 @@
+
+### 24.12., 14:32 · le CSS des jumeaux numériques (mot pour mot)
+« Le CSS des jumeaux numériques doit être retravaillé en profondeur. Parce que là maintenant, c'est vrai qu'il montre toutes les potentialités et toutes les options, mais il est un peu très encombré. Et il n'est pas encore vraiment premium comme je le veux. Il doit être réorganisé et retravaillé en profondeur. Je parle du CSS. Le CSS de la ville, des options, des boutons, doit être retravaillé en profondeur. Il doit montrer toutes les capacités, mais ne pas être très encombrant comme il est là maintenant. Là maintenant, il montre trop d'informations en einmal. Et c'est difficile de pouvoir s'orienter. Ça doit être très intuitif. Ça doit avoir les fonctionnalités ou les caractéristiques d'un jumeau numérique le plus développé dans le monde. »
+
+## 24.12., 14:36 : audit et correction du serveur en profondeur
+Mot pour mot : « Tu dois faire un audit du serveur. Je ne sais pas si ça a déjà été fait, mais le serveur doit être corrigé en profondeur. La rapidité, la flexibilité, la sécurité, tout doit être corrigé en profondeur. En ce qui concerne le serveur. »
+
+## 24.12., 14:38 : personne sans travail
+« Partager ce boulot entre tes fenêtres. Quand une fenêtre a fini, tu lui donnes le nouveau boulot. Une fenêtre ne doit pas rester sans boulot. Tu dois te synchroniser avec toutes tes fenêtres au moins chaque 5 minutes et leur donner la prochaine marche à suivre s'il n'y a plus de travail ou s'il y a une question. Chaque 5 ou 10 minutes selon toi. »
+
+## 24.12., 14:43 : regarder la production, corriger les erreurs
+« Corrige ca.. également accès au compte test à la production. Tu dois savoir de temps en temps comment la production se comporte. Tu ne peux pas laisser les erreurs comme ça filer. C'est pas normal. Corrige toutes les erreurs. » (avec une capture de l'écran de démarrage ; « C'est pas bloqué. C'est le texte là que je veux que tu lises. »)
+
+## 24.12., vers 14:40 : la bande du haut se cache quand la ville est ouverte (dit directement à JUMEAU-1)
+Mot pour mot : « Quand le zwilling est ouvert l entete doiz automatiquement se ausblenden..qur ca soit en vollbild ou pas » (avec une capture du téléphone où la rangée « Mein Überblick · Digitaler Zwilling · Zwilling-Steuerung » est entourée). Recopié par JUMEAU-1 ; l'heure est celle que COORD a notée. Fait dans c4/jumeau1-1224 @ b5f9723e191 (une règle dans `gemeinsam/zentraleBand.css`).
+
+## 24.12., vers 15:17 (question du Chef, mot pour mot)
+> « U as integrer tt le smart ds le josan assistant xomme je te l aidemander? » « Quel est ton concept? »
+Répondu : pas encore tout. Concept = une seule tête (V5) : Smart réfléchit, Josan parle et agit, le Zwilling montre et joue, une seule liste pour les trois. Reste dehors : « Heute » de Josan sur la liste commune (Z0), Urlaub/Personal après « Ja » (A6), voix mesurée (FONCTIONS-2), phrases libres (S1), groupes et traduction (S2). Ces lots passent en premier.
+
+## 24.12., vers 15:40 (mot pour mot)
+> « Par rapport à voici tes beste planning fur die woche comment tu fais ça? Parce que il faille peut-être avoir une option de telle en sorte que ça lui soit proposé avant qu'il n'appuie sur plan senden. »
+
+> « Tout le concept SMART en profondeur doit être programmé et Josan Assistant doit être capable de faire les off-trigger. Tous les off-trigger et tous les gestes, qui doit être capable de faire tout ce qu'il devrait normalement faire parce qu'il y a tellement de choses qu'il doit faire dont c'est écrit nicht gelesen. Ça doit être corrigé urgemment. »
+(« off-trigger » = Aufträge.) → F/NICHT-GELESEN-1224.md, urgent, avant tout le reste.
+
+## 24.12., vers 15:45 (mot pour mot)
+> « Je t'ai demandé depuis quel est le concept. Quel est le concept d'intégration du smart avec le digital zwilling? Donne-moi le concept que je t'ai demandé. »
+Donné dans la fenêtre : Zwilling = copie vivante, Smart = réflexion, Josan = voix et main ; voir, comprendre, prévoir, proposer, décider, exécuter, apprendre ; un seul calcul, une seule liste, un seul chemin pour agir.
+
+> « Quand tu ajoutes un écran, tu dois faire attention au CSS. C'est obligatoire. Ce ne sont que des écrans premium qui doivent être à la production. »
+**Pour toutes les fenêtres** : un lot qui ajoute ou change un écran est livré avec ses images (1440 et 390, clair et sombre, avant et après). CSS-BUERO regarde le bureau, MA-TELEFON le téléphone. Pas premium : refait avant d'être allumé. Les couleurs, tailles, espaces et boîtes de la maison, rien d'inventé ; entête, menu, navigation, droits : pas touchés.

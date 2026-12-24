@@ -1,0 +1,162 @@
+# Audit du serveur, 24.12.2026, 14:45 (COORD)
+
+Ordre du Chef, 14:36 : « Tu dois faire un audit du serveur. […] le serveur doit être corrigé en profondeur. La rapidité, la flexibilité, la sécurité, tout doit être corrigé en profondeur. »
+Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une partie est déjà corrigée (h9x à h18x). Le 24.12. presque personne ne travaille : la charge d'un jour normal se mesure au banc, puis lundi en production.
+
+## Ce qui est bon (ne pas refaire)
+- 649 tables sur 649 avec RLS. Aucune table lisible ni écrivable sans compte. Aucune politique d'écriture `true`.
+- 2 893 fonctions SECURITY DEFINER, toutes avec un `search_path` figé. Une seule appelable sans compte : `konto_vor_anfrage` (le contrôle avant chaque demande, voulu).
+- Les quatre vues sans `security_invoker` : trois filtrent par `authorize()` ou par la personne, la quatrième n'est pas lisible par les comptes.
+- Trois dépôts de fichiers, tous privés. En-têtes du site : CSP, HSTS, X-Frame DENY, nosniff. Brotli actif, 92 ms jusqu'au premier octet.
+- 68 tâches automatiques, 7 042 passages en 24 h, 0 échec. Cache 100 %. 2 interblocages en deux mois.
+
+## Ce qui est à corriger
+| N° | Mesure | Part de |
+|---|---|---|
+| V1 | Temps réel : 7,8 millions de lectures du journal WAL, 9 ms chacune, 73 800 s. Le plus gros poste du serveur. Publiées : `app_state_signal`, `role_permissions` | SRV2 |
+| V2 | Lectures lentes : `netz_zwilling_verlauf` 3,3 s, `dokument_version_archivieren` 3,5 s, `netz_eskalation_lesen` 2,5 s, `dokumente_ketten_der_ids` 1,2 s, `zwilling_regler_lesen` 1,0 s, `zwilling_mein_zwilling_spiegeln` 0,7 s, `dokument_setzen` 0,6 s, `tagesbericht_vertretungsplan` 0,6 s, `planspiel_buendel_lesen_1223` 0,6 s, `app_state_eigen_schreiben` 0,6 s | SRV2 |
+| V3 | Droits relus sans cesse : `role_permissions` 6,3 millions de parcours entiers (4,9 milliards de lignes), `profiles` 5,7 millions, `app_state_lesematrix` 7,1 millions, `dokument_typen` 3,2 millions ; `konto_vor_anfrage` 2 à 3 ms à chaque demande (1,4 million) | Z1 |
+| V4 | `kv_zeilen_lesen` 103 ms, `kv_tabellen_lesen` 148 ms, `app_state_eigen_viele_lesen` 160 ms, `app_state_eigen_lesen` 122 ms, pointes à 8 s ; 433 Go de fichiers temporaires (tris hors mémoire) | Z1 |
+| F1 | 1,4 million de transactions annulées sur 17,4 (8 %) : quelles demandes sont refusées ou coupées à 8 s, et que voit la personne | Z3 |
+| F2 | Panne, réseau lent, coupure pendant une écriture, deux appareils : rien de perdu, l'app reprend seule | Z3 |
+| F3 | 11 fonctions Edge sur 12 sans délai maximum vers l'extérieur | MA-2 |
+| S1 | 969 fonctions SECURITY DEFINER appelables par tout compte ; 275 sans contrôle visible dans leur texte. Les jouer une par une avec un compte Mitarbeiter | K7 |
+| S2 | Les 12 fonctions Edge : qui peut appeler, essais répétés, entrées fausses, erreurs qui en disent trop ; `lexoffice-tankbeleg` répond à toute origine (`*`) | MA-2 |
+| S3 | Paquets avec une faille connue (`npm audit`), Cloudflare, réglages des comptes | COORD |
+| G1 | Sauvegarde : restaurer pour de vrai dans une base vide, chronométrer, compter | A4 |
+| F4 | Tâches automatiques : le serveur rejoue lui-même ce qui rate ou s'arrête | Z0 |
+
+## Règles pour toutes
+1. Mesurer avant et après, au banc PostgreSQL 17 (`scripts/srv2-schnell/`), sur un monde de taille réelle. Écrire les deux chiffres ici.
+2. Mêmes réponses à l'octet près, prouvé par tirage au sort, comme dans C2-VITESSE-SERVEUR.
+3. Les droits des personnes ne changent pas : ni la matrice, ni ce que l'app permet à un rôle. Une porte par laquelle un compte lit ce que l'écran lui refuse déjà est une faille : elle se ferme. Un cas où l'on hésite entre les deux : l'écrire ici, COORD le dit au Chef.
+4. Migration + inverse + contrôle avant et après. Numéros : MIGRATION-NUMMERN-1224.md. Personne ne pose : COORD pose, test puis production.
+5. Une faille trouvée : pas de recette d'attaque sur le bus, seulement le nom de la fonction et la correction.
+6. Lots petits, rendus un par un, dès qu'ils sont verts.
+
+## Résultats
+(chaque fenêtre ajoute ses lignes ici)
+
+**K7 · S1 (24.12, après-midi)** — banc `scripts/k7-s1/` sur la branche `c4/k7-s1-securite-1224` (PGlite, monde inventé, clés de la production, les 15 portes fermées).
+- 969 fonctions jouées avec Mitarbeiter, Teamleiter et compte bloqué. Compte bloqué : 969 refus, rien lu, rien écrit.
+- Mitarbeiter : 6 écritures, toutes prévues ; sa paie et son accident seulement. Historique, cloche, documents, paie d'autrui : refusés ou vides.
+- Teamleiter : 18 écritures, chacune couverte par un de ses droits ou par son propre compte. Il reçoit les taux de salaire : prévu (`lohn:teamleiter_lesen`, lecture seule).
+- **Faille confirmée : aucune. Migration : aucune.**
+- Limite honnête : les arguments sont génériques. 52 fonctions les refusent avant la fin pour les deux comptes ; leurs contrôles d'accès (membre du chat, droit) ont été relus dans le texte, pas joués avec un vrai contenu d'autrui.
+- **Un cas à trancher (COORD → Chef)** : `verlauf_anhaengen` laisse un Mitarbeiter ajouter à l'historique une ligne d'un domaine qui n'est pas le sien (paie, par exemple). La ligne porte toujours son propre nom : il ne peut signer pour personne. Fermer demanderait de lister les domaines que l'app Mitarbeiter écrit.
+
+**K7 · S1, suite (24.12)** — scripts sur `c4/k7-s1-securite-1224` @ 0b78fa7098a. Aucune correction, donc aucune migration.
+- **Les 52 fonctions** : jouées avec de vrais contenus d'autrui (chats, rendez-vous, sondages, relais, Leistungsnachweis, Tankbeleg, « écrire sa part ») ou leur contrôle relu dans le texte pour celles qui n'écrivent que chez l'appelant. Rien lu ni changé chez un autre. Les groupes de chat : refus à l'entrée (pas membre) ; le faux message de groupe n'a pas pu être posé.
+- **Politiques de lignes, 318 tables** (une ligne d'une autre personne posée dans 305 ; les autres sont des tranches d'`event_log`, même politique que la table) : compte bloqué 0 lecture, 0 écriture. Mitarbeiter : 0 écriture ; lit 10 tables communes (affichage, objectifs sans rôle, règles, droits, vitrine). Teamleiter : ses lectures, changements et effacements passent tous par un droit qu'il a.
+- **`kv-dateien` et `tagesbericht-anhang`** (schéma storage posé en petit sur le banc, politiques des migrations) : bloqué tout refusé ; Mitarbeiter ne lit que les photos, n'écrit rien ; Teamleiter : pièce médicale et bulletin de paie refusés, pièce jointe d'un Tagesbericht refusée, change une photo de fiche (droit `mitarbeiter.write`).
+- **Historique, Mitarbeiter** : son écran ne montre aucun historique et il n'en lit rien. Y ajouter une ligne est un droit donné exprès (l'app écrit ses gestes, dont une ligne « paie » à la correction après clôture), toujours sous son nom : pas de correction sans que le Chef le demande.
+- **Remarque, pas une faille d'écran** : les tables `berichte`, `bericht_anlagen`, `bericht_kennzahlen` se changent et s'effacent avec le seul droit de lecture `berichte.select`. L'app range les rapports ailleurs (magasin KV) et la table est vide au banc. À compter en production : si elle est vide, rien ne presse.
+
+**MA-2 · S2 et F3 (24.12, 15:20)** — les douze fonctions Edge, branche `c4/edge-audit-1224` @ 5116cda595c, sur zug17-stand-1440. Migration 20261224005000 et son inverse.
+
+| Mesure (code livré, joué au banc) | Avant | Après |
+|---|---|---|
+| Fonctions sans délai maximum vers la base ou la connexion | 12 sur 12 | 0 ; 30 s au plus, réponse comprise |
+| Lecture perdue en route | erreur tout de suite | une reprise, puis l'erreur ; une écriture n'est jamais rejouée |
+| Fonctions qui lisent une demande de taille illimitée | 11 | 0 ; refus propre (413), sauf « pruefen » de lexoffice : 401 |
+| Origines acceptées par `lexoffice-tankbeleg` | toutes | celles de l'app, comme les autres |
+| Fonctions appelées par une personne sans frein | 3 (`ln-mail`, `backfill`, `lexoffice-tankbeleg`) | 0 |
+| Texte interne de la base rendu à l'appelant | 1 (`ks-schaetz-waechter`) | 0 |
+| « Erneut senden » déclenché deux fois | deux mails | un mail |
+
+- **Qui peut appeler** : `notify` et `kartenlink`, tout compte actif ; `assistent-ki`, le droit de l'assistant ou un Mitarbeiter ; `admin-accounts`, `konfig`, `backfill`, la direction (l'invitation aussi à la Verwaltung) ; `ln-mail`, le droit d'envoyer les LN, ou le serveur ; `lexoffice-tankbeleg`, le serveur, et la recherche avant l'accord pour le Kraftstoff-Manager ou la direction ; les quatre autres, le serveur seul. Aucun droit changé.
+- **Compte bloqué** : refusé (403) par les sept fonctions du navigateur, joué ; `lexoffice-tankbeleg` le refuse par la base (lu dans le texte, joué avec un compte sans droit).
+- **Freins** : `ln-mail` 200 et `backfill` 60 appels par compte en dix minutes, `lexoffice-tankbeleg` 120 recherches par minute. Le passage automatique n'est jamais freiné.
+- **Le dehors** : Microsoft, Lexware (lecture), carte et KI : une reprise dans un délai borné. Un mail et un envoi vers Lexware : jamais rejoués.
+- **Pas fait ici** : aucune fonction n'est déployée, donc rien n'est mesuré en production. Rien n'est parti vers Lexoffice, aucun mail, aucune clé lue.
+- Banc : `src/__tests__/ma2-edge-1224/`, 38 essais ; joués sur l'ancien code, 19 des 33 essais des fonctions sont rouges.
+
+**SRV2 · V1, le temps réel (24.12.)** — le poste le plus gros du cumul, mais pas d'aujourd'hui.
+- Ce que c'est : le service de Supabase interroge lui-même le journal tant qu'un appareil écoute. Rien dans notre code ne l'appelle. Deux tables publiées, `app_state_signal` et `role_permissions` ; les autres sont sorties les 3 et 5.11.
+- Ce que cela coûte aujourd'hui : entre deux lectures de production du 24.12. (05:22 et 05:33), 830 interrogations, environ 6 s sur 652 s : **environ 1 % d'un cœur**. C'était tôt le matin : un jour normal reste à lire. Les 73 800 s s'étalent sur 63 jours, dont le plus gros avant novembre.
+- Supprimer l'interrogation demanderait de faire passer les deux tables par des messages directs, donc de vérifier le droit de chaque compte autrement. Pour 1 % d'un cœur, je ne le propose pas.
+- Ce qui se corrige : chaque interrogation relit tout le journal, donc chaque écriture inutile la rend plus chère. Lot `20261224004700` ci-dessous.
+- Lecture de contrôle pour COORD : `prets/SRV2-AUDIT-lecture.sql` (lecture seule). Une fois maintenant, une fois lundi vers 11 h.
+
+**SRV2 · V2, les dix fonctions (24.12.)** — les moyennes du tableau sont celles de 63 jours. Mesuré ce matin en production (sonde annulée), et cet après-midi au banc PostgreSQL 17 avec 2,5 Mo de documents, 1,5 Mo de messages, 160 pas d'Abläufe.
+| Fonction | Tableau | Aujourd'hui | Reste à faire |
+|---|---|---|---|
+| `netz_zwilling_verlauf` | 3,3 s | 240 à 296 ms en production | rien : 623000 à 642000 en service |
+| `dokument_version_archivieren` | 3,5 s | 620 ms au banc, non remesuré en production | tourne sans que l'écran attende depuis le 16.12., environ six fois par jour ; je ne la refais pas maintenant |
+| `netz_eskalation_lesen` | 2,5 s | 17 à 21 ms en production | rien : 652000 |
+| `dokumente_ketten_der_ids` | 1,2 s | 4 à 6 ms au banc | rien |
+| `zwilling_regler_lesen` | 1,0 s | 73 à 89 ms en production | rien : 643000 |
+| `zwilling_mein_zwilling_spiegeln` | 0,7 s | banc : 80 → 32 ms avec 30 pas, 267 → 60 avec 160 | lots `20261224004800` et `20261224004900` |
+| `dokument_setzen` | 0,6 s | 42 à 56 ms au banc | rien |
+| `tagesbericht_vertretungsplan` | 0,6 s | 21 à 25 ms en production (59 sur quatre semaines) | rien : 668000 |
+| `planspiel_buendel_lesen_1223` | 0,6 s | somme des lectures qu'elle regroupe (vingt au plus) | rien à elle seule |
+| `app_state_eigen_schreiben` | 0,6 s | envoyer un message, banc : 385 → 305 ms | lot `20261224004600` |
+
+En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
+Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
+
+**A4 · G1, la sauvegarde (24.12., 15:45)** — banc PostgreSQL 17, monde inventé de taille réelle : 635 tables, 346 000 lignes, 483 Mo, dont 309 000 lignes de journal sur six mois. Photo de nuit prise comme la vraie, base vidée, remise avec les outils livrés, puis empreinte de chaque table avant et après. Lot `20261224005900`, 45a956b67c4ef3424b9e4dffaac91b8cf80b87dd.
+| Essai | Avant | Après |
+|---|---|---|
+| **A. Données perdues, la base existe** : les tables | « Diese Rolle darf keine Tabellen wiederherstellen » : le mode d'emploi disait les tables d'abord, mais les droits sont perdus eux aussi | un seul fichier, `scripts/sicherung/notfall-innen.sql` : **6,6 s** |
+| A : comptes, droits, réglages | dans la photo, mais aucun outil pour les remettre | 84 tables remises, égales à la photo |
+| A : copies par ligne de l'ancien magasin (`kv_zeilen`) | vides après la remise | 1 337 lignes sur 1 337, égales à l'octet |
+| A : « geändert am / von » | changé par les déclencheurs pendant la remise | ramené à la photo |
+| **B. Base entière perdue** : la copie extérieure | **la nuit échoue** dès que le journal couvre plusieurs mois (« 309171 Zeilen gelesen, Plan 309290 ») | nuit 40 s, copie chiffrée 76 Mo, SQL écrit en 4 s, remise en **19 s** |
+| B : compteurs | 2 compteurs repartaient de 1 | tous égaux |
+| B : tables du schéma `archiv` | dans aucune copie | dans la copie |
+| **La photo rate ou grossit trop** : qui est averti | **personne** ; une table trop grosse (budget 256 Mo) était seulement notée dans la photo | une Glocke par jour, à 04:47 UTC, aux comptes qui portent `config.write` (Administrator, Geschäftsführung) |
+
+Comparé un par un, égal après remise : Stammdaten, LN, Projekte, Lohn, Dokumente et fichiers de l'ancien magasin (423 clés sur 423), profils, droits, réglages. En B, 699 tables et compteurs comparés, 6 différents : les comptes de connexion, les secrets de `vault` et les quatre tables de photos.
+
+Ce qui avertit, essayé un par un : photo absente, table trop grosse, ancien magasin en erreur, réglages en erreur, table remplie sans classe, copie extérieure arrêtée. Photo entière : aucun avis.
+
+**Ce qui ne revient toujours pas :**
+1. **La copie extérieure n'est pas branchée.** Les photos de nuit vivent dans la même base : si la base entière est perdue, il ne reste que la sauvegarde de Supabase, que je n'ai ni lue ni essayée. Le Worker est prêt, il manque le geste du Chef (`docs/sicherung/INSTALLATION-SIMPLE.md`, environ 15 min, abonnement Cloudflare payant).
+2. Les fichiers de Storage ne sont dans aucune copie. D'après le compte de COORD2, chacun existe aussi dans l'ancien magasin, donc rien ne manque aujourd'hui. `dateien:zeiger_1223` doit rester éteinte tant que Storage n'a pas sa copie.
+3. Les comptes de connexion : `scripts/sicherung/konten-zurueck.sql` les recrée avec le même id, sans mot de passe (« Passwort vergessen »). Essayé au banc seulement, **pas sur un vrai Supabase** : à jouer d'abord sur le staging.
+4. En A, le journal d'avant : exprès hors de la photo de nuit, il n'est que dans la copie extérieure.
+
+Droits : empreinte des droits, tables et politiques identique avant, après et après le retour. Limite honnête : monde inventé, rien n'a été lu ni rejoué en production.
+
+## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
+Sécurité : 649/649 tables fermées par RLS. Restent :
+- **S4 (K7)** : 38 fonctions sans `search_path` fixe (`function_search_path_mutable`) → une migration qui le fixe sans changer les corps. 3 vues qui lisent avec les droits du propriétaire (filtrées par `authorize`) → prouver ou passer en `security_invoker`.
+- Réglages du compte Supabase (pas dans une migration) : code de connexion valable plus d'une heure ; contrôle des mots de passe volés éteint. K7 écrit le geste exact.
+Vitesse :
+- **V5 (Z1)** : les lectures lentes mesurées sur 24 h, dans l'ordre du temps total : `verlauf_seite_brut` (6 430 × 322 ms), `app_state` (17 910 × 97), `kv_zeilen_lesen` (10 108 × 141), `plan_wochen_lesen` (2 276 × 376), `planspiel_buendel_lesen_1223` (989 × 669, 95 % à 2,6 s), `oeffnung_buendel_lesen` (203 × 1,8 s), `planspiel_lese_sicht_1223` (312 × 1,1 s), `netz_zwilling_verlauf` (159 × 1,5 s, 95 % à 4,8 s).
+- **V6 (SRV2)** : 305 clés étrangères sans index (n'indexer que celles qui servent à une lecture ou à un effacement), 418 index jamais utilisés (5 Mo : sans urgence), 144 tables avec plusieurs politiques pour la même action, 15 tables sans clé primaire, 3 politiques de `realtime.messages` qui recalculent le compte à chaque ligne.
+Détail : R/Z3-LECTURE-F1.txt, partie 3.
+
+**Z1 · V3, les droits (24.12.)** — `c4/z1-serveur-rechte-1224` @ 87a9947d6c5. Migrations 20261224005200 et 005300. Banc PostgreSQL 17, 1 253 vraies demandes de l'app rejouées (direction, Einsatzleiter, Lohn, Mitarbeiter).
+- L'appel par ligne n'était pas dans les politiques : 465 utilisent `authorize`, toutes avec « (select …) ». Il était dans `hat_recht_fuer`, qui relisait les rôles de la personne pour chaque ligne de `role_permissions`, et dans `app_state_ma_sitzung`, qui parcourait la table entière pour un Mitarbeiter.
+
+| Mesure | Avant | Après |
+|---|---|---|
+| Temps des droits, 1 253 demandes | 2 553 ms | 1 106 ms |
+| Juger une clé (`app_state_lesbar`) | 0,63 ms | 0,30 ms |
+| Lectures des rôles d'une personne | 2 172 | 895 |
+| 20 clés de `app_state`, direction | 7,4 ms | 3,2 ms |
+| `kv_tabellen_lesen`, 20 clés, direction | 16,1 ms | 10,4 ms |
+| `kv_zeilen_lesen`, 20 clés, Einsatzleiter | 22,8 ms | 16,2 ms |
+
+- Mêmes droits : 24 tours au sort (rôles, profils, portes, réglages, remplacements, droits changés, aussi par une autre connexion au milieu de la lecture), 19 sessions, 3 525 comparaisons, 0 différence.
+- **`konto_vor_anfrage`** : 0,14 ms à chaud, 2,5 ms sur une connexion neuve. Les 2 à 3 ms de la production sont donc la première demande de chaque connexion, pas la fonction : rien à y gagner.
+- Le nombre de parcours de `app_state_lesematrix` et `profiles` baissera peu : ces tables tiennent dans une page, PostgreSQL les parcourt parce que c'est le plus court. Le compteur est grand, le coût ne l'est pas.
+
+**Z1 · V4, première part (24.12.)** — migration 20261224005400, même sha.
+- Au banc, les fichiers temporaires viennent du **résultat** d'une lecture plus grande que la mémoire de travail : 8,3 Mo écrits à chaque lecture de `state:dokumente`. Après : 0 fichier, 122 → 116 ms pour la direction, 137 → 110 pour Lohn. En production, à confirmer par la lecture n° 11 (`compte4/reprise-1224/Z1-LECTURE-11.sql`).
+
+**Z1 · V5, l'historique (24.12.)** — `c4/z1-serveur-verlauf-1224` @ 7f8e7e0d863. Migration 20261224006000 et une ligne dans l'app.
+- La direction reçoit une page par l'index de l'heure : 9 ms. Pour les autres profils, la base jugeait toutes leurs lignes de la période avant d'en garder 500. Maintenant la page se remplit de la plus récente à la plus ancienne et s'arrête quand elle est pleine. `verlauf_seite`, inchangée, juge seule chaque ligne.
+
+| Banc, 40 000 lignes, page de 500 | Avant | Après |
+|---|---|---|
+| 14 jours, Einsatzleiter | 167 ms | 29 ms |
+| 14 jours, Projektmanager | 151 ms | 36 ms |
+| 14 jours, somme de 14 profils | 1 516 ms | 414 ms |
+| Domaine « plan », somme de 14 profils | 1 326 ms | 383 ms |
+
+- **Ce que dit la lecture n° 11** (différence entre le 23.12. 10:06 et le 24.12. 15:06, temps dans la base) : `kv_tabellen_lesen` 142 ms, `app_state_eigen_viele_lesen` 153 ms, `kv_zeilen_lesen` 46 ms, `app_state` par lot 45 ms, `app_state_eigen_lesen` 24 ms. Les 322 ms d'une page d'historique mesurés à l'accès comprennent l'attente et le transport : dans la base, la même page prend 16 à 60 ms pour la direction. Suite : `kv_tabellen_lesen`.
+- Essayé et écarté : `plan_wochen_lesen` en une seule passe (40 → 53 ms au banc).
+

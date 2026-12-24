@@ -1,5 +1,21 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
 
+## 24.12. · Prüfassistent, les trois manques de S6, et Finanzen · c4/z2-pruefassistent-1224 @ a88141f9f63 (sur zug12-stand-1345 8bf88bcc524), prêt
+| Sujet | Avant | Après |
+|---|---|---|
+| Ist unter Plan | toujours « ohne Grund » | le motif est lu (Abrechnung, Korrektur, Durchführung, Anwesenheit, Antrag) ; « ohne Grund » seulement s'il n'y en a pas |
+| Tankbelege | jamais lus dans la paie | nommés un par un ; la demande part après « Senden » |
+| Nachweise | non fabriqués | « Vorbereiten und zeigen », puis « Ja, PDF erzeugen » ; ceux non freigegeben sont nommés |
+| Finanzen | trois Schichten d'absents comptées | non comptées : 1882,5 → 1860,0 Std. sur la base inventée, aucun montant de paie changé |
+
+**Effet à connaître** : un Tankbeleg du mois qui manque compte maintenant comme point ouvert du Monatsabschluss. « Trotzdem schließen » reste possible.
+**Finanzen** : une preuve de travail l'emporte sur l'absence. Quand la paie paie la Schicht, elle reste un Einsatz. L'Erlös passe aux collègues du même chantier, le total ne bouge pas. Le profil Statistik lit « abwesend » à la place de « krank » : il voit le même chiffre, sans voir le motif.
+**Clés** : le Prüfassistent est sous josan:zwilling_eins_1223 ; la règle de Finanzen n'a pas de clé.
+**wache1** : ce test ne se chargeait plus depuis une fusion (« const weg » en double). Réparé, 9/9. Cinq tables nouvelles y sont inscrites.
+**Essais** : 2178 fichiers de tests rejoués en quatre parties avant les deux derniers commits (profil Statistik), puis les tests de statistik. Neuf rouges restent, dans des fichiers que ce lot ne touche pas ; pas rejoués sur la base pour le prouver : agenten-app-kraftstoff-tag-im-monat-und-renvois, agenten-finition-app-reste-der-welle, serveur-ausschluss-1219 (2), wortlaut-444, reiter-ohne-emoji-1222, lohn2-nachweis-schirm, hint-err-warn-paie-chromium (2).
+**Pour S1 et S2** : ces trois manques peuvent passer à « fait » dans SMART-JOSAN-100-1224.md après la pose.
+**Pas essayé** : la vraie base ; la fusion avec le train (git merge-tree avec zug16-stand-1417 : aucun conflit).
+
 ## 24.12. · Krank n'est pas « bestätigt » · c4/z2-kette-krank-1224 @ 7da7a788436 (sur zug5 2c6dc1646e3), prêt
 Sans clé, sans migration. La règle est celle d'`abwesenheit/deckung.js`, inchangée ; elle est posée sur une copie des semaines lues (`ketteAbwesend1224.js`), « couvert » seulement, jamais le motif. Une Ist-Zeit, une présence ou une Durchführung au nom de la personne l'emporte ; le LN de l'équipe, non.
 App montée, monde inventé, Lage à 1440 : semaine entière 397,5 → 375 Std. bestätigt ; jusqu'à maintenant 240 → 232,5.

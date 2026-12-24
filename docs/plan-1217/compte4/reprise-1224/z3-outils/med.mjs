@@ -1,0 +1,12 @@
+// Einsatzleitung, ein medizinischer Pflichttyp in der Welt. FALLART=lang (Antwort nach 6 s: ja) | tot (503, später ja) | nein (Antwort: fehlt)
+import {S,bank,inStadt,warte,bis} from "./stadt-lib.mjs";const FALL="absage-gemeldet-musterstadtgbf",V=process.env.FALLART,b=await bank(),D=(p)=>p.locator("dialog.pfg-dialog");
+const r0=(await b.db.query("select value from public.app_state where key='state:verwaltung'")).rows[0];let v=typeof r0.value==="string"?JSON.parse(r0.value):r0.value;const zwei=typeof v==="string";if(zwei)v=JSON.parse(v);
+v.dokumentTypen.push({...v.dokumentTypen[0],id:"dt-med",name:"Eignung (Übung)",kategorie:"medizinisch",medizinisch:true,pflicht:true,funktionen:[]});await b.db.query("update public.app_state set value=$1 where key='state:verwaltung'",[JSON.stringify(zwei?JSON.stringify(v):v)]);
+let gut=V!=="tot",n=0;const A=await inStadt(b,"einsatzleiter",360,null,{stoerung:(pfad,m,x)=>{if(/planbar_medizinisch/.test(pfad+(x||""))){n++;return !gut;}return false;}});
+await bis(()=>A.js(()=>FALL.length),60000);const k=await bis(()=>A.js(async(id)=>{if(S.fall!==id||S.modus!==2)act("gedFall:"+id);await new Promise(q=>setTimeout(q,400));return document.querySelector('[data-do="nehmen"]:not([disabled])')?"da":document.getElementById("tafelR").innerText.slice(0,0);},FALL),30000);
+if(k!=="da"){console.log(V,"KEIN WEG IN DER STADT:",(await A.js(()=>document.getElementById("tafelR").innerText)).replace(/\n+/g," / ").slice(0,500));await b.zu();process.exit(0);}
+const f=await A.rahmen();for(let i=0;i<5;i++)if(await f.locator('[data-do="nehmen"]').first().click({timeout:3000}).then(()=>1,()=>0))break;await f.locator('[data-do="inapp"]').first().click();await D(A.p).waitFor();const t0=Date.now();
+const zeig=async(w)=>console.log(V,w,Math.round((Date.now()-t0)/1000)+" s","Fragen",n,"|",((await D(A.p).innerText()).split("Das macht")[1]||"").replace(/\n+/g," / ").slice(0,520));
+await warte(400);await zeig("offen");await bis(async()=>!/wird gelesen/.test(await D(A.p).innerText()),20000);await zeig("gelesen");await A.p.screenshot({path:`${S}/stadt2/med-${V}.png`});
+if(V==="tot"){const K=()=>D(A.p).locator("button",{hasText:"Noch einmal prüfen"});gut=true;await warte(31000);if(await K().count()){await K().click();await warte(1500);await bis(async()=>!/wird gelesen/.test(await D(A.p).innerText()),20000);await zeig("nach Netz");}else console.log("KNOPF FEHLT");}
+await b.zu();process.exit(0);

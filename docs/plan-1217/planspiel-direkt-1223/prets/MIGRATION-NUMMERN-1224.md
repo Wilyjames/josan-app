@@ -34,3 +34,47 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224004400 | ablauf_schritt_teile_1224 (un pas partagé en parties a enfin son fait « Ein Schritt wartet », chez les porteurs des parties ouvertes) | JUMEAU-2 |
 
 **Prochain libre : 20261224004500**
+
+| 20261224004500 | traeger_recht_alle_profile_1224 (« Träger ohne Recht » : tous les profils du compte comptent) | COORD, posée test et production 14:50 |
+
+**Prochain libre : 20261224004600**
+
+| 20261224004600 | msgs_schnell_1224 (messages : lecture et envoi sans appel par ligne) | SRV2 |
+| 20261224004700 | fakten_still_1224 (`zwilling_fakten_melden` : un fait redit sans changement ne se réécrit pas) | SRV2 |
+| 20261224004800 | spiegeln_ohne_lesung_1224 (`zwilling_mein_zwilling_spiegeln` sans la lecture jetée) | SRV2 |
+| 20261224004900 | netz_spiegeln_ein_gang_1224 (`zwilling_netz_spiegeln` écrit ses faits en une fois) | SRV2 |
+
+| 20261224005000 | edge_grenzen_1224 (frein des fonctions Edge ln-mail, backfill, lexoffice ; « Erneut senden » une seule fois) | MA-2 |
+| 20261224005100 | cloche à la Disposition, réponse à « Kannst du einspringen? » | S5 |
+
+**Prochain libre : 20261224005200**
+
+| 20261224005200 | rollen_einmal_1224 (les rôles d'une personne lus une fois par droit, mêmes droits) | Z1 |
+| 20261224005300 | lesbar_ohne_umweg_1224 (`app_state_lesbar` : une clé jugée sans relire les réglages) | Z1 |
+| 20261224005400 | grosse_antwort_im_speicher_1224 (grandes réponses sans fichier temporaire) | Z1 |
+
+| 20261224005500 | falsche_alarme_sachen_1224 (LV, Unterkunft, Fahrt, Fahrzeug, Material : plus d'alerte fausse côté serveur) | P1 |
+
+| 20261224005600 | falsche_alarme_personen_1224 (Ausfall, Planungsfall, Dokument läuft ab, AU fehlt : plus d'alerte fausse côté serveur) | Z4 |
+
+**Prochain libre : 20261224005700**
+
+| 20261224005700 | server_selbstheilung_1224 (le serveur rejoue une tâche automatique ratée ou arrêtée ; clé éteinte) | Z0 |
+
+| 20261224005800 | fausses alertes, autres règles (Funktion ungedeckt, Vorwarnung, Auftrag offen, Kettenwoche, Stau, Sicherheitsrisiko) | Z2 |
+
+**Prochain libre : 20261224005900**
+
+| 20261224005900 | sicherung_kommt_zurueck_1224 (copie extérieure par morceaux de table, compteurs, outil des réglages, alerte si la photo de nuit rate) | A4 |
+
+**Prochain libre : 20261224006000**
+
+| 20261224006000 | verlauf_seite_brut_fenster_1224 (l'historique d'un profil par fenêtres de temps, mêmes pages) | Z1 |
+
+| 20261224006100 | zwilling_nachpruefung_1224 (le serveur rejuge les faits « kompass » et ferme ceux qui ne sont plus vrais) | Z0 |
+
+**Prochain libre : 20261224006200**
+
+| 20261224006200 | plan_wochen_ein_text_1224 (`plan_wochen_lesen` : le texte des semaines écrit une fois, même réponse) | Z1 |
+
+**Prochain libre : 20261224006300**

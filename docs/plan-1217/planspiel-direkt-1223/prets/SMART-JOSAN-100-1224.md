@@ -18,4 +18,854 @@ Un seul tableau, tenu par S1 et S2. Chacun ne change que sa part.
 | Même nombre de décisions chez Josan et à l'écran | oui | h98 | en cours (`liste-gleich`) | |
 | Une journée entière à la voix (Einsatzleitung, 26 étapes) | non | zug6 (07c8a4e5689) | en cours (`tag-stimme`) | la mise en ligne de zug6 |
 | Une source illisible à la fois, 14 sources + uk et fg, à 390 et 1440 | non | e2ee406ab97, dans « À poser » | en cours | |
+
+### Chaque ordre du catalogue, par profil
+Branche c4/josan-auftraege-voll-1224 (pas encore en ligne). « Tous » = les quinze profils du bureau ; la carte et le serveur jugent encore le droit exact. Hors de son profil, Josan dit que cela ne lui appartient pas. Sans remarque : fait après le « Ja », avec « Rückgängig ».
+
+| Ordre | Phrase | Profils | Remarque |
+|---|---|---|---|
+| plan-a1 | Plane eine Baustelle für mehrere Tage mit ihrer Besetzung. | Tous | sans jours ni noms, la carte les demande ; Plan ouvert à côté |
+| plan-a2 | Dupliziere einen Tag auf einen anderen. | Tous | l’Assistent du Plan prépare, le Plan garde son propre bouton |
+| plan-a3 | Lege eine Nachtschicht auf dieselbe Zeile. | Admin, Chef, EL |  |
+| plan-a4 | Fülle die offenen Posten einer Kalenderwoche. | Tous | Assistent du Plan ; les autres profils reçoivent la réponse |
+| plan-a5 | Tausche zwei Personen an einem Tag. | Tous |  |
+| plan-a6 | Such einen Ersatz für eine ausgefallene Person. | Tous | Einsatzleitung : Assistent du Plan ; les autres : une demande de remplacement |
+| plan-a7 | Frag eine Person nach ihrer Verfügbarkeit. | Tous |  |
+| plan-a8 | Erinnere alle, die noch nicht bestätigt haben. | Tous |  |
+| plan-a9 | Trag eine Krankmeldung ein. | Admin, Chef, TL, EL, Verw, Lohn, Unt, FG |  |
+| plan-a10 | Kopiere eine Woche auf die folgende. | Tous | Assistent du Plan |
+| plan-a11 | Nimm den letzten Vorschlag zurück. | Admin, Chef, EL | ne reprend que ce que Josan a écrit depuis l’ouverture de l’app |
+| pers-a1 | Fordere ein fehlendes Dokument an. | Admin, Chef, Verw |  |
+| pers-a2 | Bereite die Aufnahme einer neuen Person vor. | Admin, Chef, TL, EL, Verw, QM |  |
+| pers-a3 | Weise einer Person die Pflichtunterweisungen zu. | Tous |  |
+| pers-a4 | Bereite die Genehmigung eines Urlaubs vor. | Admin, Chef, Verw, Lohn |  |
+| pers-a5 | Lege eine Schulung für eine Person an. | Admin, Chef, Verw |  |
+| pers-a6 | Erinnere alle, deren Nachweis bald abläuft. | Tous |  |
+| ln-a1 | Bereite die Leistungsnachweise einer Woche für einen Kunden vor. | Admin, Chef, TL, LN |  |
+| ln-a2 | Ordne einen Scan seiner Baustelle zu. | Admin, Chef, TL, EL, Kraft, Fuhr, Verw, Lohn, LN | seulement les scans de Leistungsnachweise |
+| ln-a3 | Fordere die Unterschrift des Kunden an. | Tous |  |
+| ln-a4 | Mahne die fehlenden Leistungsnachweise an. | Admin, Chef, TL, LN |  |
+| ln-a5 | Sag mir Bescheid, wenn ein Leistungsnachweis eintrifft. | Tous |  |
+| ln-a6 | Erstelle das Nachweis-Paket für einen Auftrag. | Tous | sans retour, dit avant |
+| lohn-a1 | Fordere die fehlenden Ist-Zeiten an. | Admin, Chef, EL, Lohn |  |
+| lohn-a2 | Fordere die fehlenden Tankbelege an. | Admin, Chef, Kraft, Lohn |  |
+| lohn-a3 | Simuliere den Abschluss ohne die offenen Punkte. | Admin, Chef, Lohn, QM | un calcul ; les montants seulement pour qui les voit |
+| lohn-a4 | Bereite die Nachweise des Monats vor. | Admin, Chef, Lohn | sans retour, dit avant ; un PDF |
+| lohn-a5 | Trag die fehlenden Stundensätze ein. | Admin, Chef, Lohn |  |
+| lohn-a6 | Bereite den Abschluss des Monats vor. | Admin, Chef, Lohn | exige le mot SCHLIESSEN ; retour = le mois se rouvre |
+| mat-a1 | Bereite die Ausgabe für eine Schicht vor. | Admin, Chef, EL, Mat |  |
+| mat-a2 | Mahne eine überfällige Rückgabe an. | Admin, Chef, EL, Mat |  |
+| mat-a3 | Bearbeite eine Meldung über nicht erhaltenes Material. | Admin, Chef, EL, Mat |  |
+| mat-a4 | Lege den Bedarf für einen Auftrag an. | Tous |  |
+| fz-a1 | Weise einer Person für eine Woche ein Fahrzeug zu. | Admin, Chef, Fuhr |  |
+| fz-a2 | Fordere ein fehlendes Protokoll an. | Admin, Chef, Fuhr |  |
+| fz-a3 | Lege einen Werkstatt-Termin an. | Admin, Chef, Fuhr |  |
+| fz-a4 | Bereite die Fahrten der Woche vor. | Admin, Chef, EL, Fuhr, FG |  |
+| fz-a5 | Bereite die Meldung eines Ereignisses an die Versicherung vor. | Admin, Chef, Fuhr | fait un PDF rangé, rien ne part à la Versicherung |
+| fuel-a1 | Bereite die Entscheidung über eine Tankanfrage vor. | Admin, Chef, Kraft |  |
+| fuel-a2 | Ordne einen Beleg seiner Fahrt zu. | Admin, Chef, Kraft |  |
+| fuel-a3 | Schlag eine Einbehaltung vor. | Admin, Chef, Kraft |  |
+| fuel-a4 | Fordere die fehlenden Belege an. | Admin, Chef, Kraft, Lohn |  |
+| unt-a1 | Buche eine Unterkunft für mehrere Personen und Nächte. | Admin, Chef, EL, Verw, Unt |  |
+| unt-a2 | Beende die Unterkunft einer Person. | Admin, Chef, EL, Verw, Unt |  |
+| unt-a3 | Vergleiche Fahrt gegen Unterkunft für einen Auftrag. | Admin, Chef, TL, EL, Stat, Verw, PM, Unt, FG, QM | un calcul : réponse, rien à reprendre |
+| unt-a4 | Prüfe die Fälle, die nicht beurteilbar sind. | Admin, Chef, EL, Verw, Unt | une tâche à qui tient la donnée ; répartition à valider |
+| fg-a1 | Stell die Autos für eine Schicht zusammen. | Admin, Chef, EL, Fuhr, FG |  |
+| fg-a2 | Informiere die Besatzung eines Autos. | Admin, Chef, EL, Fuhr, FG |  |
+| fg-a3 | Bestätige eine Fahrt. | Admin, Chef, EL, Fuhr, FG |  |
+| fg-a4 | Prüfe die Fahrten nach einem Ersatz. | Admin, Chef, EL, Fuhr, FG |  |
+| wi-a1 | Erstell den Wochenbericht. | Tous |  |
+| wi-a2 | Ordne die offenen Kosten zu. | Admin, Chef, Stat |  |
+| wi-a3 | Simuliere einen Auftrag mit Unterkunft statt Fahrt. | Admin, Chef, TL, EL, Stat, Verw, PM, Unt, FG, QM | un calcul : réponse, rien à reprendre |
+| wi-a4 | Bereite den Monatsbericht für die Geschäftsführung vor. | Tous | rangé parmi les Wochenberichte |
+| wi-a5 | Speichere diese Variante. | Admin, Chef, Stat, PM | demande projet, personnes, période, motif ; ne reprend pas la variante affichée à l’écran |
+| pro-a1 | Prüfe die Machbarkeit eines Auftrags. | Admin, Chef, TL, Stat, LN, PM, QM | un calcul ; peut se garder comme Variante |
+| pro-a2 | Lege die Baustelle aus dem Auftrag an. | Admin, Chef, Stat, PM |  |
+| pro-a3 | Schließ eine Baustelle ab. | Admin, Chef, Stat, PM |  |
+| pro-a4 | Bereite den Kundentermin vor. | Admin, Chef, TL, Stat, LN, PM, QM |  |
+| pro-a5 | Erstell einen Nachtrag. | Admin, Chef, PM |  |
+| qm-a1 | Erfass eine Abweichung zu einer Baustelle. | Tous |  |
+| qm-a2 | Lege eine Maßnahme an. | Admin, Chef, TL, EL, QM |  |
+| qm-a3 | Starte die Audit-Probe für einen Auftrag. | Tous |  |
+| qm-a4 | Bereite das Nachweis-Paket vor. | Tous | sans retour, dit avant |
+| qm-a5 | Schreib eine Lektion für eine Baustelle. | Admin, Chef, TL | le Qualitätsmanagement n’a pas ce droit d’écriture (à décider par le Chef) |
+| qm-a6 | Bereite die Meldung an den Auftraggeber vor. | Admin, Chef, TL, Stat, LN, PM, QM | devient une tâche à soi, avec le texte ; rien ne part au client |
+| koo-a1 | Weise eine Aufgabe einer Abteilung zu. | Tous |  |
+| koo-a2 | Verschieb eine Aufgabe auf einen anderen Tag. | Tous |  |
+| koo-a3 | Lehn eine Aufgabe mit Begründung ab. | Tous |  |
+| koo-a4 | Frag eine andere Abteilung für mich. | Tous |  |
+| koo-a5 | Setz das Wochenziel. | Admin, Chef, TL |  |
+| kom-a1 | Schick einem Team eine Nachricht in seiner Sprache. | Tous |  |
+| kom-a2 | Bereite die Nachricht mit dem Plan vor. | Admin, Chef, EL | sans retour, dit avant |
+| kom-a3 | Übersetz das für eine Person. | Tous | PAS FAIT : l’app ne traduit pas de texte libre (fonction serveur à écrire) ; la carte le dit |
+| kom-a4 | Erinnere eine Person an ihre Bestätigung. | Tous |  |
+| dok-a1 | Leg einen Scan zu seiner Baustelle ab. | Admin, Chef, TL, EL, Kraft, Fuhr, Verw, Lohn, LN | seulement les scans de Leistungsnachweise |
+| dok-a2 | Erstell die Dokumentation einer Abteilung für einen Monat. | Tous | sans retour, dit avant |
+| dok-a3 | Zeig mir den Verlauf einer Person in dieser Woche. | Tous | c’est une question : réponse |
+| sys-a1 | Lade eine Person zur App ein. | Admin, Chef, TL, EL, Verw, QM |  |
+| sys-a2 | Setz ein Recht für eine Rolle. | Admin, Chef, TL, EL, Verw, QM | Administrator seul ; seulement les droits d’écriture |
+| sys-a3 | Spiel eine Sicherung ein. | Admin, Chef, LN, QM | Administrator seul ; exige le mot WIEDERHERSTELLEN |
+| sys-a4 | Bereinige die unbekannten Namen eines Imports. | Admin, Chef, EL |  |
+| ma-a1 | Bestätige meine Schicht. | Mitarbeiter (son app) | retour = « unsicher » |
+| ma-a2 | Melde meine Ist-Zeiten für heute. | Mitarbeiter (son app) | retour tant que personne n’a vérifié |
+| ma-a3 | Lade meinen Tankbeleg hoch. | Mitarbeiter (son app) | exige le montant ; photo après le « Ja » ; sans retour, dit avant |
+| ma-a4 | Beantrage Urlaub für mehrere Tage. | Mitarbeiter (son app) | retour tant que personne n’a décidé |
+| ma-a5 | Melde Material als nicht erhalten. | Mitarbeiter (son app) |  |
+| ma-a6 | Melde eine Abweichung. | Mitarbeiter (son app) | retour = note ajoutée au dossier |
+| ma-a7 | Sag der Dispo, dass ich krank bin. | Mitarbeiter (son app) | retour tant que personne n’a décidé |
+| ma-a8 | Lies mir meine Schicht vor. | Mitarbeiter (son app) | lecture à voix haute, rien à reprendre |
+
+Mitarbeiter, en plus du catalogue : Vorschuss (sans retour), Schicht tauschen (jour, collègue, motif), « ich komme später » et message à la Disposition (sans retour), Handschuhe et autres demandes au Teamleiter.
+Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, personne, Baustelle, motif, texte) corrige l’ordre qui attend ; plusieurs ordres dans une phrase, une carte chacun, un seul « ja » écrit les fait tous. En allemand seulement pour l’instant.
 <!-- S2-ENDE -->
+
+<!-- S1-ANFANG -->
+## Part de S1 : les questions
+Mesure : 507 questions libres écrites à la main, 16 profils, jouées au banc de calcul, monde inventé (« aujourd'hui » = 16.12.2026). « Avant » = mon lot 2 (52cde28ba05). « Maintenant » = 3e2e104eb80, zug22 réuni. « Répond » veut dire : une réponse sur le sujet ; je n'ai pas relu chacune mot à mot. Aucune n'a été posée sur la vraie base.
+
+| État | Avant | Maintenant |
+|---|---|---|
+| répond | 312 | 413 |
+| dit ce que l'app ne tient pas | 7 | 29 |
+| droit : dit qui peut voir | 20 | 20 |
+| source non chargée au banc | 7 | 8 |
+| **pas compris** | 161 | 37 |
+
+| Quoi | État | Ce qui manque |
+|---|---|---|
+| Questions libres hors catalogue (sujet, filtre, période, mesure, ordre) | fait, 3e2e104eb80, dans « À poser » | les phrases « pas compris » ci-dessous : Lohn (A5), Fuhrpark, Kraftstoff et Material (A4), Verwaltung (A6), téléphone (MA-1) |
+| Vitesse | vu au banc : 0,15 à 1,5 s ; « Welche Projekte laufen gerade? » attendait la ville près de 5 s, 0,8 s maintenant | mesure sur la vraie base |
+| Droits | la réponse suit le menu du profil ; qui ne voit que ses propres Abweichungen l'entend dire | |
+| Donnée non lue | dite « nicht gelesen », jamais zéro | |
+| Phrases en langue libre par l'IA | la traduction de phrase existe déjà ; elle ne reçoit pas de données | essai sur la vraie IA pas fait |
+
+<details><summary>Geschäftsführung : 40 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie läuft es heute auf den Baustellen? | répond | répond |
+| Was muss ich heute entscheiden? | source non chargée au banc | source non chargée au banc |
+| Welche Baustelle macht mir Sorgen? | **pas compris** | répond |
+| Wo haben wir diese Woche Lücken? | répond | répond |
+| Wer hat sich heute krank gemeldet? | répond | répond |
+| Wie viele Leute sind heute draußen? | répond | répond |
+| Welche Baustellen laufen nächste Woche? | répond | répond |
+| Welcher Auftrag endet diesen Monat? | **pas compris** | répond |
+| Für welchen Kunden arbeiten wir morgen? | **pas compris** | répond |
+| Wie viele Schichten haben wir im Dezember für Muster AG? | répond | répond |
+| Welche Mitarbeiter haben diese Woche keine Schicht? | **pas compris** | répond |
+| Wer hat im Januar noch keinen Einsatz? | répond | répond |
+| Wer arbeitet an Heiligabend? | répond | répond |
+| Wer arbeitet an Silvester? | répond | répond |
+| Wer hat zwischen den Jahren Urlaub? | **pas compris** | répond |
+| Wie viele Überstunden haben wir diesen Monat? | répond | répond |
+| Welche Abweichungen sind neu? | répond | répond |
+| Was hat sich seit gestern geändert? | répond | répond |
+| Was hat Max Muster diese Woche gemacht? | **pas compris** | répond |
+| Wo ist Beispiel Ben gerade? | répond | répond |
+| Welche Leistungsnachweise fehlen vom letzten Monat? | répond | répond |
+| Welche Fahrzeuge haben bald TÜV? | répond | répond |
+| Wer hat keinen Führerschein? | répond | répond |
+| Welche Unterkünfte haben noch freie Betten? | répond | répond |
+| Wie viel haben wir diesen Monat getankt? | répond | répond |
+| Welche Bestellungen sind offen? | répond | répond |
+| Wie viele Mitarbeiter sind Sakra? | **pas compris** | répond |
+| Welche Verträge laufen aus? | **pas compris** | dit ce que l'app ne tient pas |
+| Wann ist die nächste Schulung? | répond | répond |
+| Welche Aufgaben sind überfällig? | répond | répond |
+| Gibt es Beschwerden vom Kunden? | répond | répond |
+| Welche Projekte starten im Januar? | répond | répond |
+| Vergleiche diese Woche mit letzter Woche | répond | répond |
+| Wer war letzten Monat am häufigsten krank? | répond | répond |
+| Was kostet uns die Unterkunft im Dezember? | répond | répond |
+| Welche Baustelle hat die meisten Nachtschichten? | **pas compris** | répond |
+| Welche Anträge warten auf mich? | **pas compris** | répond |
+| Wie viele Leute fehlen uns am Freitag? | répond | répond |
+| Wer springt ein, wenn Max Muster ausfällt? | **pas compris** | répond |
+| Welche Kunden haben wir? | répond | répond |
+
+</details>
+
+<details><summary>Teamleiter : 35 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wann fangen wir morgen an? | **pas compris** | répond |
+| Wo müssen wir morgen hin? | **pas compris** | répond |
+| Wer ist noch nicht eingecheckt? | **pas compris** | droit : dit qui peut voir |
+| Wer ist der Chef auf der Baustelle? | **pas compris** | répond |
+| Hat jemand keine gültige G25? | **pas compris** | droit : dit qui peut voir |
+| Wer kann heute Nacht einspringen? | répond | répond |
+| Wer ist heute in meinem Team? | répond | répond |
+| Wer kommt morgen nicht? | répond | répond |
+| Wer hat noch nicht bestätigt? | répond | répond |
+| Ist Max Muster schon da? | répond | répond |
+| Wer ist heute Sakra in Bahnhof Muster? | répond | répond |
+| Wie viele Leute habe ich morgen? | **pas compris** | répond |
+| Was fehlt für morgen? | répond | répond |
+| Welches Material brauchen wir morgen? | répond | répond |
+| Wer bringt das Material? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer fährt morgen mit wem? | répond | répond |
+| Wo ist der Treffpunkt morgen in Bahnhof Muster? | **pas compris** | répond |
+| Wann ist Schichtende heute? | **pas compris** | répond |
+| Wer arbeitet nächste Woche nachts? | répond | répond |
+| Wer hat diese Woche zu wenig Ruhe? | répond | répond |
+| Welche LN fehlen von meinem Team? | répond | répond |
+| Wer hat den LN noch nicht abgegeben? | répond | répond |
+| Welche Schicht ist am Freitag noch offen? | **pas compris** | répond |
+| Welche Schichten sind am Donnerstag offen? | **pas compris** | répond |
+| wer ist Sakra am 17.12.2026 bei Gleis Beispiel? | répond | répond |
+| Wer ist am Freitag Sakra? | répond | répond |
+| Hat Beispiel Ben am Montag Zeit? | **pas compris** | répond |
+| Wie lange arbeitet Max Muster heute? | répond | répond |
+| Wann hatte Max Muster zuletzt frei? | **pas compris** | répond |
+| Welche Telefonnummer hat der Kunde von Bahnhof Muster? | répond | répond |
+| Wer schläft in welchem Hotel? | répond | répond |
+| Wer hat die Schlüssel vom Auto? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Unterweisung fehlt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer darf Auto fahren? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Was wurde am Plan geändert? | répond | répond |
+
+</details>
+
+<details><summary>Einsatzleitung : 35 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer ist morgen frei? | répond | répond |
+| Wer kann am Samstag arbeiten? | répond | répond |
+| Welche Posten sind nächste Woche offen? | répond | répond |
+| Welche Schichten sind am Donnerstag offen? | **pas compris** | répond |
+| Wer hat zwei Schichten am selben Tag? | répond | répond |
+| Wer ist doppelt eingeplant? | répond | répond |
+| Wer hat abgesagt? | répond | répond |
+| Wer hat den Plan noch nicht bekommen? | répond | répond |
+| Ist der Plan für nächste Woche fertig? | **pas compris** | répond |
+| Wie viele Sipos brauche ich am Freitag? | **pas compris** | répond |
+| Welche Baustelle hat keinen Sakra? | répond | répond |
+| Wo fehlt noch ein Auto? | répond | répond |
+| Wer fährt morgen nach Gleis Beispiel? | répond | répond |
+| Wer ist am längsten nicht eingeplant? | répond | répond |
+| Wer hat diese Woche die wenigsten Stunden? | répond | répond |
+| Wer wohnt in der Nähe von Bahnhof Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Baustellen haben keinen Treffpunkt? | **pas compris** | répond |
+| Welche Schichten haben keine Uhrzeit? | répond | répond |
+| Wo fehlt der Ansprechpartner? | **pas compris** | répond |
+| Welche Funktion fehlt am Freitag? | **pas compris** | répond |
+| Wer kann Max Muster morgen ersetzen? | **pas compris** | répond |
+| Wie lange geht die Schicht in Gleis Beispiel? | répond | répond |
+| Wann war Beispiel Ben zuletzt auf Bahnhof Muster? | **pas compris** | répond |
+| Welche Schichten wurden diese Woche storniert? | **pas compris** | répond |
+| Wer hat am Wochenende gearbeitet? | répond | répond |
+| Wie viele Nachtschichten hat Beispiel Ben? | répond | répond |
+| Ist Anna Musterfrau am Montag verfügbar? | répond | répond |
+| Wer hat Urlaub im Januar? | répond | répond |
+| Wer ist nächste Woche krank? | répond | répond |
+| Was ist für Bahnhof Muster geplant? | droit : dit qui peut voir | répond |
+| Wer war gestern auf Gleis Beispiel? | répond | répond |
+| Welche Baustelle beginnt am Montag? | répond | répond |
+| Wie viele Leute brauchen wir für Gleis Beispiel? | **pas compris** | répond |
+| Wer kann als Büp arbeiten? | répond | répond |
+| Welcher Mitarbeiter hat noch nie in Gleis Beispiel gearbeitet? | répond | répond |
+
+</details>
+
+<details><summary>Statistiker : 31 questions, 1 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie viele Schichten hatten wir im November? | répond | répond |
+| Wie viele Stunden haben wir diesen Monat gearbeitet? | répond | répond |
+| Wie viele Mitarbeiter waren im Dezember im Einsatz? | répond | répond |
+| Welche Baustelle hat die meisten Stunden? | **pas compris** | répond |
+| Welcher Kunde hat die meisten Schichten? | **pas compris** | répond |
+| Wie viele Nachtschichten hatten wir diesen Monat? | répond | répond |
+| Wie hoch ist der Krankenstand? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wie viele Tage Urlaub wurden genommen? | **pas compris** | **pas compris** |
+| Wie viel Prozent der Schichten sind bestätigt? | **pas compris** | répond |
+| Wie entwickelt sich der Umsatz? | répond | répond |
+| Was kostet eine Schicht? | **pas compris** | dit ce que l'app ne tient pas |
+| Welcher Monat war der stärkste? | **pas compris** | répond |
+| Wie viele Leistungsnachweise hatten wir im November? | **pas compris** | droit : dit qui peut voir |
+| Wie viele Kilometer sind wir gefahren? | droit : dit qui peut voir | dit ce que l'app ne tient pas |
+| Wie viele Liter haben wir getankt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Vergleiche November mit Dezember | répond | répond |
+| Wie viele Baustellen hatten wir dieses Jahr? | **pas compris** | répond |
+| Wie viele Ausfälle gab es? | répond | répond |
+| Wie viele Schichten pro Mitarbeiter? | **pas compris** | répond |
+| Durchschnittliche Stunden pro Mitarbeiter | **pas compris** | répond |
+| Welche Funktion wird am meisten gebraucht? | **pas compris** | répond |
+| Wie viele Abweichungen gab es im Dezember? | répond | répond |
+| Welche Baustelle ist die teuerste? | **pas compris** | répond |
+| Wie hoch sind die Reisekosten? | répond | répond |
+| Wie viele neue Mitarbeiter hatten wir dieses Jahr? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wie viele Stunden am Wochenende? | répond | répond |
+| Wie viele Schichten wurden abgesagt? | répond | répond |
+| Wie viele Leute arbeiten für Muster AG? | **pas compris** | répond |
+| Welcher Wochentag ist am stärksten? | **pas compris** | répond |
+| Wie viele offene Posten haben wir im Dezember? | répond | répond |
+| Wie ist die Auslastung? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Verwaltung : 32 questions, 10 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Dokumente fehlen bei Max Muster? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wessen Nachweis läuft im Januar ab? | répond | répond |
+| Wer hat Geburtstag diesen Monat? | source non chargée au banc | source non chargée au banc |
+| Wer hat bald Jubiläum? | **pas compris** | source non chargée au banc |
+| Wessen Vertrag endet bald? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wessen Probezeit endet? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wer braucht eine neue Unterweisung? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Urlaubsanträge sind offen? | répond | répond |
+| Wie viel Urlaub hat Anna Musterfrau noch? | répond | répond |
+| Wer hat noch viel Resturlaub? | répond | répond |
+| Wie ist die Adresse von Max Muster? | répond | répond |
+| Welche Telefonnummer hat Beispiel Ben? | répond | répond |
+| Wer ist neu im Dezember? | source non chargée au banc | source non chargée au banc |
+| Wer hat gekündigt? | répond | répond |
+| Welche Krankmeldungen fehlen? | répond | répond |
+| Wer ist länger als sechs Wochen krank? | répond | répond |
+| Welche PSA wurde bestellt? | **pas compris** | **pas compris** |
+| Wer hat keine Warnweste bekommen? | **pas compris** | **pas compris** |
+| Wie viele Mitarbeiter arbeiten in Teilzeit? | source non chargée au banc | source non chargée au banc |
+| Welche Schulungen sind im Januar? | **pas compris** | **pas compris** |
+| Wer hat einen Sipo-Schein? | répond | répond |
+| Welche Dokumente muss ich prüfen? | répond | répond |
+| Welche Dokumente wurden abgelehnt? | **pas compris** | **pas compris** |
+| Wer hat kein Foto? | **pas compris** | **pas compris** |
+| Wer hat keinen Ausweis abgegeben? | **pas compris** | **pas compris** |
+| Welche Personalakte ist unvollständig? | **pas compris** | **pas compris** |
+| Wann hat Max Muster angefangen? | répond | répond |
+| Welche Nationalität hat Max Muster? | **pas compris** | **pas compris** |
+| Wer spricht Polnisch? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Hat Beispiel Ben einen Vertrag? | **pas compris** | **pas compris** |
+| Welche Post ist neu? | **pas compris** | **pas compris** |
+| Wer darf morgen nicht arbeiten? | répond | répond |
+
+</details>
+
+<details><summary>Unterkunft : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer wohnt in Haus Muster? | répond | répond |
+| Wer zieht aus am 21.12.2026 bei Bahnhof Muster? | droit : dit qui peut voir | répond |
+| Wo schläft Max Muster? | répond | répond |
+| Wer hat noch kein Bett? | répond | répond |
+| Wie viele Betten sind frei? | répond | répond |
+| Welche Unterkunft ist voll? | répond | répond |
+| Wer zieht nächste Woche ein? | répond | répond |
+| Wer zieht am Freitag aus? | répond | répond |
+| Was kostet Haus Muster? | répond | répond |
+| Wann endet der Mietvertrag von Haus Muster? | répond | répond |
+| Welche Miete ist offen? | répond | répond |
+| Wer braucht nächste Woche ein Bett? | répond | répond |
+| Wo gibt es noch Platz in der Nähe von Bahnhof Muster? | **pas compris** | répond |
+| Welche Unterkunft hat eine Küche? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer ist der Ansprechpartner von Haus Muster? | répond | répond |
+| Wie ist die Adresse von Haus Muster? | répond | répond |
+| Was kosten alle Unterkünfte im Dezember? | répond | répond |
+| Welche Unterkunft ist die günstigste? | répond | répond |
+| Wie lange bleibt Beispiel Ben noch? | répond | répond |
+| Wer teilt sich ein Zimmer mit Max Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Häuser stehen leer? | répond | répond |
+| Wie viele Leute schlafen heute in Haus Muster? | répond | répond |
+| Welche Schäden gibt es? | **pas compris** | répond |
+| Wann ist die nächste Übergabe? | **pas compris** | répond |
+| Welche Kaution ist noch offen? | **pas compris** | répond |
+| Wer hat den Schlüssel? | répond | répond |
+| Sind alle für morgen untergebracht? | **pas compris** | répond |
+| Welche Unterkunft endet im Januar? | répond | répond |
+| Welche Buchung muss ich verlängern? | **pas compris** | répond |
+| Wie viele Nächte war Max Muster im Hotel? | répond | répond |
+
+</details>
+
+<details><summary>Fahrgemeinschaft : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer fährt morgen? | répond | répond |
+| Wer hat noch kein Auto? | répond | répond |
+| Wer hat noch keinen Platz? | répond | répond |
+| Wo ist noch ein Platz frei? | répond | répond |
+| Wann fahren wir morgen los? | répond | répond |
+| Welche Fahrten sind morgen? | répond | répond |
+| Wer fährt mit Max Muster? | répond | répond |
+| Wer holt Beispiel Ben ab? | répond | répond |
+| Welches Auto fährt nach Bahnhof Muster? | **pas compris** | répond |
+| Wie viele Leute sitzen im Auto von Max Muster? | répond | répond |
+| Welche Fahrt ist noch nicht bestätigt? | répond | répond |
+| Wer hat die Fahrt abgesagt? | répond | répond |
+| Wer ist heute zu spät losgefahren? | répond | répond |
+| Welche Autos sind morgen frei? | répond | répond |
+| Welche Fahrer haben keinen Führerschein? | **pas compris** | droit : dit qui peut voir |
+| Wie weit ist es nach Bahnhof Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Wo ist der Treffpunkt für Gleis Beispiel? | répond | répond |
+| Wer fährt am Sonntag? | répond | répond |
+| Welche Fahrt fehlt noch für nächste Woche? | répond | répond |
+| Wer kann fahren? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Autos haben Probleme? | **pas compris** | répond |
+| Wer fährt am meisten? | répond | répond |
+| Wie viele Fahrten hatten wir diese Woche? | répond | répond |
+| Welche Fahrgemeinschaft ist voll? | **pas compris** | répond |
+| Gibt es Probleme bei den Fahrten? | répond | répond |
+| Wer fährt privat? | **pas compris** | répond |
+| Was kosten die Fahrten? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer muss heute noch antworten? | répond | répond |
+| Ist die Fahrt nach Gleis Beispiel bestätigt? | **pas compris** | répond |
+| Wer hat am Montag keinen Fahrer? | répond | répond |
+
+</details>
+
+<details><summary>LN-Management : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche LN fehlen? | répond | répond |
+| Welche LN fehlen von gestern? | répond | répond |
+| Welche LN wurden abgelehnt? | répond | répond |
+| Warum wurde der LN von Bahnhof Muster abgelehnt? | répond | répond |
+| Wer muss den LN von Bahnhof Muster schicken? | **pas compris** | répond |
+| Welche LN sind noch nicht unterschrieben? | répond | répond |
+| Was kann ich dem Kunden schicken? | **pas compris** | répond |
+| Welche LN sind verschickt? | répond | répond |
+| Wie viele LN haben wir im Dezember? | répond | répond |
+| Wer schickt immer zu spät? | répond | répond |
+| Welche LN sind für Muster AG offen? | répond | répond |
+| Ist der LN von Gleis Beispiel da? | répond | répond |
+| Was ist heute reingekommen? | répond | répond |
+| Welche Scans sind nicht zugeordnet? | répond | répond |
+| Welche Baustelle hat die meisten offenen LN? | répond | répond |
+| Was fehlt im LN von Bahnhof Muster? | répond | répond |
+| Welche LN sind älter als zwei Wochen? | **pas compris** | répond |
+| Wie viele LN muss ich noch prüfen? | répond | répond |
+| Welche LN kann ich abrechnen? | **pas compris** | répond |
+| Welche LN haben keine A-Nummer? | répond | répond |
+| Wer hat Bahnhof Muster geprüft? | **pas compris** | dit ce que l'app ne tient pas |
+| Was habe ich heute geprüft? | répond | répond |
+| Wie lange dauert es bis der Kunde unterschreibt? | répond | dit ce que l'app ne tient pas |
+| Welcher Kunde unterschreibt nicht? | répond | répond |
+| Welche LN aus KW 50 sind fertig? | répond | répond |
+| Ist KW 50 komplett? | **pas compris** | répond |
+| Welche Stunden stehen im LN von Bahnhof Muster? | répond | répond |
+| Welche LN stimmen nicht mit dem Plan überein? | répond | répond |
+| Welcher Kunde lehnt am meisten ab? | répond | répond |
+| Wen muss ich heute anrufen? | répond | répond |
+
+</details>
+
+<details><summary>Qualitätsmanagement : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Abweichungen sind offen? | répond | répond |
+| Welche Maßnahmen sind überfällig? | répond | répond |
+| Wer ist für die Maßnahme verantwortlich? | répond | répond |
+| Was ist im Dezember passiert? | **pas compris** | répond |
+| Welche Unfälle hatten wir dieses Jahr? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wann ist das nächste Audit? | répond | répond |
+| Sind wir bereit für das Audit? | répond | répond |
+| Welche Nachweise fehlen für das Audit? | **pas compris** | répond |
+| Welche Unterweisungen sind abgelaufen? | **pas compris** | répond |
+| Wo passieren die meisten Fehler? | **pas compris** | répond |
+| Welche Abweichung ist die schlimmste? | répond | répond |
+| Welche Reklamationen gibt es? | répond | répond |
+| Welche Baustelle wurde lange nicht kontrolliert? | répond | répond |
+| Welche Kontrollen gab es diese Woche? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Prozesse sind veraltet? | **pas compris** | dit ce que l'app ne tient pas |
+| Wie viele Abweichungen haben wir geschlossen? | répond | répond |
+| Wie lange brauchen wir für eine Abweichung? | répond | répond |
+| Wer hat die meisten Abweichungen? | répond | répond |
+| Welche Ursachen kommen oft vor? | **pas compris** | répond |
+| Ist Bahnhof Muster auditfähig? | **pas compris** | répond |
+| Welche Dokumente laufen bald ab? | répond | répond |
+| Welche Anforderungen der DB fehlen? | **pas compris** | répond |
+| Welche Lehren haben wir gezogen? | **pas compris** | répond |
+| Welche Abweichungen gibt es auf Gleis Beispiel? | répond | répond |
+| Wer hat zu viel gearbeitet? | répond | répond |
+| Wurde die Ruhezeit eingehalten? | **pas compris** | répond |
+| Welche Einweisungen fehlen? | répond | répond |
+| Wer hat keine gültige Tauglichkeit? | **pas compris** | répond |
+| Welche Maßnahme wartet auf Prüfung? | répond | répond |
+| Wie steht die DB-Erklärung? | répond | répond |
+
+</details>
+
+<details><summary>Projektmanager : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie steht Muster-Projekt? | **pas compris** | répond |
+| Welche Projekte laufen gerade? | **pas compris** | répond |
+| Welches Projekt ist zu spät? | répond | répond |
+| Wann endet Muster-Projekt? | répond | répond |
+| Wie viele Stunden sind für Muster-Projekt noch übrig? | répond | répond |
+| Welche Baustellen gehören zu Muster-Projekt? | **pas compris** | répond |
+| Wer arbeitet an Muster-Projekt? | répond | répond |
+| Was fehlt für Muster-Projekt? | répond | répond |
+| Welche Nachträge sind offen? | répond | répond |
+| Welche Projekte beginnen im Januar? | répond | répond |
+| Wer ist der Kunde von Muster-Projekt? | répond | répond |
+| Welche Projekte haben keinen Plan? | droit : dit qui peut voir | répond |
+| Welches Projekt hat die meisten Stunden? | **pas compris** | répond |
+| Haben wir genug Leute für Muster-Projekt? | répond | répond |
+| Welche Betra gilt für Bahnhof Muster? | **pas compris** | répond |
+| Welche Sperrpausen haben wir? | source non chargée au banc | source non chargée au banc |
+| Welche Angebote sind offen? | répond | répond |
+| Wie ist der Baufortschritt? | **pas compris** | dit ce que l'app ne tient pas |
+| Welches Risiko hat Muster-Projekt? | **pas compris** | répond |
+| Was wurde diese Woche geschafft? | **pas compris** | répond |
+| Welche Unterlagen fehlen für Muster-Projekt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer leitet Muster-Projekt? | **pas compris** | répond |
+| Welche Meilensteine kommen? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Projekte sind fertig? | **pas compris** | répond |
+| Wie viele Schichten hat Muster-Projekt noch? | **pas compris** | répond |
+| Was kostet Muster-Projekt? | **pas compris** | répond |
+| Welche Aufträge haben wir von Muster AG? | **pas compris** | répond |
+| Kann ich A-9001 annehmen? | répond | répond |
+| Welche Projekte sind über dem Budget? | répond | répond |
+| Was steht nächste Woche bei Muster-Projekt an? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Lohn : 30 questions, 6 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Löhne sind noch offen? | **pas compris** | **pas compris** |
+| Wessen Ist-Zeiten fehlen? | répond | répond |
+| Wer hat diesen Monat die meisten Stunden? | répond | répond |
+| Wie viele Stunden hat Max Muster im Dezember? | répond | répond |
+| Welche Abrechnung fehlt? | **pas compris** | **pas compris** |
+| Ist der November fertig? | **pas compris** | **pas compris** |
+| Wer hat Vorschuss bekommen? | répond | répond |
+| Wie viel verdient Max Muster? | répond | répond |
+| Wer hat Überstunden? | répond | répond |
+| Welche Zuschläge hat Beispiel Ben? | répond | répond |
+| Wer war krank im Dezember? | répond | répond |
+| Wer hatte unbezahlten Urlaub? | **pas compris** | **pas compris** |
+| Welche Reklamationen gibt es beim Lohn? | répond | répond |
+| Wer ist neu und braucht einen Vertrag? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer ist ausgetreten? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Schichten sind nicht bestätigt? | répond | répond |
+| Wo weicht Ist von Plan ab? | répond | répond |
+| Wer hat an Weihnachten gearbeitet? | répond | répond |
+| Wer hat am Sonntag gearbeitet? | répond | répond |
+| Ist die DATEV-Datei fertig? | répond | répond |
+| Was muss ich heute machen? | répond | répond |
+| Wer hat noch keinen Stundensatz? | répond | répond |
+| Welche Tankbelege fehlen? | répond | répond |
+| Wie viele Urlaubstage hatte Beispiel Ben? | répond | répond |
+| Was ist die Summe der Löhne im November? | **pas compris** | **pas compris** |
+| Wer hat mehr als 200 Stunden? | répond | répond |
+| Wessen Lohn ist gestiegen? | répond | répond |
+| Welche Spesen gibt es? | **pas compris** | **pas compris** |
+| Wer bekommt Nachtzuschlag? | répond | répond |
+| Welche Klärungen sind offen? | répond | répond |
+
+</details>
+
+<details><summary>Fuhrpark : 30 questions, 6 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welches Auto ist frei? | répond | répond |
+| Wer hat MU-ST 1? | répond | répond |
+| Wann muss MU-ST 1 zum TÜV? | répond | répond |
+| Welche Autos sind in der Werkstatt? | répond | répond |
+| Welche Schäden sind offen? | répond | répond |
+| Wer hat welchen Wagen? | répond | répond |
+| Welche Fahrzeuge stehen herum? | répond | répond |
+| Welche Autos brauchen wir morgen? | répond | répond |
+| Welches Fahrzeug hat die meisten Kilometer? | répond | répond |
+| Welcher Führerschein läuft ab? | répond | répond |
+| Welche Autos sind gesperrt? | **pas compris** | répond |
+| Wann war die letzte Inspektion von MU-ST 1? | **pas compris** | **pas compris** |
+| Welche Fahrzeuge sind gemietet? | **pas compris** | **pas compris** |
+| Wann muss der Mietwagen zurück? | **pas compris** | **pas compris** |
+| Wer fährt morgen MU-ST 1? | répond | répond |
+| Wie viele Autos haben wir? | **pas compris** | **pas compris** |
+| Welche Übergaben fehlen? | répond | répond |
+| Wo steht MU-ST 1? | répond | répond |
+| Was kostet uns der Fuhrpark? | **pas compris** | répond |
+| Welche Tankkarten gibt es? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wer fährt heute mit MU-ST 1? | répond | répond |
+| Welches Auto ist morgen frei? | répond | répond |
+| Welche Autos stehen am Wochenende? | **pas compris** | **pas compris** |
+| Wann muss MU-ST 1 zum TÜV? | répond | répond |
+| Welche Fahrzeuge sind in der Werkstatt? | répond | répond |
+| Welches Auto hat die meisten Kilometer? | répond | répond |
+| Wer hat einen abgelaufenen Führerschein? | répond | répond |
+| Welche Protokolle fehlen noch? | répond | répond |
+| Welches Auto wird kaum benutzt? | **pas compris** | **pas compris** |
+| Wie viele Schäden sind offen? | répond | répond |
+
+</details>
+
+<details><summary>Kraftstoff : 30 questions, 4 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Belege fehlen? | répond | répond |
+| Welche Anfragen sind offen? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer hat heute getankt? | répond | répond |
+| Wie viel haben wir im Dezember getankt? | répond | répond |
+| Welches Auto verbraucht am meisten? | source non chargée au banc | source non chargée au banc |
+| Was ist auffällig? | répond | répond |
+| Welche Baustelle kostet am meisten Kraftstoff? | répond | répond |
+| Wann hat Max Muster zuletzt getankt? | répond | répond |
+| Wer wartet auf Geld? | **pas compris** | **pas compris** |
+| Wie viel kostet der Liter im Schnitt? | **pas compris** | **pas compris** |
+| Was habe ich heute genehmigt? | répond | répond |
+| Wer hat zu viel getankt? | répond | répond |
+| Welche Tankungen sind ohne Schicht? | répond | répond |
+| Wie viele Liter hat MU-ST 1 getankt? | répond | répond |
+| Was wurde abgelehnt? | **pas compris** | **pas compris** |
+| Wie viele Tankanfragen gab es diese Woche? | répond | répond |
+| Wer hat am meisten getankt? | répond | répond |
+| Welcher Beleg fehlt noch? | répond | répond |
+| Was hat Max Muster diesen Monat getankt? | répond | répond |
+| Welche Anfrage ist auffällig? | répond | répond |
+| Wie viel haben wir im November getankt? | répond | répond |
+| Wer bekommt noch Geld für Sprit? | répond | répond |
+| Welche Belege sind doppelt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Was kostet der Kraftstoff für Bahnhof Muster? | répond | répond |
+| Welche Tankanfrage wartet am längsten? | répond | répond |
+| Wie viel haben wir letzte Woche ausgegeben? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Anfrage muss ich heute entscheiden? | répond | répond |
+| Wer fährt morgen nach Gleis Beispiel? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welcher Fahrer hat noch keinen Beleg geschickt? | répond | répond |
+| Wie hoch ist der Spritpreis? | **pas compris** | **pas compris** |
+
+</details>
+
+<details><summary>Material : 30 questions, 8 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Was muss heute raus? | répond | répond |
+| Was kommt heute zurück? | répond | répond |
+| Welches Material fehlt? | répond | répond |
+| Was ist unter Mindestbestand? | répond | répond |
+| Wer hat das Funkgerät? | **pas compris** | **pas compris** |
+| Wie viele Warnwesten haben wir? | **pas compris** | **pas compris** |
+| Was ist kaputt? | répond | répond |
+| Was ist überfällig? | répond | répond |
+| Welches Material ist auf Bahnhof Muster? | répond | répond |
+| Welche Geräte müssen geprüft werden? | répond | répond |
+| Was wurde diese Woche ausgegeben? | répond | répond |
+| Was wurde bestellt? | **pas compris** | **pas compris** |
+| Was ist verloren gegangen? | répond | répond |
+| Reicht das Material für nächste Woche? | répond | répond |
+| Wo liegt das Funkgerät? | répond | répond |
+| Was ist unter dem Mindestbestand? | répond | répond |
+| Was muss ich nachbestellen? | répond | répond |
+| Wer hat noch Material von uns? | répond | répond |
+| Welches Material ist überfällig? | répond | répond |
+| Was brauche ich morgen für Bahnhof Muster? | **pas compris** | répond |
+| Was hat Beispiel Ben ausgeliehen? | **pas compris** | répond |
+| Welches Gerät ist kaputt? | répond | répond |
+| Welche Prüfung läuft bald ab? | **pas compris** | **pas compris** |
+| Wie viele Funkgeräte sind im Lager? | **pas compris** | **pas compris** |
+| Welche Baustelle hat am meisten Material? | répond | répond |
+| Was kam diese Woche zurück? | **pas compris** | **pas compris** |
+| Was fehlt für nächste Woche? | **pas compris** | **pas compris** |
+| Wer hat etwas verloren? | répond | répond |
+| Welche Schicht braucht Material am Freitag? | **pas compris** | **pas compris** |
+| Was wurde heute ausgegeben? | répond | répond |
+
+</details>
+
+<details><summary>Administrator : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Funktioniert alles? | répond | répond |
+| Welche Funktion ist gestört? | répond | répond |
+| Wer hat sich zuletzt angemeldet? | répond | répond |
+| Welche Konten gibt es? | répond | répond |
+| Welche Rechte hat die Verwaltung? | répond | répond |
+| Wann war die letzte Sicherung? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Was wurde heute geändert? | répond | répond |
+| Wer hat den Plan geändert? | répond | répond |
+| Welche Version läuft? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Welche Fehler gab es heute? | **pas compris** | répond |
+| Wie viele Nutzer haben wir? | répond | répond |
+| Welche Schalter sind aus? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Ist der Server langsam? | **pas compris** | répond |
+| Welche Daten fehlen? | **pas compris** | répond |
+| Wer hat keinen Zugang? | répond | répond |
+| Welcher Mitarbeiter hat kein Konto? | **pas compris** | répond |
+| Was macht Josan automatisch? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Benachrichtigungen sind rausgegangen? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche E-Mails wurden verschickt? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer ist gerade online? | répond | répond |
+| Wer hat sich heute angemeldet? | répond | répond |
+| Wer war noch nie angemeldet? | répond | répond |
+| Wie viele Konten haben wir? | répond | répond |
+| Was wurde heute geändert? | répond | répond |
+| Wer darf den Lohn sehen? | répond | répond |
+| Welche Rolle darf den Plan schreiben? | répond | répond |
+| Gibt es doppelte Mitarbeiter? | répond | répond |
+| Ist alles gespeichert? | **pas compris** | répond |
+| Läuft das System? | **pas compris** | répond |
+| Welche Schichten sind morgen offen? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Mitarbeiter : 34 questions, 2 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wann fange ich morgen an? | répond | répond |
+| Wo muss ich morgen hin? | répond | répond |
+| Mit wem arbeite ich morgen? | répond | répond |
+| Wer holt mich ab? | répond | répond |
+| Hab ich am Wochenende frei? | **pas compris** | **pas compris** |
+| Wann krieg ich mein Geld? | **pas compris** | **pas compris** |
+| Wer ist heute dabei? | répond | répond |
+| Wer ist der Teamleiter? | **pas compris** | répond |
+| Wie lange muss ich heute arbeiten? | répond | répond |
+| Was muss ich mitbringen? | répond | répond |
+| Wie viele Stunden habe ich diese Woche? | répond | répond |
+| Wie viel Urlaub habe ich noch? | répond | répond |
+| Ist mein Urlaub genehmigt? | répond | répond |
+| Wo schlafe ich? | répond | répond |
+| Wie ist die Adresse der Baustelle? | **pas compris** | répond |
+| Wer ist mein Sakra? | **pas compris** | répond |
+| Muss ich an Silvester arbeiten? | source non chargée au banc | source non chargée au banc |
+| Arbeite ich an Weihnachten? | répond | répond |
+| Kann ich früher gehen? | répond | répond |
+| Ich bin krank, was muss ich tun? | répond | répond |
+| Wann ist meine Untersuchung? | répond | répond |
+| Welche Schulung habe ich? | **pas compris** | répond |
+| Fehlt mir ein Dokument? | répond | répond |
+| Wo ist mein Vertrag? | **pas compris** | dit ce que l'app ne tient pas |
+| Wie viel habe ich im November verdient? | répond | répond |
+| Wie melde ich mich krank? | répond | répond |
+| Wann ist Pause? | **pas compris** | dit ce que l'app ne tient pas |
+| Was ist meine Funktion morgen? | **pas compris** | répond |
+| Habe ich nächste Woche Nachtschicht? | répond | répond |
+| Wie komme ich zur Baustelle? | **pas compris** | répond |
+| Wie ist das Wetter morgen? | **pas compris** | dit ce que l'app ne tient pas |
+| Hat sich mein Plan geändert? | **pas compris** | répond |
+| Wurde meine Schicht abgesagt? | répond | répond |
+| Welches Material habe ich noch? | répond | répond |
+
+</details>
+
+<!-- S1-ENDE -->
+
+<!-- Z0-ANFANG -->
+## Part de Z0 : les seize profils, matin et soir, la mesure, « Heute » de Josan (V5 §4.3, §5, §12)
+Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans l'app montée au banc, monde inventé, clés de la production ; la carte de chaque geste lue, jamais envoyée. Pas essayé : vraie base, vrai téléphone, vrai « Ja » du lot.
+
+| Quoi | En ligne | Ce lot | Vu | Ce qui manque |
+|---|---|---|---|---|
+| « Heute » de Josan sur la même liste que « Mein digitaler Zwilling » et la Lage (S7-EINS, MANQUE) | non, il comptait seul et disait « nicht gemessen » à trois métiers | FAIT, même phrase, même ordre, même nombre | 15 profils à 390, 4 à 1440 | |
+| Dans « Heute » : le bouton de la ligne fait faire le travail à Josan ; « öffnen » reste dans la feuille | non | FAIT | 15 profils | |
+| Dans la Lage : la feuille d'une chose porte « Josan: Anmahnen » ; un toucher, la carte attend le « Ja » | non | FAIT | 8 profils | |
+| « Dein Tag » (matin) et « Dein Abend » (dès 16 h) dans la Lage et maintenant chez Josan, avec gestes | la carte oui, les gestes non | FAIT | matin 15 profils, soir 3 | |
+| « Wartet auf morgen » compté dans la même liste | non | FAIT | oui | |
+| Un seul chiffre pour « hilft Josan ? » : « 30 % der Hinweise von Josan führten dazu, dass die Sache erledigt wurde » | les quatre nombres oui, le chiffre non | FAIT ; l'onglet « Heute » compte aussi | aux essais | des semaines de vraies données |
+| Matin de l'Administrator : invitations qui attendent et santé du serveur (sauvegarde, tâches, envois), réglées depuis la Lage | non, trois écrans à ouvrir | FAIT, lot b130274892a (`c4/z0-admin-morgen-1224`) : « Erneut senden » sur place | 390 et 1440 | relancer une tâche du serveur : aucun geste n'existe, l'écran s'ouvre |
+| Rien en haut de l'écran (ordre 556) | oui | inchangé : la Lage garde sa place et sa hauteur | oui | |
+
+### Par profil : le geste que Josan fait d'une chose qui attend
+| Profil | Gestes | Encore seulement un écran |
+|---|---|---|
+| Mitarbeiter | les siens, dans Heute (bestätigen, melden, hochladen) : pas touché | |
+| Einsatzleitung | Posten besetzen, Ersatz suchen, alle erinnern, Ist-Zeiten anfordern, nachfragen | Tausch, Ruhezeit |
+| Teamleiter | alle erinnern, LN anmahnen, Maßnahme, nachfragen | Status d'une Aufgabe, Schicht ohne Rückmeldung |
+| Geschäftsführung | besetzen, erinnern, anmahnen, anfordern, nachfragen | überfällige Rechnung |
+| Lohn | Ist-Zeiten und Tankbelege anfordern, alle erinnern, nachfragen | Ist-Abweichung, Abschluss : la personne décide |
+| Verwaltung | Dokument anfordern, alle erinnern, Urlaub vorbereiten, nachfragen | Unfallanzeige, neue Person |
+| Material | Rückgabe anmahnen, nachfragen | nicht bereit, Bestand nachbestellen |
+| Fuhrpark | Protokolle anfordern, Führerschein, TÜV-Termin und Fahrzeug (la personne ajoute la date ou la plaque) | |
+| Kraftstoff | Belege anfordern, Entscheidung vorbereiten | Salden, doppelte Belege |
+| Unterkunft | la personne reçoit la question « Brauchst du ein Bett? » | buchen |
+| Fahrgemeinschaft | Fahrt bestätigen, Besatzung informieren | |
+| Statistiker | Einsatzleitung fragen (Kosten ohne Baustelle), nachfragen | |
+| LN-Management | fehlende LN anmahnen | Rücklauf, Scan, Unterschrift |
+| Projektmanager | Einsatzleitung fragen (Stunden ohne LV) | Nachtrag, Los |
+| Qualitätsmanagement | Maßnahme anlegen, alle erinnern, nachfragen | Wirksamkeit |
+| Administrator | besetzen, erinnern, anfordern, anmahnen | Rechte, doppelte Akten : la personne décide |
+
+« Nachfragen » : la chose est à un autre métier ; la question part à lui, la réponse revient. Jamais le nom d'un document dans la question.
+<!-- Z0-ENDE -->
+
+<!-- S5-ANFANG -->
+## Part de S5 : la Lage de chaque profil, « Josan denkt mit », « Verbunden »
+Essayé dans l'app montée au banc, monde inventé, clés de production. Pas essayé : la vraie base, un vrai téléphone, le mode sombre. Quatre lots, tous passés par « À poser », aucune clé neuve, aucune migration :
+- **A** `c4/josan-tut-es-1224` @ e425106d755
+- **B** `c4/lage-smart-sichtbar-1224` @ 5afd716baff
+- **C** `c4/verbunden-zwoelf-1224` @ d75ff4447fb
+- **D** `c4/josan-einspringen-1224` @ 6c1b5f94664
+
+### Les 12 lignes de S5-LAGE.md
+| Ligne | État | Preuve |
+|---|---|---|
+| Lisible au téléphone | remplacé par l'ordre du Chef du 24.12. (rien de replié) | la page reste longue à 360 : de 9 528 px (Fahrgemeinschaft) à 32 482 px (Geschäftsführung), dont 616 à 1 158 px ajoutés par B |
+| D'abord ce qui est à la personne, avec un geste | fait, à la place voulue par le Chef (23.12., 19:40) | après le salut, la Kette et les tuiles, « Bei dir » vient entre 1 347 et 1 621 px à 360 chez les 15 profils du bureau ; donc pas dans le premier écran |
+| Une seule liste | fait pour « Bei dir », la bande et le bouton J | les trois lisent la même liste. Les anciennes listes (« Heute zuerst », « Jetzt erledigen » …) sont restées dessous, sur ordre du Chef |
+| Même chiffre | fait | Lage et bouton J au même moment : 25 sur 25. « 0 unbesetzte Schichten » est un but, pas un compte |
+| Horizons Heute, Woche, Monat | fait, lot B | sans clic, tout en bas |
+| Les sept dimensions et leur compte | fait, lot B | sans clic, tout en bas |
+| Le livre des ordres de Josan | fait, lot B | sans clic, tout en bas |
+| La bande aide aussi quand rien n'est ici | fait | elle dit « Am dringendsten … », avec « Lage öffnen » |
+| La bande lit la même liste que la Lage | fait | voir « Une seule liste » |
+| Une chose réglée disparaît partout | fait | « Später » : 8 essais sur 8 |
+| Le compte écrans, profils, objets, catalogue | fait, lot C | banc `smart-mass` : 2 coques sur 2, 15 profils du bureau, 12 objets sur 12. Il était rouge dans zug15 (il ne reconnaissait plus le bouton du bureau). Le catalogue est à S1 |
+| Phrases montrées, suivies, reportées, refusées, silence | fait | « Hilft Josan? » et « Was hat Josan verhindert? », seulement pour qui a déjà ce droit ; sans clic avec B |
+
+### « Josan denkt mit », avec un geste qui fait le travail
+| Quoi | État |
+|---|---|
+| Demander une pièce, une confirmation ou un accord sans quitter la page | fait, lot A : aperçu, envoi, vraie demande dans la base du banc ; deuxième touche : « Heute schon gefragt » ; une personne sans compte est nommée |
+| Où | sous chaque chose de « Bei dir », dans la bande et dans la fenêtre de Josan ; jamais en haut (ordre 556) |
+| Une place vide : demander à un remplaçant « Kannst du einspringen? » | fait, lot D : trois personnes à la fois, réponse Ja ou Nein dans l'app du Mitarbeiter, retour sur la même carte ; essayé en entier à 390 et 360. Pas de cloche chez la Disposition quand la réponse arrive : elle la lit sur la carte ou dans les Anforderungen |
+
+### Les 4 lignes de S4-VERBUNDEN.md
+| Ligne | État | Preuve |
+|---|---|---|
+| Les groupes et le clic, huit objets | fait | les huit rejoués à 360 sur le lot C : verts, ouverts en moins de 2 s avec un processeur ralenti 4 fois |
+| « Verbunden » sur chaque objet | fait, lot C | Unterkunft, Fahrt, Projekt et Material-Artikel en plus, soit douze ; essayés à 360, 390 ou 1440, chaque première ligne ouvre un écran |
+| « Was wäre, wenn » ailleurs que dans la Lage | fait | présent sur au moins 18 pages ; pas sur les pages de la paie |
+| Herkunft, appui long, écran Audit-Probe | fait par S4 | prets/S4-VERBUNDEN.md ; pas rejoué par moi |
+<!-- S5-ENDE -->
+
+<!-- A1-ANFANG -->
+## Part de A1 : le Wochenplan qui planifie, prévient, compare et retient (V5 §7.4)
+Écrit le 24.12. vers 15:00. « Vu » = dans l'app montée au banc, monde inventé, Einsatzleitung, à 1440 (et 390 où c'est écrit). Rien n'a été essayé en vraie production. Clé : josan:zwilling_eins_1223, déjà allumée. Les 17 lignes MANQUE de inventaire/S6-PLANEN.md : 11 au Wochenplan (ici), 6 à la paie (§7.5, chez A5 et A6).
+
+| N° | Ligne | État | Preuve |
+|---|---|---|---|
+| 1 | Véhicule jugé avant de proposer quelqu'un | fait, était déjà là | richter.js ; « Woche vorschlagen » vu |
+| 2 | Trajet jugé | fait, était déjà là | richter.js ; km dans la raison |
+| 3 | Lit jugé, y compris le lit libéré par un échange | fait, était déjà là | richter.js, bettenNachWechsel |
+| 4 | Même règle pour Ersatz, variantes, « Was wäre wenn » | fait, était déjà là | les phrases vues une par une |
+| 5 | Raisons d'une proposition, « Warum A und nicht B? » | fait, était déjà là | vu |
+| 6 | Pourquoi quelqu'un est écarté | fait, était déjà là | vu |
+| 7 | Distances : « Wie weit ist … », « Wer wohnt am nächsten … », Strecken manquantes | fait, était déjà là | vu |
+| 8 | Unterkunft « nicht beurteilbar » : qui, quoi, à qui de le saisir ; « Prüfe die Unterkunft für … neu » | fait ; la phrase est neuve | c4/a1-smart-wege-1224, dans « À poser » ; vu, 390 aussi |
+| 9 | Plan / Ist : à qui est l'écart, « Fordere die Ist-Zeiten an » | fait ; la phrase est neuve | c4/a1-smart-varianten-1224, dans zug18 ; vu |
+| 10 | Phrases : plusieurs jours, Fülle, Dupliziere, Tausche, Ersatz, Kopiere, changer l'ordre ; « Bevorzuge kurze Wege » | fait ; « kurze Wege » est neuf | c4/a1-smart-wege-1224, dans « À poser » ; vu, 390 aussi |
+| 11 | Comparer deux variantes : km, nuits, heures, Lohn estimé, équité du mois ; variantes gardées après un rechargement | fait ; Lohn estimé et variantes gardées sont neufs | c4/a1-smart-varianten-1224, dans zug18 ; vu |
+
+En plus des 17 lignes :
+
+| Quoi | État | Preuve |
+|---|---|---|
+| Il prévient dans le plan (§7.4.7) | les phrases étaient calculées, mais ne se voyaient pas ; maintenant en tête de « Zu tun » | c4/a1-smart-warnt-1224, dans « À poser » ; vu, 390 aussi : Doppelschicht, place, véhicule, Schicht incomplète. Ruhezeit, Nachweis et lit : essais seulement |
+| Enregistrer une leçon (« Merke dir für … ») | fait, neuf | c4/a1-smart-lehre-1224, dans zug18 ; vu, revient sous « Zu tun » |
+| « Diese Woche prüfen » (contrôle de la semaine) | était déjà là, marche | vu |
+
+**Ce qui manque, dit franchement**
+- Le coût d'une variante est le Lohn estimé des Schichten proposées, sans Fahrt ni Unterkunft : l'écran le dit.
+- Une variante gardée reste sur l'appareil de la personne ; elle ne suit pas sur un autre téléphone.
+- Teamleiter : ce profil lit le Wochenplan sans pouvoir y écrire, il n'a donc pas le champ de phrase. L'Einsatzleitung lit les leçons mais ne peut pas en écrire. Ce sont les droits d'aujourd'hui : au Chef de dire s'ils changent.
+<!-- A1-ENDE -->
