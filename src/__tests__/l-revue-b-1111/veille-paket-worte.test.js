@@ -10,7 +10,7 @@ import { nachweisPaketDokument } from "../../lib/dokument/nachweisPaketDokument.
 
 describe("① une paire, une anomalie", () => {
   it("deux Belege semblables sur les deux critères : des ids tous différents", () => {
-    const E = (w) => ({ wurzel: w, wurzelArt: "persistent", name: "Scan.pdf", anzeige: { lieferant: "Aral", betragCt: 4590, datum: "2026-10-05" }, zeiger: [{ ziel: { art: "kasten", id: "k" } }], dateien: [{ dateiId: "f-" + w, sha256: "s-" + w }] });
+    const E = (w) => ({ wurzel: w, wurzelArt: "persistent", name: "Tankbeleg-Aral.pdf", anzeige: { lieferant: "Aral", betragCt: 4590, datum: "2026-10-05" }, zeiger: [{ ziel: { art: "kasten", id: "k" } }], dateien: [{ dateiId: "f-" + w, sha256: "s-" + w }] });
     const liste = V.veille([E("w1"), E("w2")]).anomalien;
     const dubl = liste.filter((a) => a.art === "dublette_wahrscheinlich");
     expect(dubl).toHaveLength(1);

@@ -9,7 +9,7 @@ import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { steuerungLesen } from "./lesen.js";
-import { uebernehmen, zurueck, alles, vonAllem } from "./tun.js";
+import { uebernehmen, zurueck, alles, vonAllem, gesteMitNachlesen } from "./tun.js";
 import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
 import Steuerung from "./Steuerung.jsx";
 import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
@@ -43,8 +43,7 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   const geste = async (f) => {
     if (besetzt.current) return false;
     besetzt.current = true; setLaeuft(true); setMeldung(null);
-    let r; try { r = await f(); } catch { r = { ok: false, text: "Nicht gespeichert. Bitte noch einmal versuchen." }; }
-    await frisch(); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
+    const r = await gesteMitNachlesen(f, frisch); besetzt.current = false; setLaeuft(false); setMeldung(r); return r.ok;
   };
   // « Was wäre, wenn? » d'un autre écran demande un onglet des pages d'hier : on y va
   const [ziel] = useState(tabVerlangt), da = d !== null && !!bisher;
@@ -53,6 +52,6 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(() => !!ziel), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
   useEffect(() => { if (ruhe && auf && geklickt.current && unten.current) { geklickt.current = false; unten.current.scrollIntoView({ block: "start", behavior: "smooth" }); } }, [ruhe, auf]);
   return <><Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} {...mehr}
-    onUebernehmen={(p, grund) => geste(() => uebernehmen(p, { porten: P, frisch, grund }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste(() => zurueck(z, { porten: P, frisch }))}
+    onUebernehmen={(p, grund) => geste((spaeter) => uebernehmen(p, { porten: P, frisch, grund, spaeter }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste((spaeter) => zurueck(z, { porten: P, frisch, spaeter }))}
     onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}</>;
 }

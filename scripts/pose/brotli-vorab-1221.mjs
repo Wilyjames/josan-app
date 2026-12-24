@@ -49,6 +49,8 @@ export function brotliVorab(dist, an) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf("--dist");
   const dist = path.resolve(i > 0 ? process.argv[i + 1] : path.join(RACINE, "dist"));
+  // K7 · S3 (24.12) : la garde du paquet joue ici, dans la dernière étape du build, avant que les .br soient écrits.
+  const { distWacheLancer } = await import("./dist-wache-1224.mjs"); distWacheLancer(dist);
   const t0 = Date.now(); const b = brotliVorab(dist, brotliBuildAn());
   console.log(b.an
     ? `perf:brotli_1221 AN : ${b.geschrieben} .br (qualité 11), ${(b.roh / 1e6).toFixed(2)} → ${(b.br / 1e6).toFixed(2)} Mo, ${b.uebersprungen} laissés, ${Date.now() - t0} ms`

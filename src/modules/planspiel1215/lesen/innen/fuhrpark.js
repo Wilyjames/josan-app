@@ -186,14 +186,20 @@ function lesenInnenFuhrparkOhneKw(quellen = {}, { profil = null, heute = null, r
     if (txt(d.fahrzeugId)) links.push({ von: id, nach: `fahrzeug:${txt(d.fahrzeugId)}`, art: "abgelegt_bei" });
   }
 
-  const fahrten = Array.isArray(q.fahrten) ? q.fahrten : null;
-  if (!fahrten) nichtGelesen.push(nichtGelesenEintrag("fahrten"));
+  // JUMEAU-1, 24.12. (N8) : depuis le 23.12. l'hôte rend les trajets sous la forme { tank, wagen: [{ id, fahrten: [{ km }] }] } (host/innenFahrten1223.js),
+  // ou { zu: true } quand l'écran « Fahrten je Fahrzeug » n'est pas ouvert à ce profil. Les deux sont LUS : « Fahrten: nicht gelesen. » était faux.
+  // Aucun montant dans cette forme : betrag reste vide ; les kilomètres seulement quand les Tankanfragen sont lues.
+  const fahrtenNeu = istObj(q.fahrten) && Array.isArray(q.fahrten.wagen) ? q.fahrten.wagen.filter(istObj).map((w) => { const l = Array.isArray(w.fahrten) ? w.fahrten.filter(istObj) : [], km = l.map((f) => Number(f.km)).filter((k) => k > 0);
+    return { neu: true, fahrzeug: { id: w.id }, summe: { anzahl: l.length, km: q.fahrten.tank && km.length ? Math.round(km.reduce((a, k) => a + k, 0) * 10) / 10 : null, betrag: null } }; }) : null;
+  const fahrtenZu = istObj(q.fahrten) && q.fahrten.zu === true;
+  const fahrten = Array.isArray(q.fahrten) ? q.fahrten : fahrtenNeu;
+  if (!fahrten && !fahrtenZu) nichtGelesen.push(nichtGelesenEintrag("fahrten"));
   for (const r of fahrten || []) {
     const fid = istObj(r) && istObj(r.fahrzeug) ? txt(r.fahrzeug.id) : istObj(r) ? txt(r.fahrzeugId) : "";
     if (!fid) continue;
     const o = objekte.find((x) => x.id === `fahrzeug:${fid}`);
     const sm = istObj(r.summe) ? r.summe : {};
-    if (o) o.werte.fahrten = { anzahl: zahl(sm.anzahl), km: zahl(sm.km), betrag: zahl(sm.betrag) };
+    if (o) o.werte.fahrten = r.neu ? { anzahl: sm.anzahl, ...(sm.km != null ? { km: sm.km } : {}) } : { anzahl: zahl(sm.anzahl), km: zahl(sm.km), betrag: zahl(sm.betrag) };
   }
 
   for (const id of ["fuhrpark_ablauf_austritt", "d1_app_ma_fahrzeug", "d1_ma_profil_fahrzeug"]) imAblauf.set(id, null);

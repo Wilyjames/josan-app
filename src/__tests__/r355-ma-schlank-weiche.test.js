@@ -112,7 +112,7 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
   // Messbank : scripts/r355/ma-warm-vergleich.mjs (warm AN ≤ warm AUS, bis die App übernimmt).
   it("⑨ AN : die volle App lädt mit der Schale ; schon geladen (warm) → gleich App", () => {
     const a = lies("src/AuthGate.jsx");
-    expect(a).toMatch(/const maVorladen = \(\) => \{ if \(maVorgeladen\) return; maVorgeladen = true; import\("\.\/ma\/MaSchlank\.jsx"\)\.catch\(\(\) => \{\}\); App\.vorladen\(\)\.then\(\(\) => \{ appBereit = true; \}, \(\) => \{\}\); \};/);
+    expect(a).toMatch(/const maVorladen = \(\) => \{ if \(maVorgeladen\) return; maVorgeladen = true; import\("\.\/ma\/MaSchlank\.jsx"\)\.catch\(\(\) => \{\}\); unterwegs\(App\.vorladen\(\)\.then\(\(\) => \{ appBereit = true; \}, \(\) => \{\}\)\); \};/);
     const v = lies("scripts/r355/ma-warm-vergleich.mjs");
     expect(v).toMatch(/"--bis", "app"/);
     expect(v).toMatch(/if \(an\.bedienbar > aus\.bedienbar\) rot\.push/);

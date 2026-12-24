@@ -13,7 +13,7 @@ import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
+import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -90,6 +90,8 @@ const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { f
 
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s) {
+  const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)\s+(.+?)\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
+  if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); const v = m && /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
@@ -200,6 +202,7 @@ function antwortDarauf(q, faden, z = {}) { const { welt, ordre } = z;
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
+  const frei = !folge && !(offen && offen.f && offen.f.weiter), kurzO = frei ? siebenOrdre(q, z) : null; if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
@@ -216,6 +219,8 @@ function lesen(q, z) {
 const KURZ = 180;
 /** Ce que Josan dit tout haut après une question DITE : l'essentiel, puis sa question. Le reste se lit à l'écran. */
 export function kurzGesagt(x, { fragt = false } = {}) { return dicht(kurz(x, fragt)); }
+/** Ce que Josan vient de dire finit par une question : le micro se rouvre tout seul, on répond sans toucher l'écran. */
+export const fragtZurueck = (wort) => /\?\s*$/u.test(txt(wort));
 /** Pour l'oreille : « 07:00-15:00 » se dit « bis », « 14:00 Uhr » ne dit pas deux fois « Uhr ». */
 const dicht = (t) => t.replace(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/gu, "$1 bis $2").replace(/(\d{1,2}:\d{2})\s+Uhr\b/gu, "$1");
 /** Après « ja » ou « nein » : ce qui s'est passé, d'après le serveur. */

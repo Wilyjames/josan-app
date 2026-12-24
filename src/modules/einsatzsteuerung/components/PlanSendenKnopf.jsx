@@ -21,7 +21,7 @@
 import { useEffect, useMemo, useState } from "react"; import { entferntWiederAn, entferntGlockenLesen } from "../entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS : rien n'est lu)
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx"; import AutopilotPlanKarte from "../../autopilotPlanung/AutopilotPlanKarte.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import { planGesendetMelden } from "../../zwillingZustand/planAenderung.js"; import Mitgezogen from "../../zwillingRegler/q3/Mitgezogen.jsx"; import { sendungMelden } from "../../zwillingRegler/q3/mitgezogenStand.js";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 ; correctif 13.12 : la Planänderung part avec le plan (zwilling:ein_zustand_1213, AUS : rien) · Q3 G5 (13.12) : « Mit dem Plan mitgezogen » après l'envoi (clé zwilling:q3_konzept_1213, AUS : rien)
-import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
+import BesterPlanVorSenden from "../besterPlan/BesterPlanVorSenden.jsx"; import { besterPlanVorSendenAn } from "../besterPlan/schalter.js"; import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { chiffresEinsatzAn, nichtGesendetText, isoWoche } from "../../../lib/hotfixChiffresEinsatz1215.js"; import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";   // hotfix:chiffres_einsatz_1215
 import { darfSchreiben } from "../../../lib/roles.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js"; import PlanUnterkunftHinweis from "./PlanUnterkunftHinweis.jsx";   /* MANQUE n°312 (14.12) : concept:plan_unterkunft_1214 (AUS : rien) */   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
 
@@ -131,8 +131,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  pas été écrite (D2) reste nommé « unvollständig » jusqu'au renvoi réussi.
   const schonGesendet = maeAn && lage.mitFiche.length > lage.offen.length;   // D5 : AUS → le libellé du 38
   const unvollstaendig = maeAn ? versandUnvollstaendig(week && week.tag) : [];
+  const senden = () => {   // l'envoi de la ligne ; « So senden » de la proposition du dessus (planung:bester_plan_vor_senden_1224) appelle le même
+    planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
+      eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
+      freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
+      .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); };
   return (
-    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
+    <>{besterPlanVorSendenAn() && <BesterPlanVorSenden week={week} darf={darf} toast={toast} onSoSenden={n > 0 && !aktenFehlen ? senden : null} />}{/* au-dessus de la ligne et HORS du dépliant du téléphone (ordre COORD 24.12.) ; clé éteinte : rien */}<DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
       <div className="geld-banner no-print reihe" data-anker={ANKER_ZEILE}>
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{aktenFehlen ? tt("Die Mitarbeiter sind gerade nicht geladen. Wer den Plan hat, steht hier noch nicht.") : n
@@ -146,12 +151,8 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
           title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}<PlanSendenSipla weekTag={week.tag} drole={drole} /><PlanUnterkunftHinweis data={data} week={week} />
-        {n > 0 && <button className="linkbtn" {...(sendenHinweisAn() ? { title: tt("Planen ist still — senden ist dein Klick") } : {})} onClick={() => {
-          planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
-            eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
-            freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
-            .then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
+        {n > 0 && <button className="linkbtn" {...(sendenHinweisAn() ? { title: tt("Planen ist still — senden ist dein Klick") } : {})} onClick={() => { senden(); }}>
           {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}){sendenHinweisAn() && <> <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></>}</button>}
       </div>{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} /><AutopilotPlanKarte />{/* AUTO-PLAN (14.12) : « Heute automatisch erledigt » — autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien rendu, rien lu) */}{/* Z1 5b (13.12) : aperçu d'impact avant l'envoi — clé zwilling:modul_band_1213 (AUS : rien) */}
-    </DispoFalte>);
+    </DispoFalte></>);
 }

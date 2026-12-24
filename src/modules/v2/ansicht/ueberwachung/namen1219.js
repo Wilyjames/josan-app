@@ -93,6 +93,7 @@ export const JOB_NAMEN = Object.freeze({
   "zwilling-stau-waechter": "Zwilling: melden, was nicht weitergeht",                                // zwilling_stau_ticken
   "zwilling-nachpruefung": "Zwilling: Erledigtes schließen",                                         // zwilling_nachpruefung
   "zwilling-ausfall-abgleich": "Zwilling: geregelte Ausfälle schließen",                             // zwilling_ausfall_abgleichen
+  "zwilling-ereignis-ausgang": "Zwilling: geregelte Ereignisse schließen",                           // zwilling_ereignis_ausgang_1224
   "server-heilung-waechter": "System: ausgefallene Aufgaben erkennen",                               // server_heilung_waechter
   "server-heilung-lauf": "System: ausgefallene Aufgaben nachholen",                                  // server_heilung_lauf
   "sicherung-waechter": "System: prüfen, ob die tägliche Sicherung da ist",                          // sicherung_waechter

@@ -29,6 +29,29 @@ const abHeute = (x, z) => (x.f.zeit.genannt || z.von >= x.heute ? z : { ...z, vo
 
 const weit = (f) => ["woche", "monat", "spanne"].includes(f.zeit.genannt);
 /** Eine Nacht : mehr als zwei Stunden zwischen 23 und 6 Uhr (ArbZG § 2). Dieselbe Regel für das Büro und den Mitarbeiter. */
+/** Qui manque au jour `heute` depuis longtemps : les absences qui se touchent comptent ensemble. Les noms et la durée, jamais pourquoi. */
+function langeWeg(x, [, zahl, einheit], ziel) {
+  const n = ({ ein: 1, eine: 1, einer: 1, einen: 1, zwei: 2, drei: 3, vier: 4, sechs: 6 })[zahl.toLowerCase()] || Number(zahl) || 1, mehrAls = n * (/^w/i.test(einheit) ? 7 : /^m/i.test(einheit) ? 30 : 1), wort = `${mehrAls} ${mehrAls === 1 ? "Tag" : "Tage"}`;
+  const A = abwesenheitsListe({ antraege: x.q.antraege.filter(lebt), verf: x.q.maVerfuegbar || {}, mitarbeiter: x.leute, heute: `${x.heute}T12:00:00` }), je = new Map();
+  for (const a of [...x.q.antraege.filter((a) => lebt(a) && a.status === "genehmigt" && ["urlaub", "krank", "abwesend"].includes(a.typ) && a.von), ...A.nichtVerfuegbar]) { const k = txt(a.name).toLowerCase(); if (k) je.set(k, [...(je.get(k) || []), { name: txt(a.name), von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) }]); }
+  const l = [];
+  for (const teileVon of je.values()) { let v = null; for (const a of teileVon.sort((p, q) => p.von.localeCompare(q.von))) v = v && a.von <= plusTage(v.bis, 1) ? { ...v, bis: a.bis > v.bis ? a.bis : v.bis } : v && v.von <= x.heute && v.bis >= x.heute ? v : { ...a }; if (v && v.von <= x.heute && v.bis >= x.heute) { const t = Math.round((Date.parse(v.bis) - Date.parse(v.von)) / 864e5) + 1; if (t > mehrAls) l.push({ ...v, t }); } }
+  l.sort((a, b) => b.t - a.t); return satz(l.length ? `${zahlWort(l.length, "Person fehlt", "Personen fehlen")} länger als ${wort}.` : `Niemand fehlt gerade länger als ${wort}.`, l.map((a) => ({ text: `${a.name}: ${datum(a.von)} bis ${datum(a.bis)}, ${a.t} Tage`, ziel })), { ziel, grenze: "Gezählt sind alle Abwesenheiten von heute. Den Grund nenne ich nicht." });
+}
+/** « Können A und B gleichzeitig Urlaub haben? » : ce que le plan et les demandes en disent ; la décision reste à qui l'accorde. */
+function beideWeg(x, ziel) {
+  const w = (s) => txt(s).toLowerCase().split(/[^\p{L}\d-]+/u).filter(Boolean), rede = w(x.f.text), voll = x.leute.filter((m) => w(m.name).length > 1 && ` ${rede.join(" ")} `.includes(` ${w(m.name).join(" ")} `)), rest = rede.filter((t) => !voll.some((m) => w(m.name).includes(t)));
+  const einzeln = rest.map((t) => x.leute.filter((m) => w(m.name).includes(t))).filter((l) => l.length === 1).map((l) => l[0]), leute = [...new Set([...voll, ...einzeln])];
+  if (leute.length < 2) return satz("Nenn bitte beide Personen mit Vor- und Nachnamen.", [], { ziel });
+  const [a, b] = leute, z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 90), wort: "in den nächsten 90 Tagen" }, wer = `${txt(a.name)} und ${txt(b.name)}, ${z.wort}`;
+  const da = x.q.antraege.filter((q) => lebt(q) && ["urlaub", "krank", "abwesend"].includes(q.typ) && ["genehmigt", "beantragt", "eingereicht", "in_pruefung", "offen"].includes(txt(q.status)) && beruehrt(q.von, q.bis, z)), von = (m) => da.filter((q) => gleicherName(q.name, m.name)).sort((p, q) => txt(p.von).localeCompare(txt(q.von)));
+  const plan = Array.isArray(x.q.plan) ? schichtenIn(x, z) : null, S = (m) => (plan || []).filter((e) => gleicherName(e.name, m.name)), sa = S(a), sb = S(b), zusammen = sa.filter((e) => sb.some((f) => f.iso === e.iso && f.baustelle === e.baustelle));
+  const andere = einmal(da.filter((q) => q.status === "genehmigt" && ![a, b].some((m) => gleicherName(q.name, m.name))).map((q) => txt(q.name)));
+  const zeile = (m, l) => { const q = von(m); return { text: `${txt(m.name)}: ${plan ? (l.length ? zahlWort(l.length, "Schicht", "Schichten") : "keine Schicht im Plan") : "Plan nicht gelesen"}${q.length ? `, abwesend ${q.slice(0, 3).map((y) => `${datum(y.von)} bis ${datum(y.bis || y.von)}${y.status === "genehmigt" ? "" : " (beantragt)"}`).join(", ")}` : ""}`, ziel }; };
+  const kopf = !plan ? `${wer}: Der Plan ist nicht gelesen.` : zusammen.length ? `${wer}: Beide stehen ${zahlWort(zusammen.length, "Mal", "Mal")} zusammen im Plan, dann fehlen zwei auf derselben Baustelle.` : sa.length || sb.length ? `${wer}: Es stehen noch ${zahlWort(sa.length + sb.length, "Schicht", "Schichten")} im Plan, aber nie beide zusammen.` : `${wer}: Im Plan spricht nichts dagegen.`;
+  return satz(kopf, [zeile(a, sa), zeile(b, sb), ...(zusammen.length ? [{ text: `Zusammen: ${zusammen.slice(0, 4).map((e) => `${tagWort(e.iso)}, ${txt(e.baustelle)}`).join(" · ")}`, ziel: PLAN }] : []), { text: andere.length ? `Sonst schon weg: ${andere.slice(0, 6).join(", ")}` : "Sonst fehlt niemand.", ziel }], { ziel, grenze: x.f.zeit.genannt ? "Entscheiden tut, wer Urlaub genehmigt." : "Nenn die Tage, dann ist die Antwort genauer. Entscheiden tut, wer Urlaub genehmigt." });
+}
+
 export const istNachtEinsatz = (e) => {
   const a = parseHM(e.von || ""), b = parseHM(e.bis || ""); if (a == null || b == null) return false;
   const s = e.tag * 1440 + a, en = e.tag * 1440 + b + (b <= a ? 1440 : 0); return nachtMinutenImDienst((e.week && e.week.monday) || e.monday, e.tag, s, en) > ARBZG_NACHT_MINUTEN.nachtarbeit;
@@ -119,7 +142,7 @@ export const PLANUNG = {
     },
   },
   "plan-f8": {
-    titel: "Abwesenheiten", quelle: "Abwesenheiten (genehmigte und selbst gemeldete)", braucht: ["antraege"], gern: ["maVerfuegbar"],
+    titel: "Abwesenheiten", quelle: "Abwesenheiten (genehmigte und selbst gemeldete)", zuZweit: /\bbeide\b/i, braucht: ["antraege"], gern: ["maVerfuegbar", "plan"],
     leser(x) {   // la liste et le compte de l'écran « Abwesenheiten » (abwesenheitsListe, heuteAbwesend), pour le jour ou la période dite
       const jetzt = !x.f.zeit.genannt && /\b(krank|gerade|jetzt|momentan|aktuell|fehlt)\b/i.test(x.f.text), weiter = !!x.f.person && !x.f.zeit.genannt && !jetzt, f = x.f.zeit.genannt || weiter ? x.f : { ...x.f, zeit: { ...x.f.zeit, ...(jetzt ? { tag: x.heute, genannt: "tag" } : naechsteWoche(x)) } };
       const z = weiter ? { art: "lang", von: x.heute, bis: plusTage(x.heute, 365), wort: "Ab heute" } : zeitraum(f), ziel = { view: "abwesenheiten" }, tag = z.art === "tag", V = x.q.maVerfuegbar;
@@ -129,6 +152,8 @@ export const PLANUNG = {
       const wer = einmal(fest.map((a) => a.name)), geplant = (n) => tag && schichtenIn(x, z).some((e) => gleicherName(e.name, n)), doppelt = wer.filter(geplant), wo = x.f.person ? "" : " im ganzen Betrieb";
       const grenze = [doppelt.length ? `${zahlWort(doppelt.length, "davon steht", "davon stehen")} an dem Tag noch im Wochenplan.` : "", V ? "" : "Selbst gemeldete freie Tage: nicht gelesen.", "Den Grund einer Abwesenheit nenne ich nicht."].filter(Boolean).join(" ");
       const zeile = (a, dazu) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${dazu}`, ziel });
+      const dauer = /\bdauer (\S+) (tag|woche|monat)/i.exec(x.f.text); if (dauer) return langeWeg(x, dauer, ziel);
+      if (/\bbeide\b/i.test(x.f.text)) return beideWeg(x, ziel);
       if (weiter && /zurück/i.test(x.f.text)) {   // « Wann kommt Max wieder? » : la fin de l'absence en cours, les suivantes collées comprises
         let ende = ""; for (const a of fest) { const v = a.von.slice(0, 10), b = txt(a.bis || a.von).slice(0, 10); if (v <= (ende ? plusTage(ende, 1) : x.heute) && b > ende) ende = b; }
         const naechste = [...fest, ...beantragt.map((a) => ({ ...a, offen: true }))].filter((a) => txt(a.von).slice(0, 10) > (ende || x.heute)).sort((a, b) => a.von.localeCompare(b.von))[0];
