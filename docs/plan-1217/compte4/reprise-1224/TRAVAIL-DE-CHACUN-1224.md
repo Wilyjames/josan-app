@@ -66,3 +66,12 @@
 - **Priorité du Chef (20:57) : Wily répond à toutes les questions et fait tous les ordres.** S1 : 507 phrases libres + 41 comparées ; S2 : ordres pas compris ; S5 : 60 phrases téléphone + bureau ; FONCTIONS-2 : 60 phrases dites ; A5 : Lohn et suite de conversation ; A6 : Verwaltung ; Z3 : QM ; MA-1, MA-3 : Mitarbeiter ; Z0 : droits, 8 profils ; SMART-1 : un bouton qui résout.
 - Tranché : AZK, rien de proposé tant que le mois court (Z4) ; « bester Weg » ouvre « Übernehmen » (FONCTIONS-1).
 - Train 35 ouvert : FONCTIONS-1 b05b87f09f5, page LOTS-VILLE. Prochain numéro de migration : 20261224011800.
+
+## 21:25 (COORD)
+
+- **Train 34 : en production** depuis 21:19 (c3726cd5022), 0 erreur, migrations 011200, 011300, 011400, 012900, lohnkosten-rechnen refaite, 4 clés allumées (material:verlust_lohnabzug, statistik:kosten_eintragen, lohn:nachtrag_vma, lohn:verlauf_nachtrag).
+- Ouverture en production après 011200 : trois chemins ensemble, le plus long 294 / 186 / 238 ms (453 avant). Z1-LECTURE-17-ERGEBNIS.txt.
+- **Train 35 : fermé, en route** vers le test depuis 21:21, tête `c4/zug35-stand-2120`. Migrations 013000 et 013100 posées test et production.
+- **Train 36 : ouvert**, tête `c4/zug36-stand-2125` (base des lots neufs) : SMART-2 cdac3e05adf, JUMEAU-3 2d83d66a2a5 et 6a7e15a564c, SMART-1 20f405741e9. Attendus : page de la ville (JUMEAU-1 35bc466b774), MAQUETTE « Frag Wily », A1, A5, A6, Z2, Z3.
+- Tranché : VMA à l'Ausfall payé seulement si la personne était sur place ; Pfändung à construire (Z4) ; Kurzarbeit / Schlechtwetter : motif d'absence seulement ; feld_merge repris (K7) ; délai d'Einspruch du remplacement raccourci selon l'heure de la Schicht (SMART-3).
+- Numéros : 011800 Z1 · 011900 K7 · 012000 Z4 · 013000, 013100 JUMEAU-3 posées. **Prochain libre : 20261224013200.**

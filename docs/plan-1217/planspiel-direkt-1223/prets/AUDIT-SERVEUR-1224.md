@@ -369,3 +369,17 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Il n'y a pas de compte « Vorarbeiter » dans l'app : un Vorarbeiter ouvre l'app du Mitarbeiter ou celle d'un profil du bureau.
 - Bureau sur téléphone, données lues à l'ouverture : Teamleiter 3,6 → 2,5 Mo, direction 4,3 → 3,4 Mo. L'écran est là en 1,4 à 1,9 s, comme avant.
 - 7290720f655 : les données de l'ouverture ne sont plus lues deux fois. Restent en double : `zwilling_schirm_mein_lesen` (3 à 4 fois) et `zwilling_fakten_lesen` (3 fois), chez LOTS-RESTES.
+
+**Z1 · le téléphone du Mitarbeiter, suite (24.12., 21:30)** — `c4/z1-telefon-start-1224` @ 98e4a0496ab. App seule, clé `perf:ma_vorlesen_1223` déjà allumée.
+- Correction : ma mesure de 20:40 servait les demandes une par une ; la vraie base les sert ensemble. Remesuré avec un serveur parallèle.
+- Le téléphone relançait déjà ses lectures du démarrage précédent, mais 24 sur 40, et seulement après la carte des clés (84 Ko). Maintenant toutes, dès la session.
+- Données du jour lues, médiane de six ouvertures : bonne 4G **1,5 → 0,38 s**, mauvais réseau **3,4 → 0,61 s**. Plan visible : 0,77 s inchangé en 4G, 1,3 → 0,76 s en mauvais réseau.
+- La photo et les fils de Chat des Einsätze se lisent après, exprès (fin vers 2 à 3 s).
+- Limites : le canal du direct se branche sans délai au banc, donc en vrai un à deux allers-retours de plus ; la toute première ouverture d'un appareil est comme hier ; pas essayé sur un vrai téléphone.
+
+**Z1 · V5, les lectures lentes sans lot (24.12.)** — `c4/z1-ersatz-schnell-1224` @ 144c069714b. Migration 20261224011800.
+- Source : une heure de production, 16:48 à 17:50 UTC (différence entre mes deux lectures n° 12). En tête, sans lot : `zwilling_ersatz_optionen`, 57 appels à 621 ms, 35 s en une heure.
+- Cause : le nom de chaque Mitarbeiter était nettoyé de nouveau pour chaque case de la semaine, 73 500 fois par appel au banc. Maintenant une fois : 922 → 170 ms.
+- Preuve : 150 mondes tirés au sort (noms écrits autrement, cases cassées, congés, réponses), même texte au caractère, mêmes refus.
+- Les autres de la liste (`zwilling_autonomie_lesen`, `zwilling_stufe5_lesen`, `zwilling_regler_lesen`, `zwilling_selbststaendigkeit_lesen`, `zwilling_vertretung_bis_lesen`, `zwilling_katalog_lesen`, `dokumente_ma_koepfe_lesen`) ont 1 à 5 appels dans l'heure et répondent en 4 à 35 ms au banc dès le deuxième appel : pas de lot sans mesure en production.
+- Les deux paquets du Planspiel (300 appels, 137 s dans l'heure) sont la somme de leurs parts : `Z1-LECTURE-18.sql` dit laquelle coûte en production.

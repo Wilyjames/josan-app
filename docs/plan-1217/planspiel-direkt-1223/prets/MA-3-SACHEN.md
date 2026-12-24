@@ -325,12 +325,29 @@ Les six se fondent ensemble sur zug33 (9819ec171f8) sans conflit ; c'est ce bât
 |---|---|---|---|
 | Stunden, Anwesenheit | arrive une fois | oui | la plus récente reste |
 | Tankbeleg, Krank, Urlaub | arrive une fois | oui | une seule ligne |
-| Leistungsnachweis | arrive une fois | non joué | le plus récent reste |
+| Leistungsnachweis | arrive une fois | oui | le plus récent reste |
 | PSA bestätigt | arrive une fois | oui | une seule reste |
 | Schaden avec photo | arrive une fois, photo attachée | oui | non joué |
 | Photo dans le chat | arrive une fois | oui | deux messages restent deux |
-| Material : retour, Verlust, Übergabe | arrive une fois | non joué | total juste |
-| Kontrollbogen | le Mitarbeiter ne le remplit pas, il le signe ; signature pas encore jouée | | |
+| Material : retour, Verlust, Übergabe | arrive une fois | retour : oui | total juste ; Übergabe acceptée ici et refusée là : la première réponse reste, l'autre téléphone le lit (lot 21) |
+| Kontrollbogen, signature | arrive une fois | non joué | non joué |
+| Checkliste, signature | arrive une fois, avec l'heure du geste | oui | une seule signature |
 
 ## Journée à 360 sur zug33
 Six écrans, Mitarbeiter et Sakra, clair et sombre : aucun débordement, aucune erreur, aucun « nicht gelesen ». Au micro : quinze phrases, voir le lot « Wily au micro ». Deux questions données à MA-1 : « Welche PSA brauche ich? », et la phrase inconnue qui cite les questions du bureau.
+
+## Lot 21 : une Übergabe à laquelle un autre téléphone a déjà répondu (24.12.)
+`c4/ma3-uebergabe-sagt-1224`, sur le train 34. Sans réseau, la personne touche « Alles annehmen » ; entre-temps, un autre téléphone refuse. La première réponse arrivée reste, c'est juste. Mais le premier téléphone ne le disait jamais : la carte disparaissait et le refus restait caché. Maintenant l'écran Material montre l'article, « Deine Antwort zählt nicht: „Alles angenommen“. Es gilt die Antwort, die zuerst da war: „Abgelehnt“. », avec « Verstanden ». Joué à deux téléphones à 360, et la carte à 390. Rien ne change pour qui n'est pas dans ce cas.
+
+## Plan senden, téléphone hors ligne, bureau, renvoi (demande de COORD)
+Joué de bout en bout au banc (bureau 1440, téléphone 360), monde inventé :
+1. semaine pas envoyée : « 15 / 15 haben den Plan noch nicht erhalten » ; envoi : 14 partent, 1 est retenu pour un Nachweis abgelaufen, et l'écran le nomme ;
+2. le téléphone est coupé : Kommunikation → Bestätigungen montre la personne, « 5 offen · Plan gesendet vor 1 min » ;
+3. « Alle erinnern » : « Stufe 2 · 1× erinnert » ;
+4. l'heure du lundi change : « Änderung an 3 », exactement les trois de cette Schicht ; le renvoi ne va qu'à eux ;
+5. le téléphone revient : le lundi à la nouvelle heure, les trois messages chacun une fois, « Wochenplan bestätigen » ; les cinq réponses sont dans la base et le bureau passe à 1/15.
+Rien à réparer. À savoir : le bureau voit qui n'a pas répondu, pas si le téléphone est coupé. Au banc, le bureau s'est mis à jour en revenant sur la fenêtre ; le canal en direct n'existe pas au banc, donc pas jugé.
+
+## Lot 22 : les sept phrases laissées par MA-2 (24.12.)
+`c4/ma3-sieben-reste-1224`, sur le train 34. Quatre étaient déjà bien répondues (les trois « wer schuldet einen Beleg » nomment la personne ; « kriegen wir den Auftrag gestemmt » dit si des Leute sont frei). Trois réparées : « is am caddy noch was kaputt gemeldet », « GSM-R 7 verloren gegangen, bitte vermerken », « schreib den mitfahrern dass es morgen um fünf losgeht ».
+Défaut trouvé en plus : « sag den Mitfahrern, dass … » envoyait l'heure du plan et perdait les mots dictés. Maintenant ils partent : « Bitte beachten, dass es morgen um fünf losgeht ».

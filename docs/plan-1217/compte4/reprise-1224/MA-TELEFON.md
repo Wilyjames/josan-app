@@ -1,4 +1,4 @@
-# MA-TELEFON : reprise (24.12.2026, 20:15)
+# MA-TELEFON : reprise (24.12.2026, 21:35)
 
 ## Mission
 Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G, coupures. Coordination et mise en ligne : COORD.
@@ -22,7 +22,8 @@ Tout ce que le Mitarbeiter fait au téléphone : 360 × 780, processeur lent, 4G
 | c4/ma-tasten2-telefon-1224 | 4f85e6e706f | dans zug31 : « Drei Pläne », sur smart-4 |
 | c4/ma-fenster-telefon-1224 | 7916e6bfd57 | dans zug32 : Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit, connexion ; sur zug30-stand-1805 |
 | c4/ma-ln-ruecklauf-b-telefon-1224 | 46e5189eb42 | dans zug32 : carte « Rücklauf », sur buero-jumeau3-karten |
-| c4/ma-profile-telefon-1224 | ee7addf63e2 | « À poser » : suite de 90f3c52de96 (pris au train 33) |
+| c4/ma-profile-telefon-1224 | d07e34bfc02 | dans zug34 : suite de 90f3c52de96 (pris au train 33) |
+| c4/ma-wochenplan-telefon-1224 | 1b0d6870bc0 | « À poser » : une carte par personne dans la Schicht |
 
 Déjà en ligne (zug3) : f44706a2f92, bb675646ca2, 5661b96ba88, a8b3d83c40d.
 
@@ -33,7 +34,7 @@ Les fenêtres `.modal-bg` (Übergabe, Verlust, QR) viennent aussi de S5 : e0b95d
 
 ## Reste
 1. MAQUETTE : Wily en fil épinglé dans Team > Chats. Regarder chaque lot à 390 et 360, clair et sombre, clavier ouvert et fermé. Règles envoyées le 24.12. à 20 h.
-2. SMART-3 : revoir le compte rendu de l'autopilote. LOTS-VILLE : revoir « Verlauf » de la ville calme.
+2. SMART-3 : revoir le compte rendu de l'autopilote, la nuit partagée, l'Unterkunft. SMART-2 : revoir la feuille du Schichttausch. LOTS-VILLE : revoir « Verlauf » de la ville calme.
 3. « Folgen » dans Rückmeldung.
 
 ## Pièges
