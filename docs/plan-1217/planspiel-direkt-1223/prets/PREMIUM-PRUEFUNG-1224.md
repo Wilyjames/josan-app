@@ -74,11 +74,19 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Anfragen, Rentabilität, Kraftstoff, Anträge | c4/ma-profile-telefon-1224 @ d07e34bfc02 | non | date coupée, phrase qui dépasse, « Tag » illisible en sombre, point sans icône | refait |
 | Anträge, une seule voix | SMART-2, dossier 13 | **oui**, 390 clair et sombre | | peut partir |
 | Zwilling dans Fuhrpark, ferne Woche, Urlaub, Material (SMART-2, dossiers 10, 11, 12, 14) | SMART-2 | **oui**, 390 clair et sombre ; 11 et 12 aussi à 360 | un mot : « Geben » → « An Einsatzleitung geben » | peut partir |
-| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, 81055a5ffb9 | **pas encore** | une pastille par compte et par ligne : trop long avec vingt comptes | corrections données à JUMEAU-3 ; sombre et 360 à voir |
-| Saisie des coûts qui manquent (`statistik:kosten_eintragen_1224`) | FONCTIONS-1, 4c7c618d780 | **oui** pour la forme, 390 clair et sombre | deux nombres différents sur le même écran (12 et 13 Artikel) | à égaliser avant la clé |
 | « Ein Ziel, drei Pläne », ligne de différence | SMART-4, f65e936adf0 | **oui**, 390 clair et sombre | bouton à 44 px, « 90 km » sans coupure (petit) | peut partir |
 | Personne retirée, jour copié (16), « Schicht absagen » (17) | SMART-2, 458acdcfa35 | **oui**, 390 clair et sombre | | peut partir |
-| « Rückmeldung abgelehnt » (17) | SMART-2, 458acdcfa35 | **pas encore** | le bouton long élargit la carte, « ✕ » coupés à droite | corrections données |
+| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, c0cdfb976ac | **OUI**, 390 clair et sombre, 360 clair | 22 comptes dans la liste de la maison | peut s'allumer |
+| Saisie des coûts qui manquent (`statistik:kosten_eintragen_1224`) | FONCTIONS-1, 1df499538fb | **OUI**, 390 clair et sombre | les deux nombres sont égaux ; « Wofür » montre la flèche du navigateur (petit) | peut s'allumer |
+| « Das Büro sieht, wann du deinen Plan geöffnet hast. » (`ma:plan_geoeffnet_1224`) | JUMEAU-1, a973e0bd525 | **OUI**, 390 clair et sombre, photographié clé allumée ; la ville aussi | | peut s'allumer |
+| Material, Verlust → Lohn (`material:verlust_lohnabzug_1224`) | A4, 4a45086f93c | **OUI**, 390 et 360, clair et sombre, photographié clé allumée | | peut s'allumer |
+| Papierkorb Kfz-Kosten | JUMEAU-3, 042e286783a | **OUI**, 390 clair | | rien |
+| « Rückmeldung abgelehnt » (17) | SMART-2, cdac3e05adf | **OUI**, 390 et 360 clair | rien ne dépasse, « ✕ » de 44 px | peut partir |
+| Jour copié (18) | SMART-2 | **OUI**, 390 clair et sombre | | peut partir |
+| Schichttausch (18) | SMART-2 | **pas encore** | dans la feuille, une deuxième analyse (« Vorschau », pastilles) sous « Schließen » | correction demandée ; les trois boutons en escalier : MA-TELEFON |
+| Ersatzplan sofort : Fahrzeug | SMART-3 | **OUI**, 390 clair | | peut partir |
+| Ersatzplan sofort : Unterkunft | SMART-3 | **pas encore** | aucun lit trouvé, et pourtant « Übernehmen » | question posée à SMART-3 |
+| Wochenplan, Personen einer Schicht | c4/ma-wochenplan-telefon-1224 @ 1b0d6870bc0 | non | « Kein Vertrag hinterlegt » étirée, personnes les unes dans les autres | refait : une carte par personne, 360 clair et sombre, 390 clair |
 <!-- /Telefon -->
 
 <!-- Büro -->
