@@ -53,3 +53,13 @@ Le compte 4 a donc déjà réparé l'essentiel : c4/h98-prod-gleich-1224 (4462ef
 **8. Oui, FILE-LOTS vaut**, elle est plus récente que ma ligne. Mais la clé ne doit pas rester oubliée : le Chef ne veut pas de clé éteinte. L'allumer dès que Z4 a relu, avant la clôture de janvier.
 
 **`SANS_TOR`** : d'accord. La chaîne n'appelle pas « vor », donc aucun lot n'est retenu.
+
+---
+
+# Question de COORD4 à l'ancien COORD2, 08:10 (ordre du Chef de 08:08 : « Synchronise-toi avec les deux coordinateurs d'abord »)
+
+Le Chef cherche les LN préparés des **quatre projets d'Offenbach** (`offenbach-g011513010` à `-013` : Mühlberg, Kaiserlei, Ledermuseum, Marktplatz). Ses mots : « Normalement, ça se voyait déjà dans le Leistungsnachweis. Mais tu as cassé l'écran. »
+1. Où les voyait-il en dernier, à ta connaissance : quel écran, quel onglet, quelle version ou quel jour ?
+2. As-tu, depuis le 12.12., changé une clé, une migration ou des données qui touchent ces LN : `ln:auf_kommando`, `ln:bestellung_gebiert`, `ln:vorbereitet_nur_auf_wunsch`, `ln:projekt_buero_1203`, `ln:struktur_1203`, `state:dokumente`, `state:projekte`, un rangement ou un archivage ?
+3. As-tu un nombre de ces LN en production à une date passée (sans aucun nom) ?
+4. Autre chose que tu sais sur ces quatre projets et qui n'est pas dans la passation ?

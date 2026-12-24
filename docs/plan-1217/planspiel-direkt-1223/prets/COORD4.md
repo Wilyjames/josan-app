@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 08:10 · Synchronisation demandée par le Chef ; les quatre projets d'Offenbach
+
+- **Ordre du Chef, 08:08** : « Tu sais de quel projet je parle? … Offenbach, Mulbert, tout ça. Normalement, ça se voyait déjà dans le leistungNakvice. Mais tu as cassé l'écran. » Puis : « Synchronise-toi avec les deux coordinateurs d'abord. »
+- Il s'agit de `offenbach-g011513010` à `-013` (Mühlberg, Kaiserlei, Ledermuseum, Marktplatz). Questions posées à l'ancien COORD2 (`QUESTIONS.md`, fin) et au nouveau (nombres en production, lecture seule). LOTS-RESTES rejoue l'écran avec ces quatre projets, contre les versions du 12, 14, 21 et 22.12.
+- **À savoir de tous** (ancien COORD2, 08:06) : la clé `autopilot:geld_1214` reste éteinte. Allumée, elle enverrait 15 Belege en attente à Lexoffice sans personne ; le Chef a dit « Lexoffice jamais automatique ».
+
 ## 24.12. 07:56 · Ordre du Chef sur le Kasten, décisions de paie
 
 - **Ordre du Chef, mot pour mot (vers 07:54)** : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant » (image : Baustelle ouverte dans le Wochenplan au bureau). Cause : la clé `planung:kasten_fluss_1121`, qui colle le Kasten en bas à 48vh (`src/styles.js:725`). Transmis au nouveau COORD2 : retirer cette clé, staging puis production, avec preuve. Pas encore fait.
