@@ -26,7 +26,7 @@ const WORT = "(?:vorgestern|gestern|heute|morgen|übermorgen|(?:(?:letzten?|verg
 function einTag(w, jetzt) {
   const s = klein(w), heute = berlinTag(jetzt), d = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})?$/.exec(s); if (d) return datum(+d[1], +d[2], d[3] ? +d[3] : null, heute);
   const plus = { vorgestern: -2, gestern: -1, heute: 0, morgen: 1, übermorgen: 2 }[s]; if (plus != null) return berlinTagPlus(heute, plus);
-  if (/^(?:letzt|vergangen)/u.test(s)) { const n = tagLesen(s.split(" ")[1], jetzt); return n && berlinTagPlus(n, n === heute ? -7 : -7); }
+  if (/^(?:letzt|vergangen)/u.test(s)) { const n = tagLesen(s.split(" ")[1], jetzt); return n && berlinTagPlus(n, -7); }
   return tagLesen(s.replace(/^diesen?\s+/u, ""), jetzt);
 }
 /** La période dite : `{ von, bis }`, avec `monat` si c'est un mois entier. `null` : aucune. */
@@ -36,6 +36,7 @@ export function zeitraumLesen(roh, jetzt) {
     const von = einTag(l[0], jetzt); if (!von) return null; const dauer = /(\d{1,2}|ein(?:en?)?|zwei|drei|vier|fünf|sechs)\s+(tage?n?|wochen?)(?![\p{L}])/iu.exec(s);
     if (l.length > 1) { let bis = einTag(l[1], jetzt); if (!bis) return null; if (bis < von) bis = /\d/.test(l[1]) ? (/\d{4}$/.test(l[1]) ? null : `${Number(bis.slice(0, 4)) + 1}${bis.slice(4)}`) : berlinTagPlus(bis, 7); return bis && bis >= von ? { von, bis } : null; }
     if (dauer) { const n = ZAHL[klein(dauer[1])] || Number(dauer[1]); return { von, bis: berlinTagPlus(von, (/^w/iu.test(dauer[2]) ? n * 7 : n) - 1) }; }
+    if (new RegExp(`(?:^|\\s)bis\\s+(?:zum\\s+|einschließlich\\s+)?${WORT}`, "iu").test(s) && von >= berlinTag(jetzt)) return { von: berlinTag(jetzt), bis: von };   // « … krank bis Freitag » : ab heute
     if (/(?:^|\s)seit\s/iu.test(s) && von < berlinTag(jetzt)) return { von, bis: berlinTag(jetzt) };
     return { von, bis: von };
   }
@@ -51,6 +52,8 @@ export function grundTrennen(roh) {
   if (!m) return { kopf: s, grund: "" }; const g = txt(m[2]).replace(/^["„“»«]+|["“”»«]+$/gu, "").replace(/[\s.!]+$/u, "");
   return { kopf: txt(m[1]) + ab, grund: g ? g[0].toUpperCase() + g.slice(1) : "" };
 }
+/** Une période dite après les deux-points n'est pas un motif : « Trag Urlaub für … ein: 11.01. bis 15.01. ». */
+export function eintragTrennen(roh, jetzt) { const t = grundTrennen(roh), ganz = `${t.grund}${/\d\.\d{1,2}$/u.test(t.grund) ? "." : ""}`; return t.grund && !zeitraumLesen(t.kopf, jetzt) && zeitraumLesen(ganz, jetzt) ? { kopf: `${t.kopf} ${ganz}`, grund: "" } : t; }
 /** Les personnes nommées, ou ce qui empêche de savoir lesquelles. */
 export function personenLesen(kopf, welt) {
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };

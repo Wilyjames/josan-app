@@ -7,7 +7,7 @@
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
 import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
-import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, personenLesen } from "./personalHilfe.js";
+import { spanne, tage, kurz, namen, zeitraumLesen, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
 const UNGELESEN = { halt: "Die Anträge sind nicht gelesen. Es wird nichts geändert." };
@@ -98,7 +98,7 @@ async function entscheidenLesen(o) {
 const gross = (s) => s[0].toUpperCase() + s.slice(1);
 
 async function eintragenLesen(o) {
-  const { kopf, grund } = grundTrennen(o.satz), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
+  const { kopf, grund } = eintragTrennen(o.satz, o.jetzt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
   if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitraumLesen(kopf, o.jetzt), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Josan braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };

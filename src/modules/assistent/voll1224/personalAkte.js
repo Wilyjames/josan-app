@@ -130,5 +130,5 @@ export const AKTE_GESTEN = Object.freeze([
   g("wochenstunden", "Wochenstunden ändern", new RegExp(`${VERB}.*\\b(?:wochenstunden|vertragsstunden|stunden\\s+(?:pro|je|in\\s+der)\\s+woche)`, "iu"), stundenLesen, { schirme: ["loehne"] }),
   g("urlaubskonto", "Urlaubskonto ändern", new RegExp(`${VERB}.*\\b(?:urlaubsanspruch|(?:urlaubs)?übertrag)`, "iu"), kontoLesen, { schirme: ["urlaubverw"] }),
   g("person_entfernen", "Person entfernen", /^(?:bitte\s+)?(?:entfern|lösch|nimm)\S*\s+(?:(?:den|die|herrn?|frau)\s+)?(?:mitarbeiter(?:in)?|person)\s/iu, entfernenLesen, { stufe: STUFE.ZEIGEN, auftrag: "oeffnen" }),
-  g("person_feld", "Angabe ändern", new RegExp(`${VERB}.*(?:telefon|handy|mobil|rufnummer|e-?mail|\\bmail|geburtstag|geburtsdatum|eintritt|startpunkt|wohnort|anschrift|adresse)`, "iu"), feldLesen, { passt: (s, welt) => !KEIN.test(s) && !!Object.keys(FELD).find((k) => FELD[k].re.test(wertIm(s).kopf)) && maVon(welt).length > 0 }),
+  g("person_feld", "Angabe ändern", new RegExp(`(?:${VERB}|^(?:die|der|das)\\s(?=.*\\s(?:ist|lautet)\\s+(?:jetzt|nun|ab\\s+jetzt)\\s)).*(?:telefon|handy|mobil|rufnummer|e-?mail|\\bmail|geburtstag|geburtsdatum|eintritt|startpunkt|wohnort|anschrift|adresse)`, "iu"), feldLesen, { passt: (s, welt) => !KEIN.test(s) && !!Object.keys(FELD).find((k) => FELD[k].re.test(wertIm(s).kopf)) && maVon(welt).length > 0 }),
 ]);

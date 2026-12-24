@@ -37,7 +37,7 @@ beforeEach(async () => {
 });
 
 it("Telefon, E-Mail, Eintritt : alt und neu auf der Karte, nach dem Ja geschrieben, rückgängig stellt den alten Wert zurück", async () => {
-  for (const s of ["Ändere die Telefonnummer von Max Muster auf 0170 2222222", "Trag bei Max Muster die Telefonnummer 0170 2222222 ein", "Kannst du die Telefonnummer von Max Muster auf 0170 2222222 ändern?"]) { const b = await sag(s); expect(b.blockiert, s + JSON.stringify(b.pruefungen)).toBe(false); expect(b.auftrag.schritte[0].args, s).toMatchObject({ maId: "m1", feld: "tel", neu: "491702222222" }); }
+  for (const s of ["Ändere die Telefonnummer von Max Muster auf 0170 2222222", "Trag bei Max Muster die Telefonnummer 0170 2222222 ein", "Kannst du die Telefonnummer von Max Muster auf 0170 2222222 ändern?", "Die Handynummer von Max Muster ist jetzt 0170 2222222"]) { const b = await sag(s); expect(b.blockiert, s + JSON.stringify(b.pruefungen)).toBe(false); expect(b.auftrag.schritte[0].args, s).toMatchObject({ maId: "m1", feld: "tel", neu: "491702222222" }); }
   const r = await ja(await sag("Ändere die Telefonnummer von Max Muster auf 0170 2222222")); expect(r.ok, JSON.stringify(r.bericht)).toBe(true); expect(ma("m1").tel).toBe("491702222222"); expect(ma("m2")).toMatchObject({ name: "Erika Beispiel" });
   expect((await zurueck(r)).ok).toBe(true); expect(ma("m1").tel).toBe("4917011111111");
   expect((await sag("Setz den Eintritt von Erika Beispiel auf 01.02.2027")).auftrag.schritte[0].args).toMatchObject({ feld: "eintritt", neu: "2027-02-01" }); expect(halt(await sag("Setz den Geburtstag von Erika Beispiel auf 31.02.1990"))).toContain("kein gültiger Tag"); expect(halt(await sag("Ändere die E-Mail von Erika Beispiel auf erika"))).toContain("nicht vollständig");
