@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Bereite den Abschluss des Monats vor. » : la carte dit ce qui manque ; tout est prêt et la phrase porte le mot
 // SCHLIESSEN (celui que l'écran demande de taper) : le mois se ferme après le « Ja », par la porte de l'écran, jamais « trotzdem ».
-import { txt, nein, stand, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, nein, stand, neuLesen, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { euro, monatWort, monatText, wer, spur } from "./geldHilfe.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
 
@@ -11,7 +11,11 @@ export function monatDesSatzes(satz, jetzt) {
   const heute = berlinTag(jetzt); const w = monatWort(satz); const j = Number(heute.slice(0, 4)); const m = Number(heute.slice(5, 7)); const f = (a, b) => `${a}-${String(b).padStart(2, "0")}`;
   if (w) return f(w.j || (w.m > m ? j - 1 : j), w.m); if (/\b(?:letzten?|vorigen?|vergangenen?|des\s+letzten)\s+monats?\b/iu.test(satz)) return m === 1 ? f(j - 1, 12) : f(j, m - 1); return /\bdiese[rnms]?\s+monats?\b/iu.test(satz) ? heute.slice(0, 7) : null;
 }
-export const lesenMonat = async (monat, profil) => (await import("../../lohn/kette1223/lesen.js")).lohnKetteLesen({ monat, profil });
+const ganz = (D) => !!D && (D.darf === false || !!(D.res && !D.planFehlt && !D.planFrueher && D.freigaben && D.abschluss && D.pruefung));
+/** Tout le mois ; une source tombée se relit une fois toute seule. Ce qui manque encore après, la carte le dit. */
+export async function lesenMonat(monat, profil) {
+  const { lohnKetteLesen } = await import("../../lohn/kette1223/lesen.js"); const D = await lohnKetteLesen({ monat, profil }); if (ganz(D)) return D; await neuLesen(); return lohnKetteLesen({ monat, profil });
+}
 /** Ce qui sera photographié : un euro ou une personne de plus depuis la carte se voit. */
 const abdruck = (D) => JSON.stringify([D.monat, ((D.res && D.res.rows) || []).map((r) => [txt(r.maId || r.name), Math.round((Number(r.brutto) || 0) * 100), Math.round((Number(r.auszahlung) || 0) * 100), Number(r.netMin) || 0]).sort((a, b) => a[0].localeCompare(b[0]))]);
 /** Le jugement, le même pour la carte et pour la porte. `halt` : pourquoi le mois ne se ferme pas. */
