@@ -1,0 +1,71 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : Controlling au bureau (Rentabilität, Kosten-Zuordnung, Wirtschaft).
+   Une ligne n'est plus peinte en rose : le chiffre rouge dit la perte. Plus de cadre lilas, plus de barres de couleur, un seul bouton plein par carte. */
+@media screen and (min-width: 641px) {
+  /* les mots d'état : le mot en couleur suffit */
+  .shell .content .stk :is(.wchip, .kf-chip) { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none !important; box-shadow: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+
+  /* Alarme : la phrase nomme déjà la Baustelle ; il reste un point de couleur devant */
+  .shell .content .stk .drow[data-anker="statistiker-alarme"] { grid-template-columns: 8px minmax(0, 1fr) auto !important; gap: 0 12px !important; align-items: center; min-height: 44px; padding: 8px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .drow[data-anker="statistiker-alarme"] > .wchip { width: 8px !important; min-width: 0 !important; max-width: 8px !important; height: 8px !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; border-radius: 50%; background: currentColor !important; text-indent: 20px; white-space: nowrap; }
+  .shell .content .stk .drow[data-anker="statistiker-alarme"] > .grow { font-size: 14px; line-height: 21px; }
+  .shell .content .stk .drow[data-anker="statistiker-alarme"] > .fns { font-size: 12.5px; line-height: 18px; }
+
+  /* Rentabilität : lignes calmes */
+  .shell .content .stk table.tbl tbody tr.st-neg td, .shell .content .stk table.st-rent tbody tr.st-neg td, .shell .content .stk .tbl-wrap.ts-karten table.st-rent tbody tr.st-neg td:first-child { background: var(--flaeche); }
+  .shell .content .stk table.st-rent tbody td, .shell .content .stk table.wis-pilot tbody td { border-bottom: 1px solid var(--linie-weich); background: var(--flaeche) !important; }
+  .shell .content .stk table.st-rent tbody td:first-child { min-width: 240px; }
+  .shell .content .stk table.st-rent tbody td b, .shell .content .stk table.wis-pilot tbody td.b { font-weight: 600; }
+  .shell .content .stk table:is(.st-rent, .wis-pilot) thead th { background: var(--flaeche) !important; border-bottom: 1px solid var(--linie-weich); }
+  .shell .content .stk .st-pausch { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-bottom: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; color: var(--tinte); font-size: 14px; line-height: 21px; }
+  .shell .content .stk .st-pausch b { font-weight: 600; }
+  .shell .content .stk .hint.orange.orange.orange { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--st-warn); }
+  .shell .content .stk .sec .sec-b > .sec { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .uk-fakten { gap: 8px 24px; align-items: center; }
+  .shell .content .stk .uk-fakten > span { padding: 0; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 21px; }
+  .shell .content .stk .uk-fakten b { font-weight: 600; }
+
+  /* les boutons : une hauteur, une forme */
+  .shell .content .stk .btn.btn, .shell .content .stk .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; transform: none; }
+  .shell .content .stk .btn.warn, .shell .content .stk .kf-item .btn.ok { border: 1px solid color-mix(in srgb, var(--tinte) 18%, transparent); background: none; color: var(--tinte); }
+  .shell .content .stk :is(.btn.warn, .kf-item .btn.ok):hover { background: color-mix(in srgb, var(--tinte) 5%, transparent); }
+  .shell .content .stk .st-massen .btn.ok { border-color: var(--tinte); background: var(--tinte); color: var(--flaeche); }
+
+  /* Kosten-Zuordnung : une proposition par ligne */
+  .shell .content .stk .kf-liste > .kf-item.kf-item { padding: 16px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .kf-liste > .kf-item.kf-item:first-child { border-top: 0; }
+  .shell .content .stk .kf-item-h > .kf-chip { margin-inline-start: auto; }
+  .shell .content .stk .kf-item-g b { font-weight: 600; }
+  .shell .content .stk .ki-tabelle { border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .ki-kopf { border-bottom: 1px solid var(--linie-weich); background: none; }
+  .shell .content .stk .ki-tabelle .ki-zeile { border-color: var(--linie-weich); }
+
+  /* Wirtschaft */
+  .shell .content .stk .wis-voll { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .wis-voll-zahl { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .stk .wis-voll-wort { font-size: 14px; line-height: 21px; }
+  .shell .content .stk .wis-urteil { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; line-height: 21px; }
+  .shell .content .stk .wis-urteil b { font-weight: 600; }
+  .shell .content .stk .wis-stufen { gap: 16px 0; }
+  .shell .content .stk .wis-stufe { min-height: 0; padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .wis-stufe:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .stk .wis-stufe-titel { font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .stk .wis-stufe-zahl { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .stk .wis-mehr { min-height: 36px; padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 18px; }
+  .shell .content .stk .wis-gegen b, .shell .content .stk .wis-rang-b { font-size: 14px; font-weight: 600; }
+  .shell .content .stk .wis-rang-z { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .wis-art { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .shell .content .stk .wis-ungedeckt { padding: 8px 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; font-size: 14px; line-height: 21px; }
+  .shell .content .stk .chip-pick.wis-chip { min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; }
+  .shell .content .stk .chip-pick.wis-chip.an { border-color: var(--tinte); background: color-mix(in srgb, var(--tinte) 8%, transparent); }
+  .shell .content .stk .wis-knopf { min-height: 36px; border-radius: 8px; }
+  .shell .content .stk .wis-vergleich { gap: 8px 0; margin-top: 12px; }
+  .shell .content .stk .wis-vergleich > div { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .stk .wis-vergleich > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .stk .wis-vergleich b { font-weight: 600; }
+  .shell .content .stk .wis-formel { font-style: normal; }
+  .shell .content .stk .wis-leer { padding: 8px 0; border: 0; border-radius: 0; background: none; text-align: start; }
+}
+/* à 768 : deux montants par rangée, la seconde rangée part du même bord */
+@media screen and (min-width: 641px) and (max-width: 900px) {
+  .shell .content .stk .wis-stufe:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
+}

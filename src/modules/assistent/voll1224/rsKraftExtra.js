@@ -17,7 +17,7 @@ export const kraftExtraGesten = (KF) => { const G = (id, titel, passt, lesen, r 
   return Object.freeze([
     G("ke_export", "Tankungen als Datei", (s) => DATEI.test(s) && TANK.test(s) && !/lexoffice/iu.test(s), exportLesen),
     G("ke_km", "Kilometerstand", (s, w) => /kilometerstand|km-?\s?stand|tacho/iu.test(s) && /\d{2,3}[.\s]?\d{3}/u.test(s) && !/beleg/iu.test(s) && auto(s, w), kmLesen, { ansichten: ["fzprotokoll"], recht: ["fuhrpark", "kraftstoff"] }),
-    G("ke_falsch", "Tankbeleg", (s, w) => /beleg/iu.test(s) && /(?<!\p{L})(?:nicht|falsch\p{L}*|statt|änder\p{L}*)/iu.test(s) && !/warum|wieso/iu.test(s) && (s.match(/(?:bus|kombi|wagen|sprinter|transporter)\s*\d/giu) || []).length > 0 && /(?:das\s+war|war\s+(?:der|das|kombi|bus)|richtig\s+ist|(?<!\p{L})statt|änder|umtrag|anderes\s+fahrzeug)/iu.test(s) && !/baustelle/iu.test(s) && auto(s, w), falschLesen),
+    G("ke_falsch", "Tankbeleg", (s, w) => /beleg/iu.test(s) && /(?:^|[^\p{L}])(?:nicht|falsch\p{L}*|statt|änder\p{L}*)/iu.test(s) && !/warum|wieso/iu.test(s) && (s.match(/(?:bus|kombi|wagen|sprinter|transporter)\s*\d/giu) || []).length > 0 && /(?:das\s+war|war\s+(?:der|das|kombi|bus)|richtig\s+ist|(?:^|[^\p{L}])statt|änder|umtrag|anderes\s+fahrzeug)/iu.test(s) && !/baustelle/iu.test(s) && auto(s, w), falschLesen),
     G("ke_eigen", "Getankt", (s, w, k) => /(?:^|\s)(?:hab|habe|grad\p{L}*|eben)\s.*getankt/iu.test(s) && /\d/u.test(s) && (kfRolle(k) || auto(s, w)), eigenLesen),
   ]); };
 /** `ab`, jamais `von` : auftragLauf.js pose `von` = la personne qui fait le geste. */

@@ -1,6 +1,6 @@
 // JOSAN · l'outillage des questions neuves (S1, 24.12.2026) : le temps dit en entier, un seuil, une liste classée. PUR.
 import { berlinTag } from "../../../../dates.js";
-import { flachWorte } from "../../../themaWahl1224.js";
+import { flachWorte, wortBekannt } from "../../../themaWahl1224.js";
 import { txt, datum, plusTage, zeitraum, liste, aktive, zahl, monatWort } from "../werkzeug.js";
 
 export const wortlaut = (x) => flachWorte(x.f.roh || x.f.text);
@@ -42,7 +42,7 @@ export const schwelleWort = (s, einheit) => `${s.op === "<" ? "unter" : s.op ===
 /** Toutes les personnes nommées dans la phrase (« Linus und Arvid »). */
 export function leuteDer(x) {
   if (x.f.person && !/\bund\b|\bmit\b|,/.test(String(x.f.roh || ""))) { const m = x.leute.find((p) => txt(p.name) === x.f.person); return m ? [m] : [{ id: "", name: x.f.person }]; }
-  const w = new Set(wortlaut(x).split(" ").flatMap((k) => [k, k.replace(/s$/, "")])), l = liste(x.leute).filter((m) => { const k = flachWorte(m.name).split(" "); return k.length && (w.has(k[0]) || (k.length > 1 && k.slice(1).some((y) => y.length > 4 && w.has(y)))); });
+  const w = new Set(wortlaut(x).split(" ").flatMap((k) => [k, k.replace(/s$/, "")])), l = liste(x.leute).filter((m) => { const k = flachWorte(m.name).split(" "); return k.length && (w.has(k[0]) || (k.length > 1 && k.slice(1).some((y) => (y.length > 4 || (y.length > 2 && !wortBekannt(y))) && w.has(y)))); });
   const voll = l.filter((m) => flachWorte(m.name).split(" ").every((k) => w.has(k))); const r = voll.length ? voll : l;
   return r.length ? r : x.f.person ? [{ id: "", name: x.f.person }] : [];
 }

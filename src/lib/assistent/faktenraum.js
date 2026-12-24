@@ -1235,7 +1235,7 @@ export function woerterDerWelt(welt) {
   }
   return {
     baustellen: [...baustellen],
-    kunden: sd && Array.isArray(sd.kunden) ? sd.kunden.map(txt).filter(Boolean) : [],
+    kunden: sd && Array.isArray(sd.kunden) ? sd.kunden.map((k) => txt(k && k.name ? k.name : k)).filter(Boolean) : [],
     personen: sd && Array.isArray(sd.mitarbeiter)
       ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
     funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),

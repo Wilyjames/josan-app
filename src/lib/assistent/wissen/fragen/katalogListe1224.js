@@ -66,6 +66,7 @@ const SO_FRAGT_MAN = {
   "zw-f3": ["Was tut der Zwilling gerade von allein?"],
   "zw-f4": ["Welche Abläufe hängen gerade?"],
   "zw-f5": ["Bei wem liegt der nächste Schritt?"],
+  "zw-f7": ["Was tut der Zwilling heute Nacht?"],
   "zw-f6": ["Was soll ich bei „Schicht ohne Besetzung, Bahnhof Muster“ tun?", "Was soll ich bei „Schicht ohne Besetzung“ tun?"],
 };
 /** Die Angaben eines Auftrags, aus seinem Satz. */

@@ -5,8 +5,9 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
-import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
+import { phraseLesen, themaZiel, wortBekannt, auftragAmEnde } from "./themaWahl1224.js"; import { fastGleich } from "./grammatik.js"; import { unbekannteFrage } from "./wissen/fragen/personFrage.js"; import { SMART_KATALOG } from "../smart/katalog.js"; import { FRAGEN_NEU } from "../smart/katalogNeu1223.js"; import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -353,11 +354,12 @@ const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 const BEFEHL = /^ (?:bitte |wily |josan |hey |hallo )*(?:trag|trage|meld|melde|schick|schicke|sende|send|erstell|erstelle|schreib|schreibe|leg|lege|losch|losche|losch|setz|setze|ander|andere|buch|buche|plan|plane|storniere|genehmige|genehmig|lehn|lehne|offne|mach|mache|stell|stelle|verschieb|verschiebe|nimm|teil|teile|weise|bestell|bestelle|erinner|erinnere|bestatige|sperr|sperre|gib frei|druck|drucke|ruf|(?:allen|alle|jedem|jeder|uns|ihm|ihr|ihnen) (?:sagen|bescheid|schreiben|schicken|melden)|informier|informiere|sag allen|kannst du|konntest du|ich mochte|ich will|ich brauche urlaub|ich bin krank|ich habe|entfern|entferne|reservier|reserviere|korrigier|korrigiere|starte|start|beende|prufe|mahne|zahl|zahle|ubernimm|tausch|tausche) /;
 /** Les règles d'abord ; puis le sujet lu par idées (themaWahl1224.js) quand il est sûr : aucune règle n'a parlé, ou elle n'a fait que recopier la phrase. Un ordre n'est jamais lu ici. */
 export function schriftlich(text, woerter = null, drole = null) {
-  text = zeitWorte(text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
+  text = zeitWorte(drole ? ohneArtikel(text, woerter) : text, woerter); const roh = text, f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `, opt = { woerter, ma: !drole, drole }, frei = !(BEFEHL.test(f) && !/\?\s*$/.test(roh)) && !auftragAmEnde(roh) && !KATALOGSATZ().has(f.trim());
   if (drole && /^ wie viele stunden (?:sind|haben|stehen)(?: wir)?(?: in)? dieser? woche (?:geplant|im plan) $/.test(f)) return `⇢plan-f11 ${roh}`;   // COORD2 : die Stunden der Woche kommen aus dem Wochenplan, nicht vom Zwilling
   const r = nachRegeln(text, woerter, drole); const fremd = !!drole && !!(woerter && (woerter.personen || []).length) && (fremderName(r, woerter) || fremderMensch(r, woerter)) && !phraseLesen(roh, woerter).arten.has("J"), vor = frei && !fremd && themaZiel(roh, opt, VORRANG); if (/^⇢plan-f15 〔[^〕]* (?:AG|GmbH|KG|SE|OHG)〕/i.test(r)) return r;
+  if (drole && /^⇢lohn-f14\b/.test(r) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return r.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // MA-1 24.12 : « was verdient Max die Stunde » : der Satz, nicht der Monat
   if (FEST && !(vor && DING_VOR.test(vor) && !DING_GUT.test(r))) return r; if (vor) return vor;
-  return r.startsWith("⇢") || !frei || fremd ? r : themaZiel(roh, opt) || r;
+  return r.startsWith("⇢") ? r : (frei && !fremd && themaZiel(roh, opt)) || (drole && bueroZiel(roh, woerter, drole, true)) || r;   // zuletzt die Ideen von MA-1 (bueroVerstehen1224.js)
 }
 /** Ab diesem Wert geht das Thema vor den alten Regeln : zwei Ideen und jedes Wort erklärt. */
 const VORRANG = 20; let FEST = false;   // eine Regel für den ganzen Satz ist genauer als das Thema ; das Thema geht vor der losen Suche
@@ -375,7 +377,8 @@ function zeitWorte(text, woerter) {
 }
 let KS = null; const KATALOGSATZ = () => (KS ||= new Set([...SMART_KATALOG, ...FRAGEN_NEU].filter((e) => e.art === "frage").map((e) => flach(e.satz).replace(/[^a-z0-9]+/g, " ").trim())));
 export function nachRegeln(text, woerter = null, drole = null) {
-  FEST = false; { const n = nebenFrage(text, woerter, drole); if (n && n.startsWith("⇢")) FEST = true; if (n) return n.startsWith("⇢") || n === text ? n : nachRegeln(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
+  FEST = false; { const v = verwaltungFrage(text, woerter, drole); if (v) { FEST = true; return v; } }   // A6 24.12 : die kurzen Fragen der Verwaltung
+  { const n = nebenFrage(text, woerter, drole); if (n && n.startsWith("⇢")) FEST = true; if (n) return n.startsWith("⇢") || n === text ? n : nachRegeln(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
   if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
