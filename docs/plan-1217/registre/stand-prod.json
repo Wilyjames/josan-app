@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T02:32:51.875Z",
- "paket": "index-3dXWwX1w.js",
+ "am": "2026-12-24T02:52:30.390Z",
+ "paket": "index-S-vzBOL1.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1842,6 +1842,7 @@
   "20261223675000",
   "20261223676000",
   "20261223677000",
+  "20261223678000",
   "20261223679000"
  ],
  "schalter": {
@@ -4335,21 +4336,6 @@
  },
  "funktionen": [
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 7,
-   "am": "2026-12-23T19:38:42.631Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 34,
-   "am": "2026-12-23T15:19:42.688Z"
-  },
-  {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:57.840Z"
@@ -4365,14 +4351,19 @@
    "am": "2026-11-11T23:08:34.320Z"
   },
   {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
-  },
-  {
    "name": "lexoffice-tankbeleg",
    "version": 10,
    "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:42.631Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
   },
   {
    "name": "notify",
@@ -4388,6 +4379,16 @@
    "name": "konfig",
    "version": 20,
    "am": "2026-12-23T12:37:02.954Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 34,
+   "am": "2026-12-23T15:19:42.688Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   }
  ]
 }

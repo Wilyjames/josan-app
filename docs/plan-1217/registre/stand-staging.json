@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T02:32:53.059Z",
- "paket": "index-3dXWwX1w.js",
+ "am": "2026-12-24T02:52:31.567Z",
+ "paket": "index-S-vzBOL1.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1850,6 +1850,7 @@
   "20261223675000",
   "20261223676000",
   "20261223677000",
+  "20261223678000",
   "20261223679000"
  ],
  "schalter": {
@@ -4353,11 +4354,6 @@
  },
  "funktionen": [
   {
-   "name": "notify",
-   "version": 17,
-   "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
    "name": "tagesbericht-anhang-loeschen",
    "version": 4,
    "am": "2026-11-28T14:56:00.999Z"
@@ -4368,19 +4364,34 @@
    "am": "2026-12-14T17:20:14.229Z"
   },
   {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 6,
+   "am": "2026-12-23T12:35:11.492Z"
+  },
+  {
    "name": "backfill",
    "version": 19,
    "am": "2026-11-11T23:07:05.862Z"
   },
   {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
+  },
+  {
+   "name": "notify",
+   "version": 17,
+   "am": "2026-12-23T12:35:19.981Z"
+  },
+  {
    "name": "push-dispatch",
    "version": 14,
    "am": "2026-12-23T12:35:25.408Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
   },
   {
    "name": "konfig",
@@ -4393,19 +4404,9 @@
    "am": "2026-12-23T19:38:24.404Z"
   },
   {
-   "name": "kartenlink",
-   "version": 6,
-   "am": "2026-12-23T12:35:11.492Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
   }
  ]
 }
