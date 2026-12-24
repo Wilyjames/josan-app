@@ -32,7 +32,7 @@ const RUHET = (() => {
     r.onend = () => { if (R !== r) return; R = null; if (text) { sagt(''); fertig(text); } else sagt('Ich habe nichts gehört. Tippe noch einmal auf das Mikrofon.'); };
     try { r.start(); } catch (e) { R = null; sagt('Das Mikrofon ließ sich nicht öffnen.'); }
   }
-  $('fenster').addEventListener('close', stille);
+  $('fenster').addEventListener('close', () => { if (!$('fenster').open) stille(); });   /* „close“ kommt verspätet: Ist das Fenster schon wieder offen, hört Josan weiter zu */
   { const alt = fenster; fenster = function (t, h, art = '', ...x) { const such = art === 'suche' && t === 'Alles finden'; const o = alt(such ? 'Suchen oder Josan fragen' : t, h, art, ...x);
     if (such) { const f = $('suche'), z = document.createElement('div'); z.className = 'rfeld'; f.before(z); z.append(f); if (HOERT) z.insertAdjacentHTML('beforeend', `<button type="button" class="rmik" data-do="ruheMikro" aria-label="Sprechen">${ico('mikro')}</button>`); z.insertAdjacentHTML('afterend', '<p id="ruheHoert" role="status" hidden></p><p id="josanSagt" role="status"></p>'); } return o; }; }
   /* ---------- „Mehr“ ---------- */
