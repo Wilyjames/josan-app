@@ -15,7 +15,7 @@ import { planFrischJetzt } from "../../planspiel1215/host/plan1222/ville-fristen
 import { fahrzeug as fzGriff } from "../../planspiel1215/host/plan1222/hand/handgriffe/wege.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ort } from "./vertrag.js";
-import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js";
+import { funktionsCode, funktionsName, funktionsLabel } from "../../../lib/funktionen.js"; import { niemandVorOrt } from "../../../lib/woche.js";
 
 const klein = (s) => txt(s).toLowerCase().replace(/\s+/g, " "), kennz = (s) => txt(s).toUpperCase().replace(/[^A-Z0-9ÄÖÜ]/g, "");
 /** La fonction dite par la page (code, sigle ou nom) = celle de la ligne ? Sans fonction dite : on ne sait pas → non. */
@@ -44,7 +44,7 @@ export async function uebersetzen(wahl, p) {
   const fehltNoch = (weekTag, was) => luecken.set(weekTag, [...new Set([...(luecken.get(weekTag) || []), was])]);
   const woche = async (tag) => { if (!wochen.has(tag)) wochen.set(tag, (await p.woche(tag)) || null); return wochen.get(tag); };
   const zeilen = (w, block, tag) => (((w.blocks || [])[block] || {}).pers || []).map((_, pi) => { const l = m.lage(w, { block, tag, pi }) || {}; return { pi, wer: txt(l.abwesender), funktion: txt(l.funktion) }; });
-  const amTag = (w, tag, name) => (w.blocks || []).some((_, b) => zeilen(w, b, tag).some((z) => gleich(z.wer, name)));
+  const amTag = (w, tag, name) => (w.blocks || []).some((x, b) => !niemandVorOrt((((x || {}).days || [])[tag] || {}).status) && zeilen(w, b, tag).some((z) => gleich(z.wer, name)));   // T2 (24.12) : une Schicht « Storniert » n'occupe personne, la règle de l'app (antraege/logic.js#schonEingeplantAmTag)
 
   for (const s of wahl.schichten) {
     const w = await woche(s.weekTag), tag = w ? tagIso(w.monday, s.tag) : "", wo = `${s.bau || "Schicht"}, ${TAGE[s.tag]}${tag ? `, ${datum(tag)}` : ""}`, schirm = { view: "plan", weekTag: s.weekTag, bi: s.block };
