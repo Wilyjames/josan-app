@@ -6,6 +6,7 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
+- **DEVANT TOUT (h198)** : 369099f699fc31fe4d96a537b5e76346541ae8a5 | c4/h110-ln-uhrzeit-plan-1224 (production h176 réunie, remplace 69aebacb263 et 6bb58787d4c) | LN préparés d'Offenbach : « Uhrzeit aus dem Wochenplan · Übernehmen » sur la carte et dans le LN, avec « Rückgängig » ; « Plan seither geändert », ligne par ligne ; « Kommen noch » rouvert | — | —
 - 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 - e3a244494f693df9e559d6c1c7fbc135457af06d | c4/lot-ja-recht-1224 | « Ja » à un ordre : le droit se vérifie d'abord, un compte sans droit n'apprend plus rien de l'ordre (rien de visible pour le Chef) | 20261224001700, seule (supabase/migrations) ; attendre « kein warning » | —
 - cddc6a537dd (cddc6a537dd0e0c31104273ea5883239e1c2bce5) | c4/lot-prognose-3000-1224 | Prévision dès la première semaine mesurée, avec le nombre de semaines sur lequel elle s'appuie ; la Spanne vient avec la deuxième. Remplace 9a5105c20ba, à ne pas poser | — (20261224003000 est déjà dans les deux bases ; 20261224001800 ne se pose jamais) | aucune clé neuve
