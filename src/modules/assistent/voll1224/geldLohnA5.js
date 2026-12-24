@@ -27,13 +27,15 @@ async function zeilenVon(D) { const { lohnZeileFreigabeId } = await import("../.
 // ---- 1. den Lohn freigeben -------------------------------------------------
 const pruefen = async (D, l) => (await import("../../lohn/sammelfreigabe.js")).lohnSammelRepository.sammelPruefen({ monat: D.monat, kandidaten: l.map((x) => ({ name: x.name, mitarbeiterId: x.id, auszahlung: x.A.auszahlung })), stammdaten: D.sd, lohnRes: D.res });
 const stempelVon = (l) => JSON.stringify(l.map((x) => [x.id, cent(x.A.brutto), cent(x.A.auszahlung)]).sort((a, b) => a[0].localeCompare(b[0])));
+/** « Lohn-Freigabe gesperrt (Schicht ohne Stundensatz): Max Muster — 21× ohne Satz » → « Schicht ohne Stundensatz, 21× ohne Satz » : der Name steht schon davor. */
+const grundKurz = ({ name, grund }) => { const m = /^Lohn-Freigabe gesperrt \((.+?)\):\s*(.*)$/u.exec(txt(grund)); if (!m) return txt(grund); const rest = txt(m[2].replace(txt(name), "")).replace(/^[\s—–:,-]+/u, ""); return rest ? `${m[1]}, ${rest}` : m[1]; };
 async function freiLesen(o) {
   const p = eine(o.satz, o); if (p.halt) return p; const alle = /\b(?:alle\w*|löhne\w*|abrechnungen)\b/iu.test(o.satz);
   if (!p.person && !alle) return { halt: "Für wen? Zum Beispiel: Gib den Lohn von Max Muster frei. Oder: Gib alle Löhne im November frei" };
   const D = await lesen(o, monatDesSatzes(o.satz, o.jetzt)); const halt = ungelesen(D); const zeilen = D && D.monat ? [["Monat", monatText(D.monat)]] : []; if (halt) return { halt, zeilen };
   const da = await zeilenVon(D); const l = p.person ? da.filter((x) => x.id === p.person.maId || (!x.id && klein(x.name) === klein(p.person.name))) : da;
   if (!l.length) return { zeilen, halt: p.person ? `${p.person.name} hat in diesem Monat keine Abrechnung bei den Baustellen.` : "In diesem Monat gibt es keine Abrechnung." };
-  const r = await pruefen(D, l); if (r.monatZu) return { zeilen, halt: r.monatZu }; const frei = l.filter((x) => r.frei.some((f) => f.mitarbeiterId === x.id)); const draussen = r.draussen.map((x) => `${x.name}: ${x.grund}`);
+  const r = await pruefen(D, l); if (r.monatZu) return { zeilen, halt: r.monatZu }; const frei = l.filter((x) => r.frei.some((f) => f.mitarbeiterId === x.id)); const draussen = r.draussen.map((x) => `${x.name}: ${grundKurz(x)}`);
   if (!frei.length) return { zeilen, halt: draussen.length ? `Nicht freigegeben. ${kurz(draussen, 3)}` : p.person ? `Der Lohn von ${p.person.name} ist schon freigegeben.` : "Alle Löhne sind schon freigegeben." };
   const summe = frei.reduce((s, x) => s + cent(x.A.auszahlung), 0) / 100; const n = frei.length;
   return { zeilen: [...zeilen, [n === 1 ? "Person" : `Personen (${n})`, kurz(frei.map((x) => x.name), 20)], [n === 1 ? "Auszahlung" : "Auszahlung zusammen", euro(summe)], ...(r.schon.length ? [["Schon freigegeben", kurz(r.schon.map((x) => x.name))]] : [])],
