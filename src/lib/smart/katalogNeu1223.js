@@ -133,6 +133,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("plan-f27", "planung", "Wie viele Ausfälle hatten wir?", "plan"),
   E("dok-f6", "dokumente", "Welche Dateien sind nicht zugeordnet?", "datencenter"),
   E("dok-f7", "dokumente", "Was wurde heute hochgeladen?", "datencenter"),
+  E("dok-f8", "dokumente", "Was habe ich heute gemacht?", "verlauf"),
   // Fragen über das Ganze (24.12., « Fragen ohne Grenze ») : leser/ueberblick.js.
   E("plan-f28", "planung", "Ist diese Woche alles bereit?", "plan"),
   E("plan-f29", "planung", "Haben wir nächste Woche genug Leute?", "plan"),

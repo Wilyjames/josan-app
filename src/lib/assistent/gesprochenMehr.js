@@ -209,6 +209,7 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`was (?:kostet|kostete|hat)(?: uns)?(?: der| dieser)? ${MONATE}(?: gekostet)?`, Z("wi-f9", "im $1"), GELD),
   // Administration
   B("(?:welche funktion|was|welche seite|welcher bereich)(?: ist| geht| läuft| funktioniert)(?: gerade)?(?: kaputt| nicht| defekt| gestört)|was ist kaputt", Z("sys-f1"), ["master"]),
+  B(`was (?:habe|hab) ich${ZEIT}(?: alles| schon| so| denn)*(?: in der app)?${ZEIT} (?:gemacht|erledigt|getan|geändert|gespeichert|eingetragen|geschafft)${ZEIT}`, Z("dok-f8", "$1$2$3"), [...GANZ, "kraftstoff", "fuhrpark", "unterkunft", "material", "fahrgemeinschaft"]),
   // Z0 24.12 (COORD) : eine Stufe des Zwillings ändert sich nie durch einen Satz ; Wily sagt, was gilt, und führt zur Zeile (leser/zwillingStufe1224.js)
   B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )?(?:stufen?|stufenänderung|niveau|selbstständigkeit)${ZWILLING}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),
   B(`(?:mach|mache|nimm|setz|setze|stell|stelle|dreh|nehme)(?: mir)?(?: bitte)? (?:die |das |den )?(?:letzten? )(?:änderung|umstellung|einstellung)${ZWILLING.replace(/\?$/, "")}(?: wieder| bitte)*(?: rückgängig| zurück)(?: nehmen| machen)?`, Z("sys-f9", "zurueck $1")),

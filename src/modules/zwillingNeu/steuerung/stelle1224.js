@@ -17,6 +17,6 @@ export const stelleAnmelden = () => falteAnmelden({ enthaelt: (a) => String(a).s
 export function stelleHolen(doc = globalThis.document) {
   const a = ankerErwartet(VOR); if (!a) return () => {};
   if (!stelleOeffnen(a, doc)) return () => {};
-  const hin = () => { const e = finde(a, doc); if (e) e.scrollIntoView({ block: "center", behavior: "instant" }); }, t = [60, 600].map((ms) => setTimeout(hin, ms));   // zweimal : was darunter und darüber noch lädt, verschiebt die Zeile
+  const hin = () => { const e = finde(a, doc); if (e) (e.querySelector("button[data-bereich]") || e).scrollIntoView({ block: "center", behavior: "instant" }); }, t = [60, 600].map((ms) => setTimeout(hin, ms));   // zweimal : was darunter und darüber noch lädt, verschiebt die Zeile
   return () => t.forEach(clearTimeout);
 }

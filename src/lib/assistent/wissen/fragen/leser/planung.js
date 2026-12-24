@@ -254,7 +254,7 @@ export const PLANUNG = {
   },
 };
 export const seitWann = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.f.zeit.genannt === "woche" ? x.f.zeit.woche.montag : plusTage(x.heute, -1));
-export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), txt(e.ref), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name)].filter(Boolean).join(", ");
+export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), txt(e.ref), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name).replace(/^\S+@\S+$/, "Konto ohne Namen")].filter(Boolean).join(", ");
 function naechsteWoche(x) {
   const montag = plusTage(x.f.zeit.woche.montag, 7), d = new Date(`${montag}T12:00:00`);
   return { woche: { ...x.f.zeit.woche, montag, sonntag: plusTage(montag, 6), kw: kwVon(d) }, genannt: "woche" };

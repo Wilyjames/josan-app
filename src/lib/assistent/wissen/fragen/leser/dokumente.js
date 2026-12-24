@@ -10,7 +10,7 @@ import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, is
 import { verlaufZeile } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 import { imBereichVerwaltung } from "../../verlaufVerwaltung1224.js";
-import { gleicherName } from "../../../../format.js";
+import { gleicherName } from "../../../../format.js"; import { BUERO_PROFILE } from "../../szenario.js";
 
 const DC = { view: "datencenter" };
 const glatt = (s) => txt(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ł/g, "l");
@@ -108,6 +108,16 @@ export const DOKUMENTE = {
       }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
       return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
+    },
+  },
+  "dok-f8": {   // Z0 24.12 (A6) : « Was habe ich heute gemacht? » nannte die offenen Aufgaben
+    titel: "Was du gemacht hast", quelle: "Verlauf (nur deine Einträge)", braucht: ["meinVerlauf"], ansichtFrei: BUERO_PROFILE,
+    leser(x) {
+      const q = x.q.meinVerlauf, z = zeitraum(x.f, "tag"), ziel = x.menu.includes("verlauf") ? { view: "verlauf" } : undefined;
+      if (q.ohneNamen) return { ...satz("Dein Konto hat keinen Namen. Deshalb kann ich deine Einträge nicht von anderen trennen.", [], { ziel }), gemessen: false };
+      const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = "Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht.";
+      if (!l.length) return satz(`${z.wort}: Von dir steht nichts im Verlauf.`, [], { ziel, grenze });
+      return satz(`${z.wort}: Du hast ${zahlWort(l.length, "Änderung", "Änderungen")} gemacht.`, l.map((e) => ({ text: verlaufZeile({ ...e, ref: KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : e.ref, akteur: "" }), ziel })), { ziel, grenze });
     },
   },
   "dok-f4": {

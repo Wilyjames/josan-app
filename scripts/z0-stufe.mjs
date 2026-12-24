@@ -13,7 +13,7 @@ for (const [drole, breite, dunkel, q, anker] of [["master", 1440, false, "Mach d
     console.log(drole, breite, "|", q, "|", (await a.innerText().catch(() => "nichts")).replace(/\s+/g, " ").slice(0, 520)); await s.page.screenshot({ path: `${bilder}/stufe-${drole}-${breite}-antwort.png` });
     if (anker) {
       await a.getByRole("button", { name: /öffnen/ }).last().click(); await s.page.waitForTimeout(7000);
-      console.log("  ziel:", await s.page.evaluate((k) => { const e = document.querySelector(`[data-anker="${k}"]`), r = e && e.getBoundingClientRect(); return JSON.stringify({ pfad: location.pathname, oben: r && Math.round(r.top), hoch: r && Math.round(r.height), fenster: innerHeight, text: e && e.innerText.replace(/\s+/g, " ").slice(0, 260) }); }, anker)); await s.page.screenshot({ path: `${bilder}/stufe-${drole}-${breite}-ziel.png` });
+      console.log("  ziel:", await s.page.evaluate((k) => { const e = document.querySelector(`[data-anker="${k}"]`), r = e && (e.querySelector("button[data-bereich]") || e).getBoundingClientRect(); return JSON.stringify({ pfad: location.pathname, oben: r && Math.round(r.top), hoch: r && Math.round(r.height), fenster: innerHeight, text: e && e.innerText.replace(/\s+/g, " ").slice(0, 260) }); }, anker)); await s.page.screenshot({ path: `${bilder}/stufe-${drole}-${breite}-ziel.png` });
     }
   } finally { await s.zu(); }
 }

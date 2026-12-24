@@ -27,6 +27,14 @@ export const QUELLEN = {
   async antraege() { return L(await kv("state:antraege", [])); },
   async buero() { return L(await kv("state:buero", [])); },
   async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s && !leseFehlerFuer("state:sonstige_antraege") ? L(s.antraege) : null; },
+  /** Z0 24.12 : nur was DIESE Person getan hat. Ein Konto ohne Namen schreibt den Namen seines Profils in den Verlauf : dann ist es nicht von anderen zu trennen, und es wird gesagt. */
+  async meinVerlauf(ctx, f) {
+    const [{ verlaufListe, verlaufAkteur, akteurPerson }, { imBereichVerwaltung }] = await Promise.all([import("../../../../lib/verlauf.js"), import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js")]);
+    const a = verlaufAkteur(), ich = akteurPerson(a), post = String((a && a.email) || "").toLowerCase(); if (!ich || /\S+@\S+/.test(ich)) return { ohneNamen: true, liste: [] };
+    const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : heute, l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
+    const vw = ctx && ctx.drole === "verwaltung";
+    return { liste: l.filter((e) => e && (e.akteur === ich || (post && String(e.akteur).toLowerCase() === post)) && e.domaene !== "lohn" && (!vw || imBereichVerwaltung(e))).map((e) => ({ ts: e.ts || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "" })) };
+  },
   async verlauf(ctx, f) {
     const { verlaufListe } = await import("../../../../lib/verlauf.js");
     const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : f.verlaufSeit || berlinTagPlus(heute, -1);
