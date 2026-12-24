@@ -22,5 +22,6 @@ La réparation de C4 seule (5a2db27fc63) remettait les documents absents dans le
 - Au téléphone, les longues listes défilent dans leur boîte : ordre du Chef du 24.12.
 
 ## Pas fait
-- Vrai téléphone ; le profil Verwaltung à 390 ; les fenêtres « ＋ Typ » et « ＋ Schulung » ouvertes ; les textes d'écran qui n'apparaissent que dans une base vide.
+- Vrai téléphone ; les textes d'écran qui n'apparaissent que dans une base vide.
+- Vu ensuite, rien à remettre : la Verwaltung à 390, les formulaires « ＋ Typ », « ＋ Schulung », « ＋ Kostenposition » et « Was wäre wenn? » ouverts, à 1440 et 390.
 - Rouge déjà sur h109, pas à moi : ma-optionen-1219 (le commit 2514f7a68e5 n'y est pas nommé).
