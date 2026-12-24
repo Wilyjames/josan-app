@@ -29,6 +29,9 @@ Où : « Durchführung », sur la ligne de la personne. L'alerte « Abwesend und
 - Le contrat décide comme pour tout Krank : s'il ne paie pas Krank, le reste est écrit, sans argent.
 - La fiche du mois montre deux lignes ce jour-là : la Schicht, et « Krank, Rest der Schicht ».
 - Si la Krankmeldung est retirée après la réponse, le Prüfassistent le dit : le reste de la Schicht n'est pas payé, et le mois ne se clôt pas.
+- Un Krank d'un seul jour, sans autre absence dans le mois : l'alerte reste aussi, et le mois ne se clôt pas avant la réponse.
+- Une Schicht répondue « Hat gearbeitet » ou « Ist krank gegangen » reste confirmée et payée : ouvrir le Wochenplan ne la remet plus sur « noch unsicher » et ne crée plus de Planungs-Fall. Si les réponses ne se lisent pas, rien n'est touché. Le serveur ne touche que les Schichten pas encore commencées.
+- L'ordre inverse : la Schicht est déjà « noch unsicher » quand la réponse arrive. Elle n'est pas payée tant que l'Einsatzleitung ne la confirme pas ; la ligne le dit (« Diese Schicht wird nicht bezahlt. Krank zählt weiter. »). Une fois confirmée, elle le reste.
 - Un mois clos ne change pas.
 
 ## Zuschläge et week-end : ce que l'app paie aujourd'hui (mesuré, rien changé)
@@ -52,7 +55,7 @@ Ces montants peuvent être dus (§ 4 EFZG, à confirmer par le Lohnbüro). Déci
 Ceux du constat, rien de plus.
 
 ## Banc
-`src/modules/durchfuehrung/__tests__/krank-tag-1224.test.jsx`.
+`src/modules/durchfuehrung/__tests__/krank-tag-1224.test.jsx`, `src/modules/bestaetigung/__tests__/krank-antwort-bleibt-1224.test.js`.
 
 ## Revenir
 Retirer la clé : les deux comptent de nouveau, les réponses restent écrites.

@@ -424,7 +424,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       const gn = G ? G.name(name) : null; const st = lohnStamm(gn ? gn.sd : (sd || {}), (gn && gn.name) || name);   // lohn:gruppe_maid_1122 : AN, un nom partagé n'a pas de fiche (ligne à part)
       const ma = st && st.ma;
       const kl = kategorienLohn((st && st.sd) || sd, ma || { name }, kats || []);
-      if (!kl.stunden && !Object.keys(kl.je).length) continue; // rien à documenter
+      if (!kl.stunden && !Object.keys(kl.je).length && !(kats || []).some((x) => x && x.krankFrage)) continue; // rien à documenter
       // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
       const k = gn ? gn.key : namensSchluessel(name);
       const A = map[k] || (map[k] = neuA((gn && gn.name) || name, gn && gn.sd));
@@ -604,7 +604,7 @@ export function maVerlauf(alles = {}) { const { einsaetze = [], sd, konfig, ist 
       const kl = kategorienLohn(sdKat, ma, kats);
       // même critère que berechneLohnMonat : une période sans heures de
       // catégorie ne crée rien ; des heures NON payées documentent (0 €).
-      if (!kl.stunden && !Object.keys(kl.je).length) continue;
+      if (!kl.stunden && !Object.keys(kl.je).length && !(kats || []).some((x) => x && x.krankFrage)) continue;
       // Décision 27 : le mois d'une catégorie payée compte comme celui d'un
       // Einsatz — il porte de l'argent, il entre dans le tri de la Freigabe.
       for (const k of kats) merkeMonat(key, String((k && k.datum) || "").slice(0, 7));
