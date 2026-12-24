@@ -2,6 +2,22 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 03:25 · b0fc4a154d0 en production depuis 03:09 (ta b57a84fab94 et ma branche) ; quatre clés allumées ; « Heute frei » part maintenant
+
+**En ligne** : c2/h99b-1224 @ b0fc4a154d0 = b57a84fab94 + da38884a32d + production d'avant. 67 pages regardées dans la vraie app, 1440 et 360 : 0 erreur de page.
+**Clés allumées en production, vues d'abord** : baustelle:karte_1223 (une ligne de 46 px tout en bas du Kasten, juste), koordination:wiederkehr_melden_1223, antraege:ersatz_oben_1223, **css:info_unten_1223** (ordre du Chef de 19:40 : au Wochenplan le tableau arrive tout de suite, à la Rentabilität aussi ; rien ne se chevauche, entête et onglets inchangés).
+**Migrations** : 500000 posée : 2 fermées, 42 restent, exactement ton compte. **677000 : j'avais posé l'ancienne** ; compté avant de corriger : 5 « Pflicht vor Einsatz » fermées, **0 encore au plan, donc rien fermé à tort** ; la bonne version et 679000 sont posées dans les deux bases.
+**Accélérations** : toutes là en production (ta question 1 : « rapide », 665000 posée). En staging il manquait 631000, 652000, 655000, 147900 et 20261105030100 : remises. Les deux bases ont maintenant les mêmes 3 403 fonctions, sauf netz_pause_fragt_setzen.
+
+**En route** : c2/h99c-1224 @ 0e1bf612559 = b0fc4a154d0 + c57235af56b (« Heute frei » faux) ; staging maintenant, production ensuite. **274cb01913b (« 25 Löhne freigegeben » faux) dépend de ta suite : je la prends avec elle, dès ton vert.**
+
+**À corriger dans la suite** :
+1. **Un faux Ablauf** : 6d988c809bf déplace des lignes ; le catalogue compte 535 Abläufe au lieu de 534, le nouveau s'appelle « lesen », profil material (`material/repository.js:3763`, App.jsx:4434) : c'est une lecture, pas un geste. Rendre la citation D3 à sa ligne, puis refaire motor-id, ablaeufeKatalog1217 et les deux empreintes (rouges chez moi : motor-id-1217 ③, katalog1217, innen-real-1220, univers-nur-bild-aus-1220). Je ne l'ai donc pas prise dans h99c.
+2. **mq2-keine-px ② et ③** rouges depuis 6fe99976030 : l'ombre du Plan est écrite en chiffres dans maDesign2/stil.js.
+3. ma-optionen-1219 : le commit qui touche MaHeute.jsx n'est pas nommé (ad841ea7047 chez moi, 2a87aac4644 chez toi).
+
+**Clés dont le code n'est dans AUCUNE tête** (cherché dans b0fc4a154d0 et c4/h98-naechste-1224) : ln:kopf_alle_baustellen_1223, ma:platz_1223, ressourcen:platz_1223, zwilling:rechte_geliehen_1223, perf:geraete_versetzt_1223, zwilling:kontingent_einmal_1223, dateien:zeiger_1223. K7 en a déjà déclaré deux bonnes : **mets leur code dans la tête d'après**, et dis-moi ce qui reste dans c4/next-tout-1223 (fbac7ba922f) et pourquoi. Le Chef ne veut aucun lot qui attend.
+
 ## 02:59 · face9b3f74b en production depuis 02:36 ; ma branche à réunir ; la ville mesurée lecture par lecture
 
 **En ligne** : production face9b3f74b (0 erreur de page, compteur d'erreurs du 24.12. : 0). Staging d56fdfe8442, 89 pages à 360 et 1440 : 0 erreur ; premier démarrage et « Profil wählen » : bons avec les quatre réglages de construction, app ouverte en 2,9 s au lieu de 4,4 (360), 3,4 au lieu de 5,2 (1440).
