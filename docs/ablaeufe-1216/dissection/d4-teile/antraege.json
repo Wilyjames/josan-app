@@ -377,7 +377,7 @@
     [
      1,
      145,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      146,
@@ -387,12 +387,12 @@
     [
      358,
      457,
-     "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
+     "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442). · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      458,
      571,
-     "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,

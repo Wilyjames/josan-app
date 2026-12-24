@@ -96,7 +96,7 @@
     [
      3132,
      3431,
-     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Wochenplan (grille) : boutons de densité (Übersicht/Normal/Detail) et vue téléphone Tag/Woche (setDichte, état local) ; barre des Schichten incomplètes (filtre nurLuecken, saut springe) ; sommaire des Baustellen et sauts Anfang/Ende (zuLinie, zuRand) — navigation seule · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      3432,
@@ -376,7 +376,7 @@
     [
      7781,
      7837,
-     "monthH (suite) : minutes du mois par clé de personne ; weekH (weekAuslastung), noten, couleurs ; auslChip (Σ h/W + KontingentMarke) ; repos ArbZG §5 : ruheJeTag marque les DEUX bouts de la paire (ruheVerstoesse bornée à la semaine), ruheChip si arbzgRegelungAn — affichage"
+     "monthH (suite) : minutes du mois par clé de personne ; weekH (weekAuslastung), noten, couleurs ; auslChip (Σ h/W + KontingentMarke) ; repos ArbZG §5 : ruheJeTag marque les DEUX bouts de la paire (ruheVerstoesse bornée à la semaine), ruheChip si arbzgRegelungAn — affichage · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7838,
@@ -731,7 +731,7 @@
     [
      10455,
      10479,
-     "charge de la semaine et du mois (fmtH), étoile ancienne qui ne compte plus, ⚠ Zert., ⚠ ArbZG, Führerschein (abgelaufen / kein), auto firma/privat/keins (Fuhrpark libre), candidat Sakra quand l'équipe en manque · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "charge de la semaine et du mois (fmtH), étoile ancienne qui ne compte plus, ⚠ Zert., ⚠ ArbZG, Führerschein (abgelaufen / kein), auto firma/privat/keins (Fuhrpark libre), candidat Sakra quand l'équipe en manque · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10480,
@@ -891,7 +891,7 @@
     [
      11171,
      11211,
-     "paie : B — non lue (bandeau coût de la semaine : estimation des heures et salaires, laissé à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (bandeau coût de la semaine : estimation des heures et salaires, laissé à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11212,
@@ -981,7 +981,7 @@
     [
      11720,
      11831,
-     "Plan / Ist (E8) : achsenAbweichung par Einsatz (Ist de la table ist), compte « gemessen », garde systematikOhnePersonenurteil (pas de jugement par personne non demandé), Herkunft, « keine Ist-Zeiten erfasst », systematikText, bilan sur cinq axes (prognoseGegenRealitaet, axes non comparables nommés), facteur de correction daté (korrekturFaktor, korrigiertePrognose) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Plan / Ist (E8) : achsenAbweichung par Einsatz (Ist de la table ist), compte « gemessen », garde systematikOhnePersonenurteil (pas de jugement par personne non demandé), Herkunft, « keine Ist-Zeiten erfasst », systematikText, bilan sur cinq axes (prognoseGegenRealitaet, axes non comparables nommés), facteur de correction daté (korrekturFaktor, korrigiertePrognose) · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11832,
@@ -1086,7 +1086,7 @@
     [
      12373,
      12373,
-     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage) · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12374,
@@ -1096,7 +1096,7 @@
     [
      12376,
      12376,
-     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage) · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12377,
@@ -1176,12 +1176,12 @@
     [
      12628,
      12628,
-     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage)"
+     "paie : B — non lue (ligne qui touche la paie, masquée à l'affichage) · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12629,
      12632,
-     "lignes par personne : nombre, heures planifiées, heures Ist si istH (sinon —) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "lignes par personne : nombre, heures planifiées, heures Ist si istH (sinon —) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12633,
@@ -1226,7 +1226,7 @@
     [
      12678,
      12756,
-     "QuartalView : semaines planifiées (geplanteSchicht), archive automatique après 8 semaines (rouvrable, archivAbrufen), noms dédoublonnés par namensSchluessel, cellules nombre + heures, semaines futures proposées (zukunftAnker, zukunftsWochen : les trous d'abord, +12 sans fin, clic = créer et ouvrir), recherche de personne, totaux ; heat · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "QuartalView : semaines planifiées (geplanteSchicht), archive automatique après 8 semaines (rouvrable, archivAbrufen), noms dédoublonnés par namensSchluessel, cellules nombre + heures, semaines futures proposées (zukunftAnker, zukunftsWochen : les trous d'abord, +12 sans fin, clic = créer et ouvrir), recherche de personne, totaux ; heat · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12757,
@@ -1401,7 +1401,7 @@
     [
      13847,
      13937,
-     "paie : B — non lue (section LOHNABRECHNUNGEN : dépôt et téléchargement des bulletins, laissée à B en entier)"
+     "paie : B — non lue (section LOHNABRECHNUNGEN : dépôt et téléchargement des bulletins, laissée à B en entier) · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13938,
@@ -1446,7 +1446,7 @@
     [
      16039,
      16338,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16339,
@@ -1466,12 +1466,12 @@
     [
      17239,
      17538,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      17539,
      17838,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      17839,
@@ -1511,7 +1511,7 @@
     [
      19939,
      20238,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      20239,
@@ -1536,7 +1536,7 @@
     [
      21439,
      21738,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      21739,

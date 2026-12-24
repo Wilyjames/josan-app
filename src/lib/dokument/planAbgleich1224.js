@@ -213,16 +213,36 @@ export function planZurueck(dok, posten, { am, von }) {
   return fertig(ohneSids(d, qv.sids, [...ohneZeile, zeile]), { ...d.tabellen, [posten.tabelle]: liste }, [...zu, ...(qv.manques || []).filter((o) => o && !schon.has(txt(o.feld)))], { am, von }, grund);
 }
 
-/** Le geste, sur la fiche RANGÉE (relue), par la porte `speichern` : elle juge le droit et refuse un document parti ou signé. `art` : zeit | zeile | schicht | zurueck. */
+/** Les gestes que l'écran offre, dans son ordre. `nurZeit` : la carte qui ne montre que les heures ; `buero` : « Zeile aufnehmen » existe. */
+export const planPosten = (a, { buero = false, nurZeit = false } = {}) => (!a ? [] : [...a.zeiten.map((x) => ["zeit", x]),
+  ...(nurZeit ? [] : [...a.anders.map((x) => ["zeit", x]), ...a.schicht.map((x) => ["schicht", x]), ...(buero ? a.neu.map((x) => ["zeile", x]) : [])])]);
+const einGeste = (dok, art, posten, entwurf, wer) => (art === "zeit" ? zeitUebernehmen(dok, posten, { ...wer, entwurf }) : art === "schicht" ? schichtUebernehmen(dok, posten, entwurf, wer)
+  : art === "zeile" ? (istBueroLn(dok) ? zeileAufnehmen(dok, posten, entwurf, wer) : nein("zustand", VERALTET)) : planZurueck(dok, posten, wer));
+const postenId = ([art, x]) => `${art}|${x.schluessel}|${x.jetzt}|${x.plan}`;
+/** PUR : « Alle übernehmen », « Alle rückgängig ». Les gestes montrés (`gezeigt`), l'un après l'autre sur la même fiche, exactement ceux des boutons un par un,
+ *  et rien que l'écran n'ait montré. Un geste refusé est laissé et dit, les autres passent. Rend `{ dokument, zahl, hinweis }` ou `{ refus }`. */
+export function planAlle(dok, art, gezeigt, entwurf, wer) {
+  const offen = (d) => { const a = planAbgleich(d, entwurf); return !a ? [] : art === "alle-zurueck" ? a.genommen.map((x) => ["zurueck", x]) : planPosten(a, { buero: istBueroLn(dok) }); };
+  const soll = new Map(); for (const p of gezeigt) soll.set(postenId(p), (soll.get(postenId(p)) || 0) + 1);
+  let d = dok, zahl = 0, hinweis = null;
+  for (let n = 0; n < 1000; n += 1) {
+    const p = offen(d).find((x) => soll.get(postenId(x)) > 0); if (!p) break;
+    soll.set(postenId(p), soll.get(postenId(p)) - 1);
+    const r = einGeste(d, p[0], p[1], entwurf, wer); if (r.refus) hinweis = r.refus; else { d = r.dokument; zahl += 1; }
+  }
+  return zahl ? { dokument: d, zahl, hinweis } : hinweis ? { refus: hinweis } : nein("veraltet", VERALTET);
+}
+
+/** Le geste, sur la fiche RANGÉE (relue), par la porte `speichern` : elle juge le droit et refuse un document parti ou signé. `art` : zeit | zeile | schicht | zurueck ; alle | alle-zurueck (`posten` : la liste montrée, UNE écriture). */
 export async function planGeste(ablage, id, art, posten, { von = null, entwurf = null } = {}) {
   const am = new Date().toISOString(), dok = ((await ablage.liste()) || []).find((x) => x && x.id === id);
   if (!dok) return nein("unbekanntes_dokument", "Dieses Dokument gibt es nicht mehr.");
   if (!dok.tabellen) return nein("nur_kopf", VERALTET);
-  const r = art === "zeit" ? zeitUebernehmen(dok, posten, { am, von, entwurf }) : art === "schicht" ? schichtUebernehmen(dok, posten, entwurf, { am, von }) : art === "zeile" ? (istBueroLn(dok) ? zeileAufnehmen(dok, posten, entwurf, { am, von }) : nein("zustand", VERALTET)) : planZurueck(dok, posten, { am, von });
+  const r = art === "alle" || art === "alle-zurueck" ? planAlle(dok, art, posten, entwurf, { am, von }) : einGeste(dok, art, posten, entwurf, { am, von });
   if (r.refus) return r;
   const s = await ablage.speichern(r.dokument, { von });
   if (!s || s.refus) return s || nein("keine_antwort", "Nicht gespeichert.");
   try { logEreignis({ aktion: "ausgangsdokument_korrigiert", domaene: "dateien", ref: { typ: "dokument", id: r.dokument.id, version: r.dokument.version, vorlage: r.dokument.vorlage },
-    grund: r.dokument.verlauf[r.dokument.verlauf.length - 1].grund, details: { ausPlan: art, wer: txt(von) || null } }); } catch { /* le Verlauf du document le porte */ }
-  return s;
+    grund: r.zahl > 1 ? `Wochenplan: ${r.zahl} Zeilen ${art === "alle" ? "übernommen" : "zurückgenommen"}` : r.dokument.verlauf[r.dokument.verlauf.length - 1].grund, details: { ausPlan: art, wer: txt(von) || null } }); } catch { /* le Verlauf du document le porte */ }
+  return r.zahl ? { ...s, zahl: r.zahl, hinweis: r.hinweis } : s;
 }

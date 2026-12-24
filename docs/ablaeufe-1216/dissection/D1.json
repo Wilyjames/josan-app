@@ -8302,8 +8302,8 @@
    "id": "befehle.fahrgemeinschaftAblehnen",
    "titre_de": "Fahrgemeinschafts-Vorschlag ablehnen",
    "appels": [
-    "src/lib/befehle.metier.js:360",
-    "src/lib/befehle.metier.js:370"
+    "src/lib/befehle.metier.js:362",
+    "src/lib/befehle.metier.js:372"
    ],
    "ecrit": [
     {
@@ -8315,7 +8315,7 @@
    "bouton": "Ablehnen (mit Grund)",
    "declencheur": "clic",
    "profil": "fahrgemeinschaft",
-   "droit": "src/lib/befehle.metier.js:363 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
+   "droit": "src/lib/befehle.metier.js:365 rechte.fehler(\"fahrgemeinschaft\") → src/lib/roles.js:1311",
    "doutes": "Déclaration meldungen OHNE(« aucune ») contredite par le repository qui sonne (fahrgemeinschaft/repository.js:864).",
    "teil": "einsatz"
   },
@@ -8540,8 +8540,8 @@
    "id": "befehle.entscheidungUmsetzen",
    "titre_de": "Entscheidung im Zyklus bewegen",
    "appels": [
-    "src/lib/befehle.metier.js:331",
-    "src/lib/befehle.metier.js:344"
+    "src/lib/befehle.metier.js:333",
+    "src/lib/befehle.metier.js:346"
    ],
    "ecrit": [
     {
@@ -8553,7 +8553,7 @@
    "bouton": "Ablehnen",
    "declencheur": "clic",
    "profil": "teamleiter",
-   "droit": "src/lib/befehle.metier.js:334 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
+   "droit": "src/lib/befehle.metier.js:336 rechte.fehler(\"entscheidung\") → src/lib/roles.js:1375 (entscheidung)",
    "doutes": "src/diagnose/seiten-abdeckung.json:162 note « un droit sans écran atteignable » pour le Teamleiter : la vue entscheidungen est master/chefin (roles.js DISPO_ALLOW). Bouton : boîte « Ablehnen » / « Ablehnung aufheben », les autres statuts non relus.",
    "teil": "einsatz"
   },
@@ -26307,7 +26307,7 @@
   },
   {
    "ecran": "Navigation MA (barre / menu)",
-   "ou": "src/modules/maTabbar/MaNav.jsx:22",
+   "ou": "src/modules/maTabbar/MaNav.jsx:23",
    "profils_vue": [
     "mitarbeiter"
    ],

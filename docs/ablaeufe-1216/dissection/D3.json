@@ -1538,20 +1538,20 @@
     {
      "art": "rpc",
      "ziel": "kraftstoff_beleg_ablehnen_protokollieren",
-     "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:140"
+     "fundstelle": "src/modules/kraftstoff/belegAblehnen.js:142"
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:66",
-    "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:89, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:81 via src/modules/kraftstoff/hooks.js:238)",
+    "datei": "src/modules/kraftstoff/components/BelegAblehnen.jsx:64",
+    "komponente": "BelegAblehnen (ouvert par « Beleg ablehnen » src/modules/kraftstoff/components/BelegAblehnen.jsx:87, appel src/modules/kraftstoff/components/BelegAblehnen.jsx:79 via src/modules/kraftstoff/hooks.js:238)",
     "knopf_de": "Beleg ablehnen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:135)"
+    "kraftstoff.belegEinreichen — « Bitte neuen Beleg hochladen » (src/modules/kraftstoff/belegAblehnen.js:137)"
    ],
    "profil": "kraftstoff",
-   "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
+   "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128180000_kraftstoff_beleg_ablehnen.sql:207",
    "peutAussi": [
     "master",
     "chefin"
@@ -1582,7 +1582,7 @@
     "src/modules/kraftstoff/repository.js:2306",
     "src/modules/kraftstoff/repository.js:2307",
     "src/modules/kraftstoff/repository.js:2312",
-    "src/modules/kraftstoff/belegAblehnen.js:140",
+    "src/modules/kraftstoff/belegAblehnen.js:142",
     "src/modules/kraftstoff/repository.js:212"
    ],
    "modul": "kraftstoff",
@@ -1610,8 +1610,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:68",
-    "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:90, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:83 via src/modules/kraftstoff/hooks.js:238)",
+    "datei": "src/modules/kraftstoff/components/BelegTeilannahme.jsx:67",
+    "komponente": "BelegTeilannahme (ouvert par « Teilweise annehmen » src/modules/kraftstoff/components/BelegTeilannahme.jsx:89, appel src/modules/kraftstoff/components/BelegTeilannahme.jsx:82 via src/modules/kraftstoff/hooks.js:238)",
     "knopf_de": "Teilweise annehmen"
    },
    "ausloeser": "klick",
@@ -1619,7 +1619,7 @@
     "kraftstoff.belegErgaenzen — « Den Rest bitte nachreichen » (src/modules/kraftstoff/belegTeilannahme.js:185)"
    ],
    "profil": "kraftstoff",
-   "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:34 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
+   "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte darfAblehnen src/modules/kraftstoff/belegAblehnen.js:38 ; RPC supabase/migrations/20261128400200_kraftstoff_beleg_teilannahme.sql:88",
    "peutAussi": [
     "master",
     "chefin"
@@ -1700,13 +1700,13 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:221",
-    "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:208 via src/modules/kraftstoff/hooks.js:238)",
+    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:220",
+    "komponente": "TeilEntscheidung (appel src/modules/kraftstoff/components/Teilbelege.jsx:207 via src/modules/kraftstoff/hooks.js:238)",
     "knopf_de": "Prüfen"
    },
    "ausloeser": "klick",
    "folgende": [
-    "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:272)"
+    "kraftstoff.belegAbschliessen (src/modules/kraftstoff/components/Teilbelege.jsx:271)"
    ],
    "profil": "kraftstoff",
    "recht": "src/lib/roles.js:1255 (kraftstoff = master, chefin, kraftstoff) ; torWache src/modules/kraftstoff/repository.js:3175-3183 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:426-430 ; porte src/modules/kraftstoff/repository.js:264-268 (entscheidungsRechtFehler, darfSchreiben kraftstoff)",
@@ -1754,8 +1754,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:191",
-    "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:228, appel src/modules/kraftstoff/components/Teilbelege.jsx:214 via src/modules/kraftstoff/hooks.js:238)",
+    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:190",
+    "komponente": "TeilAblehnenForm (ouvert par « Ablehnen » src/modules/kraftstoff/components/Teilbelege.jsx:227, appel src/modules/kraftstoff/components/Teilbelege.jsx:213 via src/modules/kraftstoff/hooks.js:238)",
     "knopf_de": "Teilbeleg ablehnen"
    },
    "ausloeser": "klick",
@@ -1820,8 +1820,8 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:272",
-    "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:251 via src/modules/kraftstoff/hooks.js:238)",
+    "datei": "src/modules/kraftstoff/components/Teilbelege.jsx:271",
+    "komponente": "TeilbelegePruefung (appel src/modules/kraftstoff/components/Teilbelege.jsx:250 via src/modules/kraftstoff/hooks.js:238)",
     "knopf_de": "Beleg abschließen"
    },
    "ausloeser": "klick",
@@ -7611,7 +7611,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:72",
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:74",
     "komponente": "UnterkunftZuordnungen",
     "knopf_de": "Anlegen"
    },
@@ -7696,7 +7696,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:97",
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:99",
     "komponente": "UnterkunftZuordnungen (zahlSetzen, champs geplant/tatsächlich)",
     "knopf_de": null
    },
@@ -7759,7 +7759,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:128",
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:130",
     "komponente": "UnterkunftZuordnungen",
     "knopf_de": "⏹ beenden"
    },
@@ -7841,7 +7841,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:143",
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:145",
     "komponente": "UnterkunftZuordnungen",
     "knopf_de": "↺ wieder öffnen"
    },
@@ -9736,10 +9736,10 @@
   {
    "id": "unterkunft.uebersichtMelden",
    "titel_de": "Miete fällig / Vertrag läuft ab / Kapazität / Noch aktuell?",
-   "definition": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:407",
+   "definition": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:410",
    "schreibt": [],
    "ecran": {
-    "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:513",
+    "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:516",
     "komponente": "UnterkunftUebersicht",
     "knopf_de": null
    },
@@ -9759,7 +9759,7 @@
       "unterkunft",
       "verwaltung"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:517"
     },
     {
      "art": "glocke",
@@ -9767,7 +9767,7 @@
      "an": [
       "unterkunft"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:518"
     },
     {
      "art": "raeumen",
@@ -9776,7 +9776,7 @@
       "unterkunft",
       "verwaltung"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:522"
     },
     {
      "art": "raeumen",
@@ -9785,7 +9785,7 @@
       "unterkunft",
       "verwaltung"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:524"
     },
     {
      "art": "raeumen",
@@ -9794,7 +9794,7 @@
       "unterkunft",
       "einsatzleiter"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:528"
     },
     {
      "art": "raeumen",
@@ -9802,16 +9802,16 @@
      "an": [
       "unterkunft"
      ],
-     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+     "fundstelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:532"
     }
    ],
    "fundstellen": [
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514",
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:515",
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:519",
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:521",
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:525",
-    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:529"
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:517",
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:518",
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:522",
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:524",
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:528",
+    "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:532"
    ],
    "zweifel": "Sentinelle d'écran : elle sonne et balaie pour quiconque ouvre l'Übersicht (y compris un profil sans droit d'écriture unterkunft).",
    "modul": "unterkunft",
@@ -11683,7 +11683,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:259",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:261",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Anlegen"
    },
@@ -11738,7 +11738,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:212",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Speichern"
    },
@@ -11805,7 +11805,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:475",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:477",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "🗑 → In den Papierkorb legen"
    },
@@ -11867,7 +11867,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:424",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:426",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Einsteigen"
    },
@@ -11920,7 +11920,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:439",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:441",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "↩ <Name des Mitfahrers>"
    },
@@ -12369,7 +12369,7 @@
    "schreibt": [
     {
      "art": "befehl",
-     "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:360-375)",
+     "ziel": "fahrgemeinschaftAblehnen (src/lib/befehle.metier.js:362-375)",
      "fundstelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191"
     },
     {
@@ -12395,7 +12395,7 @@
     "fahrgemeinschaft.speichern (la cloche dit « neue Analyse möglich », src/modules/fahrgemeinschaft/repository.js:867)"
    ],
    "profil": "fahrgemeinschaft",
-   "recht": "src/lib/befehle.metier.js:363 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
+   "recht": "src/lib/befehle.metier.js:365 ; roles.js:1311 ; torWache('fahrgemeinschaft') src/modules/fahrgemeinschaft/repository.js:1494 (src/lib/torwache.js:61-86) ; registerRechtPruefen src/modules/fahrgemeinschaft/repository.js:108 (clé fahrgemeinschaft_register_recht) ; serveur : state:fahrgemeinschaften n'a pas de ligne dans la matrice (trou nommé supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:104), seule la règle MA supabase/migrations/20261027035900_w4_rls_schreiben_eigene_eintraege.sql:1110 la juge",
    "peutAussi": [
     "master",
     "chefin",

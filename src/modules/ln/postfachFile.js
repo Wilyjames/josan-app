@@ -265,6 +265,16 @@ const HINWEIS_TEXT = Object.freeze({
   modell_unbekannt: "Vorlage unbekannt",
 });
 
+/** Des jours ISO en plages lisibles : « 20.07.2026–24.07.2026, 27.07.2026 ». Au-delà de trois plages : « … (n Tage) ». */
+export function tageLesbar(tage) {
+  const de = (t) => t.split("-").reverse().join("."), folgt = (a, b) => Date.parse(b) - Date.parse(a) === 864e5;
+  const plagen = []; const sortiert = [...new Set(tage || [])].sort();
+  for (const t of sortiert) { const l = plagen[plagen.length - 1]; if (l && folgt(l[1], t)) l[1] = t; else plagen.push([t, t]); }
+  const worte = plagen.map(([a, b]) => (a === b ? de(a) : `${de(a)}–${de(b)}`));
+  return worte.length > 3 ? `${worte.slice(0, 3).join(", ")} … (${sortiert.length} Tage)` : worte.join(", ");
+}
+export const hinweisDetails = (h) => (!h || !h.details || !h.details.length ? "" : `: ${h.code === "zeitraum_abweichend" ? tageLesbar(h.details) : h.details.join(", ")}`);
+
 /**
  *  `pruefHinweise(dossier, { kaesten })` — la liste des points à vérifier,
  *  chacun `{ code, text, details }`. « Si l'analyse du scan ne permet pas de
@@ -294,7 +304,10 @@ export function pruefHinweise(dossier, { kaesten = null } = {}) {
     const k = kaesten.find((x) => x && txt(x.key) === txt(dossier.baustelleKey)) || null;
     if (!k) add("baustelle_unbekannt");
     else if (Array.isArray(dossier.tage) && dossier.tage.length) {
-      const plan = new Set(Object.values(k.tage && typeof k.tage === "object" ? k.tage : {}));
+      // P1 24.12 : un Kasten ne porte QUE sa semaine. Un LN de projet couvre plusieurs semaines : ses jours se cherchent dans
+      // tous les Kästen du même chantier (même A-Nr.), sinon chaque jour planifié d'une autre semaine passait pour un écart.
+      const anr = txt(k.anr); const gleiche = anr ? kaesten.filter((x) => x && txt(x.anr) === anr) : [k];
+      const plan = new Set(gleiche.flatMap((x) => Object.values(x.tage && typeof x.tage === "object" ? x.tage : {})));
       const draussen = dossier.tage.filter((t) => !plan.has(t));
       if (plan.size && draussen.length) add("zeitraum_abweichend", draussen);
     }

@@ -658,12 +658,12 @@
    ]
   },
   "src/modules/bestaetigung/rueckMaId.js": {
-   "lignes": 42,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     42,
-     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici."
+     45,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur. · Lignes réancrées le 23.12 (diff depuis a27bace0657) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -703,7 +703,7 @@
     [
      1,
      34,
-     "Source de recherche « Wer hat nicht bestätigt » depuis les lignes déjà calculées (useUnbestaetigt) : Baustellen, état (offen/pendeln/geändert/abgelehnt), en retard ; clé ub:<name> ; rien lu, rien écrit."
+     "Source de recherche « Wer hat nicht bestätigt » depuis les lignes déjà calculées (useUnbestaetigt) : Baustellen, état (offen/pendeln/geändert/abgelehnt), en retard ; clé ub:<name> ; rien lu, rien écrit. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

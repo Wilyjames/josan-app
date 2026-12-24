@@ -8,7 +8,7 @@
 //  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useUkFehlt } from "../ungelesen.js";   // S2 24.12
 import { tt } from "../../../i18n.js"; import { nachfassKnopfZeigen, nachfassWer } from "../nachfassRecht1223.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
@@ -151,7 +151,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       ...klickbar(() => oeffneHaus(hausId)) }
     : { className: "drow" });
   const monat = monthKey(heute());   // MOD-1111 : le mois de BERLIN
-  const tag = heute();
+  const tag = heute(); const fehlt = useUkFehlt(), belegungFehlt = fehlt("haus", "zuordnung"), mieteFehlt = fehlt("haus", "vertrag"), leerFehlt = fehlt("haus", "zuordnung", "vertrag"), geldFehlt = fehlt("haus", "vertrag", "zahlung");   // was nicht gelesen ist, steht als « – » da, nie als 0
 
   // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.
   // R33 : dieselbe Regel wie die Hauskarte (logic.js#kapazitaetGesamt) — die
@@ -205,7 +205,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // n°100 : sans `vertraege`, ce panneau chiffrait en euros sur `kostenMonat`
   // — un champ que plus aucun écran ne renseigne. Il annonçait « 0,00 € je
   // Kopf » sur une maison à 3 000 €, dix lignes sous le KPI qui le disait.
-  const funde = useMemo(() => verschwendung(unterkuenfte,
+  const fundeRoh = useMemo(() => verschwendung(unterkuenfte,
     { datum: tag, baustellenAktiv: baustellen, warnTage: regeln.vertragWarnTage,
       // n°255 : le seuil de sous-occupation aussi — il était en dur à 0,5 dans
       // `verschwendung` pendant que le verdict `stufe` lisait le réglage.
@@ -233,19 +233,19 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   }, [monat, tag]);
   const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag, { bis: monatsEnde }),
     [unterkuenfte, tag, monatsEnde]);
-  const rueckstaende = useMemo(() => unterkuenfte
+  const rueckstaendeRoh = useMemo(() => unterkuenfte
     .map((u) => ({ u, stand: rueckstandOhneFaelligkeit(u, monat, zahlungen, vertraege) }))   // AUD-D12-009
     .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen, vertraege]);
   // AUD-D12-001 : deux contrats sur le même mois — décision Q2 (04.11) : le
   // Soll compte les deux, comme le plan ; ne reste NOMMÉ qu'un plan ≠ Soll.
-  const ueberschneidungen = useMemo(() => vertragsUeberschneidungen(unterkuenfte, vertraege, zahlungen, monat),
+  const ueberschneidungenRoh = useMemo(() => vertragsUeberschneidungen(unterkuenfte, vertraege, zahlungen, monat),
     [unterkuenfte, vertraege, zahlungen, monat]);
   // AUD-D12-002 : une affectation posée deux fois ne compte qu'une fois ; la
   // copie se montre pour être terminée.
-  const zuordnungKopien = useMemo(() => zuordnungDoppel(zuordnungen || []), [zuordnungen]);
+  const zuordnungKopienRoh = useMemo(() => zuordnungDoppel(zuordnungen || []), [zuordnungen]);
   // AUD-D17-009 : la maison vide ici est imputée à un chantier par la
   // Statistik (Wortlaut 45) — l'écart se DIT, le montant ne change pas.
-  const statistikAbweichung = useMemo(() => leerstandStatistikAbweichung(unterkuenfte, zuordnungen, vertraege, monat),
+  const statistikAbweichungRoh = useMemo(() => leerstandStatistikAbweichung(unterkuenfte, zuordnungen, vertraege, monat),
     [unterkuenfte, zuordnungen, vertraege, monat]);
 
   // ============================================================
@@ -350,7 +350,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
   // §4.4 — l'OPTIMISATION : score par maison, regroupements possibles,
   // résiliations à ne pas rater. Tout est proposé, rien n'est décidé.
-  const scores = useMemo(() => unterkuenfte
+  const scoresRoh = useMemo(() => unterkuenfte
     .map((u) => ({ u, s: auslastungsScore(u, zuordnungen, tag, regeln) }))
     // n°106 : sans « ueberplant » dans ce filtre, la maison en conflit
     // disparaîtrait de l'écran au lieu d'y monter en rouge.
@@ -358,11 +358,11 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       || x.s.stufe === "ueberbelegt" || x.s.stufe === "ueberplant"),
   [unterkuenfte, zuordnungen, tag, regeln]);
 
-  const zusammen = useMemo(() => unterkunftZusammenlegung(unterkuenfte, zuordnungen,
+  const zusammenRoh = useMemo(() => unterkunftZusammenlegung(unterkuenfte, zuordnungen,
     { datum: tag, vertraege, monat, regeln }),
   [unterkuenfte, zuordnungen, tag, vertraege, monat, regeln]);
 
-  const kuendigungen = useMemo(() => unterkuenfte
+  const kuendigungenRoh = useMemo(() => unterkuenfte
     .map((u) => kuendigungsEmpfehlung(u, zuordnungen, vertraege.filter((v) => v.unterkunftId === u.id),
       { datum: tag, monat }))
     .filter(Boolean)
@@ -404,6 +404,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   //  doit pouvoir s'ordonner APRÈS l'émission, ce qu'un `sende` en
   //  fire-and-forget ne permet pas.
   // ============================================================
+  // Ein Vorschlag « kündigen » oder eine « offene Miete » aus einer nicht gelesenen Liste wäre erfunden.
+  const nur = (weg, liste) => (weg ? [] : liste);
+  const funde = nur(leerFehlt, fundeRoh), rueckstaende = nur(geldFehlt, rueckstaendeRoh), ueberschneidungen = nur(geldFehlt, ueberschneidungenRoh), zuordnungKopien = nur(belegungFehlt, zuordnungKopienRoh), statistikAbweichung = nur(leerFehlt, statistikAbweichungRoh), scores = nur(belegungFehlt, scoresRoh), zusammen = nur(leerFehlt, zusammenRoh), kuendigungen = nur(leerFehlt, kuendigungenRoh);
   const automatik = useAutomatikDarf(); useEffect(() => { if (!automatik) return;   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne part seul
     // n°266 — NE JAMAIS BALAYER SUR UNE SOURCE VIDE : une liste pas encore
     // chargée ressemble trait pour trait à « plus rien à signaler », et le
@@ -565,7 +568,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               n°99 : la façon de le dire vient maintenant de `belegungSagen`,
               partagée avec la carte de l'onglet Unterkünfte. Deux écrans, une
               règle — la correction ne peut plus rester en chemin. */}
-          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.kapazitaet">{sagen.belegt}/{sagen.kapazitaet}</div>
+          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.kapazitaet">{belegungFehlt ? "–" : sagen.belegt}/{fehlt("haus") ? "–" : sagen.kapazitaet}</div>
           {/* ============================================================
               12.08 · n°106 (suite) — TROIS NOMBRES QUI DÉPASSAIENT LA
               CAPACITÉ, SANS UN MOT.
@@ -580,44 +583,45 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               pas d'où ils viennent. On les nomme. 04.09 : chacun devient un
               jeton — trois faits distincts ne se lisent pas en une phrase.
              ============================================================ */}
-          <div className="kpi-chips">
+          <div className="kpi-chips">{belegungFehlt ? <span className="wchip slate">{tt("nicht gelesen")}</span> : <>
             {sagen.zeigeGeplant && (
               <span className="wchip blue">{sagen.geplant} {tt("geplant")}</span>
             )}{" "}
             <span className="wchip slate">{sagen.frei} {tt("frei")}</span>{" "}
             {kap.ueber > 0 && (
               <span className="wchip red">{kap.ueber} {tt("über Kapazität")}</span>
-            )}
+            )}</>}
           </div>
           {/* §13 : la même occupation dite en pourcentage — jamais en euros
               ici, le montant reste celui du mois (voir belegungHeute).
               04.09 : par `prozent()`, la virgule allemande de toute la
               maison — l'écran écrivait « 7.14 % » à côté de « 2300,00 € ». */}
-          {belegungHeute.genutzt != null && (
+          {belegungHeute.genutzt != null && !belegungFehlt && (
             <div className="fns kpi-sub">{prozent(belegungHeute.genutzt)} {tt("genutzt")} · {prozent(belegungHeute.leerstand)} {tt("leer (heute)")}</div>
           )}</div>
         <div className="kpi"><div className="ka" style={{ background: C.blue }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
-          <div className={langerWert(euro(kosten.soll))} data-anker="unterkunft.uebersicht.kennzahl.miete">{euro(kosten.soll)}</div>
+          <div className={langerWert(euro(kosten.soll))} data-anker="unterkunft.uebersicht.kennzahl.miete">{mieteFehlt ? "–" : euro(kosten.soll)}</div>
           {/* §13 — le loyer ramené à la nuit réellement occupée. Le
               dénominateur vient du MÊME calcul que le montant ci-dessus. */}
-          {proNacht != null && (
+          {proNacht != null && !leerFehlt && (
             <div className="fns kpi-sub">{euro(proNacht)} {tt("pro Mitarbeiter und Nacht")}</div>
           )}</div>
-        <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? C.red : C.green }} />
+        <div className="kpi"><div className="ka" style={{ background: leerFehlt ? C.blue : kosten.leerstand > 0 ? C.red : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
           <div className={langerWert(euro(kosten.leerstand))} data-anker="unterkunft.uebersicht.kennzahl.leerstand"
-            style={{ color: kosten.leerstand > 0 ? lesbar(C.red) : undefined }}>{euro(kosten.leerstand)}</div></div>
-        <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
+            style={{ color: kosten.leerstand > 0 && !leerFehlt ? lesbar(C.red) : undefined }}>{leerFehlt ? "–" : euro(kosten.leerstand)}</div></div>
+        <div className="kpi"><div className="ka" style={{ background: mieteFehlt ? C.blue : (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
-          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.fristen">{fristenZahl}</div>
-          {impakt.abgelaufen.length > 0 && (
+          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.fristen">{mieteFehlt ? "–" : fristenZahl}</div>
+          {impakt.abgelaufen.length > 0 && !mieteFehlt && (
             <div className="kpi-chips">
               <span className="wchip red">{impakt.abgelaufen.length} {tt("abgelaufen")}</span>
             </div>
           )}</div>
       </div>
 
+      {fehlt() && <div className="hint" data-anker="unterkunft.uebersicht.nicht-gelesen">{tt("Nicht gelesen")}: {fehlt.worte.map((w) => tt(w)).join(", ")}. {tt("Vorschläge, offene Mieten und Fristen daraus fehlen hier, bis alles geladen ist.")}</div>}
       {/* ---------- §4.4 : ce qu'on peut RÉELLEMENT optimiser ---------- */}
       {(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0) &&
         <section className="sec">

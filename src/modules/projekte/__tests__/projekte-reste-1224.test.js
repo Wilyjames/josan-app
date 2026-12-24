@@ -2,6 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { tagDesKastens } from "../nachtragTerrain.js";
 import { lvImportieren } from "../nachtragModellSchirm.js";
+import { lvAusWorkbook } from "../lvImport.js";
 import * as XLSX from "xlsx";
 
 const kasten = (tage) => ({ parentElement: null, querySelectorAll: () => tage.map((t) => ({ getAttribute: () => t })) });
@@ -21,4 +22,15 @@ describe("import du LV : ce qui n'a pas été lu se dit", () => {
   const lauf = async (b) => { const w = []; await lvImportieren(datei(b), { speichern: async () => true, melde: (t, a) => w.push([t, a]) }); return w; };
   it("toutes les feuilles lues : la phrase d'hier", async () => expect(await lauf([["Los 1", los]])).toEqual([["1 Los importiert", undefined]]));
   it("une feuille sans LV : nommée, en avertissement", async () => expect(await lauf([["Los 1", los], ["Kontakte", [["x"]]]])).toEqual([["1 Los importiert · nicht als LV gelesen: Kontakte", "warn"]]));
+  it("deux feuilles à la même Projekt-Nr. : un seul Los, l'autre est nommée", async () => expect(await lauf([["Los 1", los], ["Teil 2", los]])).toEqual([["1 Los importiert · nicht importiert, Projekt-Nr. steht schon auf einem anderen Blatt: Teil 2 (L-1)", "warn"]]));
+  it("prix illisible, position en double : nommés ; vide et tiret valent 0 sans un mot", async () => {
+    const z = (...p) => [["Projekt-Nr.", "L-1"], kopf, ...p];
+    expect(await lauf([["Los 1", z(["1.1", "a", "nach Aufwand", 5], ["1.1", "b", 3, "ca. 100"])]])).toEqual([["1 Los importiert · nicht lesbar, als 0 übernommen: Los 1 1.1 Preis, Los 1 1.1 Menge - LV · Position doppelt: Los 1 1.1", "warn"]]);
+    expect(await lauf([["Los 1", z(["1.1", "a", "", "-"], ["1.2", "b", "1.234,56 €", "1.150"])]])).toEqual([["1 Los importiert", undefined]]);
+  });
+  it("une cellule en erreur (#REF!) n'est pas un prix de 23 €", () => {
+    const ws = XLSX.utils.aoa_to_sheet([["Projekt-Nr.", "L-1"], kopf, ["1.1", "a", 1, 5]]); ws.C3 = { t: "e", v: 0x17, w: "#REF!" };
+    const r = lvAusWorkbook({ SheetNames: ["L"], Sheets: { L: ws } });
+    expect(r.lose[0].positionen[0].preis).toBe(0); expect(r.hinweise).toEqual([{ blatt: "L", nr: "1.1", feld: "Preis" }]);
+  });
 });

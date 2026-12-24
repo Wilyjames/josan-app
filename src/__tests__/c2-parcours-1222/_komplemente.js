@@ -157,6 +157,11 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
+  // MA-3, 24.12 : « Antworten » auf eine Rückfrage zu Vorschuss oder Tausch (antraege/components/RueckfrageAntworten.jsx), zuerst zurückgenommen
+  Object.freeze(["onTeam={(z)=>{setAntrOeffne(null);if(z)setTeamZiel(z===\"dispo\"?{dispo:true}:teamAbteilungZiel(z));}} zurueckZuTeam", "onTeam={()=>setAntrOeffne(null)} zurueckZuTeam"]),
+  Object.freeze([" ansicht={bereich} onAntworten={antworten}", " ansicht={bereich}"]),
+  Object.freeze([" nurLesen={nurLesen} onAntworten={antworten} onOeffnen={setBereich}", " onOeffnen={setBereich}"]),
+  Object.freeze(["const antworten=(a)=>{setBereich(null);if(a.typ===\"vorschuss\")onTeam&&onTeam(\"lohn\");else if(zumChat)zumChat();else onTeam&&onTeam(\"dispo\");};", ""]),
   // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
   Object.freeze(["PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from \"../lib/planUngelesen.js\"; import ", ""]),
   Object.freeze(["PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from \"../lib/planUngelesen.js\"; import ", ""]),   // la première forme (711de9ae90a)
@@ -549,6 +554,9 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
+  // paie-textes (24.12) : le dépôt d'une Abrechnung propose le mois passé tant qu'il en manque (modules/lohn/abrechnungMonat.js)
+  Object.freeze([" import { abrechnungMonat } from \"../modules/lohn/abrechnungMonat.js\";", ""]),
+  Object.freeze(["useState(()=>abrechnungMonat(ft3Monat(ft3()),lohn,mas));", "useState(ft3Monat(ft3()));"]),
   // abwesenheit:nach_maid_1224 (24.12, AUS) : l'absence se lit au numéro de la personne
   Object.freeze([" import { absenzenFuer, maIdAusName } from \"../modules/bestaetigung/abwesendNachMaId1224.js\";", ""]),
   Object.freeze(["const maId=(name)=>maIdAusName(data.stammdaten,name),alleAbs=abs;\n    const istAbwesend=", "const maId=(name)=>maByName(data.stammdaten,name)?.id;\n    const istAbwesend="]),

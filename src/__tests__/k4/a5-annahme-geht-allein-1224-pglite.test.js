@@ -374,7 +374,7 @@ for (const modus of ["schluessel", "fiche"]) describe(`nichts verloren, nichts z
       await aendern(D, await jetzt(D, 34), "zweite"); expect(await kunde(34)).toBe("zweite");
       const da = () => [dokuQueue(D.S).map((e) => e.grund), wartend().fb.e, wartend().liste.find((d) => d.id === x(33)).kunde];
       expect(da()).toEqual([["verweigert"], [x(33)], "verweigert"]);
-      // Der Umlauf fragt noch einmal ; der Server sagt wieder Nein : sie geht in den Papierkorb (Regel des Chefs vom 22.10.) und wird gesagt.
+      // Der Umlauf fragt den Server nicht noch einmal : die abgelehnte Entscheidung geht in den Papierkorb (Regel des Chefs vom 22.10.) und wird gesagt.
       await senden(D); await senden(D); await aendern(D, await jetzt(D, 42), "dritte"); await senden(D);
       const k = korb(D); expect([await kunde(42), dokuQueue(D.S).length, k.fb.e, k.gesehen, k.liste.find((d) => d.id === x(33)).kunde]).toEqual(["dritte", 0, [x(33)], false, "verweigert"]);
     } finally { auf(); }

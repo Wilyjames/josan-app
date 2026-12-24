@@ -175,7 +175,9 @@ describe("④ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
     expect(code).toContain("alter table public.zwilling_entscheidung_phasen enable row level security;");
     expect(code).not.toMatch(/\bgrund\b|\bnotiz\b|\btext\b\s*,?\s*$/m);
     for (const s of ["drop table if exists public.zwilling_entscheidung_phasen;", "drop function if exists public.zwilling_entscheidung_phase_notieren(text, text, text);", "drop function if exists public.zwilling_entscheidung_phasen_lesen(text[]);"]) expect(INV).toContain(s);
-    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).some((f) => /phasen_1220|dossier_phasen/.test(f))).toBe(false);
+    // en production depuis, rangé dans supabase/ le 24.12.2026 : le fichier rangé porte le texte écrit, sans un mot changé ; aucun autre fichier du lot
+    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /phasen_1220|dossier_phasen/.test(f))).toEqual(["20261220700100_v2_dossier_phasen_1220.sql"]);
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261220700100_v2_dossier_phasen_1220.sql"), "utf8")).toContain(ALLER);
   });
 });
 

@@ -203,7 +203,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       if (s.vergangen) befund(s, "unbesetzt", "offen", "Niemand war eingeteilt", "Im Wochenplan steht für diesen Tag keine Person.", "einsatzleiter", s.datum, null, std(s, s.soll || 1), [kasten("Schicht im Plan klären")]);
       else befund(s, "luecke", "blockiert", "Niemand eingeteilt", "Im Wochenplan steht für diesen Tag keine Person.", "einsatzleiter", s.datum, s.von, std(s, s.soll || 1), [kasten("Schicht besetzen")]);
     } else if (s.fehlt && !s.vergangen) {
-      befund(s, "unterbesetzt", "blockiert", `${zahlWort(s.fehlt, "Person fehlt", "Personen fehlen")}`, s.fehltWas ? `Es fehlt ${s.fehltWas}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.` : `Verlangt sind ${s.soll}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.`, "einsatzleiter", s.datum, s.von, std(s, s.fehlt), [kasten("Fehlende Person einteilen")]);
+      befund(s, "unterbesetzt", "blockiert", `${zahlWort(s.fehlt, "Person fehlt", "Personen fehlen")}`, s.fehltWas ? `Es fehlt ${s.fehltWas}. Insgesamt ${n === 1 ? "ist 1 Person" : `sind ${n} Personen`} eingeteilt.` : `Verlangt sind ${s.soll}, eingeteilt ${n === 1 ? "ist" : "sind"} ${n}.`, "einsatzleiter", s.datum, s.von, std(s, s.fehlt), [kasten("Fehlende Person einteilen")]);
     }
     const weg = s.leute.filter((l) => l.abwesend);
     if (weg.length && !s.vergangen) befund(s, "abwesend", "blockiert", weg.length === 1 ? `${nameVon(weg[0].id)} ist abwesend` : `${weg.length} Personen sind abwesend`, "Eingeteilt, aber für diesen Tag als abwesend eingetragen.", "einsatzleiter", s.datum, s.von, std(s, weg.length), [kasten("Ersatz einteilen")]);

@@ -16082,7 +16082,7 @@
      "geste": "befehle.entscheidungUmsetzen",
      "profil": "teamleiter",
      "ecran": "Wirtschafts-Cockpit",
-     "beleg": "src/lib/befehle.metier.js:331"
+     "beleg": "src/lib/befehle.metier.js:333"
     }
    ],
    "endSignal": {
@@ -16106,7 +16106,7 @@
     {
      "art": "eingabe",
      "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
-     "beleg": "src/lib/befehle.metier.js:331",
+     "beleg": "src/lib/befehle.metier.js:333",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.entscheidung"
     }
@@ -16189,7 +16189,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:398) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "trous": [
     "Aucune cloche alors que des milliers d'euros changent de chantiers → émettre une cloche vers chefin.",
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -19481,12 +19481,12 @@
      "geste": "fuhrpark.zuordnenPeriode",
      "profil": "fuhrpark",
      "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
-     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32"
+     "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Fahrzeugzuordnung (fp.zuordnenPeriode mit akteur, ggf. Grund) (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32",
+    "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -20863,7 +20863,7 @@
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:314"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:342"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -26876,7 +26876,7 @@
    "titel_de": "Fahrten von Hand (Fahrten-Reiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:259",
+    "was": "klick · « Anlegen » — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:261",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:116",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30860,12 +30860,12 @@
      "geste": "unterkunft.uebersichtMelden",
      "profil": "system",
      "ecran": "UnterkunftUebersicht",
-     "beleg": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:407"
+     "beleg": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:410"
     }
    ],
    "endSignal": {
     "was": "glocke unterkunft_zahlung_faellig/ueberfaellig (l.421-430, UNTERKUNFT_ZAHLUNG_EMPFAENGER repository.js:2508) + unterkunft_vertrag_ablauf/kuendigungsfrist (l.432-457, VERTRAG_EMPFAENGER l.2517)",
-    "beleg": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:514",
+    "beleg": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:517",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30931,7 +30931,7 @@
    "titel_de": "Zuordnung Baustelle ↔ Unterkunft",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:72",
+    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:74",
     "beleg": "src/modules/unterkunft/repository.js:1289",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

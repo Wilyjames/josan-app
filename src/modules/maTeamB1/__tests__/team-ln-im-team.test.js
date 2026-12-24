@@ -20,7 +20,7 @@ describe("Team MA · LN / Tausch / Vorschuss dans Team", () => {
     expect(geste).not.toContain('setTab("antr")');
   });
   it("② l'onglet Team rend le même MaAntraege, retour à Team", () => {
-    expect(teamTeil).toMatch(/^:antrOeffne&&antrOeffne\.team\?<MaAntraege onTeam=\{\(\)=>setAntrOeffne\(null\)\} zurueckZuTeam /);
+    expect(teamTeil).toMatch(/^:antrOeffne&&antrOeffne\.team\?<MaAntraege onTeam=\{\(z\)=>\{setAntrOeffne\(null\);if\(z\)setTeamZiel\(z==="dispo"\?\{dispo:true\}:teamAbteilungZiel\(z\)\);\}\} zurueckZuTeam /); // MA-3, 24.12 : sans z, retour à Team ; avec z (Antworten), la conversation
     expect(teamTeil).toMatch(/oeffne=\{antrOeffne\}/);
   });
   it("③ Zurück de LN et de Tausch/Vorschuss → Team", () => {

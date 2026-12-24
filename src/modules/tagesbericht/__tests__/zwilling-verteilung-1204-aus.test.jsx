@@ -15,6 +15,7 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { FAELLE, md5 } from "./_verteilung-aus-faelle.js";
 import { VERTEILUNG_SCHALTER } from "../zwillingVerteilung.js";
+import { ohneErstenFall } from "./_erster-fall-1224.js";
 
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-verteilung-1204-aus.json"), "utf8"));
 const KARTE_RE = /<div style="[^"]*" data-cockpit="verteilung">.*?Vorschlag lesen<\/button><\/div>/;
@@ -28,7 +29,7 @@ describe("ZWILLING · Verteilung übernehmen — AUS", () => {   // FUSION (15.1
     expect(Object.keys(BASIS.md5)).toHaveLength(4);
     for (const aus of [{}, { [VERTEILUNG_SCHALTER]: "aus" }, { [VERTEILUNG_SCHALTER]: "AN" }, { [VERTEILUNG_SCHALTER]: "true" }, { [VERTEILUNG_SCHALTER]: "" }]) {
       for (const [n, f] of Object.entries(FAELLE)) {
-        const h = f(aus);
+        const h = ohneErstenFall(f(aus));
         expect(md5(h), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
         expect(h.length, n).toBe(BASIS.laenge[n]);
       }
@@ -39,7 +40,7 @@ describe("ZWILLING · Verteilung übernehmen — AUS", () => {   // FUSION (15.1
   it("② AN (R214, 13.12.2026 : la carte est retirée, clé zwilling:alt_rueckbau_1213) : les 4 rendus d'hier à l'octet, aucune carte", () => {
     const an = { [VERTEILUNG_SCHALTER]: "an" };
     for (const n of Object.keys(FAELLE)) {
-      const h = FAELLE[n](an);
+      const h = ohneErstenFall(FAELLE[n](an));
       expect(md5(h), n).toBe(BASIS.md5[n]);
       expect(h.length, n).toBe(BASIS.laenge[n]);
       expect(h, n).not.toContain('data-cockpit="verteilung"');

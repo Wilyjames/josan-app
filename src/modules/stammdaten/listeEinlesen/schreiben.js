@@ -79,7 +79,7 @@ export async function blattSchreiben(taten, p, { zurueck = false } = {}) {
     try {
       const nach = await p.mutiereStammdaten((sd) => { gesetzt.clear(); let neu = sd;   // rejouée sur la lecture fraîche : tout se recompte à chaque passage
         for (const x of stamm) { const w = STAMM[x.tat.art]; if (J(w.jetzt(neu, x.tat) || null) === J(x.tat.alt || null)) { neu = w.setzen(neu, x.tat); gesetzt.add(x.id); } } return neu; });
-      const gelesen = (p.stammdatenLesen && await p.stammdatenLesen()) || nach;   // le serveur peut retirer un champ sans refuser : on relit
+      const gelesen = (p.stammdatenLesen && await p.stammdatenLesen().catch(() => null)) || nach;   // le serveur peut retirer un champ sans refuser : on relit
       for (const x of stamm) { const ok = gesetzt.has(x.id), da = ok && J(STAMM[x.tat.art].jetzt(gelesen, x.tat) || null) === J(x.tat.neu || null); aus.set(x.id, { id: x.id, ok: da, grund: !ok ? INZWISCHEN : da ? null : NICHT_ANGENOMMEN, tat: x.tat }); }
     } catch (e) { for (const x of stamm) aus.set(x.id, { id: x.id, ok: false, grund: satzVon(e), tat: x.tat }); }
   }
