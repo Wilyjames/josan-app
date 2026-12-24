@@ -94,3 +94,15 @@ Regardé sur `c4/h98-karten-unten-1223` @ 3038fb6c6af, long noms, thème clair :
 - Trouvé, pas corrigé : à la toute première ouverture de l'app sur un appareil, « Heute » s'affiche environ deux secondes sans le thème du téléphone (« 800 » sous les jours, titre sur deux lignes), puis tout se met en place. Cause : `data-tel-premium` attend la carte des clés, gardée ensuite sur l'appareil. C'est aussi l'origine du saut de 0,26 noté au lot 6, et non l'en-tête comme je l'avais écrit.
 - Pour la réunion : `c4/css-spruenge-tel-1223` et `c4/h98-karten-unten-1223` viennent des deux têtes, qui sont en conflit entre elles sur une centaine de fichiers. Aucun fichier de ce lot n'est en conflit. `c4/qm-reste-1223` se réunit sans conflit avec les cartes en bas.
 Tests : 3197 verts, 4 rouges, déjà rouges sur la branche de CSS-BUERO seule.
+
+## L'intérieur des pages, pour la tête A (24.12.)
+
+`c4/h98-css-inhalt-1223` @ 6e32ec8f7d1, base `c4/h98-konto-1223` @ 8f0c2c781f1. Aucune clé, aucune migration. Image : `inventaire/css-1223/css-inhalt-tete-a.jpg`.
+Dedans : Datencenter (« Von », « Stand », boutons), « Favoriten » dans la recherche, quatre chiffres et deux filtres à 768, les Kontakte du Mitarbeiter, et les sauts à 390 : Kosten & Erlöse 0,01, Meine Aufgaben 0, Mein digitaler Zwilling 0,06.
+En-tête, menu, barre du bas, Begrüßung : aucune règle ne les touche (vérifié ligne par ligne ; pas mesuré contre h98j).
+Réuni avec la tête A du moment (6e32ec8f7d1). Tests avant cette réunion : 5891 verts, 2 rouges (`train11`, `band-handeln-1213`) ; après, série plus courte : 4943 verts, 2 rouges (`tutorial-seiten-auf-jedem-schirm`, `band-handeln-1213`). Tous rouges aussi sur la tête A sans ce lot.
+À la réunion des deux têtes : `langeTexte1223.js` existe des deux côtés ; prendre celui de la tête B, qui contient tout.
+
+## Vérification de l'en-tête, du menu et de la barre, pour la tête B
+
+`c4/css-spruenge-tel-1223` @ 368bde905dc remplace 0c89e7e142f. Une règle à moi touchait l'en-tête du Mitarbeiter : le nom de la salutation pouvait passer à la ligne sans que le bouton « Antrag » soit là. Elle est retirée, l'en-tête est celui d'app-gesamt et de h98. Le reste du lot ne touche ni l'en-tête ni la barre ; au menu, il retire seulement les deux lignes de l'essai refusé.

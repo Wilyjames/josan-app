@@ -3,27 +3,87 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
-## 0 a. Ce qui est allumé après h98j (9b2b70eddf5), carte lue à 00:24 (K7, 24.12., 00:40)
+## 0 a. Ce qui reste éteint, et pourquoi (K7, 24.12., 01:06)
+Clés : dernière carte de la production, lue à 00:24 ; COORD2 n'en a pas publié de plus neuve. App en production : a969fa5e268 (00:39). Tête suivante : 7b6a26c8463 (COORD4, 01:06). Allumées de mes listes : 35 sur 36, paie et congés 11 sur 11. Les autres :
 
-| Liste | Allumées | Manquent |
-|---|---|---|
-| A · sans défaut vu | **35 sur 36** | `fix:ersatz_echte_personen_1222` |
-| C · paie et congés | **11 sur 11** | aucune |
-| D · sans effet visible | **0 sur 14** | les 14 |
-| B · cartes « Was jetzt zählt » | 0 sur 9 | quatre s'allument avec 9b38214723a, cinq attendent leur sha |
-| E · pour le Chef | 0 sur 8 | éteintes exprès |
-| F · effacent ou enlèvent | 0 sur 3 | éteintes exprès |
+**1. À allumer maintenant, le code est en production (COORD2 : une par une, après son module)**
+| Clé | Pourquoi l'allumer, ou ce qu'elle attend |
+|---|---|
+| `fix:ersatz_echte_personen_1222` | sans elle, « Jemand fällt aus » répond « kein Ersatz » pour chaque absence ; aucune raison écrite de l'éteindre |
+| `projekte:plan_ab_morgen_1223` | « Ab morgen geplant » sous les chiffres du projet ; ABNAHME-2 : allumer |
+| `projekte:nachtrag_spur_1223` | motif d'annulation et dernière correction d'un Nachtrag ; ABNAHME-2 : allumer |
+| `baustelle:karte_1223` | carte de la Baustelle, vue à l'écran par A1 |
+| les 14 de la liste D | aucun écran ne change |
 
-**À allumer maintenant, 15 clés, leur code est en production :**
-- `fix:ersatz_echte_personen_1222` : sans elle, trois écrans du Zwilling et du Planspiel (« Jemand fällt aus », Einzelpunkte, « Was wäre, wenn? ») répondent « kein Ersatz » pour chaque absence, même avec des collègues libres. Je n'ai trouvé nulle part une raison écrite de la laisser éteinte.
-- les 14 de la liste D, à copier plus bas : aucun écran ne change.
+**2. Avec la tête 7b6a26c8463**
+| Clé | Pourquoi pas avant |
+|---|---|
+| `personal:lage_zuerst_1223` | RECETTE : BON avec cette tête |
+| `durchfuehrung:lage_zuerst_1223` | RECETTE : BON avec cette tête |
+| `zeiterfassung:lage_zuerst_1223` | RECETTE : BON avec cette tête |
+| `qm:lage_zuerst_1223` | RECETTE : BON avec cette tête |
+| `tagesbericht:lage_zuerst_1223` | carte mise en bas ; RECETTE la joue |
+| `arbeitsunfall:lage_zuerst_1223` | carte mise en bas ; RECETTE la joue |
+| `ln:lage_zuerst_1223` | carte mise en bas ; RECETTE la joue |
+| `controlling:info_standard_1223` | carte mise en bas ; RECETTE la joue |
+| `projekte:info_standard_1223` | carte mise en bas ; RECETTE la joue |
+| `ressourcen:info_1223` | carte mise en bas ; RECETTE la joue |
+| `planspiel:neuer_auftrag_1223` | neuve dans cette tête : « Neuer Auftrag » devient un cas dans la ville ; je n'ai pas trouvé de recette à l'écran |
 
-**Avec la tête 9b38214723a** (COORD4, 00:28) : `personal:`, `durchfuehrung:`, `zeiterfassung:` et `qm:lage_zuerst_1223`, `projekte:plan_ab_morgen_1223`, `projekte:nachtrag_spur_1223` ; pas avant : celles de la production sont encore en haut, et le code des deux dernières n’y est pas. `baustelle:karte_1223` : son code est déjà en production.
-**Avec c0e1aca4df1 (tête B)** : `zwilling:rechte_geliehen_1223`, son code n'est pas encore en production.
-**Restent éteintes, raison connue** : `zwilling:lohn_kette_1223` (Z4 corrige), `vernetzung:wirkung_lohn_1217` (Z4 la joue), `lohn:vertrag_anteilig_1223` et `lohn:vorschuss_neue_faelligkeit_1223` (A6 les joue), `nav:audit_probe_1223` et `nav:mitte_je_profil_1223` (navigation, ordre du Chef), `autopilot:geld_1214`, `ln:lage_zuerst_1223` (carte encore en haut).
+**3. Attendent une correction ou une autre tête**
+| Clé | Ce qui manque |
+|---|---|
+| `zwilling:rechte_geliehen_1223` | son code est dans la tête B, pas dans 7b6a26c8463 |
+| `zwilling:lohn_kette_1223` | corrigée, BON de RECETTE ; part avec la tête d'après 7b6a26c8463 |
+| `vernetzung:wirkung_lohn_1217` | Z4 la joue |
+| `lohn:vertrag_anteilig_1223` | A6 l'a jouée pour janvier 2027 : le montant du mois change ; à allumer avant la clôture de janvier, jamais sur un mois fermé (COORD4) |
+| `lohn:vorschuss_neue_faelligkeit_1223` | A6 la joue |
+| `dateien:zeiger_1223` | la sauvegarde de nuit ne prend pas encore ces fichiers (SRV2) |
+| `sicherung:ohne_dateien_1223` | enlève les fichiers des photos de la base ; après une nuit de sauvegarde vérifiée |
+
+**4. Attendent un mot du Chef**
+| Clé | Sa question |
+|---|---|
+| `zwilling:ja_nur_zustaendige_1223` | change un droit : qui peut dire Ja ou Nein |
+| `fix:rollen_recht_1219` | change un droit : qui voit les montants des projets |
+| `rechte:gesundheit_lesen_katalog_1122` | touche le droit de lire les données de santé |
+| `plan:treffpunkt_nur_uk_kraft` | retire à l'Einsatzleitung le Treffpunkt ; pas prête |
+| `zwilling:entscheidungen_einsatzleitung_1223` | ajoute une entrée au menu |
+| `unterkunft:nachfassen_nach_recht_1223` | cache un bouton à qui ne peut que lire |
+| `koordination:wiederkehr_melden_1223` | fait naître des tâches |
+| `planspiel:rechte_pult_1223` | réglages de la ville selon le droit ; code pas encore réuni |
+| `planspiel:personalkosten_summe_1223` | montre une somme de coûts hors direction ; code pas encore réuni |
+| `verlauf:personendaten_ohne_wert_1223` | téléphone et adresse ne s'écrivent plus dans le Verlauf |
+| `notifications:purge_gelesen_1216` | efface après 90 jours ; sa règle est six mois |
+| `planung:vertrag_kontingent_sperre_1119` | refuse une Einplanung au-delà de 15 % du contrat |
+| `zwilling:aussetzen_1222` | arrête une action du Zwilling après deux erreurs ; le nombre deux n'est pas de lui |
+
+**4 b. Cinq clés du point 4, regardées de près (24.12., 01:20)**, app montée sur 9ed1a0987f6, données inventées
+| Clé | Vu | Un droit bouge ? | Tâches en un jour | Ordre écrit | Avis de K7 |
+|---|---|---|---|---|---|
+| `unterkunft:nachfassen_nach_recht_1223` | Teamleiter, QM, Fahrgemeinschaft : les 7 boutons « Noch aktuell » disparaissent ; aujourd'hui un clic leur répond « Keine Berechtigung ». Unterkunft, Geschäftsführung, Administrator, Einsatzleitung, Verwaltung : pareil | non | 0 | aucun ordre du Chef trouvé contre ; une note du 10.11. (`unterkunft/HORS-PERIMETRE-MOD-1111.md`) la propose | **allumer** |
+| `koordination:wiederkehr_melden_1223` | rien les deux premiers jours ; le troisième, 22 Aufgaben « Organisatorisches Problem klären » d'un coup chez le Teamleiter, une par genre de problème | non | **22 : une rafale** | aucun contre ; la règle « 3 fois en 4 semaines » est une recommandation (`docs/COCKPIT-TEST/STAND.md`, K23.7, encore notée « question ») | **pas ainsi** : corriger d'abord |
+| `planspiel:rechte_pult_1223` | pas joué : lu dans la fiche. Tout le bureau lit les réglages ; l'Einsatzleitung peut régler Fristen, Vertretungen, Zuständigkeiten ; la Geschäftsführung perd les boutons Soll, Abläufe, Motoren, « Wieder starten » | **oui**, à l'écran | 0 | le Chef lit et approuve chaque droit | **le Chef d'abord** |
+| `verlauf:personendaten_ohne_wert_1223` | essai de base : six profils lisent aujourd'hui Geburtstag, Adresse, Telefon, E-Mail d'avant et d'après ; ensuite plus personne, l'Administrator non plus. Les valeurs nouvelles ne sont plus écrites, elles ne reviennent pas | non dans la table, mais six profils voient moins | 0 | aucun trouvé, ni pour ni contre ; elle vient de la liste d'A3 | **le Chef d'abord**, comme pour 20261223520400 |
+| `zwilling:aussetzen_1222` | essais du 22 et 23.12. : après deux erreurs, l'action du Zwilling redescend à « er schlägt vor » | non | 0 | **contre** : « Je t'ai interdit la création des règles de prudence » (`ORDRE-CHEF-URGENT-2250.md`). Le nombre deux est de K7 | **ne pas allumer** ; K7 peut la retirer du code |
+
+**5. Éteintes par ordre du Chef**
+| Clé | Son ordre |
+|---|---|
+| `autopilot:geld_1214` | 14.12., après Lexoffice |
+| `nav:audit_probe_1223` | la navigation reste comme avant |
+| `nav:mitte_je_profil_1223` | la navigation reste comme avant |
+| `concept:v2_erstes_bild_1219` | la page d'accueil reste la Lage |
+| `hotfix:entlasten_1215` | « reviens comme avant », 15.12. |
+| `concept:v2_events_factures_1219` | argent, sa décision |
+| `ln:sakra_aendern` | droit refusé le 23.12. |
+
+**6. Pas des interrupteurs à allumer** : verrouillées dans le code (`netz:testmodus_1201`, `netz:qe_saisie_1202`, `planung:arbzg_streng`, `tagesbericht:aufbewahrung_loeschen` et les autres du § 1) ; seulement en cas de panne (`planspiel:direkt_vorrat_aus_1223`, `fix:ma_suche_ersatz_1218`) ; « aus » est l'état voulu (`verlauf:kv`, `notifications:kv`) ; une valeur, une marque ou la construction (§ 4).
 
 ## 0. Liste à allumer, prête à copier (K7, 24.12., 00:05)
 Une clé déjà allumée peut y figurer : la rallumer ne change rien.
+
+**`planspiel:fassung_alle_profile_1223`, pour Projektmanager et Fuhrpark** (A1, 24.12., 01:25). Éteinte : ils ouvrent l'ancienne ville (« Bisherige Ansicht ») et le cas « Neuer Auftrag » n'y est pas. Allumée : ils ouvrent la page neuve, arrivent dans leur bâtiment, sur leurs cas, avec leurs droits d'aujourd'hui (aucun montant sans droit). Selon `prets/COORD2.md`, elle est allumée en production depuis le 23.12., 15:54 : alors rien à faire. Ma liste de clés (23.12., 10:05) était plus ancienne.
 
 **A. Sans défaut vu, 36 clés.** À savoir : `vernetzung:server_lauf_1223` fait agir le serveur seul toutes les 15 minutes ; `ln:mail_ersatz_lnb_1223` demande la fonction ln-mail à jour ; `concept:v2_lesejournal_1222` note qui a ouvert quoi. Ces trois, les `perf:` et `ma:` n'ont pas été joués par moi un par un.
 ```

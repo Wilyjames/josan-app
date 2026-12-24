@@ -35,8 +35,8 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 29 | « Ich komme » retiré : la cloche reste chez le conducteur | Rien : l'auteur la retire déjà par la porte de production | banc `ich-komme-zurueck` | PAS UN DÉFAUT |
 | 30 | QM-Übersicht : deux lignes pour un même Nachweis | Fait par A2-TERRAIN à l'affichage (f1ce18bfe12) | 14 → 12 cas | FAIT (A2) |
 | 31 | Leitwerk : des lectures rapides attendent 2 s derrière le journal et trois grosses fonctions | Cause mesurée au banc ; journal : lot de K7 ; grosses fonctions : 32 et 33 | fiche `prets/SRV2-SCHNELL-3.md` | CAUSE TROUVÉE |
-| 32 | `netz_zwilling_verlauf` rejuge 3 200 protections à chaque demande (suite de 7 et 12) | 636000 | 990 → 380 ; `netz_eskalation_lesen` 133 → 58 | FAIT ; tests voisins en cours |
-| 33 | `netz_dossier_profil_lesen` rejuge « étape Lohn » pour chaque dossier (suite de 14) | 638000 | 530 → environ 300 | FAIT ; tests voisins en cours |
+| 32 | `netz_zwilling_verlauf` rejuge 3 200 protections à chaque demande (suite de 7 et 12) | 636000 | 990 → 380 ; `netz_eskalation_lesen` 133 → 58 | FAIT ; tests voisins : aucun rouge neuf |
+| 33 | `netz_dossier_profil_lesen` rejuge « étape Lohn » pour chaque dossier (suite de 14) | 638000 | 530 → environ 300 | FAIT ; tests voisins : aucun rouge neuf |
 | 34 | `app_state` : les fichiers (suite de 25) | 637000 + clé `dateien:zeiger_1223` + script, avec retour | banc 6/6 | ÉCRIT ; d'abord compter, puis `dateien_file` = `storage` |
 | 35 | `planbar_medizinisch` dépasse le délai (Einsatzleitung, Lohn) | 639000 + paquets de 500 dans l'app | 2 000 questions : 3 à 5 s → 0,1 s | FAIT |
 | 36 | `verlauf_seite_brut` relit tout le journal à chaque page | 663000 | une page de la Chefin : environ 87 → 18 ms | FAIT ; droits du journal : au Chef (fiche `prets/SRV2-SCHNELL-3.md`, section 5) |

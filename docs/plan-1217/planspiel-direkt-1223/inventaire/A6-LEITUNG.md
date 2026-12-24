@@ -145,4 +145,5 @@ MANQUE : bande « Zwilling · Lohn : 0 Punkte warten » contre 204 ouverts (zwil
 ## Lohn (24.12.2026)
 Détail : `inventaire/P7-LOHN.md`, `prets/A6-LOHN-1.md`, `prets/A6-CLES-PAIE-1223.md`.
 FAIT : recherche des fiches rapide, contrat changé en plein mois, échéance d'un Vorschuss, bloc muet et longue page de « Stundenlöhne », Nachweis coupé à mi-hauteur, somme des Personalkosten, dix clés de paie comparées.
-RESTE : Kaution, Schlüssel, fichiers joints, Ausgabe de matériel, « Entscheidung festhalten » ; lot « platz » d'A4 ; Lohn et Verwaltung au téléphone.
+FAIT aussi (`prets/A6-GESTES-1224.md`) : Kaution, Schlüssel, Protokoll, Ausgabe de matériel, « Entscheidung festhalten » : cinq défauts trouvés, cinq corrigés.
+RESTE : pièces jointes du Postfach ; lot « platz » d'A4 ; Lohn et Verwaltung au téléphone.

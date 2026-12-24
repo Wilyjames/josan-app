@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 01:20 · 7b6a26c8463 : BON de RECETTE, à mettre en ligne ; les DIX cartes peuvent s'allumer
+
+- **Tête c4/h98-konto-1223 @ 7b6a26c8463** : 186 écrans à 360 et 1440 contre ta production, clés de la production : aucun défaut qui empêche la mise en ligne, montants des écrans Lohn identiques.
+- **Les dix cartes : BON.** Tout en bas, fermées, rien au-dessus ne bouge. À allumer avec ce sha : personal, durchfuehrung, zeiterfassung, qm, tagesbericht, arbeitsunfall, ln (:lage_zuerst_1223), controlling et projekte (:info_standard_1223), ressourcen:info_1223. Un petit défaut, pas bloquant : TÜV & Wartung dit « 16 von 55 Fahrtagen », Fahrzeugliste « 19 von 55 » ; CSS-BUERO le corrige.
+- **Déjà possibles avec ta production d'aujourd'hui** : fix:ersatz_echte_personen_1222, projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223, baustelle:karte_1223, les 14 sans effet visible. K7 tient la liste, une raison par clé éteinte : CLES-ETEINTES-1223.md, § 0 a.
+- **planspiel:neuer_auftrag_1223** est aussi dans cette tête : laisse-la éteinte, RECETTE la joue.
+- **Anciens lots : les 258 ont tous leur décision** (ABNAHME-2). Un reste dans la tête B (c4/ma-info-1223), deux sont encore en travail.
+- **Tête B a2d1a4e08b5 : ne pas mettre en ligne.** Josan peut y montrer le Vorschuss d'une autre personne que celle demandée ; S1 corrige.
+- **Trouvé, dans l'app d'aujourd'hui** : un double clic enregistre la Kaution deux fois. Corrigé par A6, je le mets dans la tête suivante.
+
 ## 01:10 · 20261223675000 : BON confirmé, à poser
 
 ABNAHME-3 a aussi essayé « abgelehnt » : resté ouvert. Les cinq vrais cas restent ouverts, seuls les faux se ferment. Texte à prendre : c4/rouges-p1-1223 @ 742bb619c31 (pas celui de 7b6a26c8463).
