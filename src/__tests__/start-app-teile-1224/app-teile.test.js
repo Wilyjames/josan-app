@@ -106,7 +106,8 @@ describe("③ le vrai App.jsx", () => {
 // Connus et voulus : ils n'agissent que pour ceux qui les importent (un style, une table à eux, le réglage de leur propre requête, la première lecture du Leitstand).
 const NUR_FUER_SICH = ["src/lib/ketten/repository.js", "src/modules/zwillingRegler/leitstand/vorab1224.js", "src/modules/statistik/components/wirtschaftLageStil.js", "src/modules/smart/components/VerbundenEins.jsx",
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx", "src/modules/notifications/hooks.js", "src/lib/assistent/lesehilfe.js",
-  "src/modules/statistik/repository.js", "src/modules/ma-design/MaHeuteTor.jsx"];
+  "src/modules/statistik/repository.js", "src/modules/ma-design/MaHeuteTor.jsx",
+  "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js", "src/modules/chat/teamRechte.js" /* sa porte : eingangWarten.js va la chercher lui-même */];
 describe("④ ce qui agit à son chargement", () => {
   it("un module atteint seulement par un morceau sorti et qui s'inscrit quelque part est dans WIRKEN (ou connu)", () => {
     const cache = new Map(), da = (p) => [p, p + ".js", p + ".jsx", p + "/index.js", p + "/index.jsx"].find((x) => /\.jsx?$/.test(x) && fs.existsSync(path.join(RACINE, x)));

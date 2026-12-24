@@ -106,13 +106,13 @@ export function josanEigen(ids, info) {
  *      ne charge pas geteilt), rien de HUELLE_DAZU.
  *  Ni faulVorladen.js (AuthGate le charge juste après la connexion) ni dokument/maKatalog.js (l'app MA le charge au
  *  démarrage, mesuré q11 laden.mjs) : ils tireraient le groupe à chaque démarrage.
- *  Le coût : ouvrir l'un charge les 14 (≈ 16 Ko gz en tout), une fois, puis le cache. */
+ *  Le coût : ouvrir l'un charge les 13 (≈ 16 Ko gz en tout), une fois, puis le cache. */
 export const FAUL_KLEIN = [
   "/src/modules/zeitbefund/zf06Leser.js", "/src/lib/kundenmodus-gastgeber.js", "/src/modules/abwesenheit/ausDurchfuehrung.js",
   "/src/modules/bestaetigung/zurueckGlocke.js", "/src/modules/notifications/notfallSakra.js",
   "/src/modules/ketten/components/ErsatzSimulation.jsx", "/src/modules/material/components/MaterialVerbrauchsart.jsx",
   "/src/modules/audit/components/MaNkErklaerungen.jsx", "/src/modules/einsatzsteuerung/components/WochePruefen.jsx",
-  "/src/modules/assistent/components/AssistentFrageSpaet.jsx", "/src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx",
+  "/src/modules/assistent/components/AssistentFrageSpaet.jsx",   // 24.12 : sans KennzahlenSchirm, qui tire maintenant geteilt-spaet (condition 3) : la réserve hors ligne du Mitarbeiter reprenait tout le bureau tardif, 6,75 au lieu de 4,8 Mo
   "/src/modules/phasec/PlanVeraltetLeiste.jsx", "/src/modules/einsatzsteuerung/components/SaatPanel.jsx", "/src/modules/einsatzsteuerung/components/ImportVorschau.jsx"];
 /** 23.12.2026 — neuf petits écrans de l'ancienne ville (moins de 1,5 Ko chacun), ouverts seulement depuis elle, en un fichier : la réserve hors ligne a une limite de 400 fichiers
  *  (public/sw.js) et la version réunie en faisait 401. Ils ne tirent que des morceaux de la ville, déjà ouverte à ce moment. */

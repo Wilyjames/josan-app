@@ -71,14 +71,18 @@ Un écran pas encore arrivé montre l'attente habituelle de l'app (`faul`) et se
 - Quatre petits modules de clés tiraient tout le dépôt des Tagesberichte et ses données d'exemple, chez tout le monde : `tagesbericht/fehlerAus.js`.
 - Le service worker et les icônes (0,3 Mo) prenaient le réseau pendant la première ouverture : ils attendent que l'app soit là (`main.jsx`).
 - « Mitarbeiter » ou « Disposition », touché avant le mot de passe, charge déjà le bon côté (`maSchlank.js`, `weltGewaehlt`). Aucun droit n'en dépend.
+- Les deux logos (190 Ko) voyageaient avec la paie et DATEV : `export/brandText.js` porte les couleurs, formats et noms de fichiers ; le PDF prend le logo quand il se fait.
+- `KennzahlenSchirm` tirait tout le bureau tardif dans la réserve hors ligne du Mitarbeiter (6,75 → 5,1 Mo) : il a son propre fichier (`FAUL_KLEIN`).
+- « Zuerst: Rechnung überfällig » sur Finanzen menait à l'écran où l'on était déjà : il ouvre LN-Management, onglet Rechnungen (`zwillingRegler/etape5/genauHin1224.js`).
 
 | 4G lente, appareil vide, connexion immédiate | zug15 | START-ERSTES-LADEN | START-APP-TEILE |
 |---|---|---|---|
-| Chefin 360 | 27,4 s | 23,6 s | **18,6 s** |
+| Chefin 360 | 27,4 s | 23,7 s | **18,7 s** |
 | Chefin 1440 | 25,7 s | 23,6 s | **18,4 s** |
-| Mitarbeiter 360 | 19,4 s | 19,3 s | **15,4 s** |
+| Mitarbeiter 360 | 19,4 s | 19,2 s | **15,6 s** |
 
-Chargé avant le premier écran : 4,16 → 3,24 Mo (Chefin), 3,16 → 2,57 Mo (Mitarbeiter).
+Chargé avant le premier écran : 4,2 → 3,2 Mo (Chefin), 3,2 → 2,6 Mo (Mitarbeiter). `geteilt` : 2,14 → 1,09 Mo (mesuré sur zug32).
+Le jour de la mise en ligne, tous les paquets changent de forme : l'app rouvre une fois en 10,3 s (Chefin) et 6,9 s (Mitarbeiter), puis comme avant (3 à 4 s).
 
 **Les gardes du build** : un écran sorti n'est employé qu'en balise ; une variable n'est écrite que dans son morceau ; un écran de la liste qui n'existe plus
 arrête le build et se nomme. La liste des feuilles (`BLAETTER`, `ma-leicht.mjs`) est souple : une feuille changée reste où elle est, le build le dit et continue.
