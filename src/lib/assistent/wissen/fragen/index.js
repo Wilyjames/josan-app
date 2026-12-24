@@ -16,8 +16,8 @@ import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
-import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage } from "./werkzeug.js";
-import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
+import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -174,7 +174,8 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann
   if (teile.length) a = { ...a, ...(NG ? { nochmal: f.roh || f.text } : {}), grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
-  return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
+  const loesung = jetztKarten.length && !a.nachfrage && !a.nochmal ? loesungFuer(f.id, a, { kontext, titel: L.titel, morgen: datum(plusTage(x.heute, 1)), tag: datum((f.zeit && f.zeit.genannt === "tag" && f.zeit.tag) || x.heute) }) : null;   // ZWILLING-SMART-1 24.12 (josan:loesung_knopf_1224) : der Knopf, der es löst
+  return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}), ...(loesung ? { nachfrage: loesung } : {}) }, stand || jetzt.toISOString());
 }
 
 /** Keine Frage des Katalogs, keine von gestern : der Satz selbst wird gelesen (leser/frei.js). null : ein Wort bleibt unbekannt, dann rät hier niemand. */
