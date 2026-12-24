@@ -30,8 +30,8 @@ export const TAUSCH_REFUS = Object.freeze({
   ohne_tuer: R("ohne_tuer", "Die Prüfung der Einplanung ist hier nicht erreichbar; es wird nichts geschrieben."),
 });
 export const istTausch = (args) => !!args && clean(args.was) === "tausche" && Array.isArray(args.personen) && zwillingEinsAn();
-const NAMEN = ["gemeldet", "maId", "abgerechnet", "abMaId"];
-const bild = (z) => JSON.stringify(NAMEN.concat("funktion", "zweitfunktion").map((k) => clean((z || {})[k])));
+export const NAMEN = ["gemeldet", "maId", "abgerechnet", "abMaId"];
+const bild = (z) => JSON.stringify(NAMEN.concat("funktion", "zweitfunktion").map((k) => clean((z || {})[k]))); export const bildDer = (z) => bild(z);
 
 /** Les deux places, sans les juger : pur. `args` : `{ was, personen: [A, B], iso }`. */
 export function tauschPlaetze({ weeks, args, stammdaten } = {}) {
@@ -86,10 +86,10 @@ export function planTauschVorbereiten({ weeks, args, stammdaten, darf } = {}) {
 }
 
 const zelleVon = (w, s, tag) => { const p = (((w.blocks || [])[s.bi] || {}).pers || [])[s.pi]; return p && p.perDay ? p.perDay[tag] : null; };
-const wirf = (refus) => { const e = new Error(refus.text); e.code = refus.code; throw e; };
+export const wirf = (refus) => { const e = new Error(refus.text); e.code = refus.code; throw e; };
 
 /** Écrit les deux cellules d'un geste, si toutes deux sont encore ce que `pruefen(cell, seite)` attend ; sinon rien. */
-async function beideSchreiben(h, r, pruefen, setzen, zurueck) {
+export async function beideSchreiben(h, r, pruefen, setzen, zurueck) {
   const best = planBestaetigungFuer(h); const seit = best ? best.marke() : 0; const zeuge = updaterZeuge(); let gesetzt = false;
   const beide = (tun) => (w) => { zeuge.lief(); const c = r.seiten.map((s) => zelleVon(w, s, r.tag)); if (!tun.wenn(c)) return; c.forEach((z, i) => tun.los(z, r.seiten[i])); gesetzt = true; };
   h.updateWeek(r.wi, beide({ wenn: (c) => c.every((z, i) => z && pruefen(z, r.seiten[i])), los: setzen }));
@@ -101,15 +101,15 @@ async function beideSchreiben(h, r, pruefen, setzen, zurueck) {
   if (b && b.hart) try { h.updateWeek(r.wi, (w) => { const c = r.seiten.map((s) => zelleVon(w, s, r.tag)); if (c.every(Boolean)) c.forEach((z, i) => zurueck(z, r.seiten[i])); }); } catch { /* l'écran relira le plan */ }
   wirf((b && b.refus) || R("nicht_bestaetigt", "Der Server hat das Speichern nicht bestätigt."));
 }
-const patchen = (z, s) => { Object.assign(z, s.patch); };
-const heimholen = (z, s) => { for (const [k, da, v] of s.davor) { if (da) z[k] = v; else delete z[k]; } };
-const traegt = (z, s) => Object.entries(s.patch).every(([k, v]) => clean(z[k]) === clean(v));
+export const patchen = (z, s) => { Object.assign(z, s.patch); };
+export const heimholen = (z, s) => { for (const [k, da, v] of s.davor) { if (da) z[k] = v; else delete z[k]; } };
+export const traegt = (z, s) => Object.entries(s.patch).every(([k, v]) => clean(z[k]) === clean(v));
 
-function tuerPruefen(h, von) {
+export function tuerPruefen(h, von) {
   if (!clean(von)) wirf(TAUSCH_REFUS.ohne_freigabe);
   if (typeof h.updateWeek !== "function" || typeof h.logEreignis !== "function") wirf(TAUSCH_REFUS.ohne_tuer);
 }
-async function monatPruefen(h, datum) {
+export async function monatPruefen(h, datum) {
   const zu = await ersterGesperrterMonat([monthKey(datum)], h.istGeschlossen);
   if (zu) wirf(R("monat_geschlossen", monatSatz(`${monthLabel(zu)} — Monat abgeschlossen: keine Änderung mehr möglich.`)));
 }

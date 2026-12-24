@@ -14,7 +14,7 @@ import * as REGELN from "../../../supabase/functions/kartenlink/regeln.js";
 import { mitZeit, graphSendMail } from "../../../supabase/functions/_shared/graph.js";
 
 const ALLE = ["admin-accounts", "assistent-ki", "backfill", "kartenlink", "konfig", "ks-schaetz-waechter", "lexoffice-tankbeleg", "ln-mail",
-  "netz-vorschlaege", "notify", "push-dispatch", "tagesbericht-anhang-loeschen"];
+  "netz-vorschlaege", "notify", "push-dispatch", "tagesbericht-anhang-loeschen", "zwilling-nacht"];
 const schnitt = (s, n) => s.slice(s.indexOf(`// ---- ${n}`), s.indexOf(`// ---- /${n}`));
 const js = async (ts) => (await transformWithOxc(ts, "x.ts", { lang: "ts" })).code.replace(/^import [^\n]*$/gm, "").replace(/export (const|function|async function|let|type) /g, "$1 ");
 const APP = "https://josan-cockpit.de", FREMD = "https://fremd.example";
@@ -40,7 +40,7 @@ const post = (body, { jwt = "gut", origin = APP } = {}) => new Request("https://
 const RIESIG = JSON.stringify({ aktion: "lage", x: "a".repeat(1_100_000) });
 
 describe("① un bloc, partout", () => {
-  it("wortgleich in den zwölf Funktionen ; kein Client der Base ohne Frist, kein ungebremstes req.json()", () => {
+  it("wortgleich in den dreizehn Funktionen ; kein Client der Base ohne Frist, kein ungebremstes req.json()", () => {
     const erste = schnitt(quelle("notify"), "f3:grenzen"); expect(erste.length).toBeGreaterThan(500);
     for (const n of ALLE) {
       const s = quelle(n); expect(schnitt(s, "f3:grenzen"), n).toBe(erste);

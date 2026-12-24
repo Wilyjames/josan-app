@@ -11,6 +11,7 @@
 // ============================================================
 import { LISTE } from "./geraet-liste.js";
 import { fehler, lagerBauen } from "./lager.js";
+import { vokabelnLesen } from "./hausSprache.js";
 
 export const LAGER = "josan-stimme-geraet";
 export const RUHE_MS = 180000;
@@ -59,13 +60,14 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
   /** Une écoute, prête tout de suite : ce qui est dit pendant la préparation du moteur attend et n'est pas perdu.
    *  onText(texte, { sicher }) : `sicher` = la confiance moyenne des mots (0…1), ou null si le moteur ne la dit pas.
    *  `woerter` : la liste des mots attendus (réponse bien plus rapide et plus juste), ou null pour tout le vocabulaire.
+   *  `saetze` : des phrases entières (hausSprache.js) ; une phrase répétée pèse plus lourd. onText reçoit aussi `woerter` : [{ word, conf, start, end }].
    *  ton(Float32Array, takt) · fertig() → tout le texte, ou l'erreur · zu() : abandonner. */
-  function hoerer({ woerter = null, onTeil, onText } = {}) {
+  function hoerer({ woerter = null, saetze = null, onTeil, onText } = {}) {
     const id = `h${++nr}`, texte = [], ruf = (f, x) => { try { f?.(x); } catch { /* l'écran de l'appelant */ } };
     let zu = false, m = null, takt = 0, ende = null, bruch = null, wartend = []; zuhoerer++;
     const brechen = (e) => { bruch = bruch || e; ende?.nein(bruch); };
     const senden = (daten, t) => {
-      if (!takt) { takt = t; m.arbeiter.postMessage({ action: "create", recognizerId: id, sampleRate: t, grammar: woerter ? JSON.stringify([...new Set([...woerter, "[unk]"])]) : undefined });
+      if (!takt) { takt = t; m.arbeiter.postMessage({ action: "create", recognizerId: id, sampleRate: t, grammar: saetze ? JSON.stringify([...saetze, "[unk]"]) : woerter ? JSON.stringify([...new Set([...woerter, "[unk]"])]) : undefined });
         m.arbeiter.postMessage({ action: "set", recognizerId: id, key: "words", value: true }); }   // FONCTIONS-2, 24.12. : la confiance de chaque mot, pour le second écouteur
       m.arbeiter.postMessage({ action: "audioChunk", recognizerId: id, data: daten, sampleRate: t }, [daten.buffer]);
     };
@@ -75,7 +77,7 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
       m.warten.set(id, (n) => {
         if (n.event === "error") { brechen(fehler("erkennung", n.error)); return; }
         if (n.event === "partialresult") { if (n.result.partial) ruf(onTeil, n.result.partial); return; }
-        const t = String(n.result?.text || "").replace(/\[unk\]/g, " ").replace(/\s+/g, " ").trim(); if (t) { texte.push(t); const ws = n.result?.result, sicher = ws?.length ? ws.reduce((s, x) => s + (Number(x.conf) || 0), 0) / ws.length : null; try { onText?.(t, { sicher }); } catch { /* l'écran de l'appelant */ } }
+        const t = String(n.result?.text || "").replace(/\[unk\]/g, " ").replace(/\s+/g, " ").trim(); if (t) { texte.push(t); const ws = n.result?.result, sicher = ws?.length ? ws.reduce((s, x) => s + (Number(x.conf) || 0), 0) / ws.length : null; try { onText?.(t, { sicher, woerter: ws || [] }); } catch { /* l'écran de l'appelant */ } }
         if (n.schluss) ende?.ok(texte.join(" "));
       });
       for (const [d, t] of wartend.splice(0)) senden(d, t);
@@ -95,11 +97,24 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
     };
   }
 
+  /** Les mots que le modèle connaît (FONCTIONS-2, 24.12.), lus une fois dans ses propres fichiers déjà gardés : rien n'est chargé. → Set, ou null. */
+  let worte = null;
+  function vokabeln() {
+    if (!worte) { worte = (async () => {
+      const d = L.dateien.find((x) => x.pfad === "graph/Gr.fst"), T = L.teilGroesse, von = Math.floor(d.ab / T), stueck = []; for (const t of L.teile.slice(von, von + 2)) stueck.push(await (await lies(t)).blob());   // les mots sont au début du fichier
+      const leser = new welt.Blob(stueck).slice(d.ab - von * T).stream().pipeThrough(new welt.DecompressionStream("gzip")).getReader(), teile = []; let n = 0;
+      try { while (n < 8e6) { const { done, value } = await leser.read(); if (done) break; teile.push(value); n += value.length; } } catch { /* coupé exprès avant la fin */ } leser.cancel().catch(() => {});
+      const b = new Uint8Array(n); let o = 0; for (const t of teile) { b.set(t, o); o += t.length; }
+      return vokabelnLesen(b, () => new Promise((ok) => welt.setTimeout(ok, 0)));
+    })(); worte.catch(() => { worte = null; }); }
+    return worte;
+  }
+
   /** Enlève le modèle de l'appareil. */
   async function loeschen() { beenden(); return leeren(); }
 
-  return { stand, laden, bereit, hoerer, loeschen, beenden };
+  return { stand, laden, bereit, hoerer, vokabeln, loeschen, beenden };
 }
 
 const G = geraetBauen();
-export const { stand, laden, bereit, hoerer, loeschen, beenden } = G;
+export const { stand, laden, bereit, hoerer, vokabeln, loeschen, beenden } = G;

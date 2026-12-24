@@ -417,7 +417,7 @@
     [
      100,
      159,
-     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:190 avec weeksLesen: () => [] et von null. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "aufSchreiben l.99 : abonnement qui planifie le semis pour chaque domaine allumé dont la clé vient d'être écrite ; rend la fonction de retrait. Lancé par src/main.jsx:193 avec weeksLesen: () => [] et von null. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1191,7 +1191,7 @@
     "src/modules/datencenter/registerRepository.js:329",
     "src/modules/datencenter/registerRepository.js:512",
     "src/modules/datencenter/registerRepository.js:534",
-    "src/main.jsx:190"
+    "src/main.jsx:193"
    ],
    "ecrit": [
     {
@@ -1203,7 +1203,7 @@
      "cible": "state:dokumentregister_zeiger (Zeiger initiaux)"
     }
    ],
-   "ecran": "aucun écran : écouteur posé au démarrage (src/main.jsx:190)",
+   "ecran": "aucun écran : écouteur posé au démarrage (src/main.jsx:193)",
    "declencheur": "événement:sSet(state:fuelreq) dans ce navigateur (domaenen.js:35, nachfuehren true)",
    "profil": "kraftstoff",
    "droit": "src/modules/datencenter/domaenen.js:40 (autorité kraftstoff) ; porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:554 ; src/lib/roles.js:1339 (dateien.standard contient kraftstoff) ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:417",
@@ -1260,7 +1260,7 @@
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
    "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
-   "doutes": "weeksLesen rend [] (src/main.jsx:190) : sans plan, les indices Kasten/Einsatz manquent, seules les propositions par personne restent possibles."
+   "doutes": "weeksLesen rend [] (src/main.jsx:193) : sans plan, les indices Kasten/Einsatz manquent, seules les propositions par personne restent possibles."
   },
   {
    "peutAussi": [
@@ -1729,7 +1729,7 @@
     "ou": "src/modules/datencenter/registerNachfuehrung.js:100"
    },
    "erkennung": {
-    "heute": "src/modules/datencenter/registerNachfuehrung.js:100 (aufSchreiben, écritures LOCALES seulement ; posé par src/main.jsx:190)",
+    "heute": "src/modules/datencenter/registerNachfuehrung.js:100 (aufSchreiben, écritures LOCALES seulement ; posé par src/main.jsx:193)",
     "brancher": "un déclencheur serveur (trigger app_state state:fuelreq ou cron) pour inscrire aussi ce que les autres navigateurs écrivent, et allumer les autres domaines de domaenen.js"
    },
    "signal_aus": [
@@ -1771,7 +1771,7 @@
    ],
    "trous": [
     "Seul le domaine tankbelege est allumé (domaenen.js:40-41) : Personalakte, Fuhrpark, Anträge, Aushang, Berichte n'entrent au registre que par le semis manuel — brancher un domaine à la fois après décision ② de la propriétaire.",
-    "weeksLesen: () => [] et von: null (src/main.jsx:190) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
+    "weeksLesen: () => [] et von: null (src/main.jsx:193) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
     "Écritures d'un autre navigateur non suivies (registerNachfuehrung.js:18-21) — brancher un déclencheur serveur."
    ],
    "alt": [
@@ -1785,7 +1785,7 @@
     {
      "geste": "datencenter.registerNachfuehren",
      "profil": "kraftstoff",
-     "ecran": "aucun écran (src/main.jsx:190)",
+     "ecran": "aucun écran (src/main.jsx:193)",
      "frist": "1,5 s Ruhe nach dem letzten Tippen (warteMs, registerNachfuehrung.js:61)",
      "auto": "automatisch",
      "auto_beleg": "src/modules/datencenter/registerNachfuehrung.js:100 (aufSchreiben → plane → registerSaen dry:false, registerNachfuehrung.js:73)",
@@ -2375,7 +2375,7 @@
       "1": "src/lib/entscheidungen.js:614",
       "2": "src/modules/datencenter/components/DatencenterSituationen.jsx:196",
       "3": "src/modules/datencenter/components/DokumentPruefDialog.jsx:100 ; plan : planAusfuehrung.js:72",
-      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74 (porte VOISINE verwaltungRepository.dokumentAnfordern ; la porte du Datencenter n'est jamais appelée seule)",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70 (porte VOISINE verwaltungRepository.dokumentAnfordern ; la porte du Datencenter n'est jamais appelée seule)",
       "5": "Regler ohne Wirkung (nicht gelesen) — aucun apprentissage"
      }
     },
@@ -2858,7 +2858,7 @@
  ],
  "bugs": [
   "src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx:63 : matrixRoh toujours null → la matrice des responsabilités affiche toujours « nicht benannt » partout ; aucun lecteur de la matrice réelle n'est branché.",
-  "src/main.jsx:190 : registerNachfuehrerStarten({ weeksLesen: () => [], von: null }) — les propositions automatiques n'ont jamais de plan et le Verlauf du semis n'a jamais d'acteur.",
+  "src/main.jsx:193 : registerNachfuehrerStarten({ weeksLesen: () => [], von: null }) — les propositions automatiques n'ont jamais de plan et le Verlauf du semis n'a jamais d'acteur.",
   "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:93 : aucune garde darfDateien ; l'échec du constat du catalogue est avalé (nachweisPaketVorbereiten.js:125) sans être dit à l'écran.",
   "src/modules/datencenter/repository.js:315 : unterlageAnfordern n'a aucune porte de retour (aucun zurueckziehen de la cloche unterlage-angefordert:<dokId>), alors que la porte voisine de la Verwaltung en a une autre id : doublon de cloche possible.",
   "src/modules/datencenter/zurueckRepository.js:83 : la ligne « aktiv » d'un report échu n'est jamais passée à gehoben automatiquement ; seule la vue la masque/réaffiche (zurueckstellung.js:84)."

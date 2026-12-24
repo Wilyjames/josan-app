@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { namenAus, fahrzeugeAus, heuteBerlin } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
@@ -29,13 +30,13 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes-klaeren{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .zes-tun{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .zes-tun button{flex:1 1 auto;min-width:max-content;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
-.zes-an{margin:12px 0 0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:10px;font-size:var(--fs-md);line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
+.zes-an{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linie-weich);font-size:.875rem;line-height:1.5;color:var(--tinte);overflow-wrap:anywhere}
 body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}
 @media (max-width:620px){.zes{left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.zes-tun button{min-height:44px}}`;
 
 /** Ce qui se voit, sans état. `sicht` : sofortSicht(…). */
-export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, onAufgabe = null, aufgabe = "", fehler = "", ankuendigung = "", eilt = "", onAbsagen = null, ort = null }) {
+export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, onAufgabe = null, aufgabe = "", fehler = "", ankuendigung = "", eilt = "", abgesagt = false, onAbsagen = null, ort = null }) {
   if (!sicht) return null;
   const k = sicht.karte;
   return (<>
@@ -56,6 +57,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
       {ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-angekuendigt">{tt(ankuendigung)}</p> : null}
       {eilt ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-eilt">{tt(eilt)}</p> : null}
       {fehler ? <p className="zes-fehler" role="alert">{tt(fehler)}</p> : null}
+      {abgesagt && !ankuendigung ? <p className="zes-an" role="status" data-anker="zwilling.ersatzplan-abgesagt">{tt("Nicht eingesetzt. Wily setzt hier niemanden ein.")}</p> : null}
       <div className="zes-tun">
         {sicht.betten && onUnterkunft ? <button type="button" className="btn-prim" data-geste="ersatzplan-unterkunft" onClick={onUnterkunft}>{tt("Unterkunft öffnen")}</button> : null}
         {sicht.betten && onAufgabe && (!aufgabe || aufgabe === "laeuft") ? <button type="button" className="btn-ghost" data-geste="ersatzplan-aufgabe" disabled={aufgabe === "laeuft"} onClick={onAufgabe}>{tt("Aufgabe an Unterkunft")}</button> : null}
@@ -69,7 +71,7 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, onUnterkunft = null, on
 
 /** @param quelle { antrag } (une absence accordée) | { fahrzeugId } (un véhicule tombé) | { hausId, vorher } (une maison quittée ; `vorher` = l'entrée lue AVANT l'écriture) | { panne } (une personne déjà tombée, lot 2c) */
 export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt = null, stufe = null }) {
-  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState(""), [aufgabe, setAufgabe] = useState("");
+  const [lage, setLage] = useState(null), [fehler, setFehler] = useState(""), [an, setAn] = useState(null), [eilt, setEilt] = useState(""), [aufgabe, setAufgabe] = useState(""), [abgesagt, setAbgesagt] = useState(false);
   useEffect(() => {
     let lebt = true;
     (async () => {
@@ -107,8 +109,8 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
   }, [lage]);
   if (!lage) return null;
   const absagen = async () => {
-    try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
-    catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setAbgesagt(true); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
+    catch (e) { setFehler(fehlerKlartext(e)); }
   };
   // la maison sans lit : l'écran Unterkunft (les autres maisons, leurs places, la demande au loueur), ou l'Aufgabe au profil Unterkunft par la main de l'app
   const zurUnterkunft = async () => { try { const { gesteOeffnen } = await import("../planspielFassung/direkt/gesten/anschluss.js"); const w = gesteOeffnen({ pfad: "/unterkunft" }, window, () => null); if (w) setFehler(w); else onZu(); } catch (e) { setFehler(e && e.message ? e.message : String(e)); } };
@@ -127,7 +129,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
     try {
       const f = uebergeben || (await import("../zwillingNeu/entscheidung/anschluss.js")).uebergeben;
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(fehlerKlartext(e)); }
   };
-  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onUnterkunft={zurUnterkunft} onAufgabe={aufgabeGeben} aufgabe={aufgabe} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} onAbsagen={an ? absagen : null} ort={ort} />;
+  return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onUnterkunft={zurUnterkunft} onAufgabe={aufgabeGeben} aufgabe={aufgabe} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} eilt={eilt} abgesagt={abgesagt} onAbsagen={an ? absagen : null} ort={ort} />;
 }

@@ -72,7 +72,7 @@
     [
      19,
      39,
-     "Imports schalterAn (lib/schalterKarte.js), gleicherName ; NUR_ICH_SCHALTER, nurIchAn (« an » strict, erreur → false) ; txt (trim, null → \"\") ; meineId(zeileId, meId) : vrai seulement si les deux ids sont non vides et égaux ; fremdeId = son contraire (sans id d'un côté : pas au compte). · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
+     "Imports schalterAn (lib/schalterKarte.js), gleicherName ; NUR_ICH_SCHALTER, nurIchAn (« an » strict, erreur → false) ; txt (trim, null → \"\") ; meineId(zeileId, meId) : vrai seulement si les deux ids sont non vides et égaux ; fremdeId = son contraire (sans id d'un côté : pas au compte). · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      40,
@@ -97,12 +97,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/unterkunftStand1222.js": {
-   "lignes": 60,
+   "lignes": 72,
    "tranches": [
     [
      1,
-     60,
-     "Neu, gelesen 23.12 : PUR : ukBedarf dit qui a besoin d'un lit, maHausStatus si la nuit est couverte ; un lit n'est prouvé que si la maison n'est pas trop pleine et que le lit nommé n'a pas un autre occupant ; une personne sur deux Kästen dort une fois ; bereit = chaque nuit nécessaire prouvée, jamais pour zéro besoin. Aucune écriture."
+     72,
+     "Neu, gelesen 23.12 : PUR : ukBedarf dit qui a besoin d'un lit, maHausStatus si la nuit est couverte ; un lit n'est prouvé que si la maison n'est pas trop pleine et que le lit nommé n'a pas un autre occupant ; une personne sur deux Kästen dort une fois ; bereit = chaque nuit nécessaire prouvée, jamais pour zéro besoin. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0cc52854c69) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 (3c470aeafbc) : chaque nuit à vérifier porte sa raison (Bett doppelt belegt, Startadresse fehlt …), comptée par personne ; pur, n'écrit rien."
     ]
    ]
   },
@@ -437,12 +437,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/karteGruende1223.js": {
-   "lignes": 51,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     51,
-     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6691e343501) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 (3c470aeafbc) : lueckenJeWort et lueckenSatz disent quel manque et sur combien de Schichten (« Treffpunkt fehlt bei 111 ») ; pur, n'écrit rien."
     ]
    ]
   },

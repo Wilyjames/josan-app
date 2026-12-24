@@ -121,7 +121,7 @@ function ohneUhrzeit(k, f) {
 }
 /** Qui travaille où, le jour regardé (la même règle que « Heute im Einsatz »). */
 function einsatzAm(k, f) {
-  const h = dispoHeute({ weeks: k.weeks, jetzt: f.tag === f.heute ? f.jetzt : new Date(`${f.tag}T12:00:00`) });
+  const h = dispoHeute({ weeks: k.weeks, antraege: Array.isArray(k.antraege) ? k.antraege : null, jetzt: f.tag === f.heute ? f.jetzt : new Date(`${f.tag}T12:00:00`) });
   if (!h) return null;
   if (!h.plan) return { zahl: 0, punkte: ["Kein Plan für diesen Tag"], ton: "gelb" };
   const eigene = h.baustellen.filter((b) => f.tag === f.heute || !b.nacht);

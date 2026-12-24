@@ -43,7 +43,7 @@ describe("einheitlich ensembliste", () => {
   it("① même sortie, sans Stufe puis avec Stufen du Netz et une Stufe posée", async () => {
     let o = await alle();
     expect(o.aus).not.toMatch(/fehler/);
-    expect(JSON.parse(o.aus).zeilen.length).toBe(1535);
+    expect(JSON.parse(o.aus).zeilen.length).toBe(1539);
     for (const k of ["s16", "neu", "beide"]) expect(o[k], k).toBe(o.aus);
     const modelle = await q("select a.element, a.katalog_id from public.zwilling_anker a where a.art = 'modell' order by a.element limit 4");
     for (const [i, m] of modelle.entries()) await q("insert into public.netz_motor_stufen (art, element, aktion, stufe) values ('ablauf', $1, 'alle', $2) on conflict do nothing", [m.element, i % 4]);
