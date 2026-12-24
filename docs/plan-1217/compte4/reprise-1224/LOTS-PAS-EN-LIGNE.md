@@ -1,4 +1,4 @@
-# Les lots pas encore en production, un par un · 24.12.2026, 11:10
+# Les lots pas encore en production, un par un · 24.12.2026, 11:11
 
 Compté contre la production **h176, 2cb1d990d49**, avec toutes les branches du dépôt : les deux comptes et les anciens lots depuis octobre. Le contenu est comparé ligne par ligne, pas le nom. Fait par l’ancien COORD2.
 
@@ -13,12 +13,12 @@ Compté contre la production **h176, 2cb1d990d49**, avec toutes les branches du 
 
 | Les 567 | |
 |---|---|
-| 291 | remplacé par une version plus récente |
+| 292 | remplacé par une version plus récente |
 | 83 | dans la file, un lot après l’autre |
 | 64 | rien à elles : tout est déjà en ligne |
 | 39 | contenu en entier dans un autre lot |
 | 26 | abandonné, avec la raison |
-| 18 | en cours chez une fenêtre, pas fini |
+| 17 | en cours chez une fenêtre, pas fini |
 | 13 | dans la paie, lots h199 à h201 |
 | 11 | repris, en ligne |
 | 7 | migration déjà en base, il manque seulement le fichier dans le code |
@@ -124,7 +124,6 @@ Ne plus poser : c597a0bc2b8 (h115) et 6d5b7a96da7 (h138), remplacés par h195 ; 
 | 2da0253ddf4 | `c4/s2-panne-1224` | (S2) : une source en panne à la fois |
 | e71aaeb83e5 | `c4/z0-stadt-oben-1224` | (Z0) : la ville d’abord au téléphone, un essai pas lancé |
 | 0435e57e58a | `c4/h98-erste-oeffnung-app-1224` | (Z1) : la ville plus vite, ne pas poser |
-| dd85f431bff | `c4/ma-info-1223` | : dans la tête B, c4/next-tout-1223 @ a2d1a4e08b5, dans une forme plus récente ; pas encore dans la tête A |
 
 ## 5. Deux travaux prêts qui ne sont pas des branches
 
