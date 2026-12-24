@@ -9,9 +9,9 @@
 **Ce que fait la clé AN** :
 - Le relais du Wochenplan (`src/modules/v2/ansicht/planHost.jsx#PlanZwilling`, rendu par App.jsx l. 5724 JUSTE AVANT la racine du planning) ne rend plus la pile V2 au-dessus : un repère invisible seulement.
 - UNE section « Analyse der Woche » est montée (portail React) dans un conteneur placé juste APRÈS la racine du planning `.dispo-plan[data-anker="plan"]` ; si React remonte le planning, la section le suit (MutationObserver). App.jsx et PlanEdit ne sont pas touchés (épinglés). Sans planning trouvé, la section reste à sa place, fermée.
-- Fermée par défaut (un bouton « Analyse der Woche öffnen ») : RIEN n'est monté — ni lu, ni calculé. Le planning s'affiche d'abord.
-- Ouverte : trois blocs repliés, chacun avec son titre et un compteur, montés (donc calculés) seulement à leur ouverture :
-  « Heute auf den Baustellen » (Terrain), « Wochenplan · Verdikt je Schicht, Nächste 24 Std., Prognosen, Neue Baustelle » (la bande V2 d'hier avec ses panneaux Zeit), « Hinweise und Nach Tag aufteilen » (Libellen/Zwilling d'hier). Le compteur dit « nicht berechnet » tant que le bloc n'a pas été ouvert (le calculer avant coûterait le calcul qu'on évite).
+- Trois lignes fermées, visibles tout de suite sous le planning (depuis le 24.12.2026 : un seul clic ; avant, un bouton « Analyse der Woche öffnen » les cachait). Fermé, un bloc n'est ni monté, ni lu, ni calculé : le planning s'affiche d'abord. Son compteur paraît à l'ouverture :
+  « Heute auf den Baustellen » (Terrain), « Wochenplan · Verdikt je Schicht, Nächste 24 Std., Prognosen, Neue Baustelle » (la bande V2 d'hier avec ses panneaux Zeit), « Hinweise und Nach Tag aufteilen » (Libellen/Zwilling d'hier).
+- Ouvert, un bloc se montre en entier (plus de cadre de 480 de haut qui coupait la table). « Heute auf den Baustellen » n'existe qu'au téléphone : au bureau, sa ligne vide n'est pas montrée.
 - Neue Baustelle : dans un bloc replié, l'équipe n'est jamais listée par défaut.
 - Rien supprimé, aucun calcul changé : les composants sont ceux d'hier, appelés tels quels à l'ouverture.
 
