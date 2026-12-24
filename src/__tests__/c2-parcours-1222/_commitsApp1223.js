@@ -136,6 +136,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA (24.12) : ne touche que MaHeute.jsx (plan pas lu), ses lignes sont nommées dans _ma1-1223-zeilen.js ; App.jsx y porte une écriture du milieu
   "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
   "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
+  "013c1a5edf66e922b0273b9070d2ee76589adca0",   // S5 (24.12) : l'écran de démarrage reste jusqu'au premier dessin, au bureau
   "a033c039c6fec7b3f82bed9ebff53e666c6c320d",   // S5 (24.12) : la même bande, par un petit fichier (zentraleBandTor.jsx)
   "f4099aed6e41f557461b31ad372174f30c0c03f4",   // S5 (24.12) : la bande du haut garde sa hauteur pendant qu'elle se charge
   "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 : la Schicht de nuit en cours garde l'en-tête, « Krank gemeldet » vient dessous (MaHeute.jsx seulement)
