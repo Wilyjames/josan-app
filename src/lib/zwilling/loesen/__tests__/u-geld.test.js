@@ -29,7 +29,7 @@ describe("Der Zwilling löst · Geld", () => {
   it("jede Lösung hat ihre Tür, ein Hauptknopf je Ursache, und jeder Knopf sagt seine Zahl", () => {
     const T = geldTueren(haus()); for (const l of LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function");
     for (const u of ["rechnung", "zahlung", "zuordnung"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt)).toHaveLength(1);
-    expect(LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(12)).toBe("Alle 12 Vorschläge annehmen");
+    expect(LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(12)).toBe("Alle 12 Vorschläge annehmen"); expect(LOESUNGEN.find((l) => l.id === "zuordnung-annehmen").knopf(2, [{ id: "kosten-gruppe:alle", name: "5 Kosten ohne Baustelle" }, { id: "kosten:k9", name: "Gitter" }])).toBe("Alle 6 Vorschläge annehmen");
     expect(dingTeile("kosten-gruppe:alle")).toEqual({ art: "kosten-gruppe", schluessel: "alle" }); expect(Object.values(GELD_TUER).every((t) => T[t])).toBe(true);
   });
   it("Rechnungsnummer : bei zwei offenen Wochen nur die Woche ihres Zeitraums, und zurück", async () => {

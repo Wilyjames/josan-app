@@ -10,6 +10,8 @@ const ids = (dinge) => L(dinge).map((d) => txt(typeof d === "object" ? d.id : d)
 /** « k:x » (in einem Bündel) und « kosten:x » sind dieselbe Kostenposition. */
 export const dingTeile = (id) => { const m = /^([a-z-]+):([\s\S]*)$/u.exec(txt(id)); return m ? { art: m[1] === "k" ? "kosten" : m[1], schluessel: m[2] } : { art: "", schluessel: txt(id) }; };
 const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
+/** Eine Zeile der Stadt kann mehrere Kosten tragen (« 5 Kosten ohne Baustelle ») : der Knopf nennt die Kosten, nicht die Zeilen. */
+const kostenZahl = (n, dinge) => (L(dinge).length ? L(dinge).reduce((s, d) => s + (+(/^(\d+) Kosten /u.exec(txt(d.name)) || [])[1] || 1), 0) : n);
 const nurArt = (...arten) => (d) => arten.includes(dingTeile(typeof d === "object" ? d.id : d).art);
 
 const RECHNUNG = { recht: ["ln"], passt: (d) => nurArt("ergebnis", "bau", "baustelle", "rechnungfehlt", "projekt")(d) || /^kompass:rechnung_fehlt:/u.test(kennung(d)) }, ZAHLUNG = { recht: ["ln"], passt: (d) => nurArt("rechnung")(d) || /^kompass:rechnung_ueberfaellig:/u.test(kennung(d)) }, KOSTEN = { recht: ["kosten"], passt: nurArt("kosten", "kosten-gruppe") }, DEFIZIT = { ursache: "defizit", recht: null, einzeln: true, porte: "geldAufgabe", passt: (d) => nurArt("ergebnis", "bau", "baustelle", "projekt")(d) || /^kompass:defizit/u.test(kennung(d)) };
@@ -32,7 +34,7 @@ export const LOESUNGEN = Object.freeze([
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), datum: txt(eingabe) }) },
   // --- Kosten ohne Baustelle
   { ...KOSTEN, id: "zuordnung-annehmen", ursache: "zuordnung", haupt: true, einzeln: true, porte: GELD_TUER.KOSTEN,
-    knopf: (n) => n1(n, "Vorschlag annehmen", (z) => `Alle ${z} Vorschläge annehmen`), wirkung: () => "Die Kosten gehen dorthin, wo der Vorschlag sie sieht. Kosten ohne gefundene Baustelle bleiben offen.",
+    knopf: (n, dinge) => n1(kostenZahl(n, dinge), "Vorschlag annehmen", (z) => `Alle ${z} Vorschläge annehmen`), wirkung: () => "Die Kosten gehen dorthin, wo der Vorschlag sie sieht. Kosten ohne gefundene Baustelle bleiben offen.",
     args: (dinge) => ({ dinge: ids(dinge), status: "bestaetigt" }) },
   { ...KOSTEN, id: "zuordnung-ort", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN_ORT, eingabe: { art: "wahl", wort: "Baustelle", quelle: GELD_TUER.ORTE },
     knopf: () => "Andere Baustelle", wirkung: () => "Die Kosten gehen auf die Baustelle, die du wählst.",
@@ -41,7 +43,7 @@ export const LOESUNGEN = Object.freeze([
     knopf: () => "Auf alle Baustellen verteilen", wirkung: () => "Die Kosten gehören zu keiner einzelnen Baustelle und werden auf alle verteilt.",
     args: (dinge) => ({ dinge: ids(dinge), status: "abgelehnt" }) },
   // --- Im Minus
-  { ...DEFIZIT, id: "defizit-pruefen", haupt: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
+  { ...DEFIZIT, id: "defizit-pruefen", haupt: true, aufgabe: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
   { ...DEFIZIT, id: "defizit-nachtrag", haupt: false, knopf: () => "Nachtrag prüfen lassen", wirkung: () => "Die Projektleitung bekommt eine Aufgabe: Nachtrag prüfen und beim Kunden anmelden. An den Kunden geht von hier nichts.", args: (dinge) => ({ dinge: ids(dinge), an: "projektmanager", art: "nachtrag" }) },
   { ...DEFIZIT, id: "defizit-rechnung", haupt: false, knopf: () => "Rechnung schreiben lassen", wirkung: () => "Das LN-Management bekommt eine Aufgabe: fehlende Rechnung schreiben.", args: (dinge) => ({ dinge: ids(dinge), an: "lnb", art: "rechnung" }) },
 ].map(Object.freeze));
