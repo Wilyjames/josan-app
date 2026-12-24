@@ -14,7 +14,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 
 const LEISE = { color: "var(--tx-muted)", fontSize: "var(--fs-sm)" };
 const ZEILE = { display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "var(--sp-2)", fontSize: "var(--fs-sm)" };
-const REIHE = { display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "var(--sp-2)", maxWidth: "46rem" }, KNOPF = { minWidth: "10rem" };
+const REIHE = { display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "var(--sp-2)", maxWidth: "46rem", paddingBlock: "var(--sp-1)" }, KNOPF = { minWidth: "10rem", justifyContent: "center", textAlign: "center" }, INHALT = { ...ZEILE, rowGap: 0 };
 
 /** Ce manque est-il l'une des heures que le Wochenplan donne ? (il cède alors sa place à la proposition) */
 const vomPlan = (o, zeiten) => /^zeit_/.test(String((o && o.feld) || "")) && zeiten.some((x) => String(o.label).startsWith(`Arbeitszeit — ${x.name}, ${x.tag}`));
@@ -39,7 +39,7 @@ export default function PlanAbgleich({ dok, data, bueroProjekte = null, drole = 
   const knopf = (art, x, text, gut, name, wen = "") => <button type="button" className="btn-ghost" data-anker={name} disabled={!darf || !!laeuft || veraltet} title={grund || undefined} aria-label={`${tt(text)}${wen}`} style={KNOPF}
     onClick={() => tun(art, x, gut)}>{laeuft === (x.key || art) ? tt("Wird gespeichert …") : tt(text)}</button>;
   /* 24.12.2026 : le bouton a sa colonne, la même pour chaque ligne ; avant, il suivait la longueur du texte. */
-  const zeile = (x, anker, inhalt, art = "", text = "", gut = "", name = "") => <div key={anker + x.key} style={REIHE} data-anker={anker}><div style={ZEILE}>{inhalt}</div>{art && knopf(art, x, text, gut, name, `: ${x.name}, ${x.tag}`)}</div>;
+  const zeile = (x, anker, inhalt, art = "", text = "", gut = "", name = "") => <div key={anker + x.key} style={REIHE} data-anker={anker}><div style={INHALT}>{inhalt}</div>{art && knopf(art, x, text, gut, name, `: ${x.name}, ${x.tag}`)}</div>;
   const wer = (x) => <b>{x.name}, {x.tag}</b>, geaendert = !nurZeit && planGeaendert(a), buero = istBueroLn(dok), alle = planPosten(a, { buero, nurZeit });
   /** Au moins deux lignes : un seul clic pour toutes, le même effet que chaque bouton l'un après l'autre. */
   const fuerAlle = (l, art, text, gut, name) => l.length > 1 && <div style={REIHE} data-anker={name + "-zeile"}><div style={ZEILE}><b>{l.length} {tt("Zeilen")}</b></div>{knopf(art, l, text, gut, name)}</div>;
