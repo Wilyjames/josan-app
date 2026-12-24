@@ -165,6 +165,7 @@ export const ERLAUBTE_PREFIXE = [
   "zwilling:q1_regelschleife",   // localStorage : le levier lancé et l'écart au départ de la boucle Q1 (q1Konzept/regelschleife.js) ; la mesure vient du serveur
   "n3pi:gemerkt",                // localStorage : le jour où la prévision « Prognose / Ist » a été notée (q2rest/prognoseIstLaden.js), une date seule
   "zwilling.schwellen.verworfen.1213",   // localStorage : les seuils proposés que l'on a écartés (q2rest/schwellenVorschlag.js)
+  "zwilling:stau_absicht",       // sessionStorage : l'heure du clic sur la cloche, pour ouvrir « Warum geht es nicht weiter? », lue une fois puis ôté (zwillingNeu/steuerung/stauAbsicht1224.js)
   "zwilling:sim_absicht",        // sessionStorage : l'onglet du Regler à ouvrir, lu une fois (q6/simAbsicht.js)
   "zwilling:projekt_vorlage", "zwilling:netz_reiter",   // sessionStorage, lus une fois puis ôtés (q6/weitere.js setzen/nehmen)
   // 19.12.2026 · PLANSPIEL FIL (#284, banc praefixliste sur l'essai 4fc617b767) — clé de CET appareil écrite par le journal E3 de la ville, lue avant d'être admise :
