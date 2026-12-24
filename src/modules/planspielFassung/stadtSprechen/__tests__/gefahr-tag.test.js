@@ -74,7 +74,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const r = await frag('Zeig mir, was morgen gefährlich ist.'), t = text(r)
     expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
-    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
+    expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nKein freies Fahrzeug gefunden.\nDaran hängt: Fuhrpark, Fahrgemeinschaft.\nDran: Fuhrpark.' })
     expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nBester Weg: 1 Person springt ein (7,5 Std.).\nDaran hängt: Einsatzleitung, LN-Management, Kraftstoff.\nEs fehlt: Material, Fahrt.\nDran: Einsatzleitung · Frist 24.12.2026, 07:00 Uhr.' })
     for (const c of k) expect(c.zeile.split('\n').length).toBeLessThanOrEqual(5)   // calme : cinq lignes courtes au plus
     expect(t).toMatch(/Gerechnet, nicht ausgeführt/); expect(t).not.toMatch(/Beispielheim|23\.12\./)
