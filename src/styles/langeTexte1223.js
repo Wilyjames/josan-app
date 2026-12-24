@@ -332,5 +332,10 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .stk .st-massen>.fns{flex:1 1 100%}
  .shell .content :has(>[data-anker="statistiker-wirtschaftsregeln-aendern"])>.btn-ghost{flex:1 1 auto;justify-content:center;margin:0}
 }
+/* ㉒ MA-TELEFON 24.12, téléphone, Unterkunft : les filtres remplissent leurs lignes */
+@media (max-width:40rem){
+ .shell .content .uke-filter.uke-filter>.chip-pick{flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .uke-neu.uke-neu>summary{display:flex;width:auto;justify-content:center}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
