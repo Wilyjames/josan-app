@@ -9,11 +9,12 @@ import { restForm, ROLLE } from '../form/rest.js'
 import { d2Fuer } from '../form/ohneRecht.js'
 const TEXTE = ['was', 'wen', 'seit', 'bis', 'warum', 'folge', 'tun', 'wer', 'quelle'], je = (r) => Object.fromEntries(r.faelle.map((f) => [f.sorteId === 'abwesend' ? 'abwesend' : f.sorte, f.lage]))
 const seite = (r, k, DRAN = null) => restForm({ D1: { bs: [], ma: [{ n: 'Person p1' }], o: [], bahn: [[], [], [[], [], []]], h: {} }, KENN: {}, mitarbeiter: [{ id: 'p1' }], heute: k.K.heute, kw: 'KW', jetzt: k.w.jetzt, FAELLE: r, DRAN }).f
+import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 
 const ORT1 = 'Größerort'
 describe('planspielFassung · direkt · Lage', () => {
   for (const heute of ['2026-12-23', '2027-02-10']) it(`alle Sorten, jede mit allen Antworten, ${heute}`, async () => {
-    const r = await (await lageWelt(heute)).rechne(); expect(r.nichtGelesen).toEqual([])
+    schalterLeserSetzen(() => ({ 'planspiel:neuer_auftrag_1223': 'an' })); const w = await lageWelt(heute).finally(() => schalterLeserSetzen(null)), r = await w.rechne(); expect(r.nichtGelesen).toEqual([])
     const da = new Set(r.faelle.map((f) => f.sorte)); expect([...LAGE.keys()].filter((s) => !da.has(s)), 'die Woche zeigt jede Sorte').toEqual([])
     for (const f of r.faelle) { for (const k of TEXTE) expect(f.lage[k], `${f.sorte}: ${k}`).toMatch(/\S{2}/); expect([1, 2, 3, 4]).toContain(f.lage.dringend); expect(f.lage.ursache, f.sorte).toMatch(/^[\w-]+(:\S+)?$/) }
     const t = JSON.stringify(r.faelle.map((f) => f.lage)); expect(t).not.toMatch(/undefined|NaN|\[object|€|null Uhr|\bInvalid\b/); if (heute[3] === '7') expect(t).not.toMatch(/12\.2026|2026-12/)

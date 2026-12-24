@@ -119,12 +119,13 @@ const PLANUNG = [
       }),
       teil("Erinnerung", async () => {
         const b = await bestaetigung(p, heute);
-        const { erinnerungsPlan } = await import("../../../../zwillingRegler/verhalten/erinnerungZeitpunkt.js");
-        const l = b.week ? erinnerungsPlan({ eins: weekEinsaetze(b.week), statusVon: (e) => b.status.get(e.id), conf2: b.conf2, waState: b.wa, monday: b.week.monday, jetzt }) : [];
+        const { erinnerungsPlan, ohnePlan } = await import("../../../../zwillingRegler/verhalten/erinnerungZeitpunkt.js");
+        const frage = b.week && { eins: weekEinsaetze(b.week), statusVon: (e) => b.status.get(e.id), conf2: b.conf2, waState: b.wa, monday: b.week.monday, jetzt }, l = frage ? erinnerungsPlan(frage) : [], ohne = frage ? ohnePlan(frage) : [];
+        const erstSenden = ohne.length ? `${n1(ohne.length, "Person hat", "Personen haben")} den Plan noch nicht bekommen: erst senden, dann erinnern.` : "";
         const nun = l.filter((x) => x.jetzt).length;
         const wann = (ms) => new Date(ms).toLocaleString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-        return { titel: nun ? `${n1(nun, "Person", "Personen")} jetzt erinnern` : l.length ? `${n1(l.length, "Erinnerung", "Erinnerungen")} geplant, keine jetzt fällig` : "Keine Erinnerung nötig", ruhig: !l.length, ruhigText: "Keine Erinnerung nötig",
-          sub: "Der Zeitpunkt folgt der Antwortgewohnheit jeder Person.", zahlen: [{ n: nun, text: "jetzt erinnern", ton: nun ? "orange" : "ok" }],
+        return { titel: nun ? `${n1(nun, "Person", "Personen")} jetzt erinnern` : l.length ? `${n1(l.length, "Erinnerung", "Erinnerungen")} geplant, keine jetzt fällig` : "Keine Erinnerung nötig", ruhig: !l.length, ruhigText: erstSenden || "Keine Erinnerung nötig",
+          sub: ["Der Zeitpunkt folgt der Antwortgewohnheit jeder Person.", erstSenden].filter(Boolean).join(" "), zahlen: [{ n: nun, text: "jetzt erinnern", ton: nun ? "orange" : "ok" }],
           zeilen: l.map((x) => ({ key: x.maId || x.name, tag: x.jetzt ? "jetzt" : wann(x.zeitpunktMs), klein: n1(x.offen, "Schicht offen", "Schichten offen"), wer: x.name, was: `erste Schicht ${wann(x.ersteMs)}`,
             grund: x.jetzt ? "Jetzt erinnern" : `Erinnern am ${wann(x.zeitpunktMs)}`, warum: [x.art === "langsam" ? "Antwortet meist spät: früher erinnern." : x.art === "vorlauf" ? "Antwortet meist rechtzeitig: 48 Stunden vor der Schicht reicht." : "Keine früheren Antworten bekannt: 48 Stunden vor der Schicht."], ton: x.jetzt ? "orange" : "info" })) };
       }),
