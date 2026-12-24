@@ -63,6 +63,7 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Welche Post ist neu?", "ln-f3", "1 Scan ist noch keiner Baustelle"],
   ["Wie viele Tage Urlaub wurden dieses Jahr genommen?", "pers-f5", "2 Personen haben 2026 zusammen 44 Tage Urlaub genommen."],
 ]));
+describe("Geschäftsführung", () => jede("chefin", [["Welche Dokumente wurden abgelehnt?", "pers-f1", "Kein Dokument ist bei der Prüfung als ungültig markiert."], ["Welche Verträge laufen aus?", "pers-f18", "In der Verwaltung liegt noch kein Arbeitsvertrag"]]));
 describe("Statistiker", () => jede("statistiker", [["Wie viele Tage Urlaub wurden genommen?", "pers-f5", "kein_recht"]]));
 
 describe("mit mehr Angaben", () => {
