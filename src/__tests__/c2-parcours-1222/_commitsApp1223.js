@@ -3,11 +3,11 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "a825d49a23c979e9faad24025b943fe46f9bebb6",   // lu le 24.12 (Z5) : le Mitarbeiter sans réseau, « wartet auf Netz » autour du statut, la période dite une fois ; un import et trois morceaux
   "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // S5 (24.12) : am Handy sind die Tabellen wieder wie am 22.12., ein Wort in App.jsx
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
   "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
   "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
-  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // lu le 24.12 (Z5) : Lohn-Monat au téléphone, de nouveau un tableau ; deux classes de moins, aucun montant
   "168c4e86904076ac9a0714c80b56ac17f3c2f64e",   // lu le 24.12 (Z5) : le bloc unique ne reçoit plus « Josan denkt mit » ; un import et une valeur de moins
   "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
   "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
@@ -218,10 +218,10 @@ export const COMMITS_APP_1223 = Object.freeze([
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, MA-TELEFON dans le Lohn : la ligne des imports porte ceux des deux côtés (abwesenheitWuenschen ; abrechnungMonat, zuschlagMonatSchutz)
   "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
   "3391edd44b14c0fe942bca8bf1deb5152790feab",   // lu le 24.12 (Z5) : l'appel de GfAbteilungLeiste, les valeurs des deux côtés
   "ef9dc22138646184eb426cf980cf7a694857e0c9",   // lu le 24.12 (Z5) : une ligne, falte={false} (Anträge ouverts) ; rien d'autre
-  "616ab198d5bc44caae5272167c51c2f546455272",   // zug14, relu par A6 le 24.12 : la ligne d'import 16138 garde les trois côtés (abwesenheitWuenschen, abrechnungMonat, useZuschlagMonatSchutz)
   "6691e3435016df152641e335680fba9d12cd9b8a",   // A6, lu le 24.12 : réunion de h104 : chaque ligne vient d'un des deux côtés, aucune ligne neuve
   "eaaa3caa7dced378184ab92e5c592199f56ee7ea",   // Z5 : Urlaub refait au retour du serveur, sur e95490ce4d8 (un import, un appel)
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main

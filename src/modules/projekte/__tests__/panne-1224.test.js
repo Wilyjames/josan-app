@@ -37,14 +37,18 @@ const platte = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ?
 let S, R, T, srv;
 beforeEach(async () => {
   srv = server(); srv.fremd(PJ, () => [PROJEKT]); srv.fremd(NT, () => [ALTER]); srv.fremd(ML, () => []);
-  vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} }); vi.stubGlobal("localStorage", platte()); vi.resetModules();
+  vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} }); vi.stubGlobal("localStorage", platte()); uhrenMerken(); vi.resetModules();
   S = await import("../../../lib/storage.js"); S.setDemo(false); window.storage = srv.speicher;
   (await import("../../../lib/verlauf.js")).setVerlaufAkteur(AKT);
   R = (await import("../repository.js")).projekteRepository; T = (await import("../nachtragTerrainRepository.js")).nachtragTerrainRepository;
   (await import("../../../data/backendFlag.js"))._readFromFuerBank({ "projekte:nachtrag_terrain_1208": "an" });
   for (const k of ["warn", "info", "error"]) vi.spyOn(console, k).mockImplementation(() => {});
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
+// Jeder Fall räumt sein eigenes Magasin auf : dessen Uhren (Nachsenden 3 s nach der Anmeldung) weckten es sonst im nächsten Fall, wo es die Zeile der neuen Geste auf derselben Platte überschrieb.
+const uhren = new Set();
+const uhrenMerken = () => { const echt = globalThis.setTimeout; vi.stubGlobal("setTimeout", (fn, ms, ...a) => { const u = echt(fn, ms, ...a); uhren.add(u); return u; }); };
+const auslaufen = async () => { const V = await import("../../../lib/verlauf.js"); srv.art("ok"); for (let i = 0; i < 3; i++) { await V.verlaufNachholen(); await new Promise((r) => setTimeout(r, 0)); } for (const u of uhren) clearTimeout(u); uhren.clear(); };
+afterEach(async () => { await auslaufen(); vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
 const wartet = (k) => S.ausstehendeSchreibungen().some((x) => x.key === k);
 const GESTEN = {
@@ -85,7 +89,10 @@ describe("③ jemand anderes schreibt während der Panne", () => {
   });
   it("Glocke und Verlaufszeile der Geste kommen auch an, je einmal", async () => {
     await S.sGet(ML, []); srv.art("503"); const m = await GESTEN["Mehrleistung melden"][1](); await vi.waitFor(() => expect(wartet("state:notifv2")).toBe(true));
+    const V = await import("../../../lib/verlauf.js"); const gemerkt = () => J(V.verlaufOffen()).includes(m.id) || wartet("state:eventlog");
+    await vi.waitFor(() => expect(gemerkt(), "die Zeile liegt auf dem Gerät, nicht im Nichts").toBe(true));
     srv.art("ok"); await S.ausstandSenden(); await S.ausstandSenden();
+    await V.verlaufNachholen(); await V.verlaufNachholen();   // die Datei des Journals : nach einem Fehlschlag wartet sie eine Minute, hier wird sie sofort nachgeholt ; zweimal, nichts doppelt
     expect(srv.wert("state:notifv2").filter((n) => n.typ === "mehrleistung_gemeldet")).toHaveLength(1);
     expect(srv.wert("state:eventlog").filter((e) => e.aktion === "mehrleistung_gemeldet" && J(e).includes(m.id))).toHaveLength(1);
   });

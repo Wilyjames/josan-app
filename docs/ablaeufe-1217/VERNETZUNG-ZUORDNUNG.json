@@ -29406,7 +29406,7 @@
    "quelle": "D2",
    "id": "D2.ln1.20",
    "was": "Transition de phase seulement selon la table SCHRITT_STATUS",
-   "beleg": "src/modules/ln/dossier.js:179",
+   "beleg": "src/modules/ln/dossier.js:178",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,
@@ -34688,7 +34688,7 @@
   {
    "ablauf": "D2.ln.zeitraum",
    "nr": 1,
-   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:549) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
+   "text": "Le Vorschlag existe (lnBaustellenboxen, src/modules/ln/management.js:547) mais rien ne l'accepte seul quand le LN est déjà geprüft.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "ln",

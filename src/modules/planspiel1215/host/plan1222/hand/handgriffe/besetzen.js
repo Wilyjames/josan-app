@@ -6,7 +6,7 @@
 //  La personne reçoit la Schicht avec « Plan senden » (règle de l'app) ; qui avait déjà zugesagt apprend tout de suite qu'il n'y va plus.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, HandUnklar, neinWenn, eingeplantUrteil } from "../form.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, HandUnklar, neinWenn, eingeplantUrteil, urteilGefragt, NACHWEIS_OFFEN } from "../form.js";
 import { wocheStellen, ruheVorher } from "./plan.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
@@ -49,6 +49,7 @@ export const besetzen = {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
     const l = m.lage(woche, ort(w));
+    if (l) await urteilGefragt(p, () => eingeplantUrteil(p.fenster(), { name: w.name, maId: w.maId, datum: tagIso(woche.monday, w.tag), funktion: l.funktion }, w.weekTag));   // `pruefen` juge ensuite avec la réponse
     // `abwesender` : le même nom que « Ersatz einsetzen » (la base de « Wenn? », wennEinsHand1222.js) ; `person` : l'ancien nom
     const achtung = l ? await ruheVorher(p, w, w.name, l.abwesender ? "abgerechnet" : "gemeldet") : "";
     return l ? { person: l.abwesender, abwesender: l.abwesender, funktion: l.funktion, datum: tagIso(woche.monday, w.tag), baustelle: titelVon(woche, w), ...(await schonNein(w, l, p, woche)), ...(achtung ? { achtung } : {}) } : { person: "", abwesender: "", funktion: "", datum: "", baustelle: "" };
@@ -64,6 +65,7 @@ export const besetzen = {
     const f = p.fenster();
     if (!f || typeof f.updateWeek !== "function") return { schirm: "Der Wochenplan ist hier nicht geladen." };
     const r = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
+    if (r.offen) return { nichtGelesen: NACHWEIS_OFFEN(w.name) };
     if (r.ok === false) return `${w.name} darf für diese Schicht nicht eingeplant werden${r.text ? `: ${r.text}` : ""}.`;
     if (l.nein) return l.nein;
     if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.name} hier eingeplant werden darf.`;
@@ -83,7 +85,8 @@ export const besetzen = {
     }
     if (!gleich(hier, l.person)) throw new HandNein("Der Plan auf diesem Gerät ist nicht der letzte Stand. Bitte neu laden.");
     if (e.schonDa(woche, O, w.name)) throw new HandNein(`${w.name} ist an diesem Tag schon eingeplant.`);
-    const urteil = eingeplantUrteil(f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag);
+    const urteil = await urteilGefragt(p, () => eingeplantUrteil(p.fenster() || f, { name: w.name, maId: w.maId, datum: l.datum, funktion: l.funktion }, w.weekTag));
+    if (urteil.offen) throw new HandNein(NACHWEIS_OFFEN(w.name));
     if (urteil.ok !== true) throw new HandNein(urteil.ok === false ? `${w.name} darf hier nicht eingeplant werden${urteil.text ? `: ${urteil.text}` : ""}.` : "Die App konnte die Person nicht prüfen. Nichts wurde geändert.");
     const nein = e.stundenNein({ week: woche, ...O, name: w.name, stammdaten: f.stammdaten, drole: wer.drole, wochen: f.weeks, feld: l.person ? "abgerechnet" : "gemeldet" });
     if (nein) throw new HandNein(nein);

@@ -66,7 +66,7 @@ describe('planspielFassung · direkt · Lage', () => {
   it('ohne Welt und ohne Fakten sagt sie weniger, nie etwas Falsches', async () => { const k = await lageWelt(); k.K.werte.delete('WO'); k.K.werte.delete('FAKT'); const l = je(await k.rechne()); expect(l['Niemand eingeteilt'].wen).toBe('3 Schichten'); expect(l['Rechnung fehlt'].quelle).not.toMatch(/bestätigt/) })
   it('auf der Seite: dieselben Felder, die Person als Platz, der Mensch von heute; für ein Profil ohne Beträge gleich', async () => {
     const k = await lageWelt(), r = await k.rechne(), S = seite(r, k), i = r.faelle.findIndex((f) => f.sorte === 'Antrag offen'); expect(S).toHaveLength(r.faelle.length); expect(S[i].lage).toMatchObject({ ursache: 'person:0', seit: 'gestellt am 20.12.2026', bisUm: '2026-12-25T06:00', wer: 'Verwaltung', dringend: 3 })
-    expect(seite(r, k, { vorgaenge: [], vertretung: { verwaltung: 'teamleiter' }, verdeckt: [] })[i].lage.wer).toBe('Teamleitung (vertritt heute: Verwaltung)'); expect(d2Fuer({ f: S, m: {} }, 'einsatzleiter').f.map((f) => f.lage)).toEqual(S.map((f) => f.lage)); expect(seite({ faelle: [{ id: 'x', titel: 'X' }] }, k)[0].lage).toBeNull()
+    expect(seite(r, k, { vorgaenge: [], vertretung: { verwaltung: 'teamleiter' }, verdeckt: [] })[i].lage.wer).toBe('Verwaltung (heute vertreten durch: Teamleitung)'); expect(d2Fuer({ f: S, m: {} }, 'einsatzleiter').f.map((f) => f.lage)).toEqual(S.map((f) => f.lage)); expect(seite({ faelle: [{ id: 'x', titel: 'X' }] }, k)[0].lage).toBeNull()
   })
   it('jedes Profil der Seite hat ein Wort', () => { expect(Object.keys(ROLLE).filter((p) => !WER[p] && p !== 'sakra')).toEqual([]) })
 })

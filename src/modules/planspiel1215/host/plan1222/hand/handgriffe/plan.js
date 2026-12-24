@@ -3,7 +3,7 @@
 //  Un geste = { art, titel, bereich, lesen, pruefen, satz, betroffen, zurueck, tun, rueck, ziel } ; voir ../katalog.js.
 // ============================================================
 import { ART } from "../_vertrag.js";
-import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
+import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, gescheitert, neinWenn, RUECK_GRUND, eingeplantUrteil, urteilGefragt, NACHWEIS_OFFEN } from "../form.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
 const wocheApp = (p, tag) => ((p.fenster() || {}).weeks || []).find((x) => x && x.tag === tag) || null;
@@ -58,7 +58,8 @@ export const ersatz = {
   async lesen(w, p) {
     const [m, woche] = await Promise.all([p.plan(), p.woche(w.weekTag)]);
     if (!woche) return null;
-    const l = m.lage(woche, ort(w));
+    const l = m.lage(woche, ort(w)), datumL = l ? tagIso(woche.monday, w.tag) : "";
+    if (l) await urteilGefragt(p, () => eingeplantUrteil(p.fenster(), { name: w.ersatz, maId: w.ersatzMaId, datum: datumL, funktion: l.funktion }, w.weekTag));   // `pruefen` juge ensuite avec la réponse
     const achtung = l ? await ruheVorher(p, w, w.ersatz, "abgerechnet") : "";
     return l ? { ...l, datum: tagIso(woche.monday, w.tag), ...(achtung ? { achtung } : {}) } : { abwesender: "", funktion: "", datum: "" };
   },
@@ -71,6 +72,7 @@ export const ersatz = {
     if (!f || typeof f.updateWeek !== "function") return { schirm: "Der Wochenplan ist hier nicht geladen." };
     if (Array.isArray(f.antraege) && !abwesendGemeldet(f.antraege, w.abwesender, l.datum)) return `Für ${w.abwesender} ist an diesem Tag keine Abwesenheit gemeldet. Erst die Abwesenheit eintragen.`;
     const r = eingeplantUrteil(f, { name: w.ersatz, maId: w.ersatzMaId, datum: l.datum, funktion: l.funktion }, w.weekTag);
+    if (r.offen) return { nichtGelesen: NACHWEIS_OFFEN(w.ersatz) };
     if (r.ok === false) return `${w.ersatz} darf für diese Schicht nicht eingeplant werden${r.text ? `: ${r.text}` : ""}.`;
     if (r.ok === null && f.week && f.week.tag === w.weekTag) return `Die App konnte nicht prüfen, ob ${w.ersatz} hier eingeplant werden darf.`;
     return "";
@@ -83,6 +85,7 @@ export const ersatz = {
     const woche = await p.woche(w.weekTag);
     if (!woche) throw new HandNein("Der Wochenplan ist nicht gelesen.");
     const k = neinWenn(m.kontext({ week: woche, ...ort(w), ersatz: w.ersatz, ersatzMaId: w.ersatzMaId || "", datum: l.datum }));
+    if ((await urteilGefragt(p, () => eingeplantUrteil(p.fenster() || f, { name: w.ersatz, maId: w.ersatzMaId, datum: l.datum, funktion: l.funktion }, w.weekTag))).offen) throw new HandNein(NACHWEIS_OFFEN(w.ersatz));
     const von = wer.name, drole = wer.drole;
     const v = neinWenn(await m.ketten.vorbereiten({ kette: k.kette, kontext: k.kontext, von, drole }));
     const id = v.kette.id, st = (v.kette.schritte || []).find((s) => s.code === "plan_ersetzen");
