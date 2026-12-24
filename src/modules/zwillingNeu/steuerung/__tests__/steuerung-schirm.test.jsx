@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Steuerung from "../Steuerung.jsx";
@@ -12,5 +13,8 @@ describe("Zwilling-Steuerung : l'écran", () => {
   it("Ordre du Chef, 19:40 : une ligne par Bereich ; ce qui informe et ses retours dans un bloc fermé en bas", () => {
     const h = html(daten()), unten = h.indexOf('<details class="zst-unten"'), vorn = h.slice(0, unten); expect(unten).toBeGreaterThan(h.lastIndexOf("data-bereich="));
     expect(vorn).not.toMatch(/Diese Woche|Gezählt sind|Schritte erledigt|Zuletzt umgestellt/); for (const t of ["Heute passiert", "Zuletzt umgestellt", "Gezählt sind"]) expect(h.slice(unten)).toContain(t); expect(h).not.toMatch(/<details[^>]* open/);
+  });
+  it("Ordre du Chef, 24.12. : les pages d'hier (Ziele, Glieder, Fristen …) sont sur la page, sans clic", () => {
+    const host = readFileSync(new URL("../Host.jsx", import.meta.url), "utf8"); expect(host).toContain('{da ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}'); expect(host).toContain("da = d !== null && !!bisher"); expect(host).not.toContain("onMehr");
   });
 });

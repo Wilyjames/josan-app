@@ -18,7 +18,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { v2EchteDatenAn } from "../../anschluss/schalter.js";
-import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { appTorTeil } from "../../kern/appTor.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { wocheEntpacken } from "../../ziel/lesen/wocheEntpacken.js";
@@ -90,7 +90,7 @@ export function echtSchnitt(echt, bezug, jetzt, { zeitSchnitt, fehlerJeHorizont 
  */
 export function useListeVersand(aktiv) {
   const an = aktiv === true && listeVersandAn();
-  const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+  const stand = useSyncExternalStore(appStandLesend, appStand, appStand);
   const L = useLeser();
   const darf = !!(L && L.darf && L.darf.plan);
   const [r, setR] = useState(null);

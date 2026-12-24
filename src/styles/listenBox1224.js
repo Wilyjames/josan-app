@@ -12,7 +12,7 @@ export const LANG_TABELLE = ":has(>table>tbody>tr:nth-child(5))";
 export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
-// les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
+// les listes qui n'avaient de boîte à aucune largeur ; elles l'ont au téléphone seulement (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
 const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".v2e-karte>ul"];
 /** Au téléphone seulement : les listes de la Lage et du Zahlen-Cockpit qui grandissent avec le nombre de Baustellen (production, 24.12. : 45 000 px à 360). Au bureau, telles qu'au 22.12. */
 export const LISTEN_TELEFON = [".v2t-karten", ".v2l-gruppe", ".v2l-offen", ".v2w", ".zls-aus", '[data-anker="mein-zwilling.signale"] ul'];
@@ -46,23 +46,25 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .sec-b[data-lb-mehr]::after{--lb-unten:-14px}
 }
 @media screen{
- .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
- .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
- .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
+ /* deux listes du bureau gardent leur boîte. Lage, « Fristen, die eine Kette brauchen » : chaque Frist y est ouverte ; entière, elle ferait 146 000 px dans un grand monde (8 000 le 22.12.). Et le Kompass montre toutes ses lignes (39 au lieu de 4 groupes le 22.12.) au-dessus du Zahlen-Cockpit ; entière, elle poussait la Gesamtlage 4 300 px plus bas */
+ .shell .content :is([data-anker="kompass-gfcockpit"] .zp-liste,[data-anker="lage.fristketten.liste"])${LANG}{${BOX}}
  /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste)${LANG}{${BOX}}
  .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
- .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
 /* au téléphone : les filtres du LN-Postfach vont par deux, les catégories de l'Assistent se serrent */
 @media screen and (max-width:620px){.shell .content .lnp-filter.lnp-filter.lnp-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
  .shell .content .lnp-filter>:is([type=search],.lnp-nur,.lnp-hinweis,.datum-feld,.jw+.jw+.jw){grid-column:1/-1}
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
-/* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
+/* au téléphone seulement (24.12., ordre du Chef de remettre les écrans) : au bureau, chacune de ces listes est de nouveau entière dans la page, comme avant */
 @media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste,${LISTEN_TELEFON.join(",")})${LANG}{${BOX}}
  .shell .content :is(${LISTEN_TELEFON.join(",")})${LANG}>*{flex-shrink:0}
- .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}}
+ .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
+ .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
+ .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
+ .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
+ .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}}
 /* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */
 @media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}
 /* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
