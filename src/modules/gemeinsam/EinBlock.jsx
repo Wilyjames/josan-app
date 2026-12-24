@@ -38,7 +38,7 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
     return {
       unten: nach(unter),
       gut: nach((t) => t.art === "gut" || (t.art === "befund" && t.zahl === 0 && !unter(t))),
-      stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
+      stand: [...nach((t) => (t.art === "karte" && t.zahl === 0) || t.art === "stand"), ...nach((t) => t.art === "ausblick")], mehr: nach((t) => t.art === "mehr"), wenn: nach((t) => t.art === "wenn"), zeigen: nach((t) => t.art === "zeigen"),
     };
   }, [teile]);
   // Un geste qui va à un endroit rangé ici ouvre d'abord le bloc.
@@ -56,6 +56,7 @@ function Block({ josan, onGehZu, onSpaeter, onLage, onDossier, onGesehen }) {
         {reihen.gut.length ? <Teil titel="Was gut läuft" art="gut"><Reihe teile={reihen.gut} /></Teil> : null}
         {reihen.stand.length ? <Teil titel="Stand" art="stand"><Reihe teile={reihen.stand} /></Teil> : null}
         {mehr && onLage ? <p className="eb-lage"><button type="button" className="linkbtn" data-anker="josan-lage" onClick={onLage}>{`${tt("Lage öffnen")}: ${mehr} ${tt(mehr === 1 ? "Punkt wartet auf anderen Seiten" : "Punkte warten auf anderen Seiten")}`}</button></p> : null}
+        {reihen.mehr.length ? <Teil titel="Mehr zu dieser Seite" art="mehr"><Reihe teile={reihen.mehr} /></Teil> : null}
         <Reihe teile={reihen.wenn} /><Reihe teile={reihen.zeigen} />
       </div>
     </details>
