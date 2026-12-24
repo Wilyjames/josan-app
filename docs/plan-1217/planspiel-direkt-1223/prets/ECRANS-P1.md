@@ -7,7 +7,7 @@ Avant = a638160e5ba avec la carte CLES-PROD-1222-0816 ; aujourd'hui = e693a0bb12
 | Fiche d'un projet, 1440 et 390 | aucun LN préparé | pareil | la liste n'existait que dans le LN-Postfach, onglet « Projekte » | **ajouté** : c4/ecran-projekt-ln-1224 @ 8ad0355d9d5 |
 | Projekte, liste, 1440 | les 7 cartes | 4 cartes, puis une boîte qui les coupe | listenBox1224.js, sans clé | c4/ecran-projekte-liste-1224 @ 6f854cd574b |
 | Projekte, liste, 390 | page de 4905 px | la boîte commune des longues listes, 2868 px | ordre du Chef du 24.12., 00:51 (« une liste défile dans sa boîte ») | non, voulu |
-| Projektierung, « Kontrolle des Wochenplans », 1440 et 390 | les 55 Schichten sans Sicherungsplan | 10, puis « Alle anzeigen (55) » | 01cbbaa8fd8, sans clé | c4/ecran-projektierung-1224 @ f936d222440 : les 55, dans une boîte, sans clic |
+| Projektierung, « Kontrolle des Wochenplans », 1440 et 390 | les 55 Schichten sans Sicherungsplan | 10, puis « Alle anzeigen (55) » | 01cbbaa8fd8, sans clé | c4/ecran-projektierung-1224 @ 0772ca52dcd : les 55, dans une boîte, sans clic |
 | Dossier, « Prüfen und freigeben » et « Alle Funktionen » | « Personen je Schicht aus dem Sicherungsplan » | parti | 01cbbaa8fd8, sans clé | même branche, en bas de la page |
 | Dossier, « Ergebnis » et « Personal » | la même carte tout en haut | en bas, le résultat d'abord | b84813d972c | non : informations en bas, voulu par le Chef |
 | Fiche d'un projet, « Verlauf », 390 | toutes les semaines dans la page | la boîte commune | ordre du Chef du 24.12., 00:51 | non, voulu |
