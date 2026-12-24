@@ -8,7 +8,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { useMaterial } from "../modules/material/hooks.js";
-import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js"; import { sucheNah, tippfehlerAn } from "../lib/sucheNah.js"; import { sucheStand } from "../lib/sucheStand.js";
+import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js"; import { sucheNah, tippfehlerAn } from "../lib/sucheNah.js"; import { sucheStand, sucheLuecke } from "../lib/sucheStand.js"; import { sucheQuellen, sucheNeuLesen } from "../lib/sucheLuecken.js"; import { usePlanUngelesen } from "../lib/planUngelesenHook.js";
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — la loupe lit AUSSI le
 // registre des AKTE et l'étagère des documents. Elle les lit ELLE-MÊME, par
@@ -41,7 +41,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const query = norm(q).trim();
+  const query = norm(q).trim(); usePlanUngelesen(); const [liest, setLiest] = useState(false);   // S1 24.12 : fällt eine Lesung oder kommt sie zurück, zeichnet die Lupe neu
   const sd = useMemo(() => (data && data.stammdaten) || {}, [data]);
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
@@ -63,7 +63,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const fund = useMemo(
     () => { const suche = (q) => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }), treffer = suche(q); return (!treffer.length && q.trim().length >= MIN_ZEICHEN && tippfehlerAn() && sucheNah(q, { sd, weeks, material, schirme, uebersetze: tt }, suche)) || { treffer }; },   // A6 23.12, clé suche:tippfehler_1223 (AUS : la recherche d'avant)
     [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId],
-  ); const results = fund.treffer;
+  ); const results = fund.treffer; const quellen = sucheQuellen({ weeks, sd, antraege, rechnreg, material, akten: aktenQ, dokumente: dokQ }), luecke = sucheLuecke({ quellen, allow });
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
@@ -102,8 +102,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "gs-opt-" + aktiv : undefined}
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …")} />
         {query.length >= MIN_ZEICHEN && !results.length &&
-          <div className="hint suche-leer" data-anker="schale-suche-leer" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}{fund.wort ? <div className="hint suche-leer" data-anker="schale-suche-nah" role="status">{tt("Nichts zu „{q}“. Gefunden zu „{w}“:").replace("{q}", () => q.trim()).replace("{w}", () => fund.wort)}</div> : null}
-        {query.length >= MIN_ZEICHEN && sucheStand({ treffer: results, quellen: { akten: aktenQ, dokumente: dokQ }, allow }).map((t) => <div key={t} className="hint suche-leer" data-anker="schale-suche-stand" role="status">{t}</div>)}{/* N3 : la loupe trouve, Josan comprend. Quand rien ne répond, la
+          <div className="hint suche-leer" data-anker="schale-suche-leer" style={{ marginTop: 10 }}>{luecke ? tt("Im geladenen Teil nichts gefunden.") : tt("Nichts gefunden.")}</div>}{fund.wort ? <div className="hint suche-leer" data-anker="schale-suche-nah" role="status">{tt("Nichts zu „{q}“. Gefunden zu „{w}“:").replace("{q}", () => q.trim()).replace("{w}", () => fund.wort)}</div> : null}
+        {query.length >= MIN_ZEICHEN && sucheStand({ treffer: results, quellen, allow }).map((t) => <div key={t} className="hint suche-leer" data-anker="schale-suche-stand" role="status">{t}</div>)}{query.length >= MIN_ZEICHEN && luecke ? <div className="hint suche-leer"><button type="button" className="btn-ghost sm" data-anker="schale-suche-erneut" disabled={liest} onClick={async () => { setLiest(true); try { await sucheNeuLesen(material.refresh, aktenQ.refetch, dokQ.refetch); } finally { setLiest(false); } }}>{liest ? tt("Wird geladen …") : tt("Erneut laden")}</button></div> : null}{/* N3 : la loupe trouve, Josan comprend. Quand rien ne répond, la
             phrase passe à l'assistant telle qu'elle a été tapée. */}
         {query.length >= MIN_ZEICHEN && !results.length && onFragen &&
           <button type="button" className="team-pill suche-zeile suche-josan" data-anker="schale-suche-josan" onClick={fragen}>
