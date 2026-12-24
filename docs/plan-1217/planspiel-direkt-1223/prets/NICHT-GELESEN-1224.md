@@ -41,7 +41,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 | N10 · Smart : chaque ligne du V5 (`docs/KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md`) FAIT avec preuve à l'écran, ou programmée | Z0 (après la fermeture des faits), S1 |
 | P · Le meilleur plan proposé avant « Plan senden » (ci-dessous) | FONCTIONS-1 |
 
-## N1 · La pièce commune (S1, livrée 24.12., branche `c4/josan-fragen-1224`, 0a910d012b5)
+## N1 · La pièce commune (S1, livrée 24.12., branche `c4/josan-fragen-1224`, f56714e3e24)
 `src/lib/assistent/selbstLesen1224.js`
 | Fonction | Usage |
 |---|---|
@@ -53,7 +53,7 @@ Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nich
 
 Les questions du catalogue l'ont déjà toutes : un lecteur qui rend `gemessen: false` est relu une fois sans rien faire de plus. À faire dans chaque lecteur : un refus porte `recht: true` (sinon il est relu pour rien) ; un champ vide passe par `leerImFeld(...)` ou `ohnePlan(...)` de `wissen/fragen/werkzeug.js`, jamais par `nichtGelesen`.
 
-Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après : pas encore mesuré.
+Mesure dans l'app montée, monde inventé, 507 questions, 16 profils : `node scripts/smart-fragen-1223/alle-1224.mjs <sortie.json> <fichier profil|phrase>`. Avant la pièce (3e2e104eb80) : 19 réponses avec « nicht gelesen », dont 11 chez l'Administrator, parce que le banc ne sert pas la liste des comptes. Après (f56714e3e24) : 2, toutes deux hors de Josan, voir la ligne suivante. Chaque lecture en panne une fois par question (`PANNE=1`, 109 questions, 3 profils) : 14 avant, 9 après ; il reste des semaines du plan que la relecture n'a pas rendues (la réponse le dit et porte « Nochmal lesen ») et une réponse de la ville qui n'arrive pas en 12 s. Dans ce cas une réponse sur quatre met plus de 3 s.
 Vu en passant, pas à moi : « Entfernung nicht gelesen » dans les propositions de remplacement (S2), « Wer dran ist: nicht gelesen » dans la Lage (N9).
 
 ## P · Le meilleur plan avant « Plan senden »
