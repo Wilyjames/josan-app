@@ -56,7 +56,7 @@ function margeListe(x, alle) {
     const proz = /marge/i.test(x.f.roh) && da.every((k) => k.status && k.status.marge != null), wert = (k) => (proz ? k.status.marge : k.ergebnis), l = [...da].sort((a, b) => (x.f.wenig ? wert(a) - wert(b) : wert(b) - wert(a)));
     return satz(`${proz ? (x.f.wenig ? "Die niedrigste Marge" : "Die höchste Marge") : x.f.wenig ? "Am wenigsten" : "Am meisten"}: ${margeKopf(l[0])}`, l.slice(1).map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben, sie zählen nicht mit.` : ""}`.trim() });
   }
-  return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus` : "Keine Baustelle macht Minus"}, bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
+  return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus${minus > 1 ? ", am meisten" : ":"} ${da[0].titel} mit ${euro(-da[0].ergebnis)}` : "Keine Baustelle macht Minus"}. Bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
     da.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben.` : ""} Nenne eine Baustelle oder A-Nummer für die Einzelheiten.`.trim() });
 }
 

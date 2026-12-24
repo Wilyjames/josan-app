@@ -128,6 +128,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("qm-f12", "qualitaet", "Wer ist für welche Maßnahme verantwortlich?", "abweichungen"),
   E("qm-f13", "qualitaet", "Was hat ein Audit ergeben?", "abweichungen"),
   E("wi-f12", "wirtschaft", "Wie entwickeln sich die Kosten je Monat?", "statkosten"),
+  E("wi-f18", "wirtschaft", "Wie hoch ist der Gewinn in diesem Monat?", "rentab"),
   E("wi-f13", "wirtschaft", "Welcher Kunde bringt am meisten Umsatz?", "rentab"),
   E("plan-f26", "planung", "Wie viel Prozent der Posten sind besetzt?", "plan"),
   E("plan-f27", "planung", "Wie viele Ausfälle hatten wir?", "plan"),
