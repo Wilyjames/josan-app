@@ -69,7 +69,8 @@ const beiseite = async () => {
 };
 const zurueckLegen = async (war) => { if (war) await db.exec(`alter function public.${WEG}() rename to netz_schritt_steuerung_ende_katalog`); };
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [NEU] });
+  // P1 (24.12) : + 20261223661000, qui greffe sa garde dans netz_steuerung_anwenden ; l'inverse de ce lot rend le corps d'avant elle
+  db = await weltAufbauen({ ohne: [NEU, "20261223661000_planspiel_rechte_1223.sql"] });
   await schalter(KEYS);
   M.foto0 = await q(FOTO);
   // le décor : une entrée libre posée AVANT la clé (elle restera « ancienne et inchangée »)

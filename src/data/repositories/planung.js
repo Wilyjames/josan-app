@@ -2327,7 +2327,8 @@ planFunklochAnschliessen({
 //  `wochenLesen` gibt für sie `null`, und der Start ließ sie still weg : « Heute frei » für jemanden mit Schicht.
 //  Hier wird nur gemerkt ; was `readWeek` und `wochenLesen` zurückgeben oder werfen, bleibt gleich.
 // ============================================================
-import { planLeerMelden, wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
+import { planLeerMelden, planVorNeuLesenSetzen, wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js"; import { abwesendVergessen } from "../../lib/storage.js";
+planVorNeuLesenSetzen(() => abwesendVergessen("plan:"));   // MA-1 24.12
 function wochenStandMerken(liste, gefallen, je) { if (liste.length && !gefallen.size) planLeerMelden(!liste.some((t) => je.get(t))); for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
 {
   const _puReadWeek = planungRepository.readWeek;

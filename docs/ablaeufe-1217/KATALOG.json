@@ -18943,13 +18943,13 @@
     {
      "geste": "bestaetigung.erinnerungsPlan",
      "profil": "jedes",
-     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
-     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35"
+     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
+     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+    "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -24571,19 +24571,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Lohn freigeben‘ je Zeile im Lohn-Monat.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:813"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:797"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:797",
      "beleg": "src/modules/lohn/repository.js:584"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:813",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:797",
      "beleg": "src/modules/lohn/repository.js:627"
     },
     {
@@ -24601,8 +24601,8 @@
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1417",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1401",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:809"
     }
    ],
    "endSignal": {
@@ -24637,13 +24637,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:825"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:809"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:825",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:809",
      "beleg": "src/modules/lohn/repository.js:668"
     },
     {
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2838"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2822"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2371",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2355",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2025"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2468",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1988"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2452",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1972"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2586",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2570",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2210"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -24989,8 +24989,8 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:64",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39"
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42"
     },
     {
      "geste": "lohn.datevPnrUebernehmen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2065"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2049"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25194,14 +25194,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1129"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1113"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1129",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:921"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1113",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:905"
     },
     {
      "geste": "lohn.exportSpur",
@@ -25212,7 +25212,7 @@
    ],
    "endSignal": {
     "was": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:925"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:909"
    },
    "weiter": [
     "DL.dateien.lohnExportAblegen"
@@ -25394,14 +25394,14 @@
     {
      "geste": "lohn.vorschauMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:725",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:729"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:709",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:713"
     },
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1319",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1319"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1303",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1303"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2775) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25720,13 +25720,13 @@
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1216",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1200",
      "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1217",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1201",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
     },
     {

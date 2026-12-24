@@ -66,7 +66,7 @@ import {
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText, dokumentStatus, tageBis, gebuchteTageImJahr,
-} from "../logic.js"; import { kontoJahrWaehlen } from "../kontoJahrFormular.js"; import { vollesJahrOpt, uebertragMinus, ausDezemberZurueck } from "../urlaubJahresregeln.js"; import { medizinStand, medizinVerdeckt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
+} from "../logic.js"; import { kontoJahrWaehlen } from "../kontoJahrFormular.js"; import { vollesJahrOpt, uebertragMinus, ausDezemberZurueck } from "../urlaubJahresregeln.js"; import { medizinStand, medizinVerdeckt, nachweiseOffenText, nurGeurteilt } from "../medizinUrteil.js"; import { papierkorbZusatz } from "../papierkorbSpur.js"; import { psaZweiteLieferungAn } from "../psaZweiteLieferung.js";   /* VW-02 : AV-19 et AV-20, AUS par defaut */ import PsaAusgabeErfassen from "./PsaAusgabeErfassen.jsx";   /* M9 C41 (30.11) : remise PSA à signer, psa:ausgabe_signatur_1130 (AUS = rien) */
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; import Hinweis from "../../../components/Hinweis.jsx"; import { useNachweisEreignisse } from "../../zwillingZustand/n3Emittenten1213.js"; /* Z1 N3 A5 (n3:q2_reste_1213) : sur une ligne existante, l'écran garde son nombre de lignes */   /* MOBIL-B (30.11.2026) · P2-5 */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; /* PLAN SMART 12.11 · CH5 : « Verbunden » sur le document (AUS smart.verbunden_alle) */ import PersonalSuche from "./PersonalSuche.jsx"; /* SUCHE-MODULE L1 (09.11.2026) */ /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js"; import { urlaubOpJeton } from "../urlaubOp.js"; import { urlaubMinNull, urlaubNichtNegativAn } from "../urlaubNichtNegativ.js";   /* P1 P38/P43 (couloir LU) ; M9 (01.12) : + urlaubMinNull (hier : sans) ; M9 (01.12) R2 : + urlaubNichtNegativAn (hier : sans) */ // n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
 // 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
 // repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
@@ -86,7 +86,7 @@ const istVoraussetzungTyp = (t) => istVoraussetzung(t);
 //  pas, et un bouton qui semble déjà enfoncé quand on le presse. La bascule
 //  lit donc le drapeau, et lui seul.
 // ============================================================
-const pflichtFuerAlle = (t) => !!(t && t.pflicht); const pflichtAusnahmeHinweis = (t) => (istPflichtAusnahmeTyp(t) ? PFLICHT_AUSNAHME_TEXT : "");   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS — l'écran le dit
+const pflichtFuerAlle = (t) => !!(t && t.pflicht); const pflichtAusnahmeHinweis = (t) => (istPflichtAusnahmeTyp(t) && !t.maskiert ? PFLICHT_AUSNAHME_TEXT : "");   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS — l'écran le dit
 /** Les fonctions qu'un type conditionne, en sigles lisibles — « SI, HIB ». */
 const typFunktionenText = (t) => voraussetzungsFunktionen(t)
   .map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ");
@@ -281,8 +281,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   //  retire — seulement la preselection silencieuse.
   // ============================================================
   const [maId, setMaId] = useState(""); const kastenOeffnen = useKastenZeigen(setMaId, suchPerson); const [suchT, setSuchT] = useState(null); if (suchPerson && suchPerson.t !== suchT) { setSuchT(suchPerson.t); if (mitarbeiter.some((m) => m && m.id === suchPerson.id)) setMaId(suchPerson.id); }   // SUCHE-MODULE L1 : un résultat de recherche nomme UNE personne (clic explicite, comme la ligne de l'Übersicht) ; ajusté pendant le rendu, au changement de `t`
-  usePlanUngelesen(); const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen), vorschauOffen = !!vorschau && (!Array.isArray(vorschau.dossiers) || (Array.isArray(weeks) && !wochenGelesen(weeks, 180)));   // C4 23.12 : eine Woche der Vorschau (höchstens 180 Tage) nicht gelesen → « Nicht gelesen », nie (0)
-  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now), sperrt = nachweisSperrt(gesperrt);   // A3 23.12 : ohne Sperre nur eine Erinnerung (orange)
+  usePlanUngelesen(); const alleSperren = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen), { liste: gesperrt, offen: ohneAntwort } = nurGeurteilt(alleSperren), vorschauOffen = !!vorschau && (!Array.isArray(vorschau.dossiers) || (Array.isArray(weeks) && !wochenGelesen(weeks, 180)));   // C4 23.12 : eine Woche der Vorschau (höchstens 180 Tage) nicht gelesen → « Nicht gelesen », nie (0)
+  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now), sperrt = nachweisSperrt(alleSperren);   // A3 23.12 : ohne Sperre nur eine Erinnerung (orange)
 
   return (
     <div className="kf-lt">
@@ -302,7 +302,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                 PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
                 pointille de la maison et son icone, pour qu on VOIE au premier
                 regard qu il n y a rien a lire ici. */}
-            {!gesperrt.length && <VwLeer ic="✅" text="Alle Mitarbeiter sind planbar: Keine eingeschaltete Sperre greift." />}
+            {ohneAntwort > 0 && <p className="hint" role="status" data-anker="verwaltung.nachweise-offen">{tt(nachweiseOffenText())}</p>}{!gesperrt.length && !ohneAntwort && <VwLeer ic="✅" text="Alle Mitarbeiter sind planbar: Keine eingeschaltete Sperre greift." />}
             <div className="kf-liste">
               {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
                   100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
@@ -433,7 +433,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   </div>
                 )
                 : (
-                  <div className="kf-liste ganz">
+                  <div className={vorschau.dossiers.length > 4 ? "kf-liste" : "kf-liste ganz"}>{/* CSS-TELEFON 24.12 (Chef : « scrolling, pas trop encombrant ») : une longue liste défile dans la boîte commune, une courte se lit en entier */}
                     {vorschau.dossiers.map((d) => (
                       <div key={d.id} className={"kf-item "
                         + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
@@ -1581,7 +1581,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
           style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
           {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
         </div>}
-        <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>
+        {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
         {form && (
           <div className="kf-item blau" style={{ marginBottom: 10, marginTop: 10 }}>
             <div className="fp-form">
@@ -1729,7 +1729,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
             </div>
           </details>
         )}
-      </div>
+      <div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div></div>
     </section>
   );
 }
@@ -1934,7 +1934,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
           {!vorlageWache && <button data-anker="verwaltung-urlaub-vorlage" className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>}
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
-        <div className="hint">{urlaubSaisieFestAn() ? tt("Wird beim Mitarbeiter angezeigt. Anspruch: nur der erfasste Wert (Urlaubskonto oder „Urlaub/J.“) — ohne Eintrag „nicht erfasst“, kein Wert aus dem Vertrag. Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.") : tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div>
+        {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
 
         {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
         <div className="ln-panel" style={{ marginTop: 10 }}>
@@ -2167,7 +2167,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
               }} />
           </div>
         )}
-      </div>
+      <div className="hint" style={{ marginTop: "var(--sp-3)" }}>{urlaubSaisieFestAn() ? tt("Wird beim Mitarbeiter angezeigt. Anspruch: nur der erfasste Wert (Urlaubskonto oder „Urlaub/J.“) — ohne Eintrag „nicht erfasst“, kein Wert aus dem Vertrag. Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.") : tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr gilt bis 31.03 — am 01.04 verfällt er automatisch, einmal dokumentiert.")}</div></div>
       {ansicht.datei && <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </section>
   );
@@ -2269,7 +2269,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
           dans le JSX, un seul rythme vertical pour les quatre blocs. */}
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-kosten-schreibwache-refus">🔒 {wacheFehler}</div>}
        <div className="kf-liste">
-        <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div>
+        {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
 
         {/* Récap : le grand chiffre sur SA ligne, son étiquette au-dessus en
             petites capitales (.lbl), sa sous-ligne EN DESSOUS en .fns grise —
@@ -2462,7 +2462,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
             </div>
           </details>
         )}
-       </div>
+       <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div></div>
       </div>
     </section>
   );
@@ -2792,7 +2792,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
             onClick={() => setArtForm({ name: "", groesse: "", einheit: "Stück", bestand: "", mindest: "" })}>＋ {tt("PSA-Artikel")}</button>}
         </div>
         <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-psa-artikel-schreibwache-refus">🔒 {wacheFehler}</div>}
-          <div className="hint">{tt("Ausgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik.")}</div>
+          {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
           {artForm && (
             <div className="kf-item blau" style={{ margin: "10px 0" }}>
               <div className="fp-form">
@@ -2837,7 +2837,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </tbody>
             </table>
           </div>
-        </div>
+        <div className="hint" style={{ marginTop: "var(--sp-3)" }}>{tt("Ausgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik.")}</div></div>
       </section>
 
       {/* --- Bestellungen --- */}

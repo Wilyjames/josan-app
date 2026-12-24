@@ -62,5 +62,8 @@ export function mitLuecken(res, { schaetzung = false, gefallen = {}, lohn = fals
   return { ...res, zeilen, summe: res.summe && alle.length ? { ...res.summe, ohne: alle } : res.summe };
 }
 
+/** Dasselbe für ein Ergebnis, das sein `res` trägt. */
+export const mitLueckenDrin = (ergebnis, luecken) => ({ ...ergebnis, res: mitLuecken(ergebnis.res, luecken) });
+
 /** Was den Zeilen einer Gruppe (Kunde, Auswahl) zusammen fehlt. */
 export const ohneAus = (zeilen) => { const alle = Object.keys(SPALTEN_WORT).filter((k) => (zeilen || []).some((z) => fehltSpalte(z, k))); return alle.length ? { ohne: alle } : null; };

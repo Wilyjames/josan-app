@@ -80,7 +80,7 @@ import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export 
 
   return (
     <section className="sec" data-anker="erloes-schirm">
-      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}{schichten.length > 4 ? ` (${schichten.length})` : ""}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
       <div className="sec-sub">{tt("Die Nummer kommt immer aus dem Rechnungsausgang. Der Geldeingang der Rechnung geht an die Baustelle der Schicht.")}</div>
       <div className="sec-b">
         {!weekProp && weeks.length > 1 &&
@@ -91,7 +91,7 @@ import { useRechnregEineQuelle } from "../useRechnregEineQuelle1213.js"; export 
         {ausgangUngelesen ? <div className="hint" role="status" data-anker="erloes-ausgang-nicht-gelesen">{tt("Rechnungsausgang nicht gelesen.")}</div> : darf && !ausgang.length && <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
         {zuordnungUngelesen ? <div className="hint" role="status" data-anker="erloes-zuordnung-nicht-gelesen">{tt(zuordnungQ.isError || zuordnungQ.isSuccess ? "Erlös-Zuordnung nicht gelesen — keine Schicht wird als nicht zugeordnet gezeigt." : "Erlös-Zuordnung wird gelesen …")}</div> : !schichten.length
           ? <div className="hint">{tt("Keine Schicht in dieser Woche.")}</div>
-          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten" style={schichten.length > 4 ? undefined : { maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">
+          : mehrfach ? <ErloesMehrfach schichten={schichten} zuordnung={zuordnung} rechnreg={rechnreg} ausgang={ausgang} darf={darf} busy={busy} onZuordnen={(keys, nr, baustelle) => setzen({ key: keys[0], keys, baustelle }, nr)} onEntfernen={(s, nr) => setzen(s, "", nr)} /> : <div className="table-scroll ts-karten" style={{ maxHeight: "none", overflow: "visible" }}><table className="tbl tbl-karten">
               <thead><tr>
                 <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
                 <th>{tt("Rechnung (Kasten)")}</th><th>{tt("Rechnung (Schicht)")}</th>

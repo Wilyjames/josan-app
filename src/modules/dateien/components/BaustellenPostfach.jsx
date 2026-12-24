@@ -92,11 +92,19 @@ const DARF_TANK = ["master", "chefin", "teamleiter", "kraftstoff", "lnb"];
 // seulement les trois profils universels, comme chaque liste ci-dessus.
 const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 
-function Sec({ ic, t, sub, chip, children }) {
+/** `falte` (24.12.) : une section qui informe est fermée sur son titre et son nombre au téléphone (la page faisait treize écrans) ; au bureau, rien ne change. */
+function Sec({ ic, t, sub, chip, falte = false, children }) {
+  const [zu] = useState(() => falte && typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width:620px)").matches);
+  const chipT = chip != null && <span className="sec-act">{chip}</span>;
+  if (zu) return (
+    <details className="sec sec-falte">
+      <summary className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>{chipT}</summary>
+      {sub && <div className="sec-sub">{tt(sub)}</div>}
+      <div className="sec-b">{children}</div>
+    </details>);
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
-        {chip != null && <span className="sec-act">{chip}</span>}</div>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>{chipT}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
@@ -1462,7 +1470,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
-        <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE"
+        <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE" falte
           chip={<span className="wchip blue">{eurG(kraftstoff.betrag)}</span>}
           sub="Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.">
           <div className="kpis">
@@ -1496,7 +1504,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Material ---------- */}
-        <Sec ic="📦" t="MATERIAL" chip={<span className="wchip slate">{material.length}</span>}
+        <Sec ic="📦" t="MATERIAL" falte chip={<span className="wchip slate">{material.length}</span>}
           sub="Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.">
           {material.length
             ? <div className="table-scroll tbl-karten"><table className="tbl">
@@ -1513,7 +1521,7 @@ export default function BaustellenPostfach(props) {
             se suivent à l'écran : l'œil comme la sonde prenaient l'une pour
             l'autre. Un pictogramme propre lève l'ambiguïté. */}
         {matVorOrt.length > 0 && (
-          <Sec ic="🧰" t="MATERIAL AKTUELL VOR ORT (QR)"
+          <Sec ic="🧰" t="MATERIAL AKTUELL VOR ORT (QR)" falte
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
             sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.">
             <div className="table-scroll tbl-karten"><table className="tbl">
@@ -1527,7 +1535,7 @@ export default function BaustellenPostfach(props) {
         )}
 
         {/* ---------- Fotos ---------- */}
-        <Sec ic="📷" t="FOTOS" chip={<span className="wchip slate">{kFotos.length}</span>}
+        <Sec ic="📷" t="FOTOS" falte chip={<span className="wchip slate">{kFotos.length}</span>}
           sub="Baustellen-Fotos — Zustand, Sicherung, Lieferungen. Zum Öffnen anklicken.">
           {kFotos.length
             ? <div className="kf-lt-akt pf-fotos">
@@ -1598,7 +1606,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Ereignisse ---------- */}
-        <Sec ic="⟲" t="EREIGNISSE" chip={<span className="wchip slate">{ereignisse.length}</span>}
+        <Sec ic="⟲" t="EREIGNISSE" falte chip={<span className="wchip slate">{ereignisse.length}</span>}
           sub="Status der Einsatztage und Stellungnahmen — chronologisch.">
           {ereignisse.length
             ? <div className="ln-verlauf">{ereignisse.map((e, i) => (
@@ -1611,7 +1619,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Kommunikation ---------- */}
-        <Sec ic="💬" t="KOMMUNIKATION" sub="Aushänge (Schwarzes Brett) und Kontakte des Teams für diese Baustelle.">
+        <Sec ic="💬" t="KOMMUNIKATION" falte sub="Aushänge (Schwarzes Brett) und Kontakte des Teams für diese Baustelle.">
           {anschlaege.length
             ? anschlaege.map((a) => (
                 <div key={a.id} className="drow">
@@ -1659,7 +1667,7 @@ export default function BaustellenPostfach(props) {
               </div>))}
           </Sec>}
         {kUnterkuenfte.length > 0 &&
-          <Sec ic="🏠" t="UNTERKUNFT" chip={<span className="wchip slate">{kUnterkuenfte.length}</span>}
+          <Sec ic="🏠" t="UNTERKUNFT" falte chip={<span className="wchip slate">{kUnterkuenfte.length}</span>}
             sub="Die Logements dieser Baustelle — Belegung heute und Monatskosten.">
             {kUnterkuenfte.map((u) => (
               <div key={u.id} className="drow klickbar" title={tt("Unterkunft öffnen")}
@@ -1670,7 +1678,7 @@ export default function BaustellenPostfach(props) {
               </div>))}
           </Sec>}
         {kFahrten.length > 0 &&
-          <Sec ic="🚗" t="FAHRGEMEINSCHAFTEN" chip={<span className="wchip slate">{kFahrten.length}</span>}
+          <Sec ic="🚗" t="FAHRGEMEINSCHAFTEN" falte chip={<span className="wchip slate">{kFahrten.length}</span>}
             sub="Wer fährt wann zu dieser Baustelle — Fahrer, Mitfahrer, Abfahrt.">
             {kFahrten.map((f) => (
               <div key={f.id} className="drow">
