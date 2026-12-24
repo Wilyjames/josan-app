@@ -249,6 +249,9 @@ export const A1_APP = Object.freeze([
   Object.freeze(["🕒 {fmtH(wst.geplant)} {tt(\"h geplant\")}{wst.ausfall>0?<span data-anker=\"wochenplan.stunden-ausfall\" title={tt(\"Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.\")}> · {fmtH(wst.ausfall)} {tt(\"h fallen aus\")}</span>:null} {tt(\"· Lohn ≈\")} <b>", "🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt(\"h geplant · Lohn ≈\")} <b>"]),
   Object.freeze(["const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt),wst=wochenStunden(week,EV,planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}));   /* A1 23.12 : « geplant » compte comme la Tagesübersicht et la Wochenbilanz (absents et refus à part) ; le montant ne change pas */", "const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);"]),
   Object.freeze(["import { schichtZahlen, wochenStunden } from", "import { schichtZahlen } from"]),
+  // MA-3 24.12 (5292b0e080e) : pendant « wird geladen », les prochaines Schichten que ce téléphone a gardées
+  Object.freeze([" import StartLetzterPlan from \"../components/StartLetzterPlan.jsx\";", ""]),
+  Object.freeze(["<PlanSpeicherWartet/><StartLetzterPlan konto={account}/>", "<PlanSpeicherWartet/>"]),
   // A1 24.12 (seite:ein_block_1224, AUS : la ligne de Josan d'hier) : tout le bas de page dans un bloc.
   Object.freeze([" import EinBlock from \"../modules/gemeinsam/EinBlock.jsx\"; import { einBlockFuer } from \"../modules/gemeinsam/einBlock.js\";", ""]),
   Object.freeze(["{einBlockFuer(view)?null:<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8", "<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8"]),
