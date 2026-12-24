@@ -33,6 +33,7 @@ function urteilen(h, w, lage, p) {
   if (!u) return { stand: STAND.bereit, grund: "" };
   if (typeof u === "string") return { stand: STAND.gesperrt, grund: u };
   if (u.veraltet) return { stand: STAND.veraltet, grund: u.veraltet };
+  if (u.nichtGelesen) return { stand: STAND.nichtGelesen, grund: u.nichtGelesen };
   if (u.schirm) return { stand: STAND.schirm, grund: u.schirm };
   if (u.fehlt) return { stand: STAND.fehlt, grund: u.fehlt };
   return { stand: STAND.ohneRecht, grund: u.ohneRecht || "Dein Profil darf das nicht." };
