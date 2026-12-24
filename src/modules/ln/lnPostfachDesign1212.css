@@ -530,3 +530,9 @@
   .lnp.ln-p1212:has(> .lnp-vorschau) { padding-bottom: var(--p12-volet-h); }
   .lnp.ln-p1212 > .lnp-vorschau { top: auto; left: 0.5rem; right: 0.5rem; bottom: calc(var(--mobbar-raum, 0rem) + env(safe-area-inset-bottom, 0rem)); width: auto; max-height: var(--p12-volet-h); z-index: 39; border-radius: 1.125rem; }
 }
+
+/* 24.12.2026 (COORD4, d'après MA-RECETTE) — au bureau, les listes du LN-Postfach sont entières ; au téléphone, elles défilent dans leur boîte (styles/listenBox1224.js) */
+@media screen and (min-width: 621px) {
+  .shell .content .lnp.ln-p1212 .lnp-liste.lnp-liste { max-height: none; overflow-y: visible; }
+  .shell .content .lnp.ln-p1212 .lnp-liste.lnp-liste.lnp-liste::after { content: none; }
+}
