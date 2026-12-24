@@ -9,6 +9,7 @@
 // ============================================================
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const L = (x) => (Array.isArray(x) ? x : []);
+const O = (x) => (x && typeof x === "object" ? x : {});
 const einmal = (l) => [...new Set(l)];
 const wieviel = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const GRUND_ZURUECK = "Im Zwilling rückgängig gemacht";
@@ -48,9 +49,13 @@ async function anGlocken(dinge, P, { tun, fertig }) {
   const erledigt = new Set(jetzt ? ids.filter((i) => da.has(i) && !fehler.has(i) && (!jetzt.has(i) || fertig(jetzt.get(i)))) : []);
   return { ...bilanz(dinge, erledigt, fehler), ids: neu.filter((i) => erledigt.has(i)) };
 }
-const glockeZurueck = (geste) => async (e, P) => {
-  const repo = await P.glocke(), wer = P.wer(), blieb = [];
-  for (const id of L(e && e.ids)) try { await repo[geste](wer, id, { grund: GRUND_ZURUECK }); } catch { blieb.push(id); }
+const glockeZurueck = (geste, noch) => async (e, P) => {
+  const repo = await P.glocke(), wer = P.wer(), ids = L(e && e.ids), nein = new Set();
+  for (const id of ids) try { await repo[geste](wer, id, { grund: GRUND_ZURUECK }); } catch { nein.add(id); }
+  //  relu ici aussi : une marque restée en place n'est pas « zurückgenommen »
+  const nach = await repo.list(wer).catch(() => null); if (!Array.isArray(nach)) return { ok: false, text: "Gerade nicht gelesen. Schau bitte in der Glocke nach, ob es zurückgenommen ist." };
+  for (const n of nach) if (ids.includes(txt(n.id)) && noch(n)) nein.add(txt(n.id));
+  const blieb = [...nein];
   return blieb.length ? { ok: false, text: `${wieviel(blieb.length, "Meldung ließ", "Meldungen ließen")} sich nicht zurücknehmen.` } : { ok: true, text: "Zurückgenommen." };
 };
 
@@ -58,7 +63,7 @@ const bestaetigen = (ursache, haupt, wort) => ({ id: `${ursache}_bestaetigen`, u
   knopf: (n) => (n === 1 ? wort[0] : wort[1].replace("#", n)),
   wirkung: (n) => `${n === 1 ? "Die Meldung ist" : `${n} Meldungen sind`} danach bestätigt und verlassen deine Liste. An der Sache selbst ändert sich nichts.`,
   tun: async (dinge, P) => { const r = await anGlocken(dinge, P, { tun: (repo, wer, id) => repo.bestaetigen(wer, id), fertig: (x) => !!x.bestaetigt_am }); return { ...r, text: r.getan.length ? `${wieviel(r.getan.length, "Meldung", "Meldungen")} bestätigt` : "Nichts bestätigt", zurueck: r.ids.length ? { ids: r.ids } : null }; },
-  zurueck: glockeZurueck("quittungZuruecknehmen") });
+  zurueck: glockeZurueck("quittungZuruecknehmen", (x) => !!x.bestaetigt_am) });
 
 /** Une Erinnerung par profil, qui nomme toutes ses lignes ; les mêmes lignes le même jour : la cloche la remplace au lieu d'en ajouter une. */
 const erinnern = (ursache, haupt) => ({ id: `${ursache}_erinnern`, ursache, haupt, einzeln: true, gilt: (dinge, k) => dinge.some((d) => L(k && k.profileVon ? k.profileVon(d) : []).length),
@@ -114,7 +119,43 @@ const schrittErledigen = { id: "ablauf_erledigen", ursache: "ablauf", haupt: tru
 const gelesen = (ursache, haupt, eins, viele) => ({ id: `${ursache}_gelesen`, ursache, haupt, einzeln: true, gilt: mitGlocke, knopf: (n) => (n === 1 ? eins : viele.replace("#", n)),
   wirkung: (n) => `${n === 1 ? "Der Hinweis gilt" : `${n} Hinweise gelten`} danach als gelesen.`,
   tun: async (dinge, P) => { const r = await anGlocken(dinge, P, { tun: (repo, wer, id) => repo.markGelesen(wer, id), fertig: (x) => !!x.gelesen_am }); return { ...r, text: r.getan.length ? `${wieviel(r.getan.length, "Hinweis", "Hinweise")} gelesen` : "Nichts geändert", zurueck: r.ids.length ? { ids: r.ids } : null }; },
-  zurueck: glockeZurueck("markUngelesen") });
+  zurueck: glockeZurueck("markUngelesen", (x) => !!x.gelesen_am) });
+
+// ---- Die Nachrichten der Gruppe « Disposition » und « Alle » : ces lignes n'ont pas de cloche, leur porte est le chat (dispoteam/gruppe.js, chat/teamRechte.js).
+/** « gruppe:neu » · « gruppe:erinnerung:<id> » · « gruppe:<id> » (mon message, pas lu par tous) · « dringend:<id> » (à tous ; « Deine … » = le mien). */
+export function nachrichtVon(d) {
+  const i = txt(d && d.id), m = /^gruppe:erinnerung:(.+)$/.exec(i); if (m) return { art: "erinnerung", id: m[1] };
+  if (i === "gruppe:neu") return { art: "neu", id: "" };
+  if (/^gruppe:.+/.test(i)) return { art: "mein", id: i.slice(7) };
+  if (/^dringend:.+/.test(i)) return { art: /^Deine /.test(txt(d.name)) ? "mein_alle" : "alle", id: i.slice(9) };
+  return null;
+}
+const istArt = (...a) => (d) => { const n = nachrichtVon(d); return !!n && a.includes(n.art); };
+const AN_MICH = istArt("neu", "erinnerung", "alle"), OHNE_WEG = "Diese Nachricht erledigt sich, wenn die anderen sie lesen.";
+/** Une ligne après l'autre ; `tun` rend une raison, ou rien quand la relecture le confirme. */
+async function jeZeile(dinge, tun) { const getan = [], nicht = []; for (const d of dinge) { let g; try { g = await tun(d); } catch (e) { g = grundVon(e); } if (g) nicht.push([d.id, g]); else getan.push(d.id); } return { getan, nicht }; }
+export const ANTWORT_TEXT = "Gelesen, ich kümmere mich darum.";
+const gruppeGelesen = async (N) => { const l = await N.gruppeUngelesen(); if (!l) return NICHT_GELESEN; await N.gruppeGelesen(l); const nach = await N.gruppeUngelesen(); return nach && !l.some((i) => nach.includes(i)) ? null : ANTWORT_FEHLT; };
+const nachrichtLesen = { id: "nachricht_lesen", ursache: "nachricht", haupt: true, einzeln: true, gilt: (dinge) => dinge.some(AN_MICH),
+  knopf: (n, dinge) => (n > 1 ? `Alle ${n} gelesen, erledigt` : istArt("erinnerung")(dinge[0]) ? "Erledigt" : "Gelesen"),
+  wirkung: () => "Die anderen sehen danach, dass du es gelesen hast. Eine Erinnerung gilt als erledigt. Das lässt sich nicht zurücknehmen.",
+  tun: async (dinge, P) => { const N = await P.nachrichten(), r = await jeZeile(dinge, (d) => { const n = nachrichtVon(d); return !n || !AN_MICH(d) ? OHNE_WEG : n.art === "neu" ? gruppeGelesen(N) : n.art === "erinnerung" ? N.erledigt(n.id) : N.alleGelesen(n.id); }); return { ...r, text: r.getan.length ? `${wieviel(r.getan.length, "Nachricht", "Nachrichten")} gelesen` : "Nichts geändert", zurueck: null }; } };
+/** Répondre sur place, d'un appui : une phrase fixe, dite sur le bouton, dans la même conversation. */
+const nachrichtAntworten = { id: "nachricht_antworten", ursache: "nachricht", haupt: false, einzeln: true, gilt: (dinge) => dinge.some(istArt("neu")),
+  knopf: () => `Antworten: „${ANTWORT_TEXT}“`, wirkung: () => "Diese Antwort steht danach in der Gruppe der Disposition, und die Nachrichten gelten als gelesen.",
+  tun: async (dinge, P) => { const N = await P.nachrichten(); let id = null; const r = await jeZeile(dinge, async (d) => { if (!istArt("neu")(d)) return "Hier gibt es keine Antwort in der Gruppe."; id = await N.senden(ANTWORT_TEXT); await gruppeGelesen(N); return id ? null : ANTWORT_FEHLT; }); return { ...r, text: id ? "In der Gruppe geantwortet" : "Nicht gesendet", zurueck: id ? { nachricht: id } : null }; },
+  zurueck: async (e, P) => { await (await P.nachrichten()).zurueckziehen(e.nachricht); return { ok: true, text: "Die Antwort ist zurückgezogen." }; } };
+/** Mon message que tous n'ont pas lu : une cloche par profil concerné, jamais un nom ni le texte dedans. */
+const nachrichtNochmal = { id: "nachricht_nochmal", ursache: "nachricht", haupt: false, einzeln: true, gilt: (dinge) => dinge.some(istArt("mein")), knopf: () => "Wer nicht gelesen hat, jetzt erinnern", wirkung: () => "Jede Abteilung, in der jemand deine Nachricht noch nicht gelesen hat, bekommt eine Erinnerung.",
+  tun: async (dinge, P) => { const N = await P.nachrichten(), repo = await P.glocke(), je = new Map(), an = [], r = await jeZeile(dinge, async (d) => { const n = nachrichtVon(d); if (!n || n.art !== "mein") return OHNE_WEG; const p = await N.nichtGelesenVon(n.id); if (!p) return NICHT_GELESEN; if (!p.length) return "Inzwischen haben es alle gelesen."; for (const x of p) je.set(x, [...(je.get(x) || []), d]); });
+    const ids = []; for (const [p, l] of je) { const id = `zw-erinnerung:nachricht:${p}:${P.heute()}:${kennung(l)}`; try { await repo.sende({ id, an: `dispo:${p}`, typ: "aufgabe_erinnerung", prioritaet: "wichtig", titel: "Bitte lies die Gruppe der Disposition", text: `${P.wer().name || "Jemand aus dem Büro"} wartet darauf, dass du ${l.length === 1 ? "eine Nachricht" : `${l.length} Nachrichten`} liest.`, ziel: { view: "showroom" } }); ids.push(id); an.push(P.profilName(p)); } catch (e) { for (const d of l) { r.getan = r.getan.filter((x) => x !== d.id); if (!r.nicht.some(([x]) => x === d.id)) r.nicht.push([d.id, grundVon(e)]); } } }
+    return { ...r, text: an.length ? `${an.join(", ")} erinnert` : "Niemand erinnert", zurueck: ids.length ? { ids } : null }; },
+  zurueck: async (e, P) => { await (await P.glocke()).zurueckziehenAlle(L(e && e.ids)); return { ok: true, text: "Die Erinnerung ist zurückgezogen." }; } };
+
+/** Personne n'est nommé, ou une personne sans profil : la fenêtre garde un bouton. L'Aufgabe va à celui qui regarde, avec la même Frist. */
+const selbst = (ursache) => { const a = aufgabe(ursache), ich = (P) => ({ ...P, profileVon: () => [P.wer().drole] }); return { ...a, id: `${ursache}_selbst`, gilt: (dinge, k) => !!k.wer().drole && !profile(dinge, k).size,
+  knopf: () => "Als Aufgabe für mich merken", wirkung: (n, dinge, k) => `Du bekommst eine Aufgabe, die alles nennt: ${namen(dinge)}. Frist: ${k.bisText()}.`,
+  tun: async (dinge, P) => { const r = await a.tun(dinge, ich(P)); return { ...r, text: r.getan.length ? "Steht bei deinen Aufgaben" : r.text }; } }; };
 
 const JA = ["Bestätigen", "Alle # bestätigen"];
 export const LOESUNGEN = Object.freeze([
@@ -122,9 +163,10 @@ export const LOESUNGEN = Object.freeze([
   bestaetigen("spaet", true, ["Erledigt, bestätigen", "Alle # erledigt, bestätigen"]), erinnern("spaet", false), aufgabe("spaet"),
   bestaetigen("offen", true, JA), erinnern("offen", false), aufgabe("offen"),
   bestaetigen("alt", true, JA), aufgabe("alt"),
-  bestaetigen("nachricht", true, JA), erinnern("nachricht", false), aufgabe("nachricht"),
+  nachrichtLesen, { ...bestaetigen("nachricht", true, JA) }, nachrichtNochmal, nachrichtAntworten, erinnern("nachricht", false), aufgabe("nachricht"),
   aufgabe("anders", true), erinnern("anders", false), bestaetigen("anders", false, JA),
   gelesen("kenntnis", true, "Zur Kenntnis genommen", "Alle # zur Kenntnis genommen"), aufgabe("kenntnis"),
+  ...["ablauf", "spaet", "offen", "alt", "nachricht", "anders", "kenntnis"].map(selbst),
 ]);
 /** Les boutons d'une fenêtre : ce qui s'applique à CES lignes et à CE profil ; un seul est le principal (le premier qui s'applique, quand celui prévu ne peut pas). */
 export function loesungenFuer(ursache, dinge, P) {
@@ -142,7 +184,7 @@ const SEITE_WORT = Object.freeze({ geschäftsführung: "chefin", administration:
   projektleitung: "projektmanager", projektmanager: "projektmanager", kraftstoff: "kraftstoff", fuhrpark: "fuhrpark", verwaltung: "verwaltung", material: "material", materialwirtschaft: "material", leistungsnachweise: "lnb", "ln-management": "lnb", qualitätsmanagement: "qm", qm: "qm" });
 export const profilVon = (wort) => SEITE_WORT[txt(wort).toLowerCase()] || null;
 
-/** Les portes de la maison. `wer` : { art: "dispo", drole, name, kontoId } de la session ; `name(profil)` : son nom. */
+/** Les portes de la maison. `wer` : { art: "dispo", drole, name, kontoId, email, dispoProfiles? } de la session ; `name(profil)` : son nom. */
 export function meldungenPorten({ wer, heute, bis, bisText, profilName, darfAufgabe }) {
   const eigen = () => wer().drole;
   return Object.freeze({ wer, heute, bis, bisText, profilName, darfAufgabe,
@@ -160,6 +202,21 @@ export function meldungenPorten({ wer, heute, bis, bisText, profilName, darfAufg
           if (!["offen", "zugewiesen"].includes(t.status)) return { ok: false, text: "Diese Aufgabe wird schon bearbeitet. Sprich bitte mit der Abteilung." };
           await repo.todoLoeschen(t.id, GRUND_ZURUECK, { rolle: profil }); return { ok: true };
         },
+      };
+    },
+    nachrichten: async () => {
+      const [{ dispoGruppeRepository: G }, { kommServer }, { teamServer }, { gruppeAnkuendigen, gruppeLaden }] = await Promise.all([import("../../../modules/dispoteam/gruppe.js"), import("../../../modules/dispoteam/kommServer.js"), import("../../../modules/chat/teamRechte.js"), import("../../../modules/dispoteam/gruppeSpeicher.js")]);
+      const w = wer(), ich = { id: w.kontoId || undefined, email: w.email }, mein = new Set([w.kontoId, w.email].map((x) => txt(x).toLowerCase()).filter(Boolean)), hat = (karte, m) => !!(karte && (karte[m.id] || karte[m.email])), von = (n, m) => !!n.fromId && (n.fromId === m.id || n.fromId === m.email), selber = (m) => mein.has(txt(m.id).toLowerCase()) || mein.has(txt(m.email).toLowerCase());
+      const lies = () => G.lesen(ich, w.dispoProfiles), neu = () => { gruppeAnkuendigen(); Promise.resolve(gruppeLaden()).catch(() => {}); };
+      const alle = async (id) => L((O(await teamServer.alleLesen(null))).nachrichten).find((n) => n && txt(n.id) === id);
+      return {
+        gruppeUngelesen: async () => { const g = await lies(); if (!g) return null; const i = g.mitglieder.find(selber); return i ? g.nachrichten.filter((n) => !von(n, i) && !hat(n.gelesenAm, i)).map((n) => txt(n.id)) : null; },
+        gruppeGelesen: async (ids) => { await G.vermerken(ich, ids, true); neu(); },
+        erledigt: async (id) => { if (await kommServer.gruppeErledigt(id) == null) return ANTWORT_FEHLT; const g = await lies(), n = g && g.nachrichten.find((x) => txt(x.id) === id); neu(); return !n || n.erledigt === true ? null : ANTWORT_FEHLT; },
+        alleGelesen: async (id) => { await teamServer.alleGelesen([id]); const n = await alle(id); return !n || n.gelesen ? null : ANTWORT_FEHLT; },
+        nichtGelesenVon: async (id) => { const g = await lies(), n = g && g.nachrichten.find((x) => txt(x.id) === id); return n ? einmal(g.mitglieder.filter((m) => !selber(m) && !von(n, m) && !hat(n.gelesenAm, m)).map((m) => txt(m.drole)).filter(Boolean)) : null; },
+        senden: async (text) => { const id = `zw-${globalThis.crypto.randomUUID()}`; await G.senden(ich, id, { text }); neu(); return id; },
+        zurueckziehen: async (id) => { await G.zurueckziehen(ich, id); neu(); },
       };
     },
     ablaeufe: async () => (await import("../../../modules/tagesbericht/ablaufRepository.js")).ablaufGesten });

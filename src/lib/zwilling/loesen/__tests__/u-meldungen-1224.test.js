@@ -1,6 +1,6 @@
 // ZWILLING-SMART-4 · 24.12 — les boutons des Meldungen et des Abläufe : exactement les lignes montrées, relu avant d'être « fait », repris quand la porte le sait. DONNÉES INVENTÉES.
 import { describe, it, expect } from "vitest";
-import { LOESUNGEN, loesungenFuer, glockenIds, schrittVon, profilVon, meldungenSchliessen, meldungenPorten } from "../u-meldungen.js";
+import { LOESUNGEN, loesungenFuer, glockenIds, schrittVon, profilVon, meldungenSchliessen, meldungenPorten, nachrichtVon } from "../u-meldungen.js";
 
 /** Une cloche en mémoire, avec les règles de la vraie : on ne touche que ce qu'on voit. */
 function haus({ glocken = [], ketten = [], drole = "chefin", stumm = false } = {}) {
@@ -67,4 +67,41 @@ describe("un appui", () => {
     const f = haus({ ketten }); expect((await LOESUNGEN[0].tun([d[0]], f.P)).nicht[0][1]).toBe("Dieser Schritt ist nicht deine Aufgabe.");
   });
   it("une chose réglée ailleurs emporte ses Meldungen", async () => { const h = haus({ glocken: [{ id: "a" }, { id: "b" }] }); expect(await meldungenSchliessen([M("a"), { id: "fahrzeug:1" }], h.P)).toEqual({ ids: ["a"], entfernt: 1 }); expect([...h.g.keys()]).toEqual(["b"]); });
+  it("personne de nommé : la fenêtre garde un bouton, l'Aufgabe est pour moi", async () => {
+    const h = haus({ glocken: [] }), d = [{ id: "sonst:1", name: "Etwas", dran: "Eva Muster" }], l = loesungenFuer("anders", d, h.P); expect(l.map((x) => [x.id, x.haupt])).toEqual([["anders_selbst", true]]);
+    const r = await l[0].tun(d, h.P); expect(r).toMatchObject({ getan: ["sonst:1"], text: "Steht bei deinen Aufgaben" }); expect([...h.todos.values()][0].an).toBe("chefin"); expect(await l[0].zurueck(r.zurueck, h.P)).toMatchObject({ ok: true });
+  });
+});
+
+describe("les messages du bureau, par la vraie porte du chat (démo en mémoire)", () => {
+  const ICH = { art: "dispo", drole: "chefin", name: "Übungsleitung", email: "uebung-a@example.invalid", dispoProfiles: { "uebung-a@example.invalid": { email: "uebung-a@example.invalid", name: "Übung A", drole: "chefin" }, "uebung-b@example.invalid": { email: "uebung-b@example.invalid", name: "Übung B", drole: "fuhrpark" } } }, B = { email: "uebung-b@example.invalid" };
+  it("Gelesen, Antworten puis Rückgängig, et « wer nicht gelesen hat »", async () => {
+    const { setDemo, setGlobalDemo, MEM } = await import("../../../storage.js"); setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]);
+    const { dispoGruppeRepository: G } = await import("../../../../modules/dispoteam/gruppe.js"), h = haus(), P = { ...h.P, wer: () => ICH, nachrichten: meldungenPorten({ wer: () => ICH }).nachrichten };
+    await G.senden(B, "n1", { text: "Übung" }); await G.senden(ICH, "n2", { text: "Von mir" });
+    const neu = { id: "gruppe:neu", name: "Gruppe der Disposition", dran: "Du" }, mein = { id: "gruppe:n2", name: "Deine Nachricht an die Disposition", dran: "Wer sie noch nicht gelesen hat" };
+    const l = loesungenFuer("nachricht", [neu], P); expect(l[0]).toMatchObject({ id: "nachricht_lesen", haupt: true }); expect(l.map((x) => x.id)).toContain("nachricht_antworten"); const a = l.find((x) => x.id === "nachricht_antworten"), r = await a.tun([neu], P); expect(r).toMatchObject({ getan: ["gruppe:neu"], text: "In der Gruppe geantwortet" });
+    const g = async () => (await G.lesen(ICH, ICH.dispoProfiles)).nachrichten; expect((await g()).map((n) => n.text)).toContain("Gelesen, ich kümmere mich darum."); expect(await (await P.nachrichten()).gruppeUngelesen()).toEqual([]); await a.zurueck(r.zurueck, P); expect(await g()).toHaveLength(2);
+    await G.senden(B, "n3", { text: "Noch eine" }); expect(await l[0].tun([neu, mein], P)).toMatchObject({ getan: ["gruppe:neu"], nicht: [["gruppe:n2", "Diese Nachricht erledigt sich, wenn die anderen sie lesen."]] });
+    const m = loesungenFuer("nachricht", [mein], P), e = await m.find((x) => x.id === "nachricht_nochmal").tun([mein], P); expect(e).toMatchObject({ getan: ["gruppe:n2"], text: "Fuhrpark erinnert" }); expect([...h.g.values()].map((n) => n.an)).toEqual(["dispo:fuhrpark"]);
+    expect(nachrichtVon({ id: "dringend:x", name: "Deine dringende Nachricht an alle" })).toEqual({ art: "mein_alle", id: "x" }); expect(nachrichtVon({ id: "gruppe:erinnerung:e1" })).toEqual({ art: "erinnerung", id: "e1" });
+  });
+});
+
+describe("les vraies portes de la maison (backend en mémoire), relues", () => {
+  const ich = { art: "dispo", drole: "einsatzleiter", name: "Übungsleitung" }, P0 = () => meldungenPorten({ wer: () => ich, heute: () => "2026-12-24", bis: () => "2026-12-28", bisText: () => "28.12.2026", profilName: (p) => p, darfAufgabe: () => true }), d = [M("ueb-1", "Fuhrpark"), M("ueb-2", "Fuhrpark")];
+  const tu = async (id, P) => { const x = nimm("offen", id, d, P), r = await x.tun(d, P); expect(r.getan, JSON.stringify(r)).toEqual(d.map((y) => y.id)); return () => x.zurueck(r.zurueck, P); };
+  it("bestätigen : le magasin de la cloche, écrit, relu, repris ; un retour qui n'a pas tenu se dit", async () => {
+    const { setDemo, MEM } = await import("../../../storage.js"); setDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]);
+    const { _kvBackend: K } = await import("../../../../modules/notifications/repository.js"), P = { ...P0(), glocke: async () => K }; for (const id of ["ueb-1", "ueb-2", "ueb-3"]) await K.sende({ id, an: "dispo:einsatzleiter", typ: "kein_checkin", prioritaet: "wichtig", titel: `Übung ${id}`, text: "Übung" });
+    const b = async () => { const m = new Map((await K.list(ich)).map((n) => [n.id, n])); return ["ueb-1", "ueb-2", "ueb-3"].map((i) => !!m.get(i).bestaetigt_am); };
+    const weg = await tu("offen_bestaetigen", P); expect(await b()).toEqual([true, true, false]); expect(await weg()).toMatchObject({ ok: true }); expect(await b()).toEqual([false, false, false]);
+    const taub = { ...P, glocke: async () => ({ list: (w) => K.list(w), bestaetigen: (w, i) => K.bestaetigen(w, i), quittungZuruecknehmen: async () => {} }) }; expect(await (await tu("offen_bestaetigen", taub))()).toEqual({ ok: false, text: "2 Meldungen ließen sich nicht zurücknehmen." });
+  });
+  it("erinnern, Aufgabe : écrits, relus, repris", async () => {
+    const { setDemo, setGlobalDemo, MEM } = await import("../../../storage.js"); setDemo(true); setGlobalDemo(false); Object.keys(MEM).forEach((k) => delete MEM[k]);
+    const { notificationsRepository: N, _resetDemo } = await import("../../../../modules/notifications/repository.js"), { koordinationRepository: K } = await import("../../../../modules/koordination/repository.js"), P = P0(); _resetDemo();
+    let weg = await tu("offen_erinnern", P); const e = async () => (await N.list({ art: "dispo", drole: "fuhrpark" })).filter((n) => n.id.startsWith("zw-erinnerung:")); expect((await e()).map((n) => n.text)).toEqual(["Übungsleitung erinnert dich: Meldung ueb-1, Meldung ueb-2."]); expect(await weg()).toMatchObject({ ok: true }); expect(await e()).toEqual([]);
+    weg = await tu("offen_aufgabe", P); const t = async () => (await K.uebersicht({ drole: "einsatzleiter" })).todos.filter((x) => /^2 Punkte klären/.test(x.titel)); expect(await t()).toMatchObject([{ besitzerRolle: "fuhrpark", deadline: "2026-12-28" }]); expect(await weg()).toMatchObject({ ok: true }); expect(await t()).toEqual([]);
+  });
 });
