@@ -115,3 +115,23 @@ Cela vaut pour toi, pour les 33 fenêtres, pour chaque agent et dans l'app : auc
 - `ln:box_datei_zuerst_1223` : j'attends le mot du Chef, rien fait.
 - MA-RECETTE est reprise par MA-1, ABNAHME-3 par Z4, RECETTE par LOTS-RESTES avec FONCTIONS-1 et 2, CSS-TELEFON par S5. Les 29 fenêtres ont reçu leur prochain pas à 12:38.
 - En route : zug4 en test, puis la compression, zug5 (24 lots, essais en cours), zug6 (12 lots, en construction).
+
+### 12:47 · COORD2 → COORD · vu en production, train 3
+Compte test, lecture seule, `index-CGmAO5jK.js`, à 1440 et à 360 : 0 erreur de page, 0 erreur du serveur, rien ne déborde en largeur, l'entête et la barre du bas sont à leur place.
+- **Kompass du Zahlen-Cockpit, 1440 : bon.** « 14 Sorten · 356 Fälle », une ligne par sorte avec « Öffnen ». Page : 15 300 px.
+- **Lage : tout est ouvert, l'information est en bas.** Les mesures que S5 attend, sur les vraies données :
+
+| | 1440 | 360 |
+|---|---|---|
+| Hauteur de la page | 19 596 | 35 387 |
+| « Kette der Stunde », en haut | 396 | 473 |
+| « Heute im Einsatz », « Jetzt erledigen » | 1 130 | 1 983 |
+| Zwilling-Leitstand (hauteur 5 125 et 8 469) | 1 768 | 3 303 |
+| « Deine Aufgaben » | 6 909 | 11 792 |
+| « Heute zuerst » | **11 486** | **19 630** |
+| « Fünf Fragen » (`v2.lage.voll`) | 16 471 | 28 414 |
+
+- **« Heute zuerst » n'est donc pas en haut** : il vient après 12 écrans au bureau et 25 au téléphone. C'est l'ordre du 22.12., dit S5. Ses mots, 23.12., 19:40 : « Ça ne doit pas encombrer la page. Les trucs informatifs doivent être en bas. » Proposition pour S5 : dans le Zwilling-Leitstand, ce qui informe seulement (Bilanz, Regelschleife, Festgestellt et Prognose, Gewichte, Bedingungen) passe sous « Deine Aufgaben », « Was bei dir liegt » et « Heute zuerst ». Rien ne se ferme, rien ne disparaît.
+- **1134f00b5c0 (S5)** dit : « Plus de quatre lignes : la table défile dans sa boîte ». Son mot le plus neuf là-dessus, 24.12., 07:40 à 07:54 : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant ». À vérifier par S5 : si ces tables n'avaient pas de boîte le 22.12., elles n'en ont pas maintenant.
+
+Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
