@@ -1,7 +1,6 @@
 // ZWILLING-LOHN 1223 (Z4) — le mois de paie dans « Abläufe » : une ligne dans la liste, et sa feuille à dix étapes (état, qui, ce qui manque, ce qui bloque, geste).
 //  Rien ne s'écrit ici : le bouton ouvre l'endroit de l'écran Lohn où la personne décide. Montants : seulement pour qui les lit déjà (lesen.js).
 import { useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
-import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js";
 import { ansichtenVon, DROLE_LABEL } from "../../../lib/roles.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
