@@ -12,6 +12,7 @@ import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js"
 import { merkLesen } from "./merken.js";
 import { panneAusAbwesenheit, panneAusFahrzeug, panneAusHaus, gemerktFuer, sofortSicht, sofortGeste } from "./sofort.js";
 import { haeuserAus } from "./sicht.js";
+import { nachtTeilenAn } from "./schalter.js";
 
 const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30rem,calc(100vw - 32px));max-height:min(70vh,36rem);overflow-y:auto;padding:16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh)}
 .zes-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
@@ -70,7 +71,9 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
         // une personne : l'absence est (ou sera d'un instant à l'autre) dans l'état → le plan se joue sur l'état d'avant cette absence, celui de la nuit
         const pr = await (pruefen || (q.vorher ? (p) => R.planPruefenIn(q.vorher, p) : (panne.art === "person" || panne.art === "fahrzeug") && typeof e.ohne === "function" ? (p) => R.planPruefenIn(e.ohne(p), p) : R.planNeuPruefen))(panne, { jetzt: ms }), a = verlaufAkteur() || {};
         // lot 2c : une panne déjà dans l'état quand l'appareil a calculé n'a pas de plan « de la nuit » à comparer
-        const gemerkt = q.panne ? null : gemerktFuer(merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag), panne), stand = (pr && pr.stand) || e.stand;
+        // lot 4a : sans souvenir sur cet appareil, celui que le serveur garde pour ce jour (clé zwilling:nacht_teilen_1224 ; éteinte : null)
+        const eigen = q.panne ? null : merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag);
+        const gemerkt = q.panne ? null : gemerktFuer(eigen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => m.geteiltLesen(panne.tag, { jetzt: ms })).catch(() => null) : null), panne), stand = (pr && pr.stand) || e.stand;
         const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), haus: haeuserAus(stand), abwesenheitDa: !!q.antrag || !!q.panne });
         if (!lebt) return;
         if (!sicht) onZu(); else setLage({ pr, sicht });

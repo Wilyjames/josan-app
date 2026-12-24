@@ -13,7 +13,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
-import { nachtProbeAn, nachtWocheAn, schonAn } from "./schalter.js";
+import { nachtProbeAn, nachtWocheAn, schonAn, nachtTeilenAn } from "./schalter.js";
 import { merkAus, merkLesen, merkSchreiben, umWort, morgenVon } from "./merken.js";
 import { probeSicht, wocheSicht, schonSicht, haeuserAus } from "./sicht.js";
 import { schonSatz } from "./schon.js";
@@ -93,27 +93,34 @@ export function ErsatzplaeneBild({ sicht, merk = null, um = null, jetzt = 0, auf
 /**
  * @param holen   porte de banc : () => Promise<{ probe, stand } | null> (défaut : rechnen.js, chargé à la demande)
  * @param holenWoche  porte de banc du lot 3 : () => Promise<{ woche, stand } | null>
+ * @param teilen  porte de banc du lot 4a : { lesen(tag), schreiben(merk, { schon }) } (défaut : teilen.js, chargé seulement clé allumée)
  * @param darf    porte de banc : le profil voit le Wochenplan (défaut : le lecteur des droits de l'app)
  */
-export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = null, offen = false, holenWoche = null, holenSchon = null, zeigen = null }) {
+export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = null, offen = false, holenWoche = null, holenSchon = null, zeigen = null, teilen = null }) {
   const an = nachtProbeAn() && (darf == null ? !!aktuellerLeser().darf.plan : !!darf);
   const wer = useMemo(() => { const a = verlaufAkteur() || {}; return `${a.drole || ""}|${a.email || a.id || a.name || ""}`; }, []);
   // le souvenir de l'appareil, lu une fois à l'ouverture, avec l'heure de cette ouverture
   const [start] = useState(() => { const ms = jetzt == null ? Date.now() : jetzt; return { ms, merk: an ? merkLesen(wer, morgenVon(ms)) : null }; });
+  const [geteilt, setGeteilt] = useState(null);   // lot 4a : le résultat qu'un autre bureau a déjà calculé
   const [erg, setErg] = useState(null), [auf, setAuf] = useState(offen), [wo, setWo] = useState(null), mitWoche = an && nachtWocheAn(), [sc, setSc] = useState(null), mitSchon = an && schonAn();
   useEffect(() => {
     if (!an) return undefined;
     let lebt = true;
     const los = async () => {
       try {
+        // lot 4a : d'abord ce que le serveur garde (une lecture) : la phrase est là avant le calcul de cet appareil
+        const T = teilen || (nachtTeilenAn() ? await import("./teilen.js").then((m) => ({ lesen: m.geteiltLesen, schreiben: m.geteiltSchreiben })) : null);
+        const schon = T ? await T.lesen(morgenVon(start.ms)).catch(() => null) : null;
+        if (lebt && schon) setGeteilt(schon);
         const f = holen || (await import("./rechnen.js")).probeHolen, r = await f(jetzt == null ? {} : { jetzt });
         if (!lebt || !r || !r.probe || !r.probe.gelesen) return;
-        const um = Date.now(); setErg({ ...r, um }); merkSchreiben(wer, merkAus(r.probe, um));
+        const um = Date.now(), merk = merkAus(r.probe, um); setErg({ ...r, um }); merkSchreiben(wer, merk);
+        if (T) T.schreiben(merk, { schon }).catch(() => {});   // seulement s'il dit autre chose que le résultat partagé
       } catch (e) { console.warn("[nacht-probe] nicht gerechnet", e); }
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [an, wer, holen, jetzt]);
+  }, [an, wer, holen, jetzt, teilen, start.ms]);
   // lot 3 : la semaine part seulement quand demain est à l'écran, de nouveau au repos
   const da = !!erg;
   useEffect(() => {
@@ -138,5 +145,5 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
   const woche = useMemo(() => (wo ? wocheSicht(wo.woche, { name: namenAus(wo.stand), fahrzeug: fahrzeugeAus(wo.stand), haus: haeuserAus(wo.stand) }) : null), [wo]);
   const sicht = useMemo(() => (erg ? probeSicht(erg.probe, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), haus: haeuserAus(erg.stand) }) : null), [erg]);
   if (!an) return null;
-  return <ErsatzplaeneBild sicht={sicht} merk={start.merk} um={erg ? erg.um : null} jetzt={erg ? Math.max(start.ms, erg.um) : start.ms} auf={auf} onAuf={() => setAuf(!auf)} woche={woche} schon={schon} onPlan={onPlan} />;
+  return <ErsatzplaeneBild sicht={sicht} merk={start.merk || geteilt} um={erg ? erg.um : null} jetzt={erg ? Math.max(start.ms, erg.um) : start.ms} auf={auf} onAuf={() => setAuf(!auf)} woche={woche} schon={schon} onPlan={onPlan} />;
 }
