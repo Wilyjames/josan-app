@@ -138,7 +138,7 @@ export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms
   if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
-  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const eilt = gewachsen(messung);   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
+  wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const nachGeste = jetzt < gesteBis && !!tor && tor.liestNach === true; if (nachGeste) gesteBis = 0; const eilt = gewachsen(messung) || nachGeste;   /* JUMEAU-2 24.12 : après un geste de la personne (décision fermée), la mesure part en secondes comme un fait neuf */   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute
   const warte = eilt ? Math.max(SOFORT_RUHE_MS, letzteZeit + SOFORT_ABSTAND_MS - jetzt) : Math.max(0, letzteZeit + MELDEN_MS - jetzt); if (eilt && sofortPlanen(warte, jetzt, planen)) return true;
   if (!zustandBeobachten.geplant) {
     zustandBeobachten.geplant = true;
@@ -161,7 +161,7 @@ export async function zustandJetztMelden() {
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
+export function _zustandZuruecksetzen() { gesteBis = 0; clearTimeout(nachholUhr); nachholUhr = null; letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMELDET_IDS = null; ABGLEICH = null; wacheAus(); BEGONNEN = 0; BEENDET = 0; sofortNr += 1; sofortBis = Infinity; sofortZahl = 0; GEMESSEN = null; MELDUNG = "ruhig"; GEMELDET = false; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -236,6 +236,10 @@ function sofortPlanen(warte, jetzt, planen) {
   planen(() => { if (nr !== sofortNr) return; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }, Math.max(0, Math.min(warte, sofortBis - jetzt)));
   return true;
 }
+/** JUMEAU-2 24.12 — une personne vient de fermer une décision : la mesure qui en sort (sans ce fait) part en secondes, au lieu d'attendre la minute ;
+ *  la porte relit ensuite (nachMelden), la carte quitte donc l'écran tout de suite. Dix secondes pour que la file se recalcule ; sans changement : rien ne part. */
+let gesteBis = 0;
+export function zustandNachGeste({ jetzt = Date.now() } = {}) { gesteBis = jetzt + 10000; }
 /** 24.12 : l'écran sait que toutes les sources sont là : la mesure entière part maintenant, elle n'attend plus le silence. */
 export function messungIstGanz() { if (ABGLEICH !== "laeuft" || !wartend) return; sofortNr += 1; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }
 // 24.12 (COORD2, en production) : refusée, tombée ou sans réponse, la publication laissait « wird gelesen … » pour toujours. La liste montre alors ce que l'appareil a mesuré.

@@ -526,12 +526,13 @@ describe("④ l'Überwachung garde ses tâches, et son tableau filtre la file", 
 //  LA PORTE DU REGISTRE DES DÉCISIONS — JOUÉE POUR DE VRAI.
 // ============================================================
 describe("la décision nommée ferme le fait, et elle se reprend", () => {
-  it("sans motif, la PORTE refuse — pas seulement l'écran", async () => {
-    await expect(koordinationRepository.entscheidungSchliessen({
-      id: ID_EINWEISUNG, grund: "   ", wer: "teamleiter",
-    })).rejects.toThrow(/Grund/);
+  // JUMEAU-2 24.12 (décision relayée par COORD, 12:40 : le motif de « Schließen » est facultatif) — hier : « sans motif, la PORTE refuse ».
+  it("sans motif, la porte ferme quand même : l'acte dit « ohne Angabe », il reste daté et signé", async () => {
+    await koordinationRepository.entscheidungSchliessen({ id: ID_EINWEISUNG, grund: "   ", wer: "teamleiter" });
     const S = await sGet(KOORD_KEY, null);
-    expect((S && S.entscheidungen) || []).toEqual([]);
+    expect(S.entscheidungen).toHaveLength(1);
+    expect(S.entscheidungen[0]).toMatchObject({ id: ID_EINWEISUNG, grund: "ohne Angabe", wer: "teamleiter" });
+    expect(S.entscheidungen[0].zeit).toBeTruthy();
   });
 
   it("avec son motif, le fait quitte la file — et la CAUSE reste écrite", async () => {
