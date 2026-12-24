@@ -31,9 +31,9 @@ describe("les 15 sources pour « Ziel umgekehrt » et « Strategie »", () => {
   });
   it("par Schicht et par domaine ; un domaine sans besoin ne compte pas ; le personnel n'est pas recompté", () => {
     const m = mit();
-    expect(m.je.get("a")).toEqual({ zustand: "bereit", offen: [], blockiert: [] });
-    expect(m.je.get("b")).toEqual({ zustand: "zu_bestaetigen", offen: ["Unterkunft"], blockiert: [] });
-    expect(m.je.get("c")).toEqual({ zustand: "nicht_moeglich", offen: [], blockiert: ["Fahrzeug", "Material"] });
+    expect(m.je.get("a")).toMatchObject({ zustand: "bereit", offen: [], blockiert: [] });
+    expect(m.je.get("b")).toMatchObject({ zustand: "zu_bestaetigen", offen: ["Unterkunft"], blockiert: [] });
+    expect(m.je.get("c")).toMatchObject({ zustand: "nicht_moeglich", offen: [], blockiert: ["Fahrzeug", "Material"] });
     expect(m.je.get("d").zustand).toBe("bereit");
     expect(m.zeilen).toEqual(["Fahrzeug: 2 bereit, 1 nicht möglich (16 Std.)", "Unterkunft: 0 bereit, 1 zu bestätigen", "Material: 1 bereit, 1 nicht möglich (16 Std.)"]);
   });

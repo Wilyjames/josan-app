@@ -14,6 +14,7 @@ export const BITTE = Object.freeze({
   bestaetigung: { kurz: "bst", titel: "An Bestätigung erinnern", text: "Bitte bestätige diese Schichten:", ohne: "Bitte bestätige deine offenen Schichten im Plan." },
   beleg: { kurz: "tank", titel: "Belege anfordern", text: "Bitte schick den fehlenden Tankbeleg.", typ: "tankbeleg_anfordern" },
   nachweis: { kurz: "nw", titel: "Nachweis anfordern", typ: "dokument_anfordern", kopf: "Josan fragt jede Person einzeln, nur nach ihren eigenen Nachweisen. Frist" },
+  einspringen: { kurz: "ein", titel: "Fragen, wer einspringen kann", typ: "verfuegbarkeit_abfragen", kopf: "Josan fragt nur, ob jemand kann. Eingeteilt wird dadurch niemand. Antwort bis" },
 });
 export const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
 const rein = (s) => String(s == null ? "" : s).trim();
@@ -31,15 +32,26 @@ function nachweisDetails(p) {
     text: alle > 1 ? `Bitte schick diese Nachweise. Unter „Profil“ kannst du sie hochladen.\n${zeilen.join("\n")}` : `Bitte schick diesen Nachweis. Unter „Profil“ ${n.length ? "kannst du ihn hochladen" : "siehst du, welcher fehlt, und kannst ihn hochladen"}.` } };
 }
 
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const minutenVon = (iso) => berlinMinuten(String(iso).slice(0, 10), String(iso).slice(11, 16));
+/** Die Antwort muss vor der Schicht da sein : zwei Stunden vorher, spätestens morgen 18 Uhr ; wird es knapp, die halbe Zeit bis zum Beginn. Schon begonnen : null. */
+export function fristEinspringen(beginn, jetztMs) {
+  const jetzt = jetztMs / 60000, start = minutenVon(beginn); if (!(start - jetzt >= 30)) return null;
+  const bis = Math.floor(Math.min(Date.parse(fristVorschlag(jetztMs).iso) / 60000, start - jetzt > 180 ? start - 120 : jetzt + (start - jetzt) / 2)), t = berlinTeile(bis);
+  return { iso: new Date(bis * 60000).toISOString(), text: `${datumDe(t.tag)}, ${t.uhr} Uhr` };
+}
+const einspringenText = (x) => { const tag = String(x.beginn).slice(0, 10); return `Kannst du am ${WT[new Date(`${tag}T12:00:00Z`).getUTCDay()]} ${datumDe(tag)} ab ${String(x.beginn).slice(11, 16)} Uhr in ${rein(x.baustelle)}${x.funktion ? ` als ${rein(x.funktion)}` : ""} einspringen?\nDas ist nur eine Frage. Eingeteilt bist du erst, wenn die Schicht in deinem Plan steht.`; };
+
 /** personen : [{ maId, name, schichten: [{ datum, baustelle }] }] (Nachweis : { maId, name, sachen, mehr }) → une demande par personne ; sans maId : à part, jamais perdue. */
 export function bittenBauen({ art, personen = [], jetztMs }) {
-  const B = BITTE[art], frist = fristVorschlag(jetztMs), heute = berlinTeile(Math.floor(jetztMs / 60000)).tag.replaceAll("-", "");
+  const B = BITTE[art], schicht = art === "einspringen" ? (personen.find((p) => p && p.schicht) || {}).schicht : null, frist = schicht ? fristEinspringen(schicht.beginn, jetztMs) : fristVorschlag(jetztMs), heute = berlinTeile(Math.floor(jetztMs / 60000)).tag.replaceAll("-", "");
+  if (!frist) return { bitten: [], ohneAkte: [], frist: null };
   const ohneAkte = personen.filter((p) => p && !rein(p.maId)).map((p) => rein(p.name));
   const bitten = personen.filter((p) => p && rein(p.maId)).map((p) => {
     const l = [...(p.schichten || [])].sort((a, b) => String(a.datum).localeCompare(String(b.datum))), zeilen = [...new Set(l.map((s) => [datumDe(s.datum), rein(s.baustelle)].filter(Boolean).join(" · ")))];
-    const nw = art === "nachweis" ? nachweisDetails(p) : null, erste = nw ? nw.kennung : l[0] ? String(l[0].datum).slice(0, 10).replaceAll("-", "") : "0";
+    const nw = art === "nachweis" ? nachweisDetails(p) : null, erste = nw ? nw.kennung : schicht ? kurzHash(schicht.key).slice(0, 8) : l[0] ? String(l[0].datum).slice(0, 10).replaceAll("-", "") : "0";
     return { name: rein(p.name), id: `josan-${B.kurz}-${heute}-${erste}-${rein(p.maId).replace(/[^A-Za-z0-9._:-]/g, "")}`.slice(0, 80), typ: B.typ || "erinnerung", frist: frist.iso, an: [`ma:${rein(p.maId)}`],
-      details: nw ? nw.details : { text: zeilen.length ? `${B.text}\n${zeilen.join("\n")}` : B.ohne || B.text } };
+      details: nw ? nw.details : schicht ? { text: einspringenText(schicht), bezug: { schicht: schicht.key, baustelle: rein(schicht.baustelle), datum: String(schicht.beginn).slice(0, 10) } } : { text: zeilen.length ? `${B.text}\n${zeilen.join("\n")}` : B.ohne || B.text } };
   });
   return { bitten, ohneAkte, frist };
 }

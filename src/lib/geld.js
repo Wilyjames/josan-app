@@ -281,8 +281,8 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   const O=opts||{};
   const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
   const reg=(O.rechnreg&&O.rechnreg.rows)||[];
-  const all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);yield;
-  const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
+  let all=(O.planGemerkt?allEinsaetzeGemerkt:allEinsaetze)(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);yield;
+  let valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
   data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
     (we||(we=(O.planGemerkt?weekEinsaetzeGemerkt:weekEinsaetze)(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
@@ -445,7 +445,7 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   // 28.10.2026 · EXT-05b — le Rechnungsabgleich ne lit que l'argent des
   // factures : il s'arrête ici, avant le carburant et le Lohn (le gros du coût).
   // Mêmes `erloes` et `erloesQuellen` que l'appel complet, au centime.
-  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,rechnungen,F,rnOf,gutschriften:gut.liste};
+  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,rechnungen,F,rnOf,gutschriften:gut.liste};if(O.lohnZaehlt&&O.lohnZaehlt.ohneAbwesende)({all,valid}=O.lohnZaehlt.ohneAbwesende({all,valid,erloes,erloesQuellen,sd,ist:istMap,befund:O.befund||null}));   // Z2 24.12 : abwesend und als abwesend bezahlt = kein Einsatz (statistik/abwesendBezahlt1224.js)
   // ------------------------------------------------------------
   //  03.09.2026 (Q23 bis) — LE CARBURANT DE LA SEMAINE SE RÉPARTIT PAR JOUR
   //  DÈS QUE LE JOUR EST CONNU.

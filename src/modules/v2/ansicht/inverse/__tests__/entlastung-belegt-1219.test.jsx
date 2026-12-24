@@ -41,6 +41,10 @@ const KOMPLEMENTE = Object.freeze({
     // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224, AUS : rien de plus au rendu) : les lignes des 15 sources, sur des lignes existantes
     ["{s.mittel && s.mittel.length ? <p className=\"v2e-leise\" data-mittel=\"\">{tt(\"Im Zeitraum, wie geplant\")}: {s.mittel.map((x) => tt(x)).join(\" · \")}</p> : null}{s.nichtGerechnet ? <p className=\"v2e-leise\" data-nicht-gerechnet=\"\">{s.nichtGerechnet.map((x) => `${tt(\"noch nicht gerechnet\")}: ${tt(x)}`).join(\" · \")}</p> : null}", ""],
     ["{z.mittel && z.mittel.length ? <p className=\"v2e-leise\" data-mittel=\"\">{tt(\"Fahrzeug, Unterkunft und Material der Schichten, wie geplant\")}: {z.mittel.map((x) => tt(x)).join(\" · \")}</p> : null}<p className=\"v2e-leise\" data-quellen=\"\">{z.mittel && !z.quellenFehlen.length ? tt(\"Alle Quellen gelesen\") : <>{tt(\"nicht gelesen\")}: {z.quellenFehlen.map((q) => tt(q)).join(\", \") || \"—\"}</>}", "<p className=\"v2e-leise\" data-quellen=\"\">{tt(\"nicht gelesen\")}: {z.quellenFehlen.map((q) => tt(q)).join(\", \") || \"—\"}"],
+    // JUMEAU-3 24.12 (zwilling:ziel_mittel_suche_1224, AUS : les options d'hier, aucune ligne de plus au rendu) : la Langzeitmiete calculée, et véhicule, lit, matériel par variante
+    [' import { echtOptionen } from "./reelWelt.js";', ""],
+    ["useState(() => echtOptionen(ECHT_OPTIONEN).map(", "useState(() => ECHT_OPTIONEN.map("],
+    ["{v.mittel && v.mittel.length ? <span className=\"v2e-leise\" data-variante-mittel=\"\">{tt(\"Mit diesem Team\")}: {v.mittel.map((x) => tt(x)).join(\" · \")}</span> : null}", ""],
     [' import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l\'octet */', ""],
     ["<EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés

@@ -1,0 +1,101 @@
+// JUMEAU-3 · 24.12 — deuxième pas (clé zwilling:ziel_mittel_suche_1224) : véhicule, lit et matériel recalculés avec l'équipe de chaque
+// variante, et la Langzeitmiete calculée par le moteur des véhicules. DONNÉES INVENTÉES. Aucune paie.
+import { describe, it, expect, afterEach } from "vitest";
+import { mittelImHorizont, mittelMitTeam, langzeitmieteRechnen, langzeitmieteEntlastung, zielMittelSucheAn, ZIEL_ALLE_QUELLEN_SCHALTER, ZIEL_MITTEL_SUCHE_SCHALTER, _mittelLeeren } from "../alleQuellen1224.js";
+import { echtOptionen, ECHT_OPTIONEN, OPTION_MIETE } from "../reelWelt.js";
+import { berlinMinuten } from "../../../kern/zeit.js";
+import { _readFromFuerBank } from "../../../../../data/backendFlag.js";
+
+const STAND = { weeks: [{}], sd: { mitarbeiter: [] } };
+const SEG = (tag) => ({ von: berlinMinuten(tag, "20:00"), bis: berlinMinuten(tag, "20:00") + 480 });
+const dom = (z, fehlend = []) => (z ? { zustand: z, fehlend } : null);
+const alle = { Fahrzeuge: "gelesen", "Fahrzeug-Zuordnungen": "gelesen", "Unterkünfte": "gelesen", Material: "gelesen", "Material-Bewegungen": "gelesen" };
+const LESUNG = (q = alle) => ({ quellen: q,
+  eingabe: { bedarfe: [], zuteilungen: [{ ressourceId: "p1", engagementId: "a", segment: SEG("2026-12-28"), rolle: "100" }], ressourcen: [{ typ: "person", id: "p1" }, { typ: "person", id: "p2" }] },
+  welt: { fahrzeug: { fahrzeuge: [{ typ: "fahrzeug", id: "f1" }], belegt: [] } } });
+//  Le faux moteur : la Schicht « b » a un lit de moins dès qu'une personne de plus y est placée ; la Schicht « c » retrouve un véhicule
+//  (à confirmer) dès qu'un véhicule de location est disponible à sa date.
+const gesehen = [];
+const rechnen = (a) => {
+  gesehen.push(a);
+  const mehrB = a.eingabe.zuteilungen.filter((z) => z.engagementId === "b").length, miet = a.welt.fahrzeug.fahrzeuge.filter((f) => f.eigenschaften && f.eigenschaften.extern);
+  const e = (id, tag, d) => ({ engagementId: id, baustelle: `B-${id}`, segment: SEG(tag), minuten: { gefordert: 480 }, domaene: { personal: dom("bereit"), ...d } });
+  return { g: { jeEngagement: [
+    e("a", "2026-12-28", { fahrzeug: dom("bereit"), bett: null, material: dom("bereit") }),
+    e("b", "2026-12-29", { fahrzeug: dom("bereit"), bett: dom(mehrB ? "nicht_moeglich" : "bereit"), material: null }),
+    e("d", "2027-01-11", { fahrzeug: dom("nicht_moeglich", [{ funktion: "fahrer", anzahl: 1 }]), bett: null, material: null }),   // le conducteur manque : une location n'y change rien
+    e("c", "2027-01-10", { fahrzeug: dom(miet.some((f) => f.verfuegbar[0].von <= SEG("2027-01-10").von) ? "zu_bestaetigen" : "nicht_moeglich"), bett: null, material: null }),
+  ] } };
+};
+const an = () => true;
+const mit = (q = alle) => { _mittelLeeren(); gesehen.length = 0; return mittelImHorizont(STAND, "2026-12-24", "2027-01-23", { an, lesen: () => LESUNG(q), rechnen }); };
+afterEach(() => { _readFromFuerBank({}); _mittelLeeren(); });
+
+describe("clé éteinte : rien", () => {
+  it("la deuxième clé ne vaut qu'avec la première ; éteinte : null partout, les options d'hier", () => {
+    expect(zielMittelSucheAn()).toBe(false);
+    _readFromFuerBank({ [ZIEL_MITTEL_SUCHE_SCHALTER]: "an" }); expect(zielMittelSucheAn()).toBe(false);
+    _readFromFuerBank({ [ZIEL_MITTEL_SUCHE_SCHALTER]: "an", [ZIEL_ALLE_QUELLEN_SCHALTER]: "an" }); expect(zielMittelSucheAn()).toBe(true);
+    const m = mit(), aus = { an: () => false, rechnen };
+    expect(mittelMitTeam(m, { abgedeckt: ["a"], zuteilungen: [] }, aus)).toBeNull();
+    expect(langzeitmieteRechnen(m, { ab: "2026-12-31" }, aus)).toBeNull();
+    expect(echtOptionen(ECHT_OPTIONEN, () => false)).toBe(ECHT_OPTIONEN);
+    expect(echtOptionen(ECHT_OPTIONEN, an)).toEqual([...ECHT_OPTIONEN, OPTION_MIETE]);
+  });
+});
+
+describe("véhicule, lit et matériel avec l'équipe de la variante", () => {
+  it("une variante qui ne place personne de plus : pas de nouveau calcul, seulement ses Schichten", () => {
+    const m = mit(); const n = gesehen.length;
+    const r = mittelMitTeam(m, { abgedeckt: ["a"], zuteilungen: [{ ressourceId: "p1", engagementId: "a", segment: SEG("2026-12-28"), rolle: "100" }] }, { an, rechnen });
+    expect(gesehen.length).toBe(n);
+    expect([...r.je.keys()]).toEqual(["a"]); expect(r.zustand).toBe("bereit");
+    expect(r.zeilen).toEqual(["Fahrzeug: 1 bereit", "Material: 1 bereit"]);
+  });
+  it("une personne de plus sur « b » : le moteur la reçoit à son poste, le lit de « b » est rejugé ; un renfort externe est une personne fictive", () => {
+    const m = mit();
+    const v = { abgedeckt: ["a", "b"], zuteilungen: [
+      { ressourceId: "p1", engagementId: "a", segment: SEG("2026-12-28"), rolle: "100" },
+      { ressourceId: "p2", engagementId: "b", segment: SEG("2026-12-29"), rolle: "100" },
+      { ressourceId: "extern:b:200:0", engagementId: "b", segment: SEG("2026-12-29"), rolle: "200" }] };
+    const r = mittelMitTeam(m, v, { an, rechnen });
+    const a2 = gesehen.at(-1);
+    expect(a2.eingabe.zuteilungen.map((z) => z.ressourceId)).toEqual(["p1", "p2", "extern:b:200:0"]);
+    const fremd = a2.eingabe.ressourcen.filter((x) => x.eigenschaften && x.eigenschaften.fiktiv);
+    expect(fremd).toHaveLength(1); expect(fremd[0].id).toBe("extern:b:200:0");
+    expect(fremd[0].eigenschaften.funktionen["200"]).toEqual({ gueltig: [], offen: [SEG("2026-12-29")], abgelaufen: [], gesperrt: [] });
+    expect(m.je.get("b").zustand).toBe("bereit");   // tel que planifié
+    expect(r.je.get("b")).toMatchObject({ zustand: "nicht_moeglich", blockiert: ["Unterkunft"] });   // avec cette équipe
+    expect(r.zeilen).toEqual(["Fahrzeug: 2 bereit", "Unterkunft: 0 bereit, 1 nicht möglich (8 Std.)", "Material: 1 bereit"]);
+    expect([...r.je.keys()]).toEqual(["a", "b"]);
+  });
+  it("un moteur qui lève : null, jamais une page cassée", () => {
+    expect(mittelMitTeam(mit(), { abgedeckt: ["b"], zuteilungen: [{ ressourceId: "p2", engagementId: "b", segment: SEG("2026-12-29"), rolle: "100" }] }, { an, rechnen: () => { throw new Error("kaputt"); } })).toBeNull();
+  });
+});
+
+describe("Langzeitmiete, calculée par le moteur des véhicules", () => {
+  it("un véhicule de location : jamais confirmé, places non mesurées, disponible à partir de sa date", () => {
+    const m = mit();
+    const l = langzeitmieteRechnen(m, { ab: "2026-12-31", anzahl: 2 }, { an, rechnen });
+    const miet = gesehen.at(-1).welt.fahrzeug.fahrzeuge.filter((f) => f.eigenschaften && f.eigenschaften.extern);
+    expect(miet).toHaveLength(2);
+    expect(miet[0]).toMatchObject({ typ: "fahrzeug", verfuegbar: [{ von: berlinMinuten("2026-12-31", "00:00") }], eigenschaften: { extern: true, sitze: null, status: "verfuegbar" } });
+    expect(l).toMatchObject({ minuten: 480, anzahl: 2, ohneFahrer: 1 }); expect(l.schichten.map((x) => x.engagementId)).toEqual(["c"]);
+  });
+  it("trop tard pour la Schicht : 0 Std. ; véhicules non lus : null", () => {
+    expect(langzeitmieteRechnen(mit(), { ab: "2027-01-15" }, { an, rechnen })).toMatchObject({ minuten: 0, schichten: [], ohneFahrer: 1 });
+    expect(langzeitmieteRechnen(mit({ ...alle, Fahrzeuge: "nicht gelesen" }), { ab: "2026-12-31" }, { an, rechnen })).toBeNull();
+  });
+  it("sous l'option : « Prüfhinweis », jamais « Belegt » ; une autre option : null", () => {
+    const m = mit();
+    expect(langzeitmieteEntlastung(m, { id: "E", art: "einstellung", anzahl: 1, verfuegbarAb: "2026-12-31" })).toBeNull();
+    expect(langzeitmieteEntlastung(m, { id: "M", art: "langzeitmiete", anzahl: 1, verfuegbarAb: "2026-12-31" })).toBeNull();   // clé éteinte dans cet essai
+    const M = { id: "M", art: "langzeitmiete", anzahl: 1, verfuegbarAb: "2026-12-31" };
+    const e = langzeitmieteEntlastung(m, M, { an, rechnen });
+    expect(e).toMatchObject({ gelesen: true, belegt: false, minuten: 480, offen: 1 });
+    expect(e.text).toBe("Prüfhinweis: 8 Std. möglich in 1 Schicht, erst prüfen – 1 Mietfahrzeug noch nicht bestätigt; Plätze nicht gemessen");
+    expect(e.schichten).toEqual([{ baustelle: "B-c", von: "10.01.2027 20:00", bis: "11.01.2027 04:00" }]);
+    expect(langzeitmieteEntlastung(m, { ...M, anzahl: 2, verfuegbarAb: "2027-01-15" }, { an, rechnen }).text).toBe("Prüfhinweis: keine Schicht wird durch 2 Mietfahrzeuge möglich; in 1 Schicht fehlt der Fahrer, nicht das Fahrzeug");
+  });
+});

@@ -195,7 +195,7 @@ describe("CÂBLAGE · le panneau, l'assistant et l'hôte", () => {
     expect(P).not.toContain("Die Reihenfolge der Vorschläge, die Entfernungs-Matrix und die Simulation stehen unter dem Plan.");
     for (const a of ["planung.reihenfolge", "planung.matrix", "planung.verantwortung", "planung.verantwortung-schicken", "planung.verantwortung-oeffnen"]) expect(P).toContain(`"${a}"`);
     expect(P).toContain("STRATEGIE_REIHENFOLGE.map");
-    expect(STRATEGIE_REIHENFOLGE.length).toBe(6);
+    expect(STRATEGIE_REIHENFOLGE.length).toBe(7);   // A1 24.12 : « kurze Wege »
   });
   it("le relais part par le livre des ordres (refus dit, trace)", () => {
     expect(P).toContain("auftragAusfuehren(relaisAlsAuftrag(v)");
