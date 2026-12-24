@@ -110,3 +110,5 @@ Images (données inventées), sur la branche de code : `docs/plan-1217/compte4/c
 **Rejoué à l'écran sur la version réunie :** n° 6, 21 (la fenêtre de suppression ; le message final non), 33, 46 au bureau. L'envoi de n° 37 aussi : la personne retenue reste à servir.
 **Toujours prouvé par test seulement :** n° 4, 15, 25, 26, 28, 29, 36, 40, 46 au téléphone ; en partie 7, 12, 19, 20.
 **Observé, pas corrigé :** quand un plan est parti avant les copies d'envoi, le téléphone montre un changement avant l'envoi (transition ; plus vrai dès le premier envoi) ; le refus de supprimer une ligne avec LN ne vient qu'après avoir tapé LÖSCHEN ; l'ordre de la page (panneaux avant la grille) est un ordre écrit du Chef, pas touché.
+
+**24.12., 01:25, C2-UEBUNG :** O5, O6, O7 corrigés (`c4/a1-o567-1224` @ 78c33127d4c). Ouvert, à la page de la ville : le bouton du cas « Neuer Auftrag » (voir prets/A1-WOCHENPLAN.md).

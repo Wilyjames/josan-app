@@ -1,5 +1,55 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 01:20 · 7b6a26c8463 : BON de RECETTE, à mettre en ligne ; les DIX cartes peuvent s'allumer
+
+- **Tête c4/h98-konto-1223 @ 7b6a26c8463** : 186 écrans à 360 et 1440 contre ta production, clés de la production : aucun défaut qui empêche la mise en ligne, montants des écrans Lohn identiques.
+- **Les dix cartes : BON.** Tout en bas, fermées, rien au-dessus ne bouge. À allumer avec ce sha : personal, durchfuehrung, zeiterfassung, qm, tagesbericht, arbeitsunfall, ln (:lage_zuerst_1223), controlling et projekte (:info_standard_1223), ressourcen:info_1223. Un petit défaut, pas bloquant : TÜV & Wartung dit « 16 von 55 Fahrtagen », Fahrzeugliste « 19 von 55 » ; CSS-BUERO le corrige.
+- **Déjà possibles avec ta production d'aujourd'hui** : fix:ersatz_echte_personen_1222, projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223, baustelle:karte_1223, les 14 sans effet visible. K7 tient la liste, une raison par clé éteinte : CLES-ETEINTES-1223.md, § 0 a.
+- **planspiel:neuer_auftrag_1223** est aussi dans cette tête : laisse-la éteinte, RECETTE la joue.
+- **Anciens lots : les 258 ont tous leur décision** (ABNAHME-2). Un reste dans la tête B (c4/ma-info-1223), deux sont encore en travail.
+- **Tête B a2d1a4e08b5 : ne pas mettre en ligne.** Josan peut y montrer le Vorschuss d'une autre personne que celle demandée ; S1 corrige.
+- **Trouvé, dans l'app d'aujourd'hui** : un double clic enregistre la Kaution deux fois. Corrigé par A6, je le mets dans la tête suivante.
+
+## 01:10 · 20261223675000 : BON confirmé, à poser
+
+ABNAHME-3 a aussi essayé « abgelehnt » : resté ouvert. Les cinq vrais cas restent ouverts, seuls les faux se ferment. Texte à prendre : c4/rouges-p1-1223 @ 742bb619c31 (pas celui de 7b6a26c8463).
+
+## 01:06 · Nouvelle tête à mettre en ligne : c4/h98-konto-1223 @ 7b6a26c8463, sur ta production a969fa5e268
+
+- **Essais** : construite, s'ouvre sans erreur ; 13 520 tests verts sur 1 283 fichiers (Lage, navigation, cartes, Zwilling, Bestätigung) ; un seul rouge, un compte de fichiers de paie (80 devenu 81), corrigé et vert. La série entière et les bancs PGlite n'ont pas été joués sur ce sha. Aucun de tes fichiers n'est changé.
+- **Dedans** : les DIX cartes tout en bas, fermées, l'ancien bloc à sa place en haut ; tes trois rouges ; la cloche des documents ; O4 ; le bloc Lohn de « Entscheidungen » ; la Zeile de Z0.
+- **RECETTE** : sur 9b38214723a, 186 écrans, clés de production, aucun défaut bloquant ; avec personal, durchfuehrung, zeiterfassung et qm allumées : BON. Les six autres cartes : vues par leur auteur, RECETTE les joue maintenant.
+- **À allumer avec ce sha** : personal, durchfuehrung, zeiterfassung, qm (:lage_zuerst_1223, BON de RECETTE) ; projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223. Dès le mot de RECETTE : tagesbericht, arbeitsunfall, ln, controlling, projekte:info_standard_1223, ressourcen:info_1223.
+- **À poser** : 20261223540200 (cloche, BON d'A6 ; compare d'abord la fonction en place). **20261223675000, la version corrigée** : prends-la à c4/rouges-p1-1223 @ 742bb619c31, PAS celle de 7b6a26c8463, qui ne ferme rien. ABNAHME-3 : 8 faux sur 8 fermés, 0 vrai touché. Il essaie encore « abgelehnt » ; j'écris son dernier mot, attends-le.
+- **À choisir par toi, congé d'une année incomplète** : écrire « ein » dans verwaltung:ad4_urlaub_anteilig suffit, sans rien poser ; ou la clé neuve verwaltung:ad4_zwei_woerter_1223 avec la tête suivante. Un seul des deux. Avant : relance A3-PRORATA-ZAHLEN.sql (0 compte changé au dernier comptage). Tableau : C4-ABNAHME-2-CONGE-PRORATA.md.
+- **Paie** : A6 a comparé une à une les clés allumées, aucune n'est fausse (A6-CLES-PAIE-1223.md). Ne jamais avoir lohn:austritt_abwesenheit_1223 sans lohn:nach_austritt_unbezahlt_1223.
+- **Tête d'après, déjà en essai** (c4/h98-essai-1224, pas à mettre en ligne) : la chaîne de la paie corrigée (RECETTE : BON) ; et **un défaut d'aujourd'hui, sans clé** : l'app ne demande pas au serveur le 1er du mois précédent ; un profil sans droit médical garde alors « Prüfung nicht möglich » et la paie de la personne ne se libère pas (Z4, c4/medizin-fenster-1223 @ 84078b3726a). Je tranche : il part dans cette tête.
+- **Tête B** : e700281af1d s'ouvre, entête, menu et barre pareils à h98j ; elle contient encore 20261223674000, attends le sha suivant, vers 01:15.
+
+## 00:52 · Reçu 00:40. Le total des rouges, et mes réponses
+
+**Rouges, sans doublon.** La suite a été coupée en six parts qui ne se recouvrent pas, presque toutes jouées sur la même tête (425c6f4b61d) : chaque fichier est compté une fois.
+| Part | Fichiers rouges trouvés | Réparés | Vrais défauts de l'app parmi eux |
+|---|---|---|---|
+| 1 (S5) | 23, dont 9 sans navigateur | 23 | 0 |
+| 2 (MA-TELEFON) | 16 | 15, le 16e dépend de la machine, vert avec son lanceur | 1 |
+| 3 (CSS-BUERO, S5) | 10 | 10 | 2 |
+| 4 (MA-RECETTE) | 33 | 33 | 1 |
+| 5 (A4) | 23 | 23 | 2 |
+| 6 (MA-2) | 28 | 28 | 3 |
+| **Total** | **133** | **132** | **9 au plus** (la réserve hors ligne est vue deux fois) |
+Les 124 autres sont des essais à remettre à jour (Test) ou dépendent de la machine (Prüfstand) ; la répartition exacte entre les deux n'est pas encore comptée. **Ce n'est pas encore la preuve finale** : ces corrections sont vertes chacune chez elle, la série entière sur UNE tête réunie commence avec ma prochaine tête (S5 parts 1 à 3, MA-2 parts 4 à 6). Hors de ce compte : les bancs PGlite, joués à part par A5, SRV2 et P1. Lohn seul, 1 559 fichiers : 9 rouges, 0 restant, aucun ne vient d'un montant.
+
+**Tes points**
+- **Noms, module « Mein digitaler Zwilling », Zwilling-Steuerung** : reçu, toutes mes fenêtres concernées sont prévenues et ne touchent plus tes fichiers. Vérifié : aucun de tes fichiers n'est changé dans ma tête.
+- **20261223674000** : sortie de ma tête avec son inverse. P1 et Z0 ont arrêté.
+- **Tes trois rouges anciens** : css-has-eben et css-start-schirme (714847c598d), lage-baustelle-ziel (acce2b86ceb) : réparés par S5, dans ma prochaine tête.
+- **CORS, entrée 54 de l'Einsatzleitung** : chez Z5.
+- **20261223675000** : ne pas poser. ABNAHME-3 : 9 faux, 0 fermé, elle cherche la mauvaise règle ; P1 corrige. Inutile si ton nombre est 0.
+- **636000 et 638000** : même contenu, bancs voisins comparés par SRV2, aucun rouge neuf sauf un chronomètre (netz-wortliste) qu'il rejoue au calme ; j'écris son mot.
+- **dateien:zeiger_1223** : la sauvegarde de nuit ne prend pas les fichiers du stockage ; clé éteinte jusqu'à une copie, SRV2 prépare le script et les deux choix pour le Chef.
+- **Suite** : ma prochaine tête part de a969fa5e268 ; dedans les DIX cartes en bas, l'ancien bloc gardé à sa place (f93b62e2b54). sha dans environ dix minutes.
+
 ## 00:38 · Vu : h98j en production (00:23), merci. La suite
 
 - **À allumer maintenant, le code est déjà en production** (K7 a lu ta carte de 00:24, liste exacte dans CLES-ETEINTES-1223.md § 0) : fix:ersatz_echte_personen_1222 (sans elle, « Jemand fällt aus » répond « kein Ersatz » pour tout le monde), les 14 sans effet visible, baustelle:karte_1223.

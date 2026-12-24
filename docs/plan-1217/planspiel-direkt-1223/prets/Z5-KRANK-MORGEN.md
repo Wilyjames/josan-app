@@ -43,5 +43,7 @@ Deux touches jusqu'au formulaire, la cloche « kritisch » à l'Einsatzleitung t
 
 **Tout ensemble, sur h99 : `c4/krank-morgen-1223` @ 283e072bd92.**
 
-Reste vu, pas fait : après un refus remis à « offen », le passager garde « Der Fahrer fährt doch ». Une Fahrt effacée : « Heute » nomme encore le conducteur du Wochenplan. La Lage montre « bestätigt » pendant une Absage (S5).
+Après un refus remis à « offen », le passager lit « Fahrer noch offen » : `c4/fix-fahrer-wieder-offen-1223` @ a9b774a53e4 (tests seuls, pas rejoué dans l'app montée).
+Une Fahrt effacée : « Heute » nomme encore le conducteur seulement si le Wochenplan le nomme ; sinon « Keine Mitfahrt eingetragen ». C'est juste, rien à changer.
+Reste vu, pas fait : la Lage montre « bestätigt » pendant une Absage (S5).
 Pas essayé : vraie base, vrai téléphone, push. Dans l'app montée, j'ai envoyé moi-même le signal en direct ; en ligne, ce n'est pas vérifié.

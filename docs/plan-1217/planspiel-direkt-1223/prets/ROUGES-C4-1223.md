@@ -131,3 +131,31 @@ Morceaux 17 à 24 sur 48, joués par S5 sur un arbre d'essai (h98-konto 4494228e
 - `p095-f1-au-fehlt-entsperrt` (ne démarrait pas) : ouvrir l'AU ferme aussi sa cloche ; le banc le vérifie.
 - `cycles-scenes-1219` (2) : version de P1 reprise. `praefixliste` (1) : version de MA-2 reprise.
 - Reste de la part 1 : `blatt-layout` et `ouverture` : deux corrections du mot « Leitwerk » se contredisaient ; 84fbe525a86 n'en garde qu'une.
+
+## Part 3/6 (CSS-BUERO), arrêtée sur ordre : `c4/rouges-3-1223` @ 89d75ee0f87
+Joués : les morceaux 17, 18 et 19 sur 48 (696 fichiers), 5 rouges, tous des bancs dépassés, corrigés. **Pas joués : 20 à 24 sur 48.**
+
+| Banc | Cause | État |
+|---|---|---|
+| `css-start-schirme-1222` | lisait la valeur d'un attribut (« auditmappe.laedt ») comme une classe | corrigé |
+| `francais-sichtbar` | trois lignes connues ont changé d'un mot ; liste refaite par son outil, 3910 → 3897 | corrigé |
+| `keine-quelle-1221` | trois lignes de LAGE KLAR (d898b1f2907) pas reconnues | corrigé |
+| `autopilot-1214-interface` | cherchait `konfigSetzen` à un numéro de ligne fixe | corrigé |
+| `audit-1011-m11-ocr-dev` | `maVorrat()` prend une liste depuis 26548733537 | corrigé |
+
+## P1, grande série UTC finie : 56 parts sur 56 (24.12., 01:30 Berlin)
+**Trouvés 50 fichiers · réparés 47 · restants 3**, mesurés sur `c4/rouges-p1-next-1223` @ 3ea26a76d25 (next-tout b09e61e9e98 réuni). Chaque fichier compte une fois, avec les réparations des autres fenêtres.
+
+Restants :
+- `lauf4/kontrollen`, `lauf4/leser-anker-poser` : relevés calculés, périmés à chaque réunion ; à refaire une seule fois, sur la dernière tête (chaîne LAUF-4, Z2)
+- `parcours-015-1111/garde-p015` : dépend de la machine, rouge aussi en production
+
+La série a tourné sur 507db24decc ; seuls les 50 fichiers rouges ont été rejoués sur la nouvelle tête, pas la série entière.
+
+### Projekte, Projektierung, migrations (bancs de base, hors de la grande série)
+Projekte et Projektierung : 333 fichiers, 3 744 tests, 0 rouge ; leurs 45 bancs de base : verts.
+**Trouvés 9 fichiers · réparés 8 · restant 1**, sur `c4/rouges-p1-1223` @ bef8276ebc1 :
+- cause commune de `pont-projekte`, `ba24-fileindex-dispo`, `dialog-pglite` : les migrations strictes du 21 au 23.12. refusent le monde d'essai « sans » une migration. Réglé à un seul endroit, onze mondes
+- `m3-lv-db-laden` (montants à l'allemande), `regler-messung-1217` (heure de construction du monde), `zwilling-stopp-haelt`, `zwilling-schirm`, `zwilling-direkt` (retour de 20261223213000)
+- restant : `b55-bout-en-bout`, l'Abzug du Lohn répond « kein_recht » depuis 009a8d45492 ; c'est la paie, pour Z4
+- 414 bancs de base comparent « avec » et « sans » : environ un tiers rejoué, la suite tourne

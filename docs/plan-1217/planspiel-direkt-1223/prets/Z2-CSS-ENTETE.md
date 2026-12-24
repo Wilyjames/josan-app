@@ -1,6 +1,6 @@
 # Tête B : quelles règles CSS peuvent atteindre l'entête, les onglets, le menu ou la barre du bas
 
-Fenêtre Z2, compte 4, 24.12.2026. Tête B : `c4/next-tout-1223` @ a258cf61913. Production comparée : `0b56871027a` (h98f).
+Fenêtre Z2, compte 4, 24.12.2026. Tête B : `c4/next-tout-1223` @ 2760e56500f. Production comparée : `9b2b70eddf5` (h98j).
 Ordre du Chef, 23.12., 23:05 : « La partie horizontale ne doit pas être modifiée et encombrée. »
 
 ## 1. Les règles sorties de la tête B
@@ -41,21 +41,18 @@ La force des règles n'a pas changé (`:where()`), donc le contenu des pages res
 
 ## 5. La preuve
 
-Deux constructions, ouvertes en même temps sur le même monde inventé : production `0b56871027a` et tête B `a258cf61913`.
+Mesure refaite à 00:50 contre la production du moment. Deux constructions, ouvertes en même temps sur le même monde inventé : production h98j `9b2b70eddf5` et tête B `2760e56500f`.
 Pour chaque élément de l'entête, de la bande du Ressort, des onglets, du menu et de la barre du bas : sa place, sa taille, tous ses styles et son texte, puis l'image au pixel.
 
 | Écran | Vues | Entête | Bande | Onglets | Menu | Barre du bas |
 |---|---|---|---|---|---|---|
-| Direction, 360 | 16 | pareil | pareil | pareil | pareil, sauf des nombres | pareil, sauf une vue pas finie de charger |
-| Direction, 1440 | 15 | pareil | pareil | pareil | pareil | n'existe pas |
-| Mitarbeiter, 360 | 7 | pareil | n'existe pas | pareil | n'existe pas | pareil, sauf un nombre |
-| Mitarbeiter, 1440 | 8 | pareil | n'existe pas | pareil | pareil, sauf un nombre | n'existe pas |
+| Direction, 360 | 16 | pareil | pareil | pareils ; sur la Lage, plus bas dans la page | pareil, sauf des compteurs pas encore lus | pareil |
+| Direction, 1440 | 15 | pareil | pareil | pareils | pareil | n'existe pas |
+| Mitarbeiter, 360 | 7 | pareil | n'existe pas | pareils | n'existe pas | pareil |
+| Mitarbeiter, 1440 | 8 | pareil | n'existe pas | pareils | pareil | n'existe pas |
 
-Les nombres : ce sont les compteurs (« Disposition 38 / 41 », « Team 1 / 2 »). Ils arrivent quand la lecture finit, donc pas à la même seconde des deux côtés.
-Rejoué avec le Mitarbeiter seul, puis après les mêmes clics du bureau : « Team 1 » dans les deux versions.
-« Bestätigungen 2 / 6 », vu une fois à 360 après la page WhatsApp, n'a pas été rejoué à part.
+Les compteurs du menu arrivent quand la lecture finit, pas à la même seconde des deux côtés. « Bestätigungen 2 / 6 » est rejoué : 6 des deux côtés dès que c'est lu.
 
-Images, production à gauche ou en haut, tête B à droite ou en bas : `z2-entete/chefin-360.png`, `chefin-1440-entete.png`, `chefin-1440-menu.png`, `mitarbeiter-360.png`, `mitarbeiter-1440.png`. Les trois premières sont pareilles au pixel.
-Dans celles du Mitarbeiter, seul le compteur « Team » change dans la barre et le menu.
+Un point de comportement, pas d'aspect : dans l'Unterkunft, l'onglet ouvert vient tout seul dans l'écran s'il était caché à droite (A6, `reiterSichtbar.js`). Ce sont les onglets de la page, pas la bande du Ressort.
 
-La production a avancé depuis (`98ae6366d8c`) : la même mesure sera refaite contre elle, avec la tête B qui la contient.
+Images, production à gauche ou en haut, tête B à droite ou en bas : `z2-entete/chefin-360.png`, `chefin-1440-entete.png`, `chefin-1440-menu.png`, `mitarbeiter-360.png`, `mitarbeiter-1440.png`.

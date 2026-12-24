@@ -69,3 +69,18 @@ UTC : 391 fichiers du domaine visés, 3 070 cas verts, 0 rouge. Quelques fichier
 **Pour le Chef :** le coût du jour (n° 14) additionne une équipe même si un taux manque. Le corriger change un montant : pas touché, une clé et son accord d'abord.
 
 **Captures :** `docs/plan-1217/compte4/captures/a1/` sur la branche de code (lot 1 ; rien de neuf pour le lot 2). **Retour :** revenir au commit d'avant ; les clés éteintes rendent les anciennes listes. Une ligne de matériel déjà enregistrée avec le champ de plus reste lisible par l'ancien code (place ignorée).
+
+## 24.12., 01:25 · C2-UEBUNG, O1 et O4 à O7
+
+O1 et O4 : dans c4/h98-essai-1224. **O5, O6, O7 : `c4/a1-o567-1224` @ 78c33127d4c**, posé sur 9ed1a0987f6, un commit par défaut, aucune clé, aucune migration.
+
+| Point | Avant | Après | Vu |
+|---|---|---|---|
+| O5, ville | « 2 Personen haben … nicht geantwortet. Am meisten offen: 4 Schichten », dont une personne qui a refusé et deux Schichten passées | « 1 Person …, 2 Schichten » ; s'il manque plus de Zusagen que de Schichten, la phrase dit les deux nombres | ville, Chefin, 1440 ; la phrase à deux nombres : par test |
+| O5, app | « Schicht nicht bestätigt », 10 | « Offene Zusagen », 10 | par test seulement, le banc n'avait pas ce fait |
+| O6, ville | « Alle Fahrgemeinschaften passen » avec un TÜV expiré | cas rouge « Fahrzeug gesperrt », avec la raison ; Fahrzeuge non lus : la phrase le dit | par test seulement |
+| O7 | le nom passe sur « Mitarbeiter » | l'en-tête reste au-dessus, dans tous les tableaux à colonne fixe | écran Führerschein, 1440, avant et après mesurés |
+
+Tests : 283 fichiers, 3 589 cas, 0 rouge.
+
+**O1 à 390 px :** la carte se lit, rien ne dépasse. **Un défaut reste :** le grand bouton dit « Nachtrag erfassen » au lieu de « Projekt öffnen ». La page prend le premier geste du projet, car elle ne connaît pas ce cas. À corriger dans la page (`seite/klar.js`, branche c4/seite-1223), pas dans mon code : ajouter `neuer-auftrag` à la liste `SORTE`, et `'neuer-auftrag': ['Projekt öffnen', 'Projekt öffnen']` à `HAND`. La clé `planspiel:neuer_auftrag_1223` reste éteinte jusque-là.

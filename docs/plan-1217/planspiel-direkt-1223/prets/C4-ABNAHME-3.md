@@ -819,3 +819,28 @@ Clés de production, données inventées, filtre 672000 posé pour M1/M2.
 
 ### Nettoyage des faux faits, P1, 20261223675000 @ eeb0e067661 (24.12., 01:55) : PAS BON (sans effet)
 Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type médical d'essai, dont 9 faux. Après la migration : 0 fermé. Elle vise `pflicht_vor_einsatz` ; les faux portent `nachweis_laeuft_ab`. Aucun vrai cas fermé (manquant, expiré, non contrôlé, refusé, corbeille). Chez P1.
+
+## 24.12.2026 · 675000 corrigée (P1, cf0ba69c13e) : BON
+- Vrais faux faits, publiés par l'app d'avant Z0 (Teamleiter), six cas, données inventées. **Avant** : 8 faux (pièce valable), 4 vrais ouverts (fehlt, abgelaufen, ungeprüft, Papierkorb).
+- **Après** : les 8 faux fermés, **aucun vrai fermé** (les 4 restent ouverts). Tous les faits ouverts : 123 → 115, soit exactement les 8.
+- « abgelehnt », second essai : 2 cas, restés ouverts ; 7 faux fermés (123 → 116).
+- Même essai quand la Verwaltung a ouvert l'app d'abord : 8 fermés, son fait « abgelaufen » reste ouvert (169 → 161).
+- Non fait chez moi : le chemin de retour, et deux poses de suite (P1 les a dans son banc).
+- 674000 : annulée par COORD4, essai arrêté, **aucun verdict** sur 8d12b2aede8.
+- « ohne Satz » du Teamleiter sur Lohn (automatisch) : fausse piste. Dix lignes aussi chez la Geschäftsführung et au Lohn.
+
+## 24.12.2026 · faux « fehlt / 0 » page par page, production a969fa5e268 (douze profils, données inventées)
+**Défaut 1 : Projektmanager, Rentabilität (/rentab).** Carburant compté 0,00 € au lieu de « nicht gelesen ».
+- Mêmes chantiers, même moment : Musterstadt 0,00 € chez lui, 10,48 € chez la Geschäftsführung ; Übungstal Tunnel « Kosten 0 € » contre 16 € ; 13 alarmes contre 15.
+- Cause : le serveur ne lui donne pas `state:fuelwk` ; la page compte le vide comme zéro. Kosten, Gewinn, Marge, Prognose suivent.
+- Sa visite n'enregistre rien de faux (seules ses notifications changent). Statistiker reçoit la clé : pas touché.
+- Correction attendue, sans changer un droit : « nicht gelesen » au carburant, et la réserve sous Kosten et Gewinn.
+
+**Défaut 2 : « LN fehlt » écrit dans la file commune pour des LN déjà reçus.**
+- Quand quelqu'un ouvre Leistungsnachweise › Postfach, neuf cas « LN fehlt · Baustelle · n Schichten » (texte « Bestätigte Schichten ohne LN ») entrent dans la file : la LN-Beauftragte passe de 4 à 24 « LN fehlt » sur sa Lage.
+- KW 52, sur l'écran Deckung de la même page : 4 vraiment sans LN, 3 « Prüfung erwartet, gedeckt durch 1 ». Modellingen Hbf : 2 sur 2 sont reçus, et pourtant « LN fehlt ». Les 4 vrais sont comptés deux fois (déjà dans la file).
+- KW 51 (13 Schichten) : l'écran Deckung de cette semaine n'a pas été ouvert ; deux LN de Modellingen vus « Rücklauf liegt zur Prüfung vor ».
+- Cause : `postfachRadarKonstate` (src/modules/zwillingZustand/assistenten.js) garde tout ce qui n'est pas « gedeckt » ou « ausnahme » ; il faut seulement `ln_fehlt`. Déjà dans l'ancienne production.
+
+**Rien de faux trouvé** pour Lohn, QM, Verwaltung, Einsatzleitung, Material, Unterkunft, Kraftstoff, Fuhrpark, Fahrgemeinschaft, Statistiker, Teamleiter. Limite : l'outil compare les phrases « fehlt / 0 / keine » à celles de la Geschäftsführung ; un chiffre faux sans ces mots lui échappe.
+Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'appareil avait déjà lu une fois, le tout premier démarrage n'est pas essayé.

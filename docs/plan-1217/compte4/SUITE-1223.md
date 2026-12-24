@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 10 prêt : Lage, Fahrgemeinschaft, Material et Datencenter en panne (`c4/ma-sachen-lage-1223` @ da5e058c008) | 44 FAIT, 12 MANQUE | libre pour un nouveau lot |
+| MA-3 | lot 11 prêt : fenêtres en panne, Krank, Unterschriften (`c4/ma-sachen-fenster-1223` @ c6736a6237b) | le même lot sur h98 (`c4/h98-ma-sachen-1223`), tests en cours | 53 FAIT, 3 MANQUE (Chef : installation, langue ; vraie base) |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -18,7 +18,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Z1 | « neue anzeigen », « wird geladen » | trois rouges d'ablaeufe-v2 | quatre yeux cliqués dans l'app |
 | Z3 | feuille Ja des Abläufe, chaque bouton | points d'ABNAHME-3 | réserve |
 | Z4 | une seule tête de vitesse `c4/app-start-tete-1223` | premier chargement du Mitarbeiter plus léger | mesures de contrôle |
-| Z5 | six demandes que le serveur refuse au profil (COORD4, 23:29) | refus remis à « offen » : la cloche du passager | réserve |
+| Z5 | fait : six demandes refusées, `c4/fix-verbotene-anfragen-1223` @ 3ddaf9335fd ; refus remis à « offen », a9b774a53e4 | les nombres du menu, tous les profils | réserve |
 | S1 | Schicht de 07:00, nombres de Josan = écran | cinq profils de plus | réserve |
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
