@@ -15,6 +15,44 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { kurzLinkAufloesen, startErlaubt, anfrageUrlLesen, MAX_ANFRAGE } from "./regeln.js";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
@@ -59,7 +97,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 }
 // ---- /s2:cors
 // T23 (12.11.2026) : chaque fonction porte sa version, comme les autres (admin-accounts, konfig, notify…).
-const FUNKTION_VERSION = "kartenlink 2026-12-24.1";
+const FUNKTION_VERSION = "kartenlink 2026-12-24.2";
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
@@ -89,12 +127,12 @@ const behandeln = async (req: Request): Promise<Response> => {
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
     const anon = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!,
-      { auth: { persistSession: false } });
+      { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
     const { data: u, error: uErr } = await anon.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
 
     const dienst = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const admin = dienst ? createClient(Deno.env.get("SUPABASE_URL")!, dienst, { auth: { persistSession: false } }) : null;
+    const admin = dienst ? createClient(Deno.env.get("SUPABASE_URL")!, dienst, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } }) : null;
     const jetzt = Date.now();
     if (!(await drosselErlaubt(admin, u.user.id, "kartenlink", PLAFOND, zaehler, jetzt, FENSTER_MS)))
       return json({ punkt: null, grund: "zu_viele_anfragen" }, 429);
@@ -103,14 +141,14 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Dieselbe Pruefung und dieselbe Absage wie notify (profiles.aktiv) ; ohne Dienst-Schluessel liest das Konto
     // seine eigene Zeile mit seinem JWT. Kein Profil lesbar = keine Berechtigung (geschlossen, nicht offen).
     const leser = admin || createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!,
-      { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } } });
+      { auth: { persistSession: false }, global: { fetch: fetchMitFrist, headers: { Authorization: `Bearer ${jwt}` } } });
     const { data: profil } = await leser.from("profiles").select("id,aktiv").eq("id", u.user.id).maybeSingle();
     if (!profil || profil.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
 
     // Folge-Delta C : Groessengrenze — erst die angesagte Laenge, dann die gelesene.
-    const angesagt = Number(req.headers.get("content-length") || 0);
-    if (angesagt > MAX_ANFRAGE) return json({ punkt: null, grund: "zu_gross" }, 413);
-    const gelesen = anfrageUrlLesen(await req.text().catch(() => ""));
+    const { zuGross, wert } = await koerperLesen(req, MAX_ANFRAGE);
+    if (zuGross) return json({ punkt: null, grund: "zu_gross" }, 413);
+    const gelesen = anfrageUrlLesen(wert === undefined ? "" : JSON.stringify(wert));
     if (gelesen.grund === "zu_gross") return json({ punkt: null, grund: "zu_gross" }, 413);
     const url = gelesen.url || "";
     if (!startErlaubt(url)) return json({ punkt: null, grund: "nicht_erlaubt" }, 400);

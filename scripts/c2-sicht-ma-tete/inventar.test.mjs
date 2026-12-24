@@ -36,6 +36,8 @@ export const MA_APP = Object.freeze([
 // « Was brennt? » montrée tout de suite (fe19296cc4b : liegt.js deux fois). Tous sont dans zwillingAntwort, que Josan n'appelle qu'après un oui de zwillingFragt.
 export const NUR_BUERO = Object.freeze({
   "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1]],
+  // 24.12 (15ee740e5e7, S5) : « Josan macht es » lit les Stammdaten et les Anfragen seulement pour qui tatVon() rend un geste ; Mitarbeiter : toujours null, prouvé plus bas
+  "src/modules/smart/josanTat.js": [['import("../planspiel1215/host/innen.js")', 1], ['import("../anforderungen/anforderungen.js")', 1]],
   // 24.12 (5a57d9559c5, planspiel:vorbereiten_1224, AUS) : prépare la ville au repos ; un compte qui n'est pas dans PLANSPIEL_PROFILE s'arrête après schalter.js, prouvé plus bas
   "src/modules/planspielFassung/vorbereiten/anstoss.js": [['import("../../zwillingNeu/kern/anschluss.js")', 1], ['import("../../zwillingNeu/kern/faelle.js")', 1], ['import("../../planspiel1215/host/fassungRecht1223.js")', 1], ['import("../../planspiel1215/host/schalter.js")', 2], ['import("./stadt.js")', 1], ['import("../direkt/arbeiter/teileVorab.js")', 1], ['import("../../../supabase.js")', 1]],
 });
@@ -92,6 +94,9 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
       expect(zwillingWaermen({ drole })).toBe(undefined);
     }
+    const { tatVon } = await import("../../src/modules/smart/josanTat.js"), sache = { was: "Etwas fehlt", bei: "einsatzleiter" };
+    expect(tatVon(sache, "chefin")).toMatchObject({ art: "relais" });   // contre-épreuve : au bureau, Josan a un geste
+    for (const drole of ["mitarbeiter", "", null, undefined]) for (const e of [sache, { ...sache, bei: "" }, { ...sache, meins: false }]) expect(tatVon(e, drole)).toBe(null);
     const { vorbereiten, _vergessen } = await import("../../src/modules/planspielFassung/vorbereiten/anstoss.js"), { PLANSPIEL_PROFILE } = await import("../../src/modules/planspiel1215/host/schalter.js");
     for (const [profil, soll] of [["mitarbeiter", []], ["chefin", ["liste", "stadt"]]]) {
       const ruf = []; _vergessen();

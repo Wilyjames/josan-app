@@ -31152,8 +31152,8 @@
       "5": "Apprendre le rythme"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:108",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:128",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:595",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
@@ -31173,8 +31173,8 @@
       "5": "Sauter les échéances toujours refusées"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/HeuteReiter.jsx:98",
-      "2": "src/modules/assistent/components/HeuteReiter.jsx:101",
+      "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
+      "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:799",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
@@ -31189,10 +31189,10 @@
    "ereignis": {
     "art": "frist",
     "quoi": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
-    "ou": "src/modules/assistent/components/HeuteReiter.jsx:93"
+    "ou": "src/modules/assistent/components/HeuteReiter.jsx:97"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/HeuteReiter.jsx:93 (heuteLage à l'ouverture de l'onglet)",
+    "heute": "src/modules/assistent/components/HeuteReiter.jsx:97 (heuteLage à l'ouverture de l'onglet)",
     "brancher": "Passer par le serveur (smart.dauerauftrag_server) : cron */15"
    },
    "signal_aus": [],
@@ -31326,7 +31326,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
+      "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:38) ou relance immédiate de la même famille",
       "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
       "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
       "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:74"
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:530"
+    "src/modules/assistent/components/AssistentFrage.jsx:531"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"

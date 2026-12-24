@@ -16,9 +16,9 @@ import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenz
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
-import { mittelImHorizont, echtMitAllem, zustandMitMitteln } from "./alleQuellen1224.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, le calcul d'hier)
+import { mittelImHorizont, echtMitAllem, zustandMitMitteln, zielMittelSucheAn, mittelMitTeam, langzeitmieteRechnen } from "./alleQuellen1224.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, le calcul d'hier)
 import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
-import { plusTage, berlinTeile } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
+import { plusTage, berlinTeile, stundenText } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
 
 /** Délais par défaut des options GF : ceux de l'écran Strategie (strategieWelt.js STANDARD_OPTIONEN, fiche
  *  concept-v2-inverse-1219.md) — affichés comme hypothèses, modifiables par boutons. Location et réorganisation : les
@@ -27,6 +27,10 @@ export const ECHT_OPTIONEN = Object.freeze([
   Object.freeze({ id: "E", art: "einstellung", ab: 42, anzahl: 1, annahme: "Annahme: Suche, Auswahl und Kündigungsfrist dauern 6 Wochen." }),
   Object.freeze({ id: "S", art: "schulung", ab: 14, anzahl: 2, annahme: "Annahme: die Schulung dauert 2 Wochen." }),
 ]);
+/** JUMEAU-3 24.12 (zwilling:ziel_mittel_suche_1224 ; AUS : ECHT_OPTIONEN, comme hier) : la Langzeitmiete entre dans les options, calculée par le
+ *  moteur des véhicules. Délai par défaut : 7 jours, celui de l'Übung (strategieWelt.js) ; il se change sur la carte. */
+export const OPTION_MIETE = Object.freeze({ id: "M", art: "langzeitmiete", ab: 7, anzahl: 1, annahme: "Annahme: das Mietfahrzeug ist ab diesem Tag da. Der Vermieter hat es noch nicht bestätigt." });
+export const echtOptionen = (basis = ECHT_OPTIONEN, an = zielMittelSucheAn) => (an() ? [...basis, OPTION_MIETE] : basis);
 export const NICHT_GELADEN = "nicht gelesen: der Wochenplan ist in dieser Sitzung nicht geladen. Öffne den Wochenplan, dann kommt diese Ansicht von selbst.";
 export const GRUNDLAGE = "Reserve = Personen, die die Funktion im geladenen Plan schon tragen und die der Personal-Richter für diese Nacht zulässt (Qualifikationsregister nicht gelesen).";
 /** Clé AN : la réserve vient du registre et des absences. */
@@ -63,7 +67,9 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
   kosten: v.kosten && v.kosten.text, mehr: v.mehrGegenReferenz && v.mehrGegenReferenz.text, widersteht: liste(v.widersteht).length > 0 } : null);
 
 /** La ligne d'une variante ; avec les 15 sources lues, son état compte aussi véhicule, lit et matériel de ses Schichten. */
-const mitMitteln = (v, m) => { const z = varianteZeile(v); return z && m ? { ...z, zustand: zustandMitMitteln(z.zustand, v.abgedeckt, m) } : z; };
+const mitMitteln = (v, m) => { const z = varianteZeile(v); if (!z || !m) return z;
+  const mt = mittelMitTeam(m, v);   // zwilling:ziel_mittel_suche_1224 (AUS : null, la ligne d'hier) : véhicule, lit, matériel avec l'équipe de CETTE variante
+  return mt ? { ...z, zustand: zustandMitMitteln(z.zustand, v.abgedeckt, mt), mittel: mt.zeilen } : { ...z, zustand: zustandMitMitteln(z.zustand, v.abgedeckt, m) }; };
 
 /**
  * Le jumeau inversé sur la semaine réelle, avec la nuit la plus tendue proposée.
@@ -102,6 +108,17 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
   });
 }
 
+/** La ligne « Langzeitmiete » : ses heures viennent du moteur des véhicules (les Schichten dont le véhicule n'est plus « nicht möglich »), pas de la
+ *  recherche des personnes. Même ordre que strategieVergleich (heures gagnées, puis coût, puis id). */
+function mitMiete(r, mittel, opt) {
+  if (!opt.some((o) => o.art === "langzeitmiete")) return r;
+  const zeilen = r.optionen.map((z) => {
+    const o = z.art === "langzeitmiete" ? opt.find((x) => x.id === z.id) : null, l = o ? langzeitmieteRechnen(mittel, { ab: o.verfuegbarAb, anzahl: o.anzahl }) : null;
+    return l ? { ...z, gewonnenMinuten: l.minuten, text: `${stundenText(l.minuten)} mehr Dienst möglich ab ${o.verfuegbarAb}` } : z;
+  }).sort((a, b) => b.gewonnenMinuten - a.gewonnenMinuten || (a.kosten.betrag ?? Infinity) - (b.kosten.betrag ?? Infinity) || (a.id < b.id ? -1 : 1));
+  return Object.freeze({ ...r, optionen: zeilen });
+}
+
 /**
  * La Strategie 30/90 (8.5) sur le plan réel : mêmes options que l'écran GF, pour la fonction goulot de la semaine.
  * @param o.optionen  [{ id, art, ab (jours), anzahl, annahme }] — défaut ECHT_OPTIONEN
@@ -114,12 +131,13 @@ export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT
   const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const f = txt(funktion) || funktionen[0] || "";
-  const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
-  const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt, suche });
+  const mieteAn = !!mittel && zielMittelSucheAn() && mittel.quellen.Fahrzeuge === "gelesen";   // la Langzeitmiete ne se calcule que sur des véhicules lus
+  const opt = liste(optionen).filter((o) => o.art !== "langzeitmiete" || mieteAn).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
+  const r = mitMiete(strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt, suche }), mittel, opt);
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
     wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle, darf: betraegeDarf }),
     ...(mittel ? { mittel: mittel.zeilen } : {}),
-    ...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? { nichtGerechnet: ["Langzeitmiete (die Fahrzeuge sind gelesen; als Option wird sie noch nicht gerechnet)"] } : {}),
+    ...(mittel && mittel.quellen.Fahrzeuge === "gelesen" && !opt.some((o) => o.art === "langzeitmiete") ? { nichtGerechnet: ["Langzeitmiete (die Fahrzeuge sind gelesen; als Option wird sie noch nicht gerechnet)"] } : {}),
     nichtGelesen: [...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? [] : ["Langzeitmiete (Fahrzeuge nicht gelesen)"]), "Umorganisation (Standorte nicht gelesen)"] });
 }
 

@@ -54,9 +54,9 @@ describe("U7.1 — un seul moteur, plusieurs jeux de poids", () => {
 
   // 01.10.2026 · clause 306 : le barème s'élargit de trois choix (volontaires,
   // expérience, charge partagée). Les quatre d'origine gardent leur clé.
-  it("F2 · les sept stratégies existent et sont nommées", () => {
+  it("F2 · les huit stratégies existent et sont nommées", () => {
     expect(Object.values(STRATEGIE).sort()).toEqual([
-      "ausgewogen", "benutzerdefiniert", "erfahrung", "freiwillige", "guenstig", "last_teilen", "wenigste_aenderungen",
+      "ausgewogen", "benutzerdefiniert", "erfahrung", "freiwillige", "guenstig", "kurze_wege", "last_teilen", "wenigste_aenderungen",
     ]);
     for (const s of Object.values(STRATEGIE))
       expect(STRATEGIE_LABEL[s], `${s} sans libelle`).toBeTruthy();
