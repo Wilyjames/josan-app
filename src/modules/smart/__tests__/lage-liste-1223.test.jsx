@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
-import { BEISPIEL_TEILE, BEISPIEL_JETZT } from "../../zwillingNeu/kern/beispiel.js";
+import { BEISPIEL_TEILE, BEISPIEL_JETZT } from "../../zwillingNeu/kern/beispiel.js"; import { zahlenVon } from "../../zwillingNeu/kern/bestand.js";
 import { bandMa, lageListeMa, bandVon, dimensionenVon, horizonteVon, knopfVon, lageListe, spaeterFuer, zusatzVon } from "../lageListe.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { AUFSCHUB_KEY, spaeter } from "../../../lib/smart/aufschub.js";
@@ -15,6 +15,8 @@ const leer = { ...wasLiegtBei({ profil: "qm", teile: BEISPIEL_TEILE, jetzt }), g
 const ungelesen = { ...wasLiegtBei({ profil: "chefin", teile: BEISPIEL_TEILE, jetzt }), gelesen: false };
 const malen = (l, mehr = {}) => renderToStaticMarkup(<LageNeu liste={l} jetzt={jetzt} name="Erika Beispiel" auftraege={[]} lektionen={[]} oeffnen={() => {}} offen {...mehr} />);   // `offen` : les deux blocs du bas ouverts
 const zu = (l, mehr = {}) => malen(l, { offen: false, ...mehr });
+// 24.12 (COORD4) : un seul nombre partout, les lignes du Kompass ; à côté, ce qu'il ne connaît pas
+const worte = (l) => { const z = zahlenVon(l); return `${z.offen} offen${z.weitere ? ` · ${z.weitere} ${z.weitere === 1 ? "weiterer Punkt" : "weitere Punkte"}` : ""}`; };
 
 describe("la bande d'un écran", () => {
   it("ce qui se règle ici, dans l'ordre de la liste ; trois au plus, le reste compté", () => {
@@ -28,7 +30,7 @@ describe("la bande d'un écran", () => {
     const b = bandVon(liste, "kosten"), html = renderToStaticMarkup(<JosanBand beifahrer={b} kompakt onGehZu={() => {}} />);
     expect(b.saetze.map((x) => x.id)).toEqual([liste.eintraege[0].id]);
     expect(html).toContain("Am dringendsten"); expect(html).toContain(`+${liste.eintraege.length - 1}`); expect(html).not.toContain("Hier ist nichts zu entscheiden");
-    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.eintraege.length, anderswo: liste.eintraege.length });
+    expect(knopfVon(liste, b)).toMatchObject({ gelesen: true, zahl: liste.zeilen.length, anderswo: liste.eintraege.length });
   });
   it("rien nulle part : elle se tait ; pas lu : elle le dit, sans nombre", () => {
     expect(bandVon(leer, "plan").grund).toBe(BEIFAHRER_GRUND.NICHTS);
@@ -38,13 +40,13 @@ describe("la bande d'un écran", () => {
   });
   it("sur la Lage elle se tait, et le bouton J porte le compte de la Lage", () => {
     const b = bandVon(liste, "lage", { stumm: true });
-    expect(b.saetze).toEqual([]); expect(knopfVon(liste, b).zahl).toBe(liste.eintraege.length);
-    expect(malen(liste)).toContain(`${liste.eintraege.length} offen`);
+    expect(b.saetze).toEqual([]); expect(knopfVon(liste, b).zahl).toBe(liste.zeilen.length);
+    expect(malen(liste)).toContain(worte(liste));
   });
   it("les phrases que seul le plan connaît viennent après, jamais deux fois, et ne gonflent aucun nombre", () => {
     const eins = liste.eintraege.find((e) => e.ziel.view === "plan"), zusatz = zusatzVon("plan", { planSaetze: [{ id: "plan|x", text: "Schicht ohne Pause", schwere: "orange" }, { id: eins.id, text: "doppelt" }], lektionen: null });
     const b = bandVon(liste, "plan", { zusatz }), n = liste.eintraege.filter((e) => e.ziel.view === "plan").length;
-    expect(b.weitere).toBe(Math.max(0, n - 3)); expect(b.saetze.length).toBe(Math.min(3, n + 1)); expect(knopfVon(liste, b).zahl).toBe(liste.eintraege.length);
+    expect(b.weitere).toBe(Math.max(0, n - 3)); expect(b.saetze.length).toBe(Math.min(3, n + 1)); expect(knopfVon(liste, b).zahl).toBe(liste.zeilen.length);
     expect(zusatzVon("ln", { planSaetze: [{ id: "plan|x", text: "y" }] })).toEqual([]);
   });
 });
@@ -76,12 +78,12 @@ describe("la Lage", () => {
     const n = []; expect(malen(liste, { alt: (teil) => { n.push(teil); return null; } })).toContain("Alle Zahlen und Ansichten"); expect(n).toEqual(["oben"]);
   });
   it("l'ordre du Chef (19:40) : le salut en une ligne, la Lage qu'il connaît, « Bei dir », la liste fermée, « Mehr zur Lage » fermé ; aucune explication sur la page", () => {
-    const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = liste.eintraege.filter((e) => e.schwere === "rot" || e.dringend).length;
+    const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = zahlenVon(liste, (e) => e.schwere === "rot" || e.dringend).rot;
     const stellen = ["lgn-gruss", "ALT-oben", "Bei dir", "Mehr zur Lage"].map((x) => html.indexOf(x)); expect(stellen).toEqual([...stellen].sort((a, b) => a - b)); expect(stellen[0]).toBeGreaterThan(0);
-    expect(html).toContain(`${liste.eintraege.length} offen · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
-    expect(html.split(`${liste.eintraege.length} offen`)).toHaveLength(2);   // une seule ligne le dit
+    expect(html).toContain(`${worte(liste)} · ${rot} dringend`); expect(html).not.toMatch(/zn-zeile|zn-karte|ALT-rest|Sonst:|Bis:|Mehr dazu|So denkt Josan mit|Deine Aufträge an Josan|Nicht gelesen/);
+    expect(html.split(worte(liste))).toHaveLength(2);   // une seule ligne le dit
     const laedt = zu({ ...liste, laedt: ["Aufgaben"] }), text = (x) => x.replace(/<[^>]+>/g, ""); expect(laedt).toContain("data-laedt"); expect(text(laedt)).toBe(text(zu({ ...liste, laedt: [] })));   // la marque ne change aucun mot, donc aucune hauteur
-    { const k = (liste.karten || liste.eintraege).length, v = liste.vorn.length; if (k > v) expect(malen(liste)).toContain(`${liste.eintraege.length} offen · ${v} von ${k} Zeilen`); expect(html).not.toContain("Zeilen"); }   // ouverte : les mots de Mein digitaler Zwilling
+    { const k = (liste.karten || liste.eintraege).length, v = liste.vorn.length; if (k > v) expect(malen(liste)).toContain(`${worte(liste)} · ${v} von ${k} Karten`); expect(html).not.toContain("Karten"); }   // ouverte : les mots de Mein digitaler Zwilling
     expect(zu(ungelesen)).toContain("wird gelesen"); expect(zu(ungelesen)).not.toMatch(/\d+ offen/);
   });
 });

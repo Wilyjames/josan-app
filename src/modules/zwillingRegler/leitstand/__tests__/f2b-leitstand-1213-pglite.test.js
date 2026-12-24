@@ -64,10 +64,10 @@ let HIER = {};
 
 beforeAll(async () => {
   // le texte d'hier de chaque fonction greffée : l'arbre SANS ce fichier
-  W = await weltAufbauen({ ohne: [MIGRATION] });
+  W = await weltAufbauen({ ohne: [MIGRATION, "20261221900000_planspiel_eingestellt_real.sql"] });   // P1 (24.12) : 900000 change après coup la ligne de f2b:1 (« else 0 » → sa greffe eing:1), que ce banc rejoue et compare à l'octet ; hors des DEUX mondes
   for (const [fn] of GREFFEN) HIER[fn] = await def(fn);
   await W.close();
-  W = await weltAufbauen();
+  W = await weltAufbauen({ ohne: ["20261221900000_planspiel_eingestellt_real.sql"] });
 }, 1200000);
 afterAll(async () => { if (W) await W.close(); });
 

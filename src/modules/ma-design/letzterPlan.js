@@ -28,13 +28,14 @@ export function letzterPlan(konto, jetzt = new Date(), speicher = lager()) {
     if (!k || k.v !== 1 || !konto || k.konto !== String(konto) || isNaN(am) || jetzt - am > TAGE * 864e5) return null;
     const heute = berlinTag(jetzt), gestern = berlinTagPlus(heute, -1), nachts = Number(uhr(jetzt).slice(0, 2)) < 12, ueberMitternacht = (z) => { const m = /(\d+):\d+\D+(\d+):/.exec(z.zeit); return !!m && Number(m[1]) > Number(m[2]); };
     const zeilen = (k.zeilen || []).filter((z) => z.tag >= heute || (nachts && z.tag === gestern && ueberMitternacht(z)));
-    return zeilen.length ? { am, zeilen } : null;
+    return zeilen.length || (k.zeilen || []).length < 14 ? { am, zeilen } : null;   // 24.12 (MA-RECETTE) : gelesen und nichts mehr dabei ist auch eine Antwort
   } catch { return null; }
 }
 /** « Zuletzt gelesen heute 06:12: Mi., 23.12. · 07:00-15:00 · Musterstadt Gbf » (les deux prochaines). */
 export function letzterPlanText(konto, jetzt = new Date(), speicher = lager()) {
   const p = letzterPlan(konto, jetzt, speicher); if (!p) return "";
   const wann = berlinTag(p.am) === berlinTag(jetzt) ? `heute ${uhr(p.am)}` : `${tagWort(p.am)} ${uhr(p.am)}`;
+  if (!p.zeilen.length) return `Zuletzt gelesen ${wann}: keine weitere Schicht. Das kann sich geändert haben.`;
   return `Zuletzt gelesen ${wann}: ` + p.zeilen.slice(0, 2).map((z) => `${tagWort(new Date(z.tag + "T12:00:00Z"))} · ${z.zeit.replace(/\s*-\s*/, " – ")}${z.ort ? " · " + z.ort : ""}`).join("; ") + ". Das kann sich geändert haben.";
 }
 /** Après chaque lecture réussie du plan (jamais en vue empruntée, jamais une lecture tombée). */

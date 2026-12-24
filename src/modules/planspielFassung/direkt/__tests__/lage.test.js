@@ -31,6 +31,11 @@ describe('planspielFassung · direkt · Lage', () => {
     const mit = async (ueb) => je(await (await lageWelt('2026-12-23', { vor: (w) => { const n = w.werte.VERLAUF.ereignisse, x = n.find((e) => e.objekt === 'schicht:1-3'); Object.assign(x, { objekt: 'schicht:1-0', baustelle: ORT1, kw: 'KW 52' }); if (ueb) n.push({ t: x.t, art: 'plan.aenderung_uebertragen', baustelle: ORT1, kw: 'KW 52', text: 'Änderung übertragen' }) } })).rechne())['Niemand eingeteilt']
     expect((await mit(true)).warum).toBe('Person aus der Schicht entfernt. Das war am 22.12.2026, 16:40 Uhr.'); expect((await mit(false)).warum).toMatch(/nicht/)
   })
+  it('ein neuer Auftrag hat keine Frist: der Tag seiner Ankunft zieht ihn nach oben, heute bei „heute“, danach in dieser Woche', async () => {
+    const mit = async (...am) => { schalterLeserSetzen(() => ({ 'planspiel:neuer_auftrag_1223': 'an' })); try { return je(await (await lageWelt('2026-12-23', { vor: (w) => { const F = w.antwort.fakten, i = F.findIndex((x) => x.regel === 'neuer_auftrag'), f = F[i]; F.splice(i, 1, ...am.map((t, n) => ({ ...f, id: `${f.id}${n}`, erste_am: t }))) } })).rechne())['Neuer Auftrag'] } finally { schalterLeserSetzen(null) } }
+    expect(await mit('2026-12-23T06:10:00+01:00')).toMatchObject({ dringend: 2, seit: 'neu seit heute, 06:10 Uhr', bis: 'Keine Frist eingetragen', bisUm: null }); expect(await mit('2026-12-21T09:00:00+01:00')).toMatchObject({ dringend: 3, seit: 'neu seit 21.12.2026, 09:00 Uhr' })
+    expect(await mit('2026-12-21T09:00:00+01:00', '2026-12-23T06:10:00+01:00')).toMatchObject({ dringend: 2, seit: 'neu seit 21.12.2026, 09:00 Uhr, 1 davon seit heute' })
+  })
   it('Stunden ohne LV: die Projektleitung ist dran, und die Geste ist ihre', async () => {
     const l = je(await (await lageWelt()).rechne())['Stunden ohne LV-Position']; expect(l).toMatchObject({ wer: 'Projektleitung', geste: 'Nachtrag erfassen', ziel: { view: 'projekte', bereich: 'nachtrag' }, tun: 'Nachtrag erfassen: Menge und Preis für diese Stunden eintragen' })
   })

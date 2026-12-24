@@ -508,8 +508,9 @@ describe("Tagesbericht · E1 · Ziele", () => {
       else if (/\.(js|jsx)$/.test(e.name)) (PAIE_NAME.test(relPfad(path.join(d, e.name))) ? paie : dateien).push(path.join(d, e.name));   // paie : écartée par le NOM, jamais lue
     } };
     gehen(wurzel);
-    // concordance : la liste ci-dessus est mot pour mot celle de C (d2-alt-spuren.mjs, fichier d'outillage, pas de paie)
-    expect(fs.readFileSync(path.join(process.cwd(), "docs/ablaeufe-1216/dissection/d2-alt-spuren.mjs"), "utf8")).toContain(`export const PAIE_NAME = ${PAIE_NAME.toString()};`);
+    // P1 (24.12) : la concordance mot pour mot avec d2-alt-spuren.mjs tombe : depuis le 22.12 (C2-GARDES-RETRAIT-4) cette garde ne
+    // retient plus aucun fichier par son nom, l'outil de dissection garde sa propre liste. La garde lit donc tout le module, rien n'est écarté.
+    expect(paie).toEqual([]);
     expect(dateien.length).toBeGreaterThan(10);
     const gelesen = vi.spyOn(fs, "readFileSync");   // contre-épreuve : aucun fichier de paie n'est ouvert par cette garde
     // G3 (lernen.js, 20261125230000) importe le détecteur EXISTANT de koordination/logic.js (istWiederkehrend), par
@@ -535,7 +536,7 @@ describe("Tagesbericht · E1 · Ziele", () => {
     const offen = gelesen.mock.calls.map((c) => relPfad(String(c[0]))); gelesen.mockRestore();
     expect(offen.length).toBeGreaterThan(10);
     expect(offen.filter((f) => PAIE_NAME.test(f))).toEqual([]);
-    expect(offen.some((f) => /vertretungQuelle\.js$/.test(f))).toBe(false);
+    expect(offen.some((f) => /vertretungQuelle\.js$/.test(f)), "P1 (24.12) : plus écarté par son nom, donc lu et contrôlé comme les autres").toBe(true);
   });
 
   it("⑩ refus · tables et internes en direct → 42501 ; EXECUTE ; RLS ; aucun droit neuf ; rien dans event_log ni app_state", async () => {

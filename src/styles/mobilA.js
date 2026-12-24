@@ -9,7 +9,7 @@
 //  Bancs : src/__tests__/mobil-a/ (Chromium, l'app vraie en démonstration, au doigt).
 // ============================================================
 
-import { LANG, LANG_TABELLE, LANG_TBL } from "./listenBox1224.js";
+import { LANG, LANG_TABELLE, LANG_TBL, LISTEN_BOX_1224_CSS } from "./listenBox1224.js";
 
 export const MOBIL_A_CSS = `
 /* ===== MOBIL-A · P2-1 — Anträge : « Ablehnen » coupé à 320 px =====
@@ -92,4 +92,4 @@ export const MOBIL_A_CSS = `
  .rk-plus{display:inline-flex;align-items:center;justify-content:center;opacity:.75;position:relative}
  .rk-plus::after{content:"";position:absolute;left:50%;top:50%;width:var(--tap,44px);height:var(--tap,44px);transform:translate(-50%,-50%)}
 }
-`;
+` + LISTEN_BOX_1224_CSS;

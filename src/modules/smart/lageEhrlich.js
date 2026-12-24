@@ -8,7 +8,7 @@ import { nichtAllesGeladen, planTagUngelesen } from "../../lib/planUngelesen.js"
 import { usePlanUngelesen } from "../../lib/planUngelesenHook.js";
 import { useSyncExternalStore } from "react";
 import { eigenesFehltNoch, zustandAbonnieren } from "../zwillingZustand/zustand.js";
-import { ungelesenMarkieren, ungelesenVon } from "../../lib/lesbarErledigt1215.js";
+import { ungelesenMarkieren, ungelesenVon } from "../../lib/lesbarErledigt1215.js"; import { ersteDateiAbonnieren, ersteDateiFehlt } from "../zwillingZustand/ersteDatei1224.js"; import { lesenUnterwegs, useLesenUnterwegs } from "../../lib/lesenUnterwegs.js";
 
 const KETTEN = "state:ketten";
 /** « Jetzt erledigen » : la porte → [son nom dans la liste des non-lues, ses sources]. */
@@ -26,20 +26,33 @@ function erstNochDa(lage, fehlt) {
   return fehlt && k && k.gelesen && leer(k.aufgaben) ? { ...lage, gelesen: false, kompass: { ...k, gelesen: false, laedt: fehlt === "unterwegs" } } : lage || null;
 }
 
+/** 24.12 — ce qui manque encore avant de dire « rien » : la première file du serveur, une première lecture en route, ou la mesure d'ici. */
+export function wasFehlt(lesen = lesenUnterwegs()) {
+  const f = [ersteDateiFehlt(), lesen ? "unterwegs" : false, eigenesFehltNoch()];
+  return f.includes("unterwegs") ? "unterwegs" : f.find(Boolean) || false;
+}
+
 /** Ce que `lageFuer` a rangé, moins les zéros que personne n'a comptés. Tout est lu : le même objet. */
-export function lageEhrlich(roh, { fehlt = eigenesFehltNoch() } = {}) {
+export function lageEhrlich(roh, { fehlt = wasFehlt() } = {}) {
   const lage = erstNochDa(roh, fehlt);
-  if (!lage || !nichtAllesGeladen()) return lage;
-  const aus = { ...lage }, k = lage.kompass, kt = lage.ketten;
+  if (!lage || !(nichtAllesGeladen() || (fehlt && lage.horizontZahlen))) return lage;
+  const aus = { ...lage, unvollstaendig: true }, k = lage.kompass, kt = lage.ketten;
   // La file réunit toutes les sources : vide alors qu'une manque, elle n'est pas « rien d'ouvert ».
   if (k && k.gelesen && leer(k.aufgaben)) { aus.gelesen = false; aus.kompass = { ...k, gelesen: false }; }
+  if (lage.horizontZahlen) aus.horizontZahlen = Object.fromEntries(Object.entries(lage.horizontZahlen).map(([h, n]) => [h, n === 0 ? "–" : n]));
   if (leer(lage.fristKetten)) aus.fristKetten = null;
-  if (kt && kt.gelesen && !kt.laeuft && leer(kt.wartetAufDich) && nichtAllesGeladen(KETTEN)) aus.ketten = { ...kt, gelesen: false, laeuft: null, wartetAufAndere: null };
-  if (Array.isArray(lage.dimensionen)) aus.dimensionen = lage.dimensionen.map((d) => (d && d.zahl === 0 ? { ...d, zahl: null, grund: "Die Quellen dieser Dimension wurden nicht gelesen." } : d));
+  if (kt && kt.gelesen && !kt.laeuft && leer(kt.wartetAufDich) && (fehlt || nichtAllesGeladen(KETTEN))) aus.ketten = { ...kt, gelesen: false, laeuft: null, wartetAufAndere: null };
+  if (Array.isArray(lage.dimensionen)) aus.dimensionen = lage.dimensionen.map((d) => (d && d.zahl === 0 ? { ...d, zahl: null, grund: fehlt === "unterwegs" ? "Die Quellen dieser Dimension werden noch gelesen." : "Die Quellen dieser Dimension wurden nicht gelesen." } : d));
   return aus;
 }
 /** La même, redessinée quand une lecture tombe ou revient. */
-export function useLageEhrlich(lage) { usePlanUngelesen(); const fehlt = useSyncExternalStore(zustandAbonnieren, eigenesFehltNoch, eigenesFehltNoch); return lageEhrlich(lage, { fehlt }); }
+export function useLageEhrlich(lage) { const fehlt = useWasFehlt(); return lageEhrlich(lage, { fehlt }); }
+/** Ce qui manque encore, suivi en direct. */
+export function useWasFehlt() {
+  usePlanUngelesen(); const lesen = useLesenUnterwegs();
+  useSyncExternalStore(zustandAbonnieren, eigenesFehltNoch, eigenesFehltNoch); useSyncExternalStore(ersteDateiAbonnieren, ersteDateiFehlt, ersteDateiFehlt);
+  return wasFehlt(lesen);
+}
 
 /** « Heute im Einsatz » sans semaine : pas créée, ou pas lue ? (`plan: false` = l'écran ne tient aucune semaine d'aujourd'hui.) */
 export const heutePlanUngelesen = (heute, zeit = new Date()) => !!heute && !heute.plan && planTagUngelesen([], zeit);
