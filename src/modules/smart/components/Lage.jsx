@@ -294,7 +294,7 @@ function MorgenAbend({ ma, onGehZu, warnungen = [], offen = null }) {
   const z = m.zuerst;
   const a = z ? z.aufgabe : null;
   const geh = onGehZu && a && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a }) : null;
-  const namen = a ? [a.baustelle, a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
+  const namen = a ? [a.baustelle, sacheVon(a), a.tag ? anzeigeTag(a.tag) : "", a.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean).join(" · ") : "";
   const inhalt = a ? (<>
     <span className={"sx-tun-ic sx-ton-" + (SCHWERE_TON[a.schwere] || "info")}><i className="sx-dot" aria-hidden="true" /></span>
     <span className="sx-tun-text">
@@ -455,7 +455,7 @@ export default function Lage({
                 const ton = SCHWERE_TON[g.schwere] || "info";
                 const e = g.erste;
                 // AUD-D19-G1-015 (04.11.2026) : le jour en TT.MM.JJJJ, plus « 2026-11-03 ».
-                const namen = [...new Set([e.baustelle, e.tag ? anzeigeTag(e.tag) : "", e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
+                const namen = [...new Set([e.baustelle, sacheVon(e), e.tag ? anzeigeTag(e.tag) : "", e.person].map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))].join(" · ");
                 const inhalt = (<>
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { ERSATZ_STELLE, fallTuer, kettenOeffner } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

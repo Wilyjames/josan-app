@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const karte = vi.hoisted(() => ({ m: {} }));
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), schalterAn: (k) => karte.m[k] === "an" }));
 vi.mock("../../modules/planspielFassung/josan/schalter.js", async (o) => ({ ...(await o()), zwillingEinsAn: () => karte.m["josan:zwilling_eins_1223"] === "an" }));
-import { dingVon, fallTuer, wocheVon, zieleOrt, kettenOeffner, ZIELE_STELLE } from "../../modules/smart/fallOeffnen1224.js";
+import { dingVon, fallTuer, wocheVon, zieleOrt, kettenOeffner, sacheVon, ZIELE_STELLE } from "../../modules/smart/fallOeffnen1224.js";
 import { kettenLage, KETTE_KOMPASS_DEFINITIONEN } from "../../lib/ketten/ketteKompass.js";
 const HEUTE = "2026-12-24";
 const FALL = { id: "schicht_offen:21.12-27.12.26_4_3_0", regel: "schicht_offen", sid: "21.12-27.12.26_4_3_0", tag: "2026-12-24", baustelle: "Beispielheim", person: null, text: "Schicht offen", aktion: { view: "plan" } };
@@ -21,6 +21,14 @@ describe("le cas nommé", () => {
   });
   it("la semaine s'écrit comme dans le plan, aussi au Nouvel An", () => {
     expect([wocheVon("2026-12-22"), wocheVon("2026-12-31"), wocheVon("2027-01-04"), wocheVon("")]).toEqual(["21.12-27.12.26", "28.12-03.01.27", "04.01-10.01.27", null]);
+  });
+});
+describe("la ligne dit de quoi elle parle", () => {
+  it("un véhicule, un matériel : son nom ; une Baustelle ou une personne : déjà dite ; dans la phrase : pas deux fois", () => {
+    expect(sacheVon({ text: "TÜV eines Fahrzeugs ist abgelaufen", objekte: ["XX-UE 101"] })).toBe("XX-UE 101");
+    expect(sacheVon({ text: "x", baustelle: "Beispielheim", objekte: ["Beispielheim"] })).toBe("");
+    expect(sacheVon({ text: "Nachbestellen · Handlampe", objekte: ["Handlampe"] })).toBe("");
+    karte.m = {}; expect(sacheVon({ text: "TÜV", objekte: ["XX-UE 101"] })).toBe("");
   });
 });
 describe("les deux boutons sans cas", () => {

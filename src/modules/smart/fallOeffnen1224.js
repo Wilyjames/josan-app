@@ -36,13 +36,36 @@ export function pfadOeffnen(pfad, w = globalThis.window) {
   try { w.history.pushState({ josanOrt: pfad }, "", pfad); w.dispatchEvent(new w.PopStateEvent("popstate", { state: { josanOrt: pfad } })); return true; } catch { return false; }
 }
 
+/** La ligne de « Was jetzt bei dir liegt » qui porte ce cas vient sous les yeux dès qu'elle est là. La personne touche ou roule : on arrête. */
+export function eintragZeigen(id, w = globalThis.window, frist = 10000) {
+  if (!id || !w || !w.document) return () => {};
+  const t0 = Date.now(), gesten = ["wheel", "touchstart", "pointerdown", "keydown"]; let uhr = null;
+  const halt = () => { w.clearInterval(uhr); for (const g of gesten) w.removeEventListener(g, halt, true); };
+  const schritt = () => {
+    if (Date.now() - t0 > frist) { halt(); return; }
+    const z = [...w.document.querySelectorAll("[data-eintrag]")].find((x) => x.getAttribute("data-eintrag") === id); if (!z || !z.getClientRects().length) return;
+    halt(); z.setAttribute("data-suchziel", "an"); w.setTimeout(() => z.removeAttribute("data-suchziel"), 2600); z.scrollIntoView({ block: "center", behavior: "instant" });
+  };
+  for (const g of gesten) w.addEventListener(g, halt, { capture: true, passive: true });
+  uhr = w.setInterval(schritt, 150); return halt;
+}
+
+/** Une ligne sans Baustelle ni personne dit au moins de QUOI elle parle : « XX-UE 101 », « Rottenwarngerät ». Déjà dans la phrase : rien. */
+export function sacheVon(a) {
+  if (!zwillingEinsAn() || !a || txt(a.baustelle) || txt(a.person)) return "";
+  const o = (Array.isArray(a.objekte) ? a.objekte : []).map((x) => txt(x && typeof x === "object" ? x.name : x)).find(Boolean) || "";
+  return o && !txt(a.text).includes(o) ? o : "";
+}
+
 /** La porte de la Lage, pour toutes ses lignes : `fall` nomme le cas ; sans `fall`, ou l'interrupteur éteint, la porte d'avant, à l'identique. */
 export function fallTuer(onGehZu, drole, heute = null) {
   if (!onGehZu) return onGehZu;
   return (z) => {
     if (!z || !z.fall) return onGehZu(z);
     const { fall, ...rest } = z;
-    if (!zwillingEinsAn() || !fall.aktion || !fall.aktion.view || rest.view === "lage") return onGehZu(rest);
+    if (!zwillingEinsAn() || !fall.aktion || !fall.aktion.view) return onGehZu(rest);
+    // l'écran de la chose n'est pas ouvert à ce profil (une étape d'Ablauf) : on resterait sur la Lage. « Mein Überblick » a la ligne, avec son geste.
+    if (rest.view === "lage") { if (!pfadOeffnen("/mein_zwilling")) return onGehZu(rest); eintragZeigen(txt(fall.id)); return undefined; }
     let ding; try { ding = dingVon(fall, drole, heute); } catch { return onGehZu(rest); }
     const woche = wocheVon(fall.tag);
     return hin((ziel) => {
