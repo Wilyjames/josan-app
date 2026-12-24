@@ -661,7 +661,7 @@
  "bugs": [
   "src/modules/maTeamB1/TeamMaB1.jsx:139 — oeffneDirekt pose archiviert: !!(aktiv && aktiv.archiviert) : le fil privé hérite du drapeau d'archivage du fil précédemment ouvert, et non de sa propre Schicht/conversation ; un privé ouvert depuis le Plan (aktiv null) n'est jamais jugé archivé.",
   "src/modules/maHeute/logic.js:221 — fgDerSchicht compare les noms sans exclure le nom blanc (fgOffen l.166 le fait, rev-maheute 2) : un name composé d'espaces matche un fahrer/mitfahrer sans nom, la carte Fahrgemeinschaft de la Schicht peut s'afficher pour une autre voiture.",
-  "src/modules/maDesign2/stunden/Stunden.jsx:307 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
+  "src/modules/maDesign2/stunden/Stunden.jsx:300 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué.",
   "src/modules/maDesign2/stunden/Stunden.jsx:166 — l'effet qui lit state:antraege et state:buero dépend de vwMa.urlaubKonto : relectures inutiles à chaque changement du compte, et aucune relecture après un nouvel Antrag (seul meineN relit, pour MeineMeldungen).",
   "src/modules/maDesign2/stunden/Stunden.jsx:234 — commentaires VW-18 qui renvoient à l.226/l.225 alors que le code est en l.230/l.229 (références périmées).",
   "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:28 — le bouton « Nicht ausführen » n'a aucune garde nurLesen/viewAs dans le composant : en vue empruntée il reste offert si l'hôte monte la carte (le serveur juge auth.uid()).",

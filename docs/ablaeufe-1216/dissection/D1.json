@@ -3579,7 +3579,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
@@ -3641,7 +3641,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -3700,7 +3700,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
@@ -3760,7 +3760,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
@@ -3861,7 +3861,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
@@ -4151,7 +4151,7 @@
     "app.lnGeprueft"
    ],
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1296",
+   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1310",
    "peutAussi": [
     "master",
     "chefin"
@@ -4159,13 +4159,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:403",
+     "ou": "src/modules/ln/managementRepository.js:412",
      "quoi": "ln_akzeptanz_zurueckgenommen",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/ln/managementRepository.js:410",
+     "ou": "src/modules/ln/managementRepository.js:419",
      "quoi": "ln_akzeptanz_zurueck → ma:<id>",
      "devrait": false
     }
@@ -4499,7 +4499,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1215",
+     "ou": "src/modules/ln/managementRepository.js:1229",
      "quoi": "tankbeleg_zugeordnet",
      "devrait": false
     }
@@ -4539,7 +4539,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1267",
+     "ou": "src/modules/ln/managementRepository.js:1281",
      "quoi": "tankbeleg_aufgehoben + grund",
      "devrait": false
     }
@@ -8430,7 +8430,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:732",
+     "ou": "src/modules/projekte/repository.js:733",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -8467,7 +8467,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:736",
+     "ou": "src/modules/projekte/repository.js:737",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -14850,7 +14850,7 @@
      "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
     }
    ],
-   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
+   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:134 — hors part",
    "bouton": "⭐ Team melden (Sakra)",
    "declencheur": "clic",
    "suivants": [
@@ -14972,7 +14972,7 @@
    "appels": [
     "src/modules/abwesenheit/wirkung.js:91",
     "src/modules/abwesenheit/wirkung.js:105",
-    "src/modules/abwesenheit/wirkung.js:301"
+    "src/modules/abwesenheit/wirkung.js:309"
    ],
    "ecrit": [
     {
@@ -15012,8 +15012,8 @@
    "id": "abwesenheit.krankGenehmigtMelden",
    "titre_de": "Genehmigte Krankmeldung melden (Krank im Urlaub, betroffene Schichten)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:303",
-    "src/modules/abwesenheit/wirkung.js:304"
+    "src/modules/abwesenheit/wirkung.js:311",
+    "src/modules/abwesenheit/wirkung.js:312"
    ],
    "ecrit": [
     {
@@ -15056,7 +15056,7 @@
    "id": "abwesenheit.krankZurueckMelden",
    "titre_de": "Zurückgenommene Krankmeldung melden — wieder verfügbar",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:307"
+    "src/modules/abwesenheit/wirkung.js:315"
    ],
    "ecrit": [
     {
@@ -15091,7 +15091,7 @@
    "titre_de": "Urlaubstage aufs Konto zurückbuchen (Storno / Ablehnung nach Genehmigung)",
    "appels": [
     "src/modules/abwesenheit/wirkung.js:192",
-    "src/modules/abwesenheit/wirkung.js:309"
+    "src/modules/abwesenheit/wirkung.js:317"
    ],
    "ecrit": [
     {
@@ -15124,8 +15124,8 @@
    "id": "abwesenheit.entscheidMaBenachrichtigen",
    "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:270",
-    "src/modules/abwesenheit/wirkung.js:325"
+    "src/modules/abwesenheit/wirkung.js:278",
+    "src/modules/abwesenheit/wirkung.js:333"
    ],
    "ecrit": [
     {
@@ -15137,7 +15137,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:322)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:330)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15156,13 +15156,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:270",
+     "ou": "src/modules/abwesenheit/wirkung.js:278",
      "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)",
      "devrait": false
     }
@@ -15175,7 +15175,7 @@
    "appels": [
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:26",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27",
-    "src/modules/abwesenheit/wirkung.js:320"
+    "src/modules/abwesenheit/wirkung.js:328"
    ],
    "ecrit": [
     {
@@ -17045,8 +17045,8 @@
    "id": "maB3.tankBelegSenden",
    "titre_de": "Tankbeleg senden",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:114",
-    "src/modules/maB3/TankBlattBeleg.jsx:118"
+    "src/modules/maB3/TankBlattBeleg.jsx:127",
+    "src/modules/maB3/TankBlattBeleg.jsx:125"
    ],
    "ecrit": [
     {
@@ -17058,7 +17058,7 @@
      "cible": "kraftstoffRepository.belegEinreichen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Tankbeleg senden » (TankBlattBeleg) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Beleg senden",
    "declencheur": "clic",
    "suivants": [
@@ -17089,8 +17089,8 @@
    "id": "maB3.tankBelegNachreichen",
    "titre_de": "Beleg nachreichen",
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:117",
-    "src/modules/maB3/TankBlattBeleg.jsx:114"
+    "src/modules/maB3/TankBlattBeleg.jsx:124",
+    "src/modules/maB3/TankBlattBeleg.jsx:127"
    ],
    "ecrit": [
     {
@@ -17102,7 +17102,7 @@
      "cible": "kraftstoffRepository.belegErgaenzen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:31",
+   "ecran": "Tank · Feuille « Beleg nachreichen » (TankBlattBeleg, modus nachreichen) — src/modules/maB3/TankBlattBeleg.jsx:32",
    "bouton": "Nachreichen",
    "declencheur": "clic",
    "suivants": [
@@ -17621,9 +17621,9 @@
    "appels": [
     "src/modules/maDesign2/plan/planGesten.js:111",
     "src/modules/maDesign2/plan/planGesten.js:113",
-    "src/modules/maDesign2/plan/planGesten.js:118",
+    "src/modules/maDesign2/plan/planGesten.js:117",
     "src/modules/maDesign2/plan/Plan.jsx:713",
-    "src/modules/maDesign2/plan/planGesten.js:120"
+    "src/modules/maDesign2/plan/planGesten.js:119"
    ],
    "ecrit": [
     {
@@ -17652,8 +17652,8 @@
    "id": "maDesign2.sakraTeamMelden",
    "titre_de": "Sakra: Anwesenheit des Teams melden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:132",
-    "src/modules/maDesign2/plan/planGesten.js:135",
+    "src/modules/maDesign2/plan/planGesten.js:131",
+    "src/modules/maDesign2/plan/planGesten.js:134",
     "src/modules/maDesign2/plan/Plan.jsx:728"
    ],
    "ecrit": [
@@ -17688,9 +17688,9 @@
    "id": "maDesign2.lnEntfernen",
    "titre_de": "Leistungsnachweis entfernen",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:156",
-    "src/modules/maDesign2/plan/planGesten.js:158",
-    "src/modules/maDesign2/plan/planGesten.js:161",
+    "src/modules/maDesign2/plan/planGesten.js:155",
+    "src/modules/maDesign2/plan/planGesten.js:157",
+    "src/modules/maDesign2/plan/planGesten.js:160",
     "src/modules/maDesign2/plan/Plan.jsx:759"
    ],
    "ecrit": [
@@ -17715,7 +17715,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:159",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:158",
      "quoi": "ln_entfernt (seulement mois clos)",
      "devrait": false
     },
@@ -17855,7 +17855,7 @@
    "id": "maDesign2.fgIchKomme",
    "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:167",
+    "src/modules/maDesign2/plan/planGesten.js:166",
     "src/modules/maDesign2/plan/Plan.jsx:545"
    ],
    "ecrit": [
@@ -17886,7 +17886,7 @@
    "id": "maDesign2.fgMitfahrtAbsagen",
    "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:175",
+    "src/modules/maDesign2/plan/planGesten.js:174",
     "src/modules/maDesign2/plan/Plan.jsx:546"
    ],
    "ecrit": [
@@ -17919,7 +17919,7 @@
    "id": "maDesign2.fgProblemMelden",
    "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:182",
+    "src/modules/maDesign2/plan/planGesten.js:181",
     "src/modules/maDesign2/plan/Plan.jsx:549"
    ],
    "ecrit": [
@@ -17952,7 +17952,7 @@
    "id": "maDesign2.tagNachmelden",
    "titre_de": "Arbeitstag nachmelden",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:399",
+    "src/modules/maDesign2/stunden/Stunden.jsx:392",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17961,7 +17961,7 @@
      "cible": "state:antraege (submit NACHMELDUNG)"
     }
    ],
-   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:396",
+   "ecran": "Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:389",
    "bouton": "Tag nachmelden",
    "declencheur": "clic",
    "suivants": [
@@ -17978,7 +17978,7 @@
    "id": "maDesign2.zeitReklamieren",
    "titre_de": "Zeiten reklamieren / bestreiten",
    "appels": [
-    "src/modules/maDesign2/stunden/Stunden.jsx:400",
+    "src/modules/maDesign2/stunden/Stunden.jsx:393",
     "src/legacy/App.jsx:19658"
    ],
    "ecrit": [
@@ -17987,7 +17987,7 @@
      "cible": "state:antraege (submit Reklamation)"
     }
    ],
-   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:407",
+   "ecran": "Stunden · Tag-Blatt → Feuille « Reklamieren » — src/modules/maDesign2/stunden/Stunden.jsx:400",
    "bouton": "Reklamieren",
    "declencheur": "clic",
    "suivants": [
@@ -22016,7 +22016,7 @@
      "geste": "bestaetigung.schichtBeantworten",
      "profil": "mitarbeiter",
      "ecran": "SchichtBestaetigung",
-     "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:107) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
+     "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:108) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
      "teile": [
       [
        "bestaetigung.schichtBeantworten"
@@ -22042,7 +22042,7 @@
      "geste": "bestaetigung.wocheBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "GanzeWocheLeiste",
-     "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:142)"
+     "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:143)"
     },
     {
      "geste": "bestaetigung.wochenprojektionNachWoche",
@@ -24080,7 +24080,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:497",
+    "src/modules/bestaetigung/logic.js:499",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -25055,7 +25055,7 @@
   },
   {
    "appels": [
-    "src/modules/maB3/TankBlattBeleg.jsx:160",
+    "src/modules/maB3/TankBlattBeleg.jsx:169",
     "src/modules/maDesign2/stunden/kontoErklaerung.js:85",
     "src/modules/maHeute/checkin.js:19",
     "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28",
@@ -26661,7 +26661,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:459 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:461 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26669,7 +26669,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:198 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
+   "text": "src/modules/bestaetigung/logic.js:200 et src/modules/bestaetigung/components/BestaetigungsStand.jsx:20 — commentaires citant des numéros de ligne périmés d'UnbestaetigtBoard (737, 752)."
   },
   {
    "lot": "bestdurch3",
@@ -27081,7 +27081,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maDesign2/stunden/Stunden.jsx:307 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué."
+   "text": "src/modules/maDesign2/stunden/Stunden.jsx:300 — la tuile Stundenkonto prend la classe verte « g » dès que saldo >= 0, même quand Anträge/Büro n'ont pas été lus (« Nicht gelesen ») : couleur trompeuse alors que le chiffre est masqué."
   },
   {
    "lot": "mab2",

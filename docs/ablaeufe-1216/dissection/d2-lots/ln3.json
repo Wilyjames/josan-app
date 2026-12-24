@@ -480,9 +480,9 @@
     "src/modules/ln/rechnungRepository.js:71"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
-    "src/modules/ln/hooks.js:1143 (rechnungReNachsetzen)",
-    "src/modules/ln/hooks.js:1195 (rechnungManuellZuordnen)"
+    "src/modules/ln/hooks.js:1125 (rechnungBestaetigen)",
+    "src/modules/ln/hooks.js:1148 (rechnungReNachsetzen)",
+    "src/modules/ln/hooks.js:1200 (rechnungManuellZuordnen)"
    ],
    "ecrit": [
     {
@@ -526,7 +526,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1130",
+     "ou": "src/modules/ln/hooks.js:1135",
      "quoi": "« Rechnung bestätigt … RE auf der Baustelle gesetzt ✓ »",
      "devrait": false
     }
@@ -802,7 +802,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1172 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1177 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungVorschlagWiederherstellen"
@@ -814,7 +814,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1178",
+     "ou": "src/modules/ln/hooks.js:1183",
      "quoi": "« Vorschlag abgelehnt — nichts zugeordnet »",
      "devrait": false
     }
@@ -824,7 +824,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagAblehnen",
    "titre_de": "Rechnungs-Vorschlag ablehnen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1172",
+   "fichier_ligne": "src/modules/ln/hooks.js:1177",
    "appels": [
     "src/modules/ln/rechnungRepository.js:336",
     "src/modules/ln/rechnungRepository.js:337"
@@ -837,7 +837,7 @@
    ],
    "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:412",
    "bouton": "« Vorschlag ablehnen » + Grund",
-   "droit": "src/modules/ln/hooks.js:1161 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/hooks.js:1166 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
    "ereignis": {
     "art": "db",
     "was": "Vorschlag 1:1 du rapprochement (rechnungAbgleich, hooks.js:213)",
@@ -861,7 +861,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1172"
+     "pfad": "src/modules/ln/hooks.js:1177"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -869,7 +869,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1182 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1187 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -881,7 +881,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1186",
+     "ou": "src/modules/ln/hooks.js:1191",
      "quoi": "« Vorschlag wiederhergestellt »",
      "devrait": false
     }
@@ -891,7 +891,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagWiederherstellen",
    "titre_de": "Abgelehnten Rechnungs-Vorschlag wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1182",
+   "fichier_ligne": "src/modules/ln/hooks.js:1187",
    "appels": [
     "src/modules/ln/rechnungRepository.js:363",
     "src/modules/ln/rechnungRepository.js:364"
@@ -917,7 +917,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1182"
+      "src/modules/ln/hooks.js:1187"
      ],
      "schwelle": "aucune règle seule : correction humaine, proposition si refusé < 24 h",
      "sichtbar": "Mein Zwilling",
@@ -928,7 +928,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1182"
+     "pfad": "src/modules/ln/hooks.js:1187"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -936,8 +936,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1236 (rechnungImPlanSetzen : plan, lot ln3)",
-    "src/modules/ln/hooks.js:1231 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1241 (rechnungImPlanSetzen : plan, lot ln3)",
+    "src/modules/ln/hooks.js:1236 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -955,7 +955,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1239",
+     "ou": "src/modules/ln/hooks.js:1244",
      "quoi": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
      "devrait": false
     },
@@ -971,7 +971,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungAufheben",
    "titre_de": "Rechnungs-Zuordnung aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1231",
+   "fichier_ligne": "src/modules/ln/hooks.js:1236",
    "appels": [
     "src/modules/ln/rechnungRepository.js:388",
     "src/modules/ln/rechnungRepository.js:389"
@@ -988,7 +988,7 @@
    ],
    "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:489",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/hooks.js:1216 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/hooks.js:1221 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "rapprochement erroné",
@@ -1001,7 +1001,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1231"
+      "src/modules/ln/hooks.js:1236"
      ],
      "schwelle": "Storno de la Rechnung reçu dans le registre",
      "sichtbar": "Verlauf + cloche lnb",
@@ -1012,7 +1012,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1231"
+     "pfad": "src/modules/ln/hooks.js:1236"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -1020,10 +1020,10 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1263 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1304 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1253 (appelant, lot ln2)",
-    "src/modules/ln/hooks.js:1294 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1268 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1309 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1258 (appelant, lot ln2)",
+    "src/modules/ln/hooks.js:1299 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.zahlungseingangSetzen",
@@ -1036,7 +1036,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1274",
+     "ou": "src/modules/ln/hooks.js:1279",
      "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
@@ -1046,7 +1046,7 @@
    "declencheur": "clic",
    "id": "ln.rechnungZeitraumZuordnen",
    "titre_de": "Rechnung per Leistungszeitraum oder A-Nummer zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1253",
+   "fichier_ligne": "src/modules/ln/hooks.js:1258",
    "appels": [
     "src/modules/ln/rechnungRepository.js:287",
     "src/modules/ln/rechnungRepository.js:288"
@@ -1077,7 +1077,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/hooks.js:213 (rechnungAbgleich)",
-      "src/modules/ln/hooks.js:1246 (baustellenImZeitraum)"
+      "src/modules/ln/hooks.js:1251 (baustellenImZeitraum)"
      ],
      "schwelle": "Rechnung portant A-Nummer et période, toutes les Baustellen avec LN accepté",
      "sichtbar": "Verlauf + toast",
@@ -1088,7 +1088,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1253"
+     "pfad": "src/modules/ln/hooks.js:1258"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"

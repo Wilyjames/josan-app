@@ -766,10 +766,10 @@
   {
    "id": "projektierung.schichtAusPlanAnlegen",
    "titre_de": "Schicht aus dem Sicherungsplan im Wochenplan anlegen (Kasten ohne Personal)",
-   "fichier_ligne": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
+   "fichier_ligne": "src/modules/projektierung/components/PlanungAusSipla.jsx:68",
    "appels": [
-    "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
-    "src/modules/projektierung/components/PlanungAusSipla.jsx:71"
+    "src/modules/projektierung/components/PlanungAusSipla.jsx:68",
+    "src/modules/projektierung/components/PlanungAusSipla.jsx:74"
    ],
    "autres_lieux": [
     "src/modules/projektierung/wochenplan.js:405 (schichtAusPlan : mutator pur, refuse date hors Geltung / beispiel / sans droit)"
@@ -796,23 +796,23 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:61",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; garde écran darfSchreiben('plan', drole) src/modules/projektierung/components/PlanungAusSipla.jsx:62",
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:71",
+     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:74",
      "quoi": "kasten_angelegt (quelle projektierung)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:74",
+     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:76",
      "quoi": "anlegen_ok",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
+     "ou": "src/modules/projektierung/components/PlanungAusSipla.jsx:68",
      "quoi": "niemand (Teamleiter, Dispo) wird benachrichtigt, dass eine Schicht ohne Personal entstanden ist",
      "devrait": true
     }
@@ -821,16 +821,16 @@
    "ereignis": {
     "art": "signal",
     "was": "dossier Projektierung geprueft avec un jour de Geltung sans Schicht qui cite le plan (planKontrolle : keine_schicht_im_wochenplan)",
-    "erkannt": "src/modules/projektierung/components/PlanungAusSipla.jsx:53 (planKontrolle au rendu, seulement écran ouvert)",
+    "erkannt": "src/modules/projektierung/components/PlanungAusSipla.jsx:54 (planKontrolle au rendu, seulement écran ouvert)",
     "brancher": "Wächter sur le passage à geprueft (projektierungRepository.speichern) qui calcule planKontrolle et appelle schichtAusPlan pour chaque jour de Geltung"
    },
-   "signal_aus": "Verlauf plan kasten_angelegt (src/modules/projektierung/components/PlanungAusSipla.jsx:71) ; Kasten neuf dans state:weeks ; toast",
+   "signal_aus": "Verlauf plan kasten_angelegt (src/modules/projektierung/components/PlanungAusSipla.jsx:74) ; Kasten neuf dans state:weeks ; toast",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/projektierung/components/PlanungAusSipla.jsx:53 (planKontrolle : soll.geltung, arbeitszeit, schichten)",
+      "src/modules/projektierung/components/PlanungAusSipla.jsx:54 (planKontrolle : soll.geltung, arbeitszeit, schichten)",
       "src/modules/projektierung/wochenplan.js:405 (schichtAusPlan)"
      ],
      "schwelle": "dossier geprueft, Datum dans la Geltung et ≥ heute, aucune Schicht du jour qui cite déjà le plan, Arbeitszeit 1.4 lisible",
@@ -842,11 +842,11 @@
    "stufen": {
     "1": {
      "tut": "Verdikt planKontrolle et « keine Schicht » seulement à l'écran ; Erinnerung du gardien",
-     "pfad": "src/modules/projektierung/components/PlanungAusSipla.jsx:82"
+     "pfad": "src/modules/projektierung/components/PlanungAusSipla.jsx:84"
     },
     "2": {
      "tut": "Vorschlag: Datum proposé (ersterTag) prêt au clic",
-     "pfad": "Regler ohne Wirkung (nicht gelesen) — src/modules/projektierung/components/PlanungAusSipla.jsx:56 propose toujours, quel que soit le niveau"
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — src/modules/projektierung/components/PlanungAusSipla.jsx:57 propose toujours, quel que soit le niveau"
     },
     "3": {
      "tut": "Kasten nach einem Ja anlegen",
@@ -867,10 +867,10 @@
   {
    "id": "projektierung.positionenAnlegen",
    "titre_de": "Offene Positionen laut Sicherungsplan im Wochenplan anlegen (Zeilen ohne Namen)",
-   "fichier_ligne": "src/modules/projektierung/components/BesetzungVorschlag.jsx:59",
+   "fichier_ligne": "src/modules/projektierung/components/BesetzungVorschlag.jsx:60",
    "appels": [
-    "src/modules/projektierung/components/BesetzungVorschlag.jsx:59",
-    "src/modules/projektierung/components/BesetzungVorschlag.jsx:61"
+    "src/modules/projektierung/components/BesetzungVorschlag.jsx:60",
+    "src/modules/projektierung/components/BesetzungVorschlag.jsx:64"
    ],
    "autres_lieux": [
     "src/modules/projektierung/besetzungVorschlag.js:105 (positionenAnlegen : refuse une date passée)"
@@ -885,7 +885,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:802), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:804), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -898,13 +898,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/projektierung/components/BesetzungVorschlag.jsx:61",
+     "ou": "src/modules/projektierung/components/BesetzungVorschlag.jsx:64",
      "quoi": "schicht_geaendert avec positionen",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/BesetzungVorschlag.jsx:64",
+     "ou": "src/modules/projektierung/components/BesetzungVorschlag.jsx:66",
      "quoi": "N offene Positionen angelegt",
      "devrait": false
     },
@@ -919,17 +919,17 @@
    "ereignis": {
     "art": "signal",
     "was": "verdict besetzungAbgleich abweichung / nicht_besetzt avec fehlt > 0 pour une Schicht qui cite un plan geprueft",
-    "erkannt": "src/modules/projektierung/components/BesetzungVorschlag.jsx:45 (fehlendePositionen au rendu)",
+    "erkannt": "src/modules/projektierung/components/BesetzungVorschlag.jsx:46 (fehlendePositionen au rendu)",
     "brancher": "Wächter qui lit abgleichStand (verdict partagé) et déclenche positionenAnlegen"
    },
-   "signal_aus": "Verlauf plan schicht_geaendert (src/modules/projektierung/components/BesetzungVorschlag.jsx:61) ; lignes ouvertes dans state:weeks ; toast",
+   "signal_aus": "Verlauf plan schicht_geaendert (src/modules/projektierung/components/BesetzungVorschlag.jsx:64) ; lignes ouvertes dans state:weeks ; toast",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/besetzungAbgleich.js:168 (verdict + Meldungen)",
-      "src/modules/projektierung/components/BesetzungVorschlag.jsx:45 (fehlendePositionen)"
+      "src/modules/projektierung/components/BesetzungVorschlag.jsx:46 (fehlendePositionen)"
      ],
      "schwelle": "fehlt > 0, date ≥ heute (besetzungVorschlag.js:105), plan geprueft, aucune ligne ouverte déjà posée (anlegen > 0)",
      "sichtbar": "lignes « offen » dans le Wochenplan + Verlauf plan + cloche Dispo (besetzungMeldungen)",
@@ -940,11 +940,11 @@
    "stufen": {
     "1": {
      "tut": "« Laut Sicherungsplan fehlen … » à l'écran Abgleich ; KastenSipla et HeuteZuTun montrent le même verdict",
-     "pfad": "src/modules/projektierung/components/BesetzungVorschlag.jsx:71"
+     "pfad": "src/modules/projektierung/components/BesetzungVorschlag.jsx:73"
     },
     "2": {
      "tut": "Vorschlag de noms (besetzungVorschlag) affiché sur demande",
-     "pfad": "Regler ohne Wirkung (nicht gelesen) — src/modules/projektierung/components/BesetzungVorschlag.jsx:46 indépendant du niveau"
+     "pfad": "Regler ohne Wirkung (nicht gelesen) — src/modules/projektierung/components/BesetzungVorschlag.jsx:47 indépendant du niveau"
     },
     "3": {
      "tut": "Positionen nach einem Ja anlegen",
@@ -982,12 +982,12 @@
    "ereignis": {
     "art": "signal",
     "was": "dossier geprueft sans Schicht au Wochenplan (keine_schicht_im_wochenplan)",
-    "erkannt": "src/modules/projektierung/components/PlanungAusSipla.jsx:53",
+    "erkannt": "src/modules/projektierung/components/PlanungAusSipla.jsx:54",
     "brancher": "écoute du passage à geprueft côté repository"
    },
    "endSignal": {
     "was": "Kasten angelegt (Verlauf plan kasten_angelegt)",
-    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:71",
+    "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:74",
     "soll": "cloche au Teamleiter : Schicht sans personnel"
    },
    "weiter_ausloesung": [
@@ -1020,12 +1020,12 @@
    "ereignis": {
     "art": "signal",
     "was": "verdict abweichung / nicht_besetzt (fehlt > 0)",
-    "erkannt": "src/modules/projektierung/components/BesetzungVorschlag.jsx:45",
+    "erkannt": "src/modules/projektierung/components/BesetzungVorschlag.jsx:46",
     "brancher": "Wächter sur abgleichStand"
    },
    "endSignal": {
     "was": "lignes ouvertes posées (Verlauf plan schicht_geaendert)",
-    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:61",
+    "beleg": "src/modules/projektierung/components/BesetzungVorschlag.jsx:64",
     "soll": "cloche dispo:* au geste (besetzungMeldungen besetzungAbgleich.js:167)"
    },
    "weiter_ausloesung": [],
@@ -1112,11 +1112,11 @@
   },
   {
    "was": "Schicht/Positionen seulement avec droit plan (darfSchreiben)",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:61"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:62"
   },
   {
    "was": "un exemple (beispiel) n'écrit jamais au Wochenplan ni au registre",
-   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:122"
+   "beleg": "src/modules/projektierung/components/PlanungAusSipla.jsx:124"
   },
   {
    "was": "Abschnitt 1 / Lf / Lageplan : rien n'est gardé hors dossier (outils libres), dossier archivé verrouillé",
@@ -1148,7 +1148,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:571-510)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [

@@ -1435,7 +1435,7 @@
           "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
         }
       ],
-      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
+      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:134 — hors part",
       "bouton": "⭐ Team melden (Sakra)",
       "declencheur": "clic",
       "suivants": [
@@ -1471,7 +1471,7 @@
           "geste": "bestaetigung.schichtBeantworten",
           "profil": "mitarbeiter",
           "ecran": "SchichtBestaetigung",
-          "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:107) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
+          "frist": "bis Schichtende (selbstAntwortErlaubt, src/modules/bestaetigung/logic.js:108) ; Deadline 24 h nach Versand (src/modules/bestaetigung/rueck.js:27)",
           "teile": [
             [
               "bestaetigung.schichtBeantworten"
@@ -1496,7 +1496,7 @@
           "geste": "bestaetigung.wocheBestaetigen",
           "profil": "mitarbeiter",
           "ecran": "GanzeWocheLeiste",
-          "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:142)"
+          "frist": "nur noch nicht beendete Schichten (rueckwirkendeFaellige, src/modules/bestaetigung/logic.js:143)"
         }
       ],
       "weiter": [
@@ -1744,7 +1744,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:497",
+        "src/modules/bestaetigung/logic.js:499",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"

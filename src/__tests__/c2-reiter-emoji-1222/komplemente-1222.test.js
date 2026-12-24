@@ -141,7 +141,7 @@ describe("⑤ hotfix h93c (AU-8.2) : la 2e liste fermée, six compléments d'App
     if (b === null) return;
     expect(ohneReiterEmoji(vorParcours(p, siebte), p) === b).toBe(false);
     expect(ohneReiterEmoji(vorParcours(p, `${t}// neu\n`), p) === b).toBe(false);
-  });
+  }, 90_000);   // 24.12. : six passages sur tout App.jsx, 34 s sur une machine chargée
   it("contre-épreuves : un complément en double, cinq sur six, un complément réécrit → lève", () => {
     expect(() => ohneAu82(`${t}\n${L[3][0]}\n`, p)).toThrow(/complément inconnu du hotfix h93c/);
     for (const [neu, alt] of L) expect(() => ohneAu82(t.replace(neu, () => alt), p), neu.slice(0, 40)).toThrow(/complément inconnu du hotfix h93c/);

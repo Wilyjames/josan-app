@@ -13,7 +13,7 @@
 //  La Meldung de chaque Behinderung (décision ③) part APRÈS l'accord du serveur, d'après ce que le
 //  serveur dit NOUVEAU (`neue_behinderungen`), avec un id fixe : un rejeu ne sonne pas deux fois.
 // ============================================================
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { OHNE_NETZ_TEXT, eintragFehler, behinderungMeldung } from "./logic.js"; import { vorabRuf, REGEL } from "../../lib/refusVorab1218.js";
 
@@ -27,7 +27,7 @@ async function rpc(name, args) {
   catch (e) { if (istNetzAusfall(e)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true }); throw e; }
   const { data, error } = res || {};
   if (error) {
-    if (istNetzAusfall(error)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
+    if (istNetzAusfall(error) || rpcPanne(res)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
     throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
   }
   return data;
@@ -83,7 +83,7 @@ export const bautagebuchRepository = Object.freeze({
     } catch (e) {
       if (!e || !e.ohneNetz) throw e;
       schreibenLager(AUSSTEHEND_LAGER, [...alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortK)), x]);
-      return { gespeichert: false, wartet: true };
+      wacheStarten(); return { gespeichert: false, wartet: true };
     }
   },
   /** Le rejeu : chaque brouillon part ; sans réseau on s'arrête ; un refus passe « abgelehnt ». */

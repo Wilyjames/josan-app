@@ -17,7 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling }
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
 import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
-import { maVon } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
+import { maVon, gehoertPerson } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
@@ -205,8 +205,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const maIdOf = (n, id) => { const m = maVon(sd, n, id); return (m && m.id) || null; };
 
   if (!week) return null;
-  const alleVon = (name) => weekEinsaetze(week)
-    .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, name));   // n°320
+  const alleVon = (name, maId) => weekEinsaetze(week)
+    .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gehoertPerson(e, { name, maId }));   // n°320
   // §3.4 — après la fin de la Schicht, le Mitarbeiter ne peut plus répondre :
   // ce qu'on inscrit alors, on l'inscrit À SA PLACE. Motif obligatoire.
   const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && jetzt > en; };
@@ -377,15 +377,15 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  des Schichten différentes. Elle est jetée dès que la chaîne complète a
   //  réussi : une transcription vraiment neuve en reçoit une autre.
   // ------------------------------------------------------------
-  const erfasse = async (name, umfang, antwort, schichtKey) => {
+  const erfasse = async (name, umfang, antwort, schichtKey, maId) => {
     if (busy) return;
-    const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort });   // revue 11.11 (D1, sendeSchluessel.js) : la réponse fait partie de l'envoi — ✓ refusé puis ✕ n'écrit plus « bestätigt »
-    OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort })); if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());   // M10-B1 (04.12) : ✓ échoué → ✕ → ✓ reprenait le PREMIER retour (sauté, Schicht rouge) ; la réponse opposée perd sa clef (même ligne : les bancs citent les lignes du board)
+    const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, maId, umfang, schichtKey, antwort });   // revue 11.11 (D1, sendeSchluessel.js) : la réponse fait partie de l'envoi — ✓ refusé puis ✕ n'écrit plus « bestätigt »
+    OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, maId, umfang, schichtKey, antwort })); if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());   // M10-B1 (04.12) : ✓ échoué → ✕ → ✓ reprenait le PREMIER retour (sauté, Schicht rouge) ; la réponse opposée perd sa clef (même ligne : les bancs citent les lignes du board)
     setBusy(true);
     try {
       const rueckmeldung = {
         ...neueRueckmeldung({
-          tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
+          tag: week.tag, name, maId, umfang, schichtKey: schichtKey || null, antwort,
           // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
           // pour un refus — il dit pourquoi c'est inscrit après coup.
           grund: grund.trim() || null, quelle, erfasstVon: wer }),
@@ -421,7 +421,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung, nachConf2: true });   // LOHN 18.11 ticket M3 (b) : sous bestaetigung:erfassen_nach_conf2_1118 (AUS), conf2 d'abord
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
         week, drole, schreibRechte, id: (erfasst && erfasst.id) || rueckmeldung.id,
-        entschiedenVon: wer, maId: maIdOf(name) });
+        entschiedenVon: wer, maId: maIdOf(name, maId) });
       // 12.10.2026 — sur UNE Schicht, le panneau reste ouvert : la ligne passe
       // au vert sous les yeux de celui qui vient de cliquer, et les suivantes
       // attendent avec le même motif. Il se ferme sur « Ganze Woche ».
@@ -467,7 +467,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     setBusy(true);
     try {
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
-        week, drole, schreibRechte, id: r.id, entschiedenVon: wer, maId: maIdOf(r.name) });
+        week, drole, schreibRechte, id: r.id, entschiedenVon: wer, maId: maIdOf(r.name, r.maId) });
       if (res) {
         await projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
@@ -702,7 +702,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             // §3.4 — le motif n'est obligatoire QUE pour ce qui est déjà
             // passé : sur une Schicht à venir le MA peut encore répondre
             // lui-même, personne n'écrit à sa place.
-            const wocheRueck = alleVon(z.name).some(vergangen);
+            const wocheRueck = alleVon(z.name, z.maId).some(vergangen);
             const fehltGrund = !grund.trim();
             // Un REFUS, lui, exige toujours le motif — passé ou à venir.
             // L'Einsatzleitung transcrit ce qu'elle vient d'entendre, et
@@ -738,14 +738,14 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                     l'écran affiche déjà au-dessus de la rangée. */}
                 <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
                   title={(wocheRueck && fehltGrund) ? tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.") : ""}
-                  onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
+                  onClick={() => erfasse(z.name, "woche", "bestaetigt", null, z.maId)}>
                   ✓ {tt("Ganze Woche bestätigt")}</button>
                 <button className="bst-nein solid" disabled={sperrtAblehnen}
                   title={fehltGrund ? tt("Grund angeben") : ""}
-                  onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
+                  onClick={() => erfasse(z.name, "woche", "abgelehnt", null, z.maId)}>
                   ✕ {tt("Ganze Woche abgelehnt")}</button>
-              </div><ImpaktVorschau geste="bestaetigung" einsaetze={alleVon(z.name).filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st === "offen")} />{/* Z1 5b (13.12) : aperçu d'impact de la Rückmeldung — clé zwilling:modul_band_1213 (AUS : rien) */}
-              {alleVon(z.name).map((e) => {
+              </div><ImpaktVorschau geste="bestaetigung" einsaetze={alleVon(z.name, z.maId).filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st === "offen")} />{/* Z1 5b (13.12) : aperçu d'impact de la Rückmeldung — clé zwilling:modul_band_1213 (AUS : rien) */}
+              {alleVon(z.name, z.maId).map((e) => {
                 const nach = vergangen(e);
                 const sperre = busy || (nach && fehltGrund);
                 // 12.10.2026 — MESURÉ EN PRODUCTION (Proprietaire : « même l'écran
@@ -764,10 +764,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                   {st !== "bestaetigt" && <>
                     <button aria-label={`${tt("Bestätigt")}: ${schichtLabel(e)}`} className="bst-ok mini" disabled={sperre}
                       title={nach && fehltGrund ? tt("Grund angeben") : ""}
-                      onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
+                      onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e), z.maId)}>✓</button>
                     {st !== "abgelehnt" && <button aria-label={`${tt("Abgelehnt")}: ${schichtLabel(e)}`} className="bst-nein mini" disabled={sperrtAblehnen}
                       title={fehltGrund ? tt("Grund angeben") : ""}
-                      onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>}
+                      onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e), z.maId)}>✕</button>}
                   </>}
                 </div>);
               })}

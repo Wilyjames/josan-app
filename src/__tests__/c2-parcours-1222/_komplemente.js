@@ -472,6 +472,8 @@ export const A4_UNGELESEN_APP = Object.freeze([
   // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
   Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
   Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
+  // cac90e83c63 (24.12) : la Projektierung attend que l'écriture de la semaine soit passée
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf}", " updateWeek={props.updateWeek} qualis={props.qualis} verf={props.verf}"]),
   Object.freeze(["offeneWocheMelden(week,data&&data.weeks,weekIndexForDate(data,today0()));", ""]),   // feuilleter le plan ne ferme plus de faits au serveur
 ]);
 /** La ligne des Kosten porte A1 (stunden-ausfall) puis A4 : la paire d'A1 qui rend « h geplant · Lohn ≈ » se retire d'abord, sinon celle d'A4 ne se trouve pas (réunion f133cf8e3bd). */
@@ -553,8 +555,7 @@ export const A6_APP = Object.freeze([
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Std.\")}>{satz}</td>", "<td className=\"r fns\">{satz}</td>"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktionen\")}>{feste?", "<td className=\"r fns\">{feste?"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Zusätze\")}>{zus?", "<td className=\"r fns\">{zus?"]),
-  // 24.12 : Lohn-Monat au téléphone, la ligne devient une carte (classes et étiquettes, aucun chiffre).
-  Object.freeze(["<div className=\"table-scroll ts-karten\"><table className=\"tbl tbl-karten lohn-tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}", "<div className=\"table-scroll\"><table className=\"tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}"]),
+  // 24.12 : Lohn-Monat, chaque cellule porte le nom de sa colonne ; la table reste une table au téléphone, comme le 22.12. (S5).
   Object.freeze(["<td className=\"r\" data-lbl={tt(\"Einsätze\")}>{v.count}</td><td className=\"r pet\" data-lbl={tt(\"Netto h\")}>{fmtH(v.net)}</td>\n            <td className=\"r\" data-lbl={tt(\"Grundlohn\")}>{euro(v.grund)}</td><td className=\"r\" data-lbl={tt(\"Zuschläge\")}>{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\" data-lbl={tt(\"Brutto €\")}>{euro(v.brutto)}</td>\n            <td data-lbl={tt(\"abgerechnet\")} onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}", "<td className=\"r\">{v.count}</td><td className=\"r pet\">{fmtH(v.net)}</td>\n            <td className=\"r\">{euro(v.grund)}</td><td className=\"r\">{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\">{euro(v.brutto)}</td>\n            <td onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktion\")}>{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail", "<td className=\"r fns\">{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail"]),
   Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Netto h\")}>{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>", "<td className=\"r fns\">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>"]),
@@ -680,6 +681,10 @@ const MA3_SUITE = Object.freeze({
 });
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
+  // JUMEAU-2 (24.12, a98a955695b) : « Im Blick behalten » dit aussi le jour ; sans jour, la ligne d'avant
+  "src/modules/v2/ansicht/mz/V2MeinZwilling.jsx": Object.freeze([
+    Object.freeze(["{b.baustelle}{b.tag ? ` · ${b.tag}` : \"\"}</b>", "{b.baustelle}</b>"]),
+  ]),
   "src/legacy/App.jsx": Object.freeze([
     // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
     Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
@@ -843,8 +848,8 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
   Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
-  Object.freeze(["Zu key={st} falte={false} n={st===", " key={st} n={st==="]),   // 24.12 : Anträge au téléphone, les sections de nouveau ouvertes, comme le 22.12.
-  Object.freeze([" wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss", " qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss"]),   // 24.12 (cac90e83c63) : la Projektierung attend la réponse du serveur
+  Object.freeze(["Zu key={st} falte={false}", " key={st}"]),   // Z1 (24.12, 693b82a774a) : au téléphone, Genehmigt, Abgelehnt et Storniert sont de nouveau ouverts ; la paire d'avant reste, pour les révisions plus anciennes
+  Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
@@ -914,7 +919,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
-  // « Meine Anträge » à la tablette (38cef096a40, 24.12) : le texte n'est plus écrasé à côté du bouton
+  // S2 (24.12, 38cef096a40, h154) : Anträge sur tablette, le texte d'une demande n'est plus écrasé à côté du bouton ; nommé par Z5
   Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
