@@ -64,3 +64,23 @@ Les cinq clés que ce paragraphe signalait sont absentes de la carte de producti
 | `sicherung:ohne_dateien_1223`, `dateien:zeiger_1223` | attendent une sauvegarde de nuit vérifiée (SRV2) |
 | `smart.kein_modell`, `planspiel:direkt_vorrat_aus_1223`, `fix:ma_suche_ersatz_1218` | interrupteurs de panne |
 | `kraftstoff:alarm_server` | traitée par quelqu'un d'autre |
+
+## 6. Suite : images de trois clés (24.12., soir)
+
+App montée depuis `c4/zug34-stand-2055` @ 0968caa0298, données inventées, clé éteinte puis allumée, `seite:ein_block_1224` et les autres clés éteintes retirées. Rien allumé, aucune vraie base, aucun calcul corrigé. Images dans `bilder-CLES-K7/`, noms en `…-on|off-1440|390[-dunkel].jpg`.
+
+### `material:verlust_lohnabzug_1224` (migration 20261224011300)
+**Marche**, 1440 et 390, clair et sombre : « Verlust melden » (Material › QR-Verfolgung) montre la perte et « Lohnabzug vorschlagen » ; formulaire prérempli (personne, 40,00 € = 2 × 20 €, motif) ; question de confirmation ; chez le Lohn « Abzüge aus Fuhrpark und Material (1) », « Bestätigen », puis « Vom Lohn abziehen? », puis liste à 0 ; Statistik « brutto 40,00 €, vom Lohn einbehalten 40,00 €, netto 0,00 € ». Éteinte : pas de bloc, liste « Fuhrpark-Abzüge », pas de ligne.
+**Défaut / à savoir** : la ligne de la Statistik **n'apparaît pas avec la clé seule** : il faut aussi `statistik:kosten_voll_1224`, absente de la table de 11:48 et non nommée par la fiche. (Sur une page Material, un refus 403 `planspiel_qm_woche_lesen` a été relevé une fois, sans effet visible.)
+Images : `verlust-blatt`, `verlust-vorschlag`, `verlust-frage`, `verlust-vorgeschlagen`, `verlust-lohn`, `verlust-lohn-frage`, `verlust-lohn-bestaetigt`, `verlust-statistik` (clé seule : sans ligne), `verlust-statistik-kosten_voll`.
+
+### `zwilling:ein_gedaechtnis_1224`
+**Marche** : Lage de Smart, « 4 Sachen gelernt. · Ansehen » sous « Bei dir », la page s'ouvre sur place ; Wily, la porte et la réponse à « Was hast du gelernt? » ; même nombre partout ; 1440 et 390, clair et sombre. Éteinte : ni porte ni page, Wily répond comme avant. Sur la Lage la ligne n'arrive qu'après la lecture (absente après 6 s, là ensuite).
+**Défauts** :
+1. **Ville, sur zug34 : aucune ligne** dans la maison Gedächtnis. La page de la ville de cette branche ne contient pas `gelerntEins` (elle est dans `ff81f91e206`, branches `c4/stadt-zug33-1224` et `c4/stadt-kontrolle-pm-1224`).
+2. Avec la page de `ff81f91e206` posée dans une copie du build : la ligne **manque à la première ouverture** de la ville (vu à chaque passage de la dernière série), et apparaît le plus souvent à la 2e ou 3e ; à 1440 clair elle a manqué trois fois de suite dans un passage. Cause lue dans le code, non prouvée par un essai : `Host.jsx` lit le nombre sans attendre (`gelerntFuerStadt(...).then`), la page est déjà servie. Quand elle est là, « Ansehen » ouvre Wily avec la question écrite dans le champ.
+Images : `gedaechtnis-lage`, `-lage-offen`, `-wily`, `gedaechtnis-stadt-haus` (zug34, sans ligne), `gedaechtnis-stadt-haus-zug33`, `-stadt-zeile-zug33`, `-stadt-wily-zug33` (les autres `gedaechtnis-stadt-*` sont des essais intermédiaires de la même vue). La ville est sombre par elle-même.
+
+### `ma:plan_geoeffnet_1224` (migration 20261224009600)
+**Marche**, 390 clair et sombre : sous la semaine (onglet « Plan ») « Das Büro sieht, wann du deinen Plan geöffnet hast. » ; une ligne écrite dans `ma_plan_geoeffnet`. Éteinte : pas de phrase, 0 ligne, 0 appel. Aucun défaut vu. La fiche de la personne dans la ville n'a pas été jouée.
+Images : `plan_geoeffnet-woche`.
