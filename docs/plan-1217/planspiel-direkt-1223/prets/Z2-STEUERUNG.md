@@ -1,5 +1,27 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
 
+## 24.12. · Fausses alertes, autres règles · deux lots prêts
+**Lot 1** 056497c844c · **Lot 2** fd649c6a71e (contient le lot 1)
+
+| Règle | Dans quel cas elle disait faux | Maintenant |
+|---|---|---|
+| Funktion ungedeckt | la personne du profil la porte, ou rien ne l'emploie | se tait ; sinon elle dit le nom de la Funktion |
+| Unterkunft fehlt | la personne a un autre séjour dans la même période | se tait |
+| Frist heute / morgen | la Frist a bougé ; « morgen » le jour même ; un fait déjà arrivé | se ferme, ou dit « heute » |
+| Auftrag an … | l'Aufgabe est déjà prise, finie ou storniert | se ferme ; titre « noch nicht übernommen » |
+| Warum geht es nicht weiter | le même fait compté deux fois | une fois |
+| Kettenwoche, Sicherheitsrisiko | la cloche restait après le règlement ; un risque revenu ne sonnait plus | part tout de suite ; sonne de nouveau |
+| Kette wartet auf deine Antwort | la réponse était donnée, mais pas lue | la réponse est lue ; pas lue : rien n'est dit |
+| Abweichung ohne Maßnahme | restait muette après une première vérification | dite |
+| Dokument doppelt, Rücklauf fehlt | noms d'appareil (IMG_0001, Scan) ; feuille envoyée il y a moins de 2 jours | se tait |
+| Aufnahme, Neuer Auftrag, Baustellenende, Nachweis läuft ab | ne se fermaient nulle part (production : 5 « Aufnahme » fausses sur 6) | se ferment, avec la raison |
+| Cloches des Abläufe | 130 cloches d'Abläufe effacés le 17.12. | retirées |
+| Panne | se taisait si la liste des véhicules n'était pas lue | reste dite |
+
+**Lectures** : Z2-FAUSSES-ALERTES-lecture.sql et lecture2.sql, à rejouer après la pose.
+**Lu, rien à corriger** : Planänderung reste jusqu'au dimanche de sa semaine ; les 3 « Nachweis eingereicht » sont vrais (personne ne les a contrôlés) ; aufgabe_ueberfaellig compte des Aufgaben.
+**Reste** : bericht_kritisch et quelle_veraltet n'ont aucune source dans l'app.
+
 ## 24.12. · Prüfassistent, les trois manques de S6, et Finanzen · c4/z2-pruefassistent-1224 @ a88141f9f63 (sur zug12-stand-1345 8bf88bcc524), prêt
 | Sujet | Avant | Après |
 |---|---|---|

@@ -121,3 +121,20 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007500 | eigen_teil_1224 (la part propre : `app_state_ma_ich`, `app_state_eigen_ist`, `app_state_ohne_mein`, `app_state_ma_wkarte_sicht`, `app_state_ma_projektion`, `app_state_eigen_lesen_sql` ; même réponse) | Z1 |
 
 **Prochain libre : 20261224007600**
+
+| 20261224007600 | ereignis_ausgang_1224 (Aufnahme, Neuer Auftrag, Baustellenende, Nachweis läuft ab se ferment quand c'est réglé ; cloches des Abläufe effacés ; Panne sans liste de véhicules ; « Dokument ») | Z2 |
+
+**Prochain libre : 20261224007700**
+
+| 20261224007700 | auftraege_stapel_1224 (`zwilling_auftrag_weiter_1224` : clore un ordre et réserver le suivant en un appel ; `zwilling_auftraege_anlegen_1224` : créer plusieurs ordres en un appel) | SRV2 |
+| 20261224007800 | autonomie_stufen_mengen_1224 (`zwilling_autonomie_stufen_1222` : les niveaux du catalogue en une passe, mêmes niveaux) | SRV2 |
+
+**Prochain libre : 20261224007900**
+
+| 20261224007900 | auftraege_lesen_einmal_1224 (`zwilling_auftraege_lesen` : le droit de décider jugé une fois par geste, même réponse) | SRV2 |
+
+**Prochain libre : 20261224008000**
+
+| 20261224008000 | verlauf_direkt_schnell_1224 (`verlauf_direkt_verdeckt` : les lignes sans montant ni personne répondent tout de suite ; même réponse) | Z1 |
+
+**Prochain libre : 20261224008100**

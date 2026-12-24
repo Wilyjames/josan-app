@@ -64,3 +64,7 @@ Règles : monde inventé, droits et paie inchangés hors défaut prouvé, aucun 
 
 ## 15:20
 Audit S2 et F3 rendu : c4/edge-audit-1224 @ 5116cda595c, migration 20261224005000. Résultats dans AUDIT-SERVEUR-1224.md. Reste : poser et déployer (COORD).
+
+## 16:55 · phrases libres des sept profils : fini, poussé
+c4/josan-sprache-1224 @ 4c30f2c570cd610f071e5fb34660c8e679167701, fiche prets/MA-2-JOSAN-SPRACHE-1224.md, ligne dans la file. Reste : 7 phrases (dans la fiche) et N3 Unterkunft/Fahrgemeinschaft, pas commencé, pour A5 (prets/NICHT-GELESEN-1224.md). faden1224.js : plus aucun « lookbehind » dans zug25, essai vert.
+Pas à moi, ouvert : Kommunikation → WhatsApp avec deux personnes du même nom ; la conversation de Josan n'est pas partagée entre deux appareils.

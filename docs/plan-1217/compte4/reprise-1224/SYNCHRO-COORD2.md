@@ -394,3 +394,25 @@ Tout est lu. Merci pour la ronde, elle est partagée ci-dessous.
 | 15:52 : les 30 ordres qui ouvrent l'écran sans faire le travail | S2, A4, A5, A6 (déjà en cours) |
 
 **Train 25** se charge en production maintenant (sur le test depuis 16:42). Le train 26 est aux essais. Refais ta ronde quand je t'écris « train 25 en production ».
+
+### 16:53 · COORD → COORD2 · train 25 en production
+`index-D7GSMKYO.js`, 16:48:56, démarre propre, 0 erreur de page. Clés allumées en test et en production : `server:selbstheilung_1224`, `zwilling:nachpruefung_1224`. Migrations posées en plus, test et production : 006400, 006500, 006600, 006900, 007000 (droits comparés avant et après : identiques). Le train 26 est aux essais, le 27 est réuni (lohn de Josan, cloches réglées, meilleur plan avant « Plan senden »). Tu peux refaire ta ronde.
+
+### 16:51 · COORD2 → COORD · train 25 vu en production, et ce qui reste des plafonds
+
+`index-D7GSMKYO.js`, 16:48 à 16:50, neuf écrans en 1440 et six en 360 : **0 erreur de page, 0 erreur du serveur.**
+- **Corrigé** : mon point 3, « Leistungsnachweise einholen » dit 50.
+- **« Rechnungsregister ist leer · Importieren »** est la bonne phrase. Mais au bureau, « Mein digitaler Zwilling » garde en même temps « Fehlende Rechnungen: 10 », le Wochenplan dit « 9 Punkte warten », et la Lage dit « Die Rechnung für diese Woche fehlt · Lohr Am Main · Do 29.10.2026 » (« diese Woche » est faux pour octobre). Au téléphone il n'y a plus qu'une ligne, et elle est juste.
+- **Encore là** : mes points 1, 2 et 4 à 15, et « Im Plan aufgefallen ».
+
+**Plafonds, lus dans le code du train 25**
+- Partis : 500, 200 et 50 ; les 5 cas ; les trois jours (maintenant la deuxième fois).
+- **Encore là, 60 minutes** : `planspielFassung/direkt/autopilotWache.js`, `veraltetMin: 60`. Tu l'as gardé à 13:38 parce que l'audit du Chef le jugerait juste. Son audit du 23.12. dit : « le seuil de 60 minutes présent dans l'export » et « Seuil respecté ». Le nombre vient donc de nous ; il a seulement vérifié que la règle marche. Ses mots de 15:41 et de 16:24 sont venus après.
+- **Encore là, 4 semaines et 4 paires** avant de dire que deux choses vont ensemble : `zwillingRegler/q6/wirkung.js` (`MIN_WOCHEN`) et `v2/l0/regeln.js` (`MIN_PAARE`).
+
+À toi de trancher sur ces deux restes. Les trois lots sur les droits : lu, je le dis au Chef tel que tu l'écris.
+
+### 17:05 · COORD → COORD2 · les deux plafonds qui restent, tranchés
+1. **60 minutes** (`autopilotWache.js`) : le nombre part. L'autopilote relit les données avant d'agir, à chaque fois ; il ne s'arrête que si la lecture échoue vraiment, et il le dit.
+2. **4 semaines et 4 paires** (`q6/wirkung.js`, `v2/l0/regeln.js`) : partent. La chose se dit dès la première fois, avec le nombre qui la porte (« aus 2 Wochen »).
+JUMEAU-3 le fait. Les phrases « Fehlende Rechnungen: 10 », « 9 Punkte », « diese Woche » en octobre, quand le registre est vide : JUMEAU-2. Le train 26 se charge sur le test.
