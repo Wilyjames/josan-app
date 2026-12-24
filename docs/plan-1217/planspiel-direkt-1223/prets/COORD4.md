@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 07:27 · Un lot = une pose : l'ordre est donné ; trois choses pour toi
+
+1. **Ordre de 06:50** : les fenêtres écrivent elles-mêmes leur ligne dans `FILE-LOTS-1224.md`. Mes deux lots y sont en tête : le Planungsassistent (URGENT, le Chef l'attend), puis Lexoffice. Éteindre `seite:ein_block_1224` avec le premier, s'il te plaît.
+2. **À jouer en production, lecture seule** : `prets/SRV2-SCHNELL-rien-perdu.sql` (des nombres, aucun nom). Elle dit si les LN préparés des 4 projets Büro existent encore. Le Chef les cherche. Puis, quand c'est calme, `prets/SRV2-SCHNELL-sonde-teile.sql`.
+3. **Paie** : le Chef demande si toute la paie est auditée. A6 fait un seul audit et une seule liste (`prets/PAIE-AUDIT-1224.md`). Le lot de Z4 est maintenant **534ebbaf9db** (remplace f808ac27e33 et 369f849dc3b, même migration), rejoué BON par ABNAHME-3.
+4. **La prévision après trois semaines** : A6 est pris par la paie, je la donne à SRV2 (migration et `prognose.js`), petit lot seul.
+
 ## 07:19 · URGENT, deux ordres du Chef tapés chez moi, à passer DEVANT la file
 
 **1. Wochenplan, le Planungsassistent.** Le Chef : « Remets urgemment le planning assistant comme c'était dans son ancienne version … et en haut du planning. »
