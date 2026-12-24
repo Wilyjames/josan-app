@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "7016a476a5f5a01397784a33d99778ce867fcf4b",   // A6 (24.12) : Lohn-Monat au téléphone, une carte par personne ; seulement des classes et des noms de colonnes, aucun montant
   "5f627300ac61358daa5b42df13bb4ce4171b3935",   // S5 (24.12) : der Lohn-Monat öffnet auf dem Monat der Zeile (lohnMonatWunsch), un import et une valeur
   "a520d0be899158cd3d379d21318e38a1d31b6b3e",   // Krank heute (MaHeute.jsx) : mappeH et absH, plus de « Ich komme? » ni « Weitere Schichten » pour ce jour
   "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA-1 (MaHeute.jsx) : un plan pas lu ne se dit plus « Heute frei » (PlanFehlt)
@@ -167,6 +168,10 @@ export const COMMITS_APP_1223 = Object.freeze([
   "b47861db81bf94a3c75622dd49043c4fb207323d",   // « 12/15 Leute bestätigt » : une Absage n'est plus une confirmation
   "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
   "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
+  "5f627300ac61358daa5b42df13bb4ce4171b3935",   // S5 (24.12) : der Lohn-Monat öffnet auf dem Monat der Zeile (lohnMonatWunsch), ein Import und ein Wert
+  "02a71f1b84dce30f77591347fa06874a9a714dff",   // A4 : pas de photo de la semaine quand une lecture est tombée (A4_UNGELESEN_APP)
+  "f96cd45d3a7652663dec08e3dc71948a00d2d40f",   // A4 : la garde « lecture tombée » de la photo, dans son attente de 10 s (A4_UNGELESEN_APP)
+  "8e94634a667884644504c8d02959de50b265067b",   // A4 : la photo de la semaine attend 10 s sans changement (A4_UNGELESEN_APP)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

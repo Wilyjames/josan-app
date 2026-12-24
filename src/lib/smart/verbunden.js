@@ -172,7 +172,7 @@ function unterlagenDerPerson(welt, name) {
     welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null,
     { maId: maIdVonName(welt.stammdaten, name) || maIdAusDocs(meine) });   // DROITS-FUITES B2 : la personne
   const eintraege = stand.gruende.map((g) => eintrag(
-    g.fehlt ? "Voraussetzung fehlt"
+    g.nichtMoeglich ? "Nachweis nicht gelesen" : g.fehlt ? "Voraussetzung fehlt"
       : g.ablaufAm ? "Nachweis abgelaufen"
         : "Nachweis nicht geprüft",
     { namen: [txt(g.typName), txt(g.ablaufAm)].filter(Boolean),

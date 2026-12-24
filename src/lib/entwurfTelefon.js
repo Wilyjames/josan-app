@@ -80,6 +80,6 @@ export function entwurfTelefonInstallieren({ win = window, doc = document, an = 
 function hinweis(doc) {
   const z = doc.createElement("div"); z.setAttribute("role", "status"); z.setAttribute("data-anker", "ma.entwurf.wieder");
   z.textContent = "Dein angefangener Text ist wieder da. Ein Foto bitte neu wählen.";
-  z.style.cssText = "position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);z-index:9999;pointer-events:none;padding:.75rem 1rem;border-radius:.75rem;background:var(--flaeche-hoch);color:var(--tinte);border:1px solid var(--linie);font-size:.875rem;line-height:1.4;box-shadow:var(--sh-2)";
+  z.style.cssText = "position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);z-index:9999;pointer-events:none;padding:.75rem 1rem;border-radius:.75rem;background:var(--flaeche-hoch);color:var(--tinte);border:1px solid var(--linie);font-size:var(--fs-md);line-height:1.4;box-shadow:var(--sh-2)";
   doc.body.appendChild(z); setTimeout(() => z.remove(), 6000);
 }

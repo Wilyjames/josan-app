@@ -10,7 +10,7 @@ import { aktiveBaustellenNamen } from "../../lib/woche.js";
 import { ohneArchivierte } from "../../lib/baustellenArchiv.js";
 import { schluesselLesen, oder } from "../statistik/baustellenKosten1222.js";
 import { DROLE_LABEL, ansichtenVon } from "../../lib/roles.js";
-import { sprungId } from "../stammdaten/stammSchirm.js";
+import { sprungId } from "../stammdaten/stammSchirm.js"; import { hinMelden } from "../stammdaten/StammFalten.jsx";
 import { STANDARDWERTE, standardLesen } from "./katalog.js";
 import { standardSpeichern, useStandardwerte } from "./repository.js";
 import { bettenStand, nachweisStand, postenOhnePreis, vertragStand } from "./fehlZaehlen.js";
@@ -71,7 +71,7 @@ export default function WasFehlt({ sd, setStammdaten, weeks = null, darf = false
   const oeffnen = (g) => {
     if (!g.view.startsWith("#")) { if (onZiel) onZiel({ view: g.view }); return; }
     const el = document.getElementById(sprungId(g.view.slice(1)));
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    hinMelden(el); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const geste = (x, g) => {

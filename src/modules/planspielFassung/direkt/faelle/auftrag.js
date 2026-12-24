@@ -17,8 +17,8 @@ export function neuerAuftrag({ K, FW, H }) {
   const l = H.nachFrist(FW.fakten('neuer_auftrag')); if (!l.length) return null
   const { startF: start, ORTP } = FW, je = new Map(linkHaus(K, 'projekte').filter((o) => /^projekt:./.test(o.id)).map((o) => [spur(o).toLowerCase(), o]))
   const von = l.map((x) => je.get(String(x.id).split(':').pop().toLowerCase()) || null), da = von.filter(Boolean), eins = l.length === 1 ? von[0] : null
-  // qui prépare : la règle de l'app (v2/propagation/ereignisse.js), et ceux que le fait lui-même nomme (le Fuhrpark, selon le catalogue)
-  const wer = [...new Set([...L((ereignisDef('anfrage') || {}).reagieren), ...l.flatMap((x) => L(x.inhaber))])].filter((p) => p !== 'projektmanager' && TUT[p] && ORTP[p])
+  // qui prépare : la règle de l'app (v2/propagation/ereignisse.js), le Fuhrpark (chaque chantier neuf a besoin d'un véhicule, que le fait le nomme ou non), et ceux que le fait lui-même nomme
+  const wer = [...new Set([...L((ereignisDef('anfrage') || {}).reagieren), 'fuhrpark', ...l.flatMap((x) => L(x.inhaber))])].filter((p) => p !== 'projektmanager' && TUT[p] && ORTP[p])
   return {
     id: 'neuer-auftrag', sorte: 'Neuer Auftrag', titel: eins ? `${eins.name}: neuer Auftrag, Baustelle vorbereiten` : l.length === 1 ? '1 neuer Auftrag: Baustelle vorbereiten' : `${l.length} neue Aufträge: Baustellen vorbereiten`,
     was: `Zuerst entscheidet die Projektleitung, ob ${l.length === 1 ? 'der Auftrag' : 'jeder Auftrag'} machbar ist. Danach bereiten ${wer.length ? 'die anderen Bereiche' : 'alle'} die Baustelle vor.`, ursache: `${mz(l.length, 'Projekt wurde', 'Projekte wurden')} neu angelegt.`,

@@ -110,7 +110,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                 </li>
               ))}
             </ul>
-          ) : <p>{tt("Noch keine abgeschlossene Woche gespeichert — keine Zahl wird geschätzt.")}</p>}
+          ) : <p>{tt(daten.historie ? "Noch keine abgeschlossene Woche gespeichert — keine Zahl wird geschätzt." : "Die gespeicherten Wochen sind nicht gelesen — keine Zahl wird geschätzt.")}</p>}
           {monate.length && !monate[monate.length - 1].bilanzGemessen
             ? <p className="zq7-klein" data-ehrlich="bilanz">{tt("Die Bilanz zählt hier nicht mit: Das Tempo reicht bis zum letzten Schritt mit Stunden.")}</p> : null}
         </div>
@@ -157,7 +157,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
                 </div>
               ) : <p className="zq7-klein">{tt("Kein Vorschlag: das Gesamt-Soll passt zum Erreichbaren.")}</p>}
             </>
-          ) : <p>{tt(leerSatz("Noch kein abgeschlossener Monat gemessen — die Monatsschleife wartet."))}</p>}
+          ) : <p>{tt(daten.historie ? leerSatz("Noch kein abgeschlossener Monat gemessen — die Monatsschleife wartet.") : "Die gespeicherten Wochen sind nicht gelesen — die Monatsschleife wartet.")}</p>}
         </div>
       </div>
     </section>

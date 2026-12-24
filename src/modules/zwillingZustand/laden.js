@@ -8,7 +8,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
-import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -23,11 +23,11 @@ const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   if (!an()) return null;
   if (vorabGesperrt("zwilling_fakten_lesen", {}, zwillingBuero)) return null;   // FIX-SERVEUR 16.12 B1 : pas de profil du bureau → pas d'appel
-  let d; if (rpc === echtesRpc) begonnen += 1;
-  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
-  if (!d || !Array.isArray(d.fakten)) return null;
+  let d; if (rpc === echtesRpc) begonnen += 1; ersteDateiBeginnt();
+  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { ersteDateiGefallen(e && e.code); refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
+  if (!d || !Array.isArray(d.fakten)) { ersteDateiGefallen(); return null; }
   const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: faktenFuer(ich, d.fakten), ich, gelesenAm: d.gelesen_am || null, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [] };
-  zustandSetzen(s);
+  zustandSetzen(s); ersteDateiGelesen();
   return s;
 }
 
