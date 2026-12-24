@@ -29,21 +29,20 @@ const verlaufVon = (v) => { if (!obj(v)) return null; const a = ganz(v.ausgefueh
 const zeitraum = (v) => (v.seit == null ? `in ${TAGE} Tagen` : `seit dem ${datumDe(v.seit)}`);
 export const verlaufText = (v) => `${v.ausgefuehrt} ausgeführt, ${v.korrigiert} korrigiert, ${v.fehler} Fehler ${zeitraum(v)}`;
 
-/** Le dernier changement de chaque action (28 jours, ou suspendue) → Map id → { am, ausgesetzt, eigen, vorher, mess } ; mess null = non mesurable.
+/** Le dernier changement de chaque action (28 jours) → Map id → { am, eigen, vorher, mess } ; mess null = non mesurable.
  *  Source : zwilling_autonomie_seit_lesen (q.seit) ; sans elle, le journal du Regler dit seulement QUAND, jamais ce qui a suivi. */
 export function seitAenderung(q = {}, { jetzt } = {}) {
   const m = new Map(), s = obj(q.seit) && !q.seit.fehlt ? arr(q.seit.zeilen) : null;
-  for (const x of s || []) if (obj(x) && txt(x.id)) { const v = verlaufVon(x); m.set(txt(x.id), { am: zeitMs(x.am), ausgesetzt: x.ausgesetzt === true, eigen: ganz(x.eigen), vorher: ganz(x.vorher), mess: v && { ...v, seit: zeitMs(x.am) } }); }
-  if (!s) for (const x of stufenVerlauf(q.regler) || []) { const am = zeitMs(x.am); if (am != null && jetzt - am < TAGE * TAG && !m.has(x.ziel)) m.set(x.ziel, { am, ausgesetzt: x.ausgesetzt, eigen: null, vorher: x.von, mess: null }); }
+  for (const x of s || []) if (obj(x) && txt(x.id)) { const v = verlaufVon(x); m.set(txt(x.id), { am: zeitMs(x.am), eigen: ganz(x.eigen), vorher: ganz(x.vorher), mess: v && { ...v, seit: zeitMs(x.am) } }); }
+  if (!s) for (const x of stufenVerlauf(q.regler) || []) { const am = zeitMs(x.am); if (am != null && jetzt - am < TAGE * TAG && !m.has(x.ziel)) m.set(x.ziel, { am, eigen: null, vorher: x.von, mess: null }); }
   return m;
 }
 
-/** Une ligne lue → { art: "hoch"|"runter"|"unterwegs"|"ruhig"|"ungemessen"|"neu"|"ausgesetzt"|"fest", ziel, … }. */
+/** Une ligne lue → { art: "hoch"|"runter"|"unterwegs"|"ruhig"|"ungemessen"|"neu"|"fest", ziel, … }. */
 export function aufstiegVon(z, seit = null) {
   const w = (seit && seit.get(txt(z.id))) || null, v28 = verlaufVon(z.verlauf), v = w ? w.mess && { ...w.mess, erlaubt: v28 ? v28.erlaubt : null } : v28, stufe = Number.isInteger(z.stufe) && z.stufe >= 1 && z.stufe <= 5 ? z.stufe : null, grenze = ganz(z.grenze);
   const o = { id: txt(z.id), titel: txt(z.e) || "Aktion ohne Namen", ort: txt(z.b) || null, bereich: txt(z.d) || null, stufe, grenze, gesetzt: z.gesetzt === true, verlauf: v, verlauf28: v28, geaendertAm: w && w.am, eigen: w && w.eigen, vorher: w && w.vorher, ziel: null, bedingungen: [] };
   if (stufeFest(z)) return { ...o, art: "fest", verlauf: null, verlauf28: null };
-  if (w && w.ausgesetzt && stufe != null && stufe <= 2) return { ...o, art: "ausgesetzt" };
   if (w && stufe != null && (!v || !(v.ausgefuehrt + v.korrigiert + v.fehler))) return { ...o, art: "neu" };   // rien de mesuré depuis : aucune autre proposition
   if (stufe == null || !v || !(v.ausgefuehrt + v.korrigiert + v.fehler)) return { ...o, art: "ungemessen" };
   if (stufe === 3 || stufe === 4) {
@@ -59,18 +58,18 @@ export function aufstiegVon(z, seit = null) {
 
 const RANG = { hoch: 0, runter: 1, unterwegs: 2 };
 const naehe = (x) => (x.verlauf ? x.verlauf.ausgefuehrt / SCHWELLE[x.ziel >= 4 ? 4 : 3].mindestens : 0);
-/** → { gelesen, darf, zeilen (hoch, runter, unterwegs), ausgesetzt, zahl: { …par art } }. */
+/** → { gelesen, darf, zeilen (hoch, runter, unterwegs), zahl: { …par art } }. */
 export function aufstiegModell(lesung, { bereich = null, seit = null } = {}) {
   const roh = obj(lesung) && !lesung.fehler ? arr(lesung.zeilen) : null;
-  if (!roh) return { gelesen: false, darf: false, zeilen: [], ausgesetzt: [], zahl: null };
+  if (!roh) return { gelesen: false, darf: false, zeilen: [], zahl: null };
   const alle = roh.filter((z) => obj(z) && txt(z.id) && z.art === "aktion" && (bereich == null || txt(z.d) === bereich)).map((z) => aufstiegVon(z, seit));
-  const zahl = { hoch: 0, runter: 0, unterwegs: 0, ruhig: 0, ungemessen: 0, neu: 0, ausgesetzt: 0, fest: 0 }; for (const x of alle) zahl[x.art] += 1;
-  return { gelesen: true, darf: lesung.darf_autonomie === true, zahl, ausgesetzt: alle.filter((x) => x.art === "ausgesetzt"),
+  const zahl = { hoch: 0, runter: 0, unterwegs: 0, ruhig: 0, ungemessen: 0, neu: 0, fest: 0 }; for (const x of alle) zahl[x.art] += 1;
+  return { gelesen: true, darf: lesung.darf_autonomie === true, zahl,
     zeilen: alle.filter((x) => RANG[x.art] != null).sort((a, b) => RANG[a.art] - RANG[b.art] || naehe(b) - naehe(a) || a.titel.localeCompare(b.titel, "de") || a.id.localeCompare(b.id)) };
 }
 
 /** Les changements de niveau déjà faits (zwilling_regler_lesen → verlauf, art « autonomie »), le plus récent d'abord. */
 export function stufenVerlauf(regler, { id = null } = {}) {
   const l = obj(regler) && !regler.fehler ? arr(regler.verlauf) : null; if (!l) return null;
-  return l.filter((x) => obj(x) && x.art === "autonomie" && (id == null || x.ziel === id)).map((x) => ({ ziel: txt(x.ziel), von: ganz(obj(x.vorher) ? x.vorher.stufe : null), nach: ganz(obj(x.nachher) ? x.nachher.stufe : null), am: x.am, grund: txt(x.grund) || null, wieBereich: obj(x.nachher) && x.nachher.wie_bereich === true, ausgesetzt: obj(x.nachher) && x.nachher.ausgesetzt === true }));
+  return l.filter((x) => obj(x) && x.art === "autonomie" && (id == null || x.ziel === id)).map((x) => ({ ziel: txt(x.ziel), von: ganz(obj(x.vorher) ? x.vorher.stufe : null), nach: ganz(obj(x.nachher) ? x.nachher.stufe : null), am: x.am, grund: txt(x.grund) || null, wieBereich: obj(x.nachher) && x.nachher.wie_bereich === true }));
 }
