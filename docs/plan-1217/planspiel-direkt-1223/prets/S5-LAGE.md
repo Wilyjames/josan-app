@@ -257,3 +257,10 @@ Rouges aussi, pas réglés ici : hotfix-zahlen-1215 (cause pas cherchée), kohar
 
 `c4/h98-lage-wahr3-1223` @ 1b60e6de6f1, base konto 425c6f4b61d + « Bei dir » d5ae47d4faa. **Remplace wahr2**, qui se heurte maintenant au travail de K11 dans laden.js et Leitstand.jsx. (c) n'est pas dedans : K11 le réunit avec le sien.
 Tests : 2 787 verts, 12 rouges ; les 12 mêmes sur konto 425c6f4b61d sans ce lot. « LN fehlt » rejoué à 360 : il ouvre « Fehlend 3 ».
+
+
+## 24.12., écrans remis (ordre du Chef)
+- « Eine Zahl » : sha final aeec8da58d62b86bc3ca4d2b6398727713af034a (base h107).
+- Lage : cc93cfc98b057b7deaadc3ed656879e130df79cb ; Entscheidungen : 7aa0253bf3269e4475389055dcc9f359730da275 ; Zahlen-Cockpit : 5bcff9c0115f56bc2553692819b1183ba4f9fd1e. Trois branches, base h108, ni clé ni migration. Détail : ECRANS-S5.md.
+- Vitesse de la Lage (téléphone, processeur ×4, 60 ms, médiane de 7) : Kette 2,7 à 3,1 s avec la réparation, 2,7 à 2,9 s sans.
+- Joué : les bancs des modules touchés ; les rouges restants sont rouges aussi sur h108. Pas joué : la grande série, un vrai téléphone.

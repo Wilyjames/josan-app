@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 08:58 · Offenbach en ligne, décisions depuis 08:22
+
+- **En production** : h123 Lage (08:33), h124 Entscheidungen (08:41), h112b Team et Baustellen-Postfach (08:48), h136 carte LNW-Vorbereitung (08:51). Les quatre LN d'Offenbach y sont en deux listes : `-013` « zur Unterschrift », `-010` à `-012` « Pflichtangaben nachtragen » (heure vide ; `-010` aussi la fonction 275). **Prochain lot : 9adadf8e733**, les quatre ensemble ; il remplace 1487afeaab9 et 81688de1244. Puis un petit lot : l'heure saisie dans « Bearbeiten » ne ferme pas le manque « Arbeitszeit ».
+- **Longueur des écrans rouverts** : le but est l'écran du 22.12., ni plus court ni plus long, à volume égal. Bureau : listes entières comme à cette date. Téléphone : mêmes blocs sans clic, longues listes dans leur boîte (ordre du Chef, 24.12., 00:51 UTC). La Lage du 22.12. était déjà aussi longue ; S5 mesure en grand volume. Retenus pour cette mesure : Zahlen-Cockpit 5bcff9c0115 et la tête de Z2 (h138). Le reste part.
+- **Tranché** : Kompass du Zahlen-Cockpit de nouveau en quatre groupes (Z0) ; Kosten de la semaine en haut du Wochenplan, un bouton par jour dans les Bestätigungen, « Entwurf zeigen » reprend son nom (A1) ; Wochenplan au téléphone comme le 22.12. ; mot d'état unique « Vorbereitet · zur Unterschrift » ; les deux LN archivés restent sous Kaiserlei ; « Abbrechen » vide le brouillon de la demande de carburant, fermer l'app le garde (MA-3) ; ligne « Geld » de la Selbstständigkeit : dire l'état réel, la clé `autopilot:geld_1214` reste éteinte.
+- **Paie** : f808ac27e33 est en production depuis h108. Au-dessus : une seule tête de MA-2. Krank en pleine Schicht : le reste de la Schicht prévue est payé comme Krank, les heures faites comme travail (Z4).
+- **Attend le mot du Chef** : 20261224003200 (contenu médical des notifications ; question posée à 08:43).
+
 ## 08:22, 24.12. : écrans, clés d'affichage, Offenbach
 
 - **Agents arrêtés** (ordre du Chef de 08:14, écrit chez COORD2) : vérifié, les fenêtres ouvertes du compte 4 travaillent. K11 a été fermée à 07:37 par COORD4 ; tout est poussé, sa feuille de style est chez CSS-BUERO, Unterkunft et Fahrgemeinschaft chez S2.

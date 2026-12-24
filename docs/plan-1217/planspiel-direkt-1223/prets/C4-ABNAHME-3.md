@@ -1060,3 +1060,32 @@ Clés de production du 24.12., 1440, données inventées. La migration 202612240
 - D4 BON : ouvre la Zeiterfassung de novembre. D5 BON : novembre clos reste, avec l'étape DATEV. « Abrechnung offen » et le nombre de Schichten : BON.
 - **À corriger** : pendant la panne, la raison dit « dieses Profil darf eine abgeschlossene Schicht nicht ändern ». Faux, le profil a le droit.
 - Ouverts : D1, D1b (décision du Chef), D2 (A5). Non fait : 360.
+
+## 24.12.2026 — les 25 dernières clés sans avis (COMPTE-CLES § 4)
+
+App e693a0bb127, clés du 24.12, données inventées. « Vu » = fait à la main dans l'app montée, écriture vérifiée dans la base quand il y en a une.
+
+| Clé | Avis | Preuve |
+|---|---|---|
+| planspiel:fassung_antwort_1223 | BON | vu : « Ja » dans la ville, feuille de l'app, 1 ligne sur 12 cochée, 1 Auftrag exécuté, « Rückgängig » |
+| planspiel:fassung_einstellen_1223 | BON | vu : une Frist de rien à 2 Werktage, enregistrée, tracée, reprise |
+| planspiel:fassung_geste_1223 | BON | vu jusqu'à la liste de l'app (3 pas, ce qui manque est dit) ; le dernier « Ja » non fait |
+| planspiel:fassung_projekt_1223 | BON | vu : « Neues Projekt » s'ouvre avec titre et dates, rien n'est écrit |
+| planspiel:josan_antwort_1223 | BON | vu : « Was brennt gerade? » rend les 19 cas de la Tafel, avec source et heure |
+| planspiel:fassung_alle_profile_1223 | BON | vu avec le profil Unterkunft ; les autres profils non faits |
+| planung:absage_im_plan_1223 | BON | vu : « Kann nicht » au téléphone, puis ✋, 2/3 et 11/15 au Wochenplan ; motif jamais montré |
+| planung:zutun_vorbei_1223 | BON | vu : 4 à faire, « Schon vorbei 5 » replié |
+| projekte:stammdaten_bearbeiten_1223 | BON | vu : Projekt-Nr. corrigée et enregistrée |
+| ressourcen:zuweisen_ab_heute_1223 | BON | vu au Fuhrpark : inscrit dès le 24.12, pas dès lundi ; Unterkunft non fait |
+| rollen:vertretung_menue_1223 | BON | vu : bandeau, menu du profil remplacé, retour ; droit retiré, tout disparaît |
+| stammdaten:adress_vorschlag_1223 | BON | vu : adresse d'une Tankanfrage reprise. Limite : une adresse à moitié remplie n'a aucune proposition |
+| zwilling:warum_stau_1223 | BON | vu : 1 point bloqué montré puis fermé. Limite : la carte ne se relit pas tant que la page reste ouverte |
+| zwilling:signal_fristen_1223 | BON | vu : les sept lignes dans « Fristen » ; changer une valeur non fait |
+| standardwerte:rechnen_1223 | affichage BON | vu : 7 valeurs « Standardwert » avec leur bouton ; les calculs eux-mêmes non faits |
+| zuordnung:suchen_server_1223 | BON par essais | 34 essais serveur verts ; pas vu à l'écran |
+| zwilling:ersatz_person_1223 | BON par essais | mêmes essais ; au banc, Unterkunft sans compte passe à Fahrgemeinschaft |
+| planspiel:prognose_datiert_1223 · planspiel:rechte_1223 · projekte:abruf_rechnung_vorschlag_1223 · unterkunft:nachfassen_nach_recht_1223 · start_wiederholt_1223 | essais verts seulement | 956 essais ; pas vus dans l'app. start_wiederholt_1223 a bien du code (useStartWiederholt.js), le compte disait « sans code » |
+| stammdaten:liste_einlesen_1223 | pas jugée | le bloc et son bouton sont là, aucun fichier lu |
+| planspiel:app_ruht_1223 · planspiel:vorlesen_1223 | pas jugées | vitesse, non mesurée |
+
+Trouvé au passage : Planungsassistent, onglets invisibles à 1440 → c4/ecran-planungsassistent-1224 @ f3540e01d61.
