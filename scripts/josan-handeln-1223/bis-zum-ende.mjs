@@ -1,13 +1,13 @@
 // ============================================================
 //  S2-HANDELN 24.12.2026 (ordre du Chef) — CHAQUE ORDRE DU CATALOGUE JUSQU'AU BOUT, dans l'app montée (PGlite, personnes inventées) :
 //  la phrase → la carte → « Ja, ausführen » → la donnée de la base a-t-elle changé ? → « Ja, rückgängig machen » → est-elle revenue ?
-//    BANK_TMP=<d> node scripts/josan-handeln-1223/bis-zum-ende.mjs --karte <CLES.tsv> --drole master --aus <resultat.jsonl> [--nur plan-a1,…] [--saetze bis-zum-ende.json] [--breite 1440] [--bilder <dossier>]
+//    BANK_TMP=<d> node scripts/josan-handeln-1223/bis-zum-ende.mjs --karte <CLES.tsv> --drole master --aus <resultat.jsonl> [--nur plan-a1,…] [--saetze bis-zum-ende.json] [--breite 1440] [--bilder <dossier>] [--bleibt id1,id2]
 //  Le jugement ne vient pas de l'écran seul : `getan` nomme les clés et tables qui ont vraiment changé, `rest` ce qui diffère encore après le retour.
 // ============================================================
 import fs from "node:fs"; process.env.TZ = "Europe/Berlin";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, drole = arg("drole", "master"), breite = +arg("breite", "1440"), aus = arg("aus"), bilder = arg("bilder"), nur = (arg("nur", "") || "").split(",").filter(Boolean);
 const SAETZE = JSON.parse(fs.readFileSync(arg("saetze") || new URL("./bis-zum-ende.json", import.meta.url), "utf8")), KARTE = arg("karte"); const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
-const bank = await bankStarten({ karte: KARTE, an: ["josan:zwilling_eins_1223"], ohne: [], weltFertig: async (db) => {   // deux tâches données à ce profil par quelqu'un d'autre : pour « verschieben » et « ablehnen »
+const bank = await bankStarten({ karte: KARTE, dist: arg("dist"), bauen: !arg("dist"), an: ["josan:zwilling_eins_1223"], ohne: [], weltFertig: async (db) => {   // deux tâches données à ce profil par quelqu'un d'autre : pour « verschieben » et « ablehnen »
   const roh = (await db.query("select value from public.app_state where key='state:koordination'")).rows[0].value, text = typeof roh === "string", w = text ? JSON.parse(roh) : roh, t = w.todos[0], jetzt = new Date().toISOString();
   const fremd = drole === "verwaltung" ? "fuhrpark" : "verwaltung";   // « Schlüssel zählen » : donnée par ce profil à un autre (verschieben) ; « Ordner sortieren » : reçue d'un autre (ablehnen)
   for (const [i, titel] of ["Schlüssel zählen", "Ordner sortieren"].entries()) w.todos.push({ ...t, id: `s2-ende-${i}`, titel, besitzerId: null, besitzerRolle: i ? drole : fremd, status: "zugewiesen", quelle: "zugewiesen", gesetztVon: "Übung", zugewiesenVon: i ? fremd : drole, refTabelle: null, refId: null, deadline: null, abhaengigVon: null, beschreibung: "", erledigtAm: null, createdAt: jetzt, updatedAt: jetzt });
@@ -57,6 +57,7 @@ await s.ruhig(20000); if (ma) { await p.locator("[data-anker='ma-tab-heute']").f
 const letzte = () => p.evaluate(() => { const l = document.querySelectorAll("[data-anker='assistent.faden'] .ja-wechsel"), e = l[l.length - 1]; if (!e) return { n: 0, t: "" }; const h = (a) => !!e.querySelector(`[data-anker='${a}']`); return { n: l.length, t: e.innerText.replace(/\s+/g, " ").trim(), karte: h("assistent.befehl"), ja: h("assistent.befehl.ja"), zurueck: h("assistent.befehl.zurueck"), pfad: location.pathname }; });
 const tippen = async (q) => { await hin(); await p.locator("[data-anker='assistent.frage'] input, [data-anker='assistent.eingabe']").last().fill(q); await p.locator("[data-anker='assistent.fragen']").last().click(); await p.waitForTimeout(400); await s.ruhig(9000, 700); };
 const druck = async (a) => { await p.locator(`[data-anker='${a}']`).last().click({ timeout: 8000 }); await p.waitForTimeout(500); for (let i = 0; i < 45; i += 1) { await s.ruhig(4000, 900); const y = await letzte(); if (!/\/assistent/.test(y.pfad) && !ma) break; if (!(a.endsWith(".ja") ? y.ja : y.zurueck)) break; await p.waitForTimeout(1000); } await s.ruhig(8000, 900); };
+const BLEIBT = new Set((arg("bleibt", "") || "").split(","));   // une phrase dont l'effet reste : la suivante en a besoin (une Abweichung, du Mangel jusqu'à « geschlossen »)
 const L = Object.entries(SAETZE).filter(([id]) => !nur.length || nur.includes(id) || nur.includes(id.split("-")[0])); let nr = 0;
 for (const [id, roh] of L) {
   const x = { id, drole, satz: roh }; const t0 = performance.now(); try {
@@ -74,7 +75,7 @@ for (const [id, roh] of L) {
           const zr = p.locator("[data-anker='wochenplan.duplizieren-zurueck'] button").first(); if (await zr.count()) { await zr.click({ timeout: 8000 }).catch(() => {}); await p.waitForTimeout(600); await s.ruhig(8000, 900); x.dortRest = vergleich(v1, await stand()).slice(0, 6); } }
         await hin(); } y = await letzte(); const v2 = await stand(); x.nachher = y.t.slice(-520); x.getan = vergleich(v1, v2).slice(0, 8); x.ergebnis = x.schirm ? (x.einJa && x.einJa.length ? "ein-ja" : x.dortGetan && x.dortGetan.length ? "dort-ausgeführt" : /Nicht ausgeführt/i.test(y.t) ? "plan-fragt" : "schirm-nach-ja") : /Nicht vollständig ausgeführt|Nicht ausgeführt/i.test(y.t) ? "gescheitert" : /Ausgeführt/i.test(y.t) ? "ausgeführt" : "offen"; x.pfadNachher = y.pfad;
       if (bilder) await p.screenshot({ path: `${bilder}/${id}-${drole}.png` });
-      x.glocken = await glocken() - g0; if (y.zurueck) { await druck("assistent.befehl.zurueck"); y = await letzte(); const v3 = await stand(); x.zurueck = y.t.slice(-330); x.rest = vergleich(v1, v3).slice(0, 6); x.zurueckGetan = vergleich(v2, v3).length > 0; } else x.ohneZurueck = true; }
+      x.glocken = await glocken() - g0; if (y.zurueck && !BLEIBT.has(id)) { await druck("assistent.befehl.zurueck"); y = await letzte(); const v3 = await stand(); x.zurueck = y.t.slice(-330); x.rest = vergleich(v1, v3).slice(0, 6); x.zurueckGetan = vergleich(v2, v3).length > 0; } else x.ohneZurueck = true; }
     x.http = s.http4.slice(f0).filter((z) => !/client_fehler/.test(z)).slice(0, 4);
   } catch (e) { x.ergebnis = "fehler"; x.fehler = String((e && e.message) || e).slice(0, 300); try { await p.keyboard.press("Escape"); await hin(); } catch { /* weiter */ } }
   x.ms = Math.round(performance.now() - t0); fs.appendFileSync(aus, JSON.stringify(x) + "\n"); nr += 1; console.log(`${id} ${x.ergebnis}${x.getan ? ` · ${x.getan.length} geändert` : ""}${x.zurueck ? ` · zurück, Rest ${x.rest.length}` : ""} · ${x.ms} ms`);
