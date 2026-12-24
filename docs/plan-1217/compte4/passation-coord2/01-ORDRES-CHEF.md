@@ -1546,10 +1546,10 @@ Tous ses messages dans ma fenêtre depuis le 18.12.2026, 21:15 : 380 messages, d
 **368** · 00:30 · *fait*
 > Je trouve que c'est encore un peu trop. C'est encore un peu trop. Il faut un peu rendre ça plus raffiné. Moins gros, moins grand. C'est bien, mais c'est trop.
 
-**369** · 00:48 · *fait*
+**369** · 00:48 · *annulé par 370 : le dessin reste*
 > enleve le schemas
 
-**370** · 00:49 · *fait*
+**370** · 00:49 · *PERMANENT : le petit dessin de signal reste, ne pas l'enlever*
 > bon ca va laisse
 
 **371** · 06:50 · *PERMANENT, toujours valable : un lot prêt part tout de suite, seul*
