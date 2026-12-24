@@ -20,6 +20,15 @@ export const FUEHRT_NICHT = Object.freeze({
   auditdatum: ["Wann das letzte Audit war, führt die App nicht.", "Was bei einem Audit aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   stundenkosten: ["Was eine Stunde kostet, sage ich nicht.", "Sätze je Stunde nenne ich nie. Kosten und Marge einer Baustelle sage ich dir, wenn du sie sehen darfst."],
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
+  probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
+  vertragsende: ["Das Ende eines befristeten Vertrags führt die App nicht.", "In den Stammdaten stehen die Art des Vertrags, der Eintritt und ein eingetragener Austritt."],
+  sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
+  bewertung: ["Menschen bewerte ich nicht.", "Wer wie viele Stunden arbeitet, kann ich dir sagen. Ein Urteil über eine Person gibt Josan nicht ab."],
+  sicherung: ["Wann die letzte Sicherung war, lese ich nicht.", "Sicherungen legst du auf der Seite Speicher an und siehst sie dort."],
+  schalter: ["Welche Schalter an sind, sage ich hier nicht.", "Schalter ändert nur die Technik. Ob das System gesund ist, sage ich dir. Frag mich: „Gibt es Fehler im System?“"],
+  version: ["Welche Version auf einem Gerät läuft, führt die App nicht.", "Nach einer neuen Version hilft es, die App einmal ganz zu schließen und neu zu öffnen."],
+  passwort: ["Wer sein Passwort vergessen hat, sieht die App nicht.", "In den Stammdaten kannst du beim Konto der Person „Passwort zurücksetzen“ wählen."],
+  mails: ["Eine Liste der E-Mails, die nicht rausgegangen sind, führt die App nicht.", "Beim Einladen und beim Passwort zeigt die App den Fehler sofort an."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 export const FUEHRT = {

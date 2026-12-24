@@ -21,4 +21,5 @@ describe("Qualitätsmanagement", () => {
     for (const t of ["Welche Abweichung ist am ältesten?", "Wer ist für die Maßnahme verantwortlich?", "Was hat der Prüfer bemängelt?", "Gab es diese Woche neue Abweichungen?"]) { const a = frag("qm", t, { ...welt(), abweichungen: null }).antwort; expect(a.gemessen, t).toBe(false); }
     expect(frag("kraftstoff", "Wer ist für die Maßnahme verantwortlich?").refus || text(frag("kraftstoff", "Wer ist für die Maßnahme verantwortlich?"))).toBeTruthy();
   });
+  it("offen, aber ohne Tag : dieselbe Zahl wie « offene Abweichungen », nie « keine offen »", () => { const t = text(frag("qm", "Welche Abweichung ist am ältesten?", N((a) => { for (const n of Array.isArray(a) ? a : Object.values(a).flat()) if (n && typeof n === "object") n.erfasstAm = null; }))); expect(t).toMatch(/\d+ Abweichungen sind offen, der Tag der Erfassung fehlt\./); expect(t).not.toContain("keine Abweichung offen"); });
 });

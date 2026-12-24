@@ -15,10 +15,11 @@ export const MEHR_QUALITAET = {
     titel: "Neue und älteste Abweichungen", quelle: "Register der Abweichungen (Tag der Erfassung)",
     leser(x) {
       const R = register(x); if (!R) return ungelesen("Neue und älteste Abweichungen");
-      const am = (n) => tagVon(n.erfasstAm), zeile = (n) => ({ text: `${name(n)}: ${[wo(n), am(n) ? `erfasst am ${datum(am(n))}` : "ohne Datum", n.abschluss ? "abgeschlossen" : "offen"].filter(Boolean).join(", ")}`, ziel: ABW });
+      const am = (n) => (n.erfasstAm ? tagVon(n.erfasstAm) : ""), zeile = (n) => ({ text: `${name(n)}: ${[wo(n), am(n) ? `erfasst am ${datum(am(n))}` : "ohne Datum", n.abschluss ? "abgeschlossen" : "offen"].filter(Boolean).join(", ")}`, ziel: ABW });
       if (/^älteste\b/.test(txt(x.f.text))) {
-        const l = R.filter((n) => !n.abschluss && am(n)).sort((a, b) => am(a).localeCompare(am(b))); if (!l.length) return satz(`Es ist keine Abweichung offen${ortWort(x)}.`, [], { ziel: ABW });
-        const t = alt(x, am(l[0])); return satz(`Am ältesten ist „${name(l[0])}“${wo(l[0]) ? ` auf ${wo(l[0])}` : ""}, offen seit ${t ? zahlWort(t, "Tag", "Tagen") : "heute"}.`, l.map(zeile), { ziel: ABW });
+        const auf = R.filter((n) => !n.abschluss), l = auf.filter(am).sort((a, b) => am(a).localeCompare(am(b))), ohne = auf.length - l.length; if (!auf.length) return satz(`Es ist keine Abweichung offen${ortWort(x)}.`, [], { ziel: ABW });
+        if (!l.length) return satz(`${zahlWort(ohne, "Abweichung ist", "Abweichungen sind")} offen${ortWort(x)}, der Tag der Erfassung fehlt.`, auf.map(zeile), { ziel: ABW, grenze: "Ohne diesen Tag kann ich nicht sagen, welche am ältesten ist." });
+        const t = alt(x, am(l[0])); return satz(`Am ältesten ist „${name(l[0])}“${wo(l[0]) ? ` auf ${wo(l[0])}` : ""}, offen seit ${t ? zahlWort(t, "Tag", "Tagen") : "heute"}.`, l.map(zeile), { ziel: ABW, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "offenen Abweichung", "offenen Abweichungen")} fehlt der Tag der Erfassung.` } : {}) });
       }
       const z = zeitraum(x.f), l = R.filter((n) => inZeit(am(n), z)).sort((a, b) => am(b).localeCompare(am(a))), zu = l.filter((n) => n.abschluss).length;
       return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "neue Abweichung ist", "neue Abweichungen sind") : "Keine neue Abweichung ist"} erfasst${ortWort(x)}${zu ? `, ${zu} davon schon abgeschlossen` : ""}.`, l.map(zeile), { ziel: ABW });
