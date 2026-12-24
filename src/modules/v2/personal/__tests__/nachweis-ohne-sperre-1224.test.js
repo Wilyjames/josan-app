@@ -9,7 +9,7 @@ import { GELESEN, person, bedarf } from "./_welt.js";
 const WEIT = [{ von: -1e9, bis: 1e9 }];
 const mit = (extra) => ({ funktionen: { SI: { gueltig: [], offen: WEIT, ...extra } } });
 const welt = (ressourcen) => ({ quellen: GELESEN, bedarfe: [bedarf("A", [["SI"]])], ressourcen });
-const FAELLE = [["absent", { fehlt: WEIT }, "NACHWEIS_FEHLT_OFFEN"], ["échu", { abgelaufen: WEIT }, "NACHWEIS_ABGELAUFEN_OFFEN"], ["pas encore vérifié", {}, "NACHWEIS_OFFEN"]];
+const FAELLE = [["absent", { fehlt: WEIT }, "NACHWEIS_FEHLT_OFFEN"], ["échu", { abgelaufen: WEIT }, "NACHWEIS_ABGELAUFEN_OFFEN"]];
 
 describe("Nachweis sans Sperre : la personne travaille, le Team est prêt", () => {
   for (const [was, extra, code] of FAELLE) it(`Nachweis ${was} : BEREIT, aucune confirmation demandée, la remarque reste lisible`, () => {
@@ -25,6 +25,8 @@ describe("Nachweis sans Sperre : la personne travaille, le Team est prêt", () =
   it("la Sperre posée bloque toujours ; la disponibilité non déclarée se confirme toujours, seule dans la phrase", () => {
     const gesperrt = personalPruefen(welt([person("X", [], { funktionen: { SI: { gueltig: [], offen: WEIT, gesperrt: WEIT } } })])).verdikte[0];
     expect(gesperrt.zustand).toBe("nicht_moeglich");
+    // preuve ni lue ni contrôlée : on ne sait pas si une Sperre existe, cela se confirme
+    expect(personalPruefen(welt([person("X", [], mit({}))])).verdikte[0].zustand).toBe("zu_bestaetigen");
     const offen = personalPruefen(welt([person("X", [], { ...mit({ fehlt: WEIT }), unsicher: WEIT })])).verdikte[0];
     expect(offen.zustand).toBe("zu_bestaetigen");
     expect(offen.gruende.find((g) => g.code === "BESTAETIGUNG_OFFEN").text).toMatch(/\(SI: Verfügbarkeit nicht erklärt\)\.$/);

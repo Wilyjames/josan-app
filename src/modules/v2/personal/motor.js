@@ -95,10 +95,11 @@ const GRUND_TEXT = {
 export const grundText = (code, funktion = "", ruhe = RUHE_STANDARD) => (GRUND_TEXT[code] ? GRUND_TEXT[code](funktion, ruhe) : code);
 
 /** Les motifs qui ne rejettent pas : le candidat est admissible « sous réserve ». */
-// 24.12. (ordre du Chef du 23.12., 14:00 : ohne Sperre blockiert kein Nachweis) : un titre absent, échu ou pas encore vérifié
+// 24.12. (ordre du Chef du 23.12., 14:00 : ohne Sperre blockiert kein Nachweis) : un titre absent ou échu
 // que l'app ne bloque pas reste DIT (`vorbehalt`) mais ne demande plus de confirmation : la personne est `sicher`.
+// NACHWEIS_OFFEN reste à confirmer : la preuve n'est pas lue ou pas contrôlée, on ne sait donc pas si une Sperre existe.
 // `belegt` (titre valable, rien en suspens) sert seulement à préférer, à choix égal, la personne dont le titre est valable.
-const NUR_HINWEIS = new Set([GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN]);
+const NUR_HINWEIS = new Set([GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN]);
 const UNSICHER = new Set([GRUND.SCHEIN_NICHT_GELESEN, GRUND.NACHWEIS_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN, GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.VERFUEGBARKEIT_OFFEN, GRUND.VERSTAERKUNG_FIKTIV]);
 
 const istArr = Array.isArray;
@@ -353,9 +354,10 @@ export function personalPruefen({
     const m = new Map();
     for (const p of personenSortiert) m.set(p.id, gemerkt ? gemerkt(p, s, beschaeftigt.get(p.id)) : kandidatPruefen(p, s, beschaeftigt.get(p.id), ruhe));
     urteil.set(s.key, m);
-    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => ({ rid: p.id, sicher: m.get(p.id).sicher, belegt: m.get(p.id).belegt }));
-    ok.sort((a, b) => (a.sicher !== b.sicher ? (a.sicher ? -1 : 1) : a.belegt !== b.belegt ? (a.belegt ? -1 : 1) : vergleiche(a.rid, b.rid)));
-    kandidaten.set(s.key, ok);
+    const ok = personenSortiert.filter((p) => m.get(p.id).ok).map((p) => p.id);
+    const rang = (rid) => (m.get(rid).belegt ? 0 : m.get(rid).sicher ? 1 : 2);
+    ok.sort((a, b) => rang(a) - rang(b) || vergleiche(a, b));
+    kandidaten.set(s.key, ok.map((rid) => ({ rid, sicher: m.get(rid).belegt })));   // la recherche préfère le titre valable ; ce qu'on dit de la personne vient de `urteil`, après elle
   }
 
   // Le plan réel sur la demande : les postes déjà tenus restent tenus (protégés) — sauf si la personne n'est plus
@@ -375,7 +377,7 @@ export function personalPruefen({
       wiedereroeffnet.push({ slot: frei, ressourceId: z.ressourceId, gruende: u ? u.nein : [] });
       continue;
     }
-    fest.set(frei.key, { rid: z.ressourceId, sicher: u.sicher, fest: true });
+    fest.set(frei.key, { rid: z.ressourceId, sicher: u.belegt, fest: true });
     if (!z.zweitfunktion) { fruehere.push(frei); festProPerson.set(z.ressourceId, fruehere); }
   }
 
@@ -400,6 +402,8 @@ export function personalPruefen({
   const { belegung, vollstaendig, knoten } = schnell === true
     ? suchenSchnell({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten, konflikt, vergleiche })
     : suchen({ slots, teams: teamListe, fest, kandidaten, ruhe, grenze: grenzeKnoten });
+
+  for (const [key, b] of belegung) if (b) belegung.set(key, { ...b, sicher: urteil.get(key).get(b.rid).sicher });
 
   // ⑤ LES VERDICTS, un par engagement.
   const zuteilungenAus = [];
