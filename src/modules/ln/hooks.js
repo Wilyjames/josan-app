@@ -6,7 +6,7 @@
 //  garde ainsi UN seul contenu, partagé par la vue v1 et le module.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { bandKontextSetzen } from "../zwillingRegler/verhalten/bandKontext.js"; /* Z1 F5b Fähigkeit 9 (13.12) */ import { lnPapierMehrfachAblegen, lnPapierMehrfachText } from "../../lib/lnPapierMehrfach.js"; import { ablageZiele as ablageZieleP3, lnPlanMarkeSetzen as lnPlanMarkeP3 } from "../dateien/logic.js";   // HOTFIX LN-PAPIER phase 3 (ligne neutre : fichier cité par numéro de ligne)
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { notierteTage, bleibtAbgelehntText } from "./abgelehnteTage.js";
 import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; import { lnPapierDatei, lnPapierErhaltenDarf, lnFotosAlsPdf } from "../../lib/lnPapier.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js"; import { sakraMaIdAktiv } from "../../lib/sakraMaId.js";   /* n°148 : la clé se lit ici, ln/logic.js reste pur */
@@ -437,6 +437,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
 
     // --- P4-Korr : Zuordnung du LN sur un Leistungszeitraum (Baustellenbox) ---
     // Pose (ou retire) le haken LN sur une liste de jours d'un bloc en une passe.
+    const bleibtAbgelehnt = (n) => (n ? ` · ${bleibtAbgelehntText(n)}` : "");
     const setHakenTage = (bi, cochen = [], loeschen = []) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (!uw) return;
@@ -454,7 +455,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // LN sur chaque jour zählend de la box (Wortlaut : « le ln se coche sur tout
     // le Zeitraum »).
     const boxAkzeptieren = async (box) => {
-      const tage = box.vorschlag?.tage || box.zaehlendTage || [];
+      let tage = box.vorschlag?.tage || box.zaehlendTage || [];
       // 24.09.2026 — LE HAKEN APRES LA PORTE, PLUS AVANT. Il etait pose sur le
       // plan AVANT l ecriture : sur un refus de droit, l ecran affirmait que le
       // LN couvrait le Zeitraum alors que rien n avait ete ecrit (un inconnu
@@ -471,17 +472,18 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
+      const ab = notierteTage(r.rec); tage = tage.filter((d) => !ab.includes(d)); if (ab.length) setHakenTage(box.bi, [], ab);   // 24.12.2026 : la porte a relu l'état frais ; un jour refusé ne garde pas de croix, donc pas de facture
       setHakenTage(box.bi, tage, []);
       sync(r.ln);
       verlaufQ.refetch(); await lnAbrechenbarMelden(box, { weekTag: week.tag });   // L3 v2 (3)
-      toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
+      toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓${bleibtAbgelehnt(ab.length)}${ohneLohn(r)}`);
     };
 
     // « Manuell zuordnen » : le LN-Manager ajuste la période (jours vonD→bisD) ;
     // les jours retenus sont cochés, les autres jours zählenden de la box décochés.
     const boxManuellZuordnen = async (box, vonD, bisD) => {
       const zaehl = box.zaehlendTage || [];
-      const behalten = zaehl.filter((d) => d >= vonD && d <= bisD);
+      let behalten = zaehl.filter((d) => d >= vonD && d <= bisD);
       const entfernen = zaehl.filter((d) => d < vonD || d > bisD);
       if (!behalten.length) { toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn"); return; }
       // 16.10.2026 · BUGS-947 S159-1 — LE HAKEN APRÈS LA PORTE, PLUS AVANT.
@@ -501,10 +503,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
+      const ab = notierteTage(r.rec); behalten = behalten.filter((d) => !ab.includes(d)); if (ab.length) setHakenTage(box.bi, [], ab);   // 24.12.2026 : même règle
       setHakenTage(box.bi, behalten, entfernen);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
+      toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓${bleibtAbgelehnt(ab.length)}${ohneLohn(r)}`);
     };
 
     // « Leistungszeitraum einstellen → attribuer à tous les chantiers » (Wortlaut
@@ -554,14 +557,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
         r = await lnManagementRepository.zeitraumAlleZuordnen({
           tag: week.tag, von, bis, boxRecs, baustellen: covered.map((b) => b.title),
           anzahlTage: covered.reduce((n, b) => n + b.gedeckteTage.length, 0), akteur: ref.current.akteur,
-          anr: A,
+          anr: A, tageJeBox: covered.map((b) => ({ bi: b.bi, tage: b.gedeckteTage })),
         });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
+      const abVon = (bi) => (r.abgelehnt && r.abgelehnt[bi]) || [], abN = covered.reduce((n, b) => n + abVon(b.bi).length, 0);   // 24.12.2026 : même règle
       if (uw) uw(w, (ww) => {
-        covered.forEach((box) => {
+        covered.forEach((box) => lnSetzenMitRe(ww, box.bi, abVon(box.bi), false));
+        covered.map((box) => ({ bi: box.bi, gedeckteTage: box.gedeckteTage.filter((d) => !abVon(box.bi).includes(d)) })).forEach((box) => {
           lnSetzenMitRe(ww, box.bi, box.gedeckteTage, true, rechnreg);
         });
       });
@@ -569,7 +574,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       toast && toast((A
         ? `${tt("LN per A-Nummer")} ${A} → ${covered.length} ${tt("Baustellen")} ✓`
-        : `${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`) + ohneLohn(r));
+        : `${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`) + bleibtAbgelehnt(abN) + ohneLohn(r));
       return covered.length;
     };
     // Alias explicite pour le mode « par A-Nummer » (Wortlaut §139).
@@ -621,14 +626,14 @@ export function useLnManagement(data, week, wi, opts = {}) {
         akteur: ref.current.akteur, vonBaustelle: box.title, zielBaustelle: zielBox.title,
         monat: boxMonat(box), zielMonat: boxMonat(zielBox),
       });
-      const { updateWeek: uw, wi: w } = ref.current;
+      const { updateWeek: uw, wi: w } = ref.current, abZiel = notierteTage(r.rec).filter((d) => zielBox.zaehlendTage.includes(d));   // 24.12.2026 : un jour refusé du Kasten cible reste refusé
       if (uw) uw(w, (ww) => {
         lnSetzenMitRe(ww, box.bi, box.zaehlendTage, false);
-        lnSetzenMitRe(ww, zielBox.bi, zielBox.zaehlendTage, true, rechnreg);
+        lnSetzenMitRe(ww, zielBox.bi, zielBox.zaehlendTage.filter((d) => !abZiel.includes(d)), true, rechnreg);
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}${ohneLohn(r)}`);
+      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}${ohneLohn(r)}${bleibtAbgelehnt(abZiel.length)}`);
     };
 
     // Source (c) — le LN-Manager uploade LUI-MÊME le LN d'une Baustellenbox

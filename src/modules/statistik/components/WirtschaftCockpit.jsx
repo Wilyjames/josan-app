@@ -8,7 +8,7 @@
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
 import { leerSatz, zahlOderStrich, zahlenUngewiss } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
-import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
@@ -448,9 +448,9 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       })()}
 
       {/* ---------- §H/§B.9 : les Regeln ---------- */}
-      <section className="sec">
-        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
-          <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></div>
+      <SecFalte
+        kopf={<><span className="sec-n">{secIkone("⚙")}</span>
+          <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></>}>
         <div className="sec-b">
           {!regelForm
             ? <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
@@ -492,7 +492,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                 </div>
               </div>}
         </div>
-      </section>
+      </SecFalte>
     </div>
   );
 }

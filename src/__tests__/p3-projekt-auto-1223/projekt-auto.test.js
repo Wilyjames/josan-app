@@ -14,7 +14,7 @@ vi.mock("../../modules/projekte/behinderungKandidaten.js", async (orig) => ({ ..
 vi.mock("../../lib/schalterKarte.js", async (orig) => { const o = await orig(); const k = () => ({ ...o.readFromKarte(), ...(S.buchAn ? { "n3:q2_reste_1213": "an" } : {}) }); return { ...o, readFromKarte: k, schalterAn: (x) => k()[x] === "an" }; });
 import { _hinweiseVergessen } from "../../lib/vernetzung/wirkung/projekteHinweise1223.js";
 import { wirkungKarteSetzen, wirkungLaden, vernetzungLauf, _bancLaufLeeren } from "../../lib/vernetzung/lauf.js";
-import { vernetzungLeserKarteSetzen } from "../../lib/vernetzung/leser.js";
+import { vernetzungLeserKarteSetzen, ablaufStufenSetzen } from "../../lib/vernetzung/leser.js";
 import { gestenAlle, gesteVon, gesteDeckel, _bancGestenLeeren } from "../../lib/vernetzung/gesten.js";
 import { ereignisMelden, folgenVon } from "../../lib/vernetzung/ereignis.js";
 import { ABLAUF_DOMAENE } from "../../lib/vernetzung/domaenen.gen.js";
@@ -25,7 +25,10 @@ import { projektLvStand, nachtragVorschlagAusLos } from "../../modules/projekte/
 import { nachtragAusMehrleistung } from "../../modules/projekte/nachtragTerrain.js";
 
 const KEYS = ["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:ereignis_1217", "vernetzung:leser_1217", "planspiel:eingestellt_real_1221",
-  "fix:autonomie_ohne_deckel_1221", "vernetzung:ich_1217", "vernetzung:entwurf_objekt_1217", "vernetzung:luecken_projekte_1217", "vernetzung:wirkung_projekte_1217"];
+  "fix:autonomie_ohne_deckel_1221", "vernetzung:ich_1217", "vernetzung:entwurf_objekt_1217", "vernetzung:luecken_projekte_1217", "vernetzung:wirkung_projekte_1217", "vernetzung:kette_1217"];
+/** Les réglages que la production a (AUTO-MAX, puis 20261223421000 à 423000) : chaque Ablauf des projets a sa ligne. Sans ligne : stufe-ohne-zeile-1224. */
+const STUFEN = () => ({ ...Object.fromEntries(Object.keys(ABLAUF_DOMAENE).filter((a) => ABLAUF_DOMAENE[a] === "projekte").map((a) => [a, { stufe: 4, quelle: "eigen" }])),
+  "D2.projektierung.pruefung": { stufe: 3, quelle: "eigen" }, "projekte.ablauf.nachtragBeantragen": { stufe: 3, quelle: "eigen" }, "D2.anschlaege.erinnern": { stufe: 2, quelle: "eigen" } });
 const karte = (ohne = []) => { const f = (k) => KEYS.includes(k) && !ohne.includes(k); wirkungKarteSetzen(f); vernetzungLeserKarteSetzen(f); };
 /** Le serveur des ordres, en mémoire : clé unique, réservation, passages d'état. */
 function server() {
@@ -49,9 +52,9 @@ let liste;
 beforeEach(async () => {
   S.kv = { "state:mehrleistungen": [ML], "state:nachtraege": [] }; S.trace = []; S.glocken = []; S.drole = "projektmanager"; S.schalter = {}; S.gelesen = []; S.buch = []; S.buchFehler = false; S.buchDarf = null; S.buchAn = false; _hinweiseVergessen();
   liste = vi.spyOn(projekteRepository, "liste").mockImplementation(async () => [{ id: "p1" }]);
-  _bancLaufLeeren(); _bancGestenLeeren(); karte(); await wirkungLaden();
+  _bancLaufLeeren(); _bancGestenLeeren(); karte(); ablaufStufenSetzen(STUFEN()); await wirkungLaden();
 });
-afterEach(() => { liste.mockRestore(); wirkungKarteSetzen(null); vernetzungLeserKarteSetzen(null); });
+afterEach(() => { liste.mockRestore(); wirkungKarteSetzen(null); vernetzungLeserKarteSetzen(null); ablaufStufenSetzen(null); });
 
 describe("P3 · rien à vide, rien en double par une suite", () => {
   it("chaque suite du domaine : un signal, aucun ordre", async () => {

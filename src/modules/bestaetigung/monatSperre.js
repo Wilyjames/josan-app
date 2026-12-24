@@ -2,7 +2,7 @@
 // `ablehnungKorrigieren` (befehle.js) et `abwesenheitAbgleichen` (PS-05) refusaient déjà ; « Rückmeldung
 // validieren » et son « Rückgängig » écrivaient conf2 — que la paie relit — sur un mois déjà payé.
 // Même garde, même phrase que `ablehnungKorrigieren`, lue par le DÉPÔT du verrou. Rien n'est écrit quand elle lève.
-import { dayDate, monthKey } from "../../lib/dates.js";
+import { dayDate, monthKey } from "../../lib/dates.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { tt } from "../../i18n.js";
 
 export async function monatGeschlossenSperre(week, schichtKeys) {
@@ -16,5 +16,5 @@ export async function monatGeschlossenSperre(week, schichtKeys) {
   const { abschlussRepository } = await import("../abschluss/repository.js");
   for (const mon of monate)
     if (mon && await abschlussRepository.istGeschlossen(mon))
-      throw new Error(tt("Monat abgeschlossen: keine Änderung mehr möglich."));
+      throw zuFehler(tt("Monat abgeschlossen: keine Änderung mehr möglich."));
 }

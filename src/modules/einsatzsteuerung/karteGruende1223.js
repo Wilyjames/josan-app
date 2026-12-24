@@ -17,7 +17,7 @@ export function warnGruende(team, dd, d, { qualis = null, arbzg = null } = {}) {
     for (const s of qualis ? expiredCerts(qualis, t.nm, dd, t.maId) : []) aus.push({ art: "nachweis", name: t.nm, text: `${s} abgelaufen`, sperre: t.sperre ? String(t.sperre) : "" });
     for (const h of arbzgHinweise(arbzg, t.nm, d)) aus.push({ art: "zeit", name: t.nm, text: zeitWort(h) });
   }
-  return aus;
+  return aus.filter((x, i) => aus.findIndex((y) => y.art === x.art && y.name === x.name && y.text === x.text) === i);   // 24.12. : la même raison pour la même personne se dit une fois
 }
 /** Le mot à côté du signe. */
 export const warnWort = (g) => [...new Set((g || []).map((x) => (x.art === "zeit" ? "Arbeitszeit" : "Nachweis")))].join(" + ");

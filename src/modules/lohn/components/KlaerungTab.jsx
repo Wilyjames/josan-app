@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
+import { useMemo, useRef, useState } from "react"; import { monatSatz } from "../../../lib/monatUngelesen1224.js"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -173,7 +173,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
       ;
   }, [einsaetze, monat, q.data]);
 
-  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""); const anlegen = async ({ name, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
+  const zuStand = useGeschlosseneMonate([monat, ...(faelle || []).map((f) => f && f.monat)]); const zuText = (m) => (m && zuStand[m] ? monatSatz(`${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : ""); const anlegen = async ({ name, schicht, grund, frist }) => {   // M1.ba-03b : zuText = la phrase de klaerung.js#monatVerriegelt, avant le clic
     try {
       await lohnKlaerungRepository.anlegen({ name, monat, schicht, grund, frist }, akteur);
       toast && toast(tt("Fall angelegt — Klärung erforderlich"));
