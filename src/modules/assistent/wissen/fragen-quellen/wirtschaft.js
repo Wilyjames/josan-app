@@ -1,15 +1,26 @@
 // S1-FRAGEN · Quellen WIRTSCHAFT. Nur Summen je Baustelle und Kostenpositionen der Statistik ; keine Lohnsätze, kein Lohn einer Person.
 import { berlinTag } from "../../../../lib/dates.js";
 
+/** Wer die Beträge der Baustellen sieht : die Regel der Finanzen, und wer im Controlling arbeitet (sein Schirm « Rentabilität » zeigt dieselben Zahlen). */
+async function geldSicht(drole) {
+  const [{ betraegeSicht }, { ansichtenVon }] = await Promise.all([import("../../../planspiel1215/host/wirtschaftGeld1222.js"), import("../../../../lib/roles.js")]), s = betraegeSicht(drole), menue = ansichtenVon(drole) || [];
+  return s.darf || (menue.includes("rentab") && menue.includes("statkosten")) ? { darf: true, hinweis: "" } : s;
+}
+
 export const QUELLEN = {
   /** Das Bild der Finanzen (wirtschaftModell1222.js): Kosten, Erlös und Ergebnis je Baustelle. Beträge nur für die Profile, die sie heute sehen. */
   async wirtschaftBild(ctx) {
-    const { betraegeSicht } = await import("../../../planspiel1215/host/wirtschaftGeld1222.js");
-    const s = betraegeSicht(ctx && ctx.drole);
+    const s = await geldSicht(ctx && ctx.drole);
     if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
     const { wirtschaftGemerkt } = await import("../../../planspiel1215/host/wirtschaftLesen1222.js");
     const w = await wirtschaftGemerkt({ heute: berlinTag(new Date()), neu: true });
     return w && w.bild && Array.isArray(w.bild.baustellen) ? { baustellen: w.bild.baustellen, jahre: w.bild.jahre || [], wochenFehlen: w.bild.wochenFehlen || 0, gesamt: w.bild.gesamt || null, quellen: w.bild.quellen || {} } : null;
+  },
+  /** Z2 24.12 : Umsatz, Kosten und Gewinn der Wochen oder Monate, die der Satz nennt (wi-f18), gerechnet wie der Schirm « Rentabilität je Baustelle ». */
+  async statistikZeit(ctx, f) {
+    const s = await geldSicht(ctx && ctx.drole); if (!s.darf) return { verborgen: true, hinweis: s.hinweis || "" };
+    const [{ geldZeit }, { zeitraeumeLesen }, { siehtLohnJePerson }] = await Promise.all([import("../../../../lib/assistent/wissen/fragen/geldZeit1224.js"), import("../../../statistik/zeitraumLesen1224.js"), import("../../../../lib/roles.js")]), g = geldZeit(f);
+    const zeiten = await zeitraeumeLesen({ zeiten: [g.neu, g.alt].filter(Boolean), jePerson: siehtLohnJePerson(ctx && ctx.drole) }); return zeiten ? { zeiten } : null;
   },
   /** Z0 24.12 (Recht 9) : die Mieten mit den Preisen, die der Server DIESEM Konto gibt (mietpreise1224.js) ; ohne Kaution, ohne Vermieter, ohne Mietschein. */
   async mietmaterial() {
