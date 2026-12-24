@@ -25,7 +25,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
 import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 (ZF-m5)
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import { berlinDatum } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { NACHHOLEN_TEXT, RUECK_GRUND, RUECK_TEXT, urlaubMerken } from "./urlaubNachholen1224.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import { berlinDatum } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js"; import { vorausZusatz } from "../verwaltung/urlaubVoraus1223.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
@@ -78,7 +78,7 @@ export function feiertageZeitraum(sd, von, bis) {
  *  ne retire personne du plan tout seul). La libération est chaînée au
  *  succès de la réservation (03.09.2026 : un effet qui nomme un fait attend
  *  ce fait). `sage(text, art)` dit le résultat — un toast, ou rien. */
-export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sage = stumm } = {}) {
+export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sage = stumm, nachgeholt = false } = {}) {
   const sd = data && data.stammdaten;
   const m = maVonAntrag(a, sd);
   if (!m) { sage(tt("Mitarbeiter nicht in Stammdaten — Urlaub nicht verbucht"), "err"); return { ok: false }; }
@@ -90,9 +90,9 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
     // prend pas sur le solde payé), et les fériés ne sont pas des jours de congé.
     r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, ma: m, antragId: a.id, von: a.von, bis,
       art: clean(a.art) || null, feiertage: feiertageZeitraum(sd, a.von, bis),
-      akteur: akteur || "Verwaltung" });
+      akteur: akteur || "Verwaltung", ...(nachgeholt ? { nachgeholt } : {}) });
   } catch (e) {
-    console.warn("[urlaub] Verbuchung", e);
+    console.warn("[urlaub] Verbuchung", e); if (urlaubMerken(a.id, e, akteur)) { if (!nachgeholt) sage(NACHHOLEN_TEXT, "warn"); return { ok: false, fehler: e, wartet: true }; }   // 24.12 (fix:urlaub_nachholen_1224) : refait seul au retour du serveur
     sage("Urlaubstage konnten NICHT vom Konto abgezogen werden", "err");
     return { ok: false, fehler: e };
   }
@@ -196,7 +196,7 @@ export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund
       ? `Antrag storniert — Tage zurückgebucht: ${r.tage}`
       : "Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)" };
   } catch (e) {
-    console.warn("[urlaub] Storno", e);
+    console.warn("[urlaub] Storno", e); if (urlaubMerken(a.id, e, akteur, m.id)) return { ok: false, tage: 0, fehler: e, wartet: true, satz: kuerzung ? `Urlaub verkürzt. ${RUECK_TEXT}` : "Antrag storniert — Urlaubstage kommen von allein zurück" };   // 24.12 (fix:urlaub_nachholen_1224) : rendu seul au retour du serveur
     return { ok: false, tage: 0, fehler: e, satz: "Antrag storniert — Konto NICHT geändert" };
   }
 }
@@ -211,7 +211,7 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
   const grund = neu && neu.aenderung && neu.aenderung.grund ? "Änderung angenommen — " + clean(neu.aenderung.grund) : "Änderung angenommen";
   const rest = neu && neu.status !== "storniert" ? { von: neu.von, bis: neu.bis || neu.von } : null;
   const s = await urlaubStornoWirkung(alt, { data, akteur, grund, kuerzung: rest });
-  if (!s.ok) return { ok: false, zurueck: 0, neu: 0, delta: 0, satz: s.satz };
+  if (!s.ok) return { ok: false, zurueck: 0, neu: 0, delta: 0, satz: s.satz, ...(s.wartet ? { wartet: true } : {}) };
   if (!neu || neu.status === "storniert") return { ok: true, zurueck: s.tage, neu: 0, delta: s.tage, satz: s.satz };
   const sd = data && data.stammdaten;
   const m = maVonAntrag(alt, sd);
@@ -227,10 +227,18 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
     return { ok: true, zurueck: s.tage || 0, neu: r.tage || 0, delta: d,
       satz: `Urlaub verkürzt — ${d} ${tt("Urlaubstag(e) zurückgebucht")}` };
   } catch (e) {
-    console.warn("[urlaub] Änderung · Verbuchung", e);
+    console.warn("[urlaub] Änderung · Verbuchung", e); const wartet = urlaubMerken(alt.id, e, akteur);
     return { ok: false, zurueck: s.tage || 0, neu: 0, delta: s.tage || 0, fehler: e,
-      satz: "Urlaub verkürzt — die verbleibenden Tage konnten NICHT neu verbucht werden" };
+      satz: wartet ? `Urlaub verkürzt. ${NACHHOLEN_TEXT}` : "Urlaub verkürzt — die verbleibenden Tage konnten NICHT neu verbucht werden" };
   }
+}
+
+/** Le retour du serveur (urlaubNachholen1224.js) : le congé annulé ou raccourci pendant la panne, par les mêmes portes. */
+export async function urlaubZurueckNachholen({ id, maId, antrag = null, neu = null }, { data = null, akteur = null, sage = () => stumm } = {}) {
+  const m = (((data && data.stammdaten) || {}).mitarbeiter || []).find((x) => x && x.id === maId), a = { ...(antrag || {}), id, maId, name: (antrag && antrag.name) || (m && m.name) || "" };
+  const r = neu ? await urlaubAenderungWirkung(a, neu, { data, akteur }) : await urlaubStornoWirkung(a, { data, akteur, grund: RUECK_GRUND });
+  if (!r.wartet && (!r.ok || r.tage > 0 || neu)) sage(a.name)(r.ok || !r.fehler || neu ? r.satz : "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert", r.ok ? undefined : "err");
+  return r;
 }
 
 /** Le message au Mitarbeiter — DANS sa poche (state:msgs), une fois par
@@ -307,8 +315,8 @@ export async function abwesenheitWirkung({ vorher = null, nachher = null, data =
     out.krankZurueck = krankZurueckWirkung(a, { data, sage });   // T41 P1 P17 ZF-m5 (AUS : { schichten: 0, aus: true }, aucune cloche)
   if (ue === "ab" && a.typ === "urlaub") {
     out.storno = await urlaubStornoWirkung(a, { data, akteur, grund, korrektur });
-    if (!out.storno.ok) sage(out.storno.fehler
-      ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, "err");
+    if (!out.storno.ok) sage(out.storno.wartet ? RUECK_TEXT : out.storno.fehler
+      ? "Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert" : out.storno.satz, out.storno.wartet ? "warn" : "err");
   }
   if (a.typ === "krank" || a.typ === "urlaub") {   // Z5 23.12 : le conducteur absent — ses passagers l'apprennent (AUS : null)
     const { fahrerAbwesendFolge, fahrerNachWiederoeffnen, fahrerWiederOffen } = await import("../fahrgemeinschaft/fahrerAbwesend1223.js");
