@@ -1,5 +1,5 @@
 // A6 · 24.12.2026 (N5) — Verwaltung, Urlaub, Personal in der montierten App : der Wert in der Antwort ist der Wert aus der Datenbank der Bank. Alles erfunden.
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> node scripts/smart-fragen-1223/personal-wahr-1224.mjs [sortie.json]   → Ausgang 1, wenn eine Antwort nicht stimmt
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> node scripts/smart-fragen-1223/personal-wahr-1224.mjs [sortie.json]   (ROLLE=chefin für ein anderes Profil) → Ausgang 1, wenn eine Antwort nicht stimmt
 //  Danach drei Aufträge : die Karte, « Ja », und die Zeile steht in der Datenbank.
 import fs from "node:fs";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
@@ -46,7 +46,7 @@ const J = [
   [`Genehmige alle offenen Urlaubsanträge von ${n(g)}`, async () => (await hol("state:antraege", [])).find((x) => x.id === "wo3").status === "genehmigt", [n(g)]],
   [`Ändere die Telefonnummer von ${n(h)} auf 0170 2222222`, async () => /1702222222$/.test((await hol("app:stammdaten", {})).mitarbeiter.find((m) => m.id === h.id).tel || ""), [n(h), "491702222222"]],
 ];
-let schlecht = 0; const s = await bank.sitzung({ drole: "verwaltung", breite: 1440, hoehe: 900, planspiel: false }); await s.geh("/assistent"); await s.ruhig(15000, 900);
+let schlecht = 0; const s = await bank.sitzung({ drole: process.env.ROLLE || "verwaltung", breite: 1440, hoehe: 900, planspiel: false }); await s.geh("/assistent"); await s.ruhig(15000, 900);
 /** Die ganze letzte Antwort : alles, was seit der Frage dazukam. */
 const seite = () => s.page.evaluate(() => (document.querySelector(".shell .content") || document.body).innerText);
 const frag = async (q) => { const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first(); await feld.fill(q); await feld.press("Enter"); const t0 = Date.now(); let r = "", alt = null;

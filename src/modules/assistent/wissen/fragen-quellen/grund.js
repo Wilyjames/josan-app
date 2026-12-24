@@ -14,7 +14,7 @@ export async function kv(k, leer) { const { schluesselLesen } = await import("..
 export const QUELLEN = {
   async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && !leseFehlerFuer("state:verwaltung") && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
   /** Die frei eingetragenen Nachweise der Mitarbeiter (Meine Nachweise) : dieselbe Liste, die der Wochenplan prüft. */
-  async qualis() { return L(await kv("state:qualis", [])); },
+  async qualis() { const [{ qualisAusLesung }, { frischGelesen }] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../../lib/storage.js")]), v = await kv("state:qualis", null); return qualisAusLesung(v, frischGelesen("state:qualis")); },
   /** Bei welchen Personen ein Profilfoto liegt : nur ihre Nummern, nie das Bild. Derselbe Ort wie im Profil (`foto:<id>`), in einem Zug gelesen. */
   async maFotos() {
     const sd = O(await kv("app:stammdaten", null)); if (!sd || !Array.isArray(sd.mitarbeiter)) return null;
