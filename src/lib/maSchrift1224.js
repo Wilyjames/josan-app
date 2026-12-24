@@ -68,7 +68,7 @@ ${A} .antr-btns.antr-btns.antr-btns{grid-template-columns:repeat(auto-fit,minmax
 ${A} .antr-btns.antr-btns button{min-width:0;overflow-wrap:break-word}
 /* les cinq étapes de la demande restent côte à côte et se lisent */
 ${A} .kfs .kfs-dot.kfs-dot :is(span,small){font-size:max(12px,min(${12 * f}px,3.4vw))}
-${A} .kfs .kfs-dot.kfs-dot>i{font-size:14px}
+${A} .kfs .kfs-dot.kfs-dot>i{font-size:.875rem}
 ${A} .mx-sd-hero>.mx-stc{position:static;white-space:normal}
 }`}`;
 /** La feuille pour ce réglage ; vide à 100 % et en dessous. */
