@@ -16,8 +16,8 @@ Si un écran ou un résultat ne correspond pas à ce qui est écrit, arrêtez-vo
 
 ## 2. Préparer l'ordinateur
 - Installez **Node.js**, version **LTS**, depuis nodejs.org.
-- Sur GitHub, dépôt `Wilyjames/josan-app`, branche `main` : **Code** → **Download ZIP**. Décompressez.
-  Le dossier doit contenir `workers/sicherung`. Sinon, arrêtez-vous : la mise en production n'est pas faite.
+- Sur GitHub, dépôt `Wilyjames/josan-app`, branche `c4/zug33-stand-1950` (choisissez-la dans le menu des branches, en haut à gauche ; pas `main`) : **Code** → **Download ZIP**. Décompressez.
+  Le dossier doit contenir `workers/sicherung`. Sinon, vous avez pris la mauvaise branche : recommencez.
 - Ouvrez un terminal **dans ce dossier** (Windows : tapez `cmd` dans la barre d'adresse du dossier, puis Entrée ;
   Mac : clic droit sur le dossier → « Nouveau terminal au dossier »).
 
