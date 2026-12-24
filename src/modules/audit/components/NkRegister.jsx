@@ -31,8 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import NkBeschreibung from "./NkBeschreibung.jsx";
-import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
+import NkBeschreibung from "./NkBeschreibung.jsx"; import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { felderAus, vorlageSehen, vorlageWeg } from "../abweichungVorlage.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErgebnisPanel, FristPanel, MassnahmeErgebnis } from "./MassnahmeErgebnis.jsx"; import { NkWirksamkeitPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort, nkSchreibFehler } from "../nkGeste.js";   // R3.4 Q1 ; G20 (24 #7) : le refus du serveur en mots allemands
 import { tt } from "../../../i18n.js"; import NkFoto1214 from "./NkFoto1214.jsx";   // ULTRA 14.12 · zwilling:uploads_verbunden_1214
@@ -413,12 +412,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
                   titel={tt("Melden, dass diese Maßnahme durchgeführt wurde. Das schließt das Dossier nicht.")}
                   bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
                   onClick={() => onPanel({ geste: "korrektur", massnahmeId: m.id })} />
-                : null}
-              {!m.gemeldetAm && !geschlossen
-                ? <Geste anker="nk.geste.frist" wort="Frist ändern" titel={tt("Dieser Maßnahme einen anderen Tag geben. Die alte Frist bleibt im Vorgang stehen.")}
-                  bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
-                  onClick={() => onPanel({ geste: "frist", massnahmeId: m.id })} />
-                : null}
+                : null}{!m.gemeldetAm && !geschlossen ? <Geste anker="nk.geste.frist" wort="Frist ändern" titel={tt("Dieser Maßnahme einen anderen Tag geben. Die alte Frist bleibt im Vorgang stehen.")} bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy} onClick={() => onPanel({ geste: "frist", massnahmeId: m.id })} /> : null}
               {!geschlossen
                 ? <Geste anker="nk.geste.zuruecknehmen" wort="Zurückziehen"
                   titel={tt("Diese Maßnahme zurückziehen — mit Grund.")}

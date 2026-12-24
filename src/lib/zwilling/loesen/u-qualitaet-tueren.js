@@ -91,7 +91,7 @@ export const UNFALL = Object.freeze([
     fertig: (n) => `Bei ${zahl(n, "Person", "Personen")} angefordert`,
     async tun(dinge, k = {}) { const G = k.glocke || (await import("../../../modules/notifications/repository.js")).notificationsRepository; return meldungen(dinge, k, async (u) => {
       const f = unfallFehlt(u); if (!f.length) return { nein: "Alle Angaben liegen vor. Die Meldung kann bearbeitet werden" }; if (!txt(u.ma_id)) return { nein: "Es steht keine Person an der Meldung" };
-      const id = `unfall-angaben:${u.id}`; await G.sende({ id, an: `ma:${txt(u.ma_id)}`, typ: "arbeitsunfall", prioritaet: "wichtig", titel: "Zu deiner Unfallmeldung fehlt noch etwas", text: `Meldung vom ${anzeigeTag(berlinTag(u.unfall_am))}. Es fehlt: ${f.join(", ")}. Bitte schreib es der Verwaltung.`, ziel: { tab: "team" } });
+      const id = `unfall-angaben:${u.id}`; await G.sende({ id, an: `ma:${txt(u.ma_id)}`, typ: "arbeitsunfall", prioritaet: "wichtig", titel: "Zu deiner Unfallmeldung fehlt noch etwas", text: `Meldung vom ${anzeigeTag(berlinTag(u.unfall_am))}. Es fehlt: ${f.join(", ")}. Bitte schreib es der Verwaltung.`, ziel: { tab: "chat" } });
       return { text: `${txt(u.ma_name) || "Person"}: ${f.join(", ")}`, zurueck: { glocke: id } }; }); },
     async zurueck(getan, k = {}) { const G = k.glocke || (await import("../../../modules/notifications/repository.js")).notificationsRepository; return jede(getan, async (g) => { await G.zurueckziehen(g.zurueck.glocke); return {}; }); } },
   { id: "unfall-fertig", recht: "verwaltung",
