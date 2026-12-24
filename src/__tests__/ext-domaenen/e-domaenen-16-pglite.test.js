@@ -17,6 +17,7 @@
 //  Ohne die Migration : ④ ⑤ ⑥ und lohnsaetze in ① ② ③ rot.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { nachSchluesselZeilen } from "../audit-serveur-1224/_leseregel.js";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -165,7 +166,7 @@ describe("K3-DOMAENEN · ④ ⑤ ⑥ lohnsaetze (20261031070000)", () => {
     const s = await eins("select spiegel, schluessel, praefix, spec, zeilen, tabelle from public.kv_lese_quellen where domaene = 'lohnsaetze'");
     const c = KV_LESE_QUELLEN.lohnsaetze;
     expect(s).toEqual({ spiegel: "lohnsaetze", schluessel: c.schluessel, praefix: false, spec: c.spec, zeilen: c.zeilen, tabelle: c.tabelle });
-    expect(await q("select cmd, qual from pg_policies where tablename = 'lohnsatz_kv_eintraege'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    expect(nachSchluesselZeilen(await q("select cmd, qual from pg_policies where tablename = 'lohnsatz_kv_eintraege'"))).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
     const z = await als("lohn", () => q("select count(*)::int n from public.lohnsatz_kv_eintraege"));
     const zMa = await als("mitarbeiter", () => q("select count(*)::int n from public.lohnsatz_kv_eintraege"));
     expect(z[0].n).toBeGreaterThan(0);
