@@ -31,6 +31,8 @@ export function stoppWeiter({ bereich = null, motor = true, netzHaelt = false, h
     : bereich === "projekte" ? "Die Tages-Abläufe der Projekte schlagen nur noch vor." : "Die Tages-Abläufe im Netz laufen weiter: Die stoppst du unter „Abläufe & Netz“.";
   return [haelt ? "Was er schon vorbereitet hat, bleibt liegen, bis du wieder startest." : "Was er schon vorbereitet hat, läuft trotzdem, bis du widersprichst.", netz, "Feste Erinnerungen kommen weiter."].filter(Boolean).join(" ");
 }
+/** R35 (24.12.2026) : qui n'a pas « Wieder starten » (la Geschäftsführung arrête, l'Administrator relance) ne lit pas « bis du wieder startest ». */
+export const startWort = (text, darfStart) => (darfStart ? text : String(text ?? "").replace(/bis du ((?:ihn|den Bereich) )?wieder startest/g, (_, was = "") => `bis der Administrator ${was}wieder startet`));
 /** Ce qu'un Stopp fait, avant le « Ja ». */
 export const stoppWas = (o) => `Der Zwilling beginnt in diesem Bereich nichts Neues. Die Einstellungen bleiben gespeichert. ${stoppWeiter(o)}`;
 

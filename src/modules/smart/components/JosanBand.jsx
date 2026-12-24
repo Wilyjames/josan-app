@@ -29,7 +29,7 @@
 import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js"; import { useGesehen } from "../useBandMessung.js"; import { useLesenUnterwegs } from "../../../lib/lesenUnterwegs.js";
 import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
-import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
+import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
 /** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
@@ -79,6 +79,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
             onClick={() => onSpaeter(s)}>{tt("Später")}</button>
           : null}
       </div>
+      {s.eintrag ? <JosanTat e={s.eintrag} klasse="jd-g" /> : null}{/* S5, 24.12 : Josan erledigt den nächsten Schritt gleich hier */}
       {offen
         ? <div className="jd-warum" data-anker="josan-warum-text">
           {warumErstesAn() ? <BandWarumKette s={s} /> : s.ursache ? <p>{tt(s.ursache)}</p> : null}

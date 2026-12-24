@@ -12,7 +12,7 @@ import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -53,6 +53,11 @@ const wo = (l) => l.map((s) => [s.zeit, s.ort].filter(Boolean).join(", ")).join(
 export function orteAm(welt, iso) {
   const out = []; for (const o of orteIm(welt)) { const t = teamAmTag(welt, o, iso); if (t && t.length) out.push(o); } return out;
 }
+/** Les Baustellen de ces jours-là ; `null` : une des semaines n'est pas lue. */
+export function orteAnTagen(welt, tage) {
+  const da = new Set((wochen(welt) || []).filter(Boolean).flatMap((w) => Array.from({ length: 7 }, (_, t) => isoDay(dayDate(w.monday, t))))); if (!(tage || []).every((t) => da.has(t))) return null;
+  return [...new Set(tage.flatMap((t) => orteAm(welt, t)))];
+}
 /** La Baustelle dite : son titre entier, sinon un mot qui n'en désigne qu'UNE (« Beispielhausen »). `mehrere` : à demander. */
 export function ortImSatz(q, orte) {
   const s = W(q), ganz = orte.find((o) => s.includes(W(o))); if (ganz) return { ort: ganz };
@@ -61,7 +66,7 @@ export function ortImSatz(q, orte) {
 }
 /** De qui parlait-on ? La dernière personne nommée dans les six dernières phrases de la personne. */
 function zuletzt(faden, welt) {
-  for (const x of [...(faden || [])].reverse().slice(0, 6)) { const p = personenImSatz(txt(x && x.text), maVon(welt)); if (p.personen.length === 1 && !p.mehrdeutig.length) return { person: p.personen[0], iso: x.f && x.f.tag }; }
+  for (const x of [...(faden || [])].reverse().slice(0, 6)) { const p = personenImSatz(txt(x && (x.satz || x.text)), maVon(welt)); if (p.personen.length === 1 && !p.mehrdeutig.length) return { person: p.personen[0], iso: x.f && x.f.tag }; }
   return null;
 }
 const ichBin = (p, kontext) => { const k = kontext && kontext.person; return !!k && ((p.maId && txt(k.maId) === p.maId) || klein(k.name) === klein(p.name)); };
@@ -157,8 +162,8 @@ function urlaub(q, { welt, kontext, jetzt }) {
 
 function defekt(q, { welt, kontext, jetzt }) {
   if (!DEFEKT.test(q) || FRAGT.test(q)) return null;
-  const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, eng = (s) => klein(s).replace(/[^a-z0-9äöü]+/g, "");
-  const f = (l || []).find((x) => eng(x.kennzeichen).length >= 4 && eng(q).includes(eng(x.kennzeichen))); if (!f && !WAGEN.test(q)) return null;
+  const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, da = fahrzeugeImSatz(q, l || []);
+  const f = da.length === 1 ? da[0] : null; if (!f && !WAGEN.test(q)) return null;
   const was = (k) => `Weise dem Fuhrpark eine Aufgabe zu: ${k} ist ausgefallen, bitte Ersatzfahrzeug für heute stellen, bis ${anzeigeTag(berlinTag(jetzt))}`, gesten = nurSichtbar([zu("fzliste", "Fahrzeuge öffnen")], kontext);
   if (!f) return { f: F(l ? "Verstanden, ein Fahrzeug fällt aus." : "Verstanden. Die Fahrzeuge sind gerade nicht gelesen.", { frage: "Welches Kennzeichen hat es?", weiter: "Kaputt ist das Fahrzeug ", gesten }) };
   const wer = txt(f.mitarbeiterName) || txt((maVon(welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);
@@ -191,9 +196,10 @@ function antwortDarauf(q, faden) {
  *           { ja } | { nein } | { relais } : la réponse porte sur cette entrée du fil.
  */
 export function unterwegs(roh, o = {}, folge = false) {
-  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
-  const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
-  return o.kontext.drole ? lesen(q, z) : unterwegsMa(q, z);   // MA-1 24.12 : die App des Mitarbeiters
+  if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }, buero = !!o.kontext.drole; if (!q || q.length > 400) return null;
+  const ordre = buero && ressourcenOrdre(q, z.welt, z.kontext), offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  return buero ? lesen(q, z) : unterwegsMa(q, z);   // MA-1 24.12 : die App des Mitarbeiters
 }
 function lesen(q, z) {
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle

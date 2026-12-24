@@ -13,6 +13,7 @@
 //  l'hôte lit la liste dans la logique au lieu de la recopier. Aucun écran
 //  n'est dit vu : un banc n'est pas un navigateur.
 // ============================================================
+import { NAEHE_BONUS } from "../../../lib/geoNaehe.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -27,11 +28,11 @@ const bewegt = (s) => Object.fromEntries(GEWICHT_SCHLUESSEL
   .filter((k) => gewichteFuer(s)[k] !== basis[k])
   .map((k) => [k, basis[k] === 0 ? null : Math.round((gewichteFuer(s)[k] / basis[k]) * 1000) / 1000]));
 
-describe("306 ① le barème s'élargit : six choix en phrases de métier", () => {
-  it("six choix dans la liste, le réglage fin derrière, jamais devant", () => {
+describe("306 ① le barème s'élargit : sept choix en phrases de métier", () => {
+  it("sept choix dans la liste, le réglage fin derrière, jamais devant", () => {
     expect(STRATEGIE_REIHENFOLGE).toEqual([
       STRATEGIE.AUSGEWOGEN, STRATEGIE.FREIWILLIGE, STRATEGIE.ERFAHRUNG,
-      STRATEGIE.GUENSTIG, STRATEGIE.LAST_TEILEN, STRATEGIE.WENIGSTE_AENDERUNGEN,
+      STRATEGIE.GUENSTIG, STRATEGIE.KURZE_WEGE, STRATEGIE.LAST_TEILEN, STRATEGIE.WENIGSTE_AENDERUNGEN,   // A1 24.12 : « kurze Wege », V5 §7.4.3
     ]);
     expect(STRATEGIE_REIHENFOLGE).not.toContain(STRATEGIE.BENUTZERDEFINIERT);
   });
@@ -53,6 +54,10 @@ describe("306 — la phrase dit ce que le POIDS fait, mesuré", () => {
   it("« Ausgewogen » ne déplace rien", () => {
     expect(bewegt(STRATEGIE.AUSGEWOGEN)).toEqual({});
     expect(STRATEGIE_SATZ[STRATEGIE.AUSGEWOGEN]).toMatch(/Nichts wird besonders betont/);
+  });
+  it("« kürzeste Wege » : la proximité seule, trois fois ; proche passe devant volontaire de loin, pas devant volontaire à distance moyenne", () => {
+    expect(bewegt(STRATEGIE.KURZE_WEGE)).toEqual({ naehe: 3 }); expect(STRATEGIE_SATZ[STRATEGIE.KURZE_WEGE]).toMatch(/Nähe zur Baustelle wiegt dreimal/);
+    expect(3 * (NAEHE_BONUS.nah - NAEHE_BONUS.fern)).toBeGreaterThan(basis.willArbeiten); expect(3 * (NAEHE_BONUS.nah - NAEHE_BONUS.mittel)).toBeLessThan(basis.willArbeiten);
   });
   it("« günstigste Stundensätze » : le tarif seul, trois fois", () => {
     expect(bewegt(STRATEGIE.GUENSTIG)).toEqual({ satz: 3 });

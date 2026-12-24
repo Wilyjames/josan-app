@@ -412,7 +412,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   const schein = SCHEIN_GEWICHT[qualifikationFuer(qualis, name, funktion, datum, m && m.id)] || 0;
   return (verfuegbar(name) === "plus" ? G.willArbeiten : 0)
     + schein
-    + nh
+    + nh * (Number.isFinite(G.naehe) ? G.naehe : 1)
     + notenPunkte
     + satz * G.satz
     + wl * G.monatsLast

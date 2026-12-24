@@ -34,7 +34,7 @@ import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } 
 import { aufschubFuer } from "../../../lib/kompass.js"; import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js";
 import { ansichtenVon, darfFuhrparkSchreiben, darfSchreiben, DROLE_LABEL, istProfil, profileMitAnsicht, schreibRechteAktuell } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
-import { allesFehlt, istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js";
+import { allesFehlt, istNachweis, nachweisFall, nachweisZeile } from "./nachweisZeile.js"; import { fragenAusFakt, fragenAusFall } from "./fragen1224.js";   // S5, 24.12 : wen Josan fragen kann
 import { schichtKetteAusSchluessel } from "../../zwillingZustand/objektSchluessel1213.js";
 import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -158,6 +158,7 @@ function ausFakt(f, profil, vertretung, heute, jetzt, dran) {
     geste: (lv && lv.geste) || gesteFuer(sache, ziel, w.geste), regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : (LEERE_URSACHE.test(s(f.ursache)) ? null : s(f.ursache)) || (r && r.ursache) || null, fall: null, such: suchVon(sache, vor ? f.quelle.id : f.id), vor: vor ? f.quelle.id : null, meins: EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer,
     dran: fuer || !traeger ? profil : traeger, seit: frist && frist < heute ? frist : null, seitUm: s(f.beleg && f.beleg.zeit) || null,   // pour les sept réponses (./info.js)
     spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    fragen: fragenAusFakt(f, sache),
     ...(nw ? nw.mehr : {}),   // 65 lignes « Vor dem Einsatz fehlt ein Pflicht-Nachweis » : la personne et le nom du Nachweis les distinguent
     ...(schritt || {}),
     ...(sichern ? { was: "Betroffene Schichten bis zur Erneuerung absichern", warumDu: warumDu(profil, { fuer: profil === el ? null : el, traeger: el }), geste: "Schicht prüfen", meins: true, dran: profil === el ? profil : el } : {}),
@@ -181,7 +182,7 @@ function ausFall(x, profil, q, heute, jetzt) {
     warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? ohneKopf(s(folge.was), x.baustelle) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!ohneAbfahrt(impakt) && !!tag && tag <= tagePlus(heute, 1)), ziel: antrag && !hier ? zielVon({ regel: "abwesenheit_offen", ziel: null }, profil) : geste ? { ...geste.z, anker: ortVon(regel, geste.z.view), ...(geste.z.pfad === `/${geste.z.view}` ? { pfad: wochenPfad(geste.z.view, tag, heute) } : {}) } : zielVon({ regel, ziel: null }, profil, heute), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
-    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, such: antrag ? [`antrag:${antrag}`] : [], dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
+    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null, leute }, such: antrag ? [`antrag:${antrag}`] : [], dran: q || !x.zustaendig ? profil : x.zustaendig, meins: true, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }], fragen: lohn ? [] : fragenAusFall(x),
     lage: lohn ? null : lageAus(x.lage), ...(lohn ? {} : nachweisFall(x, regel)),
   };
 }
@@ -217,8 +218,8 @@ function fremdesZusammen(liste) {
   const g = new Map(), aus = [];
   for (const e of liste) {
     const k = e.meins === false && e.art === "meldung" && !e.fall ? `${e.regel}|${e.warumDu}` : null, z = k && g.get(k);
-    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], orte: e.wo ? [e.wo] : [] } : e; if (k) g.set(k, n); aus.push(n); continue; }
-    z.ids.push(...e.ids); z.such = [...L(z.such), ...L(e.such)]; z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], fragen: [...L(e.fragen)], orte: e.wo ? [e.wo] : [] } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.ids.push(...e.ids); z.fragen.push(...L(e.fragen)); z.such = [...L(z.such), ...L(e.such)]; z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
@@ -232,8 +233,8 @@ function pflichtenZusammen(liste) {
   const g = new Map(), aus = [];
   for (const e of liste) {
     const k = e.dokument && e.meins !== false && e.wo && e.tag ? `${e.regel}|${e.wo}|${e.tag}` : null, z = k && g.get(k);
-    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }
-    z.teile.push(e); z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
+    if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], fragen: [...L(e.fragen)], teile: [e] } : e; if (k) g.set(k, n); aus.push(n); continue; }
+    z.teile.push(e); z.ids.push(...e.ids); z.fragen.push(...L(e.fragen)); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot";
   }
   for (const z of g.values()) {
     if (z.teile.length < 2) { delete z.teile; continue; }
@@ -295,7 +296,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const eigen = vertagtBis(e.spaeter[0]), dort = passt(vertagt);
     if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
     if (!deckt.length && dort.length) continue;
-    for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
+    for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); e.fragen.push(...f.fragen); }
     if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0);
       // la Meldung compte des Zusagen (une par personne et Schicht), le cas des Schichten : les deux nombres sont justes, la carte dit les deux
       if (regel === "schicht_unbestaetigt" && e.anzahl > 1 && !e.wo) e.wo = `${e.anzahl} Zusagen offen`; e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
@@ -308,12 +309,12 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const jeId = new Map([...faelle, ...jede.filter((f) => !weg.has(f))].flatMap((e) => e.ids.map((i) => [i.toLowerCase(), e])));
   for (const v of jede) {
     const z = v.vor && !weg.has(v) ? jeId.get(v.vor.toLowerCase()) : null; if (!z || z === v) continue;
-    weg.add(v); z.ids.push(...v.ids); z.spaeter.push(...v.spaeter); z.anzahl += v.anzahl; z.vorab = (z.vorab || 0) + v.anzahl; z.rang = Math.max(z.rang, v.rang); z.dringend = z.dringend || v.dringend; if (!z.bis) z.bis = v.bis;
+    weg.add(v); z.ids.push(...v.ids); z.spaeter.push(...v.spaeter); if (!L(z.fragen).length) z.fragen = v.fragen; z.anzahl += v.anzahl; z.vorab = (z.vorab || 0) + v.anzahl; z.rang = Math.max(z.rang, v.rang); z.dringend = z.dringend || v.dringend; if (!z.bis) z.bis = v.bis;
   }
   const andere = istLeitung(p) && D && F && Array.isArray(F.faelle) ? L(F.faelle).filter((x) => x && x.id && x.zustand !== "geschlossen" && x.zustaendig !== "lohn" && !istLohn((SORTE[x.sorte] || [""])[0])).map((x) => ({ x, q: dranFuerFall(x, D) }))
     // chez un autre, pas pris (aucun Ablauf ni aucune Aufgabe en cours), et pas déjà dans ma liste par un de ses faits
     .filter(({ x, q }) => q && q.profil && q.profil !== p && !q.gemessen && !jede.some((f) => { if (f.regel === "ausfall" && ausfaelleVon(x).has(f.ids[0].toLowerCase())) return true; const [r, ganz] = SORTE[x.sorte] || [null]; return r && f.regel === r && (ganz || gleich(f, x)); }))
-    .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.profil)}. Noch niemand hat es übernommen.`, bei: q.profil, dran: q.profil })).filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
+    .map(({ x, q }) => ({ ...ausFall(x, p, q, heute, zeit), warumDu: `Zuständig ist ${nameVon(q.fuer || q.profil)}${q.fuer ? `, heute vertreten durch ${nameVon(q.profil)}` : ""}. Noch niemand hat es übernommen.`, bei: q.profil, dran: q.fuer || q.profil, ...(q.fuer ? { vertreten: q.profil } : {}) }))/* R36 : tous lisent le même profil ; la Vertretung, que seule la direction voit, s'ajoute */.filter((e) => e.dringend && !vertagtBis(e.spaeter[0])).sort(nachRang) : null;
   const da = new Set([...jede, ...vertagt].flatMap((e) => e.ids).map((i) => i.toLowerCase()));
   const gedeckt = (v) => { const id = s(v.id).toLowerCase(); return [...da].some((i) => i.startsWith(`netz:${id}#`) || i === `aufgabe_ueberfaellig:${id}` || i === `aufgabe_blockiert:${id}`); };
   const fallVorgang = new Set((F ? L(F.faelle) : []).map((x) => s(x && x.ablauf && x.ablauf.vorgang)).filter(Boolean));

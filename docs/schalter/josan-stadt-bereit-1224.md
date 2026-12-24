@@ -8,6 +8,7 @@
 1. Le moteur de la ville est encore là pour ce compte (préparée au repos, ou quittée il y a moins de 5 minutes) et la sonnette du serveur est branchée : Josan prend SA lecture. Aucune demande de plus.
    Quelque chose a changé entre-temps : le moteur relit seulement cela, puis Josan répond. Plus de 8 s, sonnette coupée ou autre compte : Josan lit lui-même, comme hier.
 2. La lecture gardée de ce compte a plus de 30 minutes : elle est refaite une fois par session, app visible et au repos (avec `planspiel:vorbereiten_1224`).
+3. Un compte sans lecture gardée : la préparation part 5 s après l'ouverture (au lieu de 12), dès que l'app est au repos, et la ville passe avant « Mein Überblick ». Mesuré au banc : prête 15,8 s après l'ouverture au lieu de 21,7, sans blocage d'écran en plus.
 
 **Coût** : une lecture de la ville par session de bureau quand la lecture gardée est vieille ; en face, une relecture complète de moins par question posée dans les 5 minutes.
 **Écrit** : seulement la lecture gardée de CE compte, par la fonction existante `planspiel_fassung_ablegen`. **Migration** : aucune. **Droits** : ceux de la session ; mêmes blocs et même filtre des montants que la lecture gardée.
