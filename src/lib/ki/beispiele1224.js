@@ -162,7 +162,7 @@ export function vorratFuer(kontext = null) {
       ...SMART_KATALOG.filter((e) => e.art === "auftrag" && e.domaene !== "mitarbeiter" && !gesagt.has(e.id) && offen(e.id)).map((e) => e.satz), ...domaenenFuer(kontext).map((d) => d.beispiel));
   }
   const nr = new Map(ALLE_FRAGEN.map((e) => [gefuellt(e.satz), e.id])); for (const [id, s] of FRAGEN_GESAGT) if (gesagt1(id)) { if (!nr.has(s)) nr.set(s, id); saetze.push(s); } if (drole) for (const [id, s] of ORDRES_GESAGT) { if (!nr.has(s)) nr.set(s, `o:${id}`); saetze.push(s); }
-  const liste = [...new Set(saetze.map((s) => String(s || "").trim()).filter(Boolean))].map((satz) => ({ satz, nr: nr.get(satz) || satz, ordre: istAuftrag(satz), ideen: new Set(ideen(teile(satz)).keys()), stuecke: stuecke(satz) }));
+  const liste = [...new Set(saetze.map((s) => String(s || "").trim().replace(/[1-9][\d.,]*\s?(?:€|Euro\b)/gu, "⟦G1⟧")).filter(Boolean))].map((satz) => ({ satz, nr: nr.get(satz) || satz, ordre: istAuftrag(satz), ideen: new Set(ideen(teile(satz)).keys()), stuecke: stuecke(satz) }));
   const haeufig = new Map(); for (const x of liste) for (const i of x.ideen) haeufig.set(i, (haeufig.get(i) || 0) + 1);
   const r = { liste, gewicht: (i) => Math.log(1 + liste.length / (1 + (haeufig.get(i) || 0))) }; speicher.set(drole, r); return r;
 }

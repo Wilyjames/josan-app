@@ -82,7 +82,7 @@ async function einLesen(o) {
 }
 
 // ---- 2. frei geben, auch an mehreren Tagen und mehrere Personen -----------------------------
-const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)$/iu;
+const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?!.*\b(?:zugriff|zugang|rechte?|berechtigung)\b)(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))|(?:streich|entfern|lösch)\S*\s.+)$/iu;
 const freigeben = (s) => /\b(?:zahlung|abschluss|freigabe|bericht|ausgabe|karte|platz|betrag)\b/iu.test(s);
 /** « Gib … frei » heißt meist, eine Sache freizugeben : hier zählen nur Person, Tag und die kleinen Worte dazwischen. */
 const FREI_WORT = /^(?:mach|gib|geb|lass|frei|hat|kriegt|bekommt|soll|kann|den|dem|ganzen?|tag|tage|doch|ja|frau|herrn?|okay|ok|danke)$/iu;
