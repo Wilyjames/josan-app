@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { fgOffen, verfuegbarkeitOffen } from "./logic.js"; import { ohneAbgefahrene, fgFrist } from "./fgAbgefahren.js";   // AUDIT2-1113 FG du jour partie
+import { fgOffen, verfuegbarkeitOffen } from "./logic.js"; import { ohneAbgefahrene, fgFrist } from "./fgAbgefahren.js"; import { fahrtenOhneAbwesenheit } from "./ohneAbwesenheit.js";   // AUDIT2-1113 FG du jour partie
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
@@ -70,7 +70,7 @@ export function aeltesteZuerst(liste = []) {
 }
 
 export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen = false, me, name, verf, psaq = {}, anwesen = {}, heute = [],
-  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null, ist = null }) {
+  mappe = null, istSakra = false, jetzt, onTab, onSchicht, onProfil, onAushaenge, sd = null, zusatzFuer = null, nurLesen = false, onTeamGruppe = null, ist = null, abwesend = null }) {
   const zeit = jetzt || new Date();
   const kf = useKraftstoff(me);
   const leser = useMemo(() => ({ istDispo: false, istSakra: !!istSakra, id: (me && me.id) || null, name: (me && me.name) || name || "" }), [me, istSakra, name]);
@@ -147,7 +147,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     if (tu) L.push({ ...tu, tuer: onTeamGruppe ? () => onTeamGruppe(tu.gruppeId) : (onTab ? () => onTab("chat") : null) });
     else if (aushaengeOffen > 0) L.push({ id: "unterweisung", g: 1, ic: "brett", ton: "info", verb: "Unterweisung lesen und bestätigen", zahl: aushaengeOffen > 1 ? aushaengeOffen : null,
       sub: tt("Schwarzes Brett"), due: "offen", tuer: zumBrett });
-    const fg = ohneAbgefahrene(fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) }), zeit);   // AUDIT2-1113 : sous l'interrupteur heute:fg_abgefahren_weg, la voiture du jour partie n'est plus « Ich komme? »
+    const fg = fahrtenOhneAbwesenheit(ohneAbgefahrene(fgOffen(fgQ.data, { maId: (me && me.id) || "", name, heuteIso: isoDay(zeit) }), zeit), abwesend, name);   // AUDIT2-1113 : sous l'interrupteur heute:fg_abgefahren_weg, la voiture du jour partie n'est plus « Ich komme? »
     // « Di., 10.11. · MA-14 fährt · Abfahrt 06:15 » : le jour court, qui conduit, le départ (fixé, sinon recommandé —
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
@@ -174,7 +174,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
       sub: tt("Nächste 3 Wochen · im Profil"), due: "kein Termin", tuer: onProfil ? () => insProfil(onProfil, "ma-verfuegbarkeit") : null });
     return { liste: aeltesteZuerst(L), erledigt: done };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer, ist]);
+  }, [basis, basisErledigt, kf.anfragen, fgQ.data, gruppenQ.data, nurLesen, verf, psaq, anwesen, heute, mappe, aushaengeOffen, name, me, sd, zusatzFuer, ist, abwesend]);
   // PLAN 22.12 (AU-4.2c, planspiel:plan_konzept_1222) : « bei dir » se compte UNE fois, pour Heute et pour « Mein digitaler Zwilling ». AUS : ein = null.
   const ein = useEinStand({ an: einStandAn() && !nurLesen, aufgaben: liste, gelesen, person: (me && me.id) || "", zeit, tueren: { chat: onTab ? () => onTab("chat") : null, profil: onProfil ? (anker) => insProfil(onProfil, anker) : null, schicht: onSchicht || null } });
   if (ein) return { liste: ein.zeilen.map((z) => ({ ...z, id: `${z.id}-ein` })), erledigt, gelesen: gelesen && ein.bereit };   // « -ein » : la carte du même sujet reste à côté, la ligne aussi, sinon les deux nombres divergent

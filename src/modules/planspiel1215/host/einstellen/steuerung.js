@@ -5,12 +5,12 @@
 //  Probe : geste.probe (rien n'est écrit). Ja : geste.ja (la fonction existante, ses droits, son Verlauf).
 //  Droits : geste.darf(profil, rechte) — master ou chefin ET le droit du geste lu chez le serveur. Sinon lecture seule.
 // ============================================================
-import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js";
+import { zuordnen, geste as gesteNach, NUR_LESEN } from "../../gesten/index.js"; import { grundFrei, grundSatz } from "../../../../lib/grundFrei.js";
 import { ARTEN as FRIST_ARTEN } from "../../gesten/fristen.js"; import { bedingungZiel } from "../../gesten/soll.js";
 import { LEITUNG } from "../../gesten/rechte.js";   import { festZeile } from "./festZeilen1219.js"; import { lesbarProbe } from "./lesbar1219.js"; import { ehrlichProbe } from "./netzEhrlich1219.js"; import { versuchMelden } from "./versuchMelden1222.js";
 import { a3Eingabe } from "../gestenBruecke.js";   // PLANSPIEL A3 17.12. : autopilot.stufe.<d>, netz.signal.<regel> (clé AUS : jamais atteint)
 
-export const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 export const GRUND_MAX = 300;
 
 export const TEXT = Object.freeze({
@@ -21,7 +21,7 @@ export const TEXT = Object.freeze({
   ohneWert: "Erst einen Wert wählen.",
   erstProbe: "Erst die Probe machen, dann „Ja“.",
   erstSimulieren: "Erst simulieren, dann übernehmen.",
-  grund: `Ein Grund ist nötig: ${GRUND_MIN} bis ${GRUND_MAX} Zeichen.`,
+  grund: `Der Grund ist zu lang: höchstens ${GRUND_MAX} Zeichen.`,
   gespeichert: "Gespeichert. Die App hat es in den Verlauf geschrieben.",
   zurueck: "Zurückgenommen. Auch das steht im Verlauf.",
   nichtGespeichert: "Nicht gespeichert — bitte erneut versuchen.",
@@ -147,7 +147,7 @@ export function zeilenFuer(element = {}, profil, rechte, { wert = null } = {}) {
 }
 
 const fehler = (r) => !r || !!r.fehler;
-const grundOk = (t) => { const s = String(t || "").trim(); return s.length >= GRUND_MIN && s.length <= GRUND_MAX; };
+const grundOk = grundFrei;
 
 /** Les quellen de la Probe du geste `id` : porten.quellen[id] si présent, sinon porten.quellen. */
 const quellenFuer = (porten, id) => {
@@ -203,7 +203,7 @@ export async function jaMachen(zeile, probe, { profil, rechte, porten = {}, grun
   if (!g || !g.darf(profil, rechte)) return { ok: false, text: grundNurLesen(g, profil, rechte) || TEXT.nurLesen };
   if (!probe || !probe.ok || !probe.eingabe) return { ok: false, text: zeile.gesteId === "netz" ? TEXT.erstSimulieren : TEXT.erstProbe };
   if (zeile.gesteId === "netz" && !grundOk(grund)) return { ok: false, text: TEXT.grund };
-  const eingabe = zeile.gesteId === "netz" ? { ...probe.eingabe, grund: String(grund).trim() } : probe.eingabe;
+  const eingabe = zeile.gesteId === "netz" ? { ...probe.eingabe, grund: grundSatz(grund) } : probe.eingabe;
   let antwort;
   try { antwort = await g.ja(eingabe, jaOptionen(probe.id, { profil, rechte, porten, probe })); }
   catch { antwort = { fehler: TEXT.nichtGespeichert, code: null }; }

@@ -210,7 +210,7 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
 
 describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
   it("Kpi accepte une destination facultative et devient alors une vraie cible", () => {
-    const f = fenster(APP, "function Kpi({l,v,c,ic,onOpen,zu})", 600);
+    const f = fenster(APP, "function Kpi({l,v,c,ic,onOpen,zu,q})", 600);
     expect(f).toContain('role:"button"');
     expect(f).toContain("tabIndex:0");
     expect(f, "Entrée ET Espace — un bouton au clavier répond aux deux")

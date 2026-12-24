@@ -110,6 +110,8 @@ describe("N1 · 696200 : l'escalade du Netz et le Relais par la règle unique du
 
   it("④ lectures d'app_config d'une instruction (clé AN) : 2 Funktion-jours (paliers 2 et 4) contre 200 = le même coût", async () => {
     await schalter(neu, ALLE_AN);
+    // P1 (24.12) : fix:eine_abwesenheit_1217 est relue à chaque Funktion-jour ; 20261222125500 la retient par instruction, sous sa propre clé
+    await neu.query("update public.app_config set value = value || '{\"perf:schluessel_einmal_1222\":\"an\"}' where key = 'read_from'");
     const SQL = (n) => `select count(*)::int r from generate_series(1, ${n}) g, unnest(public.netz_motor_empfaenger(2 + 2 * (g % 2), 'n1_lohn', date '2026-12-01' + (g % 20))) x`;
     const messen = async (n) => {
       await neu.query("begin");

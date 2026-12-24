@@ -51,7 +51,7 @@ export const KANAL_TEXT = Object.freeze({
   verworfen: "Verworfen — nichts gespeichert.",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
-  grund_fehlt: "Bitte gib einen Grund an (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   kein_recht: "Nur die Geschäftsführung ändert Kanal und Ruhezeiten.",
   aus: "Kanal und Ruhezeiten sind ausgeschaltet.",
   konflikt: "Kanal oder Ruhezeit wurden inzwischen geändert — neu geladen. Bitte erneut simulieren.",

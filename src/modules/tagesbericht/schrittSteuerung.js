@@ -38,7 +38,6 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
-export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
 export const ARTEN = Object.freeze(["ordnung", "ende", "automatik", "einstufung"]);
 export const KATEGORIEN = Object.freeze(["frei", "plan", "person", "signatur", "kunde", "geld", "unumkehrbar", "paie"]);
@@ -69,7 +68,7 @@ export const SCHRITT_TEXT = Object.freeze({
   ohne_simulation: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.",
   nicht_gespeichert: "Nicht gespeichert — bitte erneut versuchen.",
   gelesen_nicht: "Die Versionen konnten nicht geladen werden.",
-  grund_fehlt: "Bitte einen Grund angeben (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   demo: "Schritt steuern ist in der Demo nicht verfügbar.",
   verworfen: "Verworfen — nichts wurde geändert.",
 });

@@ -8,7 +8,7 @@
 //      nombre de lignes qu'à e975655dc8 et chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (les modules qui en importent ne sont qu'exécutés).
 // ============================================================
-import { MA1_HEUTE_ZEILEN } from "./_ma1-1223-zeilen.js";
+import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js"; import { MA1_HEUTE_ZEILEN } from "./_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -246,7 +246,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés", () => {
     const PROD = prodBasis();
     for (const d of DATEIEN) {
       alt = execFileSync("git", ["show", `${PROD}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
-      const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
+      const neu = vorGewollt(d, vorMa3Zeilen(d, fs.readFileSync(path.join(WURZEL, d), "utf8"))).split("\n");
       expect(neu.length, d).toBe(alt.length);
       const anders = neu.filter((z, i) => z !== alt[i]);
       expect(anders.length, d).toBeGreaterThan(0);

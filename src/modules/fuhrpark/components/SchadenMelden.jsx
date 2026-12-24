@@ -4,7 +4,7 @@
 //  MEIN FAHRZEUG du profil. Rien sans l'interrupteur fuhrpark:schaden_jedes_fahrzeug.
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -62,7 +62,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
   return (
     <div className="mx-prof-add" data-anker="fuhrpark-schaden-blatt">
       <b>{tt(SCHADEN_TEXTE.titel)}</b>
-      {!liste.length ? <p className="mx-hint2">{tt("Kein Fahrzeug, das du genutzt hast — melde den Schaden beim Fuhrpark.")}</p> : <>
+      {!liste.length ? <p className="mx-hint2">{tt(leerSatz("Kein Fahrzeug, das du genutzt hast — melde den Schaden beim Fuhrpark.", QUELLE.fuhrpark))}</p> : <>
         <label className="mx-fld">{tt("Fahrzeug")}
           <JosanWahl className="mx-inp2" value={fzId} onChange={(e) => setFz(e.target.value)}>
             {liste.map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name].filter(Boolean).join(" · ") || f.id}</option>)}

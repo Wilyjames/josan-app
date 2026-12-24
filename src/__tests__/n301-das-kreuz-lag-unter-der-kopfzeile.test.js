@@ -592,12 +592,12 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     expect(gu, "GanzUnten.jsx : la place est le dernier enfant de la page").toContain('const SEITE = ".content,.macontent"');
     expect(gu, "GanzUnten.jsx : et il dit pourquoi").toContain("tout en bas de la page, après tout le reste, fermée sur une ligne");
     expect(pl, "PlanLink.jsx : et il dit pourquoi").toContain("TOUT EN BAS de l'écran, sur une ligne");
-    //  24.12.2026 · `lib/infoUnten1223.jsx` (css:info_unten_1223, ordre du Chef, 23.12., 19:40) : la ligne « Weiter unten » au-dessus du tableau. Pas un voile :
-    //  elle se pose dans la page, juste avant ce qu'elle annonce, dans une place à elle ; jamais le corps.
-    const iu = readFileSync(join(RACINE, "lib", "infoUnten1223.jsx"), "utf8");
-    expect((iu.match(/createPortal\(/g) || []).length, "infoUnten1223.jsx : un seul appel").toBe(1);
-    expect(iu, "infoUnten1223.jsx : le portail vise sa place, pas le corps").not.toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);
-    expect(iu, "infoUnten1223.jsx : la place est posée avant ce qu'elle annonce").toContain("f.e.parentNode.insertBefore(host, f.e)");
+    //  24.12.2026 · `lib/infoUnten1223.jsx` (clé css:info_unten_1223) : la ligne « Weiter unten » posée devant le tableau, dans un nœud qu'elle crée ;
+    //  ni voile ni couche, rien à fermer. `document.body` n'y sert qu'à chercher l'écran quand la page n'a pas de .main, jamais de cible.
+    { const iu = readFileSync(join(RACINE, "lib", "infoUnten1223.jsx"), "utf8");
+      expect((iu.match(/createPortal\(/g) || []).length, "infoUnten1223.jsx : un seul appel").toBe(1);
+      expect(iu, "infoUnten1223.jsx : la cible est sa propre ligne").toMatch(/<\/button>\)\}<\/div>, ort\) : null\}/);
+      expect(iu, "infoUnten1223.jsx : aucune couche").not.toMatch(/position:\s*fixed/); }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx", "lib/infoUnten1223.jsx", "modules/bautagebuch/components/BautagebuchEintrag.jsx", "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/GanzUnten.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/profile/PlanLink.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/antwort/AntwortEmpfang.jsx", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/planspielFassung/stopp/StoppEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");

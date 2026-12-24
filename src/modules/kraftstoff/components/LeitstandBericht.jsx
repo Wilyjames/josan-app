@@ -3,7 +3,7 @@
 //  PeriodSwitch Tag/Woche/Monat/Jahr (PLAN-V2 §1.6) : agrégats
 //  au CENTIME, montants proposés vs freigegeben toujours visibles.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
@@ -40,7 +40,7 @@ function VoletZellen({ v }) {
 // Anfragen genehmigt — Startpunkt, Umwege (avec raisons) et Endpunkt. ----------
 function FahrtenDetail({ anfragen, periode, zeitKey }) {
   const fahrten = anfragenImZeitraum(anfragen, periode, zeitKey);
-  if (!fahrten.length) return <div className="hint">{tt("Keine Fahrten in diesem Zeitraum.")}</div>;
+  if (!fahrten.length) return <div className="hint">{tt(leerSatz("Keine Fahrten in diesem Zeitraum.", QUELLE.kraftstoff))}</div>;
   return (
     <div className="kf-fahrten">
       {fahrten.map((a) => (
@@ -143,7 +143,7 @@ export default function LeitstandBericht({ lt, weeks = null, mitarbeiter = [], p
               <td className="r pet b">{z.gesamtFreigegeben ? euro(z.gesamtFreigegeben) : "–"}</td>
             </tr>
           ))}
-          {!zeilen.length && <tr><td colSpan={8}><div className="hint">{tt("Keine Kraftstoff-Anfragen.")}</div></td></tr>}
+          {!zeilen.length && <tr><td colSpan={8}><div className="hint">{tt(leerSatz("Keine Kraftstoff-Anfragen.", QUELLE.kraftstoff))}</div></td></tr>}
           {zeilen.length > 0 && <tr className="totrow2">
             <td className="b">{tt("Summe")}</td>
             <VoletZellen v={summe.baustellen} />

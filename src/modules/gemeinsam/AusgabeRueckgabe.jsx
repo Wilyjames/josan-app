@@ -23,7 +23,7 @@
 //  Abstände und Farben aus den Hausjetons (--sp-*, --akzent, --st-info …).
 //  Geschrieben wird hier nichts, kein Recht wird gelesen oder geändert.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { zahlOderStrich } from "../../lib/planUngelesen.js";
 import { tt } from "../../i18n.js";
 import JosanWahl from "./JosanWahl.jsx";
 import { KwSchalter } from "./ModulNavigation.jsx";
@@ -103,7 +103,7 @@ function Spalte({ seite, wort, teil, zeile, einheit, unter, leer }) {
   return (
     <section className="lnp-gruppe" data-ordnung={seite} aria-label={`${tt(wort)} (${teil.anzahl})`} style={SPALTE(FARBE[seite])}>
       <div style={KOPF}>
-        <h4 style={TITEL} data-ordnung={`${seite}-titel`}>{`${tt(wort)} (${zahlDe(teil.anzahl)})`}</h4>
+        <h4 style={TITEL} data-ordnung={`${seite}-titel`}>{`${tt(wort)} (${zahlOderStrich(zahlDe(teil.anzahl))})`}</h4>
         {seite === "ausgabe" && teil.offen ? <span className="wchip amber">{`${zahlDe(teil.offen)} ${tt("noch nicht zurück")}`}</span> : null}{seite === "ausgabe" && teil.offenAndereKw > 0 ? <span className="wchip amber" data-anker="ar-offen-andere-kw">{`${zahlDe(teil.offenAndereKw)} ${tt("aus anderen Wochen noch nicht zurück")}`}</span> : null}   {/* FAUTE-A2-partiels-17 */}
       </div>
       {unter ? <p className="lnp-hinweis" style={{ marginTop: "calc(-1 * var(--sp-2))" }}>{tt(unter)}</p> : null}
@@ -131,14 +131,14 @@ export function AusgabeRueckgabe({ nav, ausgabe = [], rueckgabe = [], worte = {}
   return (
     <div data-ordnung="ausgabe-rueckgabe" data-modul={nav.modulId}>
       <Ordnungsleiste nav={nav} baustellen={ar.baustellen} status={status} typ={typ} onKw={onKw}
-        zaehler={`${zahlDe(ar.ausgabe.anzahl)} ${tt(w.ausgabe)} · ${zahlDe(ar.rueckgabe.anzahl)} ${tt(w.rueckgabe)}`} />
+        zaehler={`${zahlOderStrich(zahlDe(ar.ausgabe.anzahl))} ${tt(w.ausgabe)} · ${zahlOderStrich(zahlDe(ar.rueckgabe.anzahl))} ${tt(w.rueckgabe)}`} />
       {nav.schmal ? (
         <>
           <div className="seg2 wide" role="tablist" aria-label={tt("Ausgabe oder Rückgabe")} style={{ marginTop: "var(--sp-3)" }}>
             {[["ausgabe", w.ausgabe, ar.ausgabe.anzahl], ["rueckgabe", w.rueckgabe, ar.rueckgabe.anzahl]].map(([id, wort, n]) => (
               <button key={id} type="button" role="tab" aria-selected={seite === id} className={seite === id ? "on" : ""}
                 data-ordnung={`reiter-${id}`} onClick={() => setSeite(id)} style={{ minHeight: "var(--tap)" }}>
-                {`${tt(wort)} (${zahlDe(n)})`}</button>))}
+                {`${tt(wort)} (${zahlOderStrich(zahlDe(n))})`}</button>))}
           </div>
           <div style={{ marginTop: "var(--sp-3)" }}>{seite === "ausgabe" ? spalteA : spalteR}</div>
         </>

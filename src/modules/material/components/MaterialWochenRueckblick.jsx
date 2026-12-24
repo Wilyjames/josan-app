@@ -5,7 +5,7 @@
 //  Les montants suivent mieteGeldSicht (même règle que la Buchhaltung Miete).
 //  Aucune classe CSS neuve : seulement des classes existantes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
@@ -35,7 +35,7 @@ export default function MaterialWochenRueckblick({ mat, weeks = [], geld = false
           <button type="button" className="btn-ghost sm" onClick={() => setMontag(wochenMontag(heute))}>{tt("Diese Woche")}</button>
           <button type="button" className="btn-ghost sm" onClick={() => setMontag(tagPlus(montag, 7))}>{tt("Nächste Woche")} ›</button>
         </div>
-        {!r.zeilen.length ? <div className="hint" role="status">{tt("In dieser Woche wurde kein Material bewegt und nichts gemietet.")}</div> :
+        {!r.zeilen.length ? <div className="hint" role="status">{tt(leerSatz("In dieser Woche wurde kein Material bewegt und nichts gemietet.", QUELLE.material))}</div> :
           <div className="tbl-wrap"><table className="tbl tbl-karten mat-miete-tabelle" data-anker="material-wochen-rueckblick-tabelle">
             <thead><tr><th>{tt("Baustelle")}</th><th className="num">{tt("Ausgegeben")}</th><th className="num">{tt("Zurück")}</th>
               <th className="num">{tt("Fehlt")}</th><th className="num">{tt("Gemietet")}</th><th className="num">{tt("Mietkosten")}</th></tr></thead>
@@ -54,7 +54,7 @@ export default function MaterialWochenRueckblick({ mat, weeks = [], geld = false
             </tbody></table></div>}
         <div className="hint" data-anker="material-wochen-rueckblick-naechste">
           <b>{tt("Nächste Woche")} ({de(r.naechsteWoche.von)} – {de(r.naechsteWoche.bis)})</b>:{" "}
-          {!r.naechsteWoche.geplant ? tt("Der Wochenplan sieht noch kein Material vor.")
+          {!r.naechsteWoche.geplant ? tt(leerSatz("Der Wochenplan sieht noch kein Material vor.", QUELLE.material))
             : r.naechsteWoche.zeilen.map((z) => `${z.baustelle}: ${z.positionen.map((p) => [p.menge, p.einheit, p.name].filter(Boolean).join(" ")).join(", ")}`).join(" · ")}
         </div>
       </div>

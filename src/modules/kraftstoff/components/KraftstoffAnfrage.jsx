@@ -6,7 +6,7 @@
 //  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js"; import { KraftstoffPlanHinweis } from "../../zwillingRegler/verhalten/KraftstoffZwilling.jsx";   /* Z1 F5b (13.12) : le montant du trajet planifié, sur SA demande — clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -756,7 +756,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
                 <div className="hint">
-                  {tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}
+                  {tt(leerSatz("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.", QUELLE.kraftstoff))}
                   {/* Une liste vide sans explication laisse croire à une panne :
                       on dit POURQUOI (règle métier) au lieu de rien. */}
                   <div className="fns" style={{ marginTop: 4 }}>
