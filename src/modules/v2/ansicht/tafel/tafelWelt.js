@@ -10,8 +10,8 @@
 //  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
 //  d'absence : le tableau ne compte que des heures et des unités.
 // ============================================================
-import { nichtAllesGeladen, QUELLE } from "../../../../lib/planUngelesen.js"; import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres) import { isoTageLesbar } from "../../../../lib/dates.js";
-import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
+import { nichtAllesGeladen, QUELLE } from "../../../../lib/planUngelesen.js"; import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
+import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js"; import { isoTageLesbar } from "../../../../lib/dates.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
 import { gleicherUmfang } from "../../modell/audit54.js"; import { verlustKorrekturAn, verlustKorrekturZeilen } from "./verlust1220/verlustKorrektur1220.js";   // §6.4 « Perte établie » (concept:v2_verlust_korrektur_1220, AUS = rien)
