@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} {digest.ausserhalb.length ? ` (${digest.ausserhalb.length})` : ""}</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")}</span>{/* Z5 24.12 : pas de nombre sans nom ici ; la phrase dit « Zeilen · Fälle », et le reste porte le sien plus bas */}</div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -610,7 +610,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           {digest.ausserhalb.length
             ? (
               <div className="d4-ausser" data-anker={`${D4_ANKER.digest}-ausserhalb`}>
-                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")}</span>
+                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")} ({digest.ausserhalb.length})</span>
                 <div className="kf-liste">
                   {digest.ausserhalb.map((p) => (
                     <div key={p.schluessel} className="warnrow koo-warn koo-warnzeile"
