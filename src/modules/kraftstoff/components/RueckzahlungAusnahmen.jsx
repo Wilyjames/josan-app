@@ -17,7 +17,7 @@ import { dateLabel } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
 import { ausnahmen, ausnahmeAn, darfAusnahmeGewaehren, darfAusnahmeSehen } from "../rueckzahlungAusnahme.js";
 
-export function AusnahmeKnopf({ lt, drole, busy, nimm, gib, toast, schluessel, anfrageId, maName, betrag, forderungGrund = null }) {
+export function AusnahmeKnopf({ lt, drole, busy, nimm, gib, toast, schluessel, anfrageId, maName, betrag, forderungGrund = null, fahrten = null }) {
   if (!ausnahmeAn() || !darfAusnahmeGewaehren(drole, (lt && lt.schreibRechte) || null)) return null;
   const geben = async () => {
     if (busy) return;
@@ -31,7 +31,7 @@ export function AusnahmeKnopf({ lt, drole, busy, nimm, gib, toast, schluessel, a
         okLabel: tt("Ausnahme dokumentieren"),
       });
       if (!q || !q.ok) return;            // le `finally` rend le verrou
-      await lt.rueckzahlungAusnahmeGewaehren({ anfrageId, grund: (q.text || "").trim(), forderungGrund: forderungGrund || null });
+      await lt.rueckzahlungAusnahmeGewaehren({ anfrageId, grund: (q.text || "").trim(), forderungGrund: forderungGrund || null, ...(fahrten ? { fahrten } : {}) });
       toast && toast("✓ " + tt("Ausnahme genehmigt — die Rückzahlung entfällt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(schluessel); }
