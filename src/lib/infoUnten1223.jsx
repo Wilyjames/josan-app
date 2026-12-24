@@ -1,6 +1,9 @@
 // ============================================================
 //  css:info_unten_1223 (CSS-BUERO, 23.12.2026) — Chef, 19:40, mot pour mot : « Tout ça ne doit pas encombrer la page. Les trucs
 //  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
+//  24.12. (Z2, ordre du Chef : remettre les écrans à leur place) : Wirtschafts-Alarme, Baustellen-Pilotage et Wirtschafts-Regeln sont du travail,
+//  pas de l'information ; ils sont de nouveau en tête de la Rentabilität. Les réglages DATEV sont de nouveau
+//  au-dessus du tableau ; seules les notes restent après lui. Kosten & Erlöse et Wirtschaft : « Weiter unten » mène à la carte du Zwilling.
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
 //  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
 //  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
@@ -39,11 +42,10 @@ ${P}>.pa2>.pa2-auf>.pa2-tiroir-kopf{display:flex;justify-content:flex-end}
 ${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content:has(>${N}){display:flex;flex-direction:column}
-.content>${S}:has(+${S},+.iu-ort+${S}){order:1}
 .content:has(>${N})>${Z}{order:2}
 .content:has(>${N})>[data-anker="josan-band-ende"]{order:3}
 .content>${N}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
-.content>${N}>.sec>.sec-b:has(>.st-period)>:is(${NOTIZ},details,.st-pausch,.st-fuelchips){order:1;flex:none}}
+.content>${N}>.sec>.sec-b:has(>.st-period)>:is(${NOTIZ},.st-pausch,.st-fuelchips){order:1;flex:none}}
 @media screen and (min-width:1024px){
 .content .fg-bereich{display:flex;flex-direction:column}
 .content .fg-bereich>.v2e{order:1}
@@ -67,7 +69,9 @@ export const ORTE = [
     ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
     ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
-    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~${NOTIZ}`]]],
+    ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~${NOTIZ}`]]],
+  ['.co-finanzen .sec', [["Zwilling · Wirtschaftlichkeit", `.co-finanzen>${Z}`]]],
+  ['[data-anker="statistik.wirtschaft"] .sec', [["Zwilling · Defizite", `[data-anker="statistik.wirtschaft"]>${Z}`]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
     ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];

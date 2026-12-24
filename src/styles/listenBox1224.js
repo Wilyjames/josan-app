@@ -32,7 +32,6 @@ export const LISTEN_BOX_1224_CSS = `
 .wis-falte>summary::-webkit-details-marker{display:none}
 @media screen{
  .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
- .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
  .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
  /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
@@ -41,5 +40,8 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
 /* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}
+ .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}}
+/* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */
+@media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}
 `;
