@@ -14,7 +14,7 @@ import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
-import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
+import { urteil, ANTWORT_FEHLT } from "../assistent/antwortFehlt.js"; import { spurJetzt, codeIstUrteil } from "../antwortSpur.js"; import { ablaufEndeMelden } from "./ereignis.js"; import { vernetzungRueckReserviertAn } from "../zweiTabs1218/schalter.js"; import { rueckVerweigert } from "../zweiTabs1218/rueckRecht.js";   /* A44 */   // RACCORD C1 §2 (fix:vernetzung_rueckgaengig_1218)   // V7 : import statique (règle de la pose : aucun import dynamique)
 
 async function rpc(name, args) {
   try {
@@ -117,6 +117,14 @@ export const PERSON_TEXT = Object.freeze({
   ohne: "Diese Prüfung braucht eine Person, die Ja sagt. Nichts geprüft: bitte selbst prüfen.",
   andere: "Diese Prüfung wartet auf die Person, die Ja gesagt hat. Hier wurde nichts geprüft.",
 });
+/** 24.12 (S2-HANDELN) : jamais « nicht ausgeführt » ni « ausgeführt » quand le serveur n'a pas répondu. `code` vide ou de connexion = pas de réponse. */
+export const STUMM_TEXT = Object.freeze({
+  ja: "Der Server hat nicht geantwortet. Vielleicht ist dein Ja schon gespeichert: bitte lies den Stand neu, bevor du es noch einmal sagst.",
+  ergebnis: "Der Schritt ist gemacht, aber der Server hat das Ergebnis nicht bestätigt. Bitte prüfen, bevor du es noch einmal machst.",
+  rueck: "Der Server hat nicht geantwortet. Bitte prüfen, ob es zurückgenommen ist.",
+});
+const stumm = (r) => !r || (r.fehler && !codeIstUrteil(r.code) && r.code !== "FREIGABE");
+const beimServer = (r, text) => ({ lief: false, grund: "server", code: r ? r.code : "", ...(stumm(r) ? { text } : {}) });
 /** Qui a dit Ja à cet ordre : cette session (`mensch`), une autre (`person`, nommée par le serveur), ou personne. */
 const mitPerson = (a, ctx) => (ctx && ctx.mensch === true ? ctx : a.stufe !== 3 ? ctx : a.entschieden_ich === true ? { ...ctx, mensch: true } : a.entschieden_name ? { ...ctx, person: String(a.entschieden_name) } : ctx);
 /** null = ce geste peut s'exécuter ici. « andere_person » : rien d'écrit, l'ordre attend sa session. « ohne_person » : personne n'en répond, refusé. */
@@ -144,12 +152,13 @@ export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (marke && res.wiederholt && !(g && g.wiederholbar)) { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar" }; }
   if (!g || !g.ausfuehren) { await melden(false, { fehler: "ohne_ausfuehrer" }); return { lief: false, grund: "ohne_ausfuehrer" }; }
   if (halt4) { await melden(false, { fehler: halt4.grund, text: halt4.text }); return halt4; }
-  let ergebnis;
+  let ergebnis; const ab = spurJetzt();
   try { ergebnis = await alsZwilling(() => g.ausfuehren(auftrag.entwurf || {}, ctx)); }   // LOT 56 : ce que fait le Zwilling ne repasse pas par le pont
-  catch (x) { const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
+  catch (x) { if (urteil(x, ab).art !== "nein") { await melden(false, { fehler: "unklar" }); return { lief: false, grund: "unklar", text: ANTWORT_FEHLT.text }; }   // 24.12 : peut-être fait → la liste « unklar », une personne regarde
+    const warum = g.vierAugen && x && x.message ? { text: String(x.message) } : {}; await melden(false, { fehler: "ausfuehren", ...warum }); return { lief: false, grund: "fehler", ...warum }; }   // Vier Augen : la porte dit pourquoi
   const r = await melden(true, flach(ergebnis));
   if (r && !r.fehler) endeMelden(auftrag, porten);   // V7 : clé vernetzung:ereignis_1217 AUS → rien
-  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.ergebnis } : {}) };
 }
 /** V7 (17.12) : le pas exécuté était-il le dernier de son Ablauf ? Alors son signal de fin lance les suites (ereignis.js,
  *  importé statiquement). Sans attendre, sans changer le résultat ; clé AUS : rien. */
@@ -180,7 +189,7 @@ export async function jaSagen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   const vor = await vorJaFragen(auftrag, ctx); if (vor) return vor;   // P4 (23.12) : rien n'est écrit au serveur avant cette réponse
   if (jaVeraltetAn()) return jaMitVersion(auftrag, ctx, porten);   // fix:v2_ja_veraltet_1220 (AUS : le Ja d'hier)
   const r = await porten.ja({ p_id: auftrag && auftrag.id });
-  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  if (!r || r.fehler) return beimServer(r, STUMM_TEXT.ja);
   return jaWartet(await auftragAusfuehren(r, ctx, porten));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le Ja porte la version vue (auftrag.entwurf) ; le serveur le refuse (PT409) si le brouillon a
@@ -190,7 +199,7 @@ async function jaMitVersion(auftrag, ctx, porten) {
   let r = typeof porten.jaVersion === "function" ? await porten.jaVersion({ p_id: id, p_entwurf: (auftrag && auftrag.entwurf) || {} }) : { fehler: true, code: OHNE_MIGRATION[0] };
   if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) r = await porten.ja({ p_id: id });
   else if (r && r.fehler && r.code === "PT409") return { lief: false, grund: "veraltet", text: JA_VERALTET_TEXT, code: r.code };
-  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  if (!r || r.fehler) return beimServer(r, STUMM_TEXT.ja);
   return jaWartet(await auftragAusfuehren(r, ctx, porten));
 }
 /** fix:v2_ja_veraltet_1220 (clé AN) : le même ordre redemandé avec un AUTRE brouillon → le Ja en attente tombe (au serveur si la
@@ -208,14 +217,14 @@ export async function vorschlagAnnehmen(auftrag, ctx = {}, porten = AUFTRAG_PORT
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const zu = nichtZustaendig(auftrag); if (zu) return zu;
   const r = await porten.vorschlagJa({ p_id: auftrag && auftrag.id });
-  return !r || r.fehler ? { lief: false, grund: "server", code: r ? r.code : "" } : auftragAusfuehren(r, ctx, porten);
+  return !r || r.fehler ? beimServer(r, STUMM_TEXT.ja) : auftragAusfuehren(r, ctx, porten);
 }
 /** Un ordre en erreur : « noch_einmal » l'exécute de nouveau, « verwerfen » le ferme. */
 export async function fehlerKlaeren(auftrag, wie, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   const zu = nichtZustaendig(auftrag); if (zu) return zu;
   const r = await porten.fehlerKlaeren({ p_id: auftrag && auftrag.id, p_wie: wie });
-  if (!r || r.fehler) return { lief: false, grund: "server", code: r ? r.code : "" };
+  if (!r || r.fehler) return beimServer(r, STUMM_TEXT.ja);
   return wie === "noch_einmal" ? auftragAusfuehren(r, ctx, porten) : { lief: true, status: r.status };
 }
 /** « Nein » / Einspruch / verwerfen (selon l'état, jugé au serveur). Aucune écriture métier. */
@@ -234,9 +243,9 @@ export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_POR
   if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
-  try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch { return { lief: false, grund: "fehler" }; }
+  const ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
-  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
 }
 /** RACCORD C1 §2 (clé fix:vernetzung_rueckgaengig_1218) : RÉSERVER d'abord (ausgefuehrt → rueckgaengig_laeuft, verrouillé au
  *  serveur), défaire ensuite, puis conclure (rueckgaengig ; si le geste échoue : l'ordre redevient ausgefuehrt). Le second
@@ -245,10 +254,10 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   if (rueckVerweigert()) return { lief: false, grund: "kein_recht" };   // A44 : compte sans profil de bureau → aucun appel (zwilling_regler_garde)
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
   if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "" };
-  try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
-  catch { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "fehler" }; }
+  const ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
+  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler" }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
-  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
+  return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
 }
 /** Exécute tous les ordres « faellig » (niveau 4 après le délai). → { gelesen, ausgefuehrt, fehler } */
 let faelligeLaufen = null;

@@ -56,7 +56,9 @@ export function offenVon(s, ohneTyp = 0) {
 
 /** `marke` : la référence d'un élément que l'APPELANT rend (la barre de sauts). Un crochet, pas un composant enfant : les effets
  *  d'un enfant passent avant que la référence de son parent soit posée, et rien ne se repliait. Rend ce que l'appelant affiche. */
-export function useStammFalten(marke, ohneTyp = 0) {
+/*  24.12 : `nur` = { in, was } replie de même, ailleurs que dans Stammdaten, les seules sections nommées par le sélecteur `was` sous l'ancêtre `in`. */
+export function useStammFalten(marke, ohneTyp = 0, nur = null) {
+  const wurzelVon = () => { const m = marke.current; if (nur) return m && m.closest(nur.in); const schirm = m && m.closest(".stamm-schirm"); return schirm && schirm.parentElement; };
   const typ = useRef(ohneTyp), lies = useRef(null); typ.current = ohneTyp;
   const offen = useRef(new WeakSet());
   const [koepfe, setKoepfe] = useState([]);
@@ -64,12 +66,12 @@ export function useStammFalten(marke, ohneTyp = 0) {
   const setzen = (s, auf) => { if (auf) offen.current.add(s); else offen.current.delete(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
 
   useLayoutEffect(() => {
-    const schirm = marke.current && marke.current.closest(".stamm-schirm"), wurzel = schirm && schirm.parentElement;
+    const wurzel = wurzelVon();
     if (!wurzel) return undefined;
     const orte = new Map();   // section → l'élément où se pose son bouton
     const lesen = () => {
       let anders = false;
-      const da = schmal() ? abschnitte(wurzel) : [];
+      const da = !schmal() ? [] : nur ? [...wurzel.querySelectorAll(nur.was)] : abschnitte(wurzel);
       for (const [s, ort] of orte) if (!da.includes(s) || !ort.isConnected) { ort.remove(); s.removeAttribute("data-sf"); orte.delete(s); anders = true; }
       for (const s of da) if (!orte.has(s)) {
         const ort = document.createElement("span"); ort.className = "sf-ort no-print";
@@ -89,7 +91,7 @@ export function useStammFalten(marke, ohneTyp = 0) {
   useEffect(() => { if (lies.current) lies.current(); }, [ohneTyp]);
 
   useEffect(() => {
-    const wurzel = marke.current && marke.current.closest(".stamm-schirm") && marke.current.closest(".stamm-schirm").parentElement;
+    const wurzel = wurzelVon();
     if (!wurzel) return undefined;
     const zuVon = (el) => { const s = el && el.closest && el.closest('.sec[data-sf="zu"]'); return s && wurzel.contains(s) ? s : null; };
     const auf = (el) => { const s = zuVon(el); if (s) setzen(s, true); };

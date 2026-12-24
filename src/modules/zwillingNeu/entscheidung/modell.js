@@ -151,6 +151,12 @@ export function entschieden(E, { zeit = (x) => x } = {}) {
       ausgang: txt(w.wirkung) || "noch nicht gemessen" };
   });
 }
+/** Les cas déjà décidés après la lecture qui les montre encore : Fall-Id → l'heure (ms). Une décision reprise ne compte plus. Le journal ne garde aucun nom (geste/vertrag.js#wegFuerVerlauf) : le titre se compare sans le nom. PUR. */
+export function ebenEntschieden(offen, gemacht, gelesen) {
+  const M = new Map(), neu = L(gemacht).filter((w) => gelesen != null && w.ms > gelesen); if (!neu.length) return M;
+  for (const e of L(offen)) { const t = `${e.person ? e.titel.split(e.person).join("die Person") : e.titel}: `, w = neu.filter((x) => x.titel.startsWith(t)).sort((a, b) => b.ms - a.ms)[0]; if (w && !w.zurueck) M.set(e.id, w.ms); }
+  return M;
+}
 /** Ce qui manque à « Entschieden », groupé par sa raison : une liste vide n'est pas « rien décidé » si elle n'est pas lue en entier. PUR. */
 export function lueckenVon(E) {
   const G = new Map(); for (const x of L(E && E.nichtGelesen)) { const weil = txt(x && x.weil) || NICHT, was = txt(x && x.was); if (was) G.set(weil, [...new Set([...(G.get(weil) || []), was])]); }

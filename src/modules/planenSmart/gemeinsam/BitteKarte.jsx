@@ -3,6 +3,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { klartextBreit } from "../../../lib/klartextBreit.js";
 import { BITTE, bittenBauen, bittenSenden } from "./bitte.js";
+import { ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js";
 import "./gemeinsam.css";
 
 const tuer = async (a) => { const { anforderungenRepository } = await import("../../anforderungen/anforderungen.js"); return anforderungenRepository.stellen(a); };
@@ -28,6 +29,7 @@ export default function BitteKarte({ art, personen = [], nurLesen = false, stell
           {bericht.gesendet.length ? <p className="psg-satz">{tt("Gefragt")}: {bericht.gesendet.join(", ")}.</p> : null}
           {bericht.schon.length ? <p className="psg-satz">{tt("Heute schon gefragt")}: {bericht.schon.join(", ")}.</p> : null}
           {bericht.ohneKonto.length ? <p className="psg-satz psg-offen">{tt("Hat noch keinen Zugang zur App, bitte selbst ansprechen")}: {bericht.ohneKonto.join(", ")}.</p> : null}
+          {(bericht.unklar || []).length ? <p className="psg-satz psg-offen">{tt("Nicht bestätigt")}: {bericht.unklar.join(", ")}. {tt(ANTWORT_FEHLT.text)}</p> : null}
           {bericht.fehler.length ? <p className="psg-satz psg-offen">{tt("Nicht gesendet")}: {bericht.fehler.map((f) => `${f.name} (${klartextBreit(tt(f.text))})`).join(", ")}.</p> : null}
           <button type="button" className="pa2-btn" onClick={() => setBericht(null)}>{tt("Fertig")}</button>
         </div>) : null}

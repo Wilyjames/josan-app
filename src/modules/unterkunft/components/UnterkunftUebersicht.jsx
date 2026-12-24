@@ -786,7 +786,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               <span className="wchip amber">{nachfassFaellig} {tt("fällig")}</span>}</div>
           <div className="sec-b">
             <div className="hint">{tt("Alle")} {NACHFASS_STUNDEN % 24 ? NACHFASS_STUNDEN : NACHFASS_STUNDEN / 24} {tt(NACHFASS_STUNDEN % 24 ? "Stunden wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts." : "Tage wird eine belegte Stelle nachgefragt: „noch aktuell?“ — eine Frage, keine Kündigung. Freie Betten fragen nichts.")}</div>
-            {nachfass.map(({ u, lage }) => (
+            <div className="lange-liste">{nachfass.map(({ u, lage }) => (
               <div key={"nf" + u.id}>
                 {lage.scharf.map((z) => (
                   // S98 — ces lignes-ci NE SONT PAS des alertes qui ouvrent une
@@ -814,7 +814,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                       <span className="fns">{lage.stumm.join(" · ")} — {tt("frei, keine Nachfrage")}</span></span>
                     <span className="mono b">{lage.stumm.length}</span>
                   </div>}
-              </div>))}
+              </div>))}</div>
           </div>
         </section>}
       <SucheAufgabenTafel aufgaben={sucheAufgaben} haeuser={unterkuenfte} akteur={akteur} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* A15 ② — les taches viennent en PROPS : cet ecran est pur, le cockpit lit */}

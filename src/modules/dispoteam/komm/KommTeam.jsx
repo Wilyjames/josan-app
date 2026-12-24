@@ -352,12 +352,12 @@ function NeuMitarbeiter({ mitarbeiter, onWahl }) {
   </section>;
 }
 
-function KopfKnopf({ zu, onUmschalten, summe, rot, wo }) {
+function KopfKnopf({ zu, onUmschalten, summe, rot, wo, andere = 0, andereRot = false }) {
   const l = tt(zu ? "Bereiche einblenden" : "Bereiche ausblenden");
   return (
-    <button type="button" className="ib km-kopfknopf" aria-expanded={!zu} aria-controls="rail km-kopf" aria-label={zu && summe ? l + " · " + summe : l} title={l}
+    <button type="button" className="ib km-kopfknopf" aria-expanded={!zu} aria-controls="rail km-kopf" aria-label={(zu && summe ? l + " · " + summe : l) + (zu && andere > 0 ? " · " + tt("Mehr offen in den anderen Bereichen") : "")} title={l}
       onClick={onUmschalten} data-anker={"team.kopf.umschalten." + wo}>
-      <Ic n="down" />{zu && summe > 0 && <span className={"km-kopfzahl" + (rot ? " urg" : "")} data-anker="team.kopf.zahl">{summe}</span>}
+      <Ic n="down" />{zu && summe > 0 && <span className={"km-kopfzahl" + (rot ? " urg" : "")} data-anker="team.kopf.zahl">{summe}</span>}{zu && andere > 0 && <span className={"km-kopfpunkt" + (andereRot ? " urg" : "")} title={tt("Mehr offen in den anderen Bereichen")} data-anker="team.kopf.punkt" />}
     </button>);
 }
 
@@ -633,7 +633,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k), aufgabe: offeneAufgabeMit(dispoMsgs, ich, k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, sakra, eingaenge, baustellen, bsStunden, maFaeden, alleProf, filter, q, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
-  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg) });   // HOTFIX 11.11 rubriques : plus de `railFest` — le bouton masque le rail à TOUTES les largeurs (§46), la pastille porte donc la somme de CE QUI EST CACHÉ : aucune information perdue au bureau
+  const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), nurChats: readFromKarte()["fix:team_chats_zahl_1224"] === "an" });   // HOTFIX 11.11 rubriques : plus de `railFest` — le bouton masque le rail à TOUTES les largeurs (§46), la pastille porte donc la somme de CE QUI EST CACHÉ : aucune information perdue au bureau
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
   const stummZeilen = useMemo(() => new Set([...(gruppe.stumm ? [FIX.team] : []), ...personen.filter((k) => k.email && k.id && stummDm && stummDm.has(String(k.id))).map((k) => "dm:" + k.email)]), [gruppe.stumm, personen, stummDm]);
@@ -1082,7 +1082,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const KOPF_PANELS = ["chats", "archived", "new"];
   const kopfAus = kopfZu && KOPF_PANELS.includes(panel);
   const kopfSetzen = (zu) => { setKopfZu(zu); kopfZuMerken(zu, { bureau: istBureau() }); if (zu && !KOPF_PANELS.includes(panel)) setPanel("chats"); };   // HOTFIX 11.11 rubriques : au bureau le choix vit pour CETTE ouverture (rien de gardé) ; au téléphone, gardé par appareil comme avant
-  const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} wo={wo} />;
+  const kopfKnopf = (wo) => <KopfKnopf zu={kopfAus} onUmschalten={() => kopfSetzen(!kopfAus)} summe={kopf.summe} rot={kopf.rot} andere={kopf.andere} andereRot={kopf.andereRot} wo={wo} />;
   // E9 (inventaire) : au téléphone, le rail défile jusqu'à l'onglet actif (« Anforderung » restait coupé) — le rail seul, jamais la page.
   useEffect(() => {
     const r = rahmen.current && rahmen.current.querySelector("#rail");

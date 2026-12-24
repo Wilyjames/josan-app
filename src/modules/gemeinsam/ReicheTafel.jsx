@@ -37,10 +37,10 @@ function Punkt({ p, erst }) {
   );
 }
 
-export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker }) {
+export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker, deckt = undefined }) {
   const [alle, setAlle] = useState(false); const sicht = alle ? punkte : punkte.slice(0, ERST_ZEIGEN);
   return (
-    <GanzUnten anker={anker} titel={titel} satz={satz}><div className="rt" data-zahl={punkte.length}>
+    <GanzUnten anker={anker} titel={titel} satz={satz} zahl={punkte.length} zuerst={punkte[0] && punkte[0].was} deckt={deckt}><div className="rt" data-zahl={punkte.length}>
       <p className="rt-satz">{tt(satz)}</p>
       {hinweis && <p className="rt-hinweis" role="status">{tt(hinweis)}</p>}
       {!punkte.length && leer && <p className="rt-hinweis">{tt(leer)}</p>}
