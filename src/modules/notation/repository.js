@@ -12,7 +12,7 @@
 //  à des hommes nommés dans une affaire qui pèse sur leur note ; le chiffre
 //  de la note, lui, ne sort pas d'ici (Wortlaut 32 : la note reste interne).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -78,7 +78,7 @@ async function notenMonateFrei(ereignisse, was) {
     // la même tolérance que `statistik/repository.js#monatsWache`.
     try { zu = await abschlussRepository.istGeschlossen(monat); }
     catch { continue; }
-    if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — `
+    if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — `
       + `${was || "Korrektur"} nicht möglich`);
   }
 }
@@ -1045,7 +1045,7 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const monat = bewertungMonat(b);
     if (monat && await abschlussRepository.istGeschlossen(monat))
-      throw new Error("Monat ist abgeschlossen — Korrektur nicht möglich");
+      throw zuFehler("Monat ist abgeschlossen — Korrektur nicht möglich");
     const bleibt = S.bewertungEreignisse.filter((e) => e.id !== bewertungId);
     await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
     // §1 : ancien → nouveau, le motif, la personne. `vorher`/`nachher` = le

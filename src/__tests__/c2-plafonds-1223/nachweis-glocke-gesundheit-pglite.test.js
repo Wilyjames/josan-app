@@ -1,9 +1,9 @@
-// Z5 (24.12.2026, trouvé par ABNAHME-3) — 20261224001100 : la Vertretung du QM ne lit plus ni la personne ni l'examen, par les deux chemins. DONNÉES INVENTÉES.
+// Z5 (24.12.2026, trouvé par ABNAHME-3) — 20261224003200 : la Vertretung du QM ne lit plus ni la personne ni l'examen, par les deux chemins. DONNÉES INVENTÉES.
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../m2-s-droits/_welt.js";
 
-const M = "20261224001100_nachweis_glocke_ohne_gesundheit_1224", GEHEIM = /Ada|Beispiel|Bahnarzt|G25|Seltsam|dt-/;
+const M = "20261224003200_nachweis_glocke_ohne_gesundheit_1224", GEHEIM = /Ada|Beispiel|Bahnarzt|G25|Seltsam|dt-/;
 let W; const q = async (s, p) => (await W.query(s, p)).rows, id = (w) => KONTEN[w].sub, lies = (p) => fs.readFileSync(p, "utf8");
 const VW = { dokumentTypen: [{ id: "dt-med", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" }, { id: "dt-selt", name: "Seltsamer Bogen", kategorie: "medizinisch" }, { id: "dt-si", name: "SiPo-Schein", kategorie: "pruefung" }, { id: "dt-g25", name: "G25-Untersuchung", kategorie: "pruefung" }],
   maDokumente: [["d-med", "dt-med"], ["d-selt", "dt-selt"], ["d-si", "dt-si"], ["d-g25", "dt-g25"]].map(([i, t]) => ({ id: i, typId: t, mitarbeiterId: "ma-x", ablaufAm: "2026-12-30" })) };
@@ -31,7 +31,7 @@ const beide = async () => { await leer(); await weg("verwaltung"); const L = Obj
   await senden("chefin", L.map((d) => karte(d, `konto:${id("qm")}`))); return { kopie, app: await post("qm") }; };   // ② la cloche de l'app, redirigée
 let VERW;
 
-describe("20261224001100", () => {
+describe("20261224003200", () => {
   it("AVANT : la fuite est là, par les deux chemins", async () => {
     const { kopie, app } = await beide(); expect(kopie).toHaveLength(5); expect(app).toHaveLength(5); expect(JSON.stringify(kopie)).toMatch(/Ada Beispiel · Bahnarzt/); expect(JSON.stringify(app)).toMatch(/Ada Beispiel · Bahnarzt/); VERW = (await post("verwaltung")).map((x) => ({ ...x, created_at: null }));
     expect(VERW).toHaveLength(5);

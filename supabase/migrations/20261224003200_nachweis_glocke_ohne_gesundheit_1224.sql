@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224001100 · Z5 (24.12.2026, gefunden von ABNAHME-3) — EINE GLOCKE ÜBER EINEN MEDIZINISCHEN NACHWEIS NENNT NUR DEM, DER IHN LESEN DARF, PERSON UND NAMEN.
+-- 20261224003200 · Z5 (24.12.2026, gefunden von ABNAHME-3) — EINE GLOCKE ÜBER EINEN MEDIZINISCHEN NACHWEIS NENNT NUR DEM, DER IHN LESEN DARF, PERSON UND NAMEN.
 -- VORHER : ist die Verwaltung abwesend, bekam ihre Vertretung (QM) « Dokument läuft ab · {Person} · {Untersuchung} » auf zwei Wegen :
 --   ① die Kopie des Servers (zwilling_vertretung_ticken, zwilling:vertretung_lauf_1223) ;
 --   ② die Glocke der App selbst, umgeleitet (zwilling:katalog_ueberall_1213, src/modules/zwillingRegler/ueberall.js).
@@ -11,7 +11,7 @@
 -- UNBERÜHRT : die Person selbst (« ma:… ») liest ihren eigenen Nachweis wie gestern ; wer das Recht hat, liest wortgleich wie gestern ; Empfänger, Zeit, Zahl gleich.
 -- BESTAND : schon zugestellte Glocken dieser Art bei Konten ohne das Recht werden einmal ebenso gekürzt (sonst bliebe der Name dort stehen).
 --   Keine Zeile gelöscht, nichts neu gesendet ; die ganze Fassung steht weiter bei der Verwaltung.
--- Ohne Schalter. Zweimal spielbar. ZURÜCK : supabase/rollback/20261224001100_nachweis_glocke_ohne_gesundheit_1224_inverse.sql
+-- Ohne Schalter. Zweimal spielbar. ZURÜCK : supabase/rollback/20261224003200_nachweis_glocke_ohne_gesundheit_1224_inverse.sql
 -- KONTROLLE (erwartet : 1) : select count(*) from pg_trigger where tgname = 'trg_03_nachweis_ohne_gesundheit';
 -- BANK : src/__tests__/c2-plafonds-1223/nachweis-glocke-gesundheit-pglite.test.js · NUR GESCHRIEBEN : COORD2 setzt sie.
 -- =============================================================================
@@ -95,6 +95,6 @@ begin
      and not (public.hat_recht_fuer(n.empfaenger_id, 'dokumente.medizinisch.select') and public.hat_recht_fuer(n.empfaenger_id, 'personal.gesundheit_lesen'));
   get diagnostics v_n = row_count;
   perform set_config('josan.intern', v_intern, true);
-  raise notice '20261224001100 : % Glocken bei Konten ohne das Recht geprüft', v_n;
+  raise notice '20261224003200 : % Glocken bei Konten ohne das Recht geprüft', v_n;
 end
 $bestand$;

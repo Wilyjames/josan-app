@@ -14,6 +14,7 @@ import { quellen as kommunikation } from "./welt-kommunikation.js";
 import { quellen as dokumente } from "./welt-dokumente.js";
 import { quellen as system } from "./welt-system.js";
 import { quellen as mitarbeiter } from "./welt-mitarbeiter.js";
+import { quellen as rest } from "./welt-rest.js";
 
 const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
 export const JETZT = "2026-12-16T10:00:00";   // un mercredi, KW 51
@@ -60,6 +61,6 @@ const antraege = () => [
 ];
 /** `nur(name)` : la clé de la source devient n'importe quelle forme « nom|case ». */
 export function welt({ ohne = [], tot = [] } = {}) {
-  const Q = Object.assign({}, quellen(), ln(), lohn(), material(), fuhrpark(), kraftstoff(), unterkunft(), fahrt(), wirtschaft(), projekte(), qualitaet(), koordination(), kommunikation(), dokumente(), system(), mitarbeiter()), fragen = new Proxy({}, { get: (_, k) => { const n = String(k).split("|")[0]; if (ohne.includes(n) || !(n in Q)) return undefined; return { wert: tot.includes(n) ? null : Q[n], stand: new Date(LESEZEIT).toISOString() }; }, has: () => true });
+  const Q = Object.assign({}, quellen(), ln(), lohn(), material(), fuhrpark(), kraftstoff(), unterkunft(), fahrt(), wirtschaft(), projekte(), qualitaet(), koordination(), kommunikation(), dokumente(), system(), mitarbeiter(), rest()), fragen = new Proxy({}, { get: (_, k) => { const n = String(k).split("|")[0]; if (ohne.includes(n) || !(n in Q)) return undefined; return { wert: tot.includes(n) ? null : Q[n], stand: new Date(LESEZEIT).toISOString() }; }, has: () => true });
   return { jetzt: JETZT, data: { weeks: ohne.includes("plan") ? null : wochen(), stammdaten: stammdaten() }, antraege: tot.includes("antraege") ? null : antraege(), file: {}, abweichungen: abweichungen(), fragen };
 }

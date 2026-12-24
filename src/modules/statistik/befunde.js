@@ -38,7 +38,7 @@
 //  trois chemins de retour ; trace au Verlauf avec un code nommé dans
 //  `AKTION_LABEL` (K-1676, cinq langues) ; cloche aux seuls concernés.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -79,7 +79,7 @@ async function monatsTor(monat, was, nachAbschlussErlaubt = false) {   // P35 (Q
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { return false; }
-  if (zu && !(nachAbschlussErlaubt && befundNachAbschlussAn())) throw new Error(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
+  if (zu && !(nachAbschlussErlaubt && befundNachAbschlussAn())) throw zuFehler(`Monat ${monat} ist abgeschlossen — ${was || "keine Änderung mehr"}`
     + " (zuerst den Monat wieder öffnen)"); return !!zu;   // rend « le mois était clos » à qui l'a permis
 } export const BEFUND_NACH_ABSCHLUSS_SCHALTER = "statistik.befund_nach_abschluss"; function befundNachAbschlussAn() { try { return schalterAn(BEFUND_NACH_ABSCHLUSS_SCHALTER); } catch { return false; } }
 

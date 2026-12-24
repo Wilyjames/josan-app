@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { q2An } from "./schalter.js";
 import { vorausblickLetzter, vorausblickMelden, vorausAbonnieren } from "./bandPrognose.js";
+import { planWochenFehlen } from "../../../lib/planUngelesen.js";
 import { medizinOffen, medizinVorab } from "../../verwaltung/medizinUrteil.js";
 
 /** Manque-t-il encore les Nachweise à ce résultat ? (« gesperrt » : ce profil ne les aura jamais, rien à refaire.) */
@@ -14,8 +15,11 @@ export const nochOffen = (r) => { const g = r && r.abdeckung && r.abdeckung.grun
 /** Le dossier est-il là ? */
 export const dossierDa = (vw) => !!vw && !vw.laedt && !vw.lesefehler;
 
-/** Faut-il (re)faire la prévision ? Le dossier est là, et le dernier résultat manque ou attendait les Nachweise. */
-export const nachholenNoetig = (letzter, bereit) => !!bereit && (!letzter || nochOffen(letzter.r));
+/** MA-3 24.12 : calculée pendant que le Wochenplan n'était pas lu ? Elle disait « der Wochenplan ist nicht geladen » pour toujours, plan revenu ou non. */
+export const planFehlte = (r) => !!(r && r.abdeckung && r.abdeckung.stand === "nicht_gemessen" && !r.abdeckung.grund);
+
+/** Faut-il (re)faire la prévision ? Le dossier est là, et le dernier résultat manque, attendait les Nachweise, ou attendait le plan qui est revenu. */
+export const nachholenNoetig = (letzter, bereit, planDa = false) => !!bereit && (!letzter || nochOffen(letzter.r) || (planDa && planFehlte(letzter.r)));
 
 async function fabrikenLaden() {
   const [{ bedarfsprognose }, { ablaufVorschau }, { vorausblickRechnen }] = await Promise.all([
@@ -38,12 +42,14 @@ export function useVorausNachholen(q, an = true) {
   useEffect(() => { ref.current = q; });
   const [stand, neu] = useState(0);
   useEffect(() => vorausAbonnieren(() => neu((n) => n + 1)), []);
+  const planDa = !!(q && Array.isArray(q.weeks) && q.weeks.length) && !planWochenFehlen(q.weeks), planVersucht = useRef(false);
+  useEffect(() => { if (!planDa) planVersucht.current = false; }, [planDa]);
   const bereit = an && q2An() && dossierDa(q && q.vw) && !medizinOffen();
   useEffect(() => {
     const l = vorausblickLetzter();
-    if (!nachholenNoetig(l, bereit)) return undefined;
+    if (!nachholenNoetig(l, bereit, planDa && !planVersucht.current)) return undefined;
     let lebt = true;
-    const t = setTimeout(() => { nachholen(() => ref.current, { lebt: () => lebt }).catch((e) => console.warn("[prognose] nachholen", e)); }, l ? 0 : 1200);   // jamais avant le premier dessin de l'écran
+    const t = setTimeout(() => { if (planDa) planVersucht.current = true; nachholen(() => ref.current, { lebt: () => lebt }).catch((e) => console.warn("[prognose] nachholen", e)); }, l ? 0 : 1200);   // jamais avant le premier dessin de l'écran
     return () => { lebt = false; clearTimeout(t); };
-  }, [bereit, stand, q && q.sd, q && q.antraege, q && q.qualis, q && q.verf, q && q.vw && q.vw.maDokumente]);   // eslint-disable-line react-hooks/exhaustive-deps -- R24 : une source tombée puis revenue refait la prévision
+  }, [bereit, planDa, stand, q && q.sd, q && q.antraege, q && q.qualis, q && q.verf, q && q.vw && q.vw.maDokumente]);   // eslint-disable-line react-hooks/exhaustive-deps -- R24 : une source tombée puis revenue refait la prévision
 }
