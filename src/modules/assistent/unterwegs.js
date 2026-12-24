@@ -121,11 +121,10 @@ function brief(an, wem, rest) {
   const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""), { anPerson: an === wem });
   if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
   return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
+}
 /** Wer Abwesenheiten selbst einträgt, wird nicht gefragt, ob es die Verwaltung tun soll (ABNAHME-2, 24.12.) : ein Auftrag oder ein Zeitraum geht an voll1224/personalAbwesenheit.js, mit beiden Tagen auf der Karte. */
 const traegtEin = (k) => !!(k && k.drole) && k.drole !== "mitarbeiter" && darfSchreiben("abwesenheit", k.drole, schreibRechteAktuell());
 const SELBST = /^(?:bitte\s+)?(?:trag\S*|nimm|erfass\S*|notier\S*)\b|\b(?:bis|seit|ab)\b/iu;
-
-}
 const wahl = (frage, liste, satz, kopf = "Das habe ich.") => ({ f: F(kopf, { frage, chips: liste.slice(0, 6).map((o) => ({ text: o, frage: satz(o) })) }) });
 
 function verspaetet(q, { welt, jetzt }) {
