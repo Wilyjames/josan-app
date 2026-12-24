@@ -210,5 +210,13 @@ export const LANGE_TEXTE_1223_CSS = `
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke{font-size:0;gap:0}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:not(input){display:none}
 }
+/* ⑬ MA-TELEFON 24.12, téléphone, décision d'un Antrag : « In Prüfung nehmen » sur sa ligne, « Genehmigen » et « Ablehnen » côte à côte */
+@media (max-width:40rem){
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt.kf-lt-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>:not(button){grid-column:1/-1}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>button.btn-ghost{width:100%;margin:0;justify-content:center;text-align:center;min-height:var(--tap,44px)}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
+ .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
