@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */ import { ohneFakezahlenAn } from "./schalter.js";   /* HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 (AUS : rien) */ import { FassungKnopf } from "./fassungKnopf1223.jsx";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */
+import { planspielAn, PLANSPIEL_PROFILE, PLANSPIEL_LEITUNG, pupitreAn } from "./schalter.js"; import { pulsStarten } from "./puls.js";   /* JUMEAU LIVE 1218 (planspiel:jumeau_live_1218 ; AUS : rien) */ import { ohneFakezahlenAn } from "./schalter.js";   /* HOTFIX 19.12. fix:planspiel_keine_fakezahlen_1219 (AUS : rien) */ import { FassungKnopf, fassungZeigen } from "./fassungKnopf1223.jsx";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */ import { zwillingModulAn, STADT, UEBERBLICK, seiteHalten, teilHoeren, teilLesen, teilSetzen } from "../../../lib/zwillingModul1224.js";   /* nav:zwilling_modul_1224 : les onglets sont sur la ligne du Ressort (AUS : ici, comme hier) */
 // La ville (planspiel.gen.js, ≈ 4 Mo) n'est PAS importée ici : chargée à la première ouverture de l'onglet seulement
 // (O12 · finition : avant, elle entrait dans le morceau « tagesbericht » et pesait sur chaque « Mein Tagesbericht », clé AUS
 // comprise). Un seul import() par session ; une erreur de chargement laisse une phrase, jamais une page blanche.
@@ -65,7 +65,7 @@ export function PlanspielBuehne({ profil, starten = null, laden = null, zuMeinZw
 }
 
 // HOTFIX 16.12 (Chefin) : la barre d'onglets horizontale de chaque module (.seg2, boutons .on), plus du texte nu.
-const REIHE = { marginBottom: "1rem" };
+const REIHE = { marginBottom: "1rem" }, WEG = { display: "none" };
 
 // O12 · finition (docs/planspiel-1215/finition/RAPPORT.md) : quelques règles posées APRÈS la feuille générée et plus
 // précises qu'elle (.ps1215-tor devant), pour qu'une nouvelle génération de planspiel.gen.js ne les efface pas.
@@ -163,19 +163,30 @@ function PultPlatz({ profil, pult = null }) {
 
 function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn }) {
   const [reiter, setReiter] = useState(() => (planZielDa() ? "planspiel" : "zwilling"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »
-  const [zurueck] = useState(() => () => setReiter("zwilling"));
+  const [zurueck] = useState(() => () => { setReiter("zwilling"); if (zwillingModulAn()) teilSetzen(UEBERBLICK); });
   const profil = akteur && akteur.drole;
   const buero = PLANSPIEL_PROFILE.includes(profil);
   useEffect(() => { if (buero && reiter === "planspiel") finitionSetzen(); }, [buero, reiter]);
+  // Les trois onglets sont sur la ligne du Ressort (gemeinsam/ZentraleBand.jsx) : cette page suit l'état commun. La nouvelle ville s'ouvre par einstieg/Direkt.jsx ; l'ancienne, ici.
+  const modul = buero && zwillingModulAn(), neueStadt = modul && fassungZeigen(profil);
+  useEffect(() => {
+    if (!modul) return undefined;
+    const folgen = () => { if (teilLesen() === UEBERBLICK) setReiter("zwilling"); else if (!neueStadt) setReiter("planspiel"); };
+    if (planZielDa()) teilSetzen(STADT);
+    const los = seiteHalten(); folgen(); const ab = teilHoeren(folgen);
+    return () => { ab(); los(); };
+  }, [modul, neueStadt]);
+  const waehlen = (r) => { setReiter(r); if (modul) teilSetzen(r === "planspiel" ? STADT : UEBERBLICK); };
   if (!buero) return <Inner {...props} />;
   return (
     <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>
-      <div role="tablist" aria-label={tt("Ansicht")} className="seg2" style={REIHE}>
-        <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
-        <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Leitwerk")}</button>
-      </div><FassungKnopf profil={profil} />{/* FASSUNG 1223 */}
+      <div role="tablist" aria-label={tt("Ansicht")} className="seg2" style={modul ? WEG : REIHE}>
+        <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => waehlen("zwilling")}>{tt("Mein Überblick")}</button>
+        <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => waehlen("planspiel")}>{tt("Digitaler Zwilling")}</button>
+      </div>{modul ? null : <FassungKnopf profil={profil} />}{/* FASSUNG 1223 */}
       {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
       {reiter === "planspiel" && pultAn() ? <PultPlatz profil={profil} pult={pult} /> : null}{reiter === "planspiel" ? <V2StadtTor /> : null}
+      {modul ? <FassungKnopf profil={profil} /> : null}{/* avec la ligne aux trois onglets : tout en bas, une petite porte vers l'ancienne ville */}
     </div>
   );
 }

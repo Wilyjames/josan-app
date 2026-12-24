@@ -9,6 +9,7 @@ import { planUngeleseneKw, planZeitraumUngelesen } from "../../../lib/planUngele
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { monatDran, naechsterMonat, vorigerMonat } from "./kette.js";
+import { ohneBetraege } from "./ohneBetraege.js";
 
 export { darfLohnKette };
 
@@ -45,7 +46,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
     planUndStamm(welt), sGet("state:lohnkonfig", {}), sGet(M.ist, {}), sGet(M.antraege, []), sGet("state:conf", {}), sGet(M.conf2, {}), sGet(M.anwesen, {}), sGet(M.durchfuehrung, {}), sGet(M.zeitbefunde, null), sGet(M.azkEinstellungen, []), sGet(M.merk, {}), sGet(M.azkKorrekturen, []), sGet(M.abschluesse, {}),
     oder(() => sonderfallRepository.alle()), oder(() => verwaltungRepository.uebersicht()), oder(() => sonstigeAntraegeRepository.uebersicht()), oder(() => kraftstoffRepository.lohnabzuege(null)), oder(() => fuhrparkAbzugRepository.uebersicht()), oder(() => lohnExportRepository.liste()), oder(() => lohnRepository.freigaben()),
     oder(() => sGet(klaer.LOHN_KLAERUNG_KEY, [])), sGet(LN.LN_KEY, {}), sGet("state:lohn", []), oder(() => lohnRepository.konditionen())]);
-  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute);
+  const abschluss = sicher("state:monatsabschluss", abschluesse || {}), m = monat || monatDran(abschluss, heute, { exporte: leseFehlerFuer("state:lohnexporte") ? null : exporte, abrechnungen: sicher("state:lohn", abrechnungen || []) });
   const antr = sicher("state:antraege", antraege || []), sonst = sonstigeU && !leseFehlerFuer("state:sonstige_antraege") ? sonstigeU.antraege || [] : null;
   const kraft = kraftstoffAlle && !leseFehlerFuer("state:fuelreq") ? kraftstoffAlle.filter((l) => l && l.monat === m) : null;
   const fuhr = fuhrpark && !leseFehlerFuer(["state:fuhrpark", "state:lohnabzug_fuhrpark"]) ? fuhrpark : null;
@@ -59,7 +60,7 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const ab = new Date(`${m}-01T12:00:00`), bis = new Date(+new Date(`${naechsterMonat(m)}-01T12:00:00`) - 864e5), davor = new Date(+ab - 864e5), anfang = new Date(2000, 0, 1, 12);
   D.planFehlt = planZeitraumUngelesen(weeks, ab, bis) ? planUngeleseneKw(weeks, ab, bis) || "eine Woche des Plans" : "";
   D.planFrueher = planZeitraumUngelesen(weeks, anfang, davor) ? planUngeleseneKw(weeks, anfang, davor) || "eine frühere Woche des Plans" : "";
-  if (D.planFehlt || leseFehlerFuer(RECHNEN) || !verwaltung) return D;   // une source du calcul manque : aucun montant à moitié
+  if (D.planFehlt || leseFehlerFuer(RECHNEN) || !verwaltung) return ohneBetraege(D);   // une source du calcul manque : aucun montant à moitié
   await atem();
   const konfig = quelle.lohnMonatKonfig(konfigRoh || {}, heute, jetztMs);
   const inRuhe = (gen) => inSchritten(gen, { ms: 12 });
@@ -106,5 +107,5 @@ export async function lohnKetteLesen({ monat = null, profil = null, heute = berl
   const satz = abschluss && abschluss[m];
   if (satz && satz.schnappschuss && D.res) D.abweichung = abLogik.abweichungZumSchnappschuss(satz.schnappschuss, D.res);
   if (D.jePerson) { const v = rechne(vor); D.vormonatBrutto = v && v.summe ? v.summe.brutto ?? null : null; }
-  return D;
+  return ohneBetraege(D);   // sans « Beträge je Person », aucun montant ne sort d'ici
 }

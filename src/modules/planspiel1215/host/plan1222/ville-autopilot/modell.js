@@ -45,7 +45,7 @@ function objektVon(k, raum, l, jetzt, vielen) {
       { frage: "Mit welchem Ergebnis?", antwort: s.ergebnis ? [`${s.ergebnis.wort}.`, ...(n > 1 ? [`${geprueft} von ${n} mit Nachweis.`] : [])] : s.art === "getan" ? ["nicht gelesen"] : s.art === "steckt" || s.art === "fehler" ? [s.grund.replace(/\.?$/, ".")] : ["Noch keines."] },
       { frage: n > LETZTE ? `Die letzten ${LETZTE} von ${n} Malen` : "Wann?", antwort: l.slice(0, LETZTE).map((x) => `${x.zeit == null ? "Zeit nicht gelesen" : zeitDe(x.zeit)}: ${x.ergebnis ? x.ergebnis.wort : x.grund ? x.grund.replace(/\.$/, "") : "wartet"}`) },
     ],
-    gesten: [s.art === "offen" || (s.art === "wartet" && !s.vorbei) ? { id: "entscheiden", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Zwilling“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
+    gesten: [s.art === "offen" || (s.art === "wartet" && !s.vorbei) ? { id: "entscheiden", name: "In „Mein Überblick“ entscheiden", ziel: linkAdresse("/mein_zwilling") } : s.art !== "getan" || s.ergebnis.offen ? { id: "ansehen", name: "In „Mein Überblick“ ansehen", ziel: linkAdresse("/mein_zwilling") } : null].filter(Boolean) };
 }
 
 const wort = (n) => STUFE_WORT[n] || "nicht gelesen";

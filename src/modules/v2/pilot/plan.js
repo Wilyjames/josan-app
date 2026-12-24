@@ -91,11 +91,11 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_storno_bedingungen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Ausführung: bei Verzicht stornierbar, Kosten, Berechtigung" },
   { key: "concept:v2_vorpruefung_abweichung_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidung anlegen: Abweichungen der Vorprüfung zeigen, gültige Optionen behalten" },
   { key: "concept:v2_assistent_dossier_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Assistent: Was ist nach meiner Entscheidung passiert?" },
-  { key: "planspiel:v2_assistent_stimme_1221", phase: "vorbereitung", sieht: PLAN, was: "Leitwerk: im Ort „Stimme“ den Josan-Assistenten der V2 fragen (nur lesen, Aktionen nur geprüft)" },   // C3 21.12 (ordre n°138, L10 P-V2-ASSISTENT-STIMME, §15.3)
+  { key: "planspiel:v2_assistent_stimme_1221", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling: im Ort „Stimme“ den Josan-Assistenten der V2 fragen (nur lesen, Aktionen nur geprüft)" },   // C3 21.12 (ordre n°138, L10 P-V2-ASSISTENT-STIMME, §15.3)
   { key: "concept:v2_dossier_1218", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungsdossier mit einem Ausführer" },
   { key: "concept:v2_experte_1219", phase: "vorbereitung", sieht: PLAN, was: "Wie gerechnet: Fassungen, Regeln, Lesezeiten" },
   { key: "concept:v2_erinnerung_sofort_1218", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter"]), was: "Erledigte Erinnerung verschwindet sofort (Glocke)" },
-  { key: "planspiel:v2_kanal_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort Kommunikation der Verlauf der Tausche und die Regel der Erinnerungen" },   // C3 21.12 (ordre n°138, L8 P-V2-KANAL-ORT)
+  { key: "planspiel:v2_kanal_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort Kommunikation der Verlauf der Tausche und die Regel der Erinnerungen" },   // C3 21.12 (ordre n°138, L8 P-V2-KANAL-ORT)
   { key: "concept:v2_quellen_1218", phase: "vorbereitung", sieht: PLAN, was: "Stand und Quelle an jedem Element" },
   { key: "concept:v2_ressource_rueckkehr_1219", phase: "vorbereitung", sieht: Object.freeze(["einsatzleiter", "teamleiter", "fuhrpark", "material"]), was: "Ressource wieder einsatzbereit" },
   { key: "concept:v2_ein_ausfuehrer_1219", phase: "vorbereitung", sieht: MOTOR, was: "Ein Ausführer: nur über die Vernetzung (Motor)" },   // compte 3 (pilot-173-174 ①)
@@ -103,11 +103,11 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_ablesung_diff_1219", phase: "vorbereitung", sieht: MOTOR, was: "Unterschied zwischen zwei Ablesungen (Motor)" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_bestand_gemeinsam_1219", phase: "vorbereitung", sieht: PLAN, was: "Material · gemeinsamer Bestand aller Baustellen" },   // compte 3 (pilot-173-174 ①)
   { key: "concept:v2_beleg_stand_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Beleg erhalten, zugeordnet, geprüft, angenommen" },   // C3 20.12 (RESTE-CONCEPT l.270)
-  { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Leitwerk: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
-  { key: "planspiel:rundgang_recette_1221", phase: "referenz", sieht: LEITUNG, was: "Leitwerk: Rundgang der Prüfungen unten im Steuerpult (sechs Versuche, 60 Fälle, Nachweise, Verweise; auf einer Kopie)" },   // C3 21.12 (ordre n°138, lot L12 P-RUNDGANG-RECETTE)
-  { key: "planspiel:v2_tafel_bahnhof_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: die Tafel V2 im Bahnhof (Art der Werte, Gewinn je Maßnahme, Zähler und Nenner, Abgleich, bedrohte Stunden, Belege)" },   // C3 21.12 (ordre n°138, L2 P-V2-TAFEL-BAHNHOF)
-  { key: "planspiel:v2_gedaechtnis_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort „Gedächtnis“ Ergebnis, Beweisstufen, Lektion und Nutzen der V2" },   // C3 21.12 (ordre n°138, L6 P-V2-GEDAECHTNIS-ORT)
-  { key: "planspiel:v2_lage_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: die Lage (fünf Fragen, drei Gesten, Warum?, Antwort, Regelkreis, Abläufe je Dossier) unter der Stadt" },   // C3 21.12 (ordre n°138, lot L1 P-V2-LAGE)
+  { key: "concept:planspiel_innen_univers_1220", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling: das Innere als Bild (Kraftstoff zuerst), Liste als zweiter Reiter" },   // C3 20.12 (ordre n°92, P-INNEN-UNIVERS)
+  { key: "planspiel:rundgang_recette_1221", phase: "referenz", sieht: LEITUNG, was: "Digitaler Zwilling: Rundgang der Prüfungen unten im Steuerpult (sechs Versuche, 60 Fälle, Nachweise, Verweise; auf einer Kopie)" },   // C3 21.12 (ordre n°138, lot L12 P-RUNDGANG-RECETTE)
+  { key: "planspiel:v2_tafel_bahnhof_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: die Tafel V2 im Bahnhof (Art der Werte, Gewinn je Maßnahme, Zähler und Nenner, Abgleich, bedrohte Stunden, Belege)" },   // C3 21.12 (ordre n°138, L2 P-V2-TAFEL-BAHNHOF)
+  { key: "planspiel:v2_gedaechtnis_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort „Gedächtnis“ Ergebnis, Beweisstufen, Lektion und Nutzen der V2" },   // C3 21.12 (ordre n°138, L6 P-V2-GEDAECHTNIS-ORT)
+  { key: "planspiel:v2_lage_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: die Lage (fünf Fragen, drei Gesten, Warum?, Antwort, Regelkreis, Abläufe je Dossier) unter der Stadt" },   // C3 21.12 (ordre n°138, lot L1 P-V2-LAGE)
   { key: "concept:v2_antwort_ecran_1220", phase: "vorbereitung", sieht: PLAN, was: "Dossier: Antworten offen, Wirkung von Zusage und Absage" },   // C3 20.12 (RESTE-CONCEPT l.506)
   { key: "concept:v2_dossier_wirkung_felder_1220", phase: "vorbereitung", sieht: PLAN, was: "Entscheidung anlegen: lokale und übergreifende Auswirkung, Vorbehalte je Option" },   // C3 20.12 (RESTE-CONCEPT 14-05)
   { key: "concept:v2_dossier_statistik_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Entscheidung anlegen: Kette Entscheidung → Ausführung → Menge → wirtschaftlicher Nachweis" },   // c3 lot 12 (20.12) : §16.2, fiche concept-v2-dossier-statistik-1220.md
@@ -146,7 +146,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_modell_1218", phase: "referenz", sieht: MOTOR, was: "Motor Modell" },
   { key: "concept:v2_personal_1216", phase: "referenz", sieht: MOTOR, was: "Motor Personal" },
   { key: "concept:v2_pilot_1219", phase: "referenz", sieht: LEITUNG, was: "Pilot-Plan (dieser Bildschirm)" },
-  { key: "planspiel:v2_pilot_pult_1221", phase: "referenz", sieht: LEITUNG, was: "Leitwerk: der Pilot-Plan unten im Steuerpult (Reihenfolge L0–L7, Phasen, Ablauf)" },   // C3 21.12 (ordre n°138, lot L11 P-V2-PILOT-PULT)
+  { key: "planspiel:v2_pilot_pult_1221", phase: "referenz", sieht: LEITUNG, was: "Digitaler Zwilling: der Pilot-Plan unten im Steuerpult (Reihenfolge L0–L7, Phasen, Ablauf)" },   // C3 21.12 (ordre n°138, lot L11 P-V2-PILOT-PULT)
   { key: "concept:v2_pilot_passage_1220", phase: "referenz", sieht: LEITUNG, was: "Pilot: Freigabe des Übergangs je Rolle (Disposition, Ressourcen, Fach, Geschäftsführung)" },   // c3 lot 26 (20.12) : §17.4 l. 1346, fiche concept-v2-pilot-passage-1220.md
   { key: "concept:v2_propagation_1216", phase: "referenz", sieht: MOTOR, was: "Motor Weitergabe" },
   { key: "concept:v2_resilienz_1216", phase: "referenz", sieht: MOTOR, was: "Motor Resilienz" },
@@ -226,13 +226,13 @@ export const SCHLUESSEL = Object.freeze([
   // Vorbereitung — alle Profile mit Wochenplan, Signale an die Träger
   { key: "concept:v2_assistent_1218", phase: "vorbereitung", sieht: PLAN, was: "Josan-Assistent liest das Modell" },
   { key: "concept:v2_ecran_mz_1217", phase: "vorbereitung", sieht: PLAN, was: "Mein Zwilling" },
-  { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Leitwerk-Schicht" },
+  { key: "concept:v2_ecran_stadt_1217", phase: "vorbereitung", sieht: PLAN, was: "Zwilling-Schicht" },
   { key: "concept:v2_ecran_terrain_1217", phase: "vorbereitung", sieht: LEITUNG, was: "Terrain (Mitarbeiter sehen nur sich selbst)" },
-  { key: "planspiel:konzept_neu_ab_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort Störungen eine neue Baustelle als Variante A und B durchspielen (Team, Termin, Tage, bereite Stunden)" },   // C2-PS-KONZEPT-KRISE P4 21.12 (concept 7.7)
-  { key: "planspiel:konzept_inverse_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort Der Zwilling vom Ziel her rechnen (Ziel suchen, Reihenfolge, Einzelpunkte, Fristen, Strategie), Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P3 21.12 (concept ch. 8)
-  { key: "planspiel:konzept_krise_1640_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: in der Krise einen Plan wählen, Entscheidung um 16:40 und Chronik der Probe, echtes Dossier lesen" },   // C2-PS-KONZEPT-KRISE P2 21.12 (concept 9.5, 9.6)
-  { key: "planspiel:konzept_krise_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort Störungen eine Krise durchspielen, drei Pläne im Vergleich, Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P1 21.12 (concept ch. 9)
-  { key: "planspiel:v2_terrain_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: im Ort des Mitarbeiters das Terrain-Bild der V2 (heute auf den Baustellen, Telefon als Beispiel)" },   // C3 21.12 (ordre n°138, L9 P-V2-TERRAIN-ORT)
+  { key: "planspiel:konzept_neu_ab_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort Störungen eine neue Baustelle als Variante A und B durchspielen (Team, Termin, Tage, bereite Stunden)" },   // C2-PS-KONZEPT-KRISE P4 21.12 (concept 7.7)
+  { key: "planspiel:konzept_inverse_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort Der Zwilling vom Ziel her rechnen (Ziel suchen, Reihenfolge, Einzelpunkte, Fristen, Strategie), Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P3 21.12 (concept ch. 8)
+  { key: "planspiel:konzept_krise_1640_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: in der Krise einen Plan wählen, Entscheidung um 16:40 und Chronik der Probe, echtes Dossier lesen" },   // C2-PS-KONZEPT-KRISE P2 21.12 (concept 9.5, 9.6)
+  { key: "planspiel:konzept_krise_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort Störungen eine Krise durchspielen, drei Pläne im Vergleich, Ergebnis auch auf der Karte" },   // C2-PS-KONZEPT-KRISE P1 21.12 (concept ch. 9)
+  { key: "planspiel:v2_terrain_ort_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: im Ort des Mitarbeiters das Terrain-Bild der V2 (heute auf den Baustellen, Telefon als Beispiel)" },   // C3 21.12 (ordre n°138, L9 P-V2-TERRAIN-ORT)
   { key: "concept:v2_ecran_wochenplan_1217", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan-Band" },
   { key: "concept:v2_team_ecran_1219", phase: "vorbereitung", sieht: PLAN, was: "Wochenplan: Karte „Neue Baustelle“ (Team, Termine, Nächte; Simulation)" },
   { key: "concept:v2_ecran_tafel_1219", phase: "vorbereitung", sieht: LEITUNG, was: "Kennzahlen-Tafel 6.4 in der Lage" },
@@ -297,7 +297,7 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_horizont_90_1220", phase: "vorbereitung", sieht: PLAN, was: "90 Tage: Spanne je Woche aus gelesenen Wochen, Methode und Annahme, keine Genauigkeit je Schicht (echte Daten)" },   // lot c3 20.12 (§13.1 l. 935)
   { key: "concept:v2_dossier_phasen_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungen: Lebenszyklus je Dossier (14 Stationen) und was als Nächstes möglich ist" },   // lot 13 n°105 c3 20.12 (§14.2)
   { key: "concept:v2_dossier_mehrere_auftraege_1220", phase: "vorbereitung", sieht: Object.freeze(["chefin", "einsatzleiter"]), was: "Entscheidungen: mehrere Aufträge je Dossier, ein Fehlschlag hält nur seine Folgen an" },   // lot 14 n°105 c3 20.12 (§14.1, §14.4, §14.6)
-  { key: "planspiel:v2_dossier_innen_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Leitwerk: Dossier im Netz der Abläufe und in jedem Ablauf (Entscheidung, Ausführung, Lebenszyklus, Verantwortliche, Vorfälle, Selbst-Fälle)" },   // lot L4 P-V2-DOSSIER-INNEN n°138 c3 21.12 (§5.4 §9.5 §11.1 §12.2 §14.1 §14.2 §14.4 §14.7 §19.3)
+  { key: "planspiel:v2_dossier_innen_1221", phase: "vorbereitung", sieht: LEITUNG, was: "Digitaler Zwilling: Dossier im Netz der Abläufe und in jedem Ablauf (Entscheidung, Ausführung, Lebenszyklus, Verantwortliche, Vorfälle, Selbst-Fälle)" },   // lot L4 P-V2-DOSSIER-INNEN n°138 c3 21.12 (§5.4 §9.5 §11.1 §12.2 §14.1 §14.2 §14.4 §14.7 §19.3)
   { key: "concept:v2_vier_daten_basis_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Vier Daten je Fakt: Wirkung, Meldung, Eingang bei Josan, Letzte Prüfung (echte Daten)" },   // lot 16 n°105 c3 20.12 (§13.2 l. 941)
   { key: "concept:v2_sicht_audit_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lesejournal: wer eine Akte gelesen hat, nur als Profilkennung (kein Name)" },   // lot 17 n°105 c3 20.12 (§16.5)
   { key: "concept:v2_lesejournal_1222", phase: "vorbereitung", sieht: LEITUNG, was: "Lesejournal: wer wann eine sensible Ansicht oder Akte geöffnet hat, mit einstellbarer Aufbewahrung" },   // C2-KONZEPT-RECHTE P2 (§16.5)
@@ -318,8 +318,8 @@ export const SCHLUESSEL = Object.freeze([
   { key: "concept:v2_teil_neuberechnung_1220", phase: "vorbereitung", sieht: MOTOR, was: "Nur geänderte Bereiche neu rechnen, Ergebnis gleich der vollen Rechnung" },   // C3 n°70 lot 2 : fiche concept-v2-teil-neuberechnung-1220.md
   { key: "concept:v2_rueckkehr_ecran_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Lage: Rückkehr von Fahrzeug und Material mit Datum, Material je Zeitraum" },   // C3 n°70 lot 3 : fiche concept-v2-rueckkehr-ecran-1220.md
   { key: "concept:v2_praeferenzen_1220", phase: "vorbereitung", sieht: LEITUNG, was: "Szenarien: vom Büro erfasste Vorlieben (Fahrzeug, Material, Projekt, Büro) nur bei Gleichstand, nie als Pflicht" },   // K-CONCEPT-FIN-C lot 22 (§7.3, décision du Chef 20.12 21:22Z)
-  { key: "planspiel:v2_quartiere_team_1221", phase: "vorbereitung", sieht: PLAN, was: "Leitwerk: in „Quartiere“ Team und Nächte einer neuen Baustelle, Posten nach Vertragspriorität, Bett, Material, Fahrzeug und doppelte Entnahme" },   // C3 21.12 (ordre n°138, L7 P-V2-QUARTIERE-TEAM)
-  { key: "planspiel:v2_praeferenzen_1221", phase: "vorbereitung", sieht: PLAN, was: "Leitwerk: unter „Quartiere“ die Vorlieben des Büros (Fahrzeug, Material, Büro) ansehen, merken, entfernen — nur bei Gleichstand" },   // C3 21.12 (ordre n°138, L14 P-V2-PRAEFERENZEN, §7.3)
+  { key: "planspiel:v2_quartiere_team_1221", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling: in „Quartiere“ Team und Nächte einer neuen Baustelle, Posten nach Vertragspriorität, Bett, Material, Fahrzeug und doppelte Entnahme" },   // C3 21.12 (ordre n°138, L7 P-V2-QUARTIERE-TEAM)
+  { key: "planspiel:v2_praeferenzen_1221", phase: "vorbereitung", sieht: PLAN, was: "Digitaler Zwilling: unter „Quartiere“ die Vorlieben des Büros (Fahrzeug, Material, Büro) ansehen, merken, entfernen — nur bei Gleichstand" },   // C3 21.12 (ordre n°138, L14 P-V2-PRAEFERENZEN, §7.3)
   // Erweiterung — Selbstständigkeit je Bereich, mit Stopp und Überwachung
   { key: "concept:v2_ecran_selbst_1217", phase: "erweiterung", sieht: GF, was: "Selbstständigkeit je Bereich" },
   { key: "concept:v2_selbst_faelle_1217", phase: "erweiterung", sieht: GF, was: "Fälle je Bereich, Stopp" },

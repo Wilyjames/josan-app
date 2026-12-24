@@ -72,7 +72,7 @@ const SEITE = 25;
 function Zeilen({ k, m, s }) {
   const l = useMemo(() => zeilenFiltern(m.zeilen, { profil: s.nurProfil, modul: s.nurModul || null, suche: s.suche }), [m.zeilen, s.nurProfil, s.nurModul, s.suche]);
   const fiche = s.zeile ? m.zeile(s.zeile) : null;
-  if (!l) return <Leer titel="Der Katalog ist nicht gelesen."><p>Ohne Katalog zeigt das Leitwerk keine Zeile. Lies die Stadt neu.</p></Leer>;
+  if (!l) return <Leer titel="Der Katalog ist nicht gelesen."><p>Ohne Katalog zeigt der Digitale Zwilling keine Zeile. Lies die Stadt neu.</p></Leer>;
   if (fiche) return <><Gesten><Knopf art="still" onClick={() => spielSetzen({ zeile: null })}>Zurück zur Liste</Knopf></Gesten><ZeileFiche k={k} z={fiche} /></>;
   const nurM = s.nurModul && MODULE.find((x) => x.id === s.nurModul);
   return (

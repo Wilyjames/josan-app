@@ -24,7 +24,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { wortStimmt } from "../lib/frage.js";
+import { wortStimmt } from "../lib/frage.js"; import RueckTaste from "../modules/maB3/RueckTaste.jsx";
 // La règle du libellé vit dans son fichier (Fast Refresh + testabilité).
 import { labelZusatz } from "./bestaetigenLabel.js";
 // bus aq4q (26.11.2026) : la boîte « aérée » de la GF, sous la clé tagesbericht:design seule (AUS : les octets d'hier).
@@ -34,7 +34,7 @@ export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
   gefahr = true, wort = null, eingabe = null, geheimnis = null,
-  onOk, onAbbrechen, ic = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
+  onOk, onAbbrechen, zurueckSchliesst = false, ic = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
 }) {
   const okRef = useRef(); const offenSeit = useRef(0);   // P084-01 / 093-F2 : l'instant d'ouverture — le clic du voile qui arrive avec elle (2e tap d'un double tap) n'est pas un « Abbrechen »
   const [wortEingabe, setWortEingabe] = useState("");
@@ -48,6 +48,9 @@ export default function Bestaetigen({
   const textOk = !eingabe || !eingabe.pflicht || !!freitext.trim();
   const frei = wortStimmt(wort, wortEingabe) && textOk;
   const design = bestaetigenDesignAn();
+  // Le téléphone du Mitarbeiter : « Zurück » répond « Abbrechen » ; avant, la page changeait sous la question restée ouverte. Le bureau ne change pas,
+  // et un secret montré une seule fois ne se ferme pas par mégarde.
+  const amTelefon = zurueckSchliesst && !geheimnis && typeof document !== "undefined" && !!(document.querySelector && document.querySelector(".maapp"));
 
   // Échap = annuler. Le focus part sur ANNULER, jamais sur le bouton rouge :
   // une pression sur Entrée par réflexe ne doit rien détruire.
@@ -78,7 +81,7 @@ export default function Bestaetigen({
   return (
     <div className="modal-bg frage-bg" role="dialog" aria-modal="true" {...(design ? { "data-design": "tb" } : {})}
       onClick={(e) => !geheimnis && e.target === e.currentTarget && offenSeit.current > 0 && Date.now() - offenSeit.current > 400 && onAbbrechen && onAbbrechen()}>
-      <div className="modal frage-box">
+      {amTelefon ? <RueckTaste zu={onAbbrechen} /> : null}<div className="modal frage-box">
         {design && <style>{BESTAETIGEN_DESIGN_CSS}</style>}
         <div className="modal-h">
           <span className="antrag-ic" {...(design ? { "data-art": gefahr ? "gefahr" : "frage" }

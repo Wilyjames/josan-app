@@ -51,7 +51,7 @@ describe("PLANSPIEL-FASSUNG 1223 · le bouton de l'écran Planspiel", () => {
       const aus = await html({ [PS]: "an" }, drole);
       const an = await html({ [PS]: "an", [KEY]: "an" }, drole);
       expect(an.match(new RegExp(KNOPF, "g"))).toHaveLength(1);
-      expect(an).toContain("Neue Fassung des Leitwerks öffnen");
+      expect(an).toContain("Neue Fassung des Digitalen Zwillings öffnen");
       expect(an).toContain('data-anker="planspiel-1215.fassung"');
       expect(an).toContain('class="btn-prim"');
       expect(an.indexOf('role="tablist"')).toBeLessThan(an.indexOf(KNOPF));
@@ -117,9 +117,10 @@ describe("PLANSPIEL-FASSUNG 1223 · le bouton de l'écran Planspiel", () => {
     expect(fassungZeigen("chefin", () => true)).toBe(true); expect(fassungZeigen("master", () => true)).toBe(true);
     expect(fassungZeigen("lohn", () => true)).toBe(false); expect(fassungZeigen("chefin", () => false)).toBe(false);
     const tor = fs.readFileSync(path.join(HIER, "../PlanspielTor.jsx"), "utf8");
-    expect(tor.split('import { FassungKnopf } from "./fassungKnopf1223.jsx";')).toHaveLength(2);
-    expect(tor.split("<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}")).toHaveLength(2);
-    expect(tor).toContain('      </div><FassungKnopf profil={profil} />{/* FASSUNG 1223 */}\n      {reiter === "planspiel" ? <PlanspielBuehne');
+    expect(tor.split('import { FassungKnopf, fassungZeigen } from "./fassungKnopf1223.jsx";')).toHaveLength(2);
+    // sous les deux onglets, comme hier ; avec la ligne aux trois onglets (nav:zwilling_modul_1224), tout en bas de la page (Chef, 24.12.)
+    expect(tor).toContain('      </div>{modul ? null : <FassungKnopf profil={profil} />}{/* FASSUNG 1223 */}\n      {reiter === "planspiel" ? <PlanspielBuehne');
+    expect(tor.split("<FassungKnopf profil={profil} />")).toHaveLength(3); expect(tor).toContain("{modul ? <FassungKnopf profil={profil} /> : null}");
     expect(k).not.toMatch(/<select\b/);
     expect((k.replace(/\/\*[\s\S]*?\*\//g, "").match(/\b\d+(\.\d+)?px\b/g) || []).filter((x) => x !== "1px")).toEqual([]);
   });

@@ -31,7 +31,7 @@ export const nurLesen = (hole) => async (ein, init = {}) => {
   const url = typeof ein === 'string' ? ein : (ein && ein.url) || String(ein), m = init.method || (ein && ein.method) || 'GET'
   if (istLesen(url, m, init.body)) return hole(ein, init)
   const was = `${m} ${String(url).replace(/^https?:\/\/[^/]+/, '').split('?')[0]}`; if (!gesagt.has(was)) { gesagt.add(was); console.warn(`[planspiel-fassung] Worker: nur Lesen, nicht gesendet: ${was}`) }
-  return new Response(JSON.stringify({ code: 'NUR_LESEN', message: 'Der Leitwerk-Worker liest nur.' }), { status: 405, headers: { 'content-type': 'application/json' } })
+  return new Response(JSON.stringify({ code: 'NUR_LESEN', message: 'Der Zwilling-Worker liest nur.' }), { status: 405, headers: { 'content-type': 'application/json' } })
 }
 const kanal = () => { const k = { on: () => k, subscribe: () => k, unsubscribe: async () => 'ok', send: async () => 'ok', track: async () => 'ok', untrack: async () => 'ok', presenceState: () => ({}), state: 'closed', topic: '' }; return k }
 /** Les lectures d'un passage, réunies (vorrat.js) ; `an` est posé par motor.js, quand la carte des clés est là. Dessous, entre deux passages : une même demande en route ne part qu'une fois (gemeinsam.js). */
@@ -42,7 +42,7 @@ export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
   const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an() })
   const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, headers: { ...g.headers, 'X-Client-Info': WER_FRAGT }, fetch: nurLesen(V.fetch) } })
-  const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Leitwerk-Worker meldet niemanden an oder ab.') })
+  const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Zwilling-Worker meldet niemanden an oder ab.') })
   const auth = {
     getSession: async () => { await jeton(); return { data: { session: sitzungJetzt() }, error: null } }, getUser: async () => { await jeton(); const s = sitzungJetzt(); return { data: { user: s ? s.user : null }, error: null } },
     onAuthStateChange(f) { const ab = sitzungHoeren(f); Promise.resolve().then(() => f('INITIAL_SESSION', sitzungJetzt())).catch((e) => console.error(e)); return { data: { subscription: { id: 'arbeiter', unsubscribe: ab } } } },

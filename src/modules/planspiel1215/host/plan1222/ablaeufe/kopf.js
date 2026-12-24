@@ -32,7 +32,7 @@ export function wartetAufDich(punkte, { profil = null, meinZwilling = null } = {
   if (r && !r.fehler && r.schritte_gelesen !== false && Array.isArray(r.schritte)) {
     const je = new Map(liste(punkte).map((p) => [p.id, p]));
     const l = r.schritte.filter(Boolean).map((z) => ({ id: String(z.kette_id || ""), name: z.name || "", nr: z.nr ?? null, titel: z.titel || "", frist: z.frist || null, punkt: je.get(String(z.kette_id || "")) || null }));
-    return { anzahl: l.length, liste: l, quelle: "Mein Zwilling" };
+    return { anzahl: l.length, liste: l, quelle: "Mein Überblick" };
   }
   if (!punkte || !profil) return { anzahl: null, liste: null, quelle: null };
   const l = punkte.filter((p) => p.duBistDran).map((p) => ({ id: p.id, name: p.name, nr: p.schritt.nr, titel: p.schritt.titel, frist: p.frist.tag, punkt: p }));

@@ -320,7 +320,7 @@ export function lesenLaeuft(quellen = {}, { profil = null, heute = "", cran = nu
   if (prof) {
     const regelkreise = istObj(q.regelkreise) ? q.regelkreise : null, rkNamen = istObj(q.regelkreisNamen) ? q.regelkreisNamen : null;
     if (prof !== "mitarbeiter" && (!regelkreise || !rkNamen)) ng("Mein Regelkreis", "PROFIL_REGELKREISE nicht übergeben: Glieder aus stundenKette.js, Rolle und Ziele unbekannt.");
-    if (!istObj(q.ansichten)) ng("Eigene Bildschirme", "Ob „Mein Regelkreis“, „Mein Zwilling“ und das Cockpit montiert sind, wurde nicht übergeben.");
+    if (!istObj(q.ansichten)) ng("Eigene Bildschirme", "Ob „Mein Regelkreis“, „Mein Überblick“ und das Cockpit montiert sind, wurde nicht übergeben.");
     if (!DROLE_LABEL[prof] && prof !== "mitarbeiter") ng("Mein Platz", `Profil „${prof}“ ist in der App unbekannt.`);
     else platz = platzLesen(prof, { modelle, VI, glieder, bedingungen, laufend, regelkreise, rkNamen, ansichten: q.ansichten });
   }
