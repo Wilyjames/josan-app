@@ -32,12 +32,12 @@
    ]
   },
   "src/modules/projekte/alarmZentrale.js": {
-   "lignes": 149,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     149,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     150,
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Projet fini : seul un dépassement se dit, plus de Prognose. Pur."
     ]
    ]
   },
@@ -137,27 +137,27 @@
    ]
   },
   "src/modules/projekte/components/KontrolleErfassung.jsx": {
-   "lignes": 234,
+   "lignes": 241,
    "tranches": [
     [
      1,
-     234,
-     "Saisie « In der App ausfüllen » du Kontrollbogen (R34) : brouillon par tab (kontrolleEntwurf/entwurfWache, sessionStorage), modusWaehlen enregistre aussitôt, speichern → onSpeichern de l'hôte (kontrolleErfassungSpeichern) ; toast « Nichtkonformitäten-Register nachgeführt » ou avertissement sans droit NK ; photos de Mängel via onFoto (saveFile de l'hôte). Bewertungen, Sicherungskräfte (vorschlag depuis le personnel), Bemerkungen, Mängel avec Frist/Verantwortlich. Bogen signé = verrouillé. Événement : Mangel avec Frist enregistré → NK ; aucun niveau lu."
+     241,
+     "Saisie « In der App ausfüllen » du Kontrollbogen (R34) : brouillon par tab (kontrolleEntwurf/entwurfWache, sessionStorage), modusWaehlen enregistre aussitôt, speichern → onSpeichern de l'hôte (kontrolleErfassungSpeichern) ; toast « Nichtkonformitäten-Register nachgeführt » ou avertissement sans droit NK ; photos de Mängel via onFoto (saveFile de l'hôte). Bewertungen, Sicherungskräfte (vorschlag depuis le personnel), Bemerkungen, Mängel avec Frist/Verantwortlich. Bogen signé = verrouillé. Événement : Mangel avec Frist enregistré → NK ; aucun niveau lu. · Relu 24.12 : « Kontrolle jetzt machen » ouvre le Bogen vide sur « In der App ausfüllen » ; rien n'est écrit avant « Speichern »."
     ]
    ]
   },
   "src/modules/projekte/components/KontrolleVorbereiten.jsx": {
-   "lignes": 563,
+   "lignes": 580,
    "tranches": [
     [
      1,
-     282,
-     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     285,
+     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Section « jetzt » : le bouton « Kontrolle beginnen » appelle le geste vorbereiten existant ; droit et freigabe inchangés."
     ],
     [
-     283,
-     563,
-     "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     286,
+     580,
+     "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Section « jetzt » : le bouton « Kontrolle beginnen » appelle le geste vorbereiten existant ; droit et freigabe inchangés."
     ]
    ]
   },
@@ -4303,7 +4303,7 @@
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:246 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -4471,7 +4471,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:246 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"

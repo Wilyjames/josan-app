@@ -122,12 +122,12 @@
    ]
   },
   "src/modules/tagesbericht/dialogRepository.js": {
-   "lignes": 124,
+   "lignes": 132,
    "tranches": [
     [
      1,
-     124,
-     "Porte client du dialogue (clé tagesbericht:dialog) : aufruf → {fehler, code} ; kennung clientId pour rejeu sûr ; RPC lesen (:51), rueckmeldung_schreiben (:57), korrigieren (:64), zuruecknehmen (:69), faden_gelesen (:74), gf_punkt_setzen (:79), punkt_zurueckziehen (:85), punkt_erledigen (:90), gf_punkte_offen (:95), weitergabe_anbieten (:100), entscheiden (:106), zurueckziehen (:111) ; collègues via dispoKontenLesen (lecture) ; branche démo demo.js. Les cloches sont posées au serveur (tagesbericht_dialog_glocke)."
+     132,
+     "Porte client du dialogue (clé tagesbericht:dialog) : aufruf → {fehler, code} ; kennung clientId pour rejeu sûr ; RPC lesen (:59), rueckmeldung_schreiben (:65), korrigieren (:72), zuruecknehmen (:77), faden_gelesen (:82), gf_punkt_setzen (:87), punkt_zurueckziehen (:93), punkt_erledigen (:98), gf_punkte_offen (:103), weitergabe_anbieten (:108), entscheiden (:114), zurueckziehen (:119) ; collègues via dispoKontenLesen (lecture) ; branche démo demo.js. Relu 24.12 (e32fc7ac7ab) : panne serveur = sans réponse, et schreiben / punktSetzen / weitergabeAnbieten reprennent la même marque au deuxième appui (lib/gleicheMarke.js) ; aucun geste neuf, lignes réancrées. Les cloches sont posées au serveur (tagesbericht_dialog_glocke)."
     ]
    ]
   },
@@ -287,36 +287,41 @@
    ]
   },
   "src/modules/tagesbericht/components/TagEditor.jsx": {
-   "lignes": 1358,
+   "lignes": 1402,
    "tranches": [
     [
      1,
      300,
-     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider)."
+     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider). · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
      301,
-     506,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+     330,
+     "En-tête contractuel de la saisie du jour : envoi ENTIER après pause 1,5 s ou Speichern/Ctrl+S via useTagSpeichern (tagesbericht_tag_schreiben, version lue) ; 40001 → plus d'envoi avant relecture ; brouillon local par (profil, datum) via entwurfAblage (purge à la déconnexion, 14 jours) ; jour futur ≤ J+90 = absence à l'avance (Urlaub/Frei) ; clés schnell/vorschlag/josan/diktat/kompakt/fristen/anhang ; Schwärzen en lecture ; helpers entwurfAus/entwurfPruefen/restAus/offenGegen/startAus/pTagAus (entrée vide jamais envoyée sauf pour vider). · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     507,
-     611,
-     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle."
+     331,
+     536,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     612,
-     911,
-     "markenSenden : marque « aus Vorschlag » envoyée par herkunftQ.setzen APRÈS enregistrement du champ (:618) ; effets : changement de jour/version, onLokal (semaine), envoi immédiat à pagehide/visibilitychange/online, nettoyage des brouillons d'autres profils (:675) ; repli téléphone ; sonde diktat au premier focus ; minuterie Josan jusqu'à 16 h ; aendern/planen ; C1 « In Geplant übernehmen » (Wochenvorrat, :778) ; F1 punktUebernehmen ; F2 uebernehmen (ajoute une ligne, jamais d'écrasement) ; F3 josanNehmen ; F4 diktatNehmen ; restNehmen."
+     537,
+     655,
+     "speichern (:501) : schreib({datum, tag, version}) (:514) — 40001 → konflikt + relecture (designKonflikt), hors ligne → « offline », 22023 → message sous le champ ; succès : version suivante, brouillon effacé, « Nächster offener Tag » proposé (naechsterOffen, 14 jours), onGespeichert, puis markenSenden (F2) ; ablegen (brouillon local) ; planen (timer PAUSE_MS) ; aufsetzen (le serveur fait foi, la saisie différente est PROPOSÉE). · Relu 23.12 (diff depuis 3ad4ba9ac80) : SRV1 : le jour jugé est celui qui part (z.datum) ; des heures impossibles ne partent pas, l'écran le dit sous le champ ; un jour futur jamais enregistré dont le choix est défait n'envoie rien. Aucune écriture nouvelle. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
     ],
     [
-     912,
-     1160,
+     656,
+     955,
+     "markenSenden : marque « aus Vorschlag » envoyée par herkunftQ.setzen APRÈS enregistrement du champ (:618) ; effets : changement de jour/version, onLokal (semaine), envoi immédiat à pagehide/visibilitychange/online, nettoyage des brouillons d'autres profils (:675) ; repli téléphone ; sonde diktat au premier focus ; minuterie Josan jusqu'à 16 h ; aendern/planen ; C1 « In Geplant übernehmen » (Wochenvorrat, :778) ; F1 punktUebernehmen ; F2 uebernehmen (ajoute une ligne, jamais d'écrasement) ; F3 josanNehmen ; F4 diktatNehmen ; restNehmen. · Relu 24.12 : Un envoi dont la réponse s'est perdue est reconnu comme le sien (unklar, aufEcho) : aucune écriture neuve."
+    ],
+    [
+     956,
+     1204,
      "neuLaden (sortie de conflit) ; schwaerzenFragen (:909) : confirmation « endgültig schwärzen » puis onSchwaerzen avec version lue (Leitung en lecture) ; calculs d'affichage : statusAllein (HOTFIX TB-28 : un statut de travail sans texte n'est pas « abgegeben »), « Wie immer » statut+heure, repli des tâches, focus du jour, Geplant du jour (kompakt) ; rendu de l'en-tête : date ‹ ›, pastille « Gespeichert · hh:mm », statut par StatusPuecke ou JosanWahl, EingabeRest."
     ],
     [
-     1161,
-     1358,
+     1205,
+     1402,
      "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -789,9 +794,9 @@
   {
    "id": "tagesbericht.rueckmeldungSchreiben",
    "titre_de": "Rückmeldung zum Tagesbericht schreiben (GF)",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:55",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:63",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:57"
+    "src/modules/tagesbericht/dialogRepository.js:65"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogTagRahmen.jsx:177"
@@ -839,7 +844,7 @@
      "akteur": "autopilot",
      "liest": [
       "supabase/migrations/20261125220000_tagesbericht_dialog.sql:908 (gf_punkte_offen : dringend, seit)",
-      "src/modules/tagesbericht/dialogRepository.js:51 (fil du jour)"
+      "src/modules/tagesbericht/dialogRepository.js:59 (fil du jour)"
      ],
      "schwelle": "point non dringend ouvert > 2 jours ouvrés sans réponse → brouillon de Rückmeldung (« gesehen, wird geklärt ») prêt dans Mein Zwilling ; jamais envoyé seul quand dringend",
      "sichtbar": "brouillon dans Mein Zwilling, puis la Rückmeldung dans le fil",
@@ -861,10 +866,10 @@
    "titre_de": "Auf Rückmeldung antworten oder Stellung nehmen",
    "fichier_ligne": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:177",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:57"
+    "src/modules/tagesbericht/dialogRepository.js:65"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/dialogRepository.js:57",
+    "src/modules/tagesbericht/dialogRepository.js:65",
     "src/modules/tagesbericht/components/DialogTagRahmen.jsx:177"
    ],
    "ecrit": [
@@ -904,7 +909,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/dialogRepository.js:51"
+      "src/modules/tagesbericht/dialogRepository.js:59"
      ],
      "schwelle": "Rückmeldung sans réponse depuis 2 jours ouvrés → rappel à la personne (jamais de réponse écrite à sa place)",
      "sichtbar": "cloche de rappel",
@@ -924,10 +929,10 @@
   {
    "id": "tagesbericht.rueckmeldungKorrigieren",
    "titre_de": "Eigene Rückmeldung korrigieren oder zurücknehmen",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:62",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:70",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:64",
-    "src/modules/tagesbericht/dialogRepository.js:69"
+    "src/modules/tagesbericht/dialogRepository.js:72",
+    "src/modules/tagesbericht/dialogRepository.js:77"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogTagRahmen.jsx:178",
@@ -970,7 +975,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/dialogRepository.js:51"
+      "src/modules/tagesbericht/dialogRepository.js:59"
      ],
      "schwelle": "aucune correction seule : le jumeau signale seulement une Rückmeldung envoyée à la mauvaise date (datum hors rapport) pour que l'auteur la retire",
      "sichtbar": "ligne dans Mein Zwilling",
@@ -981,7 +986,7 @@
    "stufen": {
     "1": {
      "tut": "l'auteur corrige ou retire",
-     "pfad": "src/modules/tagesbericht/dialogRepository.js:64"
+     "pfad": "src/modules/tagesbericht/dialogRepository.js:72"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -990,9 +995,9 @@
   {
    "id": "tagesbericht.gfPunktSetzen",
    "titre_de": "„Braucht GF“ setzen (Tag oder Aufgabe, dringend)",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:77",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:85",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:79"
+    "src/modules/tagesbericht/dialogRepository.js:87"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogGesten.jsx:67"
@@ -1058,9 +1063,9 @@
   {
    "id": "tagesbericht.gfPunktZurueckziehen",
    "titre_de": "Eigenen „Braucht GF“-Punkt zurückziehen",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:83",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:91",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:85"
+    "src/modules/tagesbericht/dialogRepository.js:93"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogGesten.jsx:44"
@@ -1110,7 +1115,7 @@
    "stufen": {
     "1": {
      "tut": "retrait manuel",
-     "pfad": "src/modules/tagesbericht/dialogRepository.js:85"
+     "pfad": "src/modules/tagesbericht/dialogRepository.js:93"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -1121,7 +1126,7 @@
    "titre_de": "„Braucht GF“-Punkt ohne Antwort erledigen",
    "fichier_ligne": "src/modules/tagesbericht/components/OffenePunkte.jsx:35",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:90"
+    "src/modules/tagesbericht/dialogRepository.js:98"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/OffenePunkte.jsx:106"
@@ -1187,9 +1192,9 @@
   {
    "id": "tagesbericht.weitergabeAnbieten",
    "titre_de": "Aufgabe eines Tages an Kollegin/Kollegen weitergeben",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:98",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:106",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:100"
+    "src/modules/tagesbericht/dialogRepository.js:108"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogGesten.jsx:123"
@@ -1255,9 +1260,9 @@
   {
    "id": "tagesbericht.weitergabeEntscheiden",
    "titre_de": "Weitergabe annehmen oder ablehnen",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:104",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:112",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:106"
+    "src/modules/tagesbericht/dialogRepository.js:114"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogTagRahmen.jsx:109",
@@ -1316,9 +1321,9 @@
   {
    "id": "tagesbericht.weitergabeZurueckziehen",
    "titre_de": "Eigene Weitergabe zurückziehen",
-   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:109",
+   "fichier_ligne": "src/modules/tagesbericht/dialogRepository.js:117",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:111"
+    "src/modules/tagesbericht/dialogRepository.js:119"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/DialogGesten.jsx:100"
@@ -1368,7 +1373,7 @@
    "stufen": {
     "1": {
      "tut": "retrait manuel",
-     "pfad": "src/modules/tagesbericht/dialogRepository.js:111"
+     "pfad": "src/modules/tagesbericht/dialogRepository.js:119"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -1690,9 +1695,16 @@
   {
    "id": "tagesbericht.tech.fadenGelesen",
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:74"
+    "src/modules/tagesbericht/dialogRepository.js:82"
    ],
    "raison": "tagesbericht_faden_gelesen : accusé de lecture posé à l'ouverture d'un fil (DialogTagRahmen.jsx:144) — marque les cloches lues et range les cloches périmées (dialog.sql:763-767) ; aucune valeur métier propre."
+  },
+  {
+   "id": "tagesbericht.tech.punkteOffen",
+   "appels": [
+    "src/modules/tagesbericht/dialogRepository.js:103"
+   ],
+   "raison": "tagesbericht_gf_punkte_offen : liste des points ouverts, lue à l'ouverture de NurLesen.jsx:19 et de « Offene Punkte » (hooks.js usePunkteOffen) ; la RPC est volatile (dialog.sql:908) parce qu'elle range les cloches « Braucht GF » des jours passés de la GF ; aucun geste, aucune valeur métier."
   },
   {
    "id": "tagesbericht.tech.schriftWahl",
@@ -1718,13 +1730,13 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:51"
+    "src/modules/tagesbericht/dialogRepository.js:59"
    ],
    "raison": "RPC tagesbericht_dialog_lesen : lecture du fil"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/dialogRepository.js:95"
+    "src/modules/tagesbericht/dialogRepository.js:103"
    ],
    "raison": "RPC tagesbericht_gf_punkte_offen : lecture des points ouverts"
   },

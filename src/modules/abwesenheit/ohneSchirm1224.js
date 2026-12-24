@@ -11,7 +11,7 @@ import { selbstLesen, PAUSE_MS } from "../../lib/assistent/selbstLesen1224.js";
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { sGet, sGetStand, sSet, sSeriell } from "../../lib/storage.js";
-import { zustandNeuLesen } from "../../lib/leseFehler.js";
+import { nachSchreibenNeuLesen } from "../../lib/leseFehler.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { dayDate, isoDay, montagVonWeekTag, berlinTagPlus, anzeigeTag } from "../../lib/dates.js";
 import { allEinsaetze } from "../../lib/woche.js";
@@ -63,7 +63,7 @@ function mitschreiben() {
 }
 const akteurWort = (drole) => akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || "Verwaltung";
 export async function schirmeNachlesen(mehr = []) {
-  zustandNeuLesen([ABWESENHEIT_KEY, "state:msgs", ...mehr]);
+  nachSchreibenNeuLesen([ABWESENHEIT_KEY, "state:msgs", ...mehr]);
   try { const { queryClient } = await import("../../data/queryClient.js"); queryClient.invalidateQueries({ queryKey: ["antraege"] }); queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* l'écran se relit seul */ }
 }
 
@@ -90,7 +90,7 @@ export async function istKonflikte(a, data) {
 }
 async function istOffen(a, data) {
   const kk = (await selbstLesen(() => istKonflikte(a, data))).wert; if (kk === null) return "Die Ist-Zeiten dieser Tage sind nicht gelesen. Bitte prüf sie selbst"; if (!kk.some((k) => k.von)) return null;
-  await sSeriell("state:ist", async () => { await sSet("state:ist", krankIstZuruecksetzen((await sGet("state:ist", {})) || {}, kk, { antragId: a.id })); }); zustandNeuLesen(["state:ist"]);
+  await sSeriell("state:ist", async () => { await sSet("state:ist", krankIstZuruecksetzen((await sGet("state:ist", {})) || {}, kk, { antragId: a.id })); }); nachSchreibenNeuLesen(["state:ist"]);
   return `${kk.filter((k) => k.von).length} Ist-Zeiten sind wieder offen`;
 }
 

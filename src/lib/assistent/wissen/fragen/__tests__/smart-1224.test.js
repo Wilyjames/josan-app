@@ -95,3 +95,48 @@ describe("Sperrpausen : wirklich gelesen, nicht nur ein anderer Satz (N1)", () =
     const a = text(frag("projektmanager", "Welche Sperrpausen haben wir diese Woche?", w)); expect(a).toContain("steht eine Sperrpause in den Angaben"); expect(a).toContain("(Hinweis): Sperrpause 01:10 bis 03:40, Gleis 2");
   });
 });
+
+describe("Sätze aus dem Konzept V5, die Z0 ohne Antwort fand", () => {
+  it("Was läuft in 30 Tagen ab? : Nachweise, TÜV und Führerscheine zusammen ; was das Profil nicht sieht, wird genannt", () => {
+    const e = frag("chefin", "Was läuft in 30 Tagen ab?"); expect(id(e)).toBe("sm-f11"); const a = text(e);
+    expect(a).toContain("Nachweise: "); expect(a).toContain("TÜV: "); expect(a).toContain("Führerscheine: ");
+    const l = text(frag("verwaltung", "Was läuft bald ab?")); expect(l).toMatch(/Nicht in deinem Profil: .*TÜV/);
+  });
+  it("Was ist offen zu einer Baustelle? : Posten, Leistungsnachweise, Abweichungen und Dossiers", () => {
+    const e = frag("einsatzleiter", "Was ist offen zu Bahnhof Muster?"); expect(id(e)).toBe("sm-f12"); const a = text(e);
+    expect(a).toContain("Offen zu Bahnhof Muster"); expect(a).toContain("Posten: "); expect(a).toContain("Dossiers: 1 Dossier ist offen."); expect(a).toContain("· Posten ohne Person");
+    expect(id(frag("einsatzleiter", "Was blockiert Bahnhof Muster?"))).toBe("sm-f12");
+    expect(id(frag("einsatzleiter", "Was fehlt auf Bahnhof Muster?"))).not.toBe("sm-f12");
+  });
+  it("Was ist nicht zugeordnet? : Kosten, Scans und Dateien, jeder Teil nach dem Recht des Profils", () => {
+    const e = frag("chefin", "Was ist nicht zugeordnet?"); expect(id(e)).toBe("sm-f13"); expect(text(e)).toContain("Kosten: 1 Kostenposition ist noch nicht zugeordnet");
+    expect(text(frag("lnb", "Was ist noch nicht zugeordnet?"))).toMatch(/Scans: .*Nicht in deinem Profil: .*Kosten/s);
+  });
+  it("Was lief beim letzten Mal schief? : die erfassten Abweichungen der Baustelle, ohne Erfindung", () => {
+    const e = frag("chefin", "Was lief beim letzten Mal in Bahnhof Muster schief?"); expect(id(e)).toBe("sm-f14"); expect(text(e)).toContain("Bahnhof Muster: "); expect(text(e)).toContain("Absperrung fehlt: Korrektur gemeldet, erfasst am 20.11.2026");
+    expect(text(frag("chefin", "Was lief beim letzten Mal schief?"))).toContain("Auf welcher Baustelle?");
+    expect(text(frag("chefin", "Was lief beim letzten Mal in Bahnhof Muster schief?", { ...mitSmart(), abweichungen: null }))).not.toContain("keine Abweichung erfasst");
+  });
+  it("Was fehlt bei den 26 Fällen? : Wily zählt selbst, nach dem, was fehlt", () => {
+    const e = frag("einsatzleiter", "Was fehlt bei den 26 Fällen?"); expect(id(e)).toBe("sm-f15"); expect(text(e)).not.toContain("26");
+    expect(id(frag("unterkunft", "Welche Fälle sind nicht beurteilbar?"))).toBe("sm-f15");
+    expect(text(frag("lohn", "Was fehlt bei den 26 Fällen?"))).not.toMatch(/Fall ist|Fälle sind/);
+  });
+  it("Was war im Oktober anders? : für die Lohnabrechnung die Prüfung des Monats, für die Geschäftsführung die Kosten gegen den Vormonat", () => { expect(id(frag("lohn", "Was war im Oktober anders?"))).toBe("lohn-f1"); expect(text(frag("chefin", "Was war im November anders?"))).toMatch(/^November 2026 kostet .* Oktober 2026/); });
+  it("Was bedeutet Betra? : ein Fachwort der Bahn, auch wenn das Handbuch es nicht führt", () => { const e = frag("einsatzleiter", "Was bedeutet Betra?"); expect(id(e)).toBe("sm-f9"); expect(text(e)).toContain("Betra: die Betriebs- und Bauanweisung der Bahn"); expect(text(frag("chefin", "Was heißt SiPla?"))).toContain("SiPla: der Sicherungsplan"); });
+  it("ein Betrag ohne Namen : Wily fragt, welcher", () => expect(text(frag("chefin", "Wie kommt der Betrag zustande?"))).toContain("Welchen Betrag meinst du?"));
+});
+
+describe("freie Fragen der Verwaltung, die daneben gingen", () => {
+  soll("verwaltung", [
+    ["Wer hat keine Warnweste bekommen?", "pers-f17", "Warnweste: Bei 2 Personen ist keine Ausgabe eingetragen.", "Beispiel Ben"],
+    ["Welche Schulungen sind im Dezember?", "pers-f8", "Dezember 2026: 1 Schulung ist eingetragen.", "Erste Hilfe, Anna Musterfrau: 15.12.2026 bis 18.12.2026"],
+    ["Welche Schulungen sind im Januar?", "pers-f8", "Januar 2027: Keine Schulung ist eingetragen."],
+    ["Bei wem fehlen noch Unterlagen?", "pers-f2", "1 Person ist nicht oder nur teilweise planbar."],
+  ]);
+  it("eine Frage bleibt beim eigenen Bildschirm : fehlende Dokumente einer Person, neue Unterweisung, Ausgaben für Kraftstoff", () => {
+    expect(id(frag("verwaltung", "Welche Dokumente fehlen bei Max Muster?"))).toBe("pers-f3"); expect(id(frag("verwaltung", "Welche Dokumente fehlen für Bahnhof Muster?"))).not.toBe("pers-f3");
+    expect(id(frag("verwaltung", "Wer braucht eine neue Unterweisung?"))).toBe("pers-f8"); expect(id(frag("kraftstoff", "Wie viel haben wir letzte Woche ausgegeben?"))).toBe("fuel-f4");
+  });
+  it("« zuletzt angemeldet » : die Liste ist schon nach der Zeit geordnet", () => expect(text(frag("master", "Wer hat sich zuletzt angemeldet?"))).not.toContain("kann ich hier nicht ordnen"));
+});

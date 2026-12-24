@@ -39,7 +39,7 @@ const _roh = {
     await logEreignis({ domaene: "unterkunft", aktion: "aufenthalt_entfernt", akteur,
       grund: clean(grund), ref: id, vorher: `${b.von}→${b.bis || "offen"}`, nachher: null,
       details: { wer: b.name || b.maId || "", haus: u.name } });
-    if (b.maId) {
+    if (b.maId && !b.still) {   // T4 24.12 : jamais annoncé (stilleBetten.js) → rien à retirer chez la personne
       try {
         imHintergrund(() => notificationsRepository.sende({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
           typ: "unterkunft_zugewiesen", prioritaet: "wichtig", titel: "Aufenthalt entfernt",

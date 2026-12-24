@@ -93,3 +93,29 @@ describe("was das Gerät behält", () => {
     expect(umWort(Date.UTC(2026, 11, 19, 8, 0), j)).toBe("am 19.12. um 09:00 Uhr");
   });
 });
+
+describe("le calcul réessaie quand l'état du plan arrive", () => {
+  const hoerer = new Set(), abonnieren = (f) => { hoerer.add(f); return () => hoerer.delete(f); }, wecken = async () => { for (const f of [...hoerer]) f(); await new Promise((ok) => setTimeout(ok, 0)); };
+  it("réussi du premier coup : on n'écoute pas", async () => {
+    const { mitWiederholung } = await import("../wiederholen.js"); hoerer.clear();
+    const w = await mitWiederholung(async () => true, { abonnieren }); expect(w.erster).toBe(true); expect(hoerer.size).toBe(0);
+  });
+  it("rien au premier passage : réessaie à l'annonce, seulement quand l'état est là, puis n'écoute plus", async () => {
+    const { mitWiederholung } = await import("../wiederholen.js"); hoerer.clear();
+    let da = false, bereit = false; const rufe = [];
+    const w = await mitWiederholung(async () => { rufe.push(da); return da; }, { abonnieren, bereit: () => bereit });
+    expect(w.erster).toBe(false); expect(hoerer.size).toBe(1);
+    await wecken(); expect(rufe).toEqual([false]);                    // annonce sans l'état du plan : pas de calcul
+    bereit = true; await wecken(); expect(rufe).toEqual([false, false]); expect(hoerer.size).toBe(1);   // l'état est là, le calcul ne rend encore rien : on écoute toujours
+    da = true; await wecken(); expect(rufe).toEqual([false, false, true]); expect(hoerer.size).toBe(0);
+    await wecken(); expect(rufe.length).toBe(3);
+  });
+  it("jamais deux à la fois ; l'écran fermé : plus rien ; l'arrêt retire l'écoute", async () => {
+    const { mitWiederholung } = await import("../wiederholen.js"); hoerer.clear();
+    let offen = null, n = 0, lebt = true;
+    const w = await mitWiederholung(() => { n += 1; return n === 1 ? Promise.resolve(false) : new Promise((ok) => { offen = ok; }); }, { abonnieren, lebt: () => lebt });
+    for (const f of [...hoerer]) { f(); f(); f(); } await new Promise((ok) => setTimeout(ok, 0)); expect(n).toBe(2);
+    offen(false); await new Promise((ok) => setTimeout(ok, 0)); lebt = false; await wecken(); expect(n).toBe(2);
+    w.halt(); expect(hoerer.size).toBe(0);
+  });
+});

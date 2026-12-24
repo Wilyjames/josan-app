@@ -2,12 +2,12 @@
  "lot": "projekte2",
  "fichiers": {
   "src/modules/projekte/lvLose.js": {
-   "lignes": 277,
+   "lignes": 278,
    "tranches": [
     [
      1,
-     277,
-     "Logique PURE du suivi LV par Los : abrufStatus (Abruf compté seulement si RE écrite au registre ET bestaetigt dans state:rechnungzuordnung), losStand (positions Soll=LV+max(NT import, NT app genehmigt/abgerechnet), budget défalqué par la PAIRE LN+facture, Gutschrift négative), projektLvStand (seuil tracker.alarm sous Tracker AN, sinon lvSchwelle, défaut 0,25), nachtragMindestMenge/nachtragVorschlagAusLos (proposition chiffrée de Nachtrag : règle déjà écrite pour un niveau 2), lvAlarme (cloches lv-alarm:<pj>:<los>:<étage>:<rôle> à dispo:projektmanager + dispo:chefin, wichtig/kritisch, ziel view projekte). Aucune écriture : l'émission est dans LvWaechter (lot projekte1). Aucun niveau lu."
+     278,
+     "Logique PURE du suivi LV par Los : abrufStatus (Abruf compté seulement si RE écrite au registre ET bestaetigt dans state:rechnungzuordnung), losStand (positions Soll=LV+max(NT import, NT app genehmigt/abgerechnet), budget défalqué par la PAIRE LN+facture, Gutschrift négative), projektLvStand (seuil tracker.alarm sous Tracker AN, sinon lvSchwelle, défaut 0,25), nachtragMindestMenge/nachtragVorschlagAusLos (proposition chiffrée de Nachtrag : règle déjà écrite pour un niveau 2), lvAlarme (cloches lv-alarm:<pj>:<los>:<étage>:<rôle> à dispo:projektmanager + dispo:chefin, wichtig/kritisch, ziel view projekte). Aucune écriture : l'émission est dans LvWaechter (lot projekte1). Aucun niveau lu. · Relu 24.12 : Projet fini : seules les alarmes de dépassement. Pur."
     ]
    ]
   },
@@ -22,12 +22,12 @@
    ]
   },
   "src/modules/projekte/lvVerbrauch1213.js": {
-   "lignes": 72,
+   "lignes": 81,
    "tranches": [
     [
      1,
-     72,
-     "Règle PURE de l'alarme LV « Verbrauch » (clé business:lv_verbrauch_alarm_1213, AUS par défaut) : consommation = Σ des Abrufe saisis (+ geleistet sans LN si connu), Soll = LV + max(NT import, NT manuelle, NT app), stufe alarm ≤ seuil tracker (trackerParameter(p).alarm) ou erschoepft ; cloches lv-verbrauch:<pj>:<los>:<rôle> (préfixe propre) à dispo:projektmanager / dispo:chefin, wichtig ou kritisch. mitVerbrauch fusionne avec l'alarme payée. Aucune écriture."
+     81,
+     "Règle PURE de l'alarme LV « Verbrauch » (clé business:lv_verbrauch_alarm_1213, AUS par défaut) : consommation = Σ des Abrufe saisis (+ geleistet sans LN si connu), Soll = LV + max(NT import, NT manuelle, NT app), stufe alarm ≤ seuil tracker (trackerParameter(p).alarm) ou erschoepft ; cloches lv-verbrauch:<pj>:<los>:<rôle> (préfixe propre) à dispo:projektmanager / dispo:chefin, wichtig ou kritisch. mitVerbrauch fusionne avec l'alarme payée. Aucune écriture. · Relu 24.12 : Titre de la cloche selon le cas (dépassé, épuisé, Nachtrag en route) ; projet fini : dépassement seul. Pur."
     ]
    ]
   },

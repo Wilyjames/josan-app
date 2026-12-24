@@ -110,7 +110,11 @@ async function belegLesen(o) {
   return { zeilen, offen: ["Nach dem Ja wählst du das Foto oder die PDF aus. Ein gesendeter Beleg lässt sich nicht zurückholen."], schritt: { porte: MA_TUER.BELEG, args: { transaktionId: a.transaktionId, betrag, baustellen: a.baustellen || [] }, text: "Das Foto auswählen und den Tankbeleg senden" } };
 }
 
+/** « Schicht ist ok, ich komme » : la réponse de tous les jours à une Schicht ; la carte et son « Ja » suivent. Un « nicht », un retard ou une question : une autre phrase. */
+const KOMME = /^(?:(?:ja|jo|jup|ok|okay|klar|gut|alles\s+klar|passt)[\s,.!]+)*(?:(?:die|meine|der)\s+)?(?:schicht|plan)\b[^.?]*?\b(?:ist\s+)?(?:ok|okay|gut|klar|passt|in\s+ordnung|bestätigt|angenommen)(?![\p{L}])|^(?:(?:ja|ok|okay|klar|gut)[\s,.!]+)*ich\s+(?:komme|bin\s+da|bin\s+dabei|arbeite|nehme|mache)\b(?:\s+(?:heute|morgen|übermorgen|(?:am\s+)?(?:mon|diens|donners|frei|sams|sonn)tag|(?:am\s+)?mittwoch|zur|in\s+die|die|meine[rn]?|schicht|arbeit|auch|gerne?|pünktlich))+[\s.!]*$/iu;
+const KOMME_NICHT = /\?|\b(?:nicht|kein\S*|nie|aber|später|spät\S*|krank|tausch\S*|wann|wo|wer|ob|falsch|nur|statt|absag\S*|arzt)\b/iu;
 const V = "^(?:bitte\\s+|kannst\\s+du\\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\\s+)*";
+const JA_WORT = new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu");
 /** Dans l'ordre : la première qui reconnaît la phrase. */
 export const MA_GESTEN = Object.freeze([
   { id: "ma_krank", titel: "Krank melden", auftrag: "krank", re: new RegExp(`${V}(?:meld\\S*\\s+(?:mich|dass\\s+ich)\\b.*\\bkrank|sag\\S*\\b.*\\bdass\\s+ich\\b.*\\bkrank\\b|ich\\s+(?:bin|bleibe)\\b.*\\bkrank\\b|.*\\bkrankmeldung\\b.*(?:senden|schicken|einreichen))`, "iu"), lesen: antragLesen("krank") },
@@ -120,7 +124,7 @@ export const MA_GESTEN = Object.freeze([
   { id: "ma_abweichung", titel: "Abweichung melden", auftrag: "abweichung-melden", re: new RegExp(`${V}meld\\S*\\b.*\\babweichung\\b`, "iu"), lesen: abweichungLesen },
   { id: "ma_ist", titel: "Ist-Zeiten melden", auftrag: "ist-melden", re: new RegExp(`${V}(?:meld|trag|erfass|schreib)\\S*\\b.*\\b(?:ist-?\\s?zeit(?:en)?|arbeitszeit(?:en)?|stunden|zeiten)\\b`, "iu"), passt: (s) => !/\bfür\s+(?:alle|jeden|uns|das\s+(?:ganze\s+)?team|die\s+(?:leute|kolonne|mannschaft|anderen))\b/iu.test(s), lesen: istLesen },
   { id: "ma_beleg", titel: "Tankbeleg senden", auftrag: "tankbeleg-hochladen", re: new RegExp(`${V}(?:(?:lad|schick|send|reich)\\S*\\b.*\\b(?:tank)?(?:beleg|quittung)\\b|ich\\s+(?:will|möchte|muss)\\b.*\\btank(?:beleg|quittung)\\b.*(?:laden|schicken|senden|reichen|abgeben))`, "iu"), lesen: belegLesen },
-  { id: "ma_ja", titel: "Schicht bestätigen", auftrag: "schicht-bestaetigen", re: new RegExp(`${V}(?:bestätig|bestaetig)\\S*\\b.*\\b(?:schicht(?:en)?|woche(?:nplan)?|plan)\\b`, "iu"), lesen: jaLesen },
+  { id: "ma_ja", titel: "Schicht bestätigen", auftrag: "schicht-bestaetigen", re: { test: (s) => JA_WORT.test(s) || (KOMME.test(txt(s)) && !KOMME_NICHT.test(s)) }, lesen: jaLesen },
 ]);
 export const maGeste = (satz) => MA_GESTEN.find((g) => g.re.test(satz) && (!g.passt || g.passt(satz))) || null;
 /** Le brouillon du Mitarbeiter, ou `null` : une autre phrase. Même forme que ceux du bureau ; toujours « Ja » avant d'écrire. */

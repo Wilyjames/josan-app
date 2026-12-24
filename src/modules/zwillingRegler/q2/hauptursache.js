@@ -18,11 +18,12 @@ export function hauptursache(soll, verl) {
     stunden: Number(top.stunden), anteil: summe > 0 ? Math.round((Number(top.stunden) / summe) * 100) : null };
 }
 
-/** La phrase allemande. `fmt(h)` = le formateur d'heures de l'écran ; `tt` = la traduction de l'écran. */
+/** 24.12.2026 : le mot « Verlust » n'est plus dit (le Chef n'en veut pas) : des heures en moins ne sont pas des heures perdues.
+ *  La phrase allemande. `fmt(h)` = le formateur d'heures de l'écran ; `tt` = la traduction de l'écran. */
 export function hauptursacheText(h, { fmt = (x) => `${x} Std.`, tt = (s) => s } = {}) {
   if (!h) return "";
   if (h.art === "keine_zuordnung") return tt("Hauptursache: nicht bestimmbar — für dieses Glied gibt es keine Zuordnung je Schicht.");
-  if (h.art === "kein_verlust") return tt("Hauptursache: im gewählten Zeitraum kein Verlust an diesem Glied.");
-  const text = h.regel === "ohne_fall" ? tt("Verlust ohne Fall in der Liste") : tt(h.text);
-  return `${tt("Hauptursache im gewählten Zeitraum")}: ${text} (− ${fmt(h.stunden)}${h.anteil != null ? ` · ${h.anteil} % ${tt("des Verlusts")}` : ""})`;
+  if (h.art === "kein_verlust") return tt("Hauptursache: im gewählten Zeitraum fehlen an diesem Glied keine Stunden.");
+  const text = h.regel === "ohne_fall" ? tt("kein Fall in der Liste erklärt es") : tt(h.text);
+  return `${tt("Hauptursache im gewählten Zeitraum")}: ${text} (${fmt(h.stunden)} ${tt("weniger")}${h.anteil != null ? ` · ${h.anteil} % ${tt("der fehlenden Stunden")}` : ""})`;
 }

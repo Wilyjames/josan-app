@@ -209,7 +209,7 @@ export async function statistikDatenLaden() {
     tankbelegZuordnung: tbZuordnung,
     mitarbeiter: (sd && sd.mitarbeiter) || [],
   });
-  abgeleitet.push(...kostenAusFinanzen(finanzen, [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]), ...lohnabzugPositionen(abzuege, [...fuhrparkKosten, ...abgeleitet], fp.kfzKosten));   // dieselbe Ausgabe an der Abteilung : einmal
+  abgeleitet.push(...kostenAusFinanzen(finanzen, [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]), ...lohnabzugPositionen(abzuege, [...fuhrparkKosten, ...abgeleitet], fp.kfzKosten, mat));   // dieselbe Ausgabe an der Abteilung : einmal
   return {
     zuordnungen: st.zuordnungen || {}, ungelesen: gefalleneSpalten([["kraftstoff", FUELREQ_KEY, fuelreq], ["material", "state:material", { a: mat.bewegungen, b: mat.miete }], ["unterkunft", "state:unterkunft", uk], ["unterkunft", "state:unterkunft_zuordnungen", ukZu], ["unterkunft", "state:unterkunft_vertraege", ukVer], ["unterkunft", "state:unterkunft_zahlungen", ukZahl], ["sonstige", "state:verwaltung", { a: vw.kostenPositionen, b: vw.schulungen }], ["sonstige", "state:fuhrpark", { a: fp.fahrzeuge, b: fp.kfzKosten, c: fp.ereignisse }], ["sonstige", "state:statistik", { a: st.eigeneKosten, b: st.zuordnungen }], ["sonstige", "state:finanzen", finanzen]]),   // 24.12. : eine gefallene Lesung ist keine 0
     einstellungen: st.einstellungen || { kostenmodell: {} },
