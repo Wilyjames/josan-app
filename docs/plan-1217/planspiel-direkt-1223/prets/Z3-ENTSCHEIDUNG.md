@@ -173,3 +173,12 @@ Banc `Z3-ZWEI-PERSONEN-BANK.mjs`, vrais clics, monde inventé, 360 : 8 cas au m�
 
 Limites : la page du Planspiel ne dit pas le cas, elle n'est donc pas protégée (il faudrait `fall` et `weg` dans son message ; `seite/` est à COORD2). Chez l'Einsatzleitung, un cas décidé par un autre peut rester jusqu'à 5 min dans la liste ; la feuille l'arrête. Une feuille gardée plus de 5 min sur « Plan senden ? » peut être doublée par quelqu'un d'autre.
 Pas essayé : production, sombre à part (la feuille est toujours sombre), téléphone réel, vraie mort d'un téléphone en route (test seulement).
+
+## 24.12. (matin, 2) · tête e0e1e051a4e : ae178fef865 réunie, et le retour en arrière
+- ABNAHME-2 a trouvé : après « Rückgängig », deux cas toujours ouverts ne revenaient pas. Causes, sans lien avec la réservation :
+  - refus : la copie envoyée entre-temps (« tu es remplacé ») passait pour une nouvelle demande et annulait le refus (`modules/bestaetigung/logic.js`). Vaut pour toute l'app.
+  - véhicule : personne ne tenait plus de véhicule, donc le calcul ne voyait plus de manque. Pour le calcul seul, l'équipe garde sept jours son véhicule sans TÜV rendu, tant qu'aucun autre ne lui est donné (`direkt/faelle/tuevLuecke.js`). Rien n'est écrit.
+- Repris, même en partie : la réservation rouvre le cas, l'autre personne peut décider tout de suite.
+- Rejoué à 360 : les cas 0 à 6 reviennent après « Rückgängig » et restent dans la liste 40 s plus tard ; les cas 5 et 6 aussi chez une deuxième personne. Cas 7 pas rejoué en arrière.
+- « geht an 2 Personen » puis « 2 von 2 » : déjà juste avec ae178fef865.
+- À savoir : une équipe qui rend un véhicule sans TÜV et n'en a plus besoin garde ce cas ouvert sept jours au plus.
