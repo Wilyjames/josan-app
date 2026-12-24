@@ -140,7 +140,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
             {wahlFeld("uebertragMonat")}{wahlFeld("uebertragJahr")}{wahlFeld("ueberstunden")}
           </div>
-          {abbauVorschlagAn() && <><div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Vorschlag AZK-Abbau")}</div>
+          {abbauVorschlagAn() && <><div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("AZK-Abbau")}</div>
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>{wahlFeld("abbauVorschlag")}</div>
             <div className="hint">{tt("Gilt ab diesem Monat")}: <b data-testid="azk-abbau-vorschlag">{tt(WAHL_TEXT[eff.werte.abbauVorschlag || "sofort"])}</b>. {tt("Ist ein Monat unter dem Soll, schlägt die App vor, die fehlenden Stunden aus dem AZK zu nehmen. Hier steht, wann. Der Entscheid von Hand gilt immer.")}</div></>}
           <div className="hint">{tt("Weitere Regeln (Kappung, Verfall zum Jahresende, Auszahlung mit Faktor) folgen nach Entscheidung des Inhabers.")}</div>
