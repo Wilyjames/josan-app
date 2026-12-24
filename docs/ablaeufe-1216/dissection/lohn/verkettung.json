@@ -214,7 +214,7 @@
    "nach": "DL.lohn.ausgleichFolgemonat",
    "art": "code",
    "schreibt": "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:172",
-   "liest": "src/modules/lohn/lohnAusgleich.js:51",
+   "liest": "src/modules/lohn/lohnAusgleich.js:55",
    "signal": "mois wiedergeoeffnet → Ausgleich au Folgemonat"
   },
   {

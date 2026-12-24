@@ -23,7 +23,22 @@ const DAUER = /^(?:bitte\s+)?(?:sag|zeig|nenn|schick|gib)\S*\s+mir\s+(?:bitte\s+
 // « die 4 » sont ceux qui n'ont pas confirmé, la phrase devient celle que Wily sait déjà préparer.
 const LEHN = /^(?:bitte\s+)?lehn\S*\s+(?:das|es|dies|die|den)\s+ab\b[\s,:]*(?:weil\s+|grund:?\s*)?(.*?)[.!]*$/iu;
 const DIE_N = /^(?:bitte\s+)?erinner\S*\s+(?:die|alle)\s+(?:\d{1,3}|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\s+(?:(?:leute|personen|mitarbeiter|kollegen)\s+)?an\s+(?:die|ihre)\s+bestätigung(?:en)?[.!]*$/iu;
+// S5 24.12 (die 60 häufigen Sätze) : Alltagsworte des Büros, die einen Satz meinen, den Wily schon beantwortet. Links der ganze Satz, rechts die Frage. `?` und Punkt zählen nicht.
+const EIN = new RegExp(`^(?:bitte\\s+)?(?:setz|teil)\\S*\\s+(.*(?:heute|morgen|\\p{L}+tag|\\d{1,2}\\.\\d{1,2}\\.).*\\s(?:in|auf|bei|nach)\\s.+|.*\\s(?:in|auf|bei|nach)\\s.+(?:heute|morgen|\\p{L}+tag|\\d{1,2}\\.\\d{1,2}\\.).*)\\s+ein$`, "iu");   // « Setz Max morgen in Kandel ein » = « Plane … ein »
+const WOCHE = "(diese|nächste|kommende|letzte|vorige)", ALLTAG = [
+  [new RegExp(`^(?:ist|sind|wird)\\s+(?:die\\s+|der\\s+plan\\s+(?:für\\s+)?(?:die\\s+)?)?${WOCHE}\\s+woche\\s+(?:schon\\s+|noch\\s+)?(?:voll|alles|komplett|ganz|vollständig|gut|alle\\s+posten)?\\s*besetzt$`, "iu"), (m) => `Sind ${m[1].toLowerCase()} Woche noch Posten offen?`],
+  [new RegExp(`^(?:was|wie\\s?viel)\\s+kostet\\s+(?:uns\\s+)?(?:die|${WOCHE})\\s+woche$`, "iu"), (m) => `Was haben wir ${(m[1] || "diese").toLowerCase()} Woche ausgegeben?`],
+  [/^(?:was\s+kosten\s+wir|(?:welche|wie\s+viele?)\s+kosten\s+(?:hatten|haben)\s+wir|was\s+kostet\s+uns)\s+(?:in\s+)?(diesen|diesem|letzten|letztem|vorigen)\s+monat$/iu, (m) => `Was haben wir ${/^dies/iu.test(m[1]) ? "diesen" : "letzten"} Monat ausgegeben?`],
+  [new RegExp(`^was\\s+(?:ist|lief|ging|war)\\s+(?:in\\s+)?(?:der\\s+)?${WOCHE}[rn]?\\s+woche\\s+(?:alles\\s+)?(?:schief(?:gelaufen|gegangen)?|schlecht(?:\\s+gelaufen)?|nicht\\s+gut(?:\\s+gelaufen)?)$|^welche\\s+probleme\\s+(?:gab|gibt)\\s+es\\s+${WOCHE}\\s+woche$`, "iu"), (m) => `Welche Baustelle hatte ${(m[1] || m[2]).toLowerCase()} Woche die meisten Probleme?`],
+  [/^wer\s+(?:darf|kann)\s+als\s+(\S+(?:\s\S+)?)\s+(?:arbeiten|eingesetzt\s+werden|eingeplant\s+werden)$/iu, (m) => `Wie viele ${m[1]} haben wir?`],
+  [/^wer\s+(?:kommt|ist|kam|war)\s+(?:heute\s+)?(?:zu\s+spät|verspätet|unpünktlich)(?:\s+heute|\s+gekommen)?$/iu, () => "Wer hat sich heute vor Ort gemeldet?"],
+  [/^ist\s+(?:mein|unser|das)\s+team\s+(heute|morgen)?\s*(?:vollständig|komplett|voll|besetzt)$/iu, (m) => `Sind ${(m[1] || "heute").toLowerCase()} noch Posten offen?`],
+  [/^wer\s+(?:ist|arbeitet)\s+(heute|morgen)\s+in\s+meinem\s+team$|^wer\s+(?:ist|arbeitet)\s+in\s+meinem\s+team\s+(heute|morgen)$/iu, (m) => `Wer arbeitet ${(m[1] || m[2]).toLowerCase()}?`],
+  [/^welche\s+baustellen\s+(?:laufen|sind)\s+(?:gerade|heute|jetzt|aktuell|diese\s+woche)(?:\s+aktiv|\s+offen)?$/iu, () => "Wie viele Baustellen haben wir?"],
+  [/^wie\s+weit\s+(?:ist|sind\s+wir\s+(?:auf|mit|in|bei))\s+(?!es\b|er\b|sie\b|der\s+weg\b)(?:(?:die\s+baustelle|das\s+projekt)\s+)?((?:(?!\bvon\b|\bentfernt\b|\bweg\b|\bnach\b|\bbis\b).)+)$/iu, (m) => `Wann endet ${m[1]}?`],
+];
 export function kurzSatz(q) {
+  const kahl = txt(q).replace(/[\s?.!]+$/u, ""), e = EIN.exec(kahl); if (e) return { satz: `Plane ${e[1]} ein` }; for (const [re, zu] of ALLTAG) { const m = re.exec(kahl); if (m) return { satz: zu(m) }; }
   const s = txt(q), l = LEHN.exec(s); if (l) return { frage: `Was soll ich ablehnen? Sag zum Beispiel: Lehn die Aufgabe „Zeiten prüfen“ ab, weil ${txt(l[1]) || "die Zeit nicht stimmt"}` };
   return DIE_N.test(s) ? { satz: "Erinnere alle, die noch nicht bestätigt haben, an die Bestätigung" } : null;
 }

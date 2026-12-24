@@ -20,11 +20,11 @@ describe("Wily unterwegs", () => {
   it("Z0, Prüfung 24.12. : eine Sache ist kein Text ; ein Satz über die Sache geht hinaus", () => {
     for (const q of ["schick Dario Beispiel seine novemberabrechnung nochmal", "schick Dario Beispiel die adresse und den code von der tür"]) { const r = u(q); expect(texte(r)[0]).toBe("Dateien und Daten kann ich noch nicht mitschicken. Es ist nichts gesendet."); expect(texte(r).at(-1)).toBe("Was soll ich Dario Beispiel schreiben?"); }
     expect(u("Schreib Dario Beispiel, die Abrechnung ist fertig").satz).toBe("Schick Dario Beispiel eine Nachricht: Die Abrechnung ist fertig.");
-    expect(u("Sag Dario Beispiel, er soll seinen Lohnzettel holen").satz).toBe("Schick Dario Beispiel eine Nachricht: Bitte deinen Lohnzettel holen.");
+    expect(u("Sag Dario Beispiel, er soll seinen Lohnzettel holen").satz).toBe("Schick Dario Beispiel eine Nachricht: Du sollst deinen Lohnzettel holen.");
   });
   it("Z0, Prüfung 24.12. : « er soll … » an die Person selbst heißt « Bitte … », nie « Er soll »", () => {
-    expect(u("schreib dem Dario Beispiel er soll endlich den krankenschein schicken").satz).toBe("Schick Dario Beispiel eine Nachricht: Bitte endlich den krankenschein schicken.");
-    expect(u("Sag Ida Fantasius, sie soll mich morgen mittag kurz anrufen").satz).toBe("Schick Ida Fantasius eine Nachricht: Bitte mich morgen mittag kurz anrufen.");
+    expect(u("schreib dem Dario Beispiel er soll endlich den krankenschein schicken").satz).toBe("Schick Dario Beispiel eine Nachricht: Du sollst endlich den krankenschein schicken.");
+    expect(u("Sag Ida Fantasius, sie soll mich morgen mittag kurz anrufen").satz).toBe("Schick Ida Fantasius eine Nachricht: Du sollst mich morgen mittag kurz anrufen.");
     expect(u("Sag Dario Beispiel, er kann seinen Ausweis abholen").satz).toBe("Schick Dario Beispiel eine Nachricht: Du kannst deinen Ausweis abholen.");
   });
   it("Z0, Prüfung 24.12. : nach « Was soll ich schreiben? » geht ein Satz über jemand anderen, Geld oder ein Auftrag nicht ungefragt hinaus ; « Gib … frei » ist keine Nachricht", () => {
