@@ -1,6 +1,6 @@
 /* Schilder der Gebäude, Verhalten der Karte (Ordre du Chef, 24.12.2026, 23:16 und 23:19). Das Aussehen der Häuser-Schilder schreibt stil-zz9-zz-schilder.css (CSS-BUERO). --p = Farbe des Bereichs, --t = Zustand. */
 #schilder .s.nm{font-size:12px;height:26px;padding:0 8px 0 7px;gap:5px;color:#eaf2f8;background:#07131fe6;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 45%,transparent);border-radius:8px}
-#schilder .s.nm.neb{opacity:.94}
+#rahmen #schilder .s.nm.neb:not(.h):not(.ich):not(:hover):not(:focus-visible){opacity:1;color:#cfdce6}
 #schilder .s.nm:hover,#schilder .s.nm:focus-visible{z-index:40;opacity:1}
 #schilder .s.nm:after{background:linear-gradient(color-mix(in srgb,var(--p) 70%,transparent),color-mix(in srgb,var(--p) 25%,transparent))}
 #schilder .s.fern:after{display:none}
