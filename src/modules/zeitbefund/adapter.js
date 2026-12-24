@@ -217,7 +217,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
     netto: Number(e.net) || 0, funktion: clean(e.funktion) || null,
     baustelle: clean(e.baustelle) || null, kunde: clean(e.kunde) || null,
-    status: clean(e.status) || null };
+    status: clean(e.status) || null, ...(clean(e.uhrzeit) ? { uhrzeit: clean(e.uhrzeit) } : {}) };   // `uhrzeit` : la cellule du poste (« … P0 », « ohne Pause ») — la pause du Vorschlag
 
   // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
   //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
