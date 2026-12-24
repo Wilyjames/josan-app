@@ -5,7 +5,7 @@
 //  (leitstandRechnen : kette, einsaetze) ; une valeur sans source dit « nicht gemessen » / « nicht gelesen », jamais 0.
 //  La paie n'est pas lue : le maillon 6 « Freigegeben » est dit sans être lu.
 // ============================================================
-import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "./freigabe1221.js";
+import { GLIEDER, bedarfsDeckung, planBestaetigung, einsatzBereitschaft, dokumentDeckung, reihenfolge } from "../../zeit/zahlen.js"; import { lageFreigabeAn } from "./freigabe1221.js"; import { fehltText, fehltTitel } from "./fehltWort1224.js";
 import { gliedKlar } from "../../../zwillingRegler/leitstand/lageKlar1223.js"; import { HORIZONTE, horizontVon } from "../../zeit/zeitachse.js"; import { zuPruefenAn, dienstGruppen } from "./zuPruefen1220.js";   // C3 n°70 L2 : fix:v2_lage_zu_pruefen_1220 (AUS : les groupes d'avant, à l'octet)
 import { einFensterAn } from "../../../../lib/einFenster1222.js"; import { bestaetigungsLuecke } from "../../zeit/lage.js"; import { fermetureGruppen } from "./gruppen4.js";   // A49 (fix:v2_fermeture_1219), AUS
 import { berlinMinuten, istIsoTag, stundenText } from "../../kern/zeit.js"; import { basisText } from "./basisAuftrag1220.js";   // C3 n°70 : concept:v2_basis_auftrag_1220 (AUS : « Basis Plan » à l'octet)
@@ -64,7 +64,7 @@ export function entscheidung(v, { jetzt = null } = {}) {
   else frist = "Schicht vorbei";
   return {
     id: v.id, kurz: v.kurz || "", zustand: v.zustand, ort: String(v.baustelle || "—"), zeit: String(v.tag || ""), team: String(v.team || ""),
-    rolle: Array.isArray(v.fehlend) && v.fehlend.length ? v.fehlend.join(", ") : "keine Rolle offen",
+    rolle: Array.isArray(v.fehlend) && v.fehlend.length ? fehltText(v.fehlend) : "keine Rolle offen", rolleTitel: fehltTitel(v.fehlend || []),
     frist, regel: v.regel || "", gruende: Array.isArray(v.gruende) ? v.gruende : [],
     quellen: Object.entries(v.quellen || {}).map(([k, s]) => ({ k, s: s === "gelesen" ? "gelesen" : "nicht gelesen" })),
     zustaendig: v.zustaendig ? String(v.zustaendig) : "noch nicht benannt",

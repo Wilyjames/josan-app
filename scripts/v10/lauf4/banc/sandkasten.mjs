@@ -368,6 +368,46 @@ export function kanonisch(x) {
 // ------------------------------------------------------------
 const ABDRUECKE = new WeakMap();
 
+// ------------------------------------------------------------
+//  UNE VALEUR STRICTEMENT ÉGALE N'EST PAS REMISE EN FORME DEUX FOIS (24.12.2026, Z5)
+// ------------------------------------------------------------
+//  Un geste change une ou deux clefs sur 459 ; les autres valeurs de l'état suivant sont des COPIES de celles d'avant. On garde donc,
+//  par clef, les dernières valeurs vues avec leur texte, et on ne reprend ce texte que si la nouvelle valeur est égale EN PROFONDEUR :
+//  mêmes types, mêmes textes, mêmes clefs DANS LE MÊME ORDRE. `kanonisch` est une fonction pure : à valeur égale, texte égal. Toute
+//  différence, et toute forme qui n'est ni un objet nu ni un tableau, repasse par le calcul entier. Les textes longs se partagent d'une
+//  copie à l'autre (`tiefeKopie`) : les comparer ne coûte rien.
+//  La valeur gardée est une copie À NOUS : modifier après coup un état déjà pris, même en profondeur, se voit ici.
+//  Garde : banc-pruefer.test.js, « l'empreinte réutilisée ».
+// ------------------------------------------------------------
+const GESEHEN = new Map(), GESEHEN_JE_SCHLUESSEL = 4;
+/** Égalité stricte en profondeur, ordre des clefs compris ; dans le doute : non. */
+export function strenggleich(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  if (Array.isArray(a)) {
+    if (!Array.isArray(b) || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (!strenggleich(a[i], b[i])) return false;
+    return true;
+  }
+  const proto = Object.getPrototypeOf(a);
+  if (proto !== Object.getPrototypeOf(b) || (proto !== Object.prototype && proto !== null)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i] || !strenggleich(a[ka[i]], b[kb[i]])) return false;
+  return true;
+}
+function einmalJeWert(k, v, rechnen) {
+  if (v === null || typeof v !== "object") return rechnen(v);
+  let liste = GESEHEN.get(k);
+  if (!liste) GESEHEN.set(k, liste = []);
+  const i = liste.findIndex((e) => strenggleich(e.v, v));
+  if (i > 0) liste.unshift(...liste.splice(i, 1));
+  if (i < 0) { liste.unshift({ v: tiefeKopie(v), text: rechnen(v) }); liste.length = Math.min(liste.length, GESEHEN_JE_SCHLUESSEL); }
+  return liste[0].text;
+}
+const kanonText = (v) => JSON.stringify(kanonisch(v));
+const meldungenText = (l) => JSON.stringify(l.map((n) => kanonisch(n)).map((n) => JSON.stringify(n)).sort());
+
 /** Le footprint d'un état : clef → forme canonique sérialisée (journaux exclus). */
 export function fussabdruck(z) {
   if (z && typeof z === "object") {
@@ -410,13 +450,13 @@ export function fussabdruck(z) {
     const m = /^([a-z]+):(.+)$/i.exec(k);
     if (m && istIdSchluessel(m[2])) {
       if (!gruppen.has(m[1])) gruppen.set(m[1], []);
-      gruppen.get(m[1]).push(JSON.stringify(kanonisch(v)));
+      gruppen.get(m[1]).push(einmalJeWert(k, v, kanonText));
       continue;
     }
-    out[k] = JSON.stringify(kanonisch(v));
+    out[k] = einmalJeWert(k, v, kanonText);
   }
   for (const [präfix, liste] of gruppen) out[`${präfix}:<ids>`] = JSON.stringify(liste.sort());
-  out["<meldungen>"] = JSON.stringify((z.meldungen || []).map((n) => kanonisch(n)).map((n) => JSON.stringify(n)).sort());
+  out["<meldungen>"] = einmalJeWert("<meldungen>", z.meldungen || [], meldungenText);
   if (z && typeof z === "object") ABDRUECKE.set(z, { ...out });
   return out;
 }

@@ -454,7 +454,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
     V.push({
       vorschlagKey: "auto:unbest" + (frueheste ? ":" + montagDerWoche(frueheste.getTime()) : ""),   // MOD-TODO 12 : une clef par SEMAINE (voir en bas du fichier)
       besitzerRolle: VORSCHLAG_ROLLE.unbest,
-      titel: `${anzahlUnbest} Schicht(en) nicht bestätigt — nachfassen`,
+      titel: `${anzahlUnbest} ${anzahlUnbest === 1 ? "Schicht" : "Schichten"} nicht bestätigt — nachfassen`,
       beschreibung: "Mitarbeiter haben ihre Schicht noch nicht bestätigt.",
       prioritaet: "wichtig", quelle: "auto_vorschlag",
       refTabelle: "zuweisungen", refId: null,

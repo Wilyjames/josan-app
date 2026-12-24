@@ -36,7 +36,7 @@ const ohne = (k) => q("update public.app_config set value = value - $1 where key
 const ketten = (v) => q("insert into public.app_state (key, value) values ('state:ketten', $1) on conflict (key) do update set value = excluded.value", [J(v)]);
 const signale = async () => (await q("select count(*)::int n from realtime.gesendet"))[0].n;
 const lesen = (k = "chefin") => als(k, "select public.zwilling_fakten_lesen() r");
-const ohneNeu = (r) => (r && Array.isArray(r.fakten) ? r.fakten.map((f) => { const g = { ...f }; delete g.neu; return g; }) : r);   // « neu » = première lecture par la personne
+const ohneNeu = (r) => (r && Array.isArray(r.fakten) ? r.fakten.map((f) => { const g = { ...f }; delete g.neu; delete g.letzte_am; return g; }) : r);   // et l'heure de la dernière redite : sans la clé, chaque lecture la redit   // « neu » = première lecture par la personne
 const lesenZaehlen = async (k) => { const vor = await signale(); const r = await lesen(k); return { r, n: (await signale()) - vor }; };
 
 const AUFNAHME = (stand2) => ({ id: "aufnahme:banc-1216", kette: "aufnahme", kontext: {}, abgebrochen: null,

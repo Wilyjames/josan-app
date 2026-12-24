@@ -30,6 +30,12 @@ export const zielAlleQuellenAn = (an = schalterAn) => { try { return an(ZIEL_ALL
 export const ZIEL_MITTEL_SUCHE_SCHALTER = "zwilling:ziel_mittel_suche_1224";
 export const zielMittelSucheAn = (an = schalterAn) => { try { return an(ZIEL_ALLE_QUELLEN_SCHALTER) === true && an(ZIEL_MITTEL_SUCHE_SCHALTER) === true; } catch { return false; } };
 
+//  TROISIÈME PAS (24.12, clé `zwilling:ziel_mittel_stunden_1224`, AUS par défaut ; fiche docs/schalter/zwilling-ziel-mittel-stunden-1224.md) :
+//  les heures « möglich » d'un plan ne comptent plus une Schicht que véhicule, lit ou matériel refusent avec l'équipe de ce plan.
+//  N'a de sens qu'avec les deux premières clés allumées.
+export const ZIEL_MITTEL_STUNDEN_SCHALTER = "zwilling:ziel_mittel_stunden_1224";
+export const zielMittelStundenAn = (an = schalterAn) => { try { return zielMittelSucheAn(an) && an(ZIEL_MITTEL_STUNDEN_SCHALTER) === true; } catch { return false; } };
+
 /** Le nom que `realZustand` donne à la source ← les sources du registre qui la portent. */
 export const MITTEL_QUELLEN = Object.freeze({ Fahrzeuge: ["Fahrzeuge", "Fahrzeug-Zuordnungen"], Unterkunft: ["Unterkünfte"], Material: ["Material", "Material-Bewegungen"] });
 const WORT = Object.freeze({ bereit: "bereit", zu_bestaetigen: "zu bestätigen", nicht_moeglich: "nicht möglich" });
@@ -148,6 +154,22 @@ export function langzeitmieteRechnen(m, { ab, anzahl = 1 } = {}, { an = zielMitt
     return { minuten: schichten.reduce((s, x) => s + x.minuten, 0), schichten, anzahl: n, ohneFahrer };
   } catch { return null; }
 }
+/**
+ * Les heures d'un plan que véhicule, lit ou matériel refusent avec SON équipe (`mt` = mittelMitTeam de ce plan) : chaque Schicht
+ * compte une fois, même refusée par deux domaines. → null (clé AUS, pas de calcul) ou { minuten, schichten, wegen: [Name], text }.
+ */
+export function ohneMittel(mt, abgedeckt, { an = zielMittelStundenAn } = {}) {
+  if (!mt || !mt.je || !an()) return null;
+  let minuten = 0, schichten = 0; const wegen = new Set();
+  for (const id of liste(abgedeckt)) {
+    const x = mt.je.get(id);
+    if (!x || !x.blockiert.length) continue;
+    minuten += x.minuten; schichten += 1; for (const n of x.blockiert) wegen.add(n);
+  }
+  const namen = Object.values(DOMAENE_NAME).filter((n) => wegen.has(n));
+  return { minuten, schichten, wegen: namen, text: minuten ? `${stundenText(minuten)} nicht mitgezählt: ${namen.join(", ")} fehlt in ${schichten} ${schichten === 1 ? "Schicht" : "Schichten"}` : "" };
+}
+
 const datum = (min) => { const t = berlinTeile(min); return `${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.${t.tag.slice(0, 4)} ${t.uhr}`; };
 /** Sous l'option « Langzeitmiete » : la même forme que entlastungAusZustand (jamais « Belegt » : le loueur n'a pas confirmé). */
 export function langzeitmieteEntlastung(m, option, mit = {}) {
