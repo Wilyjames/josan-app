@@ -543,6 +543,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "antraege/StatusOffen",   // MA-1 23.12. : rien qui attende, rien de refusé → null ; peint nourri : __tests__/ma1-arbeit-1223/ma1-feierabend-netz-1223
 
   "koordination/HauptZahl",   // MA-3 23.12. : ohne Inhalt nichts ; sie setzt nur eine Zahl aus einer gelesenen Quelle
+  "lohn/ZuVielAbgezogenTeil", "verwaltung/UrlaubProrataPruefen",   // A6 24.12. : clés lohn:abzug_erstattung_1224 et urlaub:prorata_fiche_1224 éteintes, ou personne à voir → null ; peints nourris : lohn/__tests__/paie-1224-zu-viel-knopf et verwaltung/__tests__/urlaub-prorata-fiche-1224
   "lohn/LohnSperreBand",   // A5 24.12. : ohne gefallene Lesung kein Band ; gemalt in lohn/__tests__
   "statistik/Ohne",   // 24.12. : alles gelesen → kein Vermerk ; gemalt in statistik/__tests__/quellen-gelesen-1224
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
