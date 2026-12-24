@@ -274,3 +274,9 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Même faute corrigée dans : Planungsqualität, marques par personne, Kasten, « Wer ist nicht planbar », « gesperrt für », tuile du Bericht, deux réponses de Josan, « Unterlagen & Fristen ».
 - « Plansperre — je Funktion » : QM = direction, le masque garde le signe `pflichtAusnahme` (jamais écrit).
 - Tests : 5 nouveaux ; 18 rouges, les mêmes sur la base. Suite entière, Safari, vrai téléphone, vraie base : pas faits.
+
+## 24.12, c4/h98-fristen-1224 @ e652e6ff47111814488c1cfa8202456ae8d556eb (base c4/h98-naechste-1224 @ ee74bfef6aa, aucune clé, aucune migration, aucun droit)
+- Lage, « Fristen, die eine Kette brauchen » : 59 vrais cas, aucun doublon ; il manquait le nom de la personne. Une ligne par personne, véhicule ou matériel, la plus proche d'abord : 17 lignes, 900 px à 360. Chaque Frist et ses Ketten s'ouvrent d'un toucher.
+- Sans le droit médical, une pièce médicale se dit « Pflichtnachweis ».
+- Plansperre je Funktion remesurée : QM = direction. c4/h98-plan-medizin-1224 @ 083db383495 est réuni par COORD4.
+- Tests : 4 nouveaux ; 16 rouges, les mêmes sur la base. Suite entière, Safari, vrai téléphone, vraie base : pas faits.

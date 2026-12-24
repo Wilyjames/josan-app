@@ -60,3 +60,21 @@ Elle change `planspiel_rechte_wache` et `planspiel_freigabe_setzen`, créées pa
 
 ## Relecture de la version finale d'A5 : BON
 `c4/lohn-rouges-1224` @ 9844c5790fa, rejouée dans l'app ; 76fb590614d porte le même code du Lohn. Lecture tombée : Freigabe, « Alle prüfbaren » et export fermés, source nommée ; serveur revenu : tout se rouvre. Mon 140ef68bf8d n'est plus à prendre.
+
+## Relecture d'A5, « Lohn-Monat à deux » (`c4/lohn-rouges-1224` @ 274cb01913b) : PAS ENCORE BON, deux défauts
+Rejoué dans l'app montée, janvier 2027 inventé, 20 lignes, deux fenêtres (Lohn et Chefin), serveur en 503 sur `state:lohnfreigabe` seulement.
+
+| Cas | Résultat |
+|---|---|
+| Panne au « Ja » (Sammel), rechargement, serveur revenu | juste : « wird gesendet », CSV et DATEV vides, aucune cloche ; puis 20 Freigaben au serveur, 20 cloches, export complet |
+| Freigabe reprise pendant la question du DATEV | juste : pas de fichier, la personne est nommée ; au second essai, elle est dehors |
+| Mois clos pendant l'attente | juste : « nicht angenommen », rien au serveur, aucune cloche, CSV refusé |
+| Deux « Ja » presque ensemble | juste : 20 Freigaben, 20 cloches, pas de doublon ; la phrase « inzwischen schon … » n'a pas été vue à l'écran |
+| **Panne, Ja, abmelden, wieder anmelden, toujours en panne** | **FAUX : la ligne dit « 🔒 freigegeben », le CSV l'emporte (1 von 20), le serveur n'a rien. Serveur revenu : la Freigabe arrive, mais aucune cloche** |
+| **Panne chez A, B libère une des mêmes personnes, serveur revenu** | **FAUX : la carte d'A est garée (conflit). 19 personnes ne partent plus. La ligne dit « wird gesendet » sans fin ; après rechargement, une ligne le dit et une autre propose « Lohn freigeben »** |
+| Montant changé pendant la question | la nouvelle absence n'est pas arrivée à l'écran en 20 s : l'ancien montant (1 872 €) est enregistré. Après rechargement, la ligne (2 592 €) n'est plus freigegeben et reste hors du CSV. L'argent est protégé, l'annonce manque. Au banc, le changement était écrit droit en base : à rejouer avec un vrai geste |
+
+**Causes.** 1. Le marqueur s'appelle `spiegelstand:lohn:freigabe_wartet` : la déconnexion efface `spiegelstand:*` mais garde la file `ausstand:schreiben`. 2. `freigabeAbgelehnt()` ne connaît que « verweigert » ; une entrée garée a `wartetAufBestaetigung` et le motif « kollision ».
+**À faire.** 1. Lire les lignes en attente dans la file elle-même, ou garder le marqueur avec le compte, comme la file. 2. Un troisième mot pour l'entrée garée (« Entscheidung nötig »), avec le chemin vers la décision. Le mieux : deux Freigaben de la même personne au même montant ne sont pas un conflit.
+
+**Montants.** Les 141 fichiers que lit le calcul du mois sont identiques à l'octet à la production (ffbd151726d) : aucun montant ne peut changer. Le chemin de la Freigabe : 300 mois inventés, 1 200 lignes, montant enregistré = montant montré au centime ; un centime de plus est vu, une poussière d'arrondi ne déclenche rien.

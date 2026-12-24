@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T02:10:28.831Z",
- "paket": "index-KQKHey1e.js",
+ "am": "2026-12-24T02:52:30.390Z",
+ "paket": "index-S-vzBOL1.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1659,7 +1659,15 @@
   "20261221001500",
   "20261221001600",
   "20261221002200",
+  "20261221090000",
   "20261221140000",
+  "20261221900000",
+  "20261221950000",
+  "20261222100000",
+  "20261222110000",
+  "20261222120000",
+  "20261222122000",
+  "20261222123000",
   "20261222124000",
   "20261222124100",
   "20261222124200",
@@ -1833,7 +1841,9 @@
   "20261223673100",
   "20261223675000",
   "20261223676000",
-  "20261223677000"
+  "20261223677000",
+  "20261223678000",
+  "20261223679000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -1869,6 +1879,7 @@
   "antraege": "kv",
   "antraege_daten_nur_ansicht": "ein",
   "antraege_eigen_strikt": "ein",
+  "antraege:ersatz_oben_1223": "an",
   "antraege:gespraech_glocke": "an",
   "antraege:gespraech_teamleiter": "an",
   "antraege:gespraech_termin_1130": "an",
@@ -1921,6 +1932,7 @@
   "autopilot:verw_1214": "an",
   "backfill:nur_leere": "an",
   "baustelle_adresse_nur_param": "ein",
+  "baustelle:karte_1223": "an",
   "bautagebuch:abgelehnt_entwurf_1121": "an",
   "berliner_tag": "ein",
   "bestaetigung:abgelehnt_ohne_ersatz_1130": "an",
@@ -2241,6 +2253,7 @@
   "concept:zeitbefund_ln_1214": "an",
   "concept:ziel_hebel_klick_1214": "an",
   "controlling:info_standard_1223": "an",
+  "css:info_unten_1223": "an",
   "css:neu_unten_1221": "an",
   "css:v2_feinschliff_1219": "an",
   "css:v2_kraftstoff_1222": "an",
@@ -2830,6 +2843,7 @@
   "koordination:frist_pflicht_auftrag": "an",
   "koordination:loeschen_nur_poseur": "an",
   "koordination:uebergabe_am_garde_1130": "an",
+  "koordination:wiederkehr_melden_1223": "an",
   "kraftstoff": "kv",
   "kraftstoff:alarm_server": "an",
   "kraftstoff:anforderung_schliessen": "an",
@@ -4322,9 +4336,34 @@
  },
  "funktionen": [
   {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:57.840Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 7,
+   "am": "2026-11-11T17:02:03.910Z"
+  },
+  {
+   "name": "backfill",
+   "version": 35,
+   "am": "2026-11-11T23:08:34.320Z"
+  },
+  {
    "name": "lexoffice-tankbeleg",
    "version": 10,
    "am": "2026-12-14T17:20:18.086Z"
+  },
+  {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:42.631Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-23T12:36:58.419Z"
   },
   {
    "name": "notify",
@@ -4342,39 +4381,14 @@
    "am": "2026-12-23T12:37:02.954Z"
   },
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 5,
-   "am": "2026-11-28T15:04:02.708Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 7,
-   "am": "2026-12-23T19:38:42.631Z"
-  },
-  {
    "name": "admin-accounts",
    "version": 34,
    "am": "2026-12-23T15:19:42.688Z"
   },
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:57.840Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 7,
-   "am": "2026-11-11T17:02:03.910Z"
-  },
-  {
-   "name": "backfill",
-   "version": 35,
-   "am": "2026-11-11T23:08:34.320Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-23T12:36:58.419Z"
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 5,
+   "am": "2026-11-28T15:04:02.708Z"
   }
  ]
 }

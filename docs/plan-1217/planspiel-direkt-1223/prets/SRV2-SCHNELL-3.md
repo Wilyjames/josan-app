@@ -203,10 +203,10 @@ Ouverture du Leitwerk par la Geschäftsführung rejouée au banc : 264 demandes,
 | Effacé | Par | Effet | Réparé |
 |---|---|---|---|
 | 629000, `planspiel_fassung_platz` | 149000 | lent : 345 ms au lieu de 3 | 665000, avec inverse |
-| 560000, `zwilling_eine_hand_lesen` | 20261222125100 | erreur 403 au lieu d'une réponse vide | **666000**, avec inverse |
-| 560000, `zwilling_auftraege_lesen` | 140000 | la même chose | **666000**, avec inverse |
+| 560000, `zwilling_eine_hand_lesen` | 20261222125100 | erreur 403 au lieu d'une réponse vide | 666000 **retirée** : 678000 (P1) fait la même chose |
+| 560000, `zwilling_auftraege_lesen` | 140000 | la même chose | 666000 **retirée** : 678000 (P1) fait la même chose |
 
-**666000 :** un compte refusé ne reçoit toujours aucune donnée ; il reçoit « vide » au lieu d'une erreur, comme décidé le 18.12. (clé `fix:403_rest_1218`, déjà allumée). L'ancien banc `fix-403-rest` était rouge pour cette raison ; il est vert.
+**678000 (P1), même texte que ma 666000 :** un compte refusé ne reçoit toujours aucune donnée ; il reçoit « vide » au lieu d'une erreur, comme décidé le 18.12. (clé `fix:403_rest_1218`, déjà allumée). L'ancien banc `fix-403-rest` était rouge pour cette raison ; il est vert.
 
 **Perdu seulement dans une base neuve, bon en production si l'ordre de pose noté par COORD2 est exact :**
 
@@ -223,7 +223,7 @@ Ouverture du Leitwerk par la Geschäftsführung rejouée au banc : 264 demandes,
 
 ### Branche `c4/srv2-platz-1224` @ 402804bd0ec
 
-- À poser : 665000, puis 666000. Les deux sans clé neuve.
+- 665000 : en production. **666000 est retirée** (branche @ 9016a3a1400) : 678000 de P1 répare les deux mêmes lectures, au même effet. Ne pas la poser.
 - La liste de `vertretung-pglite` est complète : 723 migrations, dans l'ordre.
 - Voisins : 62 fichiers. 14 fichiers rouges au premier passage, 13 d'entre eux aussi sur `55c4988151f` ; le 14e (`t18-worker-nacht`) avait dépassé son délai sous charge, vert rejoué. Mon rouge neuf (un ancien banc qui ne connaissait pas 666000) est corrigé ; deux rouges de la base deviennent verts. Un essai de `t18` dépasse ses 20 s, sur la base aussi.
 - **Attention aux retours :** jouer aujourd'hui l'inverse de 651000, 652000 ou 655000 effacerait aussi ce que 149100 et 152100 ont ajouté au même texte. Il faut alors rejouer ces deux-là ensuite.
@@ -247,3 +247,31 @@ Banc : PostgreSQL 17, délai de 8 s comme en production, tous les profils du bur
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).
+
+## 12. La première ouverture de la ville (24.12., branche `c4/h98-erste-oeffnung-1224` @ 19c1e8a1756, base `c4/h98-suite-1224` @ abad7f0c93c)
+
+| Demande de COORD4 | Fait | Avant | Après (banc) |
+|---|---|---|---|
+| Catalogue et autonomie avec leur version | 667000 + app | 1 190 ko à chaque ouverture | **4 ko** quand l'appareil les a déjà |
+| `planspiel_lese_sicht_1223` une seule fois | app | 2 demandes | **1** |
+| `tagesbericht_vertretungsplan` | 668000 | 30 à 45 ms | **9 à 11 ms** |
+| `zwilling_autonomie_lesen` | 669000 | 91 à 104 ms | **75 à 83 ms** |
+| `zwilling_auftraege_lesen` | rien | 1 à 7 ms | déjà au plus court |
+| `netz_zwilling_verlauf` | rien | 330 à 540 ms | rien de sûr à gagner aujourd'hui |
+
+**Comment marche la version.** Le serveur rend les deux grandes listes en morceaux de cent lignes, chacun avec l'empreinte de son contenu. L'appareil envoie les empreintes qu'il a ; seuls les morceaux différents voyagent. L'empreinte est calculée sur ce que cette personne reçoit maintenant, avec ses droits : une réponse périmée est impossible.
+- Sur l'appareil (IndexedDB) : seulement ces deux listes, par compte, 14 jours au plus, effacées à la déconnexion. Les raisons, les réglages et le profil ne sont jamais gardés.
+- Le calcul au serveur reste, avec 30 ms de plus au banc pour découper. Le gain est le transport.
+- **La toute première ouverture sur un appareil reçoit encore tout** (1 190 ko). Le gain vient dès la deuxième, ou si l'app a déjà lu le catalogue avant.
+- 667000 absente : l'app reçoit un 404, reprend l'ancien paquet et ne redemande plus. L'app peut donc partir avant la migration.
+
+**Pourquoi la question des droits partait deux fois.** La liste envoyée d'avance avait 80 clés, le moteur en demande 91 : onze clés de la paie manquaient. Un banc tient maintenant les deux listes égales ; il est rouge si elles s'écartent, et dit comment refaire la liste.
+
+**Ce que la mesure de COORD2 dit aussi.** `tagesbericht_team` rend 62 octets en 3 ms au banc et prend 0,36 s seul en production : ce temps est surtout le trajet. `zwilling_auftraege_lesen` (0,4 s) est dans le même cas. Raccourcir leur SQL ne se verrait pas.
+
+**À poser, dans cet ordre, sans clé neuve :** 667000, 668000, 669000, chacune avec son inverse. Aucun droit ne change.
+
+**Épreuves.** Quatre bancs neufs verts : réponse égale pour tous les profils du banc (667000, 669000), 45 mondes tirés au sort au caractère près (668000), l'app avec un serveur inventé. IndexedDB vérifié dans un vrai Chromium, écrit par un Worker et relu par la page. Voisins : 274 fichiers, 10 rouges au premier passage. Un venait de moi (texte d'AuthGate surveillé mot pour mot) : corrigé, AuthGate n'est plus touché. Les 9 autres sont rouges aussi sur la base ; `vertretung-pglite` devient vert, 8 restent.
+**Pas fait :** ni staging, ni production, ni suite complète, ni la mesure des 12 à 13 s avec ces changements.
+
+**Chez Z1 :** préparer au repos, une seule lecture du plan, première image d'abord. **Chez MA-3 :** les 190 lectures d'un coup quand la lecture des chats tombe.

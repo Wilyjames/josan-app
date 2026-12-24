@@ -1,32 +1,44 @@
 art	name	stand	depuis	ou	lignes	texte
-lot	c4/h98-plan-fehlt-1224	EN COURS	24.12. 02:35	c4/h98-plan-fehlt-1224 @ c5abd924040	66	Mitarbeiter : un plan pas lu ne se dit plus « Heute frei »
+lot	c4/h98-erste-oeffnung-1224	EN COURS	24.12. 03:49	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756	122	667000 : le catalogue et l'autonomie ne voyagent plus quand l'appareil les a déjà (1,19 Mo → 4 ko), en morceaux avec empreinte
+lot	c4/h98-suite-1224	EN COURS	24.12. 03:07	c4/h98-suite-1224 @ abad7f0c93c	39	Registres refaits
+lot	c4/h98-k7-1224	EN COURS	24.12. 03:40	c4/h98-k7-1224 @ 53d602bce25	8	Koordination : à Frist et début égaux, le premier cas reste le même d'une ouverture à l'autre
+lot	c4/h98-ueberblick-1224	EN COURS	24.12. 03:39	c4/h98-ueberblick-1224 @ 7c865b7a2a0	36	Mein Überblick: Meldung abgelehnt, Netz weg oder Server ohne Antwort zeigt das Gemessene statt « wird gelesen »
+lot	c4/h98-tag-vorbei-1224	EN COURS	24.12. 03:13	c4/h98-tag-vorbei-1224 @ 0eac29a1071	59	679000 : rattrapage de « Der Tag ist vorbei » ; la fonction finale, et les Pflichten fermées à tort se rouvrent (avec retour, banc et requête de comptage)
+lot	c4/h98-refus-1224	EN COURS	24.12. 02:48	c4/h98-refus-1224 @ 122a7e33ebd	6	Demandes refusées, profil par profil : les deux dernières ne partent plus ; un ordre coupé par le réseau est refait une fois
+lot	c4/h98-krank-rest-1224	EN COURS	24.12. 02:45	c4/h98-krank-rest-1224 @ 1698d7e241c	8	Krank heute : plus de « Ich komme? » pour ce jour, plus la Schicht dans « Weitere Schichten »
 lot	c4/lohn-rouges-1224	EN COURS	24.12. 03:07	c4/lohn-rouges-1224 @ 274cb01913b	120	Lohn-Monat à deux, serveur en panne, mois clos entre-temps : plus de « freigegeben » qui n'est pas vrai
-lot	c4/h98-lohn-entscheidungen-1223	EN COURS	24.12. 02:46	c4/h98-lohn-entscheidungen-1223 @ 4f8ea98dbec	25	Start: LN-Ableitung aus dem Wochenplan atmet innerhalb einer Baustelle, gleiche Nachweise
+lot	c4/h98-lohn-entscheidungen-1223	EN COURS	24.12. 03:19	c4/h98-lohn-entscheidungen-1223 @ ab0a14c494f	40	Entscheidungen: Lohn-Knöpfe öffnen die Person, nicht die Liste
+lot	c4/h98-koordination-gruppen-1224	EN COURS	24.12. 02:28	c4/h98-koordination-gruppen-1224 @ 02e8cb0e072	155	Entscheidungen : une ligne par mois et par sorte, le même nombre partout, la liste une seule fois par page
 lot	c4/h98-zurueck-1224	EN COURS	24.12. 02:23	c4/h98-zurueck-1224 @ 4991dd205b3	12	« Zurück » demande aussi avant de quitter un long texte écrit dans la page ; un brouillon revenu reste une saisie
 lot	c4/h98-ma-sachen-1223	EN COURS	24.12. 02:22	c4/h98-ma-sachen-1223 @ 885e6be9a55	336	Meine Unterschriften : une lecture tombée se dit, plus « wird geladen … » sans fin ; Ketten suivent toute lecture tombée ; gardes nommés
-lot	c4/h98-tag-vorbei-1224	EN COURS	24.12. 02:49	c4/h98-tag-vorbei-1224 @ 3e4b71614ac	29	« Der Tag ist vorbei » : une Pflicht reste ouverte tant que la même personne est encore au plan
 lot	c4/rouges-drei-1224	EN COURS	24.12. 02:19	c4/rouges-drei-1224 @ 88e139d1dc6	4	Drei rote Wachen: Portale benannt, Schrift aus der Skala, 81 Lohn-Migrationen (A4)
-lot	c4/h98-rentab-gelesen-1224	EN COURS	24.12. 02:17	c4/h98-rentab-gelesen-1224 @ c050a888ab5	125	Rentabilität : une source de coûts pas lue n'est plus un 0 (« nicht gelesen », « ohne Kraftstoff »)
+lot	c4/h98-rentab-gelesen-1224	EN COURS	24.12. 03:30	c4/h98-rentab-gelesen-1224 @ 2d0b4152b45	135	Rentabilität : lecture qui revient, places des vermerke, carte des relectures
 lot	c4/h98-ln-fehlt-mig-1224	EN COURS	24.12. 02:16	c4/h98-ln-fehlt-mig-1224 @ 36fe7043d77	47	Migration 20261223500000 : ferme les faux « LN fehlt » déjà écrits, seulement si chaque LN du Kasten est là ; rien d'effacé, avec inverse
-lot	c4/h98-gelesen-3-1224	EN COURS	24.12. 03:00	c4/h98-gelesen-3-1224 @ 3340f5e765f	117	Lage und Leitstand : nichts heißt erst nach einer echten Lesung « nichts » ; Verlauf des Zwillings : was nachts von selbst geschlossen wurde, je Tag gezählt
-lot	c4/h98-ueberblick-1224	EN COURS	24.12. 03:05	c4/h98-ueberblick-1224 @ 8edf96d058e	117	Material: was ein Vertreter nicht sehen darf, heißt nicht mehr « nicht gelesen »
+lot	c4/h98-gelesen-3-1224	EN COURS	24.12. 03:00	c4/h98-gelesen-3-1224 @ 3340f5e765f	218	Lage und Leitstand : nichts heißt erst nach einer echten Lesung « nichts » ; Verlauf des Zwillings : was nachts von selbst geschlossen wurde, je Tag gezählt
 lot	c4/h98-gelesen-2-1224	EN COURS	24.12. 01:59	c4/h98-gelesen-2-1224 @ fffbb6e8fff	65	Digitaler Zwilling : la première carte de chaque onglet attend la lecture (Berichte, Kalender, Abläufe), listes de garde à jour
+lot	c4/h98-cockpit-1224	EN COURS	24.12. 01:49	c4/h98-cockpit-1224 @ e52f9ff0868	9	Mein Zwilling : chaque sujet pas lu a sa ligne dans « Nach Thema », et les lignes fermées le nomment
+lot	c4/tempo-h98-1224	EN COURS	24.12. 01:40	c4/tempo-h98-1224 @ f62ea4f9e0a	72	Démarrage rapide : le constat d'un assistant est relu et la pastille du menu suit la file
 lot	c2/heure-pleine-1223	EN COURS	23.12. 17:59	c2/heure-pleine-1223 @ 0667f376c68	10	652000 : le filtre des numéros d'étape reste dans netz_eskalation_lesen, étroit ou large ; bancs voisins suivis
 lot	c2/schutz-karte-gemerkt-1223	EN COURS	23.12. 16:57	c2/schutz-karte-gemerkt-1223 @ 71eb14ddc9a	34	Les verdicts de protection par étape sont gardés entre deux ouvertures (652000)
 lot	c2/waisen-nur-neues-1223	EN COURS	23.12. 14:29	c2/waisen-nur-neues-1223 @ c2d42df4cc3	110	Fichiers orphelins : la tâche horaire ne relit que ce qui a été écrit depuis (647000)
-lot	c4/h98-suite-1224	EN COURS	24.12. 03:07	c4/h98-suite-1224 @ abad7f0c93c	14	Registres refaits
-lot	c4/h98-k7-1224	EN COURS	24.12. 02:56	c4/h98-k7-1224 @ 2a9bff2f406	3	Ville : trois pièces chargées à la demande passent par le filet de la maison (rechargement, erreur lisible)
-lot	c4/h98-refus-1224	EN COURS	24.12. 02:48	c4/h98-refus-1224 @ 6d988c809bf	6	Demandes refusées, profil par profil : les deux dernières ne partent plus ; un ordre coupé par le réseau est refait une fois
-lot	c4/h98-krank-rest-1224	EN COURS	24.12. 02:45	c4/h98-krank-rest-1224 @ b0724a16917	8	Krank heute : plus de « Ich komme? » pour ce jour, plus la Schicht dans « Weitere Schichten »
-lot	c4/h98-listen-1224	EN COURS	24.12. 02:35	c4/h98-listen-1224 @ c6b4dc7a61e	26	Listes longues : elles défilent dans leur boîte, pas dans la page (téléphone et bureau)
-lot	c4/h98-koordination-gruppen-1224	EN COURS	24.12. 02:28	c4/h98-koordination-gruppen-1224 @ 02e8cb0e072	155	Entscheidungen : une ligne par mois et par sorte, le même nombre partout, la liste une seule fois par page
-lot	c4/h98-cockpit-1224	EN COURS	24.12. 01:49	c4/h98-cockpit-1224 @ e52f9ff0868	9	Mein Zwilling : chaque sujet pas lu a sa ligne dans « Nach Thema », et les lignes fermées le nomment
-lot	c4/tempo-h98-1224	EN COURS	24.12. 01:40	c4/tempo-h98-1224 @ f62ea4f9e0a	72	Démarrage rapide : le constat d'un assistant est relu et la pastille du menu suit la file
-lot	c4/oeffnen-schreibt-1224	EN COURS	24.12. 02:32	c4/oeffnen-schreibt-1224 @ 4c8df98055d	16	Ouvrir un écran ne ferme, ne fige et ne photographie plus rien quand une lecture est tombée (A4)
-lot	c4/k7-next-aussetzen-1224	EN COURS	24.12. 01:42	c4/k7-next-aussetzen-1224 @ e04a97ec1e3	4	520400 sort de la tête (elle touche l'argent, non lue) ; noms « Digitaler Zwilling » ; registres
+lot	c4/h98-adress-name-1224	EN COURS	24.12. 03:48	c4/h98-adress-name-1224 @ 1f9a7e1f740	3	Adressabfragen : nach außen ein neutraler Name (adress-abfrage/1), auch kartenlink
+lot	c4/h98-lauf-1224	EN COURS	24.12. 03:33	c4/h98-lauf-1224 @ 5be330159f5	4	Vernetzung : trois échecs de réseau de suite arrêtent le passage, le reste part au suivant
+lot	c4/h98-plan-fehlt-1224	EN COURS	24.12. 03:30	c4/h98-plan-fehlt-1224 @ 8826b5b380a	6	Plan pas lu : « Erneut laden » relit vraiment ; sans Schicht, dire ce qui a été lu en dernier
+lot	c4/h98-adressen-server-1224	EN COURS	24.12. 03:19	c4/h98-adressen-server-1224 @ 64ef9e01b2c	120	Adressen : la fonction Edge demande une fois et garde ; clé fix:adressen_server_1224 (AUS), migration écrite, pas posée
+lot	c4/h98-listen-1224	EN COURS	24.12. 03:14	c4/h98-listen-1224 @ 32dde7fa573	13	Listes longues : accroche dans mobilA.js, Defizit et Rentabilität plus courtes au téléphone
+lot	c4/h98-plan-medizin-1224	EN COURS	24.12. 03:11	c4/h98-plan-medizin-1224 @ 083db383495	47	Wochenplan : le filtre se pose sur la réponse de la porte, l'appel de sperrText reste celui d'hier
+lot	c4/h98-listen-stamm-1224	EN COURS	24.12. 03:10	c4/h98-listen-stamm-1224 @ 5f8fe1d8d14	59	Stammdaten au téléphone : le repli n'ajoute aucun nœud à l'écran (banc du même DOM)
+lot	c4/h98-listen-ma-1224	EN COURS	24.12. 02:53	c4/h98-listen-ma-1224 @ 16652d25446	78	Téléphone : la photo, le choix de liste et le Ja / Nein reviennent aussi (clé ma:entwurf_bleibt_1224, éteinte) ; une photo choisie compte pour « Zurück » ; la croix au milieu de son rond
+lot	c4/h98-erklaerung-unten-1224	EN COURS	24.12. 02:52	c4/h98-erklaerung-unten-1224 @ 821138bd44d	10	Personal : l'explication suit le contenu dans Schulungen, Urlaub, Kosten et PSA
+lot	c4/h98-lohnmonat-telefon-1224	EN COURS	24.12. 02:49	c4/h98-lohnmonat-telefon-1224 @ 7016a476a5f	15	Lohn-Monat au téléphone : chaque personne est une carte, le Brutto se lit sans glisser
+lot	c4/h98-ohne-akte-1224	EN COURS	24.12. 01:42	c4/h98-ohne-akte-1224 @ 4e27cdbde20	33	Mitarbeiter ohne Akte nach der Anmeldung : lesen, was zu tun ist, und das Passwort ändern (ma:start_ohne_akte_1224, éteinte)
+lot	c4/h98-ma-gelesen-1224	EN COURS	24.12. 03:46	c4/h98-ma-gelesen-1224 @ 171c7bcc1c3	73	Mitarbeiter : « 0 », « keine », « nichts » seulement après une vraie lecture (Stunden, Team, entreprise neuve)
+lot	c4/next-tout-1223	EN COURS	24.12. 03:26	c4/next-tout-1223 @ dfdd284a4a0	250	Registres après la suite h98, K7, K11 et S1
+lot	c4/smart-josan-fragen-1223	EN COURS	24.12. 03:29	c4/smart-josan-fragen-1223 @ ec1c85bc348	1250	Josan: Tippfehler im Namen, « Noch einmal » liest wirklich neu, ein Sprung statt zwei je Frage
+lot	c4/k7-next-aussetzen-1224	EN COURS	24.12. 01:42	c4/k7-next-aussetzen-1224 @ d87ecf7f6e2	4	520400 sort de la tête (elle touche l'argent, non lue) ; noms « Digitaler Zwilling » ; registres
+lot	c4/k11-rechnen-schnell-1223	EN COURS	24.12. 01:25	c4/k11-rechnen-schnell-1223 @ f242da73f32	20	Kette der Stunde : la Lage, la liste « Bei dir » et la comparaison des lignes lues se calculent une fois, plus deux à six
 lot	c4/stadt-rechte-1223	EN COURS	24.12. 00:25	c4/stadt-rechte-1223 @ c0e1aca4df1	77	Planspiel : die Rechte-Tabelle, die die Seite leiht, wird im Worker nicht noch einmal gelesen
 lot	c4/lots-restes-1223	EN COURS	24.12. 00:15	c4/lots-restes-1223 @ c793f33fe82	7	Droits du Planspiel dans la page : une clé à part, planspiel:rechte_pult_1223, éteinte ; le Chef lit et approuve d'abord
-lot	c4/smart-josan-fragen-1223	EN COURS	24.12. 03:06	c4/smart-josan-fragen-1223 @ c2126a22656	1233	Josan: Namen klein geschrieben und kurze Vornamen, am wenigsten ist nicht am meisten, mögliche Namen zum Antippen
 lot	c4/anciens-grund-1223	EN COURS	23.12. 23:58	c4/anciens-grund-1223 @ b1ba6a71cc6	24	Anciens lots « Grundlage, Stil » : matériel à rendre et Nachweise dans le chat, la cloche part avec le message, une lecture tombée se dit
 lot	c4/emoji-kraft-1223	EN COURS	23.12. 23:17	c4/emoji-kraft-1223 @ 5a4b1d8de29	6	Ordre du Chef (23:05) : l'en-tête, le menu et la barre du bas comme en production ; « Direkt zu » et les onglets de Kommunikation en plein écran supprimés ; K11 et la vue d'avance de la Kette ne s'écrasent plus
 lot	c4/app-css-buero-1223	EN COURS	23.12. 23:06	c4/app-css-buero-1223 @ 314434fb246	145	Kosten & Erlöse : le cadre à part, AppZwilling.jsx reste figé
@@ -52,12 +64,12 @@ lot	c4/personalkosten-summe-1223	EN COURS	23.12. 19:33	c4/personalkosten-summe-1
 lot	c4/app-a1-h98-1223	EN COURS	23.12. 19:25	c4/app-a1-h98-1223 @ 10df6e3602f	20	Karte : ⚠ ist eine Erinnerung ; der Grund der Sperre nennt den eigenen Nachweis, nicht einen anderen
 lot	c4/smart-josan-handeln-1223	EN COURS	23.12. 19:20	c4/smart-josan-handeln-1223 @ 88bf39e3946	20	Diagnose connaît ce que la page du Leitwerk garde dans l'appareil, et un banc lit la page ; Josan : « Fragen » ne passe plus sous la barre du bas entre 431 et 620 px
 lot	c4/app-a2-teamleiter-1223	EN COURS	23.12. 19:15	c4/app-a2-teamleiter-1223 @ 78b9821d613	37	Cockpit : une absence n'est plus la première action de qui ne la tranche pas ; elle reste visible et dit qui décide
-lot	c4/ma-sachen-suite-1223	EN COURS	23.12. 19:14	c4/ma-sachen-suite-1223 @ 0ab1879f990	101	MA-3 lot 8, gardes : les tests suivent, deux fichiers épinglés rendus
+lot	c4/ma-sachen-suite-1223	EN COURS	23.12. 19:14	c4/ma-sachen-suite-1223 @ 0ab1879f990	103	MA-3 lot 8, gardes : les tests suivent, deux fichiers épinglés rendus
 lot	c4/sperre-next-1223	EN COURS	23.12. 19:05	c4/sperre-next-1223 @ 34b237af5a2	180	Un Mitarbeiter part avec une voiture : le Fuhrpark reçoit la demande de la récupérer avec la clé (qui, quelle voiture, dernière et prochaine Fahrt) ; la liste dit « noch nicht zurück », la Rückgabe est préremplie, aussi avec un TÜV échu ; la cloche tombe au Protokoll
 lot	c4/app-a3-personal-1223	EN COURS	23.12. 19:00	c4/app-a3-personal-1223 @ 817eaa67817	37	Verwaltung-Tag: nach einem Abgang verschwinden die Abwesenheiten sofort; Krankmeldung bestätigt; Resturlaub mit Kontojahr; Austritts-Text stimmt
 lot	c4/z1-rechte-1223	EN COURS	23.12. 18:51	c4/z1-rechte-1223 @ 3500d32d183	69	RECHTE-1223, Planspiel : les gestes et le catalogue rendus à la branche de COORD2, qui les porte déjà
 lot	c4/ablauf-anlass-1223	EN COURS	23.12. 18:48	c4/ablauf-anlass-1223 @ b82b62f13e0	27	Abläufe : un Ablauf né d'un événement nomme son chantier et son client (M5)
-lot	c4/ma-union-1223	EN COURS	23.12. 18:40	c4/ma-union-1223 @ 15ca5eec40d	363	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht (c4/ma-info-1223 @ dd85f431bff), posé sur la réunion
+lot	c4/ma-union-1223	EN COURS	23.12. 18:40	c4/ma-union-1223 @ 15ca5eec40d	317	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht (c4/ma-info-1223 @ dd85f431bff), posé sur la réunion
 lot	c4/app-srv-schnell2-lage-1223	EN COURS	23.12. 18:20	c4/app-srv-schnell2-lage-1223 @ 3c6fc18b885	21	Droits prêtés : supabase.js lançait dans le Worker sa propre lecture à la connexion ; avec la table prêtée, elle tombe aussi
 lot	c4/ma-nachweise-suite2-1223	EN COURS	23.12. 18:20	c4/ma-nachweise-suite2-1223 @ 997b3f596a1	25	Material erhalten ohne Netz: die Antwort wartet, bis die Schalter geladen sind, statt am alten Weg verloren zu gehen
 lot	c4/zwilling-neu-socle-1223	EN COURS	23.12. 18:11	c4/zwilling-neu-socle-1223 @ 846e57c7400	12	« Direkt zu », Projekte : le fichier épinglé reste à l'octet
@@ -65,16 +77,18 @@ lot	c4/app-srv-schnell2-1223	EN COURS	23.12. 18:10	c4/app-srv-schnell2-1223 @ a8
 lot	c4/app-a1-union-1223	EN COURS	23.12. 18:10	c4/app-a1-union-1223 @ da40eef3c23	6	Plan senden : das Fenster sagt, wer zurückgehalten wird, welcher Tag und welcher Nachweis
 lot	c4/smart-josan-lage-1223	EN COURS	23.12. 17:47	c4/smart-josan-lage-1223 @ 46e8d918a39	88	Lage : la situation en une phrase, une cause = une ligne, rangée par urgence, chaque nombre ouvre sa liste (INFO-STANDARD) ; trois phrases fausses corrigées (Rechnung avant la fin du travail, « 0 unbesetzt », Tagesplan)
 lot	c4/css-telefon-1223b	EN COURS	23.12. 17:46	c4/css-telefon-1223b @ a391ff653fc	11	Mitarbeiter, lot 3 : les écrans rares (Verlust melden en feuille, Urlaub ändern avec un vrai bouton, réactions sur une rangée, titres longs, heure des bulles à 12, touches à 44)
-lot	c4/k11-rechnen-schnell-1223	EN COURS	24.12. 01:25	c4/k11-rechnen-schnell-1223 @ f242da73f32	20	Kette der Stunde : la Lage, la liste « Bei dir » et la comparaison des lignes lues se calculent une fois, plus deux à six
-lot	c4/h98-erklaerung-unten-1224	EN COURS	24.12. 02:52	c4/h98-erklaerung-unten-1224 @ 821138bd44d	10	Personal : l'explication suit le contenu dans Schulungen, Urlaub, Kosten et PSA
-lot	c4/h98-listen-ma-1224	EN COURS	24.12. 02:53	c4/h98-listen-ma-1224 @ e0d3434c563	78	Téléphone : la photo, le choix de liste et le Ja / Nein reviennent aussi (clé ma:entwurf_bleibt_1224, éteinte) ; une photo choisie compte pour « Zurück » ; la croix au milieu de son rond
-lot	c4/h98-lohnmonat-telefon-1224	EN COURS	24.12. 02:49	c4/h98-lohnmonat-telefon-1224 @ 7016a476a5f	15	Lohn-Monat au téléphone : chaque personne est une carte, le Brutto se lit sans glisser
-lot	c4/h98-plan-fehlt-prod-1224	EN COURS	24.12. 02:47	c4/h98-plan-fehlt-prod-1224 @ c57235af56b	66	Mitarbeiter : un plan pas lu ne se dit plus « Heute frei »
+lot	c4/h98-neuer-auftrag-1224	EN COURS	24.12. 03:41	c4/h98-neuer-auftrag-1224 @ c747f50c46d	4	Neuer Auftrag : der Tag seiner Ankunft (« neu seit heute ») reiht ihn ein, heute bei „heute“, danach in dieser Woche
+lot	c4/h98-listen-telefon-1224	EN COURS	24.12. 03:41	c4/h98-listen-telefon-1224 @ 87e4879d4db	17	css(telefon): Qualitäts-Cockpit sans texte coupé ; dates et faits en mots dans Alle Aufgaben, Überwachung, Unbestätigt et la Tafel
+lot	c4/seite-app-1223	EN COURS	24.12. 03:09	c4/seite-app-1223 @ 559070e3311	6	« Neuer Auftrag » dit qui voit le cas, et comment les autres l'apprennent aujourd'hui (COORD4)
+lot	c4/h98-panne-ruhig-1224	EN COURS	24.12. 03:38	c4/h98-panne-ruhig-1224 @ 2e5df3133d6	125	Une lecture en panne se redemande une fois par source, après 2, 5, 15, 30 s (netz:lese_bremse_1224, AUS) ; la copie du plan se montre pendant « wird geladen »
+lot	c4/h98-fristen-1224	EN COURS	24.12. 03:38	c4/h98-fristen-1224 @ e652e6ff471	33	Fristen : la même Schicht comptée une fois par personne ; lignes sous 56 px au téléphone, avec leur flèche
+lot	c4/h98-josan-ja-1224	EN COURS	24.12. 03:28	c4/h98-josan-ja-1224 @ 9bf1708f7fc	210	Josan nach dem Ja : ohne Antwort vom Server nie „erledigt“, nie „nicht gesendet“ ; Prise übersteht eine verlorene Antwort (20261223308000)
+lot	c4/h98-plan-fehlt-prod-1224	EN COURS	24.12. 03:30	c4/h98-plan-fehlt-prod-1224 @ 46475da8baf	6	Plan pas lu : « Erneut laden » relit vraiment ; sans Schicht, dire ce qui a été lu en dernier
+lot	c4/h98-ein-block-1224	EN COURS	24.12. 03:18	c4/h98-ein-block-1224 @ fa1436634f6	254	Bloc unique : ImBlock dans son fichier, « Plan gegen Ist » enveloppé sans toucher PlanIstAbgleich, lignes épinglées respectées
 lot	c4/zwilling-lohn-1223	EN COURS	24.12. 02:46	c4/zwilling-lohn-1223 @ 83b5ef33cf5	73	Lohn: Personal nicht gelesen heißt « nicht gelesen », nie « ohne Satz » 0,00 € oder « keine Akte »
 lot	c4/a6-freigabe-gefallen-1224	EN COURS	24.12. 02:21	c4/a6-freigabe-gefallen-1224 @ 140ef68bf8d	3	Lohn-Monat : une lecture tombée ferme aussi la Freigabe, seule et pour tous
 lot	c4/srv2-dateien-zeiger-1223	EN COURS	24.12. 02:02	c4/srv2-dateien-zeiger-1223 @ 4db4ce33b8c	214	Copie des fichiers : un compte qui ne sait que lire, et 6 mois de conservation
 lot	c4/h98-mein-platz-1223	EN COURS	24.12. 02:02	c4/h98-mein-platz-1223 @ 2e66152f23a	83	Beim Öffnen steht die ganze Zahl nach rund 5 statt 14 Sekunden da und bewegt sich nicht mehr
-lot	c4/h98-ohne-akte-1224	EN COURS	24.12. 01:42	c4/h98-ohne-akte-1224 @ 4e27cdbde20	33	Mitarbeiter ohne Akte nach der Anmeldung : lesen, was zu tun ist, und das Passwort ändern (ma:start_ohne_akte_1224, éteinte)
 lot	c4/ma-sachen-fenster-1223	EN COURS	24.12. 01:13	c4/ma-sachen-fenster-1223 @ acb11caa012	168	Quartalsbilanz : rien de lu ne dit plus « Kosten 0 €, kein Erlös » ni « 0 Tage geplant »
 lot	c4/h98-zeile-1223	EN COURS	24.12. 00:41	c4/h98-zeile-1223 @ 8d12b2aede8	3	Nom de type médical masqué : l'exemption de Helfer, Bahnerder et SAS vient du serveur (pflichtAusnahme)
 lot	c4/personalkosten-monate-1223	EN COURS	24.12. 00:14	c4/personalkosten-monate-1223 @ ef5bead0580	60	Personalkosten du Planspiel (clé éteinte) : seulement les mois finis, chacun à partir de trois personnes payées ; l'année en cours dit « bis November »
@@ -88,15 +102,15 @@ lot	c4/ville-und-app-1223	EN COURS	23.12. 19:37	c4/ville-und-app-1223 @ 07f79abd
 lot	c4/app-lage-1223	EN COURS	23.12. 18:33	c4/app-lage-1223 @ 6d4fb7f1fc1	7	Lage : le titre d'une Abweichung suit la règle du registre à la source (même liste et même nombre partout) ; listes fermées des gardes
 lot	c4/h98-ma-seite-1223	EN COURS	23.12. 19:13	c4/h98-ma-seite-1223 @ f3fa5dcfc8b	14	Mein digitaler Zwilling : un nombre que le droit de lire raccourcit dit « mindestens » ; compte à plusieurs profils ; « Deine Schritte nach Profil » parti ; Schichttausch sous les yeux
 lot	c4/ma-tete-1223b	EN COURS	23.12. 18:34	c4/ma-tete-1223b @ 9b95e052bd5	26	MA-1 : présence ou Fahrgemeinschaft pas lues : Heute et Team le disent ; un geste en attente part aussi à la reconnexion
-lot	c4/ma-info-1223	EN COURS	23.12. 17:30	c4/ma-info-1223 @ dd85f431bff	162	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht, avec la tête du 23.12. (D20 à D23)
-lot	c2/dokumente-schreiben-1223	EN COURS	23.12. 14:14	c2/dokumente-schreiben-1223 @ 1bf2e7dc95c	41	Documents : seules les fiches changées refont leur en-tête (646000)
-lot	c2/index-doppelt-1223	EN COURS	23.12. 13:56	c2/index-doppelt-1223 @ 07ce2752562	25	Douze index en double retirés (644000), chacun remplacé par un autre index de la même table ; inverse joint
+lot	c4/ma-info-1223	EN COURS	23.12. 17:30	c4/ma-info-1223 @ dd85f431bff	104	MA-1 : INFO-STANDARD sur Heute, Plan et Schicht, avec la tête du 23.12. (D20 à D23)
+lot	c2/dokumente-schreiben-1223	POSÉE	23.12. 14:14	c2/dokumente-schreiben-1223 @ 1bf2e7dc95c	41	Serveur seul : 645000 et 646000 dans les deux bases (lu le 24.12. à 03:43).
+lot	c2/index-doppelt-1223	POSÉE	23.12. 13:56	c2/index-doppelt-1223 @ 07ce2752562	25	20261223644000 dans les deux bases : 0 des douze index en double reste (lu le 24.12. à 03:42).
 lot	c4/h96b-wirtschaft-1223	EN COURS	23.12. 08:39	c4/h96b-wirtschaft-1223 @ 7146610207c	3	Planspiel, Wirtschaftlichkeit : la somme déposée par année compte dans « gemessen » ; le résultat dit les mêmes pertes que « Defizite »
 lot	c4/fix-glocken-ohne-schalterkarte-1223	REMPLACÉ	23.12. 09:01	c4/fix-glocken-ohne-schalterkarte-1223 @ 19e6967ebd3	50	K5 : « à ne pas fusionner », remplacé par ce0817a7884 et bc3e603810f, en production
 lot	c4/h96c-wirtschaft-1223	EN COURS	23.12. 08:39	c4/h96c-wirtschaft-1223 @ 3e8b3f59d59	3	Planspiel, Wirtschaftlichkeit : la somme déposée par année compte dans « gemessen » ; le résultat dit les mêmes pertes que « Defizite »
-lot	c4/wirtschaft-fix1-1222	SANS DÉCISION	22.12. 14:32	c4/wirtschaft-fix1-1222 @ 927db7f511e	15	Finanzen : un seul calcul du Defizit pour le total, les projets et les Baustellen ; « Wenn? » nomme l'option conseillée (AU-6.7)
+lot	c4/wirtschaft-fix1-1222	REMPLACÉ	22.12. 14:32	c4/wirtschaft-fix1-1222 @ 927db7f511e	15	Par h96c-wirtschaft 3e8b3f59d59 (COMPTE-LOTS-1224.md, § 3).
 lot	c4/direkt-naht-1223	EN COURS	23.12. 03:53	c4/direkt-naht-1223 @ 0b37033601d	33	Planspiel direct, hôte : la dernière lecture gardée s'ouvre d'abord et chaque passage complet est rangé ; le cadre se pose sous les bandeaux de l'app ; banc d'ouverture
-lot	c4/fix-plan-cursor-1223	EN COURS	23.12. 04:03	c4/fix-plan-cursor-1223 @ 422f38bea37	3	Un curseur posé dans un champ ne défait plus ce qu'un collègue vient d'y écrire (clé fix:feld_cursor_1223, éteinte) ; base h95 6644c4b4d23
+lot	c4/fix-plan-cursor-1223	POSÉE	23.12. 04:03	c4/fix-plan-cursor-1223 @ 422f38bea37	3	Par c2/rattrapage-1223, en production ; clé fix:feld_cursor_1223 = an.
 lot	c2/direkt-einstieg-1223	SANS DÉCISION	23.12. 02:56	c2/direkt-einstieg-1223 @ f17c9d63ec4	29	Planspiel direct : entrée « Planspiel » dans le menu de la direction, et le cadre au téléphone (marges sûres, clavier, retour)
 lot	c4/fix-ersatzkette-horaire-1222	REMPLACÉ	22.12. 14:46	c4/fix-ersatzkette-horaire-1222 @ ceaa6e3aa30	6	Perte d'horaire corrigée en production depuis h93c (95c68090306 remplace ce lot, ETAT-COORD4.md l.38)
 lot	c4/fix-neuladung-nur-chunk-1222	REMPLACÉ	22.12. 14:31	c4/fix-neuladung-nur-chunk-1222 @ 0592ca70512	6	Déjà fait autrement en production : lib/neuladung.js, istDateiFehler. K3 a comparé : « n'apporte rien, ne pas le prendre » (prets/K3.md l.204)
@@ -161,7 +175,7 @@ lot	reprise/c2-int-ecran-choix-1219	REMPLACÉ	19.12. 04:32	reprise/c2-int-ecran-
 lot	reprise/c2-seul-warum-liste-karte-1219	REMPLACÉ	19.12. 04:04	reprise/c2-seul-warum-liste-karte-1219 @ ae0b1acbc78	14	Par concept:v2_zugang_c1_1219 et fix:v2_daumen_ziel_1219, allumées (zugangc1/ZugangC1Stil.jsx, daumen/stil.js) : mêmes cibles de 2.75rem.
 lot	reprise/c2-ecran-choix-1219	REMPLACÉ	19.12. 01:20	reprise/c2-ecran-choix-1219 @ a12d5ca8f62	3	Choix.jsx passe déjà par szenario/anfrageTor.js dans la tête ; concept:v2_faisable_1219 = an.
 lot	reprise/c2-stil-cle-1219	REMPLACÉ	19.12. 00:50	reprise/c2-stil-cle-1219 @ 3c916207e1a	14	Par concept:v2_zugang_c1_1219 et fix:v2_daumen_ziel_1219, allumées (zugangc1/ZugangC1Stil.jsx, daumen/stil.js) : mêmes cibles de 2.75rem.
-lot	reprise/c24-garde-f-1217	TÊTE	18.12. 20:04	reprise/c24-garde-f-1217 @ f31ed7e7e4c	4	C24 rouges UTC 3/4 (WIP) : les boutons refusés disent pourquoi ; WORTLAUT-ABDECKUNG régénéré
+lot	reprise/c24-garde-f-1217	SANS DÉCISION	18.12. 20:04	reprise/c24-garde-f-1217 @ f31ed7e7e4c	4	C24 rouges UTC 3/4 (WIP) : les boutons refusés disent pourquoi ; WORTLAUT-ABDECKUNG régénéré
 lot	reprise/c2-zugang-cle-n-1219	REMPLACÉ	19.12. 02:54	reprise/c2-zugang-cle-n-1219 @ c269a4e2a32	14	Par concept:v2_zugang_c1_1219 et fix:v2_daumen_ziel_1219, allumées (zugangc1/ZugangC1Stil.jsx, daumen/stil.js) : mêmes cibles de 2.75rem.
 lot	reprise/pose-m-rollen-1218	REMPLACÉ	19.12. 00:40	reprise/pose-m-rollen-1218 @ c7874cccb6c	4	Renomme des constantes internes, rien à l'écran ; classement refait dans la tête (LOTS-OUBLIES-1221 §1).
 lot	reprise/v2-warum-1218	REMPLACÉ	18.12. 19:02	reprise/v2-warum-1218 @ 16b3b8ec31f	34	Repris dans v2/ansicht/warum/DossierWarum.jsx, concept:v2_warum_1218 = an.
@@ -175,26 +189,29 @@ lot	z1/rouge-t3-1213	REMPLACÉ	13.12. 17:29	z1/rouge-t3-1213 @ 7ab5e05102f	6	Con
 lot	z1/n4-modules-1213	REMPLACÉ	13.12. 15:26	z1/n4-modules-1213 @ 39f406be681	5	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
 lot	z1/hotfix-kette-1213	REMPLACÉ	13.12. 16:28	z1/hotfix-kette-1213 @ 22bb0a23ff0	10	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
 lot	z1/rouge-t1-1213	REMPLACÉ	13.12. 10:00	z1/rouge-t1-1213 @ 9624a01aaa0	14	Contenu déjà en prod (89 à 98 % des lignes), le reste réécrit depuis : LIVRAISON-COMPLETE, table des z1/, et LOTS-OUBLIES-1221 §3.
-fiche	perf-ma-heute-sofort-1223	EN COURS	23.12. 22:07	c4/rouges-p1-1223 @ cc7adda0c55		
-fiche	ln-kopf-alle-baustellen-1223	EN COURS	23.12. 19:52	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	ma-platz-1223	EN COURS	23.12. 20:56	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	perf-geraete-versetzt-1223	EN COURS	23.12. 20:10	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	planspiel-rechte-pult-1223	EN COURS	24.12. 00:15	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	ressourcen-platz-1223	EN COURS	23.12. 21:12	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	zwilling-kontingent-einmal-1223	EN COURS	23.12. 22:31	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	zwilling-rechte-geliehen-1223	EN COURS	23.12. 18:20	c4/rouges-56-1224 @ 252a83ac0e6		
-fiche	komm-reiter-sichtbar-1223	EN COURS	23.12. 17:44	c4/smart-josan-fragen-1223 @ c2126a22656		
-fiche	ui-direkt-zu-1223	EN COURS	23.12. 17:44	c4/smart-josan-fragen-1223 @ c2126a22656		
-fiche	zwilling-aussetzen-1222	TÊTE	23.12. 17:24	c4/h98-ueberblick-1224 @ 8edf96d058e		
-fiche	verwaltung-ad4-zwei-woerter-1223	TÊTE	24.12. 01:34	c4/h98-k7-1224 @ 2a9bff2f406		
+fiche	perf-ma-heute-sofort-1223	EN COURS	23.12. 22:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+fiche	fix-adressen-server-1224	EN COURS	24.12. 03:43	c4/h98-adress-name-1224 @ 1f9a7e1f740		
+fiche	ma-start-ohne-akte-1224	EN COURS	24.12. 01:42	c4/h98-adress-name-1224 @ 1f9a7e1f740		
+fiche	ln-kopf-alle-baustellen-1223	EN COURS	23.12. 19:52	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	ma-platz-1223	EN COURS	23.12. 20:56	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	perf-geraete-versetzt-1223	EN COURS	23.12. 20:10	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	planspiel-rechte-pult-1223	EN COURS	24.12. 00:15	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	ressourcen-platz-1223	EN COURS	23.12. 21:12	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	zwilling-kontingent-einmal-1223	EN COURS	23.12. 22:31	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	zwilling-rechte-geliehen-1223	EN COURS	23.12. 18:20	c4/next-tout-1223 @ dfdd284a4a0		
+fiche	verwaltung-ad4-zwei-woerter-1223	EN COURS	24.12. 02:16	c4/h98-k7-1224 @ 53d602bce25		
+fiche	netz-lese-bremse-1224	EN COURS	24.12. 03:38	c4/h98-panne-ruhig-1224 @ 2e5df3133d6		
+fiche	zwilling-aussetzen-1222	EN COURS	23.12. 17:24	c4/rouges-ganz-2-1224 @ 4574e038e2e		
+fiche	komm-reiter-sichtbar-1223	EN COURS	23.12. 17:44	c4/smart-josan-fragen-1223 @ ec1c85bc348		
+fiche	ui-direkt-zu-1223	EN COURS	23.12. 17:44	c4/smart-josan-fragen-1223 @ ec1c85bc348		
+fiche	seite-ein-block-1224	EN COURS	24.12. 03:18	c4/h98-ein-block-1224 @ fa1436634f6		
 fiche	planspiel-personalkosten-summe-1223	EN COURS	23.12. 21:56	c4/k11-rechnen-schnell-1223 @ f242da73f32		
 fiche	dateien-zeiger-1223	EN COURS	24.12. 02:02	c4/srv2-dateien-zeiger-1223 @ 4db4ce33b8c		
-fiche	ma-start-ohne-akte-1224	EN COURS	24.12. 01:42	c4/h98-ohne-akte-1224 @ 4e27cdbde20		
 fiche	planspiel-fassung-direkt-1223	EN COURS	23.12. 02:56	c4/smart-josan-abnahme-1223 @ dd7ca8e5622		
 fiche	fix-feld-cursor-1223	EN COURS	23.12. 05:10	c4/fix-plan-senden-anzeige-1223 @ 26f091771af		
 fiche	planspiel-stunden-gewinn-1222	EN COURS	22.12. 12:56	c4/k1-reste-1223 @ b90cf2e3649		
 fiche	fix-planspiel-titel-klar-1222	REMPLACÉ	22.12. 14:38	c2/plan-abweichung-1222 @ a6649cca962		Ancienne ville seulement, et rien sans fix:planspiel_stand_heute_1222. Les titres « Tüv glocke » cités ne sont plus dans les catalogues ni dans la nouvelle page (cherchés).
-fiche	fix-neuladen-nur-fehlende-datei-1222	À REPRENDRE	22.12. 14:37	c2/konzept-rechte-audit-1222 @ 6497488dc34		compte 4. Vrai défaut possible : une lecture refusée dans un import recharge toute l'app (vite:preloadError). Jamais réuni, absent de la tête. Prendre 6497488dc34, fichier lib/neuladung.js et sa fiche ; vérifier d'abord avec h98.
+fiche	fix-neuladen-nur-fehlende-datei-1222	REMPLACÉ	22.12. 14:37	c2/konzept-rechte-audit-1222 @ 6497488dc34		istDateiFehler dans lib/neuladung.js fait la même chose, en production (COMPTE-LOTS-1224.md, § 2).
 fiche	planspiel-team-ansicht-1222	À REPRENDRE	22.12. 14:37	c2/konzept-rechte-audit-1222 @ 6497488dc34		compte 4. « Im Team zeigen » (AU-8.9) : écrit pour l'ancienne ville seulement (6497488dc34), absent de la nouvelle page. À refaire dans la page.
 fiche	planspiel-tempo-1222	À REPRENDRE	22.12. 14:37	c2/planspiel-tempo-1222 @ 5abc9dc98a6		compte 4. « Zeit und Tempo » (G.4, G.6, AU-3b.4) : écrit pour l'ancienne ville seulement (5abc9dc98a6). À comparer avec la nouvelle page, puis porter ce qui manque.
 fiche	fix-frist-kunde-1222	À REPRENDRE	22.12. 14:27	c2/plan-einstellen-p3-1222 @ 0ae95acc12a		compte 4 (plus aucun travail neuf au compte 2, ordre du Chef 18:04). AU-9.6 : une Frist pour tout un client ; serveur et calcul écrits (0ae95acc12a), le geste manque dans la nouvelle page.
@@ -223,11 +240,11 @@ fiche	lohn-urlaub-mindest-teilzeit	ABANDONNÉ	14.11. 13:14	m3/n450-ancrage-c10-1
 fiche	lohn-urlaub-standard-parameter	REMPLACÉ	17.11. 00:43	m3/t44-p1-p54c-1116 @ 9e449f6a4c4		Mêmes réglages Vollzeit et Teilzeit : lohn/einstellungen/katalog.js:108-109 et src/lib/urlaubRegel.js (P54 d1, qui dit remplacer P54c), clé lohn:urlaub_regel, allumée en prod.
 fiche	planung-woche-archivieren	ABANDONNÉ	13.11. 09:10	m5/t44-noms-1-1115 @ 4cafdeba4dd		Retiré sur ordre du propriétaire le 15.11 : la migration 20261115100000 (posée en prod) supprime plan_woche_archivieren. Clé « aus » en prod et verrouillée dans src/lib/gesperrteSchalter.js:19.
 fiche	planung-woche-archiviert-schreibschutz	ABANDONNÉ	12.11. 10:12	m5/t44-noms-1-1115 @ 4cafdeba4dd		La garde (431170) est retirée de plan_woche_schreiben par la migration 20261115100000, posée en prod : ordre du propriétaire du 15.11. Sans archivage de semaine, plus d'objet.
-fiche	ma-meine-dokumente-profil	À POSER	14.11. 22:37	m5/t41-p57b-1114 @ ab5509ae584		Seul reste : un compte sans Akte. Repris dans c2/rattrapage-1223 @ ccd724c11ad, clé ma:profil_ohne_akte_1223 à allumer.
+fiche	ma-meine-dokumente-profil	POSÉE	14.11. 22:37	m5/t41-p57b-1114 @ ab5509ae584		Clé ma:profil_ohne_akte_1223 = an en production (24.12.).
 fiche	verwaltung-schulung-datum-und-avisfolge	REMPLACÉ	14.11. 21:46	m5/t41-vw06-1114 @ bcf7430a3aa		Date : verwaltung/schulungDatumPflicht.js et logic.js:696, clé verwaltung:schulung_datum_pflicht, allumée en prod. Ordre des mots : VerwaltungBereich.jsx:1721, avis dit après le succès, sans clé.
 fiche	plan-nicht-gesendet-signal	REMPLACÉ	14.11. 21:00	m5/t41-plan-b-1114-r @ b37b381497a		Signal du haut et dépliant qui s'ouvre seul : einsatzsteuerung/components/PlanSendenKnopf.jsx:55-73 et 135, clé plan:nicht_gesendet_hinweis, allumée en prod.
 fiche	fuhrpark-tuev-neu-ruf	REMPLACÉ	14.11. 19:06	m5/t42-c6a-1114 @ da88dadba97		L'envoi du nouveau TÜV porte sa clef (véhicule, date, jour) : fuhrpark/tuevNeu.js:49 et ereignisIdempotentSchalter.js, clé fuhrpark:ereignis_idempotent, allumée en prod.
-fiche	chat-ma-todo-rueckgabe-nachweise-sakra	À POSER	14.11. 19:23	m4/t42-p106-1114 @ e37822eac12		Seul reste : la phrase du Sakra-Kanal sur l'écran d'aujourd'hui. Repris dans c2/rattrapage-1223 @ 6b097bb1845 (texte, sans clé).
+fiche	chat-ma-todo-rueckgabe-nachweise-sakra	POSÉE	14.11. 19:23	m4/t42-p106-1114 @ e37822eac12		Texte par c2/rattrapage-1223, ancêtre de la production (vérifié le 24.12.).
 fiche	mae-client	REMPLACÉ	14.11. 17:30	m5/t40-mae-client-1114 @ 123125dc790		Même clé mae:client, dans la tête et allumée en prod : bestaetigung/maeClient.js, hooks.js:57, 117 et 143, MaPlan.jsx:206, planSenden.js:364 et 872, App.jsx:7237, 12830 et 19580.
 fiche	statistik-st25-personalbuch	MESURE	14.11. 17:09	m5/t42-st25-1114 @ c4d152c9cb6		La fiche dit elle-même « KEIN Schalter » : un inventaire et un banc témoin, aucun code. Les sources citées sont bien lues dans la tête : statistik/sammler.js:809 et hooks.js:193.
 fiche	smart-fuer-dich-einmal	REMPLACÉ	14.11. 16:39	m5/t42-sm14-1114 @ 984dc99181b		Corrigé sans clé : LageMitarbeiter.jsx:165-168 ne dit plus « Für dich ». L'écran actuel, ma-design/MaHeute.jsx:480, n'affiche ce titre qu'une fois et ne monte pas MaFuerDich.
@@ -258,45 +275,43 @@ fiche	f1e	CHEF	29.10. 14:56	fix/verlauf-trocken-distinct @ 806cbe16773		Lecture 
 fiche	notif	REMPLACÉ	29.10. 15:00	fix/verlauf-trocken-distinct @ 806cbe16773		Bascule déjà faite en prod : notifications = tables et notifications:kv = aus. Reste kollision_spur, simple compteur sans effet pour l'utilisateur, absent du relevé des clés (il vit dans une autre ligne d'app_config).
 fiche	verlauf	REMPLACÉ	29.10. 15:16	fix/verlauf-trocken-distinct @ 806cbe16773		Bascule déjà faite en prod : read_from.verlauf = tables et verlauf:kv = aus ; code dans src/lib/verlauf.js et verlaufTabelle.js. La fiche n'était que le mode d'emploi.
 migration	20261219506321_n3_prognose_ist_ist_felder.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225 (h90) dit la version en prod, compte2/PROMPT-REPRISE-COORD2.md l.145 la dit posée en staging ; la pose en prod n'est écrite nulle part mot pour mot. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261221090000_klassen_nachtrag_1219.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1184. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261221900000_planspiel_eingestellt_real.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1179 ; planspiel:eingestellt_real_1221 = an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261221950000_autonomie_ohne_deckel_1221.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1170 (même SQL, autre numéro) ; fix:autonomie_ohne_deckel_1221 = an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261222100000_perf_zwilling_satz_1221.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1201 ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261222110000_perf_netz_wort_memo_1221.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1209 ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261222120000_perf_autopilot_heute_1221.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte2/PROMPT-REPRISE-COORD2.md l.145 ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261222122000_perf_zwilling_regler_lesen_1222.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225, « staging puis prod » ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
-migration	20261222123000_perf_plan_wochen_lesen_1222.sql	POSÉE				Posée à la main, sans ligne dans schema_migrations : compte3/ORDRES-C3.md l.1225, « staging puis prod » ; clé an. Je n'ai pas lu la base : COORD2 confirme et inscrit le numéro.
 migration	20261223030000_v2_erinnerungen_zurueckgezogen_1223.sql	REMPLACÉ				« N'est jamais à poser : la fonction existe déjà sous une autre forme » (AFFECTATION-1223.md l.73).
-migration	20261223500000_ln_fehlt_falsche_schliessen_1224.sql	POSÉE	24.12. 02:16	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223540300_lesejournal_nacht_aus_1224.sql	POSÉE	24.12. 02:53	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223540400_rechte_baustelle_spur_direkt_1224.sql	POSÉE	24.12. 02:53	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223640000_ma_schichten_index_1223.sql	POSÉE	23.12. 13:51	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223641000_ma_plan_sicht_vorfilter_1223.sql	POSÉE	23.12. 13:51	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223647000_waisen_nur_neues_1223.sql	POSÉE	23.12. 14:55	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223648000_waechter_rechnung_gemerkt_1223.sql	POSÉE	23.12. 16:22	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223649000_plan_fakten_gemerkt_1223.sql	POSÉE	23.12. 17:14	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223652000_schutz_karte_gemerkt_1223.sql	POSÉE	23.12. 17:14	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223653000_heure_pleine_1223.sql	POSÉE	23.12. 17:59	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223665000_fassung_platz_rollen_einmal_1224.sql	POSÉE	24.12. 02:53	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223676000_autonomie_ohne_deckel_einmal_1223.sql	POSÉE	24.12. 02:53	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223677000_zwilling_tag_vorbei_1224.sql	POSÉE	24.12. 02:49	c4/h98-ma-sachen-1224 @ 6233dcfbf68		
-migration	20261223678000_fix_403_zwei_lesungen_1224.sql	EN COURS	24.12. 03:07	c4/rouges-p1-1223 @ cc7adda0c55		
-migration	20261223307000_josan_vertretung_gedeckt_1223.sql	EN COURS	23.12. 22:31	c4/rouges-56-1224 @ 252a83ac0e6		
-migration	20261223530000_glocke_ohne_konto_vertretung_1223.sql	EN COURS	23.12. 20:16	c4/rouges-56-1224 @ 252a83ac0e6		
-migration	20261223635000_unterkunft_storno_rest_1223.sql	EN COURS	23.12. 18:10	c4/rouges-56-1224 @ 252a83ac0e6		
-migration	20261223520400_verlauf_lohnsaetze_1223.sql	EN COURS	23.12. 18:48	c4/smart-josan-fragen-1223 @ c2126a22656		
-migration	20261223652000_jumeau_katalog_vertragsdaten_1223.sql	POSÉE	23.12. 19:52	c4/smart-josan-fragen-1223 @ c2126a22656		
-migration	20261223666000_zwilling_403_wieder_leer_1224.sql	EN COURS	24.12. 02:59	c4/srv2-platz-1224 @ 4d3569a636d		
-migration	20261223674000_verwaltung_typ_name_medizin_1223.sql	EN COURS	24.12. 00:02	c4/h98-zurueck-1224 @ 4991dd205b3		
-migration	20261223540100_a5_planspiel_personalkosten_summe_1223.sql	EN COURS	23.12. 21:56	c4/k11-rechnen-schnell-1223 @ f242da73f32		
+migration	20261223500000_ln_fehlt_falsche_schliessen_1224.sql	POSÉE	24.12. 02:16	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223540300_lesejournal_nacht_aus_1224.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223540400_rechte_baustelle_spur_direkt_1224.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223640000_ma_schichten_index_1223.sql	POSÉE	23.12. 13:51	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223641000_ma_plan_sicht_vorfilter_1223.sql	POSÉE	23.12. 13:51	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223647000_waisen_nur_neues_1223.sql	POSÉE	23.12. 14:55	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223648000_waechter_rechnung_gemerkt_1223.sql	POSÉE	23.12. 16:22	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223649000_plan_fakten_gemerkt_1223.sql	POSÉE	23.12. 17:14	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223652000_schutz_karte_gemerkt_1223.sql	POSÉE	23.12. 17:14	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223653000_heure_pleine_1223.sql	POSÉE	23.12. 17:59	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223665000_fassung_platz_rollen_einmal_1224.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223667000_planspiel_buendel_teile_1224.sql	EN COURS	24.12. 03:49	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223668000_vertretungsplan_ein_gang_1224.sql	EN COURS	24.12. 03:49	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223669000_autonomie_verlauf_nur_gemessene_1224.sql	EN COURS	24.12. 03:49	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223676000_autonomie_ohne_deckel_einmal_1223.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223677000_zwilling_tag_vorbei_1224.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		
+migration	20261223678000_fix_403_zwei_lesungen_1224.sql	POSÉE	24.12. 03:07	c4/h98-erste-oeffnung-1224 @ 19c1e8a1756		Les deux bases, 24.12. 03:39 et 03:40 ; un Mitarbeiter reçoit la forme vide au lieu de 42501, cinq profils du bureau : réponse identique.
+migration	20261223679000_zwilling_tag_vorbei_nachholen_1224.sql	POSÉE	24.12. 03:13	c4/h98-adress-name-1224 @ 1f9a7e1f740		
+migration	20261224000100_adressen_server_1224.sql	EN COURS	24.12. 03:43	c4/h98-adress-name-1224 @ 1f9a7e1f740		
+migration	20261223561000_plan_da_1224.sql	EN COURS	24.12. 03:46	c4/h98-ma-gelesen-1224 @ 171c7bcc1c3		
+migration	20261223307000_josan_vertretung_gedeckt_1223.sql	EN COURS	23.12. 22:31	c4/next-tout-1223 @ dfdd284a4a0		
+migration	20261223530000_glocke_ohne_konto_vertretung_1223.sql	EN COURS	23.12. 20:16	c4/next-tout-1223 @ dfdd284a4a0		
+migration	20261223635000_unterkunft_storno_rest_1223.sql	EN COURS	23.12. 18:10	c4/next-tout-1223 @ dfdd284a4a0		
+migration	20261223308000_josan_ruf_1223.sql	EN COURS	24.12. 03:38	c4/h98-josan-ja-1224 @ 9bf1708f7fc		
+migration	20261223520400_verlauf_lohnsaetze_1223.sql	CHEF	23.12. 18:48	c4/smart-josan-fragen-1223 @ ec1c85bc348		Change qui voit quoi. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Pas posée, rien à demander.
+migration	20261223652000_jumeau_katalog_vertragsdaten_1223.sql	POSÉE	23.12. 19:52	c4/smart-josan-fragen-1223 @ ec1c85bc348		
+migration	20261223674000_verwaltung_typ_name_medizin_1223.sql	ABANDONNÉ	24.12. 00:02	c4/h98-zurueck-1224 @ 4991dd205b3		Changeait un droit d'accès. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Ne pas poser.
+migration	20261223540100_a5_planspiel_personalkosten_summe_1223.sql	CHEF	23.12. 21:56	c4/k11-rechnen-schnell-1223 @ f242da73f32		Change qui voit la somme des salaires. Le Chef, 23.12. 20:21 : les droits restent comme ils sont. Pas posée, rien à demander.
 migration	20261223150700_sakra_recht_1223.sql	CHEF	23.12. 18:13	c4/srv2-dateien-zeiger-1223 @ 4db4ce33b8c		Refusé par le Chef le 23.12.2026 à 20:27 : le Sakra ne doit plus avoir le droit de corriger son Leistungsnachweis. Ne jamais poser. Droit retiré de la préproduction, jamais posé en production.
 migration	20261223637000_dateien_zeiger_1223.sql	EN COURS	24.12. 02:02	c4/srv2-dateien-zeiger-1223 @ 4db4ce33b8c		
 migration	20261223664000_dateien_kopie_konto_1223.sql	EN COURS	24.12. 02:02	c4/srv2-dateien-zeiger-1223 @ 4db4ce33b8c		
-migration	20261223550000_a6_personalkosten_abgeschlossene_monate_1223.sql	EN COURS	24.12. 00:14	c4/personalkosten-monate-1223 @ ef5bead0580		
-migration	20261223160000_planspiel_rechte_1223.sql	EN COURS	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		
-migration	20261223160100_planspiel_freigabe_1223.sql	EN COURS	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		
-migration	20261223160200_planspiel_stopp_saetze_1223.sql	EN COURS	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		
-migration	20261223630000_schritt_aufgaben_einmal_1223.sql	EN COURS	23.12. 12:43	c4/app-a1-union-1223 @ da40eef3c23		
+migration	20261223550000_a6_personalkosten_abgeschlossene_monate_1223.sql	CHEF	24.12. 00:14	c4/personalkosten-monate-1223 @ ef5bead0580		Suite de 540100, même raison. Pas posée, rien à demander.
+migration	20261223160000_planspiel_rechte_1223.sql	REMPLACÉ	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		Par 20261223661000, posée. Encore inscrite en préproduction.
+migration	20261223160100_planspiel_freigabe_1223.sql	REMPLACÉ	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		Par 20261223661100, posée. Encore inscrite en préproduction.
+migration	20261223160200_planspiel_stopp_saetze_1223.sql	REMPLACÉ	23.12. 18:13	c4/k11-qm-schnell-1223 @ 8e4817601a6		Par 20261223661200, posée. Encore inscrite en préproduction.
+migration	20261223630000_schritt_aufgaben_einmal_1223.sql	REMPLACÉ	23.12. 12:43	c4/app-a1-union-1223 @ da40eef3c23		Par 20261223643000, posée (COORD2, 23.12.). Ne pas poser.
 migration	20261223646000_dokumente_koepfe_nur_geaenderte_1223.sql	POSÉE	23.12. 14:16	c2/dokumente-schreiben-1223 @ 1bf2e7dc95c		
 migration	20261223644000_index_doppelt_weg_1223.sql	POSÉE	23.12. 13:56	c2/index-doppelt-1223 @ 07ce2752562		
 migration	20261222126000_konzept_auftrag_daten_1222.sql	REMPLACÉ	22.12. 14:38	c2/ps-konzept-daten-stadt-1222 @ ab884546cf6		Même migration sous le numéro 20261223180000_konzept_auftrag_daten_1222.sql, dans la tête.
@@ -422,10 +437,7 @@ clé	sicherung:ohne_dateien_1223	À POSER				Code et fiche en production avec h9
 clé	v2:schreib_quittung	MESURE				Pas une clé de la carte : surcharge de l'appareil (lib/storage.js l.2704).
 clé	plan:treffpunkt_nur_uk_kraft	ÉTEINTE EXPRÈS				Verrouillée (src/lib/gesperrteSchalter.js) : retirerait à la Einsatzleitung le droit de changer le Treffpunkt.
 clé	v2:schalter_gemerkt	MESURE				Pas une clé : nom de la mémoire des interrupteurs sur l'appareil.
-clé	antraege:ersatz_oben_1223	SANS DÉCISION				absente de la carte
-clé	baustelle:karte_1223	SANS DÉCISION				absente de la carte
 clé	gf:profil_v2	ÉTEINTE EXPRÈS				Verrouillée (gesperrteSchalter.js) : changerait le menu et le profil de la Geschäftsführung.
-clé	koordination:wiederkehr_melden_1223	SANS DÉCISION				absente de la carte
 clé	autopilot:geld_1214	ÉTEINTE EXPRÈS				« aus » exprès depuis l'incident Lexoffice du 14.12. ; seul le Chef rallume (ORGANISATION-ZERO-OUBLI §4). On verrait des propositions d'écritures d'argent.
 clé	lohn:vertrag_anteilig_1223	SANS DÉCISION				absente de la carte
 clé	ma.heute	MESURE				Pas une clé : réglage de CET appareil (localStorage, « alt » = repli de l'écran Heute), src/modules/diagnose/sammler.js l.65.
@@ -447,12 +459,15 @@ annonce	c4/app-a1-h98-1223	À POSER		c4/app-a1-h98-1223 @ 10df6e3602f		compte 4 
 annonce	c4/app-a1-union-1223	À POSER		c4/app-a1-union-1223 @ da40eef3c23		compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.
 annonce	c4/app-gesamt-1223	À POSER		c4/app-gesamt-1223 @ 0fb83a07858		Le sha annoncé est dans h98 (ancêtre vérifié par git). Ce que la branche a reçu depuis suit à la version d'après.
 annonce	c4/app-a4-ressourcen-1223	À POSER		c4/app-a4-ressourcen-1223 @ 8fd04c0f34c		Compte 4 : d6ae7584831, lots 1 à 4, clé ressourcen:zuweisen_ab_heute_1223 ; entre quand COORD4 dit BON.
-annonce	c2/index-doppelt-1223	À POSER		c2/index-doppelt-1223 @ 07ce2752562		Serveur seul : 07ce2752562, index en double (prets/C2-VITESSE-SERVEUR-4.md).
+annonce	c4/oeffnen-schreibt-1224	SANS DÉCISION		c4/oeffnen-schreibt-1224 @ 90ed6f06a2f		annoncé prêt dans planspiel-direkt-1223/prets/A4-RESSOURCEN.md
+annonce	c4/rouges-drei-1224	SANS DÉCISION		c4/rouges-drei-1224 @ 88e139d1dc6		annoncé prêt dans planspiel-direkt-1223/prets/A4-RESSOURCEN.md
+annonce	c2/index-doppelt-1223	POSÉE		c2/index-doppelt-1223 @ 07ce2752562		20261223644000 dans les deux bases : 0 des douze index en double reste (lu le 24.12. à 03:42).
 annonce	c4/h96c-wirtschaft-1223	REMPLACÉ		c4/h96c-wirtschaft-1223 @ 3e8b3f59d59		Mêmes 2 patchs que la tête (git cherry : « - »).
 annonce	c4/h96b-wirtschaft-1223	REMPLACÉ		c4/h96b-wirtschaft-1223 @ 7146610207c		Même patch que la tête (git cherry : « - »), réuni par 3453befdbc1.
 annonce	c4/wirtschaft-frisch-1223	REMPLACÉ		c4/wirtschaft-frisch-1223 @ 808d9a8a658		Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont
 annonce	c4/wirtschaft-fix1-1222	REMPLACÉ		c4/wirtschaft-fix1-1222 @ 927db7f511e		Refait par c4/h96c-wirtschaft-1223 et c4/wenn-frisch-h96-1223, comptés « aucune ligne ne manque » dans cet inventaire ; les Finanzen nommées y sont
-annonce	c4/fix-plan-cursor-1223	À POSER		c4/fix-plan-cursor-1223 @ 422f38bea37		C2-REGISTRE, fait : Perte de données : un curseur posé sans rien taper effaçait ce qu'un collègue venait d'écrire. Repris dans c2/rattrapage-1223 @ 6a82c989a78, clé fix:feld_cursor_1223, décidée oui (DECISIONS-1223)
+annonce	c4/h98-listen-1224	SANS DÉCISION		c4/h98-listen-1224 @ deb58c3c22d		annoncé prêt dans planspiel-direkt-1223/prets/CSS-BUERO.md
+annonce	c4/fix-plan-cursor-1223	POSÉE		c4/fix-plan-cursor-1223 @ 422f38bea37		Par c2/rattrapage-1223, en production ; clé fix:feld_cursor_1223 = an.
 annonce	c4/direkt-k5-eilig-1223	REMPLACÉ		c4/direkt-k5-eilig-1223 @ a7628f656f8		En production sous sa forme h96, 05530410f79 ; eilig est dans lauf.js l.160 et quellen.js l.59
 annonce	c4/direkt-stopp-1223	REMPLACÉ		c4/direkt-stopp-1223 @ 23f80ebb3c3		Le Stopp en production est a8aa3b917ed, plus récent ; seule une phrase a changé
 annonce	c4/direkt-rueckkehr-h96plus-1223	REMPLACÉ		c4/direkt-rueckkehr-h96plus-1223 @ a7be761a7ae		Sa correction est b3124010c52, dans h97 ; son Stopp est a8aa3b917ed, en production, clé éteinte
@@ -464,7 +479,9 @@ annonce	c4/ma-sachen-fenster-1223	SANS DÉCISION		c4/ma-sachen-fenster-1223 @ c6
 annonce	c4/z1-entscheidet-1223	À POSER		c4/z1-entscheidet-1223 @ 1fc809d9af8		Compte 4 : l'app lit darf_entscheiden ; avant la clé zwilling:ja_nur_zustaendige_1223.
 annonce	c4/z1-info-1223	À POSER		c4/z1-info-1223 @ 27442d4def5		compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.
 annonce	c4/z1-rechte-1223	À POSER		c4/z1-rechte-1223 @ 3500d32d183		compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.
+annonce	c4/tempo-h98-1224	SANS DÉCISION		c4/tempo-h98-1224 @ f62ea4f9e0a		annoncé prêt dans planspiel-direkt-1223/prets/Z4-APP-START.md
 annonce	c4/app-start-tete-1223	À POSER		c4/app-start-tete-1223 @ 107bfbcb501		Le sha annoncé est dans h98 (ancêtre vérifié par git). Ce que la branche a reçu depuis suit à la version d'après.
+annonce	c4/zwilling-lohn-1223	SANS DÉCISION		c4/zwilling-lohn-1223 @ 83b5ef33cf5		annoncé prêt dans planspiel-direkt-1223/prets/Z4-LOHN.md
 annonce	c3/experte-codes-1219	REMPLACÉ		c3/experte-codes-1219 @ 530547d56f5		Par concept:v2_lage_komplett_1219 et concept:v2_ohne_id_null_1219, allumées (LageKomplett.jsx, V2LageVoll.jsx). destinations.tsv l.366, bancs 41/41.
 annonce	c3/croisement-r48-team-1219	REMPLACÉ		c3/croisement-r48-team-1219 @ 2a5dd0e412d		Ses 2 clés sont dans v2/pilot/plan.js de la tête (refait par croisement-r48-team-v2). MESSAGES-C3.md l.1063 et 1212.
 annonce	c3/app-stand-relais-1220	ABANDONNÉ		c3/app-stand-relais-1220 @ 9800a4f7a8f		Mesuré le 20.12. : aucun gain (2,5–3,1 s sans, 2,5–3,5 s avec, un seul réveil). controle/destinations.tsv l.290, MESSAGES-C3.md l.4644.

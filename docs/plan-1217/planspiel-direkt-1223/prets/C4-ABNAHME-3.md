@@ -902,3 +902,18 @@ Neuf lignes vraiment écrites par l'app d'avant, données inventées.
 - Un cas encore vrai revient quand un poste du bureau rouvre l'app : 2 sur 2, sans la phrase « Der Tag ist vorbei ».
 - **À savoir** : pflicht_vor_einsatz se ferme après le premier jour, même si la personne travaille aussi le lendemain sans le papier. Le cas manque donc dans la file de la nuit jusqu'à la première ouverture de l'app.
 - Non essayé : material_nicht_bereit et planaenderung (aucun cas dans mon monde), et si la cloche sonne une seconde fois au retour.
+
+## 24.12.2026 · Wochenplan de Z0 (baafecc3901), essayé dans c4/h98-naechste-1224 @ ee74bfef6aa : BON
+- **Konflikte, KW 52** : Projektmanager, LNB, Material, Unterkunft, Kraftstoff, Fuhrpark, Statistiker : 51 avant, **8 maintenant**, comme la Geschäftsführung et la Verwaltung. Une phrase le dit : « Pflichtnachweise: für dein Profil nicht lesbar ».
+- **Un papier vraiment abgelaufen compte encore.** Deux SiPo-Scheine abgelaufen de plus : 8 → 17 chez Geschäftsführung, Material, LNB et Einsatzleitung. Un papier médical abgelaufen de plus : 22 chez la Geschäftsführung, 22 chez l'Einsatzleitung (écrit seulement « Pflichtnachweis »), toujours 17 et la phrase chez Material et LNB.
+- **La porte refuse toujours sans réponse.** Einsatzleitung, serveur sans réponse, « Tag duplizieren » Freitag → Samstag : les trois personnes refusées, « Pflichtnachweis (Prüfung nicht möglich) », aucune écrite. Le plan dit « Pflichtnachweise: nicht gelesen » et garde 8 Konflikte. Avec réponse : deux personnes passent, celle qui est krank est refusée.
+- **Aucun mot Bahnarzt / Psycho** à l'écran du Wochenplan ni dans les réponses du serveur, pour les huit profils sans ce droit, avant comme après.
+- **Aucun droit changé** par les deux commits de Z0 : ils ne touchent aucune migration (lu dans le diff).
+- **Plansperre je Funktion** : le QM voit les mêmes nombres que la Geschäftsführung (200 HELFER 2, 250 BAE 2, 300 SAS 3 …), avec « Pflichtuntersuchung » à la place du nom.
+- Non essayé : les autres écrans touchés (Radar der Verwaltung, « gesperrt für », Frage an Josan, tuile Koordination), et le téléphone.
+
+## 24.12.2026 · migration 20261223679000 (P1, 0eac29a1071) : BON
+- Première version de 677000 posée, une nuit jouée : 10 cas fermés, dont 8 « Pflicht vor Einsatz ». La migration en rouvre **4 : exactement ceux dont la personne est encore au plan**, identiques à avant la nuit. Les 4 personnes sans plan restent fermées, les 2 fahrzeug_bedarf aussi.
+- Un cas fermé à la main et un fermé par l'app, tous deux avec une personne au plan : restent fermés. Aucune cloche de plus. Sa requête avait annoncé 4, puis 0. Rejouée : rien ne bouge. Nuit suivante : rien. La Verwaltung ouvre l'app : les 4 restent ouverts.
+- Six des huit cas sont des copies inventées d'un vrai cas de l'app. Retour (inverse) : non essayé par moi ; il ne fait rien, c'est voulu et écrit dedans.
+- Ma remarque sur 677000 (cas fermé après le premier jour) est donc réglée.
