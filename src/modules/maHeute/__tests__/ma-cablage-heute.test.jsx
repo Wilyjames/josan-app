@@ -7,6 +7,7 @@
 //  rien de plus large que 320 px ; ⑧ l'hôte passe les portes (App.jsx L19962).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { alsBerlin } from "../../../lib/dates.js";   // alsBerlin : l'heure écrite ici est celle de Berlin (h125), quelle que soit l'horloge de la machine
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { neuInTeamGemischt, heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, aufgabenGruppieren, aufgabenRing, verfuegbarkeitOffen, fgOffen, neuInTeam, kopfDatum, teamUngelesenSumme } from "../logic.js";
@@ -20,30 +21,30 @@ const zelle = (name, funktion) => ({ perDay: [{ gemeldet: name, funktion }, {}, 
 const DATA = { stammdaten: { mitarbeiter: [] }, weeks: [{ tag: "KW46", monday: MO, blocks: [{
   titles: ["BS-014", "", "", "", "", "", ""], days: [{ uhrzeit: "07:00-16:00", tp: "Parkplatz Ladestraße" }, {}, {}, {}, {}, {}, {}],
   pers: [zelle("Erika Muster", "150"), zelle("Max Probe", "100"), zelle("Sakra Eins", "SAKRA")] }] }] };
-const JETZT = new Date("2026-11-09T11:30:00");
+const JETZT = alsBerlin(new Date("2026-11-09T11:30:00"));
 
 describe("Heute · logique", () => {
   it("① la Schicht du jour, l'équipe et la clé du check-in", () => {
     const [s] = heuteSchichten(DATA, "Erika Muster", "ma-1", JETZT);
     expect(s).toMatchObject({ baustelle: "BS-014", von: "07:00", bis: "16:00", ref: "KW46:0:0:ma-1" });
     expect(s.team.map((t) => t.name)).toEqual(["Max Probe", "Sakra Eins"]);
-    expect(heuteSchichten(DATA, "Erika Muster", "ma-1", new Date("2026-11-10T08:00:00"))).toEqual([]);
+    expect(heuteSchichten(DATA, "Erika Muster", "ma-1", alsBerlin(new Date("2026-11-10T08:00:00")))).toEqual([]);
   });
   it("② phase : vor, läuft (avec %), nach", () => {
     const [s] = heuteSchichten(DATA, "Erika Muster", "ma-1", JETZT);
-    expect(schichtPhase(s, new Date("2026-11-09T06:00:00")).phase).toBe("vor");
+    expect(schichtPhase(s, alsBerlin(new Date("2026-11-09T06:00:00"))).phase).toBe("vor");
     expect(schichtPhase(s, JETZT)).toMatchObject({ phase: "laeuft", prozent: 50 });
-    expect(schichtPhase(s, new Date("2026-11-09T17:00:00")).phase).toBe("nach");
+    expect(schichtPhase(s, alsBerlin(new Date("2026-11-09T17:00:00"))).phase).toBe("nach");
   });
   it("② plusieurs Schichten le même jour : le héros prend celle qui läuft, sinon la prochaine, sinon la dernière", () => {
     const A = { id: "a", von: "06:00", bis: "10:00", dd: new Date() }, B = { id: "b", von: "12:00", bis: "16:00", dd: new Date() }, C = { id: "c", von: "18:00", bis: "22:00", dd: new Date() };
-    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T13:00:00")).id).toBe("b");
-    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T11:00:00")).id).toBe("b");
-    expect(heuteHauptSchicht([A, B, C], new Date("2026-11-09T23:00:00")).id).toBe("c");
+    expect(heuteHauptSchicht([A, B, C], alsBerlin(new Date("2026-11-09T13:00:00"))).id).toBe("b");
+    expect(heuteHauptSchicht([A, B, C], alsBerlin(new Date("2026-11-09T11:00:00"))).id).toBe("b");
+    expect(heuteHauptSchicht([A, B, C], alsBerlin(new Date("2026-11-09T23:00:00"))).id).toBe("c");
     expect(heuteHauptSchicht([], new Date())).toBe(null);
   });
   it("③ la semaine va du lundi au dimanche, même un jeudi", () => {
-    const w = wocheMoSo(DATA, "Erika Muster", new Date("2026-11-12T09:00:00"));
+    const w = wocheMoSo(DATA, "Erika Muster", alsBerlin(new Date("2026-11-12T09:00:00")));
     expect(w.map((t) => t.kurz)).toEqual(["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]);
     expect(w[0]).toMatchObject({ tag: MO, heute: false });
     expect(w[0].schichten[0].baustelle).toBe("BS-014");

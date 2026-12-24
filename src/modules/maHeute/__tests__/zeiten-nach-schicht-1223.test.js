@@ -3,9 +3,10 @@ import { readFileSync } from "node:fs";
 import { zeitenAufgaben, zeitenNachSchichtAn, ZEITEN_NACH_SCHICHT } from "../zeitenNachSchicht1223.js";
 import { maKette } from "../maKette.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { alsBerlin } from "../../../lib/dates.js";   // alsBerlin : l'heure écrite ici est celle de Berlin (h125), quelle que soit l'horloge de la machine
 
 const s = { id: "w_0_3_3", dd: new Date(2026, 11, 24), von: "07:00", bis: "15:00", baustelle: "Musterstadt Gbf" };
-const um = (h, m = 0) => new Date(2026, 11, 24, h, m);
+const um = (h, m = 0) => alsBerlin(new Date(2026, 11, 24, h, m));
 
 describe("ma:zeiten_nach_schicht_1223", () => {
   afterEach(() => schalterLeserSetzen(null));
