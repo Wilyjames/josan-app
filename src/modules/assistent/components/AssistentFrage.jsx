@@ -69,8 +69,9 @@ import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11
 import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, kurzGesagt, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
-import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
+import { dikatErlaubt, dikatErlauben,
   vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
+import { diktierenWahl, dikatVerfuegbarWahl } from "../stimmeGeraet.js";
 
 
 // Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
@@ -448,7 +449,7 @@ export default function AssistentFrage({
   }, [faden.length, gross, fragen]);
 
   const kannLesen = vorlesenVerfuegbar() === true;
-  const kannDiktieren = dikatVerfuegbar() === true;
+  const kannDiktieren = dikatVerfuegbarWahl() === true;
 
   const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null, befehlStatt = null, vorbereitung = null, entwurfId = null, wortlaut = false, gesprochen = false, tiefe = 0 } = {}) => { if (gesprochen) sprichDann.current = { vor: zaehler.current }; else if (!ersetzt && !tiefe) sprichDann.current = null;   // Z1 josan:voll_handeln_1213 : `befehlStatt` = le befehl d'un geste de Josan voll, posé tel quel (attend « Ja »)
     const q = String(frage == null ? text : frage).trim();
@@ -636,8 +637,9 @@ export default function AssistentFrage({
     setStimmFehler(null);
     setStimmCode(null);
     setHoert(true);
-    diktat.current = diktieren({
+    diktat.current = diktierenWahl({   // 24.12. : unter josan:stimme_geraet_1224 der Motor auf dem Gerät ; AUS = diktieren, wie vorher
       sprache, speicher: sp,
+      onZustand: (z, mehr) => { if (z === "laedt") setText(`Sprache wird geladen … ${Math.round(((mehr && mehr.anteil) || 0) * 100)} %`); else if (z === "hoert") setText(""); },
       onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2, { gesprochen: kontoHandelnAn() }); },
       onEnde: (grund) => {
         setHoert(false); diktat.current = null;

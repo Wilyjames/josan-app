@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { FRAGEN } from "../../../lib/assistent/faktenraum.js";
 import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { dikatVerfuegbar } from "../stimme.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
+import { dikatVerfuegbarWahl } from "../stimmeGeraet.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
 
 let LADUNG = null;
 /** Le vrai composant (une seule ladung partagée). */
@@ -60,7 +60,7 @@ export default function AssistentFrageSpaet(props) {
     nachher.current = { fokus: !!f || nachher.current.fokus, auswahl: f ? [f.selectionStart, f.selectionEnd] : nachher.current.auswahl, tat: tat || nachher.current.tat };
     wecken();
   };
-  const kannDiktieren = dikatVerfuegbar() === true;
+  const kannDiktieren = dikatVerfuegbarWahl() === true;
   return (
     <section className="card ja" data-anker="assistent.feld"
       data-ap-spaet={schalterAn("josan:assistent_premium_1213") ? (geweckt ? "laedt" : "ruhe") : undefined} onPointerEnter={wecken} onFocus={(ev) => merke(ev)}>
