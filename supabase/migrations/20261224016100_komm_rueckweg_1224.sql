@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224014900_komm_rueckweg_1224 · JUMEAU-2 (24.12.2026, COORD : « écris le Rückgängig dans la porte de chaque geste »).
+-- 20261224016100_komm_rueckweg_1224 · JUMEAU-2 (24.12.2026, COORD : « écris le Rückgängig dans la porte de chaque geste »).
 -- CONSTAT : neuf gestes du chat d'équipe n'avaient aucun retour au serveur (erledigt markieren, Schulung archivieren, Gruppe verlassen, Umfrage
 --   beenden, Nachricht löschen, Anforderung zurückziehen, Gruppe anlegen) : le Zwilling ne pouvait les faire qu'après un Ja, sans pouvoir défaire.
 -- ICI : une table fermée et trois portes.
@@ -10,7 +10,7 @@
 --     sinon « Inzwischen geändert » (PT409) et rien ne bouge. Une personne retirée d'une Gruppe par un autre n'y revient pas par ici.
 -- Une Anforderung reprise rallume les cloches qu'elle avait éteintes, sans nouveau Push. Une Gruppe créée par erreur se vide seulement si
 -- personne n'y a écrit ; rien n'est effacé.
--- CLÉ : aucune. INVERSE : supabase/rollback/20261224014900_komm_rueckweg_1224_inverse.sql · BANC : src/__tests__/jumeau2-1224/komm-rueckweg-pglite.test.js
+-- CLÉ : aucune. INVERSE : supabase/rollback/20261224016100_komm_rueckweg_1224_inverse.sql · BANC : src/__tests__/jumeau2-1224/komm-rueckweg-pglite.test.js
 -- =============================================================================
 create table if not exists public.komm_rueckweg (
   id        uuid primary key default gen_random_uuid(),
