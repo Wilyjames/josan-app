@@ -2,7 +2,9 @@
 //  PLANSPIEL-FASSUNG, DIRECT (23.12.2026) — die Wache des Autopiloten.
 //  Vertrag, Zeile 36 (Kontrolle 3 der Durchsicht des Chefs), dazu Durchsicht 05, Seite 10:
 //   . das Alter kommt von der wirklichen letzten Lesung, nie von einem Knopf ;
-//   . sind die Daten zu alt, oder fehlt ein Teil, setzt er sich selbst aus ;
+//   . fehlt ein Teil, oder gibt es gar keine gültige Lesung, setzt er sich selbst aus ;
+//   . Anordnung des Chefs, 24.12.2026 (« aucun plafond inventé ») : Das ALTER der Daten hält ihn nicht mehr an, die Grenze von 60 Min. ist weg. Dafür liest er
+//     direkt vor jedem Handeln neu (`vorHandeln`) und handelt nur, wenn diese Lesung wirklich gelungen ist ; sonst setzt er sich aus und sagt, was nicht gelesen wurde ;
 //   . der Grund bleibt, bis die Quelle nachweislich wieder gelesen ist. Eine Antwort ohne gültige Uhrzeit oder ohne Liste der Quellen nimmt nichts weg:
 //     Eine Liste, die nicht da ist, ist nie eine leere Liste ;
 //   . er macht erst weiter, wenn neuere Daten da sind UND danach ein Mensch es erlaubt ; neue Daten allein genügen nie ;
@@ -11,7 +13,7 @@
 //  Die Seite benutzt GENAU diese Datei (seite/autopilot-wache.js wird aus ihr gebaut: scripts/planspiel-direkt-autopilot-1223/seite-bauen.mjs).
 //  `vor` (ms) ist der Vorsprung der Probe-Uhr: Stellt jemand sie weiter, altern die Daten mit.
 // ============================================================
-export const WACHE_REGEL = Object.freeze({ frischMin: 5, veraltetMin: 60, vorausMs: 60000, spurMax: 300 })
+export const WACHE_REGEL = Object.freeze({ frischMin: 5, vorausMs: 60000, spurMax: 300 })
 const istZeit = (x) => typeof x === 'number' && Number.isFinite(x)
 const namen = (l) => [...new Set((Array.isArray(l) ? l : []).map(String))]
 
@@ -50,18 +52,16 @@ export function alterMin(w, jetzt, vor = 0) {
   const ms = jetzt - w.lesung + (vor - w.vor)
   return ms < -w.regel.vorausMs ? null : Math.max(0, Math.floor(ms / 60000))
 }
-/** 'frisch' | 'alternd' | 'veraltet' | 'unbekannt' : dieselben Grenzen wie in der App. */
+/** 'frisch' | 'alternd' | 'unbekannt'. Nur ein Wort für den Schirm: Kein Alter hält ihn an (24.12.). */
 export function frischeVon(w, jetzt, vor = 0) {
   const a = alterMin(w, jetzt, vor)
-  return a == null ? 'unbekannt' : a <= w.regel.frischMin ? 'frisch' : a < w.regel.veraltetMin ? 'alternd' : 'veraltet'
+  return a == null ? 'unbekannt' : a <= w.regel.frischMin ? 'frisch' : 'alternd'
 }
 /** Warum er gerade nichts tun darf ; null = die Daten tragen eine Entscheidung. */
 export function hindernis(w, jetzt, vor = 0) {
   if (w.fehlt.length) return { art: 'luecke', text: `Nicht gelesen: ${w.fehlt.join(', ')}.` }
   const o = offeneQuellen(w); if (o.length) return { art: 'luecke', text: `Noch nicht bestätigt, dass es wieder gelesen ist: ${o.join(', ')}.` }
-  const f = frischeVon(w, jetzt, vor)
-  if (f === 'unbekannt') return { art: 'unbekannt', text: 'Es gibt keine gültige Lesung. Das Alter der Daten ist nicht bekannt.' }
-  if (f === 'veraltet') return { art: 'veraltet', text: `Die Daten sind ${alterMin(w, jetzt, vor)} Min. alt. Erlaubt sind weniger als ${w.regel.veraltetMin} Min.` }
+  if (frischeVon(w, jetzt, vor) === 'unbekannt') return { art: 'unbekannt', text: 'Es gibt keine gültige Lesung. Das Alter der Daten ist nicht bekannt.' }
   return null
 }
 /** Wird die Spur zu lang, gehen zuerst die ältesten Lesungen ; Aussetzungen und Freigaben bleiben. */
@@ -78,13 +78,13 @@ export function wacheNeu({ jetzt, lesung = null, fehlt = [], vor = 0, regel = {}
 export function aussetzen(w, { art, grund, wer = 'Autopilot' }, jetzt) {
   const o = offeneQuellen(w), e = { um: jetzt, was: 'ausgesetzt', art, grund, wer, lesung: w.lesung, ...(o.length ? { quellen: o } : {}) }
   if (!w.laeuft) return art === w.art ? w : spur(w, e)
-  return spur({ ...w, laeuft: false, art, grund, wer, seit: jetzt, lesungBeimStopp: w.lesung }, e)
+  return spur({ ...w, laeuft: false, art, grund, wer, seit: jetzt, lesungBeimStopp: w.lesung, nachStopp: null }, e)
 }
-/** Die Runde der Uhr: Sind die Daten inzwischen zu alt, setzt er sich aus. Sie gibt ihn nie wieder frei. */
+/** Die Runde der Uhr: Fehlt inzwischen etwas, oder gibt es keine gültige Lesung, setzt er sich aus. Sie gibt ihn nie wieder frei. */
 export function pruefen(w, jetzt, vor = 0) {
   if (!w.laeuft) return w
   const h = hindernis(w, jetzt, vor)
-  return h ? aussetzen(w, { art: h.art, grund: h.text.replace('Die Daten sind', 'Die Daten waren') }, jetzt) : w   // Der Grund bleibt stehen, das Alter läuft weiter
+  return h ? aussetzen(w, { art: h.art, grund: h.text }, jetzt) : w
 }
 /**
  * Eine Antwort der App ist angekommen (siehe `werten`). `neuer` = sie ist wirklich jünger als die letzte Lesung ; `belegt` = Quellen, die sie nachweislich wieder gelesen hat ;
@@ -98,7 +98,8 @@ export function lesungAn(w, d, jetzt, vor = 0) {
   if (!ersetzt && a.gut && (a.um != null ? a.um < (w.um ?? w.lesung ?? a.um) : istZeit(w.lesung) && a.gelesen < w.lesung)) return { w, neuer: false, belegt: [], mangel: '' }   // eine überholte Antwort, die spät ankommt
   const neuer = a.gut && (!istZeit(w.lesung) || a.gelesen > w.lesung), fehlt = a.gut ? a.fehlt : namen([...w.fehlt, ...a.fehlt]), anders = fehlt.join('|') !== w.fehlt.join('|')
   const quellen = quellenNach(w, a, jetzt), offen = new Set(offeneQuellen(w)), belegt = quellen.filter((q) => q.da != null && offen.has(q.name)).map(({ name, da }) => ({ name, da }))
-  let n = { ...w, fehlt, quellen, ...(a.gut ? { lesung: a.gelesen, um: a.um ?? w.um, seite: a.seite } : {}), ...(neuer ? { vor } : {}) }
+  const stand = a.um ?? a.gelesen   // steht er wegen einer misslungenen Lesung: Eine vollständige Antwort aus einem Durchgang NACH dem Halt ist der Nachweis
+  let n = { ...w, fehlt, quellen, ...(a.gut ? { lesung: a.gelesen, um: a.um ?? w.um, seite: a.seite } : {}), ...(neuer ? { vor } : {}), ...(!w.laeuft && w.art === 'lesung' && a.gut && !a.fehlt.length && stand > w.seit ? { nachStopp: stand } : {}) }
   /* Lesungen kommen im Takt der Änderungen: Läuft er, steht nur in der Spur, was etwas ändert ; mehrere gleiche hintereinander sind EIN Eintrag (`mal`). */
   if (!w.laeuft || anders || !a.gut) {
     const grund = [a.gut || a.fehlt.length ? '' : a.mangel, fehlt.length ? `Nicht gelesen: ${fehlt.join(', ')}.` : ''].filter(Boolean).join(' ')
@@ -106,6 +107,20 @@ export function lesungAn(w, d, jetzt, vor = 0) {
     n = l && !e.wieder && !l.wieder && l.wer === 'Lesung' && l.was === e.was && l.grund === e.grund ? { ...n, spur: [...n.spur.slice(0, -1), { ...l, ...e, mal: (l.mal || 1) + 1 }] } : spur(n, e)
   }
   return { w: pruefen(n, jetzt, vor), neuer, belegt: belegt.map((q) => q.name), mangel: a.mangel }
+}
+/**
+ * Direkt vor dem Handeln (24.12.): Die App hat eben neu gelesen ; `d` ist ihre Antwort (siehe `werten`), `ab` (ms) der Augenblick, in dem diese Lesung verlangt wurde.
+ * Er handelt nur, wenn die Lesung WIRKLICH gelungen ist: vollständig, nichts fehlt, und sie stammt aus einem Durchgang ab `ab` (nicht die Antwort von vorher).
+ * Sonst setzt er sich aus (`art: 'lesung'`) und sagt, was nicht gelesen wurde. Wie alt die Daten davor waren, spielt keine Rolle.
+ * → { w, darf, text }.
+ */
+export function vorHandeln(w, d, jetzt, { ab = jetzt, vor = 0 } = {}) {
+  const a = werten(d, jetzt, w.regel), r = lesungAn(w, d, jetzt, vor)
+  if (!r.w.laeuft) return { w: r.w, darf: false, text: r.w.grund }   // er steht schon, oder diese Antwort nennt eine Lücke
+  const stand = a.um ?? a.gelesen
+  const grund = !a.gut ? `Vor dem Handeln nicht neu gelesen. ${d == null ? 'Die App hat nicht geantwortet.' : a.mangel}`
+    : !(istZeit(stand) && stand >= ab) ? 'Vor dem Handeln nicht neu gelesen: Die Antwort ist die Lesung von vorher.' : ''
+  return grund ? { w: aussetzen(r.w, { art: 'lesung', grund }, jetzt), darf: false, text: grund } : { w: r.w, darf: true, text: '' }
 }
 /** Ein Mensch gibt ihn frei: { wer, darf }. Beides muss stimmen, die Daten und das Recht ; sonst bleibt er ausgesetzt, und die Ablehnung steht in der Spur. */
 export function freigeben(w, { wer = '', darf = false } = {}, jetzt, vor = 0) {
@@ -116,8 +131,10 @@ export function freigeben(w, { wer = '', darf = false } = {}, jetzt, vor = 0) {
   const h = hindernis(w, jetzt, vor)
   if (h) return nein(h.text + ' Erst neu lesen.')
   // auch wenn die Uhr des Geräts zurückgestellt wurde: Nach zu alten Daten braucht es eine wirklich jüngere Lesung
+  // (`veraltet` : ein Halt von vor dem 24.12., der noch im Speicher der Seite steht)
   if ((w.art === 'veraltet' || w.art === 'unbekannt') && istZeit(w.lesungBeimStopp) && w.lesung <= w.lesungBeimStopp) return nein('Seit der Unterbrechung gibt es keine neuere Lesung. Erst neu lesen.')
-  const n = { ...w, laeuft: true, art: '', grund: '', wer, seit: jetzt, lesungBeimStopp: null, quellen: [] }
+  if (w.art === 'lesung' && !istZeit(w.nachStopp)) return nein('Seit der Unterbrechung ist noch nicht wieder ganz gelesen. Erst neu lesen.')
+  const n = { ...w, laeuft: true, art: '', grund: '', wer, seit: jetzt, lesungBeimStopp: null, nachStopp: null, quellen: [] }
   // der erste Grund und der Nachweis stehen in der Freigabe selbst: Sie bleiben zusammen, auch wenn die Spur lang wird
   const anfang = { um: w.seit, art: w.art, grund: w.grund, wer: w.wer, lesung: w.lesungBeimStopp }, nachweis = w.quellen.map(({ name, seit, da }) => ({ name, seit, da }))
   return { w: spur(n, { um: jetzt, was: 'freigegeben', art: w.art, grund: `Daten ${alterMin(w, jetzt, vor)} Min. alt.`, wer, lesung: w.lesung, anfang, nachweis }), ok: true, text: '' }

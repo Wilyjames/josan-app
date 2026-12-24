@@ -207,11 +207,13 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
-  const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && z.ordre && z.ordre(q) && verliert(q, neuO) ? null : neuO;   /* S2 24.12 : voir `verliert` */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
+  const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) return a || (z.ordre && z.ordre(q) ? null : unterwegsMa(q, z));   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
+/** La phrase réécrite nomme-t-elle quelqu'un ou quelque chose de plus (« warnbaken » → « Warnbake rot ») ? Sinon les mots de la personne valent mieux. */
+const nenntMehr = (neu, alt) => { const da = txt(alt).toLowerCase(); return txt(neu).split(" ").slice(1).some((w) => /^[\p{Lu}\d]/u.test(w) && !da.includes(w.toLowerCase().replace(/[^\p{L}\d]+$/u, ""))); };
 const OB_KANN = /^(?:bitte\s+)?frag\S*\s+(.+?)[,\s]+(?:ob|wann|nach)\b.*\b(?:arbeiten|kann|können|zeit|verfügbar\S*|einspringen|kommen|frei)\b/iu;
 /** « Frag Kira Vorlage, ob sie am Mittwoch arbeiten kann » : la demande de disponibilité que Josan sait envoyer. */
 function verfuegbar(q, { welt, jetzt }) {

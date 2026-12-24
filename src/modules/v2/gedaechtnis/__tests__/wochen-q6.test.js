@@ -36,14 +36,14 @@ describe("Essai 5 · l'ancien calcul Q6 donne +1, le calcul aligné −1", () =>
     expect(korrelation([75, 90, 75, 90, 75], [35, 60, 35, 60, 35])).toBeCloseTo(1, 10);
   });
   it("la réplique suit le texte source de q6/wirkung.js (lignes 9, 10, 18, 26, 36, 41–44)", () => {
-    expect(QUELLE).toMatch(/export const MIN_WOCHEN = 4;/);
+    expect(QUELLE).toMatch(/export const MIN_WOCHEN = 2;/);   // 24.12.2026, ordre du Chef : plus de minimum de 4
     expect(QUELLE).toMatch(/export const SCHWELLE = 0\.5;/);
     expect(QUELLE).toContain("const x = a.slice(-n), y = b.slice(-n);");
     expect(QUELLE).toContain(".map(Number).filter(Number.isFinite).slice(-12)");
     expect(QUELLE).toContain("if (q.length < MIN_WOCHEN) return { gemessen: false, wirkt: geschrieben, grund: \"zu_wenig_verlauf\" };");
     expect(QUELLE).toContain("const r = korrelation(q.slice(-n), z.slice(-n));");
     expect(QUELLE).toContain("if (r != null && r >= SCHWELLE) aval.push({ nr: k, r: R2(r) });");
-    expect(MIN_PAARE).toBe(4);
+    expect(MIN_PAARE).toBe(2);
     expect(SCHWELLE).toBe(0.5);
   });
   it("§15.1 point 6 : comparaison des deux méthodes, le maillon 5 est listé « zu prüfen », rien n'est corrigé seul", () => {
@@ -99,12 +99,17 @@ describe("R47 · zéro mesuré, absence, trois paires, série constante, même n
     expect(j.paare.map((p) => [p.x, p.y])).toEqual([[0, 5], [10, 0], [20, 15], [30, 25]]);
     expect(j.ausgeschlossen).toEqual([expect.objectContaining({ montag: MO[4], grund: "a_nicht_gemessen" })]);
   });
-  it("trois paires seulement → « nicht messbar », aucun r", () => {
+  it("24.12. (ordre du Chef, plus de minimum de 4) : trois paires sont mesurées et dites avec leur nombre ; une seule → « nicht messbar », aucun r", () => {
     const z = zusammenhangAusgerichtet(serie([1, 2, 3, null, null, null]), serie([3, 1, 2, 4, 5, 6]));
-    expect(z.messbar).toBe(false);
-    expect(z.grund).toBe("zu_wenig_paare");
-    expect(z.r).toBeUndefined();
-    expect(z.text).toBe("Zusammenhang nicht messbar · 3 gemeinsame Wochen von 6, mindestens 4 nötig");
+    expect([z.messbar, z.n, z.r]).toEqual([true, 3, -0.5]);
+    expect(z.text).toBe("3 gemeinsame Wochen von 6 · gegenläufig (r = -0,5) · kleine Stichprobe, kein Beleg für eine Wirkung");
+    const zwei = zusammenhangAusgerichtet(serie([1, 2, null, null, null, null]), serie([3, 1, 2, 4, 5, 6]));
+    expect([zwei.messbar, zwei.n, zwei.r]).toEqual([true, 2, -1]);
+    const eins = zusammenhangAusgerichtet(serie([1, null, null, null, null, null]), serie([3, 1, 2, 4, 5, 6]));
+    expect(eins.messbar).toBe(false);
+    expect(eins.grund).toBe("zu_wenig_paare");
+    expect(eins.r).toBeUndefined();
+    expect(eins.text).toBe("Zusammenhang nicht messbar · 1 gemeinsame Woche von 6 · ein Zusammenhang zeigt sich erst ab der zweiten Woche");
   });
   it("série constante → « nicht messbar » (konstant)", () => {
     const z = zusammenhangAusgerichtet(serie([50, 50, 50, 50, 50, 50]), serie([1, 2, 3, 4, 5, 6]));

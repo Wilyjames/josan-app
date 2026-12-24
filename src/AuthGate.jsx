@@ -1,6 +1,6 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
-import ZugVideo from "./components/ZugVideo.jsx";
+import ZugVideo from "./components/ZugVideo.jsx"; import { unterwegs } from "./lib/codeUnterwegs.js";
 import { useState, useEffect, useRef } from "react";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
@@ -96,7 +96,7 @@ const App = faul(() => import("./legacy/App.jsx"));
 let appVorgeladen = false;
 // R3.5.5 · EXT-27 — Schalter `ma_schlank` (lib/maSchlank.js) : bei AN entscheidet der Merker der letzten Rolle, was
 // vor dem Profil vorlädt (App, der MA-Einstieg, ohne Merker nichts). Schalter AUS : genau wie bisher.
-const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } unterwegs(import("./legacy/App.jsx").catch(() => {})); };
 const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
 let maVorgeladen = false;
 // K3-BOOT 29.10. (Befund Staging #35 6485009356 : warm AN langsamer als AUS) : bei AN startete die volle App erst,
@@ -104,7 +104,7 @@ let maVorgeladen = false;
 // seriell hinter Profil und Schale. Jetzt lädt sie mit der Schale (`App.vorladen()`, ohne Suspense) ; ist sie
 // beim Profil schon da (warm : HTTP-Cache), nimmt die Weiche gleich App. Kalt bleibt es bei der Schale.
 let appBereit = false;
-const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); unterwegs(App.vorladen().then(() => { appBereit = true; }, () => {})); };
 /** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
 const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 

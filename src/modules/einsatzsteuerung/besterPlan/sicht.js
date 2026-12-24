@@ -126,7 +126,8 @@ export function gesteAus(V, sicht, { aus = new Set(), ruf, stand = "" } = {}) {
       if (!offen.some((x) => x.text === k)) offen.push({ profil: "einsatzleiter", name: "Qualifikation", z: "w", titel: k, text: k });
     }
   }
-  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: h.text.replace(/\.$/, "") });   // la feuille met elle-même le point
+  const fuerWen = L(sicht.klaeren).map((k) => k.text).find((x) => /^Zuerst die Abwesenheit von /.test(x));   // la feuille dit pour qui, comme la carte
+  for (const h of sicht.fehlt) if (PROFILE.includes(h.profil)) offen.push({ profil: h.profil, text: (fuerWen && /^Zuerst die Abwesenheit eintragen/.test(h.text) ? fuerWen : h.text).replace(/\.$/, "") });   // la feuille met elle-même le point
   const schichten = [...je.values()].filter((s) => s.personen.length || s.fahrzeug), da = new Set(schichten.map((s) => s.id));
   const bleibt = offen.filter((x) => !Array.isArray(x.ids) || x.ids.some((i) => da.has(i)));   // rien d'annoncé pour une Schicht qui ne part pas
   if (!schichten.length) return null;

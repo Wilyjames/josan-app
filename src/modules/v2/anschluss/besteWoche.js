@@ -58,13 +58,13 @@ export function besteVergleichbareWoche(zeilen, { montag = "", angestrebtMinuten
   }
   if (!kandidaten.length) {
     return spalte({ satz: gelesen
-      ? `Keine vergleichbare Woche (± ${Math.round(spanne * 100)} % von ${std(zielStd)} beauftragt) unter ${gelesen} gelesenen Wochen: nicht gemessen.`
+      ? `Keine vergleichbare Woche (± ${Math.round(spanne * 100)} % von ${std(zielStd)} beauftragt) unter ${gelesen === 1 ? "der einen vergangenen Woche" : `den ${gelesen} vergangenen Wochen`} mit gemessenen Std. in der Stundenkette: nicht gemessen.`
       : "Keine vergangene Woche mit gemessenen Std. in der Stundenkette: nicht gemessen." });
   }
   kandidaten.sort((a, b) => (b.durchgefuehrt - a.durchgefuehrt) || (a.montag < b.montag ? 1 : -1));
   const best = kandidaten[0];
   return spalte({
     wert: std(best.durchgefuehrt), gemessen: true, woche: best.montag,
-    satz: `Woche ab ${datum(best.montag)}: ${std(best.durchgefuehrt)} durchgeführt bei ${std(best.beauftragt)} beauftragt · ${kandidaten.length} von ${gelesen} gelesenen Wochen vergleichbar (± ${Math.round(spanne * 100)} %).`,
+    satz: `Woche ab ${datum(best.montag)}: ${std(best.durchgefuehrt)} durchgeführt bei ${std(best.beauftragt)} beauftragt · ${kandidaten.length} von ${gelesen} ${gelesen === 1 ? "vergangenen Woche" : "vergangenen Wochen"} mit gemessenen Std. vergleichbar (± ${Math.round(spanne * 100)} %).`,
   });
 }
