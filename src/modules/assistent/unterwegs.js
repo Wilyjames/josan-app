@@ -12,7 +12,7 @@ import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
+import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -198,7 +198,7 @@ function antwortDarauf(q, faden) {
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext || !o.kontext.drole) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   const ordre = ressourcenOrdre(q, z.welt, z.kontext), offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
-  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  const kurzO = folge || (z.faden || []).at(-1)?.f?.weiter ? null : siebenOrdre(q, z); if (kurzO) return { satz: kurzO }; if (folge && /^Informiere die Besatzung/u.test(q)) return null; if ((ordre && !schreibt) || (!folge && !(z.faden || []).at(-1)?.f?.weiter && siebenFragt(q, z))) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }
 function lesen(q, z) {

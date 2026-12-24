@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js";
+import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -348,9 +348,10 @@ const BUERO = [
 const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben)(?: |$)/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 export function schriftlich(text, woerter = null, drole = null) {
+  if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
   if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }
-  if (!(DEUTSCH.test(f) || KURZ.test(f)) || FREMD.test(f)) return roh;
+  if (!(DEUTSCH.test(f) || KURZ.test(f)) || FREMD.test(f)) return siebenFrage(roh, woerter, drole);
   const orte = (woerter && woerter.baustellen) || [], leute = (woerter && woerter.personen) || [];
   let vor = "";
   let satz = roh.replace(/([\p{L}\p{N}]+)(\.(?=\s|$|\?))?/gu, (alles, wort, punkt = "") => {
@@ -365,5 +366,5 @@ export function schriftlich(text, woerter = null, drole = null) {
   satz = satz.replace(/\b(der|den|dem|das) (\d{2,4})er(?=\s|$|[?!.,])/giu, "$1 $2");   // « der 103er » : das Auto mit der 103 im Kennzeichen
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
   for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || (typeof stelle === "function" ? stelle(re.exec(kern).slice(1).find((g) => g) || "", { orte, leute, ist: istLeute }) : istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute)))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
-  return satz;
+  return siebenFrage(satz, woerter, drole);   // was keine Regel davor kennt
 }

@@ -35,7 +35,7 @@ export function katalogOrdre(text) {
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
-  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
+  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (w.length > 2 || w.includes(y.x.w[0])) && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
   return l.length && (l.length === 1 || l[0].ab + l[0].zu > l[1].ab + l[1].zu) ? fertig(l[0].x, false) : null;
 }
 
