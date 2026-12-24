@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T02:10:30.445Z",
- "paket": "index-KQKHey1e.js",
+ "am": "2026-12-24T02:32:53.059Z",
+ "paket": "index-3dXWwX1w.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1663,7 +1663,15 @@
   "20261221001500",
   "20261221001600",
   "20261221002200",
+  "20261221090000",
   "20261221140000",
+  "20261221900000",
+  "20261221950000",
+  "20261222100000",
+  "20261222110000",
+  "20261222120000",
+  "20261222122000",
+  "20261222123000",
   "20261222124000",
   "20261222124100",
   "20261222124200",
@@ -1841,7 +1849,8 @@
   "20261223673100",
   "20261223675000",
   "20261223676000",
-  "20261223677000"
+  "20261223677000",
+  "20261223679000"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -2251,6 +2260,7 @@
   "concept:zeitbefund_ln_1214": "an",
   "concept:ziel_hebel_klick_1214": "an",
   "controlling:info_standard_1223": "an",
+  "css:info_unten_1223": "an",
   "css:neu_unten_1221": "an",
   "css:v2_feinschliff_1219": "an",
   "css:v2_kraftstoff_1222": "an",
@@ -4343,6 +4353,11 @@
  },
  "funktionen": [
   {
+   "name": "notify",
+   "version": 17,
+   "am": "2026-12-23T12:35:19.981Z"
+  },
+  {
    "name": "tagesbericht-anhang-loeschen",
    "version": 4,
    "am": "2026-11-28T14:56:00.999Z"
@@ -4353,34 +4368,19 @@
    "am": "2026-12-14T17:20:14.229Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 6,
-   "am": "2026-12-23T12:35:11.492Z"
-  },
-  {
    "name": "backfill",
    "version": 19,
    "am": "2026-11-11T23:07:05.862Z"
   },
   {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
-  },
-  {
-   "name": "notify",
-   "version": 17,
-   "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
    "name": "push-dispatch",
    "version": 14,
    "am": "2026-12-23T12:35:25.408Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
   },
   {
    "name": "konfig",
@@ -4393,9 +4393,19 @@
    "am": "2026-12-23T19:38:24.404Z"
   },
   {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
+   "name": "kartenlink",
+   "version": 6,
+   "am": "2026-12-23T12:35:11.492Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
   }
  ]
 }
