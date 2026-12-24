@@ -87,5 +87,6 @@ Relevé du bureau fait : 36 pages de mes modules, Geschäftsführung, 360, 390, 
 | Mode sombre | pas contrôlé | 33 pages : aucun texte illisible trouvé par la mesure du contraste | Geschäftsführung, 1440, sombre | **fermé** à 1440 ; téléphone sombre : à faire | — |
 | Wochenplan, densité « Übersicht » ; long nom coupé au milieu du mot à 1280 (« Tannreic-h ») | Übersicht : l'équipe était déjà serrée (54 px cachés) | Übersicht : 71 à 139 px cachés sous 1750 px ; le nom se coupe | Geschäftsführung, 768 à 1906 | ouvert, petit | — |
 | Les feuilles qu'un bouton ouvre (bouton final hors de l'écran, texte coupé) | pas contrôlé | en cours : un outil les ouvre une à une, 32 pages, 390 et 1440 | Geschäftsführung | ouvert | — |
+| Josan-Assistent : micro → question « Spracheingabe erlauben » | hors écran à 390 et 1440 (déjà coupée le 22.12.) | corrigé, lot 4 21444710233, à poser |
 
 Refaire le calcul : `compte4/reprise-1224/outils-coord2/inventaire/graph.py` (moins d'une minute).

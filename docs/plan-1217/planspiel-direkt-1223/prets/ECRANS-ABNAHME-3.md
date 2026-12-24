@@ -35,3 +35,24 @@ Clé : aucune nouvelle. Migration : aucune.
 
 ## Non fait
 - Dialogue « Dossier schließen » (le QM n'a pas ce droit, le bouton est grisé dans les deux versions) ; Audit, étapes 5 et 6 ; feuille « Arbeitsunfall melden » ouverte sur le téléphone ; autres profils que QM, Chefin, Verwaltung, Mitarbeiter.
+
+## 24.12., 13:25 : ABNAHME-3 reprise par Z4 (zug5 2c6dc1646e3 contre a638160e5ba, données inventées)
+Cartes : clés de COORD d'aujourd'hui moins les six éteintes ; `CLES-AVANT-1222-CORRIGE.tsv` pour le 22.12.
+
+**Leitwerk (/tagesberichte_team)** : Geschäftsführung et Administrator l'ouvrent. 1440 : 8 133 px (22.12. : 7 851) ; 390 : 17 946 (17 364). « 1 Funktion ist heute ungedeckt » à 2 094 et 2 987 px (1 916 et 2 643). Le défaut « Optionen, die bald verfallen » est réglé : lignes groupées. BON.
+**QM-Übersicht (/qmcockpit)** : QM, Geschäftsführung et Administrator l'ouvrent. Même ordre que le 22.12., page entière regardée à 390 pour QM. Elle est plus longue (390 : 6 146 contre 4 433) parce que ses sources sont maintenant lues : le 22.12. elle disait « keine Kontrolle drängt » avec cinq « Quelle nicht gelesen ». Défaut trouvé et réparé : lignes identiques répétées sans numéro (lot c4/qm-zeilen-nummer-1224). BON avec ce lot.
+**Autres profils** (Einsatzleiter, Teamleiter, Verwaltung, LNB, Projektmanager, Lohn, Statistiker, Kraftstoff, Fuhrpark, Material, Unterkunft, Fahrgemeinschaft), 1440 et 390 : les deux adresses mènent au Wochenplan, exactement comme le 22.12. Aucun débordement, aucune erreur de page.
+
+**Liste « Fehlende Daten » dans l'app montée**, vrai fichier .xlsx, vraies fonctions du serveur sur une base inventée :
+| Feuille | Geschäftsführung, 1440 et 390 | Verwaltung, 390 |
+|---|---|---|
+| Nachweise | lue sans rien écrire ; date passée et Kennung inconnue refusées avec la raison ; Ja écrit ; Rückgängig remet la date (le contrôle est à refaire, comme la fiche le dit) | se lit, pas de bouton Ja, la phrase dit qui le fait |
+| Baustellen | PLZ à trois chiffres et Kennung inconnue refusées ; « nein » reste à la main ; Ja et Rückgängig bons | pas de bouton Ja |
+| Mitarbeiter | Funktion inconnue et DATEV-Nummer en double refusées ; un départ reste à la main ; Ja et Rückgängig bons | Eintritt écrit et repris ; **défaut** : Vertrag, Stunden et DATEV-Nummer étaient dits « übernommen » alors que le serveur ne les garde pas ; réparé, vérifié dans la base |
+| Preise und Regeln | mot au lieu d'un nombre et Kennung inconnue refusés ; Ja et Rückgängig bons ; **défaut** : la Statistik gardait « [object Object] » comme auteur ; réparé | pas de bouton Ja |
+| Fahrzeuge (rejouée) | Ja et Rückgängig bons | pas de bouton Ja |
+Le Verlauf porte une ligne par feuille et les lignes des valeurs Stammdaten. Les deux défauts : lot c4/liste-einlesen-name-1224.
+
+**planspiel:vorlesen_1223**, Geschäftsführung, 1440, deux ouvertures allumée et deux éteinte, comparées en images : mêmes valeurs dans la ville, aucune erreur. Pas de gain visible au banc : la ville est remplie en 0,5 à 1,5 s dans les deux cas. Le banc n'a pas de lecture gardée vieille d'une heure, le cas pour lequel la clé est faite : ce cas n'est pas mesuré. app_ruht : laissée, comme ordonné.
+
+**Pas joué** : dernier « Ja » de fassung_geste ; Unterkunft zuweisen ; Audit, étapes 5 et 6 ; feuille Unfall du Mitarbeiter au téléphone.

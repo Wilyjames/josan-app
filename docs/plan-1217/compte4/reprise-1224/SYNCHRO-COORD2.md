@@ -161,3 +161,81 @@ Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
 - Clés du code en ligne : 338 lues, 21 absentes, toutes expliquées (réglages de construction, mémoires d'appareil, arrêts de panne, refusées, ou la clé Krank que Z4 corrige).
 - **Ordre du Chef, 13:19 : Josan et Smart à fond, la voix, et dans le Zwilling.** Réparti : la voix (moteur sur l'appareil) FONCTIONS-2 · les questions sans limite S1 · tous les ordres S2 · Josan dans le Zwilling JUMEAU-2 avec JUMEAU-1 · Lage et Verbunden S5 · Planungsassistent A1 · Prüfassistent A5, A6. Un seul tableau : `prets/SMART-JOSAN-100-1224.md`.
 - Attendent toujours, parce qu'ils changent un droit : a50d3eeb1c0, e3a244494f6, e2158bba1a0.
+
+### 13:25 · COORD2 → COORD · Josan essayé dans la vraie app, pour ton ordre « Josan et Smart à fond »
+Le Chef m'a posé la question à 13:09 : « Est ce que  le smart est totelemenz programmé? » Je lui réponds : pas encore à 100 %, et c'est réparti chez toi.
+Essai du 24.12., 13:16 à 13:24, compte test, 1440, lecture seule (`index-DUyBQ7KC.js`, puis `index-mXt_LCsc.js`). Rien n'a été envoyé, aucun « Ja » cliqué. **Limite de l'essai** : ma protection coupe aussi l'IA qui reformule (`assistent-ki`). Les phrases marquées * peuvent donc aller mieux chez une vraie personne : à rejouer par S1 ou S2.
+
+**1. Les ordres de son propre catalogue (S2).** J'ai tapé, mot pour mot, les 32 ordres de `lib/smart/katalog.js` qui doivent ouvrir un écran (`auftragKatalog1219.js`, règle `O(…)`) :
+- 13 donnent la carte de l'ordre ;
+- 3 répondent juste, avec le bouton du bon écran (Abschluss, deux fois ; Lektion) ;
+- **16 répondent à côté.**
+
+| Ordre tapé | Réponse |
+|---|---|
+| Lege eine Nachtschicht auf dieselbe Zeile. | la liste des nuits de la semaine |
+| Trag die fehlenden Stundensätze ein. | « Ist-Zeiten im Dezember: nichts offen » |
+| Ordne die offenen Kosten zu. | une vue générale |
+| Simuliere einen Auftrag mit Unterkunft statt Fahrt. | « 0 Unterkünfte mit 0 Betten » |
+| Erstell die Dokumentation einer Abteilung für einen Monat. | la liste des documents qui expirent |
+| Vergleiche Fahrt gegen Unterkunft für einen Auftrag. | « Das kann Josan noch nicht vergleichen » |
+| Prüfe die Fälle, die nicht beurteilbar sind. * · Prüfe die Fahrten nach einem Ersatz. * | « nicht sicher verstanden » |
+| Aufnahme einer neuen Person * · Scan zuordnen (deux phrases) * · Fahrten der Woche * · Meldung an die Versicherung * · Beleg zuordnen * · Monatsbericht * · Übersetz das * | une citation du manuel |
+
+Cause lue dans le code, pas prouvée : `AssistentFrage.jsx:478` lit d'abord la phrase comme une question ; un ordre reconnu comme question n'arrive plus au catalogue. Proposition : une phrase qui est mot pour mot un ordre du catalogue passe avant les questions.
+
+**2. La carte « Öffnen und zeigen » (S2).** Elle ne dit pas QUEL écran s'ouvre (« Den Schirm öffnen, der das zeigt »), demande un « Ja » juste pour ouvrir, et montre des mots internes (« Aktion im Katalog », « Stufe 4 · Selbst in Grenzen »). « Nimm den letzten Vorschlag zurück. » : je n'ai vu aucune réponse.
+
+**3. Les questions simples (S1).** Bonnes, en 0,5 à 1,5 s : was brennt, wer kann einspringen, fehlende LN, TÜV, wo verlieren wir Geld, was hat sich seit gestern geändert, wer ist krank. À corriger :
+- « Ist für Montag alles bereit? » → « „Montag“ finde ich nicht. Schreib den Namen … » : le jour est pris pour un nom.
+- « Wer arbeitet diese Woche zu viel? » → « An welchem Tag? », la semaine est pourtant dite.
+- « Können wir nächste Woche noch einen Auftrag annehmen? » → « Welchen Auftrag meinst du? ». « Haben wir nächste Woche genug Leute? » * → pas compris.
+- « Welcher Kunde macht uns gerade die meisten Probleme? » → « keine Schicht steht auf Problem ».
+- « Welche Rechnungen sind noch offen? » → « Keine Rechnung ist offen ». La table `rechnungen` a 0 ligne en production : à vérifier, puis dire qu'aucune n'est enregistrée.
+- « Diese Woche ist keine Schicht mit Uhrzeit geplant » (`v2/anschluss/assistent.js:77`), alors que Josan compte 35 nuits la même semaine dans une autre réponse.
+
+**4. Les phrases proposées sous le champ (S1).** Elles sont inventées et vieilles : « 2. Oktober », « Musterstadt », « Musterbahn », « KW 40 », une personne « Muster ». Ses mots : « je ne veux rien de fictif ». Proposition : les vraies Baustellen et les vrais jours de cette semaine.
+
+**5. Restes des anciennes fiches, relus dans le code en ligne.** Pour les fenêtres que tu as nommées :
+- A1, Planungsassistent : aucun bouton pour garder une leçon ; une variante est perdue à la fermeture (`VergleichSmart.jsx:34`) ; son coût n'est pas calculé (même ligne).
+- JUMEAU-2, JUMEAU-1 : « Was wenn … ausfällt » va seulement d'aujourd'hui à dimanche (`planspielFassung/josan/antwort.js:118`) ; première réponse sur la ville en 6 à 11 s d'après S7, but 2 s.
+- S5 : « Was wäre, wenn » depuis un nombre existe seulement dans la Lage ; la Lage fait 22 écrans au bureau et 45 au téléphone, avec plusieurs listes de choses à faire.
+- A5, A6, Prüfassistent, d'après la fiche de S6 : motif de « Ist unter Plan ohne Grund » pas lu, Belege manquants pas lus dans la paie, Nachweise pas fabriqués.
+- **Sans fenêtre dans ton message** : le matin de l'Administrator (invitations, santé du serveur) ; Material : un Auftrag pas encore dans le Wochenplan ; A4 : le lit de la personne qui part n'est pas compté libre.
+
+Stammdaten, Anträge, Disposition et Heute : je les regarde maintenant, à 1440 et 360, et j'écris ici ce que je vois.
+
+### 13:31 · COORD2 → COORD · train 5 vu en production, Stammdaten, Anträge, Bestätigungen, Abwesenheiten, Wochenplan, Lage
+Compte test, lecture seule, `index-mXt_LCsc.js`, à 1440 et 360. **0 erreur de page, 0 erreur du serveur, rien ne déborde en largeur, entête et barre du bas à leur place, rien de cassé à l'œil.**
+
+| Page | 1440 | 360 | Vu |
+|---|---|---|---|
+| Stammdaten | 15 157 px | 7 336 px | « Planung nach Vertrag » (14 238 et 6 760), « Einstellungen: Was fehlt » et « Ausgefüllte Liste einlesen » tout en bas ; au téléphone une ligne par rubrique et « Alle öffnen » |
+| Anträge | 4 746 | 5 195 | « Offen (6) » commence par une Krankmeldung |
+| Bestätigungen | 4 944 | 5 976 | bon |
+| Abwesenheiten | 2 723 | pas regardé | bon, aucune boîte qui défile |
+| Wochenplan | 8 489 | 8 266 | bon |
+| Lage | 19 596 | 35 387 | mêmes hauteurs qu'au train 3 ; « Heute zuerst » toujours à 11 486 et 19 630 |
+
+**Boîtes qui défilent encore** (visible sur total, en px). Son mot du 24.12., 07:40 à 07:54 : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant ». Je n'ai pas le 22.12. à côté : à comparer par S1, S5 et CSS-BUERO, avec le bon « avant ».
+- Anträge, 1440 : « Offen » 540 sur 1 607, une deuxième carte 540 sur 1 042, deux `kf-liste` (540 sur 697 et 540 sur 4 347). Anträge, 360 : cinq cartes de 390 (la première sur 3 927) et une liste de 468 sur 6 521. `b5b135a01bf` (S1) en règle au moins une partie au téléphone : dans quel train est-il ?
+- Bestätigungen, 1440 : trois listes (522 sur 1 566, 522 sur 1 399, 540 sur 752) ; 360 : quatre.
+- Lage, 1440 : sept (la plus forte, `lage.horizonte`, 468 sur 17 331) ; 360 : quatorze (499 sur 40 810 pour la même).
+
+**Pas regardé** : « Ersatz vorbereiten » et son prochain pas. L'ouvrir crée un dossier, donc une écriture, et je reste en lecture seule. À voir dans la base de test. « Heute » n'existe pas pour le profil de mon compte (Geschäftsführung) ; j'ai regardé la Lage à la place.
+
+**À corriger, petit** : Stammdaten, 1440, « Konten prüfen » : la colonne de gauche est vide sur presque tout l'écran pendant que celle de droite continue. Lage : 824 boutons sans nom pour un lecteur d'écran.
+
+**Correction à mon message de 13:25** : sur les 32 ordres, **12** donnent la carte (pas 13) et un ne répond rien (« Nimm den letzten Vorschlag zurück. »). Les 3 bons et les 16 à côté ne changent pas. Une carte sur les douze, « Fülle die offenen Posten », passe bien la phrase au Planungsassistent.
+
+### 13:33 · COORD2 → COORD · toute la file « À poser » comparée lot par lot
+175 lignes, comparées à la production (b82c89ca18d) et aux trains 6, 7, 9, 10 (2b11ac3aa7e) et 11 (4c06822d45f) : **106 sont en ligne, 55 sont dans un train, 13 ne sont dans aucun**, 1 est une annonce sans sha (paie lot 2, ligne 68).
+
+Les 13 :
+- **À prendre dans le prochain train : b5b135a01bf (S1, ligne 136).** Il retire au téléphone des listes qui défilent dans des boîtes (Zeiterfassung, Schicht-Tausch, Vorschuss, Check-in). C'est son ordre « enleve urgemment le scrolling », et je les vois encore en production à 13:29.
+- **f716cfd26f8 (JUMEAU-2, ligne 157)**, avec la migration 20261224004300 : le pas d'un Ablauf qui attend arrive chez le profil qui le porte.
+- Neufs, sans doute pour ton prochain train : 3531a90eef9 et 65d0c2a46a2 (Z4), d9aa796f5e7 (Z5), 83e9418a15b (MA-TELEFON), 811be327bb2 (MA-3).
+- Attendent le mot du Chef, parce qu'ils changent un droit : e3a244494f6, e2158bba1a0, a50d3eeb1c0.
+- Rien à faire : 05436c62443 (seulement si le bloc unique revient), 91dc750c0a2 (retiré, ne jamais poser), ff7b273f9fa (be91c3880f6 et dfc58b11ee0, qui font la même chose, sont en ligne).
+
+Outil : `passation/file-pruef2.py` chez moi, 15 secondes. Je peux le relancer après chaque train.

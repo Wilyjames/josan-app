@@ -1,0 +1,9 @@
+import fs from "node:fs"; import { bankStarten } from "/tmp/claude-0/s/742886069821/scratchpad/zug/scripts/planspiel-abnahme-1222/bank.mjs"; import { weltFaelle } from "/tmp/claude-0/s/742886069821/scratchpad/zug/scripts/planspiel-abnahme-1222/welt-faelle.mjs";
+const S="/tmp/claude-0/s/742886069821/scratchpad";fs.mkdirSync(S+"/roll",{recursive:true});
+const b=await bankStarten({karte:S+"/k-nach.tsv",dist:S+"/bank/ec-nach",bauen:false,welt:weltFaelle({})});
+await Promise.all([[360,"fzzuord"],[360,"fzfahrten"],[1440,"fzwartung"]].map(async([br,v])=>{const s=await b.sitzung({drole:"chefin",breite:br,hoehe:br<500?780:900,planspiel:false});const p=s.page;await s.geh("/"+v);await p.waitForTimeout(3000);
+ for(let r=0;r<4;r++){await p.evaluate(()=>{const e=document.scrollingElement;e.scrollTop=e.scrollHeight;for(const m of document.querySelectorAll("main,.main,.content"))m.scrollTop=m.scrollHeight;});await p.waitForTimeout(1200);}
+ const t0=Date.now();
+ for(let i=0;i<4;i++){await p.screenshot({path:`${S}/roll/${br}-${v}-${i}.png`});await p.evaluate((h)=>{window.scrollBy(0,-h);for(const m of document.querySelectorAll("main,.main,.content"))m.scrollTop-=h;},br<500?600:700);await p.waitForTimeout(900);}
+ console.log(br,v,await p.evaluate(()=>{const o=[];for(const x of document.querySelectorAll(".sec-t"))if(/STEUERUNG/.test(x.innerText))o.push(x.closest("section,.sec")?.innerText.replace(/\s+/g," ").slice(0,300));o.push("laden: "+[...document.querySelectorAll("*")].filter(e=>!e.children.length&&/Wird geladen/.test(e.textContent)).map(e=>e.parentElement.className+"|"+e.parentElement.innerText.slice(0,60)+"|"+Math.round(e.getBoundingClientRect().top)).join(" ; "));o.push("josan: "+[...document.querySelectorAll(".jd-knopf")].map(e=>e.getAttribute("aria-label")||e.innerText).join());return o.join("\n");}));
+}));await b.zu();process.exit(0);

@@ -4,7 +4,9 @@ import { createRequire } from 'node:module'; import fs from 'node:fs'; const { c
 const [, , WO = 'staging', ZIEL = ''] = process.argv, PROD = WO === 'prod', REF = PROD ? 'uvtruhrykxkvjutbzkup' : 'sbiwnyrmfroabvnbjslj', APP = PROD ? 'https://josan-cockpit.de' : 'https://josan-app-staging.josan-cockpit.workers.dev', A = { Authorization: `Bearer ${process.env.SUPABASE_ACCESS_TOKEN}` }
 if (ZIEL) fs.mkdirSync(ZIEL, { recursive: true })
 const px = process.env.HTTPS_PROXY || process.env.https_proxy, los = { ...(px ? { proxy: { server: px } } : {}) }; let schlecht = 0
-const link = async () => {
+// 24.12. : une page HTML à la place d'une réponse (service un instant absent) faisait tomber le contrôle lui-même ; on redemande jusqu'à cinq fois.
+const link = async () => { for (let k = 1; ; k++) { try { return await linkEinmal() } catch (e) { if (k >= 5) throw e; await new Promise((r) => setTimeout(r, 6000 * k)) } } }
+const linkEinmal = async () => {
   if (PROD) return APP   // Produktion : ohne Anmeldung (die angemeldete Prüfung macht COORD2 mit prod/handy)
   const q = await (await fetch(`https://api.supabase.com/v1/projects/${REF}/database/query`, { method: 'POST', headers: { ...A, 'Content-Type': 'application/json' }, body: JSON.stringify({ query: "select u.email from public.profiles p join auth.users u on u.id = p.id where p.drole = 'chefin' and p.aktiv is not false and u.email like '%.invalid' order by u.email limit 1" }) })).json()
   const keys = await (await fetch(`https://api.supabase.com/v1/projects/${REF}/api-keys`, { headers: A })).json(), sr = (Array.isArray(keys) ? keys : []).find((k) => k.name === 'service_role')?.api_key; if (!sr || !q?.[0]?.email) throw new Error('kein Testkonto')
