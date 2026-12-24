@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
@@ -91,7 +92,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
   if (!lage) return null;
   const absagen = async () => {
     try { const ST = stufe || (await import("./sofortStufe.js")); if (await ST.ersatzAbsagen(an.liste)) { setAn(null); setFehler(""); } else setFehler("Der Einspruch ist nicht bestätigt. Bitte in der Zwilling-Steuerung prüfen."); }
-    catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    catch (e) { setFehler(fehlerKlartext(e)); }
   };
   const nehmen = async () => {
     const geste = sofortGeste(lage.pr, lage.sicht, { ruf: `ersatzplan-${Date.now()}` });
@@ -99,7 +100,7 @@ export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt 
     try {
       const f = uebergeben || (await import("../zwillingNeu/entscheidung/anschluss.js")).uebergeben;
       if (await f(geste)) onZu(); else setFehler("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist.");
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(fehlerKlartext(e)); }
   };
   return <SofortBild sicht={lage.sicht} onNehmen={nehmen} onSpaeter={onZu} fehler={fehler} ankuendigung={an ? an.satz : ""} onAbsagen={an ? absagen : null} />;
 }

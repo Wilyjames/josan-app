@@ -29,7 +29,7 @@ export const LANGE_TEXTE_1223_CSS = `
 /* Pastille que l'on touche, dans une carte de tableau : la surface de 44 px reste, la couleur garde sa hauteur de pastille */
 @media (max-width:640px){.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]{position:relative;min-height:0;overflow:visible}.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]::after{content:"";position:absolute;inset:-10px 0}}
 /* Anträge am Telefon : « Ablehnen » und « Genehmigen » nebeneinander, gleich breit ; die Box fasst einen ganzen Antrag mit der Zeile des Zwillings */
-@media (max-width:640px){.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:8px}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:not(.ok,.no){grid-column:1/-1;margin:0}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.no{order:-2}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.ok{order:-1}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:is(.ok,.no,.btn-ghost){width:100%;justify-content:center;text-align:center}.shell .content .rf-komm-antr .sec-b.sec-b:has(.zfg){max-height:min(82dvh,44rem)}}
+@media (max-width:640px){.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:8px}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:where(.btn-ghost,.fns,.ziv,.zfg,.zfg-mehr,.no-print,.zfg-tun,.btn):not(.ok,.no){grid-column:1/-1;margin:0}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.no{order:-2}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.ok{order:-1}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:is(.ok,.no,.btn-ghost){width:100%;justify-content:center;text-align:center}.shell .content .rf-komm-antr .sec-b.sec-b:has(.zfg){max-height:min(82dvh,44rem)}}
 /* « Warum? » einer Zwilling-Zeile : immer unter dem Grund, am selben Rand */
 @media (max-width:640px){.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile{display:block;width:max-content;margin:.25rem 0 0}.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile[open]{width:auto}}
 /* « Warum? » unter den Zahlen : gleiche Fläche und gleicher Rand wie die Zahl daneben */
@@ -208,7 +208,7 @@ export const LANGE_TEXTE_1223_CSS = `
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-in-uk.k2-in-uk{display:inline-flex;align-items:center;flex:1 1 0;min-width:0;width:auto;min-height:var(--tap,44px);padding-block:0}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-uk-vorhanden+.uk-chip.ok{display:none}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke{font-size:0;gap:0}
- .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:not(input){display:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:where(span,svg,i,b):not(input){display:none}
 }
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
