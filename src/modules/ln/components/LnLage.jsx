@@ -22,7 +22,7 @@ export default function LnLage({ liste, file, gelesen, onSeg }) {
   const l = useMemo(() => lnLage({ liste, file, gelesen }), [liste, file, gelesen]);
   if (!l) return null;
   return (
-    <GanzUnten anker="ln.lage-zuerst" satz={l.satz} zahl={l.punkte.length} faelle={faelleZahl(l.punkte)} zuerst={erster(l.punkte)} deckt={l.deckt}><section className="ln-lage">
+    <GanzUnten anker="ln.lage-zuerst" satz={l.satz} zahl={l.punkte.length} faelle={faelleZahl(l.punkte)} zuerst={erster(l.punkte)} deckt={l.deckt} menue={l.menue}><section className="ln-lage">
       <p data-testid="ln-lage-satz"><b>{tt(l.satz)}</b></p>
       {l.hinweis ? <p className="fns" role="status">{tt(l.hinweis)}</p> : null}
       {l.punkte.length ? <InfoListe punkte={l.punkte} oeffnen={typeof onSeg === "function" ? (z) => lnZeigen(z, onSeg) : null} /> : null}
