@@ -86,7 +86,7 @@ function dahinter(x) {
   const einzeln = W.k === SUMME ? liste(W.q.res.zeilen).flatMap((z) => ((teileVon(x, { ...W, k: z.baustelle }, art) || {}).teile || []).map((t) => ({ ...t, neben: [z.baustelle, neben(t.neben)] }))) : (teileVon(x, W, art) || { teile: [] }).teile, name = ortText(W.k), summe = einzeln.reduce((a, t) => a + ct(t.betrag), 0) / 100;
   const ziel = zielZahl(W.k, art, g.zeit);
   if (!["erloes", "eingegangen", "zuKassieren"].includes(art)) return satz(einzeln.length ? `${name}, ${SPALTEN_WORT[art]} ${zeitWort(g.zeit)}: ${viele(einzeln.length, "Eintrag", "Einträge")}, zusammen ${euro(summe)}.` : `${name}: Für ${SPALTEN_WORT[art]} steht ${zeitWort(g.zeit)} kein Eintrag.`, einzeln.map((t) => zeile(t, W.k, g.zeit)), { max: 15, ziel });
-  if (!einzeln.length) return satz(`${name}: ${zeitWort(g.zeit).replace(/^./u, (c) => c.toUpperCase())} gibt es noch keine Rechnung.${ct(W.r.kosten) ? ` Die Kosten sind ${euro(W.r.kosten)}.` : ""}`, [], { ziel: x.menu.includes("ln") ? { view: "ln" } : ziel });
+  if (!einzeln.length) return satz(`${name}: ${zeitWort(g.zeit).replace(/^./u, (c) => c.toUpperCase())} gibt es noch keine Rechnung.${ct(W.r.kosten) ? ` Die Kosten sind ${euro(W.r.kosten)}.` : ""}`, x.menu.includes("ln") ? [{ text: "Rechnungen stehen bei den Leistungsnachweisen", tun: { text: "Öffnen", ziel: { view: "ln", unteransicht: "rechnung" } } }] : [], { ziel });
   const R = einzeln.filter((t) => t.nr).length;
   return satz(`${name}: ${R ? viele(R, "Rechnung", "Rechnungen") : viele(einzeln.length, "Eintrag", "Einträge")} ${zeitWort(g.zeit)}, zusammen ${euro(summe)}.`, einzeln.map((t) => zeile(t, W.k, g.zeit)), { max: 15, ziel });
 }
@@ -106,17 +106,17 @@ function warumMinus(x) {
   const posten = POSTEN.filter(([s]) => !(s === "lohn" && W.q.lohnUnbekannt) && ct(z[s]) > 0).map(([s, wort]) => ({ s, wort, b: z[s] })).sort((a, b) => b.b - a.b), ziel = zielZahl(W.k, "gewinn", g.zeit);
   const zeilen = [{ text: `Erlös: ${euro(z.erloes)}`, tun: ct(z.erloes) ? { text: "Rechnungen", frage: `Zeig mir die Rechnungen von ${W.k === SUMME ? "allen Baustellen" : W.k}${zeitFrage(g.zeit)}` } : null }, ...posten.map((p) => ({ text: `${p.wort}: ${euro(p.b)}${ct(z.kosten) ? `, ${zahl((p.b / z.kosten) * 100)} % der Kosten` : ""}`, tun: { text: "Woraus?", frage: frageNach(W.k, p.s, g.zeit) } }))];
   if (W.k !== SUMME && z.erloesFehlt) return satz(`${name} hat ${wann} ${euro(z.kosten)} Kosten, aber noch keine Rechnung. Darum steht dort ein Minus.`, zeilen.slice(1), { ziel, grenze: [grenzen(W, "gewinn"), "Ob die Baustelle Geld verliert, zeigt erst die Rechnung."].filter(Boolean).join(" ") });
-  if (ct(z.gewinn) >= 0) return satz(`${name} ist ${wann} nicht im Minus: ${euro(z.erloes)} Erlös, ${euro(z.kosten)} Kosten, bleiben ${euro(z.gewinn)}.`, zeilen, { ziel, grenze: grenzen(W, "gewinn") || null });
+  if (ct(z.gewinn) >= 0) return satz(`${name} ist ${wann} nicht im Minus. Der Erlös ist ${euro(z.erloes)}, die Kosten sind ${euro(z.kosten)}. Es bleiben ${euro(z.gewinn)}.`, zeilen, { ziel, grenze: grenzen(W, "gewinn") || null });
   const gross = posten[0];
-  return satz(`${name} ist ${wann} ${euro(-z.gewinn)} im Minus: ${euro(z.erloes)} Erlös, aber ${euro(z.kosten)} Kosten.${gross ? ` Am meisten kostet ${DER[gross.s]}: ${euro(gross.b)}.` : ""}`, zeilen, { ziel, grenze: grenzen(W, "gewinn") || null });
+  return satz(`${name} ist ${wann} ${euro(-z.gewinn)} im Minus. Der Erlös ist ${euro(z.erloes)}, die Kosten sind ${euro(z.kosten)}.${gross ? ` Am meisten kostet ${DER[gross.s]}.` : ""}`, zeilen, { ziel, grenze: grenzen(W, "gewinn") || null });
 }
 const VERBORGEN = (x) => verborgen({ ...x, q: { ...x.q, wirtschaftBild: x.q.zahlDetail } }, "Diese Zahl");
 
 const KOPF = { quelle: "Statistik (Rentabilität)", ansicht: "rentab", nenntSelbst: true, braucht: ["zahlDetail"], aus: () => !zahlOeffnetAn() };
 export const ZAHL = {
-  "wi-f18": { ...KOPF, titel: "Woraus eine Zahl besteht", leser: woraus },
-  "wi-f19": { ...KOPF, titel: "Rechnungen hinter einer Zahl", leser: dahinter },
-  "wi-f20": { ...KOPF, titel: "Warum eine Baustelle im Minus ist", leser: warumMinus },
+  "wi-f18": { ...KOPF, titel: "Rentabilität", leser: woraus },
+  "wi-f19": { ...KOPF, titel: "Rentabilität", leser: dahinter },
+  "wi-f20": { ...KOPF, titel: "Rentabilität", leser: warumMinus },
 };
 /** Nach der offenen Zahl gefragt, ohne Baustelle und ohne Zeit : der Schirm hat sie schon gerechnet. */
 export const nurOffene = (f, drole) => { const l = letzteZahl(drole); return !!(l && l.q && /^wi-f1[89]$/.test(txt(f && f.id)) && !txt(f.baustelle) && !(f.zeit && f.zeit.genannt)); };

@@ -24,7 +24,7 @@ describe("die Sätze", () => {
 });
 describe("die Antworten", () => {
   it("im Minus : der Grund, die Posten, je Posten ein Knopf, der weiterfragt ; der Weg öffnet dieselbe Zahl", () => {
-    const e = F("Warum ist Bahnhof Muster im Minus?"); expect(text(e)).toContain("Bahnhof Muster ist im Dezember 2026 500,00 € im Minus: 1.000,00 € Erlös, aber 1.500,00 € Kosten. Am meisten kostet der Lohn: 1.200,00 €.");
+    const e = F("Warum ist Bahnhof Muster im Minus?"); expect(text(e)).toContain("Bahnhof Muster ist im Dezember 2026 500,00 € im Minus. Der Erlös ist 1.000,00 €, die Kosten sind 1.500,00 €. Am meisten kostet der Lohn.");
     expect(e.antwort.zeilen.map((z) => z.text)).toEqual(["Erlös: 1.000,00 €", "Lohn: 1.200,00 €, 80 % der Kosten", "Material: 300,00 €, 20 % der Kosten"]); expect(e.antwort.ziel).toEqual({ view: "rentab", zahl: { k: "Bahnhof Muster", s: "gewinn", periode: "monat", anker: "2026-12-16" } });
     for (const z of e.antwort.zeilen) expect(["wi-f18", "wi-f19"]).toContain(id(F(z.tun.frage)));
     expect(gliedern(formulieren(e, "de")).bloecke.at(-1).saetze.some((s) => s.tun)).toBe(true);
