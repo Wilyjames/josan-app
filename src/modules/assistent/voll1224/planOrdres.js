@@ -5,7 +5,7 @@
 //  Hier wird nur gelesen und die Karte gebaut ; geschrieben wird nach dem Ja durch die eine Tür des Plans (lib/assistent/planTuer.js → planOrdre1224.js,
 //  planRaus1224.js). Fehlt etwas oder passt es nicht zum Plan, sagt Wily, was dort steht, und bietet den nächsten passenden Satz an. Nichts wird geraten.
 // ============================================================
-import { txt, klein, maVon, orteImSatz, orteIm, homonym, kwVon, rufNeu, nein as absage } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { antwortBauen } from "./rechnen.js";
+import { txt, klein, maVon, orteImSatz, homonym, kwVon, rufNeu, nein as absage } from "../handelnBueroHilfe.js"; import { personenImSatz } from "../handelnEmpfaenger.js"; import { fremdesWort } from "./haus-hilfe.js"; import { antwortBauen } from "./rechnen.js";
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { glatt, tage, schicht, uhr, funktionen } from "./planWorte.js";
 import { ordreVorbereiten, wocheMit, wochenTag, schichtenAmTag, spurDer, ART } from "../../../lib/assistent/planOrdre1224.js"; import { rausVorbereiten } from "../../../lib/assistent/planRaus1224.js";
 
@@ -33,7 +33,7 @@ export const ohneGrund = (s) => { const m = /^(.*?)(?:,(?!\s*(?:und\b|(?:den\s+)
 
 // ---- gemeinsame Teile der Karten ----------------------------------------------------------
 const kontextAm = (o, iso) => { const c = o.welt && typeof o.welt.ctxFuer === "function" ? o.welt.ctxFuer(new Date(`${iso}T12:00:00`)) : null; return (c && c.tuerKontext) || null; };
-async function richter(o, iso) {
+export async function richter(o, iso) {
   for (const i of iso) if (!kontextAm(o, i)) return null; const { darfEingeplantWerden, personDerZelle } = await import("../../einsatzsteuerung/logic.js"), sd = o.welt.data.stammdaten;
   return (n, dd, f, z = "") => darfEingeplantWerden(personDerZelle(sd, { gemeldet: n }).ma, { datum: dd, funktion: f, name: n, zweitfunktion: z }, kontextAm(o, berlinTag(dd)));
 }
@@ -230,3 +230,5 @@ export function planKurz(q, { welt, jetzt = new Date() } = {}) {
   const g = GENAUSO.exec(s); if (!g) return null; if (/\bnächste\s+woche\b/iu.test(g[1]) && /\bdiese\b/iu.test(g[2])) { const w = (wochen({ welt }) || []).find((x) => { const m = wocheTag(x, 0), h = berlinTag(jetzt); return m && h >= m && h <= berlinTagPlus(m, 6); }); return w ? `Kopiere die Woche ${kwVon(w)} auf die nächste` : null; }
   const O = orte(s, welt), a = tage(g[2], jetzt), b = tage(g[1], jetzt); return O.length === 1 && a && b && a.iso.length === 1 && b.iso.length === 1 ? `Kopiere ${O[0]} von ${lang(a.iso[0]).replace(", ", ", den ")} auf ${lang(b.iso[0]).replace(", ", ", den ")}` : null;
 }
+/** Für die Knöpfe des Zwillings (lib/zwilling/loesen/u-plan-tueren.js) : dieselben Prüfungen wie bei Wily. */
+export { arbzeit as arbeitszeit, ersatzLesenKarte as ersatzKarte };

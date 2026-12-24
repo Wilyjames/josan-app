@@ -58,7 +58,6 @@ const leereZeile = () => ({ perDay: Array.from({ length: 7 }, () => ({ funktion:
 // ---- ändern : eine Liste kleiner Änderungen, vorwärts und rückwärts ----------------------
 //  { k: "tag", bi, d, feld, vor, neu } · { k: "zelle", bi, pi, d, patch, davor } · { k: "zeile", bi, pi, zeile } · { k: "kasten", bi, kasten }
 const zelle = (w, a) => { const p = (((w.blocks || [])[a.bi] || {}).pers || [])[a.pi]; return p && p.perDay ? p.perDay[a.d] : null; };
-const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const kern = (b) => JSON.stringify([(b.titles || []).map(clean), (b.days || []).map((D) => [clean(D && D.uhrzeit), clean(D && D.status)]), (b.pers || []).map((p) => (p.perDay || []).map((z) => [...NAMEN, "funktion"].map((k) => clean((z || {})[k]))))]);
 const traegtZelle = (c, a) => !!c && Object.entries(a.patch).every(([k, v]) => clean(c[k]) === clean(v));
 const PRUEFE = {
@@ -78,7 +77,7 @@ const NOCH = {
 };
 const HEIM = {
   tag: (w, a) => { w.blocks[a.bi].days[a.d][a.feld] = a.vor; }, zelle: (w, a) => { const c = zelle(w, a); for (const [k, da, v] of a.davor) { if (da) c[k] = v; else delete c[k]; } },
-  zeile: (w, a) => { w.blocks[a.bi].pers.pop(); }, kasten: (w, a) => { w.blocks.pop(); },
+  zeile: (w, a) => { w.blocks[a.bi].pers.pop(); }, kasten: (w) => { w.blocks.pop(); },
 };
 /** Eine Liste auf eine Woche (sie wird verändert). `false` : nicht alles passt, nichts ist geschehen. */
 function vor(w, l) { const probe = kopie({ blocks: w.blocks }); for (const a of l) { if (!PRUEFE[a.k](probe, a)) return false; TU[a.k](probe, a); } for (const a of l) TU[a.k](w, a); return true; }
@@ -159,7 +158,7 @@ const motiv = (e, name) => { const g = e && e.gruende && e.gruende[0]; return R(
 function zeit({ T, a }) {
   const l = [], info = [], spuren = [], ort = clean(a.ort);
   for (const t of T.l) {
-    const s = schichtenAmTag(t.week, ort, t.d, { schicht: a.schicht }), e = eine(s, ort, t.iso); if (e) return nein(e, { iso: t.iso }); const x = s[0], u = uhrTeile(x.uhr); let von = min(a.beginn), bis = min(a.ende);
+    const s = schichtenAmTag(t.week, ort, t.d, { schicht: a.schicht }).filter((y) => !Number.isInteger(a.bi) || y.bi === a.bi), e = eine(s, ort, t.iso); if (e) return nein(e, { iso: t.iso }); const x = s[0], u = uhrTeile(x.uhr); let von = min(a.beginn), bis = min(a.ende);
     if (von == null && bis == null) return nein(R("ohne_zeit", "Auf welche Uhrzeit?")); if ((von == null || bis == null) && !u) return nein(R("ohne_zeit", `Am ${anzeigeTag(t.iso)} steht in ${ort} noch keine Uhrzeit. Nenn bitte Beginn und Ende.`));
     if (bis == null) bis = a.nurBeginn ? u.bis : von + (((u.bis - u.von) % 1440) + 1440) % 1440; if (von == null) von = u.von; const neu = `${hm(von)}-${hm(bis)}`; if (u && u.von === ((von % 1440) + 1440) % 1440 && u.bis === ((bis % 1440) + 1440) % 1440) continue;
     l.push({ k: "tag", bi: x.bi, d: t.d, feld: "uhrzeit", vor: x.D.uhrzeit || "", neu }); info.push({ iso: t.iso, uhr: neu, vorher: x.uhr, bi: x.bi, d: t.d }); spuren.push(spurZeile({ bi: x.bi, d: t.d, titel: ort }, { aktion: "schicht_geaendert", vorher: x.uhr || null, nachher: neu, feld: "uhrzeit" }));
@@ -169,7 +168,7 @@ function zeit({ T, a }) {
 function funktion({ T, a, stammdaten, darf }) {
   const m = maSuchen(stammdaten, clean(a.person)); if (m.length !== 1) return nein(ORDRE_REFUS.unbekannt); const ma = m[0], name = clean(ma.name), id = clean(ma.id), l = [], info = [], spuren = [];
   for (const t of T.l) {
-    const da = []; (t.week.blocks || []).forEach((b, bi) => { if (!b || niemandVorOrt((((b.days || [])[t.d]) || {}).status) || (clean(a.ort) && klein((b.titles || [])[t.d]) !== klein(a.ort))) return; (b.pers || []).forEach((p, pi) => { const z = p && p.perDay ? p.perDay[t.d] : null; if (z && !leer(z) && (clean(z.abMaId || z.maId) ? clean(z.abMaId || z.maId) === id : klein(z.abgerechnet || z.gemeldet) === klein(name))) da.push({ bi, pi, z, titel: clean((b.titles || [])[t.d]), uhr: clean(((b.days || [])[t.d] || {}).uhrzeit) }); }); });
+    const da = []; (t.week.blocks || []).forEach((b, bi) => { if (!b || (Number.isInteger(a.bi) && a.bi !== bi) || niemandVorOrt((((b.days || [])[t.d]) || {}).status) || (clean(a.ort) && klein((b.titles || [])[t.d]) !== klein(a.ort))) return; (b.pers || []).forEach((p, pi) => { const z = p && p.perDay ? p.perDay[t.d] : null; if (z && !leer(z) && (clean(z.abMaId || z.maId) ? clean(z.abMaId || z.maId) === id : klein(z.abgerechnet || z.gemeldet) === klein(name))) da.push({ bi, pi, z, titel: clean((b.titles || [])[t.d]), uhr: clean(((b.days || [])[t.d] || {}).uhrzeit) }); }); });
     if (da.length !== 1) return nein(da.length ? R("mehrere_schichten", `${name} hat am ${anzeigeTag(t.iso)} mehrere Schichten. Nenn bitte die Baustelle dazu.`) : R("nicht_geplant", `${name} ist am ${anzeigeTag(t.iso)}${clean(a.ort) ? ` in ${a.ort}` : ""} nicht eingeplant.`), { iso: t.iso });
     const x = da[0]; if (gleicheFn(x.z.funktion, a.funktion)) continue; const u = darf(name, dayDate(t.week.monday, t.d), a.funktion, clean(x.z.zweitfunktion)) || {}; if (!u.erlaubt) return nein(motiv(u, name));
     l.push({ k: "zelle", bi: x.bi, pi: x.pi, d: t.d, ...setze(x.z, { funktion: a.funktion }) }); info.push({ iso: t.iso, uhr: x.uhr, vorher: clean(x.z.funktion), funktion: a.funktion, baustelle: x.titel, bi: x.bi, d: t.d }); spuren.push(spurZeile({ bi: x.bi, d: t.d, titel: x.titel }, { aktion: "schicht_geaendert", vorher: clean(x.z.funktion) || null, nachher: a.funktion, feld: "funktion", person: name }));
