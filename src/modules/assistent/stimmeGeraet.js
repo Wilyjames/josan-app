@@ -1,0 +1,267 @@
+// ============================================================
+//  24.12.2026 — DIE SPRACHERKENNUNG AUF DEM GERÄT (Befehl des Chefs, 13:19 :
+//  « la reconnaissance meme de la voix n est tjrs pas effective »).
+//
+//  WAS FEHLTE. `stimme.js` hängt an `SpeechRecognition` des Browsers : nichts
+//  auf dem installierten iPhone, nichts in Brave oder Firefox, « network »
+//  anderswo. Hier steht ein Motor IN der App : Vosk (Kaldi in WebAssembly) in
+//  einem Worker, kleines deutsches Modell, von UNSERER Seite geladen
+//  (`dist/stimme/`, gelegt von `scripts/stimme-assets.mjs`), erst beim ersten
+//  Griff zum Mikrofon, danach auf dem Gerät behalten. Entscheidung 56 bleibt
+//  wahr : kein Ton verlässt das Gerät.
+//
+//  GEMESSEN am 24.12. (40 Sätze von Josan, eine gute künstliche Stimme, sauber
+//  und mit Baustellenlärm 10 dB unter der Stimme ; dazu 33 echte Stimmen) :
+//  Vosk klein 25 % falsche Wörter (Lärm 27 %), 0,4 s je Satz, Wörter WÄHREND
+//  des Sprechens ; Whisper base gleich gut, aber 3,5 s je Satz im Browser ohne
+//  parallele Fäden ; Whisper small besser (15 %), aber 249 MB und 11 s. Namen
+//  trifft keiner sicher : das richtet `lib/assistent/namen1224.js` (Z4).
+//
+//  DERSELBE VERTRAG wie `diktieren` in stimme.js : `onText(text, endgueltig)`,
+//  `onEnde(grund)` mit denselben Gründen, Rückgabe `{ stop, verwerfen }`. Dazu
+//  `onZustand(zustand, mehr)` für den Schirm : « laedt » (mehr.anteil 0..1),
+//  « hoert », « fehler ». Schalter `josan:stimme_geraet_1224`, AUS = alles wie
+//  vorher, aufs Byte. Der Browser-Motor bleibt der zweite Weg.
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
+
+export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
+export const WORKER_PFAD = "/stimme/vosk-worker.js";
+/** Sprache → Modell. Der Pfad trägt die Fassung ; « #3 » = drei Teile (.00, .01, .02). */
+export const MODELLE = Object.freeze({ de: "/stimme/de-015/modell.tar.gz#3" });
+/** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
+export const STILLE_MS = 9000;
+/** Längste Aufnahme : danach wird gesagt, was gehört wurde. */
+export const HOECHSTENS_MS = 45000;
+
+const fenster = () => (typeof window === "undefined" ? null : window);
+export const geraetAn = () => schalterAn(GERAET_SCHALTER);
+
+/** Kann dieser Browser den Motor tragen ? `null` = kein Browser (Bank). */
+export function geraetVerfuegbar(w = fenster()) {
+  if (!w) return null;
+  const md = w.navigator && w.navigator.mediaDevices;
+  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object"
+    && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
+}
+
+/** Bietet der Schirm ein Mikrofon an ? Wie `dikatVerfuegbar`, plus der Motor auf dem Gerät unter dem Schalter. */
+export function dikatVerfuegbarWahl(w = fenster()) {
+  const browser = dikatVerfuegbar(w);
+  if (browser === true || !geraetAn()) return browser;
+  const g = geraetVerfuegbar(w);
+  return g === null ? browser : g;
+}
+
+// ─── Der gehörte Text, für Josan lesbar ─────────────────────────────────────
+//  Vosk schreibt klein, ohne Satzzeichen, Zahlen in Wörtern : « von sechs bis
+//  vierzehn uhr ». Die Leser von Josan erwarten « 6 bis 14 Uhr ».
+const EINER = { null: 0, eins: 1, ein: 1, zwei: 2, zwo: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9,
+  zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19 };
+const ZEHNER = { zwanzig: 20, dreißig: 30, dreissig: 30, vierzig: 40, fünfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90 };
+const MONATE = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"];
+
+/** Ein deutsches Zahlwort (0–999) als Zahl, sonst `null`. « ein » allein zählt NICHT (Artikel). */
+export function zahlwort(wort) {
+  const w = String(wort || "").toLowerCase();
+  if (w === "ein" || w === "eine" || w === "einen" || w === "einem" || w === "einer") return null;
+  if (w in EINER) return EINER[w];
+  if (w in ZEHNER) return ZEHNER[w];
+  let m = w.match(/^(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und(zwanzig|dreißig|dreissig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)$/);
+  if (m) return EINER[m[1]] + ZEHNER[m[2]];
+  m = w.match(/^(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)?hundert(.*)$/);
+  if (m) { const rest = m[2] ? zahlwort(m[2].replace(/^und/, "")) : 0; return rest === null ? null : (m[1] ? EINER[m[1]] : 1) * 100 + rest; }
+  return null;
+}
+
+/** Ein Ordnungswort (« vierten », « achtundzwanzigste ») als Zahl 1–31, sonst `null`. */
+export function ordnungswort(wort) {
+  const w = String(wort || "").toLowerCase().replace(/(en|er|es|em|e)$/, "");
+  const FEST = { erst: 1, zweit: 2, dritt: 3, siebt: 7, acht: 8 };
+  if (w in FEST) return FEST[w];
+  if (w.endsWith("st")) { const n = zahlwort(w.slice(0, -2)); if (n !== null && n >= 20 && n <= 31) return n; }
+  if (w.endsWith("t")) { const n = zahlwort(w.slice(0, -1)); if (n !== null && n >= 1 && n < 20) return n; }
+  return null;
+}
+
+/** « von sechs bis vierzehn uhr » → « von 6 bis 14 Uhr » ; « um halb sechs » → « um 5:30 Uhr » ;
+ *  « vom vierten bis zum achten januar » → « vom 4. bis zum 8. Januar » ; erster Buchstabe groß. */
+export function textAufbereiten(roh) {
+  const w = String(roh || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const aus = [];
+  const vorDatum = (i) => /^(am|vom|zum|den|dem|ab|bis|seit)$/.test((w[i - 1] || "").toLowerCase());
+  for (let i = 0; i < w.length; i++) {
+    const x = w[i], k = x.toLowerCase();
+    if (k === "halb" && zahlwort(w[i + 1]) !== null && zahlwort(w[i + 1]) >= 1 && zahlwort(w[i + 1]) <= 12) {
+      const h = zahlwort(w[i + 1]); aus.push(`${h === 1 ? 12 : h - 1}:30`); i++;
+      if ((w[i + 1] || "").toLowerCase() !== "uhr") aus.push("Uhr");
+      continue;
+    }
+    const o = ordnungswort(k);
+    if (o !== null && zahlwort(k) === null && (MONATE.includes((w[i + 1] || "").toLowerCase()) || vorDatum(i))) { aus.push(o + "."); continue; }
+    const z = zahlwort(k);
+    if (z !== null) {
+      // « sechs uhr dreißig » → « 6:30 Uhr »
+      if ((w[i + 1] || "").toLowerCase() === "uhr" && zahlwort(w[i + 2]) !== null && zahlwort(w[i + 2]) < 60 && z <= 24) {
+        aus.push(`${z}:${String(zahlwort(w[i + 2])).padStart(2, "0")}`, "Uhr"); i += 2; continue;
+      }
+      aus.push(String(z)); continue;
+    }
+    if (k === "uhr") { aus.push("Uhr"); continue; }
+    if (MONATE.includes(k)) { aus.push(k[0].toUpperCase() + k.slice(1)); continue; }
+    aus.push(x);
+  }
+  const t = aus.join(" ");
+  return t ? t[0].toUpperCase() + t.slice(1) : "";
+}
+
+/** Vertrauen 0..1 aus den Wörtern von Vosk (Mittel), `null` ohne Wörter. */
+export function vertrauen(woerter) {
+  const l = Array.isArray(woerter) ? woerter.filter((x) => x && Number.isFinite(x.conf)) : [];
+  return l.length ? Math.round((l.reduce((s, x) => s + x.conf, 0) / l.length) * 100) / 100 : null;
+}
+
+// ─── Der Worker : einer für die ganze App, das Modell wird EINMAL geladen ────
+let motor = null;   // { worker, bereit: Promise<true>, sprache }
+let laufend = 0;
+
+function motorHolen(sprache, w, onAnteil) {
+  if (motor && motor.sprache === sprache) { motor.melder.add(onAnteil); return motor; }
+  if (motor) { try { motor.worker.postMessage({ action: "terminate" }); } catch { /* schon weg */ } motor = null; }
+  const worker = new w.Worker(WORKER_PFAD);
+  const melder = new Set([onAnteil]);
+  const teile = Number(MODELLE[sprache].split("#")[1] || 1);
+  const m = { worker, sprache, melder, bereit: null };
+  m.bereit = new Promise((gut, schlecht) => {
+    const hoer = (ev) => {
+      const d = ev && ev.data; if (!d) return;
+      if (d.event === "ladeteil") melder.forEach((f) => { try { f(d.teil / (teile + 1)); } catch { /* der Schirm ist weg */ } });
+      else if (d.event === "load") { worker.removeEventListener("message", hoer); if (d.result) gut(true); else schlecht(new Error("load")); }
+      else if (d.event === "error" && !d.recognizerId) { worker.removeEventListener("message", hoer); schlecht(new Error(String(d.error || "error"))); }
+    };
+    worker.addEventListener("message", hoer);
+    worker.addEventListener("error", (e) => schlecht(new Error(String((e && e.message) || "worker"))));
+    worker.postMessage({ action: "load", modelUrl: MODELLE[sprache] });
+  });
+  m.bereit.catch(() => { if (motor === m) motor = null; try { worker.terminate(); } catch { /* schon weg */ } });
+  motor = m;
+  return m;
+}
+
+/** Für Bänke : den Motor vergessen (der nächste Griff lädt neu). */
+export function motorVergessen() { if (motor) { try { motor.worker.terminate(); } catch { /* schon weg */ } } motor = null; }
+
+const mikroGrund = (e) => {
+  const n = e && e.name;
+  if (n === "NotAllowedError" || n === "SecurityError" || n === "PermissionDeniedError") return "fehler:not-allowed";
+  return "fehler:audio-capture";
+};
+
+/** EINE Aufnahme mit dem Motor auf dem Gerät. Vertrag von `diktieren` (stimme.js). Gründe am Ende :
+ *  « ende », « fehler:not-allowed », « fehler:audio-capture », « fehler:no-speech », « fehler:geraet »
+ *  (der Motor oder das Modell ließ sich nicht laden), « nicht_verfuegbar », « nicht_erlaubt ». */
+export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster() } = {}) {
+  const nichts = { stop: () => {}, verwerfen: () => {} };
+  if (geraetVerfuegbar(w) !== true || !MODELLE[sprache]) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
+  if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
+
+  const id = "r" + (++laufend);
+  let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
+  let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, m = null, uhrStille = null, uhrMax = null, hoer = null;
+  const zustand = (z, mehr) => { if (onZustand && !fertig) { try { onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } } };
+
+  const aufraeumen = () => {
+    if (uhrStille != null) w.clearTimeout(uhrStille);
+    if (uhrMax != null) w.clearTimeout(uhrMax);
+    try { if (knoten) { knoten.onaudioprocess = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
+    try { if (quelle) quelle.disconnect(); } catch { /* schon getrennt */ }
+    try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ }
+    try { if (ctx && ctx.state !== "closed") ctx.close(); } catch { /* schon zu */ }
+    if (m) { m.melder.delete(anteil); if (hoer) m.worker.removeEventListener("message", hoer); try { m.worker.postMessage({ action: "remove", recognizerId: id }); } catch { /* Worker weg */ } }
+  };
+  const ende = (g) => {
+    if (fertig) return;
+    if (!gesagt && !verworfen && gehoert.trim() && (g === "ende" || gestoppt)) { gesagt = true; if (onText) onText(textAufbereiten(gehoert), true); }
+    fertig = true;
+    aufraeumen();
+    if (onEnde) onEnde(g);
+  };
+  const anteil = (a) => zustand("laedt", { anteil: a });
+  const schluss = () => {   // sagen, was gehört wurde : der Worker gibt den letzten Stand heraus
+    if (fertig) return;
+    gestoppt = true;
+    if (!m || !hoer) return ende("ende");
+    try { m.worker.postMessage({ action: "retrieveFinalResult", recognizerId: id }); } catch { return ende("ende"); }
+    w.setTimeout(() => ende(gehoert.trim() ? "ende" : "fehler:no-speech"), 1500);   // Wache : ein Worker, der nicht mehr antwortet
+  };
+
+  (async () => {
+    // ① Das Mikrofon ZUERST : die Frage des Browsers kommt sofort, nicht erst nach dem Laden des Modells.
+    try { strom = await w.navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { return ende(mikroGrund(e)); }
+    if (fertig || gestoppt) return ende("ende");
+
+    // ② Der Motor (einmal je Sitzung ; das Modell bleibt danach auf dem Gerät).
+    zustand("laedt", { anteil: 0 });
+    try { m = motorHolen(sprache, w, anteil); await m.bereit; }
+    catch { m = null; return ende("fehler:geraet"); }
+    if (fertig || gestoppt) return ende("ende");
+
+    // ③ Zuhören.
+    const AC = w.AudioContext || w.webkitAudioContext;
+    try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { return ende("fehler:audio-capture"); }
+    const rate = ctx.sampleRate;
+    hoer = (ev) => {
+      const d = ev && ev.data; if (!d || d.recognizerId !== id || fertig) return;
+      if (d.event === "partialresult") {
+        const t = String((d.result && d.result.partial) || "");
+        if (t && t !== gehoert) { gehoert = t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (onText && !verworfen) onText(textAufbereiten(t), false); }
+      } else if (d.event === "result") {
+        const t = String((d.result && d.result.text) || "");
+        if (t.trim()) {   // Vosk hat das Satzende selbst erkannt (Pause)
+          gehoert = t;
+          if (!verworfen && !gesagt) { gesagt = true; if (onText) onText(textAufbereiten(t), true, { konfidenz: vertrauen(d.result.result), woerter: d.result.result || [] }); }
+          ende("ende");
+        } else if (gestoppt) ende(gehoert.trim() ? "ende" : "fehler:no-speech");
+      } else if (d.event === "error") ende("fehler:geraet");
+    };
+    m.worker.addEventListener("message", hoer);
+    m.worker.postMessage({ action: "create", recognizerId: id, sampleRate: rate });
+    m.worker.postMessage({ action: "set", recognizerId: id, key: "words", value: true });
+    try {
+      quelle = ctx.createMediaStreamSource(strom);
+      knoten = ctx.createScriptProcessor(4096, 1, 1);
+      knoten.onaudioprocess = (ev) => {
+        if (fertig || gestoppt) return;
+        const ein = ev.inputBuffer.getChannelData(0), daten = new Float32Array(ein.length);
+        for (let i = 0; i < ein.length; i++) daten[i] = ein[i] * 0x8000;   // Kaldi erwartet den Bereich eines int16
+        try { m.worker.postMessage({ action: "audioChunk", recognizerId: id, data: daten, sampleRate: rate }, [daten.buffer]); } catch { /* Worker weg : die Wache beendet */ }
+      };
+      quelle.connect(knoten); knoten.connect(ctx.destination);
+    } catch { return ende("fehler:audio-capture"); }
+    zustand("hoert");
+    uhrStille = w.setTimeout(() => { uhrStille = null; if (!gehoert.trim()) ende("fehler:no-speech"); }, STILLE_MS);
+    uhrMax = w.setTimeout(schluss, HOECHSTENS_MS);
+  })();
+
+  return {
+    stop: schluss,
+    verwerfen: () => { verworfen = true; gehoert = ""; ende("ende"); },
+  };
+}
+
+/** Die Wahl des Motors. Schalter AUS, andere Sprache oder Browser ohne Worker : `diktieren` von stimme.js,
+ *  unverändert. Sonst der Motor auf dem Gerät ; lässt er sich nicht laden, übernimmt der Browser-Motor,
+ *  wenn es ihn gibt, und sonst wird der Grund genannt. */
+export function diktierenWahl(opt = {}) {
+  const w = opt.w === undefined ? fenster() : opt.w;
+  if (!geraetAn() || geraetVerfuegbar(w) !== true || !MODELLE[opt.sprache || "de"]) return diktieren(opt);
+  let aktuell = null;
+  const onEnde = (grund) => {
+    if (grund === "fehler:geraet" && dikatVerfuegbar(w) === true) { aktuell = diktieren(opt); return; }
+    if (opt.onEnde) opt.onEnde(grund);
+  };
+  aktuell = diktierenGeraet({ ...opt, w, onEnde });
+  return { stop: () => aktuell.stop(), verwerfen: () => aktuell.verwerfen() };
+}
