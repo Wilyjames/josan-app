@@ -93,7 +93,7 @@
 .zn-tafel-satz{flex:1 0 100%;min-width:0;margin:.125rem 0 .0625rem;font-size:var(--fs-sm);line-height:1.45;color:var(--zn-tinte);text-wrap:pretty}
 .zn-tafel-zahl{display:flex;flex:none;gap:.625rem;margin:0;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
 .zn-tafel-zahl b{font-weight:640;color:var(--zn-tinte)}
-.zn-tafel-zahl [data-punkt]{display:inline-flex;gap:.625rem}.zn-tafel-zahl [data-punkt]::before{content:"·";color:var(--zn-leise)}
+.zn-tafel-zahl [data-punkt]::before{content:"·";margin-right:.625rem;color:var(--zn-leise)}
 .zn-tafel-zahl [data-ton=rot],.zn-tafel-zahl [data-ton=rot] b{color:var(--zn-rot)}
 .zn-tafel>.zn-knopf.zn-knopf{width:100%;border-width:1px 0 0;border-radius:0;background:none;color:var(--zn-gold)}
 /* rollt innen ; ein Schatten oben oder unten zeigt, dass noch etwas kommt ; am Ende rollt die Seite weiter */
