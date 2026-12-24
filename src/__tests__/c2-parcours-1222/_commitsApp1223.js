@@ -3,6 +3,19 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "5a3621e192b420b169c0018f6ab970312099744a",   // LOTS-RESTES : Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
+  "b6d531eedb3653b2a0034d8ad37233112645a2fd",   // LOTS-RESTES : Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur d
+  "5a9e0df4d6de387e6be563e8a02886bfd30aa987",   // LOTS-RESTES : Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
+  "2325d6d21fd3dd3645721deb42ac3f8d7e96d09f",   // LOTS-RESTES : Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustell
+  "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
+  "d5d35a9bf969f2e800d76e516767d0d53c8f5856",   // lu le 24.12 : Wochenplan : la carte de la semaine dit aussi « kann nicht »
+  "179d342ed32a7bd73f9320186019a7b8fb791b35",   // lu le 24.12 : Wochenplan : la case lit « Kann nicht », la question « Bestätigte Schicht ändern? » aussi
+  "9d9190f2b09459392e33f4ec8f8002ea1b78e07f",   // lu le 24.12 : Mitarbeiter de nuit : après minuit, la Schicht commencée hier est « Heute » jusqu'à sa fin
+  "b414d6a07cdf7de38b1ff07148aad540fc287b55",   // lu le 24.12 : Mitarbeiter : la Schicht d'aujourd'hui reste « Heute » jusqu'à minuit
+  "9e296510500791aff19aa9cef28d5d02dc8f7845",   // lu le 24.12 : Verlauf der Stadt (ABNAHME-2) : une ligne ne prend plus jamais la Baustelle, le jour ou la personne d'une autre ligne ; un champ de paie sans nom ni sujet pour qui ne lit pas la paie ; un seul point après la date ; l'app écrit la Baustelle à « Planung abgegeben » et à la ligne supprimée, et la fonction au retrait
+  "882971286e26be32c7339b66d239be2ac0fcf2af",   // lu le 24.12 : « gesendet » et « gespeichert » seulement après la réponse du serveur ; l'écran de démarrage dit ce que l'appareil garde
+  "37783c723f07637c7c281c725819ce763b84ae60",   // lu le 24.12 : h98 point 7 : un seul « Zurück » depuis le Wochenplan, et retour à la carte touchée
+  "eea138c074ee51f6ee2cf0ba3494e43715aad925",   // lu le 24.12 : Verlauf der Stadt (ABNAHME-2) : une ligne ne prend plus jamais la Baustelle, le jour ou la personne d'une autre ligne ; un champ de paie sans nom ni sujet pour qui ne lit pas la paie ; un seul point après la date ; l'app écrit la Baustelle à « Planung abgegeben » et à la ligne supprimée, et la fonction au retrait
   "aa4bb2840be3e7ce49c7676d389057a27851e2c1",   // Kraftstoff › Adressen : un plan pas lu ne dit plus « Noch keine Baustellen »
   "e215c3ac9990c67030c95a8fd552686bf7534f9c",   // Heute du Mitarbeiter : la carte « Morgen » sous la Schicht ; App.jsx intact, les deux lignes de MaHeute.jsx sont dans MA1_HEUTE_PAARE
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
@@ -140,6 +153,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "4034e5230009ec57b7edee1119542988267c0df0",   // MA-3 lot 8 : dans la fusion, chaque nombre du Dashboard lié à ses propres lectures (QUELLE, q) ; App.jsx seul
   "a2e2b35bbcbb92401090ab6ba9b1efb40e319843",   // h98 réuni dans h97b, tête dd54a2380d2
   "3c290560f22cd1fef2a9060da543c8ed29a617d4",   // h98 réuni dans h97b (c22b3c0af98)
   "7b5379294bc9a7020cac2b5135d43c4b21dd893b",   // Réunion avec h97c (3fa9753750d) et le lot du bandeau
@@ -169,17 +183,12 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
   "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
   "8f82d759e4cb34d7904a237a6220f65824fee10c",   // Z5 : c4/app-gesamt-1223 @ f5824bffbae dans krank-morgen (« Dein Stand » : l'absence confirmée et la Krankmeldung en attente)
-  "5a3621e192b420b169c0018f6ab970312099744a",   // LOTS-RESTES : Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
-  "b6d531eedb3653b2a0034d8ad37233112645a2fd",   // LOTS-RESTES : Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur d
-  "5a9e0df4d6de387e6be563e8a02886bfd30aa987",   // LOTS-RESTES : Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
-  "2325d6d21fd3dd3645721deb42ac3f8d7e96d09f",   // LOTS-RESTES : Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustell
   "7a74104f33d993fe487ff1bed9b1376e91d878bb",   // LOTS-RESTES : Réunion : c4/next-tout-1223, base réparée et ordre du Chef de 23:05
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // LOTS-RESTES : Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z
   "6690c0f5be756e76f419a0b939532eb69f7f34fd",   // LOTS-RESTES : Réunion : la carte de la Baustelle (A1, baustelle:karte_1223, éteinte)
   "492d3c4ee39e2f875a549a79ba676aa8e7529c7c",   // LOTS-RESTES : Réunion : une panne ouverte redevient un cas (MA-TELEFON)
   "d0121adca68c35622c0eee3a1576c66952392561",   // LOTS-RESTES : Réunion avec c4/app-gesamt-1223 (h98) : paires gardées des deux côtés, registres refaits
   "897fc1d5585955f6cbb7b23d0dcd710c75f3662b",   // LOTS-RESTES : « nicht gelesen » (A3)
-  "5fc134cab03bc3699f185e70efc82059b66ad24a",   // LOTS-RESTES : « nicht gelesen » (A3)
   "59bcc8b81506bf02f50be8f92ef6181048c8fca3",   // LOTS-RESTES : « nicht gelesen » (A3)
   "bc6e82bf3f25f00e5c34bd37dfb21be4de52b6e5",   // Réunion h99-konto : une seule ligne en conflit (Lage), les deux côtés gardés : vorausblick (h98f) et teil (l'ordre du Chef, 19:40)
   "fe480e37d7faae0cccaf431ebcd2122fa0b35e1b",   // LOTS-RESTES : réunion avec la tête fraîche de Z2
