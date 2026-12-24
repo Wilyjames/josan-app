@@ -412,7 +412,7 @@ describe("C-2 · revue M3 (a)–(h)", () => {
   });
   it("(h) la clé repasse AUS sur un onglet neuf : retour à l'onglet de départ d'hier", () => {
     expect(lies(VUE)).toContain('else if (!strukturAn && LN_SEGS_NEU.includes(seg)) setSeg(ordreAn ? LN_ORDRE_START : "zeitraum");');
-    expect(LN_SEGS_NEU).toEqual(["pruefen", "fehlend", "re", "entscheidungen"]);
+    expect(LN_SEGS_NEU).toEqual(["pruefen", "projekte", "fehlend", "re", "entscheidungen"]);   // 24.12.2026 (ordre du Chef) : + « projekte »
   });
 });
 
