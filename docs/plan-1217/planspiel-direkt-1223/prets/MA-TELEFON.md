@@ -239,10 +239,17 @@ Aucune clé, aucune migration, rien posé.
 - **Pas prouvé** : un vrai téléphone.
 
 ## L'après-midi du Mitarbeiter, réseau coupé et grande écriture · c4/h98-ma-abend-1224
-- **Où** : `c4/h98-ma-abend-1224` @ 3d446cada5a, posé sur c4/h98-naechste-1224 (802bae9121a), contient c4/h98-ma-morgen-1224. Sans clé nouvelle, sans migration, App.jsx non touché.
+- **Où** : `c4/h98-ma-abend-1224` @ 21aa09a3b16, posé sur c4/h98-naechste-1224 (802bae9121a), contient c4/h98-ma-morgen-1224. Sans clé nouvelle, sans migration, App.jsx non touché.
 - **Avant** : sans réseau, Fahrgemeinschaft, Problem et Notfall-Tankung disaient « envoyé », l'Ist-Zeit disait « wird geprüft ». **Après** : l'écran dit que ça attend.
 - **Preuve en base** : Feierabend, Ist-Zeit, Leistungsnachweis et Tank saisis sans réseau arrivent tous au retour du réseau.
 - **Grande écriture** : Stunden et Tank tiennent dans l'écran à 320 et 360. À 100 %, aucune règle ne change.
 - **Tests** : 917 fichiers, 7484 essais, 4 fichiers rouges. Deux venaient de moi, corrigés. `css-start-schirme-1222` est déjà rouge sur la base. `tagebuch-1222` est vert quand on le rejoue. Le dernier commit (grande écriture) est venu après : seuls ses 311 essais proches ont été joués, verts.
 - **Pas prouvé** : un vrai téléphone, Safari, et la Fahrgemeinschaft sans réseau depuis Heute et depuis Profil (même code, lu et testé, pas joué).
 - **Captures** : `docs/plan-1217/compte4/captures/ma-telefon-abend-1224/`.
+
+### Suite du même lot : Anträge, Material et Team · 21aa09a3b16
+- **Clavier ouvert** : dans le chat Disposition, la ligne où l'on écrit reste visible (aussi à 100 %).
+- **Grande écriture** : Anträge, Team et les chats tiennent dans l'écran.
+- **Unfall** : une déclaration refusée après coup se dit dans l'app (`src/components/UnfallAbgelehntHinweis.jsx`).
+- **Tests** : 573 fichiers liés, 4289 essais, 3 fichiers rouges (lauf4 : kontrollen, leser-anker-poser, liens), les mêmes sur 802bae9121a.
+- **Pas prouvé** : un vrai téléphone, Safari, l'arrivée d'une Panne en base, Tausch et Vorschuss sans réseau.

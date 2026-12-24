@@ -1,0 +1,27 @@
+diff --git a/src/modules/zwillingNeu/steuerung/Host.jsx b/src/modules/zwillingNeu/steuerung/Host.jsx
+index d84617aaad1..ecfd4819cab 100644
+--- a/src/modules/zwillingNeu/steuerung/Host.jsx
++++ b/src/modules/zwillingNeu/steuerung/Host.jsx
+@@ -14,6 +14,7 @@ import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
+ import { Zn, ZnKnopf } from "../kern/Karten.jsx";
+ import Steuerung from "./Steuerung.jsx";
+ import { verlaufAkteur } from "../../../lib/verlauf.js";
++import { gemerkt, merken } from "../../planspielFassung/vorbereiten/gemerkt.js";   // clé planspiel:vorbereiten_1224 ; AUS : null, comme hier
+ 
+ export const NEU_MS = 60000;
+ const RUECK = Object.freeze({ kein_recht: "Das darfst du nicht zurücknehmen.", vergeben: "Jemand nimmt das gerade zurück.", ohne_rueckweg: "Dieser Schritt lässt sich nicht zurücknehmen.", nicht_ausgefuehrt: "Das ist schon zurückgenommen." });
+@@ -24,12 +25,12 @@ const profilEcht = () => { try { const a = verlaufAkteur(); return (a && a.drole
+ const hoerenEcht = (f) => zwillingEchtzeit(f, { an: () => true });
+ 
+ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null, profil = profilEcht }) {
+-  const [P] = useState(() => porten || pultPorten()), [d, setD] = useState(null), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null), [alt, setAlt] = useState(false);
++  const [P] = useState(() => porten || pultPorten()), [d, setD] = useState(() => gemerkt("steuerung")), [laeuft, setLaeuft] = useState(false), [meldung, setMeldung] = useState(null), [alt, setAlt] = useState(false);
+   const lauf = useRef(0), besetzt = useRef(false);
+   const frisch = useCallback(async () => {
+     const n = ++lauf.current; let r; try { r = await lesen(); } catch { r = { fehler: true, code: "" }; }
+     if (r && !r.fehler && r.stopp) r.stopp = { ...r.stopp, vonAllem: STOPP_BEREICHE.some((id) => r.stopp.gestoppt.has(id) && vonAllem(r.stoppRoh, id)) };
+-    if (n === lauf.current) setD(r); return r;
++    if (n === lauf.current) setD(merken("steuerung", r)); return r;
+   }, [lesen]);
+   useEffect(() => {
+     if (alt) return undefined;

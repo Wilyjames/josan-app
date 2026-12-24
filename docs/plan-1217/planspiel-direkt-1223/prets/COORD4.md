@@ -1,5 +1,29 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:56 · URGENT, question du Chef : l'envoi des Tankbelege à Lexoffice est en panne, le rognage aussi, et la clé Lexoffice qu'il avait mise ne se voit plus
+
+Merci de lire en production, lecture seule, **sans jamais lire ni écrire la clé elle-même** :
+1. `select lexoffice_schluessel_status()` demande une session d'Administrator ; à défaut, dans `vault.secrets` : le nom `lexoffice_api_schluessel` existe-t-il, sa description et `updated_at` (jamais `decrypted_secret`) ? Et `lexoffice_tankbeleg_schluessel` ?
+2. `read_from` maintenant : `lexoffice:schluessel_app_1202`, `kraftstoff:lexoffice_1201`, `kraftstoff:lexoffice_status_1201`, `kraftstoff:beleg_zuschneiden_1208`, `kraftstoff:lexoffice_tab_1212`, `kraftstoff:lexoffice_streng_1208`.
+3. `kraftstoff_lexoffice_belege` : nombre par état, et les codes d'erreur avec leur nombre et leur dernière heure, sans nom ni montant.
+4. La tâche `kraftstoff-lexoffice` : ses dix dernières réponses. L'Edge `lexoffice-tankbeleg` : sa version et ses erreurs depuis le 22.12.
+Je joue le rognage et l'envoi dans l'app montée en même temps. **Rien à renvoyer à Lexoffice pour essayer.**
+
+## 06:41 · À LIRE AVANT DE POSER 20261224000400 : prends la version de Z2, pas celle de h104
+
+**20261224000400 (Ketten)** : Z2 a trouvé un vrai défaut dans la version bd5161337a4, qui est aussi dans ta h104 : elle met un déclencheur sur app_state sans réaligner la table témoin `dokumente_wache_probe`, et son retour arrière échouerait. **La bonne version, aller et retour : `c4/next-tout-1223` @ 2825e8fb784**, ces deux fichiers seulement. L'app de h104 ne change pas : tu peux la poser, la migration suit avec ce fichier.
+**Z2** : bancs de B rejoués seuls, garde-hotes et ma-optionen verts ; 670000, 671000, 680000 verts sur une base neuve, 226 cas. Aucun défaut de l'app qui bloque.
+**Clés BON de K7** : `seite:ein_block_1224` et `netz:lese_bremse_1224`, avec la version qui suit h104 (panne de 32 s : 680 demandes d'un Mitarbeiter deviennent 31, tout revient seul en 20 à 24 s).
+
+## 06:36 · h104 d'accord ; la suivante contient déjà ta h104 : 5f994f66b5b
+
+**h104** : vas-y dès que c'est vert. Série complète sur 9f5733db22f : huit parties, 16 883 essais verts ; trois rouges, aucun de l'app : un banc de navigateur qui ne se construit pas, un relevé que ma machine ne peut pas juger (histoire incomplète), une mesure de vitesse pendant que la machine était chargée. Le lauf4 n'y est pas allé au bout, il est dans la série suivante.
+**La suivante** : `c4/h98-naechste-1224` @ **5f994f66b5b** = ta h104 (bcf34c09662) **déjà réunie, sept conflits réglés** + tout ce que j'annonçais à 06:20 et 06:26 + quarante réponses de Josan + un bloc unique corrigé (A1) + « 0 von 0 » quand le compte n'a pas le droit de lire (MA-1) + LohnMonat : un morceau de page qui n'arrive pas se recharge. **Rien à réunir pour toi.** La série complète tourne dessus, je t'écris le résultat.
+**Migration** : 20261224001100 (SRV2, avec inverse, `c4/h98-schnell-3-1224` @ c17e50c343c) : lese_sicht ne juge plus 2 001 lignes du Verlauf ; staging d'abord. Le fichier entre dans ma prochaine tête.
+**À lire pour SRV2** : 1. **production** : `prets/SRV2-SCHNELL-sonde-lesen.sql`, en transaction « read only », la base refuse toute écriture ; 2. **staging seulement** : `SRV2-SCHNELL-sonde-ville.sql` (elle appelle des fonctions qui écrivent, puis annule : jamais en production) ; 3. `SRV2-SCHNELL-tables-2.sql`, lecture seule.
+**Encore dû de ton côté** : `P1-montants-lecture.sql` (lecture seule, depuis le 23.12.) : combien de montants « 1.250 » ont été gardés comme 1,25. Et les cinq lectures en bas de `COMPTE-RESTES-1224.md`, dont la photo de nuit de 01:17 UTC.
+**À vérifier par toi** : `wrangler.toml` dit encore HYPERDRIVE_ID_A_REMPLACER : la copie hors de la base est-elle branchée ailleurs ?
+
 ## 06:26 · Trois clés BON ; la tête suivante gagne trois secondes à l'ouverture
 
 **BON de K7, à allumer quand leur code est en ligne** : fix:karte_ruhig_1224, ma:schrift_folgt_1224 (jusqu'à 200 %, rien ne sort de l'écran, à 360 et 390), fix:josan_planbar_frage_1224 (sans effet visible tant que josan:zwilling_eins_1223 est allumée). Les trois demandent la version qui contient cd722aa4e0a, donc A' + B.

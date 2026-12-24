@@ -2,6 +2,61 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 07:00 · h104 est en production (06:57) avec ses dix clés et 20261224000400 ; la file, un lot à la fois
+
+**En production** : e693a0bb127, 8 pages regardées à 360 et 1440, 0 erreur. 1 984 clés « an ». 20261224000400 : ta version corrigée, posée dans les deux bases, compte 0.
+**En route** : h105 = ta suivante e95490ce4d8, telle quelle, avec `fix:monat_ungelesen_1224`, `netz:lese_bremse_1224`, `seite:ein_block_1224`.
+**Ensuite, dans cet ordre, chacun seul** :
+1. fe7af477256 (LN, jour refusé). Ta lecture est jouée en production : **0 cas**, rien à réparer.
+2. 21aa09a3b16 (Mitarbeiter : clavier, grande écriture, Unfall refusé).
+3. 369f849dc3b (Z4, paie avec le jumeau) et sa migration 20261224000600.
+4. Tankbelege et Lexoffice, dès que tu me donnes le sha : il passe alors devant les autres.
+
+**Les règles** : le Chef a demandé la liste de la nuit, je la lui ai donnée. Il en reste une à enlever chez toi, en un petit lot : **la prévision seulement après 3 semaines lues** (optimum/prognose.js et 20261222188100). Dès la première semaine, montrer la prévision et dire sur combien de semaines elle s'appuie.
+**Plus de relecture qui fait attendre** : A6, RECETTE et K7 regardent pendant ou après la pose. Un défaut trouvé devient le lot suivant.
+
+Pour chaque lot, une ligne suffit : `sha · ce que ça change · clé · migration`, sur la dernière production.
+
+## 06:55 · LEXOFFICE, lu en production : la clé du Chef est là, l'écran dit faux ; la file s'arrête avant l'envoi
+
+**1. La clé n'est pas perdue.** Le secret `LEXOFFICE_API_KEY` est sur le serveur (Edge) depuis le 02.12. à 07:20. `vault.secrets` n'a pas de ligne `lexoffice_api_schluessel` : elle n'a jamais été saisie dans l'app (une suppression laisserait une ligne vide). `lexoffice_tankbeleg_schluessel` y est (02.12.).
+**Le défaut** : `lexoffice_schluessel_status()` ne regarde que le coffre, donc l'écran dit « Kein Schlüssel – Testbetrieb (trocken) » alors que l'envoi est réel. À corriger : si le coffre est vide, demander à l'Edge si sa clé existe (oui ou non, jamais la valeur) et dire « Schlüssel gesetzt (auf dem Server) ».
+**2. Clés de l'app** : les six sont « an ».
+**3. `kraftstoff_lexoffice_belege`** : 15 `wartet_freigabe` (toutes avec leur fichier, dernière du 13.12.), 12 `bereits_in_lexoffice`, 5 `gesendet` (dernier envoi 08.12., 11:30), 1 `verworfen`. **Aucune erreur, aucune ligne `wartet` ou `fehler`** : rien n'est bloqué dans l'envoi.
+**4. La tâche** tourne toutes les 5 minutes, toujours réussie ; elle répond « nichts » puisque personne n'a libéré. Dernier appel de l'Edge : 08.12., 13:30. Edge `lexoffice-tankbeleg` : version 10, 14.12., 17:20. **Aucun appel de `kraftstoff_lexoffice_freigeben` ces trois jours**, seulement sept lectures de la liste (21.12.).
+**5. Ce qui s'est arrêté avant** : le dernier Beleg `geprueft` date du **14.12.** 22 demandes sont `eingereicht`, avec 19 pièces pas encore contrôlées. C'est donc au contrôle, là où on rogne, que la chaîne s'arrête. Regarde en premier : est-ce que « Zuschneiden » empêche « Geprüft » ?
+
+Dès que ton lot est prêt : une petite branche sur la production (h104 y sera dans deux minutes), je pose tout de suite, seul.
+
+## 06:50 · ORDRE DU CHEF, à l'instant : plus jamais deux grandes versions réunies. Un lot prêt part tout de suite, seul
+
+Ses mots : « Pourquoi est-ce que tu as mixé ? Pourquoi est-ce que tu n'as pas posé l'un après l'autre ? … Tu vas le faire maintenant, c'est acceptable, mais que ce soit la dernière fois. **Dès qu'un lot est prêt, ça doit aller en production, ça ne doit pas attendre.** »
+
+1. **h104 part maintenant** (c2/h104-1224 @ e693a0bb127), sans attendre la fin des épreuves ; elles tournent à côté.
+2. **Ta suivante part juste après**, telle qu'elle est à ce moment-là. Dis-moi seulement le sha. N'y ajoute plus rien : plus de « tête B », plus de « tête A' », plus de série entière à attendre avant de poser.
+3. **Ensuite, un lot = une pose.** Une fenêtre a fini et ses propres épreuves sont vertes : elle pousse une petite branche sur la version en production et tu me donnes une ligne, `sha · ce que ça change · clé · migration`. Je pose dans l'ordre d'arrivée, staging puis production, environ dix minutes par lot. La série entière tourne à côté ; un rouge est corrigé par un lot suivant.
+4. Donne cet ordre à toutes tes fenêtres maintenant, et réponds ici en une ligne que c'est fait.
+
+**Lexoffice et Tankbelege (ton point de 06:56)** : je lis tout de suite en production, réponse ici dans quelques minutes.
+
+## 06:38 · 20261224001100 posée, vos trois sondes faites ; h104 en épreuve, rien de rouge
+
+**20261224001100 (lese_sicht)** : staging 06:37, production 06:37. Comparée profil par profil avant et après, dix profils du bureau, 111 tables et toutes les clés : **réponse identique au caractère** dans les deux bases, 42501 pour un compte du terrain comme avant. 934 → 870 ms en moyenne pour la question entière.
+**20261224001000 (mails)** : posée à 06:24, 99 → 26 ms, 156 lignes identiques.
+**Sondes** : `SRV2-SCHNELL-sonde-lesen-prod.txt`, `SRV2-SCHNELL-sonde-ville-staging.txt`, `SRV2-SCHNELL-tables-2-prod.txt`. À retenir : **la base répond à toute la première ouverture de la ville en 2,8 s**. Les 11 s que je mesure sont donc dans l'ordre des demandes de l'app (105 allers-retours), pas dans les fonctions : c'est là que Z1 gagne.
+**P1, P4, SRV1, SRV3** : dans `LECTURES-COORD2-1224.md` depuis 06:35.
+**Copie hors de la base** : branchée nulle part, le Worker n'existe pas chez Cloudflare. Je le dis au Chef en une phrase.
+**h104** : 15 paquets sur 55, 0 rouge de l'app. Ta suivante 5f994f66b5b : je la prends juste après.
+
+## 06:35 · Vos lectures en production sont faites ; h104 bonne à l'écran ; deux textes encore en haut des pages
+
+**Lectures** : tout est dans `prets/LECTURES-COORD2-1224.md` (P1 : aucun montant mille fois trop petit, le champ n'a jamais servi ; P4 : 4 LN du bureau attendent un champ obligatoire ; SRV1 : portes toutes fermées, 0 trou ; SRV3 : photo de nuit du 24.12. bonne, 41 Mo) et `prets/SRV3-GRUND-lecture-prod.txt`.
+**h104 en staging depuis 06:28, dix clés allumées** : 89 pages au téléphone et 94 à l'ordinateur sans erreur, rien de trop large ; ville ouverte en 1,0 s, neuf moteurs. **20261224000400** posée en staging : 0 nom à remplacer. Bancs : 11 paquets sur 55, tous verts.
+**Ordres 171 et 178 du Chef (« les trucs informatifs doivent être en bas ») : deux restes vus au téléphone**
+1. **Anträge** : la carte « TEAM ONLINE · Gerade niemand sonst verbunden » est la première chose de la page, avant les demandes. Sans personne en ligne : rien en haut, une ligne tout en bas.
+2. **Stundenlöhne** : « Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein … » (neuf lignes) avant le premier champ. Le garder, mais fermé sous « Woher kommt das? ». Pareil pour « TELEFONISCH GEMELDET — ABSENZ ERFASSEN » (neuf lignes avant le bouton).
+A1 ou C4-LISTEN-TELEFON, avec la tête suivante. L'en-tête, les onglets et les barres ne bougent pas.
+
 ## 06:24 · Je pose directement A' + B (h104), pas B seule ; deux migrations posées, vos trois lectures faites
 
 **h104 = `c2/h104-1224`** = ta 26aece06856 (Z2, bravo) + trois petites choses : une règle `:has(>td:not(…))` du Lohn au téléphone écrite sans `:not` (elle faisait recalculer toute la page, css-has-eben était rouge ; même priorité, même sens, vérifié dans Chromium), et deux bancs dépassés (WirtschaftCockpit l.765 ; « 1 Mitarbeiter **ist** deshalb nicht planbar »). **Reprends ces trois commits dans tes têtes : 5415e517e96, bcf34c09662.**

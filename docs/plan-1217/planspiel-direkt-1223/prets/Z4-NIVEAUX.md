@@ -18,14 +18,14 @@ Abschluss et DATEV restent des propositions : ne rien régler.
 ## Ordre
 1. **La décision d'allumer : prise.** COORD4 rapporte le 24.12 (03:00 UTC) l'ordre du Chef : aucune clé ne reste éteinte sauf celles qu'il a interdites, et le concept est complet aussi pour la paie. COORD2 allume `vernetzung:wirkung_lohn_1217` après son essai en staging. La phrase « bleibt AUS » dans `docs/schalter/vernetzung-wirkung-1217.md` n'est plus à jour.
 2. Clés : `vernetzung:kette_1217` (déjà allumée), `vernetzung:wirkung_lohn_1217`, `zwilling:lohn_kette_1223`. Sans la deuxième, le serveur refuse le réglage (0A000).
-3. Les cinq réglages, par la Geschäftsführung (ci-dessous).
+3. Les cinq réglages, par l'Administrator (ci-dessous).
 
 ## Où ça se règle
-**Rien à écrire en base.** Clés allumées, la Geschäftsführung ouvre la feuille du **Lohn-Monat** (Zwilling → Abläufe) : « Für diese Abläufe ist nichts eingestellt: … », bouton **« Vorbereiten lassen »**. Un geste règle ceux qui manquent, avec son nom et le motif au Verlauf. Joué dans l'app montée : cinq lignes à 3, `quelle = 'eigen'`, le premier ordre attend son Ja aussitôt.
+**Rien à écrire en base.** Clés allumées, l'Administrator ouvre la feuille du **Lohn-Monat** (Zwilling → Abläufe) : « Für diese Abläufe ist nichts eingestellt: … », bouton **« Vorbereiten lassen »**. Un geste règle ceux qui manquent, avec son nom et le motif au Verlauf. Joué dans l'app montée : cinq lignes à 3, `quelle = 'eigen'`, le premier ordre attend son Ja aussitôt.
 
 Porte utilisée, inchangée : `zwilling_ablauf_stufe_setzen(p_ablauf, p_stufe, p_grund)`.
 
-**L'Administrator ne peut pas le faire** : le serveur n'accepte que la Geschäftsführung (42501), et la Zwilling-Steuerung n'a pas de domaine « Lohn », l'Administrator n'y a que « Ansehen ». Un bouton vers cette page n'aurait mené nulle part. L'Administrator et la Lohnbuchhaltung lisent donc : « Die Geschäftsführung stellt das hier im Lohn-Monat ein. » Aucun droit n'a changé. Si le Chef veut que l'Administrator règle aussi, c'est une décision de droit : à lui de la prendre.
+**Qui (corrigé le 24.12, constat d'ABNAHME-2)** : `planspiel:rechte_1223` est allumée en production, donc l'Administrator seul règle. Le bouton et les phrases le disent depuis 369f849dc3b. Clé éteinte : la Geschäftsführung, comme avant. Aucun droit n'a changé. Joué : l'Administrator règle les cinq d'un geste, la Geschäftsführung lit « Der Administrator stellt das hier im Lohn-Monat ein. »
 
 ## R14 : la page se ferme juste après le Ja (joué le 24.12 dans l'app montée, données inventées)
 **Fermé pour ces cinq ordres**, avec `c4/zwilling-lohn-1224` @ 23e5743e235. Il faut la migration `20261223462000` : elle est dans la liste de la production du 24.12, 01:37 UTC.
