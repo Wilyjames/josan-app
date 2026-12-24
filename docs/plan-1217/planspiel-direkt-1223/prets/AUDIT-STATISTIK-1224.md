@@ -20,7 +20,7 @@ Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4
 | Fahrzeug : Leasing, Steuer, Reparatur | **arrive** (prouvé) | **rien de saisi** (0 facture) |
 | Fahrzeug : Versicherung | **arrive**, une fois (prouvé) | 33 contrats saisis, aucun compté deux fois |
 | Fahrzeug : Panne, Unfall, TÜV | **arrive** (prouvé) | pas compté par ma lecture |
-| Bußgeld | **arrive**, tapé comme coût libre (prouvé) ; il n'a pas de case à lui | **rien de saisi** comme coût tapé |
+| Bußgeld | **arrive** (prouvé par sa vraie porte : Fuhrpark › Ereignisse › Bußgeld, avec l'heure et le montant). Dans la version en ligne il s'appelle « Kfz-Reparatur » dans la Statistik ; dans la branche réunie il s'appelle « Bußgeld » (Z2) | pas compté par ma lecture |
 | Schulung | **arrive** (prouvé) | **rien de saisi** |
 | PSA, Kleidung | **arrive** (prouvé) | **rien de saisi** |
 | Verwaltung (Büromiete, etc.) | **arrive** (prouvé) | pas de position sans date ; nombre non relevé |
@@ -29,6 +29,8 @@ Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4
 | Kaution gardée par le bailleur | **n'arrive pas** (Z2, en cours) | pas compté |
 
 **En une phrase.** Tout coût saisi par sa porte arrive, une seule fois, et tous les écrans disent la même somme. Ce qui manque aujourd'hui en production n'est pas un défaut de calcul : ce sont des saisies absentes (prix des articles, Unterkunft, factures de véhicule, Schulung, PSA) et quatre trous connus (part patronale, Tankbeleg sans Baustelle, anciennes Ausgaben, Kaution), dont trois sont réparés dans la branche de Z2, pas encore en ligne.
+
+**Mise à jour 19:56, branche réunie (Z2 + A4 + FONCTIONS-1 sur le train 32, `c4/fonctions-1-statistik-reunie-1224` @ 66d207bddaa, pas en ligne).** L'épreuve y est rejouée et verte. La part patronale y est comptée dans le Lohn (21,15 %, taux légal 2026) : le Lohn du mois inventé passe de 273,75 € à 331,65 €, la somme de 2 627,75 € à 2 685,65 €, la même aux six endroits. La ligne « In diesen Kosten fehlt » y nomme chaque coût absent une fois et mène en un clic à son écran : Material (articles sans prix), Fuhrpark, Versicherung, Unterkunft, Schulungen, PSA.
 
 **Ce que cette preuve ne dit pas.** C'est un essai sur des données inventées, pas une lecture des vrais montants. Les cas « doubles » et « mauvais mois » de la contre-épreuve (A3, A4, B2, C2 à C6, C8, D6) sont encore ouverts chez Z2.
 
@@ -80,3 +82,16 @@ Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et da
 - **Pas de montant dans l'app, donc rien à remonter** : Material commandé (coûte quand il sort), réparation d'une pièce de Material, Mangel sans Ereignis.
 - **À dire au Chef** : une retenue sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) ne baisse pas le coût dans la Statistik ; pour le Kraftstoff, il avait décidé le net.
 - **Laissé à Z2** : lignes 8, 10 et 12 du tableau.
+
+## Réparé par Z2 (24.12.) : c4/z2-statistik-audit-1224 @ 1697af61805
+| Point | Maintenant |
+|---|---|
+| Lignes 1, 8, 10, 12, 15 du tableau | elles comptent : Ausgaben (real), Bußgeld sous son nom, location rangée, Tankbeleg sans Baustelle, Kaution gardée |
+| Ligne 21, Arbeitgeberanteile | part légale 2026 : KV 7,3 + Zusatzbeitrag 1,45 + RV 9,3 + AV 1,3 + PV 1,8 = 21,15 %, sans Umlagen ni Berufsgenossenschaft, sans part sur le VMA. Un taux propre dans Lohn › Konditionen la remplace. Aucun salaire ne change |
+| Retenue sur le Lohn | Bußgeld et Selbstbeteiligung comptent nets, au jour de la décision ; brut, retenu et net sont écrits dans Kostenmodell. Material : A4 |
+| Somme du Lohn | refaite par le serveur 10 minutes après un changement et chaque jour ; année = somme des mois ; une vieille page ne l'écrase plus |
+| Ce qui manque | une ligne en haut : Lohnsätze, Material sans prix, semaines de Kraftstoff non calculées, source vide ou non lue ; chaque mot ouvre l'écran |
+| Contre-épreuve | faits : A1, A2, A3 (avis), B1, B3 à B7, C1 (assurance ; le reste est compté et dit), C3, C5, C7, D1, D3, D5, D6 |
+
+**Règles à trancher par le Chef, rien n'est changé** : B2 un seul ticket fait taire l'estimation du mois (décision du 26.10.) ; A4 un Tanken sans Baustelle s'ajoute à l'estimation ; C2 un coût annuel pèse tout sur son mois ; C4 un mois clos bouge quand un coût arrive plus tard ; C6 « pro Kopf & Tag » compte des jours, pas des têtes ; C8 une nuit de fin de mois compte au jour de début.
+
