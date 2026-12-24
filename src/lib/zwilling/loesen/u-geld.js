@@ -1,5 +1,5 @@
 // ============================================================
-//  DER ZWILLING LÖST · GELD (FONCTIONS-1, 24.12.2026 ; Chef 23:08) — `rechnung`, `zahlung`, `zuordnung`. PUR : die Knöpfe ; die Türen stehen in u-geld-tueren.js.
+//  DER ZWILLING LÖST · GELD (FONCTIONS-1, 24.12.2026 ; Chef 23:08) — `rechnung`, `zahlung`, `zuordnung`, `defizit`. PUR : die Knöpfe ; die Türen stehen in u-geld-tueren.js.
 //  Eine Lösung : { id, ursache, knopf(n, dinge), wirkung(n, dinge), haupt, einzeln, porte, args(dinge, { eingabe }), recht, sonst, eingabe? }
 //  `recht` : die Schreibrechte, von denen eines genügt ; `sonst` : das Profil, das die Aufgabe bekommt, wenn die eigene Rolle nicht schreiben darf.
 //  `eingabe` : ein Wert, den die Person an Ort und Stelle gibt. Nichts geht von hier an Lexoffice oder an einen Kunden.
@@ -14,7 +14,7 @@ export const dingTeile = (id) => { const m = /^([a-z-]+):([\s\S]*)$/u.exec(txt(i
 const kennung = (d) => txt(d && typeof d === "object" ? d.id : d);
 const nurArt = (...arten) => (d) => arten.includes(dingTeile(typeof d === "object" ? d.id : d).art);
 
-const RECHNUNG = { recht: ["ln"], sonst: "lnb", passt: (d) => nurArt("ergebnis", "bau", "baustelle", "rechnungfehlt", "projekt")(d) || /^kompass:rechnung_fehlt:/u.test(kennung(d)) }, ZAHLUNG = { recht: ["ln"], sonst: "lnb", passt: (d) => nurArt("rechnung")(d) || /^kompass:rechnung_ueberfaellig:/u.test(kennung(d)) }, KOSTEN = { recht: ["kosten"], sonst: "statistiker", passt: nurArt("kosten", "kosten-gruppe") };
+const RECHNUNG = { recht: ["ln"], sonst: "lnb", passt: (d) => nurArt("ergebnis", "bau", "baustelle", "rechnungfehlt", "projekt")(d) || /^kompass:rechnung_fehlt:/u.test(kennung(d)) }, ZAHLUNG = { recht: ["ln"], sonst: "lnb", passt: (d) => nurArt("rechnung")(d) || /^kompass:rechnung_ueberfaellig:/u.test(kennung(d)) }, KOSTEN = { recht: ["kosten"], sonst: "statistiker", passt: nurArt("kosten", "kosten-gruppe") }, DEFIZIT = { ursache: "defizit", recht: null, einzeln: true, porte: "geldAufgabe", passt: (d) => nurArt("ergebnis", "bau", "baustelle", "projekt")(d) || /^kompass:defizit/u.test(kennung(d)) };
 
 export const GELD_LOESUNGEN = Object.freeze([
   // --- Rechnung fehlt
@@ -45,4 +45,16 @@ export const GELD_LOESUNGEN = Object.freeze([
   { ...KOSTEN, id: "zuordnung-alle", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.KOSTEN,
     knopf: () => "Auf alle Baustellen verteilen", wirkung: () => "Die Kosten gehören zu keiner einzelnen Baustelle und werden auf alle verteilt.",
     args: (dinge) => ({ dinge: ids(dinge), status: "abgelehnt" }) },
+  { ...KOSTEN, recht: null, id: "zuordnung-aufgabe", ursache: "zuordnung", haupt: false, einzeln: true, porte: GELD_TUER.AUFGABE,
+    knopf: () => "Aufgabe an Statistik", wirkung: () => "Die Statistik bekommt eine Aufgabe: diese Kosten einer Baustelle zuordnen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "zuordnung" }) },
+  // --- Im Minus
+  { ...DEFIZIT, id: "defizit-pruefen", haupt: true, knopf: (n) => n1(n, "Ursache prüfen lassen", (z) => `Ursache bei ${z} prüfen lassen`), wirkung: () => "Die Statistik bekommt eine Aufgabe bis morgen: Kosten, Rechnungen und Stunden prüfen.", args: (dinge) => ({ dinge: ids(dinge), an: "statistiker", art: "defizit" }) },
+  { ...DEFIZIT, id: "defizit-nachtrag", haupt: false, knopf: () => "Nachtrag prüfen lassen", wirkung: () => "Die Projektleitung bekommt eine Aufgabe: Nachtrag prüfen und beim Kunden anmelden. An den Kunden geht von hier nichts.", args: (dinge) => ({ dinge: ids(dinge), an: "projektmanager", art: "nachtrag" }) },
+  { ...DEFIZIT, id: "defizit-rechnung", haupt: false, knopf: () => "Rechnung schreiben lassen", wirkung: () => "Das LN-Management bekommt eine Aufgabe: fehlende Rechnung schreiben.", args: (dinge) => ({ dinge: ids(dinge), an: "lnb", art: "rechnung" }) },
 ].map(Object.freeze));
+
+/** Die Knöpfe einer Ursache für ein Profil : wer nicht schreiben darf, bekommt nie einen toten Knopf, sondern die Aufgabe an den Dienst zuerst. `darf(bereich)` : darfSchreiben des Profils. */
+export function geldKnoepfe(ursache, darf) {
+  const l = GELD_LOESUNGEN.filter((x) => x.ursache === ursache && (!x.recht || x.recht.some((b) => darf(b))));
+  return l.some((x) => x.haupt) || !l.length ? l : l.map((x, i) => (i ? x : { ...x, haupt: true }));
+}

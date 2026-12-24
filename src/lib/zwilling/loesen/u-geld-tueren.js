@@ -56,7 +56,7 @@ async function orteVon(dinge, H) {
   const [B, P, F] = await Promise.all([art("ergebnis", "bau", "baustelle") ? H.baustellen() : [], art("projekt", "rechnungfehlt") ? H.projekte() : [], fakt.length ? H.fakten(fakt) : []]);
   for (const [id, { art: a, schluessel: k }] of l) {
     if (a === "projekt" || a === "rechnungfehlt") { const p = L(P).find((x) => txt(x.id) === k); aus.set(id, p ? { orte: L(p.baustellen).map((b) => klein(typeof b === "object" ? b.name || b.baustelle : b)) } : { grund: "Dieses Projekt gibt es nicht mehr." }); continue; }
-    if (a === "kompass") { const f = L(F).find((x) => x.id === id), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, !/^rechnung_fehlt:/u.test(k) ? { grund: "Diese Rechnung ist geschrieben, es fehlt die Zahlung." } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
+    if (a === "kompass") { const f = L(F).find((x) => x.id === id), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: "Diese Rechnung ist geschrieben, es fehlt die Zahlung." } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
     const b = L(B).find((x) => txt(x.id) === k); aus.set(id, { orte: [klein(b ? b.name : k)] });
   }
   return aus;
@@ -139,7 +139,7 @@ async function kostenZurueck({ dinge, daten, kategorien }, wer, H) {
 }
 
 // ---------- Aufgabe ----------
-const DIENST = { lnb: "LN-Management", verwaltung: "Verwaltung", statistiker: "Statistik" };
+const DIENST = { lnb: "LN-Management", verwaltung: "Verwaltung", statistiker: "Statistik", projektmanager: "Projektleitung" }, TITEL = { rechnung: "Rechnung schreiben oder Nummer eintragen", defizit: "Ursache des Defizits prüfen (Kosten, Rechnungen, Stunden)", nachtrag: "Nachtrag prüfen und beim Kunden anmelden" };
 /** Eine Aufgabe für alles, was gezeigt ist : sie nennt jedes Ding ; keinen Betrag. */
 async function aufgabe({ dinge: gezeigt, an, art }, wer, H) {
   let dinge = L(gezeigt), nicht = [], namen;
@@ -147,12 +147,12 @@ async function aufgabe({ dinge: gezeigt, an, art }, wer, H) {
     if (art === "zahlung") {   // nachgefragt wird nur, was überfällig ist ; dieselbe Liste wie im Schirm Finanzen
       const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN); const { rechnungUeberfaelligListe } = await import("../../../modules/ln/rechnungKreis1213.js"), { nrSchluessel } = await import("../../../modules/ln/rechnungBezahlt.js"), je = new Map(rechnungUeberfaelligListe(R.rechnreg, R.zuordnung, H.heute()).map((x) => [nrSchluessel(x.id), x.id]));
       nicht = dinge.filter((id) => !je.has(nrSchluessel(nrVon(id)))).map((id) => [id, "Noch nicht überfällig oder schon bezahlt."]); dinge = dinge.filter((id) => je.has(nrSchluessel(nrVon(id)))); namen = dinge.map((id) => je.get(nrSchluessel(nrVon(id))));
-    } else if (art === "rechnung") {
+    } else if (TITEL[art]) {
       const [wo, B] = await Promise.all([orteVon(dinge, H), H.baustellen()]), schoen = new Map(L(B).map((b) => [klein(b.name), txt(b.name)])); nicht = dinge.filter((id) => wo.get(id).grund).map((id) => [id, wo.get(id).grund]); dinge = dinge.filter((id) => !wo.get(id).grund); namen = dinge.flatMap((id) => wo.get(id).orte.map((o) => schoen.get(o) || o));
     } else namen = dinge.map((id) => dingTeile(id).schluessel);
   } catch (e) { return nichts(gezeigt, wort(e)); }
   namen = [...new Set(namen)]; if (!namen.length && nicht.length) return { getan: [], nicht, text: nicht[0][1], zurueck: null }; if (!namen.length || !DIENST[an]) return nichts(dinge, "Dafür gibt es keine Aufgabe.");
-  const liste = namen.slice(0, 20).join(", ") + (namen.length > 20 ? ` und ${namen.length - 20} weitere` : ""), titel = art === "zahlung" ? `Beim Kunden nach der Zahlung fragen: Rechnung ${liste}` : art === "rechnung" ? `Rechnung schreiben oder Nummer eintragen: ${liste}` : `Kosten einer Baustelle zuordnen: ${viele(namen.length, "Posten", "Posten")}`;
+  const liste = namen.slice(0, 20).join(", ") + (namen.length > 20 ? ` und ${namen.length - 20} weitere` : ""), titel = art === "zahlung" ? `Beim Kunden nach der Zahlung fragen: Rechnung ${liste}` : TITEL[art] ? `${TITEL[art]}: ${liste}` : `Kosten einer Baustelle zuordnen: ${viele(namen.length, "Posten", "Posten")}`;
   let t; try { t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(H.heute(), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
   return { getan: dinge, nicht, text: `Aufgabe an ${DIENST[an]}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "geldAufgabeZurueck", args: { id: t.id, dinge } } : null };
 }
