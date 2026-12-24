@@ -15,13 +15,14 @@ for i in range(1,5):
         k=z[int(x[0])-1]; assert k['p']==x[1],(i,l)
         r=re.sub(r'^W Wily [0-9:]+ ?','',k['r']); note=x[2].strip()
         art,gem=m.get((k['p'],k['q']),('?','?'))
-        if note=='falsch' and re.search(r'gehört nicht zu deinem Bereich|für dein Profil verborgen',r[:330]) and k['art']=='antwort': note='recht'
+        if NR=='1' and note=='falsch' and re.search(r'gehört nicht zu deinem Bereich|für dein Profil verborgen',r[:330]) and k['art']=='antwort': note='recht'
         rows.append(dict(p=k['p'],q=k['q'],art=art,gem=gem,note=note,teil=x[3].strip(),grund=x[4],r=r[:170],kart=k['art'],ms=k.get('ms')))
 T=collections.Counter(r['note'] for r in rows); n=len(rows)
 json.dump(rows,open(X+'alles.json','w'),ensure_ascii=False)
-C=['richtig','gefragt','recht','falsch','unverstanden']
+NEU=NR!='1'; GEHEIM='--geheim' in sys.argv
+C=['richtig','gefragt','recht']+(['ehrlich'] if NEU else [])+['falsch','unverstanden']
 o=[f'\n## Passage {NR}\n',f'{n} phrases neuves, {len(set(r["p"] for r in rows))} profils × 60, écrites par quatre agents qui n\'ont pas vu le code ; notées par quatre autres contre la base du banc.','',
-'| Profil | juste | demandé | refus (droit) | faux | pas compris |','|---|---|---|---|---|---|']
+'| Profil | juste | demandé | refus (droit) | '+('dit « rien fait » | ' if NEU else '')+'faux | pas compris |','|'+'---|'*(len(C)+1)]
 for p in N:
     c=collections.Counter(r['note'] for r in rows if r['p']==p); o.append(f'| {N[p]} | '+' | '.join(str(c[k]) for k in C)+' |')
 o.append(f'| **Total** | '+' | '.join(f'**{T[k]}** ({round(100*T[k]/n)} %)' for k in C)+' |')
@@ -31,6 +32,7 @@ for w,l in (('Questions',fr),('Ordres',au),("Hors du domaine",fd)):
 t=collections.Counter(r['teil'] for r in rows if r['note'] in('falsch','unverstanden'))
 o+=['',f'Échecs par part : 1 (répondre) {t["1"]}, 2 (faire) {t["2"]}, 3 (mots) {t["3"]}.']
 open(X+'tabelle.md','w').write('\n'.join(o)+'\n'); print('\n'.join(o))
+if GEHEIM: sys.exit()
 os.makedirs(B+'wily-examen',exist_ok=True)
 W={'1':'repondre','2':'faire','3':'mots'}
 for k,w in W.items():
