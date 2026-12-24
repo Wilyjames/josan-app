@@ -32,6 +32,10 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   // ressourcen:info_1223 (23.12, AUS) : qui, combien et depuis quand sont dans la ligne du Zwilling ; éteinte, les mots d'hier au caractère
   "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": Object.freeze([
+    // kraftstoff:teil_rueckforderung_1224 (24.12, AUS) : les cas passent par faelleHeute ; éteinte, c'est rueckzahlungsFaelle
+    Object.freeze(["import { tankbelegeLeitstand, belegFehlt,", "import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt,"]),
+    Object.freeze([" import { faelleHeute } from \"../teilRueckforderung1224.js\";", ""]),
+    Object.freeze(["const rueckFaelle = faelleHeute({", "const rueckFaelle = rueckzahlungsFaelle({"]),
   ]),
   "src/legacy/App.jsx": Object.freeze([
     // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
@@ -564,6 +568,15 @@ export const A6_APP = Object.freeze([
   Object.freeze([" import { absenzenFuer, maIdAusName } from \"../modules/bestaetigung/abwesendNachMaId1224.js\";", ""]),
   Object.freeze(["const maId=(name)=>maIdAusName(data.stammdaten,name),alleAbs=abs;\n    const istAbwesend=", "const maId=(name)=>maByName(data.stammdaten,name)?.id;\n    const istAbwesend="]),
   Object.freeze(["if(!isoTag)return null;const abs=absenzenFuer({antraege,abs:alleAbs,sd:data.stammdaten,name,id,iso:isoTag});\n", "if(!isoTag)return null;\n"]),
+  // 24.12 URLAUB : les jours rendus se comptent dans l'unité du compte (clé urlaub:rueckgabe_einheit_1224, AUS : rien ne change)
+  Object.freeze(["belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU", "belegteTageAusFakten({ma,antraege:antraegeU"]),
+  // 24.12 URLAUB : deux homonymes ne se bloquent plus — la garde des jours déjà posés compare le maId quand les deux côtés l'ont
+  Object.freeze(["{typ:teTyp,name:teN3,maId:(ft3()&&(maVonId(data&&data.stammdaten,teName)||{}).id)||(maByName(data&&data.stammdaten,teN3)||{}).id||null,von:teVon,bis:teBis||teVon});", "{typ:teTyp,name:teN3,von:teVon,bis:teBis||teVon});"]),
+  Object.freeze(["{typ:a.typ,name:a.name,maId:a.maId,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});", "{typ:a.typ,name:a.name,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});"]),
+  Object.freeze(["{typ,name,maId:me&&me.id,von:payload.von,bis:payload.bis||payload.von});", "{typ,name,von:payload.von,bis:payload.bis||payload.von});"]),
+  // 24.12 URLAUB : en janvier, le téléphone lit le droit de l'année montrée, comme la Verwaltung (affichage)
+  Object.freeze(["const stdKonto=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)", "const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)"]),
+  Object.freeze(["const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});", "const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", ""]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
@@ -772,6 +785,8 @@ export const K11_APP = Object.freeze([
 /** Version d'après h99 (23.12.2026), sans clé, retirées EN DERNIER, mot pour mot [aujourd'hui, avant] : d3837fb327b (chaque vue du bureau s'ouvre en haut),
  *  976d306c5db (« Krankmeldung bestätigt »), e230585b6f3 et 73214ff913d (la recherche reste en vue, « Ersatz suchen » : leurs imports, côte à côte depuis la réunion). */
 export const NEXT_APP = Object.freeze([
+  // Projektierung (cac90e83c63) : la Bedarfsplanung reçoit « wocheFertig » (App.jsx:6018)
+  Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),
   Object.freeze(["(status===\"genehmigt\"?(a&&a.typ===\"krank\"?\"Krankmeldung bestätigt\":\"Antrag genehmigt\"):status===", "(status===\"genehmigt\"?\"Antrag genehmigt\":status==="]),
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
