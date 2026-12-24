@@ -1,3 +1,4 @@
+import { nurOffene } from '../../direkt/arbeiter/vorratTor.js'
 // C2-PLAN-BILD · 23.12.2026 — die Lesungen eines Durchgangs, zusammengelegt: weniger Anfragen, dieselben Antworten, dieselben Fehler.
 import { describe, it, expect, vi } from 'vitest'
 import { vorratNeu, zeilenFrage, ALT_MS } from '../../direkt/arbeiter/vorrat.js'
@@ -108,4 +109,9 @@ describe('der Wochenplan, jede Woche einmal', () => {
   it('vorab: der Plan geht als erster, in einer Frage', async () => {
     const { rufe, V } = mit(); await V.vorholen({ rufe: [...Array.from({ length: 30 }, (_, i) => ['POST', '/rest/v1/rpc/plan_wochen_lesen', JSON.stringify({ p_tags: ['w' + i] }), ''])], heute: '2026-12-23', schicken: (p, o) => V.fetch('https://x.supabase.co' + p, o), spuren: 30 }); expect(rufe).toHaveLength(1); expect(rufe[0]).toHaveLength(30)
   })
+})
+
+it('die Köpfe der Dokumente gehen nicht im Voraus, wenn die App nur nach dem Geänderten fragt', () => {
+  const K = ['POST', '/rest/v1/rpc/dokumente_koepfe_stand_seit', '{}', ''], A = ['GET', '/rest/v1/app_config?select=key', '', '']
+  expect(nurOffene([K, A], (k) => k === 'perf:start_lesen_1223')).toEqual([A]); expect(nurOffene([K, A], () => false)).toEqual([K, A])
 })
