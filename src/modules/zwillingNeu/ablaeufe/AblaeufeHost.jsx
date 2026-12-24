@@ -15,17 +15,17 @@ const useHand = (ich) => useMemo(() => sicher(() => handRecht(ich.drole)), [ich.
 
 /** Le formulaire d'aujourd'hui, ouvert vide ; propositions, Cockpit et réglages restent sous « Vorschläge ». */
 const LEER = { form: { id: "", name: "", version: null, archiviert: false, schritte: [{ funktion_id: "", titel: "", frist_werktage: 2 }], neu: true } };
-function NeuerAblauf({ heute }) {
+function NeuerAblauf({ heute, onGeste = null }) {
   const el = useRef(null);
   useEffect(() => { let n = 0; const t = setInterval(() => { const f = el.current && el.current.querySelector('[data-anker="tagesbericht.ablauf.form"] input'); if (f || (n += 1) > 40) clearInterval(t); if (f) f.focus(); }, 50); return () => clearInterval(t); }, []);
-  return <div ref={el} className="abn-neu"><AblaufVerwaltung heute={heute} start={LEER} cockpit={false} netz={false} leitstand={false} qe={false} /></div>;
+  return <div ref={el} className="abn-neu"><AblaufVerwaltung heute={heute} start={LEER} cockpit={false} netz={false} leitstand={false} qe={false} onGeste={onGeste} /></div>;
 }
 export default function AblaeufeHost({ heute = null, weiteres = null, onVertretung = null }) {
   const ich = useIch(), hand = useHand(ich);
-  return <Ablaeufe heute={heute} hand={hand} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} onVertretung={onVertretung} neuer={() => <NeuerAblauf heute={heute} />} />;
+  return <Ablaeufe heute={heute} hand={hand} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} onVertretung={onVertretung} neuer={(nachlesen) => <NeuerAblauf heute={heute} onGeste={nachlesen} />} />;
 }
 /** @param id l'id du dossier (kette.id, « funktion_folge:… » ou une chaîne) ; aucun droit de plus : ni « Weitergeben » de la Leitung, ni « Abbrechen ». */
-export function AblaufEinzelnHost({ id, heute = null, onSchliessen = null }) {
+export function AblaufEinzelnHost({ id, heute = null, onSchliessen = null, nachGeste = null }) {
   const ich = useIch(), hand = useHand(ich);
-  return <Ablaeufe key={id} hand={hand} einzeln={id} heute={heute} profil={ich.drole || null} ich={ich} onSchliessen={onSchliessen} />;
+  return <Ablaeufe key={id} hand={hand} einzeln={id} heute={heute} profil={ich.drole || null} ich={ich} onSchliessen={onSchliessen} nachGeste={nachGeste} />;
 }
