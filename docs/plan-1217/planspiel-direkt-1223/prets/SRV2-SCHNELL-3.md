@@ -271,7 +271,7 @@ Banc : PostgreSQL 17, délai de 8 s comme en production, tous les profils du bur
 
 **À poser, dans cet ordre, sans clé neuve :** 667000, 668000, 669000, chacune avec son inverse. Aucun droit ne change.
 
-**Épreuves.** Quatre bancs neufs verts : réponse égale pour tous les profils du banc (667000, 669000), 45 mondes tirés au sort au caractère près (668000), l'app avec un serveur inventé. IndexedDB vérifié dans un vrai Chromium, écrit par un Worker et relu par la page. Voisins : 274 fichiers, 10 rouges ; 9 sont rouges aussi sur la base, le dixième (`vertretung-pglite`) l'était aussi et devient vert.
+**Épreuves.** Quatre bancs neufs verts : réponse égale pour tous les profils du banc (667000, 669000), 45 mondes tirés au sort au caractère près (668000), l'app avec un serveur inventé. IndexedDB vérifié dans un vrai Chromium, écrit par un Worker et relu par la page. Voisins : 274 fichiers, 10 rouges au premier passage. Un venait de moi (texte d'AuthGate surveillé mot pour mot) : corrigé, AuthGate n'est plus touché. Les 9 autres sont rouges aussi sur la base ; `vertretung-pglite` devient vert, 8 restent.
 **Pas fait :** ni staging, ni production, ni suite complète, ni la mesure des 12 à 13 s avec ces changements.
 
 **Chez Z1 :** préparer au repos, une seule lecture du plan, première image d'abord. **Chez MA-3 :** les 190 lectures d'un coup quand la lecture des chats tombe.
