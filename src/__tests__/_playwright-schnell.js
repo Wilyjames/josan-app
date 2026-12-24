@@ -12,7 +12,7 @@
 //    · chaque page a toujours son contexte neuf et y exécute le script en entier : rien n'est partagé entre deux pages ;
 //    · la route que le banc pose pour refuser le réseau ne voit pas cette adresse-là, ni ses écouteurs « request » : ce que
 //      le banc compte comme sortie réseau reste ce que l'ÉCRAN demande ;
-//    · l'adresse est refusée ou injoignable : le script est posé en texte, comme avant.
+//    · l'adresse est refusée, injoignable ou lente (un banc qui simule une connexion lente) : le script est posé en texte, comme avant.
 //  PLAYWRIGHT_SCHNELL=aus l'éteint.
 //  Banc : src/__tests__/playwright-schnell-1224.test.js.
 // ============================================================
@@ -51,7 +51,7 @@ function seiteSchnell(page, eigen) {
       await page.route(adresse, durch);
       // Le texte est LU à l'adresse locale, puis posé EN LIGNE, comme le fait Playwright : un script chargé par « src » résoudrait ses import()
       // relatifs contre cette adresse (ecrans-172-1217 : trois requêtes que l'écran ne fait pas).
-      const griff = await page.evaluateHandle((u) => new Promise((ja) => { const x = new XMLHttpRequest(); x.open("GET", u); x.onerror = () => ja(null);
+      const griff = await page.evaluateHandle((u) => new Promise((ja) => { const x = new XMLHttpRequest(); x.open("GET", u); x.onerror = x.ontimeout = () => ja(null); x.timeout = 8000;
         x.onload = () => { if (x.status !== 200) { ja(null); return; } const s = document.createElement("script"); s.type = "text/javascript"; s.text = x.responseText; document.head.appendChild(s); ja(s); }; x.send(); }), adresse);
       return griff.asElement() || await alt(o);
     } finally { offen.delete(weg); await page.unroute(adresse, durch).catch(() => {}); }
