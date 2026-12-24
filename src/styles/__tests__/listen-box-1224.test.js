@@ -13,7 +13,7 @@ describe("listes longues", () => {
   it("ni l'en-tête, ni le menu, ni la barre ; arrivé au bout, la page reprend", () => { expect(LISTEN_BOX_1224_CSS).not.toMatch(/\.side|\.mainbar|\.mobbar|\.tabbar|!important/); expect(LISTEN_BOX_1224_CSS).not.toMatch(/overscroll-behavior:contain/); });
   it("Chef, 24.12. : au bureau, aucune de ces listes n'est enfermée, sauf le Kompass (39 lignes au-dessus de la Gesamtlage) ; la boîte ne vaut qu'au téléphone", () => {
     const vor = LISTEN_BOX_1224_CSS.slice(0, LISTEN_BOX_1224_CSS.lastIndexOf("@media screen and (max-width:620px)"));
-    for (const z of vor.split("\n").filter((l) => /max-height:62vh/.test(l))) expect(z).toMatch(/^ (\.maapp |\.shell \.content \.kp-liste:)/);
+    for (const z of vor.split("\n").filter((l) => /max-height:62vh/.test(l))) expect(z).toMatch(/^ (\.maapp |\.shell \.content \[data-anker="kompass-gfcockpit"\] \.zp-liste:)/);
   });
   it("24.12., ordre du Chef : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont entiers ; leur boîte ne vaut qu'au téléphone", () => {
     // l'ombre « il y a encore des lignes » peut la nommer partout ; la hauteur, seulement au téléphone
