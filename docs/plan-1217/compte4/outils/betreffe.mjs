@@ -1,0 +1,5 @@
+// Branches ouvertes dont chaque commit (hors fusion) existe déjà, sous un autre sha, dans une des têtes. node betreffe.mjs <inv2.json> <dépôt> <têtes…>
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'
+const [, , f, dir, ...T] = process.argv, g = (...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', maxBuffer: 2 ** 30 }), da = new Set(); for (const t of T) for (const s of g('log', '--no-merges', '--format=%s', '--since=2026-12-21', t).split('\n')) { da.add(s); for (const m of s.matchAll(/\b([0-9a-f]{11})\b/g)) da.add(m[1]) }
+const aus = {}; for (const x of JSON.parse(fs.readFileSync(f)).filter((x) => !x.in.some(Boolean))) aus[x.b] = g('log', '--no-merges', '--format=%h\t%ad\t%s', '--abbrev=11', '--date=format:%d.%m. %H:%M', x.sha, '--not', ...T).trim().split('\n').filter(Boolean).filter((l) => { const [h, , s] = l.split('\t'); return !da.has(s) && !da.has(h) && !/registre|Registre|réancr|Catalogue|gen\b/.test(s) })
+console.log(JSON.stringify(aus, null, 1))

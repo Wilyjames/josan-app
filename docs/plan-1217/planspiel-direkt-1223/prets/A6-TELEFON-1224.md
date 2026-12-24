@@ -28,14 +28,14 @@ Tout est mesuré dans l'app montée avec des données inventées. L'en-tête, le
 
 | Point | Branche @ sha | Avant | Après |
 |---|---|---|---|
-| Stammdaten | `c4/h98-listen-stamm-1224` @ 52b0504400f | 56 589 px à 360 (24 personnes) | 5 807 px, soit 7,4 écrans ; 5 591 à 390 ; Verwaltung 4 516 |
+| Stammdaten | `c4/h98-listen-stamm-1224` @ 5f8fe1d8d14 (base `c4/h98-suite-1224` @ abad7f0c93c) | 56 589 px à 360 (24 personnes) | 5 807 px, soit 7,4 écrans ; 5 591 à 390 ; Verwaltung 4 516 |
 | Lohn-Monat | `c4/h98-lohnmonat-telefon-1224` @ 7016a476a5f | 776 px de large pour 306 | une carte par personne, plus rien à glisser |
 | Explications en bas | `c4/h98-erklaerung-unten-1224` @ 821138bd44d | avant le contenu | après le contenu : Schulungen, Urlaub, Kosten, PSA-Bestand, PSA-Ausgabe |
 | Mot coupé dans PSA | rien à prendre | coupé sur `next-tout` | entier sur h98, à 360 et 390 |
 
 **Stammdaten.** La branche contient déjà la boîte de CSS-BUERO (c4/h98-listen-1224 @ c6b4dc7a61e). Avec elle seule, la page fait 20 214 px. Le reste vient de 25 sections empilées : au téléphone, chacune montre son titre, un toucher l'ouvre. La liste des Mitarbeiter reste ouverte. Au bureau (1440) et à l'impression, le repli ne change rien : 14 494 px avant et après sur le banc.
 Cliqué : six sauts de la barre (chacun ouvre sa section), ouvrir et fermer au doigt et au clavier, une saisie commencée reste, recherche d'une personne, passage de 360 à 1000 et retour. Pas cliqué : les sauts depuis « Was fehlt » et « Liste einlesen » (testés dans le code seulement).
-C'est un changement de geste, pas seulement de style : si le Chef n'en veut pas, prendre la seule boîte (fee4cf202ab, 20 214 px).
+C'est un changement de geste, pas seulement de style : si le Chef n'en veut pas, ne pas prendre cette branche : `c4/h98-suite-1224` a déjà la boîte seule (20 214 px).
 
 **Lohn-Monat.** Aucun montant ne change : seulement des classes et des noms de colonne. Sans la boîte commune, la page passe de 4 148 à 7 837 px ; prendre les deux ensemble.
 
