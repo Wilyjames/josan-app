@@ -1,7 +1,7 @@
 // ============================================================
 //  24.12.2026 · DIE PLATTFORM « SMART + WILY » — BANC DE LA BARRE, DE LA SCÈNE ET DES FEUILLES (agent ASPECT).
 //   ① la barre : huit onglets dans l'ordre, un seul enfoncé ; un nombre seulement s'il est lu, et sa place gardée sur « Heute » ;
-//   ② la scène : le salut avec et sans prénom ; « Stand » seulement s'il est lu ; quatre épingles au plus ; « Planspiel » avec le droit seulement ;
+//   ② la scène : le salut avec et sans prénom ; « Stand » seulement s'il est lu ; quatre épingles au plus ; « Simulation » avec le droit seulement ;
 //     aucune image dans le document (le décor vit dans la feuille) ;
 //   ③ la salle d'attente (teile/Warten.jsx) : les mots de la maison, aucun nombre, aucun bouton — et les MÊMES mesures que l'écran final : rien ne
 //     saute sur la première page de l'app ;
@@ -81,10 +81,10 @@ describe("② la scène", () => {
     expect(buehne({ orte: [] })).toContain('<div class="wpl-orte"></div>');
     expect(buehne({ orte: [{ id: "x", name: "Haus", zahl: null }] })).toContain('aria-label="Haus"');
   });
-  it("« Planspiel » avec le droit seulement ; aucune image dans le document", () => {
-    expect(buehne({ darfPlanspiel: true })).toContain('data-anker="wily.planspiel"');
+  it("« Simulation » avec le droit seulement ; aucune image dans le document", () => {
+    expect(buehne({ darfPlanspiel: true })).toContain('data-anker="wily.planspiel"'); expect(buehne({ darfPlanspiel: true })).toContain("Simulation"); expect(buehne({ darfPlanspiel: true })).not.toContain("Planspiel<");   // le mot de la ville pour ce mode ; l'ancien nom ne revient pas (src/__tests__/name-zwilling-1224.test.js)
     expect(buehne()).not.toContain('data-anker="wily.planspiel"');
-    expect(buehne({ darfPlanspiel: false })).not.toContain("Planspiel");
+    expect(buehne({ darfPlanspiel: false })).not.toMatch(/Planspiel|Simulation/);
     const offen = buehne({ darfPlanspiel: null });   // pas encore lu : une place, pas un bouton
     expect(offen).toContain('<span class="wpl-glas" data-leer="" aria-hidden="true">');
     expect(offen).not.toContain('data-anker="wily.planspiel"');

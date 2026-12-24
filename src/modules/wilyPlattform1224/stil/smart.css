@@ -131,7 +131,7 @@
 .wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-reihe :is(time,small){font-size:var(--wpl-fs-note);line-height:1.45}
 .wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-reihe b{font-weight:600}
 .wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] :is(.zne-ruhe,.zne-nicht){padding:1rem 0;border:0;border-radius:0;background:none;font-size:var(--wpl-fs-text)}
-.wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-lohn-auf{border-top:1px solid var(--linie)}
+.wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-lohn-auf{border:0;border-top:1px solid var(--linie);border-radius:0;background:none}
 .wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-lohn-auf>*{margin-top:1rem}
 @media (hover:hover){.wpl[data-wpl]:not(#_) .wpl-offen[data-teil="entscheidungen"] .zne-zeile:hover .zne-tun{border-color:color-mix(in srgb,var(--akzent) 70%,var(--linie))}}
 @media (max-width:40rem){

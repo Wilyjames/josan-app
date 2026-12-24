@@ -4,6 +4,7 @@
 //  stil/{leiste,buehne,feld,karten}.css, recopiées ici ; quand Plattform.jsx se pose, rien ne bouge. Le catalogue et le dictionnaire, posés par
 //  l'hôte dessous, attendent leur habit (stil/unten.css) sans se montrer : ils paraissent une fois, à leur place.
 //  Le mot de bienvenue de l'app (`.wtoast`) se tait : la scène salue déjà (Start.jsx fait de même ; comme l'écran du premier jour, App.jsx).
+//  Au bureau, le rond « W » de l'hôte se tait aussi, comme sur l'écran qui vient (stil/unten.css) ; au téléphone il reste dans la barre du bas.
 //  Aucun nombre, aucun bouton. Ce fichier voyage avec la coque (index.js) : pas d'image, sa feuille est une petite chaîne, posée avec lui.
 //  Les mots « Wird geladen … » et la limite de dix secondes restent ceux de la maison (LadeWache).
 // ============================================================
@@ -13,6 +14,7 @@ import Marke from "./Marke.jsx";
 
 const FORM = `
 .wtoast{display:none}
+@media (min-width:621px){.jt-tor>.jd-knopf:not(#_){display:none}}
 [data-wpl-wartet]:not(#_)>*{animation:none}
 [data-wpl-wartet]>:is([data-anker="katalog.tor"],[data-anker="woerterbuch.tor"]){visibility:hidden}
 .wpl-warten{container:wpl-warten/inline-size;display:flex;flex-direction:column;min-width:0;margin-top:-.5rem;color:var(--tinte)}
