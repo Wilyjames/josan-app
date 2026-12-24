@@ -447,6 +447,9 @@ export const A4_UNGELESEN_APP = Object.freeze([
   // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
   Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
   Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),
+  // Z4 (24.12) : « Einzelne in der Zeiterfassung entscheiden » ouvre le Lohn-Monat sur ce volet (lohnZeitWunsch ; personne ne l'a posé : « alle », comme hier) ; avant la paire de S5, qui lit le même import
+  Object.freeze(["import { lohnMonatWunsch, lohnZeitWunsch } from", "import { lohnMonatWunsch } from"]),
+  Object.freeze(["const[seg,setSeg]=useState(()=>lohnZeitWunsch()?\"zeit\":\"alle\");", "const[seg,setSeg]=useState(\"alle\");"]),
   // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
