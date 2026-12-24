@@ -69,3 +69,20 @@ Nominatim demande qu'un programme se nomme et donne un contact. La fonction dit 
 | une adresse inconnue | 1 | 1 |
 
 **Limite** : la fiche exige une rue et un numéro. Une Baustelle « Bahnhof X » n'est donc pas proposée, et la frappe part encore au dehors. Les véhicules n'ont pas d'adresse dans l'app.
+
+# Fahrgemeinschaft : l'erreur rouge du service de cartes
+
+`c4/h98-karte-ruhig-1224` @ 2d3c9e473f1, base 87c0118d07a. Clé `fix:karte_ruhig_1224`, éteinte, aucune migration. Relu aussi : 20261224000500 (fiche, essais, inverse) est bon, 9 essais en base verts.
+
+**Le service** : photon.komoot.io, demandé quand nominatim ne connaît pas l'adresse. **La distance qui ne venait jamais** : après trois refus de suite, l'app arrêtait ; une bonne adresse derrière trois adresses vagues n'était jamais cherchée.
+
+| App montée, les deux services refusent | 1re ouverture | 2e | 3e |
+|---|---|---|---|
+| avant : demandes, erreurs rouges | 9 | 9 | 9 |
+| clé allumée (avec la mémoire commune) | 2 | **0** | **0** |
+
+Après un refus, l'appareil laisse le service tranquille 10 min, puis 1 h, 6 h, 24 h. L'écran le dit une fois. **Reste** : une ligne rouge est encore possible après chaque pause, au plus une par jour et par service ; c'est le navigateur qui l'écrit.
+
+# Morgen-Digest
+
+`c4/h98-digest-zahl-1224`, base 87c0118d07a, sans clé. Le titre ne porte plus de nombre. La phrase dit « Zeilen · Fälle », « Nicht in der Warteschlange » porte le sien.
