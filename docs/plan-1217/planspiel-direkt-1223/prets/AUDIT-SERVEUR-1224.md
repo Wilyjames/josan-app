@@ -23,7 +23,8 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 | S1 | 969 fonctions SECURITY DEFINER appelables par tout compte ; 275 sans contrôle visible dans leur texte. Les jouer une par une avec un compte Mitarbeiter | K7 |
 | S2 | Les 12 fonctions Edge : qui peut appeler, essais répétés, entrées fausses, erreurs qui en disent trop ; `lexoffice-tankbeleg` répond à toute origine (`*`) | MA-2 |
 | S3 | Paquets avec une faille connue (`npm audit`), Cloudflare, réglages des comptes | COORD |
-| G1 | Sauvegarde : restaurer pour de vrai dans une base vide, chronométrer, compter | ABNAHME-2, après la paie |
+| G1 | Sauvegarde : restaurer pour de vrai dans une base vide, chronométrer, compter | A4 |
+| F4 | Tâches automatiques : le serveur rejoue lui-même ce qui rate ou s'arrête | Z0 |
 
 ## Règles pour toutes
 1. Mesurer avant et après, au banc PostgreSQL 17 (`scripts/srv2-schnell/`), sur un monde de taille réelle. Écrire les deux chiffres ici.
