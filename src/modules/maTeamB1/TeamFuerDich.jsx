@@ -96,7 +96,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
                 {/* rev-mateam (F24) : une « Erinnerung » n'avait aucun geste (le tap ne faisait rien, elle finissait « überfällig ») → « Gesehen »
                     (team_anforderung_antworten(id, {}), 260100). `k.gesehen` (revue anforderungen) ou, avant elle, le type. */}
                 {!nurLesen && onGesehen && (k.gesehen || k.typ === "erinnerung") && <button type="button" className="mx-btn sm pri" data-anker="ma-team-b1.gesehen" data-v={k.id}
-                  disabled={!!sendet[k.id]} title={sendet[k.id] ? GRUND_SENDET : ""} onClick={() => onGesehen(k)}>{"Gesehen"}</button>}
+                  disabled={!!sendet[k.id]} title={sendet[k.id] ? GRUND_SENDET : ""} onClick={() => onGesehen(k)}>{"Gesehen"}</button>}{/* 24.12. : « Kannst du einspringen? », Ja oder Nein gleich hier */}{k.jaNeinWorte && onGesehen && <div className="mx-team-liste"><Antwort id={k.id} sendet={sendet} nurLesen={nurLesen} jaText={k.jaNeinWorte[0]} neinText={k.jaNeinWorte[1]} ja={() => onGesehen(k, { ja: true })} nein={() => onGesehen(k, { ja: false })} /></div>}
                 {k.punkte.length > 0 && auf === k.id && (
                   <div className="mx-team-liste">
                     {k.punkte.map((p, i) => (

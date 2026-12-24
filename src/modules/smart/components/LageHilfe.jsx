@@ -12,6 +12,7 @@ export function HilfeZahlen({ m }) {
   if (!m.gezeigt && !m.schirme) return <p className="zn-satz">{tt("Noch nichts gezählt.")}</p>;
   const zeilen = [["Gesehen", m.gezeigt], ["Geöffnet", m.geoeffnet], ["Danach erledigt", m.geloest], ["Auf später gelegt", m.spaeter]];
   return (<>
+    {m.geholfenProzent === null ? null : <p className="lgn-smart" data-anker="lage.hilfe.zahl"><b>{m.geholfenProzent.toLocaleString("de-DE")} %</b> {tt("der Hinweise von Josan führten dazu, dass die Sache erledigt wurde.")}</p>}
     <p className="lgn-hilfe" data-anker="lage.hilfe.satz">{m.gezeigt ? <>{tt("Von")} <b>{m.gezeigt.toLocaleString("de-DE")}</b> {tt("Hinweisen wurden")} <b>{m.geloest.toLocaleString("de-DE")}</b> {tt("nach dem Öffnen erledigt.")}</> : tt("Noch kein Hinweis gesehen.")}</p>
     <dl className="lgn-zahlen">{zeilen.map(([w, n]) => <div key={w}><dt>{tt(w)}</dt><dd>{n.toLocaleString("de-DE")}</dd></div>)}</dl>
     {m.schirme ? <p className="zn-satz">{tt("Auf")} {m.still.toLocaleString("de-DE")} {tt("von")} {m.schirme.toLocaleString("de-DE")} {tt("geöffneten Seiten hatte Josan nichts zu sagen.")}</p> : null}

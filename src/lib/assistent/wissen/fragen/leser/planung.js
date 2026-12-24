@@ -129,6 +129,11 @@ export const PLANUNG = {
       const wer = einmal(fest.map((a) => a.name)), geplant = (n) => tag && schichtenIn(x, z).some((e) => gleicherName(e.name, n)), doppelt = wer.filter(geplant), wo = x.f.person ? "" : " im ganzen Betrieb";
       const grenze = [doppelt.length ? `${zahlWort(doppelt.length, "davon steht", "davon stehen")} an dem Tag noch im Wochenplan.` : "", V ? "" : "Selbst gemeldete freie Tage: nicht gelesen.", "Den Grund einer Abwesenheit nenne ich nicht."].filter(Boolean).join(" ");
       const zeile = (a, dazu) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${dazu}`, ziel });
+      if (weiter && /zurück/i.test(x.f.text)) {   // « Wann kommt Max wieder? » : la fin de l'absence en cours, les suivantes collées comprises
+        let ende = ""; for (const a of fest) { const v = a.von.slice(0, 10), b = txt(a.bis || a.von).slice(0, 10); if (v <= (ende ? plusTage(ende, 1) : x.heute) && b > ende) ende = b; }
+        const naechste = [...fest, ...beantragt.map((a) => ({ ...a, offen: true }))].filter((a) => txt(a.von).slice(0, 10) > (ende || x.heute)).sort((a, b) => a.von.localeCompare(b.von))[0];
+        return satz(ende ? `${x.f.person} ist ab ${tagWort(plusTage(ende, 1))} wieder da.` : `${x.f.person} ist heute nicht abwesend gemeldet.`, naechste ? [zeile(naechste, `, die nächste Abwesenheit${naechste.offen ? " (beantragt)" : ""}`)] : [], { ziel, grenze });
+      }
       if (/zurück/i.test(x.f.text)) {   // « Wer kommt nächste Woche zurück? » : le dernier jour d'absence tombe la veille ou dans la période
         const l = fest.filter((a) => { const b = plusTage(txt(a.bis || a.von).slice(0, 10), 1); return b >= z.von && b <= z.bis; });
         return satz(`${z.wort}: ${l.length ? zahlWort(einmal(l.map((a) => a.name)).length, "Person kommt", "Personen kommen") : "Niemand kommt"} zurück.`, l.map((a) => ({ text: `${txt(a.name)}: ab ${tagWort(plusTage(txt(a.bis || a.von).slice(0, 10), 1))} wieder da`, ziel })), { ziel, grenze });

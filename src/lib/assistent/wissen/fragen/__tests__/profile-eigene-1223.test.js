@@ -31,7 +31,8 @@ describe("die Wörter", () => {
   });
   it("ein Mitarbeiter behält seinen Satz, ein anderes Profil auch", () => {
     expect(schriftlich("Wer kommt morgen an?", W)).toBe("Wer kommt morgen an?"); expect(schriftlich("Wer kommt morgen an?", W, "einsatzleiter")).toBe("Wer kommt morgen an?");
-    expect(schriftlich("Welche Verträge laufen aus?", W, "verwaltung")).toBe("Welche Verträge laufen aus?");
+    expect(schriftlich("Welche Verträge laufen aus?", W, "material")).toBe("Welche Verträge laufen aus?"); expect(schriftlich("Welche Verträge laufen aus?", W, "unterkunft")).toBe("Welche Unterkunft endet bald?");
+    expect(schriftlich("Welche Verträge laufen aus?", W, "verwaltung")).toBe("⇢koo-f7 vertragsende");   // A6 24.12 : im Personal sind es die Arbeitsverträge (gesprochenPersonal.js)
   });
 });
 
