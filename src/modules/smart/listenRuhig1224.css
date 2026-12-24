@@ -1,0 +1,117 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : les listes du bureau, une seule forme.
+   Plus de barre de couleur à gauche, plus de carte dans la carte : une ligne, un trait fin, l'état dit par son mot ou par un point de couleur. */
+@media screen and (min-width: 641px) {
+  /* les entrées « kf-item » : des lignes quand elles sont en liste, une carte fine quand elles sont seules */
+  .shell :is(.content, .modal) .kf-item.kf-item { border: 1px solid var(--linie-weich); border-radius: 12px; box-shadow: none; padding: 12px 16px; }
+  .shell :is(.content, .modal) .kf-item.kf-item.klickbar:hover { transform: none; border-color: var(--linie); box-shadow: none; background: var(--flaeche-tief, var(--flaeche)); }
+  .shell .content :is(.sec, .card) .kf-liste.kf-liste:has(> .kf-item) { gap: 0; }
+  .shell .content :is(.sec, .card) .kf-liste.kf-liste > .kf-item { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; padding: 12px 0; }
+  .shell .content :is(.sec, .card) .kf-liste.kf-liste > .kf-item:first-child { border-top: 0; }
+  .shell :is(.content, .modal) .kf-item .kf-item-t { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell :is(.content, .modal) .kf-item .kf-item-h .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+  .shell :is(.content, .modal) .kf-item :is(.kf-item-g, .kf-item-z, .d4-grund, .d4-gitter dd) { font-size: 12.5px; line-height: 18px; font-style: normal; }
+  .shell :is(.content, .modal) .kf-item .d4-w { font-weight: 450; font-style: normal; }
+  .shell :is(.content, .modal) .kf-item .d4-gitter dt { font-size: 12.5px; line-height: 18px; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  /* sans jeton d'état, la couleur devient un point devant le titre */
+  .shell :is(.content, .modal) .kf-item:is(.rot, .orange):not(:has(.kf-chip, .gf-metrik)) > .kf-item-h > .kf-item-t::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--st-warn); }
+  .shell :is(.content, .modal) .kf-item.rot:not(:has(.kf-chip, .gf-metrik)) > .kf-item-h > .kf-item-t::before { background: var(--st-gefahr); }
+
+  /* les avertissements : une phrase avec un point, pas un cadre jaune */
+  .shell :is(.content, .modal) .warnrow.warnrow { position: relative; margin: 0; padding: 10px 0 10px 20px; border-width: 0 !important; border-left-color: var(--st-warn); border-radius: 0; background: none !important; box-shadow: none; color: var(--tinte); font-size: 14px; line-height: 21px; font-weight: 450; }
+  .shell :is(.content, .modal) .warnrow.warnrow::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 17px; box-sizing: border-box; width: 8px; height: 8px; border: 0 solid; border-left: 8px solid; border-left-color: inherit; border-radius: 50%; }
+  .shell :is(.content, .modal) .warnrow.warnrow + .warnrow { border-top: 1px solid var(--linie-weich) !important; }
+  .shell :is(.content, .modal) .warnrow.warnrow.koo-warnzeile { padding-block: 8px; min-height: 52px; }
+  .shell :is(.content, .modal) .warnrow.warnrow.koo-warnzeile::before { inset-block-start: calc(50% - 4px); }
+  .shell :is(.content, .modal) .warnrow.warnrow.klickbar:hover { background: var(--flaeche-tief, var(--flaeche)) !important; }
+  .shell :is(.content, .modal) .warnrow .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; }
+
+  /* les tuiles des Abteilungen : neuf font trois lignes de trois */
+  .shell .content .gf-kacheln:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shell .content .gf-kacheln .gf-kachel-haupt { font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: 0; }
+  .shell .content .gf-kacheln .gf-metrik { font-weight: 450; }
+  .shell .content .gf-kacheln .gf-metrik b { font-weight: 600; }
+
+  /* Qualitätsmanagement : la couleur est un point à la place de l'image */
+  .shell .content .qmu .qmu-f.qmu-f { border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; padding: 12px 18px; }
+  .shell .content .qmu .qmu-f.qmu-f:first-child { border-top: 0; }
+  .shell .content .qmu .qmu-f > .qmu-f-ic { width: 8px; height: 8px; margin-top: 6px; padding: 0; overflow: hidden; font-size: 0; border-radius: 50%; background: var(--linie-stark, var(--linie)); }
+  .shell .content .qmu .qmu-rot > .qmu-f-ic { background: var(--st-gefahr); }
+  .shell .content .qmu .qmu-orange > .qmu-f-ic { background: var(--st-warn); }
+  .shell .content .qmu .qmu-f .qmu-f-t { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .qmu .qmu-f .qmu-f-n { font-size: 12.5px; line-height: 18px; }
+
+  /* Projekte : des nombres sur la carte, pas quatre boîtes */
+  .shell .content .pjp .pjp-karte { border-radius: 12px; box-shadow: none; padding: 16px; }
+  .shell .content .pjp .pjp-karte::before { content: none; }
+  .shell .content .pjp .pjp-titel { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .pjp .pjp-karte .pjp-ikone { width: 36px; height: 36px; border-radius: 8px; }
+  .shell .content .pjp .pjp-karte .pjp-zahlen { gap: 12px; }
+  .shell .content .pjp .pjp-karte .pjp-zahl { padding: 0; border: 0; border-radius: 0; background: none; }
+  .shell .content .pjp .pjp-karte .pjp-zahl-l { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; }
+  .shell .content .pjp .pjp-karte .pjp-zahl-w { font-size: 15px; line-height: 20px; font-weight: 600; white-space: normal; }
+  .shell .content .pjp .pjp-karte .pjp-zahl-k { font-size: 12.5px; line-height: 18px; }
+  .shell .content .pjp .pjp-karte .pjp-zahl[data-ton="gefahr"] .pjp-zahl-w { color: var(--st-gefahr); }
+  .shell .content .pjp .pjp-karte .pjp-zahl[data-ton="warn"] .pjp-zahl-w { color: var(--st-warn); }
+
+  /* Material, Leistungsnachweise : groupes et alerte sans barre ; l'alerte dit son mot en rouge */
+  .shell .content :is(.lnp-gruppe, .mat-engpass) { border: 1px solid var(--linie-weich) !important; border-radius: 12px; background: var(--flaeche); box-shadow: none; padding: 16px; }
+  .shell .content .mat-engpass .mat-engpass-h b { color: var(--st-gefahr); font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .mat-engpass .mat-engpass-card b { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .mat-engpass .mat-engpass-card span { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; }
+
+  /* Fuhrpark : le véhicule à gauche, ses trois gestes à droite, sur la même ligne */
+  .shell .content .rf-fuhrpark-liste .kf-liste.kf-liste > .kf-item { padding: 16px 18px; }
+  .shell .content .rf-fuhrpark-liste .kf-item.kf-item:has(> .kf-lt-akt):has(> .vb-leiste) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 8px; align-items: start; }
+  .shell .content .rf-fuhrpark-liste .kf-item:has(> .vb-leiste) > * { grid-column: 1 / -1; }
+  .shell .content .rf-fuhrpark-liste .kf-item:has(> .vb-leiste) > :is(.kf-item-h, .kf-item-h + .kf-item-z) { grid-column: 1; }
+  .shell .content .rf-fuhrpark-liste .kf-item:has(> .vb-leiste) > .kf-lt-akt { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; border: 0; }
+  .shell .content .rf-fuhrpark-liste .kf-item > .vb-leiste:not(:has(> :nth-child(2))) { grid-column: 3; grid-row: 1 / span 2; width: auto; margin: 0; padding: 0; border: 0; }
+  .shell .content .rf-fuhrpark-liste .kf-item :is(.kf-lt-akt, .vb-leiste) > button { min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .rf-fuhrpark-liste .kf-effizienz .kf-item-z { align-items: center; gap: 0 12px; }
+  .shell .content .rf-fuhrpark-liste .kf-effizienz :is(.kf-chip, .fns) { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+
+  /* Unterlagen : les Schichten touchées sont des lignes de texte */
+  .shell .content [data-anker^="vorschau.verwaltung.schichten"] > .kf-chip { display: block; flex: 1 1 100%; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 20px; font-weight: 450; text-align: start; color: var(--tx-body); }
+
+  /* Entscheidungen : un cadre fin, les faits en colonnes sans boîtes, la couleur en point */
+  .shell .content .ef .ef-e.ef-e { border: 1px solid var(--linie-weich); border-radius: 12px; box-shadow: none; }
+  .shell .content .ef .ef-e.ef-e > .ef-e-kopf { background: none; border-bottom: 0; padding-bottom: 0; }
+  .shell .content .ef .ef-e .ef-e-t { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .ef .ef-gitter .ef-paar { padding: 0; border: 0; border-radius: 0; background: none; }
+  .shell .content .ef .ef-gitter .ef-paar dt { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .ef .ef-gitter .ef-paar dd { font-size: 14px; line-height: 21px; }
+  .shell .content .ef .ef-akt .ef-btn { min-height: 36px; border-radius: 8px; font-size: 14px; }
+  .shell .content .zne.zne { max-width: none; }
+  .shell .content .zne-fall.zne-fall::before { inset: 0 auto 0 14px; width: 8px; height: 8px; margin-block: auto; border-radius: 50%; }
+  .shell .content .zne-fall .zne-zeile { padding-inline-start: 34px; }
+  .shell .content .zne-fall .zne-titel { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .zne-fall .zne-was { overflow: visible; white-space: normal; }
+
+  /* « il y a encore des lignes plus bas » : une ombre légère, pas un trait gris */
+  .shell .content [data-lb-mehr][data-lb-mehr]::after { box-shadow: 0 0 10px 4px color-mix(in oklab, var(--tinte) 9%, transparent); }
+
+  /* Zahlen-Cockpit : six montants font deux lignes de trois ; le jeton du Kraftstoff est un mot */
+  .shell .content .koo-betraege > .kf-lt-b > .kf-chip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+  .shell .content .koo-digest.kf-item.kf-item { padding: 0 0 4px; border: 0; border-radius: 0; background: none; }
+  .shell .content .koo-digest > b { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .koo-digest .fns { font-size: 12.5px; line-height: 18px; }
+
+  /* Lage : « Bei dir », la boucle de réglage, « Bilanz schließt den Kreis » */
+  .shell .content .lgn-block-kopf[data-ton="rot"] { box-shadow: none; }
+  .shell .content .lgn-block-kopf[data-ton="rot"]::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--st-gefahr); }
+  .shell .content .zq1s.zq1s { border-inline-start-width: 1px; border-color: var(--linie-weich); }
+  .shell .content :is(.zq1s-kopf, .zq1b-kopf) h3 { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .zpl-karte.zls-fp { border-inline-start: 1px solid var(--linie-weich); }
+  .shell .content :is(.zq1b-marke, .zq1s-marke) { padding: 0; border-radius: 0; background: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .zls-aus > li[data-erst] { border-inline-start: 1px solid var(--linie-weich); }
+  .shell .content .zls :is(.zp-aktion, .zpl-knopf) { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .zq1b-marke { order: 9; }
+  .shell .content :is(.zq1b-knopf, .zq1s-knopf) { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .zq1b-liste.zq1b-liste { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .shell .content .zq1b-zeile.zq1b-zeile { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .zq1b-zeile b { font-size: 14px; line-height: 21px; font-weight: 600; }
+}
+@media screen and (min-width: 1280px) {
+  .shell .content .pjp .pjp-raster:has(> :nth-child(3n):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shell .content .pjp .pjp-raster:has(> :nth-child(3n):last-child) .pjp-zahlen { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
