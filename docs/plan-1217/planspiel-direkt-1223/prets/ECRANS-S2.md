@@ -1,3 +1,20 @@
+# Revérifié avec le bon « avant » (S2, 24.12.2026, midi)
+
+Avant : a638160e5ba avec `CLES-AVANT-1222-CORRIGE.tsv`. Aujourd'hui : production h176 + le lot Stammdaten, clés de production. Geschäftsführung, 1440 et 390, mêmes données inventées.
+
+| Écran | Résultat |
+|---|---|
+| Stammdaten, 1440 | tient : aucun bouton ni champ ne manque |
+| Stammdaten, 390 | une ligne par rubrique (décision de COORD4) ; tout est là avec « Alle öffnen » |
+| Unterkunft, 1440 et 390 | tient, sauf trois tableaux à 390 devenus des cartes : remis en tableaux avec en-tête |
+| Fahrgemeinschaft, 1440 et 390 | tient ; au téléphone, « Probleme » suit seulement le nombre |
+| Baustellen-Postfach, 1440 | tient ; un seul mot diffère : le champ de recherche des LN dit « Suchen … » au lieu de « Baustelle, A-Nr., Kunde oder LN-Nummer » |
+| En-tête Geringfügig, Teilzeit, Werkstudent, Vollzeit à 390 | encore des cartes ici ; remis par A5, 1d647d0e050 |
+
+Pas revérifié : les autres profils ; vrai téléphone.
+
+---
+
 # Écrans remis : Nachrichten, Team, Aushänge, Baustellen-Postfach (S2, 24.12.2026)
 
 **À prendre, dans la file :** `c4/s2-ecrans-h108-1224` @ `ee341c9ac83`. `c4/s2-ln-karte-oben-1224` @ `bbe13972203` ne se pose plus : `css:info_unten_1223` est éteinte depuis 08:13 et la carte est revenue en haut sans lui.
