@@ -1,6 +1,7 @@
 // P1 · Rechnungen, Kosten, LV, Aufträge und Nachträge, wie das Büro fragt (24.12.) : vorher kam eine Antwort auf eine andere Frage. Erfundene Namen und Beträge.
 import { describe, it, expect } from "vitest";
-import { jede, frag, text, mit, id } from "./hilfe-neu-1224.js";
+import { schriftlich } from "../../../gesprochen.js";
+import { jede, frag, text, mit, id, W } from "./hilfe-neu-1224.js";
 import { welt } from "./welt.js";
 
 const R = (nr, kunde, baustelle, netto, gestellt, stufe, mehr = {}) => ({ nr, name: `Rechnung ${nr} – ${baustelle}`, stufe, kunde, baustelle, faellig: "2026-12-30", unklar: false, gestellt, von: "", bis: "", bezahltAm: "", teil: false, netto, ...mehr });
@@ -84,6 +85,10 @@ describe("Aufträge, Projekt-Nr., Vertrag, Nachträge", () => {
   ]);
   it("der Vertrag : gesagt, dass es der Zeitraum des Projekts ist", () => expect(g("Bis wann läuft der Vertrag mit Probe GmbH?")).toContain("Unterschriebene Verträge mit Kunden führt die App nicht als Liste."));
   it("Nachträge ohne Recht auf Beträge : kein Euro ; ohne Lesung keine Null", () => { expect(g("Wie viel sind die offenen Nachträge wert?", projekte(() => {}, false))).not.toContain("€"); expect(frag("chefin", "Wie viel sind die offenen Nachträge wert?", projekte((P) => { P.nachtraege = null; })).antwort.gemessen).toBe(false); });
+  it("ein Name ohne « Kunde » davor ; Leute, Monate, Autos und Sprit sind keiner", () => {
+    const w = mitR([R("UE-1", "Probebau", "Bahnhof Muster", 100, "2026-12-01", "offen")]); expect(g("Hat Probebau schon bezahlt?", w)).toContain("Nein, bei Probebau ist 1 Rechnung noch offen."); expect(g("Welche Rechnungen von Probebau sind noch offen?", w)).toContain("Probebau: 1 Rechnung");
+    for (const t of ["Hat Max Muster schon bezahlt?", "Ist der November fertig abgerechnet?", "Ist die Woche abgerechnet?", "Was hat uns der Sprit im November gekostet?", "Was kostet MU-ST 1 im November?", "Was hat Josan gebracht diese Woche?", "Welche Rechnungen von diesem Monat sind noch offen?", "Welche Aufträge haben wir von diesem Kunden?"]) expect(schriftlich(t, W, "chefin"), t).not.toMatch(/^⇢(wi-f14|wi-f15|pro-f15)/);
+  });
   it("Verträge der Mitarbeiter und Fragen von nebenan bleiben, wo sie waren", () => {
     for (const [t, soll] of [["Welche Verträge gibt es?", "pers-f18"], ["Welche Rechnungen sind überfällig?", "wi-f10"], ["Welche Rechnungen sind noch nicht bezahlt?", "wi-f10"], ["Was hat der Kraftstoff im Dezember gekostet?", null], ["Welche Nachträge sind offen?", "pro-f4"], ["Welche Baustellen haben noch keine Rechnung?", "wi-f11"]]) { const n = id(frag("chefin", t, mitR())); if (soll) expect(n, t).toBe(soll); else expect(n, t).not.toBe("wi-f15"); }
   });
