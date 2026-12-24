@@ -139,7 +139,7 @@ const REGELN = [
   ["FREI", "WANN NAECHST WELCH", (z, d, da) => (z ? `Habe ich${mitZ(z)} frei?` : da.has("WANN") || da.has("NAECHST") || da.has("WELCH") ? "Wann habe ich wieder frei?" : null)],
   ["PLAN", "WAS WELCH ZEIG SAG ARBEIT WIE", (z) => (/Monat/.test(z) ? null : /Woche/.test(z) ? `Was arbeite ich ${z}?` : z ? `Wo arbeite ich${mitZ(z)}?` : null)],
   ["SCHICHT NAECHST", "WANN WO", (z) => (z ? null : "Wann ist meine nächste Schicht?")], ["ARBEIT NAECHST WANN", "", (z) => (z ? null : "Wann ist meine nächste Schicht?")],
-  ["BIS ARBEIT", "ENDE", (z) => `Wie lange muss ich${mitZ(z || "heute")} arbeiten?`], ["ENDE", "WANN ARBEIT BIS", (z) => `Wie lange muss ich${mitZ(z || "heute")} arbeiten?`],
+  ["BIS ARBEIT", "ENDE", (z) => `Wie lange muss ich${mitZ(z || "heute")} arbeiten?`], ["ENDE WANN/BIS", "ARBEIT", (z) => `Wie lange muss ich${mitZ(z || "heute")} arbeiten?`],
   ["ANFANG", "WANN ARBEIT", (z) => (/Woche|Monat/.test(z) ? null : `Wann fange ich${mitZ(z || "morgen")} an?`)], ["WANN ARBEIT", "", (z) => (/Woche|Monat/.test(z) ? null : `Wann fange ich${mitZ(z || "morgen")} an?`)],
   ["WO ARBEIT/FAHREN", "WAS ARBEIT BAU", (z) => (/Woche/.test(z) ? `Was arbeite ich ${z}?` : `Wo arbeite ich${mitZ(z || "heute")}?`)], ["WO", "BAU", (z) => (z && !/Monat/.test(z) ? `Wo arbeite ich${mitZ(z)}?` : null)],
   ["BAU WELCH", "ARBEIT", (z) => (z && !/Monat|Woche/.test(z) ? `Wo arbeite ich${mitZ(z)}?` : null)],
@@ -162,6 +162,6 @@ export function brichtDeutsch(roh) {
 const FREMD = ["fr", "en", "tr", "pl", "ro"];
 /** Une phrase du Mitarbeiter → la phrase allemande que Wily connaît, ou null. `kennt` : l'app comprend déjà la phrase telle quelle (l'allemand seulement). */
 export function maStimme(roh, { kennt = () => false } = {}) {
-  const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || de.da.has("ENDE") || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
+  const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
   for (const l of FREMD) { const x = ideen(roh, l), s = x && satzAus(x); if (s) return s; } return null;
 }
