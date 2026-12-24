@@ -250,7 +250,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    }
   },
   {
@@ -7507,7 +7507,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7601,7 +7601,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7719,7 +7719,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -15987,7 +15987,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16149,7 +16149,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16249,7 +16249,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16374,7 +16374,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -23456,7 +23456,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23536,7 +23536,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23644,7 +23644,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -25518,7 +25518,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25680,7 +25680,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25771,7 +25771,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -25883,7 +25883,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -26802,7 +26802,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -26889,7 +26889,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -26990,7 +26990,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -27075,7 +27075,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27230,7 +27230,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27318,7 +27318,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27427,7 +27427,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -27510,7 +27510,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27654,7 +27654,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27738,7 +27738,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -27843,7 +27843,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustFeststellen : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden (feuille « Material als verloren melden ») »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -42889,7 +42889,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -50279,7 +50279,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:130"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:132"
      },
      {
       "was": "état final",
@@ -50316,7 +50316,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:130"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:132"
      },
      "endzustand": "la porte est sérialisée sur state:fuelreq (seriellesRepository, l.180) : la seconde écriture, rejouée sur l'état frais, part de la correction du premier onglet et la remplace (le dernier montant l'emporte) ; l'Anfrage reste eingereicht"
     }
@@ -50434,7 +50434,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Anfrage bereits bearbeitet — sie wird nicht mehr zurückgezogen",
-      "quelle": "src/modules/kraftstoff/maNachtraeglich.js:145"
+      "quelle": "src/modules/kraftstoff/maNachtraeglich.js:147"
      },
      "gelesen": "un seul retrait : le second clic lit l'Anfrage déjà abgelehnt (offenFuerMa faux) et refuse ; une seule ligne anfrage_ma_zurueckgezogen, une seule cloche"
     },
@@ -50631,13 +50631,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Anfrage bereits bearbeitet — sie wird nicht mehr zurückgezogen",
-    "quelle": "src/modules/kraftstoff/maNachtraeglich.js:145",
+    "quelle": "src/modules/kraftstoff/maNachtraeglich.js:147",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:147"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:149"
      },
      {
       "was": "état final",
@@ -50671,12 +50671,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet — sie wird nicht mehr zurückgezogen",
-     "quelle": "src/modules/kraftstoff/maNachtraeglich.js:145",
+     "quelle": "src/modules/kraftstoff/maNachtraeglich.js:147",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:147"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:149"
      },
      "endzustand": "la porte est sérialisée sur state:fuelreq (l.180) : la seconde écriture, rejouée sur l'état frais, voit l'Anfrage déjà retirée et ne crée rien ; le retrait du premier onglet tient seul"
     }
@@ -55190,7 +55190,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55365,7 +55365,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55453,7 +55453,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55561,7 +55561,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1426 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -56888,7 +56888,7 @@
     "anker": [
      "material-storno-position"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1510 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1511 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.ausgabeStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Journal › ↩ Storno »"
    },
    "funktion": [
     "BE|material|material-storno-position",
@@ -58749,7 +58749,7 @@
     "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1299 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -71978,7 +71978,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -76752,7 +76752,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",

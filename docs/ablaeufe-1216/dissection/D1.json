@@ -988,7 +988,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:263",
+     "ou": "src/lib/assistent/auftragLauf.js:264",
      "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
      "devrait": false
     }

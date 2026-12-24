@@ -36,6 +36,7 @@ src/modules/abwesenheit/logic.js
 src/modules/abwesenheit/luSchalter.js
 src/modules/abwesenheit/maAntragListe.js
 src/modules/abwesenheit/maAu.js
+src/modules/abwesenheit/ohneSchirm1224.js
 src/modules/abwesenheit/regeln.js
 src/modules/abwesenheit/repository.js
 src/modules/abwesenheit/resturlaub.js
@@ -198,6 +199,7 @@ src/modules/durchfuehrung/components/PraesenzKontrolle.jsx
 src/modules/durchfuehrung/differenz.js
 src/modules/durchfuehrung/hooks.js
 src/modules/durchfuehrung/kontrolle.js
+src/modules/durchfuehrung/krankBestaetigt1224.js
 src/modules/durchfuehrung/krankTag1224.js
 src/modules/durchfuehrung/krankZurueck.js
 src/modules/durchfuehrung/lageZuerst.js
@@ -501,6 +503,7 @@ src/modules/maHeute/kopfNichtStoeren.js
 src/modules/maHeute/logic.js
 src/modules/maHeute/maKette.js
 src/modules/maHeute/nurIch1219.js
+src/modules/maHeute/offenMerken1224.js
 src/modules/maHeute/ohneAbwesenheit.js
 src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/praesenzUngelesen.js
