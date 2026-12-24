@@ -187,9 +187,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       // unique (`logic.js#kraftstoffModusInfo`), jamais d'une quatrième
       // copie ; le régime qualifie ici TOUTES les semaines qui versent, ce
       // cockpit ne filtrant aucune période (comme le cockpit du patron).
-      for (const k of z.ohne || [])   // 24.12. : nicht gelesen ist ein Mangel der Daten, keine 0
-        f.push({ text: `${tt(SPALTEN_WORT[k])} ${tt(NICHT_GELESEN)}`, gewicht: k === "lohn" ? 6 : k === "kraftstoff" ? 1 : 3 });
-      if (z.kraftstoff > 0 && !echt.has(z.baustelle))
+      for (const k of z.ohne || []) f.push({ text: `${tt(SPALTEN_WORT[k])} ${tt(NICHT_GELESEN)}`, gewicht: k === "lohn" ? 6 : k === "kraftstoff" ? 1 : 3 });   /* 24.12. : nicht gelesen ist ein Mangel der Daten, keine 0 */ if (z.kraftstoff > 0 && !echt.has(z.baustelle))
         f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege")
           + (kraftstoffModus ? " · " + kraftstoffModusWort(kraftstoffModus) : ""), gewicht: 1 });
       if (f.length) by[k] = f;
@@ -235,8 +233,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   // une absorption silencieuse.
   const doppel = useMemo(() => doppelVerdacht(ctx.st.alleKosten || []), [ctx.st.alleKosten]);
 
-  const quelleFehlt = !!(res.summe && (res.summe.ohne || []).some((k) => k !== "lohn"));   // 24.12. : aus einer Rechnung mit Lücke geht keine Glocke an andere Profile
-  const automatik = useAutomatikDarf();   // §P — (23.12 : pas avant que les réglages soient lus) chaque alerte part en cloche à id DÉTERMINISTE : elle se
+  const quelleFehlt = !!(res.summe && (res.summe.ohne || []).some((k) => k !== "lohn"));   /* 24.12. : aus einer Rechnung mit Lücke geht keine Glocke an andere Profile */ const automatik = useAutomatikDarf();   // §P — (23.12 : pas avant que les réglages soient lus) chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
   useEffect(() => { if (!automatik) return;
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
@@ -253,7 +250,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
         }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme, qE.data, qR.data, automatik, quelleFehlt]);
+  }, [alarme, qE.data, qR.data, quelleFehlt, automatik]);
 
   const regelnSpeichern = async () => {
     try {
