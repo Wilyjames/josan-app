@@ -36,10 +36,10 @@ const GRUND_KURZ = { [SERIE_GRUND.SCHON]: "schon angelegt", [SERIE_GRUND.WOCHE]:
  * @param {Function} p.updateWeek
  * @param {Function} [p.toast]
  */
-export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = [], heute, darf = false, beispiel = false, akteur = null, updateWeek, toast }) {
+export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = [], heute, darf = false, beispiel = false, akteur = null, updateWeek, toast, stammdaten = null }) {
   const belegt = useMemo(() => schichten.filter((s) => s && !s.entfaellt && s.datum).map((s) => s.datum), [schichten]);
   const zeiten = useMemo(() => arbeitszeiten(dossier && dossier.modell), [dossier]);
-  const liste = useMemo(() => serieTage({ soll, zeiten, heute, weeks, belegt }), [soll, zeiten, heute, weeks, belegt]);
+  const liste = useMemo(() => serieTage({ soll, zeiten, heute, weeks, belegt, stammdaten, namen: [...schichten.map((s) => s && s.baustelle), soll && soll.ort && soll.ort.adresse].filter(Boolean) }), [soll, zeiten, heute, weeks, belegt, stammdaten, schichten]);
   const [wahl, setWahl] = useState(null);          // null = la présélection du plan
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -103,7 +103,7 @@ export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = 
                   title={t.grund ? tt(kontrolleSatz({ code: t.grund })) : undefined}>
                   <input type="checkbox" checked={!t.grund && gewaehlt.has(t.datum)} disabled={Boolean(t.grund)} onChange={() => umschalten(t.datum)} />
                   <span className="pj-serie-tag-name">{tt(TAGE[t.wt])} <span className="tnum">{datumDe(t.datum).slice(0, 6)}</span></span>
-                  {t.grund ? <span className="pj-serie-tag-grund">{tt(GRUND_KURZ[t.grund] || "nicht möglich")}</span> : null}
+                  {t.grund || t.feiertag ? <span className="pj-serie-tag-grund">{tt(t.grund ? GRUND_KURZ[t.grund] || "nicht möglich" : "Feiertag")}</span> : null}
                 </label>))}
             </div>}
           </div>))}
