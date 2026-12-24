@@ -22,5 +22,6 @@ describe("nie-gelaufen", () => {
   });
   it("un journal sans fin : la course ne s'est pas terminée", () => {
     expect(pruefen({ testResults: [] }, "RUN v4").warnung[0]).toMatch(/pas terminée/);
+    expect(pruefen({ testResults: [] }, "JSON report written to t1.json").warnung).toEqual([]);
   });
 });

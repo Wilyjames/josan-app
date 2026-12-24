@@ -25,7 +25,8 @@ export function pruefen(j, log = null) {
   if (l !== null) {
     if (/Unhandled Errors?\b/.test(l)) warnung.push("« Unhandled Errors » dans le journal" + (/Worker exited unexpectedly/.test(l) ? " : un processus est tombé" : ""));
     const z = [...l.matchAll(/^\s*Test Files\s+(.+?)\s*\((\d+)\)\s*$/gm)].pop();
-    if (!z) warnung.push("pas de ligne « Test Files » : la course ne s'est pas terminée");
+    if (!z && /JSON report written to/.test(l)) { /* lancé avec le seul rapport JSON : la course est finie, elle n'écrit pas ce total */ }
+    else if (!z) warnung.push("pas de ligne « Test Files » : la course ne s'est pas terminée");
     else {
       const summe = [...z[1].matchAll(/(\d+) (?:passed|failed|skipped|todo)/g)].reduce((s, m) => s + Number(m[1]), 0);
       if (summe !== Number(z[2])) warnung.push(`« Test Files » : ${summe} fichiers rendus sur ${z[2]}`);
