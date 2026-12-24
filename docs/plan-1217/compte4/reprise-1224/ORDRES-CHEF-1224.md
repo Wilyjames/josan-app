@@ -131,3 +131,8 @@ Droit posé par A4 (point 9) : Statistiker → material.miete_preis_lesen, lectu
 - 19:18, point 8 : Teamleiter lit le nombre et le titre des décisions qui attendent la Geschäftsführung (fonction serveur 20261224010600, sans Lohn ni Gesundheit). Test et production. L'écran vient avec le train 32 ou 33.
 - 19:18, point 9 : Statistiker lit les prix et frais du Mietmaterial (droit étroit material.miete_preis_lesen, 20261224010700 ; l'Administrator l'a de lui-même). Test et production. role_permissions : deux lignes de plus, rien d'autre. L'écran vient avec le train 33.
 - Point 5 : Einsatzleitung, question « Was hat sich seit gestern im Plan geändert? », domaine Einsatzplanung seulement ; pas de migration ; dans le train 32.
+
+## 24.12., 19:38
+« synchronise toi avec toutes tes fenetres tu repond a toues leur question..u leur donne le prochain schritte..ou un prochan boulot » → fait 19:45, tableau TRAVAIL-DE-CHACUN-1224.md.
+## 24.12., vers 19:40, dit à MAQUETTE
+« je valide deja..pour ne pas perdre le temps continue la construction directement dans l app » ; « pour le telefone cote mitarbeiter..l assistant doit etre integrer dans team mitarbeiter » ; « tu dois integrer avec tout les donnes reel … tout cela doit etre brancher au nouvel ecran ».
