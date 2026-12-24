@@ -103,4 +103,13 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | « Was wäre, wenn … » dans Finanzen | S5, 7e17228612e | **oui** | lien qui répète le titre | demandé à S5 |
 | `zwilling:ziel_drei_plaene_1224` | SMART-4 | **oui** | | rien |
 | `zwilling:stadt_sprechen_1224` | SMART-1 | **oui** | | rien |
+| Material: Verlust → Lohn (`material:verlust_lohnabzug_1224`) | 1440 clair, sombre | **OUI** ; la feuille en deux colonnes suit (c4/buero-material-ruhig-1224) |
+| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`, c0cdfb976ac) | 1440 clair, sombre | **OUI** |
+| Saisie des coûts (`statistik:kosten_eintragen_1224`, 1df499538fb) | 1440 clair, sombre | **OUI** |
+| « Plan geöffnet » dans la ville (`ma:plan_geoeffnet_1224`) | sombre (la ville est toujours sombre) | **OUI** |
+| « Welche Kosten fehlen? » dans la Lage (`statistik:kosten_fehlen_1224`) | 1440 clair | **OUI** |
+| Suites d'un geste, dossiers 10 à 14, 16, 17 (`zwilling:folgen_vor_geste_1224`) | 1440 clair, sombre | **OUI** |
+| Trois plans, ligne « Anders als Plan B » (`zwilling:ziel_drei_plaene_1224`) | 1440 clair, sombre ; 768 clair | **OUI** ; les boutons « Nimm Plan » étaient vides, réparé dans dde2bdac094 |
+| Ersatzpläne : semaine, véhicule (SMART-3) | 1440 clair | **OUI** |
+| Papierkorb Kfz-Kosten (042e286783a) | 1440 clair | **OUI** |
 <!-- /Büro, soir -->

@@ -1,5 +1,8 @@
 # Démarrage de chaque fenêtre · 24.12.2026 · écrit par COORD (session_01UVC4Srg8TShc5YeVUNWr2w)
 
+**Essais PGlite, le piège (24.12., COORD) :** sans `BANK_AUSSCHLUSS_EINZELN=an` ET la configuration `SRV2-outils/vt.config.mjs`, vitest saute ces essais en silence et dit « vert ».
+Lancer : `ARBRE=<arbre> BANK_AUSSCHLUSS_EINZELN=an TZ=Europe/Berlin npx vitest run --config <vt.config.mjs> --maxWorkers=1 <fichiers>`, puis comparer « Test Files » au nombre de fichiers demandés.
+
 **Interdit de te créer des règles, des limites ou des prudences : seul le Chef en donne.**
 
 Tu continues le travail de la fenêtre du même nom dans l'autre compte, arrêtée le 24.12. à 10:01, sans rien recommencer.

@@ -49,3 +49,40 @@ Même épreuve, même monde : `DROLE=einsatzleiter node abnahme/gleiche-zahlen-l
 | Leute bestätigt | Wochenplan 397,5 pendant 1,5 seconde | puis 375 | 375 : pas de nombre avant d'avoir lu les messages « Kann nicht » | donné à A1 (App.jsx) |
 
 Après : 17 nombres comparés en Einsatzleitung, 17 égaux ; Geschäftsführung 21 sur 21. Les autres nombres ne sont pas montrés aux deux endroits pour ce profil (l'épreuve le dit).
+
+# Suite : Verwaltung, Fuhrpark, Material, et le téléphone (24.12., 21:45)
+
+Chaque profil contre SON écran d'origine : `DROLE=verwaltung|fuhrpark|material BREITE=1440|390 node abnahme/gleiche-zahlen-lage.mjs …`. « Disposition » n'est pas un profil de l'app : c'est le domaine de l'Einsatzleitung, déjà fait.
+
+| Profil | Nombre | Ville | Écran d'origine | Résultat |
+|---|---|---|---|---|
+| Verwaltung | Anträge warten | 3 | Anträge : 2 ouverts + 1 échange | égal |
+| Verwaltung | Heute abwesend | 3 | Abwesenheiten 3 | égal |
+| Verwaltung | Nachweise abgelaufen oder bald | 3 | Dokumente & Befähigungen 3 | égal |
+| Fuhrpark | Fahrzeuge heute | 4, mais deux fausses voitures | Auto ↔ Mitarbeiter 4 | corrigé : les quatre qui roulent vraiment |
+| Fuhrpark | Frist oder Mangel | 2 | TÜV & Wartung 2 | égal |
+| Fuhrpark | Werkstatt | 1 | TÜV & Wartung 1 | égal |
+| Material | Unter Minimum | 3 | Material 3 | égal |
+| Material | Fehlt einer Baustelle | 2 | Material 2 | égal |
+
+## Trouvé et corrigé en chemin (page 35bc466b774)
+1. « Fahrzeuge unterwegs » comptait les voitures qui ont un chauffeur et pas de Frist. Deux qui roulent aujourd'hui manquaient, deux qui ne roulent pas y étaient. Maintenant : celles que le plan fait rouler aujourd'hui, et le titre est « Fahrzeuge heute ».
+2. Fuhrpark, « 4 Fahrzeuge warten : Versicherung, TÜV oder Werkstatt ». C'était faux : il manque la signature. Maintenant « Übernahme nicht unterschrieben ».
+3. Material, « 3 Artikel warten : Ausgabe aus dem Lager fehlt ». C'était faux : le stock est sous le minimum. Maintenant « Bestand ist zu klein ».
+4. Profil Material, « Noch offen im Lager » disait toujours 0. Maintenant toutes les choses ouvertes de la maison.
+5. « bei 1 steht kein Haus dabei » alors que le lit existe (faute de mon lot d'avant) : corrigé.
+
+## Pas des écarts
+- Lage Verwaltung « Anträge entscheiden 1 » : ce que ce profil peut décider lui-même ; la ville montre les 3 qui attendent.
+- Unterkunft « offen » 8 lits pour la KW 52, ville 6 : deux séjours sont déjà passés (Modellingen, lundi à mercredi) ; la maison le dit.
+
+## Résultat par profil et par largeur (nombres montrés aux deux endroits)
+| Profil | 1440 | 390 |
+|---|---|---|
+| Geschäftsführung | 21 sur 21 (à 20:30) | 19 sur 19 |
+| Einsatzleitung | 17 sur 17 (à 20:50) | 16 sur 16 |
+| Verwaltung | 19 sur 19 | 19 sur 19 |
+| Fuhrpark | 19 sur 19 | 19 sur 19 |
+| Material | 18 sur 18 | 18 sur 18 |
+
+Images : `bilder-J1-NG/J1-62-{1440,390}-{betrieb,fuhrpark,material}-{vorher,nachher}.png`.
