@@ -197,7 +197,10 @@ const JETZT = /(?:^(?:ok|okay|bonjour|hello|hi|merhaba|czesc|salut|buna)\s+)|(?:
 /** Was jemand MELDET, geht vor der Frage, die dieselben Worte trägt : « heute Bauch schlecht, bleibe im Bett » fragt nicht nach dem Hotel. */
 const MELDUNG = /^(?:Ich bin krank|Es gab einen Unfall|Es ist nichts|Das (?:Gerät|Auto) ist|Ich komme .*später|Ich habe .*gearbeitet|Trag |Ich brauche einen Vorschuss von|Uns fehlt|Arbeiten wir bei Regen|Wie viel Nachtzuschlag)/u;
 export { meinst };
-export function maStimme(roh, { kennt = () => false, befehl = kennt } = {}) {
+const BIS_WANN = /\b(?:bis|till?|until|do|pana|jusqu\S*|kadar)\b/iu;
+/** Z0 24.12 (Prüfung, Durchgang 2) : « bin noch krank bis 30.12. » wurde « Ich bin krank », also nur heute. Ein gesagtes Ende geht immer mit. */
+export function maStimme(roh, wie = {}) { const s = eineStimme(roh, wie); if (!/^Ich bin (?:morgen )?krank$/u.test(s || "") || !BIS_WANN.test(flach(roh))) return s; const v = verstehen(roh); return /^Ich bin krank (?:bis|von)\b/u.test(v || "") ? v : s; }
+function eineStimme(roh, { kennt = () => false, befehl = kennt } = {}) {
   const ganz = GANZ.get(flach(roh).replace(JETZT, "").trim()); if (ganz && !/\?\s*$/u.test(String(roh))) return ganz;
   const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || de.da.has("ZUSAGE") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || ["NIMM", "ADRESSE", "ORT", "UNTERWEGS"].some((k) => de.da.has(k)) || (de.da.has("KRANK") && de.da.has("NKOMM")) || (de.da.has("SCHICHT") && de.da.has("KOMM") && de.da.has("OK")) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) || spaet(roh, "de") : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
   for (const l of FREMD) { const x = ideen(roh, l), s = (x && satzAus(x)) || spaet(roh, l); if (s) return s; } const v = verstehen(roh); return !(kennt(roh) && ideenVielDeutsch(roh)) || brichtDeutsch(roh) || (v && !befehl(roh) && MELDUNG.test(v)) || (v === NICHTS && ["UNFALL", "SPAET"].some((k) => bestes(roh).da.has(k))) ? v : null;

@@ -6,7 +6,7 @@
 //  demande part au service qui décide. Le motif d'une absence ne se dit jamais d'une autre personne.
 // ============================================================
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinTag, anzeigeTag } from "../../../lib/dates.js"; import { allEinsaetze } from "../../../lib/woche.js";
-import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
+import { personenImSatz } from "../handelnEmpfaenger.js"; import { txt, klein, rufNeu, nein, RUECKNAHME, maVon, sdVon, stand } from "../handelnBueroHilfe.js"; import { schichten, schichtZeile } from "../handelnBueroMehr.js";
 import { ausfallMotiveAn } from "../../lohn/ausfallMotiv1224.js"; import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { spanne, tage, kurz, namen, zeitImSatz, grundTrennen, eintragTrennen, personenLesen } from "./personalHilfe.js";
 
 export const ABWESEND_TUER = Object.freeze({ ENTSCHEIDEN: "abwesenheitEntscheiden", EINTRAGEN: "abwesenheitEintragen" });
@@ -112,9 +112,17 @@ async function vorbereitenLesen(o) {
   return { ...r, zeilen: [...(l.length > 1 ? [["Offen", `${l.length} Anträge, das ist der nächste`]] : []), ...(r.zeilen || [])] };
 }
 
+/** Z0 24.12 (examen, passage 2) : « Dario raus morgen, er ist krank, nimm Cleo dafür » inscrivait la maladie pour Dario ET pour Cleo. Qui remplace n'est pas malade : ce bout de phrase sort de la lecture, et la carte dit que l'Ersatz n'est pas encore planifié. */
+const ERSATZ_TEIL = [/(?:^|[,;.]|\s(?:und|dann|also))\s*(?:(?:bitte|dann|also)\s+)*(?:nimm|nehmt?|setz\p{L}*|hol\p{L}*|plan\p{L}*|schick\p{L}*|frag\p{L}*)\s+[^,;.]*\b(?:dafür|stattdessen|ersatz|rein|ein|an seiner stelle|an ihrer stelle)(?![\p{L}])[^,;.]*/iu,
+  /(?:^|[,;.]|\s(?:und|dann))\s*(?:(?:dafür|stattdessen|als ersatz|ersatz(?:\s+ist)?|vertretung(?:\s+ist)?)\s+)[^,;.]+/iu, /(?:[,;.]|\s(?:und|dann|dafür))\s*[^,;.]*\b(?:springt|übernimmt|vertritt|ersetzt)(?![\p{L}])[^,;.]*/iu];
+function ersatzTrennen(kopf, welt) {
+  for (const re of ERSATZ_TEIL) { const m = re.exec(kopf); if (!m) continue; const rest = `${kopf.slice(0, m.index)} ${kopf.slice(m.index + m[0].length)}`.replace(/\s+/gu, " ").trim(), e = personenImSatz(m[0], maVon(welt)).personen, da = personenImSatz(rest, maVon(welt)).personen; if (e.length && da.length) return { kopf: rest, ersatz: e.map((x) => x.name) }; }
+  return { kopf, ersatz: [] };
+}
+
 async function eintragenLesen(o) {
-  const { kopf, grund } = eintragTrennen(o.satz, o.jetzt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
-  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt), leute = p.personen;
+  const { kopf: ganz, grund } = eintragTrennen(o.satz, o.jetzt), { kopf, ersatz } = ersatzTrennen(ganz, o.welt), typ = /krank|\bau\b/iu.test(kopf) ? "krank" : "urlaub", k = await kern(), drole = o.kontext.drole;
+  if (!k.darfAbwesenheitErfassen(drole)) return weitergeben(o, typ, k, "macht"); const p = personenLesen(kopf, o.welt); if (p.halt) return p; const v = zeitImSatz(kopf, o.welt, o.jetzt) || (ersatz.length ? zeitImSatz(ganz, o.welt, o.jetzt) : null), leute = p.personen;
   const zeilen = [...(leute.length ? [[leute.length === 1 ? "Person" : "Personen", namen(leute.map((x) => x.name))]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
   if (!leute.length || !v || v.monat) return { halt: `Wily braucht ${[!leute.length && "die Person", (!v || v.monat) && "die Tage"].filter(Boolean).join(" und ")}. Zum Beispiel: ${typ === "krank" ? "Melde Max Muster von heute bis Freitag krank" : "Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01."}`, zeilen };
   const roh = await antraegeLesen(o); if (!Array.isArray(roh)) return { ...UNGELESEN, zeilen }; const { abwesenheitUeberschneidung, ueberschneidungWort, ueberschneidungZeitraum } = await import("../../abwesenheit/logic.js");
@@ -127,6 +135,7 @@ async function eintragenLesen(o) {
   if (typ === "urlaub") { const weg = await auchWeg(roh, l.map((x) => klein(x.name)), v); zeilen.push(["Gleichzeitig abwesend", weg.length ? kurz(weg) : "niemand"]); } if (grund) zeilen.push(["Notiz", grund]);
   if (konto && konto.minus) offen.push("Achtung: das Urlaubskonto geht ins Minus."); if (typ === "urlaub" && !motiv && v.von < berlinTag(o.jetzt)) offen.push("Der Urlaub beginnt vor heute. An Tagen mit Arbeit zählt die Arbeit.");
   offen.push(sofort ? (typ === "urlaub" ? `Du entscheidest: Mit „Ja“ ist ${motiv ? "die Abwesenheit" : "der Urlaub"} eingetragen und genehmigt. ${l.length === 1 ? "Die Person bekommt" : "Alle bekommen"} eine Nachricht.` : "Das gilt sofort, und die Person bekommt eine Nachricht.") : `Das wartet danach auf die Entscheidung: ${DROLE_LABEL[k.werEntscheidet(typ, drole)] || "Geschäftsführung"}.`); if (typ === "krank" && v.von === v.bis) offen.push(`Nur für den ${anzeigeTag(v.von)}. Dauert es länger, nenn auch das Ende.`);
+  if (ersatz.length) offen.push(`${namen(ersatz)} ist damit noch nicht als Ersatz geplant. Das machst du danach im Wochenplan.`);
   const lauf = rufNeu(); return { zeilen, offen, schritt: { porte: ABWESEND_TUER.EINTRAGEN, args: { typ, ab: v.von, bis: v.bis, notiz: grund, art, ...(motiv ? { std } : {}), profil: drole, faelle: l.map((x, i) => ({ id: `${lauf}${i ? `x${i}` : ""}`, maId: x.maId || null, name: x.name })) }, text: `${typ === "krank" ? "Krankmeldung" : motiv || "Urlaub"} für ${namen(l.map((x) => x.name))} eintragen${sofort && typ === "urlaub" ? " und genehmigen" : ""}, ${spanne(v)}` } };
 }
 
