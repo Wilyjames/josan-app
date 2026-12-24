@@ -41,7 +41,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
           {(vorschlagJaAn() ? liste.slice(0, zeige) : liste).map((a) => {
             const g = gesteVon(a.geste), mehr = zusatzGeste(a);
             const werte = Object.entries(a.entwurf || {}).filter(([k, v]) => v !== "" && !(nur && OHNE_NUTZEN.test(k))).map(([k, v]) => `${nur ? tt(WORT[k] || k) : k}: ${nur && k === "status" ? tt(WORT[v] || v) : v}`).join(" · ");
-            const meta = [tt(a.status === "wartet_ja" && a.darf_entscheiden === false ? "Wartet auf ein Ja (Stufe 3)" : a.status === "faellig" && halt.includes(a.id) ? HALT_TEXT.stopp : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", klartextAn() ? klartext(a.entwurf, karten) : werte, g ? tt(gesteGrenzeText(g)) : tt("Geste unbekannt"), a.darf_entscheiden === false ? a.entscheidet : ""].filter(Boolean).join(" — ");
+            const meta = [tt(a.status === "wartet_ja" && a.darf_entscheiden === false ? "Wartet auf ein Ja (Stufe 3)" : a.status === "faellig" && halt.includes(a.id) ? HALT_TEXT.stopp : AUFTRAG_STATUS_TEXT[a.status] || a.status), a.status === "einspruch_frist" && a.einspruch_bis ? `${tt("Einspruch bis")} ${uhrzeitBerlin(a.einspruch_bis)}` : "", klartextAn() ? klartext(a.entwurf, karten) : werte, g ? tt(gesteGrenzeText(g, a.entwurf || {})) : tt("Geste unbekannt"), a.darf_entscheiden === false ? a.entscheidet : ""].filter(Boolean).join(" — ");
             return (
               <ZpZeile key={a.id} titel={g ? tt(g.text) : a.geste} meta={meta} data-auftrag={a.id} data-status={a.status}
                 rechts={(

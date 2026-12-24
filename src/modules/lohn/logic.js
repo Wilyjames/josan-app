@@ -884,7 +884,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
     if (!l || l.status !== "bestaetigt") continue;
     if (String(l.monat || "").slice(0, 7) !== m) continue;
     const fgrund = String((l && l.grund) || "").trim();
-    zu(l.maName, l.betrag, l.maId, fgrund ? `Fuhrpark · ${fgrund}` : "Fuhrpark");
+    zu(l.maName, l.betrag, l.maId, `${l.quelle === "material" ? "Material" : "Fuhrpark"}${fgrund ? ` · ${fgrund}` : ""}`);
   }
   return out;
 }

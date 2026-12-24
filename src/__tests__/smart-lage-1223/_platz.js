@@ -30,7 +30,7 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze([" import { Gezaehlt } from \"../../zwillingNeu/kern/zahlFertig.js\";", ""]),
   Object.freeze(["{\" \"}<Gezaehlt>{zuTun", "{\" \"}{zuTun"]),
   Object.freeze(["tt(\"Alles im grünen Bereich.\")}</Gezaehlt>", "tt(\"Alles im grünen Bereich.\")}"]),
-  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
+  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(wieOben ? wieOben.zeilen : kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
   Object.freeze(["<Gezaehlt kurz><span", "<span"]),
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);

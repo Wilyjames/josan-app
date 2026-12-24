@@ -15,6 +15,7 @@ export async function lauf({ monat, rpc, rechner = rechnen }) {
     if (wochen.length !== tags.length) throw new Error("Nicht alle Planwochen gelesen");
     const r = await rechner({ monat, werte, wochen, karte, heute: q.heute });
     const a = await rpc("lohnkosten_server_ablegen", { p_monat: monat, p_perioden: r.perioden, p_stand_plan: q.stand_plan, p_stand_quellen: q.stand_quellen, p_einsaetze: r.einsaetze });
+    try { await rpc("lohnkosten_server_ohne_satz", { p_monat: monat, p_anzahl: r.ohneSatz }); } catch { /* 20261224009300 noch nicht eingespielt : die Summe steht, nur die Zahl fehlt */ }
     return { ok: true, monat, einsaetze: r.einsaetze, wochen: tags.length, geschrieben: a.geschrieben };
   } catch (e) {
     const fehler = String((e && e.message) || e).slice(0, 200);

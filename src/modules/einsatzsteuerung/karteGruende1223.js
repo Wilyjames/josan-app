@@ -4,7 +4,7 @@
 // ============================================================
 import { expiredCerts } from "./logic.js";
 import { arbzgHinweise } from "../../lib/format.js";
-import { lueckeKurz } from "../../lib/schichtVollstaendig.js";
+import { lueckeKurz, schichtLuecken } from "../../lib/schichtVollstaendig.js";
 
 const id = (x) => x;
 const zeitWort = (h) => { const s = String((h && h.text) || h || ""); return /ruhe/i.test(s) ? "weniger als 11 Std. Ruhe" : /10/.test(s) ? "mehr als 10 Std. am Tag" : s; };
@@ -35,6 +35,8 @@ export function warnTitel(g, tt = id) {
 
 const KURZ = Object.freeze({ name: "Baustelle", uhrzeit: "Uhrzeit", uhrzeit_format: "Uhrzeit", kunde: "Kunde", anr: "A-Nr.", ap: "Ansprechpartner", tp: "Treffpunkt",
   personal: "Team", name_zur_funktion: "Person", funktion_zum_namen: "Funktion", material: "Material", fahrzeug: "Fahrzeug" });
+/** Le mot court d'un manque, par son code. */
+export const lueckeWort = (code) => KURZ[code] || code;
 /** Un seul manque se nomme ; plusieurs se comptent (la liste est au toucher et dans le Kasten). */
 export function lueckenWort(luecken, tt = id) {
   const l = luecken || [];
@@ -42,6 +44,16 @@ export function lueckenWort(luecken, tt = id) {
   const x = l[0];
   return { zahl: "", wort: `${x.code === "soll" ? `${x.fehlt} × ${x.funktion}` : tt(KURZ[x.code] || lueckeKurz(x, tt))} ${tt("fehlt")}` };
 }
+/** Ce qui manque dans la semaine : [{ wort, n }], n = Schichten touchées, le plus fréquent d'abord (24.12., point 15 : « 111 Schichten unvollständig » ne disait pas quoi). */
+export function lueckenJeWort(week, spanne) {
+  const je = new Map();
+  for (const b of (week && week.blocks) || []) if (b) for (const d of spanne ? spanne(b) : [0, 1, 2, 3, 4, 5, 6]) {
+    for (const w of new Set(schichtLuecken(b, d).map((l) => (l.code === "soll" ? "Team" : KURZ[l.code] || l.text)))) je.set(w, (je.get(w) || 0) + 1);
+  }
+  return [...je].map(([wort, n]) => ({ wort, n })).sort((a, b) => b.n - a.n || a.wort.localeCompare(b.wort));
+}
+/** « Treffpunkt fehlt bei 111, Material fehlt bei 40 » ; `max` : les plus fréquents seulement. */
+export const lueckenSatz = (l, tt = id, max = Infinity) => (l || []).slice(0, max).map((x) => `${tt(x.wort)} ${tt("fehlt bei")} ${x.n}`).join(", ");
 /** « 2/3 » au toucher : combien, sur combien, et qui n'a pas dit oui. */
 export function confTitel(team, tt = id) {
   const mit = (team || []).filter((t) => t && t.nm);

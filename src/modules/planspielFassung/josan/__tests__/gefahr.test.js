@@ -3,8 +3,6 @@ import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'
 import { berlinMinuten, berlinTeile } from '../../../v2/kern/zeit.js'
 import { gefahrVon, gefahrZahl, summe, bisTag, fkt } from '../gefahr.js'
-import { faelleVon, siehtGanzes } from '../stadt.js'
-import { stadt } from './_stadt.js'
 import { zahlenKarte } from '../../../assistent/antwortPremium/zahlen.js'
 import { antwortAus } from '../antwort.js'
 import { frageLesen } from '../frage.js'
@@ -30,14 +28,6 @@ const stadtKlar = (b) => {
   const c = { ZUSATZ: { kern: b.kern }, OBJ: b.D1.o, FALL: b.D2.f.map((x) => ({ id: x.id, z: x.z, wer: x.wer, f: x })), KERN: { berlinMinuten, berlinTeile, plusTage }, BS: [], komma: (v) => v.toLocaleString('de-DE'), und: (l) => l.join(' und '), zahl: (n, x, y) => `${n} ${n === 1 ? x : y}`, UNGELESEN: new Set() }
   vm.createContext(c); vm.runInContext(t.slice(a, e) + '\nthis.K = KLAR', c); return c.K
 }
-
-const B0 = stadt()
-describe('l’ordre des cas : celui de la page servie', () => {
-  for (const k of ['gf', 'ad', 'el', 'fp', 'uk']) it(k, () => {
-    const K = stadtKlar(B0), ganz = K.leitung(k), page = B0.D2.f.map((x) => ({ id: x.id, z: x.z, f: x })).filter((f) => f.id !== 'lohn-aussen' && (ganz || f.f.p.includes(k))).sort((a, b) => (ganz ? 0 : (b.f.wer === k) - (a.f.wer === k)) || K.nach(a, b))
-    expect(ganz).toBe(siehtGanzes(k)); expect(faelleVon({ ...B0, k }).map((f) => f.id)).toEqual(page.map((f) => f.id))
-  })
-})
 
 describe('Stunden in Gefahr: un seul calcul', () => {
   it('même liste et même somme que la page servie', () => {

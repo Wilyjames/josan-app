@@ -1604,7 +1604,7 @@
       "id": "koordination.entscheidungSchliessen",
       "titre_de": "Fakt mit Grund schließen",
       "appels": [
-        "src/modules/koordination/components/Entscheidungsfeld.jsx:659",
+        "src/modules/koordination/components/Entscheidungsfeld.jsx:658",
         "src/modules/koordination/components/GfCockpit.jsx:1240",
         "src/modules/koordination/hooks.js:131",
         "src/modules/koordination/repository.js:1786"

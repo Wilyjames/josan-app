@@ -135,7 +135,7 @@
   },
   "D1.app.ersatzKette": {
    "domaene": "plan",
-   "deckel": 1,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
@@ -1824,7 +1824,7 @@
   },
   "D4.phasec.lnBuero": {
    "domaene": "terrain",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -2999,7 +2999,7 @@
   },
   "fahrgemeinschaft.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
@@ -3023,7 +3023,7 @@
   },
   "fahrgemeinschaft.ablauf.pflege": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3123,7 +3123,7 @@
   },
   "kraftstoff.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 4,
    "paie": false
   },
@@ -3235,7 +3235,7 @@
   },
   "material.ablauf.katalog": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
@@ -3325,7 +3325,7 @@
   },
   "unterkunft.ablauf.belegung": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 6,
    "paie": false
   },
@@ -3337,7 +3337,7 @@
   },
   "unterkunft.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3349,7 +3349,7 @@
   },
   "unterkunft.ablauf.haus": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },

@@ -27,8 +27,17 @@ function bettStand(r, datum) {
   return "bewiesen";
 }
 
+/** Pourquoi une nuit reste à vérifier : le mot qu'on lit à l'écran, jamais « prüfen » tout seul (24.12., point 15 : « prüfen: 116 »). */
+function warumPruefen(r, p) {
+  if (r.stufe === "vorhanden") return "Bett doppelt belegt";
+  if (r.stufe === "andere_baustelle") return "Bett auf einer anderen Baustelle";
+  const f = p.fehlt || [];
+  return f.includes("Startadresse") ? "Startadresse fehlt" : f.length ? "Adresse der Baustelle fehlt" : "Entfernung nicht berechnet";
+}
+
 /**
- * @returns null (pas de semaine) | { naechte: { noetig, bewiesen, pruefen, fehlt }, personen: [{ name, baustelle, fehlt:[iso], pruefen:[iso] }], bereit }
+ * @returns null (pas de semaine) | { naechte: { noetig, bewiesen, pruefen, fehlt }, personen: [{ name, baustelle, fehlt:[iso], pruefen:[iso], gruende:[mot] }],
+ *   gruende: [{ text, personen }] (le plus fréquent d'abord), bereit }
  *   `bereit` : au moins un besoin, et chaque nuit nécessaire prouvée. Personne n'a besoin d'un lit : bereit = false, noetig = 0.
  */
 export function unterkunftStand({ week = null, unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null } = {}) {
@@ -44,7 +53,7 @@ export function unterkunftStand({ week = null, unterkuenfte = [], mitarbeiter = 
       const r = maHausStatus({ maStart: (ma && ma.start) || "", baustellenAdr: p.baustellenAdresse, unterkuenfte: haeuser, maIdOderName: p.name, datum: iso, baustelle: p.baustelle, regeln });
       const stand = r.stufe === "fehlt" ? "fehlt" : r.stufe === "nicht_notwendig" ? "ohne" : r.stufe === "vorhanden" ? bettStand(r, iso) : "pruefen";
       const k = `${p.name}|${iso}`, da = naechte.get(k);
-      if (!da || RANG[stand] > RANG[da.stand]) naechte.set(k, { name: p.name, baustelle: p.baustelle, iso, stand });
+      if (!da || RANG[stand] > RANG[da.stand]) naechte.set(k, { name: p.name, baustelle: p.baustelle, iso, stand, grund: stand === "pruefen" ? warumPruefen(r, p) : null });
     }
   }
   const z = { noetig: 0, bewiesen: 0, pruefen: 0, fehlt: 0 };
@@ -53,8 +62,11 @@ export function unterkunftStand({ week = null, unterkuenfte = [], mitarbeiter = 
     if (n.stand === "ohne") continue;
     z.noetig++; z[n.stand]++;
     if (n.stand === "bewiesen") continue;
-    const x = je.get(n.name) || { name: n.name, baustelle: n.baustelle, fehlt: [], pruefen: [] };
-    x[n.stand].push(n.iso); je.set(n.name, x);
+    const x = je.get(n.name) || { name: n.name, baustelle: n.baustelle, fehlt: [], pruefen: [], gruende: [] };
+    x[n.stand].push(n.iso); if (n.grund && !x.gruende.includes(n.grund)) x.gruende.push(n.grund); je.set(n.name, x);
   }
-  return { naechte: z, personen: [...je.values()].map((p) => ({ ...p, fehlt: p.fehlt.sort(), pruefen: p.pruefen.sort() })), bereit: z.noetig > 0 && z.bewiesen === z.noetig };
+  const zahl = new Map();
+  for (const p of je.values()) for (const g of p.gruende) zahl.set(g, (zahl.get(g) || 0) + 1);
+  const gruende = [...zahl].map(([text, personen]) => ({ text, personen })).sort((a, b) => b.personen - a.personen || a.text.localeCompare(b.text));
+  return { gruende, naechte: z, personen: [...je.values()].map((p) => ({ ...p, fehlt: p.fehlt.sort(), pruefen: p.pruefen.sort() })), bereit: z.noetig > 0 && z.bewiesen === z.noetig };
 }

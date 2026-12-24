@@ -71,7 +71,7 @@ function fallKarte(f, w, mit) {
 async function brennt(b, rechne) {
   const l = faelleVon(b); if (!l) return { ...fertig([satz('Die Fälle sind gerade nicht gelesen. Ich kann nicht sagen, was heute brennt.')]), ohneFaelle: true }   // S1 24.12 : kopf.js antwortet dann aus der Liste der Lage, die die App schon hat
   if (!l.length) return fertig([satz('Bei dir ist heute kein Fall offen.')])
-  const rot = l.filter((f) => f.z === 'x'), zeig = (rot.length ? rot : l).slice(0, 3), s = []
+  const zeig = l.slice(0, 3), s = []   // les trois premiers de « Das brennt », dans l'ordre de la page (reihenfolge.js), pas seulement les rouges
   for (const f of zeig) s.push(fallKarte(f, await wegeVon(f, b, rechne, 1), true))
   const rest = l.length - zeig.length
   // qui voit tout l'établissement entend deux comptes : le sien et l'ensemble (COORD4, 23.12) ; les autres, le leur

@@ -38,6 +38,22 @@ export function gebrauchtAus(weeks, baustelle, heute) {
   return null;
 }
 
+/**
+ * Le matériel que ce chantier a porté la dernière fois qu'il a tourné : par article, la quantité la plus fréquente par jour.
+ * @returns null (jamais tourné, ou sans matériel) ou { montag, kw, artikel: [{ artikelId, name, menge, einheit }] } — jamais un destinataire.
+ */
+export function materialGebrauchtAus(weeks, baustelle, heute) {
+  const g = gebrauchtAus(weeks, baustelle, heute); if (!g) return null;
+  const w = L(weeks).map(wocheEntpacken).filter(Boolean).find((x) => montagVon(x) === g.montag), name = txt(baustelle), je = new Map();
+  for (const b of L(w && w.blocks)) for (const m of L(b && b.mat)) {
+    const d = Number(m && m.tag); if (!m || !txt(m.name) || !g.tage.includes(d) || txt(L(b.titles)[d]) !== name) continue;
+    const k = txt(m.artikelId) || txt(m.name).toLowerCase(), e = je.get(k) || { artikelId: txt(m.artikelId), name: txt(m.name), einheit: txt(m.einheit), mengen: [] };
+    e.mengen.push(txt(m.menge)); je.set(k, e);
+  }
+  const artikel = [...je.values()].map((e) => ({ artikelId: e.artikelId, name: e.name, einheit: e.einheit, menge: haeufigste(e.mengen, (a, b) => (Number(a) || 0) - (Number(b) || 0)) })).filter((a) => txt(a.menge)).sort((a, b) => a.name.localeCompare(b.name));
+  return artikel.length ? { montag: g.montag, kw: g.kw, artikel } : null;
+}
+
 const TAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 /** « Montag bis Donnerstag », « Montag, Mittwoch », « Montag ». */
 export function tageText(idx) {

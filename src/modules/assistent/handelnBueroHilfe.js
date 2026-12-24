@@ -80,7 +80,7 @@ export const ortGenannt = (satz, welt) => orteImSatz(satz, welt)[0] || null;
 export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
 export function unbekannt(satz, welt) {
-  const k = klein(satz); const orte = orteIm(welt).filter((x) => k.includes(klein(x))).map(klein); const teil = orteIm(welt).map(erstesWort).filter((w) => w.length >= 4); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
+  const orte = orteImSatz(satz, welt).map(klein); const teil = orteIm(welt).map(erstesWort).filter((w) => w.length >= 4); const leute = maVon(welt).flatMap((m) => klein(m && m.name).split(/[\s-]+/u));
   for (const m of satz.matchAll(/(?:^|\s)(?:von|bei|für)\s+(?:(?:der|dem|den|die)\s+)?(?:(?:Baustelle|Herrn?|Frau)\s+)?(\p{Lu}[\p{L}'’]+)/gu)) { const w = klein(m[1]); if (!KEIN_NAME.test(w) && !leute.includes(w) && !orte.some((x) => x.includes(w)) && !teil.includes(w)) return m[1]; }
   return null;
 }

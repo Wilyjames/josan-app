@@ -30,6 +30,7 @@ import { lohnabzugZielMonat } from "../kraftstoff/repository.js";
 import { darfLohn } from "./rechte.js"; import { auditFix1208An as lohnAuditFix1208An, monatZuGelesen } from "./auditFix1208.js";   // M3 08.12 n°27 (alias : train-1208d, la clé fuhrpark porte le même nom)
 import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js"; import { mitGlocke, glockeDetails } from "./abzugGlocke.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (G15) : la cible de la cloche du MA seulement (clé) — aucun calcul ne change   // n°238 : la cloche dite (clé AUS)
 
+import { offeneMaterialAbzuege } from "../material/verlustLohnabzug1224.js";   // A4 24.12 : « Verlorenes Material », dieselbe Tür (material:verlust_lohnabzug_1224 ; aus : [])
 export const LOHNABZUG_FUHRPARK_KEY = "state:lohnabzug_fuhrpark";
 const FUHRPARK_KEY_LESEN = "state:fuhrpark";   // = fuhrpark/repository.js#FUHRPARK_KEY (lecture seule ici)
 
@@ -51,7 +52,10 @@ async function monatOffen(monat, maId) {
   return ziel;
 }
 
+const vomMaterial = (v) => v.quelle === "material", offenOhne = (l, S) => { const e = new Set(S.entscheidungen.map((d) => d && d.id)); return l.filter((v) => !e.has(v.id)); };
+const maZiel = (v) => (!vomMaterial(v) && auditFix1208An() ? { tab: "profil" } : { tab: "antr" }), bueroZiel = (v) => (vomMaterial(v) ? { an: "dispo:material", ziel: { view: "material" } } : { an: "dispo:fuhrpark" });
 async function ladeVorschlag(id) {
+  if (String(id).startsWith("mla-")) { const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null)); return { S, v: offenOhne(await offeneMaterialAbzuege(), S).find((x) => x.id === id) || null }; }
   const fp = (await sGet(FUHRPARK_KEY_LESEN, null)) || {};
   const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null));
   return { S, v: offeneFuhrparkAbzuege(fp.ereignisse || [], S.entscheidungen).find((x) => x.id === id) || null };
@@ -63,7 +67,8 @@ const _roh = {
     if (!bussgeldAbzugAn()) return { offen: [], entscheidungen: [] };
     const fp = (await sGet(FUHRPARK_KEY_LESEN, null)) || {};
     const S = norm(await sGet(LOHNABZUG_FUHRPARK_KEY, null));
-    return { offen: offeneFuhrparkAbzuege(fp.ereignisse || [], S.entscheidungen), entscheidungen: S.entscheidungen };
+    let mat = [], materialUngelesen = false; try { mat = offenOhne(await offeneMaterialAbzuege(), S); } catch (e) { console.warn("[lohn] Material-Abzüge", e); materialUngelesen = true; }
+    return { offen: [...offeneFuhrparkAbzuege(fp.ereignisse || [], S.entscheidungen), ...mat], entscheidungen: S.entscheidungen, ...(materialUngelesen ? { materialUngelesen } : {}) };
   },
 
   /** Les retenues confirmées (pour le calcul de paie). AUS : []. */
@@ -82,7 +87,7 @@ const _roh = {
     const gewuenscht = String(monat || v.monat || heuteIso()).slice(0, 7);
     const ziel = await monatOffen(gewuenscht, v.maId);
     const jetzt = new Date().toISOString();
-    const d = { id: v.id, quelle: "fuhrpark", art: v.art, ereignisId: v.ereignisId, fahrzeugId: v.fahrzeugId || null,
+    const d = { id: v.id, quelle: v.quelle || "fuhrpark", art: v.art, ereignisId: v.ereignisId, fahrzeugId: v.fahrzeugId || null,
       maId: v.maId, maName: v.maName || null, betrag: v.betrag, grund: v.grund, dateiId: v.dateiId || null,
       monat: ziel, ...(ziel !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
       status: "bestaetigt", entschiedenVon: bearbeiter || null, entschiedenAm: jetzt,
@@ -91,10 +96,10 @@ const _roh = {
     await zurueckziehen("fp-lohnabzug:" + v.id);
     const g1 = await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + v.id,
       titel: `${ABZUG_ARTEN[v.art] || "Abzug"}: vom Lohn abgezogen`,
-      text: `${euro(d.betrag)} — ${d.grund}, Lohn ${d.monat}.`, dateiId: d.dateiId, ziel: auditFix1208An() ? { tab: "profil" } : { tab: "antr" } });
-    const g2 = await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
-      titel: "Lohnabzug bestätigt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — Lohn ${d.monat}.`, ziel: { view: "fzereignis" } });
-    await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_bestaetigt", ref: v.id, vorher: "vorgeschlagen", nachher: "bestaetigt",
+      text: `${euro(d.betrag)} — ${d.grund}, Lohn ${d.monat}.`, dateiId: d.dateiId, ziel: maZiel(v) });
+    const g2 = await melde({ ...bueroZiel(v), typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+      titel: "Lohnabzug bestätigt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — Lohn ${d.monat}.` });
+    await logEreignis({ domaene: "lohn", aktion: vomMaterial(v) ? "material_lohnabzug_bestaetigt" : "fuhrpark_lohnabzug_bestaetigt", ref: v.id, vorher: "vorgeschlagen", nachher: "bestaetigt",
       details: glockeDetails({ art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), monat: d.monat, verschobenVon: d.verschobenVon || null, grund: d.grund, wer: bearbeiter || null }, [g1, g2]) });
     return mitGlocke(d, [g1, g2]);
   },
@@ -108,16 +113,16 @@ const _roh = {
     const { S, v } = await ladeVorschlag(id);
     if (!v) throw new Error("Vorschlag nicht gefunden oder bereits entschieden");
     const jetzt = new Date().toISOString();
-    const d = { id: v.id, quelle: "fuhrpark", art: v.art, ereignisId: v.ereignisId, maId: v.maId, maName: v.maName || null,
+    const d = { id: v.id, quelle: v.quelle || "fuhrpark", art: v.art, ereignisId: v.ereignisId, maId: v.maId, maName: v.maName || null,
       betrag: v.betrag, grund: v.grund, monat: v.monat, status: "abgelehnt", abgelehntGrund: clean(grund),
       entschiedenVon: bearbeiter || null, entschiedenAm: jetzt };
     await sSet(LOHNABZUG_FUHRPARK_KEY, { ...S, entscheidungen: [...S.entscheidungen, d] });
     await zurueckziehen("fp-lohnabzug:" + v.id);
     const g1 = await melde({ an: "ma:" + v.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + v.id,
-      titel: "Kein Abzug vom Lohn", text: `${euro(d.betrag)} — ${d.grund}: wird nicht abgezogen (${d.abgelehntGrund}).`, ziel: auditFix1208An() ? { tab: "profil" } : { tab: "antr" } });
-    const g2 = await melde({ an: "dispo:fuhrpark", typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
-      titel: "Lohnabzug abgelehnt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — ${d.abgelehntGrund}.`, ziel: { view: "fzereignis" } });
-    await logEreignis({ domaene: "lohn", aktion: "fuhrpark_lohnabzug_abgelehnt", ref: v.id, vorher: "vorgeschlagen", nachher: "abgelehnt", grund: d.abgelehntGrund,
+      titel: "Kein Abzug vom Lohn", text: `${euro(d.betrag)} — ${d.grund}: wird nicht abgezogen (${d.abgelehntGrund}).`, ziel: maZiel(v) });
+    const g2 = await melde({ ...bueroZiel(v), typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-fp:" + v.id,
+      titel: "Lohnabzug abgelehnt", text: `${d.maName || d.maId}: ${euro(d.betrag)} — ${d.abgelehntGrund}.` });
+    await logEreignis({ domaene: "lohn", aktion: vomMaterial(v) ? "material_lohnabzug_abgelehnt" : "fuhrpark_lohnabzug_abgelehnt", ref: v.id, vorher: "vorgeschlagen", nachher: "abgelehnt", grund: d.abgelehntGrund,
       details: glockeDetails({ art: v.art, mitarbeiter: d.maName || d.maId, betrag: euro(d.betrag), wer: bearbeiter || null }, [g1, g2]) });
     return mitGlocke(d, [g1, g2]);
   },
