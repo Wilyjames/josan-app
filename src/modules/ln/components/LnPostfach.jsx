@@ -156,7 +156,7 @@ export default function LnPostfach({
   // l'axe d'entrée, et c'est aussi ce qui rend ces trois lectures mesurables
   // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
   // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
-  sichtAnfang = "", achseAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
+  sichtAnfang = "", achseAnfang = "", dossierAnfang = "", ausschliessenDateien = null,   // M9 (03.12) LN-STRUKTUR C : monté dans « Zu prüfen » (clé ln:struktur_1203), les pièces déjà dans la file — retirées de la vue Eingang SEULE (C-2 e) ; null : rien ne change
   toast, stammdaten = null, mutiereStammdaten = null,   // B-06 (K1E-08) : le réglage « Korrektur-Gründe als Auswahlliste » (`sd.lnKorrekturGrundListe`) — sans eux, le texte libre d'aujourd'hui
 }) {
   const lnGefallen = !!useLeseFehler("state:ln");   const qc = useQueryClient();
@@ -200,7 +200,7 @@ export default function LnPostfach({
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
-  const [gewaehlt, setGewaehlt] = useState(""); const zutunAn = lnOrdreZutunAn(); const eingangOeffnen = zutunAn ? (id) => { setGewaehlt(id); if (typeof window !== "undefined" && window.requestAnimationFrame) window.requestAnimationFrame(() => { const el = document.querySelector('[data-testid="ln-postfach-eingang-offen"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: "smooth" }); }); } : null;   // LN-ORDRE W3 : sous AN, « Prüfen » d'une ligne Eingang ouvre CE dossier au-dessus de la lecture
+  const [gewaehlt, setGewaehlt] = useState(dossierAnfang); const zutunAn = lnOrdreZutunAn(); const eingangOeffnen = zutunAn ? (id) => { setGewaehlt(id); if (typeof window !== "undefined" && window.requestAnimationFrame) window.requestAnimationFrame(() => { const el = document.querySelector('[data-testid="ln-postfach-eingang-offen"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: "start", behavior: "smooth" }); }); } : null;   // LN-ORDRE W3 : sous AN, « Prüfen » d'une ligne Eingang ouvre CE dossier au-dessus de la lecture
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [zuordnenFuer, setZuordnenFuer] = useState("");

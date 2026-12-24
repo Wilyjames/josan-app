@@ -99,7 +99,7 @@ function Reihen({ dossiers, gewaehlt = "", onOeffnen = null, detail = null }) {
     const z = projektZustand(d);
     const auf = gewaehlt === d.id;
     out.push(
-      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
+      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-such-key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
         <span className={"p12-lnnr" + (nr ? "" : " p12-ohne")} data-testid="ln-projekt-lnnummer">{nr || tt("ohne Nummer")}</span>
         <span className="p12-site" title={d.baustelle || undefined}>{d.baustelle || tt("Ohne Baustelle")}</span>
         <span className="p12-zeit"><LnIkon name="kalender" /><span>{zeitVon(d)}</span></span>
