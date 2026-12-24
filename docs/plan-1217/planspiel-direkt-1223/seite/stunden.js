@@ -50,10 +50,19 @@ const STUNDEN = window.STUNDEN = (() => {
   const offenPlan = w => L(w && w.woche).filter(x => x.off && x.bis > JZ()).reduce((n, x) => n + x.off, 0);
   /* warum hier mehr offen ist, als der Wochenplan zählt: Er führt eine Schicht mit Team, aber ohne nutzbares Fahrzeug nicht als offen */
   const herkunft = (T, w) => { const p = offenPlan(w), f = T.off - p; return p && f > 0 ? `<p class="kleinp" data-herkunft="${p}|${f}">${d(p)} davon führt der Wochenplan als offen. Bei weiteren ${d(f)} ist das Team eingeteilt, aber ohne nutzbares Fahrzeug.</p>` : ''; };
-  const vorbei = w => L(w && w.woche).filter(x => x.off && x.bis <= JZ()).reduce((n, x) => n + x.off, 0);
+  /* Vorbei und geleistet ist nicht offen: Der Rechenkern kennt nur den Plan und führt eine Schicht weiter als offen, wenn später ein Nachweis oder das Auto abläuft, auch wenn das Team sie längst gearbeitet hat. Was gearbeitet wurde, sagt die App (REST.kz.planIst, dieselbe Regel wie „Durchgeführt“ in der Lage). JUMEAU-1, 24.12.2026 */
+  const tatJe = () => { const m = new Map(), q = (REST.kz || {}).planIst; for (const x of L(q && q.l)) if (x.art === 'ist') m.set(x.d, (m.get(x.d) || 0) + Math.round(x.std * 60)); return m; };
+  const alt = w => { const T = tatJe(); return L(w && w.woche).filter(x => x.off && x.bis <= JZ()).map(x => ({ off: x.off, tat: Math.min(x.off, T.get(x.o) || 0) })); };
+  const vorbei = w => alt(w).reduce((n, x) => n + x.off - x.tat, 0);
+  /* { min, n }: so viele Minuten führt der Plan als offen, obwohl sie gearbeitet sind, und so viele Schichten sind damit ganz erledigt */
+  const tat = w => { const l = alt(w); return { min: l.reduce((n, x) => n + x.tat, 0), n: l.filter(x => x.tat >= x.off).length }; };
+  /* die Zahlen der Woche für den Schirm: der Plan, ohne das, was schon gearbeitet ist */
+  const plan = w => { const d = w.lage.d, t = tat(w); return { ...d, off: d.off - t.min, ged: d.ged + t.min, no: d.no - t.n }; };
+  /* offen ab jetzt: dieselbe Zahl wie im Streifen ; rechnet das Ziel noch, dann was der Wochenplan ab jetzt als offen führt */
+  const abJetzt = w => { const z = R.ziel('woche'); return z && z.gelesen ? rechne(z, []).off : offenPlan(w); };
   /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
   const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
-  return { gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
+  return { gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });
