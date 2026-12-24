@@ -11,7 +11,8 @@ import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { rechtOderListe1219 } from "../../lib/rollenRecht1219.js";
+import { PLANSPIEL_LEITUNG } from "../planspiel1215/host/schalter.js";
 import { autopilotBerichtAn } from "./schalter.js";
 import { berichtSicht } from "./bericht.js";
 
@@ -66,7 +67,7 @@ export function BerichtBild({ sicht, auf = false, onAuf = null, onSteuerung = nu
 
 /**
  * @param geh     (view) ouvre un écran de l'app (la Lage le donne) ; absent : pas de bouton
- * @param steuerung  porte de banc : ce profil a l'écran Zwilling-Steuerung (défaut : son menu, lib/roles.js)
+ * @param steuerung  porte de banc : ce profil a l'écran Zwilling-Steuerung (défaut : la Leitung)
  * @param lesen   porte de banc : ({ profil, jetzt }) => Promise<berichtVon(…)> (défaut : lesen.js, chargé à la demande)
  */
 export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, offen = false, steuerung = null }) {
@@ -86,8 +87,8 @@ export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, o
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [an, profil, lesen, jetzt]);
   const sicht = useMemo(() => (b ? berichtSicht(b) : null), [b]);
-  // le bouton n'existe que pour qui a cet écran dans son menu : sinon il ne mènerait nulle part
-  const hin = useMemo(() => { if (!an || !geh) return false; if (steuerung != null) return !!steuerung; try { return Array.from(ansichtenVon(profil) || []).includes("zwilling_regler"); } catch { return false; } }, [an, geh, steuerung, profil]);
+  // le bouton n'existe que pour la Leitung, qui a cet écran (la même règle que la lecture du Netz, lesen.js) : sinon il ne mènerait nulle part
+  const hin = useMemo(() => { if (!an || !geh) return false; if (steuerung != null) return !!steuerung; try { return !!rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG); } catch { return false; } }, [an, geh, steuerung, profil]);
   if (!an) return null;
   return <BerichtBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} onSteuerung={hin ? () => geh("zwilling_regler") : null} />;
 }
