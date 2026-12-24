@@ -19,9 +19,9 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { gleicherName } from "../../lib/format.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
-import { BESTAETIGUNG_QUELLEN } from "./versionierung.js"; import { gruppenSchluessel } from "./rueckMaId.js";   // n°149 : la ligne est l'homme (A22, AUS)
+import { BESTAETIGUNG_QUELLEN } from "./versionierung.js"; import { gruppenSchluessel, gehoertPerson } from "./rueckMaId.js";   // n°149 : la ligne est l'homme (A22, AUS)
 
 /** Deadline Bestätigung (PLAN-V2 : 24 h, app_config côté serveur). */
 export const BESTAETIGUNG_FRIST_H = 24;
@@ -119,12 +119,12 @@ export function vorZeit(iso, jetzt = new Date()) {
 // ------------------------------------------------------------
 /** Nouveau retour WhatsApp erfasst par l'Einsatzplaner (st:'offen' —
  *  n'applique RIEN tant que l'Einsatzleiter n'a pas validé, cahier §19). */
-export function neueRueckmeldung({ tag, name, umfang, schichtKey = null, antwort, grund = null,
+export function neueRueckmeldung({ tag, name, maId = null, umfang, schichtKey = null, antwort, grund = null,
   quelle = "whatsapp", erfasstVon = "", empfangenAm = null, jetzt = new Date() }) {
   const ts = jetzt.toISOString();
   return {
     id: "wr-" + jetzt.getTime() + "-" + Math.random().toString(36).slice(2, 8),
-    tag, name,
+    tag, name, ...(maId ? { maId } : {}),
     umfang: umfang === "schicht" ? "schicht" : "woche",
     schichtKey: umfang === "schicht" ? schichtKey : null,
     antwort: antwort === "abgelehnt" ? "abgelehnt" : "bestaetigt",
@@ -156,7 +156,7 @@ export const gedeckteEinsaetze = (week, rueck) =>
   // n°321 : le nom du retour WhatsApp est SAISI par l'Einsatzplaner ; celui de
   // la Schicht vient de la cellule. Ne pas les rapprocher, c'est perdre une
   // confirmation que le Mitarbeiter a bel et bien donnée.
-  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name) &&
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gehoertPerson(e, rueck) &&
     (rueck.umfang === "woche" || sKey(e) === rueck.schichtKey));
 
 /** Applique le retour validé sur les entrées tri-état — LAST-WRITE-WINS.
