@@ -75,6 +75,17 @@ describe("was man trägt und was man nur mitsieht", () => {
     for (const p of ["material", "fuhrpark", "statistiker"]) expect(lauf(p, "einsatzleiter").vorn[0]).toMatchObject({ warumDu: `Zuständig ist Einsatzleitung. Du siehst es als ${DROLE_LABEL[p]}.`, folge: "Der Ablauf wartet auf Einsatzleitung.", meins: false });
     expect(lauf("fuhrpark", "fuhrpark", [schritt], { rolle: "einsatzleiter", fuer: "einsatzleiter" }).vorn[0]).toMatchObject({ warumDu: "Du vertrittst heute Einsatzleitung.", meins: true });
   });
+  // JUMEAU-2 24.12 : le fait porte lui-même son porteur (daten.traeger, miroir du serveur 20261224008200) ; il est lu quand le calcul de l'écran n'a pas le dossier
+  it("fehlt der Ablauf in der Rechnung des Schirms, nennt der Fakt selbst den Träger (aus der Datenbank), statt „nicht gelesen“", () => {
+    const mit = (t) => [{ ...schritt, traeger: t }];
+    for (const d of [null, ""]) {
+      expect(lauf("fuhrpark", d, mit(["einsatzleiter"])).vorn[0]).toMatchObject({ warumDu: "Zuständig ist Einsatzleitung. Du siehst es als Fuhrpark.", folge: "Der Ablauf wartet auf Einsatzleitung.", meins: false });
+      expect(lauf("einsatzleiter", d, mit(["einsatzleiter"])).vorn[0]).toMatchObject({ warumDu: "Deine Aufgabe als Einsatzleitung.", meins: true });
+      expect(lauf("verwaltung", d, mit(["material", "verwaltung"])).vorn[0]).toMatchObject({ warumDu: "Deine Aufgabe als Verwaltung.", meins: true });
+      expect(lauf("material", d, mit([])).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen." });
+    }
+    expect(lauf("fuhrpark", "einsatzleiter", mit(["material"])).vorn[0]).toMatchObject({ warumDu: "Zuständig ist Einsatzleitung. Du siehst es als Fuhrpark." });   // la lecture de l'écran, quand elle existe, passe devant
+  });
   it("ist der Träger nicht gelesen, wird er nicht geraten", () => { for (const d of [null, ""]) expect(lauf("material", d).vorn[0]).toMatchObject({ warumDu: "Wer dran ist: nicht gelesen.", folge: "Der Ablauf geht nicht weiter." }); });
   it("sechs fremde Rechnungen nehmen einen Platz, die ganze Liste und die Zahlen bleiben; wer sie trägt, sieht sie einzeln", () => {
     const l = [0, 1, 2, 3, 4, 5].map(re), r = lauf("lohn", "einsatzleiter", l), eigen = lauf("lnb", "einsatzleiter", l);
