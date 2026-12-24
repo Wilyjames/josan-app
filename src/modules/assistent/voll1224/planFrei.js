@@ -32,8 +32,15 @@ const FAELLT_AUS = /\b(?:kommt|kann|schafft|darf|will)\b.*\b(?:nicht|nich|net|ne
 const WO = /\b(?:in|nach|auf|zu[rm]?|bei|an)\b/iu;
 
 /** Où quelqu'un travaille ce jour-là : { ort, funktion, uhrzeit } ; `uhrzeitDort` : les heures des Schichten d'une Baustelle. */
-const amTag = (welt, iso) => ((welt && welt.data && welt.data.weeks) || []).flatMap((w) => { const mo = w && w.monday ? berlinTag(new Date(`${String(w.monday).slice(0, 10)}T12:00:00Z`)) : null, t = mo ? [0, 1, 2, 3, 4, 5, 6].find((i) => berlinTagPlus(mo, i) === iso) : undefined; return t === undefined ? [] : (w.blocks || []).map((b) => ({ ort: txt((b.titles || [])[t]), uhrzeit: txt(((b.days || [])[t] || {}).uhrzeit), pers: (b.pers || []).map((z) => (z && z.perDay ? z.perDay[t] : null)).filter(Boolean) })).filter((x) => x.ort); });
+const amTag = (welt, iso) => ((welt && welt.data && welt.data.weeks) || []).flatMap((w) => { const mo = w && w.monday ? berlinTag(new Date(w.monday)) : null, t = mo ? [0, 1, 2, 3, 4, 5, 6].find((i) => berlinTagPlus(mo, i) === iso) : undefined; return t === undefined ? [] : (w.blocks || []).map((b) => ({ ort: txt((b.titles || [])[t]), uhrzeit: txt(((b.days || [])[t] || {}).uhrzeit), pers: (b.pers || []).map((z) => (z && z.perDay ? z.perDay[t] : null)).filter(Boolean) })).filter((x) => x.ort); });
 export const uhrzeitDort = (welt, iso, ort) => amTag(welt, iso).filter((x) => klein(x.ort) === klein(ort)).map((x) => uhrzeitIm(x.uhrzeit.replace(/[–—]/gu, "-"))).filter(Boolean);
+/** Steht die Person an dem Tag schon woanders, ist ein Wechsel gemeint ; hat die Baustelle an dem Tag keine Schicht, kommt die zuerst. */
+function schonDort(name, tag, ort, f, u, welt) {
+  const l = amTag(welt, tag); if (!l.length) return null; const da = l.find((x) => x.pers.some((z) => klein(z.gemeldet) === klein(name))), ziel = l.some((x) => klein(x.ort) === klein(ort));
+  if (ziel) return !da ? null : klein(da.ort) === klein(ort) ? { frage: `${name} steht am ${de(tag)} schon in ${ort} im Plan. Es ist nichts zu tun.` } : { satz: `Verschieb ${name} am ${de(tag)} nach ${ort}` };
+  const alle = ((welt.data || {}).weeks || []).flatMap((w) => (w && w.blocks) || []), dort = alle.flatMap((b) => (b.titles || []).map((x, i) => (klein(x) === klein(ort) ? uhrzeitIm(txt(((b.days || [])[i] || {}).uhrzeit).replace(/[–—]/gu, "-")) : null))).filter(Boolean)[0], h = u || dort, z = alle.flatMap((b) => b.pers || []).flatMap((p) => (p && p.perDay) || []).find((c) => c && klein(c.gemeldet) === klein(name) && txt(c.funktion)), k = f || (z ? txt(z.funktion).replace(/^\d+\s*/u, "") : "");
+  return { frage: `In ${ort} ist am ${de(tag)} noch keine Schicht.${h && k ? " Soll ich sie zuerst planen? Danach setze ich " + name + " ein." : " Sag mir zuerst, von wann bis wann dort gearbeitet wird und mit wem, zum Beispiel: Plane " + ort + " am " + de(tag) + " von 7 bis 15 Uhr mit einer SA"}`, wahl: h && k ? [["Schicht planen", `Plane ${ort} am ${de(tag)} von ${h.von} bis ${h.bis} Uhr mit ${/^(?:SA|SAS)$/u.test(k) ? "einer" : "einem"} ${k}`]] : null };
+}
 /** « nimm Enno Montag raus und pack Bruno dafür rein » : zwei Schritte, der Platz muss erst frei sein. */
 function stattdessen(s, namen, welt, jetzt) {
   if (!/\b(?:raus|weg|runter)\b.*\b(?:rein|dafür|stattdessen|hin|ein)\b|\bersetz\S*\b.*\bdurch\b|\bstatt\b/iu.test(s)) return null; const tag = tageIm(s, jetzt); if (tag.length !== 1) return null;
@@ -48,7 +55,11 @@ export function planFrei(roh, { welt = null, jetzt = new Date() } = {}) {
   if (RAUS.test(s)) { if (!tage.length || tage.length > 4) return null; return gleich(tage.map((t) => `Nimm ${name} am ${de(t)} aus dem Plan`).join(". Dann "), q); }
   if (!REIN.test(s) && !(f && orte.length)) return null; if (!tage.length && !orte.length) return null; if (!tage.length) return f && orte.length === 1 ? { frage: `An welchem Tag soll ${name} in ${orte[0]} arbeiten?` } : null; if (tage.length > 4) return { frage: "Mehr als vier Tage auf einmal plane ich nicht. Welche vier zuerst?" };
   if (orte.length > 1) return null; const u = uhrzeitIm(s); if (!orte.length && !f && !u && !/\b(?:einplanen|einsetzen|einteilen|ein|rein)\b/iu.test(s)) return null;
-  const satz = (ort) => tage.map((t) => `Plane ${name} am ${de(t)}${u ? ` von ${u.von} bis ${u.bis} Uhr` : ""} in ${ort}${f ? ` als ${f}` : ""} ein`).join(". Dann ");
+  const tagSatz = (t, ort) => `Plane ${name} am ${de(t)}${u ? ` von ${u.von} bis ${u.bis} Uhr` : ""} in ${ort}${f ? ` als ${f}` : ""} ein`, satz = (ort) => tage.map((t) => tagSatz(t, ort)).join(". Dann ");
   if (!orte.length) { const da = orteIm(welt && welt.data ? { data: { weeks: (welt.data.weeks || []).filter((w) => w) } } : welt); return WO.test(s.replace(new RegExp(`\\b(?:an|zu|in|auf)\\s+${TAG}`, "giu"), "")) && !/\bals\b/iu.test(s) ? null : { frage: `Auf welche Baustelle soll ${name}?`, tag: tage[0], wahl: da.map((o) => [o, satz(o)]) }; }
-  return gleich(satz(orte[0]), q);
+  const anders = u ? tage.map((d) => [d, uhrzeitDort(welt, d, orte[0])]).find(([, l]) => l.length && !l.some((x) => x.von === u.von && x.bis === u.bis)) : null;   // die genannten Stunden sind nicht die der Schicht : das sagt Wily vorher
+  if (anders) { const ohne = tage.map((d) => { const r = schonDort(name, d, orte[0], f, null, welt); return r && r.satz ? r.satz : `Plane ${name} am ${de(d)} in ${orte[0]}${f ? ` als ${f}` : ""} ein`; }).join(". Dann ");
+    return { frage: `Die Schicht in ${orte[0]} läuft am ${de(anders[0])} von ${anders[1][0].von} bis ${anders[1][0].bis} Uhr, nicht von ${u.von} bis ${u.bis} Uhr. Soll ${name} in diese Schicht?`, wahl: [["Ja, in diese Schicht", ohne], ...(tage.length === 1 ? [["Eigene Schicht planen", `Plane ${orte[0]} am ${de(tage[0])} von ${u.von} bis ${u.bis} Uhr mit ${/^(?:SI|BÜP|HELFER)$/u.test(f || "") ? "einem" : "einer"} ${f || "SA"}`]] : [])] }; }
+  const je = tage.map((d) => schonDort(name, d, orte[0], f, u, welt)), halt = je.find((r) => r && r.frage); if (halt) return halt;
+  return gleich(je.some(Boolean) ? tage.map((d, i) => (je[i] ? je[i].satz : tagSatz(d, orte[0]))).join(". Dann ") : satz(orte[0]), q);
 }

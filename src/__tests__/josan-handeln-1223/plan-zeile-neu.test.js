@@ -17,10 +17,18 @@ it("Schicht pleine : une ligne de plus, avec la fonction de la personne ; le ret
 it("la fonction dite gagne ; sans fonction connue, Wily demande ; plusieurs lignes libres : celle de la personne", () => {
   const p = (args, pers) => planSchichtVorbereiten({ weeks: [woche(pers)], args: A(args), stammdaten: STAMM, darf: ja, jetzt: JETZT, zeileNeu: true });
   expect(p({ funktion: "SI" }, [voll()])).toMatchObject({ ok: true, neueZeile: true, funktion: "100 SI", pi: 1 }); expect(p({ person: "Cleo Muster" }, [voll()]).funktion).toBe("100 SI"); expect(p({ person: "Enno Sandmark" }, [frei("100 SI"), frei("150 SA")])).toMatchObject({ pi: 1, ok: true }); expect(p({ person: "Enno Sandmark" }, [frei("100 SI"), frei("325 BÜP")]).refus.code).toBe("mehrere_zeilen");
-  const leer = { titles: sieben(() => "Testdorf") }; expect(leer).toBeTruthy(); const ohne = planSchichtVorbereiten({ weeks: [woche([frei("")])], args: A({ person: "Bruno Probe" }), stammdaten: STAMM, darf: ja, jetzt: JETZT, zeileNeu: true }); expect(ohne.refus.code).toBe("funktion_fehlt");
+  const l = p({ person: "Enno Sandmark" }, [voll(), frei("")]); expect(l).toMatchObject({ ok: true, pi: 1, funktion: "150 SA", patch: { funktion: "150 SA", gemeldet: "Enno Sandmark" }, vorherFelder: { funktion: "" } }); expect(l.neueZeile).toBeUndefined();
+  const ohne = planSchichtVorbereiten({ weeks: [woche([frei("")])], args: A({ person: "Bruno Probe" }), stammdaten: STAMM, darf: ja, jetzt: JETZT, zeileNeu: true }); expect(ohne.refus.code).toBe("funktion_fehlt");
 });
 it("la porte de qualification juge aussi la ligne neuve ; clé éteinte : comme hier", async () => {
   const w = woche([voll()]); await expect(planSchreibenTuer({ ...host(w), darf: () => ({ erlaubt: false, gruende: [{ code: "x", text: "Schein fehlt" }] }) })(A())).rejects.toMatchObject({ code: "x" }); expect(w.blocks[0].pers).toHaveLength(1);
   delete K["josan:zwilling_eins_1223"]; await expect(planSchreibenTuer(host(w))(A())).rejects.toMatchObject({ code: "keine_zeile" });
   const v = { neueZeile: true, bi: 0, tag: 0, funktion: "150 SA" }; expect(wocheMitZeile(w, v).blocks[0].pers).toHaveLength(2); expect(w.blocks[0].pers).toHaveLength(1);
+});
+it("versetzen dans une Schicht pleine : ligne neuve là-bas, et le retour remet tout ; fonction d'habitude", async () => {
+  const w = woche([{ perDay: sieben(() => z({ funktion: "150 SA", gemeldet: "Bruno Probe", maId: "m2" })) }]); w.blocks.push({ titles: sieben(() => "Hanau"), days: sieben(() => ({ uhrzeit: "06:00-14:00", status: "" })), pers: [{ perDay: sieben((_, d) => z(d < 2 ? { funktion: "100 SI", gemeldet: "Enno Sandmark", maId: "m1" } : {})) }] }); const vorher = JSON.stringify(w.blocks[1]);
+  const r = await planSchreibenTuer(host(w))({ was: "versetze", person: "Enno Sandmark", iso: "2026-12-28", ziel: "Testdorf", von: "Mia Master" }); expect(r.ok).toBe(true); expect(w.blocks[0].pers[1].perDay[0]).toMatchObject({ gemeldet: "Enno Sandmark", funktion: "100 SI" }); expect(w.blocks[1].pers[0].perDay[0].gemeldet).toBe("");
+  const zu = await planZuruecknehmenTuer(host(w))({ ergebnis: r, von: "Mia Master" }); expect(zu.ok).toBe(true); expect(JSON.stringify(w.blocks[1])).toBe(vorher); expect(w.blocks[0].pers[1].perDay[0].gemeldet).toBe("");
+  const da = planSchichtVorbereiten({ weeks: [w], args: A({ ort: "Testdorf" }), stammdaten: STAMM, darf: ja, jetzt: JETZT, zeileNeu: true }); expect(da.refus.code).toBe("doppelt"); expect(da.refus.text).toContain("Verschieb Enno Sandmark am 28.12.2026 nach Testdorf");
+  expect(planSchichtVorbereiten({ weeks: [w], args: A({ person: "Bruno Probe", ort: "Hanau", zeit: { iso: "2026-12-29" } }), stammdaten: STAMM, darf: ja, jetzt: JETZT, zeileNeu: true }).refus.code).toBe("doppelt");
 });

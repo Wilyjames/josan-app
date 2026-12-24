@@ -69,6 +69,11 @@ export const PLAN_REFUS = Object.freeze({
 
 /** Clé `josan:zwilling_eins_1223` ; éteinte : la porte d'hier, seulement les lignes déjà libres. */
 export const zeileNeuAn = () => { try { return schalterAn("josan:zwilling_eins_1223") === true; } catch { return false; } };
+/** La fonction de sa Schicht la plus proche de ce jour, dans le plan chargé : ce que la personne fait d'habitude. */
+function funktionZuletzt(weeks, ma, ziel) {
+  let best = null; (weeks || []).forEach((w, wi) => (w && w.blocks || []).forEach((b) => (b && b.pers || []).forEach((p) => (p && p.perDay || []).forEach((z, d) => {
+    if (!z || !clean(z.funktion) || !(clean(z.maId) ? clean(z.maId) === clean(ma.id) : klein(z.gemeldet) === klein(ma.name))) return; const weit = Math.abs((wi - ziel.wi) * 7 + d - ziel.tag); if (!best || weit < best.weit) best = { weit, f: clean(z.funktion) }; })))); return best ? best.f : null;
+}
 /** La semaine avec cette ligne de plus (copie) : pour les contrôles qui lisent la cellule, avant le « Ja ». */
 export const wocheMitZeile = (w, r) => (!r || !r.neueZeile ? w : { ...w, blocks: w.blocks.map((b, i) => (i !== r.bi ? b : { ...b, pers: [...(b.pers || []), { perDay: leereZeile().perDay.map((c, d) => (d === r.tag ? { ...c, funktion: r.funktion } : c)) }] })) });
 /** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
@@ -145,7 +150,7 @@ const gleicheFunktion = (a, b) => {
  */
 export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt, zeileNeu = false } = {}) {
   const a = args && typeof args === "object" ? args : {};
-  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf }); if (istRaus(a)) return rausVorbereiten({ weeks, args: a, stammdaten, darf, einplanen: planSchichtVorbereiten, jetzt });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
+  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf }); if (istRaus(a)) return rausVorbereiten({ weeks, args: a, stammdaten, darf, einplanen: planSchichtVorbereiten, jetzt, zeileNeu });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
   if (clean(a.was) !== "plane") return nein(PLAN_REFUS.nur_plane);
 
   const personText = clean(a.person);
@@ -176,6 +181,7 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   if (waehle.length > 1) return nein(PLAN_REFUS.mehrere_schichten);
   const { b, bi, titel } = waehle[0];
 
+  if (zeileNeu) { const schonDa = schonEingeplantAmTag(week, { block: -1, pi: -1, tag: t.tag }, ma.name, ma.id); if (schonDa) return nein(R("doppelt", `Steht an diesem Tag schon im Plan: ${schonDa}. Sag „Verschieb ${ma.name} am ${anzeigeTag(t.iso)} nach ${titel}“, wenn der Wechsel gemeint ist.`), { wo: schonDa }); }
   //  Les lignes LIBRES : ni « gemeldet » ni « abgerechnet ». C'est ce qui fait
   //  que la personne écrite est l'effective (clause 436) et qu'aucune ligne
   //  déjà décomptée sous un autre nom n'est touchée.
@@ -189,13 +195,14 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   const fn = clean(a.funktion);
   const kandidaten = fn ? frei.filter((x) => gleicheFunktion(x.z.funktion, fn)) : frei;
   //  S2 24.12 (ordre du Chef : Wily fait TOUS les ordres) — sans fonction dite, celle de la personne ; sans ligne libre, une ligne de plus, comme à la main.
-  const eigene = zeileNeu ? funktionsCode(fn || ma.funktion || [].concat(ma.funktionen || []).flatMap((x) => String(x || "").split(/[,;]/u))[0]) : null;
+  const eigene = zeileNeu ? funktionsCode(fn || ma.funktion || funktionZuletzt(weeks, ma, t) || [].concat(ma.funktionen || []).flatMap((x) => String(x || "").split(/[,;]/u))[0]) : null;
   if (zeileNeu && kandidaten.length > 1 && eigene) { const l = kandidaten.filter((x) => gleicheFunktion(x.z.funktion, eigene)); if (l.length) kandidaten.splice(0, kandidaten.length, l[0]); }
   if (!kandidaten.length && !zeileNeu) return nein(PLAN_REFUS.keine_zeile);
   if (kandidaten.length > 1) return nein(PLAN_REFUS.mehrere_zeilen);
   if (!kandidaten.length && !eigene) return nein(PLAN_REFUS.funktion_fehlt);
   const neueZeile = !kandidaten.length;
-  const { pi, z: zelle } = neueZeile ? { pi: (b.pers || []).length, z: { ...leereZelle(), funktion: funktionsLabel(eigene) } } : kandidaten[0];
+  const leerZeile = neueZeile ? (b.pers || []).findIndex((p) => p && Array.isArray(p.perDay) && p.perDay.every((c) => !c || !(clean(c.funktion) || clean(c.gemeldet) || clean(c.abgerechnet))) && p.perDay[t.tag]) : -1;   // eine ganz leere Zeile steht schon da : die wird genommen
+  const { pi, z: zelle } = leerZeile >= 0 ? { pi: leerZeile, z: { ...leereZelle(), ...b.pers[leerZeile].perDay[t.tag], funktion: funktionsLabel(eigene) } } : neueZeile ? { pi: (b.pers || []).length, z: { ...leereZelle(), funktion: funktionsLabel(eigene) } } : kandidaten[0];
 
   const datum = dayDate(week.monday, t.tag);
   const funktion = clean(zelle.funktion);
@@ -225,7 +232,7 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   return {
     ok: true, wi: t.wi, bi, pi, tag: t.tag, datum, iso: t.iso,
     name: ma.name, maId: clean(ma.id), funktion, zweitfunktion,
-    patch: neueZeile ? { funktion, ...e.patch } : e.patch, vorher: zelle.gemeldet || null, ...(neueZeile ? { neueZeile } : {}),
+    patch: neueZeile ? { funktion, ...e.patch } : e.patch, vorher: zelle.gemeldet || null, ...(neueZeile && leerZeile < 0 ? { neueZeile } : {}),
     // Wortlaut 456 ④ : ce que la cellule portait AVANT, champ par champ du
     // patch, pour que le retour en arrière remette exactement cela.
     vorherFelder: { ...Object.fromEntries(Object.keys(e.patch || {}).map((k) => [k, zelle[k] == null ? "" : zelle[k]])), ...(neueZeile ? { funktion: "" } : {}) },
@@ -254,7 +261,7 @@ export function planSchreibenTuer(h = {}) {
     const darf = typeof h.darf === "function" ? h.darf : null;
     if (!darf) wirf(typeof h.darf === "undefined" ? PLAN_REFUS.ohne_tuer : PLAN_REFUS.nicht_gelesen);
 
-    if (istTausch(args)) return tauschSchreiben(h, args); if (istRaus(args)) return rausSchreiben(h, args, planSchichtVorbereiten);
+    if (istTausch(args)) return tauschSchreiben(h, args); if (istRaus(args)) return rausSchreiben({ ...h, zeileNeu: zeileNeuAn() }, args, planSchichtVorbereiten);
     const r = planSchichtVorbereiten({
       weeks: h.weeks ? h.weeks() : [], anzeige: h.anzeige ? h.anzeige() : 0,
       args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf,

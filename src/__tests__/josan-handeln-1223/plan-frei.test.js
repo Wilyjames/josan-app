@@ -40,3 +40,11 @@ it("l'un sort, l'autre entre : deux pas, la Baustelle et la fonction viennent du
 it("qui ne vient pas n'est jamais mis dans le plan", () => {
   expect(satz("alba kommt heut nacht nich, such mir wen und setz den gleich rein")).toBe("Such einen Ersatz für Alba Testmann am 24.12.2026"); expect(f("Enno kann am Montag nicht nach Testdorf")).toBe(null);
 });
+it("déjà ailleurs ce jour-là : c'est un changement ; pas de Schicht là-bas : elle se planifie d'abord", () => {
+  const b = (t, wer, d = [0, 1, 2, 3, 4, 5, 6]) => ({ titles: Array.from({ length: 7 }, (_, i) => (d.includes(i) ? t : "")), days: sieben({ uhrzeit: "06:00-14:00" }), pers: [{ perDay: sieben({ gemeldet: wer, funktion: "150 SA" }) }] });
+  const w = { data: { stammdaten: { mitarbeiter: L }, weeks: [{ monday: "2026-12-28", blocks: [b("Testdorf BÜ", "Enno Sandmark"), b("Modellingen Hbf", "Alba Testmann"), b("Musterstadt Gbf", "Cleo Musterfeld", [2])] }] } }, p = (s) => planFrei(s, { welt: w, jetzt });
+  expect(p("tu den Enno Montag nach Modellingen rein").satz).toBe("Verschieb Enno Sandmark am 28.12.2026 nach Modellingen Hbf"); expect(p("Setz Enno am Montag in Testdorf ein").frage).toContain("schon in Testdorf BÜ");
+  const r = p("Setz Enno am Montag in Musterstadt ein"); expect(r.frage).toContain("noch keine Schicht"); expect(r.wahl[0][1]).toBe("Plane Musterstadt Gbf am 28.12.2026 von 06:00 bis 14:00 Uhr mit einer SA");
+  const h = p("Setz Bruno am Montag von 22 bis 6 Uhr in Testdorf als SiPo ein"); expect(h.frage).toContain("von 06:00 bis 14:00 Uhr, nicht von 22:00 bis 06:00"); expect(h.wahl.map((x) => x[1])).toEqual(["Plane Bruno Probst-Probe am 28.12.2026 in Testdorf BÜ als SI ein", "Plane Testdorf BÜ am 28.12.2026 von 22:00 bis 06:00 Uhr mit einem SI"]); expect(p("Setz Bruno am Montag von 6 bis 14 Uhr in Testdorf ein").satz).toContain("von 06:00 bis 14:00");
+  expect(p("Setz Bruno am Montag in Testdorf ein").satz).toBe("Plane Bruno Probst-Probe am 28.12.2026 in Testdorf BÜ ein");
+});

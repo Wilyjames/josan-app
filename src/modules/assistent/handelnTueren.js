@@ -207,7 +207,7 @@ export function planVorabTuer(ctx = {}) {
       stammdaten: wert(ctx.stammdaten, null), darf,
       jetzt: fn(ctx.jetzt) ? ctx.jetzt() : undefined, zeileNeu: zeileNeuAn(),
     });
-    if (r && r.ok && r.neueZeile) return { ok: true, neueZeile: true, funktion: r.funktion };   // S2 24.12 : la carte dit qu'une ligne s'ajoute
+    if (r && r.ok && r.patch && r.patch.funktion) return { ok: true, neueZeile: true, funktion: r.funktion };   // S2 24.12 : la carte dit qu'une ligne s'ajoute
     if (!r || r.ok || !r.refus) return null;
     return { ok: false, refus: { code: r.refus.code, text: r.refus.text }, gruende: Array.isArray(r.gruende) ? r.gruende.map((g) => String(g)) : [] };
   };
