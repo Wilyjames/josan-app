@@ -16,8 +16,7 @@ export const vorMa3Tafel = (z) => MA3_TAFEL.reduce((t, x) => t.replace(x, () => 
 /** MA-3 lot 10 — la Lage en panne : paires [neu, alt] par fichier, mot pour mot ; un texte sans ces ajouts reste tel quel. */
 export const MA3_ZEILEN = {
   "Lage.jsx": [
-    [" import { leerSatz, zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from \"../../../lib/planUngelesen.js\";", ""],
-    ["en.js\"; import { ", "en.js\"; import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\"; import { "],
+    [" import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\";", ""],   // 24.12 : leerSatz, zahlOderStrich et LUECKE_TEXT restent à leur ligne (GELESEN_3 de _platz.js)
     ["l\">{zahlOderStrich(offen)", "l\">{offen"],
     ["leerSatz(\"noch keine Audit-Probe\")", "\"noch keine Audit-Probe\""],
     ["leerSatz(\"Keine Frage wartet auf dich.\")", "\"Keine Frage wartet auf dich.\""],

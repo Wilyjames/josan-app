@@ -86,12 +86,15 @@ describe("③ les hôtes contre h90", () => {
       [", wagen = lebt && fp && fp.geladen && !fp.lesefehler ? wagenDerFahrt({ bestand: fp, fg: f, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null, datum: f.datum }) : null, zuFz = wagen && wagen.grund ? wagen : null;   // A4 23.12 : TÜV, atelier — la règle du bureau", ";", 1],
       ["zuFz ? [\"r\", tt(\"Fahrzeug gesperrt\")] : ", "", 1],
       ["\n            {zuFz && <small data-anker=\"ma-profil-fg-gesperrt\">{`⚠ ${zuFz.kennzeichen ? `${zuFz.kennzeichen}: ` : \"\"}${tt(zuFz.kurz)}. ${tt(\"So kann die Fahrt nicht stattfinden.\")}`}</small>}", "", 1],
+      // MA-TELEFON (24.12.2026) : plus de quatre Nachweise ou Dokumente dans une boîte qui défile (langeListe.jsx)
+      ["lange(meineQ.map(", "meineQ.map(", 1], ["        })) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", "        }) : <div className=\"mx-none\">{tt(\"Noch keine Nachweise", 1],
+      ["{lange(meineDok.map(", "{meineDok.map(", 1], ["{tt(\"keine Datei\")}</span>}\n      </div>))}", "{tt(\"keine Datei\")}</span>}\n      </div>)}", 1],
       [', ohneAkteHilfeAn } from "../../ma/profilHilfen.js"; import { ProfilOhneAkte } from "./ProfilOhneAkte.jsx";', ' } from "../../ma/profilHilfen.js";', 1],
       ['if (!me && ohneAkteHilfeAn()) { kontoOhneAkteMelden("ma-profil", meId); return <ProfilOhneAkte toast={toast} nurLesen={!!viewAs} />; } /* ma:profil_ohne_akte_1223 */ ', "", 1],
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
       // MA-TELEFON (23.12.2026) : photo de profil et « Nicht stören » attendent sans réseau (profilWarten.js)
       ["import { sGet, schreibFehlerText } from \"../../lib/storage.js\";", "import { sGet, sSet, schreibFehlerText } from \"../../lib/storage.js\";", 1],
-      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
+      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\"; import { lange } from \"./langeListe.jsx\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
       ["const rF = await profilFotoSetzen(me.id, d);", "await sSet(\"foto:\" + me.id, d);", 2],
       ["const rF = await profilFotoSetzen(me.id, null);", "await sSet(\"foto:\" + me.id, null);", 1],
       ["toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet(\"Profilfoto", "toast(tt(wortOderWartet(\"Profilfoto", 2],

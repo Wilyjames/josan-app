@@ -175,9 +175,7 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   }
   const provisorisch = (datenQualitaet != null && datenQualitaet < R.qualitaetMin) || lohnVorlaeufig > 0;   // ba-07 F7 : un Lohn inconnu n'est jamais 0 € (G15 GESAMT-K4)
   if (datenQualitaet != null && datenQualitaet < R.qualitaetMin) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`); if (lohnVorlaeufig > 0) { if (stufe === "gruen") stufe = "unvollstaendig"; gruende.push(`${lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig`); }
-  // 24.12. : eine Kostenquelle ist nicht gelesen — die Marge kann nur schlechter sein : Rot bleibt Rot, Grün und Orange sind nicht bewiesen.
-  if (ohne) { if (stufe !== "rot") stufe = "unvollstaendig"; gruende.push(`${ohne} gerechnet — Kosten zu niedrig`); return { stufe, provisorisch: true, gruende }; }
-  return { stufe, provisorisch, gruende };
+  if (ohne) { if (stufe !== "rot") stufe = "unvollstaendig"; gruende.push(`${ohne} gerechnet — Kosten zu niedrig`); return { stufe, provisorisch: true, gruende }; }   /* 24.12. : eine Kostenquelle ist nicht gelesen — die Marge kann nur schlechter sein : Rot bleibt Rot, Grün und Orange sind nicht bewiesen. */ return { stufe, provisorisch, gruende };
 }
 
 // ------------------------------------------------------------

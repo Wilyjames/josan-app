@@ -14,17 +14,17 @@ function anfrage(req) {
   return new Promise((ok, nein) => { req.onsuccess = () => ok(req.result); req.onerror = () => nein(req.error); });
 }
 
-export function dateiWarteIdb(idb = typeof indexedDB !== "undefined" ? indexedDB : null) {
+export function dateiWarteIdb(idb = typeof indexedDB !== "undefined" ? indexedDB : null, name = DB) {
   if (!idb || typeof idb.open !== "function") return null;
   let offen = null;
   const db = () => {
     if (offen) return offen;
     offen = new Promise((ok, nein) => {
-      const req = idb.open(DB, 1);
+      const req = idb.open(name, 1);
       req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE); };
       req.onsuccess = () => ok(req.result);
       req.onerror = () => nein(req.error);
-      req.onblocked = () => nein(new Error("IndexedDB josan-dateien blockiert"));
+      req.onblocked = () => nein(new Error("IndexedDB " + name + " blockiert"));
     });
     offen.catch(() => { offen = null; });   // un échec d'ouverture n'est pas retenu : le prochain appel retente
     return offen;

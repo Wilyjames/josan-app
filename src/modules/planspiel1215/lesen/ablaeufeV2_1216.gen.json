@@ -50393,9 +50393,9 @@
      ],
      "profil": "jedes",
      "gesteId": "bestaetigung.erinnerungsPlan",
-     "geste": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
-     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+     "geste": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
+     "schirm": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30",
      "ausloeser": {
       "art": "ereignis"
      },

@@ -9,7 +9,7 @@
 //
 //  Clé josan:zwilling_eins_1223 ; éteinte, rien d'ici n'est appelé.
 // ============================================================
-import { wasLiegtBei } from "../zwillingNeu/kern/liste.js";
+import { wasLiegtBei } from "../zwillingNeu/kern/liste.js"; import { zahlenVon } from "../zwillingNeu/kern/bestand.js";
 import { teileAusApp } from "../zwillingNeu/kern/teile.js";
 import { gruppeVon } from "../zwillingNeu/kern/info.js";
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
@@ -155,7 +155,8 @@ export function zusatzVon(view, { planSaetze, lektionen, baustellen } = {}) {
 /** Le bouton J : le compte de la liste, le même sur chaque écran que dans la Lage. `anderswo` : combien ne se règlent pas ici. Pas lu : pas de nombre. */
 export function knopfVon(liste, band) {
   if (!band || !band.gelesen) return { gelesen: false, zahl: null, dringend: null, anderswo: null, beifahrer: band };
-  return { gelesen: true, zahl: liste.eintraege.length, dringend: liste.eintraege.filter((e) => SCHWERE(e) === "rot").length, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
+  const z = zahlenVon(liste, (e) => SCHWERE(e) === "rot");   // S5, 24.12 : les lignes du Kompass, comme la Lage, et ce qu'il ne connaît pas
+  return { gelesen: true, zahl: z.offen, dringend: z.rot, weitere: z.weitere || 0, anderswo: band.grund === BEIFAHRER_GRUND.KOMPASS_HIER ? 0 : band.anderswo, beifahrer: band };
 }
 
 /** « Später » : un report par fait que la ligne couvre (Z0, `eintrag.spaeter`) ; un fait qui change fait revenir la chose. */

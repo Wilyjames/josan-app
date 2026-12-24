@@ -16,7 +16,7 @@ import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
-import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
+import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maVon } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
@@ -874,7 +874,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       <div className="sec-b">
       {ub.offeneFaelle.length ? <FaelleNachUrsache faelle={ub.offeneFaelle} darf={darf} busy={busy} onAlle={alleErledigt} zeile={(f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
-        <div className="ub-fall-b">{f.beschreibung}</div>
+        <div className="ub-fall-b">{isoTageLesbar(f.beschreibung)}</div>
         {/* 16.10.2026 · BUGS-947 S096-5 / S096-6 — le handler ne posait JAMAIS
             `busy` : `disabled={busy}` ne protégeait donc rien ici, un double
             clic clôturait deux fois, et un échec ne disait rien. */}
@@ -893,8 +893,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       {andereFaelle.length > 0 && <div data-anker="bestaetigung.faelle-andere">
         <div className="ub-fall-t"><b>{tt("Offen aus anderen Wochen")} ({andereFaelle.length})</b></div>
         {andereFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall-andere" data-id={f.id}>
-          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {f.tag} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
-          <div className="ub-fall-b">{f.beschreibung}</div>
+          <div className="ub-fall-t"><b>{f.name}</b> · {tt("Woche")} {isoTageLesbar(f.tag)} · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+          <div className="ub-fall-b">{isoTageLesbar(f.beschreibung)}</div>
           {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-andere-erledigt" data-id={f.id} disabled={busy}
             onClick={async () => {
               if (busy) return;

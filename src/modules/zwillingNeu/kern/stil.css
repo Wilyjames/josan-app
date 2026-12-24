@@ -49,6 +49,8 @@ html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#1
 /* le jour dit l'urgence : il ne se coupe jamais ; le lieu cède sa place */
 .zn-zeile-text small{display:flex;gap:.25rem;min-width:0;font-size:var(--fs-sm);white-space:nowrap}
 .zn-zeile-text small b{flex:none;font-weight:560}.zn-zeile-text small span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* téléphone (COORD2, 24.12.) : rien ne se coupe ; un titre ou un lieu trop long prend la ligne suivante, une ligne courte reste une ligne */
+@container zn (max-width:34rem){.zn-zeile-text strong{white-space:normal;overflow-wrap:break-word;hyphens:auto}.zn-zeile-text small{display:block;white-space:normal;overflow-wrap:break-word}.zn-zeile-text small b{white-space:nowrap;margin-inline-end:.25rem}}
 .zn-zeile[data-ton=rot] .zn-zeile-text small b{color:var(--zn-rot)}
 .zn-zeile>.zn-knopf{white-space:nowrap;padding:.25rem .625rem;font-size:var(--fs-sm)}
 .zn-blatt{width:min(34rem,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;padding:0;border:1px solid var(--zn-linie);border-radius:1rem 1rem 0 0;background:var(--zn-grund);color:var(--zn-tinte);font-size:var(--fs-md);overflow:auto;overscroll-behavior:contain}
