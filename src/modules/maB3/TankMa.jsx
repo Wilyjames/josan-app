@@ -75,14 +75,14 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           <div className="mx-k">
             {"Kraftstoff"}
           </div>
-          {platz ? null : <><h2>
+          <h2>
             {"Erst anfragen,"}
             <br />
             {"dann tanken."}
           </h2>
-          <p className="mx-hp">
+          {platz ? null : <p className="mx-hp">
             {"Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)."}
-          </p></>}
+          </p>}
           {!nurLesen && <button className="mx-btn gold mx-hcta" data-anker="ma-tank-neu" data-a="tkNew" onClick={() => setAnsicht("neu")}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
@@ -355,7 +355,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             {platz ? list : null}{P ? konto : <>{woche}{wochenArchiv}</>}
             {platz ? null : list}
             {P ? <>{woche}{wochenArchiv}</> : konto}
-            {platz ? <PlatzZu titel="So geht es: erst anfragen, dann tanken" anker="ma-tank-so-gehts" text="Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)." /> : null}
+            {platz ? <PlatzZu titel="So geht es: erst anfragen, dann tanken" offen anker="ma-tank-so-gehts" text="Die Disposition prüft die Anfrage und sendet dir das Geld. Danach tippst du auf die Anfrage und sendest dort den Beleg („Beleg senden“)." /> : null}
             <div style={{ height: "6px" }} />
           </>
         )}
