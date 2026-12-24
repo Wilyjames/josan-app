@@ -86,6 +86,13 @@ describe("lohnKette", () => {
     expect(dran({ exporte: [D("2026-10"), D("2026-11")] })).toBe("2026-12"); expect(dran({ exporte: [{ monat: "2026-10", typ: "CSV" }] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
     expect(dran({ abrechnungen: [{ monat: "2026-10" }] })).toBe("2026-11"); expect(dran({ abrechnungen: [{ monat: "2026-10" }, { monat: "2026-11" }] })).toBe("2026-12");
   });
+  it("premier usage : un mois clos il y a peu reste, tant que DATEV, une Abrechnung par personne ou l'Auszahlung manquent ; quatorze jours, puis on n'attend plus", () => {
+    const zu = { "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-24T05:00:00Z" } }, F = { "2026-11|m1": { status: "freigegeben" }, "2026-11|m2": { status: "freigegeben" } }, d = [{ monat: "2026-11", typ: "DATEV", status: "neu" }], A = (n) => Array.from({ length: n }, (_, i) => ({ monat: "2026-11", maId: `m${i + 1}` })), Z = ["m1", "m2"].map((person) => ({ monat: "2026-11", person, zurueck: null }));
+    const dran = (o, heute = "2026-12-24") => monatDran(zu, heute, { exporte: [], abrechnungen: [], freigaben: F, ...o });
+    expect(dran({})).toBe("2026-11"); expect(dran({ exporte: d })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(1) })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(2) })).toBe("2026-12");
+    expect(dran({ exporte: d, abrechnungen: A(2), auszahlungen: [] })).toBe("2026-11"); expect(dran({ exporte: d, abrechnungen: A(2), auszahlungen: Z })).toBe("2026-12");
+    expect(monatDran({ "2026-11": { status: "geschlossen", geschlossenAm: "2026-12-02T05:00:00Z" } }, "2026-12-17", { exporte: [], abrechnungen: [] })).toBe("2026-12"); expect(dran({ exporte: null, abrechnungen: null })).toBe("2026-12");
+  });
   it("les mois : bords d'année, mois dont il s'agit", () => {
     expect(naechsterMonat("2026-12")).toBe("2027-01"); expect(vorigerMonat("2026-01")).toBe("2025-12");
     expect(monatDran({}, "2026-12-05")).toBe("2026-11"); expect(monatDran({ "2026-11": { status: "geschlossen" } }, "2026-12-05")).toBe("2026-12"); expect(monatDran(null, "2026-12-05")).toBe("2026-11");

@@ -9,7 +9,7 @@ import { euro } from "../../../lib/format.js";
 import { Zn, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
 import { zeigen } from "../kern/zeigen.js";
 import { lohnSegmentMerken } from "../../lohn/lohnSegmentMerken.js";
-import { lohnMonatWuenschen } from "../../lohn/monatWunsch1223.js";
+import { lohnMonatWuenschen, lohnZeitWuenschen } from "../../lohn/monatWunsch1223.js";
 import { useLohnAuftraege } from "./lohnAuftraege.js";
 import { stufenDarf, stufenWer, useLohnStufen } from "./lohnStufen.js";
 import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
@@ -20,7 +20,7 @@ const LohnAuszahlung = faul(() => import("./LohnAuszahlung.jsx"), { still: true 
 const LohnStunden = faul(() => import("./LohnStunden.jsx"), { still: true }), StundenGesehen = faul(() => import("./LohnStunden.jsx").then((m) => ({ default: m.StundenGesehen })), { still: true });
 /** Où se décide, dans l'écran Lohn, ce qui a été refusé à cette étape. */
 const ORT = { abzuege: "abzuege", vorschuss: "abzuege", pruefung: "klaerung", freigabe: "monat" };
-const TON = { fertig: "gut", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
+const TON = { fertig: "gut", rest: "gelb", laeuft: "gut", offen: "gelb", haengt: "rot", wartet: "ruhig", nicht_gelesen: "gelb" };
 const wer = (p) => tt(DROLE_LABEL[p] || p);
 const uhr = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 const kopfVon = (k) => (k.aktuell ? `${tt(k.aktuell.name)}: ${k.aktuell.grund.map((g) => tt(g)).join(", ")}` : k.fertig ? tt("alles erledigt") : k.nichtGelesen.length ? `${tt("nicht gelesen")}: ${k.nichtGelesen.map((n) => tt(n)).join(", ")}` : k.laeuft ? tt("bisher in Ordnung") : tt("wartet"));
@@ -89,19 +89,24 @@ export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn ab
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
 export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
   const k = z.kette, A = useLohnAuftraege(k && k.monat, { am: z.am, neu: z.neu });
+  const [offen, setOffen] = useState({});
   if (!k) return null;
+  const nochOffen = offen[k.monat] || 0;
+  // la paie n'attend pas l'Abrechnung des heures, mais « Fertig » serait faux à côté de Schichten encore à régler
+  const schritte = k.schritte.map((s) => (s.id === "stunden" && s.stand === "fertig" && nochOffen ? { ...s, stand: "rest", wort: "Abrechnung offen", grund: [`${nochOffen} ${nochOffen === 1 ? "Schicht ist" : "Schichten sind"} noch nicht abgerechnet. Der Lohn wartet nicht darauf.`] } : s));
   const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
   const erster = k.aktuell && k.aktuell.id;
   return <>
     <ZnKnopf data-art="text" data-geste="abn-zurueck" onClick={onZurueck}>‹ {tt(zurueck)}</ZnKnopf>
-    <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p></div>
-    <span className="abn-weg" role="img" aria-label={`${k.schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${k.schritte.length} ${tt("Schritten fertig")}`}>{k.schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
+    <div><h2>{k.name}</h2><p className="abn-klein">{k.geschlossen ? tt("Der Monat ist abgeschlossen") : `${tt("Gehalt am")} ${k.bis.split("-").reverse().join(".")}`} · {tt("Stand von")} {uhr(z.am)} {tt("Uhr")}{z.laedt ? `, ${tt("wird aktualisiert …")}` : z.fehler ? `, ${tt("nicht aktualisiert")}` : ""}</p>
+      {(z.fehler || k.nichtGelesen.length) && z.neu ? <p className="abn-satz" role="status">{k.nichtGelesen.length ? tt("Ein Teil ist nicht gelesen. Es wird gleich noch einmal versucht.") : tt("Der Server antwortet gerade nicht. Es wird gleich noch einmal versucht.")} <ZnKnopf data-art="text" data-geste="lohn-neu-laden" disabled={z.laedt} onClick={z.neu}>{tt("Erneut laden")}</ZnKnopf></p> : null}</div>
+    <span className="abn-weg" role="img" aria-label={`${schritte.filter((s) => s.stand === "fertig").length} ${tt("von")} ${schritte.length} ${tt("Schritten fertig")}`}>{schritte.map((s) => <i key={s.id} data-s={s.stand === "fertig" ? "fertig" : s.stand === "offen" || s.stand === "haengt" ? "jetzt" : "offen"} />)}</span>
     {A.liste === null ? <p className="zn-hinweis" role="alert">{tt("Vorbereitete Aufträge des Zwillings: nicht gelesen")}</p> : null}
     <Stufen monat={k.monat} profil={profil} />
-    <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} einzelnOeffnen={darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
+    <>{z.D ? <LohnStunden profil={profil} lesen={z.D.stunden || null} am={z.am} neu={z.neu} onOffen={setOffen} einzelnOeffnen={darfSehen("lohnmonat") ? (m) => { lohnZeitWuenschen(m); oeffneSchirm("lohnmonat"); } : darfSehen("durchfuehrung") ? () => oeffneSchirm("durchfuehrung") : null} /> : null}{z.D && z.D.ungesehen ? <StundenGesehen profil={profil} lesen={z.D.ungesehen} am={z.am} neu={z.neu} /> : null}</>
     {entscheidungen}
     <ol className="abn-schritte abn-kasten" data-anker="abn.lohn">
-      {k.schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
+      {schritte.map((s, i) => <li key={s.id} className="abn-schritt" data-schritt={s.id} data-s={s.stand === "fertig" ? "fertig" : s.id === erster ? "jetzt" : "offen"}>
         <span className="abn-nr" aria-hidden="true">{s.stand === "fertig" ? "✓" : i + 1}</span>
         <div className="abn-lohn-schritt">
           <div className="abn-oben"><b>{tt(s.name)}</b><ZnStand ton={TON[s.stand]}>{tt(s.wort)}</ZnStand></div>

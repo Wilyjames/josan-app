@@ -43,9 +43,18 @@ const istDatev = (x) => !!x && x.status !== "archiviert" && /datev/i.test(`${txt
 const fehltNoch = (l, m) => { const e = liste(l) || []; return e.some((x) => x && x.monat && x.monat !== m) && !e.some((x) => x && x.monat === m); };
 /** Quelqu'un est freigegeben pour ce mois et pas confirmé bezahlt, dans une maison qui confirme (il existe déjà une confirmation). */
 const unbezahlt = (l, frei, m) => { const a = liste(l) || []; if (!a.length || !frei) return false; const da = new Set(a.filter((x) => x.monat === m && !x.zurueck).map((x) => `${m}|${x.person}`)); return Object.entries(frei).some(([k, f]) => k.startsWith(`${m}|`) && f && f.status === "freigegeben" && !da.has(k)); };
+/** Un mois clos il y a peu : jusqu'au jour de paie, et au moins quatorze jours après la clôture. Là, on attend DATEV, Abrechnungen et Auszahlung même si la maison ne les a encore jamais faites ici (C4-ABNAHME-3 : au premier usage, les étapes 9 et 10 disparaissaient avec la clôture). */
+const NACHLAUF = 14;
+const frischZu = (abschluss, m, heute) => { const am = txt(abschluss && abschluss[m] && abschluss[m].geschlossenAm).slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(am)) return false; const bis = ab(am, NACHLAUF), tag = `${naechsterMonat(m)}-${ZAHLTAG}`; return txt(heute).slice(0, 10) <= (bis > tag ? bis : tag); };
+/** Il manque encore un papier de ce mois : pas de DATEV-Datei, moins d'Abrechnungen que de personnes freigegeben, ou quelqu'un pas confirmé bezahlt. Une liste pas lue ne retient pas. */
+const nochPapier = ({ datev, abrechnungen, auszahlungen, freigaben }, m) => {
+  const frei = freigaben ? Object.entries(freigaben).filter(([s, f]) => s.startsWith(`${m}|`) && f && f.status === "freigegeben").length : 0, a = liste(abrechnungen), d = liste(datev);
+  return (!!d && !d.some((x) => x.monat === m)) || (!!a && a.filter((x) => x && x.monat === m).length < Math.max(1, frei)) || (!!liste(auszahlungen) && unbezahlt([...auszahlungen, { monat: "", person: "" }], freigaben, m));
+};
 /** Le mois dont il s'agit aujourd'hui : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent ; sinon le mois en cours. Clôtures non lues : le mois d'avant. */
 export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null, auszahlungen = null, freigaben = null } = {}) {
   const jetzt = txt(heute).slice(0, 7), vor = vorigerMonat(jetzt);
+  if (geschlossen(abschluss, vor) && frischZu(abschluss, vor, heute) && nochPapier({ datev: liste(exporte) && exporte.filter(istDatev), abrechnungen, auszahlungen, freigaben }, vor)) return vor;
   return geschlossen(abschluss, vor) && !fehltNoch((liste(exporte) || []).filter(istDatev), vor) && !fehltNoch(abrechnungen, vor) && !unbezahlt(auszahlungen, freigaben, vor) ? jetzt : vor;
 }
 
