@@ -7,3 +7,7 @@ export function spalteFuerDatei(zeile, spalte, wert, t = (s) => s) {
   if (!(zeile && zeile.ohne && zeile.ohne.includes(spalte))) return wert;
   return zeile[spalte] ? `${typeof wert === "number" ? euro(wert) : wert} (${t("nicht alles gelesen")})` : t("nicht gelesen");
 }
+
+const FELD = [null, null, null, null, "kraftstoff", "material", "unterkunft", "sonstige"], OHNE_AB = 9;
+/** Die Breiten der Excel-Spalten : breiter, wo der Vermerk steht oder der Kopf « (ohne …) » trägt, sonst schnitte die Nachbarzelle ihn ab. Alles gelesen : dieselben Breiten. */
+export const breitenFuerDatei = (breiten, summe) => (summe && summe.ohne && summe.ohne.length ? breiten.map((b, i) => (summe.ohne.includes(FELD[i]) || i >= OHNE_AB ? 34 : b)) : breiten);

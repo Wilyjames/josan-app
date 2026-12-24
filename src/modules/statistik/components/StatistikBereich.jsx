@@ -63,7 +63,7 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
-import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { mitLueckenDrin, ohneText } from "../quellenGelesen1224.js"; import { spalteFuerDatei } from "../dateiSpalte1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
+import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { mitLueckenDrin, ohneText } from "../quellenGelesen1224.js"; import { breitenFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
 // 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
 import Wirtschaft from "./Wirtschaft.jsx"; import ErloesSchirm from "../../ln/components/ErloesSchirm.jsx"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // G1 · QCM A1 (K1-ERLOES)
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -1161,7 +1161,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           // BEFUND LNS-008 : le format et les largeurs comptaient dix colonnes
           // pour onze, comme le pied. Les trois se lisent ensemble.
           kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
-          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10],
+          breiten: breitenFuerDatei([26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10], summeRow),
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, exS(r, "kraftstoff", r.kraftstoff),
             exS(r, "material", r.material), exS(r, "unterkunft", r.unterkunft || 0), exS(r, "sonstige", r.sonstige), r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, exS(summeRow, "kraftstoff", summeRow.kraftstoff),
