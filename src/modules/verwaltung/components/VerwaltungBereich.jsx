@@ -634,7 +634,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                 <td className="b" data-lbl={tt("Mitarbeiter")}><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
                     && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}<div className="kf-item-g" data-testid="uebersicht-vorhanden">{vw.dokumentTypen.filter((t) => jeTyp.has(t.id)).length} {tt("von")} {vw.dokumentTypen.length} {tt("Dokumenten vorhanden")}</div></td>
-                {vw.dokumentTypen.map((t) => <td key={t.id} className={jeTyp.has(t.id) ? undefined : "abw-md"} data-lbl={(istMedizinisch(t.kategorie) ? "🔒 " : "") + t.name}>{zelle(jeTyp.get(t.id))}</td>)}
+                {vw.dokumentTypen.map((t) => <td key={t.id} data-lbl={(istMedizinisch(t.kategorie) ? "🔒 " : "") + t.name}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns"><LeereListeStattZahl quelle="app:stammdaten" leer>{tt("Keine Mitarbeiter.")}</LeereListeStattZahl></td></tr>}
           </tbody></table>
