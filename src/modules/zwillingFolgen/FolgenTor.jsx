@@ -7,6 +7,7 @@
 // ============================================================
 import { lazy, Suspense, useState } from "react";
 import { tt } from "../../i18n.js";
+import "./reihen1224.css";
 import { folgenVorGesteAn } from "./schalter.js";
 
 const FolgenVorGeste = lazy(() => import("./FolgenVorGeste.jsx"));
