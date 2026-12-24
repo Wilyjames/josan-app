@@ -32,6 +32,8 @@ function vergleich(x) {
   return { bekannt, faelle };
 }
 
+/** « Wie ist die Adresse der Unterkunft von … ? » : l'adresse de la maison, seulement pour qui a l'écran Unterkunft (la même garde que unt-f11). */
+const adresseZeile = (x, u) => (/^(?:⇢\S+\s+)?adresse\b/.test(txt(x.f.text)) && (x.menu || []).includes("unterkunft") ? [{ text: txt(u.adresse) ? `Adresse: ${txt(u.adresse)}` : "Adresse: nicht eingetragen", ziel: UK }] : []);
 export const UNTERKUNFT = {
   "unt-f1": {
     titel: "Betten-Bedarf", quelle: "Wochenplan, Adressen und Unterkünfte (Bedarf der Woche)", braucht: ["plan", "stammdaten", "unterkunft"],
@@ -91,7 +93,7 @@ export const UNTERKUNFT = {
       const m = x.leute.find((p) => gleicherName(p.name, x.f.person)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, x.f.person, tag);
       if (!d) return satz(`${x.f.person} ist am ${datum(tag)} in keiner Unterkunft eingetragen.`, [], { ziel: UK });
       const b = d.belegung, mit = einmal(liste(d.unterkunft.belegungen).filter((o) => beruehrt(o.von, o.bis || "9999-12-31", { von: tag, bis: tag }) && !gleicherName(o.name, x.f.person)).map((o) => o.name));
-      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, ${/^bett/i.test(txt(b.bett)) ? "" : "Bett "}${txt(b.bett)}` : ""}.`, [...(mit.length ? [{ text: `Im selben Haus: ${mit.join(", ")}`, ziel: UK }] : []), { text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : [])], { ziel: UK });
+      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, ${/^bett/i.test(txt(b.bett)) ? "" : "Bett "}${txt(b.bett)}` : ""}.`, [...(mit.length ? [{ text: `Im selben Haus: ${mit.join(", ")}`, ziel: UK }] : []), { text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : []), ...adresseZeile(x, d.unterkunft)], { ziel: UK });
     },
   },
   "unt-f4": {

@@ -196,3 +196,38 @@ it("les phrases du catalogue tombent dans ce groupe seulement pour ses neuf ordr
   for (const e of SMART_KATALOG) { const b = bueroBefehl(e.satz, { welt: WELT, kontext: M, jetzt: JETZT }); const id = b && b.buero && b.buero.id; if (ids.has(id)) da[e.id] = id; } expect(da).toEqual(MEINE);
   delete KARTE["josan:zwilling_eins_1223"]; for (const id of Object.keys(MEINE)) expect(bueroBefehl(satzVon(id), { welt: WELT, kontext: M, jetzt: JETZT })).toBeNull();
 });
+
+// ---- A5, 24.12. : les ordres qui manquaient (haus-a5.js) ----
+it("uk_verlaengern : bis zu einem Tag, um eine Woche, das Zurück ; ohne Tag fragt die Karte ; nichts Offenes sagt, was geht", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte(`Verlängere die Unterkunft von Max Muster bis ${de(T(12))}`); expect(b.buero.id).toBe("uk_verlaengern"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neu bis")).toBe(de(T(12)));
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(betten()[0].bis).toBe(T(12)); expect((await zurueck(lauf)).ok).toBe(true); expect(betten()[0].bis).toBe(T(5));
+  const w = await karte("Verlängere den Aufenthalt von Max Muster um eine Woche"); expect(w.blockiert, grund(w)).toBe(false); expect(w.auftrag.schritte[0].args.bis).toBe(T(12));
+  expect(grund(await karte("Verlängere die Unterkunft von Max Muster"))).toContain("Bis wann?"); expect(grund(await karte(`Verlängere die Unterkunft von Max Muster bis ${de(T(3))}`))).toContain("Trag den Auszug von Max Muster");
+  expect(grund(await karte(`Verlängere die Unterkunft von Erika Beispiel bis ${de(T(12))}`))).toContain("Das geht: Buche Erika Beispiel"); const alt = await karte(`Verlängere die Unterkunft von Max Muster bis ${de(T(12))}`); betten()[0].bis = T(6); expect((await ja(alt)).ok).toBe(false); expect(betten()[0].bis).toBe(T(6));
+});
+it("uk_adresse : die Person bekommt Haus, Adresse und Zeitraum ; ohne Unterkunft sagt die Karte es", async () => {
+  HAEUSER([{ id: "b1", maId: "m1", name: "Max Muster", von: T(-2), bis: T(5) }]); const b = await karte("Schick Max Muster die Adresse seiner Unterkunft"); expect(b.buero.id).toBe("uk_adresse"); expect(b.blockiert, grund(b)).toBe(false);
+  expect(b.auftrag.schritte).toHaveLength(1); expect(b.auftrag.schritte[0].args).toMatchObject({ an: "ma:m1" }); expect(b.auftrag.schritte[0].args.text).toContain("Pension Linde"); expect(b.auftrag.schritte[0].args.text).toContain("Adresse: Lindenweg 7");
+  expect(grund(await karte("Schick Erika Beispiel die Adresse ihrer Unterkunft"))).toContain("in keiner Unterkunft eingetragen");
+});
+it("fg_dazu, fg_weg : ein Mitfahrer kommt dazu und geht wieder ; der Fahrer geht nicht einfach ; das Zurück", async () => {
+  FUHR(); FG1(); const b = await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`); expect(b.buero.id).toBe("fg_dazu"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Danach im Auto")).toBe("Max Muster, Erika Beispiel, Stefan Probe");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel", "Stefan Probe"]]); expect(grund(await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`))).toContain("sitzt schon in diesem Auto");
+  const r = await zurueck(lauf); expect(r.ok, bericht(r)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]);
+  const w = await karte(`Nimm Erika Beispiel am ${de(DI)} aus der Fahrgemeinschaft`); expect(w.buero.id).toBe("fg_weg"); expect(w.blockiert, grund(w)).toBe(false); expect(wort(w)).toContain("Danach fährt Max Muster allein"); const l2 = await ja(w); expect(l2.ok, bericht(l2)).toBe(true); expect((await crew())[0]).toBe("Beendet");
+  expect((await zurueck(l2)).ok).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]); expect(grund(await karte(`Nimm Max Muster am ${de(DI)} aus der Fahrgemeinschaft`))).toContain("ist der Fahrer dieses Autos. Das geht: Mach Erika Beispiel");
+  FG1({ plaetze: 1 }); expect(grund(await karte(`Setz Stefan Probe am ${de(DI)} in das Auto von Max Muster`))).toContain("überfüllt");
+});
+it("fg_fahrer, fg_abfahrt : der Mitfahrer wird Fahrer ; jeder Fahrer bekommt seine Fahrt", async () => {
+  FUHR(); FG1(); const b = await karte(`Mach Erika Beispiel am ${de(DI)} zum Fahrer`); expect(b.buero.id).toBe("fg_fahrer"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Neuer Fahrer")).toBe("Erika Beispiel"); expect(JSON.stringify(b.auftrag.schritte[0].args)).not.toContain("gueltigBis");
+  const lauf = await ja(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Erika Beispiel", ["Max Muster"]]); const r = await zurueck(lauf); expect(r.ok, bericht(r)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]);
+  FG1({ mitfahrer: [{ maId: "m2", name: "Erika Beispiel" }, { maId: "m4", name: "Stefan Probe" }] }); const drei = await ja(await karte(`Mach Erika Beispiel am ${de(DI)} zum Fahrer`)); expect(drei.ok, bericht(drei)).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Erika Beispiel", ["Stefan Probe", "Max Muster"]]); expect((await zurueck(drei)).ok).toBe(true); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel", "Stefan Probe"]]);
+  MEM["state:fuhrpark"].fuehrerscheine = { m1: MEM["state:fuhrpark"].fuehrerscheine.m1 }; FG1(); const ohne = await ja(await karte(`Mach Erika Beispiel am ${de(DI)} zum Fahrer`)); expect(ohne.ok).toBe(false); expect(await crew()).toEqual(["Bestätigt", "Max Muster", ["Erika Beispiel"]]); FUHR(); FG1();
+  const a = await karte(`Sag allen Fahrern am ${de(DI)} Bescheid`); expect(a.buero.id).toBe("fg_abfahrt"); expect(a.blockiert, grund(a)).toBe(false); expect(a.auftrag.schritte.map((s) => s.args.an)).toEqual(["ma:m1"]); expect(a.auftrag.schritte[0].args.text).toContain("Treffpunkt Hof"); expect(a.auftrag.schritte[0].args.text).toContain("du nimmst mit: Erika Beispiel");
+  const e = await karte(`Schreib Erika Beispiel, wann sie am ${de(DI)} abgeholt wird`); expect(e.buero.id).toBe("fg_abfahrt"); expect(e.auftrag.schritte.map((s) => s.args.an)).toEqual(["ma:m2"]); expect(e.auftrag.schritte[0].args.text).toContain("Fahrer Max Muster");
+  expect(grund(await karte(`Sag allen Fahrern am ${de(FR)} Bescheid`))).toContain("Das geht: Stell die Autos");
+});
+it("abteilung-erinnern, Angaben anfordern : eine Abteilung bekommt eine Aufgabe ; das Profil Unterkunft muss das Haus nicht nennen", async () => {
+  const b = await karte("Erinnere die Verwaltung an die offene Miete"); expect(b.buero.id).toBe("abteilung-erinnern"); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Aufgabe")).toBe("Erinnerung: die offene Miete"); expect(zeile(b, "An")).toBe("Verwaltung");
+  const U = { drole: "unterkunft", person: { name: "Uta Unterkunft" } }; expect(bueroBefehl("Fordere die fehlenden Angaben an", { welt: WELT, kontext: U, jetzt: JETZT }).buero.id).toBe("uk_pruefen"); expect((bueroBefehl("Fordere die fehlenden Angaben an", { welt: WELT, kontext: L, jetzt: JETZT }) || {}).buero).toBeUndefined();
+});
