@@ -85,3 +85,13 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006500 | realtime_politik_einmal_1224 (règles du direct : le compte demandé une fois par lecture, mêmes droits) | SRV2 |
 
 **Prochain libre : 20261224006600**
+
+| 20261224006600 | kv_zeilen_neu_lesen_1224 (lecture par lignes : ne renvoie pas une valeur que l'app a déjà) | Z1 |
+
+| 20261224006700 | zwilling_nachpruefung_genauer_1224 (Abwesenheit demande par demande, Rechnung fehlt sans LN accepté) | Z0 |
+
+**Prochain libre : 20261224006800**
+
+| 20261224006800 | eskalation_profilname_1224 (la cloche « Aufgabe eskaliert » nomme le profil, plus son code) | JUMEAU-2 |
+
+**Prochain libre : 20261224006900**

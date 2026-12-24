@@ -36,3 +36,13 @@ Donné dans la fenêtre : Zwilling = copie vivante, Smart = réflexion, Josan = 
 > « Je ne suis pas satisfait de cette intégration du smart et du zwilling. Ça peut être plus. On peut faire plus que ça. »
 > « Quelles sont les fenêtres qui travaillent sur le feeling? Ils doivent aller avec Fabi 5.2. Cite-moi toutes les fenêtres qui travaillent sur l'intégration du smart et du feeling. Et aussi sur la programmation du feeling à fond. Ils doivent rouler avec 5.2. »
 (dictée : « feeling » = Zwilling, « Fabi 5.2 » = Fable 5.2.) → quatre fenêtres neuves en Fable 5.2 : ZWILLING-SMART-1 à 4 ; F/SMART-ZWILLING-TIEF-1224.md.
+
+## 24.12., vers 16:05 (mot pour mot)
+> « Je t'ai dit que je n'étais pas satisfait du concept. Quelle est ta réponse à ça? » Réponse donnée : **le Zwilling dirige, et il est partout** : dans chaque écran, avant toi, des solutions complètes et pas des alertes, un seul « Ja » pour toute la chaîne, un but et trois plans, sa liberté réglée par le Chef domaine par domaine (Lexoffice toujours manuel), meilleur chaque semaine.
+> « Je suis d'accord pour le concept. On y va. Maintenant, tu dois remplacer, je ne sais pas, quels sont les modèles que je devrais remplacer par Fabi 5.2. »
+C'est donc LE concept qui fait foi : F/SMART-ZWILLING-TIEF-1224.md.
+> (15:49) « Oui, tu peux aussi fusionner les trains. […] n'accumule pas […] tu dois avoir un système qui te permet de ne pas oublier les lots. Ni les clés, ni rien. Tout ce qui est programmé doit aller en production et doit être allumé. »
+
+## 24.12., 16:04 (mot pour mot)
+> « 4. A4 : Josan pour Fuhrpark, Kraftstoff et Material 5. A5 : Josan pour le Lohn 6. A6 : Josan pour Urlaub et Personal 7. MA-TELEFON ceci reste avec opus »
+Donc : A4, A5, A6, MA-TELEFON restent sur Opus. S1, S2, Z0 passent sur Fable 5.2 : leur travail mis à l'abri, puis repris par des fenêtres neuves.

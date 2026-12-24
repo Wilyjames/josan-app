@@ -198,3 +198,24 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 - **Mêmes droits, prouvé par compte** : 16 profils, un compte inconnu, sans compte. 34 tables (lignes vues et lignes effaçables), 10 canaux (lignes lues et envois acceptés) : aucune différence. Si une règle en production n'est pas celle attendue, la migration s'arrête et ne change rien.
 - **Tables sans clé primaire** : trois dans l'arbre des migrations (`app_state_ma_zellen`, `audit_g6_nz_sicherung_20261104`, `edge_drossel`), petites ou de sauvegarde. Rien à gagner en vitesse. Les autres des quinze n'existent qu'en production : je ne les ai pas vues.
 - **418 index jamais utilisés** : 5 Mo, laissés.
+
+**Z0 · F4, le serveur se répare tout seul (24.12, 16:00)** — branche `c4/z0-server-heilt-1224` @ 5d2e26504ea. Migration 20261224005700 et son inverse, clé `server:selbstheilung_1224` éteinte.
+
+| Mesure (vrai PostgreSQL 16 et vrai pg_cron, tout est inventé) | Résultat |
+|---|---|
+| Tâche ratée deux fois, réussie à la deuxième relance | un seul effet, daté du passage manqué |
+| Tâche Lexoffice ratée | aucune relance ; dite tout de suite à l'Administrator |
+| Tâche lente (100 s) pendant une tâche de chaque minute | aucune minute manquée |
+| Passage qui ne finit pas | annulé après 30 minutes (ou trois fois son plus long passage) |
+| Arrêt brutal du serveur au milieu d'une relance | rien n'est resté de l'essai, le cas attend de nouveau |
+| Tâche éteinte par une personne | jamais relancée |
+| Coût du gardien, à vide | 12 ms par minute, avec les 6 tâches de l'essai (68 en production : pas mesuré) |
+| 67 commandes réelles jouées deux fois pour la même heure (base du banc) | aucune ligne en double |
+
+- Délais vus : la première relance part 1 à 2 minutes après l'échec, car le serveur regarde une fois par minute.
+- **Limites honnêtes** : si pg_cron s'arrête en entier, le gardien s'arrête aussi ; l'écran le dit après 5 minutes. Une tâche qui appelle une fonction Edge compte comme réussie dès que l'appel est parti : un échec dans la fonction elle-même ne se voit pas ici.
+- Droits : aucun nouveau. La lecture passe par la même porte que la « Überwachung ».
+
+**Z0 · les alertes déjà réglées se ferment au serveur (24.12, 16:00)** — branche `c4/z0-nachpruefung-1224` @ 5c67ceac13e. Migration 20261224006100 et son inverse, clé `zwilling:nachpruefung_1224` éteinte. 13 essais verts. À jouer avant la pose : `scripts/z0-nachpruefung/zaehlen.sql`.
+- « Träger ohne Recht » : le serveur trouve la même liste que l'écran, cas par cas. Si la fonction de l'écran change un jour, il ne ferme plus rien pour cette règle.
+- « Abwesenheit ungeklärt » se ferme quand plus aucune demande n'attend. L'écran ne compte que la semaine ouverte ; le serveur ne sait pas laquelle, il attend donc plus longtemps.

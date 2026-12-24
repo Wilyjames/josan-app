@@ -64,3 +64,8 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - RECETTE : zug10 contre le 22.12., petit monde, relu un par un, aucun élément perdu ; restent cinq hauteurs chez S5 (`ECRANS-RECETTE.md`, en haut).
 - En cours : monde rempli, puis monde vide et liens à 390.
 - Piège : App.jsx doit garder ses 22 521 lignes et LnDossier.jsx ses lignes, des bancs visent des numéros. Une paire de plus dans `_ln-frei-1224.js` pour tout changement de la vue LN.
+
+## 24.12., 16:10
+- **479c21d984f** (c4/start-differenz-1224), dans « À poser » : après une mise en ligne, seule la différence est rechargée. Mesure : `scripts/start-differenz-1224/messen.mjs`.
+- RECETTE, monde rempli : écrit en haut de `ECRANS-RECETTE.md`. LN : zéro écart. Une chose à S5 : Startseite au téléphone, une vingtaine de titres repliés.
+- En cours : monde vide. Puis lot 2 du démarrage : sortir de `geteilt` ce que le premier écran n'utilise pas (compte pour un appareil vide).
