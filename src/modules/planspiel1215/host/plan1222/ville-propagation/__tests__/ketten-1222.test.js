@@ -24,7 +24,7 @@ describe("les chaînes = celles du code du jour", () => {
   });
   it("le trajet passe d'un porteur au suivant ; étapes voisines du même porteur : un seul arrêt ; deux porteurs : deux traits", () => {
     const na = KETTEN.find((k) => k.code === "neuer_auftrag");
-    expect(kettenLinien(na).map((l) => [l.von, l.nach, l.text])).toEqual([["g1", "prof.einsatzleiter", "1"], ["prof.einsatzleiter", "prof.projektmanager", "2"], ["prof.projektmanager", "prof.einsatzleiter", "3"], ["prof.einsatzleiter", "prof.material", "4"], ["prof.material", "prof.unterkunft", "5"], ["prof.unterkunft", "prof.einsatzleiter", "6"]]);
+    expect(kettenLinien(na).map((l) => [l.von, l.nach, l.text])).toEqual([["g1", "prof.einsatzleiter", "1"], ["prof.einsatzleiter", "prof.projektmanager", "2"], ["prof.projektmanager", "prof.einsatzleiter", "3"], ["prof.einsatzleiter", "prof.material", "4"], ["prof.material", "prof.unterkunft", "5"], ["prof.unterkunft", "prof.einsatzleiter", "6"], ["prof.einsatzleiter", "prof.fuhrpark", "7"]]);
     const ab = KETTEN.find((k) => k.code === "abwesenheit"); expect(halte(ab)[0]).toEqual({ orte: ["g2"], nr: [1, 2, 3, 4] });
     expect(kettenLinien(ab).slice(0, 2).map((l) => l.nach)).toEqual(["prof.unterkunft", "prof.fahrgemeinschaft"]);
     expect(kettenLinien(KETTEN.find((k) => k.code === "aufnahme")).map((l) => l.text)).toEqual(["1–3", "4", "5"]);
@@ -35,7 +35,7 @@ describe("les chaînes = celles du code du jour", () => {
 describe("ce qui court", () => {
   it("rien d'accepté : elle attend celui qui l'a ouverte ; étape posée : elle attend le porteur ; tâche faite : la suivante", () => {
     const id = "neuer_auftrag:x1";
-    expect(bild([kette("neuer_auftrag")])[0]).toMatchObject({ jetzt: 1, von: 6, wer: ["chefin"], art: "freigabe", wo: "Probeheim Strecke" });
+    expect(bild([kette("neuer_auftrag")])[0]).toMatchObject({ jetzt: 1, von: 7, wer: ["chefin"], art: "freigabe", wo: "Probeheim Strecke" });
     expect(bild([kette("neuer_auftrag", 1)])[0]).toMatchObject({ jetzt: 1, wer: ["einsatzleiter"], art: "antwort", ungelesen: false });
     expect(bild([kette("neuer_auftrag", 2)], { todos: [todo(id, "baustelle_anlegen", "erledigt")] })[0]).toMatchObject({ jetzt: 2, wer: ["projektmanager"] });
   });
@@ -52,7 +52,7 @@ describe("ce qui court", () => {
   });
   it("un métier ne voit que les chaînes où une étape est à lui", () => {
     const l = [kette("neuer_auftrag", 1), kette("erneuerung_tuev", 1)];
-    expect(bild(l, { profil: "fuhrpark" }).map((k) => k.code)).toEqual(["erneuerung_tuev"]); expect(bild(l, { profil: "einsatzleiter" })).toHaveLength(2); expect(bild(l, { profil: "kraftstoff" })).toEqual([]);
+    expect(bild(l, { profil: "fuhrpark" }).map((k) => k.code)).toEqual(["erneuerung_tuev", "neuer_auftrag"]); expect(bild(l, { profil: "einsatzleiter" })).toHaveLength(2); expect(bild(l, { profil: "kraftstoff" })).toEqual([]);
   });
   it("la carte : l'étape qui attend en avant, les autres en retrait", () => {
     const k = bild([kette("neuer_auftrag", 2)], { todos: [todo("neuer_auftrag:x1", "baustelle_anlegen", "erledigt")] })[0];

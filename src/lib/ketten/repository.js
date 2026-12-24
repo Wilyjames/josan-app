@@ -67,7 +67,7 @@ import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
-  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN, ketteDefinition,
+  basisSignatur, kettenVorschau, dossierAbschluss, SPAETERE_SCHRITTE, KETTE_ABBRECHEN_VERBOTEN, ketteDefinition,
 } from "./kette.js";
 import {
   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
@@ -782,7 +782,9 @@ const _kettenRoh = {
     const am = txt(jetzt) || new Date().toISOString();
     let rang = naechsterRang(k);
     const gegeben = [], verweigert = [], schon = [];
-    const schrittListe = nurListe(k.schritte).map((s) => {
+    // un dossier ouvert avant une étape ajoutée plus tard : le oui la lui ajoute, au lieu de ne rien faire sans le dire (24.12.)
+    const spaeter = def.schritte.filter((d) => SPAETERE_SCHRITTE.has(d.code) && nurListe(schritte).map(txt).includes(d.code) && !schrittStand(k, d.code)).map((d) => schrittNeu(d.code));
+    const schrittListe = [...nurListe(k.schritte), ...spaeter].map((s) => {
       if (!nurListe(schritte).map(txt).includes(s.code)) return s;
       const d = schrittVon(def, s.code);
       if (!d) { verweigert.push({ code: s.code, grund: "unbekannt" }); return s; }

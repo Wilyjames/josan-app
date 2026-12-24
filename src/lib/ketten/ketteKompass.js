@@ -29,7 +29,7 @@ import { BAUSTELLENENDE_KETTE } from "./baustellenende.js";
 import { NEUER_AUFTRAG_KETTE } from "./neuerAuftrag.js";
 import { AUFNAHME_KETTE } from "./aufnahme.js";
 import { AUDIT_PROBE_KETTE } from "./auditProbe.js";
-import { schrittStand, ausfuehrungsSchluessel } from "./kette.js";
+import { schrittStand, schrittZaehlt, ausfuehrungsSchluessel } from "./kette.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -84,6 +84,7 @@ export function ketteWartetAuf(def, kette, opt = {}) {
   const schritte = [...liste(def.schritte)].sort((a, b) => (a.nr || 0) - (b.nr || 0));
   let vorher = txt(kette.eroeffnetAm) || null;
   for (const d of schritte) {
+    if (!schrittZaehlt(kette, d.code)) continue;   // une étape née après ce dossier
     const st = schrittStand(kette, d.code);
     if (!st || st.stand !== "erledigt") {
       return { schritt: d.code, nr: d.nr, art: WARTE_ART.FREIGABE, wer: eroeffner, seit: vorher, ungelesen: false };

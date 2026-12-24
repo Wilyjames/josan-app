@@ -26,6 +26,7 @@ export const ENDE_TEXT = Object.freeze({
   "bedingung:erneuerung_nachweis.einsaetze_gesichert": "Schichten sind gesichert",
   "bedingung:neuer_auftrag.machbarkeit_entschieden": "Über die Machbarkeit ist entschieden",
   "bedingung:neuer_auftrag.unterkunft_geprueft": "Unterkunft ist geprüft",
+  "bedingung:neuer_auftrag.fahrzeug_bereitgestellt": "Fahrzeug ist bereitgestellt",
   "bedingung:neuer_auftrag.baustelle_angelegt": "Baustelle ist angelegt",
   "bedingung:neuer_auftrag.posten_eroeffnet": "Posten sind eröffnet",
   "bedingung:neuer_auftrag.material_geplant": "Material ist geplant",
