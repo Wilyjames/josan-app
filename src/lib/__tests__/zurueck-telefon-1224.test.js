@@ -1,5 +1,4 @@
 // MA-TELEFON · 24.12.2026 — « Zurück » du téléphone et le brouillon qui revient, dans un vrai Chromium à 360. Données inventées.
-/* global fertig */
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from "vitest";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -55,6 +54,17 @@ describe("« Zurück » du téléphone", () => {
     const n = await p.evaluate(() => history.length); await auf(); await p.evaluate(() => { history.pushState({ eigen: 1 }, ""); addEventListener("popstate", () => document.querySelector("#blatt")?.remove(), { once: true }); });
     await warte(); expect(await p.evaluate(() => history.length)).toBe(n + 1); await p.goBack(); await warte(); expect([await da("#blatt"), pfad()]).toEqual([0, "/plan"]);
   });
+  it("une fenêtre <dialog> se ferme par son propre geste ; « Groß schreiben » garde le texte, sans question", async () => {
+    await p.evaluate(() => { document.body.insertAdjacentHTML("beforeend", '<dialog id="gross" class="tb-schreib-blatt"><textarea id="t"></textarea><button>Fertig</button></dialog>'); const d = document.querySelector("#gross"); d.oncancel = (e) => { e.preventDefault(); d.close(); }; d.insertAdjacentHTML("afterend", "<i></i>"); d.showModal(); });
+    await warte(); await p.fill("#t", "Bericht"); await p.goBack(); await warte();
+    expect(await p.evaluate(() => [document.querySelector("#gross").open, document.querySelector("#t").value, window.fragen.length, location.pathname])).toEqual([false, "Bericht", 0, "/plan"]);
+  });
+  it("un long texte dans la page, à côté de son bouton d'envoi : la question ; envoyé ou écrit dans une discussion : aucune", async () => {
+    const karte = (ph) => p.evaluate((h) => { document.querySelector("main").innerHTML = `<div><section><label>Grund<textarea id="g" placeholder="${h}"></textarea></label><button id="s">Antrag senden</button></section></div>`; }, ph);
+    await karte(""); await p.fill("#g", "Zahnarzt"); await p.goBack(); await warte(); expect([pfad(), await p.evaluate(() => window.fragen.length), await p.inputValue("#g")]).toEqual(["/plan", 1, "Zahnarzt"]);
+    await p.evaluate(() => window.fragen[0].weiter()); await p.click("#s"); await p.goBack(); await warte(); expect(pfad()).toBe("/lage");
+    await neu(); await karte("Nachricht schreiben"); await p.fill("#g", "Hallo"); await p.goBack(); await warte(); expect(pfad()).toBe("/lage");
+  });
   it("le bureau ne change pas : aucune entrée posée", async () => {
     await neu(1440); const n = await p.evaluate(() => history.length); await auf(); await warte(); expect(await p.evaluate(() => history.length)).toBe(n);
   });
@@ -65,6 +75,7 @@ describe("le brouillon (ma:entwurf_bleibt_1224)", () => {
   it("l'app se ferme au milieu : le texte revient dans la même feuille, et une ligne le dit", async () => {
     await auf(); await warte(); await p.fill("#grund", "Zaun fehlt"); await start(); await auf(); await warte();
     expect([await p.inputValue("#grund"), await da('[data-anker="ma.entwurf.wieder"]')]).toEqual(["Zaun fehlt", 1]);
+    await p.focus("#grund"); await p.goBack(); await warte(); expect([await da("#blatt"), await p.evaluate(() => window.fragen.length)]).toEqual([1, 1]);   // revenu, il reste une saisie
   });
   it("envoyée ou fermée : effacé ; une autre feuille ne le reçoit pas ; un champ déjà rempli non plus", async () => {
     await auf(); await warte(); await p.fill("#grund", "Zaun fehlt"); await start(); await auf(BLATT.replace("Verlust melden", "Verlust melden · Gleis 2")); await warte(); expect(await p.inputValue("#grund")).toBe("");

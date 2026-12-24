@@ -14,6 +14,8 @@ import { obersteFenster, schliessKnopf } from "./tastatur1223.js";
 
 const FENSTER = '.modal-bg,[aria-modal="true"],dialog[open]';
 const FELD = 'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="search"]),textarea,select,[contenteditable="true"]';
+/** « Groß schreiben » (SchreibFeld) : la fermer rend le texte à son champ, il n'y a rien à demander. */
+const BEHAELT = ".tb-schreib-blatt";
 /** Ces noms disent une recherche : la perdre n'est pas perdre une saisie. */
 const SUCHE = /such|filter/i;
 
@@ -24,6 +26,10 @@ export function offeneBlaetter(doc) {
   return [...doc.querySelectorAll(FENSTER)].filter((e) => !(e.parentElement && e.parentElement.closest(FENSTER)) && !e.classList.contains("frage-schild")
     && !e.closest('[aria-hidden="true"],[data-zurueck="ohne"]') && sicht(e.firstElementChild || e));
 }
+const wort = (s) => String(s || "").replace(/\s+/g, " ").trim();
+const SEITE = "main,.content,.macontent,.maapp,body", SENDEN = /senden|speichern|melden|beantragen|anlegen|einreichen|hinzufügen/i;
+/** Le plus petit cadre autour du champ qui porte un bouton d'envoi ; la page entière ne compte pas. */
+const karte = (f) => { for (let e = f.parentElement; e && !e.matches(SEITE); e = e.parentElement) if ([...e.querySelectorAll("button")].some((b) => SENDEN.test(wort(b.textContent)))) return e; return null; };
 const wert = (f) => (f.type === "checkbox" || f.type === "radio" ? (f.checked ? "an" : "") : f.isContentEditable ? f.textContent : f.value) || "";
 const nurSuche = (f) => SUCHE.test(`${f.getAttribute("placeholder") || ""} ${f.getAttribute("aria-label") || ""} ${f.getAttribute("role") === "searchbox" ? "such" : ""}`);
 
@@ -36,10 +42,14 @@ export function zurueckTelefonInstallieren({ win = window, doc = document, frage
 
   const saisie = (blatt) => { for (const f of geaendert) { if (!f.isConnected) { geaendert.delete(f); continue; } if (blatt.contains(f) && wert(f) !== (start.get(f) ?? "")) return true; } return false; };
 
+  /** Un texte long commencé dans la page elle-même, à côté d'un bouton qui l'enverra. Le champ d'une discussion garde déjà son propre brouillon. */
+  const inDerSeite = () => { for (const f of geaendert) if (f.tagName === "TEXTAREA" && f.isConnected && sicht(f) && wort(f.value) && f.value !== (start.get(f) ?? "") && !/nachricht/i.test(f.placeholder) && karte(f)) return true; return false; };
+
   function schliessen(blatt) {
     const e = rahmen.get(blatt); if (e) e.ab = undefined;   // l'entrée est consommée ; si la feuille reste, elle en reçoit une autre
     const innen = [...blatt.querySelectorAll(".modal-bg")].filter(sicht).pop() || blatt, k = schliessKnopf(innen);   // une feuille posée dans une feuille : celle du dessus
-    if (k) k.click(); else { innen.click(); if (sicht(innen)) doc.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); }
+    if (innen.tagName === "DIALOG") { if (innen.dispatchEvent(new win.Event("cancel", { cancelable: true })) && innen.open) { if (k) k.click(); else innen.close(); } }   // le geste d'Échap de la fenêtre elle-même
+    else if (k) k.click(); else { innen.click(); if (sicht(innen)) doc.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); }
     planen(150);
   }
   function pruefen() {
@@ -58,8 +68,9 @@ export function zurueckTelefonInstallieren({ win = window, doc = document, frage
   // EN CAPTURE, posée avant celles des feuilles et de l'app : une saisie commencée → l'entrée est remise, personne d'autre ne voit ce « Zurück »
   const zurueck = (ev) => {
     if (ev && ev.isTrusted === false) { ruhe = jetzt = stand(); return; }
-    const oben = amTelefon(win) && !frei ? offeneBlaetter(doc).length > 0 && obersteFenster(doc) : null; frei = false;
-    if (frage || (oben && saisie(oben))) {
+    const blaetter = amTelefon(win) && !frei ? offeneBlaetter(doc) : [], letztes = blaetter[blaetter.length - 1], durch = frei; frei = false;
+    const oben = !letztes || letztes.matches(BEHAELT) ? null : letztes.tagName === "DIALOG" ? letztes : obersteFenster(doc);
+    if (frage || (oben ? saisie(oben) : !letztes && amTelefon(win) && !durch && inDerSeite())) {
       ev.stopImmediatePropagation(); try { win.history.pushState(jetzt.state, "", jetzt.ort); } catch { /* refusé : la feuille reste quand même */ }
       if (frage) { const f = frage; frage = null; f(); return; }
       frage = fragen({ verwerfen: () => { frage = null; geaendert.clear(); frei = true; win.history.back(); }, weiter: () => { frage = null; } });
@@ -71,8 +82,10 @@ export function zurueckTelefonInstallieren({ win = window, doc = document, frage
   const vorTipp = () => { ruhe = jetzt = stand(); };
   doc.addEventListener("pointerdown", vorTipp, true); doc.addEventListener("keydown", vorTipp, true);
   doc.addEventListener("focusin", (e) => { const f = e.target; if (f && f.matches && f.matches(FELD) && !start.has(f)) start.set(f, wert(f)); }, true);
-  const getippt = (e) => { const f = e.target; if (f && f.matches && f.matches(FELD) && !nurSuche(f)) geaendert.add(f); };
+  const getippt = (e) => { const f = e.target; if (!f || !f.matches || !f.matches(FELD) || nurSuche(f)) return; if (!start.has(f)) start.set(f, "");   /* un brouillon revenu : écrit sans doigt, le champ était vide */ geaendert.add(f); };
   doc.addEventListener("input", getippt, true); doc.addEventListener("change", getippt, true);
+  // envoyé ou enregistré : le texte de la page n'attend plus personne (la feuille, elle, se ferme d'elle-même)
+  doc.addEventListener("click", (e) => { const k = e.target.closest && e.target.closest("button"); if (k && SENDEN.test(wort(k.textContent)) && !k.closest(FENSTER)) for (const f of geaendert) { const c = karte(f); if (c && c.contains(k)) geaendert.delete(f); } }, true);
   const mo = new win.MutationObserver(() => planen()); mo.observe(doc.body, { childList: true, subtree: true });
   return { pruefen };
 }
