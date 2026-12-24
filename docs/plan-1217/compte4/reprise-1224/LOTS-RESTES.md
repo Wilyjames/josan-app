@@ -69,3 +69,8 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - **479c21d984f** (c4/start-differenz-1224), dans « À poser » : après une mise en ligne, seule la différence est rechargée. Mesure : `scripts/start-differenz-1224/messen.mjs`.
 - RECETTE, monde rempli : écrit en haut de `ECRANS-RECETTE.md`. LN : zéro écart. Une chose à S5 : Startseite au téléphone, une vingtaine de titres repliés.
 - En cours : monde vide. Puis lot 2 du démarrage : sortir de `geteilt` ce que le premier écran n'utilise pas (compte pour un appareil vide).
+
+## 24.12., 18:30
+- **4062e77fdcf** (c4/start-erstes-laden-1224, contient 479c21d984f), dans « À poser » : démarrage sur un appareil vide.
+- RECETTE : monde rempli et monde vide triés, aucun élément perdu. Reste : liens à 390 (`links.mjs`).
+- Reste possible au démarrage : `geteilt` fait toujours 2,0 Mo ; descendre demande de découper App.jsx (chiffres dans docs/schalter/start-differenz-1224.md).
