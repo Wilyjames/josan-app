@@ -162,3 +162,10 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 144 | L'écran de Wily au téléphone (ordre du Chef, 17:15) | refait au bureau et chez le Mitarbeiter, c4/ma-wily-telefon-1224 @ 8c82df28105 |
 | 145 | Le micro disait « Ich höre zu » avant d'écouter ; l'accord disait que la voix part chez un fournisseur | fait, c4/ma-tasten-telefon-1224 @ 1d46a88b613, joué dans l'app avec le vrai moteur |
 | 146 | « Folgen vor der Geste » dans Anträge : réponse coupée, boutons en escalier | fait, même branche |
+| 147 | « Drei Pläne », « Wer an welchem Tag » : quinze fois « Nachweis offen », coupé au hasard | fait, c4/ma-tasten2-telefon-1224 @ 4f85e6e706f |
+| 148 | Kraftstoff : « Belege & Geld », « Verbrauch & Bericht » et « Einstellungen » montraient le même premier écran, l'onglet ouvert était hors du cadre | fait, c4/ma-fenster-telefon-1224 @ 7029245b3e8 |
+| 149 | Kraftstoff, Buchhaltung : « Von D. », « Bis D. », dates illisibles | fait, même branche, 390 et 360 |
+| 150 | Zeiterfassung — Lohn : trois boutons morts, texte collé au bord | fait, même branche : une carte, les phrases disent où cela se fait |
+| 151 | Kompass : « Öffnen » entre le titre et l'explication ; Zahlen-Cockpit : période collée et coupée | fait, même branche |
+| 152 | « Rücklauf der Leistungsnachweise » (JUMEAU-3) : semaines en liste à puces | fait, c4/ma-ln-ruecklauf-telefon-1224 @ 2f4a1f21973 |
+| 153 | Sous-onglets et fenêtres du bureau, chefin : 60 onglets, 8 fenêtres, 390 clair et sombre | relevé fait ; seuls défauts : 148 à 151 |
