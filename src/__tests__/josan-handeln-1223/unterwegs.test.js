@@ -83,4 +83,9 @@ describe("Wily unterwegs", () => {
     expect(kopf("Ein Kollege ist gestürzt, sag schnell dem Teamleiter")).toContain("112"); expect(u("Zug kam ohne Warnung bei uns am Gleis").f.gesten.length + texte(u("Zug kam ohne Warnung bei uns am Gleis")).length).toBeGreaterThan(1); expect(kopf("Zug kam ohne Warnung bei uns am Gleis")).toContain("Geht sofort aus dem Gleis");
     expect(String(kopf("Schreib der Verwaltung: ein Kollege ist gefallen"))).not.toContain("112");
   });
+  it("Z0 : au QM, un Beinahe-Unfall dicté devient une Abweichung", () => {
+    const qm = { drole: "qm", person: { name: "Emil Leitung", maId: "m9" } };
+    expect(u("beinahe unfall rein, Musterstadt Gbf, auto durch die schranke, 14 uhr", { k: qm }).satz).toMatch(/^Erfasse eine Abweichung zu Musterstadt Gbf: Beinahe-Unfall, .*auto durch die schranke, 14 uhr$/iu);
+    expect(JSON.stringify(u("Wie viele Beinaheunfälle gab es im November?", { k: qm }) || "")).not.toMatch(/112|Erfasse/u);
+  });
 });
