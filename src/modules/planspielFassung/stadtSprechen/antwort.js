@@ -59,16 +59,17 @@ export function tunVon(s, f, weg, D1) {
   return { text: weg0 ? `Ja, Ersatz für ${weg0} suchen` : 'Ja, Ersatz suchen', frage: `Such einen Ersatz${fuer} ${wo}`, satz: `Soll ich${fuer} ${wo} einen Ersatz suchen?`, dort: `Soll ich dort einen Ersatz${fuer} suchen?` }
 }
 
-/** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran ; le meilleur Weg. */
+/** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran. Le meilleur Weg vient en deuxième, sous la cause. */
 function karte(s, f, weg, mitTag) {
   const wer = f ? [...new Set(ketteVon(f).map((q) => q.wer).filter(Boolean))] : [], m = f ? [...new Set(L(f.bed).filter((b) => b[2] === 'x' || b[2] === 'w').map((b) => b[0]))] : [], zeit = `${uhr(s.von)}–${uhr(s.bis)} Uhr`
   const kurz = (l, n) => (l.length > n ? `${l.slice(0, n).join(', ')} und ${l.length - n} weitere` : l.join(', '))
   return { name: `${s.bn} · ${mitTag ? `${WT[wt(s.tag)].slice(0, 2)} ${T(s.tag).slice(0, 6)} · ` : ''}${zeit}`, pastille: s.std == null ? '' : std(s.std), zeile: [
     ende(gross(s.grund)),
+    // le Weg juste sous la cause : c'est ce que le lecteur veut savoir d'abord (MA-TELEFON, 24.12.)
+    weg && weg.text ? `Bester Weg: ${ende(weg.text)}` : weg && weg.grund ? weg.grund : '',
     wer.length ? `Daran hängt: ${kurz(wer, 4)}.` : '',
     m.length ? `Es fehlt: ${kurz(m, 3)}.` : '',
     f && f.wer && PN[f.wer] ? `Dran: ${PN[f.wer]}${f.bis ? ` · Frist ${ende(f.bis)}` : '.'}` : '',
-    weg && weg.text ? `Bester Weg: ${ende(weg.text)}` : weg && weg.grund ? weg.grund : '',
   ].filter(Boolean).join('\n') }
 }
 
