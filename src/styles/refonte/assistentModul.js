@@ -102,7 +102,7 @@ export const ASSISTENT_MODUL_CSS = `
 .shell .ja.ja.ja.ja.ja section.jab.jab dl dd{color:var(--tinte)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-anker="assistent.befehl.pruefungen"]{display:flex;flex-direction:column;gap:2px;margin:0;padding:9px 0 0;border-top:1px solid var(--linie-weich);list-style:none;font-size:14px;line-height:21px;color:var(--tx-body)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]{position:relative;padding-left:16px}
-.shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--tx-muted)}
+.shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;color:var(--tx-muted);background:currentColor}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung][data-stand=ok]::before{background:var(--st-ok)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung][data-stand=warn]::before{background:var(--st-warn)}
 .shell .ja.ja.ja.ja.ja section.jab.jab [data-pruefung]:is([data-stand=gefahr],[data-stand=blockiert])::before{background:var(--st-gefahr)}

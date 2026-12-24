@@ -36,8 +36,8 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-was b{font-weight:650;color:var(--tinte)}
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
-.zfg-hinweis{flex:1 1 100%;margin:0;font-size:13px;font-weight:600;color:var(--st-gefahr,inherit)}
-.zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--text-2,inherit);white-space:nowrap}
+.zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
+.zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-md);color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
 .zfg-auf ul{margin:0;padding:0;list-style:none}

@@ -172,7 +172,7 @@ describe("② AN + echte AN : Wily dit d'abord les comptes réels du jour", () =
     const lage = v2LageFuerLeser(STAND(), { heute: HEUTE, leser: L });
     expect(offeneSchichtenHeute(lage, HEUTE)).toBe(2);
     expect(offeneSchichtenHeute({ ...lage, quellen: { ...lage.quellen, Wochenplan: "nicht gelesen" } }, HEUTE)).toBe(null);
-    expect(offeneSchichtenHeute({ ...lage, verdikte: lage.verdikte.map((v) => { const x = { ...v }; delete x.planTeams; delete x.detail; delete x.planZahl; return x; }) }, HEUTE)).toBe(null);
+    expect(offeneSchichtenHeute({ ...lage, verdikte: lage.verdikte.map((v) => { const x = { ...v }; delete x.planTeams; delete x.detail; delete x.planZahl; return x; }) }, HEUTE)).toBe(null);   // planZahl (24.12, JUMEAU-2) : le compte du plan, lu lui aussi
     expect(offeneSchichtenHeute(null, HEUTE)).toBe(null);
     expect(offeneSchichtenHeute(lage, "kein-tag")).toBe(null);
     const voll = { ...STAND(), weeks: [{ ...WEEKS[0], blocks: [BLOCKS[0]] }] }; voll.week = voll.weeks[0];
