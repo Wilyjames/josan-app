@@ -102,6 +102,7 @@ describe("HF 29.11 · lecture MA de plan:week — toutes ses Schichten envoyées
     expect(x).toBe(false);
     const vor = (await db.query("select pg_get_functiondef('public.app_state_b6_woche_sichtbar(text,text)'::regprocedure) d")).rows[0].d;
     await db.exec(__anwenden(() => fs.readFileSync(MIG_DATEI, "utf8"))); await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261129960000_hf_b6bis_woche_gesendet_per_maid.sql"), "utf8")));   // M9 B6bis (29.11) : le rejeu suit la chaîne de la fonction, 901800 puis 960000 (sa dernière définition) (hier : 901800 seul, alors la dernière)
+    await db.exec(__anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261223671000_ma_woche_nur_eine_sicht_1224.sql"), "utf8")));   // SRV2 (24.12) : la dernière de la chaîne, une semaine passée est jugée d'abord
     const nach = (await db.query("select pg_get_functiondef('public.app_state_b6_woche_sichtbar(text,text)'::regprocedure) d")).rows[0].d;
     expect(nach).toBe(vor);
     expect(nach.split("901800 HF").length - 1).toBeGreaterThan(0);
