@@ -35,9 +35,13 @@ describe("réglé", () => {
     const z = (d) => m("ziel_rueckmeldung", { created_at: `${d}T08:00:00Z` }); expect(nurNochAuskunft(z("2026-11-22"), T)).toBe(true); expect(nurNochAuskunft(z("2026-11-23"), T)).toBe(false); expect(nurNochAuskunft(m("antrag_neu", { created_at: "2026-01-01T08:00:00Z" }), T)).toBe(false);
     expect(unbestaetigtVon(m("statistik_daten_unvollstaendig", { text: "[2026-11] Banc: Datenqualität 40 % — 5 Schichten nicht bestätigt — Lohn vorläufig." }))).toEqual({ zahl: 5, baustelle: "Banc" }); expect(unbestaetigtVon(m("statistik_daten_unvollstaendig", { text: "[2026-11] Banc: Datenqualität 40 % — Angaben fehlen." }))).toBe(null);
   });
+  it("24.12 : « entfernt », « geändert », « storniert » und die Antwort gehen mit ihrer Schicht, vorher nicht", () => {
+    for (const typ of ["schicht_entfernt", "schicht_aenderung", "baustelle_storniert", "zuweisung_status"]) for (const [tag, zu] of [[1, true], [2, false], [6, false]])
+      expect(erledigt(m(typ, { prioritaet: "kritisch", ziel: { weekTag: "21.12-27.12.26", tag } }), { tag: "2026-12-23" }), `${typ} ${tag}`).toBe(zu);
+  });
   it("les listes : des sortes connues, à faire, sans doublon", () => {
     const l = [...SCHICHT_VORBEI, ...OHNE_SCHLUSS]; expect(new Set(l).size).toBe(l.length);
-    for (const t of l) { expect(bekannterName(t), t).toBeTruthy(); expect(istAuskunft(t), t).toBe(false); expect(t).not.toMatch(/lohn|unfall|notfall|sicherheit/); }
+    for (const t of l) { expect(bekannterName(t), t).toBeTruthy(); if (OHNE_SCHLUSS.includes(t)) expect(istAuskunft(t), t).toBe(false); /* eine vorbeigegangene Schicht beendet auch eine Auskunft (« Aus Schicht entfernt ») */ expect(t).not.toMatch(/lohn|unfall|notfall|sicherheit/); }
   });
   it("la trace dit l'heure de Berlin et la raison ; un geste d'une personne ou un rangement n'en a pas", () => {
     const z = "2026-12-23T13:27:00Z";

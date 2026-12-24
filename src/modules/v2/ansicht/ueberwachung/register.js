@@ -33,14 +33,14 @@ export const SERVER_JOBS = Object.freeze([
   "tagesbericht-auto-erinnerung-morgen", "tagesbericht-auto-erinnerung-nachmittag", "team-anforderung-auto-erinnern", "unterkunft-fristen-glocken",
   "v2-befund-l2", "v2-ereignisse-r10", "verlauf-archiv-tage", "vernetzung-tick", "waechter-uhr", "waisen-berechnen-stuendlich", "zwilling-kette-woche-mahnen", "zwilling-tag-vorbei",
   // 24.12 : posés en production depuis le 22.12 (avant : une liste à part, pas encore montrée)
-  "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2", "dok-glocken-geregelt", "glocken-rest-geregelt",
+  "abwesenheit-abgleich-server", "josan-wachen", "ketten-medizin-kopie-weg", "netz-wort-memo-fuellen-1222", "planspiel-prognose-datiert", "signale-faelle-zu", "signale-faelle-zu-2",
   "stufe4-server-lauf", "v2-lesejournal-purge", "zuordnung-suchen", "zwilling-fenster-lauf", "zwilling-stau-waechter", "zwilling-vertretung",
   ...Object.keys(SERVER_JOBS_VON_HAND),
 ]);
 
 /** Les jobs des migrations du dépôt PAS ENCORE posées (aujourd'hui : aucun). Nommés ici (registre exact), pas encore montrés : l'écran dirait
  *  « nicht eingeplant » pour un job qui n'existe pas. Après la pose : les passer dans SERVER_JOBS et JOB_NAMEN. */
-export const SERVER_JOBS_NOCH_NICHT = Object.freeze([]);
+export const SERVER_JOBS_NOCH_NICHT = Object.freeze(["dok-glocken-geregelt", "glocken-rest-geregelt"]);   // 24.12 : 20261224006300 und 20261224007100
 
 /** Jobs planifiés seulement si pg_cron existait déjà (juillet) et jamais rattrapés : leur fonction est menée par un autre job
  *  (enquête cron 18.12, docs/plan-1217/v2-cron/enquete-5-emetteurs.md ; banc signale1216/cron-emetteurs-1218). */
