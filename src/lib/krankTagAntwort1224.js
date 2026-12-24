@@ -19,20 +19,32 @@ export const KRANK_TAG_SCHALTER = "lohn:krank_tag_antwort_1224";
 export const krankTagAn = () => lohnEntscheidAn(KRANK_TAG_SCHALTER);
 export const TAG_ANTWORTEN = Object.freeze(["gearbeitet", "frueher_weg"]);
 
+/** La paie compte-t-elle l'heure réelle de cette Schicht ? (Ist freigegeben, ou décompte du Lohn-Manager : la question de la paie elle-même) */
+export const istGiltFuerLohn = (e, ist, tag) => istEinsatz(e, ist, tag).ist === true;
+
+/** UN JOUR (relecture Z4) : `schichten` = les Schichten PAYÉES de ce jour, [{ antwort, istGilt, minuten }]. `weg` : Krank ne compte pas ce jour-là.
+ *  `wartet` : une Schicht « krank gegangen » n'a pas encore son heure réelle, la paie la compterait entière : le jour reste comme sans réponse, l'alerte aussi.
+ *  `null` : les Schichten répondues donnent 0 minute à la paie (décompte à 0) : Krank reste, sinon il ne resterait rien. */
+export function krankTagUrteil(schichten = []) {
+  const mit = schichten.filter((x) => TAG_ANTWORTEN.includes(x.antwort)); if (!mit.length) return { weg: false };
+  if (mit.some((x) => x.antwort === "frueher_weg" && !x.istGilt)) return { weg: false, wartet: true };
+  return mit.some((x) => x.minuten > 0) ? { weg: true } : { weg: false, null: true };
+}
+/** Ce que la paie sait d'une Schicht, pour `krankTagUrteil`. */
+export const krankTagSchicht = (e, antwort, ist, tag) => { const g = istEinsatz(e, ist, tag); return { antwort, istGilt: g.ist === true, minuten: +(g.e && g.e.net) || 0 }; };
+
 /** Les jours du mois où cette personne a travaillé malgré un Krank, réponse donnée ET Schicht payée. `istFuer(e)` : la case Ist de la Schicht.
  *  Une Schicht que la paie ne paie pas (pas confirmée, storniert) ne retire jamais le jour Krank : il ne resterait rien. */
 export function krankTageGearbeitet({ einsaetze = [], name, monat = "", heute = "", istFuer = null } = {}) {
-  const tage = new Set(); if (!krankTagAn()) return tage;
+  const jeTag = new Map(); if (!krankTagAn()) return new Set();
   for (const e of einsaetze || []) {
     if (!e || !gleicherName(e.name, name) || e.lohnZaehltNicht || !(e.wirk || statusWirkung(e.status) || {}).lohn) continue;
     const r = durchfuehrungEintrag(e.weekTag, e.name, e.block, e.tag, e.pi); if (!r || r.st !== "durchgefuehrt" || !TAG_ANTWORTEN.includes(r.tagAntwort)) continue;
     const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue;
     const iso = isoDay(d), ist = istFuer ? istFuer(e) : null;
     if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, ist, d)) continue;
-    if (r.tagAntwort === "frueher_weg" && !istGiltFuerLohn(e, ist, iso)) continue;
-    tage.add(iso);
+    if (!jeTag.has(iso)) jeTag.set(iso, []);
+    jeTag.get(iso).push(krankTagSchicht(e, r.tagAntwort, ist, iso));
   }
-  return tage;
+  return new Set([...jeTag].filter(([, l]) => krankTagUrteil(l).weg).map(([iso]) => iso));
 }
-/** La paie compte-t-elle l'heure réelle de cette Schicht ? (Ist freigegeben, ou décompte du Lohn-Manager : la question de la paie elle-même) */
-export const istGiltFuerLohn = (e, ist, tag) => istEinsatz(e, ist, tag).ist === true;

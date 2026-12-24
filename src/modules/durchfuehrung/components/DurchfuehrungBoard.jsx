@@ -34,7 +34,7 @@ import { useDurchfuehrung } from "../hooks.js";
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js"; import KlaerungFristChip from "../../ln/components/KlaerungFristChip.jsx";   // L3 v2 (C11) : ln:klaerung_frist_1130
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
-import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js"; import KrankAmTag, { krankTagFrage } from "./KrankAmTag.jsx";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
+import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js"; import KrankAmTag, { krankTagFrage } from "./KrankAmTag.jsx"; import { krankTagAn } from "../../../lib/krankTagAntwort1224.js"; import { ZEITBEFUND_QK } from "../../zeitbefund/logic.js"; import { zeitbefundRepository } from "../../zeitbefund/repository.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht,
@@ -97,7 +97,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
   // hook ne s'appellerait pas au même rang à chaque rendu.
-  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
+  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list(), enabled: krankTagAn() }); /* A6 1224 : les décomptes, pour dire ce que la paie compte */ const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
@@ -522,7 +522,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {(befundeDa ? sichtbar : []).map((z) => {
             const m = durchMeta(z.status);
             const offenAusfall = ausfallFuer === zeilenId(z);
-            const krankTag = krankTagFrage(z, { state: df.state, week, antrag: abwesend(z), ist }); const fragt = !!krankTag && !krankTag.antwort && darf && !imAbschluss(z); return (
+            const krankTag = krankTagFrage(z, { state: df.state, week, antrag: abwesend(z), ist, zusatz: zusatzQ.data, liste: df.liste }); const fragt = !!krankTag && !krankTag.antwort && darf && !imAbschluss(z); return (
               <div key={zeilenId(z)} data-anker="df.zeile" data-such-key={dfSchluessel(z)} className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
                 : z.status === "nicht_durchgefuehrt" ? "rot" : "")}>
                 <div className="kf-item-h">

@@ -17,6 +17,8 @@ Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat
 | Ist krank gegangen, Ist-Zeit freigegeben | heures faites | pas payé |
 | Ist krank gegangen, sans Ist-Zeit | comme sans réponse | comme sans réponse |
 
+- Le jour se juge en entier : avec deux Schichten, tant qu'une « Ist krank gegangen » attend son Ist-Zeit, tout reste comme sans réponse.
+- Des Schichten répondues mais décomptées à 0 minute : Krank reste payé.
 - La Krankmeldung n'est jamais réécrite : ses autres jours restent. La Verwaltung reçoit une cloche et juge si elle doit finir plus tôt.
 - Une Schicht que la paie ne paie pas (pas confirmée, annulée) ne retire jamais le jour Krank.
 - Le minimum de 8 heures par jour reste celui d'aujourd'hui, aussi pour qui part malade.
