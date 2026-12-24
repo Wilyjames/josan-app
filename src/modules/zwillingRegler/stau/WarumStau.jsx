@@ -5,6 +5,7 @@ import { tt } from "../../../i18n.js";
 import { Zp, ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpAbschnitt, ZpMeldung, ZpFuss } from "../premium/Teile.jsx";
 import { profilName } from "../etape6/kontrolle.js";
 import { stauAn, stauZeilen, tagBerlin, STAU_PORTEN } from "./stau.js";
+import { ruheAn } from "../../../lib/zwillingRuhe1224.js";   // JUMEAU-3 24.12 (zwilling:ruhe_1224 ; AUS : la carte d'hier) : rien ne bloque → le titre ne demande plus « Warum geht es nicht weiter? »
 
 const ZEIGE = 5;
 function Ursache({ z }) {
@@ -26,6 +27,24 @@ export function WarumStauKarte({ porten = STAU_PORTEN }) {
   if (!d) return <Zp anker="warum-stau"><ZpKarte label={titel}><ZpKopf titel={titel} klein /><ZpLeer titel={tt("Wird geladen …")} neutral /></ZpKarte></Zp>;
   if (!zeilen) return <Zp anker="warum-stau"><ZpKarte label={titel}><ZpKopf titel={titel} klein /><ZpFehler titel="Nicht gelesen" onErneut={lesen} /></ZpKarte></Zp>;
   const ereignisse = Array.isArray(d.ereignisse) ? d.ereignisse : [], ohne = Array.isArray(d.ohne_konto) ? d.ohne_konto : [], stand = tagBerlin(d.stand), rest = zeilen.slice(ZEIGE);
+  if (ruheAn() && !zeilen.length) {   // la question et sa réponse se contredisaient : la réponse devient le titre
+    const frei = tt("Alles geht weiter");
+    return (
+      <Zp anker="warum-stau">
+        <ZpKarte label={frei}>
+          <ZpKopf titel={frei} klein satz={tt("Kein Punkt hängt fest.")} />
+          {fehler ? <ZpMeldung fehler>{tt("Nicht geschlossen. Bitte erneut versuchen.")}</ZpMeldung> : null}
+          {ereignisse.length ? (
+            <ZpAbschnitt titel={tt("Gemeldete Ereignisse")} zahl={ereignisse.length}>
+              <ZpListe>{ereignisse.map((e) => <ZpZeile key={e.id} titel={e.titel} meta={tagBerlin(e.seit) ? `${tt("Offen seit")} ${tagBerlin(e.seit)}` : ""} rechts={<ZpAktion art="sek" disabled={laeuft} onClick={() => schliessen(e.id)}>{tt("Schließen")}</ZpAktion>} />)}</ZpListe>
+            </ZpAbschnitt>
+          ) : null}
+          {ohne.length ? <ZpFuss>{tt("Profile, die niemand benutzt")}: {ohne.map((o) => `${tt(profilName(o.profil))} → ${o.ersatz ? tt(profilName(o.ersatz)) : tt("niemand")}`).join(", ")}.</ZpFuss> : null}
+          {stand ? <ZpFuss>{tt("Stand")} {stand}{d.vorher && tagBerlin(d.vorher.tag) ? ` · ${tagBerlin(d.vorher.tag)}: ${d.vorher.anzahl}` : ""}</ZpFuss> : null}
+        </ZpKarte>
+      </Zp>
+    );
+  }
   return (
     <Zp anker="warum-stau">
       <ZpKarte label={titel}>
