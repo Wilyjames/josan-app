@@ -33,6 +33,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - **ORDRE DU CHEF** : 5bcff9c0115f56bc2553692819b1183ba4f9fd1e | c4/gfcockpit-sichtbar-1224 | Zahlen-Cockpit : la Kette der Stunde, Festgestellt / Prognose, les Einsätze, les Kennzahlen, la Bilanz et les exceptions sont de nouveau ouverts, à leur place ; au téléphone aussi le Mitarbeiter-Dashboard | — | —
 - **ORDRE DU CHEF** : e01ed41bd90a0815ad33edc0746c4333edac0e6c (contient 8a9d5909807) | c4/ma3-tank-material-1224 | Mitarbeiter, Tank et Material : le titre est de nouveau en haut, l'explication reste en bas mais se lit sans toucher | — | aucune clé neuve ; `ma:platz_1223` reste allumée
 - 6e3ecaf69aed314f41454a336630fdb6e647d6e2 | c4/h98-lohn-ausgezahlt-1224 | Rouvrir un mois demande « Wurde dieser Monat schon ausgezahlt? ». Avec Nein, une correction n'est plus retenue deux fois (exemple inventé : clore 3.064,50, rouvrir, reclore 3.028,50, puis Nachtrag de −36 : le mois suivant retient 36,00 € au lieu de 72,00 €) | — | `lohn:schon_ausgezahlt_frage_1224` = an, à allumer avec le lot ; aucun mois déjà fermé n'est recalculé
+- 976dce55d5002292851b7b6fcac11dcf3e5ec95c | c4/wochenplan-zurueck-1224 (contient e23292700f3 et 3f80f62895e) | Wochenplan au bureau : chaque jour des Konflikte et Offene Posten se voit de nouveau dans l'assistant ; Entfernungs-Matrix et Tausch-Anträge sont à leur place d'avant | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
