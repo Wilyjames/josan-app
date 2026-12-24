@@ -42,3 +42,11 @@
 - Train 32 : tête 4d0c1e368fd (c4/zug32-stand-1915), migrations 009400, 009600, 009700 posées test et production ; en route vers le test puis la production depuis 19:55.
 - Train 33 : c4/zug33-stand-1950 @ f5be323d906. Dedans : 708af430855, 9e6135515037, d683d258215, b9584893ae0, cfb31282786, 0ce7ef8a715, b5c0bb2f440, 3694021a392, bfdf7b4de9c, 4354c6fbc7f, df04992dab1, 7fc4163f524, 7e17228612e, d7bb1d1d2c1, f9b1fca45af, 0e2795239f9, f54daa022a9. Attendus : SMART-3 (008800), A5, S1, LOTS-VILLE, K7 (011700), MAQUETTE « Start ». Essais en cours.
 - Numéro de migration suivant : 20261224011800.
+
+## 20:30 — état des trains (COORD)
+
+- **Train 32 : en production** depuis 20:14 (e8c8bf4bade), 6 clés allumées en production.
+- **Train 33 : FIGÉ** à la tête de `c4/zug33-stand-1950`. Il contient en plus : JUMEAU-3 d9278081ecf, MA-TELEFON ee7addf63e2, S1 d279cf0b4bf, Z1 8feb57a0bbc (010900, posée sur le test), SMART-2 28c7c38bd19, K7 3d66e08e461. Plus rien n'y entre, il part dès que ses essais sont verts.
+- **Train 34 : ouvert.** Dedans, dans cet ordre : MA-1 6d75e8cfc7c · S2 e9135009964 · Z0 a8af331602f · FONCTIONS-1 bbf6ce9f715 · A4 a3a8ab88426 (011300) · CSS-BUERO dde2bdac094 · MA-TELEFON d07e34bfc02 · JUMEAU-3 81055a5ffb9 (012900) · A6 daf6bb49017 · Z2 règles · LOTS-RESTES « App.jsx en morceaux » · MAQUETTE « Start ». Base des lots neufs : `c4/zug33-stand-1950`.
+- Le Chef change lui-même le modèle des fenêtres. COORD n'ouvre et n'archive aucune fenêtre (corrige UEBERNAHME-OPUS-1224.md).
+- **Réponses.** Z0 : « Mach die letzte Stufe vom Zwilling rückgängig » : non, un niveau ne change pas par une phrase de Wily, il ouvre l'écran des niveaux ; phrases 4 et 9 : oui. JUMEAU-3 : « Ersatz über die Ersatzkette einplanen » est livré (SMART-3 43b675e3d5e, dans le 33), ne l'écris pas. SMART-2 : « An Einsatzleitung geben » (mot de MA-TELEFON). A6 : le 403 sur planspiel_qm_woche_lesen pour la Verwaltung va à LOTS-VILLE.
