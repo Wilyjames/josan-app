@@ -86,3 +86,13 @@ Pour toutes les fenêtres : un lot est « prêt » seulement quand (1) ses essai
 ## 24.12. · 17:35 · la Statistik
 « As-tu fait un audit statistique? Est-ce que tu as vérifié que tous les coûts réels remontent réellement aux statistiques, dans le module statistique? Est-ce que ça a déjà été fait, comme je l'ai demandé? »
 Z2 : une ligne par source de coût, preuve au banc, réparation, puis lecture en production. FONCTIONS-1 : la contre-épreuve depuis l'écran.
+
+## 24.12., 18:24 (mot pour mot)
+« s il ya les chose a trancher tu tranche selon tn vorschlag en respectant justemes limites..pas de regles de prudence , pas de regle de plafonement »
+
+Tranché par COORD sur cet ordre :
+1. Voix : « Wily » se dit « Willi », voix d'homme Thorsten.
+2. Mention légale du Tagesbericht (Art. 13) : le texte 5 reste mot pour mot ; le nom « Wily » y entre avec le prochain changement de ce texte (sinon tout le monde doit confirmer de nouveau pour un seul mot).
+3. Statistik, retenues sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) : coût net, comme le Chef l'a décidé pour le Kraftstoff ; brut et retenue restent lisibles.
+4. Statistik, part de l'employeur : le taux légal en vigueur est la valeur de départ du champ, marquée « gesetzlicher Satz, ohne Umlagen und Berufsgenossenschaft », changeable. Aucun salaire ne change.
+Pas tranché, parce que c'est une limite du Chef (« Ne touche ni … aux droits ») : a50d3eeb1c0/004100, e3a244494f6/001700, e2158bba1a0, 003400, les sept phrases de Z0, les prix du Mietmaterial pour le Statistiker.
