@@ -513,10 +513,10 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
-      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
       <NachfassUrlaub profil={profil} antraege={antraege} />
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       {qmInfoAn() ? <QmTafel welt={welt} profil={profil} /> : null}{/* ganz unten, zu (GanzUnten) */}
     </div>
   );

@@ -19,3 +19,13 @@
   .rf-lohn-monat-alt :is(td, th) { padding-inline: 0.4em; }
   .rf-lohn-monat-alt :is(td, th):first-child { width: 34%; }
 }
+
+/* A5 (24.12.2026) — « remets les écrans » : le Prüfassistent est de nouveau entier. Ce qui y a été ajouté depuis (la question à Josan,
+   les gestes, « Welche? », la liste « Kommt wieder ») se range à côté, pour que le tableau du mois reste proche, comme avant. */
+@media screen and (min-width: 1024px) {
+  .lohn-pruef :is(.psp-geste, .psp-frage) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); }
+  .lohn-pruef .psp-frage > .psp-feld { flex: 1 1 24rem; }
+  .lohn-pruef .psp-mehr:not([open]) { width: auto; }
+  .lohn-pruef :is(.psp-geste, .psp-frage) > :is(details[open], .psp-satz, .psp-antwort) { flex: 1 1 100%; }
+  .lohn-pruef .pa-gedaechtnis .kf-liste { max-height: 11rem; }
+}
