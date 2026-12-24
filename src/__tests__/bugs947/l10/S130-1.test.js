@@ -47,7 +47,7 @@ describe("S130-1 · le constat porte son axe", () => {
   });
 
   it("un constat NON systematique porte aussi son axe", () => {
-    const peu = [zeile(ACHSE.KILOMETER, 20), zeile(ACHSE.KILOMETER, 21)];
+    const peu = [20, 21].map((p) => ({ ref: { baustelle: "Baustelle Nord" }, achsen: { [ACHSE.KILOMETER]: { prozent: p, vergleichbar: false, lage: LAGE.GEMESSEN } } }));   // aucune mesure comparable (24.12 : deux suffiraient)
     const [b] = systematischeFehler(peu, { achse: ACHSE.KILOMETER });
     expect(b.systematisch).toBe(false);
     expect(b.grund).toBe("zu_wenige_proben");

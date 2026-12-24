@@ -107,7 +107,8 @@ export default function LexofficeVorschauBlatt({ zeile, name = "", person = "", 
             {feld("datum", "Belegdatum",
               <DatumFeld value={f.datum} disabled={busy} onChange={(e) => setze("datum", e.target.value)} />, datumAnzeige(o.datum))}
             {feld("leistung_datum", "Leistungsdatum",
-              <DatumFeld value={f.leistung_datum} disabled={busy} onChange={(e) => setze("leistung_datum", e.target.value)} />, tt("nicht angegeben"))}
+              <><DatumFeld value={f.leistung_datum} disabled={busy} onChange={(e) => setze("leistung_datum", e.target.value)} />
+                {f.leistung_datum && <span className="glv-klein">{tt("Geht in die Bemerkung: Lexoffice nimmt bei Eingangsbelegen kein eigenes Leistungsdatum an.")}</span>}</>, tt("nicht angegeben"))}
             {feld("faellig", "Fälligkeit (optional)",
               <DatumFeld value={f.faellig} disabled={busy} onChange={(e) => setze("faellig", e.target.value)} />, tt("nicht angegeben"))}
             {feld("brutto", "Bruttobetrag (€)",

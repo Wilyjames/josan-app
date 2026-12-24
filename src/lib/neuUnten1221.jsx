@@ -33,6 +33,10 @@ export const OBEN_NEU = [
   A("stammdaten.planung_nach_vertrag"),                          // Stammdaten : réglage ajouté par clé
 ];
 
+/** 24.12.2026 (Chef : « tu me les remets ») — ajouté par une clé, mais c'est le travail de la page : reste à sa place d'avant, en haut.
+ *  Anträge : « … Tauschantrag wartet auf die Entscheidung », avec ce qui empêche. */
+export const GESTE_OBEN = ["zwilling.antr"];
+
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
  *  « en colonne » seulement pour un conteneur relevé en `block` (les autres sont déjà flex : seul `order` est posé). */
@@ -48,8 +52,8 @@ export const INNEN = [
 const JOSAN_ENDE = A("josan-band-ende");
 
 /** Lage (lage.schirm) : Gruß et Leitstand (ordre du Chef) en tête ; origine ; ajouts ; Josan / Lage V2 / Zähler / Stamm ;
- *  « Mehr » en dernier. */
-const L = '[data-anker="lage.schirm"]'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
+ *  « Mehr » en dernier. lage.rest : le bas de la même page sous josan:zwilling_eins_1223, avec le même ordre. */
+const L = ':is([data-anker="lage.schirm"],[data-anker="lage.rest"])'.repeat(2);   // doublée : passe devant css:v2_lage_desktop_ordre_1221 (posée plus loin)
 const LAGE_ORIGIN = A("lage.kopf", "entlasten.gruss", "zwilling.leitstand", "start.aufgaben", "start.mehr");
 
 export function neuUntenCss() {
@@ -57,6 +61,7 @@ export function neuUntenCss() {
   z.push(`${C}{display:flex;flex-direction:column}`);
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
+  z.push(`${C}>${A(...GESTE_OBEN)}{order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);
@@ -69,6 +74,7 @@ export function neuUntenCss() {
   z.push(`${L}>:not(style,${LAGE_ORIGIN},.sx-raster){order:1}`);
   z.push(`${L}>:is(${A("lage.heute.buero", "v2.lage.voll", "v2.lage.tafel", "v2.stammqualitaet")}){order:2}`);
   z.push(`${L}>${A("start.mehr")}{order:3}`);
+  z.push(`${A("lage.rest").repeat(2)}>.sx-raster{order:-2}`);   // le bas de la Lage (24.12) : la Kette est déjà au-dessus, le travail du jour vient d'abord
   return z.join("\n");
 }
 

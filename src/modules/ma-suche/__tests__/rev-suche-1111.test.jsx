@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 const effekte = [];
 vi.mock("react", async (orig) => {
   const r = await orig();
-  return { ...r, useEffect: (f) => { effekte.push(f); }, useRef: (v) => ({ current: v }), useState: (v) => [globalThis.__zustand && v !== null && typeof v === "object" ? { ...v, ...globalThis.__zustand.sel } : globalThis.__zustand && v === "" ? globalThis.__zustand.q : v, () => {}], useMemo: (f) => f() };
+  return { ...r, useEffect: (f) => { effekte.push(f); }, useRef: (v) => ({ current: v }), useState: (v) => [globalThis.__zustand && v !== null && typeof v === "object" ? { ...v, ...globalThis.__zustand.sel } : globalThis.__zustand && v === "" ? globalThis.__zustand.q : v, () => {}], useMemo: (f) => f(), useSyncExternalStore: (_ab, lesen) => lesen() };
 });
 vi.mock("../../material/hooks.js", () => ({ useMaterial: () => ({ inventar: [], bewegungen: [], laedt: false }) }));
 

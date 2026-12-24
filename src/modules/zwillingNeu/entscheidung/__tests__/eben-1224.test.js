@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ebenEntschieden } from "../modell.js";
+import { ebenEntschieden, entschieden } from "../modell.js";
 import { stadtWahlen } from "../../../planspielFassung/direkt/entschieden.js";
 describe("eben entschieden, die Liste ist noch vom Stand davor", () => {
   const offen = [{ id: "a", titel: "Nordhafen: Tom Beispiel kann morgen nicht kommen", person: "Tom Beispiel" }, { id: "b", titel: "Nordhafen: Fahrzeug fehlt", person: "" }];
@@ -16,4 +16,10 @@ it("ein Schritt zurück, einer bleibt: nicht mehr « übernommen »", () => {
   expect(stadtWahlen([an], les, { jetzt })[0]).toMatchObject({ stand: "übernommen", zurueck: null });
   expect(stadtWahlen([an, zu("teilweise")], les, { jetzt })[0]).toMatchObject({ stand: "zum Teil zurückgenommen", zurueck: null });
   expect(stadtWahlen([an, zu("zurueck")], les, { jetzt })[0].zurueck).toBeTruthy();
+});
+it("nach einer Panne fertig gemacht, von wem auch immer: die Zeile davor sagt nicht mehr „Offen: Plan senden“", () => {
+  const halb = { id: "1", um: "2030-01-09T09:00:00Z", titel: "Nordhafen: die Person springt ein", stand: "nur teilweise", offen: "2 von 3 Schritten gemacht. Offen: Plan senden." }, ganz = { id: "2", um: "2030-01-09T09:10:00Z", titel: halb.titel, stand: "übernommen", offen: "" };
+  const noch = (l) => entschieden({ wahlen: l }).find((x) => x.id === "1").noch;
+  expect(noch([ganz, halb])).toBe("Der Rest ist danach erledigt worden."); expect(noch([halb])).toContain("Offen: Plan senden");
+  for (const x of [{ um: "2030-01-09T08:00:00Z" }, { titel: "Nordhafen: anderer Weg" }, { zurueck: { um: "2030-01-09T09:20:00Z" } }]) expect(noch([{ ...ganz, ...x }, halb])).toContain("Offen: Plan senden");
 });

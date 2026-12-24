@@ -246,6 +246,19 @@ describe("S3-K ③ la chaîne rejouée deux fois produit UN de chaque", () => {
     return r1;
   }
 
+  it("A1 24.12 : « Muss der Kunde informiert werden? » — sans réponse l'étape reste bloquée ; « Nein » la tranche, sans tâche ; elle se retire", async () => {
+    await oeffnen(); await vierSchritte(); await K.freigeben({ ketteId: ID, schritte: ["kundeninformation"] });
+    const { kundenregelGeprueft, ...ohne } = LAGE; void kundenregelGeprueft;
+    const w = await wocheLesen(), los = (x) => K.schrittAusfuehren({ ketteId: ID, schritt: "kundeninformation", woche: w, ...ohne, ...x });
+    expect((await los({})).refus.code).toBe("vorbedingung_offen");
+    const { todoRepository } = await import("../../../modules/todo/repository.js");
+    const vorher = (await todoRepository.uebersicht()).todos.length, r = await los({ kundenregelGeprueft: true, kundeNein: true });
+    expect(r.art).toBe("erledigt"); expect(r.ergebnis.entscheidung).toBe("nicht_noetig"); expect((await todoRepository.uebersicht()).todos.length).toBe(vorher);
+    const d = await K.dossierStand({ ketteId: ID }); expect(d.beobachtet.kunde_entschieden).toBe(true); expect(d.abschluss.offen).not.toContain("kundeninformation");
+    expect((await K.schrittZurueckziehen({ ketteId: ID, schritt: "kundeninformation", grund: "doch informieren" })).refus).toBeUndefined();
+    expect((await K.dossierStand({ ketteId: ID })).abschluss.offen).toContain("kundeninformation");
+  });
+
   it("un remplacement, une demande de confirmation, un message, une tâche", async () => {
     await oeffnen();
     const r1 = await vierSchritte();

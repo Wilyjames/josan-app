@@ -5,7 +5,7 @@ import { DROLE_LABEL } from "../../../../lib/roles.js";
 import * as Z from "../../../zwillingZustand/zustand.js";
 import { entscheidungen, regelVon } from "../../../../lib/entscheidungen.js";
 import { serverTyp } from "../../../verwaltung/medizinUrteil.js";
-import { fuerAlle, medizinTyp, nameFuer } from "../nachweisName.js";
+import { fuerAlle, medizinFeld, medizinTyp, nameFuer } from "../nachweisName.js";
 import { wasLiegtBei } from "../liste.js";
 
 const ARZT = "Bahnarzt-Untersuchung", TARN = "Nachweis Stufe Zwei", SCHEIN = "Prüfungsschein 100 SI";   // TARN : ein harmloser Name, die Kategorie sagt « medizinisch »
@@ -39,4 +39,16 @@ describe("der Name eines Nachweises", () => {
     for (const kategorie of ["medizinisch", "", null, "  ", "schein"]) expect(medizinTyp([{ id: "t", name: "N", kategorie }], "t", "")).toBe(serverTyp({ id: "t", kategorie })); expect(medizinTyp([], "t", "N")).toBe(false);
     expect(nameFuer("qm", { regel: "tausch_offen", daten: { objekte: [ARZT] } }).daten.objekte).toEqual([ARZT]);
   });
+});
+
+// ABNAHME-3 und COORD4, 24.12 : ein Typ, den die Stammdaten nicht kennen, behält auch einen harmlosen Namen nicht ; sein Datum bleibt.
+describe("ein unbekannter Dokumenttyp", () => {
+  const fakt = (mehr) => ({ id: "x", regel: "nachweis_laeuft_ab", frist: "2026-12-30", daten: { person: "Jo Probe", objekte: ["SiPo-Schein", "Jo Probe"] }, ...mehr });
+  it("heißt für alle « Dokument », mit Datum ; wer das Recht hat, liest den Namen seines eigenen Postens", () => {
+    const f = fuerAlle(fakt(medizinFeld([], "weg", "SiPo-Schein")));
+    expect(f).toMatchObject({ frist: "2026-12-30", daten: { objekte: ["Dokument", "Jo Probe"] } }); expect(f.typUnbekannt).toBeUndefined();
+    expect(nameFuer("einsatzleiter", f, null)).toBe(f);
+    expect(nameFuer("chefin", f, new Map([["x", fakt()]])).daten.objekte).toContain("SiPo-Schein");
+  });
+  it("ein bekannter harmloser Typ behält seinen Namen", () => expect(fuerAlle(fakt(medizinFeld([{ id: "t", name: "SiPo-Schein", kategorie: "qualifikation" }], "t", "x"))).daten.objekte).toContain("SiPo-Schein"));
 });

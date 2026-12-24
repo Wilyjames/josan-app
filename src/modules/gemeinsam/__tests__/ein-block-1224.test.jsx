@@ -28,6 +28,10 @@ describe("Was die Zeile sagt", () => {
     // des cas, pas des lignes (Wortlaut 294, COORD4 24.12) : une Baustelle avec six semaines sans facture fait six cas
     expect(kopfZeile([{ ...KARTE, zahl: 1, faelle: 6 }]).titel).toBe("Hier wartet: 1 Zeile · 6 Fälle");
     expect(kopfZeile([{ art: "faelle", faelle: [{ id: "a", regel: "r", n: 1, faelle: 7, text: "x" }] }, { ...KARTE, zahl: 2 }]).titel).toBe("Hier wartet: 3 Zeilen · 9 Fälle");
+    const ln = { ...KARTE, zahl: 9, faelle: 17, menue: [{ n: 7, dazu: ["Nachweise zu entscheiden", "ohne Rechnung"] }] };   // COORD4, 24.12 : la pastille dit 7, le bloc 17
+    expect(kopfZeile([ln], [], 7).text).toMatch(/^7 Fälle wie im Menü · 10 weitere: Nachweise zu entscheiden, ohne Rechnung · Zuerst: /);
+    for (const m of [17, null, 6]) expect(kopfZeile([ln], [], m).text).toMatch(/^Zuerst: /);   // égaux, pas lus, ou une autre source : rien d'inventé
+    expect(kopfZeile([{ art: "mehr", rang: 2, titel: "Plan / Ist" }, { art: "mehr", rang: 1, titel: "Entfernungs-Matrix" }])).toEqual({ zahl: 0, titel: "Mehr zu dieser Seite", text: "Entfernungs-Matrix · Plan / Ist" });
   });
   it("die Zeile nennt, was die offene Liste zuerst zeigt : das Rote, auch wenn es hinten kommt (K7, 24.12.)", () => {
     const band = { art: "faelle", faelle: [fall({ regel: "rechnung_fehlt", id: "rechnung_fehlt:a", text: "Rechnung zur Woche fehlt" }), fall({ regel: "ausfall", id: "x:1", schwere: "rot", text: "Schicht ohne Besetzung" })] };

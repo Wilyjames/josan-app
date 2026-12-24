@@ -11,12 +11,12 @@ const SD = { mitarbeiter: [...N, "P-Dora Muster"].map((name, i) => ({ id: "m" + 
   kunden: [{ name: "P-Infrago", lnwTyp: "infrago", vorlageVersion: "erfunden" }] };
 const PROJEKT = { id: "p-of1", name: "P-Projekt Büro", anrs: ["A-9001"], ln_modus: "infrago_buero" };
 /** Le plan : l'heure vit au Kasten. Le lundi, la personne 0 a son propre Kasten (`zeit0`), les autres 00:00–08:00 ; `mehr` : un Kasten de plus, la nuit. */
-function plan({ zeit0 = "", mehr = "", stand = null, namen = N } = {}) {
+function plan({ zeit0 = "", mehr = "", mehrLeute = ["P-Dora Muster"], stand = null, namen = N } = {}) {
   const kasten = (sid, tage, leute) => { const b = emptyBlock(); b.titles = Array(7).fill("P-Baustelle Muster");
     for (const [d, uhrzeit] of Object.entries(tage)) b.days[d] = { ...b.days[d], uhrzeit, kunde: "P-Infrago", anr: "A-9001", sid: sid + d, ...(stand ? { stand: { von: "P-Dispo", am: stand } } : {}) };
     b.pers = leute.map((name) => ({ perDay: Array(7).fill(null).map((_, d) => (tage[d] === undefined ? {} : { funktion: "130 SIPO", gemeldet: name })) })); return b; };
   return [{ tag: "15.06-21.06.26", monday: "2026-06-15", blocks: [kasten("a-", { 0: zeit0 }, namen.slice(0, 1)), kasten("b-", { 0: "00:00-08:00" }, namen.slice(1)), kasten("c-", { 1: "06:00-14:30" }, namen),
-    ...(mehr ? [kasten("n-", { 0: mehr }, ["P-Dora Muster"])] : [])] }];
+    ...(mehr ? [kasten("n-", { 0: mehr }, mehrLeute)] : [])] }];
 }
 beforeEach(() => {
   const tisch = new Map();
@@ -108,6 +108,19 @@ describe("« Plan seither geändert » : la personne choisit", () => {
     expect(v.tabellen.blatt1.map((r) => r.nr)).toEqual(e.tabellen.blatt1.map((r) => r.nr)); expect(P.planGeaendert(P.planAbgleich(v, e))).toBe(false);
     await P.planGeste(A, id, "zurueck", P.planAbgleich(v, e).genommen[0], { von: "P-LN" }); expect(inhalt(await lies())).toEqual(inhalt(d));
     expect(fassungUeberholt(d, plan(o), SD, { jetzt: Date.now() + 9000 })).toBeTruthy();   // sans choix, la porte de signature existante garde son mot
+  }, 60000);
+  it("la Schicht de plus compte comme couverte dès que sa ligne est au LN, et redevient manquante quand la dernière est rendue", async () => {
+    const { A, P, id, lies, entwurf } = await geboren({ zeit0: "00:00-08:00" }); const { abgeleiteteLnIndex, abgeleiteterLn } = await import("../abgeleitet.js");
+    const d = await lies(), o = { zeit0: "00:00-08:00", mehr: "20:00-06:00", mehrLeute: ["P-Dora Muster", "P-Eva Muster"] }, e = entwurf(o, d), gedeckt = async (s) => !!abgeleiteterLn(abgeleiteteLnIndex(await A.liste()), s);
+    expect([d.sids.slice().sort(), await gedeckt("n-0")]).toEqual([["a-0", "b-0", "c-1"], false]);
+    const nimm = async () => P.planGeste(A, id, "zeile", P.planAbgleich(await lies(), e).neu[0], { von: "P-LN", entwurf: e }), gib = async () => P.planGeste(A, id, "zurueck", P.planAbgleich(await lies(), e).genommen[0], { von: "P-LN" });
+    await nimm(); expect(await gedeckt("n-0")).toBe(true); await nimm(); expect((await lies()).sids.filter((s) => s === "n-0")).toHaveLength(1);
+    await gib(); expect(await gedeckt("n-0")).toBe(true); await gib(); expect(await gedeckt("n-0")).toBe(false); expect((await lies()).sids).toEqual(d.sids);
+  }, 60000);
+  it("une personne de plus dans une Schicht du LN : ses Schichten ne bougent pas, ni à la prise ni au retour", async () => {
+    const { A, P, id, lies, entwurf } = await geboren({ zeit0: "00:00-08:00", namen: N.slice(0, 2) }), d = await lies(), e = entwurf({ zeit0: "00:00-08:00" }, d);
+    await P.planGeste(A, id, "zeile", P.planAbgleich(d, e).neu[0], { von: "P-LN", entwurf: e }); expect((await lies()).sids).toEqual(d.sids);
+    await P.planGeste(A, id, "zurueck", P.planAbgleich(await lies(), e).genommen[0], { von: "P-LN" }); expect((await lies()).sids).toEqual(d.sids);
   }, 60000);
   it("une personne retirée du plan : dite, la ligne reste", async () => {
     const { P, lies, entwurf } = await geboren({ zeit0: "00:00-08:00" }); const d = await lies();
