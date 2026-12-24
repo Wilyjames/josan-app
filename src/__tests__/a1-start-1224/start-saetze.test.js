@@ -1,5 +1,6 @@
+import { titelMitFunktion } from "../../modules/v2/anschluss/signaleWorte1224.js"; import { satzKlar } from "../../modules/v2/ansicht/lage/fehltWort1224.js";
 // A1 (24.12.2026) — la page de démarrage, phrase par phrase : ce qui était faux ou flou. DONNÉES INVENTÉES.
-import { it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import { fehltText, fehltTat, fehltTitel, fehltZiel } from "../../modules/v2/ansicht/lage/fehltWort1224.js";
 import { ortKurz, eskalationenBuendeln } from "../../modules/v2/anschluss/signaleWorte1224.js";
 import { sollKaskade } from "../../modules/zwillingRegler/q5t7/tempo.js";
@@ -39,4 +40,15 @@ it("un compte sans nom se dit par son profil", () => {
   expect(traegerName({ art: "person", name: "Ohne Namen", profil: "fuhrpark" })).toBe("Konto Fuhrpark (ohne Namen)");
   expect(traegerName({ art: "person", name: "Anna Beispiel", profil: "fuhrpark" })).toBe("Anna Beispiel");
   expect(vertretungText({ vertretung: { art: "person", name: "Anna Beispiel", profil: "fuhrpark" } })).toBe("Anna Beispiel (Fuhrpark) ist heute da und als Vertretung eingetragen.");
+});
+describe("lot 3 : les dernières phrases floues", () => {
+  it("une Funktion sans personne dit laquelle ; inconnue : sans inventer de nom", () => {
+    const u = (x) => ({ typ: "verantwortlich_fehlt", ereignis: `ereignis:verantwortlich_fehlt:funktion:funktion|${x}` });
+    expect(titelMitFunktion(u("einsatzleitung"), "Funktion ungedeckt")).toBe("Niemand macht „Einsatzleitung“");
+    expect(titelMitFunktion(u("xyz"), "Funktion ungedeckt")).toBe("Eine Funktion hat niemanden");
+    expect(titelMitFunktion({ typ: "panne" }, "Panne am Fahrzeug")).toBe("Panne am Fahrzeug");
+  });
+  it("le verdict se lit : la Funktion nommée comme telle, la personne qui n'a pas dit oui", () => {
+    expect(satzKlar("Team besetzbar, aber noch zu bestätigen: Anna Beispiel (100: Verfügbarkeit nicht erklärt).")).toBe("Team besetzbar, aber noch zu bestätigen: Anna Beispiel (Funktion 100: hat noch nicht zugesagt).");
+  });
 });
