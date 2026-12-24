@@ -98,3 +98,15 @@ ABNAHME-2 : BON sur c2126a22656. Les deux doigts ont été joués ensuite dans l
 **Reste :** « Welche Rechnungen sind offen? » n'a pas le même sens chez Statistiker et Geschäftsführung.
 
 Images : `s1-ersetzen-unbekannt-360.jpg`, `s1-mein-material-360.jpg`.
+
+## 8. Les factures : un mot, un nombre : sha b9d966188d4 (un commit sur 9550e349057)
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Rechnungen sind offen? | Geschäftsführung : 3 pas payées. Statistiker : 1 chantier sans facture. LN-Management : 74 | 3 pas payées, dont 1 en retard, chez Geschäftsführung, Statistiker, LN-Management, QM et Teamleiter |
+| Welche Rechnungen sind überfällig? | « nicht gelesen » chez Statistiker, LN-Management et QM | 1, avec le nombre de jours, chez les mêmes profils |
+| Welche Baustellen haben noch keine Rechnung? | 3, 1 ou 74 selon le profil, avec les mêmes mots | deux nombres, deux phrases : 3 chantiers sans aucune facture ; 74 semaines sans facture, sur 6 chantiers |
+
+- Le Statistiker ne voit que la semaine en cours pour les factures manquantes. La réponse le dit et renvoie au LN-Management.
+- « Offen » compte avec la règle de la maison Finanzen (`rechnungObjekt`), la même que la ville. Aucun montant.
+- Ces trois questions n'attendent plus la lecture de la ville : Josan lit directement le Rechnungsausgang.
+- **Tests :** 3319 verts, 6 sautés, en UTC et à Berlin ; même fichier rouge que plus haut (navigateur absent). Dans l'app montée : 86 réponses de Geschäftsführung sur 87 identiques, la 87e est celle des factures ouvertes, voulue. **Pas joué :** suite entière.
