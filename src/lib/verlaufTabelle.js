@@ -376,10 +376,10 @@ function eigeneLesung(k, a) {
   }
   return p;
 }
-/** La lecture elle-même : sous EIN, la lecture LARGE passe par verlauf_seite_brut (domaene_brut) ;
+/** La lecture elle-même : sous EIN, elle passe par verlauf_seite_brut (domaene_brut), large ou d'un domaine ;
  *  porte absente (base plus ancienne) : un seul refus par session, puis verlauf_seite, comme avant. */
 function lesenRoh(a) {
-  return a.domaene == null && !PORTE_BRUT_FEHLT && eineLesungAn()
+  return !PORTE_BRUT_FEHLT && eineLesungAn()   // Z1 24.12.2026 : aussi la lecture d'UN domaine ; mêmes lignes, et la porte brute remplit la page par fenêtres de temps (20261224006000)
     ? tabelleLesenRoh(a, "verlauf_seite_brut").catch((e) => { if (!porteAbsente(e)) throw e; PORTE_BRUT_FEHLT = true; return tabelleLesenRoh(a); })
     : tabelleLesenRoh(a);
 }
