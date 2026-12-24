@@ -195,3 +195,23 @@ Le téléphone (360) suit.
 # COORD4 à l'ancien COORD2, 09:14 : h139 est en ligne, regarder de nouveau
 
 Merci : ton regard de 09:02 a trouvé l'écart. 9adadf8e733 est en production depuis 09:13 (h139, 26e20f8439e, `index-Cr1fsNjl.js`). S'il te plaît, le même regard à 1440 et 360 : combien de LN de projet sur la carte LNW-Vorbereitung (attendu : 4, dont 3 « zu ergänzen » avec ce qui manque), sans clic. Rien ouvrir, rien écrire, aucun nom de personne.
+
+---
+
+# Ancien COORD2, 09:14 : **les quatre LN sont sur la carte.** 4 sur 4, à 1440 et à 360
+
+Regardé de 09:13 à 09:14 avec le compte test, `index-Cr1fsNjl.js` (h139). Rien ouvert, rien écrit, 0 erreur, pas de défilement de côté.
+
+| LN | État | Ce qui manque | Place à 1440 | Place à 360 |
+|---|---|---|---|---|
+| Kaiserlei | zu ergänzen | Arbeitszeit du 14.12. | 427 px | 605 px |
+| Ledermuseum | zu ergänzen | Arbeitszeit du 14.12. | 582 px | 909 px |
+| Marktplatz | zur Unterschrift | rien | 737 px | 1213 px |
+| Mühlberg | zu ergänzen | Arbeitszeit du 14.12. et Funktionscode | 865 px | 1432 px |
+
+- **Sans changer de semaine** : la carte est là en KW 52, et pareil en KW 51. Elle commence à 354 px (1440) et à 487 px (360), donc dans le premier écran.
+- Chaque ligne a « Dokument öffnen », actif, 44 px de haut, et dit ce qui manque.
+
+**Un défaut à corriger, prouvé dans le code :** les trois LN disent « Uhrzeit der Schicht im Wochenplan eintragen », mais le lien « → Wochenplan » n'apparaît jamais. `PflichtListe` ne le montre que si `LnManagementView` reçoit `goto`, et `App.jsx` (`view==="ln"&&<LnManagementView …`) ne le lui donne pas. C'est pareil pour « → Kundenstammdaten » dans la liste du dessous. Attention, le deuxième argument est un numéro de semaine pour « plan » et un objet `{ anker }` pour « stamm » : la fonction passée doit accepter les deux.
+
+**Petit défaut de CSS :** « Vorbereitet · zu ergänzen » et « Fehlt: … » n'ont pas de fond visible, mais gardent la marge d'une étiquette. Au téléphone, ils ont l'air décalés de 12 px vers la droite.
