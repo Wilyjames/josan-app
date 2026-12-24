@@ -1,0 +1,2 @@
+{const p=Z.L.page; const l=p.locator('[data-anker="ze-zeile"]').filter({hasText:/Linus/i}); for(let n=0;n<await l.count();n++){const wo=await l.nth(n).evaluate(e=>{let k=e;while(k&&k.dataset?.anker!=="ze-kasten")k=k.parentElement;return (k?.innerText||"").slice(0,10);}); if(wo!=="17.11.2026")continue; log(wo,await Z.eins(l.nth(n).locator('[data-anker="ze-abr"]'),360,"C")); break;} log((await Z.zaehl()).filter(x=>x.minuten!==540).map(x=>[x.tag,x.name,x.minuten]));}
+let t=await Z.monat(); log("[7a 17.11. auf 6 h]\n"+Z.diff(Z.letzte,t)); Z.letzte=t;

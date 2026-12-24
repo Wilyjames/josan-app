@@ -1,0 +1,5 @@
+Z.L=await Z.auf("lohn"); const s=Z.L,p=s.page,A='[data-anker="abn.lohn-stunden"] '; Z.A=A; log(await Z.blatt(s)); log(await Z.k(s,'[data-geste="lohn-stunden-auf"]')); await p.waitForTimeout(1500);
+for (const g of [/Musterstadt/, /Beispielhausen/]) { await p.locator(A + ".abn-std-kopf").filter({ hasText: g }).locator("input[type=checkbox]").click(); await p.waitForTimeout(400); }
+await Z.k(s,A+".abn-std-kat button",null,1); await p.locator(A+"textarea").first().fill("Übung: Kunde brauchte zwei Stunden länger"); await p.waitForTimeout(400); log(await Z.k(s,'[data-geste="lohn-stunden-abrechnen"]')); for(let i=0;i<60;i++){await p.waitForTimeout(1500);const t=await Z.t(s,A.trim());if(/Schichten? abgerechnet|nicht:/.test(t))break;} await p.waitForTimeout(6000);
+const a=await Z.zaehl(); log("abgerechnet",a.length,"doppelt",a.length-new Set(a.map(x=>x.tag+x.name)).size, [...new Set(a.map(x=>x.name))].join()); 
+const t=await Z.monat(),d=Z.diff(Z.letzte,t);Z.letzte=t;(await import("node:fs")).default.writeFileSync(R+"/tab-1.txt",t);log("[1 Gruppe]\n"+d);
