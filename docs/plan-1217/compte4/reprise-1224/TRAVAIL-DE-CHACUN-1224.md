@@ -34,6 +34,14 @@
 | A6 | congés pris en trop : le dire, geste par personne |
 | K7 | listes en retard (k436, c15, smart-ki, abläufe) |
 
+## 23:55 — état et base (COORD)
+- **Production : train 39** (« Start », Kraftstoff, Pfändung/VMA, Vertretung Büro). **Train 40** : construction en cours (`zug40b-1224`) ; la première a échoué, un Worker en appelait un autre en cercle (corrigé, essai de garde `arbeiter-ohne-datenbank-1224`).
+- **Train 41 : base `c4/zug41b-stand-2345`** (remplace `zug41-stand-2326`). Contient le contrat « lösen » (1fef253245f), Z1 rappels, FONCTIONS-1 geld, S2, A1 plan, S5 « l'IA d'abord », SMART-1/2/3, JUMEAU-1/2/3, Z2, Z3, Z4, A4, FONCTIONS-2, Z0.
+- Il attend : LOTS-VILLE (noms + couleurs, puis boutons) et JUMEAU-1 (canal, `beleg`, `ln`). Rien d'autre ne le retient.
+- **Migrations posées test + production** : 015400, 015600, 016000, 016100. Nuit de SMART-3 = 015900 (TEST seulement). **Prochain libre : 20261224016200.**
+- Synchronisation : à chaque sha et à chaque train posé, plus de rythme fixe (mot du Chef).
+- Pas de Lookbehind dans le code de l'app (un trouvé dans rsKraftExtra.js, corrigé).
+
 ## Numéros de migration, une seule vérité
 010000 Z1 posée · 010100 Z1 (oeffnung_teil) · 010200 MA-3 · 010400, 010500 Z0 (droits 6, 7) · 010600 Z0 posée · 010700 A4 posée · 010800, 010900 Z1 · 011000 A1 · 011100 SMART-3 · 011200 Z1 · 011300 A4 · 011400 MA-3 (réserve) · 011500 JUMEAU-2 (messung_leer, PAS 010700) · 011600 Z3. **Prochain libre : 20261224011700.**
 
