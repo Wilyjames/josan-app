@@ -74,8 +74,16 @@ const MOTV = (() => {
   K.forEach((_, i) => zeige(i));
   let haltNr = -1, ruhe = false, sig = '', akt = -2, reihe = [], lauf = 0;
   const pause = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 250 }) : f => setTimeout(f, 60);
-  const merk = () => [AN.nr, R.laeuft, R.datenStand, S.fall, S.opt, S.zi, S.zh, S.zk, S.profil, AN.kmh, AN.ohnePreis, JSON.stringify(AN.geld), offen() === 4, typeof AUTO === 'undefined' ? '' : AUTO.st.z + '.' + AUTO.st.log.length + '.' + AUTO.st.lauf].join('|');
-  const rechne = i => { let q; try { q = ERG[i](); } catch (e) { q = fehlt('Dieser Motor hat gerade kein Ergebnis.', 'nicht gerechnet'); } stand[i] = q; zeige(i); };
+  const merk = () => [echtV(), AN.nr, R.laeuft, R.datenStand, S.fall, S.opt, S.zi, S.zh, S.zk, S.profil, AN.kmh, AN.ohnePreis, JSON.stringify(AN.geld), offen() === 4, typeof AUTO === 'undefined' ? '' : AUTO.st.z + '.' + AUTO.st.log.length + '.' + AUTO.st.lauf].join('|');
+  /* „Jetzt“ und „Verlauf“ zeigen den echten Stand (R32) : Dort stehen die Zahlen, die ohne deine Annahmen gerechnet wurden. Mit ihnen gerechnet wird nur in Simulation und Vorschau.
+     Kam während der Probe eine neue Lesung, gibt es für sie noch kein Ergebnis ohne Annahmen: Dann sagt das Schild, dass deine Probe darin steckt. Vorgänge, Fristen und Autopilot hängen nicht an Annahmen. */
+  const MITAN = new Set([0, 1, 3, 4, 6, 7]), echtV = () => S.modus < 2 && !S.bezug; let echt = {}, echtD = null;
+  const rechne = i => {
+    let q; const d = R.datenStand, an = AN.zahl() > 0, k = i + '|' + S.profil + '|' + S.fall /* je Profil: Geld sieht nicht jeder */; if (echtD !== d) { echtD = d; echt = {}; }
+    if (an && MITAN.has(i) && echtV() && echt[k]) q = echt[k];
+    else { try { q = ERG[i](); } catch (e) { q = fehlt('Dieser Motor hat gerade kein Ergebnis.', 'nicht gerechnet'); } if (!an) { if (q.s !== 'rechnet') echt[k] = q; } else if (MITAN.has(i) && echtV() && q.z) q = { ...q, t: 'mit deiner Probe: ' + q.t }; }
+    stand[i] = q; zeige(i);
+  };
   /* so viele Schilder, wie in eine Pause passen: höchstens 12 ms am Stück */
   const eins = () => { lauf = 0; const t = performance.now(); if (!window.FERTIG) return los(); while (reihe.length && performance.now() - t < 12) rechne(reihe.shift()); if (reihe.length) return los(); if (!ruhe && !R.laeuft) { ruhe = true; reihe = [4]; los(); } };
   const los = () => { if (!lauf) { lauf = 1; pause(eins); } };
