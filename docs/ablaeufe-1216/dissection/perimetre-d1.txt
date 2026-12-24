@@ -218,6 +218,12 @@ src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
 src/modules/einsatzsteuerung/baustelleKarte1223.js
 src/modules/einsatzsteuerung/baustelleSchalter1223.js
+src/modules/einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx
+src/modules/einsatzsteuerung/besterPlan/josan.js
+src/modules/einsatzsteuerung/besterPlan/rechnen.js
+src/modules/einsatzsteuerung/besterPlan/rechnen.worker.js
+src/modules/einsatzsteuerung/besterPlan/schalter.js
+src/modules/einsatzsteuerung/besterPlan/sicht.js
 src/modules/einsatzsteuerung/bogenEscape1223.js
 src/modules/einsatzsteuerung/components/AdressenErfassen.jsx
 src/modules/einsatzsteuerung/components/AssistentPanel.jsx

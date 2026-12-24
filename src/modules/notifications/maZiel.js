@@ -32,6 +32,7 @@ export function maZielTab(z) {
 export function glockeNeuLesen(n, { zustand = zustandNeuLesen, abfragen = null } = {}) {
   postfachZielMerken(n && n.ziel);   // A5 : « Foto hinzugefügt » ouvre SA Baustelle, plus la première de la semaine
   if (n && (n.typ === "mitteilung" || String(n.id || "").startsWith("ma-nachricht:"))) return void zustand(["state:msgs"]);
+  if (n && n.typ === "schicht_morgen_abend" && n.ziel && n.ziel.weekTag) return void zustand([`plan:week:${n.ziel.weekTag}`, "state:wa"]);   // MA-1 24.12 : la cloche du soir dit le plan du serveur, la page ouverte le relit
   const f = glockenFaden(n);
   if (f && abfragen) abfragen.invalidateQueries({ queryKey: ["chat", f.konvId] });
 }

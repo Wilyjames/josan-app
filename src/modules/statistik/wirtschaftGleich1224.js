@@ -75,7 +75,7 @@ export function lohnAblageHinweis(rentab, zeit = (t) => String(t)) {
   if (!rentab || !rentab.ausAgregat) return null;
   const wann = rentab.agregatTs ? ` (${zeit(rentab.agregatTs)})` : "";
   const fehlend = +rentab.fehlend > 0 ? ` ${+rentab.fehlend} Baustelle(n) ohne hinterlegte Lohnkosten.` : "";
-  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Später geänderte Stunden sind nicht drin. ${OHNE_SATZ_UNBEKANNT}${fehlend}`;
+  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Änderungen der letzten Minuten können fehlen. ${OHNE_SATZ_UNBEKANNT}${fehlend}`;
 }
 
 /** D2 : fehlt der Lohn, ist das Bild nicht vollständig. Die Lücke für « Datenbild » der Wirtschaft (sie sperrt das Wort « bestätigt »). */

@@ -17,7 +17,7 @@ import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste, nameFinden, teile, flach } from "./erkennen.js";
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum } from "./werkzeug.js";
-import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
+import { nachfrageFuer } from "./nachfrage1224.js"; import { wasJetzt } from "./folgen.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
 import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -63,7 +63,9 @@ export function darfFrage(id, kontext) {
   const L = LESER[id], k = KATALOG.get(id); if (!L || (L.darf && !L.darf(kontext && kontext.drole))) return false;
   if (id.startsWith("ma-")) return !!(kontext && kontext.person && kontext.person.name);
   const menu = menuVon(kontext && kontext.drole), ansicht = L.ansicht || (k && k.ansicht);
-  return [].concat(ansicht || []).some((a) => menu.includes(a)) && [].concat(L.auch || []).every((a) => menu.includes(a));
+  // Chef 24.12., 18:44 (ORDRES-CHEF-1224.md, Rechte 5 bis 8) : `auchFrei` nennt die Profile, denen die zweite Ansicht für GENAU DIESE Frage erlassen ist ; die erste bleibt Pflicht, der Leser hält die Grenze (nur der eigene Bereich).
+  if ([].concat(L.ansichtFrei || []).includes(kontext && kontext.drole)) return true;   // `ansichtFrei` : das Profil hat die Ansicht nicht, die Frage ist ihm trotzdem gegeben ; der Leser und der Server halten die Grenze
+  return [].concat(ansicht || []).some((a) => menu.includes(a)) && ([].concat(L.auch || []).every((a) => menu.includes(a)) || [].concat(L.auchFrei || []).includes(kontext && kontext.drole));
 }
 /** La vue qui porte le droit d'une question (le Relais va au profil qui l'a) ; quand il en faut deux, la seconde est la plus étroite. */
 export const frageAnsicht = (id) => [].concat((LESER[id] || {}).auch || [])[0] || [].concat((LESER[id] || {}).ansicht || (KATALOG.get(id) || {}).ansicht || [])[0] || null;
@@ -117,7 +119,7 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
     const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;
     return r ? { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, antwort: null, verstanden: f.verstanden, frageStand: standVon(f), ...r } : null;
   }
-  return frageAntworten(f, kontext, welt, jetzt);
+  const r = frageAntworten(f, kontext, welt, jetzt), luecke = ma && r && r.antwort ? nachfrageFuer(f.id, r.antwort) : null; return luecke ? { ...r, antwort: { ...r.antwort, nachfrage: luecke, ...(/^Frag(?:en dazu beantwortet| bei der| im (?:Büro|Chat))/u.test(txt(r.antwort.grenze)) ? { grenze: "" } : {}) } } : r;   // MA-1 24.12 : gelesen und leer, Wily bietet an, das Büro zu fragen
 }
 
 /** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */
@@ -145,6 +147,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   for (const [namen, muss] of [[liste(L.braucht), true], [liste(L.gern), false]]) for (const n of namen) {
+    if (L.gernNur && L.gernNur[n] && !L.gernNur[n].includes(kontext && kontext.drole)) { q[n] = null; continue; }   // eine Quelle nur für die genannten Profile : die anderen warten nicht auf sie
     const w = U && !(welt.fragen && welt.fragen[n]) && U.fehlt(n, f.zeit ? zeitraum(f) : null) ? null : quelleLesen(n, f, welt, ms);
     if (w === undefined) fehlt.push(n); else if (w === null && muss) tot.push(n);
     q[n] = w == null ? null : w;

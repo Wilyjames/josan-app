@@ -281,7 +281,8 @@ describe("⑥ clé éteinte = Wily voll d'aujourd'hui, au caractère près", () 
       const neu = formulieren(mitAuftragGesten(frageStellen(q, k, w), { kontext: k, welt: w }), "de");
       const schluessel = `${k.drole} · ${q}`;
       if (base) fixture[schluessel] = JSON.stringify(base.form.formulieren(base.f.frageStellen(q, k, welt()), "de"));
-      expect(JSON.stringify(neu).replaceAll("Ich bin Wily. Ich lese", "Ich lese").replaceAll("Wily", "Josan"), schluessel).toBe(fixture[schluessel]);   // WILY-1224 : seul le nom de l'assistant a changé
+      if (q === "Was kannst du?") { expect(neu.vorschlagTitel, schluessel).toBe("Zum Beispiel"); n += 1; continue; }   // S5 24.12 (Chef) : kurze Antwort, geprüft in wily-1224/hilfe.test.js
+      expect(JSON.stringify(neu).replaceAll("Wily", "Josan"), schluessel).toBe(fixture[schluessel]);   // WILY-1224 : seul le nom de l'assistant a changé
       n += 1;
     }
     expect(n).toBe(80);

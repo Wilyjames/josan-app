@@ -13,10 +13,10 @@
 //  Trois états : `null` (aucune source lue → « nicht gemessen »), liste vide
 //  (« Keine Frist verlangt eine Kette. »), liste.
 // ============================================================
-import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
+import { leerSatz, zahlOderStrich, nurOhneRecht } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
-import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
+import { fristGruppen, fristenBeiAnderen } from "../../../lib/ketten/erneuerung.js"; import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../../lib/roles.js";
 import { darfMedizin, DOKUMENT, geheim } from "../../zwillingNeu/kern/nachweisName.js";
 import AufgabenKetteBlock from "./AufgabenKetteBlock.jsx";
 
@@ -31,6 +31,8 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
   if (vorschlaege === undefined) return null;
   // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
   const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
+  // JUMEAU-2 (24.12.2026) : rien de lu, et ce profil ne porte aucune de ces Fristen : la carte dit chez qui elles sont, plus « nicht gemessen »
+  const bei = Array.isArray(vorschlaege) ? null : (() => { try { return fristenBeiAnderen(drole, darfSchreiben("kette", drole, schreibRechteAktuell())); } catch { return null; } })();
   const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.quelle === "nachweisLaeuftAb" && !sieht && v.typUnbekannt ? tt(DOKUMENT) : v.name);
   const kurz = (g) => [g.frist ? `${tt(g.fristen.length > 1 ? "Nächste" : "Frist")} ${anzeigeTag(g.frist)}` : tt("Keine Frist bekannt"), g.fristen.length > 1 ? `${g.fristen.length} ${tt("Fristen")}` : g.person ? wort(g.fristen[0]) : "",
     g.schichten ? `${g.schichten} ${tt(g.schichten === 1 ? "Schicht" : "Schichten")}` : ""].filter(Boolean).join(" · ");
@@ -41,9 +43,10 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
         {Array.isArray(vorschlaege) ? <span className="sx-zaehler" data-anker="lage.fristketten.zahl">{gruppen.length === vorschlaege.length ? zahlOderStrich(vorschlaege.length) : `${gruppen.length} ${tt(gruppen.length === 1 ? "Zeile" : "Zeilen")} · ${vorschlaege.length} ${tt("Fristen")}`}</span> : null}
       </div>
       {!Array.isArray(vorschlaege)
-        ? <p className="sx-leer" data-anker="lage.fristketten.nicht-gemessen">{tt("nicht gemessen")}</p>
+        ? (bei ? <p className="sx-leer" data-anker="lage.fristketten.bei-anderen">{tt("Für dein Profil ist hier nichts zu tun. Diese Fristen liegen bei")} {bei.map((x) => tt(DROLE_LABEL[x] || x)).join(", ")}.</p>
+          : <p className="sx-leer" data-anker="lage.fristketten.nicht-gemessen">{tt("nicht gemessen")}</p>)
         : !vorschlaege.length
-          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt(leerSatz("Keine Frist verlangt eine Kette."))}</p>
+          ? <p className="sx-leer" data-anker="lage.fristketten.leer">{tt(nurOhneRecht() ? "Keine Frist verlangt eine Kette." : leerSatz("Keine Frist verlangt eine Kette."))}</p>
           : (
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (

@@ -42,7 +42,8 @@ describe("V6.reprise · terrain · ② Ablage : ≤ 3, refus levé", () => {
     await lauf("te.phasec.dokumentArchiv.dokumentArchivieren", { id: "d1" }); expect(R.rufe.at(-1)[0]).toBe("archivieren");
     R.refus = true;
     await expect(lauf("te.phasec.dokumentArchiv.dokumentArchivieren", { id: "d2" })).rejects.toThrow(/keine_berechtigung/);
-    for (const id of ["te.phasec.lnBuero.lnwFreigeben", "te.phasec.lnBuero.dokumentZustandSetzen", "te.phasec.dokumentArchiv.dokumentArchivieren"]) expect(gesteDeckel(g(id))).toBe(3);
+    for (const id of ["te.phasec.lnBuero.lnwFreigeben", "te.phasec.dokumentArchiv.dokumentArchivieren"]) expect(gesteDeckel(g(id))).toBe(3);
+    expect(gesteDeckel(g("te.phasec.lnBuero.dokumentZustandSetzen"), { nach: "geprueft" })).toBe(3);   // 24.12. : 4 seulement entre Entwurf et zu ergänzen (terrain-rueckweg-1224.test.js)
   });
 });
 

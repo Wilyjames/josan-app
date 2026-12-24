@@ -36,6 +36,8 @@ const NENNER = "hotfix:abdeckung_nenner_1215", PRUEFEN = "hotfix:pruefen_statt_v
 const PAAR = "hotfix:machbarkeit_paar_1215", ABD = "hotfix:abdeckung_1214", KOPF = "hotfix:kette_kopf_1215", LESBAR = "hotfix:lesbar_1215";
 const AUS_WERTE = [undefined, "aus", "AN", ""];
 const BASIS = "2cfbe7e8a3";
+// A1 24.12 : « ohne sichere Person » se lit maintenant « noch nicht sicher besetzt » ; le reste de l'écran est comparé à l'octet.
+const alteWorte = (s) => s.replaceAll("Posten noch nicht sicher besetzt", "Posten ohne sichere Person").replaceAll("ab heute, noch nicht sicher besetzt", "ab heute, ohne sichere Person");
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16);
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 const mit = (karte, k, v) => (v === undefined ? { ...karte } : { ...karte, [k]: v });
@@ -135,7 +137,7 @@ describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
       const t = text(html);
       expect(t).toContain("−2 Posten fehlen · KW 51");
       expect(t).toContain("Deckung je KW KW 51 −2 Posten fehlen · Bedarf 3 · SI");
-      expect(t).toContain(`Machbarkeit je KW KW 51 2 ${fuss} Gezählt wie „Deckung je KW“: Posten je Tag ab heute, ohne sichere Person — dort alle Posten des Plans, hier die offenen. Eine Person zählt je Zeitfenster nur einmal, über alle Blöcke. Block = eine Baustelle an einem Tag. Nichts wird geschrieben.`);
+      expect(t).toContain(`Machbarkeit je KW KW 51 2 ${fuss} Gezählt wie „Deckung je KW“: Posten je Tag ab heute, noch nicht sicher besetzt — dort alle Posten des Plans, hier die offenen. Eine Person zählt je Zeitfenster nur einmal, über alle Blöcke. Block = eine Baustelle an einem Tag. Nichts wird geschrieben.`);
       expect(t).not.toMatch(/offen · machbar|Lücken? · 3 offen|größte Lücke/);
     }
   });
@@ -168,7 +170,7 @@ describe("① R39 · clé AN : la Machbarkeit compte comme la Deckung", () => {
       const dk = kw51(d);
       expect([dk.bedarf, dk.kapazitaet, dk.defizit], name).toEqual([3, 0, 3]);
       expect(d.o2.machbarkeit.wochen[0].nenner, name).toEqual({ offen: 3, ohneSicher: 3, fehlen: 2, zuBestaetigen: 1, bloecke, gemeinsam: true, ab: W.HEUTE });
-      expect(html).toContain(`<strong>3</strong><span>Posten ohne sichere Person · 3 offen · ${bloeckeText(bloecke)} · 1 zu bestätigen</span>`);
+      expect(html).toContain(`<strong>3</strong><span>Posten noch nicht sicher besetzt · 3 offen · ${bloeckeText(bloecke)} · 1 zu bestätigen</span>`);
       expect(text(html)).toContain("Deckung je KW KW 51 −3 Posten fehlen · Bedarf 3 · SI");
     }
   });
@@ -200,7 +202,7 @@ describe("② R39 · AUS : le Vorausblick d'aujourd'hui, à l'octet", () => {
     for (const paar of ["an", "aus"]) for (const abd of ["an", "aus"]) for (const name of ["einKasten", "dreiKaesten"]) for (const verf of ["ja", ""]) {
       for (const v of AUS_WERTE) {
         const { d, html } = await voraus(mit({ ...W.PROD, [PAAR]: paar, [ABD]: abd }, NENNER, v), W.R39_DARSTELLUNG[name](), verf);
-        expect([sha(html), sha(JSON.stringify(d.o2)), sha(JSON.stringify(d.abdeckung))], `${paar}|${abd}|${name}|${verf} · ${v}`).toEqual(BASIS_VB[`${paar}|${abd}|${name}|${verf}`]);
+        expect([sha(alteWorte(html)), sha(alteWorte(JSON.stringify(d.o2))), sha(alteWorte(JSON.stringify(d.abdeckung)))], `${paar}|${abd}|${name}|${verf} · ${v}`).toEqual(BASIS_VB[`${paar}|${abd}|${name}|${verf}`]);
         expect(d.o2.machbarkeit.wochen.some((w) => "nenner" in w)).toBe(false);
       }
     }

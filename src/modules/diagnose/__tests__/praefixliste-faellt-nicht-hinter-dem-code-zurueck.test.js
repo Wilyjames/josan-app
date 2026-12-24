@@ -299,6 +299,8 @@ const DYNAMISCHE_STELLEN = [
   //  valeur : identifiants, limites et empreintes (merkenAus) — lu, sain.
   "modules/planspiel1215/host/plan1222/ville-fristen/bestand.js  k",
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
+  // 24.12.2026 (ville calme, e92405311c) : BISHER_MARKE est une constante de planspielFassung/einstieg/bisher.js, « josan-planspiel-bisher-an », préfixe admis ; valeur « 1 », retirée en sortant — lu, sain.
+  "modules/planspielFassung/direkt/gesten/anschluss.js  BISHER_MARKE",
   // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",

@@ -11,7 +11,7 @@ it("die Phrase nennt die Bereiche ; ein nicht gelesener Bereich steht dabei und 
 });
 it("nichts fehlt, alles gelesen : nichts zu sehen ; nur Ungelesenes : es wird gesagt, keine Zahl", () => {
   expect(kostenLageSicht(kostenFehlen({ material: { inventar: artikel(3, 2), bewegungen: [], miete: [] } }, "2026-12-24"))).toBe(null); expect(kostenLageSicht(null)).toBe(null); expect(html({ sicht: null })).toBe("");
-  expect(kostenLageSicht(kostenFehlen({ material: null }, "2026-12-24")).satz).toBe("Ob Kosten fehlen, weiß ich nicht ganz. Nicht gelesen: Material.");
+  expect(kostenLageSicht(kostenFehlen({ material: null }, "2026-12-24")).satz).toBe("Nicht gelesen: Material.");
 });
 it("zu : eine Zeile und « Ansehen » ; auf : je Bereich, was fehlt ; « Eintragen » nur zu einem Schirm des eigenen Menüs, nie bei Ungelesenem", () => {
   const sicht = kostenLageSicht(M), zu = html({ sicht, onAuf: () => {} }), auf = html({ sicht, auf: true, onAuf: () => {}, geh: () => {}, kann: (v) => v === "material" });
@@ -22,4 +22,8 @@ it("zu : eine Zeile und « Ansehen » ; auf : je Bereich, was fehlt ; « Eintrag
 it("die Lage : das Stück steht unter « Bei dir », nach dem Bericht ; nur die Geschäftsführung, hinter dem Schalter der Statistik", () => {
   const lage = fs.readFileSync("src/modules/smart/components/LageNeu.jsx", "utf8"), q = fs.readFileSync("src/modules/statistik/components/KostenFehlenLage.jsx", "utf8");
   expect(lage.indexOf("<KostenFehlenLage")).toBeGreaterThan(lage.indexOf("<BerichtZeile")); expect(q).toContain('kostenFehlenAn() && profil === "chefin"');
+});
+it("nie etwas eingetragen : der leere Bereich wird genannt, wie in der Statistik", () => {
+  const s = kostenLageSicht(kostenFehlen({ unterkunft: { liste: [], vertraege: [], zahlungen: [] }, schulungen: [] }, "2026-12-24"));
+  expect(s.satz).toBe("Nichts erfasst: Unterkunft und Schulungen."); expect(s.zeilen.map((z) => [z.key, z.text])).toEqual([["unterkunft", "nichts erfasst"], ["schulungen", "nichts erfasst"]]);
 });

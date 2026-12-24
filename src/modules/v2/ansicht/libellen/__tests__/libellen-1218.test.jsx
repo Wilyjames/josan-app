@@ -157,10 +157,12 @@ describe("3b-2 · les hôtes", () => {
     expect(r(KraftstoffZwillingPanel({ drole: "leitung", anfragen: A, an: false }))).toContain("Gesamtkosten offen");
     expect(KraftstoffZwillingPanel({ drole: "leitung", anfragen: [], an: false })).toBe(null);
   });
+  // 24.12.2026 : un lot d'après a ajouté 9 lignes à WochePruefen.jsx, voulues (21c111cebc1 : une Schicht sans personne ni fonction reste visible dans chaque moteur). Tout autre écart reste rouge.
+  const DAZU = Object.freeze({ "src/modules/einsatzsteuerung/components/WochePruefen.jsx": 9 });
   it("montés en complétant des lignes existantes : nombre de lignes = la base, relais présent", () => {
     for (const [p, marke] of Object.entries(HOSTS)) {
       const s = lies(p);
-      expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length);
+      expect(s.split("\n").length, p).toBe(amBasis(p).split("\n").length + (DAZU[p] || 0));
       expect(s, p).toContain(marke);
     }
     for (const p of ["src/modules/zwillingRegler/verhalten/AppZwilling.jsx", "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"]) expect(ohneReiterEmoji([...(SPERRE_1223[p] || []), ...(p.endsWith("/KraftstoffLeitstand.jsx") ? PARCOURS_KOMPLEMENTE[p] : [])].reduce((t, [neu, alt]) => t.replace(neu, () => alt), lies(p)), p), p).toBe(amBasis(p));   // SPERRE_1223 : liste fermée de C2-SPERRE

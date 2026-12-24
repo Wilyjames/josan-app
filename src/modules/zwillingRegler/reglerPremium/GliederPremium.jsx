@@ -174,8 +174,8 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>
-      {fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
+      <LnRuecklaufKarte />{fristenWirkenAn() ? <section className="zpl-karte"><WeitereStellschrauben fristen={fristen} zuFrist={zuFrist} /></section> : null}{/* HF1 ligne 12 (zwilling:fristen_wirken_1213 ; AUS : rien) */}
     </ReglerHuelle>
   );
 }
-import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur
+import LnRuecklaufKarte from "../lnRuecklauf1224/LnRuecklaufKarte.jsx"; /* JUMEAU-3 24.12 : zwilling:ln_ruecklauf_karte_1224 */ import { q6An } from "../q6/schalter.js"; import { wirkungGemessen } from "../q6/wirkung.js"; import { WirktAuf } from "../q6/WirktAuf.jsx"; import { wirkungDatumAn } from "../q6/wirkungDatum.js"; import { wirkungSatzDatiert, QUER_WORTE, querPktSatz } from "../q6/WirktAufDatiert.jsx"; import { HebelRejeu } from "../q6/HebelRejeu.jsx"; import { EINSTELLEN_CSS } from "../q6/stil.js";   // Z1 · Q6 15.11 (13.12) : durchspielen par le serveur

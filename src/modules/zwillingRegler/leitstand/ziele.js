@@ -304,7 +304,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       const qz = quelleZeile(mdef, m);
       basis.grund = qz; basis.quelle = mdef.quelle; basis.gesten = [];
       if (!m) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${qz} · gerade nicht gelesen` }; }
-      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }
+      else if (m.leer) { if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", leerGelesen: true, grund: `${nochKeineMessung(m.seit)} · ${qz}` }; }   // leerGelesen (JUMEAU-2, 24.12.) : la source est LUE et vide ; le titre ne dit pas « nicht gemessen »
       else { faelle.push(...m.faelle); messbar = true; basis.gesten = offeneGesten(m.faelle); }
     }
     if (!messbar) return { ...basis, stand: "nicht_gemessen" };

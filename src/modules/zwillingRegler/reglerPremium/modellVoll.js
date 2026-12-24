@@ -26,7 +26,7 @@ export function gliederZiele(anteile = {}, soll = {}, woche = null) {   // FIX-C
       nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
       ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null, erreichbarAus: s && s.erreichbar != null ? Math.min(4, Number(s.wochen) || 4) : null,
       verlauf: w.slice(-8), gapPkt, stand, engpass: false, ...(woche ? { woche: woche.text } : {}),
-      nieErreicht: !!(s && s.nieErreicht), ...(s && s.nieErreicht && chiffresC1217An() ? { nieWochen: s.wochen } : {}), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
+      nieErreicht: !!(s && s.nieErreicht), ...(s && s.nieErreicht && (chiffresC1217An() || s.wochen !== 8) ? { nieWochen: s.wochen } : {}), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
     };
   });
   const gemessen = glieder.filter((g) => g.stand !== "ungemessen");

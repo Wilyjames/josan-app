@@ -26,9 +26,15 @@ Lot 3 : un « Ja », un « Rückgängig » (`uebernehmen.js`). « Plan B überne
 
 Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wily : la même fonction `dreiPlaene` répond par trois phrases (A, B, C) et trois réponses à toucher « Nimm Plan A/B/C ». « Nimm Plan B » montre la carte de ce qui sera écrit ; le « Ja » de Wily passe par la même porte que la page (`zielPlanUebernehmen`), son « Rückgängig » par la même porte de retour. Trois lignes ajoutées dans `assistent/voll1224/haus.js` et `lib/assistent/widerruf1224/haus.js`. Les moteurs ne sont chargés qu'à la demande.
 
+Lot 6 (T6) : la trace du « Ja » au Verlauf porte aussi `geplant` (par jour, les identifiants posés, aucun nom), pour le prévu → réel de `zwilling:ein_gedaechtnis_1224`.
+
+La semaine du but se charge toute seule (`wocheLaden.js`) : si elle n'est pas en mémoire, la page la relit elle-même par la porte du plan (lecture seule), sans bouton. Semaine jamais créée : dit (« … noch nicht angelegt »), rien n'est inventé ; lecture tombée : dit, avec « Noch einmal ».
+
+Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au chantier (« 351 km in der Woche · weiteste 90 km · 2 ohne Strecke »), avec la lecture de distance du Wochenplan (`planenSmart/planung/saetze.js#entfernung` sur `state:distanzmatrix`), remise par l'hôte : aucun second calcul. L'adresse du chantier vient du but (« Ziel ändern ») ou d'un Kasten qui porte déjà ce chantier. Route pas calculée, adresse absente, matrice pas lue : dit, jamais zéro.
+
 ## Ce qui ne change pas
 
-Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
+Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
 
 ## Essais
 

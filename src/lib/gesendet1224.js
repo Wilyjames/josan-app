@@ -12,6 +12,8 @@ import { zweiGeraeteAn } from "./zweiGeraete1224.js";
 import { belege, listen } from "./wartetHier1224.js";
 
 export const GESENDET_TEXT = "Alles gesendet. Deine Eingaben sind angekommen.";
+/** La même personne a écrit deux fois la même chose, sur deux appareils (storage.js, « josan:doppelt-neuere ») : on dit laquelle vaut. */
+export const NEUERE_TEXT = "Alles gesendet. Du hattest zweimal eingetragen, es gilt deine neuere Eingabe.";
 
 const LANG_MS = 2500, ZEIGEN_MS = 6000;
 
@@ -33,19 +35,20 @@ export function schritt(z, { offen, nein }, jetzt, online, beimStart = false) {
 }
 const imMaSchirm = () => typeof document !== "undefined" && !!document.querySelector(".maapp");
 export function useGesendet() {
-  const [zeigen, setZeigen] = useState(false), z = useRef(null), erst = useRef(true);
+  const [zeigen, setZeigen] = useState(""), neuere = useRef(false), z = useRef(null), erst = useRef(true);
   useEffect(() => {
     let uhr = null;
     const pruefen = () => {
       try {
         if (!zweiGeraeteAn() || (!erst.current && !imMaSchirm())) return;   // l'écran du Mitarbeiter n'est pas encore là : l'attente vue au départ est gardée
         const [n, fertig] = schritt(z.current, standHier(), Date.now(), navigator.onLine !== false, erst.current); erst.current = false; z.current = n;
-        if (n) setZeigen(false);
-        else if (fertig) { setZeigen(true); clearTimeout(uhr); uhr = setTimeout(() => setZeigen(false), ZEIGEN_MS); }
+        if (n) setZeigen("");
+        else if (fertig) { setZeigen(neuere.current ? NEUERE_TEXT : GESENDET_TEXT); neuere.current = false; clearTimeout(uhr); uhr = setTimeout(() => setZeigen(""), ZEIGEN_MS); }
       } catch { /* une file illisible : rien à dire */ }
     };
+    const merke = () => { neuere.current = true; }; window.addEventListener("josan:doppelt-neuere", merke);
     pruefen(); const takt = setInterval(pruefen, 1000), ab = aufSchreiben(pruefen);
-    return () => { clearInterval(takt); clearTimeout(uhr); ab(); };
+    return () => { clearInterval(takt); clearTimeout(uhr); ab(); window.removeEventListener("josan:doppelt-neuere", merke); };
   }, []);
   return zeigen;
 }
