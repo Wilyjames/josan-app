@@ -1334,7 +1334,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabRoh = "", vorabZurueck = "", lesung = "", satzWeg = false, schlange = "", schonVon = "" }) { const blind = satzWeg && A.ohneSatz > 0, vorabZeile = blind && vorabRoh ? tt(SATZ_UNGELESEN) : vorabRoh; const vorab = lesung || vorabZeile; const geld = (v) => (blind ? tt(NICHT_GELESEN) : v);   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons ; Z4 : Personal oder Sätze nicht gelesen → kein « ohne Satz », kein 0,00 €
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false, vorab: vorabRoh = "", vorabZurueck = "", lesung = "", satzWeg = false, schlange = "", schonVon = "" }) { const blind = satzWeg && A.ohneSatz > 0, vorabZeile = blind && vorabRoh ? tt(SATZ_UNGELESEN) : vorabRoh; const vorab = lesung || vorabZeile; const geld = (v, zahl) => (blind ? tt(NICHT_GELESEN) : +A.ohneSatz > 0 && !(+zahl) && !(+A.grund) ? tt("kein Satz") : v);   // 24.12 : une lecture tombée ferme la ligne avant ses propres raisons ; Z4 : Personal oder Sätze nicht gelesen → kein « ohne Satz », kein 0,00 €
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnZeileFreigabeId(sd, A.name, A)} style={{ cursor: "pointer" }} onClick={onToggle} {...klickZeile(onToggle)}>
@@ -1361,9 +1361,9 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
-        <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund))}</td>
-        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : geld("–")}</td>
-        <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto))}</td>
+        <td className="r tnum" data-lbl={tt("Grundlohn")}>{geld(eur(A.grund), A.grund)}</td>
+        <td className="r tnum" data-lbl={tt("Zuschläge")}>{A.zuschlagSum ? eur(A.zuschlagSum) : blind ? tt(NICHT_GELESEN) : "–"}</td>
+        <td className="r tnum b" data-lbl={tt("Brutto €")}>{geld(eur(A.brutto), A.brutto)}</td>
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne
             produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
@@ -1384,7 +1384,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-          {geld(minus(eur(A.auszahlung)))}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
+          {geld(minus(eur(A.auszahlung)), A.auszahlung)}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
         {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
             Le clic ne doit pas replier la ligne : `stopPropagation` — la
             rangée entière est un bouton d'ouverture. */}
@@ -1471,7 +1471,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               cases vides valent mieux qu'un montant réparti au hasard. */}
           {/* n°230 : le total d'une ligne EST la somme de ce que la ligne
               affiche — Grundlohn et Zuschläge déjà arrondis au centime. */}
-          <td className="r fns tnum" data-lbl={tt("Gesamt")}>{eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
+          <td className="r fns tnum" data-lbl={tt("Gesamt")}>{!r.L.rate && !(+einsatzAnzeigeTotal(r.L)) ? "–" : eur(einsatzAnzeigeTotal(r.L))}</td><td /><td /><td />
         </tr>
       ))}
       {/* n°282 : la ligne « Überzeit (Monat) » du n°229 est retirée avec le
