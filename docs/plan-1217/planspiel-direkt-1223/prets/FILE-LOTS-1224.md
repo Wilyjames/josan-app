@@ -36,6 +36,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 976dce55d5002292851b7b6fcac11dcf3e5ec95c | c4/wochenplan-zurueck-1224 (contient e23292700f3 et 3f80f62895e) | Wochenplan au bureau : chaque jour des Konflikte et Offene Posten se voit de nouveau dans l'assistant ; Entfernungs-Matrix et Tausch-Anträge sont à leur place d'avant | — | —
 - **ORDRE DU CHEF** : 716ce5e535b20877d007b2315f1fc1fd04596431 | c4/fuhrpark-vorschlag-oben-1224 (sur c2a7bf47348, h124) | Fuhrpark, Fahrzeugliste, Zuordnung et TÜV & Wartung : les Fahrer à décider et « Vorschlag übernehmen » sont de nouveau en haut de la page (1589 → 270 ; au téléphone 2071 → 408) | — | — (`css:neu_unten_1221` reste allumée)
 - **ORDRE DU CHEF** : bb42b4ee4ec66954980e3ac1702e0657ce932880 | c4/kraftstoff-namen-1224 (sur c2a7bf47348, h124) | Kraftstoff : la bande rouge « Tankbelege FEHLEN » nomme de nouveau les personnes | — | —
+- c56894a326d8bc14ea610211bb15d992e27b2a44 | c4/h99-stamm-wie-vorher-1224 | Stammdaten comme avant : « Planung nach Vertrag » de nouveau en haut ; Parameter, Pausenregel, Kunden, Adressen remontent ; « Eintritt » de nouveau entier. **Après 3f80f62895e** (contenu, avec la production 5377c162bdf) | — | `stammdaten:wie_vorher_1224` = an : **allumer avec le lot**
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
