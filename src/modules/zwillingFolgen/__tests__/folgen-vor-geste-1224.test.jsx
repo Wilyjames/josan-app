@@ -38,12 +38,27 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", { antrag: { name: "Person p3", von: MI } }).ereignisse).toEqual([{ art: "ausfall", personId: "name:Person p3", von: MI, bis: MI }]);
     expect(personId({})).toBe("");
   });
+  it("① Krankmeldung bestätigen = l'événement « krank » du moteur : la personne et les dates, aucune raison", () => {
+    const q = ereignisseAus("krank", { antrag: { ...antrag("p3", MI, DO), typ: "krank", detail: "geheim", diagnose: "geheim" } });
+    expect(q.ereignisse).toEqual([{ art: "krank", personId: "p3", von: MI, bis: DO }]);
+    expect(JSON.stringify(q)).not.toMatch(/geheim/);
+    expect(folgenSicht(R(voll(), q.ereignisse))).toMatchObject({ art: "folgen", zahl: "15 Std.", was: "offen in 1 Schicht" });
+  });
+  it("① Rückmeldung : si la personne refuse, elle manque à chacune de ses Schichten ouvertes ; la ligne dit de quelle issue elle parle", () => {
+    const e = (tag, mehr = {}) => ({ id: `e${tag}`, name: "Person p1", maId: "p1", monday: "2026-12-21T11:00:00.000Z", tag, baustelle: "Nord", ...mehr });
+    const q = ereignisseAus("bestaetigung", { einsaetze: [e(1), e(0), e(3, { status: "Storniert" })] });
+    expect(q.ereignisse).toEqual([{ art: "ausfall", personId: "p1", von: MO, bis: MO }, { art: "ausfall", personId: "p1", von: "2026-12-22", bis: "2026-12-22" }]);
+    expect(q.fall).toBe("Wenn abgelehnt");
+    expect(folgenSicht(R(voll(), q.ereignisse))).toMatchObject({ art: "folgen", zahl: "30 Std.", was: "offen in 2 Schichten" });   // Nord lundi et mardi, West jeudi n'est pas touché
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(0), { ...e(1), name: "Person p2", maId: "p2" }] })).toBeNull();          // deux personnes : pas une Rückmeldung
+    expect(ereignisseAus("bestaetigung", { einsaetze: [{ id: "x", name: "Person p1" }] })).toBeNull();                          // sans jour lisible : rien
+  });
   it("① un geste inconnu, une date illisible, une fin avant le début : rien", () => {
     expect(ereignisseAus("unbekannt", { antrag: antrag("p3", MI, MI) })).toBeNull();
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toContain("urlaub");
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -134,6 +149,10 @@ describe("T2 · à l'écran (FolgenZeile) et la feuille « Übernehmen »", () =
     expect(nurLesen).not.toContain("folgen-stadt");                                 // n'a pas la ville : pas de bouton pour l'ouvrir
     expect(nurLesen).toContain("folgen-ansehen");
   });
+  it("⑥ un geste à deux issues nomme celle que la ligne décrit", () => {
+    const x = r(), html = renderToStaticMarkup(h(FolgenZeile, { sicht: folgenSicht(x), geste: "bestaetigung", fall: "Wenn abgelehnt", onAuf: () => {} }));
+    expect(html).toContain('class="zfg-fall">Wenn abgelehnt<');
+  });
   it("⑥ « Ansehen » : les pas avec le nom, ce qui reste à régler, ce qui passe au rouge, qui l'apprend, le coût, puis l'aperçu d'hier", () => {
     const x = r(), s = folgenSicht(x, { geld: true, bettJeNacht: 35 });
     const html = renderToStaticMarkup(h(FolgenZeile, { sicht: s, plan: plan(x), geste: "urlaub", auf: true, onAuf: () => {}, mehr: h("i", { id: "gestern" }) }));
@@ -172,6 +191,9 @@ describe("T2 · la clé", () => {
     folgenVorGesteSetzen(true);
     expect(folgenVorGesteAn()).toBe(true);
     // allumée, un geste que la pièce ne joue pas encore garde l'aperçu d'hier, exactement
-    expect(renderToStaticMarkup(h(ImpaktVorschau, { ...props, geste: "bestaetigung" }))).toBe((folgenVorGesteSetzen(false), renderToStaticMarkup(h(ImpaktVorschau, { ...props, geste: "bestaetigung" }))));
+    const tausch = { ...props, geste: "tausch", antrag: { id: "t1", typ: "tausch", schichtRef: { baustelle: "Süd", uhrzeit: "06:00-14:00" } } };
+    expect(renderToStaticMarkup(h(ImpaktVorschau, tausch))).toBe((folgenVorGesteSetzen(false), renderToStaticMarkup(h(ImpaktVorschau, tausch))));
+    // éteinte, la Krankmeldung ne reçoit rien (elle n'avait pas d'aperçu hier)
+    expect(renderToStaticMarkup(h(ImpaktVorschau, { geste: "krank", antrag: { ...antrag("p3", MI, MI), typ: "krank" }, welt: null, profil: "chefin", lektionen: [] }))).toBe("");
   });
 });

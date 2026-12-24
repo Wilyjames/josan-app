@@ -5,21 +5,36 @@
 // ============================================================
 const txt = (x) => (x == null ? "" : String(x)).trim();
 const iso = (x) => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(txt(x)); return m ? m[1] : ""; };
+/** Le jour d'un Einsatz de l'app ({ monday, tag }) en « AAAA-MM-JJ » de Berlin, ou "". */
+const einsatzTag = (e) => {
+  const t = e && e.monday != null && Number.isInteger(+e.tag) ? new Date(e.monday).getTime() + (+e.tag) * 864e5 : NaN;
+  return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)) : iso(e && e.datum);
+};
+const abwesend = (art, a) => {
+  const von = a ? iso(a.von) : "", bis = a ? iso(a.bis || a.von) : "", id = a ? personId(a) : "";
+  if (!id || !von || !bis || bis < von) return null;
+  return { ereignisse: [{ art, personId: id, von, bis }], wer: txt(a.name), ziel: txt(a.name) ? { ausfall: { wie: "person", name: txt(a.name) } } : null };
+};
 /** L'id de la personne comme l'app la connaît ; sans fiche : « name:… », que le moteur retrouve si le nom est unique. */
 export const personId = ({ maId = "", name = "" } = {}) => txt(maId) || (txt(name) ? `name:${txt(name)}` : "");
 
 /** Les gestes que la pièce sait jouer. `daten` : ce que l'écran tient déjà, rien n'est lu ici. */
 export const GESTEN = Object.freeze({
   /** Urlaub genehmigen (Verwaltung) : la personne n'est pas là de `von` à `bis`. */
-  urlaub({ antrag } = {}) {
-    const a = antrag && typeof antrag === "object" ? antrag : null, von = a ? iso(a.von) : "", bis = a ? iso(a.bis || a.von) : "", id = a ? personId(a) : "";
-    if (!id || !von || !bis || bis < von) return null;
-    return { ereignisse: [{ art: "ausfall", personId: id, von, bis }], wer: txt(a.name), ziel: txt(a.name) ? { ausfall: { wie: "person", name: txt(a.name) } } : null };
+  urlaub({ antrag } = {}) { return abwesend("ausfall", antrag && typeof antrag === "object" ? antrag : null); },
+  /** Krankmeldung bestätigen : la même absence, jouée comme le moteur joue une maladie. Aucune raison, aucun détail ne passe. */
+  krank({ antrag } = {}) { return abwesend("krank", antrag && typeof antrag === "object" ? antrag : null); },
+  /** Rückmeldung erfassen : si la personne REFUSE sa semaine, elle manque à chacune de ses Schichten encore ouvertes (un événement par jour). */
+  bestaetigung({ einsaetze } = {}) {
+    const l = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => e && txt(e.status) !== "Storniert"), wer = [...new Set(l.map((e) => txt(e.name)).filter(Boolean))];
+    const id = wer.length === 1 ? personId({ maId: l[0].maId, name: wer[0] }) : "", tage = [...new Set(l.map(einsatzTag).filter(Boolean))].sort();
+    if (!id || !tage.length) return null;
+    return { ereignisse: tage.map((t) => ({ art: "ausfall", personId: id, von: t, bis: t })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
   },
 });
 export const GESTEN_NAMEN = Object.freeze(Object.keys(GESTEN));
 
-/** @returns { ereignisse, wer, ziel } | null. `ziel` : ce que la ville ouvre (josan/post.js#zielRein). */
+/** @returns { ereignisse, wer, ziel, fall? } | null. `ziel` : ce que la ville ouvre (josan/post.js#zielRein) ; `fall` : l'issue que la ligne décrit quand le geste en a deux. */
 export function ereignisseAus(geste, daten) {
   const f = GESTEN[geste]; if (!f) return null;
   try { return f(daten || {}); } catch { return null; }

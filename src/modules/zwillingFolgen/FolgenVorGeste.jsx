@@ -27,6 +27,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0 0;
 .zfg[data-art=rechnet]{color:var(--tx-muted)}
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
+.zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
 .zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
 .zfg-was b{font-weight:650;color:var(--tinte)}
@@ -56,7 +57,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -81,7 +82,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", auf = false, onAuf
     <section className="zfg no-print" data-anker="zwilling.folgen" data-art="folgen" data-geste={geste} aria-label={tt("Was das auslöst")}>
       <div className="zfg-kopf">
         <div className="zfg-satz" role="status">
-          <span className="zfg-zahl">{sicht.zahl}</span>
+          {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
           <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
         </div>
         {auf ? null : tun}
@@ -150,7 +151,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () =
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile sicht={sicht} plan={plan} geste={geste} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <FolgenZeile sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
     onNehmen={R.nehmen ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 
