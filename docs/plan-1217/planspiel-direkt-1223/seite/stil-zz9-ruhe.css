@@ -12,7 +12,7 @@ html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-
 html.ruhe #motoren button+button:before{display:none}
 html.ruhe #motoren button+button:before{top:var(--a2);bottom:var(--a2)}
 html.ruhe #motoren .mvn{flex:0 1 auto;min-width:0}
-html.ruhe #motoren .mvn b{font-size:13px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
+html.ruhe #motoren .mvn b{font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
 html.ruhe #motoren button:hover .mvn b,html.ruhe #motoren button:focus-visible .mvn b,html.ruhe #motoren button[aria-current] .mvn b{color:var(--txt)}
 html.ruhe #motoren .mvs{display:none}
 html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
@@ -48,10 +48,10 @@ html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk{display:none
 html.ruhe #rahmen>.ruhe-leiste{display:flex;align-items:center;z-index:6}
 html.ruhe #rahmen:not(.voll)>.ruhe-leiste{grid-column:2;grid-row:2;justify-self:end;align-self:center;margin-right:var(--a4)}
 html.ruhe #rahmen.voll>.ruhe-leiste{position:absolute;right:var(--a4);top:calc(var(--mvk) + 4px);z-index:13}
-html.ruhe .ruhe-such{display:flex;align-items:center;gap:var(--a2);width:clamp(220px,21vw,320px);height:32px;padding:0 var(--a2) 0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:#ffffff08;color:var(--txt2);font-size:13px;font-weight:400;text-align:left}
+html.ruhe .ruhe-such{display:flex;align-items:center;gap:var(--a2);width:clamp(220px,21vw,320px);height:32px;padding:0 var(--a2) 0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:#ffffff08;color:var(--txt2);font-size:12.5px;font-weight:400;text-align:left}
 html.ruhe .ruhe-such:hover{background:#ffffff10;color:var(--txt)}
 html.ruhe .ruhe-such span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.ruhe .ruhe-such kbd{flex:none;min-width:20px;padding:1px 6px;border:1px solid var(--haar);border-radius:6px;font:inherit;font-size:12px;line-height:16px;text-align:center;color:var(--txt3)}
+html.ruhe .ruhe-such kbd{flex:none;min-width:20px;padding:1px 6px;border:1px solid var(--haar);border-radius:6px;font:inherit;font-size:12.5px;line-height:16px;text-align:center;color:var(--txt3)}
 html.ruhe #rechts .ruhe-gl{display:inline-flex;position:relative}
 html.ruhe #rechts .ruhe-gl b{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--gelb,#f2c14e);color:#06101a;font-size:11px;line-height:16px;font-weight:700;text-align:center}
 html.ruhe #rechts .ruhe-gl b:empty{display:none}
@@ -59,7 +59,7 @@ html.ruhe #zband .dwas{display:none}
 /* 5 · Die Zeitlinie : fein. Die Marken kommen beim Zeigen, beim Fokus und im Verlauf. */
 html.ruhe #rahmen:not(.voll) #zeit{left:var(--a4);right:var(--a4);bottom:var(--a2);padding:var(--a1) var(--a2);border-color:transparent;background:linear-gradient(#06101a00,#06101acc 55%);box-shadow:none;backdrop-filter:none}
 html.ruhe #rahmen:not(.voll) #zeit #los{width:36px;height:36px}
-html.ruhe #rahmen:not(.voll) #zeit .uhr b{font-size:18px;line-height:22px}
+html.ruhe #rahmen:not(.voll) #zeit .uhr b{font-size:15px;line-height:22px}
 html.ruhe #rahmen:not(:has(#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
 html.ruhe #zeit .marken button{transition:opacity var(--ruhig)}
 /* 6 · Die Tafel rechts : ein Satz, der Balken, der dringendste Fall mit seinem Grund, dann zwei Fälle auf je einer Zeile. Der Rest liegt hinter « Alle Fälle » (ruhe.js setzt data-ruhe-liste="alle" auf body). */
@@ -68,7 +68,18 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs~.uebs{
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+5){display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) small{display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
-html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
+/* Was zuerst, der Ort danach. Der dringendste Fall : der Ort auf einer eigenen Zeile ; die zwei weiteren : alles auf einer Zeile ; offen (« Alle n Fälle ») : der Ort ganz. */
+html.ruhe #tafelR .uebf .ruhe-was{display:block}
+html.ruhe #tafelR .uebf .ruhe-wo{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) .ruhe-wo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:76px}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.uebpl){display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong:has(.uebpl.kurz){margin-right:20px}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.ruhe-was,.ruhe-wo){display:inline}
+/* Ein leerer Wert ruht ; bleibt keiner, ruht der Kasten */
+html.ruhe #werte>.ruhe-stumm{display:none}
+html.ruhe #werte:not(:has(>:not(.ruhe-stumm))){display:none}
+html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:12.5px;cursor:pointer}
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
 /* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
 html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk,html.ruhe #werkzeug>[data-do="glocke"]{display:none}
@@ -83,13 +94,13 @@ html.ruhe #schilder .s.ich:not(:hover):not(:focus-visible):before{content:none}
 /* 10 · Die Gruppen der Funktionen (« Plan und Schritte » …) : einfache Zeilen wie « Alle n Fälle », kein Kasten */
 html.ruhe #tafelR.modi>.teil.eng.mvf{padding:0;border:0;border-radius:0;background:none}
 html.ruhe #tafelR .mvg+.mvg{border-top:0}
-html.ruhe #tafelR .mvg>summary{min-height:40px;padding:0 var(--a2);border-radius:var(--r1);font-size:13px;font-weight:500;color:var(--txt2)}
+html.ruhe #tafelR .mvg>summary{min-height:40px;padding:0 var(--a2);border-radius:var(--r1);font-size:12.5px;font-weight:500;color:var(--txt2)}
 html.ruhe #tafelR .mvg>summary:hover{background:var(--hauch);color:var(--txt)}
 html.ruhe #tafelR .mvg:not([open])>summary small{display:none}
 /* 11 · Simulation : A, B, C nebeneinander ; darunter nur die Karte des gewählten Vorschlags */
-html.ruhe #tafelR .ruhe-abc{width:100%;margin:0 0 var(--a3);border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:18px}
+html.ruhe #tafelR .ruhe-abc{width:100%;margin:0 0 var(--a3);border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:18px}
 html.ruhe #tafelR .ruhe-abc :is(th,td){padding:6px var(--a2);text-align:left;vertical-align:top;font-weight:400;color:var(--txt2);border-bottom:1px solid var(--haar)}
-html.ruhe #tafelR .ruhe-abc tbody th{width:74px;font-size:12px;color:var(--txt3)}
+html.ruhe #tafelR .ruhe-abc tbody th{width:74px;font-size:12.5px;color:var(--txt3)}
 html.ruhe #tafelR .ruhe-abc thead td{width:74px}
 html.ruhe #tafelR .ruhe-abc tbody td{white-space:nowrap;font-weight:500;color:var(--txt);font-variant-numeric:tabular-nums}
 html.ruhe #tafelR .ruhe-abc .an{background:var(--hauch)}
@@ -97,7 +108,7 @@ html.ruhe #tafelR .ruhe-abc thead th{padding:0}
 html.ruhe #tafelR .ruhe-abc thead button{display:grid;gap:4px;justify-items:start;width:100%;min-height:44px;padding:var(--a2);border:0;border-radius:var(--r1) var(--r1) 0 0;background:none;color:var(--txt);text-align:left;font:inherit}
 html.ruhe #tafelR .ruhe-abc thead button:hover{background:#ffffff0b}
 html.ruhe #tafelR .ruhe-abc thead th.an button{box-shadow:inset 0 2px 0 var(--mode,var(--lila))}
-html.ruhe #tafelR .ruhe-abc thead small{font-size:12px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+html.ruhe #tafelR .ruhe-abc thead small{font-size:12.5px;line-height:16px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 html.ruhe #tafelR .ruhe-abc~button.wahl.simw:not(.an){display:none}
 /* 12 · « Ebenen » zeigt, was die Karte zeigt, und die Legende. « Nachsehen » und « Lernen und üben » stehen in « Mehr » (dieselben Befehle) */
 html.ruhe #ebenen #ebAn{display:none}
