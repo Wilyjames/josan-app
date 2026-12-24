@@ -19,7 +19,7 @@ import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib
 
 const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
 const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? `${t}.` : ""; };
+const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? (/\?$/u.test(t) ? t : `${t}.`) : ""; };   // une question garde son « ? » seul (avant : « ?. », et le micro ne se rouvrait pas ; T1, 24.12.)
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 export const tagWort = (iso, heute) => (iso === heute ? "heute" : iso === berlinTagPlus(heute, 1) ? "morgen" : `am ${TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`);
 /** Le jour dit, sinon aujourd'hui ; `gesagt` : la personne l'a nommé. */
