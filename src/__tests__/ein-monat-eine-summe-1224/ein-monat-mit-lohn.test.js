@@ -36,7 +36,7 @@ let st, E, werte, wochen, D, lq, data;
 beforeAll(async () => {
   vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(`${HEUTE}T10:00:00.000Z`));
   for (const k of Object.keys(MEM)) delete MEM[k];
-  const K = { "statistik:kosten_voll_1224": "an", "fuhrpark:bussgeld_abzug": "an" };   // beide wie in der Produktion (Bußgeld-Typ im Fuhrpark) schalterLeserSetzen(() => K);
+  const K = { "statistik:kosten_voll_1224": "an" }; schalterLeserSetzen(() => K);
   setDemo(true); setVerlaufAkteur({ name: "Gegenprobe", rolle: "Geschäftsführung" }); queryClient.clear();
   D = demoData(); const [A, B] = D.stammdaten.mitarbeiter;
   for (const m of [A, B]) { m.eintritt = "2024-01-01"; m.vertrag = "vollzeit"; D.stammdaten.loehne = { ...(D.stammdaten.loehne || {}), [m.id]: { ...((D.stammdaten.loehne || {})[m.id] || {}), std: 20.37 } }; }
