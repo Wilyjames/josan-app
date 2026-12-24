@@ -6,6 +6,7 @@
 //  rien n'est calculé avant le clic.
 // ============================================================
 import { lazy, Suspense, useState } from "react";
+import "./reihen1224.css";
 import { tt } from "../../i18n.js";
 import { folgenVorGesteAn } from "./schalter.js";
 
