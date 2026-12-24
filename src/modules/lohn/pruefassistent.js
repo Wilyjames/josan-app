@@ -185,6 +185,21 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
   }); if (res.abgelehntMitIst) Object.defineProperty(zeilen, "abgelehntMitIst", { value: res.abgelehntMitIst, enumerable: false }); return zeilen;   // 17.11 (M6) : für die Meldung « abgelehnt, aber Istzeit freigegeben »
 }
 
+/** MA-TELEFON 24.12 : « Abwesend und trotzdem Stunden » mène au mois, à la personne et aux jours en cause. Sans jour connu : l'écran seul, comme avant. */
+function abwesendZiel(z, tage) {
+  if (!tage.length) return { view: "abwesenheiten" };
+  const faelle = (z.schichten || []).filter((s) => s && +s.stunden > 0 && tage.includes(s.datum))
+    .map((s) => ({ name: String(z.name || "").trim(), tag: s.datum, von: s.von || "", bis: s.bis || "", stunden: s.stunden, baustelle: s.baustelle || "" }));
+  return { view: "abwesenheiten", monat: tage[0].slice(0, 7), name: String(z.name || "").trim(), faelle };
+}
+/** La cible d'un groupe : celle du premier point ; plusieurs personnes dans les Abwesenheiten : le mois et tous les jours en cause, sans choisir une personne. */
+function gruppenZiel(liste) {
+  const z = (liste.find((p) => p.ziel) || {}).ziel || null;
+  if (!z || z.view !== "abwesenheiten" || !z.monat) return z;
+  const alle = liste.map((p) => p.ziel).filter((x) => x && x.view === "abwesenheiten");
+  return { ...z, name: new Set(alle.map((x) => x.name)).size > 1 ? "" : z.name, faelle: alle.flatMap((x) => x.faelle || []) };
+}
+
 /** Ce qui doit EMPÊCHER de fermer un mois : les anomalies graves, plus les
  *  vacations payées zéro euro (`ohneSatz` — un nom planifié qui ne
  *  correspond à personne dans les Stammdaten). Le reste informe, celles-ci
@@ -336,7 +351,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        { view: "abwesenheiten" });
+        abwesendZiel(z, tage));
     }
 
     // ⑤ des majorations inhabituelles
@@ -573,7 +588,7 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
       anzahl: anzahlVon(liste),
       personen: [...new Set(liste.map((p) => p.name).filter(Boolean))],
       verantwortlich,
-      ziel: (liste.find((p) => p.ziel) || {}).ziel || null,
+      ziel: gruppenZiel(liste),
       blockiert: liste.some((p) => blockiert(p.typ, p.schwere)),
       punkte: liste,
     };

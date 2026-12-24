@@ -375,6 +375,9 @@ export const A1_APP = Object.freeze([
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
 // et abwesenheit/__tests__/ma-telefon-antraege-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const MA_APP = Object.freeze([
+  // 24.12 (c4/ma-lohn-wege-1224) : « Abwesend und trotzdem Stunden » ouvre les Abwesenheiten sur le mois et la personne ; banc lohn/__tests__/ma-lohn-wege-1224
+  Object.freeze(["lohnZeitWunsch, abwesenheitWuenschen } from \"../modules/lohn/monatWunsch1223.js\";", "lohnZeitWunsch } from \"../modules/lohn/monatWunsch1223.js\";"]),
+  Object.freeze(["if(z.view===\"abwesenheiten\"){abwesenheitWuenschen(z);if(z.monat)setAbwVolet(\"uebersicht\");}", ""]),
   Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
   Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
   Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
