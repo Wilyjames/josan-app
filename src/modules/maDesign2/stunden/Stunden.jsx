@@ -16,7 +16,7 @@ import { useBreit } from "../breit.js"; import { geplantTeilen, maPlatzAn, STUND
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
-import { mq2StilEinsetzen } from "../stil.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
+import { mq2StilEinsetzen } from "../stil.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { mitVertragJetzt } from "./vertragJetzt.js";
 import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen, stundenUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
@@ -240,7 +240,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
   const kontoNet = teil.konto.reduce((s, e) => s + (e.sp.konstat ? 0 : e.sp.echt), 0);   // M1.ba-01 : idem pour le Stundenkonto
-  const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
+  const sk = mitVertragJetzt(stundenkontoSoll(sd, ma, teil.konto, ziel), { sd, ma, jetzt: now, ziel });
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
   usePlanUngelesen(); const wochenDa = (data && data.weeks) || [], ganzFehlt = planGanzUngelesen(wochenDa), antwortFehlt = antwortenUngelesen(), planFehlt = ohneZeiten || antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, zr.von, zr.bis), monFehlt = ohneZeiten || antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
