@@ -237,11 +237,18 @@ export function planSatzFuer(satz, w) {
   return satz.replace(new RegExp(`(?:\\b(?:${WOCHENTAGE.join("|")}),?\\s+(?:den|dem)\\s+)?(\\d{1,2})\\.(\\d{1,2})\\.(?:\\d{4}|\\d{2}(?!\\d))?`, "giu"), (m, t, mo) => { const d = tage.findIndex((x) => x.slice(5) === `${mo.padStart(2, "0")}-${t.padStart(2, "0")}`); return d < 0 ? m : WOCHENTAGE[d]; })
     .replace(new RegExp(`\\bvom\\s+(${WOCHENTAGE.join("|")})\\b`, "gu"), "$1");
 }
+/** « Valable dans tous les profils » (Chef, 24.12.) : dans l'app du Mitarbeiter, un ordre du bureau (un geste qui a son écran ou son droit au bureau, ou un ordre du plan) se refuse AVANT tout « Ja », en une phrase calme qui dit ce que la personne peut faire elle-même. */
+const MA_NICHT = "Das ist ein Auftrag für das Büro. In deiner App machst du deine eigenen Dinge: dich krank melden, Urlaub beantragen, deine Ist-Zeiten melden, Material melden, der Disposition schreiben.";
+function bueroFuerMa(satz) {
+  if (ICH.test(satz)) return null; const g = GESTEN.find((x) => (x.ansichten || x.recht) && x.re && x.re.test(satz) && (!x.passt || (() => { try { return x.passt(satz, null, { drole: null }); } catch { return true; } })())); const was = g ? g.titel : planWas(satz) || (/^(?:bitte\s+)?plan/iu.test(satz) && bedarfSatz(satz, null) ? "Baustelle planen" : null); if (!was) return null;
+  return { titel: was, fehlt: [], lesart: { roh: satz }, buero: { id: "ma-buero", satz, unklar: null, fremd: false, zu: MA_NICHT }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
+    auftrag: { id: "oeffnen", titel: was, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: was }], vorschau: [was, VERLAUF] } };
+}
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh); return maBefehl(datumZahlen(m || roh), { welt }, { STUFE, VERLAUF }); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
+  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   if (was) {

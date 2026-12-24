@@ -263,9 +263,9 @@ export default function PlanungsPanel({
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
   useEffect(() => {   // 24.12 : le Ja donné dans Josan vaut « Alle übernehmen » : ligne par ligne, par la porte de l'écran, jusqu'au premier Nein
     if (!autoFuellen.current || !r || !r.gemessen) return; autoFuellen.current = false;
-    if (!offeneZeilen.length) { planErgebnisMelden({ offen: true, text: "Der Plan hat für die offenen Posten niemanden gefunden, der passt." }); return; }
+    if (!offeneZeilen.length) { jaMelden({ offen: true, text: "Der Plan hat für die offenen Posten niemanden gefunden, der passt." }); return; }
     (async () => { const e = await alleBisZumErstenNein(offeneZeilen, (z) => uebernehmen(z, z.vorschlag)); setAlleStopp(e.abgelehnt ? { ...e, r } : null);
-      planErgebnisMelden(e.abgelehnt ? { offen: true, text: `${e.uebernommen} von ${e.gesamt} Posten sind eingetragen. Beim nächsten hat der Plan Nein gesagt: Er steht dort.` } : { getan: true, text: `${e.uebernommen} ${e.uebernommen === 1 ? "Posten ist" : "Posten sind"} im Plan eingetragen.` }); })();
+      jaMelden(e.abgelehnt ? { offen: true, text: `${e.uebernommen} von ${e.gesamt} Posten sind eingetragen. Beim nächsten hat der Plan Nein gesagt: Er steht dort.` } : { getan: true, text: `${e.uebernommen} ${e.uebernommen === 1 ? "Posten ist" : "Posten sind"} im Plan eingetragen.` }); })();
   }, [r]);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois, quand le brouillon est mesuré
   const alleBisNein = async () => { setAlleStopp(null); const e = await alleBisZumErstenNein(offeneZeilen, (z) => uebernehmen(z, z.vorschlag)); setAlleStopp(e.abgelehnt ? { ...e, r } : null); };   // fix:planungspanel_1218 ① AN
 
@@ -298,13 +298,15 @@ export default function PlanungsPanel({
   };
 
   // ---- lot H : un Kasten depuis une phrase ----
+  // 24.12 « un seul Ja » : ce que le geste lancé pour Josan est devenu se dit ici aussi, calmement, sous le champ ; et part à la carte de Josan.
+  const [jaErg, setJaErg] = useState(null); const jaMelden = (e) => { setJaErg(e || null); planErgebnisMelden(e); };
   const [befehl, setBefehl] = useState(null), satzNr = useRef(0);   // S6 : { tag, nr, b, satz } ; AUS : toujours null
   const satzLesen = (t = satz, auto = false) => {
     const b = smart && week ? satzVerstehen(t, { week, stammdaten }) : null;
     if (b && b.art === SATZ_ART.FUELLEN) { setBefehl(null); setGelesen(null); if (auto) autoFuellen.current = true; return vorschlagen(b.kaesten ? { art: "baustelle", kaesten: b.kaesten, tage: b.tage, baustelle: b.baustelle } : b.tage ? { art: "tag", tage: b.tage, d: b.tage.length === 1 ? b.tage[0] : null } : { art: "woche" }); }
-    if (b && b.art === SATZ_ART.BEWERTBAR) { setBefehl(null); setGelesen(null); if (auto) planErgebnisMelden({ offen: true, text: "Der Plan zeigt dort, was der Woche fehlt. Eingetragen ist nichts." }); if (ein && typeof ein.reparaturen === "function") setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) }); setReiter("einstellungen"); setTimeout(() => document.querySelector('[data-anker="planung.verantwortung"]')?.scrollIntoView({ block: "center" }), 80); return setTiroir(true); }   // A1 SMART : la même liste que « Prüfen »
+    if (b && b.art === SATZ_ART.BEWERTBAR) { setBefehl(null); setGelesen(null); if (auto) jaMelden({ offen: true, text: "Der Plan zeigt dort, was der Woche fehlt. Eingetragen ist nichts." }); if (ein && typeof ein.reparaturen === "function") setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) }); setReiter("einstellungen"); setTimeout(() => document.querySelector('[data-anker="planung.verantwortung"]')?.scrollIntoView({ block: "center" }), 80); return setTiroir(true); }   // A1 SMART : la même liste que « Prüfen »
     if (b) { satzNr.current += 1; setGelesen(null); return setBefehl({ tag: wochenTag, nr: satzNr.current, b, satz: t, auto }); }
-    if (auto) planErgebnisMelden({ offen: true, text: "Der Plan hat den Satz nicht als Auftrag gelesen. Er steht dort im Feld." });
+    if (auto) jaMelden({ offen: true, text: "Der Plan hat den Satz nicht als Auftrag gelesen. Er steht dort im Feld." });
     setBefehl(null); return setGelesen({ tag: wochenTag, r: planSatz(t, { week }) });
   };
   const satzNeu = (t, auto = false) => { setSatz(t); setPostWeg(true); satzLesen(t, auto === true); };
@@ -412,15 +414,16 @@ export default function PlanungsPanel({
           <input className="pa2-satz-feld" data-anker="planung.satz-feld" type="text" value={satz}
             aria-label={tt("In einem Satz planen")}
             placeholder={tt("Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
-            onChange={(e) => { setSatz(e.target.value); setGelesen(null); setBefehl(null); setPostWeg(true); }}
+            onChange={(e) => { setSatz(e.target.value); setGelesen(null); setBefehl(null); setPostWeg(true); setJaErg(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && satz.trim()) satzLesen(); }} />
           <button type="button" className="pa2-btn" data-anker="planung.satz-lesen" disabled={!satz.trim() || !week}
             title={!week ? tt("Der Plan ist noch nicht gelesen.") : !satz.trim() ? tt("Zuerst einen Satz schreiben.") : ""}
             onClick={() => satzLesen()}>{tt("Entwurf zeigen")}</button>
           {satzR && !satzR.erkannt
             ? <p className="pa2-leer pa2-satz-antwort" data-anker="planung.satz-antwort">{smart ? tt("Das habe ich nicht verstanden. Unten stehen Beispiele.") : tt("Das ist kein Planungssatz. Er beginnt mit „Plane“, dann Baustelle, Tag, Uhrzeit und Funktionen.")}</p> : null}
+          {jaErg && jaErg.text ? <p className={jaErg.getan ? "pa2-hinweis" : "pa2-leer"} data-anker="planung.satz-ergebnis" role="status">{jaErg.getan ? "✓ " : ""}{tt(jaErg.text)}</p> : null}
           {befehlDa ? <SatzAntwort key={befehlDa.nr} befehl={befehlDa.b} satz={befehlDa.satz} week={week} ctxFuer={ctxFuer} gewichte={gewichte} stammdaten={stammdaten} matrix={matrix} vorschlag={r} strategie={ein ? ein.strategie : null} istDaten={ein ? ein.istDaten : null}
-            tagText={(d) => tagText(isoAus(week, d), sprache)} rechnen={rechnenSmart} onWahl={satzNeu} auto={!!befehlDa.auto} onErgebnis={planErgebnisMelden} onUebernehmen={onUebernehmen} onKasten={onKastenAnlegen} onDuplizieren={onDuplizieren} onWocheKopieren={onWocheKopieren}
+            tagText={(d) => tagText(isoAus(week, d), sprache)} rechnen={rechnenSmart} onWahl={satzNeu} auto={!!befehlDa.auto} onErgebnis={jaMelden} onUebernehmen={onUebernehmen} onKasten={onKastenAnlegen} onDuplizieren={onDuplizieren} onWocheKopieren={onWocheKopieren}
             onStrategie={ein ? ein.onStrategie : null} onAdressen={onAdressenErfassen} onFertig={() => { setBefehl(null); setSatz(""); }} /> : null}
           {smart ? <SatzBeispiele onWahl={satzNeu} /> : null}
           {satzR && satzR.erkannt ? (
