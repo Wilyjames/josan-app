@@ -12,7 +12,7 @@ for (const [p, saetze] of je) {
     const ma = p === "ma"; s = await bank.sitzung({ drole: ma ? "mitarbeiter" : p, breite: ma ? 390 : 1440, hoehe: 900, planspiel: false });
     const hin = async () => { if (!ma) await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); } await s.ruhig(15000, 900); };
     await hin(); const ort = () => new URL(s.page.url()).pathname, daheim = ort();
-    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 700) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
+    const bild = () => s.page.evaluate((K) => { const a = [...document.querySelectorAll(".ja-antwort")], k = [...document.querySelectorAll(K)], t = (n) => (n ? n.innerText.replace(/\s+/g, " ").slice(0, 1600) : ""); return { n: a.length, a: t(a[a.length - 1]), kn: k.length, k: t(k[k.length - 1]) }; }, KARTE);
     for (const q of saetze) {
       const z = { p, q }; try {
         if (ort() !== daheim || !(await s.page.locator(FELD).count())) await hin();
