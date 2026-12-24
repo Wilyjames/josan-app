@@ -176,7 +176,7 @@ export default function LnStrukturSicht({
           : <div className="okrow">✓ <span>{tt(spaeter.length || spaeterRest.length ? "Für jede beendete Schicht dieser Woche ist ein Leistungsnachweis da." : "Alle Baustellenboxen dieser Woche haben ihren Leistungsnachweis.")}</span></div>}
         {jetztRest.length > 0 && <FehlTage tage={jetztRest} karte={karte} />}
       </LnSec>
-      {spaeter.length + spaeterRest.length > 0 && <Aufklapp titel="Kommen noch: die Schicht ist nicht beendet" anker="ln.struktur.kommt" n={spaeter.reduce((s, b) => s + fehlTage(b.bi).length, spaeterRest.length)}>{() => <>
+      {spaeter.length + spaeterRest.length > 0 && <Aufklapp titel="Kommen noch: die Schicht ist nicht beendet" anker="ln.struktur.kommt" start n={spaeter.reduce((s, b) => s + fehlTage(b.bi).length, spaeterRest.length)}>{() => <>
         {spaeter.map((box) => <div key={box.key} className="ln-struktur-box" data-bi={box.bi} data-key={box.key}>{boxKarte(box)}<FehlTage tage={fehlTage(box.bi)} karte={karte} /></div>)}
         {spaeterRest.length > 0 && <FehlTage tage={spaeterRest} karte={karte} />}</>}</Aufklapp>}
       {andereWochen}
