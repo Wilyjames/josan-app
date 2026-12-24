@@ -133,7 +133,7 @@ export function schwaerzen(text: string): string {
 }
 // ---- /sedge:schwaerzen
 const KI_ZEIT_MS = 10000;
-const FUNKTION_VERSION = "assistent-ki 2026-12-24.4";
+const FUNKTION_VERSION = "assistent-ki 2026-12-24.5";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
 // S5 24.12.2026 : trois modèles mesurés sur 100 phrases ratées. Gemma 4 26B : 1,3 s, presque jamais à côté, trois fois moins cher que Llama 3.3 70B.
@@ -148,6 +148,17 @@ export function modellWahl(gewuenscht: unknown, url: string, gesetzt = ""): stri
 /** Le banc de la consigne : sur la base de TEST seulement, l'appel peut en essayer une autre. Ailleurs, le champ est ignoré. */
 export const anweisungWahl = (gewuenscht: unknown, url: string, fest: string): string =>
   url.includes(TEST_BASIS) && typeof gewuenscht === "string" && gewuenscht.length > 40 ? gewuenscht.slice(0, 8000) : fest;
+const ZWEITE_NACH_MS = 3000;
+/** Erste Antwort zählt ; bleibt sie `ms` aus, läuft eine zweite Anfrage mit. Fallen beide, fällt der Aufruf. */
+export async function zweiter(rufen: () => Promise<Response>, ms: number, signal: AbortSignal): Promise<Response> {
+  const eins = rufen(); eins.catch(() => {});
+  let uhr: number | undefined;
+  const warten = new Promise<null>((weiter) => { uhr = setTimeout(() => weiter(null), ms) as unknown as number; });
+  try { const r = await Promise.race([eins, warten]); if (r) return r; } finally { clearTimeout(uhr); }
+  if (signal.aborted) return eins;
+  const zwei = rufen(); zwei.catch(() => {});
+  return Promise.any([eins, zwei]);
+}
 // ---- /modell
 
 // Le premier objet JSON de la réponse : les modèles ouverts entourent parfois
@@ -285,7 +296,8 @@ const behandeln = async (req: Request): Promise<Response> => {
       });
       // F3 (24.12.2026) : EINE Wiederholung bei Netzfehler oder 502/503/504, in derselben Frist (die Frage schreibt nichts)
       let r1: Response | null = null;
-      try { r1 = await frage1(); } catch (e) { if (ctl.signal.aborted) throw e; }
+      // S5 (24.12.2026) : 4 Antworten von 100 kamen nie. Nach 3 s fragt eine zweite Anfrage dasselbe ; die erste gute Antwort zählt.
+      try { r1 = await zweiter(frage1, ZWEITE_NACH_MS, ctl.signal); } catch (e) { if (ctl.signal.aborted) throw e; }
       if (!r1 || [502, 503, 504].includes(r1.status)) { try { await r1?.body?.cancel(); } catch { /* leer */ } r1 = await frage1(); }
       r = r1;
       if (r.ok) daten = await r.json().catch((e) => { if (ctl.signal.aborted) throw e; return null; });

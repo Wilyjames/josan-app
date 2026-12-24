@@ -1,0 +1,16 @@
+// ============================================================
+//  DER ZWILLING LÖST · TANKBELEG UND LEISTUNGSNACHWEIS ANFORDERN (JUMEAU-1, 24.12.2026 ; Chef : « 6 Personen jetzt erinnern »). PUR. Türen : u-erinnern-tueren.js
+//  Die anderen Wege (selbst eintragen, verloren, …) schreiben A4 (Beleg) und S2 (Nachweis) in ihren Dateien.
+// ============================================================
+import { personenZahl, viele } from "./vertrag.js";
+
+const einName = (dinge) => { const s = new Set(dinge.flatMap((d) => d.namen || [])); return s.size === 1 ? [...s][0] : ""; };
+/** « 6 Personen jetzt erinnern », « Mara Beispiel jetzt erinnern », ohne bekannte Person « 19 Tankbelege jetzt anfordern » */
+const wort = (n, dinge, ein, mehr) => { const p = personenZahl(dinge); return p > 1 ? `${p} Personen jetzt erinnern` : p === 1 && einName(dinge) ? `${einName(dinge)} jetzt erinnern` : p === 1 ? "1 Person jetzt erinnern" : `${viele(n, ein, mehr)} jetzt anfordern`; };
+
+export const LOESUNGEN = Object.freeze([
+  { id: "beleg-erinnern", ursache: "beleg", haupt: true, einzeln: true, kurz: "Erinnern", recht: ["kraftstoff", "lohn"], porte: "belegErinnern", passt: (d) => /^anfrage:/.test(d.id),
+    knopf: (n, d) => wort(n, d, "Tankbeleg", "Tankbelege"), wirkung: (n) => (n === 1 ? "Die Person bekommt eine Nachricht mit Betrag und Tag." : `Jede Person bekommt eine Nachricht. Darin stehen alle ihre fehlenden Tankbelege, zusammen ${n}.`) },
+  { id: "ln-erinnern", ursache: "ln", haupt: true, einzeln: true, kurz: "Erinnern", recht: ["ln", "ln_anforderung"], porte: "lnErinnern", passt: (d) => /^((ln|schicht):(\d{4}-\d\d-\d\d:)?\d+-\d$|ln-woche:\d{4}-\d\d-\d\d:\d+(:|$))/.test(d.id),
+    knopf: (n, d) => wort(n, d, "Leistungsnachweis", "Leistungsnachweise"), wirkung: (n) => (n === 1 ? "Wer den Nachweis schuldet, bekommt eine Nachricht mit Baustelle und Tag: Sakra, sonst das Team." : `Wer einen Nachweis schuldet, bekommt eine Nachricht mit allen seinen Baustellen und Tagen, zusammen ${n}.`) },
+]);

@@ -246,7 +246,7 @@ describe("E · la page livrée dans public/planspiel-fassung/", () => {
   const dateien = fs.readdirSync(DIR);
   it("index.html, version.json, les deux pages du direct, et des fichiers à empreinte seulement", () => {
     expect(dateien).toContain("index.html"); expect(dateien).toContain("version.json");
-    for (const f of dateien.filter((x) => !["index.html", "version.json", "direkt.html", "stadt.html"].includes(x))) expect(f).toMatch(/^[a-z]+-[0-9a-f]{6,16}\.(js|css|webp)$/);
+    for (const f of dateien.filter((x) => !["index.html", "version.json", "direkt.html", "stadt.html"].includes(x))) expect(f).toMatch(/^[a-z]+-[0-9a-f]{6,16}\.(js|css|webp|svg)$/);
     const v = JSON.parse(fs.readFileSync(path.join(DIR, "version.json"), "utf8"));
     expect(typeof v.version).toBe("string"); expect(v.code).toMatch(/^[0-9A-Za-z._-]{4,64}$/);
     expect(dateien).toContain(`ps-${v.code}.js`);

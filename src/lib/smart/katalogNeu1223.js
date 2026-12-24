@@ -119,7 +119,7 @@ export const FRAGEN_NEU = Object.freeze([
   // Rechnungen, LV, Aufträge und Nachträge, wie das Büro fragt (P1, 24.12.).
   E("wi-f14", "wirtschaft", "Welche Rechnung ist am längsten offen?", "finanzen"),
   E("wi-f16", "wirtschaft", "Welche Kosten fehlen noch?", "statkosten"),
-  E("wi-f17", "wirtschaft", "Was kostet das Mietmaterial?", "rentab"), E("wi-f18", "wirtschaft", "Woraus besteht die Zahl?", "rentab"), E("wi-f19", "wirtschaft", "Zeig mir die Rechnungen dahinter", "rentab"), E("wi-f20", "wirtschaft", "Welche Baustellen sind im Minus?", "rentab"),
+  E("wi-f17", "wirtschaft", "Was kostet das Mietmaterial?", "rentab"), E("wi-f21", "wirtschaft", "Woraus besteht die Zahl?", "rentab"), E("wi-f19", "wirtschaft", "Zeig mir die Rechnungen dahinter", "rentab"), E("wi-f20", "wirtschaft", "Welche Baustellen sind im Minus?", "rentab"),
   E("wi-f15", "wirtschaft", "Was hat eine Baustelle im Monat gekostet?", "statkosten"),
   E("pro-f14", "projekte", "Welches LV wird knapp?", "projekte"),
   E("pro-f15", "projekte", "Welche Aufträge haben wir von einem Kunden?", "projekte"),
@@ -130,7 +130,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("qm-f15", "qualitaet", "Welche Kontrollen fehlen?", "qmcockpit"),
   E("qm-f16", "qualitaet", "Was fehlt, um eine Abweichung zu schließen?", "abweichungen"),
   E("wi-f12", "wirtschaft", "Wie entwickeln sich die Kosten je Monat?", "statkosten"),
-  E("wi-f18", "wirtschaft", "Wie hoch ist der Gewinn in diesem Monat?", "rentab"),
+  E("wi-f34", "wirtschaft", "Wie hoch ist der Gewinn in diesem Monat?", "rentab"),
   E("wi-f13", "wirtschaft", "Welcher Kunde bringt am meisten Umsatz?", "rentab"),
   E("plan-f26", "planung", "Wie viel Prozent der Posten sind besetzt?", "plan"),
   E("plan-f27", "planung", "Wie viele Ausfälle hatten wir?", "plan"),

@@ -44,6 +44,8 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true }; if (!ruheAn()) delete d3.ruhe; return d3 }
   // ZWILLING-SMART-4 24.12 (clé zwilling:ein_gedaechtnis_1224) : « n Sachen gelernt » pour la page (ZUSATZ.gelerntEins) ; le nombre d'aujourd'hui, jamais celui d'une lecture gardée ; null : pas de champ
   const mitGelernt = (d3) => { const x = { ...d3 }; delete x.gelerntEins; const g = (() => { try { return typeof gelernt === 'function' ? gelernt() : null } catch { return null } })(); return g && g.an === true && Number.isInteger(g.n) ? { ...x, gelerntEins: { an: true, n: g.n } } : x }
+  /** K7 24.12 : le nombre arrive souvent APRÈS la ville. La même lecture avec le nombre d'aujourd'hui ; rien à changer : le même objet, la page ne reçoit rien. */
+  const gelerntFrisch = (x) => { if (!x || typeof x.d3 !== 'string') return x; const alt = JSON.parse(x.d3), neu = mitGelernt(alt); return JSON.stringify(alt.gelerntEins || null) === JSON.stringify(neu.gelerntEins || null) ? x : { ...x, d3: JSON.stringify(neu) } }
   const mitR = (d3) => mitGelernt(mitRuhe(rechte ? { ...d3, planspielRechte: rechte() } : d3))
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
   let lebt = true, kannNicht = false, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
@@ -134,6 +136,14 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   }
   return {
     los, bild: () => bild,
+    /** Host.jsx : le nombre « Sachen gelernt » est lu. La ville déjà montrée le reçoit, la ville de la session aussi (réouverture). */
+    gelerntNeu() {
+      if (!lebt || weg()) return
+      const vor = jetzt || misch || letzte, s = SITZUNG && SITZUNG.wer === werIch() ? SITZUNG.stand : null, sNeu = gelerntFrisch(s)
+      if (s && sNeu !== s) SITZUNG = { ...SITZUNG, stand: sNeu }
+      jetzt = jetzt === s ? sNeu || jetzt : gelerntFrisch(jetzt); misch = gelerntFrisch(misch); letzte = gelerntFrisch(letzte)
+      const nach = jetzt || misch || letzte; if (nach !== vor) senden(nach)
+    },
     /** La lecture que la page montre en ce moment (celle de `senden`) : Josan répond avec elle, jamais avec une autre. */
     stand: () => jetzt || misch || letzte,
     nachricht(e) {
