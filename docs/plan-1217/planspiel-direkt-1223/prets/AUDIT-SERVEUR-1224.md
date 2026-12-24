@@ -359,3 +359,13 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Maintenant : une copie égale revient sans sa valeur, l'app la refait du plan. Une copie différente voyage entière et s'écrit dans `kv_lese_abweichungen` (domaine `plan`), une fois par version.
 - Au banc (15 semaines, 2,7 Mo de copies) : réponse 6,5 → 2,9 Mo ; serveur 255 → 210 ms ; la première fois après un changement du plan, 505 ms (comparaison entière), puis le verdict est gardé.
 - Même contenu : md5 des 15 copies avant et après f3871d86af927756f79f92a7a5f4cf08. Tirage : 60 changements de neuf sortes, comparés à la voie d'hier.
+
+**Z1 · V5, l'ouverture en trois chemins (24.12.)** — `c4/z1-oeffnung-zwei-1224` @ a649d853cf9. Migration 20261224011200 (deux petites lectures).
+- Lecture n° 16 : 453 ms l'une après l'autre : les lignes 217, les tableaux 100, dix petites lectures 130, les semaines le reste.
+- Maintenant trois demandes partent ensemble : les lignes ; les clés de l'ancienne porte ; les petites lectures avec les semaines. Même travail pour le serveur, mêmes réponses clé par clé pour 16 comptes. Attendu en production : environ 220 ms d'attente. **À mesurer après la pose (lecture n° 17)**, je ne l'affirme pas avant.
+- `n3_traeger_ohne_recht` : 48 → 25 ms au banc (rôles demandés 350 fois, maintenant une fois par compte).
+**Z1 · le téléphone du Mitarbeiter (24.12.)** — mesuré dans l'app montée : son plan est visible en 0,3 à 1,1 s, tout est lu en 1,2 à 2,2 s (bonne 4G) ou 2,4 à 2,8 s (mauvais réseau), 40 demandes, 0,5 Mo (50 Ko comprimés). Pareil que ce matin.
+- Essayé : tout en une demande, comme au bureau. Pas de gain (souvent relu, fin plus tardive) : **abandonné**, rien livré.
+- Il n'y a pas de compte « Vorarbeiter » dans l'app : un Vorarbeiter ouvre l'app du Mitarbeiter ou celle d'un profil du bureau.
+- Bureau sur téléphone, données lues à l'ouverture : Teamleiter 3,6 → 2,5 Mo, direction 4,3 → 3,4 Mo. L'écran est là en 1,4 à 1,9 s, comme avant.
+- 7290720f655 : les données de l'ouverture ne sont plus lues deux fois. Restent en double : `zwilling_schirm_mein_lesen` (3 à 4 fois) et `zwilling_fakten_lesen` (3 fois), chez LOTS-RESTES.
