@@ -30706,7 +30706,7 @@
    "quelle": "D4",
    "id": "D4.statistikA.13",
    "was": "entscheidungUmsetzen — Wirkung mesurée, jamais posée",
-   "beleg": "src/lib/befehle.metier.js:339",
+   "beleg": "src/lib/befehle.metier.js:341",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

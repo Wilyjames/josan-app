@@ -6,6 +6,13 @@ declare
   ich uuid;
 begin
   if not public.vernetzung_ausfuehrer_an() then raise exception 'Ausführer ist aus' using errcode = '55000'; end if;
+  -- 560000 FIX-403 (18.12.2026) : sous read_from["fix:403_rest_1218"] = "an", un compte que la garde ci-dessous refuse reçoit la forme VIDE au lieu de 42501 ; sinon le chemin d'avant
+  if coalesce((select c.value ->> 'fix:403_rest_1218' from public.app_config c where c.key = 'read_from'), '') = 'an' then
+    begin
+    perform public.zwilling_regler_garde();
+    exception when insufficient_privilege then return '[]'::jsonb;
+    end;
+  end if;
   ich := public.zwilling_regler_garde();
   return coalesce((select jsonb_agg(public.vernetzung_auftrag_zeile(a) order by a.erstellt_am desc)
                      from (select * from public.zwilling_auftraege x where p_status is null or x.status = any(p_status)

@@ -7906,9 +7906,9 @@
       "chefin"
      ],
      "gesteId": "befehle.fahrgemeinschaftAblehnen",
-     "geste": "src/lib/befehle.metier.js:360",
+     "geste": "src/lib/befehle.metier.js:362",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
-     "rechtZeile": "src/lib/befehle.metier.js:363",
+     "rechtZeile": "src/lib/befehle.metier.js:365",
      "ausloeser": {
       "art": "klick"
      },
@@ -8115,9 +8115,9 @@
       "chefin"
      ],
      "gesteId": "befehle.entscheidungUmsetzen",
-     "geste": "src/lib/befehle.metier.js:331",
+     "geste": "src/lib/befehle.metier.js:333",
      "schirm": "src/modules/statistik/components/WirtschaftCockpit.jsx:592",
-     "rechtZeile": "src/lib/befehle.metier.js:334",
+     "rechtZeile": "src/lib/befehle.metier.js:336",
      "ausloeser": {
       "art": "klick"
      },
@@ -34528,7 +34528,7 @@
      "gesteId": "fahrgemeinschaft.ablehnen",
      "geste": "src/modules/fahrgemeinschaft/repository.js:843",
      "schirm": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:191",
-     "rechtZeile": "src/lib/befehle.metier.js:363",
+     "rechtZeile": "src/lib/befehle.metier.js:365",
      "ausloeser": {
       "art": "klick"
      },
@@ -38111,7 +38111,7 @@
     "d4_statistik_wirtschafts_alarme"
    ],
    "weiterOffen": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "teile": [
@@ -51315,9 +51315,9 @@
       "master"
      ],
      "gesteId": "leitstand.vorwocheSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:311",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:314",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51337,9 +51337,9 @@
       "master"
      ],
      "gesteId": "leitstand.prognoseSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:339",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:342",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:394",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
      "ausloeser": {
       "art": "ereignis"
      },
