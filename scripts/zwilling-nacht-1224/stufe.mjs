@@ -71,7 +71,8 @@ try {
     gut("der Ersatz steht im Plan, und nur er", neu.length === a2.length && a2.every((a) => neu.some((x) => x.zelle === [a.entwurf.weekTag, a.entwurf.block, a.entwurf.tag, a.entwurf.pi].join("|") && String(x.nachher).includes(a.entwurf.ersatzMaId))));
     const t2 = await lage("lage-erledigt"); sag("lageErledigt", t2); gut("die Lage gibt Rechenschaft", /allein erledigt/.test(t2) && !/noch nichts allein/.test(t2));
     await s.zu(); s = await auf("chefin"); await s.geh("/zwilling_regler"); await s.ruhig(20000, 900);   // le retour vit chez la direction, dans « Heute passiert »
-    const knopf = () => s.page.locator('[data-geste="zst-auftrag-zurueck"]'); await knopf().first().waitFor({ timeout: 60000 }).catch(() => {});
+    const knopf = () => s.page.locator('[data-geste="zst-auftrag-zurueck"]'); await knopf().first().waitFor({ state: "attached", timeout: 60000 }).catch(() => {});
+    await s.page.locator('[data-anker="zst.unten"] > summary').click(); await s.page.waitForTimeout(400);   // « Heute passiert » est replié
     sag("rueckKnoepfe", await knopf().count()); await bild("steuerung", s.page.locator('[data-anker="zst.heute"]').first());
     for (let i = 0; i < a2.length && (await knopf().count()); i++) { await knopf().first().click(); await s.page.waitForTimeout(2500); await s.ruhig(20000, 900); }
     const a3 = await auftraege(); sag("nachRueckgaengig", a3); gut("jeder Auftrag ist zurückgenommen", a3.every((a) => a.status === "rueckgaengig"));
