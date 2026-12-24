@@ -115,6 +115,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "02a71f1b84dce30f77591347fa06874a9a714dff",   // A4 : pas de photo de la semaine quand une lecture est tombée (A4_UNGELESEN_APP)
   "f96cd45d3a7652663dec08e3dc71948a00d2d40f",   // A4 : la garde « lecture tombée » de la photo, dans son attente de 10 s (A4_UNGELESEN_APP)
   "8e94634a667884644504c8d02959de50b265067b",   // A4 : la photo de la semaine attend 10 s sans changement (A4_UNGELESEN_APP)
+  "7470902aebdccde0dc30afe44a1a3841d72226ed",   // A4 : la même ligne, posée une ligne plus haut (A4_UNGELESEN_APP)
+  "403ae731b13be4aa6981c2bee59a57900fd4062f",   // A4 : la coque dit quelle semaine est ouverte (A4_UNGELESEN_APP)
   "fa461b811df22290921656f050fd07a405f70c4c",   // A4 : la photo de la semaine attend une file entière et immobile (A4_UNGELESEN_APP)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */

@@ -94,7 +94,7 @@ import { DAYS, berlinTag } from "./dates.js";
 import { rechtOderStandard } from "./rechteSpeicher.js"; import { AELTER_STAND } from "../modules/ln/rechnungWochen1223.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { weltZumMelden } from "./offeneWoche1224.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 /** C2-ROLLEN16 (23.12.2026) : une règle `werKann` ne va qu'aux profils qui portent un de ces droits, donc à qui peut agir. AUS : la file d'hier. */
 export const WER_KANN_SCHALTER = "fix:aufgabe_wer_kann_1223";
@@ -1389,7 +1389,7 @@ function entscheidungenMitZustand(profil, welt, nurRechtEin) {
     ZUSTAND_GESEHEN.add(welt);
     const memo = new Map();
     const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
-    try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
+    try { const zm = weltZumMelden(welt); zustandBeobachten(messungAus(entscheidungen(zm), zm, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
   }
   if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
   return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
