@@ -196,3 +196,12 @@ Branche `c4/h98-ma-sachen-1224` @ 6233dcfbf68, réunie avec `c4/h98-suite-1224` 
 - Bancs : 266 fichiers, 5 173 verts, 32 rouges, les mêmes que sur la base. Chromium-headless ne démarre pas ici : non jugé.
 - Remis à MA-1 : Stunden dit « 0 Einsätze » et « +0:00 h » quand les confirmations ne sont pas lues.
 - Remis à SRV2 : chats tombés, environ 190 lectures d'un coup, reprises environ 15 s après.
+
+## Lot 13 : matin du 24.12. (quatre branches, toutes dans FILE-LOTS-1224.md)
+- `c4/h98-tunnel-1224` @ 2b83f130c30 : panne du serveur, nouvel essai après 2, 4, 8, 10 s, tout de suite au retour du réseau ou de l'app. App Mitarbeiter complète 6 à 8 s après le retour, 38 demandes par seconde au plus (138 avant). Clé `netz:lese_bremse_1224`, déjà allumée.
+- `c4/ma3-ecrans-1224` @ 8a9d5909807 et `c4/ma3-tank-material-1224` @ c246dc4469d : ordre du Chef, écrans remis (inventaire : ECRANS-MA-3.md) ; « Abbrechen » vide le brouillon Kraftstoff.
+- `c4/ma3-beleg-ehrlich-1224` @ 6bbe5a175eb (contient c246dc4469d) : J1 et J8 de MA-RECETTE. Vu dans l'app à 360, réseau coupé puis revenu : Urlaub, Krank, Gespräch, Sonstiges et Tausch disent « Noch auf deinem Telefon », puis la phrase normale à l'arrivée. Vorschuss, liste courte : prouvé par le test, pas vu à l'écran. 198 fichiers voisins verts après réunion avec h152.
+
+**Reste ouvert :**
+- Toutes les demandes au serveur en 503, lectures comprises : le Tankbeleg reste dans la feuille ouverte, mais il est perdu si on ferme l'app. Vu avant a8a670e55b1 ; à rejouer avec lui.
+- « Die Gesamtschleife ist noch nicht gelesen » reste environ 2 min après une panne, clé allumée ou éteinte (donné à Z2).
