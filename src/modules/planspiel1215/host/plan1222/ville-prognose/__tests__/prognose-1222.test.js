@@ -158,11 +158,12 @@ describe("versprochen und gehalten (AU-1.6)", () => {
     expect(u.b).toMatchObject({ versprochen: 900, verloren: 450, geliefert: 450 }); expect(u.c.geliefert).toBe(0); expect(u.d.verloren).toBe(0); expect(u.d.geliefert).toBe(null);
     const m = versprechenModell(v); expect(vertragFehler(m)).toEqual([]); expect(m.antwort).toBe("1 von 3 Versprechen gehalten"); expect(JSON.stringify(m)).not.toMatch(/€/);
   });
-  it("zurückgenommen zählt nicht ; journal pas lu → null ; la règle n'est proposée qu'à partir de 5 cas", () => {
+  it("zurückgenommen zählt nicht ; journal pas lu → null ; la règle est proposée dès le premier cas (ordre du 24.12)", () => {
     expect(versprechenAus(null, welt2(), T)).toBe(null);
     const weg = versprechenAus([e("a", "A|0|0|0", 15), { ...e("z", null, null), ref: "a", aktion: "szenario_zurueckgenommen", nachher: "zurueck" }], welt2(), T); expect(weg).toMatchObject({ faelle: [], zurueck: 1 });
     const n = (k) => versprechenAus(Array.from({ length: k }, (_, i) => e(`x${i}`, "A|0|1|0", 15)), welt2(), T).lehren[0];
-    expect(n(4)).toMatchObject({ anteil: 50, vorschlag: "Für eine Regel zu wenig: nötig sind 5 Fälle." }); expect(n(5).vorschlag).toMatch(/nur mit 50 von 100 .* Ändern muss das ein Mensch/);
+    expect(n(1).vorschlag).toMatch(/nur mit 50 von 100 .* Ändern muss das ein Mensch/); expect(n(1).satz).toMatch(/aus 1 Fall\./);
+    expect(n(5).vorschlag).toMatch(/nur mit 50 von 100 .* Ändern muss das ein Mensch/);
   });
   it("la main note la case du plan, jamais une personne", () => {
     expect(postenVon({ art: "plan.besetzen", aktion: { werte: { weekTag: "21.12-27.12.26", block: 0, tag: 2, pi: 1, name: "Erfunden" } } })).toBe("21.12-27.12.26|0|2|1");

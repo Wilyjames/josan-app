@@ -38,12 +38,12 @@ function Erklaerung({ z }) {
   const gem = z.gemessenH != null && (z.gemessenH > 0 || z.methode !== "keine") ? `${tt("gemessen")} ${h(z.gemessenH)}` : "";
   const bel = z.belegtH ? ` · ${h(z.belegtH)} ${tt("ohne Feststellung, aber mit Leistungsnachweis")}` : "";
   const ueber = z.ueberfaelligH ? ` · ${h(z.ueberfaelligH)} ${tt("überfällig: zählen als fehlend")}` : "";
-  if (z.methode === "totzeit") return <small>{gem}{bel} · {h(z.unterwegsH)} {tt(lw("noch in der Totzeit"))} ({tt("bis")} {chiffresLageAn() ? wartezeitDauer(z.totzeitH, h) : h(z.totzeitH)}) · {tt("davon erwartet")} {pz(z.quote)} {tt("aus")} {z.n} {tt("älteren Schichten")} · {tt("Spanne")} {NF.format(z.spanne[0])}–{h(z.spanne[1])}{ueber}</small>;
+  if (z.methode === "totzeit") return <small>{gem}{bel} · {h(z.unterwegsH)} {tt(lw("noch in der Totzeit"))} ({tt("bis")} {chiffresLageAn() ? wartezeitDauer(z.totzeitH, h) : h(z.totzeitH)}) · {tt("davon erwartet")} {pz(z.quote)} {tt("aus")} {z.n} {tt(z.n === 1 ? "älteren Schicht" : "älteren Schichten")} · {tt("Spanne")} {NF.format(z.spanne[0])}–{h(z.spanne[1])}{ueber}</small>;
   if (z.methode === "untergrenze") return <small>{tt(lw("Durchführung auf diesem Gerät nicht gelesen"))} · {tt(lw("untere Grenze aus eingegangenen Leistungsnachweisen"))} · {tt(lw("höchstens"))} {h(z.hoechstensH)} ({tt("bestätigt")})</small>;
   if (z.methode === "vollstaendig") return <small>{gem}{bel} · {tt(glossarWort(z.geschaetzt ? "nichts mehr in der Totzeit · Stunden mit Leistungsnachweis sind abgeleitet, nicht festgestellt" : "nichts mehr in der Totzeit — hier ist nichts zu schätzen"))}{ueber}</small>;
   if (z.methode === "quelle_fehlt") return <small>{tt(lw("Quelle auf diesem Gerät nicht gelesen — es wird nichts angenommen."))}</small>;
   const vorn = (x) => (gem || bel ? <>{gem}{gem ? bel : bel.replace(/^ · /, "")} · {x}</> : x);
-  if (z.grund === "zu_wenig_verlauf") return <small>{vorn(<>{tt(lw("noch zu wenig Verlauf"))} ({z.n} {tt("von")} {z.mindest} {tt("älteren Schichten")})</>)}</small>;
+  if (z.grund === "zu_wenig_verlauf") return <small>{vorn(<>{tt("noch keine ältere Schicht zum Vergleichen")}</>)}</small>;
   if (z.grund === "keine_totzeit") return <small>{vorn(tt(lw("die Totzeit ist noch nicht gemessen — ohne sie keine Schätzung")))}</small>;
   return <small>{tt(lw("Noch keine fällige, bestätigte Schicht."))}</small>;
 }

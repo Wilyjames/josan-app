@@ -41,7 +41,7 @@ function schichtObjekt(z, i) {
   const l = LAGEN[z.lage];
   return { id: `rueck:${i}:${z.s.id}`, art: "schicht", name: `${z.s.baustelle}, ${zeitText(z.s.beginn)}`, schild: zeitText(z.s.beginn).slice(0, 10), titel: z.s.baustelle, stufe: `r${i}`, zustand: z.urteil === "uebersehen" ? "offen" : "ok", grund: null, kurz: { uebersehen: "ohne Warnung", fehlalarm: "umsonst gewarnt", treffer: "richtig gewarnt" }[z.urteil], unter: `${z.s.funktion ? `${z.s.funktion}, ` : ""}${zeitText(z.s.beginn)}`, bild: { leute: [z.ist ? "weg" : "da"], nacht: false },
     verantwortlich: null, frist: null, stunden: Math.round(z.s.minuten / 6) / 10, links: [`rueck:${i}`], bedingungen: [], punkte: [], weg: null, gesten: [], fragen: [
-      { frage: "Was war damals bekannt?", antwort: [`${l.text}.`] }, { frage: "Was war vorhergesagt?", antwort: [z.risiko == null ? "Keine Schätzung: Der Vergleich fehlte." : `${minutenText(z.prognose)} von ${minutenText(z.s.minuten)}, aus ${z.vergleiche} früheren Schichten.`] },
+      { frage: "Was war damals bekannt?", antwort: [`${l.text}.`] }, { frage: "Was war vorhergesagt?", antwort: [z.risiko == null ? "Keine Schätzung: Der Vergleich fehlte." : `${minutenText(z.prognose)} von ${minutenText(z.s.minuten)}, aus ${z.vergleiche === 1 ? "1 früheren Schicht" : `${z.vergleiche} früheren Schichten`}.`] },
       { frage: "Was ist eingetroffen?", antwort: [z.ist ? `Verloren bei „${STATIONEN[z.ausgang - 1].name}“: ${STATIONEN[z.ausgang - 1].verlust}.` : "Nicht verloren."] }] };
 }
 

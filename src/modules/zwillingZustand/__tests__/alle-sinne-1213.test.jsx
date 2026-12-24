@@ -214,14 +214,15 @@ describe("⑤ Vorausblick", () => {
       { id: "lv-alarm:p2:l3:prognose:projektmanager", titel: "Projekt B · Los 3: Prognose — NT einplanen", prioritaet: "info" }] }));
     expect(lv.alarme.map((a) => [a.id, a.geschaetzt])).toEqual([["lv-alarm:p1:l1:jetzt", false], ["lv-alarm:p2:l3:prognose", true]]);
   });
-  it("l'inhabituel : la série s'arrête à la semaine en cours ; trop courte → « zu wenig Verlauf »", () => {
+  it("l'inhabituel : la série s'arrête à la semaine en cours ; trois semaines se mesurent aussi (ordre du 24.12) ; aucune → « zu wenig Verlauf »", () => {
     const p = planReihe(WEEKS, HEUTE, (w) => w.n);
     expect(p).toHaveLength(8);
     expect(p.at(-1)).toMatchObject({ titel: `KW ${kwVon("2026-12-07")}`, wert: 48, gemessen: true });
     const u = ungewoehnlich(p);
     expect(u.stand).toBe("gemessen");
     expect(u.ausreisser.map((a) => a.titel)).toEqual(["KW 50"]);
-    expect(ungewoehnlich(planReihe(WEEKS.slice(0, 3), HEUTE, (w) => w.n)).stand).toBe(ZU_WENIG_VERLAUF);
+    expect(ungewoehnlich(planReihe(WEEKS.slice(0, 3), HEUTE, (w) => w.n))).toMatchObject({ stand: "gemessen" });
+    expect(ungewoehnlich([]).stand).toBe(ZU_WENIG_VERLAUF);
     expect(planReihe(null, HEUTE, (w) => w.n)).toBeNull();
   });
   it("AUS : le calcul et la carte d'hier ; AN : deux parties de plus, la marque « geschätzt » visible", () => {
