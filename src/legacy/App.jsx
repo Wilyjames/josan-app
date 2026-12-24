@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from "../modules/statistik/finanzSumme1224.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
 import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
@@ -17011,7 +17011,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
   const[scen,setScen]=useState("");const[bstSuche,setBstSuche]=useState("");   // audit 10.11 Écrans m9 : la liste des Baustellen se cherche
-  const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,regZ,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
+  const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,regZ,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
   const[selM,setSelM]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
@@ -17182,17 +17182,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const zrK={mode,selM,montag:(()=>{const wk=data.weeks.find(w=>w.tag===selW);return wk?isoDay(revDate(wk.monday)):"";})()};   /* K08b (06.11.2026) : le carburant payé qu’aucun Einsatz ne porte reste dans la carte (« Kraftstoff ohne Einsatz ») — total = Statistik */const byTag=ohneEinsatzEinbuchen(agg(e=>isoDay(e.date)),fuE,(p)=>p.datum,zrK),byBst=ohneEinsatzEinbuchen(agg(e=>e.baustelle),fuE,(p)=>p.baustelle,zrK),byFn=ohneEinsatzEinbuchen(agg(e=>e.funktion),fuE,()=>OHNE_EINSATZ,zrK),
     byKunde=ohneEinsatzEinbuchen(agg(e=>e.kunde||"— ohne Kunde —"),fuE,()=>OHNE_EINSATZ,zrK);
   const sum=Object.values(byTag).reduce((s,o)=>({ein:s.ein+o.ein,lohn:s.lohn+o.lohn,fuel:s.fuel+o.fuel,aus:s.aus+o.aus,h:s.h+o.h}),{ein:0,lohn:0,fuel:0,aus:0,h:0});
-  const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden,befund});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=(R0&&R0.summe)||null,SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
+  const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden,befund});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=useSummeEhrlich(R0,fuelwk,stK),SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
   const label=mode==="monat"?monthLabel(selM):("Woche "+selW);
   // Monats-Serie (für Trend & Vorjahr)
   const proMonat=useMemo(()=>{const m={};
     G.valid.forEach(e=>{const k=monthKey(e.date);const o=m[k]=m[k]||{ein:0,lohn:0,fuel:0,h:0};
-      o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;o.fuel+=fuE(e);o.h+=e.net/60;});
+      o.ein+=G.erloes[e.id]||0;o.lohn+=G.lohnBy[e.id]||0;o.fuel+=fuE(e);o.h+=e.net/60;});Object.keys(m).forEach(k=>{m[k].fuel+=ohneEinsatzSumme(fuE,{mode:"monat",selM:k});});
     return m;},[G,fuE]);
   const proWoche=useMemo(()=>data.weeks.map((w,i)=>{const E=G.valid.filter(e=>e.wi===i);
     return{tag:w.tag,ein:E.reduce((s,e)=>s+(G.erloes[e.id]||0),0),
       lohn:E.reduce((s,e)=>s+(G.lohnBy[e.id]||0),0),
-      fuel:E.reduce((s,e)=>s+fuE(e),0),h:E.reduce((s,e)=>s+e.net,0)/60};}),[G,data,fuE]);
+      fuel:E.reduce((s,e)=>s+fuE(e),0)+ohneEinsatzSumme(fuE,{mode:"woche",montag:w.monday?isoDay(revDate(w.monday)):""}),h:E.reduce((s,e)=>s+e.net,0)/60};}),[G,data,fuE]);
   const vorjahr=useMemo(()=>{const y=(selM||"").slice(0,4);const mm=(selM||"").slice(5,7);
     if(!y)return null;
     const rows=((regZ&&regZ.rows)||[]).filter(r=>{const d=r.datum?new Date(r.datum):null;
@@ -17243,10 +17243,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     const flopB=topB.slice(-1)[0];const best=topB[0]&&+topB[0].gewinn>0?topB[0]:null;const minusN=topB.filter(b=>+b.gewinn<0).length;const nochOffen=pe.some(e=>e.date>today0());
 
     let t=mode==="woche"?`JOSAN-BAHNBETRIEB · WOCHENBERICHT ${String(label).toUpperCase()}\n\n`:`JOSAN-BAHNBETRIEB · MONATSBERICHT ${monthLabel(selM).toUpperCase()}\n\n`;
-    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → GEWINN ${euro(gw)}${marge!=null?` (Marge ${marge})`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
+    t+=SE?`ERGEBNIS (Statistik)\n${label}: Erlös ${euro(SE.erloes)} · alle Kosten ${euro(SE.kosten)} → ${nochOffen?"GEWINN MIT PLAN":"GEWINN"} ${euro(gw)}${marge!=null?` (Marge ${marge})`:""}${SE.zuKassieren!=null?` · noch zu kassieren ${euro(SE.zuKassieren)}`:""}.\n`:`ERGEBNIS\n${label}: Gewinn nicht gemessen — ${erg&&erg[0]&&erg[0].lohnFehlt?"Lohn noch nicht berechnet (kein Lohnkosten-Stand für diesen Zeitraum).":"die Statistik hat für diesen Zeitraum nichts berechnet."}\n`;
     if(prev&&mode!=="woche"){const d=cur.ein-prev.ein;t+=`Eingegangen ${d>=0?"+":""}${euro(d)} gegenüber Vormonat.\n`;}
     if(vorjahr&&mode!=="woche")t+=`Vorjahresmonat: ${euro(vorjahr.ein)} eingegangen (${vorjahr.n} Rechnungen) → ${sum.ein>=vorjahr.ein?"+":""}${euro(sum.ein-vorjahr.ein)}.\n`;
-    t+=`Netto-Stunden laut Plan: ${stunden(sum.h).replace(/ h$/,"")}${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n${nochOffen?"Der Zeitraum läuft noch: Stunden und Lohn enthalten auch geplante Schichten, die noch kommen.\n":""}\n`;
+    t+=`Netto-Stunden laut Plan: ${stunden(sum.h).replace(/ h$/,"")}${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:""}.\n${nochOffen?"Der Zeitraum läuft noch: Stunden und Lohn enthalten auch geplante Schichten, die noch kommen.\n":""}${erg&&erg[0]&&erg[0].ohneSatz>0?`${erg[0].ohneSatz} Mitarbeiter ohne Lohnsatz: Kosten zu niedrig, Gewinn und Marge zu hoch.\n`:""}${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\n`:""}\n`;
     if(best)t+=`STÄRKSTE BAUSTELLE: ${best.baustelle} (${euro(best.gewinn)}).\n`;
     if(flopB&&flopB.gewinn<0)t+=minusN>1?`VERLUSTBAUSTELLEN: ${minusN}, am stärksten ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`:`VERLUSTBAUSTELLE: ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\n`;
     if(radar.length)t+=`\nHINWEISE\n${radar.map(r=>"• "+r.t).join("\n")}\n`;
@@ -17497,13 +17497,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     {tab==="blick"&&<>
     <div className="kpis big">
       <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
-      <Kpi l={"GEWINN "+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
+      <Kpi l={(pe.some(e=>e.date>today0())?"GEWINN MIT PLAN ":"GEWINN ")+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
       <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
       <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
-      <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):"–"} c={C.amber}/>
+      <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):SE&&(SE.ohne||[]).includes("kraftstoff")?tt("nicht gelesen"):"–"} c={C.amber}/>
       <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
       <Kpi l="Netto-Stunden" v={stunden(sum.h)}/>
-    </div>
+    </div>{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker="finanzen.ohne-lohnsatz"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}
     {radar.length>0&&<Sec n="!" t="Abweichungs-Radar">
       {radar.map((r,i)=><div key={i} className="warnrow" style={{borderLeftColor:r.c}}>{r.t}</div>)}</Sec>}
     <Sec n="↗" t="Eingegangen je Woche" sub="Jede Markierung = eine geladene Woche, eingegangene Beträge (netto). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
@@ -17513,7 +17513,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="⬛" t="Kosten-Struktur je Woche">
       <StackBars items={proWoche.map(w=>({label:w.tag.slice(0,5),parts:[
         {name:"Lohn",v:w.lohn,color:C.ink2},{name:"Kraftstoff",v:w.fuel,color:C.amber}]}))}/>
-      <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")}</div></Sec>
+      <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")} {tt(LOHN_JE_EINSATZ)}</div></Sec>
     <Sec n="T" t={`Pro Tag · ${label.toUpperCase()}`}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
@@ -17535,14 +17535,14 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td>
             <td className="r">{euro(o.lohn)}</td><td className="r">{o.fuel?euro(o.fuel):"–"}</td>
             </tr>))}
-        </tbody></table></div>
+        </tbody></table></div><LohnJeEinsatz anker="finanzen.lohn-je-monat" rest={mode==="monat"&&SE?SE.lohn-sum.lohn:0} label={label}/>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
     <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>stunden(v)}
       series={[{name:"Stunden",color:C.prim,values:proWoche.map(w=>w.h)}]}/></Sec>
     </>}
     {tab==="renta"&&<>
-    <div className="hint" data-testid="finanzen-rentabilitaet-in-der-statistik" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}><span style={{flex:1}}>{tt("Gewinn und Marge je Baustelle, Kunde und Zeitraum rechnet nur die Statistik (Rentabilität je Baustelle) — mit allen Kosten: Lohn, Kraftstoff, Material, Unterkunft, Kfz, Pauschalen.")}</span>
+    <div className="hint" data-testid="finanzen-rentabilitaet-in-der-statistik" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}><span style={{flex:1}}>{tt("Gewinn und Marge je Baustelle, Kunde und Zeitraum rechnet nur die Statistik (Rentabilität je Baustelle) — mit allen Kosten: Lohn, Kraftstoff, Material, Unterkunft, Kfz, Pauschal-Umlage. Die Pauschalen aus den Stammdaten dieser Seite zählen nur in den Selbstkosten.")}</span>
       {kannStatistik&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={()=>goto("rentab")}>{tt("Zur Statistik")}</button>}</div>
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
