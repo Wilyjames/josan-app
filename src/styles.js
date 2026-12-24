@@ -18713,6 +18713,7 @@ html[data-tut-leiste] [data-anker]{scroll-margin-top:72px}
 .pa-marke{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--akzent-tx);font-size:var(--fs-sm)}
 .pa-satz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);color:var(--tinte);
  font-weight:var(--fw-stark);overflow-wrap:break-word;min-width:0}
+.pa-frage,.pa-punkte{display:block;min-width:0}
 .pa-punkt{display:inline-flex;align-items:center;gap:4px;font-weight:400;color:var(--tx-body)}
 .pa-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 .pa-tabs>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
