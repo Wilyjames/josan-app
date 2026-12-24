@@ -1,5 +1,14 @@
 # Der Zwilling löst jedes Problem mit einem Knopf (ordre du Chef, 24.12.2026, 23:08) — PRIORITÉ n° 1
 
+> **LE CONTRAT EST POUSSÉ (JUMEAU-1, 24.12., 23:42) : `c4/jumeau1-loesen-1224` @ 1fef253245f**, sur c4/zug41-stand-2326. À lire : `src/lib/zwilling/loesen/vertrag.js` (l'entête dit tout).
+> - Un domaine = deux fichiers, trouvés tout seuls, personne n'écrit dans `register.js` : `u-<domaine>.js` → `export const LOESUNGEN = […]` (pur) ; `u-<domaine>-tueren.js` → `export const TUEREN = { nom: async (args, wer) => ({ getan, nicht, text, namen?, zurueck: { porte, args } | null }) }`.
+> - Une solution : `{ id, ursache, haupt, einzeln, nurEinzeln?, knopf(n, dinge), wirkung(n, dinge), recht: ['kraftstoff'] | null, passt?(ding), porte: 'nom', args(dinge, { eingabe }), eingabe?, bestaetigen? }`.
+> - Un Ding : `{ id, name?, leute?, namen?, tag? }`, `id` = l'identifiant du moteur (`anfrage:…`, `ln:<Montag>:<Kasten>-<Tag>`, `schicht:…`).
+> - `wer` = `{ drole, name, schreibRechte, jetzt }`. Le droit est relu avant la porte.
+> - Chaque cause a déjà « Aufgabe an … » pour tous les profils : aucune fenêtre sans bouton, même avant vos solutions.
+> - Pour montrer les boutons (Wily, Lage) : `register.js#knoepfeFuer(ursache, dinge, wer)` ; l'appui : `ausfuehren.js#ausfuehren({ ursache, loesung, dinge, eingabe })` ; le retour : `zuruecknehmen(zurueck, getan)`.
+> - Page : `data-do="loesung:<id>"`, `"loesungZ:<id>:<Ding>"`, `"loesungZurueck:<nr>"`. Le canal et `beleg` + `ln` arrivent dans le prochain sha.
+
 Ses mots : « le jumeau numérique doit avoir pour chaque cas tous les boutons nécessaires pour pouvoir résoudre les problèmes. À chaque problème posé, le jumeau devrait avoir des alternatives proposées de telle sorte qu'il faut seulement qu'il appuie sur un bouton et ça va … on doit pouvoir tout régler du digital Zwilling … appuyer sur un bouton et tous ceux qui n'ont pas encore envoyé leur Tankbeleg reçoivent un rappel. » Puis : « pareil pour les Leistungsnachweise et pour tous les autres profils, modules et Abteilungen ».
 
 L'exemple qu'il montre : la fenêtre « Tankbeleg fehlt: 19 » (Dran: 6 Personen) n'a que « Alle 58 nach Ursache » et « Schließen ». Aucun bouton n'agit.
