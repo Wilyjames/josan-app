@@ -62,7 +62,7 @@ it("Fenster der Bereiche : jede Leere hängt an ihrer eigenen Lesung ; ein Haken
 it("Quartalsbilanz : nichts gelesen ist nicht « Kosten 0 €, kein Erlös » und nicht « 0 Tage geplant »", async () => {
   const { wirtschaftBefund } = await import("../../modules/zwillingRegler/verhalten/geldZwilling.js");
   const zeile = () => wirtschaftBefund({ zeilen: [{ baustelle: "Beispielhausen Bf", kosten: 0.48, kostenJeTag: { "": 0.48 }, erloes: 0 }], einsaetze: [], heute: "2026-12-23", von: "2026-10-01", bis: "2026-12-31" }).zeilen[0];
-  expect(zeile()).toMatchObject({ tag: "0", was: "bis heute: Kosten 0 €, kein Erlös", grund: "Kein Einsatztag geplant" });
+  expect(zeile()).toMatchObject({ tag: "0", was: expect.stringMatching(/^bis heute: Kosten 0\s€, kein Erlös$/), grund: "Kein Einsatztag geplant" });
   leseFehlerMelden("plan:index", new Error("503"));
   expect(zeile()).toMatchObject({ tag: "–", was: "bis heute: noch nicht vollständig gelesen", grund: LUECKE_TEXT, warum: [LUECKE_TEXT] });
 });
