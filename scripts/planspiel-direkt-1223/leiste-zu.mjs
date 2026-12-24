@@ -8,7 +8,7 @@ const bis = async (f, max = 90000) => { const t = Date.now(); while (Date.now() 
 try {
   const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223"], dist: arg("dist") });
   for (const breite of String(arg("breiten", "1440,390")).split(",").map(Number)) {
-    const N = breite + " · ", s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page, K = '[data-geste="planspiel-reiter-planspiel"]';
+    const N = breite + " · ", s = await bank.sitzung({ drole: "chefin", breite, planspiel: false, skala: arg("bilder") ? 2 : 1 }), p = s.page, K = ':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible';
     const bild = async (n) => { if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await p.screenshot({ path: path.join(arg("bilder"), `leiste-zu-${breite}-${n}.png`) }); } };
     const stadt = async () => { for (const f of p.frames()) if (/\/stadt(\.html)?(\?|$)/.test(f.url())) try { if (await f.evaluate(() => window.FERTIG === 1 && window.frameElement.className === "")) return f; } catch { /* il part */ } return null; };
     const rahmen = () => p.evaluate(() => !!document.querySelector('[data-anker="planspiel-fassung.host"]'));

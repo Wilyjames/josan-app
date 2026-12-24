@@ -3117,6 +3117,7 @@ body:has(#alarmb) #rgEin{display:none}
 .lohnl{margin:0;padding:0;list-style:none}.lohnl li{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);min-height:44px;padding:6px 0;border-top:1px solid var(--haar)}.lohnl li small{display:block;color:var(--txt3)}.lohnl li b{flex:none;font-variant-numeric:tabular-nums}
 .lohnl .mini{padding-left:0}
 @media(max-width:740px){.lohnl .mini{min-height:44px;margin:-10px 0}}
+.qmws .zeile{scroll-margin:8px 0 100px}
 /* ==== Leitwerk des Quality Managers (qm-leitwerk.js). Maße und Farben aus stil-zz0-grund.css. ==== */
 .uebers .uebkopf p.qms{margin:var(--a2) 0 0;font-size:17px;line-height:24px;font-weight:600;color:var(--t,var(--txt));text-wrap:pretty}
 .qmu{color:var(--rot);font-weight:600}
@@ -3135,6 +3136,15 @@ body:has(#alarmb) #rgEin{display:none}
 .qmws .nrb{flex:none}.qmws .zeile.an{background:color-mix(in srgb,var(--t) 14%,transparent)}.qmws .zeile .st{font-size:12px;color:var(--t)}
 .qmnur{margin-top:8px;min-height:44px}.qmnur.an{border-color:#ffcf80;color:#ffcf80}
 #qmvor{margin:12px 0}#qmvor h3{margin-bottom:4px}
+/* Diese und letzte Woche: eine Sorte ist eine Zeile */
+.qmv{width:100%;border-collapse:collapse;table-layout:fixed}
+.qmv th:first-child{width:46%;text-align:left}
+.qmv thead th{font-size:12.5px;font-weight:500;color:var(--txt3);text-align:right;padding:4px 0}
+.qmv tbody tr{height:52px;border-top:1px solid var(--haar)}
+.qmv tbody th{font-size:14px;line-height:18px;font-weight:500;color:var(--txt);padding:6px 8px 6px 0;overflow-wrap:anywhere}
+.qmv td{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;line-height:18px;padding:6px 0}
+.qmv td b{font-weight:600}
+.qmv td small{display:block;font-size:12.5px;color:var(--txt3)}
 /* „Im Alltag am häufigsten“ und „Was daraus folgt“ (taeglich.js) */
 .tgl{display:grid;grid-template-columns:1fr;gap:0}.tgf{margin:0 0 10px}.tgf>div{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--haar)}.tgf dt{color:var(--txt2);margin:0}.tgf dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
 .tgl .emz small,.spl .emz small{display:block;color:var(--txt2)}

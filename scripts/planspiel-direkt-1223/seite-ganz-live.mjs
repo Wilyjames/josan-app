@@ -5,7 +5,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
 const warte = (ms) => new Promise((r) => setTimeout(r, ms)), bis = async (f, max = 20000) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(100); } return null; };
 let rot = 0, gut = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${String(d).replace(/\s+/g, " ").slice(0, 300)}` : ""}`); if (w) gut++; else rot++; return w; };
-const AN = ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "planspiel:rechte_1223"], TAB = '[data-geste="planspiel-reiter-planspiel"]';
+const AN = ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", "planspiel:rechte_1223"], /* nav:zwilling_modul_1224 : der Reiter steht in der Zeile des Moduls, der alte ist versteckt ; gezählt und gedrückt wird, was man sieht */ TAB = ':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible';
 const bank = await bankStarten({ karte: arg("karte"), an: AN, dist: arg("dist") });
 await bank.db.exec("insert into public.role_permissions (rolle, permission) select r::public.rolle, 'planspiel.' || p from unnest(array['administrator', 'geschaeftsfuehrung', 'einsatzleiter']) r, unnest(array['lesen', 'simulieren', 'einstellen']) p on conflict do nothing");
 for (const drole of viele("profile", "chefin,einsatzleiter,mitarbeiter")) for (const breite of viele("breiten", "360,768,1440").map(Number)) for (const farbe of viele("farben", "hell,dunkel")) {

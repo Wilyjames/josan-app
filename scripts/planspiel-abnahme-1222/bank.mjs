@@ -158,9 +158,9 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
     if (!planspiel) return s;
     await s.geh("/plan"); await s.ruhig();   // l'app dépose la semaine lue (relais appStand)
     await s.geh("/mein_zwilling");
-    if (!(await page.waitForSelector('[data-geste="planspiel-reiter-planspiel"]', { timeout: 30000 }).then(() => true, () => false))) { s.griff = "onglet Planspiel absent"; return s; }
+    if (!(await page.waitForSelector(':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible', { timeout: 30000 }).then(() => true, () => false))) { s.griff = "onglet Planspiel absent"; return s; }
     const t1 = performance.now();
-    await page.click('[data-geste="planspiel-reiter-planspiel"]');
+    await page.click(':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible');
     if (!(await page.waitForFunction(() => window.PL_BEREIT === true, null, { timeout: 90000 }).then(() => true, () => false))) { s.griff = "ville non prête"; return s; }
     s.zeiten.stadtBereit = Math.round(performance.now() - t1);
     await page.waitForFunction(() => !!(window.PL_APP && window.PL_APP.lesen), null, { timeout: 60000 }).catch(() => {}); s.zeiten.gelesen = Math.round(performance.now() - t1);

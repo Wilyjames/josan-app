@@ -27,7 +27,7 @@ for (const breite of String(arg("breiten", "1440,360")).split(",").map(Number)) 
   const bild = async (n) => { if (arg("bilder")) { fs.mkdirSync(arg("bilder"), { recursive: true }); await p.screenshot({ path: path.join(arg("bilder"), `qm-${breite}-${n}.jpg`), type: "jpeg", quality: 78 }); } };
   try {
     if (arg("langsam")) { const c = await p.context().newCDPSession(p); await c.send("Emulation.setCPUThrottlingRate", { rate: +arg("langsam") }); }
-    await s.geh("/mein_zwilling"); const K = '[data-geste="planspiel-reiter-planspiel"]'; await p.waitForSelector(K, { timeout: 90000 }); await s.ruhig(8000); const t0 = Date.now(); await p.click(K);
+    await s.geh("/mein_zwilling"); const K = ':is([data-anker="zentrale.zwilling.mein_zwilling.stadt"], [data-geste="planspiel-reiter-planspiel"]):visible'; await p.waitForSelector(K, { timeout: 90000 }); await s.ruhig(8000); const t0 = Date.now(); await p.click(K);
     let f = await stadtFinden(p, 240000); if (!ok(N + "die Stadt ist offen", !!f)) { await bild("zu"); continue; } console.log("     Stadt nach", Date.now() - t0, "ms");
     const js = async (g, a) => { for (let i = 0; i < 100; i++) { try { f = await stadtFinden(p, 20000); return await f.evaluate(g, a); } catch (e) { if (i > 60) throw e; await warte(150); } } };
     const kaputt = await js(() => /ist wird|sind wird|undefined|NaN/.exec(document.body.innerText)); ok(N + "kein zerbrochener Satz beim Öffnen", !kaputt, kaputt && kaputt[0]); await bild("0-oeffnen");
