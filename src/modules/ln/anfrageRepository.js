@@ -54,7 +54,7 @@ const _lnAnfrageRepositoryRoh = {
    *  partir de la règle métier). Une réclamation OUVERTE sur la même box est
    *  RELANCÉE plutôt que dupliquée — sinon le MA reçoit dix fois la même. */
   /** @rueckweg erledigen — une réclamation se clôt quand le Nachweis arrive. */
-  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null, ohneGlocke = false }) {
+  async anfordern({ key, tag, bi, titel, anr, von, bis, empfaenger = [], wer, ganzesTeam = false, clientRequestId = null, ohneGlocke = false, glocke = !ohneGlocke }) {
     if (!key) throw new Error("Baustellenbox fehlt");
     const liste = await lnAnfragenVorAnfordern(await this.list(), key);   // NUIT 1121 : la demande déjà SERVIE est soldée d'abord (anfrageErinnern.js, sous sa clé)
     const jetzt = new Date().toISOString();
@@ -105,8 +105,8 @@ const _lnAnfrageRepositoryRoh = {
     // R3.3 : la cloche est lue par des gens — date allemande, pas l'ISO du magasin.
     const de = (x) => { const m = String(x || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}.${m[2]}.${m[1]}` : clean(x); };
     const zeit = von && bis && von !== bis ? ` (${de(von)} → ${de(bis)})` : von ? ` (${de(von)})` : "";
-    for (const e of ohneGlocke ? [] : empfaenger) {   // S2 1224 : le Zwilling envoie UNE cloche par personne pour toutes ses Baustellen
-      if (!e || !e.id) continue;
+    for (const e of empfaenger) {
+      if (!e || !e.id || !glocke) continue;   // glocke false : eine gemeinsame Glocke je Person geht nebenan hinaus (lib/zwilling/loesen/erinnern.js)
       melde({
         an: "ma:" + e.id, typ: "ln_angefordert",
         prioritaet: eintrag.mahnungen ? "kritisch" : "wichtig",

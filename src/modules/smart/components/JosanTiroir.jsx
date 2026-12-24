@@ -19,10 +19,11 @@
 //
 //  CE COMPOSANT NE CALCULE RIEN ET N'ÉCRIT RIEN. Échap et le voile ferment.
 // ============================================================
-import { useEffect, useRef } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
+import { useEffect, useRef, useState } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
+import { faul } from "../../../components/FaulerBildschirm.jsx"; import { leerlaufNach } from "../../../lib/leerlauf.js"; import { wilyPlattformAn } from "../../wilyPlattform1224/schalter.js";
 
 /**
  * @param {object}   p
@@ -36,7 +37,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme f
  * @param {Function} [p.onLage]        () => void — la Lage, quand Josan a à dire ailleurs
  * @param {object}   [p.children]      le champ de question, rendu par l'hôte
  */
-export default function JosanTiroir({ offen = false, onZu = null, beruf = "", kontext = [],
+function Tiroir({ offen = false, onZu = null, beruf = "", kontext = [],
   beifahrer = null, onGehZu = null, onSpaeter = null, onDossier = null, onGanz = null, onLage = null,
   children = null }) {
   const kopf = useRef(null);
@@ -97,3 +98,17 @@ export default function JosanTiroir({ offen = false, onZu = null, beruf = "", ko
     </>
   );
 }
+
+/* 24.12.2026 — clé josan:wily_plattform_1224 allumée : la fenêtre « Wily » (wilyPlattform1224/Lade.jsx), chargée au repos après le démarrage. Un téléchargement tombé
+   (hors ligne) : le tiroir d'au-dessus s'ouvre à sa place, le bouton ne reste jamais sans effet. Clé éteinte : le tiroir, tel quel. */
+const Lade = faul(() => import("../../wilyPlattform1224/Lade.jsx"), { still: true });
+function Neu(p) {
+  const { offen = false } = p, [stand, setStand] = useState("");
+  useEffect(() => leerlaufNach(() => { Lade.vorladen().catch(() => {}); }, { verzoegerung: 6000 }), []);
+  useEffect(() => {
+    if (!offen || stand === "da") return undefined;
+    let hier = true; Lade.vorladen().then(() => { if (hier) setStand("da"); }, () => { if (hier) setStand("weg"); }); return () => { hier = false; };
+  }, [offen, stand]);
+  return stand === "da" ? <Lade {...p} /> : stand === "weg" ? <Tiroir {...p} /> : null;
+}
+export default function JosanTiroir(p) { return wilyPlattformAn() && typeof p.onZu === "function" ? <Neu {...p} /> : <Tiroir {...p} />; }

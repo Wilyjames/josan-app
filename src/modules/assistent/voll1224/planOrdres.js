@@ -82,7 +82,7 @@ async function einLesen(o) {
 }
 
 // ---- 2. frei geben, auch an mehreren Tagen und mehrere Personen -----------------------------
-const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^(?:bitte\s+)?lass\S*\s.*\b(?:zuhause|zu\s+hause|daheim)\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|runter|herunter|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))(?:\s+(?:am\s+\p{L}+|heute|morgen|übermorgen))?|(?:streich|entfern|lösch)\S*\s.+)$/iu;
+const FREI = /^(?:bitte\s+)?(?:mach|gib|geb|lass)\S*\s.*\bfrei\b|^(?:bitte\s+)?lass\S*\s.*\b(?:zuhause|zu\s+hause|daheim)\b|^\p{L}+(?:\s\p{L}+)?\s+(?:hat|kriegt|bekommt|macht|soll|kann)\s.*\bfrei\b/iu, RAUS = /^(?:bitte\s+)?(?:(?:nimm|hol\S*|trag\S*|plan\S*|setz\S*|schmeiß|tu)\s.*\b(?:raus|heraus|runter|herunter|aus|weg|aus\s+(?:dem|der)\s+(?:wochen)?(?:plan|schicht))(?:\s+(?:am\s+\p{L}+|heute|morgen|übermorgen))?|(?:zieh|zug)\S*\s.*\bab|(?:streich|entfern|lösch)\S*\s.+)$/iu;
 const freigeben = (s) => /\b(?:zahlung|abschluss|freigabe|bericht|ausgabe|karte|platz|betrag)\b/iu.test(s);
 /** « Gib … frei » heißt meist, eine Sache freizugeben : hier zählen nur Person, Tag und die kleinen Worte dazwischen. */
 const FREI_WORT = /^(?:zuhause|hause|zu|daheim|mach|gib|geb|lass|frei|hat|kriegt|bekommt|soll|kann|den|dem|ganzen?|tag|tage|doch|ja|frau|herrn?|okay|ok|danke)$/iu;
@@ -124,10 +124,12 @@ async function postenLesen(o) {
 }
 
 // ---- 4. Uhrzeit einer Schicht ----------------------------------------------------------------
+const UMSTELLT = /^(?:bitte\s+)?(?:stell|leg|verschieb|verleg|änder|mach|setz)\S*\s.*\bschicht\b.*\bauf\s+(?:die\s+)?(nacht|früh|spät)(?:schicht)?\b/iu, UM_ZEIT = { nacht: [["22:00", "06:00"], ["20:00", "04:00"]], früh: [["06:00", "14:00"], ["05:00", "13:00"]], spät: [["14:00", "22:00"], ["12:00", "20:00"]] };
 const ZEITVERB = /^(?:bitte\s+)?(?:verschieb|verleg|änder|setz|stell|mach|schieb|zieh|verlänger|verkürz|kürz)\S*\s/iu, ZEITWORT = /\b(?:schicht|\p{L}+schicht|uhrzeit|beginn|anfang|schichtbeginn|ende|schluss|einsatz|zeit|zeiten)\b/iu, FAENGT = /\b(?:fängt|fangen|beginnt|startet|start|geht|endet|läuft|dauert)\b/iu;
-function istZeit(s, welt) { if (!nurPlan(s)) return false; const k = ohneGrund(s).satz, U = uhr(k), P = leute(k, welt); return !!(U.von || U.bis) && !P.personen.length && !P.mehrdeutig.length && !funktionen(k).length && orte(k, welt).length === 1 && ((ZEITVERB.test(k) && (ZEITWORT.test(k) || /\bauf\s+\d/iu.test(k))) || FAENGT.test(k) || (!!U.von && !!U.bis && nurFuell(k.replace(/\d+(?:[:.]\d+)*\.?/gu, " "), [], orte(k, welt)))); }
+function istZeit(s, welt) { if (!nurPlan(s)) return false; const k = ohneGrund(s).satz, U = uhr(k), P = leute(k, welt); return !!(U.von || U.bis || UMSTELLT.test(k)) && !P.personen.length && !P.mehrdeutig.length && !funktionen(k).length && orte(k, welt).length === 1 && (UMSTELLT.test(k) || (ZEITVERB.test(k) && (ZEITWORT.test(k) || /\bauf\s+\d/iu.test(k))) || FAENGT.test(k) || (!!U.von && !!U.bis && nurFuell(k.replace(/\d+(?:[:.]\d+)*\.?/gu, " "), [], orte(k, welt)))); }
 async function zeitLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const { satz, grund } = ohneGrund(o.satz), [ort] = orte(satz, o.welt), U = uhr(satz), T = tage(satz, o.jetzt), zeilen = [["Baustelle", ort]], neu = U.von && U.bis ? `${U.von} bis ${U.bis} Uhr` : `${U.von || U.bis} Uhr`; if (!T) return halt("Diese Zeitspanne passt nicht. Nenn bitte den ersten und den letzten Tag", zeilen); if (!T.iso.length) return BRAUCHT_TAG(`Verschieb die Schicht in ${ort} am Montag auf ${neu}`); if (T.offen) return halt(`Ab ${anzeigeTag(T.iso[0])}: bis wann?`, zeilen);
+  if (!U.von && !U.bis) { const w = klein(UMSTELLT.exec(satz)[1]); return frage(`Von wann bis wann soll die Schicht in ${ort} am ${lang(T.iso[0])}, gehen?`, ["Danach zeigt Wily, was sich ändert"], UM_ZEIT[w].map(([a, b]) => ({ text: `${a} bis ${b} Uhr`, frage: `Verschieb die Schicht in ${ort} ${wann(T.iso)} auf ${a} bis ${b} Uhr` }))); }
   const nurBeginn = !U.bis && /\b(?:beginn|anfang|fängt|fangen|startet|schichtbeginn)\b/iu.test(satz), sch = /\bnacht/iu.test(satz) ? "N" : "", satzMit = (t) => `${U.von ? (nurBeginn ? "Setz den Beginn der Schicht" : "Verschieb die Schicht") : "Setz das Ende der Schicht"} in ${ort} am ${anzeigeTag(t)} ${U.von ? "auf" : "auf bis"} ${neu}`;
   const iso = T.woche ? T.iso.filter((i) => { const t = wochenTag(weeks, i); return t && schichtenAmTag(t.week, ort, t.d).length; }) : T.iso; if (!iso.length) return nichtDa(o, ort, T.iso[0]); const schritte = []; let menschen = 0;
   for (const l of jeWoche(weeks, iso)) {
@@ -150,7 +152,7 @@ async function stornoLesen(o) {
 }
 
 // ---- 6. die Funktion einer Person ------------------------------------------------------------
-function istFunktion(s, welt) { if (!nurPlan(s)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), F = funktionen(k); return P.personen.length === 1 && F.length > 0 && (F.some((f) => f.statt) ? F.some((f) => !f.statt) : /\bfunktion\b/iu.test(k) && /^(?:bitte\s+)?(?:änder|setz|stell|mach|trag)/iu.test(k)); }
+function istFunktion(s, welt) { if (!nurPlan(s)) return false; const k = ohneGrund(s).satz, P = leute(k, welt), F = funktionen(k); if (P.personen.length === 1 && !P.mehrdeutig.length && F.length === 1 && !orte(k, welt).length && /^(?:der\s+|die\s+)?\p{L}+(?:\s\p{L}+)?\s+(?:macht|arbeitet|ist)\s/iu.test(k)) { const T = tage(k, new Date()); return !!T && T.iso.length > 0 && teile(k).every((w) => /^(?:macht|arbeitet|ist)$/iu.test(w)) || (!!T && T.iso.length > 0 && nurFuell(k.replace(/\b(?:macht|arbeitet|ist)\b/iu, " "), P.personen, [])); } return P.personen.length === 1 && F.length > 0 && (F.some((f) => f.statt) ? F.some((f) => !f.statt) : /\bfunktion\b/iu.test(k) && /^(?:bitte\s+)?(?:änder|setz|stell|mach|trag)/iu.test(k)); }
 async function funktionLesen(o) {
   const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const { satz } = ohneGrund(o.satz), p = leute(satz, o.welt).personen[0], O = orte(satz, o.welt), F = funktionen(satz), neu = (F.find((f) => f.als && !f.statt) || F.filter((f) => !f.statt).at(-1)).funktion, T = tage(satz, o.jetzt), zeilen = [["Person", p.name], ...(O[0] ? [["Baustelle", O[0]]] : [])], heute = berlinTag(o.jetzt);
   const alle = weeks.flatMap((w) => weekEinsaetze(w).filter((e) => e && (p.maId && txt(e.maId) ? txt(e.maId) === p.maId : klein(e.name) === klein(p.name)) && !/^Storniert|^Ausfall/iu.test(txt(e.status))).map((e) => ({ iso: wocheTag(w, e.tag), ort: txt(e.baustelle) }))).filter((x) => x.iso && x.iso >= heute);
@@ -174,6 +176,17 @@ async function ersatzLesenKarte(o) {
     const auch = l.filter((x) => x.name !== p.name).slice(0, 3).map((x) => x.name); return { zeilen: [...zeilen, ["Ersatz", p.name]], offen: [...(nachts ? [`Du sagst Nacht, geplant ist ${wer.name} ${u}.`] : []), ...((p.offen || []).length ? [`Vorher klären: ${p.offen.slice(0, 2).join("; ")}`] : []), ...(auch.length ? [`Sonst kommen in Frage: ${auch.join(", ")}`] : []), `Eine Krankmeldung für ${wer.name} wird damit nicht eingetragen.`, "Die neue Schicht geht mit „Plan senden“ raus."],
       schritte: [plan(weg, `${wer.name} am ${anzeigeTag(iso)} aus dem Plan nehmen (${seite.baustelle})`), plan({ ...args, stand: e.stand }, `${p.name} dafür einplanen, ${seite.funktion}`)] }; }
   return halt(`Es wird nichts geändert. ${fest || letzter ? letzter : keiner || "Im Moment passt niemand auf diese Schicht."}`, zeilen);
+}
+
+// ---- 7b. wer kann an dem Tag mit dieser Funktion : nur Namen, nichts wird geschrieben -----------------
+const WER_KANN = /^(?:wer|welche\p{L}*|gibt\s+es|haben\s+wir)\b.*\b(?:frei|kann|könnte|verfügbar|luft|zeit|einspringen|übrig)\b/iu;
+function istWerFrei(s, welt) { if (!WER_KANN.test(s) || ANDERS.test(s)) return false; const P = leute(s, welt), T = tage(s, new Date()); return !P.personen.length && !P.mehrdeutig.length && funktionen(s).length === 1 && !!T && T.iso.length === 1; }
+async function werFreiLesen(o) {
+  const weeks = wochen(o); if (!weeks) return { halt: NICHT }; const s = punktWeg(o.satz).replace(/\?+$/u, ""), [{ funktion }] = funktionen(s), { iso: [iso] } = tage(s, o.jetzt), O = orte(s, o.welt), darf = await richter(o, [iso]); if (!darf) return { halt: UNTERLAGEN };
+  const { abwesendHeute, schichtenAm } = await import("../unterwegs.js"); let unklar = false;
+  const frei = maVon(o.welt).filter((m) => m && txt(m.id) && txt(m.name) && !m.deletedAt && m.aktiv !== false && !/^(?:inaktiv|ausgeschieden|gekündigt)$/iu.test(txt(m.status))).filter((m) => { const p = { maId: txt(m.id), name: txt(m.name) }, a = abwesendHeute(o.welt, p, iso); if (a === undefined) unklar = true; if (a || (schichtenAm(o.welt, p, iso) || []).length) return false; const u = darf(p.name, new Date(`${iso}T12:00:00Z`), funktion); return !!(u && u.erlaubt); }).map((m) => txt(m.name)).sort((a, b) => a.localeCompare(b, "de"));
+  const mehr = [...(frei.length ? [frei.join(", "), "Geprüft sind Plan, Abwesenheiten und Nachweise"] : ["Alle mit dieser Funktion sind eingeplant, abwesend oder ohne gültigen Nachweis"]), ...(unklar ? ["Die Abwesenheiten sind gerade nicht gelesen. Es könnte jemand dabei sein, der frei hat"] : [])];
+  return frage(frei.length ? `Am ${lang(iso)}, ${frei.length === 1 ? "ist eine Person" : `sind ${frei.length} Personen`} mit ${funktion} frei` : `Am ${lang(iso)}, ist niemand mit ${funktion} frei`, mehr, O.length === 1 ? frei.slice(0, 4).map((n) => ({ text: `${n} einplanen`, frage: `Setz ${n} am ${anzeigeTag(iso)} nach ${O[0]} als ${funktion}` })) : []);
 }
 
 // ---- 8. in die Runde fragen --------------------------------------------------------------------
@@ -202,8 +215,9 @@ async function zurueckLesen(o) {
 }
 
 // ---- 10. die Laufzeit einer Baustelle -------------------------------------------------------------
-const LAUFZEIT = /^(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu; export const LAUFZEIT_TUER = "baustelleLaufzeit";
-const istLaufzeit = (s, welt) => LAUFZEIT.test(s) && !leute(s, welt).personen.length && !uhr(s).bis && !/\b(?:projekt\p{L}*|unterkunft|vertrag|miete|haus|pension|krank\p{L}*|aufgabe|frist)\b/iu.test(s) && orte(s, welt).length === 1;
+const LAUFZEIT = /^(?!.*\bprojekt)(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu;   // « das Projekt X » hat seine eigene Tür (pj_feld)
+export const LAUFZEIT_TUER = "baustelleLaufzeit";
+const istLaufzeit = (s, welt) => LAUFZEIT.test(s) && !leute(s, welt).personen.length && !uhr(s).bis && !/\b(?:unterkunft|vertrag|miete|haus|pension|krank\p{L}*|aufgabe|frist)\b/iu.test(s) && orte(s, welt).length === 1;
 async function laufzeitLesen(o) {
   const [ort] = orte(o.satz, o.welt), T = tage(o.satz, o.jetzt), bis = T && T.iso.length ? T.iso.at(-1) : null, zeilen = [["Baustelle", ort]]; if (!bis) return BRAUCHT_TAG(`Verlängere die Baustelle ${ort} bis 22.01.`); const alle = await o.lesen.pjProjekte(); if (!alle) return halt("Die Projekte sind nicht gelesen. Es wird nichts geändert", zeilen);
   const { projektFinden, projektName } = await import("./projektHilfe.js"), f = projektFinden(o.satz, alle); if (!f.projekt) return halt(f.mehrere && f.mehrere.length > 1 ? `Zu ${ort} gibt es mehrere Projekte. Nenn bitte den Namen des Projekts` : `Zu ${ort} gibt es kein Projekt. Das Ende einer Baustelle steht im Projekt`, zeilen); const p = f.projekt, alt = txt((p.zeitraum || {}).bis).slice(0, 10); if (alt === bis) return frage(`${projektName(p)} endet schon am ${anzeigeTag(bis)}`, ["Es ändert sich nichts"]);
@@ -256,7 +270,7 @@ export const poTueren = () => ({ [ZUSAGE_TUER]: ({ dinge, nur, ...a } = {}) => z
 
 const PL = { auftrag: "plan-schreiben", ansichten: ["plan"], recht: ["plan"] }, G = (id, titel, passt, lesen, mehr = {}) => Object.freeze({ id, titel, ...PL, re: /./u, passt: (s, welt) => { try { return passt(glatt(s), welt); } catch { return false; } }, lesen: (o) => lesen({ ...o, satz: glatt(o.satz) }), ...mehr });
 export const PO_GESTEN = Object.freeze([
-  G("po_ersatz", "Ersatz einplanen", istErsatz, ersatzLesenKarte), G("po_zurueck", "Entfernte Schicht zurückholen", istZurueck, zurueckLesen), G("po_funktion", "Funktion ändern", istFunktion, funktionLesen), G("po_frei", "Aus dem Plan nehmen", istFrei, freiLesen), G("po_ein", "Im Plan einplanen", istEin, einLesen),
+  G("po_wer_frei", "Wer ist frei?", istWerFrei, werFreiLesen), G("po_ersatz", "Ersatz einplanen", istErsatz, ersatzLesenKarte), G("po_zurueck", "Entfernte Schicht zurückholen", istZurueck, zurueckLesen), G("po_funktion", "Funktion ändern", istFunktion, funktionLesen), G("po_frei", "Aus dem Plan nehmen", istFrei, freiLesen), G("po_ein", "Im Plan einplanen", istEin, einLesen),
   G("po_versatz", "Uhrzeit der Schicht ändern", istVersatz, versatzLesen), G("po_person_zeit", "Uhrzeit der Schicht ändern", istPersonZeit, personZeitLesen), G("po_tag", "Schicht auf einen anderen Tag legen", (s, welt) => nurPlan(s) && !!tagWechsel(s, welt, new Date()), tagLesenKarte), G("po_zusage", "Zusage eintragen", istZusage, zusageLesen, { auftrag: "schicht-bestaetigen", ansichten: ["unbest", "plan"], recht: ["bestaetigung"] }),
   G("po_storno", "Schicht absagen", istStorno, stornoLesen), G("po_zeit", "Uhrzeit der Schicht ändern", istZeit, zeitLesen), G("po_posten", "Posten im Plan anlegen", istPosten, postenLesen), G("po_runde", "Alle fragen, die frei sind", istRunde, rundeLesen, { auftrag: "verfuegbarkeit-fragen" }), G("po_laufzeit", "Baustelle verlängern", istLaufzeit, laufzeitLesen, { auftrag: "aufgabe-zuweisen", ansichten: ["projekte"], recht: ["projekte"] }),
 ]);

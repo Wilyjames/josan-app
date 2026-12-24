@@ -45,6 +45,7 @@ function schonDort(name, tag, ort, f, u, welt) {
 function stattdessen(s, namen, welt, jetzt) {
   if (!/\b(?:raus|weg|runter)\b.*\b(?:rein|dafür|stattdessen|hin|ein)\b|\bersetz\S*\b.*\bdurch\b|\bstatt\b/iu.test(s)) return null; const tag = tageIm(s, jetzt); if (tag.length !== 1) return null;
   const ord = namen.map((n) => [n, s.toLowerCase().search(new RegExp(`(?:^|[^\\p{L}])${klein(n).split(" ")[0]}`, "u"))]).sort((x, y) => x[1] - y[1]).map((x) => x[0]), [weg, neu] = /\bstatt\b/iu.test(s) ? [ord[1], ord[0]] : ord, da = amTag(welt, tag[0]).map((x) => ({ ...x, z: x.pers.find((z) => klein(z.gemeldet) === klein(weg)) })).find((x) => x.z);
+  if (da && !amTag(welt, tag[0]).some((x) => x.pers.some((z) => klein(z.gemeldet) === klein(neu)))) return { satz: `Ersetze ${weg} am ${de(tag[0])} durch ${neu}` };   // A1 : ein Auftrag, ein Ja
   if (!da) return { frage: `${weg} steht am ${de(tag[0])} nicht im Plan. Es gibt nichts zu tauschen.` }; return { frage: `Das sind zwei Schritte: erst den Platz in ${da.ort} frei machen, dann ${neu} dorthin setzen.`, wahl: [[`${weg} herausnehmen`, `Nimm ${weg} am ${de(tag[0])} aus dem Plan`], [`${neu} einsetzen`, `Plane ${neu} am ${de(tag[0])} in ${da.ort}${txt(da.z.funktion) ? ` als ${txt(da.z.funktion)}` : ""} ein`]] };
 }
 const gleich = (neu, q) => (klein(neu) === klein(q.replace(/[.!]+$/u, "")) ? null : { satz: neu });

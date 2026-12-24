@@ -105,3 +105,11 @@ it("und noch mehr Worte, gehört in der App ; eine Nachricht ans Team bleibt ein
   const w = await lies("heute abend brauchen wir in probeheim noch zwei leute"); expect(w.id).toBe("po_posten"); expect(w.text).toContain("Welche Funktion"); expect(w.chips[0]).toBe("Leg in Probeheim Strecke am 24.12.2026 2 SI als Posten an"); expect(id(w.chips[0])).toBe("po_posten");
   expect(planKurz("wer hat morgen noch luft für testdorf", { welt: welt(), jetzt: JETZT })).toBe("Wer ist am 25.12.2026 frei?");
 });
+it("wer kann mit dieser Funktion, auf Nacht umstellen, statt, abziehen, macht Sakra", async () => {
+  const id = (s) => bueroBefehl(s, { welt: welt(), kontext: kontext(), jetzt: JETZT })?.buero?.id, { planFrei } = await import("../../modules/assistent/voll1224/planFrei.js");
+  for (const s of ["wer kann am mittwoch als sakra", "wer hat sakra und ist mittwoch frei", "welche SA sind am mittwoch frei", "Wer ist am Mittwoch als SA frei?"]) { expect(id(s), s).toBe("po_wer_frei"); const k = await lies(s); expect(k.text, s).toContain("Ida Entwurf"); expect(k.text, s).not.toMatch(/Enno|Kira|Jaro/u); expect(k.schritte).toEqual([]); }
+  expect((await lies("wer kann am mittwoch als sakra nach testdorf")).chips[0]).toMatch(/^Setz .+ am 30\.12\.2026 nach Testdorf BÜ als 150 SA$/u); expect(id("Wer hat Mittwoch frei?")).not.toBe("po_wer_frei");
+  const n = await lies("stell die schicht in testdorf am mittwoch auf nacht um"); expect(n.id).toBe("po_zeit"); expect(n.text).toContain("Von wann bis wann"); expect(n.chips[0]).toBe("Verschieb die Schicht in Testdorf BÜ am 30.12.2026 auf 22:00 bis 06:00 Uhr"); expect((await lies(n.chips[0])).schritte.length).toBe(1);
+  expect(planFrei("ida statt gesa am mittwoch in testdorf", { welt: welt(), jetzt: JETZT })).toEqual({ satz: "Ersetze Gesa Muster am 30.12.2026 durch Ida Entwurf" });
+  expect(id("zieh gesa am mittwoch aus testdorf ab")).toBe("po_frei"); expect(id("gesa macht am mittwoch sakra")).toBe("po_funktion"); expect(id("joris ist dienstag nicht da")).toBeUndefined(); expect(id("gesa macht am mittwoch urlaub")).not.toBe("po_funktion");
+});

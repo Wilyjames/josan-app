@@ -24,4 +24,5 @@ export function useLehrenVorschlag() {
 /** Außerhalb eines Bildschirms (Wily) ; nie ein Fehler: ohne Lehren rechnet der Vorschlag wie bisher. */
 export async function lehrenHolen() { if (!lehreWirktAn()) return null; try { return await lehrenRepository.liste(); } catch { return null; } }
 
-export { kundeVon, lehreAmOrt } from "./lehreAmOrt1224.js";
+/** Der reine Teil steht für sich: der Worker der drei Pläne liest ihn, ohne Speicher und ohne Bildschirm. */
+export { kundeVon, lehreAmOrt } from "./lehreOrt1224.js";

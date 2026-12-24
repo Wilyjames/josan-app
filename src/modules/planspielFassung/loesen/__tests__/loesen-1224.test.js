@@ -1,0 +1,33 @@
+// JUMEAU-1 (24.12.2026) · la ville ↔ l'app pour les boutons « lösen » : la forme des identifiants, l'aller, l'appui, le retour. Rien d'écrit.
+import { describe, it, expect } from "vitest";
+import { loesenForm } from "../../direkt/bauer/loesen.js";
+import { empfangNeu, loesenAnschliessen, AN_MARKE } from "../empfang.js";
+import { KANAL } from "../../../../lib/zwilling/loesen/vertrag.js";
+
+const W = { drole: "kraftstoff", name: "Test", jetzt: new Date() }, D = [{ id: "anfrage:1", namen: ["Probe Eins"] }, { id: "anfrage:2", namen: ["Probe Zwei"] }];
+const ruf = (E, d) => { const l = []; return E({ kanal: KANAL, v: 1, ...d }, (m) => l.push(m)).then(() => l); };
+
+describe("Die Stadt löst · die Post", () => {
+  it("nur offene Dinge bekommen ihre Kennung, mit den Personen dahinter", () => {
+    expect(loesenForm({ o: [{ z: "x" }, { z: "ok" }, { z: "w" }, { z: "x" }] }, [[{ o: { id: "anfrage:1", links: ["mitarbeiter:m1", "baustelle:b"] } }], [{ o: { id: "a" } }], [{ o: { id: "ln:1", links: [{ id: "schicht:1" }] } }, { o: { id: "ln:2" } }], []])).toMatchObject({ i: { 0: "anfrage:1", 2: ["ln:1", "ln:2"] }, p: { 0: ["m1"] } });
+  });
+  it("fragen : die Knöpfe sofort, danach wer schon erinnert hat", async () => {
+    const E = empfangNeu({ wer: () => W, darf: () => true, erinnert: async (u, l) => ({ [l[0]]: { wort: "erinnert, 23:12" } }) }), l = await ruf(E, { art: "loesung-lesen", nr: 1, ursache: "beleg", dinge: D });
+    expect(l.map((m) => m.art)).toEqual(["loesung-knoepfe", "loesung-schon"]); expect(l[0].knoepfe[0]).toMatchObject({ id: "beleg-erinnern", knopf: "2 Personen jetzt erinnern", haupt: true }); expect(l[0].zeilen["anfrage:2"][0].kurz).toBe("Erinnern"); expect(l[1].schon["anfrage:1"].wort).toBe("erinnert, 23:12");
+  });
+  it("drücken, dann zurück : die Seite sieht nur, dass es einen Weg zurück gibt ; zweimal zurück geht nicht", async () => {
+    const zur = []; const E = empfangNeu({ wer: () => W, darf: () => true, tun: async (x) => ({ ok: true, getan: x.dinge.map((d) => d.id), nicht: [], text: "2 Personen erinnert, 23:12", namen: ["a"], zurueck: { porte: "p", args: { geheim: 1 } } }), zurueck: async (z, g) => { zur.push([z, g]); return { ok: true, getan: g, nicht: [], text: "zurück" }; } });
+    const [r] = await ruf(E, { art: "loesung-tun", nr: 7, ursache: "beleg", loesung: "beleg-erinnern", dinge: D }); expect(r).toMatchObject({ art: "loesung-stand", nr: "7", ok: true, zurueck: true }); expect(JSON.stringify(r)).not.toContain("geheim");
+    expect((await ruf(E, { art: "loesung-zurueck", nr: 8, von: 7 }))[0]).toMatchObject({ zurueckgenommen: true, ok: true }); expect(zur[0][0].args.geheim).toBe(1); expect((await ruf(E, { art: "loesung-zurueck", nr: 9, von: 7 }))[0].ok).toBe(false);
+  });
+  it("ohne Recht auf den Zwilling, fremde Fassung, unbekannte Ursache : nichts läuft", async () => {
+    let n = 0; const tun = async () => { n++; return {}; }; for (const [E, d] of [[empfangNeu({ wer: () => W, darf: () => false, tun }), {}], [empfangNeu({ wer: () => W, darf: () => true, tun }), { v: 9 }], [empfangNeu({ wer: () => W, darf: () => true, tun }), { ursache: "constructor" }]])
+      expect((await ruf(E, { art: "loesung-tun", nr: 1, ursache: "beleg", loesung: "beleg-erinnern", dinge: D, ...d }))[0].ok).toBe(false); expect(n).toBe(0);
+  });
+  it("ein fremdes Fenster wird nicht gehört ; die Marke steht nur, solange der Schirm da ist", () => {
+    const M = new Map(), H = [], seite = { location: { pathname: "/planspiel-fassung/direkt.html" }, postMessage: (m) => aus.push(m) }, aus = [], rief = [];
+    const F = { location: { origin: "https://a" }, sessionStorage: { getItem: (k) => M.get(k) ?? null, setItem: (k, v) => M.set(k, v), removeItem: (k) => M.delete(k) }, addEventListener: (a, f) => H.push(f), removeEventListener: () => H.pop(), document: { querySelectorAll: () => [{ contentWindow: seite }] } };
+    const ab = loesenAnschliessen({ fenster: F, annehmen: async (d) => { rief.push(d.nr); } }); expect(M.get(AN_MARKE)).toBe("1"); const e = (x) => H[0]({ data: { kanal: KANAL, art: "loesung-tun", nr: 1 }, origin: "https://a", source: seite, ...x });
+    e({ source: {} }); e({ origin: "https://b" }); expect(rief).toEqual([]); e({}); expect(rief).toEqual([1]); ab(); expect(H).toHaveLength(0); expect(M.has(AN_MARKE)).toBe(false);
+  });
+});
