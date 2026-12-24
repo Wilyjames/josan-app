@@ -75,6 +75,8 @@ describe("Rogner depuis la feuille d'envoi · Chromium", () => {
     const nochmal = blatt(page).locator("[data-anker='kraftstoff.zuschnitt-oeffnen']");
     await nochmal.click(); await page.locator("[data-anker='kraftstoff.zuschnitt-rahmen']").waitFor();
     const oben = await page.evaluate(() => { const b = document.querySelector("[data-anker='kraftstoff.zuschnitt-speichern']").getBoundingClientRect(); const e = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return !!e && !!e.closest("[data-anker='kraftstoff.zuschnitt-dialog']"); });
+    const frei = await page.evaluate(() => ["drehen", "auto", "ganz", "modus"].filter((n) => { const b = document.querySelector(`[data-anker='kraftstoff.zuschnitt-${n}']`).getBoundingClientRect(); const e = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return !(e && e.closest(`[data-anker='kraftstoff.zuschnitt-${n}']`)); }));
+    expect(frei, "aucun bouton recouvert").toEqual([]);
     expect(oben, "le bouton « Als PDF speichern » se voit sans défiler, au-dessus de la feuille").toBe(true);
     await bild(page, `schnitt-${breite}-rahmen.png`);
     await page.locator("[data-griff='se']").focus(); await page.keyboard.press("Escape");

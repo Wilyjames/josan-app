@@ -93,7 +93,7 @@ function Rahmen({ seite, rahmen, ecken, onRahmen, onEcken, gesperrt }) {
       <div ref={flaeche} data-anker="kraftstoff.zuschnitt-flaeche" data-modus={frei ? "ecken" : "rechteck"}
         style={{ position: "relative", display: "inline-block", maxWidth: "100%", cursor: gesperrt ? "default" : "crosshair" }}>
         <img src={seite.src} alt={tt("Beleg")} draggable={false}
-          style={{ display: "block", maxWidth: "100%", maxHeight: "min(58vh, 720px)", width: "auto", height: "auto", userSelect: "none", pointerEvents: "none" }} />
+          style={{ display: "block", maxWidth: "100%", maxHeight: "max(15rem, min(58vh, 100dvh - 30rem, 45rem))", width: "auto", height: "auto", userSelect: "none", pointerEvents: "none" }} />
         <svg aria-hidden="true" viewBox="0 0 1 1" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", overflow: "visible" }}>
           <path d={`M0 0 H1 V1 H0 Z M ${poly} Z`} fillRule="evenodd" fill="rgba(10,14,20,.55)" />
           <path d={`M ${poly} Z`} fill="none" stroke="var(--akzent, #c29a4b)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
@@ -113,7 +113,7 @@ function Rahmen({ seite, rahmen, ecken, onRahmen, onEcken, gesperrt }) {
 }
 
 //  24.12 : au téléphone, « Als PDF speichern » était sous le bord de la fenêtre, et l'image (touch-action:none) ne laisse pas défiler : les deux boutons restent visibles.
-const FUSS = Object.freeze({ position: "sticky", bottom: 0, zIndex: 2, display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12, padding: "10px 0", background: "var(--flaeche)", borderTop: "1px solid var(--linie-weich, rgba(0,0,0,.12))" });
+const FUSS = Object.freeze({ position: "sticky", bottom: -24, marginBottom: -24, zIndex: 2, display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12, padding: "10px 0 24px", background: "var(--flaeche)", borderTop: "1px solid var(--linie-weich, rgba(0,0,0,.12))" });
 
 /** La boîte de dialogue : `dateiId` = l'ORIGINAL. `onFertig(zid)` reçoit l'id du PDF rogné. */
 export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = null, onFertig, onAbbrechen, toast = null, startSeiten = null, onGesehen = null }) {   // onGesehen : la pièce s'est affichée entière (vaut « ouverte » pour la Prüfung)
