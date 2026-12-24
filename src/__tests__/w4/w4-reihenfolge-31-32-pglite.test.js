@@ -81,7 +81,6 @@ NACH_32.push("20261213600400");   // N1 (13.12) : 600400 ajoute la colonne meldu
 NACH_32.push("20261213670100", "20261213696300");   // N1 (13.12) : 670100 (HF2) re-pose eigene_meldungs_kanaele dont la tête est 20261111423130 (dans NACH_32), 696300 la suit — après, comme en Production
 NACH_32.push("20261213650000");   // t6 Q7b (13.12) : 650000 re-pose client_fehler_zaehlen (search_path vide), créée par 20261130040000 et étendue par 600400 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261213200500");   // N3 (13.12) : 200500 redéfinit tankbeleg_einreichen sur le corps de lot L 20261111111200 (dans NACH_32) — après, comme en Production
-<<<<<<< HEAD
 NACH_32.push("20261222150000");   // rechte_je_baustelle (22.12) : sa politique konto_gueltig_sperre appelle konto_gueltig() de 20261111424000 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261223152100");   // ablauf_glocken_sperre_1223 : function public.plan_sperre_pruefen(text,date,uuid,jsonb,integer[]) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
 NACH_32.push("20261223207000");   // zwilling_schirm_fuer_dich : relation public.rechte_je_konto does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
@@ -101,9 +100,6 @@ NACH_32.push("20261223639000");   // redéfinit planbar_medizinisch de 202611061
 NACH_32.push("20261223672000");   // greffe zwilling_schirm_rechte_stand de 20261223207000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
 NACH_32.push("20261223152000", "20261223655000");   // 152000 greffe waechter_ablauf_stempel_1223 de 20261223135000 ; 655000 reprend zwilling_frist_wirkung de 20261223149100 (dans NACH_32) — après, comme en Production
 NACH_32.push("20261223135000");   // redéfinit dokumente_ablauf_pruefen de 20261130030000 (dans NACH_32) — après, comme en Production (sinon le corps d'avant le recouvre)
-=======
-NACH_32.push("20261223540200");   // A5 (23.12) : 540200 lit app_state_verwaltung_frei_typen, posée par une migration de NACH_32 — après, comme en Production
->>>>>>> 41a11cb793c
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
