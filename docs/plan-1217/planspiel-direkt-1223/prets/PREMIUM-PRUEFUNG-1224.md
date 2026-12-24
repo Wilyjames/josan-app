@@ -5,6 +5,16 @@ Verdicts : **peut partir** · **à refaire** (avec la liste) · **refait** (avec
 
 ## Bureau (CSS-BUERO) : 768, 1024, 1440, 1906, clair et sombre
 
+| Écran | Avis (bureau) | À poser avec lui |
+|---|---|---|
+| Carte « Bester Plan » au-dessus de « Plan senden » (5f92d6ed473) | **oui** | la fenêtre « Übernehmen » refaite : 85b01834586eac0188c6f53baf296f7499a8b8bc, `c4/buero-uebernehmen-1224` (claire dans l'app claire, états à droite, rien répété, « Ja » et « Abbrechen » toujours visibles) |
+| « Neue Baustelle: ab wann » (39c76953f64) | **oui, avec** | 9834e3bd924fc1ed2d4d08322e37abe18dac458b, `c4/buero-karte-baustelle-1224` (réglages − et +, la date en titre, trois jours pareils ne se répètent plus) |
+| Page calme : Zwilling-Steuerung et Vergleich (train 27, clé allumée) | **oui** | rien |
+| Page calme : Mein Überblick (train 27, clé allumée) | **oui** | petit reste pour JUMEAU-2 : « Alle zeigen (22) » à côté de « 40 Zeilen », dire de quoi 22 est le compte |
+| Ville calme | **oui pour la page de** 5c2077789bcf2e1d08738a6f569728e65b381ee9 | la page du train 27 n'est pas encore la ville calme : clé allumée, elle reste celle d'aujourd'hui (112 boutons, 300 mots). Ne pas l'annoncer avant que LOTS-VILLE l'ait bâtie |
+
+Images : `captures/ruhe-1224/bureau-avis-zug27.jpg`, `bureau-uebernehmen.jpg`, `bureau-neue-baustelle.jpg`, `bureau-tafel-1440.jpg`.
+
 ### « Besserer Plan » : fenêtre « Übernehmen » (FONCTIONS-1, 6f3de539209) — **à refaire**
 Image : `images-fonctions-1/05-bester-plan-uebernehmen-1440.png` (1440, app claire ; les autres tailles et le sombre manquent).
 1. **La même chose dite trois fois** : le titre, puis « Warum » avec la même phrase mot pour mot. « Warum » doit dire la raison (qui manque, quel jour), ou disparaître ; les 22,5 Std. vont sous le titre.
