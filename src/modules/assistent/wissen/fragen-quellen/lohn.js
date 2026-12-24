@@ -3,7 +3,7 @@
 // Lecture de la clôture : Un cas de Klärung n'apporte que son numéro, sa personne et son mois, jamais son texte.
 import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
 import { frischGelesen } from "../../../../lib/storage.js";
-import { kv } from "./grund.js";
+import { kv } from "./grund.js"; import { abwesendSofortAn } from "../../../lohn/abwesendSofort1224.js";
 
 import { ansichtenVon } from "../../../../lib/roles.js";
 import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
@@ -30,7 +30,7 @@ export const QUELLEN = {
       ...["state:conf", "state:conf2", "state:ist", "state:anwesen", "state:durchfuehrung", "state:zeitbefunde", "state:lohnkonfig", "state:ln"].map((k) => kv(k, {})), lohnKlaerungRepository.liste(), abschlussRepository.list()]);
     if (![conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState].every(O) || !Array.isArray(faelle) || !O(monate) || ["state:lohnklaerung", "state:monatsabschluss"].some((k) => leseFehlerFuer(k) || !frischGelesen(k))) return null;
     return {
-      conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState,
+      conf, conf2, ist, anwesen, durchfuehrung, zeitbefunde, konfig, lnState, ...(abwesendSofortAn() ? { freigaben: ((await kv("state:verwaltung", {})) || {}).urlaubFreigaben || null } : {}),
       klaerungen: faelle.filter(Boolean).map((f) => ({ id: f.id, nummer: f.nummer || "", name: f.name || "", monat: f.monat || "", status: f.status || "", verworfen: !!f.verworfen })),
       abschluss: Object.fromEntries(Object.entries(monate).map(([m, a]) => [m, { status: (a && a.status) || "", geschlossenAm: (a && a.geschlossenAm) || "", erzwungen: !!(a && a.erzwungen) }])),
       konstatPflicht: schalterAn(KONSTAT_PFLICHT_SCHALTER) === true, lnNachBox: lnVorbereitetNurAufWunsch() === true,

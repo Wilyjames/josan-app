@@ -35,7 +35,7 @@ const alsWort = (satz, name) => [name, ...name.split(/\s+/)].find((w) => wortRe(
  *  @returns `null` (rien à corriger ici) · { nein: true } (« nein, lass das ») · { satz } l'ordre corrigé, en entier
  */
 export function korrigiert(q, x, { welt = null } = {}) {
-  const b = x && x.befehl; if (!b || x.stand !== "offen") return null; let r = ohnePunkt(datumZahlen(q)); if (!r || r.length > 200 || /\?$/u.test(r)) return null;
+  const b = x && x.befehl; if (!b || x.stand !== "offen") return null; if (b.zusammen) return zusammenKorrigiert(q, x, { welt }); let r = ohnePunkt(datumZahlen(q)); if (!r || r.length > 200 || /\?$/u.test(r)) return null;
   let gesagt = false; for (let m = BEGINN.exec(r); m && m[0]; m = BEGINN.exec(r)) { gesagt = true; r = r.slice(m[0].length); }
   const so = /\bsondern\s+(.+)$/iu.exec(r); if (so) { gesagt = true; r = so[1]; } if (gesagt && WEG.test(r)) return { nein: true }; if (!r) return null;
   // A5 24.12 : « Und Gesa Platzhalter auch » : le même ordre, avec cette personne en plus
@@ -78,19 +78,29 @@ function personSetzen(neu, name, rest, leute, frage) {
   const v = (new RegExp(`\\b(mit|für|an|bei|von)\\s+${esc(name.split(/\s+/)[0])}`, "iu").exec(rest) || [])[1] || (/\bmit\s+wem\b/iu.test(frage) ? "mit" : /\b(?:an\s+wen|wem)\b/iu.test(frage) ? "an" : "für"); neu.kopf += ` ${klein(v)} ${name}`; return true;
 }
 
+/** « KW 52 », « nein, am Mittwoch » : la correction va à l'ordre qui demande, sinon au premier qui la comprend. */
+function zusammenKorrigiert(q, x, z) {
+  const b = x.befehl, l = b.zusammen, wer = b.frageTeil >= 0 ? [b.frageTeil] : l.map((_, i) => i);
+  for (const i of wer) { const t = l[i]; if (!t.befehl && !t.gelesen) continue; const r = korrigiert(q, { ...x, text: t.satz, befehl: t.gelesen || t.befehl }, z); if (r && r.nein) return r; if (r && r.satz) return { satz: l.map((y, j) => (j === i ? r.satz : y.satz).replace(/[\s.!]+$/u, "")).join(". Dann ") }; }
+  return null;
+}
+
 // ---- plusieurs ordres dans une phrase -------------------------------------------------------------------
 /** Un écran à ouvrir et un ordre qui attend son « Ja » : l'écran passe devant et n'emporte personne ; la carte reste sous les yeux, « ja » la touche. */
 const SCHIRM = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:öffne|oeffne|zeig|geh)\S*(?![\p{L}])/iu;
 export const teileOrdnen = (l) => { const s = l.filter((t) => SCHIRM.test(t)); return s.length && s.length < l.length ? { l: [...s, ...l.filter((t) => !SCHIRM.test(t))], bleib: true } : { l, bleib: false }; };
 const TUN = /^(?:bitte\s+|dann\s+|(?:josan|w[iy]l+(?:[iy]e?|ey)),?\s+)*(?:(?:schick|send|schreib|sag|gib|teil|informier|meld|beantrag|bestätig|trag|erinner|weis|erstell|mach|leg|plan|verschieb|tausch|such|find|öffne|oeffne|zeig|druck|exportier|lad|lies|prüf|genehmig|lehn|ordne|setz|nimm|stell|stornier|kopier|duplizier|füll|buch|frag|forder|fordr|start|schließ|sperr|berechn|rechn|übersetz|bereit|vergib|verteil|vergleich|halt)\S*|ich\s+(?:brauche|bin|möchte|will|komme|muss)|mein\S*)(?![\p{L}])/iu;
 const LOS = "(?:(?:und|dann|danach|außerdem|anschließend|bitte)\\s+)", STARK = new RegExp(`\\p{L}{2,}[)“"]?[.!;]\\s+${LOS}*|\\d+[.!;]\\s+${LOS}+|,?\\s+und\\s+(?:dann|danach|außerdem|anschließend)\\s+`, "giu"), WEICH = new RegExp(`${STARK.source}|,?\\s+und\\s+|,\\s+(?:dann|danach)\\s+`, "giu");
+/** « sag ihm Bescheid » sans texte : le texte vient de l'ordre d'avant. */
+export const BESCHEID = /^(?:bitte\s+|dann\s+)*(?:sag|gib)\S*\s+(?:bitte\s+)?(?:(ihnen|beiden|den\s+beiden|allen\s+beiden)|(.+?))\s+(?:bitte\s+|auch\s+|noch\s+)*bescheid[\s.!]*$/iu;
+export const istBescheid = (s) => BESCHEID.test(txt(s));
 /** Un ordre, puis un autre. Après « : » le texte appartient au message : seule une vraie fin (« . Dann … », « und dann … ») l'arrête. `null` : une seule phrase. */
 export function teileOrdre(q, istOrdre, welt = null) {
   const s = txt(q); if (s.length > 600 || /\?\s*$/u.test(s) || !TUN.test(s)) return null; const c = s.search(/:\s/u);
   for (const m of s.matchAll(WEICH)) {
     const wort = /^[\p{L}\d]/u.test(m[0]) ? /^[\p{L}\d]+[)“"]?/u.exec(m[0])[0].length : 0, l = txt(s.slice(0, m.index + wort)); let r = txt(s.slice(m.index + m[0].length)); if (c >= 0 && m.index > c && !/und\s+(?:dann|danach|außerdem|anschließend)|[.!;]\s+(?:und|dann|danach|außerdem|anschließend)\s/iu.test(m[0])) continue;
     if (!TUN.test(l) || !TUN.test(r) || !istOrdre(l)) continue; const p = personenImSatz(l.split(/:\s/u)[0], leuteVon(welt)), kopf = r.split(/:\s/u)[0]; if (p.personen.length === 1 && /\b(?:ihn|ihm|ihr)\b/iu.test(kopf)) r = r.replace(/\b(?:ihn|ihm|ihr)\b/iu, () => p.personen[0].name);
-    const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) ? [r] : null); if (mehr) return [l, ...mehr];
+    const mehr = teileOrdre(r, istOrdre, welt) || (istOrdre(r) || istBescheid(r) ? [r] : null); if (mehr) return [l, ...mehr];
   }
   return null;
 }

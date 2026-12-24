@@ -2,7 +2,8 @@
 import { nein, txt } from "../handelnBueroHilfe.js";
 
 /** Les photos choisies, préparées et rangées : { ids, namen } ou un refus. `ruf` : la même photo redonnée garde son id. */
-export async function fotoHolen(K, dateiWaehlen, { titel, ruf, art = "Foto oder die PDF" }) {
+export async function fotoHolen(K, dateiWaehlen, { titel, ruf, art = "Foto oder die PDF", fotos = null }) {
+  if (fotos) return { ok: true, ids: fotos.ids, namen: fotos.namen };   // choisies au « Ja » donné sans réseau (jaWarten1224.js)
   const [{ frage }, { dateienVorbereiten }, { saveFile }] = await Promise.all([import("../../../lib/frage.js"), import("../../kraftstoff/belegAuswahl.js"), import("../../../lib/files.js")]);
   const j = await frage({ titel, text: `Wähle jetzt das ${art} aus.`, okLabel: "Foto auswählen", gefahr: false }); const l = j && j.ok !== false ? await (K.dateiWaehlen || dateiWaehlen)() : []; if (!l.length) return nein("abgebrochen", "Kein Foto ausgewählt. Es ist nichts gesendet.");
   const { neue, abgelehnt } = await dateienVorbereiten(l); if (abgelehnt.length || !neue.length) return nein("datei", "Diese Datei lässt sich nicht lesen. Es ist nichts gesendet."); const ids = neue.map((_, i) => `file-${ruf}-${i}`); for (let i = 0; i < ids.length; i += 1) await saveFile(ids[i], neue[i]); return { ok: true, ids, namen: neue.map((d) => d.name) };
@@ -12,8 +13,11 @@ const satz = (e, sonst) => nein("nicht_gesendet", `${txt(e && e.message).replace
 export function ma5Tueren(K, tuer, dateiWaehlen) {
   const ich = () => ({ maId: (K.me && K.me.id) || null, name: K.name }); const neu = async (...keys) => { const { queryClient } = await import("../../../data/queryClient.js"); for (const k of keys) await queryClient.invalidateQueries({ queryKey: [k] }).catch(() => {}); };
   const versuch = (fn, keys, sonst) => async (a) => { try { const r = await fn(a); await neu(...keys); return r && r.ok === false ? r : { ok: true, id: (r && r.id) || null, ...(r && r.wartet ? { hinweis: "Kein Netz. Deine Antwort liegt auf dem Telefon und geht von allein raus." } : {}) }; } catch (e) { return satz(e, sonst); } };
-  const mitFoto = (titel, fn, art) => async (a) => { const f = await fotoHolen(K, dateiWaehlen, { titel, ruf: a.ruf, art }); return f.ok ? fn(a, f) : f; }; const nachtrag = async () => import("../../kraftstoff/maNachtraeglich.js");
+  const mitFoto = (titel, fn, art) => async (a) => { const f = await fotoHolen(K, dateiWaehlen, { titel, ruf: a.ruf, art, fotos: a.fotos || null }); return f.ok ? fn(a, f) : f; }; const nachtrag = async () => import("../../kraftstoff/maNachtraeglich.js");
+  const VORAB = { maScheinSenden: "Krankenschein", maTankbeleg: "Tankbeleg", maNotfallTankung: "Tankbeleg", maMaterialZurueck: "Rückgabe" };
   return {
+    /** Sans réseau : la photo se choisit au « Ja », attend dans la file des fichiers (lib/files.js), et l'ordre la retrouve à son départ. */
+    maFotoVorab: tuer((a) => fotoHolen(K, dateiWaehlen, { titel: VORAB[a.porte], ruf: a.ruf, ...(a.porte === "maMaterialZurueck" ? { art: "Foto vom Material" } : {}) })),
     maTankAnfrage: tuer(versuch(async (a) => { const { kraftstoffRepository } = await import("../../kraftstoff/repository.js"); return kraftstoffRepository.einreichen({ ...a.anfrage, ...ich() }); }, ["kraftstoff"], "Die Tankanfrage ist nicht gespeichert")),
     maTankAnfrageWeg: tuer(versuch(async (a) => (await nachtrag()).maNachtraeglichRepository.anfrageZurueckziehen({ anfrageId: a.ergebnis && a.ergebnis.id, maId: ich().maId, akteur: K.name }), ["kraftstoff"], "Die Tankanfrage steht noch")),
     maTankAnfrageZurueckziehen: tuer(versuch(async (a) => (await nachtrag()).maNachtraeglichRepository.anfrageZurueckziehen({ anfrageId: a.anfrageId, maId: ich().maId, grund: a.grund || "", akteur: K.name }), ["kraftstoff"], "Die Tankanfrage steht noch")),

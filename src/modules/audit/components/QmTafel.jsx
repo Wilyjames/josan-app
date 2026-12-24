@@ -17,7 +17,7 @@ import { useAbweichungenWelt } from "../hooks.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
 import { mappeQuellenLaden } from "../mappeQuellen.js";
 import { qmAudit, qmKontrollen, qmWoche } from "../qmTeile2.js";
-import { qmVergleich, vergleichSumme, vergleichText } from "../qmVergleich.js";
+import { qmVergleich, vergleichSumme, vergleichText, darfQmWoche } from "../qmVergleich.js"; import { meineProfile } from "../../v2/ansicht/pilot/meineProfileRein.js";
 import { qmStundenOhneLn } from "../qmStunden.js";
 import { berichtSehen, berichtWeg, nachfassSehen, nachfassWeg, vorlageLegen } from "../abweichungVorlage.js";
 import { berichtBlatt, qmBericht } from "../qmBericht.js";
@@ -87,7 +87,7 @@ export default function QmTafel({ welt = null, profil = "qm", jetzt = Date.now }
   // parties 4 et 6 : les semaines, les Kontrollen et les Nachweise que la Audit-Mappe lit déjà (même mémoire) ; seulement quand la première liste est là, elle passe avant
   const mappe = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden, enabled: !laedt || zuLange, staleTime: 10 * 60 * 1000 }), quellen = mappe.data || null;
   const spaeter = useMemo(() => ({ laedt: !quellen && !mappe.isError, teile: [qmKontrollen({ ...(quellen || {}), heute }), qmAudit({ quellen, heute }), mitStunden(qmWoche({ abweichungen, heute }), quellen, heute)] }), [quellen, mappe.isError, abweichungen, heute]);
-  const woche = useQuery({ queryKey: ["audit", "qm-woche"], queryFn: async () => { const { supabase } = await import("../../../supabase.js"); if (!supabase) return null; const { data, error } = await supabase.rpc("planspiel_qm_woche_lesen", {}); return error ? null : qmVergleich(data); }, enabled: !laedt || zuLange, retry: false, staleTime: 5 * 60 * 1000 }), vergleich = woche.data || null;
+  const woche = useQuery({ queryKey: ["audit", "qm-woche"], queryFn: async () => { const { supabase } = await import("../../../supabase.js"); if (!supabase) return null; const { data, error } = await supabase.rpc("planspiel_qm_woche_lesen", {}); return error ? null : qmVergleich(data); }, enabled: (!laedt || zuLange) && darfQmWoche(meineProfile()), retry: false, staleTime: 5 * 60 * 1000 }), vergleich = woche.data || null;
   const darf = darfSchreiben("nachfassen", profil, schreibRechteAktuell()), fertig = !laedt || zuLange;
   // la ville a demandé « Nachfassen » pour un cas : on le cherche dans cette liste, une fois qu'elle est là
   useEffect(() => {

@@ -280,6 +280,21 @@ describe("W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte", () 
     expect(encore.gesetzt).toBe(false);
   });
 
+  it("⑤b Rückgängig d'une réponse (JUMEAU-2, 24.12.) : le conflit redevient ouvert avec ses deux valeurs ; la case changée depuis n'est pas écrasée", async () => {
+    const F = "blocks.0.days.1.uhrzeit";
+    for (const wahl of ["meins", "server"]) {
+      w = welt(); w.saeen(KEY, SAAT); const A = await sitzung(), B = await sitzung(), wa = await A.repo.readWeek(TAG), wb = await B.repo.readWeek(TAG);
+      wa.blocks[0].days[1].uhrzeit = "06:00"; wb.blocks[0].days[1].uhrzeit = "22:00";
+      await A.repo.writeWeekZusammengefuehrt(TAG, wa); await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+      const k = JSON.parse(JSON.stringify(B.repo.offeneKonflikte(TAG)[0]));
+      expect((await B.repo.planKonfliktWahlSetzen(TAG, F, wahl, "x")).gesetzt).toBe(true); expect(B.repo.offeneKonflikte(TAG)).toEqual([]);
+      await B.repo.planKonfliktWiederOffen(TAG, k, wahl, "Rückgängig");
+      expect(w.lies(KEY).blocks[0].d[1][0], wahl).toBe("06:00"); expect(B.repo.offeneKonflikte(TAG).map((x) => [x.pfad, x.meins, x.server])).toEqual([[F, "22:00", "06:00"]]);
+      await B.repo.planKonfliktWahlSetzen(TAG, F, wahl, "x"); const c = await (await sitzung()).repo; const wc = await c.readWeek(TAG); wc.blocks[0].days[1].uhrzeit = "11:00"; await c.writeWeekZusammengefuehrt(TAG, wc);
+      await expect(B.repo.planKonfliktWiederOffen(TAG, k, wahl, "Rückgängig")).rejects.toThrow("Inzwischen geändert"); expect(w.lies(KEY).blocks[0].d[1][0]).toBe("11:00");
+    }
+  });
+
   it("⑥ le refus du CAS est REJOUÉ sur l'état frais, et ce qu'un tiers a écrit survit", async () => {
     w.saeen(KEY, SAAT);
     const A = await sitzung(), B = await sitzung();
