@@ -36,6 +36,10 @@ describe("lohnKette", () => {
     expect(je(welt({ freigaben: {}, sperren: new Set(["m1", "m2"]) })).s.freigabe.personen.map((p) => p.text)).toEqual(["Dokumente nicht in Ordnung", "Dokumente nicht in Ordnung"]);
     const u = je(welt({ freigaben: {}, sperren: new Map([["m1", {}], ["m2", {}]]), ungeprueft: new Set(["m2"]) })).s.freigabe; expect(u.personen.map((p) => p.text)).toEqual(["Dokumente nicht in Ordnung", "Dokumente nicht geprüft"]); expect(u.grund.join(" ")).toContain("noch nicht geprüft"); expect(u.bereite).toEqual([]);
   });
+  it("deux raisons se disent toutes les deux : sans Stundensatz ET gesperrt pour ses documents, comme le bandeau de l'écran Lohn-Monat", () => {
+    const f = je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 2 }), zeile(2)] }, sperren: new Map([["m1", {}]]), blocker: { gesamt: 2, ohneSatz: 2, anomalienHoch: 0, namen: ["Muster 1"] }, pruefung: { punkte: [punkt("lohnpruefung", 2)] } })).s.freigabe;
+    expect(f.personen.map((p) => p.text)).toEqual(["ohne Stundensatz, Dokumente nicht in Ordnung", "bereit"]); expect(f.bereite).toHaveLength(1); expect(f.grund.join(" ")).toMatch(/1 Person.*Dokument/);
+  });
   it("un Vorschuss demandé après la fin du mois est l'affaire du mois suivant", () => expect(je(welt({ vorschussBeantragt: [{ name: "Muster 1", betrag: 5, createdAt: "2026-12-03T08:00:00Z" }] })).s.vorschuss.stand).toBe("fertig"));
   it("une semaine du plan pas lue : du mois, elle est nommée et rien n'est compté ; d'avant, personne n'est « prêt »", () => {
     const { s, k } = je(welt({ res: null, pruefung: null, offen: null, zeilen: null, azk: null, blocker: null, planFehlt: "KW 45 (02.11-08.11.26)" }));
