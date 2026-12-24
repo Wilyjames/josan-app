@@ -35,4 +35,15 @@ Branche `c4/z2-ecrans-1224` @ 7cc33262f9d, réunie avec la production b57acb6478
 | Projektmanager | pas d'accès | pas d'accès | pas d'accès | là, en entier |
 
 - Projektmanager, adresse de Kosten & Erlöse tapée à la main : il arrive aujourd'hui sur la Lage, avant sur « Meine Aufgaben ». Rien de perdu, son droit n'a pas changé.
-- Ces trois profils n'ont pas été vus au téléphone. Les Rechnungen des Leistungsnachweise sont chez LOTS-RESTES.
+- Au téléphone (390), Teamleiter et Statistiker ont les mêmes écrans que la Geschäftsführung ; les longues listes défilent dans leur boîte, comme voulu. Le Projektmanager n'y a pas été vu. Les Rechnungen des Leistungsnachweise sont chez LOTS-RESTES.
+
+## Au bureau : pas de barre intérieure nouvelle
+Comparé au 22.12. à 1440, chefin : Rentabilität, Kosten & Erlöse, Wirtschaft, Kosten-Zuordnung, Kostenmodell, Monat & Statistik. Les boîtes qui défilent sont les mêmes qu'avant, de la même hauteur.
+
+## Kosten-Zuordnung, Leerstand
+`c4/z2-leerstand-1224` @ 9f7b1d06919. Vu à 1440 et 390 : les 12 lignes ont « Vorschlag annehmen », « Manuell zuordnen » et « Ablehnen ». Accepté ou refusé, le montant reste une seule fois en Gemeinkosten (banc z2-leerstand-annehmen-1224).
+
+## Zwilling-Steuerung
+- Geschäftsführung : la page du 22.12. est remplacée par la nouvelle (ordre du Chef, 24.12., 00:31). L'ancienne est entière, un clic plus loin, sous « Alle weiteren Einstellungen: Ziele, Fristen, Vertretung » : 296 textes avant, 312 aujourd'hui, tous ses onglets sont là.
+- Teamleiter : le 22.12. il n'avait pas cette page, il arrivait sur la Lage. Aujourd'hui il la lit, sans rien régler.
+- Rien à remettre.
