@@ -1,5 +1,5 @@
 // JOSAN · WAS SMART KANN, BEI JOSAN ERFRAGT (S1, 24.12.2026 ; ordre du Chef : « tout Smart dans le Josan-Assistent »). PUR.
-// sm-f13 Nicht zugeordnet · sm-f14 Beim letzten Mal · sm-f15 Fälle ohne Urteil (Unterkunft) · sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f11 Was abläuft · sm-f12 Offen zu einer Baustelle · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
+// sm-f16 Audit-Probe · sm-f13 Nicht zugeordnet · sm-f14 Beim letzten Mal · sm-f15 Fälle ohne Urteil (Unterkunft) · sm-f8 Auftragsbuch · sm-f9 Fachbegriff · sm-f10 Verbunden · sm-f11 Was abläuft · sm-f12 Offen zu einer Baustelle · sm-f1 Dossiers · sm-f2 Wörterbuch · sm-f3 Daueraufträge · sm-f4 Gedächtnis (Verlauf, Favoriten, Wachen) · sm-f5 Staffelstab · sm-f6 KI · sm-f7 was Josan per Satz noch nicht tut : wo es geht.
 // Jede Liste ist die des Bildschirms (dossierListe, dauerauftraegeLage, …) ; nichts wird hier neu gezählt. Kein Recht : gesagt, mit wem. Nicht eingeschaltet : gesagt. Nie eine Null für « nicht gelesen ».
 import { dossierListe } from "../../../../smart/dossierBestand.js";
 import { WB_STAND, BEDEUTUNG_ART_TEXT } from "../../../../smart/woerterbuch.js";
@@ -11,6 +11,7 @@ import { WIRTSCHAFT } from "./wirtschaft.js"; import { DOKUMENTE } from "./dokum
 import { nkSichtbarFuer, nkStatus, NK_STATUS_WORT } from "../../../../audit/nichtkonformitaeten.js";
 import { lektionenFuerLage } from "../../../../../modules/erfahrung/lageQuellen.js";
 import { pruefungLauf, faelleAusPlan } from "../../../../../modules/unterkunft/pruefung.js"; import { regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js"; import { FALL_FEHLT, fallLuecken } from "../../../../../modules/unterkunft/fehlt.js";
+import { radarZusammenfassung } from "../../../../../modules/smart/radarRepository.js";
 import { FACH_WORTE } from "../../../gesprochenSmart1224.js";
 import { darfFrage } from "../index.js";   // im Kreis, aber erst beim Aufruf gebraucht
 import { satz, zahlWort, datum, txt, liste, tagVon, zeitpunkt, rueckfrage, nichtGelesen, plusTage, schichtenIn, istOrt, istPerson, einmal, zaehlen, tagWort, uhr, ohnePlan } from "../werkzeug.js";
@@ -205,6 +206,17 @@ export const SMART = {
       const mit = offen.map((f) => ({ f, l: fallLuecken(f) })), zeilen = Object.keys(FALL_FEHLT).map((art) => ({ art, c: mit.filter(({ l }) => l.includes(art)).map(({ f }) => f) })).filter((g) => g.c.length)
         .map(({ art, c }) => { const wer = art === "wohnort" ? einmal(c.map((f) => txt(f.mitarbeiterName))) : art === "strecke" ? einmal(c.map((f) => `${txt(f.mitarbeiterName)} nach ${txt(f.baustelle)}`)) : einmal(c.map((f) => txt(f.baustelle))); return { text: `${FALL_FEHLT[art].wort} fehlt bei ${zahlWort(c.length, "Fall", "Fällen")}${art === "regel" ? "" : `: ${wer.slice(0, 5).join(", ")}${wer.length > 5 ? ` und ${wer.length - 5} weitere` : ""}`}. Das hält: ${DROLE_LABEL[FALL_FEHLT[art].an] || FALL_FEHLT[art].an}`, ziel: UK }; });
       return satz(`${zahlWort(offen.length, "Fall ist", "Fälle sind")}${wo} ab heute nicht beurteilbar.`, zeilen, { ziel: UK, grenze: "Ein Fall kann mehrere Angaben brauchen. Sag „Prüfe die Fälle, die nicht beurteilbar sind“, dann bereitet Wily die Aufgaben für die Profile vor, die die Angaben halten." });
+    },
+  },
+  "sm-f16": {   // « Öffne die Audit-Probe », « Wie steht der Radar? » : die gezogenen Proben ; « Proben » ist kein Name einer Person
+    titel: "Audit-Probe", quelle: "Audit-Probe (gezogene Proben je Baustelle)", ansicht: "assistent", braucht: ["smartProben"],
+    leser(x) {
+      const P = x.q.smartProben, tuer = liste(x.menu).includes("auditprobe") ? { view: "auditprobe" } : liste(x.menu).includes("auditmappe") ? { view: "auditmappe" } : null, mit = tuer ? { ziel: tuer } : {};
+      if (P.recht) return { gemessen: false, recht: true, kopf: "Die Audit-Probe gehört nicht zu deinem Bereich.", zeilen: [] };
+      if (P.aus) return aus("Die Übersicht der Audit-Proben", "Eine Probe zieht man in der Akte eines Projekts.");
+      const r = radarZusammenfassung(P.liste);
+      if (!r || !r.gemessen) return satz("Es ist noch keine Audit-Probe gezogen.", [], { ...mit, grenze: "Sag zum Beispiel: „Starte die Audit-Probe für …“ mit dem Namen der Baustelle." });
+      return satz(`Audit-Probe: ${r.score} % gedeckt, ${zahlWort(r.luecken, "Lücke", "Lücken")} auf ${zahlWort(r.baustellen, "Baustelle", "Baustellen")}.`, liste(r.schwaechste).map((k) => ({ text: `${txt(k.bezeichnung || k.ziel_id || k.id) || "Baustelle"}: ${Number.isFinite(+k.score) ? `${Math.round(+k.score)} %, ` : ""}${zahlWort(+k.luecken || 0, "Lücke", "Lücken")}`, ...mit })), { ...mit, grenze: "Eine Probe bereitet eine interne Prüfung vor. Sie garantiert kein externes Audit." });
     },
   },
   "sm-f12": {   // « Was ist offen zu Musterstadt? », « Was blockiert Musterstadt? » (Z0, V5 §8.4) : Posten, Leistungsnachweise, Abweichungen und Dossiers einer Baustelle

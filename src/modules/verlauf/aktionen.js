@@ -1266,7 +1266,7 @@ export const AKTION_LABEL = {
   empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
   // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
   mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
-  fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
+  fahrt_wiederhergestellt: "Fahrt wiederhergestellt", vorschlag_wiederhergestellt: "Vorschlag wiederhergestellt",
   fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
