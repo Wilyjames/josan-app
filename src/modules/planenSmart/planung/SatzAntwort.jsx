@@ -91,7 +91,7 @@ const genau = (satz, name) => { for (const t of name.split(/\s+/)) { const re = 
 function Planen({ befehl, onKasten, tagText, onFertig, auto, onErgebnis }) {
   const w = befehl.satz.werte, fehlt = befehl.satz.fehlend, kasten = kastenMehrereTage(befehl);
   useAuto(auto, true, () => { if (fehlt.length) return { offen: true, text: `Es fehlt noch: ${fehlt.map((f) => FEHLT[f] || f).join(", ")}.` }; if (!onKasten || !kasten) return null;
-    if (onKasten(kasten, { ...w, d: befehl.tage[0], tage: befehl.tage }) === false) return { offen: true, text: "Der Plan hat Nein gesagt: Der Monat ist abgeschlossen." }; onFertig(); return { getan: true, text: `${w.baustelle} ist angelegt: ${befehl.tage.map(tagText).join(", ")}.` }; }, onErgebnis);
+    if (onKasten(kasten, { ...w, d: befehl.tage[0], tage: befehl.tage }) === false) return { offen: true, text: "Der Plan hat Nein gesagt: Der Monat ist abgeschlossen." }; onFertig(); return { getan: true, text: `${w.baustelle} ist angelegt: ${befehl.tage.map(tagText).join(", ").replace(/\.$/u, "")}.` }; }, onErgebnis);
   return (<>
     <p className="pa2-wer">{w.baustelle || "…"} · {befehl.tage.map(tagText).join(", ")} · {w.von ? `${w.von}-${w.bis}` : "…"}</p>
     {w.posten.length ? <p className="ps-satz">{w.posten.map((x) => `${x.anzahl} × ${x.funktion}`).join(" · ")} · {tt("je Tag")}</p> : null}

@@ -4,9 +4,10 @@
 //  Le bureau le voit et le compte comme les autres. La personne l'apprend avec « Plan senden » (planSenden.js), pas avant :
 //  ses écrans passent par `ohneStille`. Sans clé propre : aucun séjour n'est muet si personne ne l'a demandé.
 // ============================================================
-export { ohneStille } from "./stilleLesen.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const L = (x) => (Array.isArray(x) ? x : []);
+
+export { ohneStille } from "./stilleSicht.js";
 
 /** Les séjours muets de ces personnes qui touchent ces jours : [{ u, b }]. */
 export function stilleVon(unterkuenfte, { maIds, von, bis }) {
