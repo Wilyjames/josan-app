@@ -3,9 +3,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LohnAusAblage } from "../../modules/statistik/components/FinanzHinweise.jsx";
-import { verwaltungsPauschale, prognoseRechnen, projektZeitraeume, pilotUebersicht, doppelVerdacht, defizitUrteil } from "../../modules/statistik/wirtschaft.js";
+import { verwaltungsPauschale, prognoseRechnen, projektZeitraeume, pilotUebersicht, doppelVerdacht, defizitUrteil, vollstaendigkeit } from "../../modules/statistik/wirtschaft.js";
 import { wirtschaftLage } from "../../modules/statistik/wirtschaftLage.js";
-import { gegenSicht, ergebnisFuerUrteil, anschlussRentab, zeileWieRentab, pauschalZusatz, lohnAblageHinweis } from "../../modules/statistik/wirtschaftGleich1224.js";
+import { gegenSicht, ergebnisFuerUrteil, anschlussRentab, zeileWieRentab, pauschalZusatz, lohnAblageHinweis, lohnLuecke } from "../../modules/statistik/wirtschaftGleich1224.js";
 
 const lies = (p) => fs.readFileSync(new URL("../../" + p, import.meta.url), "utf8");
 const Z = [{ baustelle: "Nord", erloes: 5000, kosten: 3000, gewinn: 2000, marge: 40, anzahl: 30 },
@@ -168,7 +168,7 @@ describe("E7 · « davon Besondere Fahrten » steht nicht mehr mit 0,00 € da",
 
 describe("D5 · der Stand der Lohn-Ablage steht auch in Wirtschaft und im Cockpit", () => {
   it("Profil mit Ablage : Datum und der Satz zu späteren Stunden ; sonst nichts", () => {
-    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Später geänderte Stunden sind nicht drin. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
+    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Änderungen der letzten Minuten können fehlen. Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
     expect(lohnAblageHinweis({ ausAgregat: false })).toBe(null);
   });
   it("beide Schirme zeigen ihn", () => {
@@ -188,5 +188,41 @@ describe("D4 · Kosten & Erlöse widerspricht sich nicht mehr für ein Profil oh
     const q = lies("legacy/App.jsx");
     expect(q).toContain('SE.lohn-sum.lohn>0.005&&!(erg&&erg[0]&&erg[0].ausAgregat)');
     expect(q.split("<LohnAusAblage ").length - 1).toBe(2);
+  });
+});
+
+describe("D3 · « Mitarbeiter ohne Lohnsatz » : ein Profil ohne Lohnsätze bekommt den Satz, nicht eine stumme 0", () => {
+  it("Kosten & Erlöse, Rentabilität, Wirtschaft und Cockpit sagen es", () => {
+    expect(renderToStaticMarkup(<LohnAusAblage an lohn={1} />)).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
+    expect(lohnAblageHinweis({ ausAgregat: true })).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
+    expect(lies("modules/statistik/components/StatistikBereich.jsx")).toContain('{". "}{tt(OHNE_SATZ_UNBEKANNT)}');
+  });
+});
+
+describe("D2 am Schirm gesehen (Bank, 24.12.) : zwei Fehler der ersten Fassung", () => {
+  const zeile = { baustelle: "Nord", erloes: 1, kosten: 21.07, gewinn: -20.07, marge: -2007, ohne: ["lohn"] };
+  const rentab = { lohnDatenFehlen: true, ausAgregat: false };
+  it("« ohne Lohn » steht nicht zweimal : die Zeile sagt es schon selbst", () => {
+    const g = gegenSicht(zeile, rentab);
+    expect(g.kosten).toBe("21,07 €");
+    expect(g.ergebnis).toBe("-20,07 €");
+    expect(g.hinweis).toMatch(/Ohne Lohnkosten/);
+    expect(gegenSicht({ ...zeile, ohne: undefined }, rentab).kosten).toBe("21,07 € (ohne Lohn)");
+  });
+  it("ohne Lohn ist das Datenbild nicht 100 % und ein Defizit nicht « bestätigt »", () => {
+    const v = vollstaendigkeit({ luecken: lohnLuecke(zeile, rentab) });
+    expect(v.prozent).toBeLessThan(100);
+    expect(v.darfDefizitHeissen).toBe(false);
+    expect(lohnLuecke(zeile, { lohnDatenFehlen: false })).toEqual([]);
+    expect(lies("modules/statistik/components/Wirtschaft.jsx")).toContain("...lohnLuecke(zeile, rentab)");
+  });
+});
+
+describe("E4 am Schirm gesehen : die genannte Basis sind die Tage des Zeitraums", () => {
+  it("« aus N gelaufenen Tagen » nennt die Tage im Fenster, nicht die seit Projektbeginn", () => {
+    const quelle = lies("modules/statistik/wirtschaft.js");
+    expect(quelle).toContain("zeit.tageImFenster != null ? zeit.tageImFenster : zeit.tageGelaufen");
+    const r = pilotUebersicht({ zeilen: [Z[0]], zeitraumBy: { nord: { tageGelaufen: 300, tageRest: 100, tageImFenster: 0 } } }).rows[0];
+    expect(r.prognose == null || r.prognose.kostenEnde === 3000).toBe(true);   // kein Projekttag im Zeitraum : kein Takt
   });
 });

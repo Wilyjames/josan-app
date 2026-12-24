@@ -114,7 +114,10 @@ export function wilyBauen(w = fenster(), teile = {}) {
     return true;
   }
 
-  return { da, holen, bereit, sprich, stoppen, beenden, spricht: () => !!laufend };
+  /** Kann dieses Gerät die Stimme tragen (erst nach `da()` bekannt) ? Und wie viele MB noch zu laden sind. */
+  const kann = () => !kaputt && kannHier() && !!(stand && stand.kann);
+  const mb = () => (stand && (stand.fehltMb || stand.mb)) || 34;
+  return { da, kann, mb, holen, bereit, sprich, stoppen, beenden, spricht: () => !!laufend };
 }
 
 let eine = null;

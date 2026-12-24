@@ -19,6 +19,7 @@ for (const breite of (process.env.BREITEN || "1440,390").split(",").map(Number))
     z.da = await ort.waitFor({ timeout: 60000 }).then(() => true, () => false);
     if (z.da) {
       await s.page.waitForFunction(() => { const e = document.querySelector('[data-geste="ersatzplaene-ansehen"]'); return !!e; }, null, { timeout: 90000 }).catch(() => {});
+      if ((process.env.AN || "").includes("zwilling:nacht_woche_1224")) z.woche = await s.page.locator('[data-anker="lage.ersatzplaene-woche"]').first().waitFor({ timeout: 120000 }).then(() => true, () => false);   // lot 3 : la semaine arrive après demain
       await ort.scrollIntoViewIfNeeded(); z.satz = (await ort.innerText()).replace(/\s+/g, " ");
       await s.bild(path.join(aus, `${name}-zu.png`)); await ort.screenshot({ path: path.join(aus, `${name}-zu-zeile.png`) });
       const knopf = s.page.locator('[data-geste="ersatzplaene-ansehen"]').first();

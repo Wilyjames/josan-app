@@ -49,7 +49,7 @@ describe("verdrahtet nur im Büro", () => {
   });
   it("Genommen : nicht gelesen ist « — », nie 0", () => {
     const s = q("modules/verwaltung/components/VerwaltungBereich.jsx");
-    expect(s).toContain('urlaubQuelleOffen ? "—" : gen.effektiv}</b>'); expect(s).toContain('<td className="r" data-lbl={tt("Genommen")}>{urlaubQuelleOffen ? "—" : gen.effektiv}');
+    expect(s).toContain('urlaubQuelleOffen ? "—" : tageDe(gen.effektiv)}</b>'); expect(s).toContain('<td className="r" data-lbl={tt("Genommen")}>{urlaubQuelleOffen ? "—" : tageDe(gen.effektiv)}');
   });
   it("ohne gelesene Konten wird kein Verfall gebucht", () => {
     expect(q("modules/verwaltung/components/UebertragVerfallWaechter.jsx")).toContain("if (vw.ohneWert || vw.lesefehler) return;");

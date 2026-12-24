@@ -293,7 +293,7 @@ export function mitLohnkosten(res, agregat) {
   if (!res || !agregat) return { res, ergaenzt: 0, fehlend: 0 };
   let ergaenzt = 0, fehlend = 0;
   const neu = (res.zeilen || []).map((z) => {
-    const lohnCt = agregat[clean(z.baustelle)];
+    const lohnCt = agregat[clean(z.baustelle)] ?? (z.anzahl === 0 ? 0 : undefined);   // 24.12.2026 : aucune Schicht dans la période (seulement un coût) : le Lohn est 0, il ne manque pas
     if (!Number.isFinite(lohnCt)) { fehlend++; return teilAblageEhrlichAn() ? { ...z, lohnkostenFehlen: true } : z; }   // G15 Teil-Ablage (statistik:teil_ablage_ehrlich_1122, fin de fichier) : AN, la ligne se dit « Lohnkosten fehlen » ; AUS, intacte
     ergaenzt++;
     const c = z._ct || {};
@@ -399,7 +399,7 @@ export function serverZeilenAgregat(zeilen) {
     const b = clean(r && r.baustelle);
     const n = r && r.summe_ct != null ? Number(r.summe_ct) : NaN;
     if (!b || !Number.isFinite(n)) continue;
-    out[b] = (out[b] || 0) + Math.round(n);
+    out[b] = (out[b] || 0) + Math.round(n); if (typeof r.stand === "string" && r.stand) out._ts = r.stand;
   }
   return Object.keys(out).length ? out : null;
 }

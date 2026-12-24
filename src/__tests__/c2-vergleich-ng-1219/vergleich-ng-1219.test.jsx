@@ -6,6 +6,7 @@
 //  docs/plan-1217/compte2/besoins/I164c/vergleich/01-echt-vergleich-nicht-gelesen.patch (BESOIN_C1 ci-dessous).
 //  Mode normal (tête sans le patch) : exactement les écarts de BESOIN_C1. VERGLEICH_NG_STRENG=1 (patch posé) : aucun écart.
 //  19.12 (K-ROUGES-GARDE) : gold-aus.json = la tête de l'essai, recalé sur la prod : 97862c5632 (Vergleich vide : « Keine Schicht gelesen. » / « nicht gelesen », echt.js) ; 1a81538f91 (R2 R-2, echt.js:164 : « Fahrzeug: nicht geprüft (Fahrzeuge nicht gelesen) » au lieu de « 0 von 5 Schichten geprüft ») ; c88bbb7330 (CSS span.v2e-id) ; 80c181a24f (CSS .v2e style).
+//  24.12 : gold-aus accordé sur un seul mot, l'assistant se nomme Wily (« Wily bucht und teilt nie selbst ein. », vide et plein) ; le reste à l'octet.
 //  Dans les deux modes : clé AUS = l'instantané de la tête (gold-aus.json, pris AVANT le patch), à l'octet ; semaine lue =
 //  les vrais chiffres (le correctif ne masque rien) ; la relecture pure ; aucune paie chargée.
 //  Données INVENTÉES (_echtWelt.js). Droits posés par akteurKarte/rechteSpeicher (règle C1 07:44Z : pas de _rechte.js).

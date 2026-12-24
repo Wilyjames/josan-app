@@ -26,13 +26,32 @@ async function imHintergrund(auftrag, { maxMs = WORKER_MAX_MS } = {}) {
 }
 
 /** L'entrée de cette minute, comme la ville : → { EIN, stand } | null (l'état de l'app n'est pas là). */
-export async function eingangHolen({ jetzt = Date.now() } = {}) {
-  const [AS, EI, TL, KG, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
-    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js")]);
+export async function eingangHolen({ jetzt = Date.now(), ohne = null } = {}) {
+  const [AS, EI, TL, KG, ZF, SO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
+    import("../planspielFassung/direkt/faelle/tuevLuecke.js"), import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("./sofort.js")]);
   try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[nacht-probe] Zusatz nicht gelesen", e); }
-  const stand = AS.appStand();
-  if (!stand || !Array.isArray(stand.weeks)) return null;
-  return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand };
+  const roh = AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks)) return null;
+  // `ohne` : une panne de personne dont l'absence est déjà dans l'état → l'entrée d'avant cette absence (sofort.js, standOhne) ; sans relire le serveur
+  const aus = (panne) => { const stand = panne ? SO.standOhne(roh, panne) : roh; return { EIN: EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), stand }; };
+  return { ...aus(ohne), ohne: (panne) => aus(panne) };
+}
+
+/** Lot 2c · ce qui est DÉJÀ tombé (une absence dans l'état, la personne encore inscrite) → { gelesen, plaene, stand } | null.
+ *  La liste vient de la ville (optimum/zwillingModell.js, schonAusgefallen) ; chaque plan est joué sur l'état d'avant l'absence. */
+export async function schonHolen({ jetzt = Date.now() } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const [ZM, SC] = await Promise.all([import("../planspiel1215/host/plan1222/optimum/zwillingModell.js"), import("./schon.js")]);
+  const w = ZM.wocheHolen(e.EIN);
+  if (!w.gelesen) return { gelesen: false, grund: w.grund, plaene: [], stand: e.stand };
+  const plaene = [];
+  const SO = await import("./sofort.js"), wagen = SC.wagenAus(e.stand, e.EIN.heute, SO.AUSSER_BETRIEB);   // véhicules déjà à l'atelier ou stillgelegt
+  for (const panne of [...SC.pannenAus(ZM.schonAusgefallen(w.welt, w.jetzt, w.bis)), ...wagen]) {
+    const pr = await planPruefenIn(e.ohne(panne), panne);
+    if (pr && pr.gelesen && pr.plan && pr.plan.zustand !== "ruhig") plaene.push(pr.plan);
+  }
+  return { gelesen: true, grund: null, plaene: SC.geordnet(plaene), stand: e.stand };
 }
 
 /** Les pannes de `tag` (défaut : demain) → { probe, stand, ms, wo: "worker" | "seite" } | null. */
@@ -43,6 +62,25 @@ export async function probeHolen({ jetzt = Date.now(), tag = null } = {}) {
   if (h) return { probe: h.wert, stand: e.stand, ms: h.ms, wo: "worker" };
   const P = await import("./probe.js"), t0 = Date.now(), lauf = P.probeLauf(e.EIN, { tag });
   for (;;) { const s = lauf.next(); if (s.done) return { probe: s.value, stand: e.stand, ms: Date.now() - t0, wo: "seite" }; await new Promise((ok) => setTimeout(ok, 0)); }
+}
+
+/** Le plan pour `plan` (une panne), joué sur une entrée DÉJÀ lue (`e` de eingangHolen) : pour ce qui doit être calculé sur l'état d'avant une écriture. */
+export async function planPruefenIn(e, plan) {
+  if (!e || !plan) return null;
+  const h = await imHintergrund({ EIN: e.EIN, plan });
+  if (h) return { ...h.wert, stand: e.stand };
+  await new Promise((ok) => setTimeout(ok, 0));
+  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan), stand: e.stand };
+}
+
+/** Lot 3 · les six jours après demain, en UN passage → { woche, stand, ms, wo } | null. */
+export async function wocheHolen({ jetzt = Date.now() } = {}) {
+  const e = await eingangHolen({ jetzt });
+  if (!e) return null;
+  const h = await imHintergrund({ EIN: e.EIN, woche: true });
+  if (h) return { woche: h.wert, stand: e.stand, ms: h.ms, wo: "worker" };
+  const W = await import("./woche.js"), t0 = Date.now(), lauf = W.wocheLauf(e.EIN);
+  for (;;) { const s = lauf.next(); if (s.done) return { woche: s.value, stand: e.stand, ms: Date.now() - t0, wo: "seite" }; await new Promise((ok) => setTimeout(ok, 0)); }
 }
 
 /** AU MOMENT de la panne : le plan gardé, rejoué avec l'état de cette minute → { gelesen, plan, gleich, satz, ergebnis, stand } | null. */

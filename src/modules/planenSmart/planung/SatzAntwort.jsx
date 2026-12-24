@@ -1,6 +1,6 @@
 // S6-PLANEN (V5 §7.4.4, §7.4.6) — la réponse à une phrase : ce qui a été compris, le brouillon ou le chiffre, puis le geste. Rien ne s'écrit sans un clic,
 // et chaque clic passe par la porte de l'hôte (setP, la feuille « Tag duplizieren », copyWeek, le barème).
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean, namensSchluessel } from "../../../lib/format.js";
 import { vorschlagGruende, offenText } from "../../../lib/planung/wochenVorschlag.js";
@@ -28,7 +28,10 @@ export function SatzBeispiele({ onWahl }) {
   );
 }
 
+const MIT_JA = new Set([ART.PLANEN, ART.ERSATZ, ART.DUPLIZIEREN, ART.WOCHE_KOPIEREN]);
 export default function SatzAntwort(p) {
+  // 24.12 : un ordre venu de Josan avec son Ja, mais que le plan lit comme une question ou une demande de précision : Josan le sait tout de suite.
+  useAuto(p.auto && !MIT_JA.has(p.befehl.art), true, () => ({ offen: true, text: p.befehl.art === ART.RUECKFRAGE && p.befehl.frage ? tt(p.befehl.frage) : tt("Der Plan zeigt dort die Antwort. Eingetragen ist nichts.") }), p.onErgebnis);
   return <div className="pa2-ersatz pa2-satz-antwort ps-antwort" data-anker="planung.satz-smart" data-art={p.befehl.art} role="status"><Inhalt {...p} /></div>;
 }
 function Inhalt(p) {
@@ -39,9 +42,11 @@ function Inhalt(p) {
     case ART.TAUSCH: return <Tausch {...p} />;
     case ART.WENN: return <Wenn {...p} />;
     case ART.DUPLIZIEREN: return <Frage {...p} text={`${p.befehl.baustelle}: ${p.tagText(p.befehl.von)} → ${p.befehl.nach.map(p.tagText).join(", ")}`} hinweis="Es öffnet sich die Vorschau. Geschrieben wird erst nach deinem Ja dort." knopf="Vorschau öffnen"
-      onJa={p.onDuplizieren && (() => { p.onDuplizieren(p.befehl.bi, p.befehl.von, p.befehl.nach); p.onFertig(); })} />;
+      onJa={p.onDuplizieren && (() => { p.onDuplizieren(p.befehl.bi, p.befehl.von, p.befehl.nach); p.onFertig(); })}
+      onAuto={p.onDuplizieren && (async () => { const e = await p.onDuplizieren(p.befehl.bi, p.befehl.von, p.befehl.nach, { ja: true }); p.onFertig(); return e === true ? { getan: true, text: `${p.befehl.baustelle}: ${p.tagText(p.befehl.von)} → ${p.befehl.nach.map(p.tagText).join(", ")}` } : { offen: true, text: typeof e === "string" ? e : "Im Zieltag steht schon etwas. Der Plan fragt dort: überschreiben oder ergänzen?" }; })} />;
     case ART.WOCHE_KOPIEREN: return <Frage {...p} text={tt("Diese Woche auf die nächste kopieren?")} hinweis="Personen, die dort nicht eingeplant werden dürfen, bleiben draußen und werden genannt. Ihr Posten bleibt offen." knopf="Woche kopieren"
-      onJa={p.onWocheKopieren && (() => { p.onWocheKopieren(); p.onFertig(); })} />;
+      onJa={p.onWocheKopieren && (() => { p.onWocheKopieren(); p.onFertig(); })}
+      onAuto={p.onWocheKopieren && (async () => { const e = await p.onWocheKopieren(); p.onFertig(); return typeof e === "string" ? { offen: true, text: e } : { getan: true, text: "Die Woche ist auf die nächste kopiert." }; })} />;
     case ART.STRATEGIE: return p.strategie === p.befehl.strategie ? <p className="ps-satz ps-klar">{tt("Diese Reihenfolge gilt schon")}: {tt(STRATEGIE_LABEL[p.befehl.strategie])}.</p>
       : <Frage {...p} text={`${tt("Reihenfolge der Vorschläge")}: ${tt(STRATEGIE_LABEL[p.strategie] || "")} → ${tt(STRATEGIE_LABEL[p.befehl.strategie])}`} hinweis={STRATEGIE_SATZ[p.befehl.strategie]} knopf="Reihenfolge ändern"
         onJa={p.onStrategie && (() => { p.onStrategie(p.befehl.strategie); p.onFertig(); })} />;
@@ -58,7 +63,14 @@ function Inhalt(p) {
     default: return null;
   }
 }
-function Frage({ text, hinweis, knopf, onJa, onFertig }) {
+/** 24.12 (« un seul Ja suffit dans Josan ») : l'ordre arrivé avec le Ja déjà donné lance son geste une fois, par la même porte que le bouton. */
+function useAuto(auto, bereit, tun, onErgebnis) {
+  const fertig = useRef(false);
+  useEffect(() => { if (!auto || fertig.current || !bereit) return; fertig.current = true; const nein = { offen: true, text: "Das ließ sich im Plan nicht ausführen." }; let e; try { e = tun(); } catch (f) { console.warn("[planung] auto", f); e = nein; }
+    Promise.resolve(e).then((x) => x, () => nein).then((x) => { if (onErgebnis) onErgebnis(x || { offen: true, text: "In dieser Ansicht wird nichts eingetragen." }); }); }, [auto, bereit]);   // eslint-disable-line react-hooks/exhaustive-deps
+}
+function Frage({ text, hinweis, knopf, onJa, onAuto, onFertig, auto, onErgebnis }) {
+  useAuto(auto && onAuto !== undefined, true, () => (onAuto ? onAuto() : null), onErgebnis);
   return (<>
     <p className="pa2-wer">{text}</p>
     {hinweis ? <p className="ps-satz">{tt(hinweis)}</p> : null}
@@ -76,8 +88,10 @@ function Rueckfrage({ befehl, onWahl, satz }) {
 /** « Ersatz für Muster » + « Adel Muster » → le mot ambigu devient le nom entier. */
 const genau = (satz, name) => { for (const t of name.split(/\s+/)) { const re = new RegExp(`(^|\\s)${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s,?.!])`, "i"); if (re.test(satz)) return satz.replace(re, `$1${name}`); } return `${satz} ${name}`; };
 
-function Planen({ befehl, onKasten, tagText, onFertig }) {
+function Planen({ befehl, onKasten, tagText, onFertig, auto, onErgebnis }) {
   const w = befehl.satz.werte, fehlt = befehl.satz.fehlend, kasten = kastenMehrereTage(befehl);
+  useAuto(auto, true, () => { if (fehlt.length) return { offen: true, text: `Es fehlt noch: ${fehlt.map((f) => FEHLT[f] || f).join(", ")}.` }; if (!onKasten || !kasten) return null;
+    if (onKasten(kasten, { ...w, d: befehl.tage[0], tage: befehl.tage }) === false) return { offen: true, text: "Der Plan hat Nein gesagt: Der Monat ist abgeschlossen." }; onFertig(); return { getan: true, text: `${w.baustelle} ist angelegt: ${befehl.tage.map(tagText).join(", ")}.` }; }, onErgebnis);
   return (<>
     <p className="pa2-wer">{w.baustelle || "…"} · {befehl.tage.map(tagText).join(", ")} · {w.von ? `${w.von}-${w.bis}` : "…"}</p>
     {w.posten.length ? <p className="ps-satz">{w.posten.map((x) => `${x.anzahl} × ${x.funktion}`).join(" · ")} · {tt("je Tag")}</p> : null}
@@ -94,9 +108,18 @@ function useLauf(rechnen, machen) {
 }
 const Laeuft = ({ e }) => <p className="ps-satz">{tt(e.fehler ? "Das ließ sich nicht berechnen." : "Wily prüft Fahrt, Bett und Fahrzeug …")}</p>;
 
-function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText }) {
-  const [stellen] = useState(() => stellenVon(week, befehl.person.name, befehl.tage));
+function Ersatz({ befehl, week, ctxFuer, gewichte, rechnen, onUebernehmen, tagText, auto, onErgebnis }) {
+  const [stellen] = useState(() => stellenVon(week, befehl.person.name, befehl.tage)); const wocheJetzt = useRef(week); useEffect(() => { wocheJetzt.current = week; });
   const e = useLauf(rechnen, function* (richter) { const l = []; for (const s of stellen) l.push(yield* ersatzLauf({ week, ctxFuer, gewichte, punkt: { ...s, name: befehl.person.name, art: "tuer" }, richter })); return l; });
+  useAuto(auto, !stellen.length || !!e.r || !!e.fehler, () => {   // le premier nom proposé de chaque poste, par `setP` comme le bouton « Ersetzen »
+    if (!stellen.length) return { offen: true, text: `${befehl.person.name} ist in dieser Woche dort nicht eingeplant.` }; if (!e.r) return { offen: true, text: "Der Ersatz ließ sich nicht berechnen." }; if (!onUebernehmen) return null;
+    const gesetzt = [], offen = []; stellen.forEach((s, i) => { const x = e.r[i], z = x && x.gemessen ? x.zeile : null; if (z && z.vorschlag) { onUebernehmen({ ...s, art: "tuer" }, z.vorschlag); gesetzt.push({ s, name: z.vorschlag }); } else offen.push(tagText(s.d)); });
+    if (!gesetzt.length) return { offen: true, text: `Für ${befehl.person.name} hat der Plan niemanden gefunden, der passt.` };
+    // Le plan lui-même dit si le nom est posé : une question de l'écran (« Bestätigte Schicht ändern? ») ou un refus de la porte ne se dit jamais « fait ».
+    return new Promise((fertig) => setTimeout(() => { const da = gesetzt.filter((g) => steht(wocheJetzt.current, g.s, g.name)), wort = (l) => l.map((g) => `${tagText(g.s.d)} ${g.name}`).join(", ");
+      fertig(da.length === gesetzt.length ? { getan: true, text: `Ersatz für ${befehl.person.name}: ${wort(da)}.${offen.length ? ` Ohne Ersatz: ${offen.join(", ")}.` : ""}` }
+        : { offen: true, text: `${da.length ? `Eingetragen: ${wort(da)}. ` : ""}Der Plan fragt dort noch, bevor er ${wort(gesetzt.filter((g) => !da.includes(g)))} einträgt.` }); }, 900));
+  }, onErgebnis);
   if (!stellen.length) return <p className="ps-satz ps-klar">{befehl.person.name} {tt("ist in dieser Woche dort nicht eingeplant.")}</p>;
   if (!e.r) return <Laeuft e={e} />;
   return stellen.map((s, i) => {
