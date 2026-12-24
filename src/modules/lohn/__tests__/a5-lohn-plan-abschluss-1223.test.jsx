@@ -41,7 +41,7 @@ it("la question : rien à demander sans semaine manquante ; « nein » arrête s
 it("chaque geste d'argent passe par la question : cinq exports, Freigabe seule et pour tous, Abschluss", () => {
   const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"), M = readFileSync("src/modules/abschluss/components/MonatsAbschluss.jsx", "utf8"), F = readFileSync("src/modules/lohn/components/SammelFreigabeKnopf.jsx", "utf8");
   for (const g of ["CSV-Export", "DATEV-Export", "Gesamt-Export", "PDF-Export", "Excel-Export"]) expect(L).toContain(`if (abzugGesperrt()) return; if (!(await planTor("${g}"))) return;`);
-  expect(L).toContain('if (!(await planTor("Lohn-Freigabe"))) return;'); expect(L).toContain('!((planFehlt || grundlageLaedt) && abzugGesperrt()) && planTor("Lohn-Freigabe für alle")'); expect(F).toContain("if (vorher && !(await vorher())) return;"); expect(M).toContain('if (planTor && !(await planTor("Monatsabschluss"))) return;');
+  expect(L).toContain('if (!(await planTor("Lohn-Freigabe"))) return;'); expect(L).toContain('!((planFehlt || grundlageOffen) && abzugGesperrt()) && planTor("Lohn-Freigabe für alle")'); expect(F).toContain("if (vorher && !(await vorher())) return;"); expect(M).toContain('if (planTor && !(await planTor("Monatsabschluss"))) return;');
 });
 it("la phrase de la semaine d'avant s'ajoute, les points du mois restent lisibles", () => { const h = html({ art: "frage", text: planFrueherText("KW 38") }); expect(h).toContain("lohn-pruef-frueher"); expect(h).toContain("der Monat kann abgeschlossen werden"); expect(h).not.toContain("lohn-pruef-luecke"); });
 it("mois clos : « geschlossen » reste, la phrase s'ajoute ; tout lu : rien de plus", () => {
@@ -51,5 +51,5 @@ it("mois clos : « geschlossen » reste, la phrase s'ajoute ; tout lu : rien de 
 });
 it("tant qu'une lecture manque, ni écart au Vormonat, ni « verändert seit dem Abschluss », ni « Unverändert »", () => {
   const L = readFileSync("src/modules/lohn/components/LohnBereich.jsx", "utf8"), M = readFileSync("src/modules/abschluss/components/MonatsAbschluss.jsx", "utf8");
-  expect(L).toContain("vormonatBrutto={planUnvoll ? null : vormonatBrutto}"); expect(L).toContain("const abwZu = (!planFehlt && "); expect(L).toContain("if ((planFehlt || grundlageLaedt) && abzugGesperrt()) return;"); expect(M).toContain("ab.schnappschuss && !abzugSperre "); expect(M).toContain("lohn-abschluss-nicht-vergleichbar");
+  expect(L).toContain("vormonatBrutto={planUnvoll ? null : vormonatBrutto}"); expect(L).toContain("const abwZu = (!planFehlt && "); expect(L).toContain("if ((planFehlt || grundlageOffen) && abzugGesperrt()) return;"); expect(M).toContain("ab.schnappschuss && !abzugSperre "); expect(M).toContain("lohn-abschluss-nicht-vergleichbar");
 });
