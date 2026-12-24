@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { nextShifts } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { freiUngewiss } from "../../lib/planUngelesen.js";
+import { usePlanGeoeffnet } from "./planGeoeffnet1224.js";
 
 export const LETZTER_PLAN_KEY = "josan:ma:letzter_plan";
 const TAGE = 7, lager = () => (typeof localStorage === "undefined" ? null : localStorage);
@@ -39,8 +40,9 @@ export function letzterPlanText(konto, jetzt = new Date(), speicher = lager()) {
   return `Zuletzt gelesen ${wann}: ` + p.zeilen.slice(0, 2).map((z) => `${tagWort(new Date(z.tag + "T12:00:00Z"))} · ${z.zeit.replace(/\s*-\s*/, " – ")}${z.ort ? " · " + z.ort : ""}`).join("; ") + ". Das kann sich geändert haben.";
 }
 /** Après chaque lecture réussie du plan (jamais en vue empruntée, jamais une lecture tombée). */
-export function useLetzterPlan({ data, name, meId, nurLesen = false }) {
+export function useLetzterPlan({ data, name, meId, nurLesen = false, woche = "" }) {
   const weeks = data && data.weeks;
+  usePlanGeoeffnet({ tag: woche, weeks, meId, nurLesen, bereit: Array.isArray(weeks) && weeks.length > 0 && !freiUngewiss(weeks) });   // JUMEAU-1 24.12. : la personne a ouvert son plan (clé ma:plan_geoeffnet_1224, AUS)
   useEffect(() => {
     if (nurLesen || !meId || !Array.isArray(weeks) || !weeks.length || freiUngewiss(weeks)) return;
     try { letzterPlanMerken({ konto: meId, schichten: (nextShifts(data, name, new Date(Date.now() - 18 * 36e5)) || []).filter((e) => !e.maId || e.maId === meId) }); } catch { /* nichts gemerkt */ }

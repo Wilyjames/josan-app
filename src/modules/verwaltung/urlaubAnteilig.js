@@ -134,6 +134,7 @@ export function anspruchAnteilig(standard, ma, jahr) {
   if (standard == null) return standard;
   const ein = ma && ma.eintritt, e = tagLesen(ein), a = tagLesen(ma && ma.austritt);
   const aus = e && a && tagNr(a) < tagNr(e) ? null : ma && ma.austritt;   // Rückkehr : das alte Austrittsdatum vor dem neuen Eintritt zählt nicht
+  const weg = aus ? tagLesen(aus) : null; if (weg && weg.j < jahr) return 0;   // 24.12.2026 : ein Jahr NACH dem Austritt gibt keinen neuen Anspruch (der Jahreswechsel gab sonst 24 Tage dazu)
   const n = volleMonate(ein, aus, jahr);
   if (n == null || n >= 12) return standard;
   const min = minimumTage(standard, ma, jahr), teil = teilurlaubMonate(ein, aus, jahr);
@@ -144,6 +145,7 @@ export function anspruchAnteilig(standard, ma, jahr) {
 /** Das gesetzliche Minimum `voll` in diesem Jahr : im Jahr eines Teilurlaubs (§ 5 Abs. 1) nur der Anteil, sonst ganz. */
 export function minimumImJahr(voll, ma, jahr) {
   const e = tagLesen(ma && ma.eintritt), a = tagLesen(ma && ma.austritt);
+  if (a && +jahr > a.j && !(e && tagNr(a) < tagNr(e))) return 0;   // nach dem Austritt gibt es kein Minimum mehr
   const teil = +jahr > 0 ? teilurlaubMonate(ma && ma.eintritt, e && a && tagNr(a) < tagNr(e) ? null : ma && ma.austritt, +jahr) : null;
   return teil == null ? voll : anteilRunden((voll * teil) / 12);
 }

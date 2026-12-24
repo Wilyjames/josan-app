@@ -41,7 +41,7 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useInsertionEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion } from "../../zwillingZustand/zustand.js"; import { fileUnterwegs } from "../../../lib/entscheidungen.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { useCallback, useInsertionEffect, useMemo, useState, useSyncExternalStore } from "react"; import { zustandAbonnieren, zustandVersion, zustandNachGeste } from "../../zwillingZustand/zustand.js"; import { fileUnterwegs } from "../../../lib/entscheidungen.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { faktZeichen } from "../faktZeichen.js";
 import { tt } from "../../../i18n.js";
 import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
@@ -152,7 +152,7 @@ function SchliessBox({ eintrag, onAbbrechen, onSchliessen, busy }) {
   return (
     <div className="ef-box">
       <label className="ef-box-l" htmlFor={`ef-grund-${eintrag.id}`}>
-        {tt("Warum wird dieser Fakt geschlossen?")}
+        {tt("Warum wird dieser Fakt geschlossen? (freiwillig)")}
       </label>
       <textarea
         id={`ef-grund-${eintrag.id}`}
@@ -174,13 +174,13 @@ function SchliessBox({ eintrag, onAbbrechen, onSchliessen, busy }) {
         <button
           type="button"
           className="ef-btn ef-btn-stark"
-          disabled={leer || busy}
+          disabled={busy}
           title={leer
-            ? tt("Ohne Grund wird nichts geschlossen — ein Fakt verschwindet nicht stillschweigend.")
+            ? tt("Diesen Fakt schließen — ohne Grund steht im Verlauf „ohne Angabe“.")
             : tt("Diesen Fakt mit Grund schließen.")}
           onClick={() => onSchliessen(clean(grund))}
         >
-          {tt("Mit Grund schließen")}
+          {tt(leer ? "Schließen" : "Mit Grund schließen")}
         </button>
       </div>
     </div>
@@ -399,7 +399,7 @@ function Zeile({
           disabled={e.nichtGemessen || busy}
           title={e.nichtGemessen
             ? tt("Nicht gemessen — es gibt hier nichts zu schließen.")
-            : tt("Mit Grund schließen — der Fakt bleibt sonst offen.")}
+            : tt("Schließen — der Fakt bleibt sonst offen.")}
           onClick={() => setOffenBox(box === "schliessen" ? "" : e.id)}
         >
           {tt("Schließen")}
@@ -644,7 +644,6 @@ export default function Entscheidungsfeld({
       melden(tt("Die Tür zum Entscheidungs-Register ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben."));
       return;
     }
-    if (!clean(grund)) return;
     setBusy(true);
     try {
       // 29.09.2026 · D4 — LA TRACE APPARTIENT À LA PORTE, PAS À L'ÉCRAN.
@@ -664,6 +663,7 @@ export default function Entscheidungsfeld({
         regel: e.regel, sid: e.sid, baustelle: e.baustelle,
         besitzer: e.besitzer, ziel: e.ziel, text: e.text,
       }, e);
+      zustandNachGeste();   // JUMEAU-2 24.12 : la carte fermée quitte l'écran tout de suite (hier : 60 à 100 s, le temps de la publication suivante)
       setOffenBox("");
       setFehler("");
     } catch (err) {

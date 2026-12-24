@@ -78,3 +78,29 @@ update public.app_config set value = value - 'kraftstoff:alarm_server' where key
 Mutants tués : 5 sur 5 (porte AN « ≠ aus », bereit ignoré, listeFuerAnfrage retirée, leitstandAus retiré, garde planung=tables retirée).
 
 **Profil** : Sichtbar für: jedes Profil mit der Ansicht „fuel“ (Standard: Administrator, Geschäftsführung, Teamleiter, Kraftstoff, Lohnbuchhaltung, Qualitätsmanagement; die Rechte-Matrix kann sie öffnen oder schließen); Mitarbeiter sehen nichts. Beleg: `src/legacy/App.jsx:5734` (`view==="fuel"`), `src/lib/roles.js:198` (`DISPO_ALLOW`).
+
+## 7. K7 · 24.12 : plan en « tables », horloge HMAC, écran en repli
+> Ce paragraphe remplace, au §6, la différence 1 (planung=tables non branché) et « étape 6 pas commencée » ; au §4, « faire taire l'écran » (fait, r7xm).
+
+- **Plan « tables »** : lu en lecture seule (`plan_wochen` + `netz_plan_wochen_lesen`, repli sur la copie KV ; la table fait foi, comme à l'écran). Une lecture tombée = rien d'écrit. Banc `ks-schaetz-waechter-tabellen-pglite`.
+- **Horloge** : migration `20261224008400` (job `ks-schaetz-waechter`, toutes les 15 min, en-têtes HMAC). Sous AUS le tic rend « aus ». Banc `ks-schaetz-waechter-uhr-1224-pglite`.
+- **Écran** : il ne se tait sous AN que si `ks_schaetz_server_laeuft()` répond vrai (un passage réussi depuis moins de 2 h). Sinon (pas déployé, en panne, migration absente) il pose la cloche comme avant. Même identifiant des deux côtés, une ligne par destinataire : pas de doublon. Une cloche dont le texte change pendant le repli peut re-sonner, comme avant l'interrupteur.
+- **Tant que le nouvel écran n'est pas livré**, la cloche reste muette en production (l'ancien écran se tait dès « an »).
+
+### Pose (coordinateur ; staging d'abord, puis prod)
+1. **Livrer l'application** (ce lot). La cloche revient tout de suite, sans rien d'autre.
+2. Vérifier : `select to_regprocedure('public.netz_plan_wochen_lesen(date[])'), to_regprocedure('public.ks_schaetz_glocken_fuehren(jsonb)');` (les deux non nuls), et les extensions `pg_cron`, `pg_net`, `pgcrypto`.
+3. Poser `supabase/migrations/20261224008400_ks_schaetz_waechter_uhr_1224.sql`.
+4. Déployer la fonction, **sans** vérification du jeton (le tic n'en envoie pas ; la porte est dans la fonction) :
+   `npx supabase functions deploy ks-schaetz-waechter --project-ref <ref> --no-verify-jwt --use-api`
+5. Créer le secret au Vault (tiré dans la base : personne ne le lit ni ne le recopie) :
+   `select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'ks_schaetz_waechter_secret');`
+6. Poser l'adresse :
+   `update public.ks_schaetz_waechter_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/ks-schaetz-waechter' where id = 1;`
+7. Si la clé est AUS (staging) : l'allumer (§4). En prod elle est déjà « an ».
+8. Essai : `select public.ks_schaetz_waechter_ticken();` → `aufgerufen`, puis après une minute
+   `select letzter_grund, letzter_erfolg from public.ks_schaetz_waechter_uhr;` → `gelaufen` avec une date.
+   `quelle_fehlt` ou `abgelehnt` : lire le journal de la fonction ; l'écran continue de poser la cloche.
+9. **Avant la prod** : vérifier le point 5 du §6 (drapeaux `VITE_…` du build) ; s'il y en a à « an », l'écran et le serveur peuvent différer.
+
+**Retour** : `select cron.unschedule('ks-schaetz-waechter');` (l'écran reprend la cloche au bout de 2 h), ou tout de suite : éteindre la clé (§4) puis jouer `supabase/rollback/20261224008400_…_inverse.sql`.

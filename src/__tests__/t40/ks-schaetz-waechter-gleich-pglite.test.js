@@ -8,7 +8,8 @@
 //  ② bout à bout : schaetzLauf rend le MÊME lot des deux côtés ; le gardien (waechterLauf) le remet à la vraie
 //     ks_schaetz_glocken_fuehren : 1 cloche ; deux passages → 1 ; AUS → rien lu au-delà de la carte ;
 //  ③ les taux de paie (LOHN_FELDER) ne changent ni mitarbeiter ni preis : le serveur ne lit pas state:lohnsaetze ;
-//  ④ planung=tables (et carte sans planung = TEAM_STANDARD « tables ») : la source weeks LÈVE → rien d'écrit.
+//  ④ planung=tables (et carte sans planung = TEAM_STANDARD « tables ») sans accès aux tables du plan : la source weeks
+//     LÈVE → rien d'écrit. L'égalité en mode tables : ks-schaetz-waechter-tabellen-pglite (K7 24.12).
 //  DIFFÉRENCES DÉCLARÉES : (a) côté app, vitest n'a pas de window.storage : la planung y lit en mode « poste »
 //  (KV), ce qui est le chemin KV du serveur ; (b) la porte kv_tabellen_lesen refuse un appel sans compte : le serveur
 //  lit app_state (kvQuelle.js) ; (c) aucune écriture de rapprochement (fichenAbgleichen, tabellenAbgleichen) côté serveur.
@@ -146,8 +147,9 @@ describe("T40 e5 · le serveur lit comme l'écran (PGlite)", () => {
   it("④ planung=tables, ou planung absente (TEAM_STANDARD) : weeks lève, rien n'est écrit", async () => {
     expect(planungModus({})).toBe("tables");
     for (const karte of [{}, { planung: "tables" }, { planung: "n'importe" }]) {
-      await expect(serverQuellen({ db, karte, heuteIsoTag: HEUTE }).weeks()).rejects.toThrow("planung=tables");
-      const r = await schaetzLauf({ quellen: serverQuellen({ db, karte, heuteIsoTag: HEUTE }), heuteIsoTag: HEUTE });
+      const taub = { ...db, planWochen: async () => { throw new Error("plan_wochen: panne"); } };
+      await expect(serverQuellen({ db: taub, karte, heuteIsoTag: HEUTE }).weeks()).rejects.toThrow("plan_wochen: panne");
+      const r = await schaetzLauf({ quellen: serverQuellen({ db: taub, karte, heuteIsoTag: HEUTE }), heuteIsoTag: HEUTE });
       expect(r).toMatchObject({ bereit: false, fehlt: ["weeks"], lot: [] });
     }
   });
