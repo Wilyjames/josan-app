@@ -3131,6 +3131,8 @@ body:has(#alarmb) #rgEin{display:none}
 @media(max-width:400px){.uebnav .bascule [data-do^="uebHin:q"]{font-size:12px;padding:5px 1px}}
 @media(max-width:740px){.qmd dd .mini{min-height:44px;margin:-10px 0}}
 .qmz strong,.qmz strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qmz{min-height:52px}
+/* Am Telefon schnitt die Zeile den Namen ab („Bruno Probst…“): der Titel darf dort umbrechen, die kleine Zeile darunter bleibt einzeilig */
+@media(max-width:740px){.qmz strong{white-space:normal;overflow-wrap:anywhere}}
 .qmb{margin:0;padding:0;list-style:none}.qmb li+li{margin-top:6px}
 .qmw dt{flex:1 1 46%}.qmw dd{flex:1 1 54%}.qmw dd b{font-size:20px;line-height:24px;font-variant-numeric:tabular-nums}.qmw dd small{display:block;color:var(--txt3)}
 .qmws .nrb{flex:none}.qmws .zeile.an{background:color-mix(in srgb,var(--t) 14%,transparent)}.qmws .zeile .st{font-size:12px;color:var(--t)}
