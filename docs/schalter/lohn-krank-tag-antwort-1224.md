@@ -21,10 +21,10 @@ Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat
 - Des Schichten répondues mais décomptées à 0 minute : Krank reste payé.
 - La Krankmeldung n'est jamais réécrite : ses autres jours restent. La Verwaltung reçoit une cloche et juge si elle doit finir plus tôt.
 - Une Schicht que la paie ne paie pas (pas confirmée, annulée) ne retire jamais le jour Krank.
-- Heures faites + Krank ne dépassent jamais la Schicht prévue (minutes nettes, pause enlevée). Ces jours-là, l'Aufstockung sur 8 heures ne s'ajoute pas : elle paierait le même reste une deuxième fois.
+- Le jour interrompu donne exactement les heures du jour fait en entier, une seule fois. Schicht prévue de 6 h et minimum de 8 heures au contrat : 2 h de travail + 6 h Krank ; sans ce minimum (Minijob, Büro, Sonderfall) : 2 h + 4 h. L'Aufstockung ne s'ajoute donc pas en plus ces jours-là, et le Stundenkonto reçoit le plan, comme un jour fait en entier. Heures nettes, pause enlevée.
 - Parti à la fin prévue ou plus tard : aucun Krank, et le minimum de 8 heures vaut comme pour tout le monde.
 - Une deuxième Schicht du même jour constatée « nicht durchgeführt, krank » est elle aussi payée comme Krank, pour ses heures prévues.
-- Nachtschicht : le reste compte au jour où la Schicht commence. Si la Krankmeldung ne commence que le lendemain, la question n'est pas posée : la Verwaltung met le début de la Krankmeldung au jour de la Schicht.
+- Nachtschicht : le reste compte au jour où la Schicht commence. La Krankmeldung ne commence que le lendemain et l'Ist-Zeit s'arrête avant la fin prévue : l'app demande « Ist krank gegangen » ou « Schicht war früher zu Ende ».
 - Le Lohn-Manager corrige par son décompte de la Schicht : les heures faites changent, le reste en Krank suit.
 - Le contrat décide comme pour tout Krank : s'il ne paie pas Krank, le reste est écrit, sans argent.
 - La fiche du mois montre deux lignes ce jour-là : la Schicht, et « Krank, Rest der Schicht ».

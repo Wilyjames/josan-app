@@ -17,7 +17,8 @@ import { abwesenheitsTage, stundenkontoGutschrift } from "../../lohn/stundenkont
 import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { durchfuehrungRepository } from "../repository.js";
-import KrankAmTag, { krankTagFolge, krankTagFrage } from "../components/KrankAmTag.jsx";
+import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
+import KrankAmTag, { krankFolgetag, krankTagFolge, krankTagFrage } from "../components/KrankAmTag.jsx";
 
 const TAG = "16.11-22.11.26", D = 1, NAME = "Nora Erfunden", KEY = `b0:t${D}:p0`, id = eKey(TAG, 0, D, 0);
 const woche = (status = "") => { const b = emptyBlock(); b.titles[D] = "Probe"; b.days[D] = { ...b.days[D], uhrzeit: "08:00-16:00", status, sid: "s-kt" };
@@ -62,7 +63,7 @@ describe("le jour entier (relecture Z4)", () => {
   it("décompte à 0 minute : Krank reste payé ; à 120 minutes : la Schicht seule, même sans Ist-Zeit", async () => {
     const week = woche(), z0 = zeitbefundAus({ week, anwesen: {}, ist: {}, durchfuehrung: {}, antraege: [], conf: {}, zusatz: {} })[0], abr = (minuten) => ({ [z0.id]: { sid: z0.sid, tag: z0.tag, person: z0.person, ort: z0.ort, korrekturen: [{ id: "a", art: "abrechnung", minuten, kategorie: "sonstiges", text: "x", akteur: "L", rolle: "lohn", ts: "2026-11-20T08:00:00Z" }] } });
     for (const tagAntwort of ["gearbeitet", "frueher_weg"]) { await antworte({ tagAntwort });
-      expect(kt({ week, zusatz: abr(0) })).toEqual(ALLE); expect(await folge(0, { week, zusatz: abr(0) })).toContain("0 Stunden"); expect(kt({ week, zusatz: abr(120) })).toEqual(OHNE); expect(await folge(0, { week, zusatz: abr(120) })).toContain(tagAntwort === "gearbeitet" ? "Krank zählt an diesem Tag nicht" : "5:30 Std. als Krank"); } });
+      expect(kt({ week, zusatz: abr(0) })).toEqual(ALLE); expect(await folge(0, { week, zusatz: abr(0) })).toContain("0 Stunden"); expect(kt({ week, zusatz: abr(120) })).toEqual(OHNE); expect(await folge(0, { week, zusatz: abr(120) })).toContain(tagAntwort === "gearbeitet" ? "Krank zählt an diesem Tag nicht" : "6:00 Std. als Krank"); } });
 });
 describe("la ligne", () => {
   const z = { name: NAME, schichtKey: KEY, status: "offen", datum: new Date(2026, 10, 17), id, block: 0, tag: D, pi: 0, weekTag: TAG, net: 450 }, w = { tag: TAG };
@@ -83,14 +84,14 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     const n = nachweisMonat({ monat: "2026-11", name: NAME, sd: stamm, einsaetze, kategorien: kats, ist: karte, befund });
     return { kats, z, n, rest: kats.filter((k) => k.krankRest), ganz: kats.filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum), anomalien: lohnAnomalien(lohnZeilenAus({ res: lm, sd: stamm }), null, "2026-12-01").map((a) => a.typ) };
   };
-  it("après 2 h : 2 h de travail et le reste en Krank, jamais plus que la Schicht prévue, aucune Aufstockung en plus", async () => {
+  it("après 2 h : 2 h de travail et le reste en Krank jusqu'au jour fait en entier, aucune Aufstockung en plus", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const m = monat({ ist: { von: "08:00", bis: "10:00" } });
-    expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 5.5, krankRest: true }]); expect(m.ganz).toEqual(OHNE);
-    expect(m.z.netMin).toBe(120); expect(m.z.mindest || 0).toBe(0); expect(m.z.katStunden).toBe(8 + 5.5 + 8); expect(m.z.brutto).toBe((2 + 5.5 + 16) * 20);
+    expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 6, azkStunden: 5.5, krankRest: true }]); expect(m.ganz).toEqual(OHNE);
+    expect(m.z.netMin).toBe(120); expect(m.z.mindest || 0).toBe(0); expect(m.z.katStunden).toBe(8 + 6 + 8); expect(m.z.brutto).toBe((2 + 6 + 16) * 20);
   });
   it("la fiche du mois montre deux lignes ce jour-là, chacune avec son origine, et dit la même somme que la paie", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const m = monat({ ist: { von: "08:00", bis: "10:00" } }), l = m.n.zeilen.filter((z) => z.datum === "2026-11-17");
-    expect(l.map((z) => [z.art, z.std, z.baustelle])).toEqual([["einsatz", 2, "Probe"], ["kategorie", 5.5, "Krank, Rest der Schicht"]]); expect(m.n.lohnkosten.gesamt).toBe(m.z.brutto);
+    expect(l.map((z) => [z.art, z.std, z.baustelle])).toEqual([["einsatz", 2, "Probe"], ["kategorie", 6, "Krank, Rest der Schicht"]]); expect(m.n.lohnkosten.gesamt).toBe(m.z.brutto);
   });
   it("le jour réparti ne sonne plus « abwesend und trotzdem Stunden » ; sans Krankmeldung, l'app dit que le reste n'est pas payé", async () => {
     await antworte({}); const vor = { von: "08:00", bis: "10:00" }; expect(monat({ ist: vor }).anomalien).toContain("abwesend_mit_stunden");
@@ -99,25 +100,46 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
   });
   it("malade avant le début : pas travaillé, le jour entier est Krank, la Schicht 0", async () => { await antworte({ status: "nicht_durchgefuehrt", grundId: "krank" }); const m = monat(); expect(m.ganz).toEqual(ALLE); expect(m.rest).toEqual([]); expect(m.z.netMin).toBe(0); });
   it("à la dernière minute : une minute reste ; au plan exact ou plus longtemps : aucun Krank, et la règle des 8 h comme pour tout le monde", async () => {
-    await antworte({ tagAntwort: "frueher_weg" }); expect(monat({ ist: { von: "08:00", bis: "15:59" } }).rest.map((k) => k.stunden)).toEqual([0.02]);
+    await antworte({ tagAntwort: "frueher_weg" }); expect(monat({ ist: { von: "08:00", bis: "15:59" } }).rest.map((k) => k.stunden)).toEqual([0.52]);
     for (const bis of ["16:00", "17:00"]) { const m = monat({ ist: { von: "08:00", bis } }); expect(m.rest).toEqual([]); expect(m.ganz).toEqual(OHNE); expect(m.anomalien).not.toContain("krank_rest_offen"); expect(m.z.mindestMin || 0).toBe(bis === "16:00" ? 30 : 0); }
   });
   it("Nachtschicht sur deux jours : le reste compte au jour du début ; le lendemain malade reste un jour Krank entier", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const m = monat({ uhrzeit: "22:00-06:00", ist: { von: "22:00", bis: "01:00" } });
-    expect(m.z.netMin).toBe(180); expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 4.5, krankRest: true }]); expect(m.ganz).toEqual(OHNE);
+    expect(m.z.netMin).toBe(180); expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 5, azkStunden: 4.5, krankRest: true }]); expect(m.ganz).toEqual(OHNE);
   });
   it("sans Schicht prévue ce jour-là : Krank comme aujourd'hui", async () => { await antworte({ tagAntwort: "frueher_weg" }); const leer = wo("08:00-16:00", 4); expect(monat({ week: leer }).ganz).toEqual(ALLE); expect(monat({ week: leer }).rest).toEqual([]); });
   it("Schicht d'un samedi : le reste se paie aussi", async () => { const k = `b0:t5:p0`; await antworte({ tagAntwort: "frueher_weg", schichtKey: k, schichtDatum: "2026-11-21" });
-    expect(monat({ tag: 5, ist: { von: "08:00", bis: "10:00" }, antraege: [{ ...krank, bis: "2026-11-22" }] }).rest).toEqual([{ datum: "2026-11-21", kuerzel: "Krank", stunden: 5.5, krankRest: true }]); });
+    expect(monat({ tag: 5, ist: { von: "08:00", bis: "10:00" }, antraege: [{ ...krank, bis: "2026-11-22" }] }).rest).toEqual([{ datum: "2026-11-21", kuerzel: "Krank", stunden: 6, azkStunden: 5.5, krankRest: true }]); });
   it("deux Schichten : la première faite, la seconde « nicht gearbeitet, krank » : la seconde est en Krank, sans Aufstockung en plus", async () => {
     const week = woche(), b = woche().blocks[0]; b.days[D] = { ...b.days[D], uhrzeit: "17:00-20:00", sid: "s-kt2" }; week.blocks.push(b);
     await antworte({ tagAntwort: "gearbeitet" }); await antworte({ status: "nicht_durchgefuehrt", grundId: "krank", schichtKey: `b1:t${D}:p0` }); const m = monat({ week, istAlle: {} });
     expect(m.rest.map((k) => k.stunden)).toEqual([3]); expect(m.z.netMin).toBe(450); expect(m.z.mindest || 0).toBe(0);
   });
-  it("le Lohn-Manager corrige : son décompte change les deux parts, la somme reste le plan", async () => {
+  it("le Lohn-Manager corrige : son décompte change les deux parts, la somme reste le jour entier ; 7:30 décomptées sont sa dernière parole", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const week = wo("08:00-16:00"), z0 = zeitbefundAus({ week, anwesen: {}, ist: {}, durchfuehrung: {}, antraege: [], conf: {}, zusatz: {} })[0];
     const zusatz = (minuten) => ({ [z0.id]: { sid: z0.sid, tag: z0.tag, person: z0.person, ort: z0.ort, korrekturen: [{ id: "a", art: "abrechnung", minuten, kategorie: "sonstiges", text: "x", akteur: "L", rolle: "lohn", ts: "2026-11-20T08:00:00Z" }] } });
-    for (const minuten of [120, 300, 450]) { const m = monat({ week, zusatz: zusatz(minuten) }); expect(m.z.netMin + Math.round(m.rest.reduce((n, k) => n + k.stunden * 60, 0))).toBe(450); }
+    for (const [minuten, summe] of [[120, 480], [300, 480], [450, 450]]) { const m = monat({ week, zusatz: zusatz(minuten) }); expect(m.z.netMin + Math.round(m.rest.reduce((n, k) => n + k.stunden * 60, 0))).toBe(summe); }
+  });
+  it("le même jour fait en entier et interrompu : mêmes heures payées, même argent, même Stundenkonto (avec et sans minimum de 8 h)", async () => {
+    const summe = (m) => m.z.netMin / 60 + (m.z.mindestMin || 0) / 60 + m.rest.reduce((n, k) => n + k.stunden, 0);
+    for (const vertrag of ["vollzeit", "geringfuegig"]) for (const [uhrzeit, bis, plan] of [["08:00-14:00", "10:00", 6], ["08:00-16:00", "11:00", 7.5], ["07:00-18:00", "09:00", 10], ["22:00-04:00", "00:00", 6]]) {
+      const stamm = { ...sd, mitarbeiter: [{ ...sd.mitarbeiter[0], vertrag }], absenzRegeln: { geringfuegig: { krank: true } } }, von = uhrzeit.slice(0, 5), wo2 = `${vertrag} ${uhrzeit}`;
+      await sSet("state:durchfuehrung", {}); await antworte({ tagAntwort: "gearbeitet" }); const ganz = monat({ uhrzeit, stamm, ist: { von, bis: uhrzeit.slice(6) } });
+      await antworte({ tagAntwort: "frueher_weg" }); const ab = monat({ uhrzeit, stamm, ist: { von, bis } });
+      expect(summe(ganz), wo2).toBe(vertrag === "vollzeit" ? Math.max(8, plan) : plan); expect(summe(ab), wo2).toBeCloseTo(summe(ganz), 2);
+      expect(ab.rest, wo2).toHaveLength(1); expect(ab.z.mindestMin || 0, wo2).toBe(0); expect(ab.n.azk.ist, wo2).toBeCloseTo(ganz.n.azk.ist, 2);
+      const zuschlag = (m) => m.z.zuschlagSum; expect(ab.z.brutto - zuschlag(ab), wo2).toBeCloseTo(ganz.z.brutto - zuschlag(ganz), 1);
+    }
+  });
+  it("Nachtschicht quittée, Krankmeldung à partir du lendemain : la question se pose, le reste est payé au jour de la Schicht ; finie comme prévu : aucune question", async () => {
+    const week = wo("22:00-06:00"), danach = { ...krank, von: "2026-11-18", bis: "2026-11-19" }, abwesend = abwesenheitsPruefer({ antraege: [danach], monday: week.monday }), ist = (bis, st = "offen") => ({ [id]: { von: "22:00", bis, st } });
+    const zeile = async (karte) => { const s = await sGet("state:durchfuehrung", {}), l = arbeitsliste(week, s, new Date(2026, 11, 1), weekEinsaetze(week)), z = l[0], a = krankFolgetag(z, { abwesend, state: s, week, ist: karte });
+      return a && renderToStaticMarkup(<KrankAmTag z={z} frageStand={krankTagFrage(z, { state: s, week, antrag: a, folgetag: true, ist: karte, liste: l, sd })} fragt={!Object.values(s).length} setze={() => {}} zeileText={() => ""} />); };
+    expect(await zeile({})).toBe(null); expect(await zeile(ist("06:00"))).toBe(null); expect(await zeile(ist("01:00"))).toContain("Ist krank gegangen");
+    expect(monat({ week, antraege: [danach], ist: { von: "22:00", bis: "01:00" } }).rest).toEqual([]);
+    await antworte({ tagAntwort: "frueher_weg" }); expect(await zeile(ist("01:00"))).toContain("bis dahin zählt die ganze Schicht"); expect(await zeile(ist("01:00", "ok"))).toContain("5:00 Std. als Krank");
+    const m = monat({ week, antraege: [danach], ist: { von: "22:00", bis: "01:00" } }); expect(m.rest).toEqual([{ datum: "2026-11-17", kuerzel: "Krank", stunden: 5, azkStunden: 4.5, krankRest: true }]); expect(m.ganz).toEqual(["2026-11-18", "2026-11-19"]); expect(m.anomalien).not.toContain("krank_rest_offen");
+    await sSet("state:durchfuehrung", {}); gesendet.length = 0; await antworte({ tagAntwort: "gearbeitet", tagOhneGlocke: true }); expect(gesendet.filter((n) => n.typ === "krank_tag_gearbeitet")).toHaveLength(0); expect(await zeile(ist("01:00", "ok"))).toContain("Die Schicht war früher zu Ende");
   });
   it("contrat sans Krank payé : le reste est écrit, sans argent ; clé éteinte : la paie d'hier, Aufstockung comprise", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const ist = { von: "08:00", bis: "10:00" }, mini = { ...sd, mitarbeiter: [{ ...sd.mitarbeiter[0], vertrag: "teilzeit_80" }] };
