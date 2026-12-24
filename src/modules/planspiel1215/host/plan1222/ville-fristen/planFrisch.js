@@ -24,3 +24,8 @@ export async function planFrisch(art, w, p) {
   f.updateWeek(tag, (x) => { x.blocks = JSON.parse(JSON.stringify(frisch.blocks)); });
   if (!(await warten(p, async () => wocheDa(p, tag) !== alt && !(await tippt(p, tag))))) throw new HandNein("Der Plan auf diesem Gerät ist nicht der letzte Stand. Bitte neu laden.");
 }
+
+/** Avant de dire « schon gesendet » ou « noch zu senden » : l'écran d'un collègue peut être en retard sur le serveur. → true : la fenêtre montre la semaine du serveur ; false : pas sûr. Rien n'est écrit, et on n'attend pas une saisie en route. */
+export async function planFrischJetzt(tag, p) {
+  try { if (await tippt(p, tag)) return false; await planFrisch(ART.besetzen, { weekTag: tag }, p); return true; } catch (e) { console.warn("[hand] Plan", e && e.message); return false; }
+}

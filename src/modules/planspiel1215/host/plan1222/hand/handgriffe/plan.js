@@ -62,6 +62,7 @@ export const ersatz = {
     const achtung = l ? await ruheVorher(p, w, w.ersatz, "abgerechnet") : "";
     return l ? { ...l, datum: tagIso(woche.monday, w.tag), ...(achtung ? { achtung } : {}) } : { abwesender: "", funktion: "", datum: "" };
   },
+  schonDa: (w, l) => (gleich(l.abwesender, w.ersatz) ? `${w.ersatz} steht schon in dieser Schicht.` : ""),
   pruefen(w, l, p) {
     if (!l.abwesender) return "Diese Schicht steht nicht mehr im Wochenplan.";
     if (!gleich(l.abwesender, w.abwesender)) return { veraltet: `In dieser Schicht steht jetzt ${l.abwesender}.` };
@@ -151,7 +152,8 @@ export const planSenden = {
     let ohne = fehlen(wocheApp(p, w.weekTag) || woche);
     // l'envoi écrit aussi sa copie dans la semaine du SERVEUR ; la semaine de l'écran la reçoit plus tard : au deuxième envoi, elle seule dirait « 0 von 2 » alors que tout est parti
     if (ohne.length) { const x = await Promise.resolve(p.woche(w.weekTag)).catch(() => null); if (x) ohne = fehlen(x).filter((n) => ohne.includes(n)); }
-    return ohne.length ? { teil: true, hinweis: `Gesendet an ${lage.zuSenden.length - ohne.length} von ${lage.zuSenden.length}. Nicht gesendet an: ${ohne.join(", ")}.` } : { hinweis: `Gesendet an ${lage.zuSenden.length} von ${lage.zuSenden.length}.` };
+    const schluessel = ["state:msgs", "state:wa"];   // une panne : le plan attend sur l'appareil, il n'est chez personne. « Gesendet » n'est dit que si rien n'attend
+    return ohne.length ? { teil: true, schluessel, hinweis: `Gesendet an ${lage.zuSenden.length - ohne.length} von ${lage.zuSenden.length}. Nicht gesendet an: ${ohne.join(", ")}.` } : { schluessel, hinweis: `Gesendet an ${lage.zuSenden.length} von ${lage.zuSenden.length}.` };
   },
   ziel: (w) => ({ view: "plan", weekTag: w.weekTag }), zielName: "Wochenplan",
 };
