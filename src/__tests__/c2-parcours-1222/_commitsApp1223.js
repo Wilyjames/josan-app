@@ -96,6 +96,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
   "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
+  "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
+  "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
@@ -127,6 +129,4 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "7848fa796e7cc6026fc88864c35af397350f0c1f",   // Réunion Z2 : tête commune, Zwilling-Steuerung lot 3 ; ses trois ajouts dans App.jsx nommés mot pour mot (zwill
   "86660b5a6fbc96bc490dc6861bbfa639a8bb8381",   // Réunion : smart-josan-lage @ b4229ef3425, lignes d'import unies avec la Steuerung
   "4baeb4c39395e510f38bc08f3487e1d172f079c7",   // Fusion de h94 dans C2-LUECKEN-A P2 (concept:v2_parcours_1222) : listes fermées des deux lots composées
-  "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
-  "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
 ]);
