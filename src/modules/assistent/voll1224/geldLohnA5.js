@@ -4,6 +4,9 @@ import { txt, klein, nein, stand, nachrichten, RUECKNAHME } from "../handelnBuer
 import { eine, euro, betragIm, monatText, kurz, wer, spur, MONATE, tagWort } from "./geldHilfe.js";
 import { monatDesSatzes, lesenMonat } from "./geldMonat.js";
 import { berlinTag, heuteIso } from "../../../lib/dates.js";
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
+/** Qui décide un Vorschuss : le même droit que la porte (`kannBearbeiten`, antraege/logic.js). */
+const entscheidetVorschuss = (d) => { try { return rechtOderStandard("antraege.vorschuss_entscheiden", d, ["master", "chefin", "lohn"]); } catch { return false; } };
 
 export const LOHN5_TUER = Object.freeze({ FREI: "loehneFreigeben", ZURUECK: "lohnFreigabeWeg", AUF: "lohnMonatOeffnen", VORSCHUSS: "vorschussGenehmigen", VORSCHUSS_NEIN: "vorschussAblehnen", ABZUG: "vorschussVomLohn", ABZUG_WEG: "vorschussAbzugWeg", DATEV: "datevErstellen" });
 const NICHT = "Der Lohn dieses Monats ist nicht ganz gelesen. Es wird nichts geändert.";
@@ -60,7 +63,7 @@ async function zurueckLesen(o) {
   const m = monatDesSatzes(satz, o.jetzt); const l = Object.values(karte).filter((f) => ist(f) && txt(f.mitarbeiterId) === p.person.maId && (!m || f.monat === m)).sort((a, b) => txt(b.monat).localeCompare(txt(a.monat)));
   if (!l.length) return { halt: `Der Lohn von ${p.person.name} ist ${m ? `für ${monatText(m)} ` : ""}nicht freigegeben.` };
   const f = l.find((x) => ((zu[x.monat] || {}).status) !== "geschlossen"); const zeilen = [["Person", p.person.name], ["Monat", monatText((f || l[0]).monat)]];
-  if (!f) return { zeilen, halt: `${monatText(l[0].monat)} ist abgeschlossen. Erst muss der Monat wieder geöffnet werden.` };
+  if (!f) return { zeilen, halt: `${monatText(l[0].monat)} ist abgeschlossen. Das geht: zuerst den Monat wieder öffnen, sag: Öffne den Monat ${monatText(l[0].monat)} wieder: Lohnabrechnung fehlt` };
   if (!grund) return { zeilen, halt: `Dafür braucht es einen Grund. Zum Beispiel: Nimm die Freigabe von ${p.person.name} zurück: Stunden fehlen` };
   return { zeilen: [...zeilen, ["Freigegeben", [f.freigabeTs ? tagWort(berlinTag(new Date(f.freigabeTs))) : "", txt(f.freigegebenVon)].filter(Boolean).join(", ")], ["Grund", grund]], offen: [`${p.person.name} bekommt eine Nachricht mit diesem Grund.`],
     schritt: { porte: LOHN5_TUER.ZURUECK, args: { monat: f.monat, maId: p.person.maId, ts: f.freigabeTs || null, brutto: f.brutto ?? null, grund, ...wer(o) }, text: `Die Freigabe von ${p.person.name} für ${monatText(f.monat)} zurücknehmen` } };
@@ -128,12 +131,13 @@ async function abzugLesen(o) {
   const { abzugStand } = await import("../../antraege/logic.js"); const l = seine(alle, p.person).filter((a) => a.status === "genehmigt").map((a) => ({ a, s: abzugStand(a, o.jetzt) })).filter((x) => x.s && x.s.rest > 0); const betrag = betragIm(satz); const zeilen = [["Person", p.person.name]];
   if (Number.isNaN(betrag)) return { zeilen, halt: "Bitte nur einen Betrag nennen." };
   if (!l.length) return { zeilen, halt: `${p.person.name} hat keinen genehmigten Vorschuss, der noch offen ist. Kraftstoff und Schäden zieht die Lohnbuchhaltung unter „Lohnabzüge“ ab.` };
-  if (l.length > 1) return { zeilen: [...zeilen, ["Offen", l.map((x) => euro(x.s.rest)).join(", ")]], halt: "Es sind mehrere Vorschüsse offen. Bitte unter „Lohnabzüge“ auswählen." };
-  const { a, s } = l[0]; const nimm = betrag == null ? s.rest : betrag; const monat = await faelligVon(a); zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
-  if (nimm > s.rest) return { zeilen, halt: `Es sind nur noch ${euro(s.rest)} offen.` }; const grund = grundIm(o.satz); const teil = cent(nimm) !== cent(s.rest);
+  const genau = l.length > 1 && betrag != null ? l.filter((x) => cent(x.s.rest) === cent(betrag)) : l;   // plusieurs Vorschüsse ouverts : le montant dit lequel
+  if (genau.length !== 1) return { zeilen: [...zeilen, ["Offen", l.map((x) => euro(x.s.rest)).join(", ")]], halt: `Es sind mehrere Vorschüsse offen. Das geht: nenn den offenen Betrag dazu, zum Beispiel: Zieh ${p.person.name} ${euro(l[0].s.rest)} ab` };
+  const { a, s } = genau[0]; const nimm = betrag == null ? s.rest : betrag; const monat = await faelligVon(a); zeilen.push(["Noch offen", euro(s.rest)], ["Abziehen", euro(nimm)], ["Lohn", monatText(monat)]);
+  if (nimm > s.rest) return { zeilen, halt: `Es sind nur noch ${euro(s.rest)} offen. Das geht: Zieh ${p.person.name} ${euro(s.rest)} ab` }; const grund = grundIm(o.satz); const teil = cent(nimm) !== cent(s.rest);
   if (teil && !grund) return { zeilen, halt: `Das ist nur ein Teil. Dafür braucht es einen Grund. Zum Beispiel: Zieh ${p.person.name} ${euro(nimm)} ab: in Raten vereinbart` };
   const frei = await (o.lesen.grenze ? o.lesen.grenze() : grenzeIm(monat, p.person.name, p.person.maId, alle, o.kontext.drole)); if (frei === undefined) return { zeilen, halt: NICHT };
-  if (frei != null && cent(frei) < cent(nimm)) return { zeilen: [...zeilen, ["Im Lohn noch frei", euro(frei)]], halt: "So viel gibt der Lohn dieses Monats nicht her." };
+  if (frei != null && cent(frei) < cent(nimm)) return { zeilen: [...zeilen, ["Im Lohn noch frei", euro(frei)]], halt: frei > 0 ? `So viel gibt der Lohn dieses Monats nicht her. Das geht: Zieh ${p.person.name} ${euro(frei)} ab: der Rest folgt im nächsten Monat` : "Im Lohn dieses Monats ist nichts mehr frei. Der Abzug geht im nächsten Lohn-Monat." };
   return { zeilen: [...zeilen, ...(grund ? [["Grund", grund]] : [])], offen: [...(teil ? [`Offen bleiben danach ${euro((cent(s.rest) - cent(nimm)) / 100)}.`] : []), "Ist der Lohn dieses Monats schon freigegeben, zählt der Abzug im nächsten Monat.", `${p.person.name} bekommt eine Nachricht.`],
     schritt: { porte: LOHN5_TUER.ABZUG, args: { id: a.id, maId: p.person.maId, name: p.person.name, betrag: nimm, rest: s.rest, monat, grund: teil ? grund : "", ...wer(o) }, text: `${euro(nimm)} Vorschuss vom Lohn von ${p.person.name} abziehen` } };
 }
@@ -174,8 +178,8 @@ export const LOHN5_GESTEN = Object.freeze([
   { id: "lohn-monat-auf", titel: "Monat wieder öffnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["abschluss"], re: new RegExp(`^(?:bitte\\s+)?(?:öffne|mach|mache)\\s+(?:bitte\\s+)?(?:den\\s+)?(?:(?:letzten\\s+)?(?:lohn-?\\s?)?monat\\b|${MONATSNAME}).*\\b(?:wieder|erneut|noch\\s*mal)\\b`, "iu"), lesen: aufLesen },
   { id: "vorschuss-abzug", titel: "Vorschuss vom Lohn abziehen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn"], recht: ["lohn_abzuege"], re: /^(?:bitte\s+)?(?:zieh|ziehe)\b(?!.*\bzurück\b).*\bab(?=\s*(?:[.!:,]|$|wegen\b|weil\b))/iu, passt: (s) => /\d\s*(?:€|euro\b)|\bvorschuss|\bvorschüsse|\bvom\s+(?:lohn|gehalt)\b/iu.test(s), lesen: abzugLesen },
   { id: "abzug-weg", titel: "Abzug zurücknehmen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn"], recht: ["lohn_abzuege"], re: /^(?:bitte\s+)?(?:storniere?|lösche?|streiche?|nimm|nehme?|mach\w*)\b[^?]*\b(?:abzug|lohnabzug)\b[^?]*$|^(?:den\s+)?(?:abzug|lohnabzug)\b[^?]*\b(?:stornieren|zurücknehmen|löschen|streichen|rückgängig(?:\s+machen)?)\s*[.!]*$/iu, passt: (s) => /\b(?:storn|lösch|streich|zurück|rückgängig|weg\b)/iu.test(s), lesen: abzugWegLesen },
-  { id: "vorschuss-ja", titel: "Vorschuss genehmigen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?(?:zahle?|gib|gebe?|genehmige?|bewillige?|erlaube?)\b.*\bvorschuss\b(?!.*\?\s*$)|^(?:den\s+|der\s+)?vorschuss\b.*\b(?:genehmigen|bewilligen|geht\s+(?:klar|in\s+ordnung)|ist\s+(?:ok|okay|in\s+ordnung))\s*[.!]*$/iu, lesen: vorschussLesen },
-  { id: "vorschuss-nein", titel: "Vorschuss ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], re: /^(?:bitte\s+)?lehne?\b.*\bvorschuss\b.*\bab\b|^(?:den\s+)?vorschuss\b.*\bablehnen\b/iu, lesen: vorschussNeinLesen },
+  { id: "vorschuss-ja", titel: "Vorschuss genehmigen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], wer: entscheidetVorschuss, re: /^(?:bitte\s+)?(?:zahle?|gib|gebe?|genehmige?|bewillige?|erlaube?)\b.*\bvorschuss\b(?!.*\?\s*$)|^(?:den\s+|der\s+)?vorschuss\b.*\b(?:genehmigen|bewilligen|geht\s+(?:klar|in\s+ordnung)|ist\s+(?:ok|okay|in\s+ordnung))\s*[.!]*$/iu, lesen: vorschussLesen },
+  { id: "vorschuss-nein", titel: "Vorschuss ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["lohn", "antr"], wer: entscheidetVorschuss, re: /^(?:bitte\s+)?lehne?\b.*\bvorschuss\b.*\bab\b|^(?:den\s+)?vorschuss\b.*\bablehnen\b/iu, lesen: vorschussNeinLesen },
   { id: "lohnabrechnung-da", titel: "Lohnabrechnung mitteilen", auftrag: "nachricht-senden", ansichten: ["lohn"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:schicke?|sende?|verschicke?)\b(?!.*\b(?:kunde|leistungsnachweis))[^:]*\b(?:lohnabrechnung(?:en)?|lohnzettel|gehaltsabrechnung(?:en)?|abrechnung(?:en)?)\s*(?:\b(?:für|vom|von|im|des)\b[^:]*)?[.!]*$/iu, lesen: abrechnungLesen },
   { id: "datev-datei", titel: "DATEV-Datei erstellen", auftrag: "aufgabe-zuweisen", ansichten: ["lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:erstelle?|erzeuge?|mache?|exportiere?|bereite?|lade?|zieh|ziehe)\b.*\bdatev\b(?!.*\b(?:personal)?nummer)|^(?:die\s+)?datev\b.*\b(?:erstellen|erzeugen|exportieren|machen)\s*[.!]*$/iu, lesen: datevLesen },
 ]);

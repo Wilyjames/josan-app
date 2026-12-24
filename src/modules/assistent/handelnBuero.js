@@ -209,7 +209,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
   const schirm = (g.ansichten || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
-  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
+  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
   const v = vollBefehl(b, { welt, schirm });
   return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Josan liest nach …" }] };

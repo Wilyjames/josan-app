@@ -115,3 +115,8 @@ it("datev-datei : nur freigegebene Löhne, dieselbe Datei wie der Knopf ; ohne F
   await ja(await karte(`Gib den Lohn von Erika Beispiel im ${monatText(m)} frei`, { kontext: L }), L); expect((await ja(b, L)).ok).toBe(false); expect(dateien).toHaveLength(1); delete MEM["app:stammdaten"].mitarbeiter[0].datevPersonalnr; queryClient.clear(); expect(grund(await karte(satz, { kontext: L }))).toContain("Personalnummer: Max Muster"); expect((await karte(satz, { kontext: als("teamleiter") })).blockiert).toBe(true); ruhig(["Ist die DATEV-Datei aktuell?", "Wann wurde die DATEV-Datei zuletzt erstellt?"]);
 });
 it("Schließ den November : derselbe Abschluss wie « Schließ den Monat November »", async () => { hin(); for (const s of ["Schließ den November", "Schließ den November ab", "Schließe den November 2026"]) await ist(s, "monat-abschluss"); ruhig(["Ist der November geschlossen?"]); });
+it("ABNAHME-2 : wer einen Vorschuss nicht entscheidet, hört, wer es tut : Lohnbuchhaltung oder Geschäftsführung, nie die Teamleitung", async () => {
+  const { werMacht } = await import("../../modules/assistent/voll1224/werMacht.js"); const { LOHN5_GESTEN } = await import("../../modules/assistent/voll1224/geldLohnA5.js");
+  for (const id of ["vorschuss-ja", "vorschuss-nein"]) { const g = LOHN5_GESTEN.find((x) => x.id === id); for (const d of ["projektmanager", "statistiker", "teamleiter", "einsatzleiter"]) expect(werMacht(g, d).sort(), `${id} ${d}`).toEqual(["chefin", "lohn"]); }
+  for (const d of ["projektmanager", "statistiker", "teamleiter"]) { const b = bueroBefehl("Genehmige den Vorschuss von Max Muster", { welt: WELT, kontext: { ...L, drole: d }, jetzt: JETZT }); expect(b && b.buero && b.buero.fremd, d).toBe(true); }
+});
