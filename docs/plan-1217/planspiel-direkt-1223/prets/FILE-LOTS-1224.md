@@ -7,8 +7,9 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 
 ## À poser
 - **URGENT, ordre tapé du Chef (07:15), DEVANT TOUT** : e23292700f30786b6321e49453ef2a91a41b3588 | c4/planungsassistent-oben-1224 | Wochenplan : le Planungsassistent est de nouveau ouvert, en haut du planning, comme avant le 23.12. | — | éteindre `seite:ein_block_1224` avec ce lot (elle range des panneaux de travail dans une ligne fermée)
+- **Correctif de h105** : 01beac38482b14b2d118b4c419ef6af314ced689 | c4/listen-schatten-1224 | Longues listes : l'ombre du bas ne passe plus par une animation du navigateur, qui figeait un banc Chromium | — | —
 - 3fe829516322757f7ff0b1e2c5ff2afbc48a4db7 | c4/lexoffice-zuschneiden-1224 | Tankbeleg : rogner jusqu'à l'envoi vers Lexoffice, bouton visible au téléphone, la clé du serveur n'est plus niée | — | —
-- f808ac27e33 | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
+- 534ebbaf9db (remplace f808ac27e33) | c4/h98-lohn-kette-1224 | La paie avec le jumeau, jusqu'à l'Auszahlung | 20261224000600, posée dans les deux bases à 07:14 | aucune clé neuve
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
