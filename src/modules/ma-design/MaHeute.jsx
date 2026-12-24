@@ -27,7 +27,7 @@ import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../fahrgemeinschaft/handfahrtenHeute1223.js";
-import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js";   // A2-ma-15
+import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankHeld, mitEigenerKrankmeldung } from "./krankHeute1223.jsx";   // A2-ma-15 · Z5 23.12
 import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
@@ -444,7 +444,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null; useEffect(() => { anwesenMerken(meId, q && q.anwesen); }, [meId, q]);
   const minute = Math.floor(zeit.getTime() / 60000);
-  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten]); const absH = useMemo(() => (antraegeH ? buildAbsences(antraegeH) : null), [antraegeH]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
+  /* AUDIT2-1113 A2-ma-15 : un jour d'absence ACCORDÉE (Urlaub, Krank — buildAbsences, la même table que le Plan « abwesend »), */ /* Heute ne montre pas la Schicht (ni « Ich bin vor Ort », ni PSA « vor Beginn »). Liste illisible : rien n'est retiré. */ const [antraegeH, setAntraegeH] = useState(null); useEffect(() => { let ok = true; heuteAntraegeLesen().then((l) => { if (ok) setAntraegeH(Array.isArray(l) ? l : null); }, () => {}); return () => { ok = false; }; }, [daten, q && q.antraege]); const absH = useMemo(() => (antraegeH ? buildAbsences(mitEigenerKrankmeldung(antraegeH, meId, name)) : null), [antraegeH, meId, name]); const gerechnet = useMemo(() => (daten ? heuteSchichten(daten, name, meId, new Date(minute * 60000)).filter((s) => !(absH && s.dd && isAbsent(absH, name, s.dd))) : []), [daten, name, meId, minute, absH]);
   const heute = V.heute || gerechnet;
   const s0 = heuteHauptSchicht(heute, zeit);
   const ph = s0 ? schichtPhase(s0, zeit) : null;
@@ -487,7 +487,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // plus complète, la ligne de la liste (son bouton, sa Frist, ses compteurs) : « Als Nächstes » ne montre plus que le maillon de SA chaîne.
   const jetztZeile = null;
   const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess && fgAlleGelesen ? fgAlle || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN
-  const heldKern = s0
+  const krankKern = nurLesen ? null : krankHeld(antraegeH, meId, name, zeit), heldKern = krankKern ? krankKern : s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />
     : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}
