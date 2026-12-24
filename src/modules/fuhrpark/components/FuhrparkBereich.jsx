@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { fzStand } from "../fzStand.jsx"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -131,7 +131,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
     setBusy(true); if (!await plausibelBestaetigt(verbrauchPlausibelFrage(zahl(auto)) || verbrauchPlausibelFrage(zahl(bus)))) { setBusy(false); return; }
     try {
       const gzNeu = gzNeuRef.current; gzNeuRef.current = null; const gzGesendet = gzNeu ? { verbrauchAuto: gzNeu.verbrauchAuto, verbrauchBus: gzNeu.verbrauchBus, vorher: gzNeu.vorher } : { verbrauchAuto: zahl(auto), verbrauchBus: zahl(bus), ...(gleichzeitigAn() ? { vorher: gzBasis.current } : {}) }; gzEingabe.current = gzGesendet; const gzErg = await speichern(gzGesendet); if (gleichzeitigAn() && gzErg) { gzBasis.current = { verbrauchAuto: gzErg.verbrauchAuto ?? null, verbrauchBus: gzErg.verbrauchBus ?? null }; setAuto(gzErg.verbrauchAuto == null ? "" : String(gzErg.verbrauchAuto)); setBus(gzErg.verbrauchBus == null ? "" : String(gzErg.verbrauchBus)); setGzE(null); }
-      toast && toast(fz4Toast("✓", tt("Einstellungen gespeichert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Einstellungen gespeichert"))));
     } catch (e) { if (gleichzeitigAn() && istGleichzeitig(e)) { setGzE(e.gleichzeitig); toast && toast(tt(GLEICHZEITIG_MELDUNG), "err"); } else toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
@@ -324,7 +324,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       });
       // BUGS-947 S136-1 : l homme a ferme — on ne touche plus a l ecran.
       if (verlassen.current) return;
-      toast && toast(fz4Toast("✓", tt("Fahrzeug gespeichert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Fahrzeug gespeichert"))));
       schliessen();
     } catch (e) {
       if (verlassen.current) return; if (gleichzeitigAn() && istGleichzeitig(e)) { setGz(e.gleichzeitig); setFehler(tt(GLEICHZEITIG_MELDUNG)); return; }
@@ -472,7 +472,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
     // même geste que `tuZuordnen` douze cartes plus bas.
     try {
       await fp.loeschen({ id: f.id, akteur, grund: String(antwortFz.text || "").trim() });
-      toast && toast(tt("Fahrzeug gelöscht"));
+      toast && toast(...fzStand(tt("Fahrzeug gelöscht")));
     } catch (e) { toast && toast(tt(e.message), "err"); }};
 
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
@@ -792,7 +792,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
         if (k.ok) await ruf(k.grund);
         if (!k.ok) { setBusy(false); return; }
       }
-      toast && toast(fz4Toast("✓", tt("Zuordnung gespeichert") + ` · ${f.kennzeichen} → ${neuName}`));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Zuordnung gespeichert") + ` · ${f.kennzeichen} → ${neuName}`)));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
@@ -814,7 +814,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     try {
       const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
       await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur, ...(k.grund ? { grund: k.grund } : {}), clientRequestId: pRuf() }); pRufRef.current = null;
-      toast && toast(fz4Toast("✓", tt("Periode gespeichert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Periode gespeichert"))));
       setPeriodeOffen(false); setPMa(""); setPBis("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -825,7 +825,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(true);
     try {
       await periodeBearbeiten({ id: z.id, von: eVon, bis: eBis });
-      toast && toast(fz4Toast("✓", tt("Periode aktualisiert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Periode aktualisiert"))));
       setEditId(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -861,7 +861,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(true);
     try {
       await periodeLoeschen({ id: z.id, grund: String(a.text || "").trim() });
-      toast && toast(fz4Toast("✓", tt("Periode gelöscht")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Periode gelöscht"))));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
@@ -953,7 +953,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {   // REV-F
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
   const speichern = async () => {
-    if (fsBusy) return; setFsBusy(true); try { if (!clean(edit && edit.nummer) && !clean(((fp.fuehrerscheine || {})[edit && edit.maId] || {}).nummer)) throw new Error("Führerschein-Nr. ist Pflicht"); await fp.fuehrerscheinSetzen({ geprueftVon: akteurPerson(verlaufAkteur()) || null, ...edit }); if (clean(edit && edit.nummer)) toast && toast(fz4Toast("✓", tt("Führerschein gespeichert"))); else toast && toast(fz4Toast("⚠", tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung.")), "warn"); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) + 17 (P099-03/08) : sans numéro ni numéro d'avant → refus ; numéro effacé exprès → enregistré avec l'avertissement « fehlt » ; le contrôleur = la personne connectée
+    if (fsBusy) return; setFsBusy(true); try { if (!clean(edit && edit.nummer) && !clean(((fp.fuehrerscheine || {})[edit && edit.maId] || {}).nummer)) throw new Error("Führerschein-Nr. ist Pflicht"); await fp.fuehrerscheinSetzen({ geprueftVon: akteurPerson(verlaufAkteur()) || null, ...edit }); if (clean(edit && edit.nummer)) toast && toast(...fzStand(fz4Toast("✓", tt("Führerschein gespeichert")))); else toast && toast(...fzStand(fz4Toast("⚠", tt("Gespeichert — ohne Führerschein-Nr. gilt der Führerschein als „fehlt“: keine Fahrzeug-Übernahme, keine Zuordnung.")), "warn")); setEdit(null); }   // REV-FUHRPARK 6 · TRANCHÉ (n°10) + 17 (P099-03/08) : sans numéro ni numéro d'avant → refus ; numéro effacé exprès → enregistré avec l'avertissement « fehlt » ; le contrôleur = la personne connectée
     catch (e) { toast && toast(tt(e.message), "err"); } finally { setFsBusy(false); }
   }; if (stammFehlt(mitarbeiter)) return <section className="sec"><div className="sec-h"><span className="sec-n">{secIkone("🪪")}</span><span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")}</span></div><div className="sec-b"><LeseFehlerHinweis quelle="app:stammdaten" className="hint" /></div></section>;   // A4 23.12 : non lu ≠ « 0/0 »
   return (
@@ -1110,7 +1110,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
         clientRequestId: dokRuf() });
       dokRufRef.current = null;
       dokDateiRef.current = null;
-      toast && toast(fz4Toast("✓", tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt")));
+      toast && toast(...fzStand(fz4Toast("✓", tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt"))));
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
@@ -1142,7 +1142,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
     // croyait l avoir retire. La porte se nomme, comme pour `fp.loeschen`.
     try {
       await fp.fahrzeugDokumentLoeschen({ id: d.id, grund: String(a.text || "").trim() });
-      toast && toast(tt("Dokument entfernt"));
+      toast && toast(...fzStand(tt("Dokument entfernt")));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Dokument nicht entfernt"), "err"); }
   };
   return (
@@ -1219,7 +1219,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Protokoll widerrufen") });
     if (!a || !a.ok || !clean(a.text)) return;
     try { await fp.protokollWiderrufen(p.id, a.text, akteur, { rolle: drole, schreibRechte });
-      toast && toast(fz4Toast("✓", tt("Protokoll widerrufen — die Zuordnung ist zurückgesetzt"))); }
+      toast && toast(...fzStand(fz4Toast("✓", tt("Protokoll widerrufen — die Zuordnung ist zurückgesetzt")))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const oeffnen = async (p) => {
@@ -1282,7 +1282,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     if (!r.ok) return;
     const antwort = r.text;
     try { await fp.fahrzeugAnfrageErledigen({ id: a.id, antwort, ...(entscheidung ? { entscheidung } : {}) });
-      toast && toast(fz4Toast("✓", tt("Anfrage beantwortet — der Mitarbeiter wurde benachrichtigt"))); }
+      toast && toast(...fzStand(fz4Toast("✓", tt("Anfrage beantwortet — der Mitarbeiter wurde benachrichtigt")))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (<>
@@ -1426,7 +1426,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   const adacGilt = (f) => !!f.adac && !(f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso()); const mit = (fp.fahrzeuge || []).filter(adacGilt).length;   // P029-4 : un ADAC expiré n'est pas une protection
   const adacLaeuft = useRef(false); const [adacBusy, setAdacBusy] = useState(false); const speichern = async () => { const an = auditFix1208An(); if (an) { if (adacLaeuft.current) return; adacLaeuft.current = true; setAdacBusy(true); }   // AUDIT gros-1 n°23 (clé) : un double appui n'envoie qu'une écriture
     const f = fp.fahrzeuge.find((x) => x.id === edit.id);
-    try { await fp.speichern({ ...f, ...edit, vorher: { ...f, ...(edit.vorher || {}) } }); toast && toast(fz4Toast("✓", tt("ADAC gespeichert"))); setAdacEdit(null); }   // REV-FUHRPARK 11 (P069-09) : seuls les champs ADAC touchés s'écrivent
+    try { await fp.speichern({ ...f, ...edit, vorher: { ...f, ...(edit.vorher || {}) } }); toast && toast(...fzStand(fz4Toast("✓", tt("ADAC gespeichert")))); setAdacEdit(null); }   // REV-FUHRPARK 11 (P069-09) : seuls les champs ADAC touchés s'écrivent
     catch (e) { toast && toast(tt(e.message), "err"); } if (an) { adacLaeuft.current = false; setAdacBusy(false); }
   };
   return (<>
@@ -1690,7 +1690,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
   const formSchluessel = form ? (form.id || "neu") : null; useEffect(() => { if (!auditFix1208An()) return; rufRef.current = null; const id = anhangRef.current; anhangRef.current = null; if (id && !anhangGesendet.current) dateiEntfernen(id).catch(() => {}); anhangGesendet.current = false; }, [formSchluessel]); const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;   // AUDIT gros-1 n°11 (clé) : clef d'envoi et Anhang appartiennent à UN formulaire — l'ouvrir, en changer ou le fermer les rend
     try {
       if (anhangRef.current && form.dateiId === anhangRef.current) anhangGesendet.current = true; await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
-      toast && toast(fz4Toast("✓", tt("Ereignis gespeichert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Ereignis gespeichert"))));
       rufRef.current = null; anhangRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1716,7 +1716,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
     // Sans `catch`, un effacement refuse ne disait rien du tout.
     try {
       await fp.ereignisLoeschen({ id: e.id, grund: String(antwortEr.text || "").trim() });
-      toast && toast(tt("Ereignis entfernt"));
+      toast && toast(...fzStand(tt("Ereignis entfernt")));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Ereignis nicht entfernt"), "err"); }
   };
   const filePick = () => fileRef.current && fileRef.current.click();
@@ -1762,7 +1762,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
   // montant est lu AVANT, et l ecran dit ce qu il attend.
   const panneAktion = async (id, patch) => {
     try { await fp.panneStatusSetzen({ id, ...patch });
-      toast && toast(fz4Toast("✓", (patch.panneStatus === "an_leitung" ? tt("Rechnung an die Leitung gesendet — sie wurde benachrichtigt") : tt("Gespeichert"))));
+      toast && toast(...fzStand(fz4Toast("✓", (patch.panneStatus === "an_leitung" ? tt("Rechnung an die Leitung gesendet — sie wurde benachrichtigt") : tt("Gespeichert")))));
     } catch (err) { toast && toast(tt(err.message), "err"); }
   };
   // La phrase est celle que la maison dit deja ailleurs (`i18n.js` :
@@ -1783,7 +1783,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
         const neu = () => "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); const dateiId = auditFix1208An() ? (rechnungIds.current[e.id] = rechnungIds.current[e.id] || neu()) : neu();
         await saveFile(dateiId, prep);
         await fp.panneStatusSetzen({ id: e.id, rechnungDateiId: dateiId, rechnungDateiName: prep.name }); delete rechnungIds.current[e.id];
-        toast && toast(fz4Toast("✓", tt("Rechnung angehängt") + ": " + prep.name));
+        toast && toast(...fzStand(fz4Toast("✓", tt("Rechnung angehängt") + ": " + prep.name)));
       } catch (err) { toast && toast(tt(err.message), "err"); }
       setBusy(false);
     };
@@ -2022,7 +2022,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
   const vsRufRef=useRef(null); const vsSchluessel=form?(form.id||"neu"):null; useEffect(()=>{if(auditFix1208An())vsRufRef.current=null;},[vsSchluessel]);   // AUDIT gros-1 n°11 (clé) : une clef par formulaire ouvert
   const vsRuf=()=>(vsRufRef.current=vsRufRef.current
     ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
-  const speichern=async()=>{if(!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.beitrag))||kostenPlausibelFrage(zahl(form.beitragBisJanuar))))return;try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast(fz4Toast("✓", tt("Versicherung gespeichert")));}catch(e){toast&&toast(tt(e.message),"err");}};
+  const speichern=async()=>{if(!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.beitrag))||kostenPlausibelFrage(zahl(form.beitragBisJanuar))))return;try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast(...fzStand(fz4Toast("✓", tt("Versicherung gespeichert"))));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
@@ -2041,7 +2041,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
     if(!a||!a.ok)return;
     // BUGS-947 S135-1 (second site) : un refus MUET laissait le contrat en
     // place sans un mot. La porte se nomme, comme `speichern` juste au-dessus.
-    try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));}
+    try{await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(...fzStand(tt("Versicherung gelöscht")));}
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
@@ -2090,7 +2090,7 @@ function KfzKostenTab({ fp, toast }) {
   const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.betrag)))) return;
     try {
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
-      toast && toast(fz4Toast("✓", tt("Kfz-Kosten gespeichert")));
+      toast && toast(...fzStand(fz4Toast("✓", tt("Kfz-Kosten gespeichert"))));
       rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2114,7 +2114,7 @@ function KfzKostenTab({ fp, toast }) {
     // et l ecran se taisait.
     try {
       await fp.kfzKostenLoeschen({ id: p.id, grund: String(a.text || "").trim() });
-      toast && toast(tt("Kostenposition entfernt"));
+      toast && toast(...fzStand(tt("Kostenposition entfernt")));
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Kostenposition nicht entfernt"), "err"); }
   };
 

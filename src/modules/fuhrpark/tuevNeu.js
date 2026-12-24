@@ -4,7 +4,7 @@
 //  Schirm exportiert nur Komponenten (react-refresh), und die Bank ruft den
 //  Ablauf ohne React auf.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { fzStand } from "./fzStand.jsx";
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { tuevRufFeld } from "./ereignisIdempotentSchalter.js";
 import { tuevDatumLesen } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js"; import { fz4Toast } from "./fzIkon.jsx";
@@ -47,7 +47,7 @@ export async function tuevNeuEintragen(fp, f, text, toast, now = new Date()) {
     await fp.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: berlinTag(now),
       ...tuevRufFeld(f.id, iso, berlinTag(now)),
       beschreibung: `Neuer TÜV eingetragen — gültig bis ${berlinDatum(iso)}` });   // REV-FUHRPARK 3 (11.11.2026, F13) : TT.MM.JJJJ, plus l'ISO brut
-    toast && toast(fz4Toast("✓", tt("Neuer TÜV eingetragen")));
+    toast && toast(...fzStand(fz4Toast("✓", tt("Neuer TÜV eingetragen"))));
     return iso;
   } catch (e) {
     toast && toast(tt(e.message), "err");

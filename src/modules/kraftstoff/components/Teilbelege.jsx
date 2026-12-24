@@ -10,7 +10,7 @@
 //  Classes existantes de la maison seulement (aucune feuille neuve) ; aucun uuid affiché ; aucune <select> native.
 //  Logique : ../mehrereBelege.js ; portes : repository.js (fin de fichier).
 // ============================================================
-import { Children, useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react"; import { kfStand } from "../kfStand.js";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -118,7 +118,7 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
       for (let i = 0; i < fotos.length; i++) await saveFile(d[i], fotos[i]);
       const r = await onTeilHinzufuegen({ transaktionId: anfrage.transaktion.id, dateiId: d[0], dateiIds: d.slice(1), clientRequestId: "ks-teil:" + d.join("+"),
         betrag: b, ocrBetrag: ocr, ocrTickets: tickets, ocrNichtGelesen: ungelesen });
-      toast && toast(r && r.ueberzogen ? `${tt("Tankbeleg gesendet")} — ⚠️ ${tt(UEBERZOGEN_TEXT)}` : tt("Tankbeleg gesendet — danke!"), r && r.ueberzogen ? "warn" : undefined);
+      toast && toast(...kfStand(r && r.ueberzogen ? `${tt("Tankbeleg gesendet")} — ⚠️ ${tt(UEBERZOGEN_TEXT)}` : tt("Tankbeleg gesendet — danke!"), r && r.ueberzogen ? "warn" : undefined));
       zurueck();
     } catch (err) { toast && toast(...tankFehlerMeldung(err)); }
     sperre.current.geben();
@@ -205,12 +205,12 @@ function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toa
     setBusy(true);
     try {
       const r = await belegTeilPruefen({ belegId: b.id, teilId: t.id, ...args, ...recht });
-      toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragGeprueft)}` + (r.abschluss ? ` · ${tt("Beleg abgeschlossen")}` : ""));
+      toast && toast(...kfStand(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragGeprueft)}` + (r.abschluss ? ` · ${tt("Beleg abgeschlossen")}` : "")));
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
   const ablehnen = async ({ grund, kommentar }) => {
-    try { await belegTeilAblehnen({ belegId: b.id, teilId: t.id, grund, kommentar, ...recht }); toast && toast("✗ " + tt("Teilbeleg abgelehnt — die anderen Tankbelege bleiben")); }
+    try { await belegTeilAblehnen({ belegId: b.id, teilId: t.id, grund, kommentar, ...recht }); toast && toast(...kfStand("✗ " + tt("Teilbeleg abgelehnt — die anderen Tankbelege bleiben"))); }
     catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); throw e; }
   };
   return (<>
@@ -248,7 +248,7 @@ export function TeilbelegePruefung({ a, belegTeilPruefen = null, belegTeilAblehn
     setBusy(true);
     try {
       const r = await belegAbschliessen({ belegId: b.id, ...recht });
-      toast && toast(`✓ ${tt("Beleg abgeschlossen")} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}` + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
+      toast && toast(...kfStand(`✓ ${tt("Beleg abgeschlossen")} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}` + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : "")));
     } catch (e) { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }
     setBusy(false);
   };

@@ -10,9 +10,9 @@ import fs from "node:fs";
 const lies = (p) => fs.readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const FAELLE = [
   ["modules/maB3/TankNachtraeglich.jsx", "toast(mitVorbehalt(tt(ok)))", "anfrageZurueckziehen ×2, anfrageKorrigieren (maNachtraeglich)"],
-  ["modules/kraftstoff/components/KraftstoffAnfrage.jsx", 'toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung")))', "anfrageKorrigieren ×2 (kraftstoffKorrektur)"],
-  ["modules/kraftstoff/components/KraftstoffAnfrage.jsx", "toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))))", "einreichen après refus ×2"],
-  ["modules/kraftstoff/components/MeineAnfragen.jsx", "toast(mitVorbehalt(korr", "belegErgaenzen (BelegNachreichen)"],
+  ["modules/kraftstoff/components/KraftstoffAnfrage.jsx", 'toast(...kfStand(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))))', "anfrageKorrigieren ×2 (kraftstoffKorrektur)"],
+  ["modules/kraftstoff/components/KraftstoffAnfrage.jsx", "toast(mitVorbehalt(tt(!istOffline() && kfWartet() ? WARTET_GERAET_TEXT : anfrageQuittung(istOffline()))))", "einreichen après refus ×2"],
+  ["modules/kraftstoff/components/MeineAnfragen.jsx", "toast(...kfStand(mitVorbehalt(korr", "belegErgaenzen (BelegNachreichen)"],
   ["modules/maB3/TankBlattBeleg.jsx", 'toast(mitVorbehalt(korr ? `${tt("Beleg nachgereicht — danke!")}', "belegErgaenzen (TankBlattBeleg)"],
 ];
 

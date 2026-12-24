@@ -49,7 +49,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"; import { gewaehlteSchichtFehler, zeitraumBasis } from "../schichtWahl.js";   // HOTFIX 07.12 (étape ①)
 import { kmOffenText } from "../kmOffen.js";
 import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
-import { istOffline } from "../freigabeQuittung.js";
+import { istOffline } from "../freigabeQuittung.js"; import { kfStand, kfWartet } from "../kfStand.js"; import { WARTET_GERAET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
 import { IC } from "../../ma-design/icons.jsx"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -607,13 +607,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     let quittiert = false;
     const fertig = () => {
       if (quittiert) return;
-      quittiert = true; lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
+      quittiert = true; lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(...kfStand(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung")))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
       setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
-      toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
+      toast && toast(mitVorbehalt(tt(!istOffline() && kfWartet() ? WARTET_GERAET_TEXT : anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
       setBusy(false);
       onFertig && onFertig();
     };

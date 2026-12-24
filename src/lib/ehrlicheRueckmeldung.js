@@ -48,3 +48,18 @@ export function erfolgsText(text, r) {
 export function wortOderWartet(text, keys, wartetText = WARTET_TEXT) {
   return wartetInSchlange(keys) ? wartetText : text;
 }
+
+/** A4 24.12.2026 — serveur en panne (503) ou sans réseau : l'écriture est dans la file du téléphone, `sSet` s'est résolu, et l'écran disait
+ *  « gespeichert ». Les mots sont ceux de MA-3 (Unfall, Bautagebuch). Un morceau REFUSÉ qui traîne dans la file ne part pas seul : il ne compte pas. */
+export const WARTET_GERAET_TEXT = "Noch nicht beim Server: Die Änderung ist nur auf diesem Gerät gespeichert und wird automatisch gesendet, sobald er wieder antwortet.";
+const GEHALTEN = new Set(["kollision", "verweigert", "teil_verweigert", "veraltet"]);
+export function nurAufGeraet(key) {
+  let offen;
+  try { offen = ausstehendeSchreibungen(); } catch { return false; }
+  return Array.isArray(offen) && offen.some((o) => o && o.key === key && !o.wartetAufBestaetigung && !GEHALTEN.has(o.grund));
+}
+/** Les arguments de `toast` après un geste écrit sous `key` : [text, ton], ou [wartet, "warn"] tant que le serveur ne l'a pas. */
+export function standOderWartet(key, text, ton, wartet) {
+  if (nurAufGeraet(key)) return [wartet, "warn"];
+  return ton === undefined ? [text] : [text, ton];
+}

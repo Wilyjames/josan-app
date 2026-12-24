@@ -4,7 +4,7 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
+import { useEffect, useRef, useState } from "react"; import { kfStand } from "../kfStand.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
@@ -161,9 +161,9 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       setGesendet(true);   // 11.11.2026 (K3) : le formulaire reste plein jusqu'à la relecture — le bouton ne se réarme pas
       dateiIdsRef.current = null;
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
-      toast && toast(diff < 0
+      toast && toast(...kfStand(diff < 0
         ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
-        : tt("Beleg gesendet — danke!"));
+        : tt("Beleg gesendet — danke!")));
       setBusy(false);
     };
     try {
@@ -377,9 +377,9 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         ocrTickets: tickets, ocrNichtGelesen: ungelesen,
       });
       const korr = r && r.korrektur;
-      toast && toast(mitVorbehalt(korr
+      toast && toast(...kfStand(mitVorbehalt(korr
         ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}`
-        : tt("Beleg nachgereicht — danke!")));
+        : tt("Beleg nachgereicht — danke!"))));
       zuruecksetzen();
     } catch (err) { toast && toast(...tankFehlerMeldung(err)); }
     setBusy(false);

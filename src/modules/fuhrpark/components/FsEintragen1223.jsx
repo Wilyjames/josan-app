@@ -1,6 +1,6 @@
 // A4 23.12 (décision COORD4 16:03) — sans permis enregistré, pas de voiture : le refus reste. Ici : le bouton pour l'enregistrer, là où le refus se lit.
 // Visible seulement avec le droit « Führerscheine pflegen » ; la porte (repository + serveur) juge de nouveau. Les autres lisent dans la phrase qui peut le faire.
-import { useState } from "react";
+import { useState } from "react"; import { fzStand } from "../fzStand.jsx";
 import { tt } from "../../../i18n.js"; import { hatRecht } from "../../../lib/rechte.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -13,7 +13,7 @@ export default function FsEintragen1223({ fp, maId, name = "", akte = null, drol
   const speichern = async () => {
     if (busy) return; if (!String(form.nummer || "").trim()) { toast && toast(tt("Führerschein-Nr. ist Pflicht"), "err"); return; }
     setBusy(true);
-    try { await fp.fuehrerscheinSetzen({ maId, geprueftVon: akteurPerson(verlaufAkteur()) || null, privatAuto: !!(akte && akte.privatAuto), ...form }); setForm(null); toast && toast(fz4Toast("✓", tt("Führerschein gespeichert"))); }
+    try { await fp.fuehrerscheinSetzen({ maId, geprueftVon: akteurPerson(verlaufAkteur()) || null, privatAuto: !!(akte && akte.privatAuto), ...form }); setForm(null); toast && toast(...fzStand(fz4Toast("✓", tt("Führerschein gespeichert")))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };

@@ -28,7 +28,7 @@ describe("P063-F5 · la quittance de la Freigabe hors ligne", () => {
   });
   it("l'écran passe par la quittance et ferme au vrai retour", () => {
     const s = readFileSync(new URL("../components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
-    expect(s).toMatch(/freigabeQuittung\(r, \{ offline: istOffline\(\), tt \}\)/);
+    expect(s).toMatch(/freigabeQuittung\(r, \{ offline: istOffline\(\), wartet: kfWartet\(\), tt \}\)/);
     expect(s).toMatch(/if \(quittiert\) setModus\(null\); setBusy\(false\); \} finally \{ laeuftRef\.current = false; \}/);
   });
 });

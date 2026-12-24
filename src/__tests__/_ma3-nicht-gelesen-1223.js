@@ -59,18 +59,35 @@ export const MA3_ZEILEN = {
     ["leerSatz(\"Keine Einträge für diese Filter\", QUELLE.fuhrpark)", "\"Keine Einträge für diese Filter\""],
   ],
   "FahrzeugBedarf.jsx": [
+    // A4 24.12 : pendant une panne, la confirmation dit « nur auf diesem Gerät » (lib/ehrlicheRueckmeldung.js)
+    [" import { fzStand } from \"../fzStand.jsx\";", ""],
+    ["toast && toast(...fzStand(fz4Toast(\"✓\", `${v.kennzeichen} → ${b.name} (${zeitraum(b)})`)));", "toast && toast(fz4Toast(\"✓\", `${v.kennzeichen} → ${b.name} (${zeitraum(b)})`));"],
     ["leerSatz, zahlOderStrich, QUELLE } from \"../../../lib/planUngelesen.js\"; import { ", ""],
     ["leerSatz(\"Kein offener Fahrzeugbedarf in dieser Woche.\", QUELLE.fuhrpark)) : tt(leerSatz(\"Niemand hat in dieser Woche „Auto“ im Wochenplan.\", QUELLE.fuhrpark)", "\"Kein offener Fahrzeugbedarf in dieser Woche.\") : tt(\"Niemand hat in dieser Woche „Auto“ im Wochenplan.\""],
     ["leerSatz(\"Kein freies Fahrzeug im Zeitraum\", QUELLE.fuhrpark)", "\"Kein freies Fahrzeug im Zeitraum\""],
     ["zahlOderStrich(r.frei.length, QUELLE.fuhrpark)", "r.frei.length"],
   ],
   "LeitstandRueckzahlungen.jsx": [
+    // A4 24.12 : pendant une panne, la confirmation dit « nur auf diesem Gerät » (lib/ehrlicheRueckmeldung.js)
+    [" import { kfStand } from \"../kfStand.js\";", ""],
+    ["toast && toast(...kfStand(\"✗ \" + tt(\"Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet\")));", "toast && toast(\"✗ \" + tt(\"Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet\"));"],
+    ["toast && toast(...kfStand(\"✓ \" + tt(\"Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt\")));", "toast && toast(\"✓ \" + tt(\"Rückzahlung angefordert — der Mitarbeiter wurde benachrichtigt\"));"],
+    ["toast && toast(...kfStand(\"✓ \" + tt(mitLohn ? \"Im Lohn dieses Monats abgezogen\" : \"Rückzahlung verbucht\")));", "toast && toast(\"✓ \" + tt(mitLohn ? \"Im Lohn dieses Monats abgezogen\" : \"Rückzahlung verbucht\"));"],
     ["leerSatz, nichtAllesGeladen, QUELLE } from \"../../../lib/planUngelesen.js\"; import { ", ""],
     ["{nichtAllesGeladen(QUELLE.kraftstoff) ? \"hint\" : \"okrow\"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : \"✓ \"}<span>{tt(leerSatz(\"Kein offener Fall — alles sauber.\", QUELLE.kraftstoff)", "\"okrow\" style={{ marginTop: 8 }}>✓ <span>{tt(\"Kein offener Fall — alles sauber.\""],
     ["{nichtAllesGeladen(QUELLE.kraftstoff) ? \"hint\" : \"okrow\"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : \"✓ \"}<span>{tt(leerSatz(\"Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.\", QUELLE.kraftstoff)", "\"okrow\" style={{ marginTop: 8 }}>✓ <span>{tt(\"Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.\""],
     ["leerSatz(\"Keine offene Rückzahlung.\", QUELLE.kraftstoff)", "\"Keine offene Rückzahlung.\""],
   ],
   "LeitstandBelege.jsx": [
+    // A4 24.12 : pendant une panne, la confirmation dit « nur auf diesem Gerät » (lib/ehrlicheRueckmeldung.js)
+    [" import { kfStand } from \"../kfStand.js\";", ""],
+    ["toast && toast(...kfStand(`✓ ${meldung} — ${tt(\"geprüfter Betrag\")} ${euro(r.betragFinal)}`", "toast && toast(`✓ ${meldung} — ${tt(\"geprüfter Betrag\")} ${euro(r.betragFinal)}`"],
+    ["+ (r.korrektur ? ` · ${tt(\"Konto\")} ${r.korrektur > 0 ? \"+\" : \"\"}${euro(r.korrektur)}` : \"\")));", "+ (r.korrektur ? ` · ${tt(\"Konto\")} ${r.korrektur > 0 ? \"+\" : \"\"}${euro(r.korrektur)}` : \"\"));"],
+    ["toast && toast(...kfStand(\"🚫 \" + tt(\"Belegverlust erfasst — die Beleg-Verfolgung ist beendet.\")));", "toast && toast(\"🚫 \" + tt(\"Belegverlust erfasst — die Beleg-Verfolgung ist beendet.\"));"],
+    ["toast && toast(...kfStand(r && r.schon ? tt(\"Diese Erinnerung ist schon gesendet — nichts erneut verschickt.\") : `🔔 ${tt(\"Erinnerung gesendet\")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt(\"Erinnerung\")}`));", "toast && toast(r && r.schon ? tt(\"Diese Erinnerung ist schon gesendet — nichts erneut verschickt.\") : `🔔 ${tt(\"Erinnerung gesendet\")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt(\"Erinnerung\")}`);"],
+    ["toast && toast(...kfStand(an", "toast && toast(an"],
+    [": `${tt(\"Aufrechnung gestoppt\")} — ${s.name}`));", ": `${tt(\"Aufrechnung gestoppt\")} — ${s.name}`);"],
+    ["toast && toast(...kfStand(`✓ ${tt(\"An die Lohnbuchhaltung gemeldet\")} — ${euro(r.betrag)}`));", "toast && toast(`✓ ${tt(\"An die Lohnbuchhaltung gemeldet\")} — ${euro(r.betrag)}`);"],
     ["leerSatz, QUELLE } from \"../../../lib/planUngelesen.js\"; import { ", ""],
     ["leerSatz(\"Nichts in dieser Stufe.\", QUELLE.kraftstoff)", "\"Nichts in dieser Stufe.\""],
     ["leerSatz(\"Keine Bewegungen.\", QUELLE.kraftstoff)", "\"Keine Bewegungen.\""],

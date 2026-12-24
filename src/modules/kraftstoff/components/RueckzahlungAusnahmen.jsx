@@ -10,7 +10,7 @@
 //     M9 (02.12) : UN bouton par ligne, « Ausnahme zurücknehmen », pour le seul cercle qui accorde (domaine `kraftstoff`),
 //     motif Pflicht ; les témoins (berichte_lesen seul) ne voient toujours AUCUN bouton.
 // ============================================================
-import { useMemo } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import { useMemo } from "react"; import { kfStand } from "../kfStand.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -32,7 +32,7 @@ export function AusnahmeKnopf({ lt, drole, busy, nimm, gib, toast, schluessel, a
       });
       if (!q || !q.ok) return;            // le `finally` rend le verrou
       await lt.rueckzahlungAusnahmeGewaehren({ anfrageId, grund: (q.text || "").trim(), forderungGrund: forderungGrund || null });
-      toast && toast("✓ " + tt("Ausnahme genehmigt — die Rückzahlung entfällt"));
+      toast && toast(...kfStand("✓ " + tt("Ausnahme genehmigt — die Rückzahlung entfällt")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(schluessel); }
   };
@@ -56,7 +56,7 @@ export function ZuruecknehmenKnopf({ lt, drole, busy, nimm, gib, toast, eintrag 
       });
       if (!q || !q.ok) return;            // le `finally` rend le verrou
       await lt.rueckzahlungAusnahmeZuruecknehmen({ id: eintrag.id, grund: (q.text || "").trim() });
-      toast && toast("✓ " + tt("Ausnahme zurückgenommen — die Rückzahlung ist wieder offen"));
+      toast && toast(...kfStand("✓ " + tt("Ausnahme zurückgenommen — die Rückzahlung ist wieder offen")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(schluessel); }
   };
