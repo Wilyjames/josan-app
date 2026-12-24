@@ -135,3 +135,6 @@ Posées depuis 03:30 : 500000, 678000, 679000.
 - Les bases elles-mêmes : j'ai lu le registre de COORD2, pas la base.
 - Les branches « en cours » du § 2, et tout ce qui a bougé après 04:35.
 - Sur c4/h98-frist-kunde-1224 : la série entière. Joués : le geste dans un vrai navigateur, la migration avec son inverse, et les bancs voisins.
+
+## LOTS-RESTES, 24.12., 12:20 (prêts, dans cet ordre, sans clé ni migration)
+369099f699f (heure du Wochenplan, LN d'Offenbach) · 1771faa644f (« Annehmen » visible) · b553a9053b0 (« Zeile aufnehmen » emporte la Schicht)
