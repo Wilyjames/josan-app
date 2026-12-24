@@ -241,6 +241,14 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // 24.12 : au bureau aussi, une page s'ouvre en haut (lib/reiterOben.js) ; sans clé, un défaut mesuré.
+  Object.freeze(["useSeiteOben(view);", ""]),
+  Object.freeze(['ersatz={allow.includes("antr")&&allow.includes("plan")?ersatzLage({antraege:(props.antraege||[]).filter(seesAntrag),einsaetze:()=>gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks}):null} ', ""]),
+  Object.freeze(["<EinBlock view={view} menue={zaehler(view).zahl}/>", "<EinBlock view={view}/>"]),
+  Object.freeze(["import { useSeiteOben } from \"../lib/reiterOben.js\"; ", ""]),
+  // 24.12 : une Krankmeldung pour aujourd'hui passe en premier, et la Lage la dit (antraege:krank_zuerst_1224, AUS : l'ordre et la phrase d'hier).
+  Object.freeze(['const list=krankZuerst(antraege.filter(a=>a.status===st&&sees(a)),{einsaetze:gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d)),wochen:data&&data.weeks});', 'const list=antraege.filter(a=>a.status===st&&sees(a));']),
+  Object.freeze(['import { krankZuerst, ersatzLage } from "../modules/abwesenheit/ersatzSchichten.js";', '']),
   // 24.12 : les avertissements de la Planungsqualität comptent dans le bloc unique (seite:ein_block_1224)
   Object.freeze([' punkte={zeilen}', ""]),
   // A1 (23.12) : « 435:00 h geplant » et « 397:30 h geplant » pour la même semaine — un seul compte, ce qui tombe à part
@@ -846,6 +854,24 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
 ]);
+/** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
+export const Z2_ZAHLEN_APP = Object.freeze([
+  Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
+  Object.freeze(["Object.keys(m).forEach(k=>{m[k].fuel+=ohneEinsatzSumme(fuE,{mode:\"monat\",selM:k});});", ""]),
+  Object.freeze(["+ohneEinsatzSumme(fuE,{mode:\"woche\",montag:w.monday?isoDay(revDate(w.monday)):\"\"})", ""]),
+  Object.freeze(["${nochOffen?\"GEWINN MIT PLAN\":\"GEWINN\"}", "GEWINN"]),
+  Object.freeze(["${erg&&erg[0]&&erg[0].ohneSatz>0?`${erg[0].ohneSatz} Mitarbeiter ohne Lohnsatz: Kosten zu niedrig, Gewinn und Marge zu hoch.\\n`:\"\"}", ""]),
+  Object.freeze(["(pe.some(e=>e.date>today0())?\"GEWINN MIT PLAN \":\"GEWINN \")", "\"GEWINN \""]),
+  Object.freeze([" {tt(LOHN_JE_EINSATZ)}", ""]),
+  Object.freeze(["<LohnJeEinsatz anker=\"finanzen.lohn-je-monat\" rest={mode===\"monat\"&&SE?SE.lohn-sum.lohn:0} label={label}/>", ""]),
+  Object.freeze(["-Umlage. Die Pauschalen aus den Stammdaten dieser Seite zählen nur in den Selbstkost", ""]),
+  Object.freeze(["ohneEinsatzSumme, OHNE_EINSATZ }", "OHNE_EINSATZ }"]),
+  Object.freeze([" import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from \"../modules/statistik/components/FinanzHinweise.jsx\"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from \"../modules/statistik/finanzSumme1224.js\";", ""]),
+  Object.freeze(["const SE=useSummeEhrlich(R0,fuelwk,stK),SV=", "const SE=(R0&&R0.summe)||null,SV="]),
+  Object.freeze(["SE&&(SE.ohne||[]).includes(\"kraftstoff\")?tt(\"nicht gelesen\"):", ""]),
+  Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
+  Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
+]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of RESTES_APP) if (quelle.split(neu).length === 2) quelle = quelle.replace(neu, () => alt);   // d'abord les plus récentes : elles récrivent des lignes d'import que d'autres paires citent
@@ -877,7 +903,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...Z2_ZAHLEN_APP, ...CSS_BUERO_APP, ...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

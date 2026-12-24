@@ -15,7 +15,7 @@ import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung
 const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
 import { uid, euro } from "../../../lib/format.js"; import { istMeineZelle } from "../../../lib/sakraMaIdRein.js";
 import { frage } from "../../../lib/frage.js";
-import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
+import { DAYS, dayDate, dateLabel, isoDay, berlinZeit } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
@@ -104,8 +104,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
-            {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + tagLbl(planOrt.ts) : ""}</div>}
-            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} ${tt("zu spät")}` : ""}</div>}
+            {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + berlinZeit(planOrt.ts) : ""}</div>}
+            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {berlinZeit(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} ${tt("zu spät")}` : ""}</div>}
             {(() => {
               // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
               // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »

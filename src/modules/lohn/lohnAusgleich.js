@@ -195,3 +195,8 @@ export function ausgleichFuer({ monat, abschluesse = {}, rechne, rechneAlt = nul
 }
 
 export const naechsterMonat = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String(m || "")); if (!t) return ""; return +t[2] === 12 ? `${+t[1] + 1}-01` : `${t[1]}-${String(+t[2] + 1).padStart(2, "0")}`; };
+
+/** Die Zeile « Auszahlung » nach einem Nachtrag (24.12.2026, ABNAHME-2) : dasselbe Wort wie beim Brutto, solange es dieselbe Summe ist. Hat sich
+ *  auch ein Abzug geändert, ist es eine andere : der Folgemonat gleicht nur das Brutto aus, dann bleibt « Bitte erklären ». */
+export const nachtragGleichtAus = (abschluss, abweichung) => nurNachtrag(abschluss) && !!abweichung && abweichung.differenz != null
+  && Math.abs((+abweichung.differenz || 0) - (+abweichung.auszahlungDifferenz || 0)) < 0.01;

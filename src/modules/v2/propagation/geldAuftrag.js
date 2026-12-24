@@ -15,8 +15,8 @@
 //  Sources (tables existantes, SELECT seul) :
 //   · rechnungen (20260717300000_p4_ln_re_tables.sql:143) : id, status, storno, datum, updated_at [+ betrag pour Geld] ;
 //   · rechnung_zuordnungen (même fichier :167) : rechnung_id, baustelle_id, typ, bestaetigt_am ;
-//   · nachtraege (20260912220000_projekte_statistik_doku_tabellen.sql:213) : id, projekt_id, typ ;
-//   · nachtrag_verlauf (même fichier :243) : nachtrag_id, nach_status, ts.
+//   · app_state « state:nachtraege » : id, projektId, typ, status, verlauf (nach, ts). Les tables nachtraege et nachtrag_verlauf restent
+//     vides (l'app n'y écrit rien) : elles ne sont plus lues (P1, 24.12.2026), sinon « 0 changement » se lirait comme une mesure.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { ereignisNormalisieren } from "./ereignisse.js";
@@ -32,10 +32,7 @@ export const eventsFacturesAn = () => { try { return schalterAn(V2_EVENTS_FACTUR
 export const V2_AUFTRAG_EIN_FAKT_SCHALTER = "concept:v2_auftrag_ein_fakt_1219";
 export const auftragEinFaktAn = () => { try { return schalterAn(V2_AUFTRAG_EIN_FAKT_SCHALTER) === true; } catch { return false; } };
 
-// G 16 / B4.2 (K11, 23.12) : l'app écrit ses Nachträge dans state:nachtraege ; les deux tables restent vides, donc jamais aucun
-// changement de commande. Clé AN : la vraie source ; storniert n'est pas une commande. AUS : les tables. Fiche docs/schalter/fix-nachtrag-quelle-1223.md.
-export const NACHTRAG_QUELLE_SCHALTER = "fix:nachtrag_quelle_1223";
-const nachtragQuelleAn = () => { try { return schalterAn(NACHTRAG_QUELLE_SCHALTER) === true; } catch { return false; } };
+// G 16 / B4.2 (K11, 23.12) : l'app écrit ses Nachträge dans state:nachtraege, seule source ici ; storniert n'est pas une commande.
 /** state:nachtraege → les deux formes qu'auftragEreignisse attend. Rien d'autre n'est gardé : ni montant, ni nom, ni notiz. */
 export function nachtraegeAusState(wert) {
   let l = wert; if (typeof l === "string") { try { l = JSON.parse(l); } catch { l = null; } }
@@ -168,14 +165,8 @@ export async function geldAuftragLesen(client, { profil, baustellen = null } = {
     }
   }
   if (rechtOderListe1219("sonder.v2_auftrag_aenderung_sehen", p, AUFTRAG_LESER)) {
-    if (nachtragQuelleAn()) {
-      let r; try { r = await client.from("app_state").select("value").eq("key", "state:nachtraege").maybeSingle(); } catch { r = null; }
-      if (!r || r.error) nichtGelesen.push("state:nachtraege: nicht gelesen"); else ereignisse.push(...auftragEreignisse(nachtraegeAusState(r.data && r.data.value)));
-      return { aus: false, ereignisse: fuerLeser(ereignisse, p), nichtGelesen, fehlend, summe };
-    }
-    const nachtraege = await sel("nachtraege", "id,projekt_id,typ");
-    const verlauf = await sel("nachtrag_verlauf", "nachtrag_id,nach_status,ts");
-    if (nachtraege && verlauf) ereignisse.push(...auftragEreignisse({ nachtraege, verlauf }));
+    let r; try { r = await client.from("app_state").select("value").eq("key", "state:nachtraege").maybeSingle(); } catch { r = null; }
+    if (!r || r.error) nichtGelesen.push("state:nachtraege: nicht gelesen"); else ereignisse.push(...auftragEreignisse(nachtraegeAusState(r.data && r.data.value)));
   }
   return { aus: false, ereignisse: fuerLeser(ereignisse, p), nichtGelesen, fehlend, summe };
 }

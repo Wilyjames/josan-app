@@ -8,7 +8,7 @@
 //  · Une réponse que l'app n'a pas se dit ; rien n'est inventé.
 //  Les suites pour la paie sont celles du code d'aujourd'hui : sans constat, une Schicht confirmée compte comme
 //  prévue (lib/woche.js, durchfuehrungStatus) ; non confirmée, elle n'est pas payée ; Krank ET Schicht le même jour
-//  se paient tous les deux (pruefassistent.js, « abwesend_mit_stunden »).
+//  se paient tous les deux (pruefassistent.js, « abwesend_mit_stunden »), sauf sous lohn:krank_tag_antwort_1224 : une seule fois.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js"; import { krankTagAn } from "../../lib/krankTagAntwort1224.js";
 import { DAYS_S, isoDay } from "../../lib/dates.js";
@@ -72,7 +72,7 @@ export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon
   const zugesagt = topf.krank.filter((z) => !z.unbestaetigt), zugesagtMin = zugesagt.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
   fall("krank", topf.krank, () => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
     warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
-    folge: zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
+    folge: zugesagt.length && krankTagAn() ? "Der Tag wird nur einmal bezahlt; bis zur Antwort lässt sich der Monat nicht abschließen" : zugesagt.length ? `${zugesagt.length < topf.krank.length ? `Bei ${zugesagt.length} von ${topf.krank.length} rechnet der Lohn` : "Der Lohn rechnet"} Krank und Schicht für denselben Tag (${stundenText(zugesagtMin)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
     tun: { art: "liste", text: krankTagAn() ? "Öffnen und sagen, ob gearbeitet wurde" : "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
   fall("frei", topf.frei, () => ({ was: `${einsaetze(topf.frei.length)} trotz genehmigtem Frei noch offen`,
     warum: "Urlaub oder Abwesenheit genehmigt, die Schicht steht noch im Plan",

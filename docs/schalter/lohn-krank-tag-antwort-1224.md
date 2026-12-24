@@ -5,19 +5,19 @@
 ## Pour le Chef
 Quand une personne est déclarée malade et a une Schicht le même jour, l'app demande au constat ce qui est vrai, et ne paie plus deux fois le même jour ; aujourd'hui les deux sont payés jusqu'à ce que quelqu'un corrige.
 
-Où : « Durchführung », sur la ligne de la personne. Trois réponses : « Hat gearbeitet », « Hat nicht gearbeitet », « Ist krank gegangen ».
+Où : « Durchführung », sur la ligne de la personne. L'alerte « Abwesend und trotzdem Stunden » ouvre la semaine de ce jour, et la ligne se voit dans « Nur offene » jusqu'à la réponse. Trois réponses : « Hat gearbeitet », « Hat nicht gearbeitet », « Ist krank gegangen ».
 
 ## Règle (décision de COORD4 du 24.12., proposition d'A2-TERRAIN)
 | Réponse | Schicht | Krank ce jour-là |
 |---|---|---|
-| aucune, Schicht constatée « durchgeführt » ou Ist-Zeit freigegeben | payée | payé (comme aujourd'hui), l'alerte du Prüfassistent reste et bloque la clôture |
+| aucune, Schicht constatée « durchgeführt » ou Ist-Zeit freigegeben | payée | **pas payé** : jamais deux fois le même jour ; l'alerte du Prüfassistent reste et bloque la clôture, la fiche du mois dit « Krank, noch nicht geklärt » |
 | aucune, rien de constaté | pas encore payée (comme aujourd'hui) | payé |
 | Hat gearbeitet | payée | pas payé |
 | Hat nicht gearbeitet | pas payée | payé |
 | Ist krank gegangen, Ist-Zeit freigegeben | heures faites | le reste de la Schicht prévue (8 h prévues, parti après 2 h : 2 h + 6 h) |
-| Ist krank gegangen, sans Ist-Zeit | comme sans réponse | comme sans réponse |
+| Ist krank gegangen, sans Ist-Zeit | payée en entier | pas payé, l'alerte reste |
 
-- Le jour se juge en entier : avec deux Schichten, tant qu'une « Ist krank gegangen » attend son Ist-Zeit, tout reste comme sans réponse.
+- Le jour se juge en entier : avec deux Schichten, tant qu'une « Ist krank gegangen » attend son Ist-Zeit, elle compte entière, Krank ne compte pas, et l'alerte reste.
 - Des Schichten répondues mais décomptées à 0 minute : Krank reste payé.
 - La Krankmeldung n'est jamais réécrite : ses autres jours restent. La Verwaltung reçoit une cloche et juge si elle doit finir plus tôt.
 - Une Schicht que la paie ne paie pas (pas confirmée, annulée) ne retire jamais le jour Krank.

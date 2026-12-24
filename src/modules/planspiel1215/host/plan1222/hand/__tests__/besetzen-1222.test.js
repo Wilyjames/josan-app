@@ -52,6 +52,14 @@ describe("Person einplanen", () => {
     expect(erg.schritte[0].stand).toBe("nicht_bestaetigt"); expect(erg.stand).toBe("teilweise"); expect(erg.satz).toContain("Bitte prüfen");
     const y = welt({}, { abwesender: "" }), frei = ohneStatt(); y.welt.stumm = true; expect((await los(y, frei)).erg.schritte[0].stand).toBe("nicht_bestaetigt");
   });
+  it("nach einer Panne : der Bildschirm trägt die Person schon, der Server nicht → dasselbe geht noch einmal hinaus, keine zweite Einteilung", async () => {
+    const x = welt({}, { abwesender: "" }), plan0 = x.p.plan, woche0 = x.p.woche;
+    x.p.woche = async (t) => { const w = await woche0(t); return w ? { ...w, vomServer: true } : w; };
+    x.p.plan = async () => { const m = await plan0(); return { ...m, lage: (w, o) => { const l = m.lage(w, o); return l && !w.vomServer ? { ...l, abwesender: "Berta Muster" } : l; } }; };
+    const { erg } = await los(x, ohneStatt());
+    expect(erg.schritte[0]).toMatchObject({ stand: "erledigt", grund: expect.stringContaining("Jetzt gespeichert.") }); expect(x.namen()).toEqual(["updateWeek"]);
+    x.welt.stumm = true; expect((await los(x, ohneStatt())).erg.schritte[0].stand).toBe("nicht_bestaetigt");
+  });
   it("la base de „Wenn?“ (abwesender) : même personne → bereit ; une autre → geändert", async () => {
     const x = welt(), a = { id: "1", art: "plan.besetzen", werte: statt }, st = async (basis) => (await handPlan([{ ...a, basis }], { porten: x.p, simuliertAm: "2026-12-22T07:00:00Z" })).schritte[0].stand;
     expect(await st({ abwesender: "Anton Beispiel" })).toBe("bereit"); expect(await st({ person: "Anton Beispiel" })).toBe("bereit"); expect(await st({ abwesender: "Wer Anders" })).toBe("veraltet");

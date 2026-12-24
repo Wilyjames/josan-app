@@ -175,6 +175,7 @@ export function wochenStatus(week, conf, conf2) { return wochenStatusKern(week, 
 //     (`stand`, planAm) postérieure au refus — la piste de C.
 //  Un refus avec empreinte suit la règle de PS-02 ci-dessus (statusFuer).
 // ------------------------------------------------------------
+const nochGefragt = (i, k) => { const r = (i && Array.isArray(i.r) && i.r) || []; return !r.length || r.some((x) => namensSchluessel(x[2] || x[1]) === k); };   // ligne de copie : [Funktion, gemeldet, abgerechnet als, …]
 function altesNeinNeuGefragt(week, e, E) {
   if (!E || (E.st !== "abgelehnt" && E.st !== "pendeln") || (E.v != null && E.snap) || !E.ts) return false;
   const b = (week.blocks || [])[e.block];
@@ -183,7 +184,7 @@ function altesNeinNeuGefragt(week, e, E) {
   const k = namensSchluessel(e.name);
   const kopie = kopieVon(D, k);
   if (kopie) {
-    if (kopie.am > E.ts) return true;
+    if (kopie.am > E.ts) return nochGefragt(kopie.i, k);   // 24.12.2026 : une copie qui le montre remplacé lui disait « tu n'y vas plus » ; revenu au plan (« Rückgängig »), son refus vaut toujours
     if (/^Abwesenheit \(/.test(E.grund || "")) return false;   // 23.12.2026 : krank ou en congé (abwesenheitAbgleichen) — une retouche du Kasten ne redemande rien à cette personne
     return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
   }

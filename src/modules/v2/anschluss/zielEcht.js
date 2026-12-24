@@ -54,22 +54,26 @@ export function echtesZiel(stand, { heute = "", L = null, kette = undefined } = 
   const ids = l.woche;
   const gefordert = summe(l.g.jeEngagement, ids, "gefordert");
   const bereit = summe(l.g.jeEngagement, ids, "bereit");
+  // JUMEAU-3 (24.12.2026) : « Heute bereit: 0 Std. » seul faisait croire que rien ne tient. Le calcul connaît trois états ; l'écran dit les trois,
+  // avec les mots du moteur (szenario/gesamt.js : bereit, unter Bedingungen, nicht möglich). Un état à zéro ne se dit pas.
+  const bedingt = summe(l.g.jeEngagement, ids, "bedingt"), exponiert = summe(l.g.jeEngagement, ids, "exponiert");
+  const rest = (m, x) => [m ? `${std(m)} unter Bedingungen` : "", x ? `${std(x)} nicht möglich` : ""].filter(Boolean).join(", ");
   const k = meisteStunden(l.g.personal.zuteilungen, ids);
-  let stoer = null;
+  let stoer = null, stoerBedingt = null;
   if (k) {
     const p = l.welt.personal || {};
     const g2 = gesamtPruefen({ ...l.welt, personal: { ...p, ressourcen: (p.ressourcen || []).filter((r) => r.id !== k.id),
       zuteilungen: (p.zuteilungen || []).filter((z) => z.ressourceId !== k.id) } });
-    stoer = summe(g2.jeEngagement, ids, "bereit");
+    stoer = summe(g2.jeEngagement, ids, "bereit"); stoerBedingt = summe(g2.jeEngagement, ids, "bedingt");
   }
   return {
     echt: true, uebung: false, kopie: true, gelesen: true,
     ziel: `Alle Schichten ${tag(l.von)}–${tag(l.bis)} mit vollständigen Teams · Plan wie gelesen`,
     spalten: [
-      { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.` },
+      { id: "ziel", titel: "Angestrebt", wert: std(gefordert), gemessen: true, satz: `Heute bereit: ${std(bereit)}.${rest(bedingt, exponiert) ? ` Dazu ${rest(bedingt, exponiert)}.` : ""}` },
       kette === undefined ? NG_WOCHE : besteVergleichbareWoche(kette, { montag: l.von, angestrebtMinuten: gefordert }), NG_KUENFTIG,
       k ? { id: "stoerfall", titel: "Bei Störung · die Person mit den meisten Std. fällt aus", wert: std(stoer), gemessen: true,
-        satz: `Statt ${std(bereit)} bereit; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).` }
+        satz: `Statt ${std(bereit)} bereit${bedingt || stoerBedingt ? `, unter Bedingungen ${std(stoerBedingt)} statt ${std(bedingt)}` : ""}; sie trägt ${std(k.minuten)} dieser Woche (angenommen, nichts geändert).` }
         : { id: "stoerfall", titel: "Bei Störung", wert: null, gemessen: false, satz: "Niemand ist in dieser Woche eingeteilt: nicht gemessen." },
     ],
   };
