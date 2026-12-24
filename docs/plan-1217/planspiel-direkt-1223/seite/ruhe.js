@@ -48,5 +48,15 @@
   { const alt = kopf; kopf = (...a) => { const o = alt(...a); kopfTeil(); return o; }; }
   new MutationObserver(() => requestAnimationFrame(glocke)).observe(document.getElementById('zband') || B, { childList: true, subtree: true });
   document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; const f = document.getElementById('fenster'); if (f && f.open) return; e.preventDefault(); act('suche'); });
+  /* ---------- Auftrag der Koordination von 15:08 ---------- */
+  /* Simulation, « Bester Plan » : Eine Zahl, ein Platz. Links oben steht der Vergleich « Heute » gegen « Probe » (offene Stunden), rechts der Satz, dann die Handgriffe.
+     Die vier Zahlen unter dem Satz (dieselben Stunden in anderer Schreibweise) ruhen hinter « Zahlen im Einzelnen ». */
+  const vergleich = () => { if (RUHE.tel() || S.live || S.modus !== 2 || S.sim !== 3 || !R.woche()) return; const k = KOMB()[S.wert] || KOMB()[0]; if (!k) return; const W = document.getElementById('werte'), d = (W.firstElementChild || { dataset: {} }).dataset.do || 'bahnhoefe';
+    W.innerHTML = [['Heute', std(k.std + k.of), C.ink, 'offen'], ['Probe', std(k.of), k.of > .04 ? C.gelb : C.mint, 'offen']].map(([n, v, c, e]) => `<button class="wert" data-do="${d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c}">${v}</b> <em>${e}</em></button>`).join(''); if (typeof zahlenPassen === 'function') zahlenPassen(); };
+  { const alt = werte; werte = (...a) => { const o = alt(...a); try { vergleich(); } catch (e) { console.warn('ruhe', e); } return o; }; }
+  const zahlenKnopf = () => { if (RUHE.tel()) return; document.querySelectorAll('#tafelR .a5st').forEach(st => { if (!st.querySelector('.kz4') || st.querySelector('.ruhe-zk')) return; const offen = B.dataset.ruheZahlen === 'alle';
+    st.querySelector('.kz4').insertAdjacentHTML('afterend', `<button type="button" class="ruhe-alle ruhe-zk" data-ruhe-zahlen aria-expanded="${offen}"><span>${offen ? 'Zahlen ausblenden' : 'Zahlen im Einzelnen'}</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${offen ? 'M5 15L12 8 19 15' : 'M9 5L16 12 9 19'}"></path></svg></button>`); }); };
+  document.addEventListener('click', e => { const k = e.target && e.target.closest ? e.target.closest('[data-ruhe-zahlen]') : null; if (!k) return; if (B.dataset.ruheZahlen === 'alle') delete B.dataset.ruheZahlen; else B.dataset.ruheZahlen = 'alle'; document.querySelectorAll('.ruhe-zk').forEach(x => x.remove()); zahlenKnopf(); });
+  new MutationObserver(() => requestAnimationFrame(zahlenKnopf)).observe(document.getElementById('tafelR') || B, { childList: true, subtree: true });
   kopf();
 })();
