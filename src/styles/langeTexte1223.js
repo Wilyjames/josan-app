@@ -260,5 +260,24 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .ln-mgmt.rf-ln.rf-ln{gap:.75rem}
  .shell .content .ln-mgmt.rf-ln.rf-ln>.ln-done{margin-block:0}
 }
+/* ⑰ MA-TELEFON 24.12, téléphone, Lage : la valeur sous son nom au lieu d'une colonne de quatre lignes ; la semaine entre ses deux flèches ; boutons sur une ligne ; le bas d'une liste s'efface en douceur */
+@media (max-width:40rem){
+ .shell .content .kvl.kvl :is(.kvl-kopf,.kvl-posten li){grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .kvl.kvl :is(.kvl-kopf>b,.kvl-posten b){justify-self:start;text-align:start}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li{grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li>b{text-align:start;hyphens:none}
+ .shell .content .zqz.zqz{display:flex;flex-wrap:nowrap;width:100%;justify-content:space-between}
+ .shell .content .zqz.zqz>.zqz-woche{flex:1 1 0;min-width:0;padding:0}
+ .shell .content .zqz.zqz>.zqz-pfeil{flex:none;width:2.75rem;min-height:2.75rem}
+ .shell .content .v2t-gesten.v2t-gesten{display:flex;flex-wrap:wrap}
+ .shell .content .v2t-gesten.v2t-gesten>.v2e-knopf{flex:1 1 auto;width:auto;padding-inline:.75rem;white-space:nowrap}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen>.v2e-chip{display:inline-flex;width:auto}
+ .shell .content [data-anker="v2.nicht_zugeordnet"] .v2e-stapel>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}
+ .shell .content [data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr]::after{height:2rem;margin-top:-2rem;box-shadow:none;border-radius:0 0 1rem 1rem;background:linear-gradient(transparent,var(--flaeche))}
+ .shell .content .kvl.kvl .kvl-posten.kvl-posten{gap:.5rem;margin-top:.375rem}
+ .shell .content .kvl.kvl>.kvl-projekt{gap:1rem}
+ .shell .content [data-anker="v2.stammqualitaet"] details.v2e-karte:not([open]){display:block;padding-block:.375rem}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
