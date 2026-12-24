@@ -11,7 +11,7 @@
 import { schalterAn } from "../schalterKarte.js";
 import { darfSchreiben, istProfil, schreibRechteAktuell } from "../roles.js";
 import { ich } from "./ich.js";
-import { hebungSetzen } from "./gesten.js";
+import { hebungSetzen, gesteVon, gesteDeckel } from "./gesten.js";
 
 export const PLAFONDS_SCHALTER = "zwilling:plafonds_1223";
 export const plafondsAn = (lies = schalterAn) => { try { return lies(PLAFONDS_SCHALTER) === true; } catch { return false; } };
@@ -47,7 +47,8 @@ let gelesen = new Map(); let gelesenAm = 0;
 export async function hebungHalt(auftrag, { lies = schalterAn, jetzt = Date.now(), person = ich, ausloeser = leserAusloeser, porten = null } = {}) {
   const h = auftrag && auftrag.stufe === 4 ? hebungVon(auftrag.geste) : null;
   if (!h) return null;
-  if (!plafondsAn(lies)) return zurueckgeben(auftrag, "plafond_aus", porten);   // clé rééteinte : ce qui n'est pas encore parti redevient une question Ja / Nein
+  const g = plafondsAn(lies) ? null : gesteVon(auftrag.geste);   // 24.12 : un geste qui a son Rückgängig est à 4 sans cette clé ; son fait est relu de même
+  if (!plafondsAn(lies) && !(g && gesteDeckel(g, auftrag.entwurf || {}) === 4)) return zurueckgeben(auftrag, "plafond_aus", porten);   // clé rééteinte : ce qui n'est pas encore parti redevient une question Ja / Nein
   const i = person();
   if (!i || !istProfil(i.drole) || (h.bereich && !darfSchreiben(h.bereich, i.drole, schreibRechteAktuell()))) return { lief: false, grund: "kein_recht" };
   if (jetzt - gelesenAm > 60000) { gelesen = new Map(); gelesenAm = jetzt; }   // une lecture par minute et par geste, pas une par ordre

@@ -9,7 +9,7 @@
 //                                       → commande « offen » de la quantité qui manque (sans montant ni fournisseur : une
 //                                       commande ouverte n'est pas encore passée). Rückgängig : psaBestellungLoeschen. ≤ 4
 //    psaAusgabe.psaBestandZurueckbuchen remise stornée avec article dont la sortie de stock n'est pas revenue (zurueckOffen)
-//                                       → retour au stock (tamponné, une fois). Aucun retour : ≤ 3. Seulement avec la clé
+//                                       → retour au stock (tamponné, une fois). Rückgängig : psaRueckbuchungZuruecknehmen (24.12), ≤ 4. Seulement avec la clé
 //                                       psa:ausgabe_storno_bestand_1201 (la porte refuse sinon ; le déclencheur ne lit rien)
 //  Un brouillon porte des ids et des quantités, jamais un nom.
 // ============================================================
@@ -19,6 +19,7 @@ import { ausgabenLesen } from "../../../modules/verwaltung/psaAusgabe.js";
 import { psaStornoAn, zurueckOffen } from "../../../modules/verwaltung/psaAusgabeBestand.js";
 import { einheitUmstellen } from "../../../modules/verwaltung/urlaubEinheitSchreiben.js";   // V6.reprise
 import { sGet } from "../../storage.js";
+import { verwaltungRueckweg } from "../../../modules/verwaltung/rueckweg1224.js"; import { wer } from "../wer.js"; import { geschrieben } from "../../rueckweg.js";   // A1 24.12 : le retour
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -65,7 +66,10 @@ const BESTELLEN = { id: "vw.psaBestand.psaBestellungSpeichern", ablauf: A("psaBe
     await vw.psaBestellungLoeschen(id, { grund: "Rückgängig: vom Zwilling angelegte Bestellung zurückgenommen" }); } };
 const ZURUECK = { id: "vw.psaAusgabe.psaBestandZurueckbuchen", ablauf: A("psaAusgabe"), schritt: "verwaltung.psaBestandZurueckbuchen", text: "Bestand einer stornierten PSA-Ausgabe zurückbuchen",
   entwurf: (c) => ({ ausgabe: c.ausgabe, artikel: c.artikel }),
-  ausfuehren: async (e) => { const r = await vw.psaArtikelAusgabeBuchen({ ausgabeId: e.ausgabe, artikelId: e.artikel, richtung: "zurueck" }); return { stand: txt(r && r.stand) || null }; } };
+  ausfuehren: async (e) => { const r = await vw.psaArtikelAusgabeBuchen({ ausgabeId: e.ausgabe, artikelId: e.artikel, richtung: "zurueck" }), stand = txt(r && r.stand) || null;
+    const a = stand === "zurueckgebucht" ? liste((await vw.uebersicht() || {}).psaArtikel).find((x) => x && x.id === e.artikel) : null, b = a && a.ausgabeBuchungen && a.ausgabeBuchungen[e.ausgabe];
+    return { stand, am: (b && b.zurueckAm) || null }; },
+  rueckgaengig: async (e, ctx, erg) => { await verwaltungRueckweg.psaRueckbuchungZuruecknehmen({ ausgabeId: e.ausgabe, artikelId: e.artikel, am: geschrieben(erg, "am"), akteur: wer(ctx), grund: "Rückgängig: Rückbuchung des Zwillings zurückgenommen" }); } };
 
 export const VERW_VERWALTUNG_KONTEN_GESTEN = Object.freeze([
   // schulung (4)

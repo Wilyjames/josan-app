@@ -21,7 +21,8 @@ const SAGT = {
   "Verstanden, du kommst heute nicht.": ["Ich komm heute nicht", "Ich kann heute nicht arbeiten", "Kann heute nicht kommen", "ich schaff es heute nicht", "Ich bin heute nicht da", "Ich falle heute aus"],
   "Verstanden, du kommst nicht.": ["Ich komme morgen nicht zur Arbeit", "Ich kann übermorgen nicht"],
   "Verstanden, du kommst später.": ["Ich komm eine halbe Stunde später", "Wir stehen im Stau", "Hab verschlafen", "Komme zu spät", "bin im stau"],
-  "Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.": ["Bin fertig, Feierabend", "Wir sind fertig um vier", "Feierabend", "Schicht vorbei", "sind fertig", "Schluss für heute"],
+  "Feierabend meldest du oben auf dieser Seite mit dem Knopf „Feierabend“.": ["Wir sind fertig um vier", "Ich mache Feierabend"],
+  "→ Ich mache Feierabend": ["Bin fertig, Feierabend", "Feierabend", "Schicht vorbei", "sind fertig", "Schluss für heute"],   // MA-3 24.12 : die Karte gibt es jetzt
   "Das meldest du dem Fuhrpark.": ["Wie melde ich eine Panne?", "Wie melde ich einen Schaden am Auto?", "Das Auto ist kaputt", "Das Auto springt nicht an", "Der Bus hat einen Platten", "Batterie vom Transporter defekt"],
   "Geld zum Tanken beantragst du im Bereich Tank.": ["Ich muss tanken", "Wir brauchen Diesel", "Der Tank ist leer", "brauch sprit"],
   "Leute teilt die Einsatzleitung ein.": ["Ich brauche noch zwei Leute morgen", "Uns fehlt ein Kollege", "Wir sind zu wenig Leute", "Wir brauchen noch einen Sipo"],
