@@ -42,13 +42,16 @@ const ERSATZ = [
   [/assistent\/wissen\/quellen-\w+\.js$/, "export const QUELLEN = {};"],
   [/planspielFassung\/josan\/lesung\.js$/, "export const lesungNeu = () => ({ holen: async () => { throw new Error('kein Netz im Versuch') } });"],
 ];
-export async function szeneBauen() {
+/** Avec `ressourcen` : les listes de véhicules, de carburant, de matériel et de logements du même monde inventé, pour les ordres qui les lisent. */
+const RESSOURCEN = [/assistent\/wissen\/quellen-ressourcen\.js$/, `import { welt } from "${WURZEL}/src/lib/assistent/wissen/fragen/__tests__/welt.js"; import { mitMaterial } from "${WURZEL}/src/lib/assistent/wissen/fragen/__tests__/welt-material.js"; const F = mitMaterial(welt()).fragen, q = (n, f = (x) => x) => async () => JSON.parse(JSON.stringify(f(F[n].wert)));
+    export const QUELLEN = { r_fuhrpark: q("fuhrpark"), r_kraftstoff: q("kraftstoff"), r_material: q("material"), r_unterkuenfte: q("unterkunft", (x) => x.liste) };`];
+export async function szeneBauen({ ressourcen = false } = {}) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".ma2-unterhaltung-")), eingang = path.join(dir, "eingang.jsx"); writeFileSync(eingang, QUELLE);
   try {
     return await einSkript((zusatz) => rolldown({ input: eingang, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.BASE_URL": '"/"', "import.meta.env": "({})" } },
-      plugins: [{ name: "welt-statt-server", load(id) { const p = id.split("\\\\").join("/"), t = ERSATZ.find(([re]) => re.test(p)); return t ? { code: t[1], moduleType: "js" } : /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "welt-statt-server", load(id) { const p = id.split("\\\\").join("/"), t = (ressourcen ? [RESSOURCEN, ...ERSATZ] : ERSATZ).find(([re]) => re.test(p)); return t ? { code: t[1], moduleType: "js" } : /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz] }));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
