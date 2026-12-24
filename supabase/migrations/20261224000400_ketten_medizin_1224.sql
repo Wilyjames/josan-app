@@ -120,6 +120,14 @@ $$;
 drop trigger if exists trg_12_ketten_medizin on public.app_state;
 create trigger trg_12_ketten_medizin before insert or update of value on public.app_state
   for each row when (new.key in ('state:ketten', 'demo:state:ketten')) execute function public.ketten_medizin_wache();
+-- Die Probe (dokumente_wache_probe) folgt den BEFORE-UPDATE-Auslösern von app_state, wie nach 20261113432980.
+do $do$
+begin
+  if to_regprocedure('public.dokumente_probe_wachen_angleichen()') is not null then
+    perform public.dokumente_probe_wachen_angleichen();
+  end if;
+end
+$do$;
 do $do$
 begin
   if to_regclass('public.planung_kv_eintraege') is null then return; end if;

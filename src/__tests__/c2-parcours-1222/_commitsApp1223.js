@@ -34,6 +34,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "60856a9234f8d375244a1fc286a52374c7cdfa33",   // Z5 : Monatsabschluss pas lu (fix:monat_ungelesen_1224)
   "e1d03fdfe0e2340a1b07e1cf21bc81609f1f9288",   // MA-3 24.12 : ligne 3039, l'ordre des deux
   "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
@@ -269,4 +270,10 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Z2 24.12, relu ligne par ligne : les imports et les conditions des deux côtés (stand, morgenKarte, krankT.darunter), rien d'autre
+  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Z2 24.12, relu ligne par ligne : les imports des deux côtés ; MaHeute sans ligne neuve
+  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés ; MaHeute sans ligne neuve
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
 ]);
