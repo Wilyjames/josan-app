@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54111 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 301 fichiers · 55582 lignes.
 
 ## Zählung
 
@@ -1070,7 +1070,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7 · 268 fichiers · 54111 lignes.
 | S.lohn.autopilot_ohne_lohn | lohn_0 | 0 | `src/lib/autopilot/autopilot.js:12` | AUTOPILOT_DOMAENEN enthält lohn nicht → autopilotAn(lohn) immer falsch: Autopilot handelt nie in der Paie. | Domäne lohn mit eigenem Schalter, Standard AUS (= heute). |
 | S.lohn.band_nie | lohn_1 | 1 | `src/modules/zwillingRegler/verhalten/bandHandeln.js:52` | BAND_HANDELN_NIE_REGEL: monat_nicht_abschliessbar, lohn_ist_abweichung, lohn_abrechnung_ungesehen, abwesenheit_offen — nie handeln, nur melden. | Je Regel ein Schieber 1–3, Standard 1. |
 | S.lohn.geschuetzt_sinn | lohn_1 | 1 | `src/modules/zwillingZustand/zustand.js:19` | GESCHUETZT enthält lohn_pruefung: der Sinn geht nur an Titulare, ohne Beträge. | Empfängerkreis als Regler, Standard Titulare. |
-| S.lohn.freigabe_garden | garde_paie | 3 | `src/modules/lohn/components/LohnBereich.jsx:1403` | Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter. | Bleibt harte Garde in jeder Stufe (auch 4/5). |
+| S.lohn.freigabe_garden | garde_paie | 3 | `src/modules/lohn/components/LohnBereich.jsx:1410` | Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter. | Bleibt harte Garde in jeder Stufe (auch 4/5). |
 | S.lohn.export_garden | garde_paie | 3 | `src/modules/lohn/components/LohnBereich.jsx:512` | abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:889) verhindern Export/Abschluss mit falschem Plafond. | Harte Garde, kein Regler. |
 | S.lohn.einst_nicht_angebunden | garde_paie | 3 | `src/modules/lohn/einstellungen/regel.js:84` | Nicht angebundene Einstellung wird verweigert (kein Speichern ohne Wirkung). | Harte Garde. |
 | S.lohn.fuhrpark_monat | garde_paie | 3 | `src/modules/lohn/fuhrparkAbzug.js:49` | Fuhrpark-Abzug nur in offenem Zielmonat; unter lohn:audit_fix_1208 failclosed bei unlesbarer Sperre. | Harte Garde. |

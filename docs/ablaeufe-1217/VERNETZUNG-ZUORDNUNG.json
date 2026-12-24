@@ -32781,7 +32781,7 @@
    "quelle": "DL",
    "id": "DL.S.lohn.freigabe_garden",
    "was": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1403",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1410",
    "art": "stufe",
    "standard": 3,
    "paie": true,

@@ -1625,7 +1625,7 @@
    "id": "S.lohn.freigabe_garden",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1403",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1410",
    "text_de": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
    "als_regler_de": "Bleibt harte Garde in jeder Stufe (auch 4/5)."
   },
