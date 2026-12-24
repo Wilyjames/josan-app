@@ -75,3 +75,11 @@
 - **Train 36 : ouvert**, tête `c4/zug36-stand-2125` (base des lots neufs) : SMART-2 cdac3e05adf, JUMEAU-3 2d83d66a2a5 et 6a7e15a564c, SMART-1 20f405741e9. Attendus : page de la ville (JUMEAU-1 35bc466b774), MAQUETTE « Frag Wily », A1, A5, A6, Z2, Z3.
 - Tranché : VMA à l'Ausfall payé seulement si la personne était sur place ; Pfändung à construire (Z4) ; Kurzarbeit / Schlechtwetter : motif d'absence seulement ; feld_merge repris (K7) ; délai d'Einspruch du remplacement raccourci selon l'heure de la Schicht (SMART-3).
 - Numéros : 011800 Z1 · 011900 K7 · 012000 Z4 · 013000, 013100 JUMEAU-3 posées. **Prochain libre : 20261224013200.**
+
+## 21:45 (COORD)
+
+- **Train 35 : en production** depuis 21:40 (924aa5eb88e), 0 erreur, lohnkosten-rechnen refaite, 4 clés allumées : josan:stimme_zweit, statistik:lohn_auf_cent, fuhrpark:papierkorb, zwilling:buero_frage. lohn:azk_abbau_monatsende reste éteinte (mot du Chef : le Lohnmanager règle, Z4 le fait).
+- **Droit neuf** (migration 011000, test et production) : schreiben.lehren_eigen pour Administrator, Geschäftsführung, Einsatzleiter ; chacun écrit seulement SES leçons. 1988 → 1991 lignes en production.
+- **Train 36 : en route** (zug36b), tête 0d00e323c81. En plus de 21:25 : FONCTIONS-1 55198d5bbbe, Z1 67745d0dcd6, MA-1 b271cb16a16, MAQUETTE eb96a6ec6b9 (Frag Wily), A1 9251be781fa, S2 fe4ed7beb1c, MA-TELEFON 1b0d6870bc0, JUMEAU-2 399bc2ab1bb.
+- **ORDRE DU CHEF, 21:39 et 21:41 : Wily comprend tout, répond à tout, fait tout, et il est entraîné.** Plan et parts : WILY-TRAINING-1224.md. Passe avant les autres travaux de S1, S2, S5, MA-1, A5, Z0, FONCTIONS-2, SMART-1.
+- Train 37 : page de la ville (LOTS-VILLE sur JUMEAU-1 35bc466b774), JUMEAU-1 (absence lue dans les Anträge), Z4 AZK-Regler, Z0, S1, A5, A6, Z2, Z3.
