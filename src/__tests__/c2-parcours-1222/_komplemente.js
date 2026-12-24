@@ -332,7 +332,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
   Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),   // avant la paire suivante, qui contient la même ligne d'import
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze([", zwillingBlaseNachruecken } from \"../modules/einsatzsteuerung/zwillingBlase.js\"; import { kastenMerken, zwillingZellen } from \"../modules/einsatzsteuerung/zwillingAbschluss1223", " } from \"../modules/einsatzsteuerung/zwillingBlase"]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
   Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
@@ -401,11 +401,11 @@ export const A1_APP = Object.freeze([
   Object.freeze(["n,oeffneZiel=null}", "n}"]),
   Object.freeze(["filter(v=>!(oeffneZiel&&v.text===\"Ersatz suchen oder Team umstellen\")).", ""]),
   Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&st!==\"abgelehnt\"&&st!==\"storniert\"&&oeffneZiel&&(a.bis||a.von||\"\")>=ft3Heute(ft3())&&<ErsatzSuchenLinks antrag={a} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>/* A1 23.12 : la ligne mène à la Schicht, et reste après la confirmation */}", ""]),
-  Object.freeze(["useEffect(()=>satzZiel&&satzZiel.name?inSichtHalten(()=>sucheRef.current):undefined,[satzZiel&&satzZiel.t]);", ""]),
+  Object.freeze(["useEffect(()=>satzZiel&&satzZiel.name?inSichtHalten(()=>leererSatz(sucheRef.current)):undefined,[satzZiel&&satzZiel.t]);", ""]),
   Object.freeze([",wochen=null", ""]),
   Object.freeze(["const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(\" · \");", ""]),
   Object.freeze(["(mat?\"<div class=logi style=margin-top:5px>📦 \"+tt(\"Material\")+\": \"+mat+\"</div>\":\"\")+", ""]),
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", ""]),
   Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["VorausNachholen({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwSchale},view!==\"lage\"&&!!prognoseArt(view)&&allow.includes(\"lage\")&&zwillingVorausblickAn());use", ""]),
@@ -846,7 +846,7 @@ export const NEXT_APP = Object.freeze([
   Object.freeze([" updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis}", " updateWeek={props.updateWeek} qualis={props.qualis}"]),
   Object.freeze(["useReiterOben(view);const aufLage=view===\"lage\";", "const aufLage=view===\"lage\";"]),
   Object.freeze(["(status===\"genehmigt\"?(a&&a.typ===\"krank\"?\"Krankmeldung bestätigt\":\"Antrag genehmigt\"):status===", "(status===\"genehmigt\"?\"Antrag genehmigt\":status==="]),
-  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { leererSatz } from \"../modules/lohn/leererSatz1224.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", ""]),
 ]);
 
 /** C2-SPERRE (23.12.2026, ordre du Chef : ohne Sperre kein Blockieren), sans clé, prouvé par c2-sperre-1223 : mot pour mot [aujourd'hui, avant].
