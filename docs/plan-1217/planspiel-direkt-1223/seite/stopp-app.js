@@ -29,17 +29,11 @@ const STOPPAPP = (() => {
     L = { ruf: m.ruf, id, stand: 'fragt' }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
     parent.postMessage(m, location.origin);
   }
-  /* Eine einzelne Aktion, die der Server nach zwei Fehlern ausgesetzt hat: Die App liest neu, fragt nach und stellt die Stufe von davor ein (stopp/weiter.js in josan-app) */
-  function weiter(aktion) {
-    if (!da()) return toast('Das geht nur in der App.'); const m = { kanal: KANAL, v: 1, art: 'weiter', ruf: neuRuf(), aktion };
-    L = { ruf: m.ruf, id: aktion, stand: 'fragt', weiter: true }; clearTimeout(uhrL); uhrL = setTimeout(() => { if (L && L.ruf === m.ruf && L.stand === 'fragt') { L.stand = 'still'; toast('Die App antwortet nicht. Es ist nichts geändert.'); } }, 5000);
-    parent.postMessage(m, location.origin);
-  }
   window.addEventListener('message', e => {
     const d = e.data; if (e.origin !== location.origin || e.source !== window.parent || !d || d.kanal !== KANAL) return;
     if (d.art === 'stopp-stand') return stand(d);
     if (d.art !== 'stand' || !L || d.ruf !== L.ruf) return;
-    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') { PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' }); if (L.weiter && AUTO.fragen) AUTO.fragen(); }   /* Stufen melden sich nicht von selbst: gleich neu lesen */
+    L.stand = String(d.stand); clearTimeout(uhrL); toast(rein(d.satz)); if (L.stand === 'ganz') PROT.neu({ art: 'ausfuehrung', titel: 'In der App: ' + rein(d.satz), wer: 'du' });
   });
   const zustandT = b => (b.gestoppt ? 'gestoppt' + (zeit(b.seit) ? ' · seit ' + zeit(b.seit) : '') : 'läuft');
   const lohn = '<div class="wahl stz"><div><b>Lohn</b><small>macht immer ein Mensch</small></div><small>kein Stopp nötig</small></div>';
@@ -60,5 +54,5 @@ const STOPPAPP = (() => {
   }
   ACT.stopp = (n, id, tun) => senden(id, tun);
   ACT.stoppLesen = () => { lesen(); malenT(); };
-  return { block, hinweis, gestoppt, lesen, senden, weiter, da, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
+  return { block, hinweis, gestoppt, lesen, senden, da, seit: b => zeit(b.seit), get stand() { return Z; }, get fehlt() { return fehlt; }, get letzte() { return L; } };
 })();
