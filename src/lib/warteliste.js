@@ -7,7 +7,10 @@
 //   · un refus du serveur reste visible (`fehler`) jusqu'à ce que la personne retire la ligne.
 //  À n'employer qu'avec une porte qui reconnaît un id déjà reçu.
 // ============================================================
-import { istNetzAusfall } from "./netzAusfall.js";
+import { istNetzAusfall, istPanne } from "./netzAusfall.js";
+
+/** MA-3 24.12 : pas de réseau, ou un serveur en panne : rien n'est jugé, le geste attend. */
+const nichtsGehoert = (e) => istNetzAusfall(e) || istPanne(e);
 
 const browserLager = () => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
 async function sitzungUid() {
@@ -47,7 +50,7 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = fals
     for (const e of lesen(uid)) {
       try { await porte(e, 20_000); da++; schreiben(uid, lesen(uid).filter((x) => x[id] !== e[id] || !gleich(x, e))); }   // changé pendant l'envoi : la nouvelle réponse reste et part au tour suivant
       catch (err) {
-        if (istNetzAusfall(err)) { if (err.message === KARTE_FEHLT) bald(15_000); break; }
+        if (nichtsGehoert(err)) { if (err.message === KARTE_FEHLT) bald(15_000); break; }
         schreiben(uid, lesen(uid).map((x) => (gleich(x, e) ? { ...x, fehler: String((err && err.message) || "Nicht gespeichert").slice(0, 200) } : x)));
       }
     }
@@ -58,7 +61,7 @@ export function warteliste({ vor, id = "id", senden, verzug = 2000, karte = fals
     async sendenOderWarten(eintrag) {
       try { const r = await porte(eintrag); const uid = eintrag[id] ? await uidJetzt() : null; if (lesen(uid).some((e) => e[id] === eintrag[id])) schreiben(uid, ohne(uid, eintrag[id])); return r; }   // arrivé : une réponse plus ancienne au même geste ne part plus
       catch (e) {
-        if (!istNetzAusfall(e) || !eintrag[id]) throw e;
+        if (!nichtsGehoert(e) || !eintrag[id]) throw e;
         const uid = await uidJetzt(); const sauber = Object.fromEntries(Object.entries(eintrag).filter(([, v]) => v != null));
         if (!schreiben(uid, [...ohne(uid, eintrag[id]), sauber])) throw e;
         return { wartet: true };

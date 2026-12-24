@@ -152,7 +152,7 @@
     [
      1,
      12,
-     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture."
+     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -237,22 +237,22 @@
    ]
   },
   "src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx": {
-   "lignes": 37,
+   "lignes": 52,
    "tranches": [
     [
      1,
-     37,
-     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     52,
+     "Neuf, lu en entier le 23.12 : sous une absence, un lien par Schicht encore tenue (sept au plus, puis « + n weitere ») vers le Wochenplan ; navigation seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/abwesenheit/ersatzSchichten.js": {
-   "lignes": 32,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     32,
-     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     61,
+     "Neuf, lu en entier le 23.12 : les Schichten d'une personne absente encore au plan, d'aujourd'hui à la fin de l'absence, triées ; pur. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -292,7 +292,7 @@
     [
      1,
      18,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -302,7 +302,7 @@
     [
      1,
      131,
-     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): les heures doublées avec Krank ne comptent que les Schichten confirmées ; singulier et pluriel accordés. Pur."
+     "Neuf, lu en entier le 23.12 : clé durchfuehrung:lage_zuerst_1223 (AUS) : range chaque Einsatz ouvert dans une seule cause, nomme la suite pour la paie sans rien calculer en euros ; un mois clos ne va jamais dans le geste en lot ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): les heures doublées avec Krank ne comptent que les Schichten confirmées ; singulier et pluriel accordés. Pur. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/ma-design/infoSatz.js": {
-   "lignes": 97,
+   "lignes": 102,
    "tranches": [
     [
      1,
-     97,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     102,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -363,16 +363,6 @@
      1,
      48,
      "Neuf, lu en entier le 23.12 : phrases d'INFO-STANDARD pour les écrans du Mitarbeiter (Ist-Zeit fehlt, LN, PSA, Nachweis, Unterweisung, Meldung, Bautagebuch) ; dates en Europe/Berlin, une nuit finit le lendemain ; une valeur absente retire sa partie ; pur, aucune écriture, aucun montant."
-    ]
-   ]
-  },
-  "src/modules/dispoteam/komm/kommReiter1223.js": {
-   "lignes": 22,
-   "tranches": [
-    [
-     1,
-     22,
-     "Neuf, lu en entier le 23.12 : clé komm:reiter_sichtbar_1223 : pose une marque sur la page tant que Team est en plein écran, la bande des onglets revient au bureau ; ôtée en partant ; éteinte : rien ; aucune écriture."
     ]
    ]
   },
@@ -442,7 +432,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,7 +442,7 @@
     [
      1,
      51,
-     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -567,12 +557,12 @@
    ]
   },
   "src/modules/ma-design/PlatzZu.jsx": {
-   "lignes": 14,
+   "lignes": 15,
    "tranches": [
     [
      1,
-     14,
-     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul."
+     15,
+     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -587,12 +577,12 @@
    ]
   },
   "src/modules/ma-design/krankHeute1223.jsx": {
-   "lignes": 52,
+   "lignes": 54,
    "tranches": [
     [
      1,
-     52,
-     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     54,
+     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -612,7 +602,7 @@
     [
      1,
      41,
-     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur."
+     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -643,6 +633,131 @@
      1,
      5,
      "Neuf, lu en entier le 24.12 : un composant sans image : « Zurück » du téléphone ferme la feuille ouverte (crochet useRueckTaste de rueckTaste.js) ; aucune lecture, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/components/DispoInsBlock.jsx": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 24.12 : affichage sous seite:ein_block_1224 : au bureau, les panneaux de la Dispo vont dans le bloc du bas, une ligne fermée chacun ; au téléphone rien ne change. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/koordination/kennzahlWorte.js": {
+   "lignes": 27,
+   "tranches": [
+    [
+     1,
+     27,
+     "Neuf, lu en entier le 24.12 : pur : le mot allemand d'un chiffre clé selon l'Abteilung ; une clé inconnue devient lisible, un mot libre reste. La donnée enregistrée ne change pas."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/StartOhneAkte.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 24.12 (ma:start_ohne_akte_1224, livrée AUS) : un compte sans Akte voit un formulaire « Passwort ändern » après la connexion ; seule écriture : son propre mot de passe (supabase.auth.updateUser). Aucun droit de plus. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/langeListe.jsx": {
+   "lignes": 3,
+   "tranches": [
+    [
+     1,
+     3,
+     "Neuf, lu en entier le 24.12 : plus de quatre lignes → boîte qui défile (mx-pfs-liste). Affichage seul."
+    ]
+   ]
+  },
+  "src/modules/ma-profil/passwortNeu.js": {
+   "lignes": 24,
+   "tranches": [
+    [
+     1,
+     24,
+     "Neuf, lu en entier le 24.12 : usePasswortNeu, une règle pour deux écrans (10 caractères, deux fois pareil, double clic = un appel, l'erreur garde la saisie). N'écrit rien elle-même. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/abwesendNachMaId1224.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     17,
+     "En-tête et clé abwesenheit:nach_maid_1224 (AUS par défaut, lecture d'hier à l'identique ; erreur = AUS) : l'absence appartient au numéro de la personne, pas à son nom ; même règle au serveur (20261224003500). maIdAusName : AN, un nom porté par plusieurs fiches ne donne aucun numéro ; sinon maByName, comme hier."
+    ],
+    [
+     18,
+     31,
+     "absenzenFuer({ antraege, abs, sd, name, id, iso }) : AUS rend abs tel quel ; AN garde les Anträge du jour (von/bis en ISO), deux numéros connus décident, sinon le nom de la case ou le nom actuel de la fiche, puis buildAbsences. Pur : n'écrit rien, ne lit rien au serveur."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/urlaubNachholen1224.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     42,
+     "Clé fix:urlaub_nachholen_1224 (AUS). Un décompte d'Urlaub refusé parce que le compte n'a pas pu être relu (fehler.verwaltungUnlesbar) se note sur l'appareil, par compte (localStorage ausstand:urlaub_abzug : identifiant de l'Antrag, acteur, et pour un retour l'identifiant de la personne). urlaubMerken refuse tout autre échec : un vrai refus reste un refus, une écriture tombée attend déjà dans la file."
+    ],
+    [
+     43,
+     70,
+     "urlaubNachholen(buchen, zurueckbuchen) : un seul essai à la fois ; rien tant que state:antraege ou state:verwaltung attend dans la file ou n'est pas lu sûrement. La note part avant le geste, puis la même porte est rappelée (urlaubGenehmigtWirkung) seulement si l'Antrag est encore genehmigt au serveur ; pour un retour, mêmes dates déjà au compte = rien, annulé = rendu, raccourci = rendu puis recompté. N'écrit au compte que par l'appelant."
+    ],
+    [
+     71,
+     85,
+     "useUrlaubNachholen(data, toast), coque du bureau : au démarrage, au retour du réseau et toutes les 15 s tant qu'une note attend ; charge wirkung.js à ce moment-là. Sans note ou clé AUS : rien."
+    ]
+   ]
+  },
+  "src/modules/maDesign2/stunden/vertragJetzt.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "mitVertragJetzt(sk, { sd, ma, jetzt, ziel }) : l'étiquette « Vertrag … h/Woche » du téléphone quand aucune semaine n'est comptée (sk.wochen vide) prend le contrat de la semaine de jetzt, lu à son lundi par vertragsWochenstunden ; sinon sk tel quel. Affichage seul, aucune heure ni écriture."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/krankTag1224.js": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "krankTagMelden : après une réponse « hat gearbeitet » ou « ist krank gegangen », une cloche à la Verwaltung (typ krank_tag_gearbeitet, identifiant fixe par semaine, Schicht et personne) ; réponse retirée = cloche reprise. L'Antrag Krank n'est jamais réécrit ; une cloche tombée n'annule pas le constat."
+    ]
+   ]
+  },
+  "src/modules/durchfuehrung/components/KrankAmTag.jsx": {
+   "lignes": 79,
+   "tranches": [
+    [
+     1,
+     34,
+     "Clé lohn:krank_tag_antwort_1224 (AUS : null partout). krankFolgetag : Krank qui commence le lendemain d'une Nachtschicht finie plus tôt que prévu. krankTagFrage : l'état de la question pour une ligne du constat, avec le jugement de la paie pour le jour entier (krankTagUrteil, krankTagRest, krankTagBoden) ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     35,
+     50,
+     "ANTWORT, stunden, krankTagFolge : la phrase qui dit ce que la réponse fait dans la paie (heures faites, reste en Krank, Ist-Zeit freigegeben manquante, décompte à 0). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     51,
+     79,
+     "KrankAmTag : la réponse déjà donnée, l'avis « noch nicht geklärt » sans droit, ou les trois boutons (df.krank-gearbeitet, df.krank-nicht avec Rückfrage, df.krank-gegangen). Écrit seulement par setze, la porte du constat (durchgefuehrt avec tagAntwort, ou nicht_durchgefuehrt grundId krank) ; aucun droit de plus. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

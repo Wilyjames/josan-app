@@ -36,7 +36,7 @@ import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErled
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
 import { eigeneSchichtenVon } from "./logic.js";   // I157d (19.12) : ma:sicht_nur_ich_1219, AUS = rien
-import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
+import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js"; import { gehoertPerson } from "./rueckMaId.js"; import { nachMaIdAn } from "./abwesendNachMaId1224.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { gehalteneAntwortSpuren } from "./gehaltenerVerlauf.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
@@ -810,7 +810,7 @@ const _rueckRepositoryRoh = {
     const rueck = (all || []).find((r) => r.id === id && r.st === "validiert");
     if (!rueck || !week || !rueck.vorher) return null;
     const conf2 = await sGet(CONF2_KEY, {});
-    const k = wKeySuchen(conf2, rueck.tag, rueck.name, null) || wKey(rueck.tag, rueck.name);   // A22
+    const k = wKeyFuerEintrag(conf2, rueck.tag, rueck.name, rueck.maId);   // A22
     const alt = conf2[k] || { schichten: {} };
     const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck); await monatGeschlossenSperre(week, wiederhergestellt);   // AUDIT2-1113 A2-gestes-03
     const ts = new Date().toISOString();
@@ -851,21 +851,21 @@ const _rueckRepositoryRoh = {
       if (fehler) throw new Error(fehler);
     }
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
-    const k = wKeySuchen(conf2, rueck.tag, rueck.name, null) || wKey(rueck.tag, rueck.name);   // A22
+    const k = wKeyFuerEintrag(conf2, rueck.tag, rueck.name, rueck.maId);   // A22
     const alt = conf2[k] || { schichten: {} };
     const alle = weekEinsaetze(week)
       // n°321 : même appariement que `rueck.js` — retour SAISI contre cellule.
-      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name))
+      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gehoertPerson(e, rueck))
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const vorbeiAusgelassen = [];   // D2 (POUR PROPRIETAIRE, interrupteur AUS) : « Ganze Woche abgelehnt » ne touche pas une Schicht déjà terminée quand le MA a parlé
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .filter((e) => { if (!wocheAblehnungNurKommend(rueck)) return true; const en = schichtEnde(e, week.monday); const gesagt = new Date(rueck.empfangen_am || rueck.erfasst_am || Date.now()); if (en && Number.isFinite(gesagt.getTime()) && en <= gesagt) { vorbeiAusgelassen.push(sKey(e)); return false; } return true; })
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-    const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, rueck), alle, k in conf2);
+    const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, k, rueck, rueck.maId), alle, k in conf2);
     const jetzt = new Date();
     const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen); await monatGeschlossenSperre(week, sperreAlleSchichtenAn() ? anwendungen.map((a) => a.schichtKey) : angewendet);   // AUDIT2-1113 A2-gestes-03 : un mois clos ne bouge plus, par AUCUNE porte · T42 (rueck:sperre_alle_schichten, AUS) : EIN, toutes les Schichten couvertes, sautées comprises
     if (angewendet.length)
-      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
+      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ...(rueck.maId ? nameFuerEintrag(k, rueck.tag, rueck.name) : {}), ts: jetzt.toISOString(), schichten } });
     // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
     // chemin retour (`zuruecknehmen`) remet en place. `null` = sans réponse.
     const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] && basis[sk].rueck_id === id ? (schichten[sk].davor || null) : (basis[sk] || null)]));   // PR-gf-c-14 : au rejeu, l'entrée de CE retour n'est pas un « avant »
@@ -1018,7 +1018,7 @@ const _rueckRepositoryRoh = {
       const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
       if (offen.has(dk)) continue;
       offen.add(dk);
-      const wk = wKeySuchen(neuConf2, k.tag, k.name, null) || wKey(k.tag, k.name);   // A22
+      const nr = (nachMaIdAn() && k.maId) || null, wk = nr ? wKeyFuerEintrag(neuConf2, k.tag, k.name, nr) : wKeySuchen(neuConf2, k.tag, k.name, null) || wKey(k.tag, k.name);   // A22 ; abwesenheit:nach_maid_1224 : la semaine de CETTE personne, pas celle de son homonyme
       const alt = neuConf2[wk] || { schichten: {} };
       // ------------------------------------------------------------
       //  16.10.2026 · BUGS-947 S098-4 — LA BASCULE AUTOMATIQUE FAISAIT ROUGIR
@@ -1035,13 +1035,13 @@ const _rueckRepositoryRoh = {
       const seine = weekEinsaetze(week)
         .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-      const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, wk, k), seine, wk in conf2);   // HF 19.11
+      const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, wk, k, nr), seine, wk in conf2);   // HF 19.11
       //  P3 P48 (14.11.2026) : « abgelehnt » pour un jour STRICTEMENT à venir, sous
       //  `abwesenheit:kollision_zukunft_abgelehnt` ; « pendeln » partout ailleurs, et
       //  partout sous AUS. Le fall, la cloche et la trace disent le MÊME mot que l'entrée.
       const st48 = abwesenheitStatusFuer(k, jetzt);
       geschrieben.add(st48);
-      neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
+      neuConf2[wk] = { ...alt, ...(nr ? nameFuerEintrag(wk, k.tag, k.name) : {}), ts, schichten: { ...basis,
         [k.schichtKey]: { st: st48, ts, quelle: "app", grund: abwesenheitGrundFuer(k, st48) } } };
       neueFaelle.push({
         id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,

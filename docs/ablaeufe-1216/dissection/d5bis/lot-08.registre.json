@@ -56,32 +56,32 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/modell.js": {
-   "lignes": 301,
+   "lignes": 304,
    "tranches": [
     [
      1,
-     30,
-     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
+     31,
+     "Kopf und Hilfsfunktionen; KETTE_HEBEL: Texte und Ziel-View je Kettenglied 2–7 (Glied 6 ohne View, 6/7 ohne Messquelle) — reine Anzeige-Konstanten. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     31,
-     90,
+     32,
+     91,
      "ketteZiele: aus ketteBerechnen-Ergebnis je Glied Ist/Soll/Offen/Verlust/Delta in Stunden; Anzeige-Garde: Glied mit 0 h hinter Glied mit Stunden wird nicht_erfasst statt 0 % (nur alte Messung); Engpass, Lücke, ohneVerlust berechnet; pure Funktion ohne Schreiben."
     ],
     [
-     91,
-     154,
+     92,
+     155,
      "ABLAUF_SOLL_START=90 (Ausgangswert des Servers); trendAus (4 gegen 4 Wochen), besterHebel (Frist-Variante mit größtem Rejeu-Gewinn), ablaufZiele (Soll: Leitung > Detail > 90, sortiert nach Gap), ruhigText, gesamtziel (Kette oder Ablauf-Quote) — reine Rechenlogik."
     ],
     [
-     155,
-     230,
-     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix."
+     156,
+     231,
+     "ersatzVergleich und fristVergleich (vorher/nachher der Simulation); naechsteStufe spiegelt Server-Regeln zwilling_autonomie_verlauf (Stufe 3: ≥10 Läufe ≤10 % korrigiert; 4: ≥30, ≤5 %, kein Fehler); Stufe ≥4 → 'Stufe 5 kommt später' (Stufe 5 in dieser Anzeige nie erreichbar); stufenVerteilung; uebersicht der Matrix. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     231,
-     301,
-     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein."
+     232,
+     304,
+     "Berliner Datum/Uhr-Formatierer, VERLAUF_ARTEN (frist/soll/autonomie/szenario), verlaufZiel (Glied/Modell/Schritt lesbar), verlaufWert, verlaufGruppen (Chronologie nach Tag), kwVon — Anzeige der Regler-Historie, schreibt nichts. · Nachgelesen 18.12 (Diff seit e44a3b6e0c): C8 17.12 C4 — verlaufWert nennt die gespeicherte Einheit (sollEinheitText). Rein. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -626,7 +626,7 @@
     [
      1,
      23,
-     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -706,22 +706,22 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/PersonalZwilling.jsx": {
-   "lignes": 121,
+   "lignes": 122,
    "tranches": [
     [
      1,
      56,
-     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Kopf Personal (Personalakte-Views und Stammdaten, Schalter modul_verhalten); Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planEinsaetze flacht Schichten ab; naechsteWoche; ANSICHT-Tabelle; personalView fällt auf dokumente zurück. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
      105,
-     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
-     121,
-     "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige."
+     122,
+     "StammInnen/StammZwilling: stammBefund aus Stammdaten, Plan, Qualis, Dokumenten und Funktionen — Anzeige. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -836,7 +836,7 @@
     [
      1,
      34,
-     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      35,
@@ -846,7 +846,7 @@
     [
      81,
      131,
-     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,7 +906,7 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/appZwilling.js": {
-   "lignes": 327,
+   "lignes": 335,
    "tranches": [
     [
      1,
@@ -920,17 +920,17 @@
     ],
     [
      122,
-     163,
-     "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen."
+     171,
+     "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     164,
-     252,
+     172,
+     260,
      "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     253,
-     327,
+     261,
+     335,
      "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1086,12 +1086,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js": {
-   "lignes": 55,
+   "lignes": 70,
    "tranches": [
     [
      1,
-     55,
-     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     70,
+     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1211,7 +1211,7 @@
     [
      169,
      226,
-     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      227,

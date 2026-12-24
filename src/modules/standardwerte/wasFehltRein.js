@@ -39,11 +39,13 @@ export function wasFehlt(q = {}) {
     if (roh === undefined) return;   // la lecture court encore : la ligne vient ensuite
     if (roh === null) dazu(key, name, "ungelesen", "nicht gelesen", wirkung, [hin(view, text)]); else fn(roh);
   };
+  // S2 24.12. : `sd: null` = Stammdaten non lues ; leurs lignes disent « nicht gelesen », jamais « 6 von 6 ohne Adresse »
+  const ausStamm = (key, name, wirkung, view, text, fn) => (q.sd === null ? dazu(key, name, "ungelesen", "nicht gelesen", wirkung, [hin(view, text)]) : fn());
   const viele = (n, von, was) => `${n} von ${von} ${was}`;
 
-  const tel = !leer(sd.chefTel);
-  dazu("chefTel", "Telefon der Geschäftsführung", tel ? "ok" : "fehlt", tel ? "eingetragen" : "leer",
-    "Ohne Nummer fehlt bei den Mitarbeitern der Knopf „Geschäftsführung anrufen“, und die Berichte öffnen WhatsApp ohne Empfänger.", tel ? [] : [{ art: "telefon" }]);
+  const tel = !leer(sd.chefTel), telWozu = "Ohne Nummer fehlt bei den Mitarbeitern der Knopf „Geschäftsführung anrufen“, und die Berichte öffnen WhatsApp ohne Empfänger.";
+  if (q.sd === null) dazu("chefTel", "Telefon der Geschäftsführung", "ungelesen", "nicht gelesen", telWozu);
+  else dazu("chefTel", "Telefon der Geschäftsführung", tel ? "ok" : "fehlt", tel ? "eingetragen" : "leer", telWozu, tel ? [] : [{ art: "telefon" }]);
 
   mitQuelle(q.regeln, "bett", "Unterkunft: ab welcher Strecke", "Liegt die Schwelle zu hoch, schlägt die App nie ein Bett vor.", "unterkunft", "Unterkunft öffnen", (r) => {
     const km = Number(r.kandidatAbKm), min = Number(r.kandidatAbMinuten), und = r.kandidatVerknuepfung === "und", S = BETT_STANDARD;
@@ -86,10 +88,12 @@ export function wasFehlt(q = {}) {
       "Ohne eigenen Wert rechnet die App für jedes Auto und jeden Bus gleich.", n ? [hin("fzliste", "Fahrzeugliste öffnen")] : [], "8 l für ein Auto, 12 l für einen Bus, je 100 km", null, fz.filter((x) => !plus(x.verbrauch)).map(nenne));
     zaehlen("tuev", "TÜV-Termine der Fahrzeuge", fz, (x) => leer(x.tuevBis), "ohne TÜV-Termin", "Ohne Datum warnt die App nicht vor dem Ablauf und sperrt das Fahrzeug nicht.", "fzliste", "Fahrzeugliste öffnen");
   });
-  if (!plus(sd.preis)) dazu("liter", "Preis je Liter Kraftstoff", "fehlt", "leer", "Das Tankgeld lässt sich nicht berechnen.", [hin("fuel", "Kraftstoff öffnen")]);
+  ausStamm("liter", "Preis je Liter Kraftstoff", "Das Tankgeld lässt sich nicht berechnen.", "fuel", "Kraftstoff öffnen", () => {
+    if (!plus(sd.preis)) dazu("liter", "Preis je Liter Kraftstoff", "fehlt", "leer", "Das Tankgeld lässt sich nicht berechnen.", [hin("fuel", "Kraftstoff öffnen")]);
+  });
   const bud = plus(sd.fuelBudget);
-  dazu("fuelBudget", "Monatsbudget für Kraftstoff", bud ? "ok" : standardAn() ? "standard" : "fehlt", bud ? euro(sd.fuelBudget) : "leer", "Ohne Budget zeigt die App nicht, ob ein Monat zu teuer wird.",
-    bud ? [] : [hin("fuel", "Kraftstoff öffnen")], "Durchschnitt der letzten drei Monate, plus 10 %");
+  ausStamm("fuelBudget", "Monatsbudget für Kraftstoff", "Ohne Budget zeigt die App nicht, ob ein Monat zu teuer wird.", "fuel", "Kraftstoff öffnen", () => dazu("fuelBudget", "Monatsbudget für Kraftstoff", bud ? "ok" : standardAn() ? "standard" : "fehlt", bud ? euro(sd.fuelBudget) : "leer", "Ohne Budget zeigt die App nicht, ob ein Monat zu teuer wird.",
+    bud ? [] : [hin("fuel", "Kraftstoff öffnen")], "Durchschnitt der letzten drei Monate, plus 10 %"));
   mitQuelle(q.projekte, "pj", "Preise in den Projekten", "Budget der Projekte", "projekte", "Projekte öffnen", (p) => {
     const l = liste(p).filter((x) => x && !x.geloescht);
     zaehlen("pjPreis", "Projekte ohne Preise", l, (x) => !Object.values(x.preise || {}).some(plus), "ohne Preis", "Das verbrauchte Budget ist nicht messbar.", "projekte", "Projekte öffnen");
@@ -97,11 +101,12 @@ export function wasFehlt(q = {}) {
   });
   mitQuelle(q.posten, "posten", "Preise je Funktion", "Kosten und Erlös dieser Schichten sind nicht messbar.", "projekte", "Projekte öffnen", (v) =>
     stand("posten", "Preise je Funktion", v, "Schichten ab diesem Monat ohne Preis", "Kosten und Erlös dieser Schichten sind nicht messbar.", "projekte", "Projekte öffnen", "Durchschnitt der Preise im selben Projekt"));
-  if (q.orte) {
+  const adrWozu = "Ohne Adresse kennt die App die Strecke nicht: keine Fahrtkosten, keine Prüfung der Unterkunft.", startWozu = "Ohne Startpunkt kennt die App den Weg zur Baustelle nicht.";
+  if (q.orte) ausStamm("adressen", "Adressen der Baustellen", adrWozu, "#adressen", "Zu den Adressen", () => {
     const adr = sd.baustellenAdr || {};
-    zaehlen("adressen", "Adressen der Baustellen", liste(q.orte), (o) => leer(baustellenAdresse(adr, o)), "ohne Adresse", "Ohne Adresse kennt die App die Strecke nicht: keine Fahrtkosten, keine Prüfung der Unterkunft.", "#adressen", "Zu den Adressen");
-  }
-  zaehlen("startpunkt", "Startpunkt der Mitarbeiter", liste(sd.mitarbeiter).filter((m) => m && !m.archiviert && !m.austritt && !m.geloescht), (m) => leer(m.start), "ohne Startpunkt", "Ohne Startpunkt kennt die App den Weg zur Baustelle nicht.", "#mitarbeiter", "Zu den Mitarbeitern");
+    zaehlen("adressen", "Adressen der Baustellen", liste(q.orte), (o) => leer(baustellenAdresse(adr, o)), "ohne Adresse", adrWozu, "#adressen", "Zu den Adressen");
+  });
+  ausStamm("startpunkt", "Startpunkt der Mitarbeiter", startWozu, "#mitarbeiter", "Zu den Mitarbeitern", () => zaehlen("startpunkt", "Startpunkt der Mitarbeiter", liste(sd.mitarbeiter).filter((m) => m && !m.archiviert && !m.austritt && !m.geloescht), (m) => leer(m.start), "ohne Startpunkt", startWozu, "#mitarbeiter", "Zu den Mitarbeitern"));
   mitQuelle(q.mail, "mail", "LN-Versand per Mail", "Versand der Leistungsnachweise", "projekte", "Projekte öffnen", (m) => {
     const gut = liste(m.absender).filter((a) => a && a.aktiv !== false && a.testmail_status === "ok");
     dazu("mailAbsender", "Absender für Leistungsnachweise", gut.length > 1 ? "ok" : "fehlt", gut.length === 1 ? "nur eine geprüfte Adresse" : gut.length ? `${gut.length} geprüfte Adressen` : "keine geprüfte Adresse",

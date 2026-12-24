@@ -95,7 +95,7 @@ describe("SIM5 · KETTE — le rejeu d'un geste qui A porté (revue O4 ①, 36df
 
 describe("SIM5 · SOURCE — les cinq réserves de la revue O4 (36df90e8e)", () => {
   const handler = [
-    ["erfasse", "const erfasse = async (name, umfang, antwort, schichtKey) => {"],
+    ["erfasse", "const erfasse = async (name, umfang, antwort, schichtKey, maId) => {"],
     ["validiere", "const validiere = async (r) => {"],
     ["nimmZurueck", "const nimmZurueck = async (r) => {"],
   ];

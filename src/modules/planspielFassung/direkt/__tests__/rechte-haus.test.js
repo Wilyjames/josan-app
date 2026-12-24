@@ -14,6 +14,11 @@ describe('rechteHaus', () => {
     expect(await fuer('chefin', 'Letzter Durchgang des Motors', 'Zurückgezogene Erinnerungen')).toEqual([]); expect(await fuer('fuhrpark', 'Etwas Neues', 'Wochenplan', 'Postfach deiner Abteilung')).toEqual([])
     expect(['Verlauf des Motors'].filter(verdecktNeu({ profil: 'qm', ansichten: null }))).toEqual([])
   })
+  it('das Verbandbuch hat keinen eigenen Schirm: ohne Recht « nicht sichtbar », mit Recht eine Panne, und nur in dem Haus, das es liest', () => {
+    const f = (gesperrt, profil = 'qm') => verdecktNeu({ profil, ansichten: ['abweichungen'], worte: { unfaelle: 'Unfälle', schulungen: 'Schulungen' }, schirme: { unfaelle: null }, quellen: { qm: ['unfaelle', 'schulungen'], finanzen: [] }, gesperrt })
+    expect(f(['unfaelle'])('Unfälle', 'qm')).toBe(true); expect(f(['unfaelle'])('Unfälle: nicht gelesen')).toBe(true); expect(f([])('Unfälle', 'qm')).toBe(false)
+    expect(f(['unfaelle'])('Unfälle', 'finanzen')).toBe(false); expect(f(['unfaelle'])('Schulungen', 'qm')).toBe(false); expect(f(['unfaelle'])('Etwas Neues')).toBe(false); expect(f(['unfaelle'], 'chefin')('Unfälle', 'qm')).toBe(false)
+  })
   it('getrennt: die Panne bleibt « nicht gelesen », das Recht wird ein Satz', () => {
     expect(trennen(['A: nicht gelesen', 'B', 'C'], (t) => t !== 'C')).toEqual({ ng: ['C'], satz: 'A, B: für dein Profil nicht sichtbar.' }); expect(trennen(['C'], () => false)).toEqual({ ng: ['C'], satz: null })
   })

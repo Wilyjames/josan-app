@@ -24,3 +24,13 @@ export function readFromKarte() {
 
 /** Même contrat que backendFlag.schalterAn : vrai seulement si la carte dit « an ». */
 export function schalterAn(domain) { return readFromKarte()[domain] === "an"; }
+
+// MA-1 24.12.2026 — app rouverte SANS réseau : la carte n'est pas lue, toute clé y vaut AUS. Tank disait alors « eingereicht, wird geprüft »
+// pour une demande encore sur le téléphone. La dernière valeur lue au serveur (backendFlag.js, GEMERKTE_SCHALTER) répond, seulement sans carte.
+let gemerkt = null;
+export function gemerktLeserSetzen(fn) { gemerkt = typeof fn === "function" ? fn : null; }
+/** La valeur de la carte ; sans carte lue, celle que l'appareil a retenue ; sinon undefined. */
+export function schalterWertGemerkt(domain) {
+  const wert = readFromKarte()[domain]; if (wert !== undefined || !gemerkt) return wert;
+  try { return gemerkt(domain); } catch { return undefined; }
+}

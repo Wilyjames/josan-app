@@ -47,7 +47,7 @@
     [
      1,
      109,
-     "En-tête de doctrine puis outillage : melde() met notificationsRepository.sende en file de fond (l.69, délai 4 s), zieheZurueck() retire la cloche statistik-befund:<id> sous glocke:erledigt_raeumt (l.71) ; monatsTor (l.77) refuse les mois clos sauf sous statistik.befund_nach_abschluss ; befundAbschlussEmpfaenger (l.99) ajoute le porteur sous statistik:befund_abschluss_besitzer_1130."
+     "En-tête de doctrine puis outillage : melde() met notificationsRepository.sende en file de fond (l.69, délai 4 s), zieheZurueck() retire la cloche statistik-befund:<id> sous glocke:erledigt_raeumt (l.71) ; monatsTor (l.77) refuse les mois clos sauf sous statistik.befund_nach_abschluss ; befundAbschlussEmpfaenger (l.99) ajoute le porteur sous statistik:befund_abschluss_besitzer_1130. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      110,
@@ -142,7 +142,7 @@
     [
      1,
      100,
-     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Imports et utilitaires : kostenZuordnen (befehle.metier.js) l.26, statistikRepository/monatsWache l.37, DatevEinstellungen l.80 ; akteurName, zahl/kostenFormWerte/verteilungAnzeige (lecture du formulaire), tabSpeicher (sessionStorage). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -182,7 +182,7 @@
     [
      1241,
      1495,
-     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "Rendu de l'onglet Rentabilität : RechnungZeitraumVorschlag (l.1244), barre d'export, DatevEinstellungen avec darf (l.1273), bandeau Pauschal-Umlage, NachtragErloesStreifen, avertissements Lohn/Miete, tableau par Baustelle avec bouton Analysieren (l.1391), KundenAuswertung, seaux ohne Baustelle, erreur de dépôt Lohnkosten ; sortLabel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1496,
@@ -207,12 +207,12 @@
     [
      2059,
      2176,
-     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Routage StatistikBereich : periode mémorisée par periodeSchreiben en sessionStorage (l.2069), ctx avec setFin (prop App.jsx:5913), squelette/erreur de lecture ; statzuord = KostenInventar + ZuordnungTab, rentab = WirtschaftCockpit + RentabilitaetTab, statkosten = KostenTab, defizit = Wirtschaft + ErloesSchirm (ln) ; useFirmenKosten (calcul). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/statistik/components/Wirtschaft.jsx": {
-   "lignes": 762,
+   "lignes": 768,
    "tranches": [
     [
      1,
@@ -221,23 +221,23 @@
     ],
     [
      138,
-     306,
-     "WirtschaftInhalt : darf = darfSchreiben('kosten') l.149 ; Baustelle de départ lue en sessionStorage DEFIZIT_SEL (l.152), selEff seule autorité ; calcule erlösStufen, vergleichsReferenz, vollstaendigkeit, defizitUrteil, doppelVerdacht, beitragsRangliste, budgetAbweichung (lecture state:projekte l.245), séries et simulateur local (rechnen l.288, n'écrit rien) ; lecture des Befunde par befundRepository.liste (l.301). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
      307,
-     376,
-     "befundMonateZu (lecture state:abschluss) ; formulaire Befund local, vorschlagen (l.319) pré-remplit depuis un Beitrag (porteur verwaltung / lnb / einsatzleiter) ; anlegen (l.327) → befundRepository.befundAnlegen (l.344) avec vorherWert = gewinn de la ligne et mois de Berlin ; ruf (l.354) enveloppe les gestes avec refetch et toast. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "WirtschaftInhalt : darf = darfSchreiben('kosten') l.149 ; Baustelle de départ lue en sessionStorage DEFIZIT_SEL (l.152), selEff seule autorité ; calcule erlösStufen, vergleichsReferenz, vollstaendigkeit, defizitUrteil, doppelVerdacht, beitragsRangliste, budgetAbweichung (lecture state:projekte l.245), séries et simulateur local (rechnen l.288, n'écrit rien) ; lecture des Befunde par befundRepository.liste (l.301). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     308,
      377,
-     641,
-     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "befundMonateZu (lecture state:abschluss) ; formulaire Befund local, vorschlagen (l.319) pré-remplit depuis un Beitrag (porteur verwaltung / lnb / einsatzleiter) ; anlegen (l.327) → befundRepository.befundAnlegen (l.344) avec vorherWert = gewinn de la ligne et mois de Berlin ; ruf (l.354) enveloppe les gestes avec refetch et toast. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     642,
-     762,
-     "Bloc Befunde : formulaire (titre, Eigentümer, Frist, Nachweis, nature de la cause), bouton « Befund anlegen » (l.662, fermé si !darf ou faute) ; liste par Baustelle avec « Aufgabe anlegen » → aufgabeVerknuepfen (l.707), champ « Ergebnis nachher » + « Abschließen » → befundAbschliessen (l.734, grund automatique « Korrektur nachgewiesen: » + nachweis) et BefundRueckwege (l.740)."
+     378,
+     644,
+     "Rendu : en-tête collant (sélecteur de Baustelle, complétude, verdict), trois niveaux d'Erlös, « Wer trägt die Lücke » avec bouton « Als Befund » (l.461, ne fait que remplir le formulaire), référence comparable (choix du Nenner en mémoire), séries KW/Monat, budget du projet, simulateur « Szenario rechnen » (l.608, aucune écriture). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     645,
+     768,
+     "Bloc Befunde : formulaire (titre, Eigentümer, Frist, Nachweis, nature de la cause), bouton « Befund anlegen » (l.662, fermé si !darf ou faute) ; liste par Baustelle avec « Aufgabe anlegen » → aufgabeVerknuepfen (l.707), champ « Ergebnis nachher » + « Abschließen » → befundAbschliessen (l.734, grund automatique « Korrektur nachgewiesen: » + nachweis) et BefundRueckwege (l.740). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,7 +247,7 @@
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
@@ -262,7 +262,7 @@
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
@@ -272,7 +272,7 @@
     [
      657,
      866,
-     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Rendu du détail : Kostenstruktur vs médiane, niveaux d'Erlös, Ursachen, Entscheidungscenter : boutons → nächster Status (l.781), 📏 Wirkung erfassen (l.785), ✗ Ablehnen (l.786), ↩ Ablehnung aufheben (l.789), ✏ Messung korrigieren (l.792) sous darfEntscheiden ; ✏ Vorschlag korrigieren (l.796) sous darfVorschlagen ; formulaires de proposition/correction (Vorschlagen l.861). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      867,
@@ -312,17 +312,17 @@
    ]
   },
   "src/modules/statistik/finanzenKraftstoff.js": {
-   "lignes": 95,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     73,
-     "kraftstoffJeEinsatz(G, st) répartit le carburant payé (positions kategorie kraftstoff) sur les Einsätze du même chantier le même jour, sinon la même semaine sans changer de mois, sinon via la position-mère (quelleId), le reste dans ohneEinsatz ; l'estimation fuelBy ne parle que hors des mois réels (echteKraftstoffMonate). Pure, aucune écriture."
+     95,
+     "kraftstoffJeEinsatz(G, st) répartit le carburant payé (positions kategorie kraftstoff) sur les Einsätze du même chantier le même jour, sinon la même semaine sans changer de mois, sinon via la position-mère (quelleId), le reste dans ohneEinsatz ; l'estimation fuelBy ne parle que hors des mois réels (echteKraftstoffMonate). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     74,
-     95,
-     "imZeitraum (mois ou semaine du lundi) et ohneEinsatzEinbuchen ajoutent la ligne « Kraftstoff ohne Einsatz » à un agrégat en mémoire de la carte Finanzen ; calcul pur, aucune écriture."
+     96,
+     121,
+     "imZeitraum (mois ou semaine du lundi) et ohneEinsatzEinbuchen ajoutent la ligne « Kraftstoff ohne Einsatz » à un agrégat en mémoire de la carte Finanzen ; calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -806,8 +806,8 @@
    "id": "statistik.befundAnlegen",
    "titre_de": "Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:350",
-    "src/modules/statistik/components/Wirtschaft.jsx:673",
+    "src/modules/statistik/components/Wirtschaft.jsx:351",
+    "src/modules/statistik/components/Wirtschaft.jsx:678",
     "src/modules/statistik/befunde.js:127",
     "src/modules/statistik/befunde.js:172"
    ],
@@ -817,7 +817,7 @@
      "cible": "state:statistik_befunde (befunde[] + nouveau, status offen)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:641)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befunde und Aufgaben (src/modules/statistik/components/Wirtschaft.jsx:644)",
    "bouton": "Befund anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -857,7 +857,7 @@
    "id": "statistik.befundAufgabeVerknuepfen",
    "titre_de": "Aufgabe zum Befund anlegen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:718",
+    "src/modules/statistik/components/Wirtschaft.jsx:724",
     "src/modules/statistik/befunde.js:284",
     "src/modules/statistik/befunde.js:301",
     "src/modules/statistik/befunde.js:314"
@@ -872,7 +872,7 @@
      "cible": "state:statistik_befunde (status in_arbeit, aufgabeId)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:716)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:722)",
    "bouton": "Aufgabe anlegen",
    "declencheur": "clic",
    "suivants": [
@@ -905,7 +905,7 @@
    "id": "statistik.befundAbschliessen",
    "titre_de": "Befund mit Vorher/Nachher abschließen",
    "appels": [
-    "src/modules/statistik/components/Wirtschaft.jsx:745",
+    "src/modules/statistik/components/Wirtschaft.jsx:751",
     "src/modules/statistik/befunde.js:217",
     "src/modules/statistik/befunde.js:237"
    ],
@@ -915,7 +915,7 @@
      "cible": "state:statistik_befunde (status abgeschlossen, nachherWert, wirkung)"
     }
    ],
-   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:738)",
+   "ecran": "StatistikBereich › defizit › Wirtschaft › Befund (src/modules/statistik/components/Wirtschaft.jsx:744)",
    "bouton": "Abschließen",
    "declencheur": "clic",
    "suivants": [
@@ -2145,7 +2145,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:325)",
+      "daten": "beitragsRangliste et vorschlagen(b) (src/modules/statistik/components/Wirtschaft.jsx:326)",
       "schwelle": "Beitrag « bestätigt » (acte nommé) sur Baustelle en déficit, sans Befund ouvert identique ; une hypothèse reste proposée",
       "sichtbar": "cloche statistik_befund au porteur + Verlauf befund_angelegt",
       "zurueck": "befundZuruecknehmen src/modules/statistik/befunde.js:190"
@@ -2172,7 +2172,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:716)",
+      "daten": "Befund offen sans aufgabeId (src/modules/statistik/components/Wirtschaft.jsx:722)",
       "schwelle": "tout Befund offen non zurückgenommen reçoit sa tâche (idempotente par clientRequestId)",
       "sichtbar": "cloche wichtig au porteur (befunde.js:319)",
       "zurueck": "aufgabeTrennen src/modules/statistik/befunde.js:329"

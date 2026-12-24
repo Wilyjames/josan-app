@@ -616,6 +616,16 @@
     ]
    ]
   },
+  "src/modules/ln/abgelehnteTage.js": {
+   "lignes": 61,
+   "tranches": [
+    [
+     1,
+     61,
+     "Neuf, lu en entier le 24.12 : « Akzeptieren » d'une carte entière laisse dehors les jours encore refusés : refusé = ligne du jour refusée et aucun LN valable plus neuf ne couvre le jour ; la note abgelehnteTage du rec de la box dit les jours laissés ; sans note, comme avant ; pur, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/ln/abrechenbarGlocke.js": {
    "lignes": 86,
    "tranches": [
@@ -737,22 +747,22 @@
    ]
   },
   "src/modules/ln/boxDateien.js": {
-   "lignes": 35,
+   "lignes": 42,
    "tranches": [
     [
      1,
-     35,
-     "Neuf, lu en entier le 23.12 : clé ln:box_datei_zuerst_1223 : les fichiers que « Akzeptieren » d'une carte prendrait ; pur."
+     42,
+     "Neuf, lu en entier le 23.12 : clé ln:box_datei_zuerst_1223 : les fichiers que « Akzeptieren » d'une carte prendrait ; pur. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/components/BoxDateienKnopf.jsx": {
-   "lignes": 18,
+   "lignes": 20,
    "tranches": [
     [
      1,
-     18,
-     "Neuf, lu en entier le 23.12 : bouton qui ouvre le prochain fichier pas encore vu ; aucune écriture."
+     20,
+     "Neuf, lu en entier le 23.12 : bouton qui ouvre le prochain fichier pas encore vu ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -937,12 +947,12 @@
     [
      1,
      31,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
      31,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -952,22 +962,22 @@
     [
      1,
      300,
-     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "Deep-link de cloche lnZiel → onglet + fokusKey (S-082) ; klaerNachzuegler (fils ouverts d'une Schicht déjà complète) ; oeffnen marque le FICHIER lu (garde « ouvrir avant de juger ») ; akzeptieren : frage() « Nachweis akzeptieren? » puis lauf(mgmt.akzeptieren) ; ablehnenSenden : motif + note obligatoire → mgmt.ablehnen ; zuordnenSenden → mgmt.neuZuordnen ; schreibenSenden → mgmt.sakraAnschreiben ; boxManuellZuordnen, zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen ; lnUploadStart/onFilePicked → lnPapierMehrfachHochladen ou lnSelbstHochladen ; rendu : LnStrukturKopf ou LnKopf (onAnmahnen → mgmt.anmahnen, grisé sans lnSchreibTor), LnDateiVorschau, bannières « ohne LN » (cette semaine et autres), LnPlanLuecken, LnPruefPanel, bloc Zurückgemeldete LN. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Deep-link de cloche lnZiel → onglet + fokusKey (S-082) ; klaerNachzuegler (fils ouverts d'une Schicht déjà complète) ; oeffnen marque le FICHIER lu (garde « ouvrir avant de juger ») ; akzeptieren : frage() « Nachweis akzeptieren? » puis lauf(mgmt.akzeptieren) ; ablehnenSenden : motif + note obligatoire → mgmt.ablehnen ; zuordnenSenden → mgmt.neuZuordnen ; schreibenSenden → mgmt.sakraAnschreiben ; boxManuellZuordnen, zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen ; lnUploadStart/onFilePicked → lnPapierMehrfachHochladen ou lnSelbstHochladen ; rendu : LnStrukturKopf ou LnKopf (onAnmahnen → mgmt.anmahnen, grisé sans lnSchreibTor), LnDateiVorschau, bannières « ohne LN » (cette semaine et autres), LnPlanLuecken, LnPruefPanel, bloc Zurückgemeldete LN. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
      900,
-     "Suite du rendu : MaAnfragen, KPI, SucheKopf, LnBereiche ou LnStrukturReiter, bandeau d'onglets (ar, zeitraum, offen, praesenz, rechnung, tankbelege, lnw, postfach, kanal, qualitaet, dateien, verlauf, dossier, klassisch), bouton « Fehlende anmahnen » (l.657) ; LnZentrale avec BoxCard/EintragCard ; LnStrukturSicht ; file des boxes ; PflichtListe + LnwTab (darfSchreiben dateien) ; LnPostfach ; file par jour + Klärungen tardives ; Präsenz (PraesenzKontrolle + Zeiterfassung sicht ln) ; Rechnung : RechnungsausgangImport (module lohn, sous ln:offenbach_signal_1208 — paie, non ouvert), NachtraegeAbrechenbar, RechnungAbgleich, ErloesSchirm ; TankbelegZuordnung ; Sakra-Kanal renvoyé vers Team ; Sakra-Qualität ; Dateien. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Suite du rendu : MaAnfragen, KPI, SucheKopf, LnBereiche ou LnStrukturReiter, bandeau d'onglets (ar, zeitraum, offen, praesenz, rechnung, tankbelege, lnw, postfach, kanal, qualitaet, dateien, verlauf, dossier, klassisch), bouton « Fehlende anmahnen » (l.657) ; LnZentrale avec BoxCard/EintragCard ; LnStrukturSicht ; file des boxes ; PflichtListe + LnwTab (darfSchreiben dateien) ; LnPostfach ; file par jour + Klärungen tardives ; Präsenz (PraesenzKontrolle + Zeiterfassung sicht ln) ; Rechnung : RechnungsausgangImport (module lohn, sous ln:offenbach_signal_1208 — paie, non ouvert), NachtraegeAbrechenbar, RechnungAbgleich, ErloesSchirm ; TankbelegZuordnung ; Sakra-Kanal renvoyé vers Team ; Sakra-Qualität ; Dateien. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
      1100,
-     "Papierkorb des Nachweise (mgmt.dateiWiederherstellen), Tankbelege (supprimer/restaurer la pièce, grisé sans lnSchreibTor), Verlauf « wer hat was getan » (verlaufMeta, motifs, relances groupées), onglets dossier/klassisch rendus tels quels, DokumentWaehler pour la pièce jointe de Klärung et pour « LN aus dem Datencenter » (mgmt.lnAusDatencenter) ; début de TankbelegZuordnung : trois modes (manuell, zeitraum, anr), start() reprend la période stockée (S154-5), senden → mgmt.tankbelegZuordnen / tankbelegZeitraumZuordnen / tankbelegAnrZuordnen."
+     "Papierkorb des Nachweise (mgmt.dateiWiederherstellen), Tankbelege (supprimer/restaurer la pièce, grisé sans lnSchreibTor), Verlauf « wer hat was getan » (verlaufMeta, motifs, relances groupées), onglets dossier/klassisch rendus tels quels, DokumentWaehler pour la pièce jointe de Klärung et pour « LN aus dem Datencenter » (mgmt.lnAusDatencenter) ; début de TankbelegZuordnung : trois modes (manuell, zeitraum, anr), start() reprend la période stockée (S154-5), senden → mgmt.tankbelegZuordnen / tankbelegZeitraumZuordnen / tankbelegAnrZuordnen. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1101,
@@ -1012,7 +1022,7 @@
     [
      1,
      300,
-     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -1022,7 +1032,7 @@
     [
      601,
      900,
-     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Ligne d'un dossier : signatures par zone, tâche et « Priorität ändern » (formulaire avec Grund) ; boutons Öffnen, Zuordnen, Freigeben (dokumentAblage.freigeben + zurUnterschriftMelden → cloche aux destinataires), Annehmen (LnPruefDialog si points ouverts, dokumentAblage.akzeptieren), Korrektur anfordern (dokumentAblage.korrekturAnfordern avec grundCode, liste de motifs réglable), Annahme zurücknehmen, Nummer ziehen (lnNummerZiehen), Archivieren (proposition seulement) ; formulaire de Zuordnung (Baustelle, von/bis, Vorlage, Grund) ; korrekturGrund déduit ; VorschlagListe (Übernehmen ne confirme rien) ; Referenz d'une pièce à cheval ; onglets et filtres. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -1037,12 +1047,12 @@
    ]
   },
   "src/modules/ln/components/LnProjektTafel.jsx": {
-   "lignes": 114,
+   "lignes": 143,
    "tranches": [
     [
      1,
-     114,
-     "Onglet « Projekte » du Postfach (ln:postfach_design_1212) : LN des projets Büro groupés par projet (Projekt-Nr, série, Kunde, sites, comptes par zustand) puis par KW, archivés repliés ; Reihen ouvre la carte complète du Postfach (detail). Lecture pure (projektGruppen, projektZustand)."
+     143,
+     "Onglet « Projekte » du Postfach (ln:postfach_design_1212) : LN des projets Büro groupés par projet (Projekt-Nr, série, Kunde, sites, comptes par zustand) puis par KW, archivés repliés ; Reihen ouvre la carte complète du Postfach (detail). Lecture pure (projektGruppen, projektZustand). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1087,12 +1097,12 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 224,
+   "lignes": 233,
    "tranches": [
     [
      1,
-     224,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     233,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1182,12 +1192,12 @@
    ]
   },
   "src/modules/ln/components/PflichtListe.jsx": {
-   "lignes": 109,
+   "lignes": 139,
    "tranches": [
     [
      1,
-     109,
-     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast."
+     139,
+     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1242,12 +1252,12 @@
    ]
   },
   "src/modules/ln/components/SakraLnSuivi.jsx": {
-   "lignes": 133,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     133,
-     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1447,42 +1457,47 @@
    ]
   },
   "src/modules/ln/hooks.js": {
-   "lignes": 1462,
+   "lignes": 1467,
    "tranches": [
     [
      1,
      300,
-     "Imports (dont maByName de src/lib/lohn.js, non ouvert — paie) ; useMaLnOffen et useSakraLn lisent state:ln (lnRepository.list l.52, l.61) ; einreichen du Mitarbeiter (nurPdfPruefen, saveFile, lnRepository.einreichen l.108, puis lnAnfrageGlockeNachUpload qui fait tomber la cloche « bitte hochladen ») et entfernen avec motif (l.125) ; useLnManagement lit verlauf, fuelreq, rechnungzuordnung, tankbelegzuordnung, lnanfrage, finanzen, erloeszuordnung (l.165-177) ; melde() envoie une cloche (l.155) ; setHaken/hakenZurueck écrivent le plan via updateWeek (week.blocks[bi].days[d].ln/re) ; notifySakra = cloche ln_akzeptiert à ma:<id> ; baueMitteilungen construit des Mitteilungen topic ln aux Sakras de l'équipe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Imports (dont maByName de src/lib/lohn.js, non ouvert — paie) ; useMaLnOffen et useSakraLn lisent state:ln (lnRepository.list l.52, l.61) ; einreichen du Mitarbeiter (nurPdfPruefen, saveFile, lnRepository.einreichen l.108, puis lnAnfrageGlockeNachUpload qui fait tomber la cloche « bitte hochladen ») et entfernen avec motif (l.125) ; useLnManagement lit verlauf, fuelreq, rechnungzuordnung, tankbelegzuordnung, lnanfrage, finanzen, erloeszuordnung (l.165-177) ; melde() envoie une cloche (l.155) ; setHaken/hakenZurueck écrivent le plan via updateWeek (week.blocks[bi].days[d].ln/re) ; notifySakra = cloche ln_akzeptiert à ma:<id> ; baueMitteilungen construit des Mitteilungen topic ln aux Sakras de l'équipe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     596,
-     "sendMitteilung écrit les Mitteilungen par setMsgs ; akzeptieren (porte managementRepository l.334, toast du refus, puis haken du plan sur le Zeitraum, cloche Sakra ln_akzeptiert, lnAbrechenbarMelden) ; akzeptanzZurueck (l.366) et entkoppeln (l.387) avec motif, rôle et matrice venus de l'écran, haken retiré (hakenVorher P062) ; ablehnen (l.406, cloches émises par le repository) ; neuZuordnen (l.429) ; boxAkzeptieren (l.467) et boxManuellZuordnen (l.497) posent le haken APRÈS la porte ; zeitraumAufAlleAnwenden (l.556, box recs des boxes entièrement couvertes, haken ensuite) ; boxZuordnungAufheben (l.591). Aucune lecture de niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     600,
+     "sendMitteilung écrit les Mitteilungen par setMsgs ; akzeptieren (porte managementRepository l.334, toast du refus, puis haken du plan sur le Zeitraum, cloche Sakra ln_akzeptiert, lnAbrechenbarMelden) ; akzeptanzZurueck (l.366) et entkoppeln (l.387) avec motif, rôle et matrice venus de l'écran, haken retiré (hakenVorher P062) ; ablehnen (l.406, cloches émises par le repository) ; neuZuordnen (l.429) ; boxAkzeptieren (l.467) et boxManuellZuordnen (l.497) posent le haken APRÈS la porte ; zeitraumAufAlleAnwenden (l.556, box recs des boxes entièrement couvertes, haken ensuite) ; boxZuordnungAufheben (l.591). Aucune lecture de niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     597,
-     896,
-     "dateiWiederherstellen (l.606) ; boxNeuZuordnen (l.623, plan après la porte) ; gleicheBaustellenZuordnen coche ln/re sur toutes les semaines (même nom + A-Nummer) ; gleicheBaustellenLnRec propage le MÊME rec aux boxes sœurs en un dépôt groupé lnHochladenMehrere (l.711) sans haken (S67) ; lnAnfordern (garde double-tap anfordernWache, lnAnfrageRepository.anfordern l.745 avec clientRequestId) ; lnAusDatencenter (lnHochladen l.770 puis erledigen l.786 « aus_datencenter ») ; lnSelbstHochladen (vorabUrteil, frage de remplacement d'un LN geprüft, PDF, lnHochladen l.805, alsErhalten l.815 sous lnPapierErhaltenDarf, erledigen l.827 « hochgeladen » = fermeture AUTOMATIQUE de la réclamation) ; alsErhalten (l.844) ; reSetzen garde darfSchreiben('ln') + lnMonatVerriegeltFuer puis plan + Verlauf re_gesetzt (l.869) ; sakraAnschreiben garde darfSchreiben('ln'), Mitteilungen + Verlauf (l.884) ; début d'anmahnen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     601,
+     601,
+     "sendMitteilung écrit les Mitteilungen par setMsgs ; akzeptieren (porte managementRepository l.334, toast du refus, puis haken du plan sur le Zeitraum, cloche Sakra ln_akzeptiert, lnAbrechenbarMelden) ; akzeptanzZurueck (l.366) et entkoppeln (l.387) avec motif, rôle et matrice venus de l'écran, haken retiré (hakenVorher P062) ; ablehnen (l.406, cloches émises par le repository) ; neuZuordnen (l.429) ; boxAkzeptieren (l.467) et boxManuellZuordnen (l.497) posent le haken APRÈS la porte ; zeitraumAufAlleAnwenden (l.556, box recs des boxes entièrement couvertes, haken ensuite) ; boxZuordnungAufheben (l.591). Aucune lecture de niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     897,
-     899,
+     602,
+     901,
+     "dateiWiederherstellen (l.606) ; boxNeuZuordnen (l.623, plan après la porte) ; gleicheBaustellenZuordnen coche ln/re sur toutes les semaines (même nom + A-Nummer) ; gleicheBaustellenLnRec propage le MÊME rec aux boxes sœurs en un dépôt groupé lnHochladenMehrere (l.711) sans haken (S67) ; lnAnfordern (garde double-tap anfordernWache, lnAnfrageRepository.anfordern l.745 avec clientRequestId) ; lnAusDatencenter (lnHochladen l.770 puis erledigen l.786 « aus_datencenter ») ; lnSelbstHochladen (vorabUrteil, frage de remplacement d'un LN geprüft, PDF, lnHochladen l.805, alsErhalten l.815 sous lnPapierErhaltenDarf, erledigen l.827 « hochgeladen » = fermeture AUTOMATIQUE de la réclamation) ; alsErhalten (l.844) ; reSetzen garde darfSchreiben('ln') + lnMonatVerriegeltFuer puis plan + Verlauf re_gesetzt (l.869) ; sakraAnschreiben garde darfSchreiben('ln'), Mitteilungen + Verlauf (l.884) ; début d'anmahnen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     902,
+     904,
      "dateiWiederherstellen (l.606) ; boxNeuZuordnen (l.623, plan après la porte) ; gleicheBaustellenZuordnen coche ln/re sur toutes les semaines (même nom + A-Nummer) ; gleicheBaustellenLnRec propage le MÊME rec aux boxes sœurs en un dépôt groupé lnHochladenMehrere (l.711) sans haken (S67) ; lnAnfordern (garde double-tap anfordernWache, lnAnfrageRepository.anfordern l.745 avec clientRequestId) ; lnAusDatencenter (lnHochladen l.770 puis erledigen l.786 « aus_datencenter ») ; lnSelbstHochladen (vorabUrteil, frage de remplacement d'un LN geprüft, PDF, lnHochladen l.805, alsErhalten l.815 sous lnPapierErhaltenDarf, erledigen l.827 « hochgeladen » = fermeture AUTOMATIQUE de la réclamation) ; alsErhalten (l.844) ; reSetzen garde darfSchreiben('ln') + lnMonatVerriegeltFuer puis plan + Verlauf re_gesetzt (l.869) ; sakraAnschreiben garde darfSchreiben('ln'), Mitteilungen + Verlauf (l.884) ; début d'anmahnen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     900,
-     1199,
+     905,
+     1204,
      "anmahnen : Mitteilungen groupées aux Sakras des LN manquants, confirmation anmahnenFreigegeben (clé ln:anmahnen_bestaetigen_1122), une écriture setMsgs + Verlauf sammel (l.914) ; dateiLoeschen (l.925, motif) ; tankbelegDateiLoeschen (frage avec Grund, l.947) / Wiederherstellen (l.953) ; tankbelegZuordnen (l.959) ; tankbelegAufheben (frage + Grund, l.993) ; tankbelegZuordnungFreigeben (l.1015) / Verwerfen (Grund, l.1032) — le Vorschlag automatique attend le geste humain ; tankbelegZeitraumZuordnen et tankbelegAnrZuordnen (tankbelegMehrfachZuordnen l.1046, l.1065) ; Rechnung : rechnungBestaetigen et rechnungReNachsetzen via rechnungZuordnenMitPlan (rechnungInsPlan.js, hors lot), rechnungVorschlagAblehnen (vorabUrteil ln/ablehnen, frage Grund, rechnungRepository.ablehnen l.1169), Wiederherstellen (l.1179), rechnungManuellZuordnen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1200,
      1205,
+     1210,
      "anmahnen : Mitteilungen groupées aux Sakras des LN manquants, confirmation anmahnenFreigegeben (clé ln:anmahnen_bestaetigen_1122), une écriture setMsgs + Verlauf sammel (l.914) ; dateiLoeschen (l.925, motif) ; tankbelegDateiLoeschen (frage avec Grund, l.947) / Wiederherstellen (l.953) ; tankbelegZuordnen (l.959) ; tankbelegAufheben (frage + Grund, l.993) ; tankbelegZuordnungFreigeben (l.1015) / Verwerfen (Grund, l.1032) — le Vorschlag automatique attend le geste humain ; tankbelegZeitraumZuordnen et tankbelegAnrZuordnen (tankbelegMehrfachZuordnen l.1046, l.1065) ; Rechnung : rechnungBestaetigen et rechnungReNachsetzen via rechnungZuordnenMitPlan (rechnungInsPlan.js, hors lot), rechnungVorschlagAblehnen (vorabUrteil ln/ablehnen, frage Grund, rechnungRepository.ablehnen l.1169), Wiederherstellen (l.1179), rechnungManuellZuordnen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1206,
-     1462,
-     "rechnungAufheben (vorabUrteil dateien/aufheben, frage Grund, rechnungRepository.aufheben l.1226, plan par rechnungImPlanSetzen, Zahlungseingang retiré dit) ; rechnungZeitraumZuordnen et rechnungAnrZuordnen (rechnungRepository.zeitraumZuordnen l.1248, l.1289, les Kästen sans LN accepté exclus sous ln:audit_fix_1208, puis rechnr/RE au plan) ; objet rendu du hook ; bandKontextSetzen('ln','ln_fehlt') expose au Zwilling la box et la porte « anfordern » (clé zwilling:band_handeln_1213 AUS : rien ne la lit) ; useSakraKanal (lecture l.1362, broadcast sakra_kanal, senden l.1402, pinnen l.1407, zuruecknehmen l.1409, alsGelesen l.1413) ; lnPapierMehrfachFuer (dépôt de plusieurs LN papier par période, lnPapierMehrfachAblegen + marque au plan). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     1211,
+     1467,
+     "rechnungAufheben (vorabUrteil dateien/aufheben, frage Grund, rechnungRepository.aufheben l.1226, plan par rechnungImPlanSetzen, Zahlungseingang retiré dit) ; rechnungZeitraumZuordnen et rechnungAnrZuordnen (rechnungRepository.zeitraumZuordnen l.1248, l.1289, les Kästen sans LN accepté exclus sous ln:audit_fix_1208, puis rechnr/RE au plan) ; objet rendu du hook ; bandKontextSetzen('ln','ln_fehlt') expose au Zwilling la box et la porte « anfordern » (clé zwilling:band_handeln_1213 AUS : rien ne la lit) ; useSakraKanal (lecture l.1362, broadcast sakra_kanal, senden l.1402, pinnen l.1407, zuruecknehmen l.1409, alsGelesen l.1413) ; lnPapierMehrfachFuer (dépôt de plusieurs LN papier par période, lnPapierMehrfachAblegen + marque au plan). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1687,17 +1702,17 @@
    ]
   },
   "src/modules/ln/lnLage1223.js": {
-   "lignes": 69,
+   "lignes": 72,
    "tranches": [
     [
      1,
-     69,
-     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     72,
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
-     69,
-     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     72,
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1707,7 +1722,7 @@
     [
      1,
      85,
-     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1772,12 +1787,12 @@
    ]
   },
   "src/modules/ln/lnProjektPostfach.js": {
-   "lignes": 137,
+   "lignes": 139,
    "tranches": [
     [
      1,
-     137,
-     "LN de projets Büro à part (même clé) : projektKaesten (Kästen appartenant à un projet Büro via gehoertZuProjekt), istProjektLn, projektTeilen (lecture sans eux + comptes refaits ; abschlussDeck garde tout), PROJEKT_ZUSTAND (vorbereitet → buero → freigegeben → versendet → unterschrieben → akzeptiert) et projektZustand, projektGruppen par projet et KW. Lu, jamais écrit : une machine d'états lisible par le jumeau (unterschrieben = à prüfen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     139,
+     "LN de projets Büro à part (même clé) : projektKaesten (Kästen appartenant à un projet Büro via gehoertZuProjekt), istProjektLn, projektTeilen (lecture sans eux + comptes refaits ; abschlussDeck garde tout), PROJEKT_ZUSTAND (vorbereitet → buero → freigegeben → versendet → unterschrieben → akzeptiert) et projektZustand, projektGruppen par projet et KW. Lu, jamais écrit : une machine d'états lisible par le jumeau (unterschrieben = à prüfen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1797,7 +1812,7 @@
     [
      1,
      272,
-     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Nouvelle structure LN sous ln:struktur_1203 (AUS) : cinq zones (Zu prüfen, Fehlend, Abrechnung, Woche, Archiv), correspondance des onglets d'hier (segAn, SEG_ZONE), kopfZahlen (pruefen, fehlend, abrechnung, woche), zuPruefenFile dédoublonnée par fichier/box/id (cartes eingereicht ou « Entscheidung fehlt », envois de MA de la semaine, Eingang du Postfach), nachBaustelle, ausDateien/ohneDateien, kopfSchritt (prochain pas : pruefen puis fehlend), erledigtWerWann, tankbelegeTeilen (offen / vorschlaege machine non libérés / erledigt). Pur : c'est la FILE que le jumeau pourrait lire comme événement « à décider ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1887,12 +1902,12 @@
    ]
   },
   "src/modules/ln/management.js": {
-   "lignes": 1145,
+   "lignes": 1149,
    "tranches": [
     [
      1,
      300,
-     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "Logique pure du LN-Management (imports statusWirkung/isSakraFn/maByName de src/lib/lohn.js et weekEinsaetze de src/lib/woche.js : paie, non ouverts) : ABLEHNUNG_GRUENDE (7 motifs) et grundLabel, parseAnsprechpartner, rangOf, lnManagementListe (un jour par Baustellen-Tag : rec propre ou couvrant, box confirmée plus récente que le rec l'emporte sauf refus, LN dérivé du plan 516, verdachtFalschZugeordnet si la Baustelle du rec diffère, needsLn/needsRe, nachweisPflichtig = tout sauf Storniert), dateienVonEintrag, ungeleseneDateien (décider exige d'avoir ouvert toutes les pièces). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -1902,56 +1917,71 @@
     [
      302,
      601,
-     "entscheidungGesperrt, sakraZiele (tous les Sakras/BÜP, sinon toute l'équipe), arbeitsliste, pruefliste, mgmtBilanz (zuPruefen, ohneLn, ohneRe, komplett), eskalierteLn (refus ≥ seuil sur tout state:ln, lu par le radar de la Koordination), boxKey, boxStatus (refus plus récent gagne, croix sans pièce acceptée = zu prüfen sous ln:planx_zu_pruefen_1130, LN dérivé), lnBaustellenboxen (Vorschlag de Zeitraum = span des jours zählend, équipe, Ansprechpartner, needsLn/needsRe, bestaetigt), boxenArbeitsliste, wochenTage, hakenTageZurueck. Pur : ce sont les DÉTECTEURS (eingereicht, ohne LN, ohne RE, Eskalation) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "entscheidungGesperrt, sakraZiele (tous les Sakras/BÜP, sinon toute l'équipe), arbeitsliste, pruefliste, mgmtBilanz (zuPruefen, ohneLn, ohneRe, komplett), eskalierteLn (refus ≥ seuil sur tout state:ln, lu par le radar de la Koordination), boxKey, boxStatus (refus plus récent gagne, croix sans pièce acceptée = zu prüfen sous ln:planx_zu_pruefen_1130, LN dérivé), lnBaustellenboxen (Vorschlag de Zeitraum = span des jours zählend, équipe, Ansprechpartner, needsLn/needsRe, bestaetigt), boxenArbeitsliste, wochenTage, hakenTageZurueck. Pur : ce sont les DÉTECTEURS (eingereicht, ohne LN, ohne RE, Eskalation) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      602,
-     901,
+     605,
+     "entscheidungGesperrt, sakraZiele (tous les Sakras/BÜP, sinon toute l'équipe), arbeitsliste, pruefliste, mgmtBilanz (zuPruefen, ohneLn, ohneRe, komplett), eskalierteLn (refus ≥ seuil sur tout state:ln, lu par le radar de la Koordination), boxKey, boxStatus (refus plus récent gagne, croix sans pièce acceptée = zu prüfen sous ln:planx_zu_pruefen_1130, LN dérivé), lnBaustellenboxen (Vorschlag de Zeitraum = span des jours zählend, équipe, Ansprechpartner, needsLn/needsRe, bestaetigt), boxenArbeitsliste, wochenTage, hakenTageZurueck. Pur : ce sont les DÉTECTEURS (eingereicht, ohne LN, ohne RE, Eskalation) que le jumeau peut lire. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     606,
+     905,
      "tageImZeitraum, reTageDesBlocks (jours couverts par une facture, n°93), boxenImZeitraum, anrDerBoxen, boxenNachAnr, kaestenDerWoche (cibles des Tankbelege), kaestenImZeitraum, anrDerKaesten, kaestenNachAnr, tankbelegZiele, boxenBilanz, reZuordnungZiele, sakraQualitaet (taux de refus et de livraison par Sakra, base de la note de fiabilité, même liste que les écrans). Aucune écriture."
     ],
     [
-     902,
-     1145,
+     906,
+     1149,
      "tankbelegDateien (Belege avec fichier hors corbeille, Zuordnung, vorschlagOffen = proposition machine non libérée via istZuordnungFreigegeben du Kraftstoff, startAbweichung), tankbelegeProKasten, VERLAUF_LABEL/verlaufMeta (libellés allemands de chaque aktion ln), boxenGleicherBaustelle (même nom ET même A-Nummer, toutes semaines, période ISO), boxenNachWoche, verantwortlicheDerBox (destinataires de la réclamation, traegtLn), neuesteZuerst, hakenTageAkzeptanz. Pur, aucun signal."
     ]
    ]
   },
   "src/modules/ln/managementRepository.js": {
-   "lignes": 1701,
+   "lignes": 1715,
    "tranches": [
     [
      1,
      300,
-     "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     302,
+     309,
+     "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     310,
+     311,
      "En-tête : recs v1 de state:ln + event_log, haken du plan laissé au hook ; logEreignis wrapper domaine ln (l.69) ; schonSo (idempotence double clic) et inzwischenEntschieden (P062-1 : décision prise dans un autre onglet arrête le geste) ; setRec (sSet l.103 + miroir spiegleLnRec sous dualSchreiben l.119) ; RPC P4 ln_pruefen / ln_zuordnung_bestaetigen / ln_zuordnung_manuell (l.140, 152, 159) jamais appelées car tablesAktiv() rend false (l.59-61) ; lnEntscheider lit SCHREIB_BEREICHE.ln ; lnMonatVerriegelt via abschlussRepository.istGeschlossen (l.205, lecture) ; lnLohnMonatFuer note le Lohnmonat clos (lnMonatSperre.js, Lohn — non suivi) ; lnAblehnungEskalieren : cloches ln_abgelehnt_eskalation à dispo:einsatzleiter et dispo:projektmanager (l.290, id stable), début de l'entrée Koordination. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     303,
-     602,
+     312,
+     611,
      "Fin de lnAblehnungEskalieren : koordinationRepository.todoSpeichern (l.301) pose une PROPOSITION auto_vorschlag ln-abgelehnt:<key> pour l'einsatzleiter ; akzeptieren (schonSo, inzwischenEntschieden, pièce remplacée entre-temps refusée, rec geprueft + hakenVorher, Verlauf ln_akzeptiert l.344, lnGlockenAus + lnAbgelehntEintragSchliessen en tâche de fond) ; akzeptanzZuruecknehmen (rôle lnEntscheider, motif, rec rendu hochgeladen, Verlauf l.401, cloche ln_akzeptanz_zurueck à ma:<id> l.408) ; entkoppeln (Verlauf l.466, cloche ln_entkoppelt l.474 sans reproche) ; ablehnen (motif obligatoire, compteur max(écran, magasin)+1, Verlauf l.546, cloche ln_abgelehnt à ma:<id> l.579, escalade kritisch dispo:teamleiter dès 2 refus l.592 = LN_ESKALATION_SCHWELLE)."
     ],
     [
-     603,
-     902,
-     "ablehnen appelle lnAblehnungEskalieren dès le 1er refus ; neuZuordnen (deux mois notés, refus si un Nachweis est au jour cible, pièce refusée du jour cible mise à la corbeille, sSet l.659 avec entfernen, Verlauf l.660) ; boxAkzeptieren (box rec vorschlag bestaetigt, Verlauf l.689) ; boxManuellZuordnen (sous ln.box_manuell_nur_ln torWache('ln'), Verlauf l.714) ; zeitraumAlleZuordnen (box recs en une passe sSet l.743, Verlauf ln_zeitraum_alle / ln_anr_zugeordnet l.745) ; boxZuordnungAufheben (rôle + motif, bestaetigt=false, zuordnungZurueck, Verlauf l.790) ; boxNeuZuordnen (refus sans box rec, sSet l.840, Verlauf l.841) ; début de lnHochladen. Aucune cloche sur les gestes de Zeitraum."
+     612,
+     911,
+     "ablehnen appelle lnAblehnungEskalieren dès le 1er refus ; neuZuordnen (deux mois notés, refus si un Nachweis est au jour cible, pièce refusée du jour cible mise à la corbeille, sSet l.659 avec entfernen, Verlauf l.660) ; boxAkzeptieren (box rec vorschlag bestaetigt, Verlauf l.689) ; boxManuellZuordnen (sous ln.box_manuell_nur_ln torWache('ln'), Verlauf l.714) ; zeitraumAlleZuordnen (box recs en une passe sSet l.743, Verlauf ln_zeitraum_alle / ln_anr_zugeordnet l.745) ; boxZuordnungAufheben (rôle + motif, bestaetigt=false, zuordnungZurueck, Verlauf l.790) ; boxNeuZuordnen (refus sans box rec, sSet l.840, Verlauf l.841) ; début de lnHochladen. Aucune cloche sur les gestes de Zeitraum. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     903,
-     1202,
+     912,
+     916,
+     "ablehnen appelle lnAblehnungEskalieren dès le 1er refus ; neuZuordnen (deux mois notés, refus si un Nachweis est au jour cible, pièce refusée du jour cible mise à la corbeille, sSet l.659 avec entfernen, Verlauf l.660) ; boxAkzeptieren (box rec vorschlag bestaetigt, Verlauf l.689) ; boxManuellZuordnen (sous ln.box_manuell_nur_ln torWache('ln'), Verlauf l.714) ; zeitraumAlleZuordnen (box recs en une passe sSet l.743, Verlauf ln_zeitraum_alle / ln_anr_zugeordnet l.745) ; boxZuordnungAufheben (rôle + motif, bestaetigt=false, zuordnungZurueck, Verlauf l.790) ; boxNeuZuordnen (refus sans box rec, sSet l.840, Verlauf l.841) ; début de lnHochladen. Aucune cloche sur les gestes de Zeitraum. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     917,
+     1216,
      "Fin de lnHochladen (rec quelle ln_manager, corbeille de l'ancienne pièce, refus de remplacer un LN geprüft sans confirmation, Verlauf ln_hochgeladen l.913) ; alsErhalten (rec whatsapp, Verlauf l.935, cloches retirées) ; dateiLoeschen (motif obligatoire, pièce à la corbeille, Verlauf datei_geloescht l.992) ; dateiWiederherstellen (Verlauf l.1019) ; tankbelegDateiLoeschen dans la file state:fuelreq (sSeriell l.1089, sSet l.1094, Verlauf l.1098) ; tankbelegDateiWiederherstellen (l.1109) ; tankbelegZuordnungFreigeben : mois clos (tankbelegMonatsTor), statut freigegeben, Verlauf l.1133, cloche tankbeleg_zuordnung_freigegeben à dispo:kraftstoff l.1142 sauf ohneGlocke (appel du Geld-Autopilot niveau ≥ 4, kraftstoff/geldAutopilotLauf1214.js:94) ; Verwerfen (motif, Verlauf l.1167) ; tankbelegZuordnen (remplacement tracé)."
     ],
     [
-     1203,
-     1502,
+     1217,
+     1516,
      "Fin de tankbelegZuordnen (Verlauf tankbeleg_zugeordnet avec vorher/nachher/ersetzt l.1213) ; tankbelegMehrfachZuordnen par Zeitraum ou A-Nummer (Verlauf l.1244) ; tankbelegAufheben (motif, Verlauf l.1265) ; façade sérialisée sur state:ln avec torWache('ln', je : dateien pour lnHochladen/boxManuellZuordnen/dateiLoeschen/tankbelegAufheben/tankbelegDateiLoeschen/tankbelegMehrfachZuordnen, tankbeleg_zuordnung pour tankbelegZuordnen) (l.1294-1297) ; seed de démo (imports src/lib/woche.js et src/lib/lohn.js non ouverts — paie) : sSet state:ln l.1397, aperçus file: l.1421, l.1430, Tankbelege l.1446, l.1460, l.1473, Verlauf de démo."
     ],
     [
-     1503,
-     1701,
+     1517,
+     1715,
      "Fin du seed Verlauf (sSet l.1509) ; zuordnungAendern : lecture-écriture de state:tankbelegzuordnung dans sa propre file (sSeriell l.1530, sSet l.1538) avec freigabeZielFehler du Kraftstoff ; bloc R3.5.1 L-B1 (Lohnmonat clos noté, jamais refusé) ; lnHochladenMehrere : propagation groupée aux boxes sœurs (une lecture, sSet l.1651, miroir l.1652, Verlauf par box l.1654, refus nommés dans uebersprungen) sous torWache dateien ; lnArtSetzen (clé ln:vorbereitet_nur_auf_wunsch, lnPapierDarf, rec <tag>|<bi>|lnart sSet l.1686, Verlauf ln_art_gewaehlt l.1687) ; zurueckHaengen. Aucune lecture de niveau d'autonomie dans tout le fichier."
     ]
    ]
@@ -2007,12 +2037,12 @@
    ]
   },
   "src/modules/ln/pflichtListe.js": {
-   "lignes": 131,
+   "lignes": 165,
    "tranches": [
     [
      1,
-     131,
-     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible)."
+     165,
+     "HF15/HF16 (17.11) : liste pure des pièces « zu ergänzen » groupées par Kasten avec la nature de chaque Pflicht ouverte (pflichtArt : lnwTyp, sakra, auftraggeber, anr, akte, eigentum, ausfall, funktion, sonst) et le geste qui la ferme (GESTEN, ziel kunde|plan|dokument). Schalter ln:pflicht_liste et ln:pflicht_liste_typ (AUS par défaut) lus par schalterAn. kundenTypSetzen est une porte pure qui rend de nouvelles stammdaten via kundeSetzen (lib/kunden.js) : l'écriture réelle est chez l'appelant. Aucun appel d'écriture, aucun événement détecté seul : c'est une lecture d'état exploitable par un jumeau (kundenOhneTyp = déclencheur possible). · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2112,12 +2142,12 @@
    ]
   },
   "src/modules/ln/postfachKarte.jsx": {
-   "lignes": 47,
+   "lignes": 50,
    "tranches": [
     [
      1,
-     47,
-     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu."
+     50,
+     "Présentation seule (M13 04.12) de la carte du Postfach : LAGE_ROT/LAGE_AMBER, kernLage choisit la situation la plus pressante, aktZeile montre le premier bouton actif, garde visible le geste « ln-postfach.zuordnen » (hotfix) et replie les autres derrière « … ». Aucune écriture, aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2396,6 +2426,16 @@
     ]
    ]
   },
+  "src/modules/ln/useVorbereitetZahl.js": {
+   "lignes": 15,
+   "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 24.12 : le nombre de la pastille « Vorbereitete LN der Projekte », par la même coupe et la même règle que l'onglet ; pas lu = null, jamais 0 ; aucune écriture."
+    ]
+   ]
+  },
   "src/modules/ln/vorabUrteil.js": {
    "lignes": 11,
    "tranches": [
@@ -2557,7 +2597,7 @@
     [
      1,
      300,
-     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas)."
+     "Backend kv sur state:notation ; notenMonateFrei (verrou mois clos via abschlussRepository.istGeschlossen l.79) ; identifiants de cloche MELDUNG_BITTE/ISSUE/ANTWORT ; bitteUmStellungnahme envoie la cloche stellungnahme_offen à ma:<id> (l.122) ; zieheMeldungenZurueck retire bitte+issue (l.142) ; spure = logEreignis domaene notation (l.165) ; regelnSpeichern écrit regeln (l.236) + Verlauf bewertungsregeln_geaendert, regelnZuruecksetzen motif obligatoire (l.254) ; bewertungHinzufuegen idempotent par id/clientRequestId écrit bewertungEreignisse (l.294). Aucune garde de rôle dans ces méthodes kv (la porte torWache est plus bas). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -2572,7 +2612,7 @@
     [
      901,
      1200,
-     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu."
+     "schuldEntscheiden : garde nommé + motif (schuldEntscheidungFehler), idempotence du second tap, malus verursacherEreignis si verschuldet, verrou mois, sSet l.950, Verlauf schuldfrage_entschieden, retrait bitte + cloche stellungnahme_entschieden à ma:<id> (l.990) ou, au retour à offen, retrait de l issue (l.1008) et nouvelle bitte ; bewertungLoeschen (rôle darfNoteKorrigieren, motif, mois clos l.1047, sSet l.1050) ; stellungnahmeLoeschen (motif, verrou, sSet l.1092, retrait de toutes les cloches l.1100) ; maSperre refuse le compte mitarbeiter ; façade sérialisée seriellesRepository avec torWache(\"notation\") sauf cascades bewertungZuruecknehmen/Einmalig/puenktlichkeitBuchen/Stornieren (l.1177-1179). Seed démo commence. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1201,
@@ -2637,7 +2677,7 @@
     [
      1,
      149,
-     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Logique pure de l'Alarm-Zentrale du Nachtrag-Tracker (clé read_from projekte:nachtrag_tracker) : Handlung à 5 issues (l.52-58), ntInPruefung, blocs par Los via trackerStand ou modellStand (schalter NACHTRAG_MODELL), Handlungsbedarf top 3 + 1re RE offen ; lvAlarmeTracker (l.146-176) fabrique les MELDUNGEN de cloche (préfixe LV_ALARM_PRAEFIX, étages jetzt/jetzt-erschoepft/laeuft/prognose, priorités kritisch/wichtig/info) pour LV_ALARM_EMPFAENGER — c'est la DÉTECTION de l'événement « position/budget en alarme », envoyée par LvWaechter. N'écrit rien, ne lit aucun niveau d'autonomie. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2697,7 +2737,7 @@
     [
      603,
      902,
-     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      903,
@@ -2777,16 +2817,16 @@
    ]
   },
   "src/modules/projekte/components/KontrolleVorbereiten.jsx": {
-   "lignes": 562,
+   "lignes": 563,
    "tranches": [
     [
      1,
-     281,
-     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     282,
+     "Préparation du Kontrollbogen (portée Schicht/Besuch). l.146-196 : SUIVI AUTOMATIQUE — quand le Bogen vivant couvre la portée et que le plan a changé (nachfuehrEntscheid NACHZIEHEN), l'effet appelle seul onVorbereiten(..., nachfuehrung:true) = dokumentAblage.nachfuehren de l'hôte (trace Verlauf), une fois par contenu, marque libérée sur refus/échec ; coupé quand la clé dokument:nachfuehren_auf_kommando est AN (l.147). vorbereiten() manuel (toast « Kontrollbogen vorbereitet »), herunterladen, freigabeTat. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     282,
-     562,
+     283,
+     563,
      "QM-Freigabe de la Vorlage : freigeben (frage, confirmation) et zurueckziehen (motif obligatoire) → onFreigeben/onFreigabeZurueckziehen de l'hôte ; rendu du conflit de version, portée, jours, liste des manques avant le clic, Bogen déjà préparé (dit, pas bloqué), boutons Vorbereiten/Herunterladen, KontrolleErfassung et DokumentAnsicht (versions, envoi, signature). Écritures toutes chez l'hôte PhaseCSchirme ; aucune lecture de niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -2852,12 +2892,12 @@
    ]
   },
   "src/modules/projekte/components/MehrleistungMelden.jsx": {
-   "lignes": 120,
+   "lignes": 121,
    "tranches": [
     [
      1,
-     120,
-     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag."
+     121,
+     "« Mehrleistung melden » dans le Kasten du plan (clé projekte:nachtrag_terrain_1208, droit darfNachweisTerrain) : formulaire Datum/Menge/Einheit/Beschreibung/Fotos, clientRequestId par geste ; senden → fotosAblegen (upload) puis nachtragTerrainRepository.mehrleistungMelden (l.73, hors extracteur) ; message « der Projektmanager wurde benachrichtigt ». Liste des Mehrleistungen du Einsatz avec NachtragTerrainKarte (Nachweis, bestätigen). Événement de terrain → Ablauf Nachtrag. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2897,12 +2937,12 @@
    ]
   },
   "src/modules/projekte/components/NachtragTerrainKarte.jsx": {
-   "lignes": 83,
+   "lignes": 84,
    "tranches": [
     [
      1,
-     83,
-     "Deux pas du terrain sur un Nachtrag (clé projekte:nachtrag_terrain_1208, droit nachtrag_nachweis ou nachtrag) : « Mehrleistung bestätigen » (nachtragTerrainRepository.mehrleistungBestaetigen l.41, seulement pour un NT issu d'une Mehrleistung, clientRequestId ml:) et « LN / Nachweis beifügen » (upload saveFile l.47 puis nachtragNachweisErgaenzen l.53, « Keine Änderung » si rien de neuf). Écritures hors extracteur."
+     84,
+     "Deux pas du terrain sur un Nachtrag (clé projekte:nachtrag_terrain_1208, droit nachtrag_nachweis ou nachtrag) : « Mehrleistung bestätigen » (nachtragTerrainRepository.mehrleistungBestaetigen l.41, seulement pour un NT issu d'une Mehrleistung, clientRequestId ml:) et « LN / Nachweis beifügen » (upload saveFile l.47 puis nachtragNachweisErgaenzen l.53, « Keine Änderung » si rien de neuf). Écritures hors extracteur. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2952,7 +2992,7 @@
     [
      1,
      200,
-     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Wochenbericht par Baustelle et KW (défaut : semaine écoulée) : droits dokuRechte (projekte|nachtrag|plan|baustellen.write), lectures projektDokuRepository.lesen (l.85), state:hinweise, state:ln, Bautagebuch eintraegeFuerDoku ; dokuInhalt calculé au clic « Dokumentation erzeugen » ; speichern (l.106-117) → projektDokuRepository.speichern (l.110, nouvelle fassung si « Neu erstellen », ersetzt + grund) ; unterschreiben (l.118-125) → projektDokuRepository.unterschreiben (l.122, gèle la fassung, heure posée par le serveur) ; PDF/Drucken local. Le texte dit « montags nach dem Versand des LN » : une Frist hebdomadaire que rien ne déclenche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
@@ -2972,12 +3012,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektLnModus.jsx": {
-   "lignes": 94,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     94,
-     "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln)."
+     96,
+     "Réglage LN d'un projet (clé ln:projekt_buero_1203) par la Leitung (sonder.vollzugriff, darf de l'appelant ; serveur trg_18d) : ln_modus (Standard / infrago_buero), unterschrift_vor_freigabe, et ProjektLnBuchstabe (lettre A–Z unique, proposée par buchstabeVorschlag, refus 23505 dit sous ln:audit_fix_1208). Écrit par setzen = sollSetzen de ProjekteBereich (projekteRepository.aendern). Le réglage de projet change le circuit LN (lot ln). · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2992,12 +3032,12 @@
    ]
   },
   "src/modules/projekte/components/ProjektStammdaten.jsx": {
-   "lignes": 29,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     29,
-     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste."
+     32,
+     "Neuf, lu en entier le 23.12 : corrige titre, client, numéros d'un projet ; n'envoie que les champs changés ; refusé, la saisie reste. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3017,7 +3057,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -3032,27 +3072,27 @@
     [
      451,
      580,
-     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Formulaire « Neues Projekt » (Titel, Kunde, Projekt-Nr., A-Nummern, Share-ID, SAP, von, bis, Budget ; ProjektVorlageNotiz du jumeau Q6) → anlegen ; liste des projets (tri, filtre Kunde, PjpListe premium) avec budgetStand par ligne, Nachträge offen, Soll/Ist/Abweichung. Vorschläge « Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch) » (l.574) : événement détecté (unbekannteNummern) que l'homme doit cliquer. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      581,
      709,
-     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Baustellen-Register (Kunde → Projekt-Nr → A-Nr, recherche) en lecture ; Preiskatalog je Kunde : katalogSetzen au blur (l.655, droit projekte). Montage LnVersandSchirm (onglet LN-Versand) et ProjektDokuModul. Étage 2 (un projet) : en-tête, PDF, Löschen (l.682 est un COMMENTAIRE citant loeschen()), Archivieren, faits du projet (Kunde, pnr, Share-ID, SAP, A-Nr, Zeitraum). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      710,
      860,
-     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      861,
      1010,
-     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Zeitraum von/bis, grille Soll/Preis/Ist-Korrektur par fonction (ou SollLvMatrix sous clé), Material Soll — tout par sollSetzen (aendern l.280) au blur si changé ; ProjektLnModus (darf=istAdmin). VERLAUF par KW/Monat/Jahr avec lien Postfach. NACHTRAG-KANDIDATEN (hors modèle) : nachtragErkennen (Mehrstunden, Verlängerung, Personen, Kundenänderungen) en constats « gemessen/Hinweis » puis liste kandidaten avec Begründung — « Die Maschine erkennt, der Mensch entscheidet » : la règle de détection existe, l'erfassen attend le clic. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3082,7 +3122,7 @@
     [
      1,
      82,
-     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Onglet Alarm-Zentrale du Tracker en lecture : blocs par Los, Handlungsbedarf (top 3 + RE offen) calculé par alarmZentrale ; les seuls boutons sont onAktion « beantragen » / « nachfassen » qui ouvrent le NT-Antrag ou rappellent l'échéance — aucun geste écrit ici, le « nachfassen » ne pousse rien vers le client. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3127,7 +3167,7 @@
     [
      153,
      270,
-     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : tableau des LN avec bouton « Korrigieren » (l.217), panneau de correction (l.236-260) avec confirmation « Ja, entfernen » et rappel « Die Änderung steht im Verlauf des Projekts » ; sous rechnungBezahltAn « Bezahlt am » est lu de la Zuordnung (rechnreg) et non saisi : le paiement n'est saisi qu'une fois. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3252,7 +3292,7 @@
     [
      1,
      39,
-     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3302,7 +3342,7 @@
     [
      1,
      201,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3677,12 +3717,12 @@
     [
      1,
      200,
-     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Modèle Nachtrag 1203 (projekte:nachtrag_modell_1203 ET projekt.nachtragModell) PUR en centimes : statuts Entwurf/Beantragt/Genehmigt/Abgelehnt/Storniert, n° NT-<Los>-NNN (D10), modellParameter dont nachfassenTage = projet, sinon Frist du Regler q1FristWirkt(« relance », « nachtrag », 14) (l.79, zwilling:q1_konzept_1213) — un réglage réellement lu, mais seulement pour marquer « überfällig/nachfassen » à l'écran ; modellRegister (prix figé dès Beantragt, alterTage, ueberfaellig) ; preiseFixFuer ; modellLn (statuts LN : leer, LN fehlt, doppelt, RE fehlt, bezahlt, RE offen) ; modellHandlung (JETZT / NACHFASSEN / EINPLANEN / BEOBACHTEN). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      201,
      403,
-     "modellLos : consommation (LN payés ou LN envoyés sous ln_stand_massgeblich_1211), Reichweite, erschöpft am, NT-Vorschlag = max(seuil ziel, besoin prévisionnel) (D7) — la quantité qu'une règle autonome pourrait demander ; KPI du Los (überfällig = Beantragt > nachfassenTage) ; handlungsbedarf ; modellMonate (courbe) ; nachtragModell/modellStand (pont trackerDaten, Frist du projet q1Portee l.364) ; modellSchritte (pas offerts ; genehmigt/abgelehnt = entscheiden GF) ; ntAntragZuNachtrag (Nachtrag écrit par nachtragErfassen). Import de fristenWirken en bas (l.403). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "modellLos : consommation (LN payés ou LN envoyés sous ln_stand_massgeblich_1211), Reichweite, erschöpft am, NT-Vorschlag = max(seuil ziel, besoin prévisionnel) (D7) — la quantité qu'une règle autonome pourrait demander ; KPI du Los (überfällig = Beantragt > nachfassenTage) ; handlungsbedarf ; modellMonate (courbe) ; nachtragModell/modellStand (pont trackerDaten, Frist du projet q1Portee l.364) ; modellSchritte (pas offerts ; genehmigt/abgelehnt = entscheiden GF) ; ntAntragZuNachtrag (Nachtrag écrit par nachtragErfassen). Import de fristenWirken en bas (l.403). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3697,12 +3737,12 @@
    ]
   },
   "src/modules/projekte/nachtragNummer.js": {
-   "lignes": 33,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     33,
-     "Numéro d'un Nachtrag neuf demandé au serveur : nachtragNrVergeben → nummerZiehen({domaene:'nachtrag', bereich: projektId, boden, anfrage}) (RPC nummer_ziehen, 20261111107000, écriture du compteur — invisible pour l'extracteur) ; repli local naechsteNachtragNr si interrupteur AUS / hors ligne ; une anfrage UUID par geste pour le rejeu. Appelé par repository.nachtragErfassen."
+     48,
+     "Numéro d'un Nachtrag neuf demandé au serveur : nachtragNrVergeben → nummerZiehen({domaene:'nachtrag', bereich: projektId, boden, anfrage}) (RPC nummer_ziehen, 20261111107000, écriture du compteur — invisible pour l'extracteur) ; repli local naechsteNachtragNr si interrupteur AUS / hors ligne ; une anfrage UUID par geste pour le rejeu. Appelé par repository.nachtragErfassen. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3732,7 +3772,7 @@
     [
      1,
      153,
-     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "Les quatre portes du terrain, sous la clé (sinon TERRAIN_AUS) et torWache : mehrleistungMelden (l.46 : sSeriell/sSet state:mehrleistungen, dédoublonnage clientRequestId, Verlauf mehrleistung_gemeldet, cloche sendeAlle l.40 → dispo:projektmanager) ; mehrleistungUebernehmen (l.67 : droit nachtrag seul, statut uebernommen + nachtragId, refus si déjà relié à un autre Nachtrag, Verlauf, aucune cloche) ; nachtragNachweisErgaenzen (l.90 : union des Nachweise sur state:nachtraege, Verlauf nachtrag_nachweis_ergaenzt, aucune cloche) ; mehrleistungBestaetigen (l.115 : une fois, Verlauf + cloche mehrleistung_bestaetigt). Aucun niveau d'autonomie lu ; invalidation ['projekte']. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3752,7 +3792,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1784 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },
@@ -3867,12 +3907,12 @@
    ]
   },
   "src/modules/projekte/projektStammdaten.js": {
-   "lignes": 36,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     36,
-     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur."
+     39,
+     "Neuf, lu en entier le 23.12 : clé projekte:stammdaten_bearbeiten_1223 (AUS) ; le patch se pose sur le projet relu, une A-Nummer ajoutée entre-temps par un autre reste ; sans titre ni numéro : refusé ; pur. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3917,27 +3957,27 @@
    ]
   },
   "src/modules/projekte/repository.js": {
-   "lignes": 952,
+   "lignes": 966,
    "tranches": [
     [
      1,
      240,
-     "Repository Projekte, partie Akte : akteZaehlerSchreiben (l.101-109 : compteur AKTE monté au carnet state:dokumentationen dans la file de sa clé, jamais en recul) et aktenRegisterSchreiben (l.121 : entrées dans state:akten, retraits annoncés) ; aktenRepository.setzen (l.159 : droit projekte jugé sur le profil de SESSION, second clic sans écriture, Verlauf akten_register_gesetzt l.166) ; punktGeprueft (l.208 : droit checkliste_abzeichnen, heure et personne posées ICI, reprise sans effacer l'aller, idempotent, Verlauf checkliste_punkt_geprueft l.239, volontairement SANS cloche). Appelants : src/modules/phasec/PhaseCSchirme.jsx:293 et :519. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Repository Projekte, partie Akte : akteZaehlerSchreiben (l.101-109 : compteur AKTE monté au carnet state:dokumentationen dans la file de sa clé, jamais en recul) et aktenRegisterSchreiben (l.121 : entrées dans state:akten, retraits annoncés) ; aktenRepository.setzen (l.159 : droit projekte jugé sur le profil de SESSION, second clic sans écriture, Verlauf akten_register_gesetzt l.166) ; punktGeprueft (l.208 : droit checkliste_abzeichnen, heure et personne posées ICI, reprise sans effacer l'aller, idempotent, Verlauf checkliste_punkt_geprueft l.239, volontairement SANS cloche). Appelants : src/modules/phasec/PhaseCSchirme.jsx:293 et :519. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      241,
      500,
-     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487)."
+     "Fin de punktGeprueft (cache patché) ; konsolidieren (l.257 : droit akte, numéro AKTE tiré au serveur akteKonsolidierenMitServer, rien d'écrit si ambigu — l'écran demande, Verlauf l.268) ; destinataires NACHTRAG_EINGEREICHT (chefin, statistiker) et ABRECHENBAR (lnb, projektmanager) ; invalidiere (abschlussWecken) et melde (l.292, sende best-effort) ; dédoublonnage 10 s ; anlegen (l.328 : state:projekte, Verlauf projekt_angelegt l.363, puis n3Emittieren(neuer_auftrag) l.365 vers le jumeau) ; aendern (l.381 : patch fonction de l'état relu, refus prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400) ; loeschen (l.430 : motif obligatoire, Papierkorb annoncé l.451, Nachträge décidés archivés et non décidés retirés l.476, Verlauf l.479, retrait des cloches du Nachtrag sous projekte:nachtrag_glocken_1121 l.487). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,
-     764,
-     "Machbarkeit : varianteSpeichern (l.511, variante tracée dans le projet, Verlauf, aucune cloche à la GF), varianteAnnehmen (l.545 : droit nachtrag_entscheiden, Verlauf, cloche wichtig machbarkeit_angenommen à dispo:teamleiter « Wochenplan noch nicht geändert » l.570), varianteVerwerfen (l.582 : motif, angenommen seulement par la GF, retrait de la cloche l.610) ; katalogSetzen (l.618, state:kundenkataloge, rien si identique) ; nachtragErfassen (l.636 : n° serveur nachtragNrVergeben, dédoublonnage 10 s + clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche) ; nachtragStatus (l.690 : transitions nachtragUebergangFehler, GF pour genehmigt/abgelehnt, une cause = un Nachtrag vivant, Rechnungs-Nr. obligatoire à abgerechnet, prix figés à eingereicht, Menge genehmigt ; cloches eingereicht → chefin/statistiker, entschieden → projektmanager (+ auteur), abrechenbar → lnb/projektmanager ; retrait des cloches périmées sous projekte:nachtrag_glocken_1121 l.747) ; mitWache torWache projekte / nachtrag (l.758). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     765,
+     "Machbarkeit : varianteSpeichern (l.511, variante tracée dans le projet, Verlauf, aucune cloche à la GF), varianteAnnehmen (l.545 : droit nachtrag_entscheiden, Verlauf, cloche wichtig machbarkeit_angenommen à dispo:teamleiter « Wochenplan noch nicht geändert » l.570), varianteVerwerfen (l.582 : motif, angenommen seulement par la GF, retrait de la cloche l.610) ; katalogSetzen (l.618, state:kundenkataloge, rien si identique) ; nachtragErfassen (l.636 : n° serveur nachtragNrVergeben, dédoublonnage 10 s + clientRequestId, positions LV, Verlauf nachtrag_erfasst, AUCUNE cloche) ; nachtragStatus (l.690 : transitions nachtragUebergangFehler, GF pour genehmigt/abgelehnt, une cause = un Nachtrag vivant, Rechnungs-Nr. obligatoire à abgerechnet, prix figés à eingereicht, Menge genehmigt ; cloches eingereicht → chefin/statistiker, entschieden → projektmanager (+ auteur), abrechenbar → lnb/projektmanager ; retrait des cloches périmées sous projekte:nachtrag_glocken_1121 l.747) ; mitWache torWache projekte / nachtrag (l.758). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     765,
-     952,
-     "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     766,
+     966,
+     "Import de zeilenTuer (state:akten au KERN) ; nachtragAendern (l.787 : seulement erfasst/pruefung, diff au verlauf, Verlauf nachtrag_geaendert, porte nachtrag l.824) ; nachtragAbrechnen (l.836 : genehmigt → abgerechnet avec Rechnungs-Nr., sous le droit ln l.844 — appelé par l'écran LN) ; antragDatumFestschreiben (l.855 : date du 1er PDF figée une fois sous projekte:nachtrag_tracker, Verlauf, porte nachtrag l.875) ; nachtragZahlung (l.885 : encaissement sur abgerechnet seulement, projekte:nachtrag_zahlung, porte nachtrag l.906) ; nachtragNachweisSetzen (l.917 : différence relue nachweisDifferenz, Verlauf, porte nachtrag l.937) ; B3_GLOCKEN_SCHALTER ; import n3Emittieren en bas. Aucun niveau d'autonomie lu dans tout le fichier. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3977,7 +4017,7 @@
     [
      1,
      267,
-     "Calcul PUR du Nachtrag-Tracker T51 (le tableur du propriétaire) : trackerParameter (alarm 25 %, warn 40 %, ziel 50 %, MwSt 19 %, toleranzEur 1 €), statusVon (Erschöpft – NT / Alarm – NT beantragen / Achtung / OK), lnStatusProjekt (LN fehlt, ⚠ Doppelt sur tout le projet sauf projekte:rechnung_mehrere_ln_1204, RE fehlt, Bezahlt si date ≤ heute, RE offen), losTracker (positions : Menge NT = manuelle + registre genehmigt, ntVorschlag = ziel × gesamt − rest en alarme, Reichweite, erschöpft am, ntBedarf jusqu'à l'Ende ; neutralisé sous zwilling:verlauf_ehrlich_1213 avec < PROJEKT_MINDEST_LN LN), KPI du Los, kachelText, projektTracker (Cockpit), monatsUebersicht (≤ 36 mois). Le statut « Alarm – NT beantragen » est la condition qu'une règle autonome lirait ; aucune écriture, aucun niveau. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Calcul PUR du Nachtrag-Tracker T51 (le tableur du propriétaire) : trackerParameter (alarm 25 %, warn 40 %, ziel 50 %, MwSt 19 %, toleranzEur 1 €), statusVon (Erschöpft – NT / Alarm – NT beantragen / Achtung / OK), lnStatusProjekt (LN fehlt, ⚠ Doppelt sur tout le projet sauf projekte:rechnung_mehrere_ln_1204, RE fehlt, Bezahlt si date ≤ heute, RE offen), losTracker (positions : Menge NT = manuelle + registre genehmigt, ntVorschlag = ziel × gesamt − rest en alarme, Reichweite, erschöpft am, ntBedarf jusqu'à l'Ende ; neutralisé sous zwilling:verlauf_ehrlich_1213 avec < PROJEKT_MINDEST_LN LN), KPI du Los, kachelText, projektTracker (Cockpit), monatsUebersicht (≤ 36 mois). Le statut « Alarm – NT beantragen » est la condition qu'une règle autonome lirait ; aucune écriture, aucun niveau. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4492,12 +4532,12 @@
    ]
   },
   "src/modules/projektierung/components/BesetzungVorschlag.jsx": {
-   "lignes": 109,
+   "lignes": 111,
    "tranches": [
     [
      1,
-     109,
-     "Sous une Schicht en écart : fehlendePositionen, bouton « offene Positionen im Wochenplan anlegen » → positionenAnlegen puis updateWeek(weekTag, mutator) l.59 (lignes sans nom avec la fonction du jour) et logEreignis domaine plan aktion schicht_geaendert quelle projektierung l.61, toast ; gardé par darf (darfSchreiben plan) et date non passée ; « Besetzung vorschlagen » montre la proposition de wochenVorschlag (titre valable) sans écrire ; « Im Wochenplan besetzen » navigue au Kasten. Les noms ne se posent qu'au Wochenplan (setP)."
+     111,
+     "Sous une Schicht en écart : fehlendePositionen, bouton « offene Positionen im Wochenplan anlegen » → positionenAnlegen puis updateWeek(weekTag, mutator) l.59 (lignes sans nom avec la fonction du jour) et logEreignis domaine plan aktion schicht_geaendert quelle projektierung l.61, toast ; gardé par darf (darfSchreiben plan) et date non passée ; « Besetzung vorschlagen » montre la proposition de wochenVorschlag (titre valable) sans écrire ; « Im Wochenplan besetzen » navigue au Kasten. Les noms ne se posent qu'au Wochenplan (setP). · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4772,12 +4812,12 @@
    ]
   },
   "src/modules/projektierung/components/MaterialHausregeln.jsx": {
-   "lignes": 99,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     99,
-     "Hausvorgaben Material (jePosten, jeWarngeber, Reserve %, Reserve Stück, bleibtLiegen) mit Grenzen bedarfWertFehler; Entwurf lokal, speichern → onSpeichern(bedarf) = regelwerkSpeichern (Geste hausregelnAendern projektierung2), gesperrt ohne darfAendern; Toast als einziges Signal; offen-Zähler"
+     100,
+     "Hausvorgaben Material (jePosten, jeWarngeber, Reserve %, Reserve Stück, bleibtLiegen) mit Grenzen bedarfWertFehler; Entwurf lokal, speichern → onSpeichern(bedarf) = regelwerkSpeichern (Geste hausregelnAendern projektierung2), gesperrt ohne darfAendern; Toast als einziges Signal; offen-Zähler · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4812,47 +4852,52 @@
    ]
   },
   "src/modules/projektierung/components/PlanungAusSipla.jsx": {
-   "lignes": 164,
+   "lignes": 166,
    "tranches": [
     [
      1,
-     164,
-     "planKontrolle (Soll aus Plan, Verdikt je Schicht die den Plan nennt); anlegen: darf = updateWeek && darfSchreiben('plan',drole) :61, schichtAusPlan ohne Personal (Fehler bei Datum außerhalb Geltung/beispiel), updateWeek(r.weekTag,r.mutator) :67, logEreignis plan/kasten_angelegt quelle projektierung :71, Toast; SchichtenSerie hinter schichtenSerieAn; Vorgaben-Tabellen Personal/Material; keine Glocke an Dispo"
+     166,
+     "planKontrolle (Soll aus Plan, Verdikt je Schicht die den Plan nennt); anlegen: darf = updateWeek && darfSchreiben('plan',drole) :61, schichtAusPlan ohne Personal (Fehler bei Datum außerhalb Geltung/beispiel), updateWeek(r.weekTag,r.mutator) :67, logEreignis plan/kasten_angelegt quelle projektierung :71, Toast; SchichtenSerie hinter schichtenSerieAn; Vorgaben-Tabellen Personal/Material; keine Glocke an Dispo · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/components/ProjektierungBereich.jsx": {
-   "lignes": 909,
+   "lignes": 911,
    "tranches": [
     [
      1,
      300,
-     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     353,
+     302,
+     "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     303,
+     355,
      "En-tête et imports de l'écran Projektierung ; constantes REIHEN/REGEL_*/SPEICHER_SATZ ; BedarfKurz (lecture) ; montage : auflisten l.250/262, regelwerkLesen, laden l.270 sur saut ou dossier mémorisé ; setDossier l.285-297 enchaîne projektierungRepository.speichern l.290 (KV projektierung:dossier:<id> + index) avec rolle=drole, refus affiché (konflikt, keine_berechtigung). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     354,
-     653,
-     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     654,
+     356,
      655,
-     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      656,
-     672,
+     657,
      "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     673,
-     909,
-     "Navigation (BEREICHE, bande d'en-tête, Schritte), ErgebnisSeite, accueil sans dossier (dépôt PDF, saisie manuelle), DossierListe : onDuplizieren laden l.713 → Vorlage, onLoeschen loeschen l.716 avec grund+stand, onNeuAufbauen indexNeuAufbauen l.720 ; RegelwerkEditor onSpeichern regelwerkSpeichern l.729 / regelwerkZuruecksetzen l.734 ; MaterialHausregeln l.743 et KiHilfeEinstellung l.750 réécrivent state:projektierung_regelwerk ; garde écran seulement Boolean(akteur), le droit réel est torWache('plan') du repository ; Rechenregeln du dossier (setzen), SystemAbschnitt, Feste Absperrung, Weitere, Lageplan (zeichnungenSetzen → setDossier). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     658,
+     674,
+     "oeffnen (laden l.302 + lageplanHolen), lageplanSeiteBehalten/Entfernen (lageplanBehalten = upload fichier puis lageplanDateiSetzen → setDossier), setzen/angabenFertig/unterschrift/blattWert = mutations pures du dossier puis setDossier (donc speichern) ; dateiLesen lit le PDF dans le navigateur, laden l.405 de l'ancien dossier même numéro puis neueLesungUebernehmen/dossierAnlegen ; wochenplanSchreiben l.443 updateWeek par semaine ; pdfAblegen → blattAblegen (registre Dokumente) ; lagerMelden l.519 updateWeek pousse des lignes b.mat dans les blocs ; table des Projektierungsblätter ; carte zusatz des sous-écrans. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     675,
+     911,
+     "Navigation (BEREICHE, bande d'en-tête, Schritte), ErgebnisSeite, accueil sans dossier (dépôt PDF, saisie manuelle), DossierListe : onDuplizieren laden l.713 → Vorlage, onLoeschen loeschen l.716 avec grund+stand, onNeuAufbauen indexNeuAufbauen l.720 ; RegelwerkEditor onSpeichern regelwerkSpeichern l.729 / regelwerkZuruecksetzen l.734 ; MaterialHausregeln l.743 et KiHilfeEinstellung l.750 réécrivent state:projektierung_regelwerk ; garde écran seulement Boolean(akteur), le droit réel est torWache('plan') du repository ; Rechenregeln du dossier (setzen), SystemAbschnitt, Feste Absperrung, Weitere, Lageplan (zeichnungenSetzen → setDossier). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4897,22 +4942,22 @@
    ]
   },
   "src/modules/projektierung/components/SchichtProjektierung.jsx": {
-   "lignes": 264,
+   "lignes": 265,
    "tranches": [
     [
      1,
-     264,
-     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262."
+     265,
+     "Puce Projektierung dans le détail d'une Schicht (lecture de l'index via verbindungLaden, contrôle planKontrolle avec laden+regelwerkLesen l.62, lecture seule) et ProjektierungAnschluss invisible dans la coque : saut vers le module, abgleichStandSetzen (état mémoire), puis sentinelle de cloche l.243-246 : notificationsRepository.sendeAlle(meldungen) l.244 et raeumeAuf(praefix projektierung) l.245 via waechterTor ; destinataires = profils projektierungDarf (darfSchreiben plan) ; monté seulement si projektierungModulAn et projektierungDarf(drole) l.170/262. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/projektierung/components/SchichtenSerie.jsx": {
-   "lignes": 124,
+   "lignes": 126,
    "tranches": [
     [
      1,
-     124,
-     "Écran « Mehrere Schichten auf einmal anlegen » (Baustein 2, monté par PlanungAusSipla sous clé schichten_serie) : choix des jours du SiPla par KW, anlegen l.60-77 calcule serieAusPlan puis updateWeek(w.weekTag, mutator) l.66 par semaine (un Kasten sans personnel) et logEreignis plan/kasten_angelegt l.70 quelle=projektierung ; garde darf/beispiel l.57 (darf reçu de l'appelant). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     126,
+     "Écran « Mehrere Schichten auf einmal anlegen » (Baustein 2, monté par PlanungAusSipla sous clé schichten_serie) : choix des jours du SiPla par KW, anlegen l.60-77 calcule serieAusPlan puis updateWeek(w.weekTag, mutator) l.66 par semaine (un Kasten sans personnel) et logEreignis plan/kasten_angelegt l.70 quelle=projektierung ; garde darf/beispiel l.57 (darf reçu de l'appelant). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4997,12 +5042,12 @@
    ]
   },
   "src/modules/projektierung/components/WochenplanTafel.jsx": {
-   "lignes": 87,
+   "lignes": 82,
    "tranches": [
     [
      1,
-     87,
-     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     82,
+     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5387,12 +5432,12 @@
    ]
   },
   "src/modules/projektierung/hinweisTextKontrolle.js": {
-   "lignes": 197,
+   "lignes": 198,
    "tranches": [
     [
      1,
-     197,
-     "Phrases du contrôle Schicht ↔ SiPla (planKontrolle.js) : validité, Arbeitszeit 1.4, plan_abgelaufen / plan_laeuft_ab, dossier_nicht_geprueft_schicht_steht_an, schicht_lief_ohne_gepruefte_projektierung, rôles et qualifications (Nachweis abgelaufen), matériel, Betra/km/Gleis, geste « Schicht anlegen » (anlegen_kein_recht, anlegen_ok) ; kontrolleSatz, urteilWort. Ces codes sont les événements que la sentinelle de cloche reprend ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     198,
+     "Phrases du contrôle Schicht ↔ SiPla (planKontrolle.js) : validité, Arbeitszeit 1.4, plan_abgelaufen / plan_laeuft_ab, dossier_nicht_geprueft_schicht_steht_an, schicht_lief_ohne_gepruefte_projektierung, rôles et qualifications (Nachweis abgelaufen), matériel, Betra/km/Gleis, geste « Schicht anlegen » (anlegen_kein_recht, anlegen_ok) ; kontrolleSatz, urteilWort. Ces codes sont les événements que la sentinelle de cloche reprend ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5477,12 +5522,12 @@
    ]
   },
   "src/modules/projektierung/hinweisTextWochenplan.js": {
-   "lignes": 114,
+   "lignes": 115,
    "tranches": [
     [
      1,
-     114,
-     "Phrases de la liaison Wochenplan (validité, état du dossier, Betra/km/voie, Besetzung fehlt, qualification abgelaufen, tableau de bord, réponses d'écriture inzwischen_belegt) ; ROLLE_WORT, FELD_WORT, KLASSE_WORT, MARKE_WORT, DRINGLICHKEIT_WORT, AUFGABE_WORT, wochenplanWerte ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     115,
+     "Phrases de la liaison Wochenplan (validité, état du dossier, Betra/km/voie, Besetzung fehlt, qualification abgelaufen, tableau de bord, réponses d'écriture inzwischen_belegt) ; ROLLE_WORT, FELD_WORT, KLASSE_WORT, MARKE_WORT, DRINGLICHKEIT_WORT, AUFGABE_WORT, wochenplanWerte ; texte seul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -5887,12 +5932,12 @@
    ]
   },
   "src/modules/projektierung/planKontrolle.js": {
-   "lignes": 409,
+   "lignes": 410,
    "tranches": [
     [
      1,
      300,
-     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Contrôle d'une Schicht par le Sicherungsplan (pur) : thèmes gueltigkeit/arbeitszeit/zustand/personal/material/ort, lignes abweichung/hinweis/ok, OFFEN_CODES et VORBEHALT_CODES, materialGegenSchicht (Soll bedarf.js contre block.mat via artikelFuerPosition), personalZeilen (rôle, qualification échue = abweichung), verdict entspricht/abweichung/offen ; schichtKontrolle et planKontrolle. Aucune écriture : un verdict « abweichung » est un événement détectable que rien ne pousse en cloche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -5901,8 +5946,8 @@
     ],
     [
      315,
-     409,
-     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     410,
+     "Fin de planKontrolle (jours de Gültigkeit sans Schicht, aucune Schicht au Wochenplan), Sollvorgaben (heure 1.4 si univoque, lieu, Betra, personnel par rôle, matériel), sollvorgaben sans Wochenplan, detailWoche (semaine d'un seul Kasten pour SchichtDetail), materialAmTag. Calcul pur, aucun signal. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6062,12 +6107,12 @@
    ]
   },
   "src/modules/projektierung/schichtenSerie.js": {
-   "lignes": 113,
+   "lignes": 116,
    "tranches": [
     [
      1,
-     113,
-     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     116,
+     "Série de Schichten (pur, Baustein 2) : serieTage (fenêtre 1.4 ou Gültigkeit, jamais le passé, ≤ 62 jours, déjà belegt / semaine absente, présélection « täglich »), serieAusPlan refuse sans numéro, cas d'école, droit (darf), akteur ou jour, et rend par semaine un mutator kastenAusPlan que l'écran passe à updateWeek — l'écriture est le geste projektierung.schichtenSerieAnlegen (SchichtenSerie.jsx:66, lot projektierung2). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6357,7 +6402,7 @@
     [
      1,
      300,
-     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Liaison dossier ↔ Schichten (calcul pur): BINDUNG_PARAMETER (pruefFristTage 1, ablaufWarnTage 7, dringlichTage 1/3/7 — réglages de la maison, remplaçables par l'appelant), dringlichkeit, arbeitszeiten (1.4 lue en deux formes seulement), planOrt/schichtOrt, zustandAm (état relu dans la spur), schichtBefunde: validité jour/heure, heures, dossier non contrôlé quand la Schicht approche, Betra, km/voie/lieu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -6367,7 +6412,7 @@
     [
      305,
      542,
-     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "bindung (Schichten qui citent le plan, besetzungPruefen, uebernahme sans écrasement, plan_abgelaufen/plan_laeuft_ab), zaehlerVon, bindungPatch (bouton « In den Wochenplan übernehmen », remis à wochenplanPatch), tafel: tableau de bord Wochenplan → dossiers (aufgabe lesen/projektieren/pruefen/plan_erneuern, frist, neue_fassung, ohneSipla), wochenplanVon. Rien n'est écrit ni envoyé: les aufgaben ne sont poussées à personne. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7427,7 +7472,7 @@
     [
      1,
      23,
-     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7447,12 +7492,12 @@
     [
      1,
      300,
-     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      573,
-     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7567,12 +7612,12 @@
    ]
   },
   "src/modules/tagesbericht/components/WochenVorrat.jsx": {
-   "lignes": 174,
+   "lignes": 178,
    "tranches": [
     [
      1,
-     174,
-     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     178,
+     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8332,17 +8377,17 @@
    ]
   },
   "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
-   "lignes": 17,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     17,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1,
-     17,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8672,7 +8717,7 @@
     [
      1,
      270,
-     "« Was wäre, wenn? » complet (clé zwilling:was_waere_komplett_1204) : câblage en vigueur drahtKatalog (liens QE sous netz:draht_qe_1202), besetzungPruefer (étape bloquée sans titulaire ni Vertretung, ou qui attend la fin de l'absence), dauerQuelle (délai déclaré ou médiane netz_messung ≥ LERN_MIN_FAELLE), textes des cascades bloquées ; `kapazitaet` par fonction accepté « SANS écran : le lot T7 viendra » (l.18) — la Höchstlast n'est réglable nulle part ici. ereignisKomplett (fait + absence combinés). Pur, aucune écriture."
+     "« Was wäre, wenn? » complet (clé zwilling:was_waere_komplett_1204) : câblage en vigueur drahtKatalog (liens QE sous netz:draht_qe_1202), besetzungPruefer (étape bloquée sans titulaire ni Vertretung, ou qui attend la fin de l'absence), dauerQuelle (délai déclaré ou médiane netz_messung ≥ LERN_MIN_FAELLE), textes des cascades bloquées ; `kapazitaet` par fonction accepté « SANS écran : le lot T7 viendra » (l.18) — la Höchstlast n'est réglable nulle part ici. ereignisKomplett (fait + absence combinés). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      271,
@@ -8817,12 +8862,12 @@
     [
      1,
      131,
-     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen »."
+     "Lot L « Das Netz lernt » (clé zwilling:lernen_1203, Leitung via wasWaereDarf) : le jumeau PROPOSE, n'applique jamais ; seuils LERN_MIN_FAELLE 5, LERN_ANTEIL_MAX 80 %, ≤ 50 étapes mesurées ; ketteAusMessung (chaîne réelle Erinnerung 1 → Vertretung → Leitung depuis le retard médian, plafond 60 ; Lohn/Geld : Erinnerung seule) ; schrittSchutz (catalogue, fonction Lohn, mots paie/geld/plan prudents) ; fristVorschlaege (délai = médiane mesurée, étape Lohn/Geld marquée « nur Vorschlag »), chaque proposition devient un brouillon entwurfNeu quelle « lernen ». · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
      132,
      255,
-     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture."
+     "eskalationVorschlaege (étapes < 80 % dans le délai → paliers ou chaîne réelle sous zwilling:eskalation_1204), verschiebbareSchritte (étape de l'Einsatzleitung sans garde-fou → Sicherung / Fuhrpark par mot ou voisin, INDICE), lernSicht, textes. L'événement « étape souvent hors délai / goulot » est détecté ici, au rendu de la carte (netz_messung déjà lue), jamais en tâche de fond ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8837,7 +8882,7 @@
     [
      251,
      498,
-     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls."
+     "ketteFrei (escalade au-delà de l'Erinnerung seulement sur étape « frei », ni Lohn ni Geld), eskalationKomplett, ueberlastet, wandernKomplett (toutes fonctions surchargées), engpassVorschlaege (par goulot : Frist si médiane > délai, sinon autre porteur, sinon Vertretung de la fonction — brouillon entwurfNeu), lernSichtKomplett, entlastungKomplett (candidats de l'Entlastung jugés par le même juge), textes. Toujours des brouillons tendus au lot R : aucune écriture, aucun niveau ne les applique seuls. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

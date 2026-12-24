@@ -12,7 +12,7 @@
 // datalist, le côté Stammdaten est canonique — les comparer à l'octet près
 // laisserait passer un doublon pour un espace surnuméraire.
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean, gleicherName, euro } from "../../lib/format.js";
+import { clean, gleicherName, euro } from "../../lib/format.js"; import { istMeineZelle } from "../../lib/sakraMaIdRein.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.js"; import { deutscheFeiertage } from "../../lib/lohn.js";   // 11.11.2026 : X3 (Schicht de nuit) · P005-01 (fériés fédéraux par défaut)
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
@@ -778,7 +778,7 @@ export const TAUSCH_REFUS_TEXT = {
  *  `ref` : { block, pi, tag } — la case visée, sautée par la recherche.
  *  → le nom du chantier qui l'occupe déjà, sinon "".
  */
-export function schonEingeplantAmTag(week, ref, name) {
+export function schonEingeplantAmTag(week, ref, name, maId = "") {   // `maId` : deux personnes du même nom ne se prennent pas leurs Schichten (la case sans maId reste jugée au nom)
   const r = ref || {};
   const gesucht = clean(name);
   if (!gesucht) return "";
@@ -799,8 +799,8 @@ export function schonEingeplantAmTag(week, ref, name) {
       if (!zelle) continue;
       // `weekEinsaetze` : name = abgerechnet || gemeldet. La même règle ici,
       // sinon un homme décompté sous un autre nom passerait au travers.
-      const wer = clean(zelle.abgerechnet) || clean(zelle.gemeldet);
-      if (wer && gleicherName(wer, gesucht))
+      const wer = effektiveZelle(zelle);
+      if (wer.name && istMeineZelle(wer, maId, gesucht))
         return titel || (b.titles || []).find(Boolean) || "—";
     }
   }
@@ -842,7 +842,7 @@ export function tauschImPlan(week, ref, name, wer = null) {
   // 05.09.2026 · S03 — LE DOUBLON S'ARRÊTE AVANT L'ÉCRITURE, pas après.
   // Le verdict se prend sur un double du plan (App.jsx) : refuser ici, c'est
   // refuser sans avoir rien touché.
-  const schonWo = schonEingeplantAmTag(week, r, name);
+  const schonWo = schonEingeplantAmTag(week, r, name, wer && wer.maId);
   if (schonWo) return { ok: false, grund: TAUSCH_REFUS.doppelt,
     wer: clean(name), wo: schonWo };
   // Seul le NOM change de main. La fonction reste celle du poste, pas celle

@@ -36,7 +36,7 @@
     {
       "id": "abwesenheit.urlaubVerbuchen",
       "titre_de": "Genehmigten Urlaub vom Konto abziehen und Einsatz-Freigabe anfordern",
-      "appels": ["src/modules/abwesenheit/wirkung.js:91", "src/modules/abwesenheit/wirkung.js:105", "src/modules/abwesenheit/wirkung.js:301"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:91", "src/modules/abwesenheit/wirkung.js:105", "src/modules/abwesenheit/wirkung.js:309"],
       "ecrit": [{"art": "repository", "cible": "verwaltungRepository.urlaubVerbuchen"}, {"art": "repository", "cible": "verwaltungRepository.einsatzFreigabeAnfordern"}],
       "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:81)",
       "bouton": null,
@@ -53,7 +53,7 @@
     {
       "id": "abwesenheit.krankGenehmigtMelden",
       "titre_de": "Genehmigte Krankmeldung melden (Krank im Urlaub, betroffene Schichten)",
-      "appels": ["src/modules/abwesenheit/wirkung.js:303", "src/modules/abwesenheit/wirkung.js:304"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:311", "src/modules/abwesenheit/wirkung.js:312"],
       "ecrit": [{"art": "repository", "cible": "notificationsRepository.sende"}],
       "ecran": "keine (Folge von abwesenheitWirkung, src/modules/abwesenheit/wirkung.js:129 und :153)",
       "bouton": null,
@@ -71,7 +71,7 @@
     {
       "id": "abwesenheit.krankZurueckMelden",
       "titre_de": "Zurückgenommene Krankmeldung melden — wieder verfügbar",
-      "appels": ["src/modules/abwesenheit/wirkung.js:307"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:315"],
       "ecrit": [{"art": "repository", "cible": "notificationsRepository.sende"}],
       "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:170)",
       "bouton": null,
@@ -87,7 +87,7 @@
     {
       "id": "abwesenheit.urlaubZurueckbuchen",
       "titre_de": "Urlaubstage aufs Konto zurückbuchen (Storno / Ablehnung nach Genehmigung)",
-      "appels": ["src/modules/abwesenheit/wirkung.js:192", "src/modules/abwesenheit/wirkung.js:309"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:192", "src/modules/abwesenheit/wirkung.js:317"],
       "ecrit": [{"art": "repository", "cible": "verwaltungRepository.urlaubStornieren"}],
       "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:187)",
       "bouton": null,
@@ -103,9 +103,9 @@
     {
       "id": "abwesenheit.entscheidMaBenachrichtigen",
       "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
-      "appels": ["src/modules/abwesenheit/wirkung.js:269", "src/modules/abwesenheit/wirkung.js:325"],
+      "appels": ["src/modules/abwesenheit/wirkung.js:277", "src/modules/abwesenheit/wirkung.js:333"],
       "ecrit": [{"art": "kv", "cible": "state:msgs"}, {"art": "repository", "cible": "notificationsRepository.sende"}],
-      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:322)",
+      "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:330)",
       "bouton": null,
       "declencheur": "geste:abwesenheit.entscheidTor",
       "suivants": ["abwesenheit.antragZurueckziehen", "abwesenheit.urlaubAenderungBeantragen"],
@@ -113,14 +113,14 @@
       "droit": "src/lib/roles.js:1556 (nachrichten, alle Profile)",
       "peutAussi": ["einsatzleiter", "teamleiter", "lohn", "chefin", "master"],
       "signaux": [
-        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:269", "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)", "devrait": false},
-        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:332", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
+        {"type": "nachricht", "ou": "src/modules/abwesenheit/wirkung.js:277", "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)", "devrait": false},
+        {"type": "notification", "ou": "src/modules/abwesenheit/wirkung.js:340", "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)", "devrait": false}
       ]
     },
     {
       "id": "abwesenheit.zeitMeldungFolgeErledigen",
       "titre_de": "Nachmeldung/Reklamation als erledigt markieren (Ist erfasst)",
-      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:320"],
+      "appels": ["src/modules/abwesenheit/zeitMeldungFolgeTor.js:26", "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27", "src/modules/abwesenheit/wirkung.js:328"],
       "ecrit": [{"art": "kv", "cible": "state:antraege"}],
       "ecran": "keine — Wächter zeitMeldung/components/FolgeWaechter.jsx (gemountet von AbwesenheitWaechter.jsx:79)",
       "bouton": null,
@@ -768,7 +768,7 @@
     {
       "id": "ma-profil.passwortAendern",
       "titre_de": "Passwort ändern",
-      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:350", "src/modules/ma-profil/ProfilOhneAkte.jsx:11"],
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:350", "src/modules/ma-profil/ProfilOhneAkte.jsx:11", "src/modules/ma-profil/StartOhneAkte.jsx:13"],
       "ecrit": [{"art": "auth", "cible": "supabase.auth.updateUser (password)"}],
       "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:737",
       "bouton": "Passwort speichern",

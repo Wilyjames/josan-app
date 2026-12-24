@@ -2,17 +2,27 @@
  "lot": "schale",
  "fichiers": {
   "src/modules/abschluss/components/MonatsAbschluss.jsx": {
-   "lignes": 590,
+   "lignes": 602,
    "tranches": [
     [
      1,
      300,
-     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     590,
-     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     304,
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     305,
+     305,
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     306,
+     602,
+     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -52,7 +62,7 @@
     [
      1,
      52,
-     "Règle « mois illisible = traité comme clos » : monatSicherGelesen (frischGelesen + leseFehlerFuer sur state:monatsabschluss), laufenderMonatOffline (mois courant + navigator.onLine false), alsGeschlossenUnlesbar réécrit les messages d'erreur du contexte. Pure, aucune écriture."
+     "Règle « mois illisible = traité comme clos » : monatSicherGelesen (frischGelesen + leseFehlerFuer sur state:monatsabschluss), laufenderMonatOffline (mois courant + navigator.onLine false), alsGeschlossenUnlesbar réécrit les messages d'erreur du contexte. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -87,7 +97,7 @@
     [
      301,
      322,
-     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Logique pure : source des LN-documents (abschlussDokumenteQuelleSetzen), lnDokumentDeckt, lnVorhandenLautBox, exportKanal (buero/baustelle par ref.modul), istMonat 01–12, abschlussPruefung (7 points + konstat sous interrupteur : confirmations, Ist, Tankbelege, LN par Schicht dédoublonnée, Kosten, Prüfassistent, Klärungen ; bereit = aucun point ouvert), début de schnappschuss (photo du brut exact). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      323,
@@ -102,7 +112,7 @@
    ]
   },
   "src/modules/abschluss/repository.js": {
-   "lignes": 492,
+   "lignes": 496,
    "tranches": [
     [
      1,
@@ -111,8 +121,8 @@
     ],
     [
      261,
-     492,
-     "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé."
+     496,
+     "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -177,7 +187,7 @@
     [
      1,
      271,
-     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      272,
@@ -192,7 +202,7 @@
     [
      832,
      1079,
-     "freigabeZurueckziehen l.831. Rendu : état vide motivé ; branche DOKUMENT (DokumentAnsicht avec exportieren l.885, zustand l.912, rueckgabe l.913, versionAnlegen l.914, archivieren l.915) ; AKTE (AkteAnsicht) ; CHECKLISTE (choix d'A-Nummer, gestes passés sous leur droit l.970-975) ; KONTROLLE (onVorbereiten l.1027, kontrolleErfassungSpeichern + saveFile photos l.1027, zustand/rueckgabe/versionAnlegen/archivieren l.1057-1060, freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "freigabeZurueckziehen l.831. Rendu : état vide motivé ; branche DOKUMENT (DokumentAnsicht avec exportieren l.885, zustand l.912, rueckgabe l.913, versionAnlegen l.914, archivieren l.915) ; AKTE (AkteAnsicht) ; CHECKLISTE (choix d'A-Nummer, gestes passés sous leur droit l.970-975) ; KONTROLLE (onVorbereiten l.1027, kontrolleErfassungSpeichern + saveFile photos l.1027, zustand/rueckgabe/versionAnlegen/archivieren l.1057-1060, freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -662,9 +672,9 @@
    "id": "abschluss.monatSchliessen",
    "titre_de": "Lohnmonat schließen (Schnappschuss)",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:203",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:334",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:336",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:204",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:339",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:341",
     "src/modules/abschluss/repository.js:197",
     "src/modules/abschluss/repository.js:237"
    ],
@@ -678,7 +688,7 @@
      "cible": "state:monatsabschluss[<monat>] (status geschlossen, schnappschuss, verlauf)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "🔒 Monat schließen / 🔒 Trotzdem schließen",
    "declencheur": "clic",
    "suivants": [
@@ -686,7 +696,7 @@
     "abschluss.monatOeffnen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -706,7 +716,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:207",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:212",
      "quoi": "lohn/lohn_ausgleich_vorgemerkt (si ausgleich)",
      "devrait": false
     }
@@ -718,7 +728,7 @@
    "titre_de": "Monatsbücher aller Abteilungen archivieren",
    "appels": [
     "src/modules/abschluss/repository.js:290",
-    "src/modules/abschluss/repository.js:419"
+    "src/modules/abschluss/repository.js:420"
    ],
    "ecrit": [
     {
@@ -726,12 +736,12 @@
      "cible": "dokumentationRepository.monatArchivieren (state:dokumentationen)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture)",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258 (en fond, après la clôture)",
    "bouton": null,
    "declencheur": "geste:abschluss.monatSchliessen",
    "suivants": [],
    "profil": "lohn",
-   "droit": "src/modules/abschluss/repository.js:419 (drole = rolle de la clôture, défaut master) ; src/lib/roles.js:1142",
+   "droit": "src/modules/abschluss/repository.js:420 (drole = rolle de la clôture, défaut master) ; src/lib/roles.js:1142",
    "peutAussi": [
     "chefin",
     "master"
@@ -739,7 +749,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:560",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:571",
      "quoi": "toast d'échec seulement (archivMeldung), aucune cloche",
      "devrait": false
     }
@@ -750,12 +760,12 @@
    "id": "abschluss.monatOeffnen",
    "titre_de": "Lohnmonat wieder öffnen",
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:242",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:441",
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:453",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:247",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:446",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:458",
     "src/modules/abschluss/repository.js:302",
     "src/modules/abschluss/repository.js:333",
-    "src/modules/abschluss/repository.js:361"
+    "src/modules/abschluss/repository.js:362"
    ],
    "ecrit": [
     {
@@ -771,14 +781,14 @@
      "cible": "monatOeffnenSicherung (point de restauration lib/backup.js)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
    "bouton": "Monat wieder öffnen → Öffnen",
    "declencheur": "clic",
    "suivants": [
     "abschluss.monatSchliessen"
    ],
    "profil": "lohn",
-   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:406",
+   "droit": "src/lib/roles.js:1142 (abschluss : standard master, chefin, lohn) ; garde écran darfSchliessen src/modules/abschluss/components/MonatsAbschluss.jsx:125 ; porte du dépôt rolleFehler src/modules/abschluss/repository.js:73 + torWache(\"abschluss\") src/modules/abschluss/repository.js:407",
    "peutAussi": [
     "chefin",
     "master"
@@ -786,13 +796,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/abschluss/repository.js:364",
+     "ou": "src/modules/abschluss/repository.js:365",
      "quoi": "lohn/lohn_monat_wieder_geoeffnet",
      "devrait": false
     },
     {
      "type": "glocke",
-     "ou": "src/modules/abschluss/repository.js:381",
+     "ou": "src/modules/abschluss/repository.js:382",
      "quoi": "lohn_monat_wieder_geoeffnet (même id que la clôture, remplace)",
      "devrait": false
     }
@@ -1639,13 +1649,13 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     },
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "automatisch",
      "auto_beleg": "src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)",
      "stufen": {
@@ -1678,7 +1688,7 @@
    },
    "erkennung": {
     "heute": null,
-    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:326)"
+    "brancher": "un cron serveur au 1er du mois qui calcule abschlussPruefung et pose une cloche dispo:lohn « Monat X schließbar » ; aujourd'hui seul l'écran le montre (src/modules/abschluss/components/MonatsAbschluss.jsx:331)"
    },
    "signal_aus": [
     {
@@ -1700,13 +1710,13 @@
      "soll": false
     }
    ],
-   "endSignal": "state:monatsabschluss[<monat>].status = geschlossen (src/modules/abschluss/repository.js:237) ; les gardes istGeschlossen (src/modules/abschluss/repository.js:395) verrouillent ensuite le mois",
+   "endSignal": "state:monatsabschluss[<monat>].status = geschlossen (src/modules/abschluss/repository.js:237) ; les gardes istGeschlossen (src/modules/abschluss/repository.js:396) verrouillent ensuite le mois",
    "domaene": "lohn",
    "regler": {
     "wo": [
      "src/lib/roles.js:1142 (droit abschluss réglable par schreibRechte)",
-     "src/modules/abschluss/repository.js:461 (abschluss.laufender_monat_zu)",
-     "src/modules/abschluss/repository.js:449 (abschluss.erzwungen_mit_notiz)"
+     "src/modules/abschluss/repository.js:462 (abschluss.laufender_monat_zu)",
+     "src/modules/abschluss/repository.js:450 (abschluss.erzwungen_mit_notiz)"
     ],
     "granularite": "aucun"
    },
@@ -1718,7 +1728,7 @@
      "quoi": "rolleFehler : rôle obligatoire et darfSchreiben('abschluss')"
     },
     {
-     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:185",
+     "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:186",
      "plafond": "garde-fou 1",
      "quoi": "frage() avec mot SCHLIESSEN, motif si erzwungen"
     }
@@ -1738,7 +1748,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:258",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     }
    ],
@@ -1751,7 +1761,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Bitte de correction d'un mois clos (bouton « Monat wieder öffnen »)",
-    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:441"
+    "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:446"
    },
    "erkennung": {
     "heute": null,
@@ -1761,17 +1771,17 @@
     {
      "art": "glocke",
      "typ": "lohn_monat_wieder_geoeffnet",
-     "ou": "src/modules/abschluss/repository.js:381",
+     "ou": "src/modules/abschluss/repository.js:382",
      "soll": false
     },
     {
      "art": "verlauf",
      "typ": "lohn_monat_wieder_geoeffnet",
-     "ou": "src/modules/abschluss/repository.js:364",
+     "ou": "src/modules/abschluss/repository.js:365",
      "soll": false
     }
    ],
-   "endSignal": "state:monatsabschluss[<monat>].status = offen (src/modules/abschluss/repository.js:361)",
+   "endSignal": "state:monatsabschluss[<monat>].status = offen (src/modules/abschluss/repository.js:362)",
    "domaene": "lohn",
    "regler": {
     "wo": [
@@ -2842,7 +2852,7 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
+    "src/modules/abschluss/components/MonatsAbschluss.jsx:213"
    ],
    "raison": "paie — hors dissection (lohnkostenBeimAbschluss, statistik/lohnkosten.js non lu : dépôt de la photo du coût salarial sous abschluss:lohnkosten_beim_abschluss)"
   },
@@ -2900,7 +2910,7 @@
  ],
  "bugs": [
   {
-   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:209",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:214",
    "quoi": "archivFolgen est appelé même si schliessen rend sans archivLaeuft ; sans effet. Pas de bug réel ; noter que l'échec du Verlauf n'empêche pas la cloche (voulu)."
   },
   {
@@ -2910,7 +2920,7 @@
  ],
  "manques": [
   {
-   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
+   "ort": "src/modules/abschluss/components/MonatsAbschluss.jsx:213",
    "raison": "lohnkostenBeimAbschluss écrit (selon son commentaire) un coût salarial par chantier ; appel non repéré par le grep (paie, non lu)"
   },
   {

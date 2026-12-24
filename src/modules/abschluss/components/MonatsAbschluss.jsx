@@ -19,7 +19,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
 // pour mot, et le module `abschluss` n'importait même pas `frage` (audit
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
-import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
+import { frage } from "../../../lib/frage.js"; import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher, ausgezahltFrageNoetig, nachtragGleichtAus, nurNachtrag } from "../../lohn/lohnAusgleich.js"; import { schalterAn } from "../../../lib/schalterKarte.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js"; import { q2An } from "../../zwillingRegler/q2/schalter.js"; import AbschlussHindernisse from "../../zwillingRegler/q2/AbschlussHindernisse.jsx";   // Z1 Q2 6.L4 (zwilling:q2_konzept_1213 ; AUS : rien)
 import "./monatZiele.css";   // M3.css-cibles-app (12.11.2026, wagon W7) : flèches ‹ › du mois ≥ 44 px en tactile
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
@@ -107,10 +107,10 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // 05.11.2026 · LN-ABGLEICH : ein Monat der Liste « nach der alten Regel ausgezahlt » (`bezahltAlt`, sd.bereitsAusgezahltAlt)
   // photographiert beim ERSTEN Schließen « bereits ausgezahlt » = Brutto alt (`ausgleichEigen` = lohnAusgleichBauer(...).eigen(monat)),
   // sonst ginge der Ausgleich alt → neu mit der Photo verloren (lohnAusgleich.js#abschlussVorher).
-  ausgleichEigen = null, bezahltAlt = null, abzugSperre = null, planTor = null, planHinweis = "" }) {   // M3 08.12 (audit Lohn n°11) : `abzugSperre` = { art, text, detail } tant que les retenues du mois ne sont pas lues (lohn/abzugSperre.js) — la photo partirait sans elles ; null = rien ne change
+  ausgleichEigen = null, bezahltAlt = null, abzugSperre = null, planTor = null, planHinweis = "", standFrisch = null, frageLive = null }) {   // M3 08.12 (audit Lohn n°11) : `abzugSperre` = { art, text, detail } tant que les retenues du mois ne sont pas lues (lohn/abzugSperre.js) — la photo partirait sans elles ; null = rien ne change
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grundSatz, setGrundSatz] = useState(null); const grund = feldFuerMonat(grundSatz, monat, ""); const setGrund = (wert) => setGrundSatz({ monat, wert });   // 11.11.2026 · mod-abschluss F5 : le motif et le formulaire appartiennent à LEUR mois (le panneau n'est pas remonté quand on change de mois)
-  const [offenSatz, setOffenSatz] = useState(null); const oeffnenOffen = feldFuerMonat(offenSatz, monat, false); const setOeffnenOffen = (wert) => setOffenSatz({ monat, wert }); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
+  const [offenSatz, setOffenSatz] = useState(null); const oeffnenOffen = feldFuerMonat(offenSatz, monat, false); const setOeffnenOffen = (wert) => setOffenSatz({ monat, wert }); const [zahltSatz, setZahltSatz] = useState(null); const ausgezahlt = feldFuerMonat(zahltSatz, monat, null); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
 
   // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
   // regle dans la matrice, il ne se recopie pas dans un composant.
@@ -135,6 +135,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const laden = () => queryClient.invalidateQueries({ queryKey: ["abschluss"] });
 
   const geschlossen = !!(ab && ab.status === "geschlossen");
+  const zahltFrage = schalterAn("lohn:schon_ausgezahlt_frage_1224") && ausgezahltFrageNoetig(ab);   // D1 (24.12, COORD4) : sans la réponse, le mois suivant retenait deux fois une correction
   const abweichung = ab && ab.schnappschuss && !abzugSperre   // A5 (23.12.2026) : une semaine ou une retenue non lue n'est pas « verändert seit dem Abschluss »
     ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
 
@@ -186,14 +187,14 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const ja = await frage({
       titel: `${tt("Monat")} ${monatLabel} ${tt("endgültig schließen?")}`,
       text: tt("Ein Schnappschuss des Lohnstands wird festgehalten."),
-      details: [
+      details: <>{frageLive}{[
         tt("Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt."),
         Array.isArray(bezahltAlt) && bezahltAlt.includes(monat) && !(ab && ab.schnappschuss) ? tt("Nach der alten Regel ausgezahlt: der Abschluss hält « bereits ausgezahlt » = Brutto alt je Person fest; der Ausgleich (neu − alt) bleibt für den ersten nicht ausgezahlten Folgemonat.") : "",   // LN-ABGLEICH 05.11.2026
         erzwungen && offen
           ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
           : "",
         wiederOeffnenText(schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r)),   // 17-M1 : die wirkliche Liste
-      ].filter(Boolean).join("\n"),
+      ].filter(Boolean).join("\n")}</>,
       gefahr: true,
       wort: "SCHLIESSEN", ...grundBeiErzwungen(erzwungen),   // 17-M3 : « trotzdem » nur mit Grund
       okLabel: tt("Monat schließen"),
@@ -201,11 +202,15 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const notiz = schliessenNotiz(ja, erzwungen); if (notiz === false) return;
     setBusy(true);
     try {
+      const stand = standFrisch ? await standFrisch() : null;   // D2 (24.12) : la photo garde ce qui est vrai MAINTENANT ; un montant changé depuis le clic → rien n'est fermé, et l'écran le dit
+      if (stand && (stand.anders || stand.sperre)) { toast && toast(stand.anders || tt(stand.sperre.text), "err"); setBusy(false); return; }
+      const res = (stand && stand.res) || lohnRes;
+      const nachtragZaehlt = schalterAn("lohn:nachtrag_ausgleich_1224");   // D1b : ce mois sera compensé par le suivant s'il change après la clôture
       const r = await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
         schreibRechte, hintergrund: true,
-        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
-      }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
+        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes: res, pruefung, vorher: altStand.vorher, nachtragZaehlt }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
+      }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err"); if (lohnkostenRechnen) lohnkostenBeimAbschluss(monat, lohnkostenRechnen).then((rs) => { const f = rs.find((x) => x.fehler); if (f) toast && toast(`${tt("Lohnkosten je Baustelle nicht hinterlegt")} (${f.key}): ${f.fehler}`, "warn"); if (rs.some((x) => x.geschrieben)) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); });   // TRANCHÉ 3 · T41 P33 (A4) : la photo du coût salarial se dépose à la clôture, sous abschluss:lohnkosten_beim_abschluss (AUS : rien)
       laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
     } catch (e) { nachRefus(e, { toast, laden, text: abschlussFehlerText }); }   // 11.11.2026 · mod-abschluss F4 : après un refus on RELIT — le mois peut être déjà fermé (autre appareil, panne après le verrou)
@@ -241,9 +246,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(true);
     try {
       const r = await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
-        akteur: akteurName(drole) });
+        akteur: akteurName(drole), ...(zahltFrage ? { ausgezahlt } : {}) });
       toast && toast(tt("Monat wieder geöffnet")); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err");   // TRANCHÉ 3
-      setOeffnenOffen(false); setGrund("");
+      setOeffnenOffen(false); setGrund(""); setZahltSatz(null);
       laden();
     } catch (e) { nachRefus(e, { toast, laden, text: abschlussFehlerText }); }   // mod-abschluss F4 : idem — « nicht geschlossen » = quelqu'un a déjà rouvert
     setBusy(false);
@@ -416,7 +421,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
                 {" "}({abweichung.differenz > 0 ? "+" : ""}{euro(abweichung.differenz)}).
-                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+                {" "}{tt(nurNachtrag(ab) ? "Der Folgemonat gleicht den Unterschied aus." : "Bitte erklären oder Monat neu abschließen.")}
               </div>}
             {abweichung && abweichung.auszahlungDifferenz != null
               && Math.abs(abweichung.auszahlungDifferenz) >= 1 &&
@@ -424,7 +429,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 ⚠ {tt("Die Auszahlung hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.auszahlungDamals)} → {euro(abweichung.auszahlungJetzt)}
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
-                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+                {" "}{nachtragGleichtAus(ab, abweichung) ? tt("Der Folgemonat gleicht den Unterschied aus.") : tt("Bitte erklären oder Monat neu abschließen.")}
               </div>}
             {abweichung && !abweichung.auffaellig && (abweichung.damals != null || abweichung.auszahlungDifferenz != null) &&
               <div className="hint" style={{ color: C.green }}>
@@ -451,7 +456,13 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                   <textarea className="inp ta" rows={3} value={grund} data-anker="lohn-abschluss-oeffnen-grund" data-id={monat}
                     onChange={(e) => setGrund(e.target.value)} />
                 </label>
-                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
+                {zahltFrage && <div role="radiogroup" aria-label={tt("Wurde dieser Monat schon ausgezahlt?")} data-anker="lohn-abschluss-ausgezahlt">
+                  <span className="lbl">{tt("Wurde dieser Monat schon ausgezahlt?")}</span>
+                  <div className="seg">{[["ja", "Ja"], ["nein", "Nein"]].map(([w, t]) => <button key={w} type="button" role="radio" aria-checked={ausgezahlt === w}
+                    className={ausgezahlt === w ? "on" : ""} onClick={() => setZahltSatz({ monat, wert: w })}>{tt(t)}</button>)}</div>
+                  {ausgezahlt && <div className="fns">{tt(ausgezahlt === "ja" ? "Was sich ändert, gleicht der Folgemonat aus." : "Ausgezahlt wird, was der neue Abschluss festhält.")}</div>}
+                </div>}
+                <button className="btn-ghost sm" disabled={busy || !grund.trim() || (zahltFrage && !ausgezahlt)} title={!grund.trim() ? tt("Bitte zuerst den Grund schreiben") : zahltFrage && !ausgezahlt ? tt("Bitte zuerst sagen, ob schon ausgezahlt wurde") : ""} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
                   {tt("Öffnen")}</button>
               </div>
             )}
@@ -520,12 +531,12 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             allemande neuve serait rendue TELLE QUELLE à un lecteur turc ou
             polonais : `tt()` rend sa clé quand le dictionnaire ne la connaît
             pas, et les deux gardes de la maison le mesurent (le banc n°232 de
-            ce panneau, `i18n.coverage` pour tout `src/`). Les quatre clés
-            employées ici existent déjà dans les cinq langues : « Werksreset
-            ausgeführt » et « Vorher wird ein vollständiges Backup angelegt… »
-            viennent de la carte « Sortie d'usine » (DiagnoseView),
-            « Monat geschlossen » et « offen » de ce panneau même. Le télégramme
-            « geschlossen → offen » dit le fait sans inventer un mot.
+            ce panneau, `i18n.coverage` pour tout `src/`).
+
+            24.12.2026 — LE TÉLÉGRAMME SE LISAIT COMME UN FAIT. « Werksreset
+            ausgeführt: Monat geschlossen → offen » paraissait sous tout mois,
+            aussi après une simple réouverture : l'écran affirmait un reset qui
+            n'a jamais eu lieu. La règle se dit maintenant comme une règle.
 
             ET IL N'EMPLOIE PAS « Monat wieder öffnen », QUI EST UNE PORTE, PAS
             UN FAIT. Cette phrase-là est le libellé du bouton de réouverture, et
@@ -535,8 +546,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             là où il n'y en a pas — et rendrait ces bancs aveugles.
             ============================================================ */}
         <div className="fns" style={{ marginTop: 8, color: lesbar(C.slate) }}>
-          🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
-          {" · "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
+          🏭 {tt("Gut zu wissen: Nach einem Werksreset ist jeder geschlossene Monat wieder offen.")}
+          {" "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
         </div>
       </div>
     </section>

@@ -4,15 +4,15 @@
 //  l'appareil (lib/warteliste.js). Un seul geste par sorte : le dernier choix remplace celui qui attend ; le rejouer ne change rien.
 // ============================================================
 import { warteliste } from "../../lib/warteliste.js";
-import { sSet } from "../../lib/storage.js";
+import { sSet } from "../../lib/storage.js"; import { rpcFehler } from "../../lib/netzAusfall.js";
 
 export const profilWarten = warteliste({
   vor: "josan:profil:warten:",
   senden: async (e) => {
     if (e.id === "foto") { await sSet("foto:" + e.maId, e.bild || null); return { ok: true }; }
     const { supabase } = await import("../../supabase.js");
-    const { data, error } = await supabase.rpc("nicht_stoeren_setzen", { p_an: e.an === true });
-    if (error) throw Object.assign(new Error(error.message || "Speichern fehlgeschlagen"), { code: error.code });
+    const r = await supabase.rpc("nicht_stoeren_setzen", { p_an: e.an === true }), data = r.data;
+    if (r.error) throw rpcFehler(r, "Speichern fehlgeschlagen");
     return data ? { ok: true, an: data.an === true } : { ok: false };
   },
 });

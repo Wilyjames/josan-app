@@ -1,46 +1,46 @@
 {
  "fichiers": {
   "src/modules/lohn/pruefassistent.js": {
-   "lignes": 672,
+   "lignes": 679,
    "tranches": [
     [
      1,
      56,
-     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Importe, Schalter lohn:pruef_vertrag_volumen (Z.10, AUS-Lesung über backendFlag), vorschussAbzuegeVon (Rückwärtslesung alter Vorschüsse ohne abzuege-Array), ABWESEND_KATEGORIEN krank/urlaub aus dem Funktionskatalog, LOHN_PRUEF_REGELN_STANDARD (Zuschlag 40 %, AZK 20 h, 14 h/Tag) – reine Logik, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
-     186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     187,
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     187,
-     235,
+     188,
+     236,
      "lohnBlocker zählt hoch-Anomalien plus ohneSatz-Schichten (Z.192-198) — einzige Autorität des Freigabe-/Abschluss-Blockers; Beginn lohnAnomalien mit Ziel-Konvention view/lohnSeg (Klick führt zur Person), heute wird übergeben, nie geraten."
     ],
     [
-     236,
-     330,
+     237,
+     331,
      "Regeln ⓪ Zukunft gezählt, Beginn=Ende (0 h), Überschneidung nur unter lohn:pruefassistent_mineurs (Z.277), ① ohne Durchführung, ② nicht bestätigt (mittel), ③ identische Doppelerfassung inkl. doppelzeilen und >14 h/Tag; alle hoch außer ② – Ergebnis nur Anzeige/Blocker, kein Schreiben."
     ],
     [
-     331,
-     407,
-     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     332,
+     413,
+     "Regeln ④ abwesend mit Stunden, ⑤ Zuschlag ungewöhnlich, ⑥ AZK-Abweichung, ⑦ Vorschuss offen (hoch → blockiert Abschluss), ⑧ Kraftstoff-Abzug offen, Vertragsart fehlt, ⑨ Vertrag überschritten, ⑩ Zulage falsch, plus abgelehnt_mit_istzeit (Z.403); Sortierung nach Schwere. Reines Erkennen, kein Signal, keine Glocke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     408,
-     496,
+     414,
+     502,
      "gemischteStunden (Büro/Baustelle getrennt gerechnet), lohnSimulation (Brutto, Vorschuss+Kraftstoff als Abzüge, voraussichtliche Auszahlung, Vormonatsvergleich, abschlussBereit = keine hoch-Anomalie) und lohnErklaerung (Stundensatz-Herleitung) – reine Rechnung ohne Schreibzugriff. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     497,
-     612,
-     "SMART-v2 Prüfassistent: PRUEF_URSACHE mit Verantwortlichen je Profil (einsatzleiter, lohn, verwaltung, chefin, kraftstoff), pruefPunkte (ohne_stundensatz ergänzt), pruefGruppen nach Ursache/Person, beifahrerKopf (Monat abschließbar ja/nein), abschlussAngabe – der Zwilling informiert nur (Stufe 1), keine Ausführung, kein Regler."
+     503,
+     619,
+     "SMART-v2 Prüfassistent: PRUEF_URSACHE mit Verantwortlichen je Profil (einsatzleiter, lohn, verwaltung, chefin, kraftstoff), pruefPunkte (ohne_stundensatz ergänzt), pruefGruppen nach Ursache/Person, beifahrerKopf (Monat abschließbar ja/nein), abschlussAngabe – der Zwilling informiert nur (Stufe 1), keine Ausführung, kein Regler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     613,
-     672,
+     620,
+     679,
      "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung."
     ]
    ]
@@ -81,7 +81,7 @@
     [
      1,
      131,
-     "Kopf, Importe, lohnBackend immer kv; kv.konfig/konfigSetzen auf state:lohnkonfig; anwenden setzt ausfallBezahltZuschlaege im Lohnmotor (Z.125-129) – Konfig wirkt sofort auf lohnVoll. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Kopf, Importe, lohnBackend immer kv; kv.konfig/konfigSetzen auf state:lohnkonfig; anwenden setzt ausfallBezahltZuschlaege im Lohnmotor (Z.125-129) – Konfig wirkt sofort auf lohnVoll. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      132,
@@ -96,7 +96,7 @@
     [
      382,
      485,
-     "VMA-Regeltext/normVmaRegel, Konditionen-Schlüssel state:lohnkonditionen, geschlossenGetroffen, Schalter lohn:vma_regel_geschlossen, lohn:freigabe_sperre_lesefehler, lohn:freigabe_sperre_401_1122 (Z.465); istLohnfreigabeMonatZu/freigabeServerRefus, freigabeNachAbschlussZurueck (setzt alten Stand zurück), monatZu über abschlussRepository.istGeschlossen (Z.477-483)."
+     "VMA-Regeltext/normVmaRegel, Konditionen-Schlüssel state:lohnkonditionen, geschlossenGetroffen, Schalter lohn:vma_regel_geschlossen, lohn:freigabe_sperre_lesefehler, lohn:freigabe_sperre_401_1122 (Z.465); istLohnfreigabeMonatZu/freigabeServerRefus, freigabeNachAbschlussZurueck (setzt alten Stand zurück), monatZu über abschlussRepository.istGeschlossen (Z.477-483). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      486,
@@ -121,7 +121,7 @@
     [
      816,
      935,
-     "konditionen (liest state:lohnkonditionen, konditionenAnwenden), konditionenSetzen: Recht darfLohnsaetzePflegen, konditionFehler, Büro-Grundlohn gegen state:bueroabschluss, geschlossener Monat, Doppelklick, schreibt state:lohnkonditionen (Z.906), Verlauf lohn_kondition_gesetzt und Glocken chefin/lohn (bei buero als Nebenweg, Z.932)."
+     "konditionen (liest state:lohnkonditionen, konditionenAnwenden), konditionenSetzen: Recht darfLohnsaetzePflegen, konditionFehler, Büro-Grundlohn gegen state:bueroabschluss, geschlossener Monat, Doppelklick, schreibt state:lohnkonditionen (Z.906), Verlauf lohn_kondition_gesetzt und Glocken chefin/lohn (bei buero als Nebenweg, Z.932). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      936,
@@ -171,7 +171,7 @@
     [
      1,
      65,
-     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.58-64)."
+     "Kopf Sonderfall des 8-h-Mindestbodens, Magazin state:lohnsonderfall, Fehlertexte, karteLesen setzt setLohnSonderfaelle im Lohnmotor, lokale Kopie von monatZu über abschlussRepository.istGeschlossen (Z.58-64). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      66,
@@ -211,12 +211,12 @@
    ]
   },
   "src/modules/lohn/stundenkontoGutschrift.js": {
-   "lignes": 175,
+   "lignes": 176,
    "tranches": [
     [
      1,
      92,
-     "Kopf 03-M1/T45: Gutschrift genehmigter Abwesenheit im Stundenkonto; Schalter lohn:gutschrift_personentage (Z.66, AUS = Lun–Fr und ÷5), Bank-Override gutschriftPersonentageSetzen, Lesung über schalterKarte – reine Rechenregel, schreibt nichts."
+     "Kopf 03-M1/T45: Gutschrift genehmigter Abwesenheit im Stundenkonto; Schalter lohn:gutschrift_personentage (Z.66, AUS = Lun–Fr und ÷5), Bank-Override gutschriftPersonentageSetzen, Lesung über schalterKarte – reine Rechenregel, schreibt nichts. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,
@@ -225,8 +225,8 @@
     ],
     [
      148,
-     175,
-     "stundenkontoGutschrift: je gedienter Woche h/teiler Minuten für jeden Abwesenheitstag ohne Schicht vor bis (Z.165-171); pure Funktion, Ereignis wäre Antrag genehmigt, keine Ausführung, kein Autonomieregler."
+     176,
+     "stundenkontoGutschrift: je gedienter Woche h/teiler Minuten für jeden Abwesenheitstag ohne Schicht vor bis (Z.165-171); pure Funktion, Ereignis wäre Antrag genehmigt, keine Ausführung, kein Autonomieregler. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -341,7 +341,7 @@
     [
      1,
      32,
-     "gardes: Schalter lohn:urlaub_kuerzung_entscheidung AUS → Ablehnung (Z.20), Recht darfKuerzungEntscheiden sonst zugriffVerweigert-Spur, Monat zu über abschlussRepository.istGeschlossen; neuLaden invalidiert Query."
+     "gardes: Schalter lohn:urlaub_kuerzung_entscheidung AUS → Ablehnung (Z.20), Recht darfKuerzungEntscheiden sonst zugriffVerweigert-Spur, Monat zu über abschlussRepository.istGeschlossen; neuLaden invalidiert Query. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      33,
@@ -401,16 +401,16 @@
    ]
   },
   "src/modules/lohn/vertragVerlaufNachtrag.js": {
-   "lignes": 78,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     54,
-     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein."
+     55,
+     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     55,
-     78,
+     56,
+     79,
      "vertragVerlaufAnwenden (rein) und vertragVerlaufNachtragen: ohne anwenden nur Plan; mit anwenden nur unter Schalter lohn:vertrag_verlauf_nachtrag (Z.64), Recht stammGruppeDarf('lohn'), Schreibung app:stammdaten über stammdatenSchreiben in sSeriell (Z.71), Verlauf vertragsverlauf_nachgetragen; manueller Einmal-Lauf, kein Ereignis-Auslöser."
     ]
    ]

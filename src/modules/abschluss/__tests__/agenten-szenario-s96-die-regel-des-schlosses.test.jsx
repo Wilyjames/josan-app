@@ -62,8 +62,9 @@ const MONAT = "2026-09";
 // mesure est donc l'ASSEMBLAGE : « Monat geschlossen → Monat wieder öffnen »
 // sous le mot « Werksreset ». Chaque morceau seul existe ailleurs dans l'écran ;
 // c'est leur suite qui porte la règle.
-const REGEL = "Monat geschlossen → offen";
-const REGEL_KOPF = "Werksreset ausgeführt";
+// 24.12 : dite comme une règle. « Werksreset ausgeführt: Monat geschlossen → offen » se lisait comme un fait, sous un mois simplement rouvert.
+const REGEL = "Nach einem Werksreset ist jeder geschlossene Monat wieder offen.";
+const REGEL_KOPF = "Gut zu wissen";
 const REGEL_DIAGNOSE = "tt(\"Monat geschlossen\") + \" → \" + tt(\"offen\")";
 // La porte de réouverture est un LIBELLÉ DE BOUTON, et trois bancs voisins
 // mesurent son absence pour dire qu'un profil n'a pas le droit. La ligne
@@ -103,6 +104,7 @@ describe("S96 · la règle du verrou de paie est DITE à l'écran", () => {
     const html = rendre(OFFEN);
     expect(html, "c'est bien le panneau du mois").toContain("MONATSABSCHLUSS");
     expect(html, "et le geste dont la règle parle est nommé").toContain(REGEL_KOPF);
+    expect(html, "aucun Werksreset n'a eu lieu : l'écran ne le dit pas").not.toContain("Werksreset ausgeführt");
     expect(html,
       "après une sortie d'usine il n'existe plus AUCUN mois fermé : si la règle "
       + "ne se lit que dans le bloc `geschlossen`, elle est invisible au seul "
