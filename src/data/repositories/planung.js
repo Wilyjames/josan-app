@@ -1321,7 +1321,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       je.set(tag, raus);
     } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
+  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen, je); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
 import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -2327,14 +2327,16 @@ planFunklochAnschliessen({
 //  `wochenLesen` gibt für sie `null`, und der Start ließ sie still weg : « Heute frei » für jemanden mit Schicht.
 //  Hier wird nur gemerkt ; was `readWeek` und `wochenLesen` zurückgeben oder werfen, bleibt gleich.
 // ============================================================
-import { wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
-function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+import { planLeerMelden, wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
+function wochenStandMerken(liste, gefallen, je) { if (liste.length && !gefallen.size) planLeerMelden(!liste.some((t) => je.get(t))); for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
 {
   const _puReadWeek = planungRepository.readWeek;
   planungRepository.readWeek = async function readWeek(tag, ...rest) {
-    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); return w; }
+    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); planLeerMelden(!w); return w; }
     catch (e) { wocheUngelesenMelden(tag); throw e; }
   };
+  const _puListWeeks = planungRepository.listWeeks;   // MA-1 24.12 : kein Index = der Server gibt keine Woche her
+  planungRepository.listWeeks = async function listWeeks(...rest) { const l = await _puListWeeks.apply(this, rest); if (!Array.isArray(l) || !l.length) planLeerMelden(true); return l; };
 }
 
 /** A1 23.12 : le serveur a dit non et le redirait (droit, colonne, mois clos, Plansperre). Une panne ou une collision : false. */

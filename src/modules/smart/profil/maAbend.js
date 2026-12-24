@@ -7,7 +7,7 @@
 //  personne. Plan non lu : `gelesen: false`, jamais « demain rien ».
 // ============================================================
 import { naechsteSchichtenVon } from "../../../lib/homonymRestMaId.js";
-import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js"; import { freiUngewiss } from "../../../lib/planUngelesen.js";
 import { bestaetigungsTorLesen } from "../../../lib/woche.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
 import { berlinStunde, ABEND_AB } from "./tagWorte.js";
@@ -29,7 +29,7 @@ export function maAbend({ lage = null, data = null, person = null, jetzt = new D
   if (woche && woche.kompass && woche.kompass.gelesen) for (const p of woche.kompass.punkte.filter((x) => txt(x.tag).slice(0, 10) <= tag).slice(0, 3)) tun.push({ id: txt(p.id), text: txt(p.text), wo: txt(p.baustelle) });
   const b = lage && lage.bestaetigen;
   if (b && b.geaendert) tun.push({ id: "geaendert", text: "Geänderte Schicht neu bestätigen", zahl: b.geaendert });
-  return { gelesen: true, tag, schichten, tun, kompassGelesen: !!(woche && woche.kompass && woche.kompass.gelesen) };
+  return { gelesen: schichten.length > 0 || !freiUngewiss(data.weeks, new Date(tag + "T12:00:00")), tag, schichten, tun, kompassGelesen: !!(woche && woche.kompass && woche.kompass.gelesen) };
 }
 
 /** Ce qui a changé depuis sa confirmation, nommé (V5 §5, ligne 1) : les statuts que son plan montre

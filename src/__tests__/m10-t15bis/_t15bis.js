@@ -33,7 +33,8 @@ export const T15BIS_STABIL = T15BIS_LOT.flatMap((x) => x.stabil);
 // « … posée(s) avant ») — elles n'auraient pas pu être posées dans le monde « SANS le lot » : ce monde les laisse dehors aussi,
 // et leurs fonctions (lues dans le fichier) ne comptent pas dans « le reste du monde = hier ».
 //   20261208003400 (LN Offenbach, filet ④) : netz_plan_js_wahr / netz_plan_js_clean de 20261204202100.
-export const T15BIS_ABHAENGIG = Object.freeze(["20261208003400_ln_offenbach_signal.sql"]);
+//   20261223144100 (netz_plan_berlin_tag de 202110) et 20261223158400 (netz_plan_js_wahr) : posées le 23.12., même raison.
+export const T15BIS_ABHAENGIG = Object.freeze(["20261208003400_ln_offenbach_signal.sql", "20261223144100_zuordnung_suchen_server_1223.sql", "20261223158400_zwilling_fenster_serveur_1223.sql"]);
 /** Les fonctions publiques posées par les migrations de T15BIS_ABHAENGIG ; `lesen(f)` lit un fichier du dépôt. */
 export const abhaengigNeu = (lesen) => [...new Set(T15BIS_ABHAENGIG.flatMap((f) =>
   [...lesen(`supabase/migrations/${f}`).matchAll(/create or replace function public\.([a-z0-9_]+)\(/g)].map((m) => m[1])))];

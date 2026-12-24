@@ -6,7 +6,7 @@
 //  ③ la clé de semaine STOCKÉE (weekTagFor) ne change jamais ;
 //  ④ jahrStelle() suit la clé ; P4b : Datencenter (3) et Dispo-Posteingang l'utilisent, et sans elle reviennent à h88 à l'octet.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { vorMa3Zeilen } from "../../__tests__/_ma3-nicht-gelesen-1223.js"; import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -86,7 +86,7 @@ describe("④ portée : dates.js, Datencenter (3 fichiers) et Dispo-Posteingang 
       expect(heute).toMatch(/year: jahrStelle\(\)/);
       expect(heute).not.toMatch(/year: "2-digit"/);
       const h88 = execFileSync("git", ["show", `dbfa2a166c2:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
-      expect(zurueck(heute)).toBe(h88);
+      expect(zurueck(vorMa3Zeilen(p, heute))).toBe(h88);
     });
   }
 });

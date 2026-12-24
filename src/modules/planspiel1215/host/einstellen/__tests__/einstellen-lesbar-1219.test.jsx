@@ -15,6 +15,7 @@
 // ============================================================
 import { ohneSchnell1222 } from "../../__tests__/_komplemente-schnell-1222.js";   // C2-VITESSE perf:planspiel_schnell_1222 : liste fermée
 import { describe, it, expect, afterEach } from "vitest";
+import { ohneGrund1224 } from "./_grundFrei1224.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -162,7 +163,7 @@ describe("fix:planspiel_einstellen_lesbar_1219", () => {
 
   it("⑥ source : nombre de lignes gardé, lignes complétées seulement", () => {
     for (const [datei, n] of [["src/modules/planspiel1215/host/appDaten.jsx", 7], ["src/modules/planspiel1215/host/einstellen/steuerung.js", 2]]) {
-      const roh = fs.readFileSync(path.join(WURZEL, datei), "utf8"); const neu = (datei.endsWith("appDaten.jsx") ? ohneSchnell1222(roh) : roh).split("\n").map(ohneT5);
+      const roh = fs.readFileSync(path.join(WURZEL, datei), "utf8"); const neu = (datei.endsWith("appDaten.jsx") ? ohneSchnell1222(roh) : ohneGrund1224(roh)).split("\n").map(ohneT5);
       // fusion prod → essai (SELBST 19.12) : dans l'essai, appDaten.jsx porte d'autres lots (O5 erhalten, Ablauf, E3…) → base = l'essai adef2cda20 (sans lesbar) ; 5 lignes lesbar + 2 saeubern (fusion n°3)
       const basis = datei.endsWith("appDaten.jsx") && neu.some((l) => l.includes("o5Gemerkt")) ? "adef2cda20" : BASIS;
       const alt = execFileSync("git", ["show", `${basis}:${datei}`], { cwd: WURZEL, maxBuffer: 64 << 20 }).toString("utf8").split("\n");

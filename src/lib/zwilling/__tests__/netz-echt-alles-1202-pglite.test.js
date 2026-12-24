@@ -363,6 +363,8 @@ describe("NETZ · netz-echt-alles — ⑦ R3 : une évaluation par transaction, 
   it("⑦ tous les niveaux (275 × 4) en une instruction : UNE évaluation de la décision ; app_config lue autant de fois pour 20 que pour 275 éléments ; un passage : UNE", async () => {
     const scans = "(select sum(pg_stat_get_xact_numscans(x))::int from (select 'public.app_config'::regclass::oid x union all select i.indexrelid from pg_index i where i.indrelid = 'public.app_config'::regclass) y)";
     const zaehlen = async (sql, p) => {
+      // 24.12 : 20261223636000 garde le verdict d'une demande à l'autre (« elle peut être vidée à tout moment ») ; on mesure ici le jugement lui-même
+      await db.exec("do $$ begin if to_regclass('public.netz_schutz_urteile_1223') is not null then delete from public.netz_schutz_urteile_1223; end if; end $$");
       await db.exec("begin");
       try {
         const v = (await H.eins(`select ${scans} ac`)).ac;

@@ -4,7 +4,7 @@
 //  chacun (validité + dernière Kontrolle). LECTURE SEULE. L'équipe est donnée
 //  par l'appelant (`team`) ; le montage (vue, droit de lecture) est à A.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { teamFahrzeugLage, teamFahrzeugZaehler } from "../teamFahrzeuge.js";
 import { fzteamLeerKlartextAn, fzteamLeerMotiv, FZTEAM_HILFE, FZTEAM_LEER } from "../../../lib/fzteamLeerKlartext.js";   // hotfix 19.11 (ui:fzteam_leer_klartext_1119, AUS = mot pour mot)
@@ -22,12 +22,12 @@ export default function TeamFahrzeuge({ fp, team = [], now = new Date(), grund =
         {z.rot > 0 && <span className="kf-chip rot" data-anker="team-fahrzeuge-rot">{z.rot} {tt("dringend")}</span>}
         {z.orange > 0 && <span className="kf-chip orange">{z.orange} {tt("bald fällig")}</span>}</div>
       <div className="sec-b">{klar && <div className="hint" data-anker="team-fahrzeuge-hilfe">{tt(FZTEAM_HILFE)}</div>}
-        {!zeilen.length ? (klar ? <div className="hint" data-anker="team-fahrzeuge-leer" data-motiv={fzteamLeerMotiv({ grund, woche })}>{tt(FZTEAM_LEER[fzteamLeerMotiv({ grund, woche })])}</div> : <div className="hint">{tt("Kein Mitarbeiter im Team.")}</div>)
+        {!zeilen.length ? (klar ? <div className="hint" data-anker="team-fahrzeuge-leer" data-motiv={fzteamLeerMotiv({ grund, woche })}>{tt(FZTEAM_LEER[fzteamLeerMotiv({ grund, woche })])}</div> : <div className="hint">{tt(leerSatz("Kein Mitarbeiter im Team.", QUELLE.fuhrpark))}</div>)
         : <div className="table-scroll tbl-karten"><table className="tbl">
           <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Fahrzeug")}</th><th>{tt("TÜV")}</th><th>{tt("Führerschein")}</th><th>{tt("Kontrolle")}</th></tr></thead>
           <tbody>{zeilen.map((r) => (<tr key={r.maId || r.name} data-id={r.maId || ""} data-farbe={r.farbe}>
             <td className="b" data-l={tt("Mitarbeiter")}>{r.name}</td>
-            <td data-l={tt("Fahrzeug")}>{r.fahrzeug ? r.fahrzeug.kennzeichen + (r.fahrzeug.name ? " · " + r.fahrzeug.name : "") : tt("kein Firmenwagen")}</td>
+            <td data-l={tt("Fahrzeug")}>{r.fahrzeug ? r.fahrzeug.kennzeichen + (r.fahrzeug.name ? " · " + r.fahrzeug.name : "") : tt(leerSatz("kein Firmenwagen", QUELLE.fuhrpark))}</td>
             <td data-l={tt("TÜV")}>{r.tuev ? <span className={"kf-chip " + r.tuev.farbe}>{tuevWort(r)}</span> : tuevWort(r)}</td>
             <td data-l={tt("Führerschein")}><span className={"kf-chip " + r.fuehrerschein.farbe}>{tt(r.fuehrerschein.label)}</span></td>
             <td className="fns" data-l={tt("Kontrolle")}>{r.kontrolle ? `${r.kontrolle.am ? dateLabel(r.kontrolle.am) : "—"}${r.kontrolle.wer ? " · " + r.kontrolle.wer : ""}` : tt("noch nicht kontrolliert")}</td>

@@ -7,7 +7,7 @@
 //  zéro inventé), et rend le geste à l'appelant (`onGeste`) : elle n'ouvre
 //  rien elle-même, elle ne copie aucun dossier.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz } from "../../lib/planUngelesen.js";
 import { secIkone } from "./SecIkone.jsx";
 import { tt } from "../../i18n.js";
 import { postfach, DRINGLICHKEIT_WORT, POSTFACH_STAND } from "./postfachLogik.js";
@@ -50,14 +50,14 @@ export default function Postfach({ titel, anker = "postfach", quellen = [], quel
         </div>
         {lesart === "zu" && (box.zuErledigen.length
           ? <ul className="lnp-liste" data-anker="postfach.zu-erledigen">{box.zuErledigen.map((e) => <Zeile key={e.id} e={e} onGeste={onGeste} />)}</ul>
-          : <div className="empty">{box.stumm.length ? tt("Nichts aus den Quellen, die geantwortet haben.") : tt("Nichts zu erledigen.")}</div>)}
+          : <div className="empty">{box.stumm.length ? tt("Nichts aus den Quellen, die geantwortet haben.") : tt(leerSatz("Nichts zu erledigen."))}</div>)}
         {lesart === "zeit" && (box.nachZeitraum.length
           ? box.nachZeitraum.map((g) => (
             <div key={g.monat} className="lnp-gruppe" data-anker="postfach.zeitraum">
               <div className="lnp-g-kopf">{g.monat === "ohne Datum" ? tt("ohne Datum") : `${g.monat.slice(5, 7)}.${g.monat.slice(0, 4)}`} · {g.n}</div>
               <ul className="lnp-liste">{g.eintraege.map((e) => <Zeile key={e.id} e={e} onGeste={onGeste} />)}</ul>
             </div>))
-          : <div className="empty">{tt("Keine Einträge.")}</div>)}
+          : <div className="empty">{tt(leerSatz("Keine Einträge."))}</div>)}
       </div>
     </section>
   );

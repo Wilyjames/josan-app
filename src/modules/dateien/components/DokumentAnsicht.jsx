@@ -551,7 +551,7 @@ export default function DokumentAnsicht({
   // ------------------------------------------------------------
   const bauue = bauueberwacherStand(stand.zonen);
   const bauueGrund = !bauue.zone ? tt(BAUUEBERWACHER_TEXT.keineZone)
-    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : ""; const meinVorab = einfach && typeof onUnterschreiben === "function" ? meineZone() : null;   // MA-2 : « déjà signé » se lit avant le geste
+    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : ""; const meinVorab = einfach && typeof onUnterschreiben === "function" ? meineZone() : null; const maFertig = einfach && eingefroren;   // MA-2 : « déjà signé » se lit avant le geste
   const bauueFelderWerte = (felder, angaben) => {
     const out = {};
     for (const f of Array.isArray(felder) ? felder : []) { const v = clean(angaben && angaben[f]); if (v) out[f] = v; }
@@ -1057,7 +1057,7 @@ export default function DokumentAnsicht({
               sont gardées : une sonde cherche par ancre. ---- */}
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
-          {typeof onUnterschreiben === "function" &&
+          {typeof onUnterschreiben === "function" && !maFertig &&
             <button className={meinVorab && !meinVorab.zone ? "btn-ghost" : knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
               title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
               data-anker="dokument.pdf-ansicht.unterschreiben">{ik("unterschrift")}{tt("In der App unterschreiben")}</button>}
@@ -1068,7 +1068,7 @@ export default function DokumentAnsicht({
               data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
               {ik("unterschrift")}{tt(BAUUEBERWACHER_TEXT.geste)}</button>}
           {(meinRefus || (meinVorab && meinVorab.text)) &&
-            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus || meinVorab.text}</p>}
+            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{maFertig ? (d.zustand === "unterschrieben" ? tt("Fertig unterschrieben. Du musst nichts mehr tun.") : tt("Hier ist nichts mehr zu unterschreiben.")) : meinRefus || meinVorab.text}</p>}
           {kundenDirekt && (bauueRefus || bauueGrund) &&
             <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.bauueberwacher-grund">{bauueRefus || bauueGrund}</p>}
         </div>}
@@ -1172,7 +1172,7 @@ export default function DokumentAnsicht({
 
       {(eingefroren || d.zustand === Z_ABGELEHNT) &&
         <div className="dka-hinweis" data-testid="dka-hinweis-version">
-          {eingefroren ? tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.") : tt("Dieses Dokument wurde abgelehnt. Die Korrektur entsteht als neue, verkettete Version; diese Fassung bleibt unverändert.")}
+          {einfach ? (eingefroren ? tt("Dieses Dokument ist fertig und bleibt so. Stimmt etwas nicht? Sag es dem Büro.") : tt("Dieses Dokument wurde abgelehnt. Das Büro macht ein neues.")) : eingefroren ? tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.") : tt("Dieses Dokument wurde abgelehnt. Die Korrektur entsteht als neue, verkettete Version; diese Fassung bleibt unverändert.")}
         </div>}
 
       {/* ============================================================

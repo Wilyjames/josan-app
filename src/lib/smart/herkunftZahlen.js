@@ -10,11 +10,11 @@ const z = (v) => (v === null || v === undefined || !Number.isFinite(Number(v)) ?
 const euro = (text, v) => ({ text, zahl: z(v), euro: true });
 
 /** La marge de la Rentabilité : la ligne « Summe » du tableau. */
-export function herkunftRentab(s, { ohneLohn = false } = {}) {
+export function herkunftRentab(s, { ohneLohn = false, ohne = null } = {}) { const fehlt = (k) => !!ohne && ohne.includes(k);
   if (!s) return null;
   return herkunftEins({ regel: "Gewinn geteilt durch Erlös. Gewinn ist der Erlös minus alle Kosten der Baustellen.", wert: z(s.marge), einheit: "%",
-    quellen: [{ name: "Erlöse", gelesen: z(s.erloes) !== null }, { name: "Lohn", gelesen: !ohneLohn && !s.lohnkostenFehlen }, { name: "Kraftstoff", gelesen: z(s.kraftstoff) !== null }, { name: "Material, Unterkunft und Sonstiges", gelesen: true }],
-    rechnung: [euro("Erlös", s.erloes), ...(ohneLohn ? [] : [euro("Lohn", s.lohn)]), euro("Kraftstoff", s.kraftstoff), euro("Material", s.material), euro("Unterkunft", s.unterkunft || 0), euro("Sonstige", s.sonstige), euro("Pauschal-Umlage", s.pauschalUmlage), euro("Kosten", s.kosten), euro("Gewinn", s.gewinn)] });
+    quellen: [{ name: "Erlöse", gelesen: z(s.erloes) !== null }, { name: "Lohn", gelesen: !ohneLohn && !s.lohnkostenFehlen }, { name: "Kraftstoff", gelesen: z(s.kraftstoff) !== null && !fehlt("kraftstoff") }, { name: "Material, Unterkunft und Sonstiges", gelesen: !["material", "unterkunft", "sonstige"].some(fehlt) }],
+    rechnung: [euro("Erlös", s.erloes), ...(ohneLohn ? [] : [euro("Lohn", s.lohn)]), ...[["kraftstoff", "Kraftstoff"], ["material", "Material"], ["unterkunft", "Unterkunft"], ["sonstige", "Sonstige"]].filter(([k]) => !fehlt(k) || s[k]).map(([k, name]) => euro(name, s[k] || 0)), euro("Pauschal-Umlage", s.pauschalUmlage), euro("Kosten", s.kosten), euro("Gewinn", s.gewinn)] });
 }
 
 /** Le Gewinn du Zahlen-Cockpit : ses postes, tels qu'affichés dessous. */

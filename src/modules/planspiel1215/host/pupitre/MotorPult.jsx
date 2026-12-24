@@ -104,9 +104,9 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
   return (
     <section className="pp-regeln" data-anker="planspiel-pupitre.motor" aria-label={tt("Motor einstellen")}>
       <h4>{tt("Motor einstellen")}</h4>
-      <p className="pp-unter">{tt("Der Netz-Motor und die Ketten. Jede Änderung braucht einen Grund und lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
+      <p className="pp-unter">{tt("Der Netz-Motor und die Ketten. Jede Änderung lässt sich rückgängig machen. Lohn bleibt manuell.")}</p>
       <div className="pp-zeile2">
-        <input className="pp-grund" type="text" value={grund} maxLength={300} onChange={(e) => { setGrund(e.target.value); setProbe(null); }} placeholder={tt("Grund (Pflicht, 3 bis 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
+        <input className="pp-grund" type="text" value={grund} maxLength={300} onChange={(e) => { setGrund(e.target.value); setProbe(null); }} placeholder={tt("Grund (freiwillig, höchstens 300 Zeichen)")} aria-label={tt("Grund")} disabled={busy} />
       </div>
       <h4 className="pp-teil">{tt("Netz-Motor")}</h4>
       {!stand.gelesen ? <p className="pp-hinweis">{`${tt("Netz-Motor")}: ${tt("nicht gemessen")}`}</p> : (
@@ -150,8 +150,8 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
               <ul className="pp-schritte">{zeilen.slice(0, 8).map((z) => <li key={z}>{tt(z)}</li>)}{zeilen.length > 8 ? <li>{`… ${zeilen.length - 8} ${tt("weitere")}`}</li> : null}</ul>
               {probe ? <p className="pp-meldung">{tt(probe.satz)}{probe.kurz ? ` ${tt("Ausgeführt")}: ${probe.kurz.alt.ausgefuehrt} → ${probe.kurz.neu.ausgefuehrt} · ${tt("Glocken")}: ${probe.kurz.alt.glocken} → ${probe.kurz.neu.glocken}` : ""}</p> : null}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf" data-geste="pupitre-netz-probe" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={simulieren}>{ok ? tt("Probe (nichts wird gespeichert)") : tt("Erst einen Grund angeben")}</button>
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-netz-uebernehmen" disabled={busy || !ok || !probe} title={busy || !ok || !probe ? tt(busy ? "Läuft gerade" : !ok ? "Erst einen Grund angeben" : "Erst die Probe machen") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>
+                <button type="button" className="pp-knopf" data-geste="pupitre-netz-probe" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Der Grund ist zu lang") : undefined} onClick={simulieren}>{ok ? tt("Probe (nichts wird gespeichert)") : tt("Der Grund ist zu lang")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-netz-uebernehmen" disabled={busy || !ok || !probe} title={busy || !ok || !probe ? tt(busy ? "Läuft gerade" : !ok ? "Der Grund ist zu lang" : "Erst die Probe machen") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>
               </div>
             </div>
           ) : null}
@@ -168,7 +168,7 @@ export default function MotorPult({ pult, profil, porten = null, neuLesen, ohneP
             <>
               {vorschau.probe ? <ProbeBlick probe={vorschau.probe} /> : <p className="pp-meldung">{`${tt("Wird angehoben")}: ${vorschau.plan.ketten.length} ${tt(vorschau.plan.ketten.length === 1 ? "Kette" : "Ketten")} ${tt("auf Stufe")} ${KETTE_MAX}. ${tt(ohneProjekte === true ? "Einzeln eingestellte Abläufe, Lohn und Projekte bleiben, wie sie sind." : "Einzeln eingestellte Abläufe und Lohn bleiben, wie sie sind.")}`}</p>}
               <div className="pp-zeile2">
-                <button type="button" className="pp-knopf haupt" data-geste="pupitre-ketten-ja" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Erst einen Grund angeben") : undefined} onClick={() => kettenLauf(vorschau.plan, grund)}>{ok ? `${tt(vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${vorschau.plan.ketten.length})` : tt("Erst einen Grund angeben")}</button>
+                <button type="button" className="pp-knopf haupt" data-geste="pupitre-ketten-ja" disabled={busy || !ok} title={busy || !ok ? tt(busy ? "Läuft gerade" : "Der Grund ist zu lang") : undefined} onClick={() => kettenLauf(vorschau.plan, grund)}>{ok ? `${tt(vorschau.probe ? "Ja, übernehmen" : "Ja, anheben")} (${vorschau.plan.ketten.length})` : tt("Der Grund ist zu lang")}</button>
                 <button type="button" className="pp-knopf" onClick={() => setVorschau(null)}>{tt("Abbrechen")}</button>
               </div>
             </>

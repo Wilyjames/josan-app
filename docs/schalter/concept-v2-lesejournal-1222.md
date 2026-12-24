@@ -35,7 +35,7 @@ qu'une durée n'est pas choisie (ordre de mission du 22.12). Pour la même règl
 lignes). Sans elle : le premier envoi se tait pour la session, l'écran dit « nicht gelesen ».
 
 ## Rückweg
-« aus » : plus rien n'est noté ni montré, effet immédiat ; les lignes restent.
+« aus » : plus rien n'est noté ni montré, effet immédiat ; les lignes restent. La tâche de nuit n'efface rien non plus (20261223540300).
 
 ## Fichiers
 `src/lib/lesejournal1222.js`, `src/modules/verlauf/{lesejournalZeilen1222.js,components/Lesejournal1222.jsx}`, `src/legacy/App.jsx` (4 lignes complétées),

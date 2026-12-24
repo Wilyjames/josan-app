@@ -42,7 +42,7 @@ export const GESTEN = Object.freeze([
   Object.freeze({ id: netz.ID, name: "Netz steuern", technisch: "netz_motor_einstellungen · Grund → Simulieren → Übernehmen",
     datei: "src/modules/tagesbericht/netzVorschlaege.js", funktion: "steuerungRepository.simulationMelden + steuerungRepository.anwenden",
     rpc: ["netz_steuerung_simulation_melden", "netz_steuerung_anwenden"],
-    verlauf: "neue Version mit Grund (netz_motor_einstellungen_verlauf), vom Server geschrieben",
+    verlauf: "neue Version (netz_motor_einstellungen_verlauf), vom Server geschrieben",
     rechte: Object.freeze({ profile: LEITUNG, recht: netz.RECHT, gelesenAus: "Leitung des Netzes (AblaufVerwaltung leitung / NetzVorschlaege darfEntscheiden)", server: "netz_steuerung_leitung → netz_motor_leitung (42501), netz_steuerung_an (55000)" }),
     maquette: Object.freeze(["netz.steuerung.entwurf_grund", "netz.steuerung.simulieren", "netz.steuerung.uebernehmen"]),
     darf: netz.darf, probe: netz.probe, ja: netz.ja, neinText: netz.neinText }),

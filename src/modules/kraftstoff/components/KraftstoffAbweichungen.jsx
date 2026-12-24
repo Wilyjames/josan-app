@@ -8,7 +8,7 @@
 //  note ; cet écart + la note sont VISIBLES par Teamleiter, Geschäftsführung et
 //  Administrator (§ Überwachung). Composant autonome (lit les Anfragen lui-même).
 // ============================================================
-import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { useLeitstand } from "../hooks.js";
@@ -36,7 +36,7 @@ export default function KraftstoffAbweichungen() {
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
         {ungelesen && <div className="hint" role="status" data-anker="kraftstoff-abweichungen.nicht-gelesen">{tt("Kraftstoff-Anfragen nicht gelesen — keine Abweichung geprüft.")}</div>}{!lt.laedt && !abw.length && !ungelesen && (
-          <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Abweichungen — jeder gesendete Betrag entspricht dem Vorschlag.")}</span></div>
+          <div className={nichtAllesGeladen(QUELLE.kraftstoff) ? "hint" : "okrow"} style={{ marginTop: 8 }}>{nichtAllesGeladen(QUELLE.kraftstoff) ? null : "✓ "}<span>{tt(leerSatz("Keine Abweichungen — jeder gesendete Betrag entspricht dem Vorschlag.", QUELLE.kraftstoff))}</span></div>
         )}
         {abw.length > 0 && (
           <>

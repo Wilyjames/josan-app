@@ -22,7 +22,8 @@ begin
     ('planspiel_freigabe_setzen', '''Leitwerk: ''', '''Digitaler Zwilling: '''),
     ('planspiel_rechte_wache', 'Das Leitwerk gehört zum Büro.', 'Der Digitale Zwilling gehört zum Büro.')) as x(name, alt, neu)
   loop
-    select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = f.name;
+    select pg_get_functiondef(p.oid) into d from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = f.name;
+    if d is null then continue; end if;   -- Neue Datenbank : 661000 und 661100 legen die Funktion erst später an. In der Produktion unverändert.
     if position(f.neu in d) > 0 then continue; end if;
     if position(f.alt in d) = 0 then raise exception 'name_digitaler_zwilling: % hat einen unerwarteten Text, nichts geändert', f.name; end if;
     execute replace(d, f.alt, f.neu);
