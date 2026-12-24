@@ -38,6 +38,15 @@ describe('planspielFassung · direkt · Kopfzahlen (G11)', () => {
     const p = z.planIst; expect(p).toMatchObject({ plan: 24, ist: 8, ausgefallen: 8, unbekannt: 8, schichten: 3 }); for (const x of [p, ...p.je]) { expect(x.plan).toBe(x.ist + x.ausgefallen + x.unbekannt); expect(x.plan).toBe(std(x.l)) }
     expect(p.je.reduce((n, x) => n + x.plan, 0)).toBe(p.plan); expect(p.gruende.map((g) => g.grund).sort()).toEqual(['Durchführung nicht eingetragen', 'Niemand eingeteilt'])
   })
+  it('ein leerer Platz zählt: 2 von 3 verlangten Personen eingeteilt → das ganze Team ist offen, wie im Rechenkern (JUMEAU-1, 24.12.)', () => {
+    const o = { id: 's-4', name: 'Testdorf', stunden: 15, weg: [{}, { zustand: 'offen' }, { zustand: 'ja' }, { zustand: 'offen' }], bedingungen: [], fuenf: { geplant: ['06:00–14:00 Uhr', 'Name', 'verlangt: 3 Personen', 'Arbeitszeit: 7,5 Std. je Person, zusammen 15 Std.'] } }, w = { tagVon: () => '2026-12-25', ohneJa: () => 0 }
+    const [x] = schichtenSchmal([o], w); expect(x).toMatchObject({ stunden: 15, leer: 7.5 }); const q = kopfZahlen({ schichten: [x], faelle: [], heute: H, uhr: '14:00' }).luecke; expect([q.kommt.std, q.woche]).toEqual([22.5, 22.5])
+    expect(schichtenSchmal([{ ...o, stunden: 0, weg: [{}, { zustand: 'nein' }] }], w)[0].leer).toBe(22.5); expect(schichtenSchmal([{ ...o, fuenf: { geplant: ['06:00–14:00 Uhr'] } }], w)[0]).not.toHaveProperty('leer')
+  })
+  it('gearbeitet zählt Person für Person, wie die Kette der Lage: 2 von 3 eingetragen', () => {
+    const p = kopfZahlen({ schichten: [S('x', '2026-12-21', { stunden: 22.5, getan: { ja: 15, nein: 0 } }), S('y', '2026-12-22', { stunden: 22.5, getan: { ja: 7.5, nein: 7.5 } })], faelle: [], heute: H, uhr: '14:00' }).planIst
+    expect(p).toMatchObject({ plan: 45, ist: 22.5, ausgefallen: 7.5, unbekannt: 15, schichten: 2 }); expect(p.plan).toBe(std(p.l)); for (const a of ['ist', 'ausgefallen', 'unbekannt']) expect(p[a]).toBe(std(p.l.filter((q) => q.art === a)))
+  })
   it('Fälle nicht gelesen: nichts Erfundenes, die Lücke bleibt', () => { const o = kopfZahlen({ schichten: W, faelle: null, heute: H, uhr: '14:00' }); expect([o.dringend, o.luecke.moeglich, o.luecke.netto, o.luecke.nichtGerechnet]).toEqual([null, null, null, null]); expect(o.ng).toEqual(['Fälle nicht gelesen']); expect(o.luecke.kommt.std).toBe(32) })
   it('eine Quelle nicht gelesen: „mindestens“, mit ihrem Namen; keine falsche Ruhe', () => {
     const zu = [['person', 'Person'], ['fahrzeug', 'Fahrzeug']], q = (l) => kopfZahlen({ schichten: l, faelle: [], heute: H, uhr: '14:00' }).luecke

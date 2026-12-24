@@ -22,6 +22,11 @@ export function ohneZusage(einsaetze, { stand, zaehlt }) {
   const je = new Map(); for (const e of einsaetze) if (zaehlt(e) && String(e.name || '').trim() && stand(e) === false) je.set(`${e.block}-${e.tag}`, (je.get(`${e.block}-${e.tag}`) || 0) + (Number(e.net) || 0))
   return je
 }
+/** Les minutes constatées, par Schicht (« Kasten-Tag »), personne par personne : { ja, nein }. `durch(e)` : true, false ou null (rien d'inscrit). */
+export function getanMinuten(einsaetze, { durch, zaehlt }) {
+  const je = new Map(); for (const e of einsaetze) { if (!zaehlt(e) || !String(e.name || '').trim()) continue; const d = durch(e), k = `${e.block}-${e.tag}`, x = je.get(k) || je.set(k, { ja: 0, nein: 0 }).get(k); if (d === true) x.ja += Number(e.net) || 0; else if (d === false) x.nein += Number(e.net) || 0 }
+  return je
+}
 /**
  * « Nachgewiesen » quand la chaîne n'a pas de mesure : les LN acceptés de l'écran LN (LNGELD) ; sinon l'estimation, dite « geschätzt » ; sinon les heures qui attendent.
  * Durchgeführt et Freigegeben : lues, mais rien n'est encore saisi (`nichtErfasstStunden`), les heures attendent aussi.
@@ -101,6 +106,10 @@ export const teil = {
     const woche = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag), offenMin = woche && W.bestaetigungsTorLesen()
       ? ohneZusage(W.weekEinsaetze(woche), { stand: (e) => standOhneAbwesende(e, () => W.bestaetigungsStand({ ...e, monday: woche.monday })), zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true }) : null
     const ganz = (o) => o.stunden || 0, ohneJa = (o) => { const k = (/(\d+-\d+)$/.exec(o.id) || [])[1]; return offenMin && offenMin.has(k) ? Math.min(ganz(o), offenMin.get(k) / 60) : ganz(o) }
+    // le constat, personne par personne : les mêmes clés que l'écran Durchführung ; registre pas lu → null, la Schicht garde son état entier
+    const wahrDurch = ((Q.leitstand || {}).wahr || {}).durch || null, DL = woche && wahrDurch ? await import('../../../durchfuehrung/logic.js') : null
+    const tatMin = DL ? getanMinuten(W.weekEinsaetze(woche), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, durch: (e) => { const w = wahrDurch[DL.dwKey(e.weekTag || woche.tag, e.name)], st = ((w && w.schichten && w.schichten[DL.dsKey(e)]) || {}).st; return st === 'durchgefuehrt' ? true : st === 'nicht_durchgefuehrt' ? false : null } }) : null
+    const getan = (o) => { const x = tatMin && tatMin.get((/(\d+-\d+)$/.exec(o.id) || [])[1]); return x ? { ja: x.ja / 60, nein: x.nein / 60 } : null }
     const M2 = da0('MOTTEIL2'), horizont = (M2 && M2.kommt.ergebnis.horizonte.find((h) => h.key === '7')) || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
     // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
     const andere = S.fenster.montag !== K.montag, fenster = andere ? `${kwText(S.fenster.montag)}, ganze Woche` : 'Montag bis jetzt', vor = andere ? `${kwText(S.fenster.montag)}: ` : ''
@@ -144,7 +153,7 @@ export const teil = {
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },
       woche52: { schichten: el.filter((o) => ((o.weg || [])[0] || {}).zustand !== 'entfaellt').length, stunden: summeStd(el), einsaetze: S.schichten.length, bestaetigt: r1(bestaetigt) },   // le nom vient de la page (rest.mjs) ; c'est la semaine de K.montag
-      schichten: schichtenSchmal(el, { tagVon, ohneJa }),   // G11 : jede Schicht der Woche einmal, für die Zahlen im Kopf (kopf/rechnen.js)
+      schichten: schichtenSchmal(el, { tagVon, ohneJa, getan }),   // G11 : jede Schicht der Woche einmal, für die Zahlen im Kopf (kopf/rechnen.js)
       wochen, bahnhoefe, bedingungen, nichtGelesen: (S.nichtGelesen || []).map((x) => x.text).filter((t) => !(ohneBlatt && /^„/.test(t)) && !(/^„Nachgewiesen“/.test(t) && bahnhoefe[4].jetzt.istQuelle === 'Leistungsnachweise')) } }
   },
 }
