@@ -90,10 +90,10 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Schichttausch (21) | SMART-2, 17dd7adee9e | **OUI**, 390 clair et sombre, 360 clair | | peut partir |
 | Ligne supprimée en entier (20) | SMART-2 | **OUI**, 390 clair et sombre | le message brun couvre « Ansehen » quelques secondes (petit) | peut partir |
 | Statistik au téléphone | FONCTIONS-1, 55198d5bbbe | **OUI**, 390 clair et sombre | « Verlauf » : la dernière colonne touche le bord ; noms ouverts hors de la carte (petit) | dit à FONCTIONS-1 |
-| Papierkorb des Vorschläge, Fahrgemeinschaft | JUMEAU-3, 2d83d66a2a5 | **pas encore** | texte serré à côté du bouton | mettre le bouton sous le texte |
+| Papierkorb des Vorschläge, Fahrgemeinschaft | JUMEAU-3, 6e28de3f7a2 | **OUI**, 390 clair et sombre | | peut partir |
 | Papierkorb Material | JUMEAU-3, 01cfdea65bd | **OUI**, 390 clair | | peut partir |
-| Papierkorb Unterkunft | JUMEAU-3 | **pas encore** | à 390, l'image montre la suppression, pas la corbeille | image demandée |
-| Lohn-Monat | c4/ma-buero-telefon-1224 @ 71fd283b620 | non | tableau coupé à droite : les montants ne se voyaient pas | refait : une fiche par personne |
+| Papierkorb Unterkunft | JUMEAU-3, 154f99a8d1a | **OUI**, 390 clair et sombre | | en production |
+| Lohn-Monat | c4/ma-buero-telefon-1224 @ 71fd283b620 | non | tableau coupé à droite : les montants ne se voyaient pas | refait, puis remis en tableau (COORD, 22:27) : 51066f5f69d, nom, heures et montant visibles à 360 |
 | Bestätigungen | idem @ 2c1f8c97e03 | non | pastilles éparpillées, filtres et boutons en escalier | refait |
 | Leistungsnachweise | idem @ 6f7e05d71e7 | **oui** | un bouton plus petit que les autres | refait |
 | Lage | idem @ d95c706dbf3 | non | valeurs sur quatre lignes, flèches de semaine l'une sous l'autre, boutons sur deux lignes, ombre grise au bas des listes | refait |
@@ -111,6 +111,14 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Papierkorb Material, sombre | JUMEAU-3, 01cfdea65bd | **OUI**, 390 sombre, photographié ici | | peut partir |
 | Durchführung, personne « abwesend » (22) | SMART-2 | **OUI**, 390 clair et sombre | | peut partir |
 | Wily : « Ja, … » en principal, puis la carte | ZWILLING-SMART-1, 53a4be10b82 | **OUI**, 390 clair et sombre | boutons de 40 px ; une bande de texte coupée sous le champ | boutons : SMART-1 ; bande : MA-TELEFON |
+| « Start » de Wily | MAQUETTE, dans c4/zug39-stand-2258, photographié ici | **OUI**, 390 et 360, clair et sombre | petit : la note sous le champ prend quatre lignes | à raccourcir, sans bloquer |
+| Tiroir de navigation, nouveau dégradé | c4/hotfix-seite-2255, photographié ici | **OUI**, 390 et 360, clair et sombre | | peut partir |
+| Montants qui s'ouvrent | FONCTIONS-1, c36bac4cb98 | **OUI**, 390 clair et sombre | | en production |
+| « Wer fehlt im Büro? » | JUMEAU-3, l30 | **OUI**, 390 clair et sombre | « × » à la ligne, corrigé selon JUMEAU-3 | pas revu en image |
+| Unterkunft sans lit, nuit partagée | SMART-3, 9ebbaf9d2 | **OUI**, 390 clair et sombre | | peut partir |
+| « Ersatz jetzt entscheiden » (Lage), « Nicht einsetzen » | SMART-3, 65a53997024 | **pas encore** | ne dit pas qui remplace ; ne dit pas que c'est fait | SMART-3 corrige |
+| Tausch à deux, Ersatz gefunden | SMART-2, a1b4ded4f6c | **OUI**, 390 | « 15 Std. in 1 Schicht » à vérifier | dit à SMART-2 |
+| Ligne « Scheine » (Lage) | Z3 | **pas encore** | bouton vert ; carte devant la Begrüßung | dit à Z3 |
 <!-- /Telefon -->
 
 <!-- Büro -->
