@@ -37,3 +37,6 @@
 .glv .glv-option{display:block;width:100%;min-height:var(--tap);padding:var(--sp-2);text-align:left;border:0;border-bottom:1px solid var(--linie-weich);background:transparent;color:var(--tinte);font:inherit;cursor:pointer}
 .glv .glv-option.on{color:var(--akzent);font-weight:var(--fw-stark)}
 .glv .glv-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);color:var(--tinte)}
+/* A4 24.12 : beide Knöpfe unten gleich hoch, auf einer Linie. */
+.modal.glv .glv-knoepfe{align-items:stretch}
+.modal.glv .glv-knoepfe>button{margin-block:0;height:auto;min-height:2.75rem}
