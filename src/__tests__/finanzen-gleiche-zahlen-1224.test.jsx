@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { rentabilitaetGesamt } from "../modules/statistik/firmenkosten.js";
 import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js";
-import { LohnJeEinsatz, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx";
+import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx";
 
 const APP = fs.readFileSync("src/legacy/App.jsx", "utf8"), STAT = fs.readFileSync("src/modules/statistik/components/StatistikBereich.jsx", "utf8");
 const fuE = Object.assign(() => 0, { ohneEinsatz: [{ baustelle: "A", datum: "2026-12-03", betrag: 1.42 }, { baustelle: "B", datum: "2026-12-31", betrag: 2 }, { baustelle: "A", datum: "2026-11-30", betrag: 5 }] });
@@ -49,6 +49,11 @@ describe("die Hinweise", () => {
   it("ohne Lohnsatz : eine Zahl, nie ein Name ; niemand : nichts", () => {
     expect(html(<OhneLohnsatz zahl={2} anker="x" />)).toContain("2 Mitarbeiter ohne Lohnsatz");
     for (const z of [0, undefined, null]) expect(html(<OhneLohnsatz zahl={z} anker="x" />)).toBe("");
+  });
+  it("eine gefallene Quelle wird genannt ; alles gelesen : nichts", () => {
+    expect(html(<NichtGelesen von={{ ohne: ["kraftstoff", "material"] }} />)).toContain("Nicht gelesen: Kraftstoff, Material. Gewinn und Marge stehen ohne diese Kosten.");
+    expect(html(<NichtGelesen von={{}} />)).toBe(""); expect(html(<NichtGelesen von={null} />)).toBe("");
+    expect(APP).toContain("const SE=useSummeEhrlich(R0,fuelwk,stK),SV=");
   });
   it("Pauschalen : der Betrag, der nicht im Gewinn steht", () => {
     expect(html(<PauschalenNichtImGewinn betrag={1750} />)).toContain("1.750,00 €");

@@ -851,16 +851,20 @@ export const CSS_BUERO_APP = Object.freeze([
 /** Z2 (24.12.2026, c4/z2-zahlen-1224, sans clé) : Kosten & Erlöse et Rentabilität disent les mêmes nombres ; nos fragments exacts, prouvés par finanzen-gleiche-zahlen-1224. */
 export const Z2_ZAHLEN_APP = Object.freeze([
   Object.freeze(["stK.alleKosten,stK.zuordnungen,stK.einstellungen,stK.fahrzeugPlan,", ""]),
-  Object.freeze(["ohneEinsatzSumme, OHNE_EINSATZ } from \"../modules/statistik/finanzenKraftstoff.js\"; import { LOHN_JE_EINSATZ, LohnJeEinsatz, OhneLohnsatz, PauschalenNichtImGewinn } from \"../modules/statistik/components/FinanzHinweise.jsx", "OHNE_EINSATZ } from \"../modules/statistik/finanzenKraftstoff.js"]),
   Object.freeze(["Object.keys(m).forEach(k=>{m[k].fuel+=ohneEinsatzSumme(fuE,{mode:\"monat\",selM:k});});", ""]),
   Object.freeze(["+ohneEinsatzSumme(fuE,{mode:\"woche\",montag:w.monday?isoDay(revDate(w.monday)):\"\"})", ""]),
   Object.freeze(["${nochOffen?\"GEWINN MIT PLAN\":\"GEWINN\"}", "GEWINN"]),
   Object.freeze(["${erg&&erg[0]&&erg[0].ohneSatz>0?`${erg[0].ohneSatz} Mitarbeiter ohne Lohnsatz: Kosten zu niedrig, Gewinn und Marge zu hoch.\\n`:\"\"}", ""]),
   Object.freeze(["(pe.some(e=>e.date>today0())?\"GEWINN MIT PLAN \":\"GEWINN \")", "\"GEWINN \""]),
-  Object.freeze(["{SE&&<><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
   Object.freeze([" {tt(LOHN_JE_EINSATZ)}", ""]),
   Object.freeze(["<LohnJeEinsatz anker=\"finanzen.lohn-je-monat\" rest={mode===\"monat\"&&SE?SE.lohn-sum.lohn:0} label={label}/>", ""]),
   Object.freeze(["-Umlage. Die Pauschalen aus den Stammdaten dieser Seite zählen nur in den Selbstkost", ""]),
+  Object.freeze(["ohneEinsatzSumme, OHNE_EINSATZ }", "OHNE_EINSATZ }"]),
+  Object.freeze([" import { LohnJeEinsatz, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from \"../modules/statistik/components/FinanzHinweise.jsx\"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from \"../modules/statistik/finanzSumme1224.js\";", ""]),
+  Object.freeze(["const SE=useSummeEhrlich(R0,fuelwk,stK),SV=", "const SE=(R0&&R0.summe)||null,SV="]),
+  Object.freeze(["SE&&(SE.ohne||[]).includes(\"kraftstoff\")?tt(\"nicht gelesen\"):", ""]),
+  Object.freeze(["{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker=\"finanzen.ohne-lohnsatz\"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}", ""]),
+  Object.freeze(["${nichtGelesenText(SE)?`Nicht gelesen: ${nichtGelesenText(SE)}. Gewinn und Marge stehen ohne diese Kosten.\\n`:\"\"}", ""]),
 ]);
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
   if (pfad === "src/legacy/App.jsx") for (const [neu, alt] of K11_RECHNEN_APP) { const n = quelle.split(neu).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément K11 trouvé ${n} fois`); quelle = quelle.replace(neu, () => alt); }
