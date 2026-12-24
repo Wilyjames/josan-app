@@ -4,7 +4,7 @@ const AN = { sprechen: true, eins: true, fassung: true }
 vi.mock('../../../../lib/schalterKarte.js', async (o) => ({ ...(await o()), schalterAn: (k) => (k === 'zwilling:stadt_sprechen_1224' ? AN.sprechen : k === 'josan:zwilling_eins_1223' ? AN.eins : k === 'planspiel:fassung_1223' ? AN.fassung : false) }))
 vi.mock('../../../planspiel1215/host/schalter.js', async (o) => ({ ...(await o()), fassungAn: () => AN.fassung }))
 import { berlinMinuten } from '../../../v2/kern/zeit.js'
-import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL } from '../frage.js'
+import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL, gesteLesen } from '../frage.js'
 import { gefahrAntwort, ketteVon, tagWort, tunVon } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
@@ -221,6 +221,20 @@ describe('« Mach das » après chaque proposition de Wily : une réponse qui pr
     const zwei = { sprache: 'de', art: 'antwort', saetze: [{ text: 'x', kopf: true }], gesten: [g('a'), g('b')] }, ohne = { ...zwei, gesten: [{ id: 'nav', art: 'navigation' }] }
     expect(unterwegs('Mach das', o(zwei))).toBe(null); expect(unterwegs('Mach das', o(ohne))).toBe(null); expect(unterwegs('Wer arbeitet morgen?', o({ ...zwei, gesten: [g('a')] }))).toBe(null)
     expect((unterwegs('Mach das', o({ ...zwei, art: 'refus', gesten: [g('a')] })) || {}).geste).toBeUndefined()
+  })
+})
+
+describe('T2 lot 4 : « Was passiert, wenn ich den Urlaub von … genehmige? » se lit comme « wenn … ausfällt »', () => {
+  const an = lesenMit(frageLesen, () => true, () => HEUTE), aus = lesenMit(frageLesen, () => false, () => HEUTE), soll = frageLesen('Was passiert, wenn Marco Muster ausfällt?')
+  it('allumée : la même question que Wily lit déjà, pour le même nom ; éteinte : comme hier', () => {
+    expect(soll).toMatchObject({ art: 'wenn' })
+    for (const t of ['Was passiert, wenn ich den Urlaub von Marco Muster genehmige?', 'Was passiert wenn ich Urlaub für Marco Muster genehmige', 'Was wäre, wenn Marco Muster Urlaub bekommt?', 'Was passiert, wenn ich Marco Muster krank melde?', 'Was passiert, wenn wir die Krankmeldung von Marco Muster eintragen?']) {
+      expect([t, an(t)]).toEqual([t, soll]); expect([t, aus(t)]).toEqual([t, frageLesen(t)])
+    }
+  })
+  it('sans nom, ou un autre geste : rien de neuf', () => {
+    for (const t of ['Was passiert, wenn ich den Urlaub genehmige?', 'Was passiert, wenn ich den Plan sende?', 'Genehmige den Urlaub von Marco Muster']) expect([t, an(t)]).toEqual([t, frageLesen(t)])
+    expect(gesteLesen('Was passiert, wenn ich den Urlaub von Marco Muster genehmige?', () => null)).toBe(null)
   })
 })
 

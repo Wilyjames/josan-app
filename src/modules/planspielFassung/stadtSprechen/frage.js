@@ -59,8 +59,24 @@ export function sprechenLesen(text, heute) {
  * (« Welche Schichten sind in Gefahr? ») reste à lui : même réponse qu'hier. Avec un jour, ou avec « zeig mir », elle vient ici.
  * @param frageLesen josan/frage.js#frageLesen ; `an` : () => la clé ; `heute` : () => « JJJJ-MM-TT » (Berlin)
  */
+// T2 lot 4 : « Was passiert, wenn ich den Urlaub von Ali genehmige? » — le geste AVANT de le faire. Même calcul que « wenn Ali ausfällt » (le moteur de la ville),
+// donc le même nombre que la ligne avant le geste (zwillingFolgen/, comparés par eine-zahl-1224.test.js). Rien n'est écrit, rien n'est genehmigt.
+const VOR_WENN = '(?:was (?:passiert|geschieht|ware|waere|wird|ist)(?: denn)?|was wurde passieren|was folgt|was hangt daran|und was) wenn '
+const GESTE = [
+  new RegExp(`^${VOR_WENN}(?:ich|wir) (?:den |einen |die )?(?:urlaub|urlaubsantrag|krankmeldung|abwesenheit) (?:von|fur) (.+?) (?:genehmige|genehmigen|freigebe|freigeben|bestatige|bestatigen|eintrage|eintragen|annehme|annehmen)$`),
+  new RegExp(`^${VOR_WENN}(.+?) (?:urlaub|frei) (?:bekommt|kriegt|nimmt|hat|macht)$`),
+  new RegExp(`^${VOR_WENN}(?:ich|wir) (.+?) (?:krank ?melde|krank ?melden|krank schreibe|krank schreiben)$`),
+]
+/** null, ou la question « wenn <Name> ausfällt » que Wily lit déjà (josan/frage.js#frageLesen), pour ce nom. */
+export function gesteLesen(text, frageLesen) {
+  const n = flach(text); if (!n) return null
+  for (const rx of GESTE) { const m = rx.exec(n); if (m && m[1]) { const q = frageLesen(`Was passiert, wenn ${m[1]} ausfällt?`); if (q && q.art === 'wenn') return q } }
+  return null
+}
+
 export const lesenMit = (frageLesen, an, heute) => (text) => {
-  const alt = frageLesen(text); let neu = null
+  const alt0 = frageLesen(text); let g = null; try { g = !alt0 && an() ? gesteLesen(text, frageLesen) : null } catch { g = null }
+  const alt = alt0 || g; let neu = null
   try { neu = an() ? sprechenLesen(text, heute()) : null } catch { neu = null }
   return neu && (neu.weiter ? !alt || alt.art === 'liegt' : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Wily lisait déjà, sauf « Mach weiter » juste après une réponse « gefährlich » : c'est la Schicht suivante (sinon : ce qui attend, S1)
 }
