@@ -64,5 +64,5 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | `ma:zwei_geraete_1224` | MA-3 | **oui**, 390 et 360 | l'encadré de connexion était vert (« fini ») | doré, dans c4/ma-fenster-telefon-1224 |
 | `zwilling:ziel_drei_plaene_1224` | SMART-4, puis c4/ma-tasten2-telefon-1224 @ 4f85e6e706f | **oui** avec la réparation | quinze fois « Nachweis offen » | refait : nom à gauche, Ruhe à droite |
 | `zwilling:ln_ruecklauf_karte_1224` | JUMEAU-3 61b0e5d38df, puis c4/ma-ln-ruecklauf-telefon-1224 @ 2f4a1f21973 | **oui** avec la réparation | semaines en liste à puces | refait : une ligne par semaine |
-| Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit | c4/ma-fenster-telefon-1224 @ 786d1bd7bac | non | onglets sans effet visible, dates coupées, boutons morts | refait, 390 et 360, clair et sombre |
+| Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit | c4/ma-fenster-telefon-1224 @ 7029245b3e8 | non | onglets sans effet visible, dates coupées, boutons morts | refait, 390 et 360, clair et sombre |
 <!-- /Telefon -->
