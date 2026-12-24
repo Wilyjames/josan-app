@@ -25,7 +25,7 @@ Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.jso
 | `fix:team_chats_zahl_1224` | **BON** (f07b7c39af7) : 18 devient 3, le vrai nombre de chats ; un point pour le reste. Six profils, 390 et 1440 |
 | `fix:adressen_server_1224` | **BON** (f07b7c39af7, nouvelle version), après sa migration. Première ouverture : 7 demandes au service, 7 réponses gardées ; ensuite 0, aussi pour un autre compte. Sans la clé : 7 à chaque ouverture. Rentabilität : 11, puis 0. Pas couvert, écrit dans la fiche : la frappe dans l'Anfrage Kraftstoff part toujours vers photon |
 | `fix:frist_kunde_1222` | **BON** pour le geste (802bae9121a), après sa migration, à 390 et 1440 : un nom inconnu ne se garde pas, « Kunde Drei, 3 Werktage » se garde, se lit dans la liste et va dans le Verlauf. Non joué : l'effet sur une Baustelle |
-| `seite:ein_block_1224` | **BON** (naechste 4a2312b81c2, contient d5e31e00921 ; 9 profils, 1440 et 390, 06:33). Wochenplan à 1440 : la ligne « 4 SiPo-Schein · 3 Krank · 5 TÜV · 5 Erste Hilfe » se voit au-dessus du bloc fermé, un toucher y mène, et ces points comptent. À 390 : « Planungsqualität 40 », comme aujourd'hui. En-tête et barre du bas identiques sur 43 pages au téléphone. Rien de perdu. Une remarque : chez Lohn, le bouton « Aggregat ablegen » passe de la page à deux touchers, sous « Keine weiteren Punkte » |
+| `seite:ein_block_1224` | **BON** (naechste e95490ce4d8, avec le second lot d'A1, 74dcb91539d, 06:52 ; avant, 9 profils à 1440 et 390). Wochenplan à 1440 : la ligne « 4 SiPo-Schein · 3 Krank · 5 TÜV · 5 Erste Hilfe » se voit au-dessus du bloc fermé, un toucher y mène, et ces points comptent. À 390 la même ligne se voit aussi, et « 9 Zeilen · 22 Fälle » est le même nombre qu'à 1440. En-tête et barre du bas identiques sur 43 pages au téléphone. Rien de perdu. Une remarque : chez Lohn, le bouton « Aggregat ablegen » passe de la page à deux touchers, sous « Keine weiteren Punkte » |
 | `ma:entwurf_bleibt_1224` | **BON** (98ae7fae3a1). Texte retrouvé après un arrêt brusque, avec une ligne qui le dit ; fermé exprès : effacé ; « Abmelden » : plus rien sur l'appareil ; rien ne part seul ; bureau : rien n'est gardé. Petit reste, sans effet à l'écran : dans l'Anfrage Kraftstoff « Werkstatt », le texte reste sur l'appareil après « Abbrechen » si l'app avait redémarré, au plus trois jours |
 | `ma:schrift_folgt_1224` | **BON** (cd722aa4e0a, 06:12). Sept pages, 390 et 360, 100 à 200 % : plus rien ne sort de l'écran, Anträge compris ; à 100 % la page ne change pas |
 | `fix:karte_ruhig_1224` | **BON** (cd722aa4e0a, 06:12, avec `fix:adressen_server_1224`). Fahrgemeinschaft, photon refuse : éteinte, 3 demandes refusées à chaque ouverture et les adresses suivantes ne sont jamais cherchées ; allumée, 1 seule, puis aucune, et les 4 adresses suivantes sont trouvées. L'écran dit que la carte ne répond pas, jamais que l'adresse est fausse |
@@ -38,6 +38,14 @@ Refait à partir de la carte de la production de 03:10 (`registre/stand-prod.jso
 | `lohn:vertrag_ab_datum_1223` (déjà allumée) | **BON** à l'écran, en plus des 300 mois d'A6 : Abbrechen et une date fausse ne changent rien ; vide = 01.01.2027, « bis 31.12.2026: Vollzeit 168 h » |
 
 **Les 62 clés du 23.12. déjà allumées, essayées ensemble (K7, 06:12, h103)** : toutes éteintes contre toutes allumées, 15 profils, 390 et 1440. Aucune page cassée, rien ne sort de l'écran, aucune nouvelle erreur. Une seule chose à savoir : avec `perf:start_motoren_1223`, « Automatische Prüfung » de l'Unterkunft arrive environ 9 s après l'ouverture, exprès. C'est un essai de groupe, pas une relecture geste par geste.
+
+**Clés du 18 au 20.12. déjà allumées (K7, commencé à 06:36, naechste cd722aa4e0a et suivantes)**, geste par geste ; la suite arrive
+| Clé | Avis |
+|---|---|
+| `ma:sicht_nur_ich_1219` | **BON** : un collègue du même nom, avec sa propre fiche. Allumée, « Meine Woche » du Kraftstoff compte 5 trajets, les siens ; éteinte, 10, avec ceux du collègue |
+| `stammdaten:ma_anlage_1218` | **BON**, Verwaltung : « Anlegen » est fermé sans nom ; le nom tapé est gardé même si on quitte la page. Éteinte, il est perdu et une fiche « Neuer Mitarbeiter » reste |
+| `fix:zeit_berlin_ma_1218` | **BON** pour « Diese Woche » (téléphone réglé à New York : le vendredi manquait, il est là). **Reste un défaut, avec ou sans la clé** : téléphone à l'ouest de Berlin (Londres), Mein Plan montre 20. – 26.12. et 1 Einsatz au lieu de 5, et des Schichten passent en « geändert ». Dit à MA-TELEFON |
+| `fix:leser_akteur_1218`, `fix:refus_vorab_1218` | vus ensemble avec le reste du groupe : l'Einsatzleitung reçoit 14 refus du serveur de moins par tour, aucune page ne perd un contenu |
 
 **Clés du 23.12. déjà allumées, relues (K7, 05:35, h103)**
 | Clé | Avis |
