@@ -171,7 +171,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // `abwesendTage` NOMME les journées en cause — un constat qui ne dit pas
       // son jour oblige à rechercher, et le §8.2 veut le contraire.
       abwesend: abwesendTage.length > 0,
-      abwesendTage,
+      abwesendTage, krankTage: abwesendTage.filter((d) => (r.katTage || []).some((t) => t && String(t.datum) === d && t.kuerzel === "Krank")),   // Z4 1224 : la question « hat gearbeitet? » n'existe que pour Krank
       krankOhneMeldung: (r.rows || []).filter((e) => e && e.date && krankRestZeile(e, e.L && e.L.netMin, !!(e.L && e.L.ist)) && !(r.katTage || []).some((t) => t && istAbwesenheit(t.kuerzel) && t.datum === schichtTag(e.date))),   // A6 1224 : krank gegangen, mais aucun Krank accordé ce jour-là (retiré depuis)
       schichten,
       // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
@@ -337,7 +337,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
         "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
-        krankTagAn() ? { view: "durchfuehrung" } : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat
+        krankTagAn() && (z.krankTage || []).length ? wochenZiel("durchfuehrung", tagSchicht.get(z.krankTage[0])) : { view: "abwesenheiten" });   // A6 1224 : la question « hat gearbeitet? » attend au constat, dans la semaine de ce jour (Z4)
     }
 
     // ④ bis (A6 1224) : krank gegangen, die Krankmeldung ist weg — der Rest der Schicht ist mit nichts bezahlt
