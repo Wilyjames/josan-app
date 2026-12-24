@@ -189,6 +189,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan-planspiel-projekt",             // « Als Projekt vorbereiten » : le choix, dix minutes au plus ; « …-an » = « 1 » (projekt/vertrag.js)
   "josan-planspiel-fahrt-an",            // « 1 » : l'app répond à « Passen die Vorschläge noch? » ; rien d'autre (fahrt/vertrag.js)
   "josan-planspiel-vorlieben-an",        // « 1 » : l'app écoute les préférences ; rien d'autre (vorlieben/vertrag.js)
+  "josan-planspiel-loesen-an",           // « 1 » : l'app écoute les boutons « jetzt erinnern » de la ville ; rien d'autre (loesen/empfang.js)
   "josan-planspiel-antwort",             // « …-an » = « 1 » : l'app écoute les réponses aux propositions ; « …-stand » = la dernière liste montrée (sortes et nombres, aucun nom) ; les deux ôtés en partant (antwort/vertrag.js, AntwortEmpfang.jsx)
   // 23.12.2026 · S2-HANDELN — ce que la PAGE du Leitwerk garde elle-même en localStorage (public/planspiel-fassung ; le banc ne lisait que src/). Aucun nom, aucun montant :
   "josan-planspiel-besuch", "ps-zuletzt",   // l'heure de la dernière visite, et celle de la dernière lecture vue

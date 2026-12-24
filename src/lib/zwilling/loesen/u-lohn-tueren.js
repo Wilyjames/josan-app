@@ -34,7 +34,7 @@ export const LOHN_HAUS = Object.freeze({
   async zeitbefund() { return (await import("../../../modules/zeitbefund/repository.js")).zeitbefundRepository; },
   async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
-async function lesen(H, wer) { let M; try { M = await H.monat(wer.drole); } catch (e) { console.warn("[loesen-lohn]", wort(e).slice(0, 160)); return null; } return M && M.D && M.D.darf !== false && M.kette ? M : null; }
+export async function lohnLesen(H, wer) { let M; try { M = await H.monat(wer.drole); } catch (e) { console.warn("[loesen-lohn]", wort(e).slice(0, 160)); return null; } return M && M.D && M.D.darf !== false && M.kette ? M : null; }
 
 // ---------- Anfragen an die Personen ----------
 /** Eine Anfrage je Person, mit ihren eigenen Schichten. `schichten` : [{ maId, name, datum, baustelle }]. → { gesendet, schon, offen: [[name, grund]], ids } */
@@ -61,7 +61,7 @@ async function anfragenZurueck({ ids, dinge }, wer, H) {
 const nurDiese = (dinge, l) => { const p = L(dinge).map(lohnDing); return p.length && p.every((x) => x.art === "person") ? l.filter((s) => p.some((x) => x.schluessel === txt(s.maId))) : l; };
 
 async function istAnfordern({ dinge }, wer, H, M0 = null) {
-  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = M0 || await lesen(H, wer), fehlt = M && M.D.offen && M.D.offen.istFehlt; if (!Array.isArray(fehlt)) return nichts(dinge, UNGELESEN);
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = M0 || await lohnLesen(H, wer), fehlt = M && M.D.offen && M.D.offen.istFehlt; if (!Array.isArray(fehlt)) return nichts(dinge, UNGELESEN);
   const l = nurDiese(dinge, fehlt); return l.length ? gefragt(dinge, await anfragen(H, "ist", l), "der Ist-Zeit") : { getan: L(dinge), nicht: [], text: "Zu jeder beendeten Schicht ist die Ist-Zeit da.", zurueck: null };
 }
 
@@ -77,7 +77,7 @@ const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDat
 // ---------- der nächste Schritt ----------
 const BEI = { abwesenheit: ["verwaltung", "die Verwaltung"], stunden: ["einsatzleiter", "die Einsatzleitung"] };
 async function schritt({ dinge }, wer, H) {
-  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lesen(H, wer); if (!M) return nichts(dinge, UNGELESEN);
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer); if (!M) return nichts(dinge, UNGELESEN);
   const gewaehlt = L(dinge).map(lohnDing).find((x) => x.art === "schritt"), K = M.kette, akt = K.aktuell && typeof K.aktuell === "object" ? K.aktuell.id : K.aktuell, s = L(K.schritte).find((x) => x.id === (gewaehlt ? gewaehlt.schluessel : akt)), mt = monatWort(M.D.monat);
   if (!s) return gewaehlt ? nichts(dinge, "Diesen Schritt gibt es in diesem Monat nicht.") : { getan: L(dinge), nicht: [], text: `Im Lohn-Monat ${mt} ist gerade nichts zu tun.`, zurueck: null };
   if (s.stand === "nicht_gelesen") return nichts(dinge, `${s.name}: nicht gelesen. Es wurde nichts geändert.`); if (s.stand === "fertig") return { getan: L(dinge), nicht: [], text: `${s.name}: schon fertig.`, zurueck: null };
@@ -92,13 +92,13 @@ async function schritt({ dinge }, wer, H) {
 
 // ---------- Freigabe ----------
 async function freigeben({ dinge }, wer, H) {
-  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lesen(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "freigabe"); if (!s || s.stand === "nicht_gelesen") return nichts(dinge, UNGELESEN);
+  if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = await lohnLesen(H, wer), s = M && L(M.kette.schritte).find((x) => x.id === "freigabe"); if (!s || s.stand === "nicht_gelesen") return nichts(dinge, UNGELESEN);
   const p = L(dinge).map(lohnDing), nur = p.length && p.every((x) => x.art === "person") ? p.map((x) => x.schluessel) : null, l = L(s.bereite).filter((x) => !nur || nur.includes(txt(x.mitarbeiterId)));
   if (!l.length) return nichts(dinge, s.stand === "fertig" ? "Alle Löhne sind schon freigegeben." : `Noch kein Lohn ist fertig. ${L(s.grund).slice(1)[0] || L(s.grund)[0] || ""}`.trim());
   if (l.some((x) => x.brutto == null)) return nichts(dinge, "Das kann nur, wer die Beträge je Person sieht.");
   const args = { monat: M.D.monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name }, r = await (await H.freigaben()).loehneFreigeben({ ...args, ids: l.map((x) => x.mitarbeiterId), bruttos: Object.fromEntries(l.map((x) => [x.mitarbeiterId, x.brutto])) });
   if (!r || !r.ok) return nichts(dinge, txt(r && r.refus && r.refus.text) || "Es wurde nichts freigegeben."); const neu = L(r.neu), da = neu.map(([id]) => txt((l.find((x) => x.mitarbeiterId === id) || {}).name)).filter(Boolean);
-  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(M.D.monat)} freigegeben, ${uhr()}: ${kurz(da)}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat: M.D.monat, neu, dinge: L(dinge) } } : null };
+  return { getan: L(dinge), nicht: [], text: [neu.length ? `${viele(neu.length, "Lohn", "Löhne")} für ${monatWort(M.D.monat)} freigegeben, ${uhr()}` : "", txt(r.hinweis)].filter(Boolean).join(". ") || "War schon freigegeben.", namen: da, zurueck: neu.length ? { porte: "lohnFreigabenZurueck", args: { monat: M.D.monat, neu, dinge: L(dinge) } } : null };
 }
 async function freigabenZurueck({ monat, neu, dinge }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const r = await (await H.freigaben()).loehneFreigebenZurueck({ monat, profil: wer.drole, schreibRechte: wer.schreibRechte, von: wer.name, ergebnis: { neu } });
@@ -111,7 +111,7 @@ const FRAGE = "Bitte prüf diesen Fall und antworte hier: Ist die Schicht so gea
 async function faelle(dinge, wer, H) {
   const p = L(dinge).map((id) => [id, lohnDing(id)]), repo = await H.klaerung(), alle = L(await repo.liste()), { offeneFaelle } = await import("../../../modules/lohn/klaerung.js"), da = offeneFaelle(alle), { leseFehlerFuer } = await import("../../leseFehler.js"); if (leseFehlerFuer("state:lohnklaerung")) throw new Error(UNGELESEN);
   const einzel = p.filter(([, x]) => x.art === "klaerung"); if (einzel.length) return { repo, l: einzel.map(([id, x]) => [id, da.find((f) => f.id === x.schluessel) || null]) };
-  const M = await lesen(H, wer); if (!M) throw new Error(UNGELESEN); return { repo, ganz: true, l: da.filter((f) => f.monat === M.D.monat).map((f) => [L(dinge)[0], f]) };
+  const M = await lohnLesen(H, wer); if (!M) throw new Error(UNGELESEN); return { repo, ganz: true, l: da.filter((f) => f.monat === M.D.monat).map((f) => [L(dinge)[0], f]) };
 }
 async function klaerungFragen({ dinge, frage }, wer, H) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const { repo, ganz, l } = await faelle(dinge, wer, H), getan = [], nicht = [], tag = berlinTag(new Date(H.jetzt())); let n = 0, schon = 0;
@@ -145,7 +145,7 @@ async function aufgabeZurueck({ id, dinge }, wer, H) {
 // ---------- andere Stunden als geplant ----------
 /** Zu jedem gezeigten Ding seine Schichten, wie die Datei « Stunden anders als geplant » sie kennt. « …:alle » : alle, die sie zeigt. */
 async function stundenVon(dinge, wer, H) {
-  const M = await lesen(H, wer), l = M && typeof M.D.stunden === "function" ? await M.D.stunden() : null; if (!Array.isArray(l)) throw new Error(UNGELESEN);
+  const M = await lohnLesen(H, wer), l = M && typeof M.D.stunden === "function" ? await M.D.stunden() : null; if (!Array.isArray(l)) throw new Error(UNGELESEN);
   const { entscheidungId, objektSchluessel } = await import("../../entscheidungen.js"), fall = (f) => entscheidungId("lohn_ist_abweichung", objektSchluessel({ id: `ist_abweichung_${f.id}`, sid: f.sid || "", baustelle: f.baustelle, tag: f.tag })).toLowerCase().replace(/^lohn_ist_abweichung:/u, "");   // derselbe Schlüssel wie in der Schlange : eine Schicht, auch mit zwei Personen, ist ein Fall
   const aus = new Map(); for (const id of L(dinge)) { const k = lohnDing(id).schluessel.toLowerCase(), m = /^monat:(.+)$/u.exec(k); for (const f of (lohnDing(id).art === "monat" || ["alle", "gesamt"].includes(k)) ? l : l.filter((x) => (m ? x.monat === m[1] : fall(x) === k))) if (!aus.has(f.id)) aus.set(f.id, [id, f]); }
   const da = new Set([...aus.values()].map(([id]) => id)); return { l: [...aus.values()], weg: L(dinge).filter((id) => !da.has(id)).map((id) => [id, "Diese Abweichung ist schon entschieden."]) };

@@ -7,7 +7,7 @@
 //   · mode neuf (défaut) : MaHeute (palette mx-) avec ces mêmes sources et ces mêmes portes ;
 //   · repli : localStorage « ma.heute » = « alt » → les deux éléments d'avant, inchangés.
 // ============================================================
-import { josanFeldOeffnen } from "./josanOeffnen.js";
+import { josanFeldOeffnen } from "./josanOeffnen.js"; import { NACHWEIS_ZIEL, springen } from "../maHeute/knoepfe1224.js";   // 24.12 : l'ancre « ma-nachweise » n'existe plus, le lien restait en haut du Profil
 import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js"; import { lesbarAn, maLageGelesen } from "../../lib/lesbarErledigt1215.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
@@ -67,7 +67,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   const nwText = nwName ? (/nachweis/i.test(nwName) ? nwName : `${nwName}-${tt("Nachweis")}`) : tt("Nachweis");
   const nwBis = nw && nw.stueck && /^\d{4}-\d{2}-\d{2}/.test(String(nw.stueck.gueltigBis || "")) ? `${String(nw.stueck.gueltigBis).slice(8, 10)}.${String(nw.stueck.gueltigBis).slice(5, 7)}.` : (nw && nw.stueck && nw.stueck.gueltigBis) || "";
   const josanHinweis = nw && nw.stueck ? { text: `${tt("Dein")} ${nwText} ${nwBis ? `${tt("läuft am")} ${nwBis} ${tt("ab.")}` : tt("ist zu erneuern.")}`,
-    onZiel: q && q.onProfil ? () => q.onProfil("ma-nachweise") : null } : null;
+    onZiel: q && q.onProfil ? () => springen(NACHWEIS_ZIEL) : null } : null;
   // Une seule pièce à renouveler : la carte « Josan denkt mit » la dit (heute-*.png), la ligne « Nachweis erneuern » ne
   // la répète pas. Plusieurs : la ligne reste (elle les compte).
   // DÉCISION A 03:25Z : la ligne « Deine Lage » du menu de l'en-tête (téléphone) lit ces mêmes props.
