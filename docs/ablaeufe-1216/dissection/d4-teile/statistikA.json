@@ -102,7 +102,7 @@
     [
      41,
      78,
-     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Tableau par client (Erlös, Lohn masqué en LOHN_NICHT_SICHTBAR si lohnUnbekannt, Kraftstoff, Material, Unterkunft, Pauschal-Umlage, Gewinn, Marge) et liste des Baustellen du filtre ; affichage pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -152,7 +152,7 @@
     [
      251,
      395,
-     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+     "useRentabilitaet (l.266) calcule buildGeld + rentabilitaetGesamt ; à l'ouverture, un effet (l.363) dépose l'agrégat de Lohnkosten par lohnkostenAblegen (l.371) si torWache('lohnkosten_ablage') le permet — écriture de paie, hors dissection ; baustellenNamen lit le plan. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      396,
@@ -192,7 +192,7 @@
     [
      1602,
      1741,
-     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Champs du formulaire (catégorie, libre, Kostenart Betrag/Satz, Einheit, Datum, Baustelle, Verteilung depuis KOSTEN_WIRKUNG, Aufteilung en % avec total vivant, Leistungszeitraum, Rhythmus) ; bouton Speichern/Korrektur visible si darf (l.1731). Saisie locale seulement. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1742,
@@ -242,12 +242,12 @@
    ]
   },
   "src/modules/statistik/components/WirtschaftCockpit.jsx": {
-   "lignes": 977,
+   "lignes": 988,
    "tranches": [
     [
      1,
      110,
-     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Imports (entscheidungUmsetzen befehle.metier l.20, entscheidungRepository/wirtschaftRegelnRepository, alarmGlocken, notificationsRepository) ; kraftstoffModusWort ; WirtschaftCockpit lit les décisions et les règles (useQuery l.80-81) et signale au jumeau les échéances de décisions par useSinnMelden('statistik_entscheidungen') l.82 (sous zwilling:alle_sinne_1213) ; lit state:projekte (l.101). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      111,
@@ -262,7 +262,7 @@
     [
      349,
      498,
-     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "Rendu : le conteneur déclenche alarmGlockenGeste au premier pointerdown/keydown (l.350) = envoi réel des cloches ; section WIRTSCHAFTS-ALARME, tableau BAUSTELLEN-PILOTAGE (clic = déplier), BaustellenDetail, section WIRTSCHAFTS-REGELN avec boutons ✏ Regeln ändern / ↺ Auf Standard (l.464-465) et formulaire des seuils (Speichern l.491). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      499,
@@ -276,7 +276,7 @@
     ],
     [
      867,
-     977,
+     988,
      "Simulation locale (« ändert NIE die echten Daten », aucune écriture) ; nextStatus (cycle Vorgeschlagen→In Prüfung→Entschieden→In Umsetzung→Umgesetzt) ; wirkungGeste (l.940) : clé d'idempotence, deux questions Ersparnis/Mehrerlös puis entscheidungRepository.wirkungErfassen (l.970) ; c3oxPaieTag formate un jour de Berlin. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]

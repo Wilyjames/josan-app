@@ -203,7 +203,7 @@ describe("⑤ autonomie", () => {
       (select id from public.zwilling_katalog where art = 'meldung' limit 1) m, (select id from public.zwilling_katalog where modul = 'lohn' limit 1) l`))[0];
     const l = await H.als("lohn", "select public.zwilling_autonomie_lesen() r");
     const z = Object.fromEntries(l.zeilen.map((x) => [x.id, x]));
-    expect(l.zeilen.length).toBe(1535);
+    expect(l.zeilen.length).toBe(1539);
     expect(l.darf_autonomie).toBe(false);
     expect(z[ids.a]).toMatchObject({ stufe: 2, grenze: 4, gesetzt: false });
     expect(z[ids.m].stufe).toBe(1);

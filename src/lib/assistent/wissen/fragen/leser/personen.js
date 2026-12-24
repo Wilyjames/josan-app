@@ -57,7 +57,7 @@ export const PERSONEN = {
   "pers-f1": {
     titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE, gern: ["qualis"],
     leser(x) {
-      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung selbst, unter Dokumente & Scheine.", ziel: DOK };
+      if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, recht: true, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung, unter Dokumente & Scheine. Wer nicht planbar ist, sage ich dir.", ziel: DOK };
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
@@ -152,7 +152,7 @@ export const PERSONEN = {
       const tage = (n) => `${zahl(n, Number.isInteger(n) ? 0 : 1)} ${n === 1 ? "Tag" : "Tage"}`;
       const t = txt(x.f.text), sonder = urlaubsKonto(x, l, t, tage, ziel); if (sonder) return sonder;
       if (x.f.person) { const r = l[0]; return !r ? satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel }) : r.unbekannt ? satz(`${r.name}: Der Urlaubsanspruch ist nicht eingetragen, deshalb gibt es keinen Rest.`, [], { ziel }) : satz(`${r.name} hat noch ${tage(r.wert)} Urlaub.`, [], { ziel }); }
-      if (!mit.length) return unbekannt.length ? { gemessen: false, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
+      if (!mit.length) return unbekannt.length ? { gemessen: true, leer: true, kopf: `Resturlaub: Bei ${zahlWort(unbekannt.length, "Person", "Personen")} ist kein Anspruch eingetragen, deshalb gibt es dort keinen Rest.`, zeilen: [], ziel, ...(l.length > unbekannt.length ? { grenze: `Von den anderen ${l.length - unbekannt.length} hat niemand mehr Resturlaub.` } : {}) } : satz("Niemand hat noch Resturlaub.", [], { ziel });
       return satz(`${zahlWort(mit.length, "Person hat", "Personen haben")} noch Resturlaub, zusammen ${tage(mit.reduce((s, r) => s + r.wert, 0))}.`, mit.map((r) => ({ text: `${r.name}: ${tage(r.wert)}`, ziel })),
         { ziel, ...(unbekannt.length ? { grenze: `Bei ${zahlWort(unbekannt.length, "Person", "Personen")} fehlt der Anspruch, sie sind nicht mitgezählt.` } : {}) });
     },

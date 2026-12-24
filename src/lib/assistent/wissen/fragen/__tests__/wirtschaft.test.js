@@ -6,7 +6,7 @@ import { wirtschaftBild } from "../../../../../modules/planspiel1215/host/wirtsc
 import { jahre } from "./welt-wirtschaft.js";
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
 const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
-const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
+const text = (e) => (e.refus ? e.refus.text : [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n"));
 /** Die Welt mit einer anderen Quelle. */
 const mit = (name, wert) => { const w = welt(), alt = w.fragen; return { ...w, fragen: new Proxy({}, { get: (_, k) => (String(k).split("|")[0] === name ? { wert, stand: "2026-12-16T09:59:50Z" } : alt[k]) }) }; };
 
@@ -23,7 +23,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
     expect(e.antwort.kopf).toBe("Gleis Beispiel: Die Marge lässt sich noch nicht sagen, es fehlen Angaben."); expect(e.antwort.grenze).toContain("Arbeitskosten 2026 nicht hinterlegt"); expect(text(e)).not.toMatch(/Minus|Plus/);
   });
   it("wi-f1: ein Profil ohne Beträge bekommt keine", () => {
-    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toContain("€");
+    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.refus.code).toBe("kein_recht"); expect(e.refus.nur).toEqual(["master"]); expect(text(e)).not.toContain("€");
   });
   it("wi-f2: woher das Minus kommt ; Arbeit nur in der Summe ; verglichen mit demselben Kunden, wie der Schirm", () => {
     const e = frag("Warum verdienen wir auf Gleis Beispiel so wenig?"); expect(e.antwort.kopf).toContain("Am meisten zieht Kraftstoff nach unten: 2.000,00 €"); expect(text(e)).not.toMatch(/Lohn:/); expect(e.antwort.grenze).toContain("nur in der Summe");
@@ -40,7 +40,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   });
   it("wi-f5: auffällig gegen die sechs Monate, zu wenig Monate wird gesagt", () => {
     expect(text(frag("Welche Kosten sind auffällig?"))).toContain("900,00 €, üblich sind 402,50 €"); expect(frag("Welche Kosten sind im Oktober auffällig?").antwort.kopf).toContain("Keine Kostenart fällt auf");
-    const w = mit("wirtschaftKosten", { positionen: [{ id: "a", kategorie: "material", betrag: 5, datum: "2026-11-02" }], zuordnungen: {}, einstellungen: null }); expect(frag("Welche Kosten sind auffällig?", w).antwort.gemessen).toBe(false); expect(frag("Welche Kosten sind auffällig?", w).antwort.kopf).toContain("lässt sich noch nicht sagen");
+    const w = mit("wirtschaftKosten", { positionen: [{ id: "a", kategorie: "material", betrag: 5, datum: "2026-11-02" }], zuordnungen: {}, einstellungen: null }); expect(frag("Welche Kosten sind auffällig?", w).antwort.leer).toBe(true); expect(frag("Welche Kosten sind auffällig?", w).antwort.kopf).toContain("lässt sich noch nicht sagen");
     expect(text(frag("Welche Kosten sind keiner Baustelle zugeordnet?"))).not.toMatch(/\[[a-z_]+\]/);
   });
   it("wi-f6: Stunden eines Kunden in Woche und Monat", () => {

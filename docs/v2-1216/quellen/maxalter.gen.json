@@ -35,7 +35,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -47,7 +47,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:314",
+          "ort": "src/lib/echtzeitKarte.js:317",
           "sagt": "Wochenplan : relu en temps réel"
         }
       ],
@@ -125,7 +125,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -137,7 +137,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:179",
+          "ort": "src/lib/echtzeitKarte.js:182",
           "sagt": "Abwesenheiten : relu en temps réel quand la clé change"
         }
       ],
@@ -175,7 +175,7 @@
       "pflicht": [],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -187,7 +187,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:291",
+          "ort": "src/lib/echtzeitKarte.js:294",
           "sagt": "Verfügbarkeit : relu en temps réel"
         }
       ],
@@ -212,7 +212,7 @@
           "sagt": "concept 13.1 : planning complet, repos, hébergement, stock, effectifs"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:226",
+          "ort": "src/lib/echtzeitKarte.js:229",
           "sagt": "Fuhrpark : relu en temps réel"
         }
       ],
@@ -229,7 +229,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -241,7 +241,7 @@
           "sagt": "concept 13.1 : départs, confirmations, ressources retenues, délais de secours"
         },
         {
-          "ort": "src/lib/echtzeitKarte.js:226",
+          "ort": "src/lib/echtzeitKarte.js:229",
           "sagt": "Fuhrpark : relu en temps réel"
         }
       ],
@@ -277,7 +277,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -331,7 +331,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {
@@ -360,7 +360,7 @@
       ],
       "belege": [
         {
-          "ort": "src/modules/zwillingRegler/stundenKette.js:117",
+          "ort": "src/modules/zwillingRegler/stundenKette.js:118",
           "sagt": "Q1 #66 : une valeur est « veraltet » après 24 Std."
         },
         {

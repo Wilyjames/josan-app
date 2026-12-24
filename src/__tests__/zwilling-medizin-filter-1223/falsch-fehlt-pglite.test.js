@@ -70,7 +70,8 @@ describe("Falsche Fakten « Nachweis fehlt » zu medizinischen Typen", () => {
     await q("update public.zwilling_fakten set offen = true, geschlossen_am = null, ende = null, melder = $2 where id = $1", [ZU[0], [konto(VW)]]);
     await db.exec(ZURUECK); await db.exec(ZURUECK); const nach = await alle();
     expect(nach.find((z) => z.id === ZU[0]).melder).toEqual([konto(VW)]);
-    const ohne = (l) => l.filter((z) => z.id !== ZU[0]); expect(ohne(nach)).toEqual(ohne(vorher));
+    const ohne = (l) => l.filter((z) => z.id !== ZU[0]).map(({ katalog_id: _k, ...z }) => z);   // 20261224014800 : wieder offen = die Katalogzeile wird gefunden
+    expect(ohne(nach)).toEqual(ohne(vorher));
     expect((await q("select to_regclass('public.zwilling_fakt_bereinigt_675') t"))[0].t).toBeNull();
   });
 });
