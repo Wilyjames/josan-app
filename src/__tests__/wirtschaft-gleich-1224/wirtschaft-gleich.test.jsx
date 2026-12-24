@@ -168,7 +168,7 @@ describe("E7 · « davon Besondere Fahrten » steht nicht mehr mit 0,00 € da",
 
 describe("D5 · der Stand der Lohn-Ablage steht auch in Wirtschaft und im Cockpit", () => {
   it("Profil mit Ablage : Datum und der Satz zu späteren Stunden ; sonst nichts", () => {
-    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Später geänderte Stunden sind nicht drin. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
+    expect(lohnAblageHinweis({ ausAgregat: true, agregatTs: "x", fehlend: 2 }, () => "20.12.2026, 10:29")).toBe("Lohnkosten aus der hinterlegten Summe je Baustelle (20.12.2026, 10:29). Später geänderte Stunden sind nicht drin. Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht. 2 Baustelle(n) ohne hinterlegte Lohnkosten.");
     expect(lohnAblageHinweis({ ausAgregat: false })).toBe(null);
   });
   it("beide Schirme zeigen ihn", () => {
@@ -188,5 +188,13 @@ describe("D4 · Kosten & Erlöse widerspricht sich nicht mehr für ein Profil oh
     const q = lies("legacy/App.jsx");
     expect(q).toContain('SE.lohn-sum.lohn>0.005&&!(erg&&erg[0]&&erg[0].ausAgregat)');
     expect(q.split("<LohnAusAblage ").length - 1).toBe(2);
+  });
+});
+
+describe("D3 · « Mitarbeiter ohne Lohnsatz » : ein Profil ohne Lohnsätze bekommt den Satz, nicht eine stumme 0", () => {
+  it("Kosten & Erlöse, Rentabilität, Wirtschaft und Cockpit sagen es", () => {
+    expect(renderToStaticMarkup(<LohnAusAblage an lohn={1} />)).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
+    expect(lohnAblageHinweis({ ausAgregat: true })).toContain("Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.");
+    expect(lies("modules/statistik/components/StatistikBereich.jsx")).toContain('{". "}{tt(OHNE_SATZ_UNBEKANNT)}');
   });
 });

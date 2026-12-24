@@ -65,10 +65,13 @@ export function pauschalZusatz(pauschal, tt = (x) => x, fmt = euro) {
   return "";
 }
 
+/** D3 : der Hinweis « Mitarbeiter ohne Lohnsatz » kann für ein Profil ohne Lohnsätze nicht gerechnet werden (er stand stumm auf 0). Das wird gesagt. */
+export const OHNE_SATZ_UNBEKANNT = "Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.";
+
 /** D5 : der Lohn kommt aus der Ablage (Profil ohne Lohnsätze). Der Stand der Ablage stand nur in der Rentabilität. `zeit` = berlinZeit. */
 export function lohnAblageHinweis(rentab, zeit = (t) => String(t)) {
   if (!rentab || !rentab.ausAgregat) return null;
   const wann = rentab.agregatTs ? ` (${zeit(rentab.agregatTs)})` : "";
   const fehlend = +rentab.fehlend > 0 ? ` ${+rentab.fehlend} Baustelle(n) ohne hinterlegte Lohnkosten.` : "";
-  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Später geänderte Stunden sind nicht drin.${fehlend}`;
+  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Später geänderte Stunden sind nicht drin. ${OHNE_SATZ_UNBEKANNT}${fehlend}`;
 }
