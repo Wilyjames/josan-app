@@ -52,7 +52,7 @@ Avant : a638160e5ba avec CLES-AVANT-1222-CORRIGE. Maintenant : h176 plus nos tro
 | Écart | Cause | Suite |
 |---|---|---|
 | « Akzeptieren » d'une carte entière gris tant que chaque fichier n'a pas été ouvert | clé `ln:box_datei_zuerst_1223`, A2, 23.12., tranchée par COORD4, pas une règle du Chef | éteindre la clé ; prouvé : un clic suffit, le jour refusé reste refusé (515bb0c4c38 ne dépend pas de la clé) |
-| Archiv › Postfach à 390 : filtres derrière « Filter » | 1fdb5598e05 | chez CSS-TELEFON (488ada20abf refait) |
+| Archiv › Postfach à 390 : filtres derrière « Filter » | 1fdb5598e05 | remis : 989cac77b1b, douze champs visibles à 390, comme avant |
 | Longues listes dans une boîte à 390 | ordre du Chef, 24.12. | rien |
 | Rechnungen à 1440 : une table dans une boîte neuve de 558 px (`table-scroll ts-karten`) | listes du bureau | chez CSS-BUERO (« bureau sans boîtes ») |
 | Qualitätsmanagement : « LN anfordern », « Aus Datencenter zuordnen » partis | 75d1e1b860a : le serveur les refusait | rien, droits inchangés |

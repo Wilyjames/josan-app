@@ -1,6 +1,6 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
 
-## 24.12., 12:10 · Les chiffres de Finanzen, Statistik et Rentabilität · c4/z2-zahlen-1224 @ 0296b7e0867 (sur h182), essais en cours
+## 24.12. · Les chiffres de Finanzen, Statistik et Rentabilität · c4/z2-zahlen-1224 @ 64b2b5e213e (sur h182), essais en cours
 Sans clé, sans migration. App montée (clés du jour, monde inventé), 1440 et 390.
 | Écart | Avant | Maintenant |
 |---|---|---|
@@ -9,6 +9,11 @@ Sans clé, sans migration. App montée (clés du jour, monde inventé), 1440 et 
 | 3. Gewinn | « GEWINN Dezember » avec les Schichten à venir | « GEWINN MIT PLAN », comme la Rentabilität, tant que la période a des jours à venir ; pareil dans le Bericht |
 | 4. Pauschalen | l'écran disait « mit allen Kosten … Pauschalen » | cause trouvée : `state:finanzen` (Pauschalen et Ausgaben) n'entre jamais dans la Statistik ; son « Kostenmodell » ne tient que les règles de répartition. Tranché : le Gewinn ne change pas (PSA, Schulung et Fahrzeuge y entrent déjà par leurs vraies dépenses, une Pauschale compterait double) ; l'Überblick dit le montant qui n'y est pas |
 | 5. Sans Lohnsatz | rien dans Rentabilität ni dans Überblick | « N Mitarbeiter ohne Lohnsatz », jamais un nom. Le même avis manquait toujours dans CSV, PDF et Excel de Rentabilität : le nombre n'y arrivait jamais ; réparé |
+| 6. Source en panne | Finanzen montrait un Gewinn trop haut sans un mot | « Nicht gelesen: Kraftstoff … », comme la Rentabilität |
+
+Coupées une par une dans l'app montée (Kraftstoff-Anfragen, km-Schätzung, Material, Unterkunft, eigene Kosten, Fuhrpark, Finanzen) : les deux écrans donnent le même nombre et nomment ce qui manque. Semaine du 21.12. : Lohn 3.363,75 et Gewinn mit Plan -3.376,44 des deux côtés.
+**Les heures de la Wochenbilanz** : 405:00 « geplant » contre 397,5 dans Finanzen, sans faute de calcul. La Bilanz montre le plan et sort les absents ; Finanzen compte comme le Lohn-Monat, 375 bestätigt plus trois Schichten confirmées de personnes absentes depuis. **Pour A6** : ces trois Schichten comptent encore comme Lohn d'Einsatz ; voulu ou non, c'est la paie qui le décide.
+**Pour toutes les fenêtres** : `git fetch --depth=1 --filter=blob:none origin <branche>` prend une seconde ; le fetch simple ramène plus de 6 Go.
 
 EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 (fusionne la tête commune 1132842ae39) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
 

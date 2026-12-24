@@ -1,3 +1,20 @@
+# MA-1 · état du 24.12., 12:50 (reprise ; l'ancienne page est dessous)
+
+| Point | Résultat |
+|---|---|
+| 740abb6dc00 avec le bon « avant » | l'ordre tient, neuf comptes à 390 ; un écart réparé (conducteur : « Führerschein verlängern » en haut) → 3a486c34575 |
+| J9 et la date 2026-12-27 | fait → 1bcbe6552f1 ; la date vue dans les essais seulement |
+| J2 | fait → bbe1169c745. Le code de af9da22b783 était bon : `setOffline` seul ne coupe pas la base inventée, il faut aussi `route.abort` sur supabase.co (`drei.js`) |
+| Petits Verlauf | fait → 7b8a2454a92, trois gardes accordées, vus à 1440 |
+| Check-in : l'heure | fait → fdd8318167f |
+| Journée entière à 360 | deux défauts réparés : 250b3f587d4, ae1525c4698 |
+
+**Où il doit chercher, à 360, depuis le haut de Heute** (px à défiler ; c'est l'ordre du 22.12., voulu, donc rien changé) : Morgen 2 429 · PSA bestätigen 1 885 · Ist-Zeit eintragen 1 862 · Leistungsnachweise offen 1 603 · Krank ou Urlaub par « Verhinderung melden » 680 à 890 (0 par Team › Schnell melden) · Schicht bestätigen 310 · Vor Ort, Route, Feierabend 0. Le bouton final de Krank, Urlaub, Tankbeleg, Ist-Zeit et LN se voit sans défiler dans la feuille.
+
+**Clés :** `ma1-outils/cles-heute.tsv` est refait depuis `passation-coord2/listes/cles.tsv`, moins les six éteintes le matin. L'ancien n'avait pas seize clés de production. `cles-alt.tsv` = CLES-AVANT-1222-CORRIGE.
+
+---
+
 # Passation MA-1 · « Meine Arbeit » (24.12.2026)
 
 **Mission** : app Mitarbeiter, Heute, Plan et Schicht : remettre ce qui était visible le 22.12. (ordre du Chef), puis J2 et J4 de MA-RECETTE, puis « lecture refusée n'est pas vide » pour les petits Verlauf.
