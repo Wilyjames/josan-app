@@ -58,3 +58,23 @@ select 'planspiel_teile_kurz_1224', case when not has_function_privilege('anon',
 -- 20261224010000 (oeffnung_wochen_index_1224) : la part « wochen » cherche par la clé. Attendu : une ligne « ok ».
 select case when position('any (array(select ''plan:week:'' || x' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_wochen
   from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 20261224010100 (oeffnung_teil_nur_wo_noetig_1224) : la part propre seulement là où la ligne est refusée. Attendu : une ligne « ok ».
+select case when position('20261224010100' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_teil
+  from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 20261224010800 (schutz_abdruck_schluessel_1224) : l'empreinte ne prend que les clés lues. Attendu : deux lignes « ok ».
+select p.proname, case when position('20261224010800' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as stand
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_schutz_abdruck_1223', 'netz_schutz_karte_1223') order by 1;
+
+-- 20261224010900 (oeffnung_wochen_kopie_1224) : attendu « ok, ok » ; puis combien de copies différentes ont été notées (attendu : 0 ; aucune semaine nommée).
+select case when position('20261224010900' in pg_get_functiondef('public.oeffnung_buendel_lesen(jsonb)'::regprocedure)) > 0 then 'ok' else 'FEHLT' end as porte,
+       case when to_regprocedure('public.oeffnung_wochen_kopie_1224(text[])') is not null and to_regclass('public.oeffnung_woche_gleich_1224') is not null then 'ok' else 'FEHLT' end as neu,
+       (select count(*) from public.kv_lese_abweichungen where domaene = 'plan') as copies_differentes;
+
+-- 20261224011200 (oeffnung_kleine_teile_1224) : attendu deux lignes « ok ».
+select p.proname, case when position('20261224011200' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as stand
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('n3_traeger_ohne_recht', 'zwilling_vertreten_von') order by 1;
+
+-- Z1 · 20261224011800 : attendu « true »
+select position('mitarbeiter as materialized (' in pg_get_functiondef('public.zwilling_ersatz_optionen(text,integer,integer,integer)'::regprocedure)) > 0 as z1_011800;

@@ -136,7 +136,7 @@ Droits : empreinte des droits, tables et politiques identique avant, après et a
 - **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
 - 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
-**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Stunden et Anwesenheit : `c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a. Leistungsnachweis sans réseau : encore perdu, correction en cours. Détail : MA-3-SACHEN.md, lots 16 à 18.
+**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Stunden et Anwesenheit : `c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a. Leistungsnachweis sur deux téléphones : `c4/ma3-ln-zwei-1224` @ 0e2795239f9e, le plus récent reste (sans réseau il n’était pas perdu : c’était mon banc). Détail : MA-3-SACHEN.md, lots 16 à 18.
 
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
@@ -344,3 +344,47 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Lecture n° 13 en production : l'ouverture entière prend 1,0 s ; la part « wochen » 0,6 s, dont le plan rangé seulement 0,09. Le reste est la copie ancienne des semaines.
 - Cause : `key = any (select …)` n'utilise pas la clé. La base lisait tout `app_state` et demandait le droit de lire pour chaque ligne. Avec `any (array(select …))` elle ne juge que les semaines voulues : 53 → 0,8 ms au banc.
 - Suite de la même lecture : `kv_zeilen_neu_lesen` 0,22 s et `kv_tabellen_lesen` 0,20 s de l'ouverture ; `netz_eskalation_lesen` 0,64 s et `netz_zwilling_verlauf` 0,44 s du Planspiel.
+
+**Z1 · V5, l'ouverture, suite (24.12., 20:00)** — `c4/z1-oeffnung-teil-1224` @ eb25333d526. Migration 20261224010100 et un mot dans l'app.
+- Neuf magasins partaient deux fois : entiers, puis comme « part propre ». L'app ne prend la part que si la ligne entière est refusée. Le serveur ne calcule plus que les parts utiles ; une app plus ancienne reçoit la même réponse au caractère.
+- Lecture n° 14 : les verdicts de protection gardés servent bien ; ils s'effacent à chaque clé changée ou migration posée, donc souvent aujourd'hui, rarement un jour normal. `netz_eskalation_lesen` (0,64 s) et `netz_zwilling_verlauf` (0,44 s) étaient des premières fois. Le lot 009900 prévu pour elles est abandonné : 8 ms gagnées avec les vraies données.
+- Correction sur 009100 : les 112 → 8 ms des points de note valent pour un gros volume. En production cette lecture ne prenait déjà que 13 ms ; le vrai gain de 009100 est le catalogue.
+
+**Z1 · V5, les verdicts gardés (24.12., 20:30)** — `c4/z1-schutz-abdruck-1224` @ bfdaf5e25d1. Migration 20261224010800.
+- Lecture n° 14 : 410 verdicts gardés, 0 encore valable. L'empreinte prenait la ligne entière des clés. Elle ne prend plus que celles que le juge lit : toutes les `netz:…` et quatre autres, liste tirée du code de la base.
+- Au banc, après une clé étrangère allumée : `netz_eskalation_lesen` 160 → 30 ms, `netz_zwilling_verlauf` 1 228 → 493 ms. Après la pose, un premier calcul complet, puis plus.
+
+**Z1 · V5, l'ouverture, les semaines (24.12.)** — `c4/z1-oeffnung-kopie-1224` @ 8feb57a0bbc. Migration 20261224010900.
+- Lecture n° 15 : 15 semaines, 15 copies anciennes, 15 égales au plan. Elles voyageaient toutes (1,6 Mo).
+- Maintenant : une copie égale revient sans sa valeur, l'app la refait du plan. Une copie différente voyage entière et s'écrit dans `kv_lese_abweichungen` (domaine `plan`), une fois par version.
+- Au banc (15 semaines, 2,7 Mo de copies) : réponse 6,5 → 2,9 Mo ; serveur 255 → 210 ms ; la première fois après un changement du plan, 505 ms (comparaison entière), puis le verdict est gardé.
+- Même contenu : md5 des 15 copies avant et après f3871d86af927756f79f92a7a5f4cf08. Tirage : 60 changements de neuf sortes, comparés à la voie d'hier.
+
+**Z1 · V5, l'ouverture en trois chemins (24.12.)** — `c4/z1-oeffnung-zwei-1224` @ a649d853cf9. Migration 20261224011200 (deux petites lectures).
+- Lecture n° 16 : 453 ms l'une après l'autre : les lignes 217, les tableaux 100, dix petites lectures 130, les semaines le reste.
+- Maintenant trois demandes partent ensemble : les lignes ; les clés de l'ancienne porte ; les petites lectures avec les semaines. Même travail pour le serveur, mêmes réponses clé par clé pour 16 comptes. Attendu en production : environ 220 ms d'attente. **À mesurer après la pose (lecture n° 17)**, je ne l'affirme pas avant.
+- `n3_traeger_ohne_recht` : 48 → 25 ms au banc (rôles demandés 350 fois, maintenant une fois par compte).
+**Z1 · le téléphone du Mitarbeiter (24.12.)** — mesuré dans l'app montée : son plan est visible en 0,3 à 1,1 s, tout est lu en 1,2 à 2,2 s (bonne 4G) ou 2,4 à 2,8 s (mauvais réseau), 40 demandes, 0,5 Mo (50 Ko comprimés). Pareil que ce matin.
+- Essayé : tout en une demande, comme au bureau. Pas de gain (souvent relu, fin plus tardive) : **abandonné**, rien livré.
+- Il n'y a pas de compte « Vorarbeiter » dans l'app : un Vorarbeiter ouvre l'app du Mitarbeiter ou celle d'un profil du bureau.
+- Bureau sur téléphone, données lues à l'ouverture : Teamleiter 3,6 → 2,5 Mo, direction 4,3 → 3,4 Mo. L'écran est là en 1,4 à 1,9 s, comme avant.
+- 7290720f655 : les données de l'ouverture ne sont plus lues deux fois. Restent en double : `zwilling_schirm_mein_lesen` (3 à 4 fois) et `zwilling_fakten_lesen` (3 fois), chez LOTS-RESTES.
+
+**Z1 · le téléphone du Mitarbeiter, suite (24.12., 21:30)** — `c4/z1-telefon-start-1224` @ 98e4a0496ab. App seule, clé `perf:ma_vorlesen_1223` déjà allumée.
+- Correction : ma mesure de 20:40 servait les demandes une par une ; la vraie base les sert ensemble. Remesuré avec un serveur parallèle.
+- Le téléphone relançait déjà ses lectures du démarrage précédent, mais 24 sur 40, et seulement après la carte des clés (84 Ko). Maintenant toutes, dès la session.
+- Données du jour lues, médiane de six ouvertures : bonne 4G **1,5 → 0,38 s**, mauvais réseau **3,4 → 0,61 s**. Plan visible : 0,77 s inchangé en 4G, 1,3 → 0,76 s en mauvais réseau.
+- La photo et les fils de Chat des Einsätze se lisent après, exprès (fin vers 2 à 3 s).
+- Limites : le canal du direct se branche sans délai au banc, donc en vrai un à deux allers-retours de plus ; la toute première ouverture d'un appareil est comme hier ; pas essayé sur un vrai téléphone.
+
+**Z1 · V5, les lectures lentes sans lot (24.12.)** — `c4/z1-ersatz-schnell-1224` @ 144c069714b. Migration 20261224011800.
+- Source : une heure de production, 16:48 à 17:50 UTC (différence entre mes deux lectures n° 12). En tête, sans lot : `zwilling_ersatz_optionen`, 57 appels à 621 ms, 35 s en une heure.
+- Cause : le nom de chaque Mitarbeiter était nettoyé de nouveau pour chaque case de la semaine, 73 500 fois par appel au banc. Maintenant une fois : 922 → 170 ms.
+- Preuve : 150 mondes tirés au sort (noms écrits autrement, cases cassées, congés, réponses), même texte au caractère, mêmes refus.
+- Les autres de la liste (`zwilling_autonomie_lesen`, `zwilling_stufe5_lesen`, `zwilling_regler_lesen`, `zwilling_selbststaendigkeit_lesen`, `zwilling_vertretung_bis_lesen`, `zwilling_katalog_lesen`, `dokumente_ma_koepfe_lesen`) ont 1 à 5 appels dans l'heure et répondent en 4 à 35 ms au banc dès le deuxième appel : pas de lot sans mesure en production.
+- Les deux paquets du Planspiel (300 appels, 137 s dans l'heure) sont la somme de leurs parts : `Z1-LECTURE-18.sql` dit laquelle coûte en production.
+
+**Z1 · la réserve hors ligne du téléphone (24.12.)** — `c4/z1-ma-reserve-1224` @ 67745d0dcd6. App seule.
+- Un écran du bureau (`KennzahlenSchirm`), rangé avec 13 petits morceaux dans un fichier commun, entraînait le grand paquet du bureau : 1,9 Mo de plus dans la réserve, et à la première signature d'un client, au premier appel d'urgence ou retrait d'une confirmation sur un téléphone.
+- Il a son fichier à lui. Réserve : 50 → 43 fichiers, **8,7 → 6,3 Mo**. L'essai sur un vrai build regarde maintenant aussi ce fichier commun.
+- `JaWarten1224` (une demande à Wily qui attend un « Ja ») manquait dans la réserve : sans réseau, l'écran tombait en erreur.

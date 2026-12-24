@@ -159,12 +159,30 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224009900**
 
-| 20261224009900 | netz_verlauf_schnell_1224 (`netz_zwilling_verlauf` : les verdicts de protection lus ensemble au lieu de 5 000 demandes ; même réponse) | Z1 |
+| 20261224009900 | (rendu par Z1 : le gain était trop petit avec les vraies données, le numéro est libre) | libre |
 
-**Prochain libre : 20261224010000**
+(voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 | 20261224010700 | statistik_mietpreise_1224 (Chef 18:44, point 9 : le Statistiker voit les prix du Mietmaterial, sans Kaution ni Mietschein) | A4, c4/kosten-fehlen-1224 |
 
 | 20261224010000 | oeffnung_wochen_index_1224 (`oeffnung_buendel_lesen` : la copie des semaines prise par sa clé, au lieu de vérifier tout le magasin ; même réponse) | Z1 |
 
-**Prochain libre : 20261224010100**
+(voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
 | 20261224010600 | recht8_teamleiter_gf_titel_1224 (Chef 18:44, point 8 : fonction de lecture zwilling_wartet_auf_gf_1224, nombre et titre, jamais paie ni santé) ; 010300 pas utilisé (droit 5 sans migration) | Z0, c4/z0-rechte-1224 |
+
+| 20261224010100 | oeffnung_teil_nur_wo_noetig_1224 (`oeffnung_buendel_lesen` : la part propre seulement pour les magasins que le compte ne lit pas en entier ; sur demande de l app neuve) | Z1 |
+
+(voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
+
+| 20261224011500 | messung_leer_ohne_vertraege_1224 (`zwilling_messung_q_leer` : le magasin des contrats absent = lu et vide, basis 0, plus « nicht gemessen ») | JUMEAU-2, c4/jumeau2-suite-1224 |
+
+(voir compte4/reprise-1224/TRAVAIL-DE-CHACUN-1224.md)
+
+| 20261224008800 | zwilling_nacht_teilen_1224 (T3 : table fermée `zwilling_nacht_probe` et deux portes ; le résultat de la répétition d'un bureau est gardé pour les autres ; aucun calcul au serveur) | ZWILLING-SMART-3, c4/zwilling-smart-3-1224 @ 97bc6b94c11 |
+| 20261224008900 | (rendu par ZWILLING-SMART-3 : pas utilisé, le numéro est libre) | libre |
+
+| 20261224011700 | sicherung_scheibe_einmal_1224 (`sicherung_export_scheibe` : la liste des morceaux de l’export calculée une fois par tranche au lieu de deux ; mêmes octets, mêmes droits) | K7, c4/k7-sicherung-1224 |
+
+| 20261224010800 | schutz_abdruck_schluessel_1224 (verdicts gardés : l'empreinte ne prend que les clés lues) | Z1, donné par COORD |
+| 20261224010900 | oeffnung_wochen_kopie_1224 (`oeffnung_buendel_lesen` : la copie d'une semaine égale au plan ne voyage plus) | Z1, donné par COORD |
+| 20261224011200 | oeffnung_kleine_teile_1224 (n3_traeger_ohne_recht, zwilling_vertreten_von) | Z1, donné par COORD |
+| 20261224011800 | lectures lentes de la production sans lot, premier paquet | Z1, donné par COORD |

@@ -10,7 +10,7 @@
 - Koordination : « 1 Abweichung ohne Aufgabe » est devenu « 67 Abweichungen ohne Aufgabe » : même titre, plus de cas trouvés.
 - Fuhrpark, Wochenrückblick : « Fahrer brauchen eine Entscheidung » est à 3.223 px au lieu de 2.933, tout replié ; déplié, la liste entière est au-dessus.
 
-Reste : liens à 390.
+Liens à 390 : faits le 24.12. au soir (partie « Les liens d'un écran à l'autre »).
 
 ---
 
@@ -128,7 +128,7 @@ Outils : `compte4/reprise-1224/outils-LOTS-RESTES/` (`inventar.mjs`, `tri2.py`).
 
 **Page d'accueil** : les 15 profils du bureau s'ouvrent sur la Lage, par ordre du Chef. Le 22.12. au matin, 12 s'ouvraient ailleurs (`concept:v2_erstes_bild_1219`, à laisser éteinte).
 
-## Les liens d'un écran à l'autre (mesuré sur h108, 1440 ; pas encore à 390)
+## Les liens d'un écran à l'autre (mesuré sur h108, 1440 ; à 390 plus bas)
 
 | Quoi | Résultat | Fenêtre |
 |---|---|---|
@@ -138,6 +138,20 @@ Outils : `compte4/reprise-1224/outils-LOTS-RESTES/` (`inventar.mjs`, `tri2.py`).
 | Cloches | 65 destinations touchées dans la nouvelle version, toutes au bon écran. Pas touchées dans l'ancienne | |
 | Recherche (Ctrl K) | Trouve plus qu'avant | |
 | R39 : une Baustelle dans la recherche | S'ouvre sur sa semaine la plus ANCIENNE, pas l'actuelle (`baustellenIndex`, src/lib/globalSuche.js). Déjà ainsi le 22.12. Une plaque de véhicule n'est pas trouvée, comme avant | S1 |
+
+### Les liens à 390 (24.12., 16 profils, 22.12. contre 4062e77fdcf)
+
+120 boutons mènent au même écran. Les autres, relus un par un :
+
+| Quoi | Résultat | Fenêtre |
+|---|---|---|
+| « Zuerst: Rechnung überfällig » sur Finanzen | Ramenait à l'écran où l'on était déjà. Ouvre maintenant LN-Management, onglet Rechnungen | réparé, c4/start-app-teile-1224 |
+| « Jetzt öffnen » sur la Lage | Mène au bon écran. L'outil cliquait avant que la carte soit prête : fausse alerte | |
+| « Öffnen », « Aufgaben ansehen », « Ziele ansehen », « Lage öffnen » | La première carte n'est plus la même, ou l'écran a été réuni avec « Mein digitaler Zwilling » par ordre du Chef | |
+| « Zu den Projekten », « Zu den Leistungsnachweisen », « Zur Durchführung », « Ketten öffnen » sur la Startseite | Derrière les titres repliés au téléphone : c'est la question déjà posée à S5 | S5 |
+| « Mehr anzeigen » dans les Stammdaten (3) | Déplie sur place, l'adresse ne change pas : juste | |
+| « › » dans Überwachung et Aufgaben | Avance d'une période, sur place : juste | |
+| Leistungsnachweise | Zéro écart | |
 
 ## Kunden, WhatsApp, Verlauf (RECETTE)
 

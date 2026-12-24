@@ -100,3 +100,34 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - bfb2cbf17a5 (18:40) : c4/ma-wily-fragt-buero-1224, sur zug30. Après une réponse « nichts eingetragen », Wily dit qui remplit et propose de demander au bureau ; au banc, « Ja » et le bouton créent bien la demande. L'ordre du soir est enregistré, dit « läuft schon » la deuxième fois et s'arrête sur demande. La Zusage du vendredi, enlevée de la base inventée, y est de nouveau après « Ja ».
 - Pas essayé ensemble : la vraie sonnerie de 19 h (la migration est essayée seule sur PGlite, 9 essais verts). Le message n'est pas envoyé à l'heure exacte si le tick du serveur a du retard.
 - 656e85a5057 (18:53) : c4/ma-abend-ganz-1224. Au banc, app montée : ordre dicté, tick de 19 h, cloche, clic, fiche de la Schicht. Plan changé à 18 h 30 sans renvoi : la cloche et le téléphone disent tous deux l'heure envoyée ; après renvoi, la nouvelle. Jour sans Schicht : « Am Samstag hast du keine Schicht ». L'essai a trouvé un profil sans nom (jour libre annoncé « kein Plan gesendet »), réparé. Le tick est appelé à la main au banc ; l'horloge réelle du serveur n'est pas essayée.
+- 4354c6fbc7f (19:18) : c4/ma-stimme-sprachen-1224. Lecteur par idées (src/lib/assistent/maStimme1224.js, mots dans maStimmeWorte1224.js). Mesure sur des phrases écrites à l'aveugle par un autre agent : 200 sur 222 (89 sans le lot). 102 pièges (négation, collègue, hier) : aucun pris pour une demande. 17 phrases encore ouvertes, listées dans l'essai.
+- Pas essayé : une vraie voix. Les phrases sont écrites comme la dictée les rend ; le micro et le moteur de dictée ne sont pas dans ce conteneur.
+
+## Train 32, espace Mitarbeiter (24.12. 20:16)
+- c4/zug32-stand-1915, clés du train allumées : 8 onglets et l'arrivée sur le Plan, 5 personnes, 360 et 390, clair et sombre, 180 écrans. Rien ne dépasse. **OUI.**
+- « Das Büro sieht, wann du deinen Plan geöffnet hast. » : sous la semaine, lisible en clair et en sombre.
+- Cloche du soir (009400) : heure envoyée, heure changée après renvoi, jour sans Schicht : juste. Le tick est appelé à la main au banc.
+- Stunden sans réseau : saisie gardée (« wartet auf Netz »), un collègue écrit pendant ce temps, au retour les deux heures sont au serveur.
+- Un défaut, réparé dans 9f3302a4f88 : la petite pastille « +2 » de Wily était trop pâle (3,5 à 3,8 pour 1).
+- 9f3302a4f88 : les 17 phrases ouvertes sont comprises. Elles ont été réparées une à une : ce n'est pas une nouvelle mesure à l'aveugle.
+- 43 demandes rejouées dans l'app montée, sur deux comptes : réponse courte pour les phrases étrangères.
+- Pas essayé : vrai téléphone, vraie voix, vraie base.
+- 6d75e8cfc7c : c4/ma-fragen-rest-suite-1224 réunit S5, MA-3 et mon lot, conflits réglés. « Je ne viens pas » menait au Wochenplan ; maintenant Wily demande si la personne est malade.
+- d394a6db880 : même branche, réunie avec le train 33 (55d7ed87744), pour ouvrir le train 34. Essais de Wily : 4354 verts, puis un essai de plus, vert aussi (« ich komme » avec « nicht », « später » ou « aber » ne confirme jamais).
+- c1863df03c1 (20:43) : c4/ma-psa-beleg-1224, deux points signalés par MA-3 : la PSA de la Schicht et le Tankbeleg. La liste de PSA n'arrivait pas jusqu'à Wily dans l'app montée, alors que les essais étaient verts : source ajoutée (maPsaSoll).
+
+## 24.12. 21:37 — la journée avec Wily, avant et après
+
+Lot `b271cb16a16` (`c4/ma-tag-wily-1224`). Phrases écrites à l'aveugle, jouées dans l'app montée au banc, 360 de large, profil Sakra.
+
+| liste | avant | après |
+|---|---|---|
+| journée 1 (allemand cassé, turc, polonais), app montée | 51 fausses sur 108, 8 trop longues | 0 fausse, 0 trop longue |
+| journée 2 (les mêmes, plus français, anglais, roumain), app montée pour ces trois-là | environ 60 ratées sur 192 à la première lecture | 1 ratée sur les 96 jouées |
+| journée 3, première lecture jamais vue | 93 justes sur 120 | mots ajoutés ensuite, au test seulement |
+| 48 pièges (« pas encore arrivé », « collègue malade ») | | 0 pris pour l'inverse |
+
+- Chiffre honnête pour des phrases neuves : 78 % (93 sur 120), avant que les mots de la liste 3 soient ajoutés. En production, le reste passe encore par la reformulation IA, absente du banc.
+- Reste non lu : « did 6 to 14:30 today », « baustelle wo straße nummer bitte ».
+- Train 34 : le build mourait à 14 Go, cause `stilleBetten.js`. Garde : `src/__tests__/worker-allein-1224.test.js`.
+- Pas essayé : vrai téléphone, vraie voix, vraie base.

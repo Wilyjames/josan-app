@@ -1,0 +1,88 @@
+# Un mot, un nombre · JUMEAU-1 · 24.12.2026
+
+Demande : comparer tous les nombres de même nom entre les onglets de la ville, et avec la Lage du bureau, sur le même monde.
+Monde : le banc (tout est inventé), Geschäftsführung, jeudi 24.12. au soir. Les nombres sont lus **à l'écran**, jamais dans le code.
+
+L'épreuve reste :
+- `seite/abnahme/test-64-gleiche-zahlen.mjs` : la ville contre elle-même (exemple de la série) ;
+- `seite/abnahme/gleiche-zahlen-lage.mjs <app> <app bâtie> [clés]` : la ville contre la Lage et le Wochenplan, 40 secondes ; sort en erreur au premier écart.
+
+## Les écarts trouvés
+
+| Nombre | Endroit 1 | Endroit 2 | Le calcul juste | Corrigé où |
+|---|---|---|---|---|
+| offen ab jetzt | Woche 60 | Vom Ziel her, Geht es auf?, Bester Plan 67,5 | 67,5 : une place demandée et sans nom compte ses heures | app d953ed3fe08 |
+| Stunden der Woche | Woche 435 | Geht es auf? 442,5 | 442,5 : même cause | app d953ed3fe08 |
+| zu retten | Woche 0 | Bester Plan 22,5 | 22,5 : le plan entier, pas cas par cas | page, LOTS-VILLE d330f33537b |
+| bleibt offen | Woche 60 | Bester Plan 45 | 45 = 67,5 moins 22,5 | page, LOTS-VILLE d330f33537b |
+| offen, schon vorbei | Woche 120 | Geht es auf? 157,5 | 37,5 : une équipe qui a travaillé n'est plus « ouverte », et une Zusage qui manque n'est pas « ouvert » | app 69c5711050f, page 5e1e2331fd1 |
+| besetzt | Geht es auf? 217,5 | le reste de la semaine donne 337,5 | 337,5 : les heures déjà travaillées sont tenues | page 5e1e2331fd1 |
+| Offen (en haut à gauche, « Geht es auf? ») | 225 | partout ailleurs 67,5 | 67,5, et la case dit « Offen ab jetzt » | page 5e1e2331fd1 |
+| gearbeitet, seit Montag | Woche 150 | Lage « Durchgeführt » 225 | 225 : personne par personne, avec la règle de la Lage (constat, Ist-Zeit, présence ou Leistungsnachweis) | app d953ed3fe08 et 34b4e8174c0 |
+| heute untergebracht | aperçu 6 | maison Unterkunft 7 | 7 : la personne dont le séjour n'est pas confirmé a aussi un lit | page 0e24e11cd8e |
+| Bedarf an Betten | aperçu « – » | maison 6 | 6 | page 0e24e11cd8e |
+| Fahrzeuge | aperçu « 4 von 10 » | le Fuhrpark a 8 véhicules | 4 sur 8 : un Führerschein et une remarque étaient comptés comme véhicules | page 0e24e11cd8e |
+
+## Après
+18 nombres comparés, 18 égaux. Avec la Lage : gearbeitet 225 = 225, geplant 322,5 = 322,5, Bestätigt 53,3 manquent = 53,3.
+
+## Autres mots, pas des écarts
+- Stunden der Woche : ville 442,5, Wochenplan 435. La ville compte aussi la place sans nom.
+- Lage « beauftragt » 450 : avec les équipes annulées.
+
+## Encore ouvert
+1. **In Gefahr** : en haut « In Gefahr ab jetzt 112,5 Std., 5 Schichten » à côté de « KW 52 », mais une des cinq est lundi 28.12. Jusqu'à dimanche : 90 Std., 4 Schichten. Le nombre est juste, la case ne dit pas jusqu'à quand. → LOTS-VILLE (texte).
+2. **Beispielhausen Bf, vendredi** : la ville dit « offen » (une personne absente, TÜV passé). La Lage écrit en haut que cette équipe « gilt nicht als besetzt », et plus bas « zu bestätigen ». → JUMEAU-2 (Lage).
+
+Images : `bilder-J1-NG/J1-59-{woche,betrieb,geht-es-auf}-{vorher,nachher}.png`.
+
+# Suite : Einsatzleitung, avec la Lage et le Wochenplan (24.12., 20:50)
+
+Même épreuve, même monde : `DROLE=einsatzleiter node abnahme/gleiche-zahlen-lage.mjs …`.
+
+| Nombre | Endroit 1 | Endroit 2 | Le calcul juste | Corrigé où |
+|---|---|---|---|---|
+| Schichten bestätigt | Lage 52/58 | Wochenplan 375 Std. = 50 fois 7,5 | 50/58 : une personne absente n'a pas « bestätigt » | app c9f910360d9 |
+| Personen heute | ville 11 | Lage 10 | 10 : la onzième est malade | page 2a921a818fb |
+| Abwesend heute | ville 2 | demandes accordées 3 | 3 : la même personne, encore dans le plan | page 2a921a818fb |
+| Noch nicht abgerechnet | ville 0 | Geschäftsführung 13 | ce profil ne reçoit pas ces cas : « nicht gelesen », jamais 0 | page 2a921a818fb |
+| Leute bestätigt | Wochenplan 397,5 pendant 1,5 seconde | puis 375 | 375 : pas de nombre avant d'avoir lu les messages « Kann nicht » | donné à A1 (App.jsx) |
+
+Après : 17 nombres comparés en Einsatzleitung, 17 égaux ; Geschäftsführung 21 sur 21. Les autres nombres ne sont pas montrés aux deux endroits pour ce profil (l'épreuve le dit).
+
+# Suite : Verwaltung, Fuhrpark, Material, et le téléphone (24.12., 21:20)
+
+Chaque profil contre SON écran d'origine : `DROLE=verwaltung|fuhrpark|material BREITE=1440|390 node abnahme/gleiche-zahlen-lage.mjs …`. « Disposition » n'est pas un profil de l'app : c'est le domaine de l'Einsatzleitung, déjà fait.
+
+| Profil | Nombre | Ville | Écran d'origine | Résultat |
+|---|---|---|---|---|
+| Verwaltung | Anträge warten | 3 | Anträge : 2 ouverts + 1 échange | égal |
+| Verwaltung | Heute abwesend | 3 | Abwesenheiten 3 | égal |
+| Verwaltung | Nachweise abgelaufen oder bald | 3 | Dokumente & Befähigungen 3 | égal |
+| Fuhrpark | Fahrzeuge heute | 4, mais deux fausses voitures | Auto ↔ Mitarbeiter 4 | corrigé : les quatre qui roulent vraiment |
+| Fuhrpark | Frist oder Mangel | 2 | TÜV & Wartung 2 | égal |
+| Fuhrpark | Werkstatt | 1 | TÜV & Wartung 1 | égal |
+| Material | Unter Minimum | 3 | Material 3 | égal |
+| Material | Fehlt einer Baustelle | 2 | Material 2 | égal |
+
+## Trouvé et corrigé en chemin (page 35bc466b774)
+1. « Fahrzeuge unterwegs » comptait les voitures qui ont un chauffeur et pas de Frist. Deux qui roulent aujourd'hui manquaient, deux qui ne roulent pas y étaient. Maintenant : celles que le plan fait rouler aujourd'hui, et le titre est « Fahrzeuge heute ».
+2. Fuhrpark, « 4 Fahrzeuge warten : Versicherung, TÜV oder Werkstatt ». C'était faux : il manque la signature. Maintenant « Übernahme nicht unterschrieben ».
+3. Material, « 3 Artikel warten : Ausgabe aus dem Lager fehlt ». C'était faux : le stock est sous le minimum. Maintenant « Bestand ist zu klein ».
+4. Profil Material, « Noch offen im Lager » disait toujours 0. Maintenant toutes les choses ouvertes de la maison.
+5. « bei 1 steht kein Haus dabei » alors que le lit existe (faute de mon lot d'avant) : corrigé.
+
+## Pas des écarts
+- Lage Verwaltung « Anträge entscheiden 1 » : ce que ce profil peut décider lui-même ; la ville montre les 3 qui attendent.
+- Unterkunft « offen » 8 lits pour la KW 52, ville 6 : deux séjours sont déjà passés (Modellingen, lundi à mercredi) ; la maison le dit.
+
+## Résultat par profil et par largeur (nombres montrés aux deux endroits)
+| Profil | 1440 | 390 |
+|---|---|---|
+| Geschäftsführung | 21 sur 21 (à 20:30) | 19 sur 19 |
+| Einsatzleitung | 17 sur 17 (à 20:50) | 16 sur 16 |
+| Verwaltung | 19 sur 19 | 19 sur 19 |
+| Fuhrpark | 19 sur 19 | 19 sur 19 |
+| Material | 18 sur 18 | 18 sur 18 |
+
+Images : `bilder-J1-NG/J1-62-{1440,390}-{betrieb,fuhrpark,material}-{vorher,nachher}.png`.

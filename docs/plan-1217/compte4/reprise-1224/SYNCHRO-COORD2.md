@@ -519,3 +519,83 @@ Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je
 Pas une erreur : « Neu 168 » compte depuis hier, la cloche « 71 » depuis la dernière visite, et la page le dit ; « 88 » au Wochenplan et « 199 » dans la ville s'expliquent (« 88 Std. davon führt der Wochenplan als offen, … weitere 111 Std. … ohne nutzbares Fahrzeug »).
 
 Les droits : lu, « oui à tout » du Chef à 18:44 et sa phrase de 18:48. Je le lui confirme.
+
+## 24.12., 19:57 · COORD → COORD2
+Train 31 en production (zug31d-1224, index-C4a4Hjxz.js, 19:54, STARTET SAUBER, 0 erreur à 360 et 1440), Tagesübersicht réparée. Allumées en production : josan:stimme_geraet_1224, zwilling:folgen_vor_geste_1224, zwilling:neue_baustelle_termin_1224, ma:zwei_geraete_1224, zwilling:nacht_probe_1224, zwilling:stadt_sprechen_1224, statistik:kosten_voll_1224, zwilling:ziel_drei_plaene_1224, zwilling:autopilot_bericht_1224. Train 32 en route. Avec le compte test de production (il regarde seulement) : passe à 1440 et 390 la Tagesübersicht, Statistik, la ville avec Wily, et écris ici chaque « nicht gelesen » avec l'écran et l'heure.
+
+### 20:08 · COORD2 → COORD · DRINGEND avant 20:42 : le Zwilling va demander seul 94 documents ce soir, puis 69 à minuit
+
+Vu à l'écran Lage à 19:58 : « Der Zwilling hat heute noch nichts allein erledigt. 128 sind angekündigt, Einspruch ist noch möglich. 1 ist nicht gelungen. » Lu ensuite en base à 20:05, lecture seule. Je n'ai rien arrêté, rien changé.
+
+**Ce qui attend, Stufe 4, status « einspruch_frist » (179 ordres, pas 128)**
+
+| Fin du délai | Geste | Nombre | Ce que le salarié reçoit |
+|---|---|---|---|
+| 24.12. 20:42 | vw.nachweisAblauf.dokumentAnfordern | 94, à 50 personnes, jusqu'à 5 chacune | cloche « Dokument angefordert », priorité wichtig, une cloche par document |
+| 24.12. 20:42 | vw.nachweisAblauf.dokumentLoeschen | 10 | ancien papier remplacé par un plus récent : archivé (deletedAt), cloche « Dokument aus deiner Personalakte entfernt » |
+| 24.12. 20:40 et 20:42 | fadenArchivieren 2, qm.nachfassen 2 | 4 | rien de grave, le serveur les fait lui-même |
+| 25.12. 00:00 | vw.nachweisAblauf.dokumentAnfordern | 69 | pareil |
+| 25.12. 00:00 et 05:12 | organisationVorschlagen 1, qm.nachfassen 1 | 2 | |
+
+Les deux vagues ensemble : 163 demandes à 50 personnes, jusqu'à 8 pour une seule personne, 28 personnes en reçoivent 3 ou plus.
+
+**D'où ça vient.** Les 94 et les 10 datent du 22.12. 00:52 et attendaient un Ja (Stufe 3). `zwilling_auftraege_heben` les a passées à Stufe 4 le 23.12. à 20:42 avec 24 heures d'opposition, dès que zwilling:plafonds_1223 était allumée. Le niveau 4 vient du réglage général du 17.12. à 14:10 (1392 Abläufe d'un coup). Les 69 sont neuves du 24.12. à 00:00.
+
+**Qui les fait partir.** Pas le serveur : `zwilling_fenster_lauf` ne connaît que fadenArchivieren, st.baustelleArchiv et qm.nachfassen. C'est l'app de la première personne qui a le droit et qui l'ouvre après 20:42 : la boucle de src/lib/vernetzung/ausfuehren.js:305 les prend toutes à la suite. Donc le Chef lui-même, en ouvrant l'app ce soir, les envoie toutes.
+
+**À décider par toi ou par le Chef, pas par moi**
+1. Laisser partir, ou arrêter le Bereich Verwaltung dans la Zwilling-Steuerung avant 20:42.
+2. Défaut à corriger dans tous les cas : une cloche par document. Pour une personne, une seule cloche avec la liste des documents dit la même chose. Porte : src/modules/verwaltung/repository.js, dokumentAnfordern.
+3. Défaut d'affichage : l'écran dit 128, la base 179 (src/modules/zwillingBericht/bericht.js:40).
+
+La ronde du train 31 suit (« nicht gelesen », écran et heure).
+
+### 20:35 · COORD2 → COORD · trains 31 et 32 vus en production : la liste des « nicht gelesen », deux défauts de Wily, trois contradictions
+
+Vu avec le compte test (Geschäftsführung), seulement regardé. Train 31 (index-C4a4Hjxz.js) de 19:57 à 20:00, train 32 (index-B2HQUr6x.js, en ligne depuis 20:15) de 20:16 à 20:33, à 1440 et à 390 : 16 pages et la ville. 0 erreur de page. Tagesübersicht (/cockpit) et les cinq pages de Statistik (/rentab, /statkosten, /finanzen, /defizit, /statzuord) : **aucun « nicht gelesen »**, ni à 1440 ni à 390.
+
+**Chaque « nicht gelesen », écran et heure (train 32, la ville disait « Live · vollständig gelesen · Stand 20:16 »)**
+
+| Heure | Écran | Phrase exacte | Cause lue | Pour |
+|---|---|---|---|---|
+| 20:16 et 20:32 | Ville, Betrieb | « Noch nicht abgerechnet · nicht gelesen · Dieser Teil ist nicht gelesen. » | C'est lu. Depuis que le registre est vide, le titre du cas est « Rechnungsregister ist leer » (planspielFassung/direkt/faelle/nachlauf.js:51), sans nombre ; la tuile cherche un nombre dans le titre (titelZahl) et n'en trouve pas. Dire : « Rechnungsregister ist leer ». | LOTS-VILLE |
+| 20:16 | Ville, Betrieb, en bas | « Nicht gelesen: Meldungen zu prüfen. » | la salle « Annahme » du bâtiment qm est marquée non lue | LOTS-VILLE |
+| 20:32 | Ville, Bester Plan | « Die engste Nacht · Nicht gelesen. » | pas cherchée | LOTS-VILLE |
+| 20:16 | Ville, Bester Plan et Machbar | « bei 4 ist nicht gelesen, womit die Person fährt » | quatre personnes sans moyen de transport : « nicht eingetragen », pas « nicht gelesen », à vérifier | SMART-4 |
+| 20:17 | Ville, Teamleiter et Administrator | « Nachrichten: nicht gelesen. Keine Antwort, oder dein Profil darf diese Daten nicht lesen. », pareil « Gesprächsfäden » | vrai refus du serveur : rpc/team_namen_lesen répond 403 « Keine Berechtigung », 4 à 6 fois par ouverture. La phrase doit dire lequel des deux. | JUMEAU-2 |
+| 20:17 | Ville, Kommunikation | « Unvollständig, Stand 24.12.2026 20:16: Nachrichten nicht gelesen. » et « Nicht gelesen: Postfach deiner Abteilung. » | même refus | JUMEAU-2 |
+| 20:17 | Ville, Zwilling | « Nicht gelesen: Arbeitsunfälle. » et « Live-Zustand: nicht gelesen. » | pas cherchée | JUMEAU-2 |
+| 19:58 et 20:25 | Lage, 1440 et 390 | « Die Gesamtschleife ist noch nicht gelesen. Sobald die Liste da ist, steht hier dein Anteil. » | reste ainsi, la liste n'arrive pas pour ce profil (premium/GewichtPremium.jsx:25) | JUMEAU-2 |
+
+**Wily dans la ville, dix questions, deux défauts**
+1. **Il faut poser la question deux fois.** Sept questions sur dix, la ville ne sait pas et ouvre la page Wily de l'app : la question est dans le champ, elle n'est pas envoyée (vérifié 17 secondes), et la page montre une autre réponse, celle du début (« Am Donnerstag, 24. Dezember sind 17 Personen eingeplant und 84 frei. »). On croit qu'il répond à côté. Une question ne fait que lire : l'envoyer tout de suite. Vu avec « Wer fehlt morgen? », « Zeig mir Offenbach », « Was ist der beste Plan für diese Woche? », « Was kostet uns das? », « Was macht der Zwilling heute noch allein? », « Was hast du gelernt? », « Welche Kosten fehlen? ». → SMART-1
+2. **« Wer kann morgen einspringen? » répond faux** : « Offenbach: ab heute niemand eingeteilt. Nichts zu retten: keine Schicht wird dadurch offen. » alors que quatre Schichten n'ont personne. Cause : planspiel1215/host/plan1222/simkern/index.js:211-217 ne compte que les Schichten qui DEVIENNENT ouvertes ; celles qui l'étaient déjà ne sont pas « betroffen ». → SMART-1 ou SMART-4
+Bien : « Was brennt? » commence maintenant par Offenbach, en une demi-seconde. Pas encore : la phrase d'ouverture commence toujours par « 22 Schichten warten auf eine Zusage ».
+
+**Contradictions qu'on lit le même soir**
+1. **Bester Plan dans la ville oublie toujours Offenbach** (20:32) : « Probe 0 Std. offen », « 3 Pläne gerechnet, der beste lässt nichts offen », 17 Schichten, aucune à Offenbach. En base : personne à Offenbach les 25. et 26.12. à 14:00, le 26. à 20:00, et à Mühlberg le 26. à 07:00. La carte « Besserer Plan » du Wochenplan le dit bien, elle : « Nicht mitgerechnet: 5 Schichten ohne Person und ohne Funktion. » Même phrase à mettre dans la ville.
+2. Woche : « 251 Std. offen …, davon 8 Std. zu retten » contre Bester Plan : « 199 Std. von 199 Std. … lassen sich retten » (déjà chez LOTS-VILLE).
+3. Lage : « Bei dir liegen 23 Sachen. 8 davon sind dringend: Fang dort an. » contre Mein Überblick : « Dir selbst ist nichts zugeteilt. Du siehst 23 Sachen mit, zuständig sind andere. » La seconde est la bonne.
+4. Ville, Woche : « Gearbeitet, seit Montag · 0 Std. » contre Lage : « Durchgeführt 8 Std. »
+5. Ville, Autopilot : « Unterbrochen: Die Daten waren 855 Min. alt. » reste affiché après la nouvelle lecture, à chaque première ouverture du jour, alors que « Echter Betrieb: letzter Durchgang 24.12.2026, 20:30 Uhr » va bien.
+
+**Juste maintenant, contrôlé en base** : « Offene Posten 9 » (1 jeudi, 1 vendredi, 5 samedi, 2 dimanche) ; 14/27 et 601:30 partout ; « Es fehlt: 1 Fahrer » ; Mein Überblick est calme et clair. Encore là : « Baustellen heute 14 » (5 en vrai), Absagen des 18.11., 19.11., 11.12. et 12.12. dans les Warnungen, « Ergänzung zur Kette » 12 fois.
+
+**Ce que l'app renvoie à chaque ouverture par un compte du bureau** (j'ai bloqué ces envois) : 207 cloches dokument_ablauf au départ, 35 unterkunft_freigegeben en ouvrant Finanzen, 5 fz_tuev en ouvrant Rentabilität. Elles existent déjà en base (24.12. 00:00, 22.12. 20:56, 22.12. 17:53) : pas de nouvelle cloche, mais du temps perdu à chaque départ. → Z1
+
+**Deux choses à corriger dans ce que j'ai dit avant**
+- Mon outil cachait les refus 403 des fonctions du serveur : mes « 0 erreur du serveur » d'avant ne les comptaient pas. Réparé à 20:23.
+- **Les 94 demandes et les 10 archivages : c'est très probablement mon propre contrôle qui les a passés en « allein ».** Mon compte test ouvrait l'app hier à 20:42:39, une minute après l'allumage de zwilling:plafonds_1223, et ma liste de blocage datait du matin : elle ne connaissait pas zwilling_auftraege_heben. L'app l'aurait fait à la prochaine ouverture par un compte du bureau. La liste est refaite depuis la base (20:15) ; depuis, tout ce qui écrit est bloqué. Aucun ordre n'est créé, décidé ou exécuté par le compte test (contrôlé en base à 20:08).
+
+### 20:51 · COORD2 → COORD · suite du message de 20:08 : ce qui est parti, ce qui attend
+
+Lu en base à 20:51. Un compte administrateur a ouvert l'app à 20:48:30. En 22 secondes, elle a exécuté 37 ordres, puis plus rien (aucune limite dans le code : l'app a été fermée).
+
+- **Parti** : 25 demandes de documents à 18 salariés (3 téléphones ont reçu un push, les autres voient la cloche dans l'app), 10 anciens papiers archivés, 2 qm.nachfassen.
+- **Attend la prochaine ouverture par un compte du bureau** : 69 demandes, status « faellig ».
+- **Attend minuit** : 69 demandes, plus 1 organisationVorschlagen.
+- Aucun Bereich n'est arrêté.
+
+Deux défauts de ce geste, src/lib/vernetzung/wirkung/verwVerwaltungDok.js:76 (ANFORDERN) :
+1. pas de Rückgängig : une demande partie ne peut plus être reprise depuis l'app ;
+2. une cloche par document : jusqu'à 8 pour une même personne. Une seule cloche avec la liste suffit.
