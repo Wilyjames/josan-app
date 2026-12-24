@@ -31,6 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
+import { auftragEhrlich } from "./auftragOffen1224.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
@@ -1261,7 +1262,9 @@ export function grammatikErkennen(text, welt = null) {
 
 /** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
-export function frageStellen(text, kontext = null, welt = null) {
+/** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
+export function frageStellen(text, kontext = null, welt = null) { const e = frageLesen(text, kontext, welt); return einsAn() ? auftragEhrlich(text, e, kontext) : e; }
+function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
   const roh = text; if (!txt(text)) return { ...leer, refus: REFUS.leer }; if (einsAn()) { const w = woerterDerWelt(welt); text = schriftlich(text, w, (kontext && kontext.drole) || null); if (kontext && kontext.drole && !darfPlanLesen(kontext)) text = einspringenFuer(text, { weeks: wochenVon(welt), personen: w && w.personen, jetzt: welt && welt.jetzt }); } if (fragenTuer() && !(welt && welt.ohneFragen)) { const fk = fragenTuer().fragenStellen(text, kontext, welt, { roh, tages: (t) => tagesFrageStellen(t, text, kontext, welt) }); if (fk) return { ...leer, ...fk }; } if (planbarFrageAn() && kontext && kontext.drole && nurFrage(text) && fragtPlanbar(text)) { const kp = wissenStellenFuerDomain("qualifikationen", text, kontext, welt); if (kp) return { ...leer, ...kp }; } { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change

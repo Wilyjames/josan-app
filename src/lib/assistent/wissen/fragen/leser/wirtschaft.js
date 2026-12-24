@@ -3,6 +3,8 @@
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
+import { BUERO_PROFILE } from "../../szenario.js";
+import { rechtOderListe1219 } from "../../../../rollenRecht1219.js";
 import { reiheMessen } from "../../../anomalien.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.js";
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
@@ -35,7 +37,10 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { gemessen: false, recht: true, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB } : null; }
+/** Wer Umsatz und Marge sieht : dieselbe Tür wie der Schirm (planspiel1215/host/wirtschaftGeld1222.js). `nur` macht daraus eine Absage, die weiterfragen kann. */
+const GELD_SICHT = ["chefin", "master"];
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; if (!b.verborgen) return null; const nur = BUERO_PROFILE.filter((p) => p !== x.drole && rechtOderListe1219("sonder.gewinn_sehen", p, GELD_SICHT));
+  return { gemessen: false, recht: true, nur, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB }; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;

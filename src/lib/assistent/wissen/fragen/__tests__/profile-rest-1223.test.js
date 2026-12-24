@@ -7,7 +7,7 @@ import { mitMaterial } from "./welt-material.js";
 
 const W = { baustellen: ["Bahnhof Muster", "Gleis Beispiel"], personen: ["Max Muster", "Beispiel Ben", "Anna Musterfrau"] };
 const frag = (drole, t, w = mitMaterial(welt())) => fragenStellen(schriftlich(t, W, drole), { drole, person: { name: "Muster Büro" } }, w);
-const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
+const text = (e) => (e.refus ? e.refus.text : [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n"));
 const mit = (name, aendern) => { const w = mitMaterial(welt()), e = w.fragen[name]; return { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === name ? { ...e, wert: aendern(e.wert) } : t[k]) }) }; };
 
 describe("Kraftstoff", () => {
@@ -72,7 +72,7 @@ describe("Projekte", () => {
 describe("Zahlen", () => {
   it("wi-f8: der Umsatz des Bildschirms ; für einen Monat nie eine Zahl, die es nicht gibt", () => {
     expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).toMatch(/^Umsatz nur für diesen Zeitraum: nicht berechnet\. /);
-    const zu = frag("statistiker", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", () => ({ verborgen: true, hinweis: "Verborgen." }))); expect(zu.antwort.gemessen).toBe(false); expect(text(zu)).not.toMatch(/€/);
+    const zu = frag("statistiker", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", () => ({ verborgen: true, hinweis: "Verborgen." }))); expect(zu.refus.code).toBe("kein_recht"); expect(zu.refus.nur).toContain("chefin"); expect(text(zu)).not.toMatch(/€/);
     expect(frag("chefin", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", (b) => ({ ...b, gesamt: { erloes: null } }))).antwort.kopf).toBe("Umsatz: nicht gelesen."); expect(frag("lohn", "Wie hoch ist der Umsatz?").refus.code).toBe("kein_recht");
   });
   it("plan-f13: die Schichten eines Zeitraums ; fehlt eine Woche, dann „mindestens“", () => {
