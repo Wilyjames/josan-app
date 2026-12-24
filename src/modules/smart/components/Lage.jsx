@@ -373,12 +373,7 @@ const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", 
  * @param {object}   [p.heute]      design/lage-real : `dispoHeute` (null = Plan nicht gelesen)
  * @param {Array}    [p.erledigen]  design/lage-real : `dispoErledigen` (null = nichts gelesen)
  */
-export default function Lage(p) {
-  const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null);
-  return <LageSchirm {...p} wieOben={wieOben} />;
-}
-function LageSchirm({
-  wieOben = null,
+export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
