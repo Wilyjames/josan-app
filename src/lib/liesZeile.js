@@ -29,7 +29,7 @@
 //  Wächter-Zeile). Bis dahin antwortet die Tür « nicht_angemeldet » und chat
 //  liest den Blob — der Schalter ist gefahrlos schon setzbar.
 // ============================================================
-import { liesZeile } from "../data/backendFlag.js"; import { zeileFehltAn, blobAusFuer, zeileFehlt } from "./liesZeileBlobAus.js";   // n°682/681 (22.11) : ZEILE-C/D client, clé lies_zeile:zeile_fehlt_1122
+import { liesZeile } from "../data/backendFlag.js"; import { zeileFehltAn, blobAus, blobAusFuer, zeileFehlt } from "./liesZeileBlobAus.js";   // n°682/681 (22.11) : ZEILE-C/D client, clé lies_zeile:zeile_fehlt_1122
 import { ZEILEN_DOMAENEN } from "./schreibZeile.js";
 
 /** Lese-Domänen ohne Eintrag in ZEILEN_DOMAENEN : chat (Schlüssel chat:konv:<id>) ;
@@ -63,7 +63,10 @@ export function liesZeileFuer(key) {
 // 20261101570000 l.217-218 : elles ne dépendent pas de la clef). Relevé staging : la porte était redemandée pour CHAQUE clef
 // `chat:konv:…` (26 allers au premier ouvert du Chat), chacun suivi du blob. Le domaine refusé se repose LIES_ZEILE_RUHE_MS :
 // ses clefs lisent le blob directement (le chemin d'aujourd'hui), puis la porte est redemandée. Les réponses de CLEF (fehlt,
-// form, verweigert, abweichung, demo) ne font rien reposer.
+// form, verweigert, abweichung, demo) ne font pas reposer le domaine.
+// Z1 24.12.2026 — « verweigert » vaut pour ce compte et cette clef : la clef seule se repose le même temps, jamais au-delà d'un changement de compte.
+// Mesuré en production : pour le Kraftstoff presque chaque clef, pour l'Einsatzleitung 14 : la porte était redemandée à chaque lecture, puis l'ancienne porte.
+// Domaine « Blob aus » : rien ne se repose (l'ancienne porte n'y a plus la vérité).
 export const LIES_ZEILE_RUHE_MS = 5 * 60 * 1000;
 const DOMAENE_GRUENDE = new Set(["nicht_angemeldet", "aus"]);
 const TUER_FEHLT = (e) => { const c = String((e && e.code) || ""); return c === "PGRST202" || c === "42883"; };
@@ -84,12 +87,14 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
   const messung = { tuer: 0, zeilen: 0, blob: 0, fehler: 0, gruende: {} };
   let tuerFehlt = false, neuFehlt = false, gemerktFuer;
   const gemerkt = new Map();   // Schlüssel → { stand, wert } ; Z1 24.12
-  const bekannt = () => { const k = konto(); if (k !== gemerktFuer) { gemerkt.clear(); gemerktFuer = k; } return gemerkt; };
+  const bekannt = () => { const k = konto(); if (k !== gemerktFuer) { gemerkt.clear(); verwehrt.clear(); gemerktFuer = k; } return gemerkt; };
   const ruht = new Map();   // AUD-D20-G5-002 : domaine → instant du refus de domaine
   const ruhtNoch = (d) => { const ab = ruht.get(d); if (ab == null) return false; if (Date.now() - ab <= LIES_ZEILE_RUHE_MS) return true; ruht.delete(d); return false; };
-  const kandidat = (k) => { if (tuerFehlt || typeof k !== "string" || eigen(k)) return false; const d = liesZeileFuer(k); return !!d && !ruhtNoch(d); };
+  const verwehrt = new Map();   // Z1 24.12 : clef → instant du refus, pour le compte de `gemerkt` ; vidé avec lui
+  const verwehrtNoch = (k) => { bekannt(); const ab = verwehrt.get(k); if (ab == null) return false; if (Date.now() - ab <= LIES_ZEILE_RUHE_MS) return true; verwehrt.delete(k); return false; };
+  const kandidat = (k) => { if (tuerFehlt || typeof k !== "string" || eigen(k)) return false; const d = liesZeileFuer(k); return !!d && !ruhtNoch(d) && !verwehrtNoch(k); };
   async function lesen(keys, sig) {
-    messung.tuer += 1;
+    messung.tuer += 1; bekannt(); const fuer = gemerktFuer;
     const neu = !neuFehlt, vor = neu ? keys.map((k) => bekannt().get(k) || null) : [];
     let q = neu ? rpc("kv_zeilen_neu_lesen", { p_keys: keys, p_staende: vor.map((e) => (e ? e.stand : null)) }) : rpc("kv_zeilen_lesen", { p_keys: keys });
     if (sig && q && typeof q.abortSignal === "function") q = q.abortSignal(sig);
@@ -112,6 +117,7 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
         messung.blob += 1;
         const g = String(z.grund || "blob"); if (g === "fehlt") aus.fehlt.add(z.key);
         if (DOMAENE_GRUENDE.has(g)) { const d = liesZeileDomaene(z.key); if (d) ruht.set(d, Date.now()); }
+        if (g === "verweigert" && konto() === fuer && !blobAus(liesZeileDomaene(z.key))) verwehrt.set(z.key, Date.now());
         messung.gruende[g] = (messung.gruende[g] || 0) + 1;
       }
     }
@@ -143,6 +149,6 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
   // Z1 24.12 : was dieser Tab aus den Zeilen kennt ([Schlüssel, { stand, wert }]), für den Rechner im Hintergrund ; und dort hinein
   speicher.zeilenGelesen = () => [...bekannt()];
   speicher.zeilenNehmen = (l) => { const p = bekannt(); for (const [k, e] of l || []) if (!p.has(k)) p.set(k, e); };
-  speicher._liesZeileFuerBank = () => { tuerFehlt = false; neuFehlt = false; gemerkt.clear(); return messung; };
+  speicher._liesZeileFuerBank = () => { tuerFehlt = false; neuFehlt = false; gemerkt.clear(); verwehrt.clear(); return messung; };
   return { messung };
 }

@@ -23,7 +23,9 @@ export const krankVerdraengtUrlaub = (krank) => krankMitAU(krank);
 
 /** « Unbezahlt frei » (et ses variantes) : une absence accordée qui ne se paie
  *  pas — ni au compte d'Urlaub payé, ni au Nachweis. Le plan, lui, la voit. */
-const UNBEZAHLT = new Set(["unbezahlt frei", "unbezahlt", "unbezahlter urlaub"]);
+const UNBEZAHLT = new Set(["unbezahlt frei", "unbezahlt", "unbezahlter urlaub", "kurzarbeit", "schlechtwetter"]);
+/** 24.12.2026 : « Kurzarbeit » ou « Schlechtwetter », sinon null — pas payé par la firme, compté à part (lohn:ausfall_motive_1224). */
+export const ausfallMotiv = (a) => (a && a.typ === "urlaub" ? ["Kurzarbeit", "Schlechtwetter"].find((m) => m.toLowerCase() === txt(a.art).toLowerCase()) || null : null);
 export const urlaubUnbezahlt = (a) => !!(a && a.typ === "urlaub" && UNBEZAHLT.has(txt(a.art).toLowerCase()));
 
 /** Une absence EN VIGUEUR : accordée, et pas archivée. 27.10.2026 (décision du

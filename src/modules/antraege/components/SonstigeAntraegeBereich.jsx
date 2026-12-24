@@ -220,7 +220,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
             <button className="btn-ghost sm" disabled={!dateiGeprueft || !!tauschKollegeFehler(a, "genehmigt") || !!q2Sperre}
               title={tauschKollegeFehler(a, "genehmigt") ? tt(tauschKollegeFehler(a, "genehmigt")) : q2Sperre ? tt(q2Sperre) : dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
-              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}{/* audit 10.11 Urlaub m3 : le refus de la porte (tauschKollegeFehler) se dit AVANT le clic */}
+              onClick={() => wrap("genehmigt")} data-geste="antrag-genehmigen">✓ {tt("Genehmigen")}</button>}{/* audit 10.11 Urlaub m3 : le refus de la porte (tauschKollegeFehler) se dit AVANT le clic */}
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
             {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
@@ -229,7 +229,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             <button className="btn-ghost sm" disabled={!dateiGeprueft || !clean(notiz)}
               title={!dateiGeprueft ? tt("Bitte zuerst das hochgeladene Dokument öffnen")
                 : (!clean(notiz) ? tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen") : "")}
-              onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
+              onClick={() => wrap("abgelehnt")} data-geste="antrag-ablehnen">✕ {tt("Ablehnen")}</button>
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
@@ -308,7 +308,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           : <div className="kf-lt-akt no-print">
               <button className="btn-prim" disabled={!tauschAnwenden}
                 title={tauschAnwenden ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}
-                onClick={umsetzen}>
+                data-geste="antrag-tausch-eintragen" data-id={a.id} onClick={umsetzen}>
                 🔄 {tt("Tausch jetzt im Plan eintragen")}</button>
               <span className="fns">{tt("Erst dieser Klick ändert den Plan.")}</span>
             </div>)}

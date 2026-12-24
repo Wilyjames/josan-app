@@ -1,0 +1,18 @@
+// S2 24.12.2026 — VIELE SÄTZE, EINE ANTWORT JE SATZ, in der App (PGlite, Personen erfunden) : was Wily sagt oder welche Karte er zeigt. Nichts wird bestätigt.
+//    BANK_TMP=<d> node scripts/josan-handeln-1223/saetze-hoeren.mjs --saetze <[{id,drole,satz}].json> --aus <resultat.jsonl> [--nur <drole,…|id,…>] [--karte <CLES.tsv>]
+import fs from "node:fs"; process.env.TZ = "Europe/Berlin";
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, nur = (arg("nur", "") || "").split(",").filter(Boolean), aus = arg("aus");
+const L = JSON.parse(fs.readFileSync(arg("saetze"), "utf8")).filter((x) => !nur.length || nur.includes(x.drole) || nur.includes(x.id)), { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
+const bank = await bankStarten({ karte: arg("karte"), an: ["josan:zwilling_eins_1223"], ohne: [] }); fs.writeFileSync(aus, "");
+for (const drole of [...new Set(L.map((x) => x.drole))]) {
+  const ma = drole === "mitarbeiter", s = await bank.sitzung({ drole, breite: ma ? 390 : 1440, ...(ma ? { hoehe: 780 } : {}), planspiel: false }), p = s.page;
+  const hin = async () => { if (ma) { if (!(await p.locator("[data-anker='assistent.eingabe'], [data-anker='assistent.frage'] input").count())) { await p.locator("[data-anker='ma-tab-heute']").first().click(); await s.ruhig(9000, 700); await p.locator("[data-anker='heute.josan']").first().click(); await s.ruhig(6000, 500); } return; } if (!/\/assistent/.test(new URL(p.url()).pathname)) { await s.geh("/assistent"); await s.ruhig(8000, 600); } };
+  await s.ruhig(20000); await hin(); await s.ruhig(12000, 1200);
+  for (const x of L.filter((y) => y.drole === drole)) { const t0 = performance.now(); let r; try {
+      for (const q of [].concat(x.satz)) { await hin(); await p.locator("[data-anker='assistent.frage'] input, [data-anker='assistent.eingabe']").last().fill(q); await p.locator("[data-anker='assistent.fragen']").last().click(); await p.waitForTimeout(250); await s.ruhig(6000, 450); }
+      r = await p.evaluate(() => { const l = document.querySelectorAll("[data-anker='assistent.faden'] .ja-wechsel"), e = l[l.length - 1]; const h = (a) => !!(e && e.querySelector(`[data-anker='${a}']`)); return { pfad: location.pathname, t: e ? e.innerText.replace(/\s+/g, " ").trim() : "", karte: h("assistent.befehl"), ja: h("assistent.befehl.ja") }; });
+    } catch (e) { r = { fehler: String((e && e.message) || e).slice(0, 200) }; await p.keyboard.press("Escape").catch(() => {}); }
+    fs.appendFileSync(aus, JSON.stringify({ id: x.id, drole, satz: x.satz, ...r, ms: Math.round(performance.now() - t0) }) + "\n"); }
+  await s.ctx.close().catch(() => {}); console.log(drole, "fertig");
+}
+await bank.zu(); process.exit(0);

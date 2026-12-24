@@ -1,0 +1,48 @@
+/* DIE PLATTFORM « SMART + WILY » · LE CHAMP DE WILY (24.12.2026) — l'habit, dans la plateforme seulement, de la section d'`AssistentFrage`.
+   Rien n'est rendu ici : le champ, le micro et l'envoi restent les siens ; seule leur place change.
+   `:not(#_)` : la priorité d'un identifiant, sans !important — l'écran de Wily a déjà six feuilles (refonte, premium, ruhe, assistentModul …). */
+
+/* ---------- « Start » et « Smart » : le champ seul, une carte au filet d'or. En haut la phrase, en bas la note, le micro, l'envoi ---------- */
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{position:relative;z-index:7;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.4375rem .5625rem;width:min(47.5rem,100% - 3rem);max-width:none;margin:0 auto;padding:1.125rem 1rem .8125rem 1.375rem;border:0;border-radius:1.5rem;background:var(--flaeche);box-shadow:0 1.625rem 3.375rem -1.625rem color-mix(in srgb,var(--wpl-nacht) 40%,transparent),0 .375rem 1rem -.5rem color-mix(in srgb,var(--wpl-nacht) 16%,transparent);overflow:visible;transition:box-shadow .2s}
+.wpl[data-wpl="start"]:not(#_) .ja.ja-gross{margin-top:-3.25rem}
+[data-theme="dark"] .wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{box-shadow:0 1.625rem 3.375rem -1.375rem rgb(0 0 0/.65)}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross::before{content:none}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross::after{content:"";position:absolute;inset:0;padding:.09375rem;border-radius:inherit;background:var(--wpl-haar);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross:focus-within{box-shadow:0 0 0 .25rem color-mix(in srgb,var(--akzent) 22%,transparent),0 1.625rem 3.375rem -1.625rem color-mix(in srgb,var(--wpl-nacht) 40%,transparent)}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>*{grid-column:1/-1;margin:0}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-eingabe{display:contents}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-hoert{order:1;grid-column:1/-1;margin:0;padding:.25rem .125rem 0;border:0;background:none}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-inp{order:2;grid-column:1/-1;width:100%;min-width:0;min-height:2.8125rem;margin:0;padding:0 .125rem;border:0;border-radius:0;outline:none;background:none;box-shadow:none;color:var(--tinte);font-size:max(1rem,calc(var(--fs-xl)*1.0588));font-weight:400;line-height:1.5;letter-spacing:-.008em;caret-color:var(--akzent-tx);text-overflow:ellipsis}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>small{order:2;grid-column:1/-1;padding:0 .125rem .25rem;color:var(--tx-muted);font-size:var(--wpl-fs-note);line-height:1.45}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-inp::placeholder{color:var(--tx-muted);opacity:1}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-fuss{order:3;grid-column:1;align-self:center;max-width:27rem;padding:0 .75rem 0 .125rem;border:0;background:none;color:var(--tx-muted);font-size:calc(var(--fs-xs)*1.0455);line-height:1.4;text-wrap:pretty}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-ic{order:4;grid-column:2;display:grid;place-items:center;width:2.5rem;height:2.5rem;min-width:0;min-height:0;margin:0;padding:0;border:1px solid var(--linie);border-radius:50%;background:var(--grund);color:var(--tinte);transition:background-color .17s,border-color .17s}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-ic:hover{border-color:color-mix(in srgb,var(--akzent) 60%,var(--linie));background:var(--akzent-weich)}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-ic.ja-ic-an{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-btn{position:relative;order:5;grid-column:3;display:block;width:2.5625rem;height:2.5625rem;min-width:0;min-height:0;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--akzent) 86%,#6d5320);border-radius:50%;background:var(--wpl-gold);box-shadow:0 .125rem .3125rem color-mix(in srgb,var(--akzent) 22%,transparent);color:var(--akzent-tinte);font-size:0;opacity:1;transition:filter .17s,transform .17s,box-shadow .17s}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-btn::before{content:"";position:absolute;inset:0;width:1.1875rem;height:1.1875rem;margin:auto;background:currentColor;-webkit-mask:var(--wpl-pfeil) center/contain no-repeat;mask:var(--wpl-pfeil) center/contain no-repeat}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-btn:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-.0625rem);box-shadow:0 .1875rem .625rem color-mix(in srgb,var(--akzent) 38%,transparent)}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>.ja-btn:disabled{cursor:default}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>:is(.ja-ic,.ja-btn):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-zustimmung{order:0;position:static;margin:0;padding:0 0 .75rem;border:0;border-bottom:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja>.ja-hinweis{order:6;position:static;margin:0;padding:.5rem .125rem .25rem;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-note);line-height:1.45}
+/* le champ de Wily arrive (le gabarit de la maison, FaulerBildschirm.jsx) : la même carte, à la même place, le mot de la maison à la place de la phrase */
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_)>.skel-lade{position:relative;z-index:7;box-sizing:border-box;display:block;width:min(47.5rem,100% - 3rem);min-height:7.75rem;margin:0 auto;padding:1.6875rem 1.5rem;border:.09375rem solid color-mix(in srgb,var(--akzent) 46%,var(--linie));border-radius:1.5rem;background:var(--flaeche);box-shadow:none}
+.wpl[data-wpl="start"]:not(#_)>.skel-lade{margin-top:-3.25rem}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_)>.skel-lade>.skel{display:none}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_)>.skel-lade>.fns{margin:0;color:var(--tx-muted);font-size:max(1rem,calc(var(--fs-xl)*1.0588));line-height:1.5}
+/* « Smart » arrive (Inhalt.jsx, chargé à la demande) : la nuit à sa place et à sa taille ; le champ se montre avec elle */
+.wpl[data-wpl="smart"]:not(#_)>.wpl-kopf+.skel-lade{width:100%;min-height:24.5625rem;margin:-1.875rem 0 0;padding:2.25rem 2.375rem;border:0;border-radius:1.75rem;background:radial-gradient(ellipse 60% 90% at 50% 0,#10233d,transparent),var(--wpl-nacht);box-shadow:inset 0 0 0 1px rgb(228 199 124/.3)}
+.wpl[data-wpl="smart"]:not(#_)>.wpl-kopf+.skel-lade>.fns{color:var(--wpl-nacht-leise)}
+.wpl[data-wpl="smart"]:not(#_)>.skel-lade~.ja.ja-gross{visibility:hidden}
+.wpl[data-wpl]{--wpl-pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E")}
+@media (max-width:40rem){
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja.ja-gross{width:calc(100% - 1rem);padding:.9375rem .75rem .75rem 1.125rem;border-radius:1.375rem}
+.wpl[data-wpl="start"]:not(#_) .ja.ja-gross{margin-top:-2.875rem}
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_)>.skel-lade{width:calc(100% - 1rem);min-height:9.3125rem;padding:1.3125rem 1.25rem;border-radius:1.375rem}
+.wpl[data-wpl="start"]:not(#_)>.skel-lade{margin-top:-2.875rem}
+}
+@media (pointer:coarse),(max-width:40rem){
+.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja .ja-eingabe>:is(.ja-ic,.ja-btn){width:var(--tap,2.75rem);height:var(--tap,2.75rem)}
+}
+@media (prefers-reduced-motion:reduce){.wpl:is([data-wpl="start"],[data-wpl="smart"]):not(#_) .ja :is(.ja-ic,.ja-btn){transition:none}}

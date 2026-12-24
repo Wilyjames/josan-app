@@ -560,7 +560,7 @@ function WirtschaftInhalt({ ctx }) {
           </div>}
         {serie.ohneDatum > 0 &&
           <div className="wis-vorbehalt" data-anker="wirtschaft.reihen.ohne-datum">
-            {serie.ohneDatum} {tt("Bewegungen ohne Datum — sie stehen in keiner Periode.")}
+            {serie.ohneDatum} {tt(serie.ohneDatum === 1 ? "Bewegung ohne Datum: sie steht in keiner Periode." : "Bewegungen ohne Datum — sie stehen in keiner Periode.")}
           </div>}
 
         <h3 className="wis-h3" data-anker="wirtschaft.budget">{tt("Budget des Projekts")}</h3>

@@ -11,7 +11,8 @@ import { tt } from "../../i18n.js";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { FolgenZeile, rechteJetzt, geldVon } from "./FolgenVorGeste.jsx";
-import { ohneAbwesenheitSchritt } from "./kette.js";
+import { ohneAbwesenheitSchritt, tagDerSchicht, nachGeste, gesteStelle } from "./kette.js";
+import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 
 const keinEintrag = (x) => !/^Im Wochenplan eintragen/.test(String((x && x.text) || ""));
 /** Le calcul après l'affichage, une fois par empreinte. → { e } : undefined (en route) | null (pas lu, ou pas le droit) | { sicht, r, stand, titelVon } */
@@ -54,18 +55,66 @@ export function tauschGeste(e, plan, antrag, ruf) {
   const g = gesteAus(e.r, plan, { ruf }); if (!g || !g.schichten.length || g.schichten.some((x) => x.id !== id)) return null;
   return { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus: [{ name: antrag.name, id: antrag.mitarbeiterId || "", von: tag, bis: tag }] };
 }
+/** La solution touche une DEUXIÈME Schicht : le collègue peut prendre la place, mais il en perd une autre (repos trop court …), et c'est elle que la solution remplit. Il faut donc les deux : l'échange, puis
+ *  l'Ersatz dans la Schicht du collègue. → { g, saetze: [les deux changements, en clair] } | null (un seul changement, ou une Schicht que le collègue ne tient pas : ça se lit, sans bouton). */
+export function tauschBeide(e, plan, antrag, ruf) {
+  const a = antrag || {}, ref = a.schichtRef || {}, id = `${ref.weekTag}|${ref.block}|${ref.tag}`, ziel = e && e.ziel, weeks = (e && e.stand && e.stand.weeks) || [];
+  if (!plan || plan.art !== "besser" || !ziel || !e.datum || e.gesperrt) return null;
+  const g = gesteAus(e.r, plan, { ruf }); if (!g || !g.schichten.length) return null;
+  const faelltAus = [];
+  for (const s of g.schichten) {
+    const [tag, b, d] = s.id.split("|"), w = weeks.find((x) => x && String(x.tag) === tag), von = tagDerSchicht(s.id, weeks), leute = (((w && w.blocks) || [])[Number(b)] || {}).pers || [];
+    if (s.id === id || !von || !leute.some((z) => { const c = z && z.perDay && z.perDay[Number(d)]; return c && gleicherName(effektiveZelle(c).name, ziel.name); })) return null;
+    faelltAus.push({ name: ziel.name, id: ziel.id || "", von, bis: von });
+  }
+  const tagWort = (t) => `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(`${t}T12:00:00Z`).getUTCDay()]} ${t.slice(8, 10)}.${t.slice(5, 7)}.`;
+  const saetze = [`${ziel.name} übernimmt ${tagWort(e.datum)}${ref.baustelle ? `, ${ref.baustelle},` : ""} von ${a.name}.`,
+    ...g.schichten.filter((s) => s.personen.length).map((s) => `${s.personen.map((q) => q.name).join(" und ")} ${s.personen.length === 1 ? "übernimmt" : "übernehmen"} ${tagWort(tagDerSchicht(s.id, weeks))}, ${s.bau}, von ${ziel.name}.`)];
+  return saetze.length < 2 ? null : { g: { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus }, saetze };
+}
+/** Le collègue est-il à la place de la demande, dans la semaine de l'app ? */
+const tauschSteht = (weeks, ref, name) => { const w = (weeks || []).find((x) => x && String(x.tag) === String(ref.weekTag)), c = ((((((w || {}).blocks || [])[ref.block] || {}).pers || [])[ref.pi] || {}).perDay || [])[ref.tag]; return !!c && gleicherName(effektiveZelle(c).name, name); };
+/** « Antrag ablehnen, Ersatz ist gefunden » : la Notiz (obligatoire pour refuser) et le bouton « Ablehnen » de la carte, avec sa question. Une Notiz déjà écrite reste. */
+async function ablehnenMitGrund(el) {
+  const karte = el.closest(".kf-item"), feld = karte && karte.querySelector("textarea"), knopf = () => karte.querySelector('[data-geste="antrag-ablehnen"]');
+  if (!feld || !knopf()) return "Diese Entscheidung ist hier gerade nicht möglich.";
+  if (!feld.value.trim()) { Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(feld, tt("Ersatz ist gefunden.")); feld.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((ok) => setTimeout(ok, 60)); }
+  const k = knopf(); if (!k || k.disabled) return (k && k.title) || "Diese Entscheidung ist hier gerade nicht möglich.";
+  k.click(); return "";
+}
 export function FolgenTausch({ antrag, mehr = null, rechnen = null, rechte = null, uebergeben = null, toast = () => {} }) {
-  const R = useMemo(() => rechte || rechteJetzt(), [rechte]), [auf, setAuf] = useState(false);
+  const R = useMemo(() => rechte || rechteJetzt(), [rechte]), [auf, setAuf] = useState(false), [hinweis, setHinweis] = useState("");
   const a = antrag || {}, k = JSON.stringify([a.id, a.schichtRef, a.name, a.mitarbeiterId, a.zielMitarbeiterId]);
   const { e, plan } = useNachher(k, async (geld) => (rechnen || (await import("./rechnen.js")).tauschRechnen)(a, { geld }), R);
   const g = useMemo(() => { try { return e && plan ? tauschGeste(e, plan, a, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zwei = useMemo(() => { try { return e && plan && !g ? tauschBeide(e, plan, a, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan, g]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (e === undefined) return <FolgenZeile sicht={{ art: "rechnet" }} geste="tausch" mehr={mehr} />;
   if (!e) return mehr;
+  if (e.sicht.ersatz) return <FolgenZeile sicht={e.sicht} geste="tausch" hinweis={hinweis} nehmenText="Antrag ablehnen, Ersatz ist gefunden" onNehmen={R.nehmen ? async (ev) => setHinweis(await ablehnenMitGrund(ev.currentTarget)) : null} />;
+  // zwei Änderungen : zuerst der Tausch auf seinem eigenen Weg (« Genehmigen », seine Frage, « im Plan eintragen »), dann das Blatt für den Ersatz. Kommt der Tausch nicht in den Plan, öffnet sich nichts
+  const beide = async (ev) => {
+    const st = gesteStelle(ev.currentTarget, "tausch"), ref = a.schichtRef || {};
+    if (!st || st.gesperrt) { setAuf(false); setHinweis((st && st.gesperrt) || "Diese Entscheidung ist hier gerade nicht möglich."); return; }
+    setHinweis("");
+    try {
+      const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben, PL = await import("../../data/repositories/planung.js"), ort = window.location.pathname; let gesehen = 0;
+      st.knopf.click();
+      const r = await nachGeste({ takt: 1200, bleibt: () => window.location.pathname === ort, dann: () => f(zwei.g), istDa: async () => {
+        if (tauschSteht([await PL.planungRepository.readWeek(ref.weekTag, { basis: false })], ref, e.ziel.name)) return true;   // relu là où l'app l'écrit
+        // l'Autopilot inscrit l'échange accordé tout seul ; sans lui, « Tausch jetzt im Plan eintragen » attend sur la carte : appuyé une fois, après quelques passages
+        const k = [...document.querySelectorAll('[data-geste="antrag-tausch-eintragen"]')].find((x) => x.dataset.id === String(a.id) && !x.disabled);
+        if (k && (gesehen += 1) === 4) k.click();
+        return false;
+      } });
+      if (r.art === "offen" && !r.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
+    } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
+  };
+  if (zwei) return <FolgenZeile sicht={e.sicht} plan={plan} zwei={zwei.saetze} geste="tausch" fall="Wenn genehmigt" hinweis={hinweis} auf={auf} onAuf={() => setAuf(!auf)} nehmenText="Genehmigen und Ersatz übernehmen" onNehmen={R.nehmen ? beide : null} />;
   const nehmen = async () => {
     try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)(g))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
     catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  const mitWeg = plan && R.nehmen && g ? { ...plan, klaeren: [...plan.klaeren, { text: `„Übernehmen“ trägt den Ersatz direkt für ${a.name} ein. Der Antrag bleibt offen: bitte danach ablehnen.` }] } : plan;
+  const mitWeg = plan && R.nehmen && g ? { ...plan, klaeren: [...plan.klaeren, { text: `„Übernehmen“ trägt den Ersatz direkt für ${a.name} ein. Der Antrag bleibt offen: danach steht hier „Antrag ablehnen, Ersatz ist gefunden“.` }] } : plan;
   // une seule voix : dès que cette ligne parle, l'aperçu d'hier se retire (il reste quand rien n'est lu)
-  return <FolgenZeile sicht={e.sicht} plan={mitWeg} geste="tausch" fall="Wenn genehmigt" auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} />;
+  return <FolgenZeile sicht={e.sicht} plan={mitWeg} geste="tausch" fall={e.gesperrt ? "" : "Wenn genehmigt"} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && g ? nehmen : null} />;
 }

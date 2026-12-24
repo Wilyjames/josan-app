@@ -40,6 +40,9 @@ function aufgabeTitel(wahl, wochen, eigen, n) {
 export async function uebersetzen(wahl, p) {
   const f = p.fenster();
   if (!f || !f.stammdaten || !(f.stammdaten.mitarbeiter || []).length || !(f.weeks || []).length || typeof f.updateWeek !== "function") return { nichtGelesen: "Der Wochenplan und die Stammdaten sind hier noch nicht geladen.", aktionen: [], selbst: [], punkte: [], fehlt: [] };
+  // T2 (24.12) : nach einer gelöschten Zeile stehen die Bestätigungen auf dem Server schon an ihrem neuen Platz, der Bildschirm kennt noch den alten : die Sendeliste nannte Leute zu viel,
+  // und das « Ja » musste zweimal gegeben werden. Darum neu lesen, bevor die Liste gezeigt wird. Nicht lesbar : die Liste von eben, am « Ja » wie immer geprüft.
+  if (typeof p.antwortenFrisch === "function") for (const t of new Set(wahl.schichten.filter((s) => s.personen.length).map((s) => s.weekTag))) await p.antwortenFrisch(t).catch((e) => console.warn("[geste] Bestätigungen", e && e.message));
   const m = await p.plan(), wochen = new Map(), selbst = [], pas = [], luecken = new Map(), steht = new Map();   // semaine → ce qui manque encore, dit avant le Ja
   const fehltNoch = (weekTag, was) => luecken.set(weekTag, [...new Set([...(luecken.get(weekTag) || []), was])]);
   const woche = async (tag) => { if (!wochen.has(tag)) wochen.set(tag, (await p.woche(tag)) || null); return wochen.get(tag); };

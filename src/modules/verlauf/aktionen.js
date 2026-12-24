@@ -858,7 +858,7 @@ export const AKTION_LABEL = {
   // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
   // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
   // se lit par des profils qui n'ont pas à voir qui était là).
-  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert",
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert", ausfall_vor_ort: "Ausfallschicht: war vor Ort", lohnpfaendung_angelegt: "Pfändung angelegt", lohnpfaendung_geaendert: "Pfändung geändert", lohnpfaendung_beendet: "Pfändung beendet",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",

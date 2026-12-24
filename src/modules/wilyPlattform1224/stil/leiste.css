@@ -1,0 +1,70 @@
+/* DIE PLATTFORM « SMART + WILY » · LA BARRE (24.12.2026) — une seule rangée, sans cadre : la marque, les onglets, les portes discrètes.
+   Sur « Start » et « Smart » elle est posée sur la scène (le trait d'or touche son bord) ; ailleurs le blanc la sépare du contenu, sans trait. */
+.wpl[data-wpl] .wpl-kopf{container:wpl-kopf/inline-size;position:relative;min-width:0;margin:0;padding:0;border:0;background:none}
+.wpl[data-wpl] .wpl-leiste{position:relative;display:flex;align-items:center;min-width:0;height:3.625rem;padding:0 .25rem}
+.wpl[data-wpl]:not([data-wpl="start"]) .wpl-leiste{margin-bottom:1.875rem}
+.wpl[data-wpl] .wpl-leiste button{margin:0;border:0;background:none;box-shadow:none;font:inherit;cursor:pointer;animation:none}   /* pas l'anneau de la maison (aria-pressed) : le trait d'or dit déjà l'onglet */
+.wpl[data-wpl] .wpl-leiste .wpl-marke{flex:none;display:inline-flex;align-items:center;gap:.5rem;height:2.25rem;min-height:0;margin-inline-end:.625rem;padding:0 1rem 0 0;border-inline-end:1px solid var(--linie-stark,var(--linie));border-radius:0;color:var(--tinte);font-size:calc(var(--fs-xl)*1.2353);font-weight:700;line-height:1;letter-spacing:-.04em}
+.wpl[data-wpl] .wpl-w{flex:none;display:block;width:1.43em;height:1.19em}
+.wpl[data-wpl] .wpl-reihe{flex:1 1 auto;display:flex;align-items:center;gap:.25rem;min-width:max-content}
+.wpl[data-wpl] .wpl-schieb{flex:1 1 1rem}
+.wpl[data-wpl] .wpl-leiste .wpl-reit{position:relative;flex:none;display:inline-flex;align-items:center;gap:.4375rem;height:2.25rem;min-height:0;padding:0 .75rem;border-radius:.625rem;color:var(--tx-body);font-size:calc(var(--fs-md)*1.0385);font-weight:500;line-height:1.2;letter-spacing:-.006em;white-space:nowrap;transition:color .17s,background-color .17s}
+@media (hover:hover){.wpl[data-wpl] .wpl-leiste .wpl-reit:hover{color:var(--tinte);background:var(--wpl-tusche)}}   /* au doigt, le gris resterait sur le dernier onglet touché */
+.wpl[data-wpl] .wpl-leiste .wpl-reit[aria-pressed="true"]{color:var(--tinte);font-weight:620}
+.wpl[data-wpl] .wpl-reit[aria-pressed="true"]::after{content:"";position:absolute;inset:auto .75rem -.6875rem;height:.125rem;border-radius:.125rem;background:linear-gradient(90deg,color-mix(in srgb,var(--akzent) 82%,#6d5320),color-mix(in srgb,var(--akzent) 72%,#fff) 50%,color-mix(in srgb,var(--akzent) 82%,#6d5320))}
+.wpl[data-wpl] .wpl-reit>b{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3125rem;border-radius:.625rem;background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-xs);font-weight:700;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.wpl[data-wpl] .wpl-reit[data-anker="assistent.reiter-heute"]>b{min-width:calc(.625rem + 1.32em)}   /* la place de deux chiffres, lus ou pas encore */
+.wpl[data-wpl] .wpl-reit>b[data-platz]{visibility:hidden}
+.wpl[data-wpl] .wpl-reit .linien-icon{width:1.25em;height:1.25em}
+.wpl[data-wpl] .wpl-reit-still .linien-icon{opacity:.85}
+/* l'IA : un point et un mot ; le nom complet reste celui du bouton pour qui écoute l'écran */
+.wpl[data-wpl] .wpl-ki{flex:none}
+.wpl[data-wpl] .wpl-ki:has(button){margin-inline-start:.375rem;padding-inline-start:.375rem;border-inline-start:1px solid var(--linie-stark,var(--linie))}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]{display:inline-flex;align-items:center;gap:.25rem;width:auto;min-width:0;height:2.25rem;min-height:0;padding:0 .625rem;border:0;border-radius:.625rem;background:none;box-shadow:none;color:var(--tx-body);font-size:0;font-weight:500;line-height:1.2;white-space:nowrap;transition:background-color .17s}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]:hover{background:var(--wpl-tusche);color:var(--tinte)}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]::before{content:"";flex:none;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--tx-muted);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--tx-muted) 18%,transparent)}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]::after{content:"KI aus";font-size:var(--wpl-fs-note)}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"][aria-pressed="true"]::before{background:var(--st-ok);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--st-ok) 18%,transparent)}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"][aria-pressed="true"]::after{content:"KI an"}
+.wpl[data-wpl] .wpl-leiste button:focus-visible{outline:.125rem solid var(--fokus);outline-offset:-.125rem}
+
+/* moins large : Verlauf et Favoriten gardent leur icône (le mot reste pour qui écoute l'écran) */
+@container wpl-kopf (max-width:64rem){
+.wpl[data-wpl] .wpl-reit-still>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wpl[data-wpl] .wpl-leiste .wpl-reit-still{padding:0 .5625rem;font-size:var(--fs-xl)}
+.wpl[data-wpl] .wpl-reit-still[aria-pressed="true"]::after{inset-inline:.5rem}
+}
+/* bureau étroit, tablette : les onglets se rapprochent ; tout tient encore sur une ligne, même avec les deux nombres */
+@container wpl-kopf (max-width:54rem){
+.wpl[data-wpl] .wpl-leiste .wpl-marke{margin-inline-end:.25rem;padding-inline-end:.75rem}
+.wpl[data-wpl] .wpl-reihe{gap:0}
+.wpl[data-wpl] .wpl-leiste .wpl-reit:not(.wpl-reit-still){padding:0 .5625rem}
+.wpl[data-wpl] .wpl-reit:not(.wpl-reit-still)[aria-pressed="true"]::after{inset-inline:.5625rem}
+}
+/* encore plus étroit : une rangée qui peut défiler de côté ; un bord s'efface tant qu'il reste quelque chose de ce côté (`data-davor`, `data-mehr`, Leiste.jsx) */
+@container wpl-kopf (max-width:48rem){
+.wpl[data-wpl] .wpl-leiste{height:3.5rem;margin-inline:-.25rem;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.wpl[data-wpl] .wpl-leiste:is([data-davor],[data-mehr]){--wpl-links:0rem;--wpl-rechts:0rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--wpl-links) calc(100% - var(--wpl-rechts)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--wpl-links) calc(100% - var(--wpl-rechts)),transparent)}
+.wpl[data-wpl] .wpl-leiste[data-davor]{--wpl-links:2.25rem}
+.wpl[data-wpl] .wpl-leiste[data-mehr]{--wpl-rechts:2.25rem}
+.wpl[data-wpl] .wpl-leiste::-webkit-scrollbar{display:none}
+.wpl[data-wpl] .wpl-leiste .wpl-marke{height:var(--tap,2.75rem);padding-inline-end:.6875rem;font-size:calc(var(--fs-xl)*1.1176)}
+.wpl[data-wpl] .wpl-leiste .wpl-reit{height:var(--tap,2.75rem);justify-content:center}
+.wpl[data-wpl] .wpl-leiste .wpl-reit:not(.wpl-reit-still){padding:0 .40625rem}
+.wpl[data-wpl] .wpl-reit:not(.wpl-reit-still)[aria-pressed="true"]::after{inset:auto .40625rem 0}
+.wpl[data-wpl] .wpl-reit-still[aria-pressed="true"]::after{bottom:0}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]{height:var(--tap,2.75rem);padding-inline:.375rem}
+.wpl[data-wpl] .wpl-leiste .wpl-reit-still{padding:0 .4375rem}
+.wpl[data-wpl] .wpl-reit-still[aria-pressed="true"]::after{inset-inline:.375rem}
+}
+@container wpl-kopf (min-width:40.01rem) and (max-width:45rem){.wpl[data-wpl] .wpl-marke>span{display:none}}
+/* téléphone : la place d'un doigt pour chacun, et la rangée défile */
+@container wpl-kopf (max-width:40rem){
+.wpl[data-wpl] .wpl-leiste .wpl-marke{padding-inline-end:.75rem}
+.wpl[data-wpl] .wpl-leiste .wpl-reit{min-width:var(--tap,2.75rem)}
+.wpl[data-wpl] .wpl-leiste .wpl-reit:not(.wpl-reit-still){padding:0 .6875rem}
+.wpl[data-wpl] .wpl-reit:not(.wpl-reit-still)[aria-pressed="true"]::after{inset-inline:.6875rem}
+.wpl[data-wpl] .wpl-leiste .wpl-reit-still{padding:0 .5625rem}
+.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]{padding-inline:.625rem}
+}
+@media (pointer:coarse){.wpl[data-wpl] .wpl-leiste .wpl-reit,.wpl[data-wpl] .wpl-leiste .wpl-marke,.wpl[data-wpl]:not(#_) .wpl-ki [data-anker="assistent.ki-schalter-knopf"]{height:var(--tap,2.75rem)}.wpl[data-wpl] .wpl-leiste .wpl-reit{min-width:var(--tap,2.75rem)}}

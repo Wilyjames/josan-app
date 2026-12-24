@@ -211,7 +211,14 @@ export const ZEIT_KATEGORIEN = [
   { id: "azk_ab",   kuerzel: "AZK Ab",  name: "AZK Abbau",              bezahlt: false, zusatz: false },
 ];
 
+/** Deux absences que la firme ne paie pas, comptées à part (clé lohn:ausfall_motive_1224) ; hors du catalogue : le gabarit garde ses colonnes. */
+export const AUSFALL_MOTIVE = [
+  { id: "kurzarbeit",     kuerzel: "Kurzarbeit",     name: "Kurzarbeit",     bezahlt: false, zusatz: false, motiv: true },
+  { id: "schlechtwetter", kuerzel: "Schlechtwetter", name: "Schlechtwetter", bezahlt: false, zusatz: false, motiv: true },
+];
+
 const ZEIT_ALIAS = {
+  "KURZARBEIT": "kurzarbeit", "SCHLECHTWETTER": "schlechtwetter",
   "UP": "up", "UNPRODUKTIV": "up", "SCHULUNG": "up",
   "KRANK": "krank", "KRANKHEIT": "krank",
   "URLAUB": "urlaub",
@@ -225,7 +232,7 @@ const ZEIT_ALIAS = {
  *  autre (une fonction, par exemple). */
 export function zeitKategorie(s) {
   const k = ZEIT_ALIAS[gross(s)];
-  return k ? ZEIT_KATEGORIEN.find((z) => z.id === k) || null : null;
+  return k ? ZEIT_KATEGORIEN.find((z) => z.id === k) || AUSFALL_MOTIVE.find((z) => z.id === k) || null : null;
 }
 
 /** Cette heure se paie-t-elle au Grundlohn NU, sans supplément de fonction ?

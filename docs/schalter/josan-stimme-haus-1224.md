@@ -14,13 +14,16 @@
 
 Les noms sont seulement ceux que l'écran de cette personne montre déjà ; un Mitarbeiter n'en a aucun. Rien ne sort de l'appareil. Si la réécoute échoue ou tarde, la première phrase part. Rien ne s'exécute sans le « Ja ». Avec `josan:stimme_zweit_1224`, le gros écouteur du bureau ne sert plus que pour les phrases longues d'un sujet étranger.
 
-Le micro passe par le fil audio du navigateur (`public/stimme/mikro-1.js`) : un écran qui se fige un instant ne perd plus de son. Ce qui est dit pendant la toute première préparation est gardé.
+**Un mot entendu sûrement ne se remplace jamais** (sauf par un nom de la maison qui sonne pareil) : « mein Helm » reste « mein Helm ».
 
-Mesuré le 24.12. DANS L'APP (60 phrases dites au micro de la page, voix de synthèse, 40 propres et 20 avec bruit de chantier). « Bien compris » : Wily donne la même réponse ou la même carte que pour la phrase écrite juste.
+Le micro passe par le fil audio du navigateur (`public/stimme/mikro-1.js`) : un écran qui se fige un instant ne perd plus de son. L'écoute s'ouvre dès que le micro est permis, avant même la vérification des fichiers. Une phrase que le moteur ne ferme jamais part au bout de 7 s sans nouveau mot (aussi sans cette clé) ; avant, « Ich höre zu … » pouvait rester affiché.
+
+Mesuré le 24.12. DANS L'APP (phrases dites au micro de la page, voix de synthèse, une partie avec bruit de chantier). « Bien compris » : Wily donne la même réponse ou la même carte, par le sens, que pour la phrase écrite juste.
 
 | | sans la clé | avec la clé |
 |---|---|---|
-| ordres et questions bien compris | 41 sur 60 (3 des 19 autres perdus par le banc, au tout premier essai) | 56 sur 60 à la lettre ; 58 par le sens (« 5:30 Uhr » pour « halb sechs ») |
+| Bureau, 60 phrases | 41 sur 60 (3 des 19 autres perdus par le banc, au tout premier essai) | 55 sur 60 avec trois écoutes en même temps sur la même machine ; 4 des 5 autres redites seules sont bonnes, la 5e n'est pas comprise même écrite |
+| Mitarbeiter, 390 de large, 30 phrases dites deux fois | 55 sur 60 | 58 sur 60 |
 | la question part après la fin de la voix | 1,5 s | 2,1 s |
 
 50 phrases NEUVES, non vues pendant le réglage, voix de synthèse plus difficiles, texte seul, 100 écoutes : 23 → 52. Avec 123 personnes et 36 lieux au lieu de 13 et 6 : 71 textes exacts sur 80, pareil. Texte libre (24 phrases de voix humaines et 10 messages dits deux fois) : mots faux inchangés, noms des messages rendus.

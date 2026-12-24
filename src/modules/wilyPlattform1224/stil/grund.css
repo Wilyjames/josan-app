@@ -1,0 +1,35 @@
+/* DIE PLATTFORM « SMART + WILY » · LE SOCLE (24.12.2026) — jetons, écriture, boutons. Tout vit sous .wpl[data-wpl] : rien ne sort.
+   Couleurs : les jetons de rôle de l'app (clair et sombre tombent tout seuls) ; la scène de nuit a les siens, les mêmes dans les deux thèmes.
+   Tailles de texte : l'échelle --fs-* de l'app, donc le réglage de la personne ; mesures en rem. Aucun px hors des traits de 1px.
+   Newsreader (schrift/newsreader.css, une seule graisse : 400) : sur « Start » seulement, le prénom et les grands chiffres des cartes ; jamais une
+   phrase, nulle part ailleurs (ordre du Chef, 24.12.2026). Tout passe par --wpl-serif, --wpl-serif-art, --wpl-serif-kraft : une ligne à changer. */
+.wpl[data-wpl]{
+--wpl-fs-titel:var(--fs-lg);--wpl-fs-text:calc(var(--fs-md)*1.077);--wpl-fs-note:calc(var(--fs-sm)*1.0417);   /* 15 / 14 / 12,5 */
+--wpl-serif:"Newsreader",Georgia,"Times New Roman",serif;--wpl-serif-art:italic;--wpl-serif-kraft:400;   /* tout en écriture de l'app : var(--jf) ; normal ; 620 */
+--wpl-haar:linear-gradient(135deg,var(--akzent) 0%,color-mix(in srgb,var(--akzent) 26%,var(--linie)) 26%,var(--linie) 52%,color-mix(in srgb,var(--akzent) 42%,var(--linie)) 80%,var(--akzent) 100%);
+--wpl-gold:linear-gradient(180deg,color-mix(in srgb,var(--akzent) 70%,var(--st-voll-tx,#fff)) 0%,var(--akzent) 100%);
+--wpl-tusche:color-mix(in srgb,var(--tinte) 5%,transparent);
+--wpl-schein:color-mix(in srgb,var(--akzent-weich) 78%,transparent);
+/* la nuit de la scène : fixe, comme la ville */
+--wpl-nacht:#071120;--wpl-nacht-glas:#0b182b;--wpl-nacht-text:#f7f3e8;--wpl-nacht-leise:#c3cddb;--wpl-nacht-gold:#ecd391;--wpl-nacht-licht:#7fe0c4;
+--wpl-champagner:linear-gradient(100deg,#f8ecc6 0%,#e4c77c 46%,#c9a04b 100%);
+display:flex;flex-direction:column;min-width:0;margin-top:-.5rem;color:var(--tinte);font-size:var(--wpl-fs-text);line-height:1.5;text-align:start;-webkit-tap-highlight-color:transparent}
+[data-theme="dark"] .wpl[data-wpl]{--wpl-gold:linear-gradient(180deg,color-mix(in srgb,var(--akzent) 82%,#fff) 0%,color-mix(in srgb,var(--akzent) 88%,#8a6a1f) 100%);--wpl-schein:color-mix(in srgb,var(--akzent) 7%,transparent)}
+.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt),.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt) *,.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt) :is(*,.x)::before{box-sizing:border-box}
+.wpl[data-wpl] :is(.wpl-kopf,.wpl-karte,.wpl-abschnitt-kopf,.wpl-smart-kopf) .linien-icon{flex:none;display:block;width:1.3em;height:1.3em}
+
+/* ---------- boutons ---------- */
+.wpl[data-wpl] .wpl-knopf{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.25rem;margin:0;padding:0 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--wpl-fs-text);font-weight:550;line-height:1.3;letter-spacing:0;white-space:nowrap;box-shadow:none;cursor:pointer;transition:background-color .17s,border-color .17s,transform .17s}
+.wpl[data-wpl] .wpl-knopf:hover:not(:disabled){background:var(--flaeche-tief)}
+.wpl[data-wpl] .wpl-knopf-voll{border-color:var(--tinte);background:var(--tinte);color:var(--flaeche);font-weight:600}
+.wpl[data-wpl] .wpl-knopf-voll:hover:not(:disabled){background:color-mix(in srgb,var(--tinte) 88%,var(--flaeche))}
+.wpl[data-wpl] .wpl-knopf:active:not(:disabled){transform:scale(.98)}
+.wpl[data-wpl] .wpl-knopf:disabled{opacity:.55;cursor:default}
+.wpl[data-wpl] .wpl-textlink{display:inline-flex;align-items:center;gap:.125rem;min-height:2rem;margin:0;padding:0 .25rem 0 .375rem;border:0;border-radius:.5rem;background:none;color:var(--akzent-tx);font:inherit;font-size:var(--fs-md);font-weight:580;line-height:1.3;white-space:nowrap;box-shadow:none;cursor:pointer;transition:background-color .17s}
+.wpl[data-wpl] .wpl-textlink:hover{background:var(--akzent-weich)}
+.wpl[data-wpl] .wpl-textlink .linien-icon{transition:transform .17s}
+.wpl[data-wpl] .wpl-textlink:hover .linien-icon{transform:translateX(.125rem)}
+.wpl[data-wpl] :is(.wpl-knopf,.wpl-textlink,.wpl-karte button):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+.wpl[data-wpl] .wpl-ruhig{margin:0;padding:.75rem 0;color:var(--tx-muted);font-size:var(--wpl-fs-text);line-height:1.5}
+@media (pointer:coarse),(max-width:40rem){.wpl[data-wpl] :is(.wpl-knopf,.wpl-textlink){min-height:var(--tap,2.75rem)}}
+@media (prefers-reduced-motion:reduce){.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt,.wpl-smart),.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt,.wpl-smart) :is(*,.x),.wpl[data-wpl] :is(.wpl-kopf,.wpl-abschnitt,.wpl-smart) :is(*,.x)::before{animation:none;transition:none}}
