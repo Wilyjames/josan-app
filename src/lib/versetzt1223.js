@@ -16,7 +16,7 @@ import { schalterAn } from "./schalterKarte.js";
 
 export const VERSETZT_SCHALTER = "perf:geraete_versetzt_1223";
 export const START_MS = 4000, NETZ_MS = 3000, FENSTER_MS = 12000;
-const LESE_RUFE = new Set(["kv_tabellen_lesen", "app_state_eigen_viele_lesen", "app_state_eigen_lesen", "plan_wochen_lesen", "team_buendel_lesen", "chat_faden_bilanz",
+const LESE_RUFE = new Set(["kv_tabellen_lesen", "kv_zeilen_neu_lesen", "kv_zeilen_lesen", "app_state_eigen_viele_lesen", "app_state_eigen_lesen", "plan_wochen_lesen", "team_buendel_lesen", "chat_faden_bilanz",
   "netz_signal_regler_waechter_tage", "dokumente_wahlkoepfe_seit", "dokumente_wahlkoepfe_lesen", "nicht_stoeren_lesen"]);
 const HINTERGRUND = new Set(["chat_faden_bilanz", "team_buendel_lesen", "nicht_stoeren_lesen"]);
 const CHAT = /^chat:konv:/, FOTO = /^in\.\("?foto:[^,]*\)$/;
@@ -27,7 +27,7 @@ export function rufArt(url, opt = {}) {
   const m = String((opt && opt.method) || (url && url.method) || "GET").toUpperCase(), rpc = (u.pathname.match(/\/rest\/v1\/rpc\/([a-z0-9_]+)$/) || [])[1];
   if (rpc) {
     if (!LESE_RUFE.has(rpc)) return null; if (HINTERGRUND.has(rpc)) return "hintergrund";
-    if (rpc === "kv_tabellen_lesen") { try { const k = JSON.parse(opt.body).p_keys; if (k.length && k.every((x) => CHAT.test(x))) return "hintergrund"; } catch { /* autre forme : une lecture ordinaire */ } }
+    if (rpc.startsWith("kv_")) { try { const k = JSON.parse(opt.body).p_keys; if (k.length && k.every((x) => CHAT.test(x))) return "hintergrund"; } catch { /* autre forme : une lecture ordinaire */ } }
     return "lesen";
   }
   if (!/\/rest\/v1\/[a-z0-9_]+$/.test(u.pathname) || (m !== "GET" && m !== "HEAD")) return null;
