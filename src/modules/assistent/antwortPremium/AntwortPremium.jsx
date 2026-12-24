@@ -16,11 +16,11 @@
 //     l'entrée d'origine (AssistentFrage `lesen(x)`), que ce composant ne touche pas.
 //  Classes et jetons existants seulement : .kpi .ka .kv (feuille
 //  commune, clair et sombre), .ja-satz, .ja-karte-z, --st-gefahr, --st-ok, --akzent, --fs-*, --sp-*.
-//  Pas .kpis : sous 420 px la feuille la force en une colonne (!important) ; la grille est posée ici,
-//  1, 2 ou 3 tuiles sans trou (raster, zahlen.js).
+//  Pas .kpis : sous 420 px la feuille la force en une colonne (!important). La rangée (.jz-reihe) est dans
+//  src/styles/assistentModul.js : un trait fin entre deux chiffres, aucune boîte.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { zahlenKarte, raster } from "./zahlen.js";
+import { zahlenKarte } from "./zahlen.js";
 import AntwortBreit from "./AntwortBreit.jsx";   // J3 (13.12) : josan:antwort_breit_1213 — la carte sur la largeur du moniteur (AUS : <Standard … /> tel quel)
 
 export const ANTWORT_PREMIUM_SCHALTER = "josan:antwort_premium_1213";
@@ -39,22 +39,20 @@ function kopfSatz(f) {
 
 /** La tête en carte à chiffres (éléments en ligne : elle vit dans le <p class="ja-kopf"> d'hier). */
 export function ZahlenKopf({ karte }) {
-  const { spalten, heldBreit } = raster(karte.zahlen.length);
+  //  24.12.2026 (ordre du Chef, « c'est trop moche ») : plus de tuiles vides. Le chiffre et son mot se lisent d'un trait, côte à côte ; la feuille est assistentModul.js.
   return (
     <>
-      {karte.titel ? <span style={{ display: "block" }} data-anker="assistent.zahlen-titel">{karte.titel}</span> : null}
-      <span data-anker="assistent.zahlen" role="list"
-        style={{ display: "grid", gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, gap: "var(--sp-2)", margin: "var(--sp-3) 0 0" }}>
+      {karte.titel ? <span className="jz-titel" data-anker="assistent.zahlen-titel">{karte.titel}</span> : null}
+      <span className="jz-reihe" data-anker="assistent.zahlen" role="list">
         {karte.zahlen.map((z, i) => (
-          <span key={i} className="kpi" role="listitem" data-anker="assistent.zahl" data-ton={z.ton}
-            style={{ display: "block", ...(heldBreit && i === 0 ? { gridColumn: "1 / -1" } : {}) }}>
+          <span key={i} className="kpi jz" role="listitem" data-anker="assistent.zahl" data-ton={z.ton}>
             <span className="ka" aria-hidden="true" style={{ background: TON[z.ton] }} />
-            <span className="kv" style={{ display: "block", whiteSpace: "normal", overflowWrap: "anywhere", fontSize: (heldBreit && i === 0) || spalten === 1 ? "var(--fs-3xl)" : "var(--fs-2xl)" }}>{z.wert}</span>
-            <span className="ja-karte-z" style={{ display: "block", marginTop: "var(--sp-1)", fontWeight: 600 }}>{z.wort}</span>
+            <span className="kv">{z.wert}</span>{" "}
+            <span className="ja-karte-z">{z.wort}</span>
           </span>
         ))}
       </span>
-      {karte.rest ? <span className="ja-satz" style={{ display: "block", marginTop: "var(--sp-3)", fontWeight: 400 }} data-anker="assistent.zahlen-rest">{karte.rest}</span> : null}
+      {karte.rest ? <span className="ja-satz jz-rest" data-anker="assistent.zahlen-rest">{karte.rest}</span> : null}
     </>
   );
 }

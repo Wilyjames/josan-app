@@ -34,7 +34,7 @@ const malen = (on) => {
 };
 const zahl = (html, re) => (html.match(re) || []).length;
 
-describe("hotfix 13.11 · Josan warnt vor, regroupé", () => {
+describe("hotfix 13.11 · Wily warnt vor, regroupé", () => {
   afterEach(() => setJosanSchalterLeser(null));
   it("cinq personnes en infraction : UNE phrase ArbZG, UN Warum?, UN Öffnen", () => {
     const html = malen(true);
@@ -69,7 +69,7 @@ import path from "node:path";
 
 const { lageFuer } = await import("../lib/smart/lage.js");
 const LAGE = lageFuer("chefin", null, { jetzt: JETZT });
-describe("hotfix 13.11 (2e passe) · Josan warnt vor dans « Heute zuerst »", () => {
+describe("hotfix 13.11 (2e passe) · Wily warnt vor dans « Heute zuerst »", () => {
   afterEach(() => setJosanSchalterLeser(null));
   it("vorwarnZeilen : UNE ligne ArbZG, 5 personnes, deux noms puis +3", () => {
     setJosanSchalterLeser(() => ({ "josan.vorwarnen": "ein" }));

@@ -15,7 +15,9 @@ const RE = new RegExp(`^(?:bitte\\s+)?(?:sag|gib|schick|send|informier|benachric
 const kopfVon = (s) => { const i = s.search(/:\s/u); return i > 0 ? s.slice(0, i) : s; };
 const ADRESSE = /\b(?:adresse|anschrift)\b/iu;
 /** Seulement « Bescheid » ou « die Adresse » : un message à l'équipe avec « eine Nachricht: … » reste le chemin d'hier, comme les rappels des non-confirmés. */
-const passt = (s) => { const k = kopfVon(s); return (/\bbescheid\b/iu.test(k) || ADRESSE.test(k)) && !/\bbest(?:ä|ae)tig|\bnachweis/iu.test(k); };
+const passt = (s) => { const k = kopfVon(s); return (/\bbescheid\b/iu.test(k) || ADRESSE.test(k)) && !/\bbest(?:ä|ae)tig|\bnachweis/iu.test(k) && !/\ballen\s+(?:fahrer|besatzung|mitfahrer|autos|fahrgemeinschaft)/iu.test(k); };   // « Sag allen Fahrern Bescheid » : die Abfahrt je Auto (haus-a5.js)
+/** La phrase est-elle un de ces deux ordres ? (pur ; `unterwegs.js` la laisse alors au geste, qui lit l'équipe et l'adresse dans le plan) */
+export const teamSatz = (s) => RE.test(String(s || "")) && passt(String(s || ""));
 const BSP = "Zum Beispiel: Sag allen in Hanau am Montag Bescheid: Treffpunkt ist um 5 Uhr";
 const tageVon = (w) => Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d)));
 

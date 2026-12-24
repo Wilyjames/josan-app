@@ -3,14 +3,14 @@
 //  Un bloc par métier, lu avant les listes de gesprochen.js. Les outils (B, P, Z, ZEIT …) viennent de là : une seule écriture des mots du temps.
 //  Une question dont la donnée n'existe pas dans l'app va à koo-f7 : la réponse le dit, au lieu d'une réponse à côté.
 // ============================================================
-import { freiSaetze } from "./gesprochenFrei1224.js";
+import { freiSaetze } from "./gesprochenFrei1224.js"; import { smartSaetze } from "./gesprochenSmart1224.js";
 const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)";
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
 const GELD = ["statistiker", "chefin", "master", "projektmanager", "verwaltung", "lohn", "teamleiter", "einsatzleiter", "qm", "lnb"], QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
 const GANZ = ["teamleiter", "einsatzleiter", "chefin", "master", "qm", "projektmanager", "statistiker", "lnb", "verwaltung", "lohn"];
-export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
+export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION.replace("(", "(?:") }) => [...smartSaetze({ B, P, Z }), ...freiSaetze({ B, P, Z, ZEIT, LEUTE, HAUS, FU }),
   // Über das Ganze (leser/ueberblick.js) : der Tag ist ein Tag, nie ein Name
   B(`(?:ist|sind|haben wir)(?: das| die)?(?: für)?${ZEIT}(?: schon| denn| wirklich| auch)*(?: alles| alle schichten| wir)(?: schon| denn| wirklich)* (?:bereit|fertig|vorbereitet|startklar|gut vorbereitet|geplant|komplett|ok|okay|in ordnung)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
   B(`(?:ist|sind)(?: alles| wir)(?: schon)?(?: für)?${ZEIT}(?: schon)? (?:bereit|fertig|vorbereitet|startklar)(?: für)?${ZEIT}`, Z("plan-f28", "$1$2"), GANZ),
@@ -143,7 +143,7 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`was (?:muss|soll|wird)${ZEIT}(?: noch)? fertig(?: werden| sein)?${ZEIT}`, Z("pro-f6", "projekt endet$1$2"), PM),
   B("(?:was hat|hat)(?: der| ein) kunde(?: zuletzt| etwas| was| noch)* (?:geschrieben|gesagt|geantwortet)|(?:gibt es )?(?:neue )?(?:post|nachrichten|e-?mails?) vom kunden", Z("koo-f7", "kundenpost")),
   B(`(?=.*\\b(?:betra|sipla|sicherungsplan)\\b)(?:wo|welche[rs]?|gibt es|haben wir|ist|hat|fehlt|zeig)(?: .*?)? (?:betra|sipla|sicherungsplan)(?: (?:für|von|auf|in|bei) (.+?))?${ZEIT}(?: schon| da| eingetragen| haben wir| gibt es| steht im plan)*`, Z("pro-f13", "$1$2")),
-  B(`(?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*`, Z("pro-f13", "sperr")),
+  B(`((?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*)`, Z("pro-f13", "sperr $1")),   // S1 24.12 : der Satz bleibt dabei, damit Baustelle und Zeit gelesen werden
   B("welche[s]? projekte? (?:hat|haben|sind|ist) (?:keinen?|ohne) (?:verantwortlichen?|projektleiter|leiter|chef|bauleiter)|wer (?:leitet|ist verantwortlich für|ist der leiter von)(?: das| dem)? (?:projekt.*)", Z("koo-f7", "projektleiter")),
   // Qualität
   B("(?:welche|was ist die) (?:abweichung|abweichungen)(?: ist| sind)?(?: am| die)? (?:ältesten?|längsten offen|längsten)(?: offen)?|was ist die älteste abweichung", Z("qm-f14", "älteste")),
@@ -174,7 +174,7 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`wer (?:fängt|startet|beginnt)${ZEIT}(?: neu)?(?: bei uns)?${ZEIT}(?: an)?`, Z("pers-f10", "$1$2")),
   B(`wie viele neue(?:n)?(?: ${LEUTE})? (?:haben wir|sind|kamen|gab es|kommen)${ZEIT}( dieses jahr)?(?: dazu| gekommen| bei uns| eingestellt| bekommen)*`, Z("pers-f10", "$1$2")),
   B("(?=.*probezeit).+", Z("koo-f7", "probezeit")),
-  B("(?:welcher|wessen|wann läuft|wann endet)(?: der| ein)? (?:arbeits-?)?vertrag(?: (?:läuft|laufen|endet|enden))?(?: bald| demnächst| als nächstes)?(?: aus| ab)?|wer hat einen befristeten vertrag|welche verträge sind befristet", Z("koo-f7", "vertragsende"), ["verwaltung", "chefin", "master", "lohn"]),
+  B("(?:welcher|wessen|wann läuft|wann endet)(?: der| ein)? (?:arbeits-?)?vertrag(?: (?:läuft|laufen|endet|enden))?(?: bald| demnächst| als nächstes)?(?: aus| ab)?|wer hat einen befristeten vertrag|welche verträge sind befristet", Z("pers-f18", "ende"), ["verwaltung", "chefin", "master", "lohn"]),
   B(`(?:wer|welche ${LEUTE}) (?:spricht|sprechen|kann|können) (?:gut )?(?:deutsch|polnisch|türkisch|rumänisch|französisch|englisch|russisch|arabisch)(?: sprechen)?`, Z("koo-f7", "sprachen")),
   B("(?:wer hat|bei wem fehlt|von wem fehlt|von wem haben wir)(?: noch)? (?:keine|die|eine)? ?(?:telefonnummer|handynummer|nummer|telefon)(?: eingetragen)?", Z("pers-f11", "ohne")),
   B("(?:wer hat|bei wem fehlt|von wem fehlt|wem fehlt)(?: noch)? (?:seine|ihre|die|keine|eine)? ?(?:krankmeldung|krankschreibung|au|bescheinigung|bescheinigung vom arzt|krankenschein|krankmeldungen)(?: noch)?(?: nicht)?(?: abgegeben| eingereicht| geschickt| hochgeladen)?|welche (?:krankmeldungen|bescheinigungen|krankenscheine|aus) (?:fehlen|sind offen)(?: noch)?", Z("pers-f22")),

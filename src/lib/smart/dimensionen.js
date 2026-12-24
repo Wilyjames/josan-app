@@ -58,7 +58,7 @@ export const DIMENSIONEN = Object.freeze([
   { id: DIMENSION.VORSCHAU, wort: "Vorschau", ic: "🔭",
     satz: "Was in den nächsten Tagen fehlen wird, bevor es fehlt." },
   { id: DIMENSION.ASSISTENT, wort: "Assistent", ic: "💬",
-    satz: "Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja." },
+    satz: "Wily versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja." },
   { id: DIMENSION.ERFAHRUNG, wort: "Erfahrung", ic: "📚",
     satz: "Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch." },
   { id: DIMENSION.KOMPASS, wort: "Kompass", ic: "🧭",

@@ -34,7 +34,7 @@ describe("HF gf:abteilung_steuerung_unten_1122 · l'hôte (App.jsx)", () => {
     expect(zUnten).toContain("{gfSteuerungUntenAn()&&<GfAbteilungLeiste view={view}");
     expect(iUnten).toBeGreaterThan(iOben);
   });
-  it("en bas = après tout le contenu des vues, juste avant la bande Josan et </main>", () => {
+  it("en bas = après tout le contenu des vues, juste avant la bande Wily et </main>", () => {
     const [, [iUnten, zUnten]] = sites();
     expect(zUnten.indexOf("gfSteuerungUntenAn()&&<GfAbteilungLeiste")).toBeLessThan(zUnten.indexOf('data-anker="josan-band-ende"'));
     expect(L[iUnten + 1].trim()).toBe("</main>");

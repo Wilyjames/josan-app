@@ -15,6 +15,7 @@
 // ============================================================
 import { gleicherName, clean } from "../../../lib/format.js";
 import { faktTrifft } from "../stundenKette.js";   // MESURE · ligne 49 : le lecteur de la chaîne (HF1)
+import { schichtenAusBezug } from "./stundenBezug.js";
 import { messungAn } from "../messung/schalter.js";
 import { grenzenL7An } from "../grenzenL7/schalter.js";   // L7 (13.12) : tri secondaire des lignes « ohne Stundenwert »
 
@@ -64,7 +65,7 @@ function schichtenNachKette(e, schichten = []) {
 }
 
 /** hotfix:chiffres_einsatz_1215 : les Schichten que `stundenFuerFakt` lit pour ce fait (le même lecteur), pour compter chacune une fois. */
-export function schichtenFuerFakt(e, schichten = [], opt = {}) { return messungAn() ? schichtenNachKette(e, schichten) : schichtenDesFakts(e, schichten, opt); }
+export function schichtenFuerFakt(e, schichten = [], opt = {}) { const t = messungAn() ? schichtenNachKette(e, schichten) : schichtenDesFakts(e, schichten, opt); return t.length ? t : schichtenAusBezug(e, schichten, { heute: txt(opt.heute).slice(0, 10), ...(opt.bezug || {}) }) || []; }
 
 /** Les heures en jeu d'un fait : { h, quelle: "fakt"|"plan", schichten } ou null (inconnues). */
 export function stundenFuerFakt(e, schichten = [], opt = {}) {
@@ -72,7 +73,7 @@ export function stundenFuerFakt(e, schichten = [], opt = {}) {
   const eigen = zahl(e.stunden);
   if (eigen != null && eigen >= 0) return { h: R1(eigen), quelle: "fakt", schichten: null };
   const t = messungAn() ? schichtenNachKette(e, schichten) : schichtenDesFakts(e, schichten, opt);
-  if (!t.length) return null;
+  if (!t.length) { const b = schichtenAusBezug(e, schichten, { heute: txt(opt.heute).slice(0, 10), ...(opt.bezug || {}) }); return b ? { h: R1(b.reduce((a, s) => a + (s.stunden || 0), 0)), quelle: "plan", schichten: b.length } : null; }   // N6 24.12
   return { h: R1(t.reduce((a, s) => a + (s.stunden || 0), 0)), quelle: "plan", schichten: t.length };
 }
 

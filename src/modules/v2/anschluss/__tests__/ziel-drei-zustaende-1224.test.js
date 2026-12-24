@@ -27,6 +27,11 @@ describe("Angestrebt : bereit, unter Bedingungen, nicht möglich", () => {
     if (!bed && !exp) expect(s.satz).not.toMatch(/Dazu/);
     const st = z.spalten.find((x) => x.id === "stoerfall");
     expect(/unter Bedingungen [\d.,]+ Std\. statt [\d.,]+ Std\./.test(st.satz)).toBe(/unter Bedingungen/.test(st.satz));
-    expect(st.satz).toMatch(/^Statt [\d.,]+ Std\. bereit/); expect(st.satz).toMatch(/angenommen, nichts geändert/);
+    expect(st.satz).toMatch(/^(Statt [\d.,]+ Std\. bereit|Die Stunden bleiben gleich;)/); expect(st.satz).toMatch(/angenommen, nichts geändert/);
+    // COORD 18:13 : une phrase sans écart ne se dit pas (« 932,5 Std. statt 932,5 Std. ») : alors « Die Stunden bleiben gleich »
+    const paare = [...st.satz.matchAll(/([\d.,]+) Std\. statt ([\d.,]+) Std\./g)]; if (paare.length && paare.every((m) => m[1] === m[2])) expect(st.satz).not.toMatch(/^Die Stunden bleiben gleich/);
+    if (/^Die Stunden bleiben gleich/.test(st.satz)) expect(st.satz).not.toMatch(/statt/);
+    // COORD2 16:06, point 8 : la phrase dit ce que deviennent SES Schichten, même quand aucune heure ne change de colonne.
+    expect(st.satz).toMatch(/Sie steht in \d+ Schicht(en)?: (in (ihr|allen) kann eine andere Person den Posten halten, das ist noch zu bestätigen|(sie|alle|\d+ davon) wären? ohne sie nicht möglich)\.$/);
   });
 });

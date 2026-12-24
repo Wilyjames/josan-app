@@ -18,7 +18,7 @@ const MIGRATION = "20261030150000_ext15_buero_personal_lohn.sql";
 const OHNE = globalThis.process?.env?.EXT15_OHNE === "1";
 
 const SD = () => ({
-  firma: "Josan", schreibrechte: {},
+  firma: "Wily", schreibrechte: {},
   mitarbeiter: [
     { id: "anna-a", name: "Anna  Arndt", email: "anna@test", tel: "1", vertrag: "vollzeit" },
     { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", eintritt: "2024-01-01" },

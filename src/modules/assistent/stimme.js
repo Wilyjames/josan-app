@@ -19,6 +19,9 @@
 //  Trois états pour la disponibilité : `null` = pas de navigateur (banc),
 //  `false` = le navigateur ne porte pas l'API, `true` = portée.
 // ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { wily } from "./stimmeWily.js";
+
 export const STIMME_KEY = "josan:assistent:stimme";
 
 const fenster = () => (typeof window === "undefined" ? null : window);
@@ -294,9 +297,50 @@ export const STIMME_GRUND = Object.freeze({
 //  voix partait ensuite, seule, bouton éteint. `wartet` retire l'attente.
 let wartet = null;
 
-/** La voix de cette langue, ou `null` si le moteur n'en porte aucune. */
+// ============================================================
+//  24.12.2026 · WILY HAT DIE STIMME EINES MANNES (Befehl des Chefs, 16:21 :
+//  « Il doiz avoir la voix d un homme »). Schalter `josan:wily_stimme_1224`.
+//
+//  Bisher : die ERSTE Stimme der Sprache, gleich welche — auf den meisten
+//  Geräten eine Frau, in Chrome am Rechner « Google Deutsch », die den Text
+//  an Google schickt. Unter dem Schalter, in dieser Reihenfolge :
+//   ① eine Stimme, die AUF DEM GERÄT spricht, geht vor einer, die den Text
+//      hinausschickt (`localService`) — Entscheidung 56 steht über allem ;
+//   ② ein Mann vor einer Stimme unbekannten Geschlechts, diese vor einer Frau.
+//  Das Geschlecht sagt die Web-API nicht : es steht nur im NAMEN. Die Listen
+//  unten nennen die deutschen Stimmen von Apple, Windows, Edge und Chrome ;
+//  Android nennt seine Stimmen meist nur « Deutsch » — dann « unbekannt ».
+//  NIE EINE FRAU IM STILLEN : `vorlesen` meldet über `onStimme`, was gewählt
+//  wurde, und der Schirm sagt es, wenn es kein Mann ist.
+// ============================================================
+export const WILY_STIMME_SCHALTER = "josan:wily_stimme_1224";
+const MANN = /\b(markus|yannick|viktor|martin|stefan|conrad|killian|florian|christoph|ralf|klaus|bernd|jonas|jan|eddy|reed|rocko|grandpa|opa|male|m[aä]nnlich|mann)\b/i;
+const FRAU = /\b(anna|petra|helena|hedda|katja|amala|seraphina|ingrid|leni|marlene|vicki|elke|louisa|maja|tanja|flo|sandy|shelley|grandma|oma|female|weiblich|frau)\b|google deutsch/i;
+
+/** « mann », « frau » oder « unbekannt » — aus dem Namen der Stimme, mehr sagt der Browser nicht. */
+export function stimmeArt(v) {
+  const n = String((v && v.name) || "");
+  if (FRAU.test(n)) return "frau";   // « female » zuerst : « male » steht darin, aber nicht als ganzes Wort
+  return MANN.test(n) ? "mann" : "unbekannt";
+}
+
+/** Die Stimmen dieser Sprache, beste zuerst (siehe oben), mit ihrer Art. */
+export function stimmenFuer(sprache, w = fenster()) {
+  if (!w || !w.speechSynthesis || typeof w.speechSynthesis.getVoices !== "function") return [];
+  let liste;
+  try { liste = w.speechSynthesis.getVoices() || []; } catch { return []; }
+  const kurz = bcp47(sprache).slice(0, 2).toLowerCase(), voll = bcp47(sprache).toLowerCase();
+  const rang = { mann: 0, unbekannt: 1, frau: 2 };
+  return liste
+    .filter((v) => v && typeof v.lang === "string" && v.lang.replace(/_/g, "-").toLowerCase().startsWith(kurz))
+    .map((v, i) => ({ stimme: v, art: stimmeArt(v), fern: v.localService === false, land: v.lang.replace(/_/g, "-").toLowerCase() === voll ? 0 : 1, i }))
+    .sort((a, b) => (a.fern - b.fern) || (rang[a.art] - rang[b.art]) || (a.land - b.land) || (a.i - b.i));
+}
+
+/** La voix de cette langue, ou `null` si le moteur n'en porte aucune. Sous `josan:wily_stimme_1224` : la meilleure de `stimmenFuer`. */
 export function stimmeFuer(sprache, w = fenster()) {
   if (!w || !w.speechSynthesis || typeof w.speechSynthesis.getVoices !== "function") return null;
+  if (schalterAn(WILY_STIMME_SCHALTER)) { const l = stimmenFuer(sprache, w); return l.length ? l[0].stimme : null; }
   let liste;
   try { liste = w.speechSynthesis.getVoices() || []; } catch { return null; }
   const kurz = bcp47(sprache).slice(0, 2).toLowerCase();
@@ -308,13 +352,31 @@ export function stimmeFuer(sprache, w = fenster()) {
  *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
  *  elle est partie, ou si elle part dès que les voix du système arrivent.
  *  `onEnde` est appelé quand la lecture s'achève D'ELLE-MÊME (S092-8). */
-export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null } = {}) {
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null, onEnde = null, onStimme = null, eigene = wily } = {}) {
   const sag = (grund) => {
     if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
     return false;
   };
-  if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   const t = String(text == null ? "" : text).trim();
+  //  24.12.2026 · DIE EIGENE STIMME VON WILY (stimmeWily.js) : überall derselbe Mann, auf dem Gerät gerechnet — auch auf
+  //  einem Gerät, das selbst gar nicht vorlesen kann. Ist sie da, spricht sie ; fällt sie mitten im Satz aus, übernimmt
+  //  die Stimme des Geräts. Ist sie noch nicht da, wird sie JETZT geholt (einmal, beim ersten « Vorlesen ») und dieses
+  //  eine Mal spricht die Stimme des Geräts.
+  if (t && sprache === "de" && eigene && schalterAn(WILY_STIMME_SCHALTER)) {
+    let s; try { s = eigene(w); } catch { s = null; }
+    if (s) {
+      if (s.da() === true) {
+        if (wartet) wartet();
+        try { if (w && w.speechSynthesis) w.speechSynthesis.cancel(); } catch { /* nichts zu beenden */ }
+        const ok = s.sprich(t, {
+          onEnde: () => { if (onEnde) { try { onEnde(); } catch { /* l'appelant ne casse pas la voix */ } } },
+          onFehler: () => { vorlesen(text, { sprache, w, onFehler, onEnde, onStimme, eigene: null }); },
+        });
+        if (ok) { if (onStimme) { try { onStimme({ art: "mann", name: "Thorsten", fern: false, eigen: true }); } catch { /* l'appelant ne casse pas la voix */ } } return true; }
+      } else { try { s.holen(); } catch { /* das Laden darf das Vorlesen nicht stören */ } }
+    }
+  }
+  if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   if (!t) return sag(STIMME_GRUND.LEER);
   if (wartet) wartet();   // une lecture neuve remplace celle qui attendait
 
@@ -325,6 +387,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
       u.lang = bcp47(sprache);
       const v = stimmeFuer(sprache, w);
       if (v) u.voice = v;
+      if (onStimme && schalterAn(WILY_STIMME_SCHALTER)) { try { onStimme({ art: v ? stimmeArt(v) : "unbekannt", name: v ? String(v.name || "") : "", fern: !!v && v.localService === false }); } catch { /* l'appelant ne casse pas la voix */ } }
       //  BUGS-947/S092-7 — UNE ERREUR QUI N'EN ÉTAIT PAS UNE. `cancel()` juste
       //  au-dessus fait tomber la lecture en cours, et le moteur signale cette
       //  interruption sur l'ANCIENNE utterance avec `error: "interrupted"` ou
@@ -368,7 +431,20 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   return true;
 }
 
+/** Macht die eigene Stimme von Wily bereit, OHNE zu sprechen und OHNE zu laden : nur wenn sie schon auf dem Gerät liegt.
+ *  Gerufen, wenn eine Frage abgeht : bis die Antwort da ist, ist die Stimme wach, und das erste Wort kommt schnell. */
+export function vorlesenVorbereiten(sprache = "de", w = fenster(), eigene = wily, nochmal = true) {
+  if (String(sprache || "de").slice(0, 2) !== "de" || !schalterAn(WILY_STIMME_SCHALTER)) return false;
+  try {
+    const s = eigene(w); if (!s) return false; const d = s.da();
+    if (d === true) { s.bereit().catch(() => {}); return true; }
+    if (d === null && nochmal && w && typeof w.setTimeout === "function") w.setTimeout(() => vorlesenVorbereiten(sprache, w, eigene, false), 600);
+  } catch { /* keine eigene Stimme : die Stimme des Geräts liest */ }
+  return false;
+}
+
 export function vorlesenStoppen(w = fenster()) {
+  if (schalterAn(WILY_STIMME_SCHALTER)) { try { const s = wily(w); if (s) s.stoppen(); } catch { /* keine eigene Stimme */ } }
   if (wartet) wartet();
   if (!vorlesenVerfuegbar(w)) return false;
   try { w.speechSynthesis.cancel(); return true; } catch { return false; }

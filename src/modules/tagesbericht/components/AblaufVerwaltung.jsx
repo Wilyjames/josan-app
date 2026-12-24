@@ -49,7 +49,7 @@ const refusText = (r) => (r && r.refus ? r.refus.text || r.refus.code : r && r.f
 
 /** @param {{ repo?: object, gesten?: object, stamm?: object, ich?: object,
  *           start?: { modelle?, funktionen?, laufend? } }} props — `start` : l'état d'ouverture (bancs, rendu serveur). */
-export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null, qe = null, leitung = true, cockpit = null, cockpitRepos = null, jetzt = null, onLage = null } = {}) {   // HF4 (13.12) : onLage   // M9 (02.12) netz-cockpit-1202 : `cockpit` (bancs : true / false), `cockpitRepos` ({ netz, leitung, steuerung } : bancs), `jetzt` (bancs) (hier : sans)   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)   // M9 (02.12) : `qe` (bancs) et `leitung` (la vue Team n'est montée que pour la Leitung, comme `darfEntscheiden` ; hier : sans)
+export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm = tagesberichtRepository, ich: ichProp = null, start = null, netz = null, leitstand = null, qe = null, leitung = true, cockpit = null, cockpitRepos = null, jetzt = null, onLage = null, onGeste = null } = {}) {   // JUMEAU-2 24.12 : onGeste (un geste réussi : l'écran qui porte ce formulaire relit sa liste)   // HF4 (13.12) : onLage   // M9 (02.12) netz-cockpit-1202 : `cockpit` (bancs : true / false), `cockpitRepos` ({ netz, leitung, steuerung } : bancs), `jetzt` (bancs) (hier : sans)   // M9 (01.12) : `leitstand` (bancs : true / false ; hier : sans)   // M9 (02.12) : `qe` (bancs) et `leitung` (la vue Team n'est montée que pour la Leitung, comme `darfEntscheiden` ; hier : sans)
   const [ich] = useState(() => ichVon(ichProp));
   const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [leitstandAn] = useState(() => (leitstand === null ? zwillingLeitstandAn() : leitstand === true));   // M9 (01.12) : clé AUS → rien de monté, aucune requête
@@ -121,6 +121,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
     const t = refusText(r);
     setMeldung(t ? { fehler: true, text: String(t) } : { fehler: false, text: ok });
     await laden();
+    if (!t && typeof onGeste === "function") onGeste(r);
     return r;
   };
 

@@ -54,7 +54,7 @@ beforeAll(async () => {
   leute[0] = { id: "bert-b", name: "Bert Brandt" };
   leute[1] = { id: "anna-a", name: "Anna Alt" };
   leute[2] = { id: "bert-x", name: "Bert  Brandt" };   // homonyme (espaces doublés : même clé de nom)
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: leute.slice(0, 3) });
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: leute.slice(0, 3) });
   const FN = ["SAKRA", "100", "SA W", "150 Gleis", "200", "175"];
   const ist = {}, conf = {}, conf2 = {}, wa = {}, durch = {}, tags = [];
   for (let w = -18; w < 6; w += 1) {

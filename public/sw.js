@@ -548,6 +548,7 @@ self.addEventListener("fetch", (e) => {
   // 23.12.2026 (Planspiel im Direktbetrieb : direkt.html, stadt.html) : cette page a ses propres fichiers à empreinte et vit dans un cadre de l'app. Jamais rangée comme coquille
   // (elle remplacerait l'app hors ligne), jamais remplacée par elle en réseau lent (l'app s'ouvrirait dans son propre cadre).
   if (/^\/planspiel-fassung\/(?:direkt|buehne-|stadt(?:\.html)?$)/.test(url.pathname)) return;
+  if (url.pathname.startsWith("/stimme/")) return;   // 24.12.2026 · la reconnaissance vocale (47 Mo) a son propre cache (src/lib/stimme/geraet.js) : ne pas la garder deux fois
   sahGleicheHerkunft = true;   // n-1 : la page parle à ce worker, le repli d'`activate` n'a plus à pousser
   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
   // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était

@@ -281,9 +281,11 @@ export function vorDerSchicht(zeit, iso, von = "") {
  * @param bilanz     bilanzDerWoche(...) de la semaine en cours (ou null : non lu)
  * @param einsaetze  wochenMessen(weeks).einsaetze : [{ sid, iso, stunden, baustelle, e }]
  */
-export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true } = {}) {
+export function verhindertBefund({ bilanz = null, einsaetze = [], recht = true, fotos = null, verlaufLaedt = false } = {}) {
   const leerB = (text, sub) => ({ titel: text, ruhig: true, ruhigText: text, ruhigSub: sub, zahlen: [], zeilen: [] });
-  if (!recht) return leerB("Verhindert: nur für die Profile der Bilanz", "Die Momentaufnahmen der Woche liest nur ein Profil mit dem Recht „Josan-Bilanz“.");
+  if (!recht) return leerB("Verhindert: nur für die Profile der Bilanz", "Die Momentaufnahmen der Woche liest nur ein Profil mit dem Recht „Wily-Bilanz“.");
+  if (fotos !== null && (!bilanz || !bilanz.zeitraum)) return leerB("Verhindert: noch kein Vergleich für diese Woche", `Gelesen: ${fotos ? `${fotos} gespeicherte ${fotos === 1 ? "Woche" : "Wochen"}, diese ist noch nicht dabei` : "noch keine Woche gespeichert"}. Verglichen wird, sobald der Stand der Warteschlange für diese Woche gespeichert ist.`);   // N6 24.12 : gelesen und leer
+  if (verlaufLaedt) return leerB("Verhindert: wird gelesen …", "Der Verlauf dieser Woche wird gelesen.");
   if (!bilanz || bilanz.stand === "nicht_gelesen" || !bilanz.zeitraum) return leerB("Verhindert: nicht gemessen", "Für diese Woche liegt keine Momentaufnahme der Warteschlange vor — ohne sie ist nichts als verhindert belegbar.");
   const a = bilanz.angenommen || { gelesen: false, liste: [] };
   if (!a.gelesen) return leerB("Verhindert: nicht gemessen", "Der Verlauf wurde nicht gelesen — ohne Geste ist nichts als verhindert belegbar.");

@@ -1012,7 +1012,7 @@
     [
      1,
      60,
-     "Mesure de la barre d'onglets fixe du MA et du bouton Josan, pose --ma-tabbar-h sur la saisie (style DOM local), suivi resize/ResizeObserver. Aucune écriture de données."
+     "Mesure de la barre d'onglets fixe du MA et du bouton Wily, pose --ma-tabbar-h sur la saisie (style DOM local), suivi resize/ResizeObserver. Aucune écriture de données."
     ],
     [
      61,
@@ -3026,7 +3026,7 @@
       "akteur": "autopilot",
       "daten": "question du fil + plan de la semaine src/modules/chat/logic.js:352",
       "schwelle": "question factuelle dont la réponse est dans le plan (Treffpunkt, Uhrzeit, Zufahrt)",
-      "sichtbar": "réponse signée « Josan (automatisch) » dans le fil",
+      "sichtbar": "réponse signée « Wily (automatisch) » dans le fil",
       "zurueck": "src/modules/chat/hooks.js:62 (retrait 30 min)"
      },
      "stufen": {

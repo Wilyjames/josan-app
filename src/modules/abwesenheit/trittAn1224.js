@@ -12,14 +12,14 @@ import { schichtEnde } from "../bestaetigung/logic.js";
 import { abwesenheitsPruefer } from "./deckung.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const LEER = Object.freeze({ antraege: null, freigaben: null, mitarbeiter: null });
+const LEER = Object.freeze({ antraege: null, freigaben: null, mitarbeiter: null, msgs: null });
 let stand = LEER;
 const hoerer = new Set();
 
 /** Was der Host gelesen hat. Gleiche Objekte → nichts geschieht. */
-export function personenLageMelden({ antraege = null, freigaben = null, mitarbeiter = null } = {}) {
-  if (stand.antraege === antraege && stand.freigaben === freigaben && stand.mitarbeiter === mitarbeiter) return;
-  stand = Object.freeze({ antraege, freigaben, mitarbeiter });
+export function personenLageMelden({ antraege = null, freigaben = null, mitarbeiter = null, msgs = null } = {}) {
+  if (stand.antraege === antraege && stand.freigaben === freigaben && stand.mitarbeiter === mitarbeiter && stand.msgs === msgs) return;
+  stand = Object.freeze({ antraege, freigaben, mitarbeiter, msgs });
   for (const f of [...hoerer]) f();
 }
 export const personenLage = () => stand;

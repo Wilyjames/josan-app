@@ -871,17 +871,17 @@
   },
   {
    "id": "d1_app_assistent_plan",
-   "name": "Einplanung über den Josan-Assistenten",
+   "name": "Einplanung über Wily",
    "profil": "einsatzleiter",
    "ausloeser": "Klick auf „Ja, ausführen“ im Schirm AssistentFrage",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Josan-Assistent: Person auf Schicht einplanen",
+     "titel": "Wily: Person auf Schicht einplanen",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Josan-Assistent: Person auf Schicht einplanen"
+       "titel": "Wily: Person auf Schicht einplanen"
       }
      ],
      "profil": "einsatzleiter",
@@ -905,7 +905,7 @@
       },
       {
        "art": "verlauf",
-       "typ": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
+       "typ": "schicht_zugewiesen, gezeichnet Wily + die Person, die zugestimmt hat",
        "an": [],
        "beleg": "src/lib/assistent/auftragLauf.js:256"
       }
@@ -914,11 +914,11 @@
     },
     {
      "nr": 2,
-     "titel": "Josan-Assistent: Einplanung zurücknehmen",
+     "titel": "Wily: Einplanung zurücknehmen",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Josan-Assistent: Einplanung zurücknehmen"
+       "titel": "Wily: Einplanung zurücknehmen"
       }
      ],
      "profil": "einsatzleiter",
@@ -950,17 +950,17 @@
   },
   {
    "id": "d1_app_assistent_meldung",
-   "name": "Meldung über den Josan-Assistenten senden",
+   "name": "Meldung über Wily senden",
    "profil": "einsatzleiter",
    "ausloeser": "Klick auf „Ja“ im Schirm AssistentFrage",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Josan-Assistent: Meldung senden",
+     "titel": "Wily: Meldung senden",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Josan-Assistent: Meldung senden"
+       "titel": "Wily: Meldung senden"
       }
      ],
      "profil": "einsatzleiter",
@@ -3213,17 +3213,17 @@
   },
   {
    "id": "d1_app_josan_handeln",
-   "name": "Josan im Plan handeln lassen",
+   "name": "Wily im Plan handeln lassen",
    "profil": "einsatzleiter",
    "ausloeser": "Ein Geste im Schirm JosanTiroir",
    "schritte": [
     {
      "nr": 1,
-     "titel": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
+     "titel": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Josan (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen"
+       "titel": "Wily (Tiroir) handeln lassen: Plan schreiben / zurücknehmen / benachrichtigen"
       }
      ],
      "profil": "einsatzleiter",
@@ -3247,7 +3247,7 @@
       },
       {
        "art": "notification",
-       "typ": "Glocke, nachdem Josan den Plan geschrieben hat",
+       "typ": "Glocke, nachdem Wily den Plan geschrieben hat",
        "an": [],
        "beleg": "src/legacy/App.jsx:6174"
       }
@@ -3256,11 +3256,11 @@
     },
     {
      "nr": 2,
-     "titel": "Frage an Josan im Wochenplan — Josan benachrichtigt",
+     "titel": "Frage an Wily im Wochenplan — Wily benachrichtigt",
      "kennung": [
       {
        "funktion_id": null,
-       "titel": "Frage an Josan im Wochenplan — Josan benachrichtigt"
+       "titel": "Frage an Wily im Wochenplan — Wily benachrichtigt"
       }
      ],
      "profil": "einsatzleiter",
@@ -7107,7 +7107,7 @@
    "id": "d1_einsatzsteuerung_schicht_detail_pflegen",
    "name": "Schicht-Detail und Nachweis vorbereiten",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „Josan“ im Schirm Wochenplan",
+   "ausloeser": "Klick auf „Wily“ im Schirm Wochenplan",
    "schritte": [
     {
      "nr": 1,
@@ -46102,7 +46102,7 @@
   },
   {
    "id": "d4_smart_bilanz_wochenbild",
-   "name": "Wochenbild der Josan-Bilanz festhalten",
+   "name": "Wochenbild der Wily-Bilanz festhalten",
    "profil": "chefin",
    "ausloeser": "Ein Ereignis in der App (Lage)",
    "schritte": [
@@ -46142,7 +46142,7 @@
   },
   {
    "id": "d4_smart_ki_schalter",
-   "name": "KI-Modell für Josan ein- oder ausschalten (Chefin)",
+   "name": "KI-Modell für Wily ein- oder ausschalten (Chefin)",
    "profil": "chefin",
    "ausloeser": "Klick auf „Assistent KI: an / aus“ im Schirm AssistentFrage",
    "schritte": [
@@ -46370,9 +46370,9 @@
   },
   {
    "id": "d4_assistent_auftrag_mit_ja",
-   "name": "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
+   "name": "Wily-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
    "profil": "einsatzleiter",
-   "ausloeser": "Ein Ereignis in der App (Josan)",
+   "ausloeser": "Ein Ereignis in der App (Wily)",
    "schritte": [
     {
      "nr": 1,
@@ -46557,7 +46557,7 @@
    "id": "d4_assistent_szenario",
    "name": "Antwort als Szenario im Regler speichern",
    "profil": "chefin",
-   "ausloeser": "Klick auf „Ja, ausführen“ im Schirm Josan",
+   "ausloeser": "Klick auf „Ja, ausführen“ im Schirm Wily",
    "schritte": [
     {
      "nr": 1,
@@ -46710,7 +46710,7 @@
    "id": "d4_assistent_auftragsliste",
    "name": "Aufträge-Liste: annehmen oder verwerfen",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „Ja, ausführen“ im Schirm Josan",
+   "ausloeser": "Klick auf „Ja, ausführen“ im Schirm Wily",
    "schritte": [
     {
      "nr": 1,
@@ -46797,7 +46797,7 @@
    "id": "d4_assistent_dauerauftrag_geraet",
    "name": "Dauerauftrag auf dem Gerät: anlegen, vorbereiten, verbuchen",
    "profil": "einsatzleiter",
-   "ausloeser": "Klick auf „Anlegen“ im Schirm Josan",
+   "ausloeser": "Klick auf „Anlegen“ im Schirm Wily",
    "schritte": [
     {
      "nr": 1,
@@ -46962,7 +46962,7 @@
   },
   {
    "id": "d4_assistent_lernen",
-   "name": "Josan lernt aus Rückmeldungen",
+   "name": "Wily lernt aus Rückmeldungen",
    "profil": "einsatzleiter",
    "ausloeser": "Klick auf „Ja / Nein“ im Schirm RueckmeldungLeiste",
    "schritte": [
@@ -53041,6 +53041,35 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "tagesbericht_dialogrepository",
+   "name": "Dialog",
+   "profil": "jedes",
+   "ausloeser": "Ein Geste im Schirm NurLesen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Dialog: Punkte Offen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Dialog: Punkte Offen"
+      }
+     ],
+     "profil": "jedes",
+     "gesteId": "scan.src/modules/tagesbericht/dialogRepository.js:101",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:101",
+     "schirm": "src/modules/tagesbericht/components/NurLesen.jsx:19",
+     "bereich": "koordination",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1567",
      "ausloeser": {
       "art": "klick"
      },

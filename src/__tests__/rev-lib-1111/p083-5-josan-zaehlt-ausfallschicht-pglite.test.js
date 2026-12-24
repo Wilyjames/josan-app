@@ -25,7 +25,7 @@ beforeAll(async () => {
 }, 180000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("P083-5 · « qui est planifié aujourd'hui » : Lage et Josan disent le même nombre", () => {
+describe("P083-5 · « qui est planifié aujourd'hui » : Lage et Wily disent le même nombre", () => {
   it("témoin : le monde porte des jours dont la seule ligne est une Ausfallschicht", () => {
     const tage = weeks.flatMap((w) => [0, 1, 2, 3, 4, 5, 6].filter((d) => {
       const e = weekEinsaetze(w).filter((x) => x.tag === d && x.name);
@@ -34,7 +34,7 @@ describe("P083-5 · « qui est planifié aujourd'hui » : Lage et Josan disent l
     expect(tage.length).toBeGreaterThan(0);
   });
 
-  it("chaque jour : les personnes de Josan = les personnes de la Lage", () => {
+  it("chaque jour : les personnes de Wily = les personnes de la Lage", () => {
     const abw = [];
     for (const w of weeks) for (let d = 0; d < 7; d++) {
       const dd = dayDate(w.monday, d); if (!dd) continue;
@@ -43,7 +43,7 @@ describe("P083-5 · « qui est planifié aujourd'hui » : Lage et Josan disent l
       const josan = tagesAntwort({ datum: tag }, { data: { weeks, stammdaten: null } });
       if (!lage || !lage.plan || !josan || !josan.gemessen) continue;
       const nJosan = new Set(josan.geplant.map((x) => x.name.toLowerCase())).size;
-      if (nJosan !== lage.leute) abw.push(`${tag}: Lage ${lage.leute} · Josan ${nJosan}`);
+      if (nJosan !== lage.leute) abw.push(`${tag}: Lage ${lage.leute} · Wily ${nJosan}`);
     }
     expect(abw).toEqual([]);
   });

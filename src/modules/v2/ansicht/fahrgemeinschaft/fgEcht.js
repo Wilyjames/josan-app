@@ -31,7 +31,15 @@ export const darfFg = (profil) => DETAIL.fahrzeug.includes(txt(profil));
 export const NICHT_GELESEN = "Fahrgemeinschaft: nicht gelesen";
 export const KEIN_RECHT = "Keine Berechtigung für Fahrgemeinschaften: hier wird nichts angezeigt.";
 export const AUSLOESER = "Auslöser: nicht gespeichert";
-export const FAHRER_UNGEMESSEN = "Fahrerwechsel seit der Analyse: nicht gemessen (Fuhrpark nicht gelesen)"; const OHNE_FAHRZEUG = "Fahrerwechsel seit der Analyse: nicht gemessen (der Vorschlag nennt kein Fahrzeug)";   // A4 (23.12) : le Fuhrpark est lu, c'est la proposition qui n'a pas de véhicule
+export const FAHRER_UNGEMESSEN = "Fahrerwechsel seit der Analyse: nicht gemessen (Fuhrpark nicht gelesen)"; /** N6 24.12 : nennt der Vorschlag kein Fahrzeug, sagt es der Fuhrpark : das Fahrzeug, das der vorgeschlagene Fahrer an diesem Tag hat. */
+function ausFuhrpark(fuhrpark, v, tag) {
+  if (!fuhrpark || !Array.isArray(fuhrpark.zuordnungen)) return FAHRER_UNGEMESSEN;
+  const id = txt(v.fahrer && v.fahrer.maId); if (!id) return "Der Vorschlag nennt noch keinen Fahrer";
+  const z = fuhrpark.zuordnungen.find((x) => x && txt(x.mitarbeiterId) === id && txt(x.von).slice(0, 10) <= tag && (!txt(x.bis) || txt(x.bis).slice(0, 10) >= tag));
+  if (!z) return "Der Fahrer hat an diesem Tag kein Fahrzeug im Fuhrpark";
+  const f = (Array.isArray(fuhrpark.fahrzeuge) ? fuhrpark.fahrzeuge : []).find((x) => x && txt(x.id) === txt(z.fahrzeugId));
+  return `Fahrer unverändert, Fahrzeug laut Fuhrpark: ${txt(f && f.kennzeichen) || "zugeordnet"}`;
+}
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 // = slugig de fahrgemeinschaft/glocken.js:22 (recopié à l'identique, non importé) — même clé de Bereich que repository.vorschlagBereich.
 const slug = (s) => String(s || "").trim().toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-");
@@ -66,7 +74,7 @@ export function fgZeilen(wert, { fuhrpark = null, heute } = {}) {
       const s = fgStand({ analyse: { zeit, ausloeser: "", basis: { fahrer: txt(v.fahrer && v.fahrer.maId) || null } },
         basisJetzt: jetzt === undefined ? null : { fahrer: jetzt }, bestaetigt: false });
       const teile = [s.text, `Letzte Analyse: ${zeitDe(zeit) || "nicht gespeichert"}`, AUSLOESER];
-      if (jetzt === undefined) teile.push(v.fahrzeugId ? FAHRER_UNGEMESSEN : OHNE_FAHRZEUG);
+      if (jetzt === undefined) teile.push(v.fahrzeugId ? FAHRER_UNGEMESSEN : ausFuhrpark(fuhrpark, v, tag));
       return { tag: tagDe(tag), sortier: tag, baustelle: txt(v.baustelle), stand: s.stand, bestaetigt: s.bestaetigt, text: teile.join(" · ") };
     })
     .sort((x, y) => (x.sortier < y.sortier ? -1 : x.sortier > y.sortier ? 1 : x.baustelle < y.baustelle ? -1 : 1))

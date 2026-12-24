@@ -83,7 +83,7 @@ export function bedingungen(d, baustelle, { darf = true } = {}) {
   }
   for (const [q, s] of Object.entries(v.quellen)) {
     if (s === "gelesen") { if (q !== "Wochenplan") geprueft.push({ text: `${q}: gelesen`, quelle: q, ziel: ziel(q, kontext) }); }
-    else unbekannt.push({ text: `${q}: nicht gelesen — Josan kann darüber nichts sagen`, quelle: q, ziel: ziel(q, kontext) });
+    else unbekannt.push({ text: `${q}: nicht gelesen — Wily kann darüber nichts sagen`, quelle: q, ziel: ziel(q, kontext) });
   }
   return { geprueft, offen, unbekannt };
 }

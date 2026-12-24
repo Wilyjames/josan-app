@@ -10,6 +10,9 @@ import { isoDay, dayDate, berlinTag, berlinTagPlus } from "../../../dates.js";
 import { weekEinsaetze, geplanteSchicht } from "../../../woche.js";
 import { gleicherName } from "../../../format.js";
 import { antwort, zahlWort } from "../vertrag.js";
+import { offenePosten as offenePostenPlan } from "../../../../modules/einsatzsteuerung/wochePruefen.js";
+import { schichtenOhneFunktion } from "../../../planung/wochenVorschlag.js";
+import { funktionsLabel as fnLabel } from "../../../funktionen.js";
 import { DROLE_LABEL } from "../../../roles.js";
 
 export { zahlWort };
@@ -116,3 +119,13 @@ export function sehenKann(profile, eigenes = null, id = "") {
   const l = einmal(liste(profile)).filter((p) => p && p !== "master" && p !== "mitarbeiter" && p !== eigenes).sort((a, b) => rang(a) - rang(b) || a.localeCompare(b));
   const n = l.map((p) => DROLE_LABEL[p] || p).slice(0, 2); return n.length ? `Sehen ${n.length > 1 ? "können" : "kann"} es: ${n.join(" oder ")}.` : "Frag die Geschäftsführung.";
 }
+
+/**
+ *  24.12.2026 · LES POSTES OUVERTS POUR JOSAN : ceux du Wochenplan (une fonction posée sans personne, wochePruefen.js) PLUS les
+ *  Schichten sans personne ET sans fonction (lib/planung/wochenVorschlag.js#schichtenOhneFunktion). Sans elles, Josan disait
+ *  « Alle geplanten Posten sind besetzt » et « 100 Prozent besetzt » à côté de Schichten vides. Une telle Schicht compte un poste.
+ */
+export const offenePostenMit = (w) => [...(offenePostenPlan(w) || []), ...schichtenOhneFunktion(w).map((p) => ({ block: p.bi, baustelle: p.baustelle, iso: p.datum, tag: p.d, uhrzeit: p.uhrzeit, funktionen: [], offen: [{ code: "", anzahl: 1 }], ohneFunktion: true }))];
+/** « 2 × Sicherungsposten ohne Person » ou « niemand eingeteilt, Funktion fehlt ». */
+export const offenWort = (p) => (p && p.ohneFunktion ? "niemand eingeteilt, Funktion fehlt" : `${(p.offen || []).map((o) => `${o.anzahl} × ${fnLabel(o.code)}`).join(", ")} ohne Person`);
+

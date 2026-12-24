@@ -8,7 +8,7 @@
 //  Fiche : docs/schalter/planung-absage-im-plan-1223.md
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
-import { clean } from "../format.js";
+import { clean, gleicherName } from "../format.js";
 import { effektiveZelle } from "../schichtKern.js";
 import { dayDate, dateLabel } from "../dates.js";
 import { absageOffen, DOCH_KOPF } from "../../modules/maHeute/tagesStand.js";
@@ -46,4 +46,16 @@ export function absagePruefer({ msgs = null, week = null, statusMap = null, maId
     })));
   }
   return Object.assign(pruefe, { gibt: true, zelle, statusMap: karte });
+}
+
+/** 24.12.2026 · DIE EINE KARTE DER ANTWORTEN, DIE GILT (Bestätigungen, Lage, Tagesübersicht) : ein « Ja », dem die Person danach abgesagt hat, ist ein Nein.
+ *  Der Grund steht nur in der Nachricht (er kann die Gesundheit betreffen). Ohne Absage, ohne gelesene Nachrichten, Schalter aus : dieselbe Karte. */
+export function geltendeAntworten({ week, statusMap, msgs, mitarbeiter = null }) {
+  const leute = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  const maIdVon = (n) => { const l = leute.filter((m) => m && gleicherName(m.name, n)); return l.length === 1 ? l[0].id : null; };   // zwei gleiche Namen : nicht raten
+  const p = absagePruefer({ msgs, week, statusMap, maIdVon });
+  if (!p.statusMap) return statusMap;
+  let neu = null;
+  for (const [id, s] of p.statusMap) if (s && s.st === "abgesagt") (neu = neu || new Map(statusMap)).set(id, { ...s, st: "abgelehnt", grund: null, stellvertretend: false, absageGemeldet: true });
+  return neu || statusMap;
 }

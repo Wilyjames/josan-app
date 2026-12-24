@@ -31,7 +31,7 @@ export const ZUSTAND_WORT = Object.freeze({
 /** Ce que l'app demande, et pourquoi (dit AVANT de demander). */
 export const BERECHTIGUNGEN = Object.freeze([
   Object.freeze({ id: "kamera", name: "camera", titel: "Kamera", zweck: "Fotos von Tankbelegen, Material-QR-Codes und Leistungsnachweisen aufnehmen." }),
-  Object.freeze({ id: "mikrofon", name: "microphone", titel: "Mikrofon", zweck: "Sprachnachrichten im Chat und Diktat an Josan." }),
+  Object.freeze({ id: "mikrofon", name: "microphone", titel: "Mikrofon", zweck: "Sprachnachrichten im Chat und Diktat an Wily." }),
   Object.freeze({ id: "standort", name: "geolocation", titel: "Standort", zweck: "Treffpunkt und Weg zur Baustelle; nie im Hintergrund." }),
   Object.freeze({ id: "mitteilungen", name: "notifications", titel: "Mitteilungen", zweck: "Push-Nachrichten zu Plan, Freigaben und Anfragen, auch wenn die App zu ist." }),
 ]);

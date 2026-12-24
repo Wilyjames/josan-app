@@ -15,9 +15,9 @@ function freigabenKarte(liste) {
 }
 
 /** Im Host (Büro) : was er gelesen hat, für die Alarme hinterlegen. */
-export function usePersonenLageMelden({ antraege, mitarbeiter }) {
+export function usePersonenLageMelden({ antraege, mitarbeiter, msgs }) {
   const liste = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), retry: false }).data;
   useEffect(() => {
-    personenLageMelden({ antraege: Array.isArray(antraege) ? antraege : null, mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : null, freigaben: freigabenKarte(liste) });
-  }, [antraege, mitarbeiter, liste]);
+    personenLageMelden({ antraege: Array.isArray(antraege) ? antraege : null, mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : null, freigaben: freigabenKarte(liste), msgs: Array.isArray(msgs) ? msgs : null });
+  }, [antraege, mitarbeiter, liste, msgs]);
 }

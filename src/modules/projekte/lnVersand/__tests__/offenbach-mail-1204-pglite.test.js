@@ -28,7 +28,7 @@ describe("① Testmail (Absender)", () => {
     const r = await w.ruf("testmail", { adresse: "Z3@example.com" }, "chefin");
     expect(r).toMatchObject({ status: 200, ok: true });
     expect(w.graph.gesendet().map((a) => a.pfad)).toEqual(["/v1.0/users/z3@example.com/sendMail"]);
-    expect(msg().subject).toBe("Josan · Testmail LN-Versand");
+    expect(msg().subject).toBe("Wily · Testmail LN-Versand");
     expect(adr(msg().toRecipients)).toEqual(["z3@example.com"]);
     expect(msg().attachments).toEqual([]);
     const a = (await w.q("select testmail_status, testmail_fehler, testmail_am is not null am from public.ln_mail_absender where adresse = 'z3@example.com'"))[0];

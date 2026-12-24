@@ -29,7 +29,7 @@ export function PruefFrage({ welt, onZiel = null, darf = false, stellen = undefi
   return (
     <div className="psp-frage" data-anker="lohn-pruef-frage">
       <div className="psp-feld">
-        <input type="text" className="pa2-satz-feld" data-anker="lohn-pruef-frage-feld" value={text} aria-label={tt("Frage zum Monat")} placeholder={tt("Frag Josan zu diesem Monat")}
+        <input type="text" className="pa2-satz-feld" data-anker="lohn-pruef-frage-feld" value={text} aria-label={tt("Frage zum Monat")} placeholder={tt("Frag Wily zu diesem Monat")}
           onChange={(e) => { setText(e.target.value); setFrage(""); }} onKeyDown={(e) => { if (e.key === "Enter") los(text); }} />
         <button type="button" className="pa2-btn" data-anker="lohn-pruef-frage-los" disabled={!text.trim()} onClick={() => los(text)}>{tt("Fragen")}</button>
       </div>
@@ -65,7 +65,7 @@ export function PruefGeste({ gruppe, zeilen, monat, profil, relais = null, darf 
     <div className="psp-geste" data-anker={`lohn-pruef-geste-${gruppe.key}`}>
       <details className="psp-mehr"><summary>{tt("Welche?")}</summary><Zeilen zeilen={gruppe.punkte.map((p) => ({ text: `${p.name}: ${tt(p.text)}`, ziel: p.ziel }))} onZiel={onZiel} /></details>
       {g.ansicht ? <><p className="psp-satz psp-leise">{tt(g.ansicht.text)}</p>{onZiel ? <button type="button" className="pa2-btn" onClick={() => onZiel(g.ansicht.ziel)}>{tt(g.ansicht.knopf)}</button> : null}</> : null}
-      {g.satz && onZiel && darf ? <button type="button" className="pa2-btn" data-anker="lohn-pruef-satz" onClick={() => onZiel(g.satz.ziel)}>{tt("Stundensatz eintragen")}: {g.satz.name}{g.satz.offen > 1 ? ` (${tt("danach noch")} ${g.satz.offen - 1})` : ""}</button> : null}
+      {g.satz && onZiel && darf ? <span className="psp-satz-tat"><button type="button" className="pa2-btn" data-anker="lohn-pruef-satz" onClick={() => onZiel(g.satz.ziel)}>{tt("Stundensatz eintragen")}</button><small>{g.satz.name}{g.satz.offen > 1 ? `, ${tt("danach noch")} ${g.satz.offen - 1}` : ""}</small></span> : null}
       {darf && g.bitte ? <BitteKarte art={g.bitte.art} personen={g.bitte.personen} {...(stellen ? { stellen } : {})} /> : null}
       {darf ? g.relais.map((an) => <RelaisKnopf key={an} an={an} relais={relais} frage={r.frage} fakten={r.fakten} />) : null}
     </div>

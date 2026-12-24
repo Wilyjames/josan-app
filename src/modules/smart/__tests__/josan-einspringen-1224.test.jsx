@@ -13,7 +13,7 @@ const FALL = { id: "posten-x", sorte: "Stelle unbesetzt", baustelle: "Testdorf B
 const leute = async () => [1, 2, 3, 4, 5].map((n) => ({ id: `m-${n}`, name: `Person ${n}` }));
 const anf = (n, ja, mehr = {}) => ({ typ: "verfuegbarkeit_abfragen", erstellt_am: "2026-12-24T12:00:00Z", details: { bezug: { schicht: KEY } }, empfaenger: [{ name: `Person ${n}`, mitarbeiter_id: `m-${n}`, antwort: ja === null ? null : { ja } }], ...mehr });
 
-describe("wen Josan fragt", () => {
+describe("wen Wily fragt", () => {
   const frage = frageVon({ fragen: fragenAusFall(FALL) });
   it("die Vorgeschlagenen zuerst ; ohne Schicht, Ort oder Beginn : niemand", () => {
     expect(frage.art).toBe("einspringen"); expect(frage.personen.map((p) => p.id)).toEqual(["m-4", "m-3", "m-1", "m-2", "m-5"]);

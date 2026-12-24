@@ -85,6 +85,21 @@ export function lecteurGit(ref) {
   const cache = new Map();
   let alle = null;
   return {
+    // Tout un étage de la fermeture en UN seul « git cat-file --batch » (un « git show » par fichier : plus de 1 600 processus).
+    // Un fichier de paie n'est jamais demandé à git.
+    vorladen(rels) {
+      const neu = rels.filter((r) => !estPaie(r) && !cache.has(r));
+      if (!neu.length) return;
+      const aus = execFileSync("git", ["cat-file", "--batch"], { cwd: RACINE, input: neu.map((r) => `${ref}:${r}\n`).join(""), maxBuffer: 1 << 28, stdio: ["pipe", "pipe", "ignore"] });
+      let i = 0;
+      for (const r of neu) {
+        const nl = aus.indexOf(10, i), kopf = aus.toString("utf8", i, nl), m = /^[0-9a-f]+ blob (\d+)$/.exec(kopf);
+        i = nl + 1;
+        if (!m) { cache.set(r, null); continue; }   // « <nom> missing »
+        cache.set(r, aus.toString("utf8", i, i + Number(m[1])));
+        i += Number(m[1]) + 1;
+      }
+    },
     existe(rel) { if (!alle) alle = new Set(git("ls-tree", "-r", "--name-only", ref, "src").split("\n").filter(Boolean)); return alle.has(rel); },
     lire(rel) {
       if (estPaie(rel)) throw new Error(`paie : ${rel} n'est jamais lu`);
@@ -117,9 +132,13 @@ export function erreichbar(wurzeln, leser) {
   const parent = new Map();
   const file = [];
   for (const w of wurzeln) if (leser.existe(w)) { parent.set(w, null); file.push(w); }
+  const gelesenWird = (f) => !(estPaie(f) || NIE_DURCH.test(f) || !/\.(m?jsx?)$/.test(f));
+  let etage = 0;
   while (file.length) {
+    if (!etage) { etage = file.length; leser.vorladen?.(file.filter(gelesenWird)); }
+    etage--;
     const f = file.shift();
-    if (estPaie(f) || NIE_DURCH.test(f) || !/\.(m?jsx?)$/.test(f)) continue;
+    if (!gelesenWird(f)) continue;
     const t = leser.lire(f);
     for (const s of importsDe(t)) {
       const z = aufloesen(f, s, (x) => leser.existe(x));

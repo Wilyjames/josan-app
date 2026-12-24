@@ -7,7 +7,7 @@ import { umgebungVonHost } from "./lib/umgebung.js"; import { HOSTS_PRODUKTION }
 import { kanalStatusLeser, kanalAbsichtlichSchliessen, kanalZustand } from "./lib/kanalstatus.js"; import { frischeFetch as frischeKern, frischEreignis, istLeseRpc } from "./lib/frische.js"; import { antwortSpurFetch } from "./lib/antwortSpur.js"; /* 24.12 : la trace des écritures sans réponse enveloppe la fraîcheur */ function frischeFetch(f) { return antwortSpurFetch(frischeKern(f)); } import { teilenFetch } from "./lib/startTeilen1223.js";   // LOT FRAÎCHEUR 11.11 (lesen:frische_15s, AUS)
 // S70 (05.09) — le geste que `signOut()` refuse de faire précisément quand on
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
-import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
+import { sitzungsSchluessel, sitzungMagazinLeeren, sitzungsSpeicher } from "./lib/sitzungsmagazin.js"; import { sitzungErneuernFetch, sitzungHaengtAn } from "./lib/sitzungErneuern.js"; import { bilanzUnsicher } from "./lib/chatBilanzUnsicher.js"; import { vieleNurNeues, leihenBauen, leiheNachholen } from "./lib/nurNeues1224.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen, tuerGelesen, tuerNehmen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e)); const tuerKeys = (l) => tabellenSchluessel(l, leseModus);   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
 import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { ganzStattTeil, ganzNachRefus } from "./lib/kvEigen.js"; import { gemerkteTeile, nebeneinander } from "./lib/leseStufen1223.js"; import { eigenVorabAn } from "./lib/eigenVorab.js"; import { sitzungErzwungen, sitzungNurAusfall } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; import { eigenVorab } from "./lib/eigenVorab.js";   // K4-MA-SPINNER (Hotfix 15) · AUD-D20-G5-003 : la part du MA part avec la ligne
 
@@ -689,7 +689,7 @@ SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
 //  simples (`[A-Za-z0-9_-]`), vérifiés : aucun métacaractère n'atteint la
 //  regex du serveur.
 // ============================================================
-SUPABASE_SPEICHER.SEITE_MIN = 1000;
+leihenBauen(SUPABASE_SPEICHER, { konto: () => aktuellesKonto, puffer: (k) => puffer(k), tuerGelesen, tuerNehmen, versionDa: () => { versionSpalteDa = true; } }); /* Z1 24.12.2026 : ce que la page a lu, prêté au fil de calcul (lib/nurNeues1224.js) */ SUPABASE_SPEICHER.SEITE_MIN = 1000;
 SUPABASE_SPEICHER.SEITEN_MAX = 50;
 SUPABASE_SPEICHER.JETONS_MAX = 40;
 // 03.11.2026 · PERF-0311 ① — la page passe par app_state_praefix_lesen (D01) : `like` n'est pas leakproof, la RLS
@@ -915,7 +915,7 @@ async function pufferGet(key, frisch, opts) {
   if (r && r.da && r.version != null && typeof r.value === "string" && r.value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value: r.value, version: r.version, am: r.am || null });
   else p.delete(key);
   return r;
-}
+}   if (typeof SUPABASE_SPEICHER.getViele === "function") vieleNurNeues(SUPABASE_SPEICHER, { zeilen: () => supabase.from("app_state"), puffer: async () => puffer((await sitzungsKonto()) || aktuellesKonto || null), pufferbar, ab: PUFFER_MIN, mitAbbruch, mitStatus });   // Z1 24.12.2026 : la même garde pour un lot de clés (lib/nurNeues1224.js)
 // Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
 // suivante ne retélécharge pas ce que cet onglet vient d'envoyer. EXT-19/EXT-18 (3.5.2) : SAUF après `setTeil` — la liste de
 // l'onglet périmée empoisonnait le tampon sous la version neuve (Vorfall 578 → 451) ; après setTeil le tampon est VIDÉ.
@@ -1067,7 +1067,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
 // K1-BAU-ZEILE-B (01.11.2026, fin de fichier : liens LAUF 4) — LESEN AUS DEN ZEILEN : read_from["lies_zeile.<d>"] = "ein"
 // (avec schreib_zeile.<d>) → la porte kv_zeilen_lesen (20261101570000) ; réponse « blob », porte absente, réseau : le chemin
 // d'aujourd'hui (lib/liesZeile.js). La part du Mitarbeiter ne passe jamais par les lignes ; la base du CAS je Eintrag est notée.
-import("./lib/liesZeile.js").then((m) => { liesZeileModul = m; if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), konto: () => aktuellesKonto, eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
+import("./lib/liesZeile.js").then((m) => { liesZeileModul = m; if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), konto: () => aktuellesKonto, eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); leiheNachholen(); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
 
 // ============================================================
 //  03.11.2026 · PERF-0311 ② — LA ECHTZEIT ATTESTE CE QUI N'A PAS BOUGÉ.

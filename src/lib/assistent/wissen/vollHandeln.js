@@ -132,7 +132,7 @@ export function darfAuftrag(auftragId, kontext, ansicht = null) {
 }
 
 export const REFUS_RECHT = Object.freeze({ code: "kein_recht", text: "Dieser Auftrag gehört nicht zu deinem Bereich." });
-export const REFUS_UNBEKANNT = Object.freeze({ code: "unbekannt", text: "Diesen Auftrag kennt Josan noch nicht." });
+export const REFUS_UNBEKANNT = Object.freeze({ code: "unbekannt", text: "Diesen Auftrag kennt Wily noch nicht." });
 
 /**
  *  ② L'ÉCHELLE. Un befehl (auftragAusSatz, ou un geste) dont l'Auftrag demande plus que sa ligne ne permet devient
@@ -151,11 +151,11 @@ export function autonomieAnwenden(befehl, { welt = null, schirm = null } = {}) {
   if (au.stufe >= noetig) {
     return { ...befehl, autonomie: { ...au, noetig, erlaubt: true }, wartetAufJa: true,
       entwurf: befehl.entwurf || { art: "autonomie", zeilen },
-      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: klar ? "Josan führt das erst nach deinem Ja aus." : `Selbstständigkeit: ${stufeText}${au.quelle ? herkunft : ""} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Josan führt ihn nach deinem Ja aus.` }] };
+      pruefungen: [...liste(befehl.pruefungen), { art: "autonomie", stand: "ok", text: klar ? "Wily führt das erst nach deinem Ja aus." : `Selbstständigkeit: ${stufeText}${au.quelle ? herkunft : ""} — genug für diesen Auftrag (er braucht Stufe ${noetig}); Wily führt ihn nach deinem Ja aus.` }] };
   }
   const z = auftragZeile(a.id);
   const ziel = txt(schirm) || (z && z.schirm) || null;
-  const grund = klar ? "Josan bereitet das nur vor, ausführen tust du selbst. Die Geschäftsführung kann das in der Zwilling-Steuerung ändern." : `Diese Aktion steht auf ${stufeText}${herkunft}. „Nach Ja ausführen“ braucht Stufe ${noetig}: Josan bereitet nur vor, ausführen tust du selbst. Die Stufe stellt die Geschäftsführung im Regler ein.`;
+  const grund = klar ? "Wily bereitet das nur vor, ausführen tust du selbst. Die Geschäftsführung kann das in der Zwilling-Steuerung ändern." : `Diese Aktion steht auf ${stufeText}${herkunft}. „Nach Ja ausführen“ braucht Stufe ${noetig}: Wily bereitet nur vor, ausführen tust du selbst. Die Stufe stellt die Geschäftsführung im Regler ein.`;
   const geplant = liste(a.schritte).map((s) => txt(s && s.text)).filter(Boolean);
   const vorbereitet = ziel ? {
     id: `${a.id}:vorbereitet`, titel: `${a.titel} (vorbereitet)`, stufe: STUFE.ZEIGEN,

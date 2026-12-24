@@ -3300,6 +3300,7 @@ function preisEinfrieren(S, alt, neuPreis) {
   return {
     bewegungen: (S.bewegungen || []).map((b) => (b && (b.typ === "ausgabe" || b.typ === "rueckgabe") ? stempeln(b) : b)),
     rueckgaben: (S.rueckgaben || []).map(stempeln),
+    ...((S.verlusteNachtraeglich || []).length ? { verlusteNachtraeglich: S.verlusteNachtraeglich.map(stempeln) } : {}),   // A4 24.12 : der später festgestellte Verlust kostet, was der Artikel damals kostete
   };
 }
 
