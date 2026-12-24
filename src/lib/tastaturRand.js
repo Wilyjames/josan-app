@@ -45,6 +45,7 @@ export const TASTATUR_SCHWELLE = 80;
 export const TASTATUR_CSS = `
 @media (max-width:1023px){
 html[data-tastatur] .maapp .mx-sheet{bottom:var(--tastatur)!important;max-height:calc(var(--sicht) - 8px)!important}
+html[data-tastatur] .maapp.maapp .macontent>:is(.mx-team-fil,.mx-team-dispo){position:fixed;z-index:90;top:var(--sicht-oben);left:0;right:0;height:var(--sicht);min-height:0;max-height:none;margin:0;border-radius:0}
 }
 @media (min-width:1024px){
 html[data-tastatur] .maapp .mx-sheet{top:calc(var(--sicht-oben) + var(--sicht) / 2)!important;max-height:calc(var(--sicht) - 16px)!important}
@@ -222,6 +223,9 @@ export function tastaturInstallieren(win = typeof window !== "undefined" ? windo
       html.style.setProperty("--sicht", m.sicht + "px");
       html.style.setProperty("--sicht-oben", m.oben + "px");
       html.setAttribute("data-tastatur", "");
+      // MA-TELEFON 24.12 : un fil de Team tient dans la partie visible, en-tête compris (règle ci-dessus) ; ses derniers messages restent au-dessus du champ.
+      const fil = aktiv && aktiv.closest && aktiv.closest(".mx-team-fil,.mx-team-dispo"), msgs = fil && fil.querySelector(".mx-msgs");
+      if (msgs) msgs.scrollTop = msgs.scrollHeight;
       // Le champ touché reste en vue dans SA feuille (qui vient de raccourcir par le bas).
       if (aktiv && aktiv.closest && aktiv.closest(CONTAINER) && typeof aktiv.scrollIntoView === "function") {
         const r = aktiv.getBoundingClientRect();

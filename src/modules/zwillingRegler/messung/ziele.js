@@ -129,3 +129,10 @@ export function offeneGesten(faelle) {
   return (Array.isArray(faelle) ? faelle : []).filter((f) => f && f.geste && f.ref).slice(0, 6)
     .map((f) => ({ art: f.geste, ref: f.ref, text: f.text, knopf: GESTEN[f.geste].text, ...(GESTEN[f.geste].view ? { view: GESTEN[f.geste].view } : {}) }));
 }
+
+/** JUMEAU-2 (24.12.2026) — le mot du titre quand aucune heure ni aucun écart n'est à dire : « nicht gemessen » seulement si une source n'est PAS LUE ;
+ *  toutes lues et vides : « noch nichts zu messen ». Aucun objectif sans mesure : null (le « 0 Std. · nichts überfällig » d'hier). PUR. */
+export function ohneZahlWort(ziele) {
+  const l = (Array.isArray(ziele) ? ziele : []).filter((x) => x && x.stand === "nicht_gemessen");
+  return !l.length ? null : l.every((x) => x.leerGelesen === true) ? "noch nichts zu messen" : "nicht gemessen";
+}

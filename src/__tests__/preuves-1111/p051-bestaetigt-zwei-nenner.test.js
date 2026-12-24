@@ -37,4 +37,9 @@ describe("PARCOURS 051 · « bestätigt » — un compteur nomme ce qu'il compte
     expect(zeile.meter).toEqual(expect.objectContaining({ wert: 0, von: 4 }));
     expect(zeile.meter.wort).toMatch(/Schicht/);
   });
+  it("eine Schicht ohne Ja, die niemand nachfassen muss (abwesend), zählt nicht als bestätigt : dieselbe Zahl wie Kette und Wochenplan (JUMEAU-1, 24.12.)", () => {
+    const w = { ...woche(), abwesendGedeckt: { "0|0|0": true, "0|1|0": true } };
+    const b = dispoBestaetigung({ zeilen: [{ wartend: 1 }], offeneRueck: [] }, w);
+    expect([b.gesamt, b.schichten, b.bestaetigt]).toEqual([4, 1, 2]);
+  });
 });

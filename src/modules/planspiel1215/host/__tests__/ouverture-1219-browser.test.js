@@ -36,7 +36,7 @@ afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 const sha = (t) => createHash("sha256").update(t).digest("hex");
 // L'empreinte a été refaite le 23.12.2026 avec le nom « Leitwerk » (42000af1e9f). Les noms du 24.12., liste fermée, y sont ramenés AVANT l'empreinte : le reste se compare toujours à l'octet.
-const NAME_1223 = [['Mein Überblick · Digitaler Zwilling</small>', 'Mein Zwilling · Leitwerk</small>'], ['</i>Digitaler Zwilling', '</i>Leitwerk'], ['Der Digitale Zwilling', 'Das Leitwerk'], ['„Mein Überblick“', '„Mein Zwilling“']];   // 24.12.2026 (ordre du Chef, 23:57) : « Digitaler Zwilling » est la ville, « Mein Überblick » l'écran d'à côté
+const NAME_1223 = [['Mein Überblick · Digitaler Zwilling</small>', 'Mein Zwilling · Leitwerk</small>'], ['</i>Digitaler Zwilling', '</i>Leitwerk'], ['Der Digitale Zwilling', 'Das Leitwerk'], ['„Mein Überblick“', '„Mein Zwilling“'], ['Glocke · Chat · Wily · Entscheidungen', 'Glocke · Chat · Josan · Entscheidungen']];   // 24.12.2026 (ordre du Chef, 23:57) : « Digitaler Zwilling » est la ville, « Mein Überblick » l'écran d'à côté
 const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.split(neu).join(alt), t);
 async function stadt(breite, an) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
@@ -57,7 +57,7 @@ async function stadt(breite, an) {
     return { bild: cv ? cv.toDataURL("image/png") : "", svg: (h.querySelector(".pl-svg") || {}).outerHTML || "", ganz: h.innerHTML, svgBild: window.__svgBild, gemalt: m ? m.startTime : null };
   });
   await ctx.close();
-  return { abdruck: { bild: sha(r.bild), svg: sha(r.svg), ganz: sha(wieBasis(r.ganz)) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
+  return { abdruck: { bild: sha(r.bild), svg: sha(wieBasis(r.svg)), ganz: sha(wieBasis(r.ganz)) }, bildLeer: r.bild.length < 100, svgBild: r.svgBild, gemalt: r.gemalt, fehler, anfragen };
 }
 
 const ERGEBNIS = {};

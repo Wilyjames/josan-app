@@ -694,7 +694,7 @@ export const AKTION_LABEL = {
   lohn_sonderfall_aufgehoben: "Lohn-Sonderfall aufgehoben",
   lohnabzug_abgelehnt: "Lohnabzug abgelehnt",
   lohnabzug_bestaetigt: "Lohnabzug bestätigt",
-  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
+  lohnabzug_vorgeschlagen: "Lohnabzug vorgeschlagen", material_lohnabzug_vorgeschlagen: "Material-Lohnabzug vorgeschlagen", material_lohnabzug_bestaetigt: "Material-Lohnabzug bestätigt", material_lohnabzug_abgelehnt: "Material-Lohnabzug abgelehnt", material_lohnabzug_zurueckgezogen: "Material-Lohnabzug zurückgezogen", fuhrpark_lohnabzug_vorgeschlagen: "Fuhrpark-Lohnabzug vorgeschlagen", fuhrpark_lohnabzug_bestaetigt: "Fuhrpark-Lohnabzug bestätigt", fuhrpark_lohnabzug_abgelehnt: "Fuhrpark-Lohnabzug abgelehnt", fuhrpark_lohnabzug_zurueckgezogen: "Fuhrpark-Lohnabzug zurückgezogen",   // T07 (13.11) : les 4 codes de fuhrpark/abzugTuer.js et lohn/fuhrparkAbzug.js (k1676 ②)
   // ============================================================
   //  05.09.2026 (ÉCART ABBILDUNG) — LES HUIT CODES DE LA KLÄRUNG PARLAIENT
   //  ALLEMAND BRUT, DANS LES SIX LANGUES.
@@ -1091,7 +1091,7 @@ export const AKTION_LABEL = {
   //  depuis le 17.08.
   // ----------------------------------------------------------
   absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert", up_regel_ab_geaendert: "UP-Regel-Stichtag geändert",
-  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt", azk_auszahlung_geaendert: "AZK-Auszahlungsregel geändert", vma_aussendienst_geaendert: "VMA-Satz Außendienst geändert", azk_modus_geaendert: "AZK-Aufbau je Mitarbeiter geändert", aussendienst_markiert: "Außendienst-Tag markiert", feiertag_liste_geaendert: "Feiertage geändert",   // B-13 (K1E-17) : Abbau bezahlt / Aufbau ausgezahlt / gilt ab
+  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt", azk_auszahlung_geaendert: "AZK-Auszahlungsregel geändert", arbeitgeberanteil_geaendert: "Arbeitgeberanteile geändert", vma_aussendienst_geaendert: "VMA-Satz Außendienst geändert", azk_modus_geaendert: "AZK-Aufbau je Mitarbeiter geändert", aussendienst_markiert: "Außendienst-Tag markiert", feiertag_liste_geaendert: "Feiertage geändert",   // B-13 (K1E-17) : Abbau bezahlt / Aufbau ausgezahlt / gilt ab
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",
   pausenregel_geaendert: "Pausenregel geändert",

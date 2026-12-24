@@ -17,7 +17,7 @@
 //  L'horloge et la porte HMAC (étape 6) : migration 20261224008400, index.ts. Pas d'horloge ici.
 // ============================================================
 export const SCHALTER = "kraftstoff:alarm_server";
-export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-12-24.2 (8 sources, planung=tables ; horloge HMAC)";
+export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-12-24.3 (8 sources, planung=tables ; horloge HMAC ; passage à blanc)";
 
 /** La carte telle que l'app la voit : un objet, sinon {} (illisible = AUS). */
 export function karteNorm(k) {
@@ -47,6 +47,39 @@ export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = nul
   const ok = !!ergebnis && !ergebnis.aus && !ergebnis.fehler;
   await sagen(melden, ok, ok ? "gelaufen" : "abgelehnt");
   return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis };
+}
+
+/** PASSAGE À BLANC (24.12) : ce que ferait le premier passage, EN NOMBRES, sans rien écrire (ni cloche, ni compte
+ *  rendu). Il vaut aussi clé AUS : la règle calcule comme si elle était « an ». Aucun nom, texte ni identifiant ne sort.
+ *  `empfaenger(an)` = rpc glocke_empfaenger ; `bestand()` = les cloches de ce type déjà en base. */
+export async function waechterProbe({ karteLesen, quellenBauen, lauf, empfaenger, bestand, heuteIsoTag = "", leserSetzen = null } = {}) {
+  const karte = { ...karteNorm(await karteLesen()), [SCHALTER]: "an" };
+  if (typeof leserSetzen === "function") leserSetzen(() => karte);
+  const r = await lauf({ quellen: quellenBauen({ karte, heuteIsoTag }), heuteIsoTag });
+  if (!r || !r.bereit) return { trocken: true, bereit: false, fehlt: (r && r.fehlt) || null };
+  const soll = new Map();
+  let ohneEmpfaenger = 0;
+  for (const g of r.lot || []) {
+    const ids = (await empfaenger(g.an)) || [];
+    if (!ids.length) ohneEmpfaenger += 1;
+    for (const e of ids) soll.set(`${e}|${g.id}`, e);
+  }
+  const da = (await bestand()) || [];
+  const offen = new Set(da.filter((n) => !n.zurueckgezogen_am).map((n) => `${n.empfaenger_id}|${n.quelle_id}`));
+  const neu = [...soll].filter(([paar]) => !offen.has(paar));
+  const praefixe = (r.jeWoche || []).map((w) => w.praefix).filter(Boolean);
+  const zurueck = [...offen].filter((paar) => !soll.has(paar) && praefixe.some((v) => String(paar.split("|")[1]).startsWith(v)));
+  return {
+    trocken: true, bereit: true,
+    wochen: (r.wochen || []).length,
+    alarme: (r.lot || []).length,
+    alarme_ohne_empfaenger: ohneEmpfaenger,
+    personen: new Set(soll.values()).size,
+    glocken_neu: neu.length,
+    personen_neu: new Set(neu.map(([, e]) => e)).size,
+    glocken_schon_offen: soll.size - neu.length,
+    glocken_zurueckgezogen: zurueck.length,
+  };
 }
 
 /** Le compte rendu est « au mieux » : tombé, l'écran garde la cloche, rien d'autre ne change. */

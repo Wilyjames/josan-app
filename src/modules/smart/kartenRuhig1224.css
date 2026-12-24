@@ -1,0 +1,16 @@
+/* 24.12.2026 · CSS-BUERO : toutes les cartes du bureau, une seule forme. Les notes et les listes vides étaient des cadres (gris, pointillés) dans la carte :
+   ce sont des textes. Les notes colorées (rouge, orange) gardent leur fond, elles avertissent. */
+@media screen and (min-width: 641px) {
+  .shell .content .sec { border: 1px solid var(--linie-weich); border-radius: 12px !important; box-shadow: none !important; }
+  .shell .content .sec > .sec-h { border-start-start-radius: 11px; border-start-end-radius: 11px; }
+  .shell .content .hint.hint.hint:not(.rot, .orange, .gruen, .ok, .ma-mat-form-error, [style*="background"], [style*="border"]) { padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
+  .shell .content .empty.empty.empty:not([style*="background"], [style*="border"]) { padding: 16px 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: .875rem; line-height: 1.3125rem; color: var(--tx-muted); }
+  .shell .content [data-anker="planspiel.modul-link"] { justify-content: flex-start !important; margin: 16px 0 12px !important; }
+  .shell .content [data-anker="planspiel.modul-link"] > .zp-aktion { min-height: 36px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); font-size: .875rem; font-weight: 600; }
+  /* « Was wäre, wenn … » sous les nombres : au même bord qu'eux */
+  .shell .content .zvh .hk-zeile[data-anker="wenn.zahl"] { margin-block: -8px; }
+  .shell .content .zvh .hk-zeile[data-anker="wenn.zahl"] > .hk-knopf { min-height: 36px; padding-inline: 0; }
+  /* dans une grille de nombres, « Warum? » et « Was wäre, wenn … » posaient une bande grise : ils ont le fond de la carte, sur une ligne basse */
+  .shell .content .koo-kennzahlen > .hk-zeile, .shell .content :has(> .koo-zahl) ~ .hk-zeile { padding-inline: 16px; background: var(--flaeche); }
+  .shell .content :has(> .koo-zahl) ~ .hk-zeile .hk-knopf { min-height: 32px; padding-inline: 0; font-size: .78125rem; }
+}

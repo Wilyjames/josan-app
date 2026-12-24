@@ -29,6 +29,8 @@ import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 export const MIG = "20261113432960_smart_ki_schalter.sql";
 const S1_EIN = "20261103180290_s1_schalter_ein.sql";
+// WILY-1224 : en production 432960 passe d'abord, 007200 renomme ensuite ; rejouer 432960 seul remettrait l'ancien texte au catalogue.
+const WILY = "20261224007200_wily_name_1224.sql";
 const RECHT = "sonder.josan_ki";
 const SCHREIBER = ["administrator", "geschaeftsfuehrung"];
 const ROLLEN = ROLLEN_16.map(([r]) => r);
@@ -69,6 +71,7 @@ beforeAll(async () => {
   // le premier passage de 432960 en prod : le catalogue ne connaît pas encore le droit
   await q("delete from public.rechte_katalog where recht = $1", [RECHT]);
   await spielen(db, MIG);
+  await spielen(db, WILY);
   for (const k of Object.values(K)) {
     await q("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);
     if (k.rolle === "mitarbeiter") {

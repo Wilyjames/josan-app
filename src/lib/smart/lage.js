@@ -19,7 +19,7 @@
 //  TROIS ÉTATS, COMME PARTOUT : monde absent → `gelesen: false` ; une
 //  source présente et vide → zéro mesuré ; une source présente → compte.
 // ============================================================
-import { kompassFuerProfil } from "../kompass.js"; import { kompassFaelle } from "../entscheidungZeilen.js";
+import { kompassFuerProfil } from "../kompass.js"; import { kompassFaelle, faelleZahl } from "../entscheidungZeilen.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel, dimensionZiel, REGEL_DIMENSION } from "./dimensionen.js";
 import { satzVon } from "./beifahrer.js";
 import { STAND as AUFTRAG_STAND } from "../assistent/auftraege.js";
@@ -113,7 +113,7 @@ function zahlAusFile(dim, k) {
   const stummRegeln = new Set((k.stumm || []).map((s) => txt(s.regel)));
   const gelesen = [...regeln].some((r) => !stummRegeln.has(r));
   if (!gelesen) return { zahl: null, grund: OHNE_ZAHL.QUELLE_NICHT_GELESEN };
-  return { zahl: k.aufgaben.filter((a) => dimensionVonRegel(a.regel).id === dim).length, grund: null };
+  return { zahl: faelleZahl(k.aufgaben.filter((a) => dimensionVonRegel(a.regel).id === dim)), grund: null };
 }
 
 /** Le compte d'une source injectée par l'hôte : liste → longueur, `null` →
@@ -189,7 +189,7 @@ export function lageFuer(profil, welt, opt = {}) {
     gelesen: !!k.gelesen,
     kompass: k,
     horizonte,
-    horizontZahlen: Object.fromEntries(HORIZONTE.map((h) => [h, horizonte[h].length])),
+    horizontZahlen: Object.fromEntries(HORIZONTE.map((h) => [h, k.gelesen ? faelleZahl(k.aufgaben.filter((a) => horizontVon(a, jetzt) === h)) : 0])),   // 24.12. : des cas, comme « Bei dir » ; avant, des tâches (296 à côté de 357)
     dimensionen,
     auftraege: {
       gelesen: Array.isArray(auftraegeListe),

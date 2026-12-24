@@ -8,7 +8,7 @@
 //     lieu de pastilles « 1 / 1 / 2 » ambiguës ; le compte du fait dit « ×n » ; « Warum? » en frise.
 // ============================================================
 import { genauHin } from "../etape5/genauHin1224.js"; import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
-import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, nurOhneRecht } from "../../../lib/planUngelesen.js";
+import "../verhalten/bandRuhig1224.css"; import { tt } from "../../../i18n.js"; import { nichtAllesGeladen, nurOhneRecht } from "../../../lib/planUngelesen.js";
 import { useBlockAktiv } from "../../gemeinsam/einBlock.js"; import BandImBlock from "./BandImBlock.jsx";
 import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import { BandFaelle } from "./BandFaelle.jsx"; import { useBefundStand } from "../verhalten/befundStand1224.js";
 

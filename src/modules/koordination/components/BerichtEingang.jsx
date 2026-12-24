@@ -27,7 +27,7 @@
 //  sans monter un DOM.
 // ============================================================
 import { oderLuecke } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useState } from "react"; import FilterKnopf from "../../../components/FilterKnopf1224.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
   BERICHT_STATUS, BERICHT_SORTIERUNG, berichtStatusMeta,
@@ -49,9 +49,9 @@ const SORT_LABEL = {
 };
 
 export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r) => r, zaehler = null }) {
-  const setz = (p) => setF({ ...f, ...p });
+  const setz = (p) => setF({ ...f, ...p }); const [filterAuf, setFilterAuf] = useState(false);
   return (
-    <div className="koo-wrap no-print" data-testid="bericht-filter">
+    <div className="koo-wrap no-print" data-tel-filter="" data-zu={filterAuf ? undefined : ""} data-testid="bericht-filter"><FilterKnopf auf={filterAuf} setAuf={setFilterAuf} gesetzt={[f.status, f.abteilung].filter(Boolean).length} anker="koordination.berichte-filter" />
       {/* Le COMPTE d'abord : « 3 neu · 2 in Bearbeitung » dit en un coup d'œil
           s'il reste du courrier non ouvert, avant même de filtrer. */}
       {zaehler && (
@@ -81,7 +81,7 @@ export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r
           onChange={(e) => setz({ sortierung: e.target.value })}>
           {BERICHT_SORTIERUNG.map((s) => <option key={s} value={s}>{tt(SORT_LABEL[s] || s)}</option>)}
         </JosanWahl></label>
-      <label className="lbl">{tt("Suche")}
+      <label className="lbl wide">{tt("Suche")}
         {/* Le placeholder reprend le mot du label (« Suche »), déjà traduit :
             une phrase neuve pour une aide de saisie coûterait cinq langues et
             ne dirait rien que le champ ne dise. */}

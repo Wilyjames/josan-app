@@ -14,6 +14,7 @@ import { zwillingEinsAn } from './schalter.js'
 import { rechtOderStandard } from '../../../lib/rechteSpeicher.js'
 import { regelVon } from '../../../lib/entscheidungen.js'
 import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
+import { quellenBeobachten, quellenErwarten, quellenFertig } from '../../zwillingNeu/kern/quellenStand.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
 
 const KERN = ['Abgleich mit dem Wochenplan', 'Berechnete Fälle der Woche', 'Laufende Abläufe', 'Aufgaben']
@@ -55,13 +56,19 @@ const NOCH = { BERECHNET: { gelesen: null, frisch: false, rechnet: true } }
 const mit = (b) => (b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : NOCH)
 /** « Was brennt heute? », la première seconde : la liste que l'app tient déjà, et la phrase qui dit que la suite arrive (kopf.js). Aucune lecture. */
 export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(ohneMedizin(liste(profil, { dazu: mit(gemerkt(werVon(profil))) }), profil)); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
-export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS, form = liegtForm } = {}) {
+/** S5 24.12 : dieselbe Geduld wie die Lage (kern/useListe.js). Ohne sie stand hier « 37 Sachen », eine Sekunde bevor die letzte Quelle da war, und dort 38. @returns stopp() */
+const QUELLEN = async (profil, dann) => { const [{ queryClient }, { messungIstGanz }] = await Promise.all([import('../../../data/queryClient.js'), import('../../zwillingZustand/zustand.js')]); return quellenBeobachten(profil, queryClient.getQueryCache(), () => { messungIstGanz(); dann() }) }
+/** S5 24.12 : ein Fall, der gleich nach der Antwort dazukommt (der Wächter legt beim Öffnen einen ab), steht in der Lage sofort ; die Antwort zog nicht nach. So lange zieht sie nach, still, nur wenn sich ihr erster Satz ändert. */
+export const NACH_MS = 120000
+function nachziehen(letzte, neu, zeig) { let satz = letzte.saetze[0].text; const halt = zustandAbonnieren(() => { if (abgleichStand() === 'laeuft') return; try { const f = neu(); if (f && f.saetze && f.saetze[0].text !== satz) { satz = f.saetze[0].text; zeig(f, { still: true }) } } catch { halt() } }); const t = setTimeout(halt, NACH_MS); if (t && t.unref) t.unref(); return letzte }
+export async function liegtAntwort(profil, { zeig = () => {}, quellen = QUELLEN, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS, form = liegtForm } = {}) {
   // une nouvelle question relit : jusqu'au nouveau résultat, le dernier entier de cette session reste (C4-ABNAHME-2 : 29 → 24 → 29)
   const alt = gemerkt(werVon(profil))
   const aus = (b) => form(ohneMedizin(liste(profil, { dazu: mit(b) }), profil))
-  zeig(aus(alt)); let B = null, uhr = null, ab = null
+  quellenErwarten(profil); zeig(aus(alt)); let B = null, uhr = null, ab = null, zu = null
   try {
     B = berechnetNeu(nurLesen(await porten(profil)))
-    return aus(await new Promise((gib) => { const sieh = () => { const s = B.stand(); if ((s.frisch || !s.rechnet) && abgleichStand() !== 'laeuft') return gib(s); if (s.gelesen != null) zeig(aus(s)) }; uhr = setTimeout(() => gib({ ...B.stand(), rechnet: false }), wartenMs); B.abonnieren(sieh); ab = zustandAbonnieren(sieh); sieh() }))
-  } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, ...alt, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (ab) ab(); if (B) B.halt() }
+    const b = await new Promise((gib) => { const sieh = () => { const s = B.stand(); if ((s.frisch || !s.rechnet) && abgleichStand() !== 'laeuft' && quellenFertig(profil)) return gib(s); if (s.gelesen != null) zeig(aus(s)) }; uhr = setTimeout(() => gib({ ...B.stand(), rechnet: false }), wartenMs); B.abonnieren(sieh); ab = zustandAbonnieren(sieh); quellen(profil, sieh).then((h) => { zu = h; sieh() }, sieh); sieh() }), f = aus(b)
+    return f && f.saetze && f.saetze[0] ? nachziehen(f, () => aus(b), zeig) : f
+  } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, ...alt, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (ab) ab(); if (zu) zu(); if (B) B.halt() }
 }

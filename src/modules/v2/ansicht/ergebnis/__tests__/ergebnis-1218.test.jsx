@@ -65,7 +65,7 @@ describe("② la copie : trois questions, rien d'attribué, rien d'adopté", () 
     expect(t).toContain("47 Std. besser · 28 Std. offen");
     expect((t.match(/data-stufe=/g) || []).length).toBe(6);
     expect((sichtbar(t).match(/data-erreicht="ja"/g) || []).length).toBe(4);
-    expect(t).toContain("Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1) · Vorschlag prüfen");
+    expect(t).toContain("Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1, aus 4 Wochen) · Vorschlag prüfen");
     expect(t).toContain("Annahme vor der Rechnung: Wirkung 1 Woche später (Versatz), getrennt vom Hauptergebnis");
     expect(t).toContain("Autobahn · Bus");
     expect(t).toContain("Nachher weniger Last (43 → 32): der Gewinn kann aus der ruhigeren Zeit kommen");

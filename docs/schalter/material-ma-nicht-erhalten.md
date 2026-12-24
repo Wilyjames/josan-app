@@ -36,3 +36,11 @@ update public.app_config set value = value || '{"material.ma_nicht_erhalten":"ei
 ```sql
 update public.app_config set value = value - 'material.ma_nicht_erhalten' where key = 'read_from';
 ```
+
+## 24.12.2026 — reprendre sa propre annonce (`20261224010200_material_nicht_erhalten_zurueck_1224.sql`)
+Même clé. Sous « ein », la personne passe SA propre annonce (`gemeldetVon` = son nom) à « zurückgezogen », avec le motif, l'heure et son nom. Le serveur refuse tout le reste : autre champ, annonce rouverte, effacée, ou celle d'un autre. Si le Lager a déjà remis l'article, l'app le dit (« Das Lager hat das Material inzwischen ausgegeben. … ») et n'écrit rien ; ce dernier contrôle est dans l'app, pas au serveur.
+Inverse :
+```sql
+update public.app_state_ma_schreibregel set regel = jsonb_set(regel, '{teile,nichtErhalten,ein}', '{"form":"liste","nur_neu":true,"kein_weg":true,"eigen":"name:gemeldetVon||name:person"}') where muster = 'state:material';
+```
+Essai : `src/__tests__/ma3-1224/material-zurueck-1224-pglite.test.js` (Mitarbeiter, collègue, Lager, inverse).

@@ -106,6 +106,14 @@ describe("le meilleur plan avant « Plan senden » · le message pour la feuille
     expect(g.schichten.map((x) => x.id)).toEqual([S2]);
     expect(g.schichten[0].personen).toEqual([]);
   });
+  it("④ quater · le véhicule seul : la feuille ne parle que de lui, sans personne, sans promesse d'heures, sans tâche d'un pas décoché", () => {
+    const v = V({ ueberblick: "22,5 Std. sind offen. Der beste Weg rettet 22,5 Std., nichts bleibt offen." }), o = v.optionen[0]; o.schritte.push({ schichtId: `${WT}|2|0`, personId: "m7", text: "200 HELFER auf „Probeheim Strecke“, Mo 28.12.2026, 22:00–06:00 Uhr", zuBestaetigen: [] });
+    o.handarbeit = [{ text: "Unterkunft suchen für „Beispielhausen Bf“.", profil: "unterkunft" }, { text: "Zuerst die Abwesenheit eintragen. Sonst nimmt die App den Ersatz nicht an.", profil: "verwaltung" }, { text: "Im Wochenplan eintragen: 100 SI auf „Probeheim Strecke“, Mo 28.12.2026, 22:00–06:00 Uhr.", profil: "einsatzleiter" }, { text: "Übergabe von XX-UE 101 vormerken.", profil: "fuhrpark" }];
+    const s = besterPlanSicht(v, porten), ohneMenschen = new Set(s.zeilen.filter((z) => !z.tut.some((t) => /XX-UE/.test(t))).map((z) => z.id)), g = gesteAus(v, s, { ruf: "r12", aus: ohneMenschen });
+    expect(g.schichten.map((x) => [x.id, x.personen.length, x.fahrzeug.name])).toEqual([[S2, 0, "XX-UE 101"]]); expect(g.titel).toBe("Teil des besseren Plans: 1 Fahrzeug wechselt"); expect(g.grund).not.toMatch(/22,5/);
+    expect(g.offen.map((x) => x.text)).toEqual(["Übergabe von XX-UE 101 vormerken"]); expect(wahlLesen(g).ok).toBe(true);
+    expect(gesteAus(v, s, { ruf: "r13" }).offen.map((x) => x.profil)).toEqual(expect.arrayContaining(["unterkunft", "verwaltung", "einsatzleiter", "fuhrpark"]));   // tout coché : rien ne disparaît
+  });
   it("④ ter · une Schicht que l'app ne saurait pas retrouver : pas de message", () => {
     const v = V(); v.optionen[0].schritte[0].schichtId = "reserve:2026-12-25:200";
     expect(gesteAus(v, besterPlanSicht(v, porten), { ruf: "r3" })).toBeNull();

@@ -34,8 +34,11 @@ afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 const sha = (t) => createHash("sha256").update(t).digest("hex");
 // L'empreinte a été refaite le 23.12.2026 avec le nom « Leitwerk » (42000af1e9f). Les noms du 24.12., liste fermée, y sont ramenés AVANT l'empreinte : le reste se compare toujours à l'octet.
-const NAME_1223 = [['Mein Überblick · Digitaler Zwilling</small>', 'Mein Zwilling · Leitwerk</small>'], ['</i>Digitaler Zwilling', '</i>Leitwerk'], ['Der Digitale Zwilling', 'Das Leitwerk'], ['„Mein Überblick“', '„Mein Zwilling“']];   // 24.12.2026 (ordre du Chef, 23:57) : « Digitaler Zwilling » est la ville, « Mein Überblick » l'écran d'à côté
-const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.split(neu).join(alt), t);
+const NAME_1223 = [['Mein Überblick · Digitaler Zwilling</small>', 'Mein Zwilling · Leitwerk</small>'], ['</i>Digitaler Zwilling', '</i>Leitwerk'], ['Der Digitale Zwilling', 'Das Leitwerk'], ['„Mein Überblick“', '„Mein Zwilling“'], ['Glocke · Chat · Wily · Entscheidungen', 'Glocke · Chat · Josan · Entscheidungen']];   // 24.12.2026 (ordre du Chef, 23:57) : « Digitaler Zwilling » est la ville, « Mein Überblick » l'écran d'à côté
+// « Wily » a une lettre de moins que « Josan » : à 390, l'étiquette « Kommunikation » est 7 px moins large (297 au lieu de 304). Ce seul morceau revient à sa largeur d'avant.
+const CHIP_1224 = [['<rect x="-148.5" y="-45.5" width="297"', '<rect x="-152" y="-45.5" width="304"'], ['<rect x="-141.5"', '<rect x="-145"'], ['translate(-139 -38)', 'translate(-142.5 -38)'], ['<text x="-114.5" y="-25.5"', '<text x="-118" y="-25.5"'], ['<text x="-114.5" y="-10"', '<text x="-118" y="-10"']];
+const chipWieBasis = (t) => { const e = t.indexOf('Glocke · Chat · Wily · Entscheidungen</text>'); if (e < 0) return t; const a = t.lastIndexOf('<g class="o chip', e); return a < 0 ? t : t.slice(0, a) + CHIP_1224.reduce((x, [neu, alt]) => x.replace(neu, alt), t.slice(a, e)) + t.slice(e); };
+const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.split(neu).join(alt), chipWieBasis(t));
 async function stadt(breite, an) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const anfragen = [];
@@ -54,7 +57,7 @@ async function stadt(breite, an) {
 const abdruck = (page) => page.evaluate(() => {
   const h = document.querySelector(".ps1215"), cv = h.querySelector("canvas.pl-stadt");
   return { bild: cv ? cv.toDataURL("image/png") : "", svg: (h.querySelector(".pl-svg") || {}).outerHTML || "", ganz: h.innerHTML };
-}).then((r) => ({ bild: sha(r.bild), svg: sha(r.svg), ganz: sha(wieBasis(r.ganz)) }));
+}).then((r) => ({ bild: sha(r.bild), svg: sha(wieBasis(r.svg)), ganz: sha(wieBasis(r.ganz)) }));
 
 async function einzeln(page) {   // un geste par cadre : ouvrir, lire la fiche, laisser passer deux cadres
   const texte = await page.evaluate(async () => {
