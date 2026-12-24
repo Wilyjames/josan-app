@@ -37,8 +37,8 @@ export function useFuhrpark() {
       return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["fuhrpark"] }))
         .then(() => {}, (e) => console.warn("[fuhrpark] Auffrischung", e));
     };
-    const aktion = (fn) => async (args) => {
-      const r = await fn(args);
+    const aktion = (fn, geste = null) => async (args) => {
+      const r = await fn(args); if (geste) import("../zwillingNacht/sofortTor.js").then((m) => m.fahrzeugSofort(m.gefallenesFahrzeug(geste, args, daten.fahrzeuge))).catch(() => {});   // T3 24.12 : un véhicule tombe → le plan de rechange, tout de suite (zwilling:nacht_probe_1224 AUS : rien)
       await refresh();
       return r;
     };
@@ -57,7 +57,7 @@ export function useFuhrpark() {
       kfzKosten: daten.kfzKosten || [],
       versicherungen: daten.versicherungen || [],
       refresh,
-      speichern: aktion((a) => fuhrparkRepository.speichern(a)),
+      speichern: aktion((a) => fuhrparkRepository.speichern(a), "speichern"),
       // 03.09.2026, R12/A13 — le hook n'avait qu'un id a offrir et la trace de
       // suppression restait anonyme. Il accepte desormais { id, akteur } sans
       // casser l'appel court `loeschen(id)`.
@@ -74,7 +74,7 @@ export function useFuhrpark() {
       periodeBearbeiten: aktion((a) => fuhrparkRepository.zuordnungPeriodeBearbeiten(a)),
       periodeLoeschen: aktion((a) => fuhrparkRepository.zuordnungPeriodeLoeschen(a)),
       einstellungenSpeichern: aktion((a) => fuhrparkRepository.einstellungenSpeichern(a)),
-      ereignisSpeichern: aktion((a) => fuhrparkRepository.ereignisSpeichern(a)),
+      ereignisSpeichern: aktion((a) => fuhrparkRepository.ereignisSpeichern(a), "ereignisSpeichern"),
       ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)), abzugVorschlagen: aktion((a) => fuhrparkAbzugTuer.abzugVorschlagen(a)), abzugZurueckziehen: aktion((a) => fuhrparkAbzugTuer.abzugZurueckziehen(a)),   // T07
       kfzKostenSpeichern: aktion((a) => fuhrparkRepository.kfzKostenSpeichern(a)),
       kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
@@ -109,7 +109,7 @@ export function useFuhrpark() {
         await refresh();
         return r;
       },
-      panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),
+      panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a), "panneMelden"),
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -25,6 +25,14 @@ export function panneAusAbwesenheit(a, stand, heute) {
   return { art: "person", id: String(gleich[0].id), tag: txt(a.von) < heute ? heute : txt(a.von), bis };
 }
 
+/** Un véhicule vient de tomber (panne signalée, atelier, stillgelegt) → la panne à jouer, à partir d'aujourd'hui, sans fin connue. */
+export function panneAusFahrzeug(fahrzeugId, stand, heute) {
+  const id = txt(fahrzeugId);
+  if (!id || !ISO.test(txt(heute))) return null;
+  const da = L(stand && stand.fuhrpark && stand.fuhrpark.fahrzeuge).some((f) => f && String(f.id) === id);
+  return da ? { art: "fahrzeug", id, tag: heute, bis: null } : null;
+}
+
 /** L'empreinte que l'appareil a gardée pour cette panne (merken.js), ou null. Vaut seulement pour le jour répété, seul. */
 export function gemerktFuer(merk, panne) {
   if (!merk || !panne || merk.tag !== panne.tag || (panne.bis && panne.bis !== panne.tag)) return null;
@@ -50,7 +58,7 @@ export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = (
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
   const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
-  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? fahrzeug(p.id) : "";
+  const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : "";
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
     pr, satz: planSatz(p, vergleich), weg: p.option ? p.option.titel : txt(p.ohneOption && p.ohneOption.text), karte: besser, kannNehmen: !!besser && besser.zeilen.length > 0 };
 }
