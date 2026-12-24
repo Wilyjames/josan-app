@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 77 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 79 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -37,7 +37,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "<p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>"]),
   Object.freeze(["{f.nachfrage ? \"ja-btn ja-btn-stark\" : \"ja-chip\"}",
     "\"ja-chip\""]),
-  Object.freeze([" ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort",
+  Object.freeze([" ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort",
     ""]),
   Object.freeze(["fragen = useFragen(kontext); const weltJetzt = () => fragen.welt(weltBasis()); const weltBasis",
     "weltJetzt"]),
@@ -51,6 +51,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ";"]),
   Object.freeze(["  const [stimmeLaden, setStimmeLaden] = useState(null);   // 24.12. : { mb, anteil } — die Stimme von Wily wird ANGEBOTEN (nicht im WLAN), nie still geladen\n  const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };\n",
     ""]),
+  Object.freeze(["Eigen, setReiterEigen] = useState(\"gespraech\"), reiter = reiterWirt == null ? reiterEigen : reiterWirt, setReiter = (id) => { setReiterEigen(id); if (typeof onReiter === \"function\") onReiter(id); };   // ein Reiter des Wirts, den es hier nicht gibt (« start ») : nur das Feld",
+    ", setReiter] = useState(\"gespraech\");"]),
   Object.freeze([" const jaRef = useRef(false); const sprichDann = useRef(null);\n  // JOSAN HANDELN 3 : le livre des ordres change aussi quand un AUTRE appareil écrit ; les ordres qu une app fermée a laissés « offen » se soldent.\n  useEffect(() => {\n    if (!gross || !kontoHandelnAn()) return undefined;\n    const neu = () => { verwaisteLaeufeSchliessen(sp); setAuftraege(auftraegeLesen(sp)); };\n    window.addEventListener(KONTO_EREIGNIS, neu); const t = setTimeout(neu, 0);\n    return () => { window.removeEventListener(KONTO_EREIGNIS, neu); clearTimeout(t); };\n  }, [gross, sp]);",
     ""]),
   Object.freeze(["fragen.an()) { fragen.zeigen(); return ende.current ? mitwachsen(ende.current) : undefined; } /* un seul saut, après le dessin : deux sauts bloquaient l'écran (S1-FRAGEN) */ else if (gross && faden.length && ",
@@ -135,6 +137,8 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "-hidden=\"true\">{tt(\"J"]),
   Object.freeze(["gabe\">{tt(\"Frage an Wily",
     "gabe\">{tt(\"Frage an Josan"]),
+  Object.freeze(["&& !ohneKiKnopf ",
+    ""]),
   Object.freeze(["&& !ohneReiter ",
     ""]),
   Object.freeze([" liste={kontext && kontext.drole ? { profil: kontext.drole, welt: fileWeltJetzt() || null, auftraege, jetzt, schreibRechte: kontext.schreibRechte || null, plan: () => { const w = weltBasis() || {}, d = w.data || {}; return { weeks: d.weeks, sd: d.stammdaten, antraege: w.antraege }; }, oeffnen: (z) => (tueren && tueren.gehZu ? tueren.gehZu(z) : false), onAuftrag: (a) => { setReiter(\"gespraech\"); auftragNimm(a); } } : null}",
