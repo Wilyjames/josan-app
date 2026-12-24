@@ -398,6 +398,12 @@ export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
   const p={};for(const t of BERLIN_TAG_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
   const r=`${p.year}-${p.month}-${p.day}`;if(stunde!==null){if(BERLIN_TAG_MERK.size>=50000)BERLIN_TAG_MERK.clear();BERLIN_TAG_MERK.set(stunde,r);}return r;}
 const BERLIN_TAG_MERK=new Map(),BERLIN_MERK_AB=Date.UTC(1980,0,1),BERLIN_MERK_BIS=Date.UTC(2100,0,1);
+// MA-TELEFON 24.12.2026 — UNE HEURE DE SCHICHT EST UNE HEURE DE BERLIN. `d` porte dans ses champs LOCAUX le jour et l'heure écrits au plan ;
+// un téléphone réglé à Londres finissait la Schicht de 15:00 à 16:00 de Berlin. Rend l'instant où il est cette heure-là à Berlin.
+// Sur un appareil à l'heure de Berlin : le MÊME instant, toujours (les champs coïncident, changements d'heure compris).
+export function alsBerlin(d){if(!(d instanceof Date)||isNaN(d))return d;const b=berlinTeile(d);
+  if(!b||(b.jahr===d.getFullYear()&&b.monat===d.getMonth()+1&&b.tag===d.getDate()&&b.stunde===d.getHours()&&b.minute===d.getMinutes()))return d;
+  return berlinInstant(d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds(),d.getMilliseconds())||d;}
 /** Un jour de Berlin avancé de `n` jours calendaires. L'arithmétique se fait en
  *  UTC, où aucun jour ne dure 23 ni 25 heures : seule la DATE est en jeu. */
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));

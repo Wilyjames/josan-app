@@ -18,7 +18,7 @@
 //
 //  PUR : aucun magasin, aucun React. `jetzt` est donné par l'appelant.
 // ============================================================
-import { isoDay, dateLabel, revDate } from "../../lib/dates.js";
+import { alsBerlin, isoDay, dateLabel, revDate } from "../../lib/dates.js";
 
 export const MA_STUNDEN_WOCHEN = 12;
 
@@ -36,9 +36,9 @@ export function schichtEnde(e) {
   const sp = e.sp || {};
   const von = minuten(sp.von || e.von), bis = minuten(sp.bis || e.bis);
   const d = new Date(e.date.getFullYear(), e.date.getMonth(), e.date.getDate());
-  if (bis == null) { d.setDate(d.getDate() + 1); return d; }
+  if (bis == null) { d.setDate(d.getDate() + 1); return alsBerlin(d); }
   d.setMinutes(bis + (von != null && bis <= von ? 24 * 60 : 0));
-  return d;
+  return alsBerlin(d);
 }
 
 /** Vrai quand la Schicht est finie à `jetzt`. */
