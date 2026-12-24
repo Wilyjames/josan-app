@@ -25,7 +25,13 @@ Corrigé dans le moteur : « X von Y Posten einzeln besetzbar » compte maintena
 
 ## Ce qui ne change pas, et ce que la carte ne dit pas
 
-Rien n'est écrit, le Wochenplan reste tel quel. Véhicule, lit et matériel du nouveau chantier ne sont pas jugés ici : la carte l'écrit. Aucun nom, aucun montant.
+Rien n'est écrit, le Wochenplan reste tel quel. Aucun nom, aucun montant.
+
+## Le véhicule (deuxième pas, même clé)
+
+Quand les 15 sources sont lues (`zwilling:ziel_alle_quellen_1224`), l'équipe trouvée pour chaque jour possible est posée dans la lecture du moteur, et le moteur des véhicules la juge : la Zuordnung du Fuhrpark d'une personne de l'équipe, son permis, la Sperre du véhicule. Les personnes qui ont un véhicule ce jour-là sont essayées en premier. Chaque jour dit « Fahrzeug: bereit », « zu bestätigen », « nicht möglich » ou « kein Fahrzeug im Team » ; la phrase ajoute « An N von M dieser Tage hat das Team ein Fahrzeug. » Un seul calcul du moteur pour tous les jours.
+
+Lit et matériel : rien n'est saisi dans l'app pour un chantier qui n'existe pas encore ; la carte écrit qu'ils ne sont pas jugés. Sans les 15 sources : « Fahrzeug, Unterkunft und Material … nicht geprüft », comme au premier pas.
 
 ## Essais
 

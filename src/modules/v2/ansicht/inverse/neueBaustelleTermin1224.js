@@ -5,13 +5,18 @@
 //  reçoit le plan réel déjà chargé : mêmes sources et même juge R-B (repos, absences, titres, plan tenu) que « Ziel suchen ».
 //  · La Schicht posée à chaque date est celle que le plan porte le plus souvent (heures et postes) : rien d'inventé.
 //  · Un jour dont la semaine n'est pas chargée n'est PAS essayé (« nicht gelesen ») : sans plan, tout le monde paraîtrait libre.
-//  · Véhicule, lit, matériel du nouveau chantier : non jugés ici, l'écran le dit.
+//  · VÉHICULE (deuxième pas) : avec les 15 sources lues (zwilling:ziel_alle_quellen_1224), l'équipe trouvée pour chaque jour possible
+//    est posée dans la lecture du moteur et le moteur des véhicules (gesamtRechnen) la juge : la Zuordnung du Fuhrpark d'une personne de
+//    l'équipe, son permis, la Sperre du véhicule. Les personnes qui ont un véhicule ce jour-là sont essayées en premier.
+//  · Lit et matériel : rien n'est saisi dans l'app pour un chantier qui n'existe pas encore ; non jugés, l'écran le dit.
 //  PUR : aucune horloge (`heute` est passé), aucune écriture ; `schreibt: false`. Aucun nom.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
 import { realZustand } from "../../ziel/lesen/realZustand.js";
 import { terminSuche } from "../../ziel/termin.js";
 import { rbPruefer } from "../../ziel/rbPruefer.js";
+import { alleLoesungen } from "../../ziel/suche.js";
+import { gesamtRechnen } from "../../anschluss/gesamtEcht.js";
 import { mittelImHorizont, echtMitAllem } from "./alleQuellen1224.js";
 import { echteQuellen } from "./kriseReserve1222.js";
 import { plusTage, tageZwischen, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../../kern/index.js";
@@ -60,6 +65,43 @@ export function haeufigsteSchicht(engagements) {
   return { von, bis, posten: haeufigste(z.teams)[1].posten, schichten: z.n };
 }
 
+const iso10 = (v) => txt(v).slice(0, 10);
+/** Les personnes qui ont un véhicule ce jour-là (Zuordnung du Fuhrpark) — même lecture que anschluss/gesamtEcht.js `faehrt`. */
+function fahrerAm(stand, tag) {
+  const out = new Set();
+  for (const z of liste(stand && stand.fuhrpark && stand.fuhrpark.zuordnungen)) {
+    if (z && z.fahrzeugId && txt(z.mitarbeiterId) && txt(z.von) && iso10(z.von) <= tag && (!txt(z.bis) || iso10(z.bis) >= tag)) out.add(txt(z.mitarbeiterId));
+  }
+  return out;
+}
+
+/**
+ * Le véhicule de l'équipe du nouveau chantier, jour par jour, jugé par le moteur. → null (véhicules non lus) ou
+ * Map(iso → "bereit" | "zu_bestaetigen" | "nicht_moeglich" | "kein" ) ; « kein » : personne de l'équipe n'a de véhicule ce jour-là.
+ */
+export function fahrzeugJeTag(mittel, stand, tage, { pruefer = null, personen = [], rechnen = gesamtRechnen } = {}) {
+  if (!mittel || !mittel.lesung || !mittel.quellen || mittel.quellen.Fahrzeuge !== "gelesen" || !tage.length) return null;
+  try {
+    const e0 = mittel.lesung.eingabe, bedarfe = [], zuteilungen = [];
+    for (const { iso, e } of tage) {
+      const mit = fahrerAm(stand, iso), zuerst = [...personen.filter((r) => mit.has(txt(r.id))), ...personen.filter((r) => !mit.has(txt(r.id)))];
+      const l = alleLoesungen([e], zuerst, { pruefer, limit: 1 }).loesungen[0];
+      if (!l) continue;
+      bedarfe.push({ engagementId: e.engagementId, baustelle: e.baustelle, segment: { ...e.segment }, posten: e.posten.map((p) => ({ ...p })) });
+      for (const z of l.zuteilungen) zuteilungen.push({ ressourceId: z.ressourceId, engagementId: z.engagementId, segment: { ...z.segment }, rolle: z.rolle });
+    }
+    const a2 = { ...mittel.lesung, eingabe: { ...e0, bedarfe: [...liste(e0.bedarfe), ...bedarfe], zuteilungen: [...liste(e0.zuteilungen), ...zuteilungen] } };
+    const out = new Map(bedarfe.map((b) => [b.engagementId.slice(4), "kein"]));
+    for (const x of rechnen(a2, mittel.stand, mittel.opt).g.jeEngagement || []) {
+      if (!txt(x.engagementId).startsWith("neu:")) continue;
+      const f = x.domaene && x.domaene.fahrzeug;
+      if (f && f.zustand) out.set(x.engagementId.slice(4), f.zustand);
+    }
+    return out;
+  } catch { return null; }
+}
+const FZ_WORT = Object.freeze({ bereit: "Fahrzeug: bereit", zu_bestaetigen: "Fahrzeug: zu bestätigen", nicht_moeglich: "Fahrzeug: nicht möglich", kein: "kein Fahrzeug im Team" });
+
 export const teamText = (posten) => liste(posten).map((p) => `${p.anzahl} × ${p.funktion}`).join(", ");
 
 /**
@@ -70,7 +112,7 @@ export const teamText = (posten) => liste(posten).map((p) => `${p.anzahl} × ${p
  * @param o.naechte   nombre de Schichten de suite, une par jour (défaut 1) ; chaque jour doit porter une équipe entière
  * @param o.suche     injecté pour les essais (défaut : terminSuche)
  */
-export function terminEcht(stand, { heute, tage = TERMIN_TAGE, posten = null, naechte = 1, suche = terminSuche } = {}) {
+export function terminEcht(stand, { heute, tage = TERMIN_TAGE, posten = null, naechte = 1, suche = terminSuche, rechnen = gesamtRechnen } = {}) {
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, tage);
   const mittel = mittelImHorizont(stand, heute, bis), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
@@ -91,15 +133,19 @@ export function terminEcht(stand, { heute, tage = TERMIN_TAGE, posten = null, na
   const t = team.length ? suche({ starts, engagementFuer: (iso) => je.get(iso), ressourcen: personen, pruefer }) : { tage: [] };
   const ok = new Set(t.tage.filter((x) => x.moeglich).map((x) => x.datum));
   const folge = (iso) => { for (let i = 0; i < n; i += 1) if (!ok.has(plusTage(iso, i))) return false; return true; };
-  const zeilen = t.tage.map((x) => ({ tag: x.datum, datum: datumText(x.datum), team: x.moeglich, ab: folge(x.datum), besetzbar: x.besetzbar }));
+  const fz = fahrzeugJeTag(mittel, stand, [...ok].sort().map((iso) => ({ iso, e: je.get(iso) })), { pruefer, personen, rechnen });
+  const zeilen = t.tage.map((x) => ({ tag: x.datum, datum: datumText(x.datum), team: x.moeglich, ab: folge(x.datum), besetzbar: x.besetzbar,
+    ...(fz && fz.has(x.datum) ? { fahrzeug: fz.get(x.datum), fahrzeugText: FZ_WORT[fz.get(x.datum)] || null } : {}) }));
   const moeglichAb = zeilen.filter((z) => z.ab).map((z) => z.tag);
   const was = `${teamText(team)}${n > 1 ? `, ${n} Schichten hintereinander` : ""}`;
   const satz = !team.length ? "Kein Posten gewählt: wähle mindestens eine Person."
     : !starts.length ? "nicht gelesen: für diese Tage ist kein Wochenplan geladen"
       : moeglichAb.length ? `Frühester Beginn: ${datumText(moeglichAb[0])}. Ein ganzes Team (${was}) ist an ${moeglichAb.length} von ${starts.length} Tagen möglich, wenn bestätigt.`
         : `An keinem der ${starts.length} Tage ist ein ganzes Team (${was}) frei.`;
+  const mitFz = fz ? zeilen.filter((z) => z.ab && (z.fahrzeug === "bereit" || z.fahrzeug === "zu_bestaetigen")).length : null;
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, planUnveraendert: true, funktionen, team, naechte: n,
     schicht: { von: muster.von, bis: muster.bis, schichten: muster.schichten, text: `${muster.von}–${muster.bis} Uhr (${stundenText(dauer(schichtSegment(heute, muster.von, muster.bis)))})` },
     zeilen, moeglichAb, tageGeprueft: starts.length, nichtGelesen, satz,
-    grenzen: ["Fahrzeug, Unterkunft und Material der neuen Baustelle sind hier nicht geprüft.", "Der Wochenplan bleibt unverändert."] });
+    ...(fz && moeglichAb.length ? { fahrzeugSatz: `An ${mitFz} von ${moeglichAb.length} dieser Tage hat das Team ein Fahrzeug.` } : {}),
+    grenzen: [fz ? "Unterkunft und Material: für eine neue Baustelle ist noch nichts eingetragen, hier nicht geprüft." : "Fahrzeug, Unterkunft und Material der neuen Baustelle sind hier nicht geprüft.", "Der Wochenplan bleibt unverändert."] });
 }

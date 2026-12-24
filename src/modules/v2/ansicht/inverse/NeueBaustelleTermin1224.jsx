@@ -22,7 +22,7 @@ export function NeueBaustelleTermin({ stand, heute }) {
   const zeile = (z) => (
     <div key={z.tag} className="v2e-vgl-zeile" data-termin-tag={z.tag} data-termin-ab={z.ab ? "" : undefined}>
       <span>{z.datum}</span>
-      <span>{z.ab ? <b>{tt("ganzes Team möglich")}</b> : z.team ? tt("ganzes Team an diesem Tag, aber nicht an den folgenden") : `${z.besetzbar} ${tt("Posten einzeln besetzbar, kein ganzes Team")}`}</span>
+      <span>{z.ab ? <><b>{tt("ganzes Team möglich")}</b>{z.fahrzeugText ? <span data-termin-fahrzeug={z.fahrzeug}>{` · ${tt(z.fahrzeugText)}`}</span> : null}</> : z.team ? tt("ganzes Team an diesem Tag, aber nicht an den folgenden") : `${z.besetzbar} ${tt("Posten einzeln besetzbar, kein ganzes Team")}`}</span>
     </div>
   );
   const frueh = t.zeilen.filter((z) => z.ab).slice(0, OBEN);
@@ -30,7 +30,7 @@ export function NeueBaustelleTermin({ stand, heute }) {
     <div className="v2e-karte" data-anker="v2.inverse.echt.termin" data-neue-baustelle-termin="">
       <p className="v2e-ueber">{tt("Neue Baustelle · echter Plan · nur lesen")}</p>
       <h3>{tt("Ab wann geht ein ganzes Team?")}</h3>
-      <p className="v2e-satz" data-termin-satz="">{tt(t.satz)}</p>
+      <p className="v2e-satz" data-termin-satz="">{tt(t.satz)}{t.fahrzeugSatz ? ` ${tt(t.fahrzeugSatz)}` : ""}</p>
       {frueh.map(zeile)}
       <p className="v2e-leise">{tt("Schicht wie die häufigste im Plan")}: {t.schicht.text} · {tt("Team")}:</p>
       <div data-termin-team="" style={REIHE}>{t.funktionen.map((f) => (
