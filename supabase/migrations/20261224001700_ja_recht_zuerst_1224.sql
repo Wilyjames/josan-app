@@ -9,7 +9,7 @@
 -- DROITS : aucun ajouté ; droits d'exécution inchangés. Aucune clé neuve, aucune donnée touchée.
 -- GARDE : empreinte du corps de la production ; un autre texte : avertissement, rien ne change. Rejouable.
 -- INVERSE : supabase/rollback/20261224001700_ja_recht_zuerst_1224_inverse.sql
--- BANC : src/__tests__/c2-garde-ausfuehrung-ma-1219/garde-ausfuehrung-ma-pglite.test.js (⑤)
+-- BANC : src/__tests__/srv2-schnell2-1223/ja-recht-zuerst-1224.test.js
 -- =============================================================================
 do $do$
 declare v_md text;
@@ -17,6 +17,7 @@ begin
   if to_regprocedure('public.zwilling_auftrag_ja(uuid)') is null then raise notice '1224001700 : zwilling_auftrag_ja fehlt, nichts zu tun'; return; end if;
   v_md := md5(replace(pg_get_functiondef('public.zwilling_auftrag_ja(uuid)'::regprocedure), E'\r', ''));
   if v_md = 'f347b568782debe08fbfa37f3052fc8a' then return; end if;
+  if v_md = '81d2b0388eddf163d1f5e424af67fcfe' then raise notice '1224001700 : zwilling_auftrag_ja ohne die Prüfung des Ja (neue Basis), nichts zu tun'; return; end if;
   if v_md <> '3808ff47dd60eac9e4b0140862971af0' then raise warning '1224001700 : zwilling_auftrag_ja ist nicht die erwartete (%), sie bleibt, wie sie ist', v_md; return; end if;
   execute $neu$CREATE OR REPLACE FUNCTION public.zwilling_auftrag_ja(p_id uuid)
  RETURNS jsonb
