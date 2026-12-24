@@ -523,6 +523,13 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
+  // paie-textes (24.12) : une règle de Zuschlag ne change pas un mois clos (modules/lohn/zuschlagMonatSchutz.js)
+  Object.freeze([" import { useZuschlagMonatSchutz, regelSpurWartet } from \"../modules/lohn/zuschlagMonatSchutz.js\";", ""]),
+  Object.freeze(["const regelSchutz=useZuschlagMonatSchutz({sd,setStammdaten,toast});", ""]),
+  Object.freeze(["if(regelSpurWartet(aktion,()=>journal(aktion,ref,vorher,nachher)))return;", ""]),
+  Object.freeze(["    regelSchutz.schreiben({...sd,zuschlaege:{...Z,regeln}});};", "    setStammdaten({...sd,zuschlaege:{...Z,regeln}});};"]),
+  Object.freeze(["    regelSchutz.schreiben(mitLnMarkeNachLoeschen({", "    setStammdaten(mitLnMarkeNachLoeschen({"]),
+  Object.freeze(["<tbody key={regelSchutz.runde}>", "<tbody>"]),
   // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
   Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
   Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
