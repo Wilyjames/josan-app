@@ -42,12 +42,14 @@ src/modules/abwesenheit/repository.js
 src/modules/abwesenheit/resturlaub.js
 src/modules/abwesenheit/rueckzugGlocke.js
 src/modules/abwesenheit/sucheQuellen.js
+src/modules/abwesenheit/trittAn1224.js
 src/modules/abwesenheit/urlaubFeiertageQuelle.js
 src/modules/abwesenheit/urlaubGenehmigung.js
 src/modules/abwesenheit/urlaubNachholen1224.js
 src/modules/abwesenheit/useAbwesenheitsPruefer.js
 src/modules/abwesenheit/useBerlinTag.js
 src/modules/abwesenheit/useIstFuerUrlaub.js
+src/modules/abwesenheit/usePersonenLage1224.js
 src/modules/abwesenheit/useUrlaubVorschau.js
 src/modules/abwesenheit/vorschussTag.js
 src/modules/abwesenheit/wirkung.js
@@ -200,6 +202,7 @@ src/modules/durchfuehrung/differenz.js
 src/modules/durchfuehrung/hooks.js
 src/modules/durchfuehrung/kontrolle.js
 src/modules/durchfuehrung/krankBestaetigt1224.js
+src/modules/durchfuehrung/krankMonatZu1224.js
 src/modules/durchfuehrung/krankTag1224.js
 src/modules/durchfuehrung/krankZurueck.js
 src/modules/durchfuehrung/lageZuerst.js
