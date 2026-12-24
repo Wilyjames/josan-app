@@ -58,7 +58,7 @@ async function monatGeschlossen(datum, { hintergrund = false } = {}) {   // H3 (
   return (frischGelesen(ABSCHLUSS_KEY) && !leseFehlerFuer(ABSCHLUSS_KEY)) ? false : hintergrund && "unlesbar";   // H3 · audit prod 06.11.2026 : `sGet` ne jette pas — un Monatsabschluss lu en échec (repli `{}`) n'est pas « ouvert » pour aktualitaetPruefen et stornoKaskade, qui écrivent sans personne devant ; les GESTES gardent « inconnu = ouvert » (la porte du serveur peut encore refuser). Même motif que H1.3 du hotfix.
 }
 
-async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   // H3 · tour 2 : la cascade de la Durchführung (fahrerAusgefallen / fahrerZurueck) écrit sans personne devant
+export async function monatSperrePruefen(datum, was, { hintergrund = false } = {}) {   // H3 · tour 2 : la cascade de la Durchführung (fahrerAusgefallen / fahrerZurueck) écrit sans personne devant
   const m = String(datum || "").slice(0, 7);
   const geschlossen = await monatGeschlossen(datum, { hintergrund });
   if (geschlossen)
@@ -336,7 +336,7 @@ const _roh = {
   /** La corbeille — lecture pure, le plus récent d'abord. */
   async papierkorb() {
     const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
-    return (Array.isArray(korb) ? korb : [])
+    return (Array.isArray(korb) ? korb.filter((x) => x && x.art !== "vorschlag") : [])   // les Vorschläge retirés : vorschlagKorb1224.js
       .slice().sort((a, b) => String(b.deletedAt || "").localeCompare(String(a.deletedAt || "")));
   },
 
@@ -358,7 +358,7 @@ const _roh = {
     // un acte : il se motive, comme le retrait qui l'a mise là.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     const korb = await sGet(FAHRG_PAPIERKORB_KEY, []);
-    const weg = (Array.isArray(korb) ? korb : []).find((x) => x && x.id === id);
+    const weg = (Array.isArray(korb) ? korb : []).find((x) => x && x.id === id && x.art !== "vorschlag");
     if (!weg) throw new Error("Diese Fahrt ist nicht im Papierkorb.");
     const alt = await _roh.liste();
     if (alt.some((x) => x.id === id)) throw new Error("Diese Fahrt existiert schon wieder.");
@@ -671,7 +671,7 @@ async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohne
 //  vorschlaegeStand(wert) = der jüngste von `stand` und allen `staende`.
 // ------------------------------------------------------------
 export const vorschlagBereich = (datum, baustelle) => `${datum || ""}|${slugig(baustelle)}`;
-function vorschlagWert(roh, vorschlaege, bereich) {
+export function vorschlagWert(roh, vorschlaege, bereich) {
   const staende = roh.staende && typeof roh.staende === "object" && !Array.isArray(roh.staende) ? roh.staende : {};
   return { ...roh, vorschlaege, staende: { ...staende, [bereich]: new Date().toISOString() } };
 }

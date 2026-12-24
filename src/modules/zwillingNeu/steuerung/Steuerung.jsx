@@ -8,6 +8,7 @@
 //  une ligne avec son petit signal ; chaque Bereich est une ligne fine de cinq arrêts, le point d'or est là où le Zwilling a le droit d'aller ; ouverte, la même ligne devient le réglage.
 //  Ordre du Chef (24.12., 00:09) : les accès suivent le profil (fuerWen.js) : ses Bereiche, ses Abläufe ; la direction voit tout.
 // ============================================================
+import WilyZeile from "../wily/WilyZeile.jsx";   // JUMEAU-2 (24.12.2026) : Wily dans la Zwilling-Steuerung
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Zn } from "../kern/Karten.jsx";
@@ -246,6 +247,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
         <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
       </div></details>
       {onMehr ? <Knopf art="text" data-geste="zst-mehr" aria-expanded={mehrAuf == null ? undefined : mehrAuf} onClick={onMehr}>{tt(mehrAuf ? "Weitere Einstellungen schließen" : "Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
+      <WilyZeile seite="steuerung" />
     </Zn>
   );
 }

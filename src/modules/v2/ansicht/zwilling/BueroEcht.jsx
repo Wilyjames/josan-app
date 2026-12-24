@@ -49,7 +49,7 @@ export function BueroMit1224({ mit = null }) {
   return <p className="v2e-leise" data-mit-person-satz="">{tt(mit.length === 1 ? "Dieselbe Person hat noch ein Konto, es fehlt mit" : `Dieselbe Person hat noch ${mit.length} Konten, sie fehlen mit`)}: <b>{mit.map((k) => k.name).join(", ")}</b></p>;
 }
 
-export function BueroEcht({ porten = null }) {
+export function BueroEcht({ porten = null, Ansicht = null }) {
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
   const [weg, setWeg] = useState([]);
@@ -67,6 +67,8 @@ export function BueroEcht({ porten = null }) {
     {!audit && kont ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-nochmal" onClick={nochmal}>{tt("Erneut lesen")}</button></div> : null}</div>;
   const konten = bueroKonten(antwort);
   const b = bueroBild(antwort, weg);
+  if (typeof Ansicht === "function") return <Ansicht konten={konten} bild={b} weg={weg} setWeg={setWeg} um={um} erneut={audit || kont ? nochmal : null} profilName={profilName} fristText={fristText}
+    fuss={kont ? <><BueroUnterschied u={paar.alt ? bueroUnterschied(paar.alt, paar.neu, weg) : null} /><Fachleute id="buero" schluessel={zwillingSchluessel()} gelesen={um} objekte={bueroObjekte(antwort)} /></> : null} />;   // zwilling:buero_frage_1224
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.buero">
       <h3>{tt("Wer fehlt im Büro?")}</h3>
