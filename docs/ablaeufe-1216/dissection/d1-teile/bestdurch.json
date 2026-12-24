@@ -562,10 +562,10 @@
       "id": "bestaetigung.planungsfallErledigen",
       "titre_de": "Planungs-Fall als entschieden markieren",
       "appels": [
-        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
-        "src/modules/bestaetigung/repository.js:963"
+        "src/modules/bestaetigung/repository.js:963",
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520"
       ],
       "ecrit": [
         {
@@ -595,7 +595,7 @@
           "devrait": false
         }
       ],
-      "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change)."
+      "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change). « Alle n als entschieden markieren » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520) : le même geste, Fall par Fall, pour une absence de plusieurs jours."
     },
     {
       "id": "bestaetigung.abwesenheitAbgleichen",

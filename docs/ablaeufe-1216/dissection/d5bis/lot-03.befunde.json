@@ -890,7 +890,7 @@
    "id": "S5.eskalation.geschuetzt",
    "art": "eskalation_geschuetzt",
    "deckel": 3,
-   "beleg": "src/modules/planspiel1215/lesen/regelkreis.js:294",
+   "beleg": "src/modules/planspiel1215/lesen/regelkreis.js:293",
    "text_de": "Auf geschuetzten Schritten (Lohn, Geld, Kunde, nicht frei) sind die Eskalationsstufen Vertretung und GF zu.",
    "als_regler_de": "Schalter je Schutzart, welche Paliers offen sind; Standard: nur Erinnerung und Leitung."
   },

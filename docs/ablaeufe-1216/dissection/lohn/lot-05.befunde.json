@@ -1617,7 +1617,7 @@
    "id": "S-lohnkosten-geste",
    "art": "garde_geste",
    "deckel": 4,
-   "beleg": "src/modules/statistik/lohnkosten.js:185",
+   "beleg": "src/modules/statistik/lohnkosten.js:182",
    "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:265).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
@@ -1839,7 +1839,7 @@
  ],
  "zweifel": [
   "sammelFreigeben (src/modules/lohn/sammelfreigabe.js:195) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:627) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen.",
-  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:104 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
+  "assistenten.js:388 sagt ‚NON BRANCHÉ‘ für lohnPruefKonstate, aber PruefassistentPanel.jsx:101 ruft useLohnPruefMelden – der Kommentar ist veraltet; der Sinn ist verdrahtet (unter zwilling:lohn_pruefung_1213).",
   "Die Zwilling-Meldung der Lohnprüfung entsteht nur, wenn jemand den Prüfassistent-Schirm öffnet; ohne Schirm keine Erkennung.",
   "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:102, urlaubKuerzungRepository.js:51).",
   "konfigSetzen ändert geldwirksame Regeln (Ausfall-Zuschläge, nur bestätigt) ohne Glocke, VMA und Konditionen mit Glocke an chefin/lohn.",

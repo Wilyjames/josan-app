@@ -8094,8 +8094,7 @@
      "cible": "state:dokumentregister_zeiger (Zeiger herkunft vorschlag, bestaetigt false)"
     }
    ],
-   "ecran": "aucun écran (suite de la Nachführung)",
-   "ecrans_weitere": ["src/modules/datencenter/components/DatencenterSituationen.jsx:98"],
+   "ecran": "suite de la Nachführung, sans écran ; la même recherche à la main : src/modules/datencenter/components/DatencenterSituationen.jsx:98",
    "declencheur": "geste:datencenter.registerNachfuehren (dokumente.neu > 0)",
    "profil": "kraftstoff",
    "droit": "porte torWache(\"dateien\") src/modules/datencenter/registerRepository.js:559 ; src/lib/roles.js:1339 ; serveur supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:418",
@@ -15816,7 +15815,7 @@
      "cible": "state:monatsabschluss[<monat>] (status geschlossen, schnappschuss, verlauf)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
    "bouton": "🔒 Monat schließen / 🔒 Trotzdem schließen",
    "declencheur": "clic",
    "suivants": [
@@ -15865,7 +15864,7 @@
      "cible": "dokumentationRepository.monatArchivieren (state:dokumentationen)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256 (en fond, après la clôture)",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253 (en fond, après la clôture)",
    "bouton": null,
    "declencheur": "geste:abschluss.monatSchliessen",
    "suivants": [],
@@ -15911,7 +15910,7 @@
      "cible": "monatOeffnenSicherung (point de restauration lib/backup.js)"
     }
    ],
-   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+   "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
    "bouton": "Monat wieder öffnen → Öffnen",
    "declencheur": "clic",
    "suivants": [
@@ -22502,7 +22501,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:57",
+      "daten": "fil ouvert, brouillon src/modules/chat/components/MaChatSchichten.jsx:405, Anforderungen ouvertes src/modules/chat/maKanaele/MaTodoKarten.jsx:55",
       "schwelle": "seulement des messages préparés (Vorlage « Bitte abholen », réponse type) ; jamais d'envoi sans texte de l'homme",
       "sichtbar": "le brouillon prérempli dans la saisie",
       "zurueck": "src/modules/chat/components/MaChatSchichten.jsx:485 (retrait 30 min avec motif)"
@@ -34126,13 +34125,13 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     },
     {
      "geste": "abschluss.monatsbuecherArchivieren",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "auto": "automatisch",
      "auto_beleg": "src/modules/abschluss/repository.js:290 (monatsBuecher appelé par schliessen, sans geste humain)",
      "stufen": {
@@ -34226,7 +34225,7 @@
     {
      "geste": "abschluss.monatOeffnen",
      "profil": "lohn",
-     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:256",
+     "ecran": "MonatsAbschluss (panneau du Lohn-Monat, vue lohnauto) src/modules/abschluss/components/MonatsAbschluss.jsx:253",
      "auto": "Lohn — à disséquer après décision de la Chefin"
     }
    ],
@@ -35432,7 +35431,7 @@
     "src/modules/notifications/repository.js:463",
     "src/modules/notifications/repository.js:2525"
    ],
-   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé. 23.12 (A5) : l.2525, l'envoi groupé du miroir (spiegelSammler), même porte.",
+   "note": "Porte d'écriture commune de toutes les cloches de l'app (appelée par les autres modules) : sSet state:notifv2, rpc glocke_senden, miroir Edge notify ; statusVergessen(Alle) efface le statut d'un avis remplacé.",
    "lot": "notifications"
   },
   {
@@ -35445,7 +35444,7 @@
     "src/modules/notifications/repository.js:2509",
     "src/modules/notifications/repository.js:2526"
    ],
-   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf. 23.12 (A5) : l.2526, l'envoi groupé du miroir (spiegelSammler), même porte.",
+   "note": "Retrait d'avis : kv (bleibt), rpc glocke_zurueckziehen, retrait du push par Edge notify. Appelée par aufraeumen, relais, schichtGlockenErledigen, mitarbeiterEntfernt, raeumeAuf.",
    "lot": "notifications"
   },
   {
@@ -36773,7 +36772,7 @@
    "lot": "verwaltungA"
   },
   {
-   "ort": "src/modules/verwaltung/components/KundenStammdaten.jsx:179",
+   "ort": "src/modules/verwaltung/components/KundenStammdaten.jsx:180",
    "quoi": "Le motif du refus nomme le droit « Verwaltung » alors que la garde est sonder.betriebsregeln (master, chefin, teamleiter).",
    "lot": "verwaltungA"
   },
@@ -50832,10 +50831,10 @@
   }
  ],
  "zaehlung": {
-  "fichiers": 739,
-  "lignes": 124526,
+  "fichiers": 744,
+  "lignes": 124541,
   "paie_exclue": 7,
-  "inventaire_grep": 934,
+  "inventaire_grep": 935,
   "gestes": 401,
   "ablaeufe": 172,
   "pas": 359,
@@ -50869,16 +50868,16 @@
    "statistikA": 1,
    "statistikB": 1,
    "notifications": 14,
-   "chat": 2,
+   "chat": 4,
    "zeitbefund": 0,
    "datencenter": 7,
-   "dateien": 2,
+   "dateien": 3,
    "antraege": 16,
    "smartAudit": 3,
    "assistent": 18,
    "todoVerlauf": 3,
-   "stammGemeinsam": 12,
-   "schale": 5
+   "stammGemeinsam": 14,
+   "schale": 8
   }
  },
  "lecture": {

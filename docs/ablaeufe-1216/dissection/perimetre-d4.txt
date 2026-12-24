@@ -152,6 +152,7 @@ src/modules/chat/components/MitgliedPastille.jsx
 src/modules/chat/components/Reaktionen.jsx
 src/modules/chat/components/TeamGruppen.jsx
 src/modules/chat/components/WaEmoji.jsx
+src/modules/chat/components/WartendeBlasen.jsx
 src/modules/chat/components/mitgliedPastille.js
 src/modules/chat/eigeneVorab.js
 src/modules/chat/einreichen.js
@@ -168,6 +169,7 @@ src/modules/chat/gruppeSeit.js
 src/modules/chat/gruppen.js
 src/modules/chat/hooks.js
 src/modules/chat/index.js
+src/modules/chat/kanalWarten.js
 src/modules/chat/logic.js
 src/modules/chat/maKanaele/MaTeamKanaele.jsx
 src/modules/chat/maKanaele/MaTodoKarten.jsx
@@ -208,6 +210,7 @@ src/modules/cockpitMetier/schalter.js
 src/modules/dateien/SpeicherView.jsx
 src/modules/dateien/components/BaustellenPostfach.jsx
 src/modules/dateien/components/DokumentAnsicht.jsx
+src/modules/dateien/einfacheAnsicht.jsx
 src/modules/dateien/hooks.js
 src/modules/dateien/index.js
 src/modules/dateien/logic.js
@@ -396,6 +399,8 @@ src/modules/phasec/planVeraltetSicht.js
 src/modules/postfachDomaenen/DomaenenPostfach.jsx
 src/modules/postfachDomaenen/logik.js
 src/modules/postfachDomaenen/quellen.js
+src/modules/pwa/AppInstallieren.jsx
+src/modules/pwa/appInstallieren.js
 src/modules/pwa/bfcachePruefung.js
 src/modules/pwa/neue-version.js
 src/modules/pwa/neueVersion.js

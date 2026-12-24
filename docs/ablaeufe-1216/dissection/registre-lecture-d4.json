@@ -841,21 +841,21 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 281,
+   "lignes": 283,
    "tranches": [
     [
      1,
-     110,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures."
-    ],
-    [
      111,
-     224,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition)."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     225,
-     281,
+     112,
+     226,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     227,
+     283,
      "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
     ]
    ]
@@ -1516,7 +1516,7 @@
     [
      2009,
      2288,
-     "urlaubSpeichern : part du compte existant, passage d'année (jahresUebergang, P1 P37), écriture en DIFFÉRENCE saisie−basis, jeton d'opération (urlaub:op_id_einmal), zielErreicht anti double-clic, sSet l.2119, Verlauf urlaubkonto_korrigiert + urlaub_jahreswechsel. urlaubJahrUebernehmen (bascule d'année sans formulaire, sSet l.2154). urlaubVerbuchen (congé approuvé : idempotent par antragId et par jour, nature non anrechenbar inscrite à 0 l.2203, fériés exclus, demi-journée 0,5, coupe au 31.12 → genommenJahre, unité figée, sSet l.2239, Verlauf urlaub_verbucht). einsatzFreigabeAnfordern : sSet urlaubFreigaben offen l.2276. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "urlaubSpeichern : part du compte existant, passage d'année (jahresUebergang, P1 P37), écriture en DIFFÉRENCE saisie−basis, jeton d'opération (urlaub:op_id_einmal), zielErreicht anti double-clic, sSet l.2119, Verlauf urlaubkonto_korrigiert + urlaub_jahreswechsel. urlaubJahrUebernehmen (bascule d'année sans formulaire, sSet l.2154). urlaubVerbuchen (congé approuvé : idempotent par antragId et par jour, nature non anrechenbar inscrite à 0 l.2203, fériés exclus, demi-journée 0,5, coupe au 31.12 → genommenJahre, unité figée, sSet l.2239, Verlauf urlaub_verbucht). einsatzFreigabeAnfordern : sSet urlaubFreigaben offen l.2276. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2289,
@@ -2636,16 +2636,16 @@
    ]
   },
   "src/modules/notifications/maMeldung.js": {
-   "lignes": 208,
+   "lignes": 209,
    "tranches": [
     [
      1,
-     110,
-     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse."
+     111,
+     "Cloches des Meldungen MA (notfall kritisch avec anSakra, problem wichtig, absage wichtig, l.42-46) ; maMeldungEmpfaenger = profils qui ont schreiben.plan (schreibRollen('plan'), l.50-52) ; maMeldungNotifs fabrique une cloche par adresse dispo:<rolle> (+ ma:<sakraId> pour le Notfall) avec id ma-meldung:<msgId>:<an> ; mitFrist borne une promesse. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     111,
-     208,
+     112,
+     209,
      "sakraHinweisNotifs (« Sakra nicht eindeutig / ohne App-Konto — bitte direkt anrufen ») ; sakraNachsenden cherche le Sakra avec délai 8 s puis repo.sendeAlle(liste) l.171 ou Hinweis l.161 ; maMeldungSenden envoie d'abord les cloches à l'Einsatzleitung repo.sendeAlle l.206 sans attendre la recherche. Écritures via notificationsRepository.sendeAlle (RPC glocke_senden), appelées depuis le geste MA (absentes du grep : repo.sendeAlle)."
     ]
    ]
@@ -3006,7 +3006,7 @@
     [
      2441,
      2740,
-     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Miroir push : istPushAdresse (konto: non routé par l'Edge notify, commentaire l.2441-2451), pushKetteEingerichtet, pushSpiegeln (FRISCH.delete l.2502), pushRueckzug functions.invoke notify zurueckziehen (l.2517), spiegleNotifTabelle invoke notify (l.2540). zuweisungIstNeuAufDerZelle s'appuie sur maByName de lib/lohn.js (paie, non lu). Solde n°199 (bestaetigung:gehalten_glocke_erledigt_1121) : soldeSchreiben localStorage (l.2632/2633), soldeMerken l.2641, schichtSoldeNachholen l.2644-2648. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2741,
@@ -3191,22 +3191,22 @@
    ]
   },
   "src/modules/chat/components/AlleMitarbeiterKanal.jsx": {
-   "lignes": 227,
+   "lignes": 231,
    "tranches": [
     [
      1,
-     85,
-     "Fil « Alle Mitarbeiter » (MA et Dispo, même composant) : lit team_alle_lesen par teamServer, le profil du groupe (alleProfilRepository.lesen) et les noms complets ; uebernehmen pose MON « gelesen » par server.alleGelesen (l.65) sauf nurLesen ; relecture 30 s par useWiederLesen (delta p_seit)."
-    ],
-    [
      86,
-     138,
-     "senden (l.86-105) : garde darfSchreiben (membre et pas nurLesen), texte 1–2000, id de rédaction entwurfFuer, citation → alleZitatSenden, sinon alleSenden via alleSendenSchritt (team_alle_senden) ; anniversaire : gratulieren (l.123-130) envoie un vœu à id glueckwunschId (un par collègue/jour) ou, sous chat:glueckwunsch_selbst_1119, gebSchreiben (l.117-122/124) préremplit seulement la saisie sans rien envoyer ; zurueckziehen (l.134-138) retire SON message (team_alle_zurueckziehen). Aucune diffusion à chaque salarié."
+     "Fil « Alle Mitarbeiter » (MA et Dispo, même composant) : lit team_alle_lesen par teamServer, le profil du groupe (alleProfilRepository.lesen) et les noms complets ; uebernehmen pose MON « gelesen » par server.alleGelesen (l.65) sauf nurLesen ; relecture 30 s par useWiederLesen (delta p_seit). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     139,
-     227,
-     "Rendu : bulles palette/classique, bouton « zurückziehen » sur ses messages (l.155, l.213), « ↩ Antworten » (citation), état « Zurzeit nicht abrufbar » si non membre, barre « Nur lesen » sinon saisie + « Senden » (l.199, l.223). Aucun bouton de retrait par la direction ici (alleEntfernen non monté dans ce composant)."
+     87,
+     141,
+     "senden (l.86-105) : garde darfSchreiben (membre et pas nurLesen), texte 1–2000, id de rédaction entwurfFuer, citation → alleZitatSenden, sinon alleSenden via alleSendenSchritt (team_alle_senden) ; anniversaire : gratulieren (l.123-130) envoie un vœu à id glueckwunschId (un par collègue/jour) ou, sous chat:glueckwunsch_selbst_1119, gebSchreiben (l.117-122/124) préremplit seulement la saisie sans rien envoyer ; zurueckziehen (l.134-138) retire SON message (team_alle_zurueckziehen). Aucune diffusion à chaque salarié. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     142,
+     231,
+     "Rendu : bulles palette/classique, bouton « zurückziehen » sur ses messages (l.155, l.213), « ↩ Antworten » (citation), état « Zurzeit nicht abrufbar » si non membre, barre « Nur lesen » sinon saisie + « Senden » (l.199, l.223). Aucun bouton de retrait par la direction ici (alleEntfernen non monté dans ce composant). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3756,7 +3756,7 @@
     [
      1,
      87,
-     "En-tête du dépôt chat (backends kv chat:konv:<id> et tables konversationen/nachrichten), imports (logEreignis du Verlauf, chatNachrichtNotifs, gardes de logic.js) ; CHAT_KONV_KEY, chatQK, CHAT_MAX=300 ; chatBackend (DEMO → kv, sinon backendFuer('chat')) ; invalidate des caches react-query ; schonGesendet (mémoire de rejeu par clé d'envoi)."
+     "En-tête du dépôt chat (backends kv chat:konv:<id> et tables konversationen/nachrichten), imports (logEreignis du Verlauf, chatNachrichtNotifs, gardes de logic.js) ; CHAT_KONV_KEY, chatQK, CHAT_MAX=300 ; chatBackend (DEMO → kv, sinon backendFuer('chat')) ; invalidate des caches react-query ; schonGesendet (mémoire de rejeu par clé d'envoi). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      88,
@@ -5786,17 +5786,17 @@
     [
      1,
      300,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      326,
-     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "En-tête : écran du document F4 (aperçu = même texte que le PDF), gestes tous câblés par l'HÔTE (onExport, onRueckgabe, onZustand, onNeueVersion, onArchivieren, onHerunterladen, onTeilen, onAppSenden, onUnterschreiben, onKorrigieren, onZurueckAnManager, onFreigeben, onKorrekturAnfordern, kundenDirekt) — l'écran n'écrit rien lui-même ; couleurs des dimensions DIM_FARBE. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      327,
      626,
-     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "États locaux, oubli d'état au changement de pièce (l.425), aperçu automatique de l'original via onAnsehen (lecture), calcul des zones signables, meineZone, dimensions/freigabe/umlauf lues de vertrauen.js, droits d'affichage : correction (l.587), retour au manager (l.611), libération (l.633) gardés par darfSchreiben passé par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      627,
@@ -5816,7 +5816,7 @@
     [
      991,
      1290,
-     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Rendu : barre de signature (l.1058), rangée des gestes conditionnés (darfSchreiben, darfSenden, darfArchivieren, sperre), synthèse LN (champs obligatoires, lignes sans fonction, Unterschreitung matériel — l.1245-1246 ne font que formater du texte), circulation (umlauf), demandes de correction, LnwBearbeiten → onKorrigieren (l.1326). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1291,
@@ -6391,26 +6391,26 @@
    ]
   },
   "src/modules/antraege/components/MaSonstigeAntraege.jsx": {
-   "lignes": 564,
+   "lignes": 570,
    "tranches": [
     [
      1,
-     138,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     144,
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     139,
-     350,
+     145,
+     356,
      "AntragBlock : formulaire Tausch (Schicht de N..N+2 via tauschSchichten, collègue du Baustellen-Personal, motif obligatoire) ou Vorschuss (montant) + document facultatif (anhangOderOhneNetz) ; stellen() (l.226) ÉCRIT via sa.antragStellen (l.244, id du brouillon stable = idempotence) ; refus du magasin affiché sous le bouton ; hors ligne : « wartet in der Schlange ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     351,
-     450,
+     357,
+     456,
      "Écran MaSonstigeAntraege : mes demandes, Tausch qui m'attendent (statut kollege) ; kollegeAntwort (l.386) — « nein » exige un motif (frage) — ÉCRIT via sa.tauschKollegeAntwort (l.412) ; tauschZurueckziehen (l.431) avec motif obligatoire ÉCRIT via sa.tauschZurueckziehen (l.442)."
     ],
     [
-     451,
-     564,
+     457,
+     570,
      "Rendu par ansicht : Check-in, « SCHICHT-TAUSCH BEANTRAGEN », « TAUSCH-ANFRAGEN AN MICH » (boutons « Ich tausche mit dir » / « Geht bei mir nicht » l.493-496, enveloppés par MaTauschZusage sous n3:q2_reste_1213), « VORSCHUSS BEANTRAGEN », liste « MEINE … » avec statut, coupe de Vorschuss lue (vorschussAbzugText), motif entfallen, et « ↩ Zurückziehen » d'un Tausch kollege/beantragt (l.549). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -6911,17 +6911,17 @@
    ]
   },
   "src/modules/audit/components/MaNkErklaerungen.jsx": {
-   "lignes": 92,
+   "lignes": 94,
    "tranches": [
     [
      1,
      50,
-     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Carte « Deine Erklärung ist gefragt » du Mitarbeiter : lit le registre (NK_QK), erklaerungenFuer(person {name, maId}) ; erreur de lecture → « nicht gelesen » (S093-4) au lieu du silence. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
-     92,
-     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     94,
+     "senden l.52-63 : ÉCRITURE nichtkonformitaetenRepository.erklaerungAbgeben (l.55) → state:nichtkonformitaeten (lib/audit/nichtkonformitaeten.js:981, garde domaine nichtkonformitaet_melden l.1136 + darfErklaerungAbgeben sur la personne de session) ; refus affiché ; invalidation NK_QK ; bouton « Erklärung senden » fermé si texte vide ou nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

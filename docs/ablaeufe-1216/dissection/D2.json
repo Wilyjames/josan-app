@@ -26,7 +26,7 @@
   "n_gestes": 242,
   "n_ablaeufe": 111,
   "n_techniques": 49,
-  "n_lectures": 151,
+  "n_lectures": 153,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -10306,9 +10306,6 @@
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
    },
-   "autres_lieux": [
-    "src/modules/projekte/nachtragGruppeGeste1223.js:11 (clé K11 : un groupe de Schichten en un seul Nachtrag ; la question dit la somme, le motif part dans le document ; même porte nachtragErfassen)"
-   ],
    "lot": "projekte1"
   },
   {
@@ -11409,7 +11406,7 @@
    "ereignis": {
     "art": "db",
     "was": "e-mail de retour reçue (ln_mail_eingang status vorschlag avec dok_id, ou zuordnen)",
-    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:81 (lecture) — eingang classé par l'edge",
+    "erkannt": "src/modules/projekte/lnVersand/lnVersandDaten.js:68 (lecture) — eingang classé par l'edge",
     "brancher": ""
    },
    "signal_aus": "badge LN « vollständig » ; PDF signé au document",
@@ -12628,87 +12625,6 @@
    "lot": "projekte2"
   },
   {
-   "id": "projekte.vertragsdatenSpeichern",
-   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
-   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-   "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
-   ],
-   "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
-   ],
-   "ecrit": [
-    {
-     "art": "tabelle",
-     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
-    }
-   ],
-   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
-   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
-   "declencheur": "clic",
-   "suivants": [],
-   "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:407 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
-   "peutAussi": [
-    "master",
-    "chefin"
-   ],
-   "signaux": [
-    {
-     "type": "text",
-     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
-     "quoi": "Gespeichert.",
-     "devrait": false
-    }
-   ],
-   "doutes": "",
-   "ereignis": {
-    "art": "eingabe",
-    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
-    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-    "brancher": ""
-   },
-   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
-   "auto": {
-    "klasse": "automatisierbar",
-    "regel": {
-     "akteur": "autopilot",
-     "liest": [
-      "public.projekt_auftrag (projets sans valeur)"
-     ],
-     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
-     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
-     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
-     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
-    }
-   },
-   "stufen": {
-    "1": {
-     "tut": "Aucun signal",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "2": {
-     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "3": {
-     "tut": "Exécuter le geste après un Ja",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "4": {
-     "tut": "Exclu : une clause du contrat se saisit à la main",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "5": {
-     "tut": "Apprendre les seuils des corrections mesurées",
-     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
-    },
-    "ref": "projekte",
-    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
-   },
-   "lot": "projekte2"
-  },
-  {
    "autres_lieux": [
     "src/modules/phasec/PhaseCSchirme.jsx:293"
    ],
@@ -12820,7 +12736,7 @@
    ],
    "ecran": "PhaseCSchirme (Checkliste) src/modules/phasec/PhaseCSchirme.jsx:520",
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1586 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
+   "droit": "src/lib/roles.js:1575 (checkliste_abzeichnen : master, chefin, statistiker, projektmanager, qm, einsatzleiter, material) ; src/modules/projekte/repository.js:210 ; serveur supabase/migrations/20261028030900_w4_checkliste_abzeichnen.sql:12",
    "peutAussi": [
     "master",
     "chefin",
@@ -12873,6 +12789,87 @@
     },
     "4": {
      "tut": "Exécuter seul dans les bornes, avec Einspruch",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   },
+   "lot": "projekte2"
+  },
+  {
+   "id": "projekte.vertragsdatenSpeichern",
+   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
+   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/vertragsdaten.js:91"
+   ],
+   "ecrit": [
+    {
+     "art": "tabelle",
+     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
+    }
+   ],
+   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
+   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "text",
+     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
+     "quoi": "Gespeichert.",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
+    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+    "brancher": ""
+   },
+   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "public.projekt_auftrag (projets sans valeur)"
+     ],
+     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
+     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
+     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
+     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exclu : une clause du contrat se saisit à la main",
      "pfad": "Regler ohne Wirkung (nicht gelesen)"
     },
     "5": {
@@ -17967,7 +17964,7 @@
    "ereignis": {
     "art": "db",
     "was": "un fait de la file des décisions concerne une fonction portée cette KW",
-    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:108 (entscheidungenFuer à l'affichage seulement)"
+    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:104 (entscheidungenFuer à l'affichage seulement)"
    },
    "signal_aus": "tâche dans la TodoEcke",
    "auto": {
@@ -25883,6 +25880,13 @@
   },
   {
    "appels": [
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
+   ],
+   "raison": "rechnregMitZahlungLesen : la Zuordnung relue pour la même règle sans React (Dossiers) ; illisible : le registre tel quel",
+   "lot": "ln1"
+  },
+  {
+   "appels": [
     "src/modules/ln/hooks.js:52",
     "src/modules/ln/hooks.js:61"
    ],
@@ -25998,8 +26002,7 @@
   },
   {
    "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:31",
-    "src/modules/ln/useRechnregEineQuelle1213.js:38"
+    "src/modules/ln/useRechnregEineQuelle1213.js:31"
    ],
    "raison": "rechnungRepository.list() : lecture du sidecar de Zuordnung (paiements).",
    "lot": "ln3"
@@ -26032,13 +26035,6 @@
    ],
    "raison": "abschlussRepository.istGeschlossen(mois) : lecture du verrou de mois clos.",
    "lot": "notation1"
-  },
-  {
-   "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
-   ],
-   "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)",
-   "lot": "projekte1"
   },
   {
    "appels": [
@@ -26112,6 +26108,13 @@
     "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)",
+   "lot": "projekte1"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier",
    "lot": "projekte1"
   },
   {
@@ -26870,6 +26873,13 @@
     "src/modules/tagesbericht/zwillingSignalSchwelle.js:49"
    ],
    "raison": "netz_signal_schwellen_lesen : lecture",
+   "lot": "tagesbericht4"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/anlassName.js:40"
+   ],
+   "raison": "projekteRepository.liste : la liste des projets sous les droits du compte, pour nommer l'Anlass d'un Ablauf ; lecture, aucune écriture",
    "lot": "tagesbericht4"
   }
  ],

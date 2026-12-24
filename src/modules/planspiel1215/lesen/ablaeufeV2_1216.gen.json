@@ -899,7 +899,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:313)",
+       "typ": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:314)",
        "an": [],
        "beleg": "src/legacy/App.jsx:5990"
       },
@@ -907,7 +907,7 @@
        "art": "verlauf",
        "typ": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat",
        "an": [],
-       "beleg": "src/lib/assistent/auftragLauf.js:255"
+       "beleg": "src/lib/assistent/auftragLauf.js:256"
       }
      ],
      "quelle": "D1"
@@ -936,7 +936,7 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:143)",
+       "typ": "schicht-entfernt:… au Mitarbeiter (src/lib/assistent/planZurueck.js:144)",
        "an": [],
        "beleg": "src/legacy/App.jsx:5995"
       }
@@ -1366,13 +1366,13 @@
        "art": "nachricht",
        "typ": "Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:896"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:904"
       },
       {
        "art": "cloche",
        "typ": "cloche schicht_zuweisung « N Schichten, bitte bestätigen » (un avis par maId, zuweisungAvise planStille.js:68), en lot",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:951"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:959"
       },
       {
        "art": "cloche",
@@ -1396,7 +1396,7 @@
        "art": "verlauf",
        "typ": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_ab…",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71"
+       "beleg": "src/modules/einsatzsteuerung/nachweisSperre1213.js:86"
       },
       {
        "art": "verlauf",
@@ -3007,13 +3007,13 @@
        "art": "notification",
        "typ": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1076"
+       "beleg": "src/modules/bestaetigung/repository.js:1078"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1058"
+       "beleg": "src/modules/bestaetigung/repository.js:1060"
       }
      ],
      "quelle": "D1"
@@ -3410,7 +3410,7 @@
        "art": "nachricht",
        "typ": "Plan-Nachricht par Mitarbeiter (setMsgs)",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/planSenden.js:896"
+       "beleg": "src/modules/einsatzsteuerung/planSenden.js:904"
       },
       {
        "art": "notification",
@@ -3583,7 +3583,7 @@
        "art": "nachricht",
        "typ": "message + cloche antrag_entschieden au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:317"
+       "beleg": "src/modules/abwesenheit/wirkung.js:327"
       },
       {
        "art": "notification",
@@ -3646,7 +3646,7 @@
        "art": "nachricht",
        "typ": "message au Mitarbeiter (statut)",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:317"
+       "beleg": "src/modules/abwesenheit/wirkung.js:327"
       }
      ],
      "quelle": "D1"
@@ -3684,7 +3684,7 @@
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:317"
+       "beleg": "src/modules/abwesenheit/wirkung.js:327"
       },
       {
        "art": "notification",
@@ -3774,7 +3774,7 @@
        "art": "nachricht",
        "typ": "Nachricht an den Mitarbeiter mit der Begründung",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:317"
+       "beleg": "src/modules/abwesenheit/wirkung.js:327"
       },
       {
        "art": "notification",
@@ -3878,7 +3878,7 @@
        "art": "nachricht",
        "typ": "message + cloche au Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/abwesenheit/wirkung.js:317"
+       "beleg": "src/modules/abwesenheit/wirkung.js:327"
       }
      ],
      "quelle": "D1"
@@ -4163,13 +4163,13 @@
        "art": "verlauf",
        "typ": "ln_akzeptanz_zurueckgenommen",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:401"
+       "beleg": "src/modules/ln/managementRepository.js:403"
       },
       {
        "art": "notification",
        "typ": "ln_akzeptanz_zurueck → ma:<id>",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:408"
+       "beleg": "src/modules/ln/managementRepository.js:410"
       }
      ],
      "quelle": "D1"
@@ -4492,7 +4492,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_zugeordnet",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1213"
+       "beleg": "src/modules/ln/managementRepository.js:1215"
       }
      ],
      "quelle": "D1"
@@ -4524,7 +4524,7 @@
        "art": "verlauf",
        "typ": "tankbeleg_aufgehoben + grund",
        "an": [],
-       "beleg": "src/modules/ln/managementRepository.js:1265"
+       "beleg": "src/modules/ln/managementRepository.js:1267"
       }
      ],
      "quelle": "D1"
@@ -5008,13 +5008,13 @@
        "art": "cloche",
        "typ": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin, dispo:projektmanager",
        "an": [],
-       "beleg": "src/modules/ln/rechnungRepository.js:66"
+       "beleg": "src/modules/ln/rechnungRepository.js:70"
       },
       {
        "art": "verlauf",
        "typ": "logEreignis rechnung_zuordnung (bestaetigen) / aufgehoben",
        "an": [],
-       "beleg": "src/modules/ln/rechnungRepository.js:224"
+       "beleg": "src/modules/ln/rechnungRepository.js:228"
       }
      ],
      "quelle": "D1"
@@ -5044,7 +5044,7 @@
        "art": "cloche",
        "typ": "Rechnung zugeordnet an chefin/projektmanager, une par Kasten",
        "an": [],
-       "beleg": "src/modules/ln/rechnungRepository.js:66"
+       "beleg": "src/modules/ln/rechnungRepository.js:70"
       }
      ],
      "quelle": "D1"
@@ -6896,7 +6896,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6919,7 +6919,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.vorschlagZuruecknehmen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:253",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -6942,8 +6942,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.assistentVorschlagUebernehmen",
-     "geste": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221",
-     "schirm": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130",
+     "geste": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:223",
+     "schirm": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -6965,8 +6965,8 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kandidatEinplanen",
-     "geste": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468",
-     "schirm": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130",
+     "geste": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:476",
+     "schirm": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
       "art": "klick"
@@ -6997,7 +6997,7 @@
      "gesteId": "einsatzsteuerung.kontingentFreigeben",
      "geste": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:79",
      "schirm": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32",
-     "rechtZeile": "src/lib/rechteKatalog.js:240",
+     "rechtZeile": "src/lib/rechteKatalog.js:241",
      "ausloeser": {
       "art": "klick"
      },
@@ -7027,7 +7027,7 @@
      "gesteId": "einsatzsteuerung.kontingentFreigabeZuruecknehmen",
      "geste": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:77",
      "schirm": "src/modules/einsatzsteuerung/components/KontingentPanel.jsx:32",
-     "rechtZeile": "src/lib/rechteKatalog.js:240",
+     "rechtZeile": "src/lib/rechteKatalog.js:241",
      "ausloeser": {
       "art": "klick"
      },
@@ -7729,7 +7729,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.strategieWaehlen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11346",
      "ausloeser": {
@@ -7791,7 +7791,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.relaisSchicken",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/legacy/App.jsx:11349",
      "ausloeser": {
@@ -7802,7 +7802,7 @@
        "art": "cloche",
        "typ": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
        "an": [],
-       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+       "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342"
       }
      ],
      "quelle": "D1"
@@ -8012,7 +8012,7 @@
        "art": "cloche",
        "typ": "nachtrag_eingereicht à la GF",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:728"
+       "beleg": "src/modules/projekte/repository.js:732"
       }
      ],
      "quelle": "D1"
@@ -8053,7 +8053,7 @@
        "art": "cloche",
        "typ": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:732"
+       "beleg": "src/modules/projekte/repository.js:736"
       }
      ],
      "quelle": "D1"
@@ -10345,8 +10345,8 @@
       "qm"
      ],
      "gesteId": "dispoteam.maFadenGelesen",
-     "geste": "src/modules/dispoteam/komm/MaFaden.jsx:29",
-     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:21",
+     "geste": "src/modules/dispoteam/komm/MaFaden.jsx:30",
+     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:22",
      "rechtZeile": "src/lib/roles.js:1028",
      "ausloeser": {
       "art": "laden"
@@ -10380,8 +10380,8 @@
       "qm"
      ],
      "gesteId": "dispoteam.maNachrichtSenden",
-     "geste": "src/modules/dispoteam/komm/MaFaden.jsx:40",
-     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:21",
+     "geste": "src/modules/dispoteam/komm/MaFaden.jsx:41",
+     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:22",
      "rechtZeile": "src/lib/roles.js:1028",
      "ausloeser": {
       "art": "klick"
@@ -10391,7 +10391,7 @@
        "art": "cloche",
        "typ": "mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
        "an": [],
-       "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:43"
+       "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:44"
       }
      ],
      "quelle": "D1"
@@ -12726,7 +12726,7 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "Deadline 24 Std. nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
+     "frist_beleg": "Deadline 24 Std. nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:115)",
      "meldet": [
       {
        "art": "nachricht",
@@ -12998,7 +12998,7 @@
      ],
      "gesteId": "bestaetigung.ablehnungKorrigieren",
      "geste": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:63",
-     "schirm": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:63",
+     "schirm": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34",
      "rechtZeile": "src/lib/roles.js:1101",
      "ausloeser": {
       "art": "klick"
@@ -13058,25 +13058,25 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
-     "geste": "src/modules/bestaetigung/repository.js:1054",
+     "geste": "src/modules/bestaetigung/repository.js:1055",
      "schirm": "src/legacy/App.jsx:7641",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:1095",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:1097",
      "ausloeser": {
       "art": "laden"
      },
-     "frist_beleg": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)",
+     "frist_beleg": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:990) ; nie in einem geschlossenen Monat (repository.js:997)",
      "meldet": [
       {
        "art": "notification",
        "typ": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1075"
+       "beleg": "src/modules/bestaetigung/repository.js:1077"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (akteur System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1057"
+       "beleg": "src/modules/bestaetigung/repository.js:1059"
       }
      ],
      "quelle": "D1"
@@ -13710,7 +13710,7 @@
      "ausloeser": {
       "art": "klick"
      },
-     "frist_beleg": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:45 ; src/modules/durchfuehrung/kontrolle.js:184)",
+     "frist_beleg": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:46 ; src/modules/durchfuehrung/kontrolle.js:184)",
      "meldet": [
       {
        "art": "verlauf",
@@ -14115,8 +14115,8 @@
       "master"
      ],
      "gesteId": "abwesenheit.urlaubAenderungAnnehmen",
-     "geste": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51",
-     "schirm": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25",
+     "geste": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
+     "schirm": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:27",
      "rechtZeile": "src/lib/roles.js:1543",
      "ausloeser": {
       "art": "klick"
@@ -14162,8 +14162,8 @@
       "master"
      ],
      "gesteId": "abwesenheit.urlaubAenderungAblehnen",
-     "geste": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51",
-     "schirm": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25",
+     "geste": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
+     "schirm": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:27",
      "rechtZeile": "src/lib/roles.js:1543",
      "ausloeser": {
       "art": "klick"
@@ -14736,7 +14736,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma.psaAusgabeUnterschreiben",
-     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:32",
+     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:34",
      "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:15",
      "rechtZeile": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:27",
      "ausloeser": {
@@ -14763,8 +14763,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.startpunktAendern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:259",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:540",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:260",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:541",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -14790,8 +14790,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.telefonAendern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:262",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:540",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:263",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:541",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -14809,7 +14809,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.geburtstagSpeichern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:263",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:264",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:672",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -14828,7 +14828,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.notfallkontaktSpeichern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:268",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:269",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:672",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -14847,7 +14847,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.verfuegbarkeitSetzen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:276",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:277",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:695",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -14866,8 +14866,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fotoAendern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:331",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:473",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:332",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:474",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -14885,8 +14885,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fotoEntfernen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:341",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:489",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:342",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:490",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -14904,9 +14904,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.passwortAendern",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:349",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:350",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:737",
-     "rechtZeile": "src/modules/ma-profil/ProfilMaquette.jsx:345",
+     "rechtZeile": "src/modules/ma-profil/ProfilMaquette.jsx:346",
      "ausloeser": {
       "art": "klick"
      },
@@ -14943,8 +14943,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.nachweisHinzufuegen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:289",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:567",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:290",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:568",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -14954,7 +14954,7 @@
        "art": "notification",
        "typ": "dispo:verwaltung « Nachweis eingereicht » (nur unter verwaltung:nachweis_eingang_glocke_1130)",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:292"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:293"
       }
      ],
      "quelle": "D1"
@@ -14970,7 +14970,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.nachweisDateiNachreichen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:301",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:302",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:593",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -14981,7 +14981,7 @@
        "art": "notification",
        "typ": "dispo:verwaltung « Nachweis: Datei nachgereicht » (gleiche Id, unter Schalter)",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:305"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:306"
       }
      ],
      "quelle": "D1"
@@ -14997,7 +14997,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.nachweisEntfernen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:307",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:308",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:595",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15032,7 +15032,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.panneMelden",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:389",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:390",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:766",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15051,7 +15051,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fahrzeugAnfragen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:400",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:401",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:789",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15084,7 +15084,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.unterkunftProblemMelden",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:414",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:415",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:820",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15095,7 +15095,7 @@
        "art": "notification",
        "typ": "an UNTERKUNFT_PROBLEM_EMPFAENGER (unterkunft, verwaltung, einsatzleiter) über die Tür",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:414"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:415"
       }
      ],
      "quelle": "D1"
@@ -15119,7 +15119,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fgEmpfangBestaetigen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:441",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:442",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:871",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15138,7 +15138,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fgZusageZurueckziehen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:450",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:451",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:872",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15149,7 +15149,7 @@
        "art": "notification",
        "typ": "Der Fahrer wird informiert (laut Toast; Glocke in fahrgemeinschaft/repository.js)",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:450"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:451"
       }
      ],
      "quelle": "D1"
@@ -15165,7 +15165,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fgMitfahrtAbsagen",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:459",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:460",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:873",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15176,7 +15176,7 @@
        "art": "notification",
        "typ": "Fahrgemeinschaft geht auf « Problem », Einsatzleitung organisiert neu (Glocke in der Tür)",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:459"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:460"
       }
      ],
      "quelle": "D1"
@@ -15192,7 +15192,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "ma-profil.fgProblemMelden",
-     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:434",
+     "geste": "src/modules/ma-profil/ProfilMaquette.jsx:435",
      "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:843",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -15203,7 +15203,7 @@
        "art": "notification",
        "typ": "an FG_PROBLEM_EMPFAENGER (fahrgemeinschaft, einsatzleiter) über die Tür",
        "an": [],
-       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:434"
+       "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:435"
       }
      ],
      "quelle": "D1"
@@ -15235,8 +15235,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.schichtUnsicher",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:466",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:375",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:477",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:382",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15254,8 +15254,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.schichtBestaetigen",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:467",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:375",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:478",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:382",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15273,8 +15273,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.schichtAblehnen",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:86",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:375",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:107",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:382",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15306,8 +15306,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.wochenplanBestaetigen",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:236",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:229",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:237",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:230",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15343,8 +15343,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.kannNicht",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:45",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:522",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:62",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:533",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15354,7 +15354,7 @@
        "art": "cloche",
        "typ": "maMeldungSenden absage → rôles schreiben.plan (+ Sakra)",
        "an": [],
-       "beleg": "src/modules/maDesign2/plan/planGesten.js:51"
+       "beleg": "src/modules/maDesign2/plan/planGesten.js:68"
       }
      ],
      "quelle": "D1"
@@ -15381,8 +15381,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.psaBestaetigen",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:743",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:739",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:758",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:754",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15420,8 +15420,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.ichBinDa",
-     "geste": "src/modules/maTeamB1/useTeamMaChats.js:85",
-     "schirm": "src/modules/maTeamB1/TeamChats.jsx:136",
+     "geste": "src/modules/maTeamB1/useTeamMaChats.js:88",
+     "schirm": "src/modules/maTeamB1/TeamChats.jsx:137",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15439,8 +15439,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.praesenzMelden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:90",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:668",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:111",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:683",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15458,8 +15458,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.sakraTeamMelden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:106",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:678",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:132",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:693",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15485,8 +15485,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.istZeitErfassen",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:712",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:701",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:727",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:716",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15504,8 +15504,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.lnHochladen",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:837",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:810",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:860",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:833",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15531,8 +15531,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.lnEntfernen",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:130",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:701",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:156",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:716",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15542,7 +15542,7 @@
        "art": "verlauf",
        "typ": "ln_entfernt (seulement mois clos)",
        "an": [],
-       "beleg": "src/modules/maDesign2/plan/planGesten.js:133"
+       "beleg": "src/modules/maDesign2/plan/planGesten.js:159"
       },
       {
        "art": "cloche",
@@ -15590,8 +15590,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.problemMelden",
-     "geste": "src/modules/maDesign2/plan/Plan.jsx:802",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:784",
+     "geste": "src/modules/maDesign2/plan/Plan.jsx:825",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:807",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15617,8 +15617,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.notfallStandortSenden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:70",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:765",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:90",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:781",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15628,7 +15628,7 @@
        "art": "cloche",
        "typ": "maMeldungSenden notfall → rôles schreiben.plan",
        "an": [],
-       "beleg": "src/modules/maDesign2/plan/planGesten.js:72"
+       "beleg": "src/modules/maDesign2/plan/planGesten.js:92"
       }
      ],
      "quelle": "D1"
@@ -15661,8 +15661,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.fgIchKomme",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:141",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:489",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:167",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:500",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15721,8 +15721,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.fgMitfahrtAbsagen",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:149",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:489",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:175",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:500",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15775,8 +15775,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.fgProblemMelden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:156",
-     "schirm": "src/modules/maDesign2/plan/Plan.jsx:489",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:182",
+     "schirm": "src/modules/maDesign2/plan/Plan.jsx:500",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15884,7 +15884,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankAnfrageKorrigieren",
      "geste": "src/modules/maB3/TankNachtraeglich.jsx:115",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:115",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15910,8 +15910,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankAnfrageKorrigierenAssistent",
-     "geste": "src/modules/maB3/TankMa.jsx:365",
-     "schirm": "src/modules/maB3/TankMa.jsx:365",
+     "geste": "src/modules/maB3/TankMa.jsx:370",
+     "schirm": "src/modules/maB3/TankMa.jsx:370",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -15930,7 +15930,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankAnfrageZurueckziehen",
      "geste": "src/modules/maB3/TankNachtraeglich.jsx:122",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:122",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16034,7 +16034,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankTeilbelegHinzufuegen",
-     "geste": "src/modules/maB3/TankMa.jsx:362",
+     "geste": "src/modules/maB3/TankMa.jsx:367",
      "schirm": "src/modules/maB3/TankBelegAkte.jsx:42",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -16081,7 +16081,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maB3.tankBelegVerlorenMelden",
      "geste": "src/modules/maB3/TankNachtraeglich.jsx:128",
-     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:128",
+     "schirm": "src/modules/maB3/TankNachtraeglich.jsx:100",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16275,8 +16275,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.tagNachmelden",
-     "geste": "src/modules/maDesign2/stunden/Stunden.jsx:385",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:382",
+     "geste": "src/modules/maDesign2/stunden/Stunden.jsx:388",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:385",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16294,8 +16294,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maDesign2.zeitReklamieren",
-     "geste": "src/modules/maDesign2/stunden/Stunden.jsx:386",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:393",
+     "geste": "src/modules/maDesign2/stunden/Stunden.jsx:389",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:396",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16341,7 +16341,7 @@
        "art": "nachricht",
        "typ": "message from ma dans state:msgs (Thema)",
        "an": [],
-       "beleg": "src/modules/maTeamB1/dispoFaden.js:72"
+       "beleg": "src/modules/maTeamB1/dispoFaden.js:73"
       },
       {
        "art": "cloche",
@@ -16363,7 +16363,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.dispoNachrichtBearbeiten",
-     "geste": "src/modules/maTeamB1/DispoFaden.jsx:70",
+     "geste": "src/modules/maTeamB1/DispoFaden.jsx:71",
      "schirm": "src/modules/maTeamB1/DispoFaden.jsx:32",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -16383,7 +16383,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.dispoNachrichtLoeschen",
-     "geste": "src/modules/maTeamB1/DispoFaden.jsx:78",
+     "geste": "src/modules/maTeamB1/DispoFaden.jsx:79",
      "schirm": "src/modules/maTeamB1/DispoFaden.jsx:32",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
@@ -16394,7 +16394,7 @@
        "art": "cloche",
        "typ": "absageGlockeZurueck: nimmt die Absage-Glocke bei der Einsatzleitung zurück (glocke:absage_zurueckziehen_1124, AUS)",
        "an": [],
-       "beleg": "src/modules/maTeamB1/DispoFaden.jsx:81"
+       "beleg": "src/modules/maTeamB1/DispoFaden.jsx:83"
       }
      ],
      "quelle": "D1"
@@ -16427,8 +16427,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.privatChatOeffnen",
-     "geste": "src/modules/maTeamB1/TeamMaB1.jsx:130",
-     "schirm": "src/modules/maTeamB1/TeamFil.jsx:141",
+     "geste": "src/modules/maTeamB1/TeamMaB1.jsx:133",
+     "schirm": "src/modules/maTeamB1/TeamFil.jsx:152",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16446,8 +16446,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.nachrichtSenden",
-     "geste": "src/modules/maTeamB1/TeamFil.jsx:104",
-     "schirm": "src/modules/maTeamB1/TeamFil.jsx:68",
+     "geste": "src/modules/maTeamB1/TeamFil.jsx:115",
+     "schirm": "src/modules/maTeamB1/TeamFil.jsx:74",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16457,7 +16457,7 @@
        "art": "nachricht",
        "typ": "message dans le fil (Baustelle / Abteilung / Privat)",
        "an": [],
-       "beleg": "src/modules/maTeamB1/TeamFil.jsx:109"
+       "beleg": "src/modules/maTeamB1/TeamFil.jsx:120"
       }
      ],
      "quelle": "D1"
@@ -16474,7 +16474,7 @@
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.sprachnachrichtSenden",
      "geste": "src/modules/maTeamB1/teamSprache.js:30",
-     "schirm": "src/modules/maTeamB1/TeamFil.jsx:174",
+     "schirm": "src/modules/maTeamB1/TeamFil.jsx:186",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16500,8 +16500,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB1.reaktionSetzen",
-     "geste": "src/modules/maTeamB1/TeamFil.jsx:74",
-     "schirm": "src/modules/maTeamB1/TeamFil.jsx:63",
+     "geste": "src/modules/maTeamB1/TeamFil.jsx:80",
+     "schirm": "src/modules/maTeamB1/TeamFil.jsx:69",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -16646,7 +16646,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.unterweisungBestaetigen",
-     "geste": "src/modules/maTeamB2/useMaGruppe.js:24",
+     "geste": "src/modules/maTeamB2/useMaGruppe.js:25",
      "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:56",
      "rechtZeile": "supabase/migrations/20261108203200_team_gruppen.sql:479",
      "ausloeser": {
@@ -16665,8 +16665,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.gruppeNachrichtSenden",
-     "geste": "src/modules/maTeamB2/useMaGruppe.js:57",
-     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:82",
+     "geste": "src/modules/maTeamB2/useMaGruppe.js:60",
+     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:83",
      "rechtZeile": "supabase/migrations/20261108260300_team_gruppe_unterweisung_glocke.sql:23",
      "ausloeser": {
       "art": "klick"
@@ -16676,7 +16676,7 @@
        "art": "nachricht",
        "typ": "message dans le groupe",
        "an": [],
-       "beleg": "src/modules/maTeamB2/useMaGruppe.js:57"
+       "beleg": "src/modules/maTeamB2/useMaGruppe.js:60"
       }
      ],
      "quelle": "D1"
@@ -16692,8 +16692,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "maTeamB2.gruppeVerlassen",
-     "geste": "src/modules/maTeamB2/useMaGruppe.js:39",
-     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:109",
+     "geste": "src/modules/maTeamB2/useMaGruppe.js:40",
+     "schirm": "src/modules/maTeamB2/TeamGruppe.jsx:110",
      "rechtZeile": "supabase/migrations/20261108260200_team_gruppe_verlassen.sql:200",
      "ausloeser": {
       "art": "klick"
@@ -22666,7 +22666,7 @@
      "gesteId": "projekte.checklistePunktAbzeichnen",
      "geste": "src/modules/projekte/repository.js:219",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:520",
-     "rechtZeile": "src/lib/roles.js:1586",
+     "rechtZeile": "src/lib/roles.js:1575",
      "ausloeser": {
       "art": "klick"
      },
@@ -31596,7 +31596,7 @@
      ],
      "gesteId": "unterkunft.kautionBuchen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:176",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:40",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:52",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31637,7 +31637,7 @@
      ],
      "gesteId": "unterkunft.schluesselAusgeben",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:177",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:42",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:55",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31670,7 +31670,7 @@
      ],
      "gesteId": "unterkunft.protokollAnlegen",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:179",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:46",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:60",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -31703,7 +31703,7 @@
      ],
      "gesteId": "unterkunft.schluesselZurueck",
      "geste": "src/modules/unterkunft/kautionSchluessel.js:178",
-     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:69",
+     "schirm": "src/modules/unterkunft/components/KautionSchluessel.jsx:83",
      "rechtZeile": "src/lib/roles.js:1310",
      "ausloeser": {
       "art": "klick"
@@ -53695,28 +53695,28 @@
   {
    "gesteId": "ln.mailVersenden",
    "titel": "ln.mailVersenden",
-   "geste": "supabase/functions/ln-mail/index.ts:154",
+   "geste": "supabase/functions/ln-mail/index.ts:177",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandNachholenGlocke",
    "titel": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-   "geste": "supabase/functions/ln-mail/index.ts:268",
+   "geste": "supabase/functions/ln-mail/index.ts:338",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.unterschriftErinnern",
    "titel": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-   "geste": "supabase/functions/ln-mail/index.ts:309",
+   "geste": "supabase/functions/ln-mail/index.ts:392",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.eingangAblegen",
    "titel": "ln.eingangAblegen",
-   "geste": "supabase/functions/ln-mail/index.ts:357",
+   "geste": "supabase/functions/ln-mail/index.ts:447",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
@@ -54473,7 +54473,7 @@
   {
    "gesteId": "ln.glocke",
    "titel": "ln.glocke",
-   "geste": "supabase/functions/ln-mail/index.ts:159",
+   "geste": "supabase/functions/ln-mail/index.ts:158",
    "ablauf": "d5_ln_glocke",
    "quelle": "D5"
   },

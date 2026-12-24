@@ -337,7 +337,7 @@
    "id": "D5.schutz.lohnBereichStufe1",
    "art": "lohn_1",
    "deckel": 1,
-   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:171",
+   "beleg": "src/modules/planspiel1215/lesen/wasWaere.js:170",
    "text_de": "Selbstständigkeit im Bereich Lohn: 'Lohn bleibt immer bei dir: immer Stufe 1' — Vorschau verweigert jede andere Stufe.",
    "als_regler_de": "Bereich Lohn als Regler mit Höchststufe, Standard 1 (heute), nur Chefin darf erhöhen."
   },

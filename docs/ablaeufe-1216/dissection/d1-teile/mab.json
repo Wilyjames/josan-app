@@ -19,7 +19,7 @@
     {
       "id": "maTeamB1.ichBinDa",
       "titre_de": "Check-in aus Team: Ich bin da",
-      "appels": ["src/modules/maTeamB1/useTeamMaChats.js:224", "src/modules/maHeute/checkin.js:25", "src/modules/maHeute/checkin.js:29"],
+      "appels": ["src/modules/maTeamB1/useTeamMaChats.js:220", "src/modules/maHeute/checkin.js:25", "src/modules/maHeute/checkin.js:29"],
       "ecrit": [{"art": "repository", "cible": "sonstigeAntraegeRepository.checkinBuchen (state:sonstige_antraege)"}, {"art": "rpc", "cible": "ma_status_melden"}],
       "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:139",
       "bouton": "Ich bin da",

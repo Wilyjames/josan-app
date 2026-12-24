@@ -330,7 +330,7 @@
     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:107"
    },
    "erkennung": {
-    "heute": "lohnAnomalien/pruefPunkte PruefassistentPanel.jsx:59-103",
+    "heute": "lohnAnomalien/pruefPunkte PruefassistentPanel.jsx:56-100",
     "fehlt_de": "Nur beim Öffnen des Schirms; serverseitige Prüfung fehlt."
    },
    "signal": {
@@ -953,7 +953,7 @@
      "rechtZeile": null,
      "schirm": "src/modules/lohn/components/NachweisTab.jsx:309",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Eingabe, beim Blur Pflichtgrund-Frage falls Geldquelle, dann Schreiben.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -984,7 +984,7 @@
      "rechtZeile": null,
      "schirm": "src/modules/lohn/components/NachweisTab.jsx:617",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Stunden + Grund, Klick „Korrektur buchen“.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -1015,7 +1015,7 @@
      "rechtZeile": null,
      "schirm": "src/modules/lohn/components/NachweisTab.jsx:637",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: frage mit Pflichtgrund, Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -1381,14 +1381,14 @@
      "nr": 5,
      "geste": "lohn.wochenstundenSetzen",
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "profil": "lohn",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:36",
-     "schirm": "src/modules/lohn/components/VertragsWochenstunden.jsx:64",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+     "schirm": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
      "stufen": {
-      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:86).",
+      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Übernehmen“/„Speichern“ in der Zeile.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -1397,7 +1397,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
       "4": null,
       "5": null
      },
@@ -1511,7 +1511,7 @@
      "rechtZeile": "src/modules/lohn/components/RechnungsausgangImport.jsx:10",
      "schirm": "src/modules/lohn/components/RechnungsausgangImport.jsx:33",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:104).",
+      "1": "Regler ohne Wirkung: kein Signal an den Zwilling; anschließen: Ereignis als Sinn melden (wie useLohnPruefMelden, PruefassistentPanel.jsx:101).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Datei wählen, Rückfragen in registerEinlesen, Schreiben bei status ok.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
@@ -1957,10 +1957,10 @@
   },
   {
    "id": "lohn.wochenstundenSetzen",
-   "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+   "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
    "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:36"
+   "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:39"
   },
   {
    "id": "lohn.datevPnrUebernehmen",
