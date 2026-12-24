@@ -1,0 +1,9 @@
+import path from "node:path"; import { pathToFileURL } from "node:url";
+const S = "/tmp/claude-0/s/626725422917/scratchpad/", [,, dist, karte] = process.argv;
+const { bankStarten } = await import(pathToFileURL(S + "ziel/scripts/planspiel-abnahme-1222/bank.mjs").href);
+const bank = await bankStarten({ karte: S + karte, dist: S + dist, bauen: false });
+const J = [["chefin", 390, "loehne", ["HELFER", "Vollzeit"]], ["material", 390, "material/kw52-2026", ["Standort", "Box"]], ["chefin", 390, "stamm", ["Teilzeit"]], ["material", 1440, "material/kw52-2026", ["Baustelle fällt aus", "Bestand unter Mindestmenge"]], ["statistiker", 1440, "rentab", ["Gewinn", "Ergebnis"]], ["lnb", 1440, "ln/kw52-2026", ["Baustelle fällt aus"]], ["unterkunft", 390, "unterkunft", ["Nächte"], "Verträge"], ["chefin", 1440, "mein_zwilling", ["Signale", "Quellen"]]];
+for (const [p, b, s, w, tab] of J) { const x = await bank.sitzung({ drole: p, breite: b, planspiel: false, ruhig: 300 }); await x.geh("/" + s); await x.page.waitForTimeout(5000);
+  if (tab) { await x.page.locator("button", { hasText: tab }).first().click().catch(() => {}); await x.page.waitForTimeout(2500); }
+  console.log(p, b, s, JSON.stringify(await x.page.evaluate((w) => w.map((t) => { const l = [...document.querySelectorAll("main *")].filter((e) => !e.children.length && e.textContent.trim().startsWith(t)); return { t, n: l.length, wo: l.slice(0, 2).map((e) => { let c = e, k = []; while (c && c.tagName !== "MAIN") { const st = getComputedStyle(c); if ((c.tagName === "DETAILS" && !c.open) || st.display === "none" || st.visibility === "hidden") k.push(`${c.tagName}.${String(c.className).slice(0, 60)}[${c.dataset.anker || ""}] ${st.display} «${(c.querySelector("summary")?.innerText || "").slice(0, 60)}»`); c = c.parentElement; } return k.slice(0, 3); }) }; }), w))); await x.zu(); }
+await bank.zu(); process.exit(0);
