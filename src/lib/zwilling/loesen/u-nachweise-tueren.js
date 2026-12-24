@@ -33,7 +33,6 @@ export const NACHWEIS_HAUS = Object.freeze({
   async antraege() { const [{ sGet }, { leseFehlerFuer }] = await Promise.all([import("../../storage.js"), import("../../leseFehler.js")]), a = await sGet("state:antraege", []); return leseFehlerFuer(["state:antraege"]) ? null : L(a); },
   async projekte() { return (await import("../../../modules/projekte/repository.js")).projekteRepository; },
   async baustellen() { const { supabase } = await import("../../../supabase.js"), aus = []; for (let ab = 0; ; ab += 1000) { const { data, error } = await supabase.from("baustellen").select("id,name").order("id").range(ab, ab + 999); if (error) throw error; aus.push(...L(data)); if (L(data).length < 1000) return aus; } },
-  async koordination() { return (await import("../../../modules/koordination/repository.js")).koordinationRepository; },
 });
 
 /** Der Montag einer Woche ist ein Augenblick : sein Tag liest sich in Berlin. */
@@ -169,25 +168,9 @@ async function nachtrag({ dinge }, wer, H) {
   return fertig(r, `${viele(neu.length, "Nachtrag", "Nachträge")} erfasst${neu.length ? `: ${neu.map((n) => n.nr).filter(Boolean).join(", ")}` : ""}`);
 }
 
-// ---------- Aufgabe ----------
-const DIENST = { lnb: "das LN-Management", qm: "das Qualitätsmanagement", einsatzleiter: "die Einsatzleitung", projektmanager: "das Projektmanagement" }, TITEL = { ln: "Fehlende Leistungsnachweise einholen", bericht: "An offene Tagesberichte erinnern", durch: "Eintragen, ob die Schicht stattgefunden hat", projekt: "Projekt ergänzen oder anlegen" };
-/** Eine Aufgabe für alles, was gezeigt ist : sie nennt jeden Ort und jeden Tag. */
-async function aufgabe({ dinge, an, was }, wer, H) {
-  if (!DIENST[an] || !TITEL[was]) return nichts(dinge, "Dafür gibt es keine Aufgabe."); const namen = new Set(), P = await H.plan(), nicht = [], gut = []; const PJ = was === "projekt" ? L(await (await H.projekte()).liste()) : [], ort = was === "projekt" ? await baustelleVon(dinge, H) : null;
-  for (const id of L(dinge)) { const t = dingLesen(id); let n = "";
-    if (was === "bericht") n = "–"; else if (t && t.montag) { const w = P && wocheVon(P, t.montag); n = w && ortVon(w, t.bi, t.d) ? `${ortVon(w, t.bi, t.d)} ${t.d != null ? anzeigeTag(isoDay(dayDate(w.monday, t.d))) : `KW ${kw(t.montag)}`}` : ""; } else if (t && t.art === "projekt") n = txt((PJ.find((p) => txt(p.id) === t.schluessel) || {}).titel); else if (t && t.art === "ohne-projekt") n = ort(id); else if (t && t.art === "lnanfrage") { const a = L(await (await H.anfragen()).list()).find((x) => txt(x.id) === t.schluessel); n = a ? txt(a.titel) : ""; }
-    if (n) { namen.add(n); gut.push(id); } else nicht.push([id, WEG]); }
-  if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || UNGELESEN, zurueck: null }; const l = [...namen], titel = was === "bericht" ? `${TITEL.bericht}: ${viele(gut.length, "Person", "Personen")}` : `${TITEL[was]}: ${l.slice(0, 20).join(", ")}${l.length > 20 ? ` und ${l.length - 20} weitere` : ""}`;
-  let t; try { t = await (await H.koordination()).todoSpeichern({ titel, besitzerRolle: an, deadline: berlinTagPlus(berlinTag(H.jetzt()), 1), prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: wer.drole, gesetztVon: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: gut, nicht, text: `Aufgabe an ${DIENST[an]}, ${uhr()}${t && t.glockeFehler ? ". Die Abteilung ist noch nicht benachrichtigt." : ""}`, zurueck: t && t.id ? { porte: "nwAufgabeZurueck", args: { id: t.id, dinge: gut } } : null };
-}
-async function aufgabeZurueck({ id, dinge }, wer, H) {
-  try { const repo = await H.koordination(), s = await repo.uebersicht({ drole: wer.drole }); if (s.leseFehler) return nichts(dinge, UNGELESEN); const t = L(s.todos).find((x) => x.id === id); if (!t) return nichts(dinge, "Diese Aufgabe gibt es nicht mehr."); if (!["offen", "zugewiesen"].includes(t.status)) return nichts(dinge, "Diese Aufgabe wird schon bearbeitet."); await repo.todoLoeschen(id, RUECK, { rolle: wer.drole }); } catch (e) { return nichts(dinge, wort(e)); }
-  return { getan: L(dinge), nicht: [], text: `Aufgabe zurückgenommen, ${uhr()}`, zurueck: null };
-}
-
-const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.LN_PLAN]: lnVorbereiten, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, [N.AUFGABE]: aufgabe, nwAufgabeZurueck: aufgabeZurueck };
+const N = NACHWEIS_TUER, alle = { [N.LN]: lnErinnern, nwLnErinnernZurueck: lnErinnernZurueck, [N.LN_PLAN]: lnVorbereiten, nwLnVorbereitenZurueck: lnVorbereitenZurueck, [N.BERICHT]: berichtErinnern, [N.DURCH]: durchgefuehrt, [N.NICHT]: nichtStattgefunden, nwDurchZurueck: durchZurueck, [N.PROJEKT_NEU]: projektAnlegen, nwProjektWeg: projektWeg, [N.PROJEKT_ZU]: projektZuordnen, [N.PROJEKT_PLAN]: projektErgaenzen, nwProjektZurueck: projektZurueck, [N.NACHTRAG]: nachtrag, nwProjektWahl: async (_, wer, H) => ({ wahl: (await projektWahl(H)).map((p) => [p.id, p.name]) }) };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const nachweisTueren = (H = NACHWEIS_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (args, wer) => f(args || {}, wer || {}, H)]));
+export const TUEREN = nachweisTueren();
 /** Die Projekte zur Wahl, wie im Schirm Projekte : [{ id, name }]. */
 export const projektWahl = async (H = NACHWEIS_HAUS) => L(await (await H.projekte()).liste()).filter((p) => !p.archiviert && !p.geloescht).map((p) => ({ id: txt(p.id), name: [txt(p.titel) || txt(p.pnr), txt(p.kunde)].filter(Boolean).join(", ") })).sort((a, b) => a.name.localeCompare(b.name, "de"));

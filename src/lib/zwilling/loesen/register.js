@@ -18,7 +18,7 @@ export function alleLoesungen() {
 /** Pour les bancs. */
 export const loesungenSetzen = (l) => { ALLE = l; };
 
-export const darf = (l, wer) => { try { return l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined)); } catch { return false; } };
+export const darf = (l, wer) => { try { if (l.darf && !l.darf(wer)) return false; return l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined)); } catch { return false; } };
 const passend = (l, dinge) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d); } catch { return false; } }) : dinge);
 
 /**
