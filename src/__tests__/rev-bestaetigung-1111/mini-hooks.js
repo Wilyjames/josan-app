@@ -21,6 +21,7 @@ export function moteur() {
     useEffect: (f, deps) => { const i = H.i++; const alt = H.slots[i];
       if (!alt || !deps || alt.deps.length !== deps.length || alt.deps.some((d, k) => !Object.is(d, deps[k]))) {
         H.slots[i] = { deps: deps || [] }; H.effekte.push(f); } },
+    useSyncExternalStore: (_abonnieren, lesen) => lesen(),   // Z4 24.12 : useUnbestaetigt liest die Lage der Personen
     useMemo: (f, deps) => {
       const i = H.i++; const alt = H.slots[i];
       if (alt && deps && alt.deps.length === deps.length && alt.deps.every((d, k) => Object.is(d, deps[k]))) return alt.v;
