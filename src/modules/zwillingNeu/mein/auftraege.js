@@ -1,6 +1,7 @@
 // ZWILLING NACH PLANSPIEL 1223 · Z1-MEIN — les ordres du Zwilling : groupés par sujet, un geste par groupe, et ce qui a été fait aujourd'hui. PUR.
 // Deux sources, une seule forme : la lecture unique de Z5 (server/schirm.js, « mein » : vrais nombres, profils, tous les ids) ; tant qu'elle n'est pas
 // posée, zwilling_auftraege_lesen : 200 ordres au plus, sans profil ; à 200, le nombre est un minimum (« mindestens »), jamais un total.
+import { rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
 export const LESE_GRENZE = 200;
 export const OFFEN = Object.freeze(["vorschlag", "wartet_ja", "einspruch_frist"]);
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -60,7 +61,7 @@ export function getanHeute(liste, heute, gesteVon = () => null) {
   if (!Array.isArray(liste)) return null;
   return liste.filter((a) => a && a.status === "ausgefuehrt").map((a) => ({ a, t: teile(a.ausgefuehrt_am) })).filter((x) => x.t && x.t.tag === heute)
     .sort((x, y) => String(y.a.ausgefuehrt_am).localeCompare(String(x.a.ausgefuehrt_am)))
-    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: !!(g && g.rueckgaengig) && !(a.ergebnis && a.ergebnis.geklaert) && a.darf_rueckgaengig !== false, ...(g && g.rueckgaengig && a.darf_rueckgaengig === false ? { entscheidet: a.entscheidet || NICHT_DU } : {}), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
+    .map(({ a, t }) => { const g = gesteVon(a.geste); return { id: a.id, um: t.um, was: (g && g.text) || "Schritt ohne Beschreibung", rueck: rueckMoeglich(g, a) && !(a.ergebnis && a.ergebnis.geklaert) && a.darf_rueckgaengig !== false, ...(g && g.rueckgaengig && a.darf_rueckgaengig === false ? { entscheidet: a.entscheidet || NICHT_DU } : {}), geklaert: !!(a.ergebnis && a.ergebnis.geklaert), auftrag: a }; });
 }
 /** Avec Z5 : ce qui touche cette personne, puis le reste du bureau, chacun avec son vrai nombre. → { zeilen, andere, mehr } ; mehr = faits aujourd'hui mais pas dans les 50 lus */
 export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung = false, zustaendig = null } = {}) {

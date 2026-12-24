@@ -15,4 +15,8 @@ describe("Verlauf eines genannten Tages", () => {
     const v = frag("Zeig mir den Verlauf von vorgestern"); expect(v.kopf).toBe("Am 22.12.2026 steht im Verlauf keine Aktion."); expect(v.zeilen).toBe("");
   });
   it("ohne Tag : wie bisher, die letzten Aktionen", () => { const a = frag("Zeig mir den Verlauf"); expect(a.kopf).toMatch(/letzten Aktionen/); expect(a.zeilen).toContain("Heute Eins"); expect(a.zeilen).toContain("Montag Eins"); });
+  it("S2 : eine genannte Person : nur was sie betrifft oder selbst tat ; nie eine E-Mail-Adresse", () => {
+    const w = { ...welt, data: { weeks: [], stammdaten: { mitarbeiter: [{ id: "m1", name: "Max Muster" }] } }, ma: { stamm: [{ id: "m1", name: "Max Muster" }] }, wissen: { kfVerlauf: [{ ...e("2026-12-24T09:00:00Z", "eva.probe@uebung.example"), zu: ["Max Muster"] }, e("2026-12-24T08:00:00Z", "Max Muster"), { ...e("2026-12-24T07:00:00Z", "Fremd Eins"), zu: ["m9"] }, { ...e("2026-12-24T06:00:00Z", "Id Eins"), zu: ["m1"] }] } };
+    const a = wissenStellen("Zeig mir den Verlauf von Max Muster in dieser Woche", K, w).antwort, t = a.zeilen.map((z) => z.text).join("\n"); expect(a.kopf).toBe("Die letzten Aktionen zu Max Muster:"); expect(t).toContain("Eva Probe"); expect(t).not.toContain("@"); expect(t).toContain("Max Muster"); expect(t).toContain("Id Eins"); expect(t).not.toContain("Fremd Eins");
+  });
 });

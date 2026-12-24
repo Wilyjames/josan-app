@@ -2,7 +2,7 @@
 // l'écran Rechte (Administrator seul, droits fixes, dernier profil) et sa porte serveur `rechte_setzen`, qui juge encore.
 import { txt, klein, nurZeichen, nein, abteilungIm } from "../handelnBueroHilfe.js";
 import { kurz, wer, spur } from "./geldHilfe.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, DARF_RECHTE_AENDERN } from "../../../lib/roles.js";
 
 export const RECHT_TUER = Object.freeze({ SETZEN: "rechtSetzen" });
 const BSP = "Zum Beispiel: Gib der Rolle Fuhrpark das Schreibrecht für Material. Oder: Nimm der Rolle Fuhrpark das Schreibrecht für Material";
@@ -36,7 +36,7 @@ async function rechtLesen(o) {
   return { zeilen: [...zeilen, ["Bisher dürfen schreiben", namen(vorher)]], offen: ["Das gilt sofort und für alle Personen mit dieser Rolle.", "Geschäftsführung, Administrator und die Rolle selbst bekommen eine Nachricht.", ...(Q.PAIE_BEREICHE.includes(e.bereich) ? ["Dieses Recht betrifft den Lohn."] : [])],
     schritt: { porte: RECHT_TUER.SETZEN, args: { recht: e.recht, bereich: e.bereich, rolle, an: t.an, vorher: [...vorher].sort(), ...wer(o) }, text: `${DROLE_LABEL[rolle] || rolle}: Schreibrecht „${e.label}“ ${t.an ? "geben" : "entziehen"}` } };
 }
-export const RECHTE_GESTEN = Object.freeze([{ id: "recht-setzen", titel: "Recht einer Rolle ändern", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], re: RE, lesen: rechtLesen }]);
+export const RECHTE_GESTEN = Object.freeze([{ id: "recht-setzen", titel: "Recht einer Rolle ändern", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], wer: (d) => DARF_RECHTE_AENDERN.includes(d), re: RE, lesen: rechtLesen }]);
 
 async function setzen({ recht, bereich, rolle, an, profil, von }) {
   const Q = await quellen(); const e = Q.rechteKatalog().map((x) => ({ ...x, bereich })).find((x) => x.recht === recht); const zu = !e ? "Dieses Recht gibt es nicht mehr." : sperre(Q, e, rolle, an, profil); if (zu) return nein("gesperrt", zu);

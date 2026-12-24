@@ -55,6 +55,11 @@ export const REST = {
         const kein = aktive(x).filter((m) => !istBuero(m) && !hat.has(id(m.id))).sort((a, b) => txt(a.name).localeCompare(txt(b.name)));
         return satz(kein.length ? `${Was}: Bei ${zahlWort(kein.length, "Person", "Personen")} ist keine Ausgabe eingetragen.` : `${Was}: Bei allen ist eine Ausgabe eingetragen.`, kein.map((m) => ({ text: txt(m.name), ziel: PSA })), { ziel: PSA, max: 30, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${A.voll === false ? " Gelesen sind die letzten 1.000 Ausgaben." : ""}` });
       }
+      const nur = (/^(?:⇢\S+\s+)?artikel ([a-zäöüß-]+)/i.exec(txt(x.f.text)) || [])[1];
+      if (nur && x.f.person) {   // « Hat X die Warnjacke schon? » : diese eine Sache, dann erst alles andere
+        const w = nur.toLowerCase().replace(/(?:e?n|e)$/, ""), da = l.filter((a) => txt(a.was).toLowerCase().includes(w));
+        return satz(da.length ? `${x.f.person} hat ${nur} am ${datum(da[0].tag)} bekommen${da[0].offen ? ", noch nicht unterschrieben" : ""}.` : `Bei ${x.f.person} ist keine Ausgabe von „${nur}“ eingetragen.`, da.slice(1).map((a) => ({ text: `${a.was}, ${datum(a.tag)}`, ziel: PSA })), { ziel: PSA, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${A.voll === false ? " Gelesen sind die letzten 1.000 Ausgaben." : ""}` });
+      }
       const teil = A.voll === false ? "Gelesen sind die letzten 1.000 Ausgaben." : "", wort = kopf ? `${kopf}: ` : "";
       if (!l.length) return satz(`${wort}Es ist keine Ausgabe von Schutzausrüstung eingetragen.`, [], { ziel: PSA, grenze: `Was ohne die App ausgegeben wurde, steht hier nicht.${teil ? ` ${teil}` : ""}` });
       return satz(`${wort}${zahlWort(l.length, "Ausgabe", "Ausgaben")} von Schutzausrüstung${offen ? `, bei ${offen} fehlt die Unterschrift` : ", alle unterschrieben"}.`, l.map((a) => ({ text: `${x.f.person ? "" : `${a.name}: `}${a.was}, ${datum(a.tag)}${a.offen ? ", noch nicht unterschrieben" : ""}`, ziel: PSA })), { ziel: PSA, ...(teil ? { grenze: teil } : {}) });

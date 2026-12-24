@@ -57,7 +57,7 @@ const REGELN = Object.freeze({
     r("fz-f15", "\\bsitzplatze?\\b|\\bsitze\\b|\\bwie viele? .*\\bpassen\\b|\\bpassen\\b.*\\b(?:rein|in den|ins)\\b"),
     r("fz-f5", "\\bteuerste\\w*\\b.*\\b(?:auto|wagen|fahrzeug|bus)\\w*|\\b(?:auto|wagen|fahrzeug)\\w* .*\\bam teuersten\\b", { rest: "teuerste" }),
     r("fz-f5", `\\b(?:kfz|fuhrpark|auto|fahrzeug|leasing) ?kosten\\b|\\bkost(?:en|et)\\b.*\\b(?:uns|monat|monatlich)\\b|\\b(?:ausgegeben|ausgeben|geben wir)\\b.*\\b${AUTO}\\b|\\b${AUTO}\\b.*\\b(?:ausgegeben|ausgeben|kosten|gekostet)\\b`),
-    r("fz-f7", "\\b(?:unfall|unfalle|schaden|panne|pannen|ereignis\\w*)\\b"),
+    r("fz-f7", "\\b(?:beulen?|dellen?|kratzer|unfall|unfalle|schaden|panne|pannen|ereignis\\w*)\\b"),
     r("fz-f7", "\\b(?:kaputt|defekt\\w*|beschadigt)\\b.*\\bgemeldet\\b"),   // MA-3 24.12 : « is am caddy noch was kaputt gemeldet » demande les Meldungen, pas l'état
     r("fz-f8", "\\b(?:werkstatt|kaputt|defekt\\w*|gesperrt|fahrbereit|repariert|reparatur)\\b|\\bist .*\\b(?:fertig|ganz|heile?)$|\\bwas steht gerade\\b|\\b(?:autos?|fahrzeuge|wagen) (?:stehen|steht)\\b", { nicht: /\bkost/ }),
     r("fz-f8", "\\b(?:durfen|darf)\\b.*\\bnicht\\b.*\\bfahren\\b|^wo (?:steht|ist) (?:das|der) \\w+", { nicht: /^wer\b/ }),

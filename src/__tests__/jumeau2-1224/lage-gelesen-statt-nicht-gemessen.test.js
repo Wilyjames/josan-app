@@ -1,6 +1,7 @@
 // JUMEAU-2 (24.12.2026, N9 : « le système doit avoir accès aux données et pouvoir lire ») — la Lage disait « nicht gemessen » / « nicht gelesen » là où la donnée
 // est lue et vide, ou n'est pas à ce profil. Mesuré sur le banc, quinze profils : 38 lignes au début, 15 après (dont 10 = le signal pas encore lu par la personne).
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
+import { leseAblehnungSetzen, leseFehlerMelden, _leseFehlerVergessen } from "../../lib/leseFehler.js"; import { profilGewicht } from "../../modules/zwillingRegler/raccord7/stimme.js";
 import fs from "node:fs";
 import { fristenBeiAnderen } from "../../lib/ketten/erneuerung.js";
 
@@ -25,5 +26,13 @@ describe("seulement des refus de droit : une liste vide est vraie", () => {
 describe("Statistik : aucun Befund saisi = lu et vide", () => {
   it("le magasin absent et lu sans erreur donne une liste vide, une lecture tombée reste « nicht gelesen »", () => {
     expect(fs.readFileSync("src/modules/zwillingRegler/leitstand/laden.js", "utf8")).toContain('profil === "statistiker" && bef == null && !leseFehlerFuer("state:statistik_befunde") ? [] : undefined');
+  });
+});
+describe("« Dein Gewicht in der Gesamtschleife » (COORD, production 21:52 : « noch nicht gelesen » pour toujours)", () => {
+  afterEach(() => _leseFehlerVergessen());
+  const g = () => profilGewicht({ profil: "teamleiter", welt: {}, meine: [] });
+  it("un magasin interdit au profil ne se lira jamais : la part vaut sur ce qu'il peut lire ; une lecture tombée : « nicht gelesen »", () => {
+    expect(g().gelesen).toBe(true); leseAblehnungSetzen("state:lohn", () => {}); expect(g().gelesen).toBe(true);
+    leseFehlerMelden("state:antraege", { message: "Failed to fetch" }); expect(g().gelesen).toBe(false);
   });
 });

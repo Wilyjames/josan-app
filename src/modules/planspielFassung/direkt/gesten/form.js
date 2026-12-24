@@ -3,8 +3,10 @@
 //   o  { [Ding]: [Nummer in z je Handgriff] }                                    gleiche Reihenfolge wie D1.o[Ding].h
 //   w  { [Ding]: [Grund, Nummer in z] }                                          nur Dinge ohne Handgriff
 //   n  { Handgriff: Nummer in z }                                                Handgriffe ohne Ding (Fälle)
+//   k  { [Ding]: [Kasten der Woche, Tag 0–6, heute? 1/0] }                          Schichten ab heute, für die dieses Profil den Kontrollbogen vorbereiten darf ; der erste Schlüssel „p“: [Pfad, Name] des Bildschirms
 import { adresseLesen, adresseNormal, WOCHEN_SICHTEN } from '../../../../lib/navigation/adresse.js'
 import { s } from '../form/worte.js'
+import { wochenTag } from '../profile/woche.js'
 import { NAMEN, TABELLE_ZUERST, pfad, schirmFuer, schauSchirm, schirmName } from './tabelle.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const LEER = /^(|keine|nichts zu tun|hier ist gerade nichts zu tun)\.?$/i
@@ -41,7 +43,15 @@ export function grund(o) {
 }
 
 /** @param {{ offen?: (view: string) => boolean, D1: object, DINGE: { o: object, h: string }[][], montag: string, schritt?: (ablauf: string, nr: number) => string }} e  schritt: das Fenster eines Schritts im Katalog der Abläufe ('' = unbekannt) */
-export function gestenForm({ D1, DINGE, montag, schritt = () => '', offen = () => true }) {
+/** Welche Schichten einen Kontrollbogen bekommen können: ab heute, nicht storniert. Das Ziel ist dasselbe wie im Leitwerk des QM (audit/qmTeile2.js). */
+function bogenFuer(DINGE, montag, heute) {
+  const k = {}; L(DINGE).forEach((l, i) => {
+    const o = L(l).map((x) => x && x.o).find((x) => x && /^schicht:/.test(x.id || '')), st = o && o.zustand !== 'ohne' ? stelle(o, montag) : null; if (!st) return
+    const d = new Date(st.montag + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + st.d); const tag = d.toISOString().slice(0, 10); if (tag >= heute) k[i] = [`${wochenTag(st.montag)}|${st.bi}`, st.d, tag === heute ? 1 : 0]
+  })
+  return Object.keys(k).length ? { p: [pfad('postfach'), schirmName('postfach')], ...k } : null
+}
+export function gestenForm({ D1, DINGE, montag, schritt = () => '', offen = () => true, bogen = '' }) {
   const amSchritt = (x) => { const m = /^ablauf:(?:\w+:)?funktion_folge:([^:]+):.*:(\d+)$/.exec((x && x.id) || ''); return m ? pfadAus(schritt(m[1], +m[2])) : '' }
   const z = [], zm = new Map(), nr = (view, p, genau, ln = null) => { const q = [p, schirmName(view), genau, ...(offen(view) ? (ln ? [ln] : []) : [ln || 0, 1])], k = JSON.stringify(q); if (!zm.has(k)) { zm.set(k, z.length); z.push(q) } return zm.get(k) }
   const setz = (roh, o) => { const { p, genau, ln } = platz(roh, o, montag); return nr(adresseLesen(p).view, p, genau, ln) }
@@ -53,5 +63,6 @@ export function gestenForm({ D1, DINGE, montag, schritt = () => '', offen = () =
     if (d.h.length) { o[i] = d.h.map((name, j) => { const l = quellen.map(({ o: x, h }) => { const g = L(x.gesten).filter((y) => s(y.name))[j] || {}; return setz((!TABELLE_ZUERST.has(name.replace(/\.$/, '')) && pfadAus(g.ziel)) || (/^In „Abläufe“/.test(name) && amSchritt(x)) || pfad(schirmFuer(name, x, h)), x) }); return l.length ? eins(l) : setz(pfad(schirmFuer(name)), null) }); return }
     const q = quellen[0] || { o: {}, h: '' }, g = grund(q.o), tun = NAMEN.includes(g.replace(/\.$/, '')); w[i] = [g, setz(amSchritt(q.o) || pfad(tun ? schirmFuer(g, q.o, q.h) : schauSchirm(q.o, q.h)), q.o)]
   })
-  return { z, o, w, n: Object.fromEntries(NAMEN.map((x) => [x, nr(schirmFuer(x), pfad(schirmFuer(x), WOCHEN_SICHTEN.includes(schirmFuer(x)) ? montag : null), 0)])) }
+  const k = bogen && offen('postfach') ? bogenFuer(DINGE, montag, bogen) : null   // bogen: der Tag von heute, wenn das Recht da ist ; sonst ''
+  return { z, o, w, ...(k ? { k } : {}), n: Object.fromEntries(NAMEN.map((x) => [x, nr(schirmFuer(x), pfad(schirmFuer(x), WOCHEN_SICHTEN.includes(schirmFuer(x)) ? montag : null), 0)])) }
 }

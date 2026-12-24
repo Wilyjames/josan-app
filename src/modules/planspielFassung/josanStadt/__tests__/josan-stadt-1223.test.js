@@ -49,4 +49,9 @@ describe("der Anschluss", () => {
   });
   it("fremde Herkunft, fremdes Fenster: kein Wort", async () => { const t = bau(); await t.frag({}, { origin: "https://b" }); await t.frag({}, { source: {} }); expect(t.post).toEqual([]); });
   it("ohne Leserecht, ohne Antwort oder bei einem Fehler: „nein“, die Seite öffnet den Assistenten", async () => { vi.spyOn(console, "warn").mockImplementation(() => {}); for (const o of [{ darf: false }, { antwort: async () => null }, { antwort: async () => { throw new Error("weg"); } }]) { const t = bau(o); await t.frag(); expect(t.post.at(-1)[0].stand).toBe("nein"); } });
+  it("« Mach das »: die Stadt weiß keine Antwort, der Vorschlag davor bleibt; eine andere Frage löscht ihn", async () => {
+    const { vorschlagNehmen } = await import("../../josan/post.js"), a = { titel: "x", fragen: [{ text: "Ja, Ersatz suchen", frage: "Such einen Ersatz für Alba Testmann" }] }, t = bau({ antwort: async (f) => (/Engpass/.test(f.text) ? a : null) });
+    await t.frag(); await t.frag({ text: "Mach das" }); expect(vorschlagNehmen("Mach das")).toBe("Such einen Ersatz für Alba Testmann"); expect(vorschlagNehmen("Mach das")).toBe("");
+    await t.frag(); await t.frag({ text: "Wie wird das Wetter?" }); expect(vorschlagNehmen("Mach das")).toBe("");
+  });
 });
