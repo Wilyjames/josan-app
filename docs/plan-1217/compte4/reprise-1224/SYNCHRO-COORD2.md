@@ -148,3 +148,8 @@ Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
 - **Sha juste de zug6 : 81e3b292ece** (`c4/zug6-stand-1255`). Dans mes messages de 13:01 j'ai écrit 81e3b292eec par erreur : la branche était la bonne.
 - zug7 : 602b5523e59, 8 lots (avec 62794ec1c2d, 26d3220ac46, e3cb839881b, c41304177d9). Essais après ceux de zug6.
 - Sauvegarde, lue en production : 134 tables dans la photo de cette nuit ; cinq tables sans classe n'y entrent jamais (v2_praeferenzen, v2_sicht_audit, zwilling_entscheidung_bezuege, _operationen, _phasen) → SRV2.
+
+### 13:08 · COORD
+- **`ln:box_datei_zuerst_1223` retirée**, test et production, sur le mot du Chef (« Oui, retire ln:box_datei_zuerst_1223 »). Relu : absente dans les deux bases. LOTS-RESTES vérifie l'écran.
+- **La compression est en production** depuis 13:05 (037ea0735a4) : 193 Ko au lieu de 723 pour le fichier principal, `gzip` et sans compression marchent aussi.
+- **zug5 est dans la file**, le Chef l'a permis ; test, puis production. Ses quatre clés après la pose.
