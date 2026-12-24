@@ -83,7 +83,8 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - Ordre du Chef de 17:15 (« Josan s'appelle maintenant Willy », « attention au CSS ») : recopié dans ORDRES-CHEF-1224.md avec la mesure (695 fichiers). Les cartes de ma réponse ont été refaites courtes (cinq lignes au plus).
 - Reste à faire, dans l'ordre : « zeig mir » depuis l'assistant de l'app ouvre la ville et y rejoue la phrase ; « Was wäre, wenn … » ouvre la vue riche (`faelltAus`) ; lot 3 « Mach das » ; lot 4 la voix.
 - 24.12., 18:40 · Lot 3 « Mach das » et la panne jouée seule : app @ 2adfa79caa6, page @ 5712a7018fb. 731 essais verts côté app, 18/18 côté page. Pas prouvé dans l'app montée (le banc ne lit pas les cas). Le nom : Wily (un seul l), S5 renomme l'app ; mes phrases neuves ne disent aucun nom.
-- Reste : « zeig mir » depuis l'assistant de l'app ouvre la ville et y rejoue la phrase ; lot 4 la voix (avec A5 : `fragtZurueck`) ; « Mach weiter » ; images de la carte avec la ligne « Soll ich … ? ».
+- 24.12., 19:05 · « Zeig mir » dit dans l'assistant ouvre la ville sur le cas et sa chaîne : app @ d9686bfd48c, page @ 07628ccc8b0 (20/20).
+- Reste : lot 4 la voix (avec A5 : `fragtZurueck`) ; « Mach weiter » ; « Zeig mir … » tapé dans la barre de la ville ; images de la carte avec la ligne « Soll ich … ? » ; preuve dans l'app montée quand le banc lira les cas.
 
 
 ### T2 · ZWILLING-SMART-2
