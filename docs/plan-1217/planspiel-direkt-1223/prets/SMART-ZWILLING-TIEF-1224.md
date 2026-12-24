@@ -118,7 +118,7 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 3 | Fahrzeug tauschen ou sperren, Unterkunft zuweisen et beenden, Material ausgeben | Fuhrpark, Unterkunft, Material |
 | 4 | « Plan senden » : la même pièce avec FONCTIONS-1 ; Wily dit la même ligne (« Was passiert, wenn ich … genehmige? ») | avec FONCTIONS-1 et ZWILLING-SMART-1 |
 ### T3 et T5 · ZWILLING-SMART-3
-État des lieux (24.12., 17:40, lu dans `c4/zug27-stand-1702`). Branche `c4/zwilling-smart-3-1224`, clé `zwilling:nacht_probe_1224` (éteinte).
+État des lieux (24.12., 17:36, lu dans `c4/zug27-stand-1702`). Branche `c4/zwilling-smart-3-1224`, clé `zwilling:nacht_probe_1224` (éteinte).
 
 **T3 · Ce qui existe et sert tel quel**
 | Quoi | Où |
@@ -145,12 +145,12 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | Lot | Ce que la personne vit | État |
 |---|---|---|
 | 1a | Le calcul : chaque panne d'un jour jouée, plan B gardé, revérifié à la minute de la panne (`zwillingNacht/probe.js`). Même calcul que la ville, prouvé : chaque plan est `optionen[0]` de `rechnen`, mot pour mot | fait, 4b6813eacf, 17 essais verts, rien à l'écran encore |
-| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la liste commune, calculée hors du fil de l'écran, gardée sur l'appareil | en cours |
-| 2 | La panne arrive (absence accordée, véhicule en panne, maison qui part) : le plan B revérifié s'affiche tout de suite, « Ja » l'exécute par la feuille existante, Rückgängig. Aucun message avant « Ja » | à faire |
+| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la Lage, sous « Bei dir », calculée hors du fil de l'écran ; l'appareil garde la phrase et une empreinte, sans nom | fait, a4211e685a, 27 essais verts, vu dans l'app montée ; images en cours |
+| 2 | Une absence est accordée : le plan B, rejoué avec l'état de la minute, s'affiche tout de suite en bas ; « Übernehmen » ouvre la feuille existante (Ja, Rückgängig). Aucun message avant « Ja ». Véhicule en panne et maison qui part : pas encore accrochés | code poussé, 39 essais verts, écran pas encore vu |
 | 3 | La semaine entière (jusqu'à dimanche, et lundi quand on est dimanche) ; le prévu gardé pour être comparé au réel (T6) | à faire |
 | 4 | La vraie nuit sur le serveur, mesurée au banc ; le plan prêt pour tous les appareils qui en ont le droit | à faire, migration à réserver |
 
-**T5 · Recensement de l'autopilote (24.12., 18:05, lu dans `c4/zug27-stand-1702` ; l'état des clés en production n'est pas lu ici)**
+**T5 · Recensement de l'autopilote (24.12., 17:38, lu dans `c4/zug27-stand-1702` ; l'état des clés en production n'est pas lu ici)**
 
 *Ce qu'il sait faire*
 - Cinq niveaux à l'écran : 0 Aus · 1 Meldet · 2 Schlägt vor · 3 Fragt dich · 4 Allein (annonce, 24 h pour dire non, puis il fait). `zwillingNeu/steuerung/namen.js`. Réglés par Bereich, par Ablauf, par chaîne ; tout changement est écrit dans `zwilling_regler_verlauf`. Une seule lecture : `vernetzung_stufe()`.
