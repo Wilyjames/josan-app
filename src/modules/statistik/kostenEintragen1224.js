@@ -11,6 +11,11 @@ import { schalterAn } from "../../lib/schalterKarte.js"; import { sGetStand } fr
 export const KOSTEN_EINTRAGEN_SCHALTER = "statistik:kosten_eintragen_1224";
 export function kostenEintragenAn() { try { return schalterAn(KOSTEN_EINTRAGEN_SCHALTER) === true; } catch { return false; } }
 
+/** Ein anderer Schirm (die Lage) will diese Liste offen sehen : `kostenListeZeigen("material")`, dann goto(KOSTEN_LISTE_VIEW). Nur im Speicher, einmal gelesen, nach einer Minute vergessen. */
+export const KOSTEN_LISTE_VIEW = "rentab"; let ziel = null;
+export const kostenListeZeigen = (key) => { ziel = key ? { key: String(key), ts: Date.now() } : null; };
+export const kostenListeNehmen = () => { const z = ziel; ziel = null; return z && Date.now() - z.ts < 60000 ? z.key : null; };
+
 /** « 1.234,50 », « 12,5 », « 12.50 €» → Zahl ; leer → null ; alles andere → NaN. Nichts wird geraten. */
 export function betragLesen(v) {
   const s = String(v == null ? "" : v).replace(/€|\s/g, ""); if (!s) return null;

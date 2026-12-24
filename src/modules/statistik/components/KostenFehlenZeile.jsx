@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import FehltInKosten from "./FehltInKosten.jsx"; import { ansichtenVon } from "../../../lib/roles.js";
 import { artikelZielSetzen } from "../../material/artikelZiel1224.js"; import { kostenFehlenAn, eineZeile, eintragView } from "../kostenFehlen1224.js"; import { kostenFehlenLesen } from "../kostenFehlenLesen1224.js";
-import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT } from "../kostenEintragen1224.js";
+import { queryClient } from "../../../data/queryClient.js"; import KostenEintragen from "./KostenEintragen.jsx"; import { kostenEintragenAn, hatFeld, NEU_WORT, kostenListeNehmen } from "../kostenEintragen1224.js";
 
 const ZEIGT = 8, darfSehen = (drole, view) => { try { return (ansichtenVon(drole) || []).includes(view); } catch { return false; } };
 const wort = (e) => [e.name, e.art === "preis" && e.raus > 0 ? `${String(e.raus).replace(".", ",")} ${e.einheit} ${tt("schon ausgegeben")}` : "", e.nummer, e.tag].filter(Boolean).join(", ");
@@ -25,28 +25,31 @@ const zusatzVon = (e) => [e.art === "preis" && e.raus > 0 ? `${String(e.raus).re
 const SCHIRM = { material: "Material öffnen", fuhrpark: "Fuhrpark öffnen", unterkunft: "Unterkunft öffnen", schulungen: "Schulungen öffnen", psa: "PSA öffnen" };
 /** FONCTIONS-1, 24.12.2026 (Schalter statistik:kosten_eintragen_1224) — dieselbe Zeile, aber jedes Wort und jede Klammer öffnet darunter die Liste mit den Feldern. Ein Bereich ohne
  *  Schirm im Menü dieses Profils bleibt reiner Text ; Wörter ohne Liste (Lohn, Kraftstoff …) führen wie bisher zu ihrem Schirm. */
-export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, schreibRechte = null, gespeichert = null, offenAmAnfang = null }) {
+export function KostenSaisieAnsicht({ fehlt, module, drole = null, goto = null, schreibRechte = null, gespeichert = null, offenAmAnfang = null, ziel = null }) {
   const M = module || [], artenVon = (m) => [...new Set(m.eintraege.map((e) => e.art))], von = (key) => M.find((m) => m.key === key);
-  const saisie = (k) => { const [key, art] = k.split(":"), m = von(key); return m ? { k, m, neu: NEU_WORT[key] && kann(m) ? key : null, liste: m.eintraege.filter((e) => e.art === art), titel: art === "neu" ? NEU_WORT[key] : m.teile[artenVon(m).indexOf(art)] } : null; };
+  const saisie = (k) => { const [key, art] = k.split(":"), m = von(key); return m ? { k, m, neu: NEU_WORT[key] && kann(m) ? key : null, liste: m.eintraege.filter((e) => e.art === art) } : null; };
+  /** Der Titel zählt mit der Zeile herunter (MA-TELEFON, 24.12.) : der heutige Stand, nicht der beim Öffnen. */
+  const titelVon = (k) => { const [key, art] = k.split(":"), m = von(key); return art === "neu" ? NEU_WORT[key] : (m && m.teile[artenVon(m).indexOf(art)]) || "Alles eingetragen"; };
   const kann = (m) => m && m.stand !== "ungelesen" && darfSehen(drole, m.view) && (NEU_WORT[m.key] || m.eintraege.some(hatFeld));
-  const [offen, setOffen] = useState(() => (offenAmAnfang ? saisie(offenAmAnfang) : null));   // die Liste, wie sie beim Öffnen war
+  const [offen, setOffen] = useState(() => { if (offenAmAnfang) return saisie(offenAmAnfang); const m = ziel && von(ziel); return kann(m) ? saisie(`${ziel}:${artenVon(m)[0] || "neu"}`) : null; });   // die Liste, wie sie beim Öffnen war
+  const kopf = useRef(null); useEffect(() => { if (ziel && kopf.current) { const s = kopf.current.nextElementSibling; if (s) { s.scrollIntoView({ block: "center" }); const f = s.querySelector("[data-feld]"); if (f) f.focus({ preventScroll: true }); } } }, [ziel]);
   const liste = eineZeile(fehlt && fehlt.liste, M).map((x) => { const m = von(x.key); if (!m || x.grund === "nicht gelesen" || (!kann(m) && !x.teile)) return x;
     const A = artenVon(m); if (!kann(m)) return { ...x, teile: x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) };   // nur lesen : die Namen, keine Felder
     const teile = x.teile ? x.teile.map((t, i) => ({ ...t, key: `${m.key}:${A[i]}` })) : [{ key: `${m.key}:neu`, text: x.grund, view: m.view }]; return { ...x, grund: "", teile, saisie: teile[0].key }; });
   const um = (k) => setOffen(offen && offen.k === k ? null : saisie(k)), hin = (e) => { if (e.art === "preis") artikelZielSetzen(e.id); goto(eintragView(e, offen.m.view)); };
   return <>
     <FehltInKosten fehlt={{ ...fehlt, liste }} drole={drole} goto={goto} auf={{ offen: offen && offen.k, um }} />
-    {offen ? <KostenEintragen key={offen.k} titel={offen.titel} liste={offen.liste} neu={offen.neu} autos={offen.m.autos} wort={(e) => [e.name, zusatzVon(e)]} hin={hin} darf={(e) => typeof goto === "function" && darfSehen(drole, eintragView(e, offen.m.view))} nurLesen={!kann(offen.m)}
+    {ziel ? <span ref={kopf} hidden /> : null}{offen ? <KostenEintragen key={offen.k} titel={titelVon(offen.k)} liste={offen.liste} neu={offen.neu} autos={offen.m.autos} wort={(e) => [e.name, zusatzVon(e)]} hin={hin} darf={(e) => typeof goto === "function" && darfSehen(drole, eintragView(e, offen.m.view))} nurLesen={!kann(offen.m)}
       schirm={typeof goto === "function" && darfSehen(drole, offen.m.view) ? { text: SCHIRM[offen.m.key], auf: () => goto(offen.m.view) } : null} drole={drole} schreibRechte={schreibRechte} gespeichert={gespeichert || undefined} zu={() => setOffen(null)} /> : null}
   </>;
 }
 
 export default function KostenFehlenZeile({ fehlt, drole = null, goto = null, schreibRechte = null, neuLesen = null }) {
-  const an = kostenFehlenAn(), eintragen = an && kostenEintragenAn(), [module, setModule] = useState(null), warten = useRef(0);
+  const an = kostenFehlenAn(), eintragen = an && kostenEintragenAn(), [module, setModule] = useState(null), warten = useRef(0), [ziel] = useState(() => (eintragen ? kostenListeNehmen() : null));
   // Nach dem Speichern : die Summen und diese Zeile neu lesen (das Material zuerst, `neuLesen` kennt es nicht), einmal für mehrere schnelle Einträge.
   const gespeichert = () => { clearTimeout(warten.current); warten.current = setTimeout(() => { queryClient.invalidateQueries({ queryKey: ["material"] }); if (neuLesen) neuLesen(); kostenFehlenLesen({ drole }).then(setModule, () => {}); }, 700); };
   useEffect(() => () => clearTimeout(warten.current), []);
   useEffect(() => { let da = true; if (an) kostenFehlenLesen({ drole }).then((l) => da && setModule(l), () => {}); return () => { da = false; }; }, [an, drole]);
-  if (eintragen && module) return <KostenSaisieAnsicht fehlt={fehlt} module={module} drole={drole} goto={goto} schreibRechte={schreibRechte} gespeichert={gespeichert} />;
+  if (eintragen && module) return <KostenSaisieAnsicht fehlt={fehlt} module={module} drole={drole} goto={goto} schreibRechte={schreibRechte} gespeichert={gespeichert} ziel={ziel} />;
   return an && module ? <KostenFehlenAnsicht fehlt={fehlt} module={module} drole={drole} goto={goto} /> : <FehltInKosten fehlt={fehlt} drole={drole} goto={goto} />;
 }
