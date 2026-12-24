@@ -49,7 +49,7 @@ import { NK_BEREICH } from "../rechte.js";
 import {
   PARCOURS_SCHRITTE, titelVorschlag, parcoursBaustellen, baustellenDerPeriode, kettenFuerMappe,
   nachweiseNachPhase, lueckenJeAnforderung, lueckeRef, korrekturFuer, korrekturStand, lebendeMassnahme,
-  wirksamkeitsNachweis, NACHWEIS_ART, parcoursKennzahlen, mappeNkIds, korrekturZuweisen, massnahmeVorschlag,
+  wirksamkeitsNachweis, NACHWEIS_ART, parcoursKennzahlen, paketLaeufeAus, mappeNkIds, korrekturZuweisen, massnahmeVorschlag,
 } from "../parcours.js";
 import { KennzahlenListe } from "./AuditKennzahlen.jsx";
 
@@ -144,7 +144,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
   const bericht = useMemo(() => (mappe ? parcoursKennzahlen({
     nks, ids: nks ? mappeNkIds(nks, mappe) : null,
     zeitraum: (mappe.auswahl && mappe.auswahl.zeitraum) || null,
-    ziel: { art: "auditmappe", id: mappe.id, bezeichnung: mappe.titel },
+    ziel: { art: "auditmappe", id: mappe.id, bezeichnung: mappe.titel }, mehr: { paketLaeufe: paketLaeufeAus([mappe]) },
   }) : null), [mappe, nks]);
 
   const mitUmfang = !!(mappe && mappe.umfang);

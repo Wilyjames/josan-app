@@ -136,21 +136,25 @@ export function abbauStunden(wert, defizit) {
   return R2(Math.max(0, +wert || 0));
 }
 
-/** 24.12.2026 (Z4) — solange der Monat läuft, ist er immer unter dem Soll : der Vorschlag leerte am 2. Januar das Konto von jedem im Urlaub oder krank.
- *  AN : ein laufender oder kommender Monat schlägt keinen Abbau vor ; der Entscheid von Hand und die Schlussauszahlung beim Austritt gelten weiter. */
+/** 24.12.2026 (Z4) — WANN DER ABBAU VORGESCHLAGEN WIRD, STELLT DER LOHNMANAGER EIN (Inhaber, 24.12. : « l'azk c'est le lohnmanager qui le einstellen »).
+ *  Feld `abbauVorschlag` der AZK-Einstellungen, als Standard oder je Person, ab einem Monat : „sofort“ (auch ohne Eintrag : die App wartet nicht von sich aus),
+ *  „monatsende“ (ein laufender Monat schlägt nichts vor), „nie“ (nur von Hand). Der Entscheid von Hand und die Schlussauszahlung beim Austritt gelten immer. */
 export const AZK_ABBAU_MONATSENDE_SCHALTER = "lohn:azk_abbau_monatsende_1224";
-export const abbauWartet = (monat, heute = new Date()) => { try { return schalterAn(AZK_ABBAU_MONATSENDE_SCHALTER) === true && MONAT_RE.test(String(monat || "")) && String(monat) >= berlinTag(heute).slice(0, 7); } catch { return false; } };
+export const abbauVorschlagAn = () => { try { return schalterAn(AZK_ABBAU_MONATSENDE_SCHALTER) === true; } catch { return false; } };
+/** false | "monatsende" (der Monat läuft noch) | "nie" */
+export const abbauWartet = (monat, art = null, heute = new Date()) => (!abbauVorschlagAn() ? false : art === "nie" ? "nie"
+  : art === "monatsende" && MONAT_RE.test(String(monat || "")) && String(monat) >= berlinTag(heute).slice(0, 7) ? "monatsende" : false);
 
 /** Für nachweis.js : den Entscheid auf das Konto des Monats legen, VOR azkFolgemonat. Setzt `azk.abbau`
  *  (Stunden, noch nicht am Saldo gedeckelt) und rend die Stunden des Vormonats-Aufbaus für die Auszahlung,
  *  dazu `info` (Vorschlag, Wahl, Autor) — nach azkFolgemonat mit `entscheidAbschliessen` vervollständigt. */
-export function azkEntscheidAnwenden(azk, { liste = null, monat, maId = null, vormonatAufbau = 0, imKonto = false } = {}) {
+export function azkEntscheidAnwenden(azk, { liste = null, monat, maId = null, vormonatAufbau = 0, imKonto = false, vorschlagArt = null } = {}) {
   const e = azkMonatsentscheidAm(liste, monat, maId);
   const verfuegbar = R2(Math.max(0, +vormonatAufbau || 0));
   const aufVorschlag = imKonto ? 0 : verfuegbar;
   const auf = aufbauAuszahlungStunden(e.vormonatAufbau && e.vormonatAufbau.wert, verfuegbar, aufVorschlag);
   const defizit = R2(Math.max(0, +(azk && azk.abbau) || 0));
-  const wartet = abbauWartet(monat), roh = wartet && !e.abbau ? 0 : abbauStunden(e.abbau && e.abbau.wert, defizit);
+  const wartet = abbauWartet(monat, vorschlagArt), roh = wartet && !e.abbau ? 0 : abbauStunden(e.abbau && e.abbau.wert, defizit);
   if (azk) azk.abbau = roh;
   return { vormonatAufbau: auf, info: {
     vormonatAufbau: { verfuegbar, vorschlag: aufVorschlag, wert: e.vormonatAufbau ? e.vormonatAufbau.wert : null, eintrag: e.vormonatAufbau ? e.vormonatAufbau.eintrag : null },

@@ -99,13 +99,13 @@ describe("kraftstoff:lexoffice_tab_1212 · Chromium", () => {
     const g8 = fach(page, "gesendet").locator(".kflx-zeile", { hasText: "Testfahrer 08" });
     await expect(g8.locator("[data-anker='kraftstoff.lexoffice-tab-gesendet-am']").innerText()).resolves.toBe("11.12.2026, 16:42");
     await expect(g8.locator("[data-anker='kraftstoff.lexoffice-tab-belegnummer']").innerText()).resolves.toBe("TB-8c2e5a9d01");
-    await expect(g8.locator("[data-anker='kraftstoff.lexoffice-tab-voucher-id']").innerText()).resolves.toBe("5f0c08a2-7d41-4c8e-9b1a-3e2d6c089f10");
+    await expect(g8.locator("[data-anker='kraftstoff.lexoffice-tab-kennung-in-lexoffice']").innerText()).resolves.toBe("5f0c08a2-7d41-4c8e-9b1a-3e2d6c089f10");
     // fehler : le motif en clair, la reprise
     const f6 = fach(page, "fehler").locator(".kflx-zeile", { hasText: "Testfahrer 06" });
-    await expect(f6.locator("[data-anker='kraftstoff.lexoffice-tab-grund']").innerText()).resolves.toBe("Lexoffice lehnt den Beleg ab (voucher:422:validation failed)");
+    await expect(f6.locator("[data-anker='kraftstoff.lexoffice-tab-grund']").innerText()).resolves.toBe("Lexoffice lehnt den Beleg ab. Bitte die Angaben prüfen");
     await expect(f6.locator("[data-anker='kraftstoff.lexoffice-freigeben']").innerText()).resolves.toBe("Erneut an Lexoffice freigeben");
     const f5 = fach(page, "fehler").locator(".kflx-zeile", { hasText: "Testfahrer 05" });
-    await expect(f5.locator("[data-anker='kraftstoff.lexoffice-tab-grund']").innerText()).resolves.toBe("Lexoffice gerade nicht erreichbar (voucher:503:upstream unavailable)");
+    await expect(f5.locator("[data-anker='kraftstoff.lexoffice-tab-grund']").innerText()).resolves.toBe("Lexoffice hat nicht geantwortet. Vor dem nächsten Versuch wird geprüft, ob der Beleg schon angekommen ist");
     // bereits : « Als erledigt markieren » (+ « Doch senden » sans la clé streng)
     const b7 = fach(page, "bereits").locator(".kflx-zeile", { hasText: "Testfahrer 07" });
     expect(await b7.locator("[data-anker='kraftstoff.lexoffice-erledigt']").count()).toBe(1);

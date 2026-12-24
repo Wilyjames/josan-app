@@ -40,7 +40,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // n'a pas tenu (collision de file comprise) ; on n'en ecrit pas un second.
 import { schreibFehlerText, sGet } from "../../../lib/storage.js";
 import { bestaetigenPruefung, pruefungText, abschlussEineFrageAn } from "../bestaetigenPruefung.js"; import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js"; import { schalterAn } from "../../../data/backendFlag.js";   // FAUTE-A2-partiels-11 (13.11) : interrupteur, voir la fin du fichier
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { weekEinsaetze as wocheEinsaetzeG2 } from "../../../lib/woche.js";
 import { checkinAbgleichAn, checkinKarte, maIdKarte, checkinFuer, checkinWiderspruch, checkinStand, kontrollStatusMitCheckin } from "../checkinAbgleich.js"; import { statusLesenFuer, CHECKIN_STATUS } from "../../antraege/checkinStatus.js";   // M3 L2 vague 2 (C06) : le check-in du MA à côté de la Präsenz du Sakra, sous praesenz:checkin_abgleich_1130 (AUS : rien n'est lu ni peint)
 
 const STATUS_FARBE = {
@@ -711,7 +711,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                   {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
               </span></span>)}
           </div>);
-        })}
+        })}{!zu && !zuMonat && String(gruppenDatum(g) || "") >= heuteIso() && g.personen.filter((p) => p.anwesend === "abwesend" && p.name && !p.ersatz /* déjà remplacée : la place garde « abwesend », la personne n'est plus la même */).map((p) => <FolgenTor key={`t2-${personKey(p)}`} still geste="praesenz_fehlt" daten={{ datum: gruppenDatum(g), name: p.name, maId: p.maId || "" }} toast={toast} />)}{/* T2 (24.12.2026), clé zwilling:folgen_vor_geste_1224 (AUS : rien) : qui est noté absent d'une Schicht pas encore finie, ce que cela ouvre et qui peut venir */}
         {/* S63 (06.09.2026) — LA CONTRADICTION SE LIT SANS CLIQUER. Le refus
             de la clôture serait un mur si l'écran ne disait qu'au moment du
             clic ce qu'il attend : la ligne nomme les hommes marqués absents

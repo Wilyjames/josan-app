@@ -64,6 +64,13 @@ describe("Vom Weg zum Schritt", () => {
     expect(arten(r)).toEqual(["plan.ersatz", "plan.senden"]); expect(r.selbst).toEqual([]);
     expect(r.aktionen[0].werte).toEqual({ weekTag: "KW52", block: 0, tag: 1, pi: 0, abwesender: "Anton Beispiel", ersatz: "Berta Muster", ersatzMaId: "m2" });
   });
+  it("T2 lot 17 : die Zeile ist gelöscht : sie kommt mit ihrer Funktion am Ende des Kastens zurück ; ohne Angabe oder mit anderer Funktion bleibt es bei der Hand", async () => {
+    const x = welt([{ titel: titel(1), z: { 1: [["Carl Probe", "100"]] } }]); x.fenster.antraege = [];
+    const r = await uebersetzen(lies(M({ schichten: [S({ platzWeg: ["150 SA"] })] })), x.p);
+    expect(arten(r)).toEqual(["plan.besetzen", "plan.senden"]); expect(r.selbst).toEqual([]);
+    expect(r.aktionen[0].werte).toEqual({ weekTag: "KW52", block: 0, tag: 1, pi: 1, name: "Berta Muster", maId: "m2", neueZeile: "150 SA" });
+    for (const s of [S(), S({ platzWeg: ["100 SI"] })]) { const q = await uebersetzen(lies(M({ schichten: [s] })), x.p); expect(arten(q)).not.toContain("plan.besetzen"); expect(q.selbst[0].grund).toBe("Die App findet dafür keinen eindeutigen Platz im Wochenplan."); }
+  });
   it("wer nur in der Probe ausfällt: Einplanen statt ; freie Zeile: Einplanen", async () => {
     const x = welt([{ titel: titel(1), z: { 1: [["Anton Beispiel", "150"], ["", "100"]] } }]); x.fenster.antraege = [];
     const r = await uebersetzen(lies(M({ schichten: [S({ personen: [{ name: "Berta Muster", funktion: "150" }, { name: "Carl Probe", funktion: "100" }] })], faelltAus: [{ name: "Anton Beispiel", von: "2026-12-22", bis: "2026-12-22" }] })), x.p);

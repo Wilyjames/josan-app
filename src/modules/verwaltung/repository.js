@@ -1827,7 +1827,7 @@ const kv = {
       // n°72 : le statut de paiement se vérifie — offen tant que personne
       // n'a confirmé le règlement.
       bezahlt: s.bezahlt === "bezahlt" || s.bezahlt === true ? "bezahlt" : "offen",
-      notiz: clean(s.notiz) || null, ort: clean(s.ort) || null, // 23.10, ordre §0 bis : l avis doit porter « la date, LE LIEU et l intitule ». Facultatif, et des blancs valent une absence — comme `notiz` juste a cote.
+      notiz: clean(s.notiz) || null, ort: clean(s.ort) || null, ...(clean(s.pflichtFuer) || s.id ? { pflichtFuer: clean(s.pflichtFuer) || null } : {}), // 23.10, ordre §0 bis : l avis doit porter « la date, LE LIEU et l intitule ». Facultatif, et des blancs valent une absence — comme `notiz` juste a cote.
     };
     // 15.10.2026 · D-IDEM, forme (a) tranchée par Proprietaire le 14.10.2026 — UNE
     //  FORMATION ENVOYÉE DEUX FOIS EST UNE SEULE FORMATION.
