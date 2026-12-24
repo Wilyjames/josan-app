@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js"; import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163e : fix:datum_anzeige_1219
 import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
-import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { bueroPorten, bueroFehlerText } from "./echt.js";
 import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
@@ -38,7 +38,7 @@ async function rpcLesen(name, args) {
 /** Le plan déposé par le relais, relu à chaque dépôt. `stand` passé (banc) : il prime. */
 function useStand(stand) {
   const [, setV] = useState(0);
-  useEffect(() => (stand === undefined ? appStandAbonnieren(() => setV((x) => x + 1)) : undefined), [stand]);
+  useEffect(() => (stand === undefined ? appStandLesend(() => setV((x) => x + 1)) : undefined), [stand]);
   return stand === undefined ? appStand() : stand;
 }
 
