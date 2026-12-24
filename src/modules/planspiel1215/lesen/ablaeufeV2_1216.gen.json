@@ -53049,6 +53049,35 @@
    ]
   },
   {
+   "id": "ln_managementrepository",
+   "name": "Management",
+   "profil": "lnb",
+   "ausloeser": "Ein Geste im Schirm EintragKarte.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Management: Ln Art Setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Management: Ln Art Setzen"
+      }
+     ],
+     "profil": "lnb",
+     "gesteId": "scan.src/modules/ln/managementRepository.js:1692",
+     "geste": "src/modules/ln/managementRepository.js:1692",
+     "schirm": "src/modules/ln/components/EintragKarte.jsx:159",
+     "bereich": "ln",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1159",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "tagesbericht_steuerungrepository",
    "name": "Steuerung",
    "profil": "jedes",
