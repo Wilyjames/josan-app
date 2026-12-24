@@ -13,7 +13,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import Bestaetigen from "./Bestaetigen.jsx";
-import { frageHostSetzen } from "../lib/frage.js"; import RueckTaste from "../modules/maB3/RueckTaste.jsx";
+import { frageHostSetzen } from "../lib/frage.js";
 import { einmalAufloesen, warteschlangeOhne } from "./frageHostWarteschlange.js";
 
 export default function FrageHost() {
@@ -56,10 +56,7 @@ export default function FrageHost() {
     einmalAufloesen(aktuelle, ja, freitext);
   };
 
-  // Le téléphone du Mitarbeiter : « Zurück » répond « Abbrechen » ; avant, la page changeait sous la question restée ouverte. Le bureau ne change pas.
-  const amTelefon = typeof document !== "undefined" && !!(document.querySelector && document.querySelector(".maapp"));
-  return (<>
-    {amTelefon ? <RueckTaste key={"rt" + aktuelle.__nr} zu={() => antworten(false)} /> : null}
+  return (
     <Bestaetigen
       key={aktuelle.__nr}
       titel={aktuelle.titel}
@@ -72,7 +69,7 @@ export default function FrageHost() {
       eingabe={aktuelle.eingabe || null}
       geheimnis={aktuelle.geheimnis || null} ic={aktuelle.ic || null}
       onOk={(freitext) => antworten(true, freitext)}
-      onAbbrechen={() => antworten(false)}
+      onAbbrechen={() => antworten(false)} zurueckSchliesst
     />
-  </>);
+  );
 }

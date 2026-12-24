@@ -29,15 +29,16 @@ describe("« Zurück » ferme la feuille", () => {
     const app = lies("src/legacy/App.jsx"), modal = app.slice(app.indexOf("function AntragModal("));
     expect(modal.slice(0, modal.indexOf('role="dialog"'))).toContain("&&onClose()}><RueckTaste zu={onClose}/>");
     expect(lies("src/modules/material/components/VerlustMaMelden.jsx")).toContain('onClick={onClose}><RueckTaste zu={onClose} />');
-    const host = lies("src/components/FrageHost.jsx"); expect(host).toContain('zu={() => antworten(false)}');   // « Zurück » n'est jamais un oui
-    expect(host).toContain('document.querySelector(".maapp")');   // le bureau ne change pas
+    expect(lies("src/components/FrageHost.jsx")).toContain("onAbbrechen={() => antworten(false)} zurueckSchliesst");   // « Zurück » n'est jamais un oui
+    const box = lies("src/components/Bestaetigen.jsx"); expect(box).toContain("<RueckTaste zu={onAbbrechen} />");
+    expect(box).toMatch(/amTelefon = zurueckSchliesst && !geheimnis && .*querySelector\("\.maapp"\)/);   // ni le bureau, ni un secret montré une seule fois
   });
 });
 
 describe("le Plan en sombre", () => {
-  const css = lies("src/styles/ma-app.js");
+  const css = lies("src/modules/maDesign2/stil.js");
   it("l'ombre des cartes n'est plus la couleur du texte, claire la nuit ; le jour ne change pas", () => {
-    expect(css.match(/var\(--mx-q-schlag,color-mix\(in srgb,var\(--tinte\) [67]0%,transparent\)\)/g)).toHaveLength(3);
-    expect(css).toContain('html[data-theme="dark"] .maapp .mx-q-plan{--mx-q-schlag:var(--mx-nacht)}');
+    const z = css.split("\n").filter((l) => /mx-q-plan .*box-shadow:0 var\(--sp/.test(l)); expect(z).toHaveLength(2);
+    for (const l of z) { expect(l.startsWith('html[data-theme="dark"] ')).toBe(true); expect(l).toContain("var(--mx-nacht)"); expect(l).not.toContain("--tinte"); }
   });
 });

@@ -1253,7 +1253,7 @@ export const MA_APP_CSS = `
    1. Ablehnen / Noch unsicher / Bestätigen : les trois libellés ENTIERS (A 07:02Z). À 390 px ils demandent 317 px pour
       282 (l'image elle-même coupe « Bestätigen » au bord de la carte) : à 12,5 px et au jeu serré ils tiennent sur une
       rangée ; plus étroit (320 px), la rangée passe à la ligne — chaque bouton garde son libellé ; jamais rogné ni débord. */
-.maapp .mx-sc-a{display:flex;flex-wrap:wrap;gap:4px;padding-left:12px}.maapp .mx-sc-a:not(:has(.mx-sa)){padding-left:var(--sp-4)}
+.maapp .mx-sc-a{display:flex;flex-wrap:wrap;gap:4px;padding-left:12px}
 .maapp .mx-sc-a .mx-sa{flex:1 1 auto;min-width:min-content;padding:0 1px;gap:3px;font-size:var(--mx-fs-12-5)}
 /* 2. la puce « gebucht 14 · −1 verdrängt » reste dans la carte Urlaub, sur la même ligne (nowrap, la puce se rogne) ;
       sous 360 px seulement, la ligne passe à la ligne. */
@@ -1522,17 +1522,17 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-q-leer .mx-tic{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
 .maapp .mx-q-plan .mx-q-verf{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
 .maapp .mx-q-plan .mx-pl-days{gap:8px}
-.maapp .mx-q-plan .mx-pd.free .mx-pd-free{height:46px;margin-top:0;gap:10px;padding:0 14px;border:0;border-radius:16px;background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:0 8px 18px -16px var(--mx-q-schlag,color-mix(in srgb,var(--tinte) 60%,transparent)),inset 0 0 0 1px var(--linie)}
+.maapp .mx-q-plan .mx-pd.free .mx-pd-free{height:46px;margin-top:0;gap:10px;padding:0 14px;border:0;border-radius:16px;background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:0 8px 18px -16px color-mix(in srgb,var(--tinte) 60%,transparent),inset 0 0 0 1px var(--linie)}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-free::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 18%,transparent)}
 .maapp .mx-q-plan .mx-pl-days>.mx-pd.free:nth-child(n+6) .mx-pd-free{background:color-mix(in srgb,var(--mx-gold) 11%,var(--flaeche))}
 .maapp .mx-q-plan .mx-pl-days>.mx-pd.free:nth-child(n+6) .mx-pd-free::before{background:var(--mx-gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--mx-gold) 22%,transparent)}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d{padding-top:6px}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d.td+.mx-pd-c .mx-pd-free{box-shadow:0 10px 22px -16px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-pd-d.td b{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 55%,transparent)}
-.maapp .mx-q-plan .mx-sc{border-radius:20px;background:color-mix(in srgb,var(--bc,var(--mx-gold)) 5%,var(--flaeche));box-shadow:0 16px 32px -24px var(--mx-q-schlag,color-mix(in srgb,var(--tinte) 70%,transparent)),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
+.maapp .mx-q-plan .mx-sc{border-radius:20px;background:color-mix(in srgb,var(--bc,var(--mx-gold)) 5%,var(--flaeche));box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
 .maapp .mx-q-plan .mx-sc.today{box-shadow:0 18px 34px -22px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-sc.sel{box-shadow:0 18px 34px -22px var(--mx-gold-tief),inset 0 0 0 2px var(--mx-gold)}
-.maapp .mx-q-plan .mx-pl-foot{display:flex;flex-direction:column;gap:0;border-radius:18px;background:var(--flaeche);box-shadow:0 12px 28px -24px var(--mx-q-schlag,color-mix(in srgb,var(--tinte) 70%,transparent)),inset 0 0 0 1px var(--linie);overflow:hidden}html[data-theme="dark"] .maapp .mx-q-plan{--mx-q-schlag:var(--mx-nacht)}
+.maapp .mx-q-plan .mx-pl-foot{display:flex;flex-direction:column;gap:0;border-radius:18px;background:var(--flaeche);box-shadow:0 12px 28px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px var(--linie);overflow:hidden}
 .maapp .mx-q-plan .mx-pl-foot button{flex:none;justify-content:flex-start;height:52px;padding:0 16px;gap:12px;border-radius:0;background:transparent;box-shadow:none;font-size:var(--mx-fs-md);font-weight:600;letter-spacing:.005em;color:var(--tinte);text-align:left}
 .maapp .mx-q-plan .mx-pl-foot button+button{box-shadow:inset 0 1px 0 var(--linie)}
 .maapp .mx-q-plan .mx-pl-foot button:hover{background:var(--mx-hover)}
