@@ -69,3 +69,9 @@ Les seules règles sont celles que le Chef a données lui-même.
 
 **24.12., 16:54, à COORD** : « Synchronise-toi chaque 5 minutes à toutes tes fenêtres pour leur répondre à toutes les questions dont ils ont besoin et leur donner le prochain pas. »
 → COORD lit les messages et le bus toutes les 5 minutes, répond à chaque question et donne le pas suivant. Une fenêtre qui a fini l'écrit tout de suite (« fini, je prends quoi ? ») et n'attend pas.
+
+## 24.12., vers 17:15, donné directement dans la fenêtre ZWILLING-SMART-1 (mot pour mot, recopié par ZWILLING-SMART-1)
+> « Josan s'appelle maintenant Willy. Et fais attention au CSS, c'est trop moche. »
+Compris ainsi (à confirmer par COORD) : l'assistant s'appelle Willy ; l'app, la maison et le logo restent Josan.
+Mesure dans `c4/zug18b-stand-1550` : « Josan » est écrit dans 695 fichiers de `src` hors essais (2 498 lignes) et 614 fichiers d'essais. Il n'y a pas une place unique pour le nom. Les plus fréquents à l'écran : « Josan-Assistent » (206), « Josan denkt mit » (70), « Frage an Josan » (48), « Josan-Aufträge » (22), « Josan-Knopf » (14). À ne pas changer : « Josan GmbH » (78), « Josan-Bahnbetrieb » (36), « Josan Cockpit » (33). Dans la page de la ville : le titre de la fenêtre et « Josan fragen » (`seite/josan.js`, `seite/josan-antwort.js`).
+Le CSS : vaut pour chaque écran neuf ; ZWILLING-SMART-1 reprend ses deux écrans avant de les livrer.
