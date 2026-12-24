@@ -76,7 +76,7 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit", "person_weg"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -445,7 +445,7 @@ describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'é
     const z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, onWeiter: () => {}, frist: { wert: "", onWert: () => {} }, ...p }));
     expect(z({})).not.toContain("zwilling.folgen.frist");
     expect(z({ weiter: "frist" })).toContain("Bis wann?");
-    expect(z({ weiter: "frist" })).toMatch(/data-geste="folgen-weitergeben">Geben<\/button>/);
+    expect(z({ weiter: "frist" })).toMatch(/data-geste="folgen-weitergeben">An Einsatzleitung geben<\/button>/);
   });
 });
 
