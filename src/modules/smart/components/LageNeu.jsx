@@ -5,6 +5,7 @@
 //   3. un seul bloc fermé « Mehr zur Lage » : la situation en une phrase et une ligne par cause (INFO-STANDARD), chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
+import { grussOrtSetzen } from "../../../lib/smart/grussOrt1224.js";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import LageGruss from "./LageGruss.jsx";
@@ -175,7 +176,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   useEffect(() => { const t = setTimeout(() => setZahlen(true), ALLES_MS); return () => clearTimeout(t); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
-      <LageGruss jetzt={zeit} name={name} />
+      <LageGruss jetzt={zeit} name={name} /><div ref={grussOrtSetzen} data-anker="lage.unter-gruss" />
       {alt ? alt("oben") : null}
       <ErsatzEilt />
       <Block anker="lage.liegt" knopf="lage.beidir" titel={einfach ? <span data-anker="lage.satz">{einfach}</span> : <><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>

@@ -67,7 +67,7 @@ async function ursacheLesen(o) {
   const bsp = "Zum Beispiel: Halte die Ursache zu Hanau fest: Material kam zu spät; Bestellung ging erst Freitag raus"; const { kopf, text } = teilen(o.satz); const v = await vorgang(o, kopf, bsp); if (v.halt) return v;
   const da = L((v.n.ursache || {}).warum).map(txt).filter(Boolean), neu = text.split(/\s*;\s*|,?\s+weil\s+/iu).map(ohneEnde).filter((x) => x && !da.some((y) => klein(y) === klein(x))), alle = [...da, ...neu], zeilen = [["Abweichung", nenn(v.n)], ...alle.map((x, i) => [`Warum ${i + 1}`, x])];
   if (!neu.length) return { halt: `Warum ist es passiert? ${bsp}`, zeilen };
-  return { zeilen, offen: [alle.length < 5 ? `Das sind ${alle.length} von fünf Warum. Sag weitere mit demselben Satz, sie kommen dazu.` : "Die fünf Warum sind vollständig."], schritt: schritt(o, NK_TUER.URSACHE, { id: v.n.id, warum: alle, ergebnis: txt((v.n.ursache || {}).ergebnis) || alle.at(-1) }, "Die Ursachen in den Vorgang eintragen") };
+  return { zeilen, offen: [alle.length < 5 ? `${alle.length === 1 ? "Das ist 1" : `Das sind ${alle.length}`} von 5 Warum. Weitere kannst du genauso sagen, sie kommen dazu.` : "Die fünf Warum sind vollständig."], schritt: schritt(o, NK_TUER.URSACHE, { id: v.n.id, warum: alle, ergebnis: txt((v.n.ursache || {}).ergebnis) || alle.at(-1) }, "Die Ursachen in den Vorgang eintragen") };
 }
 // ---- 4. une mesure est faite ; 5. ce qu'on voit depuis ; 6. la retirer -----------------------------------------------
 async function erledigtLesen(o) {
@@ -92,7 +92,7 @@ async function mZurueckLesen(o) {
 // ---- 7. demander une explication à une personne ; 8. retirer la question ---------------------------------------------
 async function fragenLesen(o) {
   const bsp = "Zum Beispiel: Fordere eine Erklärung von Max Muster zu Hanau an: Warum fehlte die Absperrung?"; const { kopf, text } = teilen(o.satz); const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
-  const p = personen.length === 1 ? personen[0] : null, ohne = p ? kopf.replace(new RegExp(p.name.split(/\s+/u).map((x) => x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|"), "giu"), " ") : kopf; const v = await vorgang(o, ohne, bsp); if (v.halt) return v;
+  const p = personen.length === 1 ? personen[0] : null, ohne = p ? kopf.replace(new RegExp(p.name.split(/\s+/u).map((x) => x.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join("|"), "giu"), " ") : kopf; const m = text ? await vorgang(o, `${ohne} ${text}`, bsp) : null, v = m && m.n ? m : await vorgang(o, ohne, bsp); if (v.halt) return v;   // la Baustelle est souvent dans la question : « warum der Zaun in … gefehlt hat »
   const zeilen = [["Abweichung", nenn(v.n)], ["Person", p ? p.name : "fehlt"], ["Frage", text || "fehlt"]]; if (!p || !text) return { halt: `Wily braucht eine Person und die Frage. ${bsp}`, zeilen };
   if (L(v.n.erklaerungen).some((e) => e && !e.zurueckgezogenAm && !e.antwortAm && txt(e.frage) === text && (e.maId === p.maId || klein(e.name) === klein(p.name)))) return { halt: "Diese Frage wartet schon auf die Antwort.", zeilen };
   return { zeilen, offen: [`${p.name} sieht nur diese Frage, nicht den Vorgang.`], schritt: schritt(o, NK_TUER.FRAGEN, { id: v.n.id, maId: p.maId, name: p.name, frage: text, ruf: rufNeu() }, `Die Frage an ${p.name} schicken`) };

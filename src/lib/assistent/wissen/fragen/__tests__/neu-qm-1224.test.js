@@ -28,6 +28,6 @@ describe("QM : Kontrollen und was zum Schließen fehlt (Z3, 24.12.)", () => {
     for (const q of ["Welche Kontrollen fehlen?", "Wo fehlt noch eine Kontrolle?", "Welche Baustellen wurden noch nicht kontrolliert?"]) { const e = frag("qm", q); expect(e, q).toBeTruthy(); expect(id(e), q).toBe("qm-f15"); expect(text(e), q).toMatch(/Kontrolle|nicht gelesen/); }
   });
   it("Was fehlt, um den Mangel zu schließen? ; Wer schuldet noch eine Erklärung?", () => {
-    const e = frag("qm", "Was fehlt noch, um den Mangel zu schließen?"); expect(id(e)).toBe("qm-f16"); expect(text(e)).toContain("es fehlt"); expect(id(frag("qm", "Wer muss noch eine Erklärung abgeben?"))).toBe("qm-f16");
+    const e = frag("qm", "Was fehlt noch, um den Mangel zu schließen?"); expect(id(e)).toBe("qm-f16"); expect(text(e)).toContain("noch offen:"); expect(id(frag("qm", "Wer muss noch eine Erklärung abgeben?"))).toBe("qm-f16");
   });
 });
