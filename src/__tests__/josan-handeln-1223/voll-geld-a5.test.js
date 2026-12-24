@@ -1,5 +1,5 @@
 // A5 (24.12.2026) — les ordres du Lohn : libérer, reprendre, rouvrir, Vorschuss, retenue, Lohnabrechnung, DATEV. Chaque ordre après le « Ja », par la vraie porte. Monde inventé.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -10,7 +10,7 @@ const { MEM, setDemo } = await import("../../lib/storage.js");
 const { bueroBefehl, bueroLesen, mitBueroTueren } = await import("../../modules/assistent/handelnBuero.js");
 const { auftragAusfuehren, rueckgaengigAusfuehren, rueckgaengigPlan } = await import("../../lib/assistent/auftragLauf.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10);
+const JETZT = new Date(); const T = (n) => berlinTagPlus(berlinTag(JETZT), n);
 const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
 const mo = (() => { let d = T(7); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();
 const sieben = (f) => Array.from({ length: 7 }, (_, d) => f(d));
