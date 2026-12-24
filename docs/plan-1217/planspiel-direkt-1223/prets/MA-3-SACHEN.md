@@ -300,4 +300,10 @@ Essais : 21 pour la règle, 156 fichiers du magasin. Deux rouges (`praefixliste`
 
 ## N7, gestes du Mitarbeiter par Wily (24.12., 360, base relue)
 Avec réseau, après « Ja » : Krank, Urlaub, Schicht bestätigen, Ist-Zeiten, Abweichung, Tausch, Material nicht erhalten, Vorschuss, message à la Dispo, Verspätung, Leute anfragen : tout est écrit. Le retour marche partout où la carte le propose, sauf « Material nicht erhalten », refusé par le serveur : migration écrite, numéro demandé.
-Réseau coupé au moment du « Ja » : rien n'est écrit et Wily le dit (« Es wurde nichts ausgeführt »), mais rien ne part seul au retour. En cours.
+Réseau coupé au moment du « Ja » : avant, rien ne partait et il fallait redire oui. Maintenant l'ordre attend sur le téléphone, la carte dit « wartet auf Netz », et il part seul, une fois. Joué pour les dix gestes, à 360 et 390, aussi app fermée puis rouverte et sur un autre onglet : base relue, tout est arrivé une fois. Pas pour le Tankbeleg (il faut choisir une photo).
+
+## Branches poussées, essais en cours (24.12, 20:00)
+- `c4/ma3-wily-ja-netz-1224` @ 0a96b9aa34c0 (contient les lots 18 et 19), clé `ma:zwei_geraete_1224` : le « Ja » sans réseau.
+- `c4/ma3-material-zurueck-1224` @ 2fc16fd3e5e1 (sur zug32), migration 20261224010200 : reprendre sa propre annonce « Material nicht erhalten », tant que le Lager n'a pas remis l'article (ce contrôle est dans l'app). Essai avec la base : Mitarbeiter, collègue, Lager, inverse : verts.
+- `c4/ma3-bautagebuch-stand-1224` @ ba42ac8db84b (sur zug32), migration 20261224011400, clé `ma:zwei_geraete_1224` : deux Bautagebuch envoyés dans la même fraction de seconde, aucun ne remplace l'autre. Essais du client et de la base : verts.
+- `c4/ma3-wily-gesten-1224` (sur 4354c6fbc7f de MA-1) : « Schicht ist ok, ich komme » confirme, en six langues ; un ordre à qui il manque un nombre dit « Es fehlt noch etwas » au lieu de « so nicht möglich ».
