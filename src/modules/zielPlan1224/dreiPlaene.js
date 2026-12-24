@@ -24,6 +24,7 @@ import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
 import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js";
+import { anfahrtDesPlans } from "./anfahrt.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
@@ -161,7 +162,7 @@ export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPl
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn() } = {}) {
+export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null } = {}) {
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
@@ -265,6 +266,7 @@ export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suc
     const minuten = neu.filter((e) => ab.has(e.engagementId)).reduce((s, e) => s + serviceMinuten(e), 0);
     return { buchstabe: BUCHSTABEN[i], art: k.art, titel: k.titel, bevorzugt: k.bevorzugt, minuten, stunden: stundenText(minuten), schichten: besetzt, schichtenGefragt: neu.length,
       personen: intern.size, externPosten, nachweisOffen, zustand: v.zustand, widersteht: liste(v.widersteht).length > 0,
+      anfahrt: anfahrtDesPlans(tage, anfahrt),
       kosten: vSicht.kosten && vSicht.kosten.text ? vSicht.kosten.text : null, betraegeVerborgen: !!(sicht && sicht.betraegeVerborgen),
       mittel: mz, tage, abgedeckt: [...v.abgedeckt], zuteilungen: zt.map((x) => ({ ressourceId: x.ressourceId, engagementId: x.engagementId, segment: { ...x.segment }, rolle: x.rolle })),
       satz: `${stundenText(minuten)} von ${stundenText(gefragt)} besetzt, ${besetzt} von ${neu.length} Schichten mit ganzem Team. ${intern.size} eigene Personen${externPosten ? `, ${externPosten} Posten mit externer Verstärkung` : ""}.` };
@@ -277,7 +279,7 @@ export function* dreiPlaeneSchritte(stand, { heute, ziel = {}, rolle = null, suc
     nacht: nacht.angespannt ? { text: nacht.text } : null,
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, q]) => q !== "gelesen").map(([n]) => n).sort(),
     hinweise: basis ? liste(basis.hinweise) : [],
-    grenzen: ["Anfahrt: hier noch nicht gerechnet.", "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
+    grenzen: [...(typeof anfahrt === "function" ? ["Anfahrt: einfache Strecke von der Startadresse jeder Person zur Baustelle, aus der Entfernungs-Matrix."] : ["Anfahrt: die Entfernungs-Matrix ist hier nicht gelesen."]), "Der Wochenplan bleibt unverändert, bis du einen Plan mit Ja übernimmst."] });
   };
   const gesehen = new Set(), plaene = [];
   for (const q of quellen) {

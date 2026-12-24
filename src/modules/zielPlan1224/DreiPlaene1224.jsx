@@ -8,7 +8,7 @@
 //  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
 //  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { V2Stil } from "../v2/ansicht/Teile.jsx";
 import { dreiPlaeneAn, dreiPlaeneSchritte } from "./dreiPlaene.js";
@@ -32,6 +32,7 @@ function Plan({ p, a, namen, gewaehlt, onWahl }) {
         <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
         {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
           : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
+        <div data-anfahrt=""><dt>{tt("Anfahrt")}</dt><dd>{tt(p.anfahrt ? p.anfahrt.text : "nicht gelesen")}</dd></div>
         {p.betraegeVerborgen ? null : <div data-kosten=""><dt>{tt("Kosten")}</dt><dd>{tt(p.kosten || "nicht gemessen")}</dd></div>}
       </dl>
       <details data-plan-tage="">
@@ -54,16 +55,18 @@ function Plan({ p, a, namen, gewaehlt, onWahl }) {
 }
 
 /** Le but, modifiable : chantier, semaine, jours, équipe. Seulement des boutons et un champ de texte. */
-function ZielWahl({ r, setZiel, heute }) {
+function ZielWahl({ r, setZiel, heute, adresse = null }) {
   const k = r.ziel, montag = k.woche.montag, zahl = (f) => (k.team.find((p) => p.funktion === f) || { anzahl: 0 }).anzahl;
   const posten = (f, d) => setZiel((z) => ({ ...z, anzahl: undefined, posten: k.funktionen.map((x) => ({ funktion: x, anzahl: Math.max(0, zahl(x) + (x === f ? d : 0)) })) }));
   const da = new Set(k.tage.map((t) => t.index));
   const tag = (d) => setZiel((z) => { const s = new Set(da); if (s.has(d)) s.delete(d); else s.add(d); return { ...z, tage: [...s].sort((a, b) => a - b) }; });
   const woche = (n) => setZiel((z) => ({ ...z, kw: undefined, jahr: undefined, montag: plusTage(montag, 7 * n) }));
   const [name, setName] = useState(k.baustelle);
+  const [adr, setAdr] = useState(adresse || "");
   return (
     <div className="zp-ziel" data-ziel-wahl="">
       <label>{tt("Baustelle")}<input type="text" value={name} data-ziel-baustelle="" onChange={(e) => setName(e.target.value)} onBlur={() => { if (txt(name) && txt(name) !== k.baustelle) setZiel((z) => ({ ...z, baustelle: txt(name) })); }} /></label>
+      {adresse === null ? null : <label>{tt("Adresse der Baustelle (für die Anfahrt)")}<input type="text" value={adr} data-ziel-adresse="" onChange={(e) => setAdr(e.target.value)} onBlur={() => { if (txt(adr) !== txt(adresse)) setZiel((z) => ({ ...z, adresse: txt(adr) })); }} /></label>}
       <div className="zp-gruppe"><span>{tt("Woche")}</span><b>{k.woche.text}</b>
         <span className="v2e-wahl"><button type="button" data-ziel-woche="-" disabled={montag <= isoWoche(heute).montag} title={montag <= isoWoche(heute).montag ? tt("Vor der laufenden Woche wird nicht geplant.") : undefined} onClick={() => woche(-1)}>{tt("eine Woche früher")}</button><button type="button" data-ziel-woche="+" onClick={() => woche(1)}>{tt("eine Woche später")}</button></span></div>
       <div className="zp-gruppe"><span>{tt("Tage")}</span><span className="v2e-wahl" role="group" aria-label={tt("Tage")}>{TAG_KURZ.map((n, d) => <button key={n} type="button" aria-pressed={da.has(d)} data-ziel-tag={d} onClick={() => tag(d)}>{tt(n)}</button>)}</span></div>
@@ -76,10 +79,10 @@ function ZielWahl({ r, setZiel, heute }) {
   );
 }
 
-function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer }) {
+function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer, anfahrtVon }) {
   const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
   //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
-  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle, anfahrtVon]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [erg, setErg] = useState({ marke: null, r: null });
   const [gew, setGew] = useState({ marke: null, b: null });
   const r = erg.marke === marke ? erg.r : null, wahl = gew.marke === marke ? gew.b : null;
@@ -90,6 +93,17 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   const [getan, setGetan] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
+  //  la semaine du but pas encore en mémoire : la page la fait relire elle-même, une fois par semaine demandée
+  const [lade, setLade] = useState({ montag: null, text: "", stand: "" }), [versuch, setVersuch] = useState(0), gefragt = useRef(null);
+  const fehltMontag = r && r.gelesen === false && r.fehlt ? r.fehlt[0] : null;
+  const ladeText = lade.montag === fehltMontag ? lade.text : "", ladeStand = lade.montag === fehltMontag && lade.stand ? lade.stand : "laeuft";
+  useEffect(() => {
+    const k = `${fehltMontag}|${versuch}`;
+    if (!fehltMontag || !onWocheLaden || gefragt.current === k) return;
+    gefragt.current = k;
+    const nein = (x) => setLade({ montag: fehltMontag, text: (x && x.text) || "Der Wochenplan dieser Woche ist gerade nicht lesbar.", stand: x && x.fehlt ? "fehlt" : "fehler" });
+    Promise.resolve().then(() => onWocheLaden(fehltMontag)).then((x) => { if (!(x && x.ok)) nein(x); }, () => nein(null));
+  }, [fehltMontag, onWocheLaden, versuch]);
   const vor = vorS.marke === marke ? vorS.a : null, eingetragen = !!getan && getan.status === "eingetragen";
   const ja = async () => {
     if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
@@ -109,11 +123,11 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
   useEffect(() => {
     if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
     let lebt = true, uhr = null;
-    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle });
+    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle, anfahrt: anfahrtVon ? anfahrtVon(ziel) : null });
     const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; setErg({ marke, r: x.value }); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
     uhr = setTimeout(schritt, 0);
     return () => { lebt = false; if (uhr) clearTimeout(uhr); };
-  }, [stand, heute, ziel, rolle, marke, eingetragen]);
+  }, [stand, heute, ziel, rolle, marke, eingetragen, anfahrtVon]);
 
   const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
   const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
@@ -137,8 +151,9 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
           </div>
         ) : !r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>
           : !r.gelesen ? (
-            <div className="zp-fuss" data-nicht-geladen=""><p>{r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
-              {onWocheLaden && r.fehlt ? <button type="button" className="v2e-knopf" data-haupt="" data-woche-laden="" onClick={() => onWocheLaden(r.fehlt[0])}>{tt("Woche laden")}</button> : null}</div>
+            <div className="zp-fuss" data-nicht-geladen="" data-laden={ladeStand}>
+              <p>{onWocheLaden && r.fehlt && !ladeText ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("wird geladen …")}` : ladeText ? tt(ladeText) : r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
+              {onWocheLaden && r.fehlt && ladeStand === "fehler" ? <button type="button" className="v2e-knopf" data-woche-laden="" onClick={() => { setLade({ montag: null, text: "", stand: "" }); setVersuch((n) => n + 1); }}>{tt("Noch einmal")}</button> : null}</div>
           ) : (
             <>
               {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
@@ -165,7 +180,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
                     : onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
                 </div>
               ) : null}
-              {k ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl r={r} setZiel={setZiel} heute={heute} /></details> : null}
+              {k ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl r={r} setZiel={setZiel} heute={heute} adresse={anfahrtVon ? txt(ziel.adresse) : null} /></details> : null}
               {r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen ? (
                 <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>
                   {r.nacht ? <p className="v2e-leise">{tt(r.nacht.text)}</p> : null}
@@ -189,7 +204,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
  * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
  * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
  */
-export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn }) {
+export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn, anfahrtVon = null }) {
   if (!an()) return null;
-  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} />;
+  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} anfahrtVon={anfahrtVon} />;
 }
