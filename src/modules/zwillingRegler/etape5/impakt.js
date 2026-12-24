@@ -53,6 +53,18 @@ export function stundenSumme(schichten) {
 
 const kurz = (e, profile) => ({ id: e.id, regel: e.regel, text: e.text, schwere: e.schwere, stunden: stundenImSpiel(e), ziel: e.ziel, profile });
 
+/** 24.12.2026 (C4) — LA FILE D'UN MONDE, UNE FOIS. L'aperçu la refaisait deux fois par profil et par demande : la page Anträge
+ *  se figeait une minute avec 64 échanges ouverts. Le monde d'AVANT est le même pour toutes les demandes d'un même calcul ; il
+ *  est oublié dès que ce calcul rend la main (une clé, une Frist ou l'heure changées ensuite se lisent donc toujours). */
+let GEMERKT = null;
+function fileVon(welt, merken) {
+  if (GEMERKT && GEMERKT.has(welt)) return GEMERKT.get(welt);
+  let alle = null; try { alle = entscheidungen(welt); } catch { /* illisible : aucun fait, aucun profil */ }
+  const x = { alle, ids: new Set((alle || []).filter((e) => !e.nichtGemessen).map((e) => e.id)) };
+  if (merken) { if (!GEMERKT) { GEMERKT = new Map(); queueMicrotask(() => { GEMERKT = null; }); } GEMERKT.set(welt, x); }
+  return x;
+}
+
 /**
  * La file avant et après, sans rien publier. → { oeffnet, schliesst, rot, profile: [{ profil, label, oeffnet, schliesst }] }
  * `oeffnet`/`schliesst` : un fait par identifiant, avec les profils qui le reçoivent. Faits « nicht gemessen » ignorés
@@ -61,15 +73,15 @@ const kurz = (e, profile) => ({ id: e.id, regel: e.regel, text: e.text, schwere:
 export function impaktDiff({ vorher, nachher, profile = PROFILE } = {}) {
   const leer = { oeffnet: [], schliesst: [], rot: 0, profile: [] };
   if (!istWelt(vorher) || !istWelt(nachher) || vorher === nachher) return leer;
-  const ids = (w) => { try { return new Set(entscheidungen(w).filter((e) => !e.nichtGemessen).map((e) => e.id)); } catch { return new Set(); } };
-  const a = ids(vorher), b = ids(nachher);
+  const V = fileVon(vorher, true), N = fileVon(nachher, false), a = V.ids, b = N.ids;
   const neu = new Set([...b].filter((x) => !a.has(x))), weg = new Set([...a].filter((x) => !b.has(x)));
   if (!neu.size && !weg.size) return leer;
+  if (!V.alle || !N.alle) return leer;
   const auf = new Map(), zu = new Map(), jeProfil = [];
+  const kommt = N.alle.filter((e) => neu.has(e.id)), geht = V.alle.filter((e) => weg.has(e.id));   // seuls ces faits changent : eux seuls passent par la distribution
   for (const p of profile) {
-    let fv = [], fn = [];
-    try { fv = entscheidungenFuerOhneVeroeffentlichung(p, vorher); fn = entscheidungenFuerOhneVeroeffentlichung(p, nachher); } catch { continue; }
-    const o = fn.filter((e) => neu.has(e.id)), s = fv.filter((e) => weg.has(e.id));
+    let o = [], s = [];
+    try { s = entscheidungenFuerOhneVeroeffentlichung(p, vorher, undefined, geht); o = entscheidungenFuerOhneVeroeffentlichung(p, nachher, undefined, kommt); } catch { continue; }
     for (const e of o) (auf.get(e.id) || auf.set(e.id, { e, p: [] }).get(e.id)).p.push(p);
     for (const e of s) (zu.get(e.id) || zu.set(e.id, { e, p: [] }).get(e.id)).p.push(p);
     if (o.length || s.length) jeProfil.push({ profil: p, label: DROLE_LABEL[p] || p, oeffnet: o.length, schliesst: s.length });
