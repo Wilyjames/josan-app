@@ -1,5 +1,5 @@
 # C4 · Téléphone : Qualitäts-Cockpit, dates, pages trop longues (24.12.)
-Branche `c4/h98-listen-telefon-1224` @ bb602c47114, contient `c4/h98-naechste-1224` @ 802bae9121a et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
+Branche `c4/h98-listen-telefon-1224` @ c17d21b415a, contient `c4/h98-naechste-1224` @ 802bae9121a et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
 
 **Texte coupé (360, 414 ; clair et sombre au 360)** : 0 au Qualitäts-Cockpit (38 au banc avant). Un titre ou un lieu trop long prend la ligne suivante. Même règle pour les autres listes « une ligne par chose » du Zwilling et pour les cartes fermées tout en bas.
 À savoir : une ligne qui ne tient pas dépasse donc les 56 px de la règle « une ligne par chose » du 23.12., 19:40. Une ligne qui tient ne change pas.
@@ -33,7 +33,7 @@ Mesuré à 360 et en partie à 390, monde inventé, noms très longs, 60 à 100 
 | Unterkunft › Unterkünfte | 120 508 | 2 844 (390) |
 | Unterkunft › Woche | 80 288 | 3 563 (390) ; les sept jours sur une rangée |
 | Unterkunft › Übersicht | 35 339 | 4 826 (390) |
-| Unterkunft › Bedarf | 21 544 | 6 205 (390) |
+| Unterkunft › Bedarf | 21 544 | 6 205 (390), 6 300 (360) avec noms très longs |
 | Unterkunft › Verträge | 15 710 | 4 185 (390) |
 | Fahrgemeinschaft › Fahrten | 18 019 | 2 525 (390) |
 | Leistungsnachweise › Woche | 27 247 | 3 497 |
