@@ -32,3 +32,6 @@ select to_regprocedure('public.kv_zeilen_neu_lesen(text[],text[])') is not null 
 
 -- 006900 : avant « vorher », après « nachher »
 select case md5(replace(prosrc, E'\r', '')) when '51b4715c34a2828a0958f0a8c2791898' then 'vorher' when '016fb42e308f08f537c03faa91308451' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 008000 : avant « vorher », après « nachher »
+select case md5(replace(prosrc, E'\r', '')) when '30f09c4cf73bb70cfb0faf537c79e3f3' then 'vorher' when '182f6be18eb342e1488cca5df6af80a1' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.verlauf_direkt_verdeckt(text,jsonb)');
