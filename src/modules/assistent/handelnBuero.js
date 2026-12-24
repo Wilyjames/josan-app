@@ -11,13 +11,13 @@ import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
 import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
-import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
+import { satzAufDeutsch, maSatzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { txt, klein, nurZeichen, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
-import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
@@ -188,7 +188,7 @@ const GESTEN = Object.freeze([
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext || !kontext.drole) return null;
+  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh); return maBefehl(m || txt(roh), { welt }, { STUFE, VERLAUF }); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
   const satz = d ? d.satz : txt(roh); if (ICH.test(satz)) return null; const was = planWas(satz); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   if (was) {
@@ -210,11 +210,11 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
 /** Deuxième passe : ce qui manque, chez qui ; l'ordre s'ouvre au oui. Rien n'est écrit. `lesen` : bancs. */
 export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lesen = null } = {}) {
   const b = befehl && befehl.buero; if (!b) return befehl;
-  const g = GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
+  const g = GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
   if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich." };
-  else if (b.unklar) r = { halt: unbekanntText(b.unklar) };
+  else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
   else { try { r = await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { r = { halt: NICHT_GELESEN }; } }
   const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt }] : [])];
   const entwurf = { art: "buero", zeilen: r.zeilen || [] };
@@ -223,7 +223,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
-const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN,
+const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN,
   ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan
     try { const [{ supabase }, { DEMO }] = await Promise.all([import("../../supabase.js"), import("../../lib/storage.js")]); if (DEMO) return null; const { data, error } = await supabase.rpc("team_anforderung_ohne_konto", { p_an: ids.slice(0, 200).map((x) => `ma:${x}`) }); if (!error && Array.isArray(data) && ids.length <= 200) return data.map((x) => txt(x).replace(/^ma:/, "")); } catch { /* la lecture d'hier suit */ }
     const { erreichbarkeitLesen } = await import("../notifications/erreichbarkeit.js"); const d = await erreichbarkeitLesen(); return d && d.aktiv > 0 && Array.isArray(d.ohne_konto) ? d.ohne_konto.map((x) => txt(x && x.ma)) : null; },
@@ -240,7 +240,7 @@ export function mitBueroTueren(tueren) {
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren, ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren),
+    ...tueren, ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });

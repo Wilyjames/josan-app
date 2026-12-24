@@ -26,7 +26,7 @@
 //  CE FICHIER N'OUVRE AUCUNE PORTE LUI-MÊME : il appelle celles que l'hôte
 //  lui donne, par leur nom, et une porte absente est un refus nommé.
 // ============================================================
-import { HAUS_WIDERRUF } from "./widerruf1224/haus.js"; import { PROJEKT_WIDERRUF } from "./widerruf1224/projekt.js"; import { GELD_WIDERRUF } from "./widerruf1224/geld.js";
+import { HAUS_WIDERRUF } from "./widerruf1224/haus.js"; import { PROJEKT_WIDERRUF } from "./widerruf1224/projekt.js"; import { GELD_WIDERRUF } from "./widerruf1224/geld.js"; import { MA_WIDERRUF } from "./widerruf1224/ma.js";
 import { clean } from "../format.js";
 import {
   STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
@@ -286,7 +286,7 @@ const WIDERRUF = Object.freeze({
   [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
   [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
   [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" }, bittenStellen: { porte: "bittenZurueck", text: "Die neu gestellten Anfragen zurückziehen" }, lnAnmahnen: { porte: "lnAnmahnenZurueck", text: "Die neu gestellten Anforderungen schließen" }, aufgabeAnlegen: { porte: "aufgabeWeg", text: "Die Aufgabe wieder löschen, solange niemand daran arbeitet" }, aufgabeFrist: { porte: "aufgabeFristZurueck", text: "Die alte Frist wieder setzen" }, abteilungFragen: { porte: "abteilungFragenZurueck", text: "Die Frage zurückziehen, solange sie offen ist" }, fahrzeugPeriode: { porte: "fahrzeugPeriodeWeg", text: "Den Eintrag für dieses Fahrzeug wieder löschen" }, szenarioSpeichern: { porte: "szenarioVerwerfen", text: "Das gespeicherte Szenario verwerfen" }, dauerAnlegen: { porte: "dauerBeenden", text: "Den Dauerauftrag beenden" }, dokumentAnfordern: { porte: "dokumentAnfordernZurueck", text: "Die Anforderung des Dokuments zurückziehen" }, aufgabeAblehnen: { porte: "aufgabeAblehnenZurueck", text: "Die Aufgabe wieder öffnen" }, fahrtBestaetigen: { porte: "fahrtBestaetigenZurueck", text: "Die Bestätigung der Fahrt zurücknehmen" }, wochenzielSetzen: { porte: "wochenzielWeg", text: "Das Wochenziel wieder löschen" }, massnahmeAnlegen: { porte: "massnahmeWeg", text: "Die Maßnahme zurückziehen" }, schulungAnlegen: { porte: "schulungWeg", text: "Die Schulung wieder löschen" }, unterweisungZuweisen: { porte: "unterweisungWeg", text: "Die Person wieder aus den Unterweisungen nehmen" }, materialAusgeben: { porte: "materialAusgabeStorno", text: "Die Ausgabe stornieren" }, wochenberichtSenden: { porte: "wochenberichtWeg", text: "Den Wochenbericht wieder löschen" }, werkstattTermin: { porte: "werkstattTerminWeg", text: "Den Werkstatt-Termin wieder löschen" }, josanWache: { porte: "josanWacheWeg", text: "Josan achtet nicht mehr darauf" },   // Z1 josan:voll_handeln_1213 : la porte n'existe que sous la clé (vollHandelnTueren.js)
-  ...HAUS_WIDERRUF, ...PROJEKT_WIDERRUF, ...GELD_WIDERRUF,
+  ...HAUS_WIDERRUF, ...PROJEKT_WIDERRUF, ...GELD_WIDERRUF, ...MA_WIDERRUF,
 });
 
 /**

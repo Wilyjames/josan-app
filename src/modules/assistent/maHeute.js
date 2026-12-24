@@ -30,7 +30,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, revDate } from "../../lib/dates.js";
 import { ttFor } from "../../i18n.js";
 import { versFuerTag } from "../ma/maVers.js";
-import { feierabendWort } from "../smart/tagesvers.js";
+import { feierabendWort } from "../smart/tagesvers.js"; import { VORLESEN, vorleseSatz, maGeste } from "./voll1224/ma.js";
 
 export const MA_HEUTE_SCHALTER = "josan.ma_heute";
 
@@ -61,7 +61,7 @@ const norm = (s) => String(s == null ? "" : s).toLowerCase().normalize("NFD").re
 /** « meine_schicht » | « was_kommt » | null — les deux questions que ce fichier sait lire. */
 export function maFrageArt(text) {
   const t = norm(text);
-  if (!t.trim()) return null;
+  if (!t.trim()) return null; if (fragenAn()) { if (VORLESEN.test(String(text).trim())) return "vorlesen"; if (maGeste(String(text).trim())) return null; }   // JOSAN HANDELN 12 : « Bestätige meine Woche » est un ordre, pas une question
   if (/\bwas kommt\b|\bwas steht (mir )?(an|bevor)\b|\bmeine woche\b/.test(t)) return "was_kommt";
   if (/\b(naechste|nachste|kommende)\s+schicht\b|\bwann (ist|habe ich) meine (naechste |nachste )?schicht\b|\bwann arbeite ich\b/.test(t)) return fragenAn() ? null : "meine_schicht";   // S1-FRAGEN (josan:zwilling_eins_1223) : cette règle ne regarde qu'à partir de DEMAIN ; clé AN, la question du catalogue (ma-f1) compte aussi celle de tout à l'heure
   return null;
@@ -102,6 +102,7 @@ const zeile = (s) => [datumWort(s.datum), s.uhrzeit, s.baustelle, s.funktion].fi
 export function maAntwort(art, { wochen = null, person = null, jetzt = null, sprache = "de" } = {}) {
   const t = (x) => ttFor(sprache, x);
   const satz = (text, extra = {}) => ({ schluessel: text, werte: null, text, quelle: "plan", quelleText: t("Wochenplan"), grenze: false, ...extra });
+  if (art === "vorlesen") return { sprache, art: "antwort", gesten: [], saetze: [satz(vorleseSatz({ weeks: wochen, name: person && person.name, maId: person && person.maId }, jetzt ? new Date(jetzt) : new Date()))] };
   const alle = meineSchichten(wochen, person);
   if (alle === null) {
     return { sprache, art: "antwort", gesten: [], saetze: [satz(t("Der Wochenplan ist hier nicht gelesen: ich sage nichts über deine Schichten."), { grenze: true })] };

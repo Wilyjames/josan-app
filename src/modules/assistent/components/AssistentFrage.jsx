@@ -456,7 +456,7 @@ export default function AssistentFrage({
     const w0 = weltJetzt(); if (!befehlStatt && !vorbereitung && kontoHandelnAn() && willZurueck(qs)) { zuletztZurueck(q); return; }
     // SMART-JA09 — « meine nächste Schicht » et « was kommt » : lus dans le plan de l'hôte, pour cette personne seulement.
     const maArt = maModus && !ersetzt && !befehlStatt ? maFrageArt(q) : null;
-    if (maArt) {
+    if (maArt) { if (maArt === "vorlesen") sprichDann.current = { vor: zaehler.current };   // « Lies mir meine Schicht vor » : la réponse se dit à voix haute
       zaehler.current += 1;
       const fM = maAntwort(maArt, { wochen: maWochen, person: kontext.person, jetzt: jetzt || new Date(), sprache });
       const eintragM = { id: `a${zaehler.current}`, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: fM, zeit: (jetzt || new Date()).toISOString() };
