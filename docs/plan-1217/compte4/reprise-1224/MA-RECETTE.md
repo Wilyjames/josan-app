@@ -10,7 +10,7 @@
 | J4a, J4b | BON | « Monatsabschluss nicht gelesen », plus jamais « geschlossen » |
 | J5, Tankbeleg | BON **seulement si `tank:beleg_ausgang_1224` = an** | gardé, app fermée puis rouverte, une fois en base. Clé éteinte : toujours perdu |
 | J6 | BON | l'autre personne ne voit rien ; l'envoi part une fois quand la première revient |
-| J7 | BON | l'app s'ouvre seule 7 à 13 s après le retour |
+| J7 | BON | l'app s'ouvre seule : 7 à 13 s après une courte panne, 37 s après une panne de trois minutes |
 | J8 | BON | Vorschuss et Urlaub : « Noch auf deinem Telefon » |
 | J9 | BON | « Krank gemeldet · wartet auf Netz », « Gesendet um … » après l'arrivée |
 | Date dans Heute | BON | aucune date « 2026-12-27 » sur quatre personnes, toutes les pages |
