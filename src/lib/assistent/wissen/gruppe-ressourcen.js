@@ -13,7 +13,7 @@
 import { antwort, nichtGemessen, quelleVon, ABSICHT, zahlWort } from "./vertrag.js";
 import { normalisieren } from "../lesehilfe.js";
 import { ansichtenVon } from "../../roles.js"; import { namenUngelesen } from "../../../modules/verwaltung/nameUngelesen1223.js";
-import { berlinDatum, berlinTag } from "../../dates.js";
+import { berlinDatum, berlinTag } from "../../dates.js"; import { schalterAn } from "../../schalterKarte.js";
 import { clean, gleicherName } from "../../format.js";
 import { aktiveBaustellenNamen } from "../../woche.js";
 import { KUNDEN_STANDARD } from "../../stammdaten.js";
@@ -21,7 +21,7 @@ import { normFunktion, funktionsCode } from "../../funktionen.js";
 import { fahrzeugTuevQuelle } from "../../vorschau/fuhrpark.js";
 import { materialRueckgabeQuelle } from "../../vorschau/material.js";
 import {
-  statusInfo, wartungFaellig, mitarbeiterFuerFahrzeugAm, fahrzeugFuerMitarbeiterAm,
+  tuevInfo, statusInfo, wartungFaellig, mitarbeiterFuerFahrzeugAm, fahrzeugFuerMitarbeiterAm,
   fuehrerscheinStatus, fuehrerscheinBestand, panneStatusInfo, FAHRZEUG_STATUS,
 } from "../../../modules/fuhrpark/logic.js";
 import { kraftstoffOffenZahl, belegeFehlenZahl, belegFehlt, belegFehltSeitTagen } from "../../../modules/kraftstoff/logic.js";
@@ -143,7 +143,8 @@ function leseFahrzeuge(p, welt) {
   }
   const einzel = fahrzeugImText(p, src);
   if (einzel) {
-    const wer = fahrerVon(einzel, src, welt);
+    const wer = fahrerVon(einzel, src, welt); const tuev = schalterAn("josan:zwilling_eins_1223") === true ? tuevInfo(einzel.tuevBis, new Date(`${heuteVon(welt)}T10:00:00Z`)) : null;   // 24.12, une journée à la voix : « Ist … einsatzbereit? » disait « verfügbar » avec un TÜV échu
+    if (tuev && tuev.stufe === "abgelaufen") return antwort(`${fzName(einzel)} darf nicht fahren: Der TÜV ist seit dem ${berlinDatum(einzel.tuevBis)} abgelaufen.`, [{ text: wer ? `Zugeordnet ist es heute ${wer.name}.` : "Heute ist es niemandem zugeordnet.", ziel }], { ziel });
     return antwort(wer ? `${fzName(einzel)} fährt heute ${wer.name}.` : `${fzName(einzel)} ist heute niemandem zugeordnet.`,
       [{ text: `Status: ${statusInfo(einzel.status).label}`, ziel }], { ziel });
   }

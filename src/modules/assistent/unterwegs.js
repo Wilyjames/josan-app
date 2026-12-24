@@ -1,0 +1,239 @@
+// ============================================================
+//  JOSAN UNTERWEGS (S2-HANDELN, 24.12.2026) — CE QUI SE DIT SUR LA ROUTE : clé `josan:zwilling_eins_1223` (AUS : `null`, l'écran d'hier).
+//
+//  Une journée entière à la voix, en Einsatzleitung, a montré sept accrocs : « Dario Beispiel ist heute krank » ouvrait MA Krankmeldung,
+//  « Wir kommen eine Stunde später » citait des manuels, « Wer kann für ihn einspringen » listait 22 noms, « ja » n'était pas compris.
+//  Ici une Meldung se lit comme une Meldung : ce qui est vrai maintenant, en une ou deux phrases ; UNE question ; un bouton vers l'endroit.
+//
+//  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
+//  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
+// ============================================================
+import { kontoHandelnAn } from "./handelnKonto.js";
+import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
+import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
+import { ansichtenVon } from "../../lib/roles.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
+
+const W = (s) => ` ${klein(s).replace(/[^a-z0-9äöüß]+/g, " ").trim()} `;
+const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const satzende = (s) => { const t = gross(txt(s).replace(/[.!,;:]+$/u, "")); return t ? `${t}.` : ""; };
+const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+export const tagWort = (iso, heute) => (iso === heute ? "heute" : iso === berlinTagPlus(heute, 1) ? "morgen" : `am ${TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()]}, ${anzeigeTag(iso)}`);
+/** Le jour dit, sinon aujourd'hui ; `gesagt` : la personne l'a nommé. */
+function tagIm(q, jetzt) {
+  const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(q); const iso = m ? tagLesen(m[1], jetzt) : null;
+  return { iso: iso || berlinTag(jetzt), gesagt: !!iso };
+}
+const F = (kopf, { mehr = [], frage = "", chips = [], gesten = [], grenze = "", ...rest } = {}) => ({ sprache: "de", art: frage ? "praezisierung" : "antwort", kurz: true,
+  saetze: [{ text: kopf, kopf: true }, ...mehr.filter(Boolean).map((t) => ({ text: t })), ...(grenze ? [{ text: grenze, grenze: true }] : []), ...(frage ? [{ text: frage }] : [])],
+  gesten, ...(chips.length ? { vorschlaege: chips } : {}), ...rest });
+const zuPlan = (weekTag, bi) => ({ id: "plan", art: "navigation", ziel: { view: "plan", ...(weekTag ? { weekTag } : {}), ...(Number.isInteger(bi) ? { bi } : {}) }, text: "Im Wochenplan öffnen" });
+const zu = (view, text) => ({ id: view, art: "navigation", ziel: { view }, text });
+const nurSichtbar = (gesten, kontext) => gesten.filter((g) => istSichtbar(g.ziel.view, kontext));
+
+const istSichtbar = (view, kontext) => { try { return (ansichtenVon(kontext.drole) || []).includes(view); } catch { return false; } };
+const FEHLT_TYP = ["urlaub", "krank", "abwesend"], FEHLT_STAND = ["genehmigt", "eingereicht", "in_pruefung"];   // comme faktenraum.js : sans le motif
+/** "genehmigt" | "beantragt" | null (rien d'inscrit) | undefined (les Anträge ne sont pas lus). */
+export function abwesendHeute(welt, person, iso) {
+  if (!welt || !Array.isArray(welt.antraege)) return undefined;
+  const l = welt.antraege.filter((a) => a && !a.deletedAt && FEHLT_TYP.includes(txt(a.typ)) && FEHLT_STAND.includes(txt(a.status)) && txt(a.von) && txt(a.von).slice(0, 10) <= iso && txt(a.bis || a.von).slice(0, 10) >= iso && ((txt(a.maId) && txt(a.maId) === person.maId) || klein(a.name) === klein(person.name)));
+  return l.some((a) => txt(a.status) === "genehmigt") ? "genehmigt" : l.length ? "beantragt" : null;
+}
+const wochen = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
+/** Les Schichten d'une personne ce jour-là ; `null` : la semaine n'est pas lue. */
+export function schichtenAm(welt, person, iso) {
+  const w = (wochen(welt) || []).find((x) => x && Array.from({ length: 7 }, (_, t) => isoDay(dayDate(x.monday, t))).includes(iso)); if (!w) return null;
+  return weekEinsaetze(w).filter((e) => e && isoDay(dayDate(w.monday, e.tag)) === iso && (person.maId && txt(e.maId) ? txt(e.maId) === person.maId : klein(e.name) === klein(person.name)))
+    .map((e) => ({ zeit: [txt(e.von), txt(e.bis)].filter(Boolean).join(" bis "), ort: txt(e.baustelle), weekTag: w.tag, bi: Number(txt(e.id).split("_").at(-3)) }));
+}
+const wo = (l) => l.map((s) => [s.zeit, s.ort].filter(Boolean).join(", ")).join("; ");
+/** Les Baustellen de ce jour, une fois chacune, dans l'ordre du plan. */
+export function orteAm(welt, iso) {
+  const out = []; for (const o of orteIm(welt)) { const t = teamAmTag(welt, o, iso); if (t && t.length) out.push(o); } return out;
+}
+/** La Baustelle dite : son titre entier, sinon un mot qui n'en désigne qu'UNE (« Beispielhausen »). `mehrere` : à demander. */
+export function ortImSatz(q, orte) {
+  const s = W(q), ganz = orte.find((o) => s.includes(W(o))); if (ganz) return { ort: ganz };
+  const l = orte.filter((o) => klein(o).split(/[^a-zäöüß0-9]+/).some((w) => w.length >= 5 && !/^(bahnhof|strecke|brücke|abzweig|gleis|nordost|süd|baustelle)$/.test(w) && s.includes(` ${w} `)));
+  return l.length === 1 ? { ort: l[0] } : l.length ? { mehrere: l } : {};
+}
+/** De qui parlait-on ? La dernière personne nommée dans les six dernières phrases de la personne. */
+function zuletzt(faden, welt) {
+  for (const x of [...(faden || [])].reverse().slice(0, 6)) { const p = personenImSatz(txt(x && x.text), maVon(welt)); if (p.personen.length === 1 && !p.mehrdeutig.length) return { person: p.personen[0], iso: x.f && x.f.tag }; }
+  return null;
+}
+const ichBin = (p, kontext) => { const k = kontext && kontext.person; return !!k && ((p.maId && txt(k.maId) === p.maId) || klein(k.name) === klein(p.name)); };
+
+const FRAGT = /\?\s*$|^(?:wer|wie|was|wann|wo|warum|welche\S*|gibt|hat|haben|ist|sind|kann|können|darf)\b/iu;
+const FEHLT_JETZT = /\b(?:krank|krankgemeldet|krankgeschrieben|fällt\b.*\baus|ausgefallen|kommt\b.*\b(?:heute |morgen )?nicht|nicht\s+gekommen|nicht\s+(?:da|aufgetaucht|erschienen))\b/iu;
+const SPRINGT = /\b(?:einspringen|ersetzen|vertreten|vertretung|ersatz|springt\b.*\bein)\b|\sübernehmen\b/iu;
+const SPAETER = /\b(?:später|verspät\S*|(?:im|in)\s+(?:einem\s+)?stau|nicht\s+pünktlich|unpünktlich)\b/iu;
+const FREI = /\b(?:möchte|will|braucht|hätte|bittet|wünscht|beantragt|fragt)\b.*\b(?:urlaub|frei)\b/iu;
+const DEFEKT = /\b(?:springt\s+nicht\s+an|kaputt|defekt|panne|liegen\s*geblieben|platten|plattfuß|streikt|qualmt|leuchtet)\b/iu;
+const WAGEN = /\b(?:auto|wagen|fahrzeug|bus|transporter|sprinter|lkw|kombi)\b/iu;
+const ANRUF = /^(?:bitte\s+)?(?:ruf\S*|telefonier\S*)\b/iu;
+const SCHREIB = /^(?:bitte\s+)?(?:schick\S*|schreib\S*|send\S*|sag\S*|gib|informier\S*|benachrichtig\S*)\b/iu;
+const TRUPP = /\b(?:kolonne|team|mannschaft|trupp\w*|leuten?|jungs|kollegen|alle[nr]?)\b/iu;
+const ICH_EIN = /^(?:wo|wann|was)\b.*\bich\b.*\b(?:eingesetzt|eingeteilt|eingeplant|arbeite\w*|schicht|dienst)\b|^(?:wo|wann)\s+(?:arbeite|muss)\s+ich\b/iu;
+const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|mach(?: das)?(?: bitte)?|ja mach(?: das)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu;
+const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|stopp)$/iu;
+
+const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
+
+/** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
+export function ausNebensatz(s) {
+  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); return m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
+}
+/** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
+function nachricht(q, { welt, jetzt }) {
+  if (!SCHREIB.test(q) || /:\s*\S/u.test(q)) return null;
+  const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
+  if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
+    const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
+    if (!O.ort) return null;
+    const wort = klein(O.ort).split(/\s+/).find((w) => W(q).includes(W(w))) || klein(O.ort), i = klein(k).lastIndexOf(wort), ganz = klein(k).indexOf(klein(O.ort));
+    let rest = k.slice(ganz >= 0 ? ganz + O.ort.length : i + wort.length); return brief(`dem Team von ${O.ort} am ${anzeigeTag(iso)}`, `dem Team in ${O.ort}`, rest);
+  }
+  const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
+  const n = p.personen[0].name, teile = [n, ...n.split(/\s+/)], t = teile.find((x) => W(q).includes(W(x))); const i = klein(k).indexOf(klein(t));
+  return brief(n, n, i < 0 ? "" : k.slice(i + t.length));
+}
+function brief(an, wem, rest) {
+  const text = ausNebensatz(txt(rest).replace(/^(?:[,.:-]\s*)?(?:(?:heute|morgen|bitte|eine?|kurze?|nachricht|bescheid|dort)[,:]?\s+|(?:nachricht|bescheid|heute)$)*/iu, "").replace(/^[,.:-]\s*/u, ""));
+  if (text.split(/\s+/).filter(Boolean).length >= 2) return { satz: `Schick ${an} eine Nachricht: ${satzende(text)}` };
+  return { f: F(`Eine Nachricht an ${wem.replace(/^dem /u, "das ")}.`, { frage: "Was soll ich schreiben?", weiter: `Schick ${an} eine Nachricht: ` }) };
+}
+const wahl = (frage, liste, satz, kopf = "Das habe ich.") => ({ f: F(kopf, { frage, chips: liste.slice(0, 6).map((o) => ({ text: o, frage: satz(o) })) }) });
+
+function verspaetet(q, { welt, jetzt }) {
+  if (!SPAETER.test(q) || FRAGT.test(q) || !/\b(?:ich|wir|bin|sind|kolonne|kommen|komme|stehe\w*)\b/iu.test(q)) return null;
+  const { iso } = tagIm(q, jetzt), orte = orteAm(welt, iso), O = ortImSatz(q, orte), satz = (o) => { const w = klein(o).split(/\s+/)[0]; const t = q.replace(new RegExp(`\\s+(?:nach|in|auf|zur?|zum|bei)\\s+(?:der\\s+baustelle\\s+)?${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}|\\s+(?:nach|in|auf|zur?|zum|bei)\\s+(?:der\\s+baustelle\\s+)?${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[\\s,.!])`, "iu"), ""); return `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: ${satzende(t)}`; };
+  if (O.ort) return { satz: satz(O.ort) };
+  if (!orte.length) return { f: F("Für diesen Tag ist im Wochenplan keine Baustelle gelesen.", { frage: "Wem soll ich Bescheid geben? Sag mir einen Namen." }) };
+  return orte.length === 1 ? { satz: satz(orte[0]) } : wahl("Welcher Baustelle soll ich Bescheid geben?", O.mehrere || orte, satz, "Verstanden, ihr kommt später.");
+}
+
+function fehlt(q, { welt, kontext, jetzt }) {
+  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q)) return null;
+  const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
+  if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
+  const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(q, jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);
+  const kopf = A === undefined ? `Ob ${x.name} schon abgemeldet ist, ist gerade nicht gelesen.` : A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : A ? `Für ${x.name} liegt ${t} schon eine Meldung vor, sie ist noch nicht entschieden.` : `${x.name} ist ${t} noch nicht als abwesend eingetragen.`;
+  const ein = E === null ? "Der Wochenplan für diesen Tag ist nicht gelesen." : E.length ? `Eingeteilt: ${wo(E)}.` : `Im Wochenplan steht ${x.name} ${t} nicht.`;
+  const melden = { text: "Abwesenheit eintragen lassen", frage: `Weise der Verwaltung eine Aufgabe zu: Abwesenheit von ${x.name} am ${anzeigeTag(iso)} eintragen, bis ${anzeigeTag(iso)}` };
+  const gesten = nurSichtbar([zuPlan(E && E[0] && E[0].weekTag, E && E[0] ? E[0].bi : undefined), zu("antr", "Abwesenheiten öffnen")], kontext);
+  if (E && E.length && darf(["plan"], kontext)) return { f: F(kopf, { mehr: [ein], frage: "Soll ich Ersatz suchen?", chips: [{ text: "Ja, Ersatz suchen", frage: `Wer kann am ${anzeigeTag(iso)} für ${x.name} einspringen?` }, ...(A === null ? [melden] : [])], gesten, tag: iso }) };
+  return { f: F(kopf, { mehr: [ein], ...(A === null ? { frage: "Soll die Verwaltung die Abwesenheit eintragen?", chips: [{ ...melden, text: "Ja, eintragen lassen" }] } : {}), gesten, tag: iso }) };
+}
+
+function ersatz(q, o) {
+  const { welt, kontext, faden, jetzt } = o; if (!SPRINGT.test(q) || /\b(?:aufgabe|anfrage|kosten|antrag)\b/iu.test(q) || /^(?:bitte\s+)?(?:such|find)/iu.test(q) || !darf(["plan"], kontext)) return null;
+  const p = personenImSatz(q, maVon(welt)), er = /\b(?:ihn|ihm|für\s+sie)\b/iu.test(q) ? zuletzt(faden, welt) : null; if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
+  const x = p.personen.length === 1 && /\b(?:für|von)\s|\b(?:ersetzen|vertreten)\b/iu.test(q) ? p.personen[0] : !p.personen.length && er ? er.person : null; if (!x) return null;
+  const heute = berlinTag(jetzt), T = tagIm(q, jetzt), iso = !T.gesagt && er && er.iso ? er.iso : T.iso, t = tagWort(iso, heute);
+  return { lies: async (weltNeu, lesen = null) => {
+    const E = schichtenAm(weltNeu, x, iso), gesten = nurSichtbar([zuPlan(E && E[0] && E[0].weekTag, E && E[0] ? E[0].bi : undefined)], kontext), such = `Such einen Ersatz für ${x.name} am ${anzeigeTag(iso)}`;
+    if (E && !E.length) return F(`${x.name} steht ${t} nicht im Wochenplan. Es wird kein Ersatz gebraucht.`, { gesten, tag: iso });
+    const L = lesen || (await import("./handelnErsatz.js")).ersatzLesen, r = await L({ welt: weltNeu, person: x.name, von: iso, bis: iso, jetzt }).catch(() => null);
+    if (!r || !r.gelesen) return F("Wer einspringen kann, ist gerade nicht gelesen.", { frage: "Soll ich im Planungsassistenten suchen?", chips: [{ text: "Ja, dort suchen", frage: such }], gesten, tag: iso });
+    const s = r.stellen[0]; if (!s) return F(`Die Schicht von ${x.name} ${t} ist schon vorbei oder steht nicht mehr im Plan.`, { gesten, tag: iso });
+    const [a, ...b] = s.personen, ort = `${s.baustelle}, ${s.zeit}`; if (!a) return F(`Für ${x.name} ${t} (${ort}) kommt niemand in Frage.`, { mehr: [s.keiner && satzende(s.keiner)], gesten, tag: iso });
+    return F(`Für ${x.name} ${t} passt ${a.name} am besten.`, { mehr: [a.offen.length ? `Vorher klären: ${a.offen.flatMap((y) => y.split("; ")).slice(0, 2).join("; ")}.` : "", `${ort}.`, b.length ? `Danach: ${b.slice(0, 3).map((y) => y.name).join(", ")}.` : "", r.stellen.length > 1 ? `Dazu ${r.stellen.length === 2 ? "kommt eine weitere Schicht" : `kommen ${r.stellen.length - 1} weitere Schichten`} an diesem Tag.` : ""],
+      frage: "Soll ich das im Plan vorbereiten?", chips: [{ text: "Ja, vorbereiten", frage: such }], gesten, tag: iso });
+  } };
+}
+
+function urlaub(q, { welt, kontext, jetzt }) {
+  if (!FREI.test(q) || /^(?:wer|wie|wann|welche)\b/iu.test(q)) return null;
+  const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
+  const x = p.personen[0], T = tagIm(q, jetzt), heute = berlinTag(jetzt); if (!T.gesagt) return { f: F(`${x.name} möchte frei haben.`, { frage: "An welchem Tag?", weiter: `${x.name} möchte Urlaub: ` }) };
+  const t = tagWort(T.iso, heute), E = schichtenAm(welt, x, T.iso), A = abwesendHeute(welt, x, T.iso);
+  const kopf = E === null ? `Der Wochenplan ${t} ist nicht gelesen.` : E.length ? `${x.name} ist ${t} eingeteilt: ${wo(E)}.` : `${x.name} ist ${t} nicht eingeteilt.`, gesten = nurSichtbar([zu("antr", "Abwesenheiten öffnen"), zuPlan(E && E[0] && E[0].weekTag)], kontext);
+  if (A) return { f: F(A === "genehmigt" ? `${x.name} ist ${t} schon als abwesend eingetragen.` : `Für ${x.name} liegt ${t} schon ein Antrag vor, er ist noch nicht entschieden.`, { gesten, tag: T.iso }) };
+  return { f: F(kopf, { mehr: [A === undefined ? "Ob schon ein Antrag da ist, ist nicht gelesen." : "Ein Antrag liegt noch nicht vor."], frage: "Soll die Verwaltung den Urlaub prüfen und eintragen?", chips: [{ text: "Ja, an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Urlaub von ${x.name} am ${anzeigeTag(T.iso)} prüfen und eintragen, bis ${anzeigeTag(T.iso > heute ? berlinTagPlus(heute, 1) : heute)}` }], gesten, tag: T.iso }) };
+}
+
+function defekt(q, { welt, kontext, jetzt }) {
+  if (!DEFEKT.test(q) || FRAGT.test(q)) return null;
+  const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, eng = (s) => klein(s).replace(/[^a-z0-9äöü]+/g, "");
+  const f = (l || []).find((x) => eng(x.kennzeichen).length >= 4 && eng(q).includes(eng(x.kennzeichen))); if (!f && !WAGEN.test(q)) return null;
+  const was = (k) => `Weise dem Fuhrpark eine Aufgabe zu: ${k} ist ausgefallen, bitte Ersatzfahrzeug für heute stellen, bis ${anzeigeTag(berlinTag(jetzt))}`, gesten = nurSichtbar([zu("fzliste", "Fahrzeuge öffnen")], kontext);
+  if (!f) return { f: F(l ? "Verstanden, ein Fahrzeug fällt aus." : "Verstanden. Die Fahrzeuge sind gerade nicht gelesen.", { frage: "Welches Kennzeichen hat es?", weiter: "Kaputt ist das Fahrzeug ", gesten }) };
+  const wer = txt(f.mitarbeiterName) || txt((maVon(welt).find((m) => txt(m.id) === txt(f.mitarbeiterId)) || {}).name);
+  return { f: F(`${txt(f.kennzeichen)} fällt aus.`, { mehr: [wer ? `Zugeordnet ist es ${wer}.` : ""], frage: "Soll der Fuhrpark ein Ersatzfahrzeug stellen?", chips: [{ text: "Ja, Fuhrpark beauftragen", frage: was(txt(f.kennzeichen)) }], gesten }) };
+}
+
+function anruf(q, { welt }) {
+  if (!ANRUF.test(q)) return null; const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
+  return { f: F("Anrufen kann ich nicht.", { frage: `Soll ich ${p.personen[0].name} schreiben?`, chips: [{ text: "Ja, schreiben", frage: `Schick ${p.personen[0].name} eine Nachricht` }] }) };
+}
+function meinEinsatz(q, { welt, kontext, jetzt }) {
+  const k = kontext && kontext.person; if (!ICH_EIN.test(q) || !k || !txt(k.name)) return null;
+  const { iso } = tagIm(q, jetzt), t = tagWort(iso, berlinTag(jetzt)), E = schichtenAm(welt, { name: txt(k.name), maId: txt(k.maId) }, iso);
+  return { f: F(E === null ? `Der Wochenplan ${t} ist nicht gelesen.` : E.length ? `Du bist ${t} eingeteilt: ${wo(E)}.` : `Du bist ${t} nicht im Wochenplan eingeteilt.`, { gesten: nurSichtbar([zuPlan(E && E[0] && E[0].weekTag), zu("heute", "Meine Aufgaben öffnen")], kontext), tag: iso }) };
+}
+
+/** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
+function antwortDarauf(q, faden) {
+  const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
+  if (x.befehl && x.stand === "offen") { if (nein) return { nein: x }; if (!ja) return null; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
+  const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
+  if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q)) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
+  const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
+}
+
+/**
+ *  @param o.welt · o.kontext · o.faden (le fil de l'écran) · o.jetzt
+ *  @returns `null` (la phrase d'hier, le chemin d'hier) · { satz } à poser à sa place · { f } la réponse · { lies(welt) } une réponse à lire ·
+ *           { ja } | { nein } | { relais } : la réponse porte sur cette entrée du fil.
+ */
+export function unterwegs(roh, o = {}, folge = false) {
+  if (!kontoHandelnAn() || !o.kontext || !o.kontext.drole) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
+  const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  return lesen(q, z);
+}
+function lesen(q, z) {
+  if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  for (const f of [anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return null;
+}
+
+// ---- la voix ----------------------------------------------------------------
+const KURZ = 180;
+/** Ce que Josan dit tout haut après une question DITE : l'essentiel, puis sa question. Le reste se lit à l'écran. */
+export function kurzGesagt(x, { fragt = false } = {}) { return dicht(kurz(x, fragt)); }
+/** Pour l'oreille : « 07:00-15:00 » se dit « bis », « 14:00 Uhr » ne dit pas deux fois « Uhr ». */
+const dicht = (t) => t.replace(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/gu, "$1 bis $2").replace(/(\d{1,2}:\d{2})\s+Uhr\b/gu, "$1");
+/** Après « ja » ou « nein » : ce qui s'est passé, d'après le serveur. */
+export function ergebnisGesagt(x) {
+  if (!x || !x.befehl) return x && x.relaisGesendet ? "Die Frage ist gesendet." : ""; if (x.stand === "nein") return "Gut, ich mache nichts."; const l = x.lauf; if (!l) return "";
+  if (l.ok) return "Erledigt."; const weg = (l.bericht || []).find((b) => b && b.refus), r = (l.refus && l.refus.text) || (weg && weg.refus && weg.refus.text); return `Nicht erledigt. ${satzende(r || "Bitte schau auf den Schirm")}`;
+}
+function kurz(x, fragt) {
+  if (!x) return ""; if (x.befehl) { const b = x.befehl, z = ((b.entwurf || {}).zeilen || []).filter(([n]) => /^(?:An|Text|Aufgabe|Woran|Wann|Bis|Satz)\b/u.test(n)).map(([n, t]) => { const l = txt(t).split(", "); return `${n.replace(/\s*\(\d+\)/u, "")}: ${/^An/u.test(n) && l.length > 4 ? `${l.length} Personen` : t}`; }), nein = (b.pruefungen || []).find((p) => p && p.stand === "verweigert");
+    if (!b.auftrag) return `${b.titel || "Das"}: das kann ich so noch nicht. Bitte schau auf den Schirm.`; return nein ? `${b.titel}: so geht es nicht. ${satzende(nein.text)}` : `${b.titel}. ${z.map(satzende).join(" ")} Soll ich das machen?`; }
+  const f = x.f; if (!f || !Array.isArray(f.saetze)) return ""; const frage = f.art === "praezisierung" ? f.saetze.at(-1) : null, l = f.saetze.filter((s) => s && s !== frage && !s.grenze && txt(s.text)), kopf = l.find((s) => s.kopf) || l[0];
+  let t = kopf ? satzende(kopf.text) : ""; const zuerst = f.kurz ? null : f.saetze.find((s) => s && s.karte && s.karte.name); if (zuerst) t += ` Zuerst: ${satzende(zuerst.karte.name)}`;
+  else if (f.art !== "refus") for (const s of l) { if (s === kopf) continue; if (`${t} ${s.text}`.length > KURZ) break; t += ` ${satzende(s.text)}`; }
+  return [t, frage ? txt(frage.text) : fragt ? "Soll ich fragen?" : ""].filter(Boolean).join(" ");
+}
+/** La réponse est-elle finie (plus rien à lire) ? */
+export const fertigGelesen = (x, wartet) => !!x && (x.befehl ? !(x.befehl.pruefungen || []).some((p) => p && p.laeuft) : !!x.f && x.f !== wartet);
+
+/** Die Antwort wächst nach der Frage: mitscrollen, bis sie steht, damit Rückfrage und Knöpfe nicht unter der Eingabe liegen. Fasst die Person selbst an, hört es auf. */
+export function mitwachsen(ende, dauer = 4000) {
+  const karte = ende && ende.previousElementSibling;
+  if (!karte || typeof ResizeObserver !== "function" || typeof ende.scrollIntoView !== "function") return () => {};
+  const HAND = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const zeig = () => {
+    const frei = window.innerHeight - 9 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) - 80;
+    const offen = karte.querySelector("[data-anker='assistent.befehl'], [data-anker='assistent.praezisierung']");
+    if (offen || karte.offsetHeight <= frei) ende.scrollIntoView({ block: "nearest", behavior: "instant" }); else karte.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+  const ro = new ResizeObserver(zeig); let uhr = 0;
+  const aus = () => { ro.disconnect(); clearTimeout(uhr); HAND.forEach((h) => window.removeEventListener(h, aus, true)); };
+  HAND.forEach((h) => window.addEventListener(h, aus, { capture: true, passive: true }));
+  uhr = setTimeout(aus, dauer); ro.observe(karte);
+  return aus;
+}

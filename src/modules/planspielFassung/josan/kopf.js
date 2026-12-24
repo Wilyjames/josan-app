@@ -30,7 +30,7 @@ export function zwillingFragt(text, kontext) {
 }
 
 /** Absences, disponibilités et pièces arrivent après l'écran : on les attend un peu, plutôt que de dire « nicht gelesen » trop tôt. */
-async function weltMitPlan(plan, maxMs = 8000) {
+export async function weltMitPlan(plan, maxMs = 8000) {
   for (let t = 0; ; t += 400) { const w = plan(); if ((w && typeof w.ctxFuer === 'function') || t >= maxMs) return w; await new Promise((r) => setTimeout(r, 400)) }
 }
 
