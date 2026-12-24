@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
@@ -39,8 +39,9 @@ export function zustandNeuLesen(opt) {
 /** La porte de publication qui relit aussitôt. Une lecture partie AVANT la publication ne compte pas : on relit derrière elle. */
 export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   return Object.assign(async (n, a) => {
-    const r = await rpc(n, a);
-    if (n === "zwilling_fakten_melden") Promise.resolve(laufend).then(() => zustandNeuLesen({ rpc, ...o })).then((s) => { if (s) abgleichGelesen(); }, () => {});
+    const fertig = n === "zwilling_fakten_melden" ? meldungLaeuft() : null; let r;
+    try { r = await rpc(n, a); } finally { if (fertig) fertig(); }
+    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); }); }).catch(() => {});
     return r;
   }, { liestNach: true });
 }
