@@ -105,7 +105,7 @@ export function schichtFragen(e) {
 
 function bahnhof(ort, q) {
   const g = liste(q.engagement && q.engagement.glieder).find((x) => x.nr === ort.nr) || null;
-  if (ort.nr === 6) return { fragen: antworten(["Lohn bleibt außen: hier nur sichtbar.", g && g.wert != null ? `${std(g.wert)} freigegeben (nur der Status)` : NG, g && g.quelle ? g.quelle : NG, g && g.ueberfaellig ? `${std(g.ueberfaellig)} noch nicht freigegeben` : g && g.wert != null ? "nichts überfällig" : NG, "Kein Schritt im Leitwerk."]),
+  if (ort.nr === 6) return { fragen: antworten(["Lohn bleibt außen: hier nur sichtbar.", g && g.wert != null ? `${std(g.wert)} freigegeben (nur der Status)` : NG, g && g.quelle ? g.quelle : NG, g && g.ueberfaellig ? `${std(g.ueberfaellig)} noch nicht freigegeben` : g && g.wert != null ? "nichts überfällig" : NG, "Kein Schritt im Digitalen Zwilling."]),
     ursache: NG, zustaendig: "Lohnbüro (nur Status)", frist: g && g.frist ? `fällig ab ${g.frist}` : "keine offene Frist", stunden: g && g.wert != null ? std(g.ueberfaellig) : NG, wirkung: "Lohn wird hier nie durchgespielt.", bedingungen: [], kette: [], pfeile: [], schichten: [], weg: null };
   if (!g || g.wert == null) return leerAntwort(ort, g && g.wer, g && g.satz, ort.nr);
   const alle = liste(q.engagement.ketteEngagements || q.engagement.engagements), art = { 2: ["unbesetzt"], 3: ["unbesetzt", "unbestaetigt"], 4: ["nicht_durchgefuehrt"] }[ort.nr] || [];
@@ -143,7 +143,7 @@ function bedingung(ort, q) {
 
 function gebaeude(ort, q) {
   const G = liste(q.engagement && q.engagement.glieder).filter((g) => (ort.bahnhoefe || []).includes(g.nr) && g.nr !== 6), da = G.filter((g) => g.wert != null), D = liste(q.dossiers).filter((d) => d.id === ort.id);
-  if (ort.lohn) return { ...leerAntwort(ort, ort.name), fragen: antworten(["Lohn bleibt außen: hier nur sichtbar.", NG, NG, NG, "Kein Schritt im Leitwerk."]), weg: null };
+  if (ort.lohn) return { ...leerAntwort(ort, ort.name), fragen: antworten(["Lohn bleibt außen: hier nur sichtbar.", NG, NG, NG, "Kein Schritt im Digitalen Zwilling."]), weg: null };
   if (!da.length && !D.length && !(ort.bedingungen || []).length) return leerAntwort(ort, ort.name);
   const verlust = (g) => (zahl(g.ueberfaellig) || 0) + (zahl(g.offen) || 0), schlimm = [...da].sort((a, b) => verlust(b) - verlust(a))[0] || null, w = schlimm ? verlust(schlimm) : null;
   const bed = liste(ort.bedingungen), offenB = bed.filter((b) => zahl(b.offen) > 0), spaet = D.filter((d) => d.zustand === "eng");

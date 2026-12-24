@@ -49,7 +49,7 @@ function Durchgang({ l, start = "getan" }) {
     {reiter === "vor" ? <Liste name="vor" zeilen={l.schlaegtVor} leer="Kein Vorschlag offen." zeile={(x) => <Zeile key={x.id} x={x} neben={`${tt("braucht")} ${tt(x.braucht)}`} unter={[`${tt("seit")} ${x.zeitText}`, x.schutz ? `${tt("Schutz")}: ${tt(x.schutz)}` : null].filter(Boolean).join(" · ")} />} /> : null}
     {reiter === "gebremst" ? <Liste name="gebremst" zeilen={l.gebremst} leer="In den letzten 7 Tagen hat kein Schutz etwas gebremst." zeile={(x) => <Zeile key={x.id} x={x} neben={x.n > 1 ? `${x.n} ${tt("Mal")}` : null} unter={`${tt(x.warum)} ${tt("Zuletzt")}: ${x.zeitText}`} />} /> : null}
     {l.lohnManuell ? <p className="pm-unter">{mehrzahl(l.lohnManuell, "Auftrag betrifft", "Aufträge betreffen")} {tt("den Lohn. Das bleibt immer bei dir.")}</p> : null}
-    {reiter === "vor" || reiter === "einspruch" ? <Link zu="/mein_zwilling">{tt("In „Mein Zwilling“ entscheiden")}</Link> : null}
+    {reiter === "vor" || reiter === "einspruch" ? <Link zu="/mein_zwilling">{tt("In „Mein Überblick“ entscheiden")}</Link> : null}
   </Teil>;
 }
 

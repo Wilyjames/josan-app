@@ -87,7 +87,7 @@ export const ASSISTENTEN = Object.freeze([
   { id: "material", name: "Nachbestell-Radar", organ: "sinne", wirkt: ["bedingung", "material"], macht: "Meldet Material unter dem Mindestbestand.", herkunft: ["material_nachbestell_radar"], wo: "/material" },
   { id: "kraftstoff", name: "Plausibilität Kraftstoff", organ: "sinne", wirkt: ["bedingung", "kraftstoff"], macht: "Meldet ungewöhnliche Tankanfragen.", herkunft: ["kraftstoff_plausibilitaet"], wo: "/fuel" },
   { id: "statistik", name: "Entscheidungscenter", organ: "gedaechtnis", wirkt: ["glied", 7], macht: "Hält beschlossene Maßnahmen und ihre Fristen fest.", herkunft: ["statistik_entscheidungen"], wo: "/finanzen" },
-  { id: "josan", name: "Josan", organ: "stimme", wirkt: null, macht: "Beantwortet Fragen und führt Aufträge nach deinem Ja aus.", stumm: "Josan antwortet, wenn du fragst. Dazu liest das Leitwerk nichts mit.", wo: "/assistent" },
+  { id: "josan", name: "Josan", organ: "stimme", wirkt: null, macht: "Beantwortet Fragen und führt Aufträge nach deinem Ja aus.", stumm: "Josan antwortet, wenn du fragst. Dazu liest der Digitale Zwilling nichts mit.", wo: "/assistent" },
 ]);
 export function assistentenModell(stand, { profilNamen = null } = {}) {
   const fakten = obj(stand) ? arr(stand.fakten) : null;

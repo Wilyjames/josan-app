@@ -195,7 +195,7 @@ describe("B : fix:planspiel_innen_bau_ln_1220", () => {
     const code = src.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.replace(/\/\/.*$/, "")).join("\n");
     expect(code).not.toMatch(/sSet|\.rpc\(|insert|update\(|upsert|delete\(|setTimeout|setInterval/);
     expect(code).not.toMatch(/lohn|ln\/repository/i);
-    expect([...code.matchAll(/import\(["']([^"']+)["']\)/g)].map((m) => m[1]).sort()).toEqual(["../../../lib/leseFehler.js", "../../../lib/storage.js", "../../../supabase.js", "../../tagesbericht/repository.js"]);
+    expect([...code.matchAll(/import\(["']([^"']+)["']\)/g)].map((m) => m[1]).sort()).toEqual(["../../../lib/kontenListe1223.js", "../../../lib/leseFehler.js", "../../../lib/storage.js", "../../../supabase.js", "../../tagesbericht/repository.js"]);
     expect(fs.readFileSync(path.join(__dirname, "../../../ln/repository.js"), "utf8")).toContain('export const LN_KEY = "state:ln";');
     expect(Object.keys(JE_BAU_TB_1220)).toEqual(["tagesberichte"]);
     expect(Object.keys(JE_BAU_LN_1220)).toEqual(["ln"]);

@@ -49,9 +49,10 @@ export function ausListe(liste, jetzt) {
   for (const a of liste) { if (tagVon(a.erstellt_am) < montag) continue; const k = JSON.stringify([a.ablauf, a.schritt, a.stufe, a.status]); m.set(k, (m.get(k) || 0) + 1); }
   const tag = liste.filter((a) => [a.ausgefuehrt_am, a.rueckgaengig_am].some((t) => t && tagVon(t) === heute)), zahl = {};
   for (const a of tag) zahl[a.status] = (zahl[a.status] || 0) + 1;
+  const offen = liste.filter((a) => a.status === "wartet_ja"), wartet_je = {}; for (const a of offen) wartet_je[a.ablauf] = (wartet_je[a.ablauf] || 0) + 1;
   return {
     woche: reicht ? { von: montag, faelle: [...m].map(([k, n]) => { const [ablauf, schritt, stufe, status] = JSON.parse(k); return { ablauf, schritt, stufe, status, n }; }) } : null,
-    heute: voll ? { zahl, liste: tag, wartet_ja: liste.filter((a) => a.status === "wartet_ja").length } : null,   // au-delà de 200, un ordre plus ancien exécuté aujourd'hui manquerait
+    heute: voll ? { zahl, liste: tag, wartet_ja: offen.length, wartet_je } : null,   // au-delà de 200, un ordre plus ancien exécuté aujourd'hui manquerait
   };
 }
 

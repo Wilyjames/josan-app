@@ -64,7 +64,7 @@ export function V2StadtEcht({ dienste = ECHTE_DIENSTE, offen = null } = {}) {
         <NeuMarke />
         <div className="v2e-reihe" style={{ justifyContent: "space-between" }}>
           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
-            <p className="v2e-ueber">{tt("Leitwerk · echte Woche")}</p>
+            <p className="v2e-ueber">{tt("Digitaler Zwilling · echte Woche")}</p>
             <h3>{tt("Verdikte dieser Woche")}</h3>
           </div>
           <button type="button" className="v2e-knopf" data-klein="" aria-pressed={an} data-geste="v2-stadt-echt-schicht" onClick={() => { setAn(!an); setAuf(null); }}>

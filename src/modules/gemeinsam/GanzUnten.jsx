@@ -2,8 +2,8 @@
 // Une carte posée par une clé se dessine ici : tout en bas de la page, après tout le reste, fermée sur une ligne ; un clic l'ouvre.
 //   <GanzUnten anker="df.lage-zuerst" satz="3 von 8 Einsätzen …">…la carte…</GanzUnten>
 // La place est le dernier enfant de la page (.content au bureau, .macontent chez le Mitarbeiter) : l'écran au-dessus ne sait rien d'elle et ne bouge pas.
-// `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message). Sans page autour (un banc), elle reste sur place.
-import { useLayoutEffect, useState } from "react";
+// `auf` : la carte s'ouvre d'elle-même quand quelqu'un l'a demandée ailleurs (une feuille, un message), et vient sous les yeux si elle n'y est pas. Sans page autour (un banc), elle reste sur place.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import "./ganzUnten.css";
@@ -29,8 +29,13 @@ export default function GanzUnten({ anker, titel = "Was jetzt zählt", satz = ""
     setOrt(platzHolen(seite));
     return () => { nutzer -= 1; queueMicrotask(platzLassen); };
   }, []);
+  const el = useRef(null);
+  useEffect(() => {
+    const e = auf && ort ? el.current : null; if (!e || !e.scrollIntoView) return;
+    const r = e.getBoundingClientRect(); if (r.top > window.innerHeight * 0.7 || r.bottom < 80) e.scrollIntoView({ block: "center" });
+  }, [auf, ort]);
   const karte = (
-    <details className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
+    <details ref={el} className="gu" data-anker={anker} open={auf || offen} onToggle={(e) => { if (e.target === e.currentTarget && !auf) setOffen(e.currentTarget.open); }}>
       <summary className="gu-kopf"><b>{tt(titel)}</b>{satz ? <span>{tt(satz)}</span> : null}</summary>
       <div className="gu-innen">{children}</div>
     </details>);

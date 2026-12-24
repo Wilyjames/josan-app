@@ -9,12 +9,14 @@
 // ============================================================
 import { ich } from "../ich.js";
 import { darfLohnKette } from "../../lohnRecht1223.js";
+import { siehtLohnJePerson } from "../../roles.js";
 import { berlinTag } from "../../dates.js";
 
 export const LESE_MS = 15 * 60 * 1000;
 const FRISCH_MS = 60 * 1000;
 const profil = () => { const i = ich(); return i ? i.drole : null; };
-export const darfLohn = () => darfLohnKette(profil());
+/** Wer den Lohn-Bereich hat, aber keine Beträge je Person sieht, bekommt keine Lohn-Aufträge : er könnte nur blind Ja sagen. */
+export const darfLohn = () => darfLohnKette(profil()) && siehtLohnJePerson(profil());
 /** Die Rolle der Person, die gerade handelt ; sonst die im Auftrag genannte. */
 export const rolleJetzt = (e, ctx) => (ctx && ctx.mensch === true && profil()) || (e && (e.rolle || e.drole)) || null;
 
@@ -80,8 +82,12 @@ const vorJa = (was) => async (e) => {
   if (vorher !== jetzt) { gezeigt.set(schluesselVon(was, e), jetzt); return { ja: false, grund: "veraltet", text: `${LOHN_TEXT.neu} ${jetzt}` }; }
   return { ja: true };
 };
+let fehlerText = "";
+/** Was die Tür des Lohns zuletzt gesagt hat, als sie ablehnte (ein Mal zu lesen) ; ausfuehren.js behält nur « fehler ». */
+export const lohnFehlerNehmen = () => { const t = fehlerText; fehlerText = ""; return t; };
+const mitGrund = (f) => async (...a) => { fehlerText = ""; try { return await f(...a); } catch (e) { fehlerText = String((e && e.message) || "").slice(0, 300); console.warn("[lohn-auftrag]", fehlerText); throw e; } };
 /** Was jeder dieser Schritte zusätzlich bekommt. */
-export const mitMonat = (was, geste) => ({ ...geste, worauf: zeigen(was), vorJa: vorJa(was) });
+export const mitMonat = (was, geste) => ({ ...geste, ausfuehren: mitGrund(geste.ausfuehren), worauf: zeigen(was), vorJa: vorJa(was) });
 
 /** Alle, die jetzt bereit sind, in einem Zug : dieselbe Tür wie der Knopf « Alle prüfbaren freigeben », mit denselben Sperren. */
 export async function sammelFreigeben(e, ctx, akteur) {

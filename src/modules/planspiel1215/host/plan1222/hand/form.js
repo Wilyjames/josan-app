@@ -22,7 +22,7 @@ export class HandNein extends Error { constructor(text) { super(text || "Die App
 /** Abgeschickt, aber ohne Antwort : ni « erledigt » ni « nichts geändert ». */
 export class HandUnklar extends HandNein { constructor(text) { super(text || "Der Server hat das Speichern nicht bestätigt. Bitte den Plan neu laden und prüfen."); this.stand = "nicht_bestaetigt"; } }
 export const neinWenn = (r) => { if (r && r.refus) throw new HandNein(r.refus.text); return r; };
-export const RUECK_GRUND = "Im Leitwerk zurückgenommen";
+export const RUECK_GRUND = "Im Digitalen Zwilling zurückgenommen";
 
 /**
  * Le jugement de l'app (App.jsx planTuerDarf : (nom, Date, fonction) → { erlaubt, gruende }) pour une personne : { ok: true|false|null, text }.

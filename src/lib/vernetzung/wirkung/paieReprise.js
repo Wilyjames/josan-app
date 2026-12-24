@@ -17,7 +17,7 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const rolle = (c) => txt(c.drole || c.rolle) || null;
-const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
+const zahl = (v) => { if (txt(v) === "") return null;   /* rien n'est pas zéro : « betrag » absent = tout ce qui reste */ const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
 
 export const LOHN_GRUENDE = Object.freeze({
   GELD: "Lohn und Geld: der Zwilling bereitet vor, ausgeführt wird nur nach Ja",

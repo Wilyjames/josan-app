@@ -15,8 +15,8 @@ const ganz = (v, max) => Number.isInteger(v) && v >= 1 && v <= max;
 
 /** Relu champ par champ ; une ligne d'équipe illisible refuse tout (jamais une moitié en silence). → { ok, ruf, probe } | { ok: false, grund } */
 export function projektLesen(m) {
-  if (!m || typeof m !== "object" || m.kanal !== KANAL || m.art !== "projekt") return nein("Das ist kein Projekt aus dem Leitwerk.");
-  if (m.v !== VERSION) return nein("Das Leitwerk ist eine andere Fassung als die App. Bitte neu laden.");
+  if (!m || typeof m !== "object" || m.kanal !== KANAL || m.art !== "projekt") return nein("Das ist kein Projekt aus dem Digitalen Zwilling.");
+  if (m.v !== VERSION) return nein("Der Digitale Zwilling ist eine andere Fassung als die App. Bitte neu laden.");
   const ruf = text(m.ruf, 80), p = m.projekt;
   if (!ruf || !p || typeof p !== "object") return nein("Die Nachricht ist nicht lesbar. Nichts wurde geöffnet.");
   const ort = text(p.ort, 60), team = Array.isArray(p.team) ? p.team : [];

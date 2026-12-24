@@ -28,7 +28,7 @@
     if (m.einsatzzusagen === "aus") return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Entscheiden und ausführen</h4><p class="pl-satz">Die Einsatzzusagen sind ausgeschaltet (planspiel:konzept_engagement_1221).</p></div>`;
     const S = m.stufen || {};
     return `<div class="pl-echt pl-eng"><h4 class="pl-h4">Entscheiden und ausführen · ${faelle.length}</h4>`
-      + `<p class="pl-hinweis">Entschieden und ausgeführt wird mit den Knöpfen der App. Das Leitwerk schreibt nichts selbst.</p>`
+      + `<p class="pl-hinweis">Entschieden und ausgeführt wird mit den Knöpfen der App. Der Digitale Zwilling schreibt nichts selbst.</p>`
       + `${faelle.length ? faelle.map(fallBlock).join("") : `<p class="pl-satz">Keine Einsatzzusage wartet auf eine Entscheidung.</p>`}`
       + `<div class="pl-liste">${knopf("data-pl-ent-dossier", "1", "Dossier öffnen: entscheiden und ausführen", "Fall, Möglichkeiten, Vorprüfung, Entscheidung, Ausführung")}${knopf("data-pl-ent-ansicht", "entscheidungen", "In der App: Entscheidungen", "Die offenen Entscheidungen der App")}</div>`
       + `<h4 class="pl-h4">So läuft eine Entscheidung</h4><ol class="pl-eng-warum">${(m.lebenszyklus || []).map((x) => `<li><span><b>${esc(x.wort)}</b><small>${esc(x.satz)}</small></span></li>`).join("")}</ol>`

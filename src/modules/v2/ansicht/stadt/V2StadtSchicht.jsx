@@ -38,7 +38,7 @@ function Inhalt() {
         <NeuMarke />
         <div className="v2e-reihe" style={{ justifyContent: "space-between" }}>
           <div className="v2e-stapel" style={{ gap: ".25rem" }}>
-            <p className="v2e-ueber">{tt("Leitwerk · Baustellen A · B · C (erfunden)")}</p>
+            <p className="v2e-ueber">{tt("Digitaler Zwilling · Baustellen A · B · C (erfunden)")}</p>
             <h3>{tt("Verdikte dieser Woche")}</h3>
           </div>
           <button type="button" className="v2e-knopf" data-klein="" aria-pressed={an} data-geste="v2-stadt-schicht" onClick={() => { setAn(!an); setAuf(null); }}>

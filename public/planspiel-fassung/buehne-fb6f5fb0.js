@@ -77,13 +77,13 @@ const DIREKTKERN = (() => {
   const melde = () => { if (jetzt && jetzt.api) jetzt.api.lage({ ...jetzt.meta, verbunden: meta.verbunden, laeuft: meta.laeuft, takt: meta.takt, puls: meta.puls }, offen ? { gelesen: offen.meta.gelesen } : null); };
   function weg(r) { clearTimeout(r.frist); r.el.remove(); }
   function lade(p) {
-    const el = document.createElement('iframe'); el.title = 'JOSAN Leitwerk'; el.setAttribute('allow', 'fullscreen; clipboard-write'); el.className = 'kommt'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+    const el = document.createElement('iframe'); el.title = 'JOSAN Digitaler Zwilling'; el.setAttribute('allow', 'fullscreen; clipboard-write'); el.className = 'kommt'; el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
     neu = { el, p, meta: p.meta, api: null, ab: performance.now(), frist: setTimeout(() => kaputt(el, 'Die Seite hat nicht geantwortet'), GEDULD) };
     el.src = SEITE; document.body.appendChild(el);
   }
   function kaputt(el, grund) {
-    if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Leitwerk, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0; { const v = vorab; if (v && v.p === r.p) { vorab = null; v.fertig(null); } }
-    if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade das Leitwerk noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
+    if (!neu || neu.el !== el) return; const r = neu; neu = null; weg(r); console.error('Digitaler Zwilling, direkte Daten: ' + grund); if (offen === r.p) offen = null; zwang = 0; { const v = vorab; if (v && v.p === r.p) { vorab = null; v.fertig(null); } }
+    if (jetzt) { jetzt.api.gescheitert(r.meta.gelesen); melde(); } else sag('Die Daten konnten nicht angezeigt werden. Bitte lade den Digitalen Zwilling noch einmal.'); anApp({ art: 'fehler', gelesen: r.meta.gelesen, grund: String(grund).slice(0, 200) });
   }
   /* Das Alter für den Autopiloten nennt die App selbst (die älteste Lesung der ganzen Kette). Nur wenn sie dazu schweigt, gilt die Uhrzeit dieser Lesung: nie vorschnell jünger. */
   let schweigt = 0; const ersatz = r => { if (auto) return; if (schweigt === 2) return r.api.alterSetzen(); if (!schweigt) { schweigt = 1; setTimeout(() => { schweigt = 2; if (!auto && jetzt) jetzt.api.alterSetzen(); }, 5000); } };
@@ -93,7 +93,7 @@ const DIREKTKERN = (() => {
   function tausche() {
     if (tauscht) return; const a = jetzt, n = neu; let sicht = null, war = null, rest = null;
     /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
-    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x))), fehl = e => console.error('Leitwerk: Ansicht nicht übernommen', e);
+    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x))), fehl = e => console.error('Digitaler Zwilling: Ansicht nicht übernommen', e);
     const holen = () => { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { fehl(e); } }, hin = () => { try { rest = n.api.zeig(drueben(sicht), drueben(war), 1); } catch (e) { fehl(e); } }, neues = () => { try { if (rest) rest(); } catch (e) { fehl(e); } };
     if (!a) { hin(); neues(); return um(a, n, sicht); }
     const marke = window.PSBUEHNE.beruehrt, gilt = () => neu === n && jetzt === a && window.PSBUEHNE.beruehrt === marke && (zwang || !a.api.frei());
@@ -148,6 +148,6 @@ const DIREKTKERN = (() => {
   };
   /* Stand der ganze Browser still (langsames Gerät, zugeklappter Rechner), konnte die App nichts sagen: Diese Zeit zählt nicht als ihr Schweigen. */
   let takt = Date.now(); setInterval(() => { const n = Date.now(), zu = n - takt - 5000; takt = n; if (zu > 2500 && meta.puls != null) meta.puls = Math.min(n, meta.puls + zu); melde(); }, 5000);
-  if (!app) return sag('Bitte öffne das Leitwerk in der App.');
+  if (!app) return sag('Bitte öffne den Digitalen Zwilling in der App.');
   anApp({ art: 'bereit' });
 })();

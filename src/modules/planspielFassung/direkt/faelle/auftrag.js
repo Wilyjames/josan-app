@@ -20,10 +20,10 @@ export function neuerAuftrag({ K, FW, H }) {
   // qui prépare : la règle de l'app (v2/propagation/ereignisse.js), et ceux que le fait lui-même nomme (le Fuhrpark, selon le catalogue)
   const wer = [...new Set([...L((ereignisDef('anfrage') || {}).reagieren), ...l.flatMap((x) => L(x.inhaber))])].filter((p) => p !== 'projektmanager' && TUT[p] && ORTP[p])
   return {
-    id: 'neuer-auftrag', sorte: 'Neuer Auftrag', titel: eins ? `${eins.name}: neuer Auftrag, die Baustelle ist nicht vorbereitet` : l.length === 1 ? '1 neuer Auftrag ist nicht vorbereitet' : `${l.length} neue Aufträge sind nicht vorbereitet`,
+    id: 'neuer-auftrag', sorte: 'Neuer Auftrag', titel: eins ? `${eins.name}: neuer Auftrag, Baustelle vorbereiten` : l.length === 1 ? '1 neuer Auftrag: Baustelle vorbereiten' : `${l.length} neue Aufträge: Baustellen vorbereiten`,
     was: `Zuerst entscheidet die Projektleitung, ob ${l.length === 1 ? 'der Auftrag' : 'jeder Auftrag'} machbar ist. Danach bereiten ${wer.length ? 'die anderen Bereiche' : 'alle'} die Baustelle vor.`, ursache: `${mz(l.length, 'Projekt wurde', 'Projekte wurden')} neu angelegt.`,
     ort: 'projektmanager', objekt: da[0] ? da[0].id : null, objekte: da.map((o) => o.id), eintraege: l.map((x, i) => eintrag(von[i] ? von[i].name : 'Projekt nicht gelesen', [H.seitTag(x)], 'offen', von[i] ? von[i].id : null)), baustelle: null, person: null,
-    stunden: null, stundenText: 'Noch keine Schicht geplant, darum keine Stunden.', frist: null, fristText: 'ohne Frist', zustaendig: 'projektmanager', seit: H.seitWann(l), zustand: 'offen', signal: 'Neuer Auftrag', ablauf: FW.ablaufMod('neue_baustelle', 1, null),
+    stunden: null, stundenText: 'Keine Stunden: Die Meldung nennt keine Schicht.', frist: null, fristText: 'ohne Frist', zustaendig: 'projektmanager', seit: H.seitWann(l), zustand: 'offen', signal: 'Neuer Auftrag', ablauf: FW.ablaufMod('neue_baustelle', 1, null),
     folgen: [start('projektmanager', 'Entscheidet, ob der Auftrag machbar ist.', null, 'handelt'), ...wer.map((p) => start(ORTP[p], TUT[p], null, 'wartet'))], optionen: [], ohneOption: { text: 'Kein Vorschlag', gruende: ['Ob der Auftrag machbar ist, entscheidet die Projektleitung.'] },
     gesten: [{ name: 'Projekt öffnen', ziel: { view: 'projekte' } }], ereignisse: H.gemeldet(l[0]),
   }
