@@ -1031,7 +1031,7 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["anker)zumAnker(z.anker);/* Z0 24.12 : une cible avec une ancre (Wily, « à la bonne ligne ») y mène ; elle était perdue ici */if(z.", ""]),
   Object.freeze(["SCHEINE_WO.includes(view)&&SCHEINE_WER.includes(drole)&&<ScheineEnde weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} drole={drole} onListe={allow.includes(\"dokumente\")?()=>go(\"dokumente\"):null}/>}{", ""]),
   Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
-  Object.freeze(["}", ""]),
+  Object.freeze(['Dieser Schritt ist unwiderruflich."));}', 'Dieser Schritt ist unwiderruflich."));']),
   Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
   // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
   Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
