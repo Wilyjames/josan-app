@@ -1933,7 +1933,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
     <div className="kf-lt rf-fuhrpark rf-fuhrpark-fahrten" data-anker="fzfahrten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>
-          <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
+          <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")} ({lf.liste.length})</span>
           <span className="grow" />
           <span className="kf-chip grau">{zeitraumLabel}</span>
         </div>
@@ -1961,7 +1961,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
         </div>
       </section>
       <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Mitarbeiter …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
-      {lf.liste.map(({ fahrzeug: f, fahrten, summe }) => (
+      <div className="fp-fahrten-liste">{lf.liste.map(({ fahrzeug: f, fahrten, summe }) => (
         <section className="sec" key={f.id}>
           <div className="sec-h"><span className="sec-n">{secIkone(f.typ === "bus" ? "🚐" : "🚗")}</span>
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
@@ -1999,7 +1999,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
             )}
           </div>
         </section>
-      ))}
+      ))}</div>
     </div>
   );
 }
