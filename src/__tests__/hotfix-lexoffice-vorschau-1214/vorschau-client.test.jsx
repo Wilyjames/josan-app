@@ -63,7 +63,7 @@ describe("② AN : la feuille", () => {
     expect(pastille()).toContain(">An Lexoffice freigeben<");
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/kraftstoff/components/LexofficeStatus.jsx"), "utf8");
     expect(src).toMatch(/const oeffnenRoh = \(i\) => \{ if \(lexofficeVorschauAn\(\) && zeilen\[i\] && zeilen\[i\]\.status === "wartet_freigabe" && bearbeitbar\(zeilen\[i\]\)\) \{ setBlatt\(\{ i \}\); return; \}/);
-    expect(src).toMatch(/await \(vs \? lexofficeVorschauSenden\(belegId, z\.teil_id \|\| null, aend, vs\.werte\) : lexofficeFreigeben\(/);
+    expect(src).toMatch(/await mitAntwortFrist\(vs \? lexofficeVorschauSenden\(belegId, z\.teil_id \|\| null, aend, vs\.werte\) : lexofficeFreigeben\(/);
   });
   it("tout ce qui partira, en champs ; lecture expliquée ; pièces ; boutons ; aucun select, aucun px", () => {
     const h = renderToStaticMarkup(<Blatt zeile={ZEILE} name="Erika Beispiel" person="Erika Beispiel" onSenden={() => {}} onAbbrechen={() => {}} />);
