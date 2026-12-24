@@ -6,7 +6,7 @@ Comparé dans l'app montée : a638160e5ba avec les clés du 22.12. et e693a0bb12
 |---|---|---|---|---|
 | Anträge › Leistungsnachweise, « Akzeptiert » | toutes les lignes (112 au banc) | dix lignes, le reste derrière « Alle zeigen » | commit 821cf1db41d, sans clé | **0d98beafd11**, réuni avec h109 en **8a9d5909807** : toutes les lignes, dans la boîte qui défile |
 | Anträge : Kraftstoff, Urlaub, Krank, Gespräch, Sonstiger Antrag, Tausch, Vorschuss, Check-in | là | là, à la même place ; une phrase d'aide et la réponse en plus | — | rien à remettre |
-| Tank et Material, sous `ma:platz_1223` | titre « Erst anfragen, dann tanken. » / « Alles im Blick. » ; explication visible | titre parti, explication fermée tout en bas | clé allumée avec h104, 8036fd18588 | **e01ed41bd90** : titre en haut, explication en bas mais ouverte |
+| Tank et Material, sous `ma:platz_1223` | titre « Erst anfragen, dann tanken. » / « Alles im Blick. » ; explication visible | titre parti, explication fermée tout en bas | clé allumée avec h104, 8036fd18588 | **c246dc4469d** : titre en haut, explication en bas mais ouverte |
 | Tank : Neue Anfrage (cinq étapes), Meine Anfragen, détail, Konto, Woche, Archiv | là | là, même ordre ; « Ohne Anfrage getankt? », « Betrag korrigieren », « Zurückziehen » en plus | — | rien à remettre |
 | Material : scan, Noch bei mir, Baustellen, Prüfung, Verlauf, Zurückbringen | là | là, même ordre ; « Verlust melden » en plus | — | rien à remettre |
 | Profil › Meine Nachweise, Unterweisungen, Lohnabrechnungen, Unterschriften | là | là, mêmes boutons ; la raison en plus | — | rien à remettre |
