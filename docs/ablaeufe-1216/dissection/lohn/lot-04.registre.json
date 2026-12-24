@@ -426,7 +426,7 @@
     [
      1,
      46,
-     "QCM C10: Liste je Baustellen-Kasten, wer eine gesperrte Lohn-Freigabe hätte und warum (maPlanbarFuerEinsaetze aus verwaltung/logic, Pflichtnachweise, fehlende MA-Akte), ohne Beträge; Recht sonder.lohnsperren_baustelle für QM/Einsatzleitung. Rein, nur Anzeige; die Sperre selbst entscheidet die Freigabe-Tür im Repository."
+     "QCM C10: Liste je Baustellen-Kasten, wer eine gesperrte Lohn-Freigabe hätte und warum (maPlanbarFuerEinsaetze aus verwaltung/logic, Pflichtnachweise, fehlende MA-Akte), ohne Beträge; Recht sonder.lohnsperren_baustelle für QM/Einsatzleitung. Rein, nur Anzeige; die Sperre selbst entscheidet die Freigabe-Tür im Repository. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

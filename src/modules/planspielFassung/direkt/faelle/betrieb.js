@@ -2,6 +2,7 @@
 // Fahrzeug benötigt, Panne oder Schaden, Pflicht vor dem Einsatz, Nachweis abgelaufen, Material nicht bereit. PUR.
 import { ausfallAb, eintrag, hausVon, imSpiel, isoAusDe, klein, L, mz, slug } from './hilfe.js'
 import { werktageZwischen } from '../../../planspiel1215/host/plan1222/ablaeufe/zeit.js'
+import { anlassKlar } from '../../../tagesbericht/anlassName.js'
 
 // 7 · le besoin le plus urgent qui nomme une personne connue ; un besoin dont les jours sont passés n'est plus un cas
 // L'identité de l'app : « fz-bedarf:<lundi>:<personne>:<du>_<au> » (fuhrpark/planBedarf.js) ; les jours sont la dernière paire, jamais le lundi
@@ -24,7 +25,7 @@ export function schaden({ K, FW, H }) {
   const l = L(K.ABL.punkte).filter((x) => x.ablauf === 'fahrzeug_schaden').sort((a, b) => String(a.seit || '9').localeCompare(String(b.seit || '9')) || String(a.id).localeCompare(String(b.id))), p = l[0]; if (!p) return panne({ K, FW, H })
   const { startF: start, de, obj } = FW, k = L(K.Q.dossiers && K.Q.dossiers.ketten).find((x) => x.kette.id === p.id) || null, kette = k ? k.kette : {}, anlass = String((kette.kontext || {}).anlass || '')
   const pr = L(FW.FP && (FW.FP.protokolle || FW.FP.uebergaben)).find((x) => String(x.id) === anlass.split(':').pop()) || null, o = pr ? obj('fuhrpark', 'fahrzeug:' + pr.fahrzeugId) : null, a = FW.ablaufLaeuft(p)
-  const name = pr ? pr.kennzeichen || (o && o.name) || 'Ein Fahrzeug' : anlass || p.name, seit = kette.eroeffnetAm || p.seit || null, tage = seit ? werktageZwischen(String(p.seit || seit).slice(0, 10), K.heute) : null
+  const name = pr ? pr.kennzeichen || (o && o.name) || 'Ein Fahrzeug' : anlassKlar(anlass) || (/^\S+:\S+$/.test(anlass) ? '' : anlass) || p.name, seit = kette.eroeffnetAm || p.seit || null, tage = seit ? werktageZwischen(String(p.seit || seit).slice(0, 10), K.heute) : null
   const s = o ? L(o.links).filter((x) => /^schicht:/.test(x)).map((x) => 'schicht:' + x.split(':').pop()) : [], schritt = p.schritt || {}, wartet = tage == null ? `Der Ablauf steht bei Schritt ${schritt.position}.` : `Der Ablauf steht seit ${mz(tage, 'Werktag', 'Werktagen')} bei Schritt ${schritt.position}.`
   const auf = k ? L(k.lage).map((x) => x.aufgabe && x.aufgabe.createdAt && x.nr === schritt.nr && { t: x.aufgabe.createdAt, text: `Aufgabe vergeben: ${x.titel}`, wer: 'Zwilling' }).filter(Boolean) : [], frist = p.frist && p.frist.tag
   const maengel = pr ? String(pr.maengel || '').replace(/Krätze/g, 'Kratzer').replace(/\s+/g, ' ').trim() : ''

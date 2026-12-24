@@ -9,7 +9,7 @@ const code = block("const openAU=async(a)=>{", "setAuVorschau({...f,name:f.name|
 async function openAU(a, getFile) {
   let gesehen = new Set(); const toasts = []; const vorschau = []; const glocken = [];
   const fn = ausfuehren(`${code.slice(0, code.indexOf("};", code.indexOf("setAuVorschau(")) + 2)}\nreturn openAU;`, { tt: (x) => x, fehlerKlartext, toast: (t, k) => { toasts.push([t, k]); },
-    getFile, setSeenAU: (f) => { gesehen = f(gesehen); }, setAuVorschau: (x) => vorschau.push(x), glockenErledigt: (ids) => { glocken.push(...ids); } });
+    getFile, setSeenAU: (f) => { gesehen = f(gesehen); }, setAuVorschau: (x) => vorschau.push(x), glockenErledigt: (x) => glocken.push(...x) });
   await fn(a);
   const locked = !!(a.fileId && !gesehen.has(a.id));   // le verrou de la liste (App.jsx : `const locked=a.fileId&&!seenAU.has(a.id)`)
   return { locked, toasts, vorschau, glocken };
@@ -29,12 +29,12 @@ describe("LOT C · P095-F1 — une AU qui manque ne verrouille plus la décision
     const r = await openAU({ id: "k1", fileId: "f1" }, async () => { throw new Error("Failed to fetch"); });
     expect(r.toasts).toEqual([[fehlerKlartext("Failed to fetch"), "err"]]);
     expect(r.locked).toBe(true);
-    expect(r.glocken).toEqual([]);   // pas ouverte : sa cloche reste
+    expect(r.glocken, "pas lue : la cloche reste").toEqual([]);
   });
   it("pièce présente : aperçu ouvert, déverrouillé (inchangé)", async () => {
     const r = await openAU({ id: "k1", fileId: "f1", name: "Test Person" }, async () => ({ name: "au.pdf" }));
     expect(r.vorschau).toEqual([{ name: "au.pdf" }]);
-    expect(r.glocken).toEqual(["au-eingegangen:k1"]);
+    expect(r.glocken, "la cloche de cette AU se ferme").toEqual(["au-eingegangen:k1"]);
     expect(r.locked).toBe(false);
   });
 });

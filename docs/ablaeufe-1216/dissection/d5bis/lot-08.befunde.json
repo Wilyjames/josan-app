@@ -91,10 +91,10 @@
      "schutz": "S.ln.nurErsteAnforderung",
      "geste": "ln.lnAnfordern",
      "titel_de": "LN anfordern (erste Anforderung)",
-     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105",
+     "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112",
      "schreibt": "lnAnfrageRepository.anfordern (LN-Anforderung + Glocken an Verantwortliche der Box) + Verlauf zwilling_band_gehandelt; Rückweg lnAnfrageRepository.erledigen",
      "profil": "Profil des LN-Management-Schirms (mgmt.lnAnfordern; Recht nicht in diesem Lot)",
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111",
      "stufen": {
       "1": "Bande zeigt den Fall, Anforderung bleibt Klick",
       "2": "Regler ohne Wirkung: identisch zu Stufe 1",
@@ -1044,7 +1044,7 @@
    "id": "R.selbststaendigkeit.verhalten",
    "art": "nie_gelesen",
    "regler": "zwilling_selbststaendigkeit_setzen (global und je Bereich, SelbstWahl)",
-   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:81",
+   "beleg": "src/modules/zwillingRegler/selbst/selbst.js:83",
    "anschluss_de": "Kein Verhalten dieses Lots (ZwillingBefund-Aktionen, 40+ Panels) liest die Stufe; die Aktion des Befunds müsste die Bereichsstufe lesen (z. B. Stufe 1 = Knopf ausblenden, 4 = selbst ausführen)."
   },
   {
@@ -1183,7 +1183,7 @@
  ],
  "lohn_einstiege": [
   {
-   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:24",
    "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
    "marke": "Lohn — D-LOHN"
   },
@@ -1258,7 +1258,7 @@
    "id": "ln_anforderung",
    "urteil": "ersetzt",
    "durch": "D5.ln.lnAnfordern",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:105"
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:112"
   },
   {
    "id": "abwesenheit_ersatz",
@@ -1326,17 +1326,17 @@
   },
   {
    "id": "ln.lnAnfordern",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:109",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:116",
    "schreibt": "lnAnfrageRepository.anfordern (über mgmt.lnAnfordern)",
    "profil": "LN-Management",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:104"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:111"
   },
   {
    "id": "ln.lnAnfordernZurueck",
-   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:119",
+   "beleg": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:126",
    "schreibt": "lnAnfrageRepository.erledigen",
    "profil": "wie Auslöser",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:117"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:124"
   },
   {
    "id": "zwilling.bandVerlauf",
@@ -1403,10 +1403,10 @@
   },
   {
    "id": "ln.anmahnen",
-   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21",
    "schreibt": "LN-Mahnung (mgmt.anmahnen des Hosts)",
    "profil": "LN-Management (darf vom Host)",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21"
   },
   {
    "id": "regler.selbststaendigkeitSetzen",

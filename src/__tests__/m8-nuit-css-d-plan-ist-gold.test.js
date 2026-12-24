@@ -35,7 +35,7 @@ function kvFarbe() {
 }
 /** L'encre du compteur quand rien n'est mesuré : la branche « sinon » du style en ligne. */
 function tinteOhneMessung() {
-  const i = APP.findIndex((l) => l.includes("${gemessen} / ${zeilen.length} ${tt(\"gemessen\")}"));
+  const i = APP.findIndex((l) => l.includes("${zahlOderStrich(gemessen)} / ${zeilen.length} ${tt(\"gemessen\")}"));
   expect(i, "la ligne du compteur « gemessen »").toBeGreaterThan(0);
   const m = /style=\{\{color:gemessen\?kvFarbe\(C\.slate\):(.+?)\}\}>/.exec(APP[i - 1]);
   expect(m, "le style en ligne du compteur, une ligne plus haut").toBeTruthy();

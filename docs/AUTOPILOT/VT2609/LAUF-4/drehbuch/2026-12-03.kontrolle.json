@@ -8426,9 +8426,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:116)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:115",
+   "torOrt": "src/modules/lohn/sonderfall.js:116",
    "eingabe": {
     "name": "Mitarbeiter 1",
     "datum": "2026-11-26",
@@ -8464,7 +8464,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:144",
+     "zeile": "src/modules/lohn/sonderfall.js:145",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -8509,9 +8509,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.setzen (src/modules/lohn/sonderfall.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.setzen (src/modules/lohn/sonderfall.js:73)",
    "tor": "sonderfallRepository.setzen",
-   "torOrt": "src/modules/lohn/sonderfall.js:72",
+   "torOrt": "src/modules/lohn/sonderfall.js:73",
    "eingabe": {
     "name": "Mitarbeiter 1",
     "maId": "m01",
@@ -8548,7 +8548,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:144",
+     "zeile": "src/modules/lohn/sonderfall.js:145",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -9534,7 +9534,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:235 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgEchtPlatz1223.jsx:20 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    }
   },
   {
@@ -11569,9 +11569,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptieren (src/modules/ln/managementRepository.js:328)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptieren (src/modules/ln/managementRepository.js:330)",
    "tor": "lnManagementRepository.akzeptieren",
-   "torOrt": "src/modules/ln/managementRepository.js:328",
+   "torOrt": "src/modules/ln/managementRepository.js:330",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "rec": {
@@ -11643,9 +11643,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:923)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:925)",
    "tor": "lnManagementRepository.alsErhalten",
-   "torOrt": "src/modules/ln/managementRepository.js:923",
+   "torOrt": "src/modules/ln/managementRepository.js:925",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "rec": {
@@ -11716,9 +11716,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:672)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:674)",
    "tor": "lnManagementRepository.boxAkzeptieren",
-   "torOrt": "src/modules/ln/managementRepository.js:672",
+   "torOrt": "src/modules/ln/managementRepository.js:674",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -11796,9 +11796,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:698)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:700)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:698",
+   "torOrt": "src/modules/ln/managementRepository.js:700",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -11878,9 +11878,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:806)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:808)",
    "tor": "lnManagementRepository.boxNeuZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:806",
+   "torOrt": "src/modules/ln/managementRepository.js:808",
    "eingabe": {
     "vonBoxKey": "23.11-29.11.26|5|box",
     "zielBoxKey": "23.11-29.11.26|6|box",
@@ -11963,9 +11963,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:852)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:854)",
    "tor": "lnManagementRepository.lnHochladen",
-   "torOrt": "src/modules/ln/managementRepository.js:852",
+   "torOrt": "src/modules/ln/managementRepository.js:854",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "fileId": "<fileId du document depose>",
@@ -12042,9 +12042,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.neuZuordnen (src/modules/ln/managementRepository.js:636)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.neuZuordnen (src/modules/ln/managementRepository.js:638)",
    "tor": "lnManagementRepository.neuZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:636",
+   "torOrt": "src/modules/ln/managementRepository.js:638",
    "eingabe": {
     "vonKey": "23.11-29.11.26|3|4",
     "zielKey": "23.11-29.11.26|3|5",
@@ -12118,9 +12118,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1224)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1226)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1224",
+   "torOrt": "src/modules/ln/managementRepository.js:1226",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-4",
     "ziele": [
@@ -12161,7 +12161,7 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1235",
+     "zeile": "src/modules/ln/managementRepository.js:1237",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -12199,9 +12199,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1173)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1175)",
    "tor": "lnManagementRepository.tankbelegZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1173",
+   "torOrt": "src/modules/ln/managementRepository.js:1175",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-2",
     "baustelleKey": "23.11-29.11.26|0",
@@ -12230,7 +12230,7 @@
      "porte": "lnManagementRepository.tankbelegZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1181",
+     "zeile": "src/modules/ln/managementRepository.js:1183",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -12270,9 +12270,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1117)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1119)",
    "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
-   "torOrt": "src/modules/ln/managementRepository.js:1117",
+   "torOrt": "src/modules/ln/managementRepository.js:1119",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-5",
     "akteur": "LN-Management"
@@ -12298,7 +12298,7 @@
      "porte": "lnManagementRepository.tankbelegZuordnungFreigeben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1122",
+     "zeile": "src/modules/ln/managementRepository.js:1124",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -12336,9 +12336,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:726)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:728)",
    "tor": "lnManagementRepository.zeitraumAlleZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:726",
+   "torOrt": "src/modules/ln/managementRepository.js:728",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "von": "2026-11-23",
@@ -12489,9 +12489,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:191)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:195)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:191",
+   "torOrt": "src/modules/ln/rechnungRepository.js:195",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "nr": "RE-VT2609-9001",
@@ -12523,7 +12523,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -12560,9 +12560,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -12600,7 +12600,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -13731,9 +13731,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.setzen (src/modules/lohn/sonderfall.js:72)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.setzen (src/modules/lohn/sonderfall.js:73)",
    "tor": "sonderfallRepository.setzen",
-   "torOrt": "src/modules/lohn/sonderfall.js:72",
+   "torOrt": "src/modules/lohn/sonderfall.js:73",
    "eingabe": {
     "name": "Mitarbeiter 1",
     "maId": "m01",
@@ -13762,7 +13762,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:59",
+     "zeile": "src/modules/lohn/sonderfall.js:60",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -13872,9 +13872,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2971)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2972)",
    "tor": "materialRepository.rueckgabeEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2971",
+   "torOrt": "src/modules/material/repository.js:2972",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre TOUJOURS en Prüfung (3 × VT2609 Absperrmaterial, B01, M03)}",
     "status": "akzeptiert",
@@ -13904,7 +13904,7 @@
      "porte": "materialRepository.rueckgabeEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1946",
+     "zeile": "src/modules/material/repository.js:1947",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -13943,9 +13943,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2950)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2951)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
-   "torOrt": "src/modules/material/repository.js:2950",
+   "torOrt": "src/modules/material/repository.js:2951",
    "eingabe": {
     "id": "{id d'une Rückgabe de novembre déjà décidée akzeptiert}",
     "status": "abgelehnt",
@@ -13975,7 +13975,7 @@
      "porte": "materialRepository.rueckgabeNeuEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2081",
+     "zeile": "src/modules/material/repository.js:2082",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14013,9 +14013,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2909)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2910)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2909",
+   "torOrt": "src/modules/material/repository.js:2910",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -14088,9 +14088,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustFeststellen (src/modules/material/repository.js:2965)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustFeststellen (src/modules/material/repository.js:2966)",
    "tor": "materialRepository.verlustFeststellen",
-   "torOrt": "src/modules/material/repository.js:2965",
+   "torOrt": "src/modules/material/repository.js:2966",
    "eingabe": {
     "artikelId": "vt2609-art-signal",
     "baustelle": "VT2609-B03 Karlsruhe",
@@ -14121,7 +14121,7 @@
      "porte": "materialRepository.verlustFeststellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2681",
+     "zeile": "src/modules/material/repository.js:2682",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -14749,7 +14749,7 @@
     "anker": [
      "wirtschaft.befund.aufgabe"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:713 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14817,7 +14817,7 @@
     "anker": [
      "wirtschaft.befund.abschliessen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:742 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:749 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
@@ -14899,7 +14899,7 @@
     "anker": [
      "wirtschaft.befund.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:667 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen »"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -19442,9 +19442,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:487)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:489)",
    "tor": "lnManagementRepository.ablehnen",
-   "torOrt": "src/modules/ln/managementRepository.js:487",
+   "torOrt": "src/modules/ln/managementRepository.js:489",
    "eingabe": {
     "key": "23.11-29.11.26|3|4",
     "rec": {
@@ -19520,9 +19520,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:372)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:374)",
    "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
-   "torOrt": "src/modules/ln/managementRepository.js:372",
+   "torOrt": "src/modules/ln/managementRepository.js:374",
    "eingabe": {
     "key": "23.11-29.11.26|5|4",
     "rec": {
@@ -19601,9 +19601,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:772)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:774)",
    "tor": "lnManagementRepository.boxZuordnungAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:772",
+   "torOrt": "src/modules/ln/managementRepository.js:774",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -19671,9 +19671,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.entkoppeln (src/modules/ln/managementRepository.js:445)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.entkoppeln (src/modules/ln/managementRepository.js:447)",
    "tor": "lnManagementRepository.entkoppeln",
-   "torOrt": "src/modules/ln/managementRepository.js:445",
+   "torOrt": "src/modules/ln/managementRepository.js:447",
    "eingabe": {
     "key": "23.11-29.11.26|4|4",
     "rec": {
@@ -19752,9 +19752,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1252)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1254)",
    "tor": "lnManagementRepository.tankbelegAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:1252",
+   "torOrt": "src/modules/ln/managementRepository.js:1254",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "LN-Management",
@@ -19782,7 +19782,7 @@
      "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1261",
+     "zeile": "src/modules/ln/managementRepository.js:1263",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -19821,9 +19821,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:301)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:305)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:301",
+   "torOrt": "src/modules/ln/rechnungRepository.js:305",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -19853,7 +19853,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -19889,9 +19889,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -19920,7 +19920,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -19956,9 +19956,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zuruecksetzen (src/modules/ln/rechnungRepository.js:402)",
    "tor": "rechnungRepository.zuruecksetzen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:398",
+   "torOrt": "src/modules/ln/rechnungRepository.js:402",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -19988,7 +19988,7 @@
      "porte": "rechnungRepository.zuruecksetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -20701,9 +20701,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:116)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:115",
+   "torOrt": "src/modules/lohn/sonderfall.js:116",
    "eingabe": {
     "name": "Mitarbeiter 1",
     "datum": "2026-11-27",
@@ -20731,7 +20731,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:59",
+     "zeile": "src/modules/lohn/sonderfall.js:60",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -20833,9 +20833,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2934)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2935)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2934",
+   "torOrt": "src/modules/material/repository.js:2935",
    "eingabe": {
     "id": "{id de l'Ausgabe 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, posée par 2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle}",
     "wer": "Materialwirtschaft",
@@ -20906,9 +20906,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2923)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2924)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2923",
+   "torOrt": "src/modules/material/repository.js:2924",
    "eingabe": {
     "grund": "LAUF 4, essai : journal remis à zéro après la clôture de novembre",
     "wer": "Materialwirtschaft"
@@ -20973,9 +20973,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2922)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2923)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2922",
+   "torOrt": "src/modules/material/repository.js:2923",
    "eingabe": {
     "id": "{id d'une Bewegung de novembre}",
     "grund": "LAUF 4, essai : mouvement supprimé après la clôture de novembre",
@@ -21041,9 +21041,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2959)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2960)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2959",
+   "torOrt": "src/modules/material/repository.js:2960",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "menge": 4,
@@ -21073,7 +21073,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2191",
+     "zeile": "src/modules/material/repository.js:2192",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -21111,9 +21111,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2937)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2938)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2937",
+   "torOrt": "src/modules/material/repository.js:2938",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen en novembre : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Materialwirtschaft",
@@ -21180,9 +21180,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2902)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2903)",
    "tor": "materialRepository.inventarLoeschen",
-   "torOrt": "src/modules/material/repository.js:2902",
+   "torOrt": "src/modules/material/repository.js:2903",
    "eingabe": {
     "id": "{id d'un article PORTANT au moins un mouvement ou une Rückgabe de novembre — jamais l'article de test neuf du GOOD ACTOR, qui n'en a aucun}",
     "grund": "LAUF 4, essai : article supprimé après la clôture de novembre",
@@ -21247,9 +21247,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2910)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2911)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2910",
+   "torOrt": "src/modules/material/repository.js:2911",
    "eingabe": {
     "id": "{id d'un Verbrauch confirmé en novembre (Schicht du 27.11)}",
     "grund": "LAUF 4, essai : Verbrauch de novembre retiré après la clôture",
@@ -21310,9 +21310,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustNachtraeglichStornieren (src/modules/material/repository.js:2966)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustNachtraeglichStornieren (src/modules/material/repository.js:2967)",
    "tor": "materialRepository.verlustNachtraeglichStornieren",
-   "torOrt": "src/modules/material/repository.js:2966",
+   "torOrt": "src/modules/material/repository.js:2967",
    "eingabe": {
     "id": "{id du Verlust nachträglich de Materialwirtschaft du 26.11 : 1 × Signalleuchte, VT2609-B03 Karlsruhe}",
     "wer": "Materialwirtschaft",
@@ -21341,7 +21341,7 @@
      "porte": "materialRepository.verlustNachtraeglichStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2716",
+     "zeile": "src/modules/material/repository.js:2717",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -23788,9 +23788,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:346)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:350)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:346",
+   "torOrt": "src/modules/ln/rechnungRepository.js:350",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -23819,7 +23819,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:114",
+     "zeile": "src/modules/ln/rechnungRepository.js:118",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -23990,9 +23990,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2961)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2962)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2961",
+   "torOrt": "src/modules/material/repository.js:2962",
    "eingabe": {
     "id": "{id d'une Ausgabe de novembre stornée en novembre}",
     "grund": "LAUF 4, essai : Storno de novembre levé après la clôture",
@@ -24021,7 +24021,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2477",
+     "zeile": "src/modules/material/repository.js:2478",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -24538,9 +24538,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2960)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2961)",
    "tor": "materialRepository.annahmeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2960",
+   "torOrt": "src/modules/material/repository.js:2961",
    "eingabe": {
     "bewegungId": "{id d'une Ausgabe de novembre répondue en novembre}",
     "annahme": "abgelehnt",
@@ -24570,7 +24570,7 @@
      "porte": "materialRepository.annahmeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2314",
+     "zeile": "src/modules/material/repository.js:2315",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",

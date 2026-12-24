@@ -363,7 +363,7 @@ export function formulieren(ergebnis, sprache = "de") {
     if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: woher });
     const gesten = [...(a.ziel && a.ziel.view
       ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : []), ...auftragGesten(a)];   // Z1 josan:voll_handeln_1213 : sans a.auftraege (AUS), la même liste
-    if (a.rueckfrage) return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten), vorschlaege: (a.zeilen || []).map((z) => ({ art: "name", text: z.text, einsetzen: ` ${z.text}` })) };   // S1-FRAGEN : les noms possibles se touchent
+    if (a.rueckfrage) return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten), vorschlaege: (a.zeilen || []).map((z) => ({ art: "name", text: z.text, ...(z.ersetzen ? { ersetzen: z.ersetzen } : { einsetzen: ` ${z.text}` }) })) };   // S1-FRAGEN : les noms possibles se touchent
     return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten) };
   }
 

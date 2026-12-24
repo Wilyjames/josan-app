@@ -18,6 +18,7 @@ async function als(wer, sql, p = []) {
 const wirkung = (element, wert, ort = null, wer = "chefin", tage = 28) => als(wer, "select public.zwilling_frist_wirkung($1, $2, $3, $4) r", [element, wert, tage, ort]);
 const rejeu = (element, wert) => als("chefin", "select public.zwilling_hebel_rejeu($1, $2, 28) r", [element, wert]);
 const code = (p) => p.then(() => "durch", (e) => e.code);
+const sql = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8"), LESEN = () => sql("migrations/20261223149100_planspiel_alles_lesen_1_1223.sql");
 let nr = 0;
 /** Un cas fermé : né il y a `vor` jours, resté ouvert `offen` jours. */
 const fall = (regel, vor, offen, daten = {}, frist = null) => W.query(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, titel, daten, frist, offen, erste_am, geschlossen_am)
@@ -26,6 +27,11 @@ const fall = (regel, vor, offen, daten = {}, frist = null) => W.query(`insert in
 
 beforeAll(async () => {
   W = await weltAufbauen();
+  // 23.12 : en production 655000 est passée AVANT 149100 (droit de lire) ; le numéro les range à l'envers, et 655000 ne pose rien sur un corps qu'elle ne
+  // connaît pas. Le banc joue l'ordre de la production.
+  await W.exec(`do $x$ declare d text := pg_get_functiondef('public.zwilling_frist_wirkung(text,numeric,integer,text)'::regprocedure); begin
+    execute replace(d, 'if not (public.zwilling_darf_regeln(ich) or public.planspiel_alles_lesen()) /* 149100 */ then', 'if not public.zwilling_darf_regeln(ich) then'); end $x$`);
+  await W.exec(sql("migrations/20261223655000_frist_wirkung_aus_200_1223.sql")); await W.exec(LESEN());
   for (const k of ["zwilling:regler_1213", "zwilling:stundenkette_1213", "zwilling:leitstand_voll_1213", "zwilling:q6_konzept_1213", "planspiel:plan_konzept_1222"]) await an(k, "an");
   // aufgabe_blockiert : âge en jours, Standard 2
   await fall("aufgabe_blockiert", 20, 5, { sid: "s1", stunden: 8, baustelle: "Banc A" });
@@ -79,7 +85,7 @@ describe("zwilling_frist_wirkung", () => {
     const neu = await st(); await W.exec(M); expect(await st()).toEqual(neu);
     await W.exec(I); const alt = await st(); expect(alt).toEqual({ ...neu, m: "5cfa88871585d45429380bedc00a0fb4" });
     await an("planspiel:plan_konzept_1222", "aus"); expect(await code(wirkung("blockiert_2t", 1))).toBe("55000"); await an("planspiel:plan_konzept_1222", "an");
-    await W.exec(I); await W.exec(M); expect(await st()).toEqual(neu);
+    await W.exec(I); await W.exec(M); await W.exec(LESEN()); expect(await st()).toEqual(neu);   // le retour ôte aussi la ligne de 149100 : la rejouer après
   });
   it("inverse deux fois, puis la migration de nouveau", async () => {
     const lies = (d) => readFileSync(new URL(`../../../../../../../supabase/${d}`, import.meta.url), "utf8");
@@ -98,6 +104,7 @@ describe("zwilling_frist_wirkung", () => {
     const alt = await koerper();
     expect(lies("migrations/20261213740200_zwilling_q1_soll_garde.sql")).toContain(alt[0]);
     await W.exec(lies("migrations/20261222171000_plan_regler_bedingung_soll_1222.sql"));
-    expect(await koerper()).toEqual(neu);
+    const RECHTE = "  perform public.planspiel_tief_garde();   -- RECHTE-1223\n";   // 661000 pose cette ligne APRÈS 171000 : reposer 171000 seule ne la rend pas
+    expect(neu[0].split(RECHTE)).toHaveLength(2); expect(await koerper()).toEqual([neu[0].replace(RECHTE, "")]);
   });
 });

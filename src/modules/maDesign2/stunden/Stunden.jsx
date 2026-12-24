@@ -12,12 +12,12 @@
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { standHalten, standWieder } from "../../ma-design/standHerkunft.js"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
-import { useBreit } from "../breit.js";
+import { useBreit } from "../breit.js"; import { geplantTeilen, maPlatzAn, STUNDEN_ZUERST } from "../../../lib/maPlatz1223.js"; import PlatzZu from "../../ma-design/PlatzZu.jsx";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen, stundenUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { AntwortenFehlen, PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { antwortenUngelesen } from "../../../lib/antwortenUngelesen.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen, stundenUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer, wocheLaeuft } from "./monate.js"; import { fehltTage, istFehltSatz, istPruefSatz } from "../../ma/infoSatz.js"; import { ablehnGrund, gemeldetSeit, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
@@ -150,9 +150,10 @@ function WeekChart({ ws, sollMin }) {
   </>);
 }
 
+const KEIN_MONAT = Object.freeze({});
 export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = null, nurLesen = false, onMeldung = null, lesungAnfang = null }) {   // lesungAnfang : bancs (rendu SSR sans effet) — { antraege: true } = lecture tombée
   mq2StilEinsetzen();
-  const breit = useBreit();
+  const breit = useBreit(), platz = !breit && maPlatzAn(), [alleZeigen, setAlleZeigen] = useState(false);   // ma:platz_1223
   const sd = data.stammdaten || {}; const maId = useMemo(() => stundenSitzungMaId(name), [name]); const maByName = (s, n) => stundenFiche(s, n, maId);   // n°38 : la fiche de l'identifiant sous ma:stunden_nach_fiche_1121 ; AUS = maByName de lib/lohn.js, mot pour mot
   const vwMa = useVerwaltung();
   const [antraegeU, setAntraegeU] = useState([]);
@@ -193,7 +194,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Proprietaire 09.11) : précédent ET suivant, toujours (stunden/monate.js)
   const [mon, setMon] = useState(() => standWieder("stunden.mon", mkNow)); useEffect(() => { standHalten("stunden.seg", seg); standHalten("stunden.mon", mon); }, [seg, mon]);   // h98 : la feuille Zwilling fermée, le même mois
   const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
-  const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
+  const abschlussFehlt = !!useLeseFehler("state:monatsabschluss"), zuRoh = useGeschlosseneMonate(datenMonate, abschlussFehlt), zu = abschlussFehlt ? KEIN_MONAT : zuRoh;   // MA-RECETTE D23 : clôture pas lue → jamais « abgeschlossen » ; une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
   const boden = maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) }); const ohneZeiten = stundenUngelesen(); const done = rows.filter((r) => !ohneZeiten && !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
@@ -242,7 +243,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
-  usePlanUngelesen(); const wochenDa = (data && data.weeks) || [], planFehlt = ohneZeiten || planGanzUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, zr.von, zr.bis), monFehlt = ohneZeiten || planGanzUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   /* MA-1 24.12 : semaine pas lue → pas de somme, pas « alles erfasst » */ const vwFehlt = !!vwMa.leseOhneDaten || (!!vwMa.lesefehler && !Object.keys(vwMa.urlaubKonto || {}).length), nochNicht = uFehlt.antraege === "laedt" || uFehlt.buero === "laedt" || (!!vwMa.laedt && typeof document !== "undefined"), nichtGelesen = !!(uFehlt.antraege || uFehlt.buero || planFehlt || vwFehlt || nochNicht); const NG = tt(nochNicht && !planFehlt ? "Wird geladen …" : "Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
+  usePlanUngelesen(); const wochenDa = (data && data.weeks) || [], ganzFehlt = planGanzUngelesen(wochenDa), antwortFehlt = antwortenUngelesen(), planFehlt = ohneZeiten || antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, zr.von, zr.bis), monFehlt = ohneZeiten || antwortFehlt || ganzFehlt || planZeitraumUngelesen(wochenDa, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   // MA-3 (23.12) : semaine pas lue → pas de somme, pas « alles erfasst »
+  const vwFehlt = !!vwMa.leseOhneDaten || (!!vwMa.lesefehler && !Object.keys(vwMa.urlaubKonto || {}).length), nochNicht = uFehlt.antraege === "laedt" || uFehlt.buero === "laedt" || (!!vwMa.laedt && typeof document !== "undefined"), nichtGelesen = !!(uFehlt.antraege || uFehlt.buero || planFehlt || vwFehlt || nochNicht); const NG = tt(nochNicht && !planFehlt ? "Wird geladen …" : "Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
   // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, saldo ; aucun calcul de paie)
@@ -264,8 +266,15 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
   const leer = (t) => <div className="mx-none mx-q-leer">{planFehlt ? NG : tt(t)}</div>;
+  const plan = geplantTeilen(planned);
   const liste = seg === "tag"
-    ? (<>
+    ? platz ? (<>
+      {plan.heute.length > 0 && <><div className="mx-grp-l">{tt("Heute")}</div>{plan.heute.map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
+      <div className="mx-grp-l">{tt("Geleistet")}</div>
+      {done.length ? done.slice().reverse().slice(0, alleZeigen ? undefined : STUNDEN_ZUERST).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />) : leer("Noch keine Einsätze.")}
+      {!alleZeigen && done.length > STUNDEN_ZUERST ? <button type="button" className="mx-srow" data-anker="ma-stunden-alle" onClick={() => setAlleZeigen(true)}><span className="mx-tx"><b>{tt("Alle zeigen")} ({done.length})</b></span></button> : null}
+      {plan.danach.length > 0 && <PlatzZu titel={`${tt("Geplant")} (${plan.danach.length})`} anker="ma-stunden-geplant-zu" karte={false}>{plan.danach.map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</PlatzZu>}
+    </>) : (<>
       {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
       <div className="mx-grp-l">{tt("Geleistet")}</div>
       {done.length ? done.slice().reverse().map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />) : leer("Noch keine Einsätze.")}
@@ -280,7 +289,8 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
   // rechts Kacheln + Balken + Urlaub), am Telefon in der Reihenfolge der Konvertierung.
-  const planKarte = planFehlt || monFehlt ? <PlanFehlt meId={(ma && ma.id) || ""} stunden={ohneZeiten && !planGanzUngelesen(wochenDa)} /> : null; const held = (<>
+  const planKarte = antwortFehlt ? <AntwortenFehlen /> : planFehlt || monFehlt ? <PlanFehlt meId={(ma && ma.id) || ""} stunden={ohneZeiten && !planGanzUngelesen(wochenDa)} /> : null;
+  const held = (<>
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
@@ -309,8 +319,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
         <section className="mx-card">
           <div className="mx-sec-h"><h3>{tt("Verlauf")}</h3>
             <span className="mx-seg sm mx-q-rechts">{[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"]].map(([k, l]) => <button key={k} onClick={() => setSeg(k)} aria-pressed={seg === k ? "true" : "false"}>{tt(l)}</button>)}</span></div>
-          <p className="mx-lead">{tt("So rechnet die Lohnabrechnung: vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht.")}</p>
+          {platz ? null : <p className="mx-lead">{tt("So rechnet die Lohnabrechnung: vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht.")}</p>}
           {liste}
+          {platz ? <PlatzZu titel="So rechnet die Lohnabrechnung" anker="ma-stunden-rechnung-zu" karte={false} text="Vom Lohn-Manager abgerechnete Stunden zuerst, dann bestätigte Ist-Zeiten, sonst der Plan. Gezählt wird erst nach Schichtende. Storniert zählt nicht." /> : null}
           <div className="mx-q-luft2" />
         </section>
   );
@@ -358,7 +369,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             <div className="mx-col">{held}{ganzLeer ? leerKarte : verlauf}</div>
             <div className="mx-col">{kpis}{ganzLeer ? null : balken}{urlaub}</div>
           </>
-        ) : (
+        ) : platz && !ganzLeer ? <>{held}{kpis}{verlauf}{balken}{urlaub}</> : (
           <>{held}{kpis}{ganzLeer ? leerKarte : <>{balken}{verlauf}</>}{urlaub}</>
         )}
       </div>

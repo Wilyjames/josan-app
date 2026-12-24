@@ -6,7 +6,6 @@
 //  L'id ne vit plus qu'en attribut data-job. PUR (sauf la lecture de la clé) ; aucune lecture de plus, aucune écriture.
 // ============================================================
 import { schalterAn } from "../../../../lib/schalterKarte.js";
-import { SERVER_JOBS } from "./register.js";
 
 export const V2_UEBERWACHUNG_NAMEN = "fix:v2_ueberwachung_namen_1219";
 export const ueberwachungNamenAn = () => { try { return schalterAn(V2_UEBERWACHUNG_NAMEN) === true; } catch { return false; } };
@@ -70,12 +69,35 @@ export const JOB_NAMEN = Object.freeze({
   "waisen-berechnen-stuendlich": "Dateien: verwaiste Dateien markieren",                            // app_state_datei_waisen_berechnen
   "zwilling-kette-woche-mahnen": "Zwilling: fehlende Wochenmessung der Kette mahnen",               // zwilling_kette_woche_mahnen
   "zwilling-tag-vorbei": "Zwilling: Meldungen zu vergangenen Tagen schließen",               // zwilling_tag_vorbei_schliessen
+  // 24.12 : planifiés en production, jusqu'ici sans nom
+  "abwesenheit-abgleich-server": "Planung: Schichten nach genehmigter Abwesenheit absagen",          // abwesenheit_abgleich_ticken
+  "josan-wachen": "Josan: erinnern, wenn etwas eintritt",                                            // josan_wachen_pruefen
+  "netz-motor": "Abläufe: Ende eines Schritts erkennen, weitergeben und erinnern",                   // netz_motor_ticken
+  "netz-signal-digest": "Abläufe: gesammelte und zurückgehaltene Hinweise zustellen",                // netz_signal_kanal_ticken
+  "netz-vorschlaege": "Abläufe: neue Vorschläge aus Ereignissen bilden",                             // tagesbericht_netz_ticken
+  "netz-vorschlaege-folgen": "Abläufe: offene Vorschläge nach eingestellter Stufe ausführen",        // netz_vorschlaege_folgen
+  "netz-wort-memo-fuellen-1222": "Abläufe: Schutzwörter für schnelles Prüfen vorbereiten",           // netz_wort_memo_fuellen_1222
+  "planspiel-prognose-datiert": "Digitaler Zwilling: Prognose festhalten und später vergleichen",    // planspiel_prognose_festhalten
+  "signale-faelle-zu": "Meldungen: Erledigtes zurücknehmen (Schichten, Anträge, Aufgaben)",          // signale_faelle_zu_1223
+  "signale-faelle-zu-2": "Meldungen: Erledigtes zurücknehmen (Gespräche, Ziele, Notfälle)",          // signale_faelle_zu_2_1223
+  "signale-v2-fuhrpark": "Fuhrpark: TÜV, Führerschein und ADAC gemeinsam prüfen",                    // signale_v2_cron_fusion
+  "signale-v2-ln-woche": "Leistungsnachweise: fehlende Nachweise der Woche melden",                  // signale_v2_cron_fusion
+  "stufe4-server-lauf": "Zwilling: Aufträge der Verwaltung ohne offenes Fenster ausführen",          // stufe4_lauf
+  "tagesbericht-anhang-loeschen": "Tagesbericht: Dateien entfernter Anhänge löschen",                // edge function du même nom
+  "v2-lesejournal-purge": "Leseprotokoll: alte Einträge löschen, wenn eine Frist eingestellt ist",   // v2_lesejournal_purgen
+  "v2-sicht-audit-purge": "Leseprotokoll: Einträge zu Vorgängen nach zwei Monaten löschen",          // v2_sicht_audit_purgen
+  "v2-ueberwachung-waechter": "Zwilling: Zeiten ohne Messung erfassen",                              // 20261219691900, montré par server1219.js
+  "zuordnung-suchen": "Belege: Vorschläge für die Zuordnung suchen",                                 // zuordnung_suchen_1223
+  "zwilling-fenster-lauf": "Zwilling: alte Gespräche und Baustellen zum Archivieren vorschlagen",    // zwilling_fenster_lauf
+  "zwilling-stau-waechter": "Zwilling: melden, was nicht weitergeht",                                // zwilling_stau_ticken
+  "zwilling-vertretung": "Vertretung: Meldungen weitergeben und zurückgeben",                        // zwilling_vertretung_ticken
+  "zwilling-vertretung-rechte-1223": "Vertretung: Rechte für den Tag geben",                         // zwilling_vertretung_rechte_erteilen
 });
 
 /** Le libellé d'un job ; inconnu → « eine Hintergrundaufgabe » (jamais l'id). */
 export const jobName = (id) => (Object.prototype.hasOwnProperty.call(JOB_NAMEN, String(id)) ? JOB_NAMEN[String(id)] : UNBEKANNTER_JOB);
 
-const IDS = [...SERVER_JOBS].sort((a, b) => b.length - a.length);
+const IDS = Object.keys(JOB_NAMEN).sort((a, b) => b.length - a.length);
 // HOTFIX SELBST 19.12 (COORD2 10:06Z) : sans lookbehind (interdit dans src ; un Safari < 16.4 refuse le motif et le module ne
 // se charge plus, clé AUS comprise) — le caractère qui précède est capturé, puis rendu tel quel. Même résultat, à l'octet.
 const muster = (id) => new RegExp(`(^|[^\\w-])${id.replace(/[-]/g, "\\-")}(?![\\w-])`, "g");

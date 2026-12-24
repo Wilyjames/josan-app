@@ -3,10 +3,11 @@
 // les deux nombres, en clair, sur les deux écrans : « bestätigt » et « geplant ».
 import { describe, it, expect } from "vitest";
 import { jsxElement, jsxAusfuehren } from "./_app.js";
+import { zahlOderStrich } from "../../lib/planUngelesen.js";   // A3 : une lecture tombée dit « – », jamais un faux 0
 
 const SZ = { bestaetigt: 1, geplant: 7, nettoBestaetigt: 450, nettoGeplant: 3180 };
 const fmtH = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
-const kpi = (merkmal, tt = (x) => x) => jsxAusfuehren(jsxElement("Kpi", merkmal), { Kpi: "Kpi", tt, SZ, S: { schichten: 7, net: 3180 }, fmtH, C: {}, week: null });
+const kpi = (merkmal, tt = (x) => x) => jsxAusfuehren(jsxElement("Kpi", merkmal), { Kpi: "Kpi", tt, SZ, S: { schichten: 7, net: 3180 }, fmtH, zahlOderStrich, C: {}, week: null });
 
 describe("LOT C · P061-3 — les tuiles disent leur base", () => {
   it("Tagesübersicht : le nombre bestätigt, et geplant à côté", async () => {

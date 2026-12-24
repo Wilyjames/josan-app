@@ -179,7 +179,7 @@ describe("④ clés AN", () => {
 });
 
 const ANSICHT = "src/modules/v2/ansicht";
-const dateien = fs.readdirSync(path.join(WURZEL, ANSICHT)).filter((f) => /\.(js|jsx)$/.test(f));
+const dateien = fs.readdirSync(path.join(WURZEL, ANSICHT)).filter((f) => /^[^.].*\.(js|jsx)$/.test(f));
 const BASIS = "5c0eafa262";   // reprise/sw-assets-1217 (= pose 1217-j + MAX_ASSETS 400)
 const basis = (p) => execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 28 });
 const WC = (s) => (s.match(/\n/g) || []).length;

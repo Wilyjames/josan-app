@@ -20,9 +20,9 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { anfragenJePerson } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
-import { oderLuecke, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
-import { tt } from "../../../i18n.js";
+import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
+import { oderLuecke, planZeitraumUngelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { tt } from "../../../i18n.js"; import { Kurz } from "../../gemeinsam/Platz1223.jsx"; import { usePlatz } from "../../gemeinsam/platz1223.js";   /* ressourcen:platz_1223 */
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -67,12 +67,12 @@ export function NeueAnfragen(p) {
 }
 
 function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8, jePerson = false }) {
-  usePlanUngelesen(); const luecke = planZeitraumUngelesen(weeks, new Date(), new Date(Date.now() + 27 * 864e5));   // ressourcen:info_1223 : une personne = une ligne ; C4 23.12 : eine Woche nicht gelesen, also keine Zahl
+  const platz = usePlatz(); usePlanUngelesen(); const luecke = planZeitraumUngelesen(weeks, new Date(), new Date(Date.now() + 27 * 864e5));   // ressourcen:info_1223 : une personne = une ligne ; C4 23.12 : eine Woche nicht gelesen, also keine Zahl
   const alle = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
     [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); const liste = useMemo(() => (jePerson ? anfragenJePerson(alle) : alle), [alle, jePerson]);
   const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
   const n = liste.length, personen = new Set(liste.map((p) => p.id || p.name)).size;   // eine Person auf zwei Baustellen: zwei Zeilen, eine Person
-  const gezeigt = liste.slice(0, max);
+  const gezeigt = platz ? liste : liste.slice(0, max);   // plié : tous les groupes, sinon « 2 Personen » pourrait être un compte coupé
   const gruppen = [];
   for (const p of gezeigt) {
     const g = gruppen.find((x) => x.baustelle === p.baustelle) || (gruppen.push({ baustelle: p.baustelle, ort: p.ort, eintraege: [] }), gruppen[gruppen.length - 1]);
@@ -85,20 +85,20 @@ function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], bauste
         <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({luecke ? "–" : zahlDe(jePerson ? personen : n)}{jePerson && !luecke ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
         <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
-      {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant."))}</div> : (
+      {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant.", QUELLE.unterkunft))}</div> : (
         <>
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
-            <div key={g.baustelle} className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
-              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
-              {g.eintraege.map((p) => (
+            <Kurz key={g.baustelle} was={g.baustelle} wert={personenKurz(g.eintraege)} ton="orange"><div className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
+              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>{jePerson && gemeinsamerGrund(g.eintraege) ? <div className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(gemeinsamerGrund(g.eintraege))}</div> : null}
+              {g.eintraege.map((p) => [
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{jePerson && p.von ? datumDe(p.von).slice(0, 6) : p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
                   <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
                   <span className="ukb-unter">{jePerson && p.wochen.length > 1 ? `${tt("bis")} ${datumDe(p.bis).slice(0, 6)} · KW ${p.wochen.join(", ")}` : p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
-                </div>))}
-            </div>))}
+                </div>, jePerson && !gemeinsamerGrund(g.eintraege) && bedarfGrund(p) ? <div key={p.kw + p.id + "-grund"} className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(bedarfGrund(p))}</div> : null])}
+            </div></Kurz>))}
         </div>
         {/* r363.6 DELTA : der Knopf steht UNTER den Karten, im Fluss — nie über einer Karte. */}
         {onOeffnen && <div className="ukb-anfragen-fuss"><button type="button" className="btn-ghost sm" data-anker="unterkunft.neue-anfragen.oeffnen" onClick={onOeffnen}>
@@ -108,7 +108,7 @@ function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], bauste
   return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`} zahl={1} zuerst={`${zahlDe(personen)} ${tt(personen === 1 ? "Person ist" : "Personen sind")} eingeplant und noch ohne Unterkunft`}>{liste1223}</GanzUnten> : liste1223;
 }
 
-function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {
+const personenKurz = (e) => { const n = new Set(e.map((p) => p.id || p.name)).size; return `${zahlDe(n)} ${tt(n === 1 ? "Person" : "Personen")}`; }; function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {
   const vonPlan = g.eintraege.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
   const bis = g.eintraege.reduce((m, p) => (p.bis > m ? p.bis : m), "");
   const waehlbar = abHeuteAn(); const [tag, setTag] = useState("");   // ressourcen:zuweisen_ab_heute_1223 : aujourd'hui proposé, la date se change (AUS : toute la semaine, aucun champ)

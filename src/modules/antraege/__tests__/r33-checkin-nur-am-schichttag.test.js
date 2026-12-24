@@ -18,7 +18,10 @@ describe("R3.3 Check-in nur am Tag der Schicht (Berliner Kalendertag)", () => {
   it("der Knopf ist an anderen Tagen gesperrt und sagt warum", () => {
     const src = readFileSync(new URL("../components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
     expect(src).toContain("const tagFehler = checkinTagFehler(s.dd, new Date(), { von: s.uhrzeit, bis: s.bis })");   // 11.11.2026 (X3) : même épingle, avec l'horaire de la Schicht
-    expect(src).toContain("disabled={nurLesen || !!tagFehler || !!frueh}");
-    expect(src).toContain("if (nurLesen || tagFehler || frueh) return; check(s);");
+    // 23.12 (tête du Mitarbeiter) : trop tôt, un bouton gris à part porte la raison comme texte ; sinon le bouton d'arrivée, fermé les autres jours
+    expect(src).toContain("{!done && frueh && <button className=\"checkin-btn no-print\" disabled ");
+    expect(src).toContain("title={tt(frueh.text)}>{tt(frueh.text)}</button>}");
+    expect(src).toContain("{!done && !frueh && <button className=\"checkin-btn no-print\" disabled={nurLesen || !!tagFehler}");
+    expect(src).toContain("if (nurLesen || tagFehler) return; check(s);");
   });
 });

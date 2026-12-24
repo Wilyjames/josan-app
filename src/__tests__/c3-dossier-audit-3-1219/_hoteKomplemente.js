@@ -36,15 +36,6 @@ export const A5_KOMM = Object.freeze([
   Object.freeze(['const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || !!maIdAus(fokusKonvId) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l\'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ ', '']),
   Object.freeze(['if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgs', 'if (anfrAuf && msgs']),
 ]);
-// Z5 (24.12, clé fix:team_chats_zahl_1224, éteinte : comme avant) : à côté de « Chats » le nombre des chats seulement, un point pour le reste ;
-//  prouvé par dispoteam/__tests__/chats-zahl-1224.test.js. LISTE FERMÉE.
-export const Z5_KOPFZAHL = Object.freeze([
-  Object.freeze(['function KopfKnopf({ zu, onUmschalten, summe, rot, wo, andere = 0, andereRot = false }) {', 'function KopfKnopf({ zu, onUmschalten, summe, rot, wo }) {']),
-  Object.freeze(['aria-label={(zu && summe ? l + " · " + summe : l) + (zu && andere > 0 ? " · " + tt("Mehr offen in den anderen Bereichen") : "")}', 'aria-label={zu && summe ? l + " · " + summe : l}']),
-  Object.freeze(['{zu && andere > 0 && <span className={"km-kopfpunkt" + (andereRot ? " urg" : "")} title={tt("Mehr offen in den anderen Bereichen")} data-anker="team.kopf.punkt" />}', '']),
-  Object.freeze([', nurChats: readFromKarte()["fix:team_chats_zahl_1224"] === "an" });', ' });']),
-  Object.freeze([' andere={kopf.andere} andereRot={kopf.andereRot}', '']),
-]);
 export const HOTE = Object.freeze({
   DispoPosteingang: Object.freeze({
     datei: "src/modules/chat/components/DispoPosteingang.jsx",
@@ -68,6 +59,10 @@ export const HOTE = Object.freeze({
       ["{ dossiers, onFiche, nichtGelesen = false }", "{ dossiers, onFiche }"],
       [`import { quellenNamen } from "../quellenNamen.js"; `, ""],   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom
       ['quellenNamen(d.fehlendeQuellen)', 'd.fehlendeQuellen.join(", ")'],
+      // 24.12 (c4/h98) : ni « kein Dokument » ni « 0 » d'une source non lue
+      [' import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
+      ['leerSatz("Kein Dokument zeigt auf dieses Objekt.")', '"Kein Dokument zeigt auf dieses Objekt."'],
+      ['zahlOderStrich(d.ohneZeiger.length)', 'd.ohneZeiger.length'],
       ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
       // MA-3 (785efcfa2c1, 24.12) : ni 0 ni « kein » d'une source non lue
       [` import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";`, ""],
@@ -86,10 +81,13 @@ export const HOTE = Object.freeze({
       // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
       [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
       ["{zahlOderStrich(zahl)}", "{zahl}"],
-      ["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"],
-      ["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"],
-      ["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"],
-      ["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"],
+      ['<span className="sec-t">{tt("DATENCENTER")} ({zahlOderStrich(dz.meine.length)})', '<span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})'],
+      ['zahl={zahlOderStrich(dossiers.gruppen.length)}', 'zahl={dossiers.gruppen.length}'],
+      [' : zahlOderStrich(dz.bilanz.neu)}', ' : dz.bilanz.neu}'],
+      [' : zahlOderStrich(dz.bilanz.in_bearbeitung)}', ' : dz.bilanz.in_bearbeitung}'],
+      [' : zahlOderStrich(dz.bilanz.bearbeitet)}', ' : dz.bilanz.bearbeitet}'],
+      [' : zahlOderStrich(dz.bilanz.archiviert)}', ' : dz.bilanz.archiviert}'],
+      ['{tt("Alle")} ({zahlOderStrich(dz.meine.length)})', '{tt("Alle")} ({dz.meine.length})'],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({
@@ -100,7 +98,7 @@ export const HOTE = Object.freeze({
       [' if (lebt && dossierAudit3An()) setKontenGefallen(!!r && r.grund === "fehler");', ""],
       ["() => { if (lebt && dossierAudit3An()) setKontenGefallen(true); }", "() => {}"],
       ['tt(leerText(kontenGefallen || profileGefallen, NICHT_GELESEN.kontakte, "Keine Kontakte"))', 'tt("Keine Kontakte")'],
-      ...A5_KOMM, ...Z5_KOPFZAHL,
+      ...A5_KOMM,
     ].map((p) => Object.freeze(p))),
   }),
   LnDossier: Object.freeze({

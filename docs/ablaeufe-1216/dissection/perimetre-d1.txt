@@ -293,6 +293,7 @@ src/modules/koordination/components/GfCockpit.jsx
 src/modules/koordination/components/GfKontrolle.jsx
 src/modules/koordination/components/GfLeitlinien.jsx
 src/modules/koordination/components/GfReiter.jsx
+src/modules/koordination/components/HauptZahl.jsx
 src/modules/koordination/components/KoordinationWaechter.jsx
 src/modules/koordination/components/KostenJeAbteilung.jsx
 src/modules/koordination/components/MeineZiele.jsx
@@ -320,6 +321,7 @@ src/modules/koordination/sichten.js
 src/modules/koordination/stammZiel.js
 src/modules/koordination/sucheQuellen.js
 src/modules/koordination/wiederkehrMelden1223.js
+src/modules/koordination/wiederkehrSammel.js
 src/modules/ma-design/DeineLage.jsx
 src/modules/ma-design/FeierabendHeute.jsx
 src/modules/ma-design/MaHeute.jsx
@@ -330,6 +332,9 @@ src/modules/ma-design/MaKopfTor.jsx
 src/modules/ma-design/MaLage.jsx
 src/modules/ma-design/MaWeitereSchichten.jsx
 src/modules/ma-design/NichtGeladen.jsx
+src/modules/ma-design/PlanFehlt.jsx
+src/modules/ma-design/PlatzZu.jsx
+src/modules/ma-design/PraesenzFehlt.jsx
 src/modules/ma-design/WeitereSchichten.jsx
 src/modules/ma-design/deineLageQuelle.js
 src/modules/ma-design/heuteAntraege.js
@@ -340,6 +345,8 @@ src/modules/ma-design/infoSatz.js
 src/modules/ma-design/josanOeffnen.js
 src/modules/ma-design/kopfLogik.js
 src/modules/ma-design/kopfMenu.js
+src/modules/ma-design/krankHeute1223.jsx
+src/modules/ma-design/letzterPlan.js
 src/modules/ma-design/ma-stil.js
 src/modules/ma-design/maAppMarke.js
 src/modules/ma-design/mappeSchicht.js
@@ -369,12 +376,15 @@ src/modules/ma-profil/PanneSofort.jsx
 src/modules/ma-profil/ProfilMaquette.jsx
 src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
+src/modules/ma-profil/StartOhneAkte.jsx
 src/modules/ma-profil/anforderungKarte.js
+src/modules/ma-profil/langeListe.jsx
 src/modules/ma-profil/meineDokumente.js
 src/modules/ma-profil/meineMeldungenSchalter.js
 src/modules/ma-profil/nachweisEingangGlocke.js
 src/modules/ma-profil/nachweisFolgen.js
 src/modules/ma-profil/nachweisStand.js
+src/modules/ma-profil/passwortNeu.js
 src/modules/ma-profil/profilStil.js
 src/modules/ma-profil/profilTexte1223.js
 src/modules/ma-profil/profilWarten.js
@@ -406,6 +416,7 @@ src/modules/maB3/MaterialBlattPr.jsx
 src/modules/maB3/MaterialBlattUebergabe.jsx
 src/modules/maB3/MaterialMa.jsx
 src/modules/maB3/MaterialMaEinstieg.jsx
+src/modules/maB3/RueckTaste.jsx
 src/modules/maB3/Rueckfall.jsx
 src/modules/maB3/TankBelegAkte.jsx
 src/modules/maB3/TankBlattBeleg.jsx
@@ -441,6 +452,7 @@ src/modules/maDesign2/paletteVersen.js
 src/modules/maDesign2/plan/EntzogeneSchichten.jsx
 src/modules/maDesign2/plan/Plan.jsx
 src/modules/maDesign2/plan/andereWochen.js
+src/modules/maDesign2/plan/infoZeilen.js
 src/modules/maDesign2/plan/istOffen.js
 src/modules/maDesign2/plan/lnDigitalAn.js
 src/modules/maDesign2/plan/planGesten.js
@@ -482,6 +494,7 @@ src/modules/maHeute/maKette.js
 src/modules/maHeute/nurIch1219.js
 src/modules/maHeute/ohneAbwesenheit.js
 src/modules/maHeute/planPastilleN1.js
+src/modules/maHeute/praesenzUngelesen.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
 src/modules/maHeute/tagWechsel.js

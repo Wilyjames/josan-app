@@ -402,13 +402,14 @@ describe("(d) réseau coupé : le Mitarbeiter lit une phrase allemande claire", 
     expect(await W.im(D, () => E.wartetInSchlange("state:conf2"))).toBe(true);
     klar(E.WARTET_TEXT);
   }, 120000);
-  it("② Kann nicht : la cloche ne part pas → « Absage im Chat gespeichert — Benachrichtigung nicht gesendet » (warn)", async () => {
+  // MA-TELEFON (23.12) : sans réseau l'Absage reste sur le téléphone et part seule ; la phrase dit que la Einsatzleitung ne sait encore rien.
+  it("② Kann nicht : sans réseau l'Absage attend sur le téléphone, et la phrase dit d'appeler (warn)", async () => {
     const D = await vorbereitet(["state:msgs"]);
     const setMsgs = (fn) => W.im(D, async () => { await D.S.sSet("state:msgs", fn((await D.S.sGet("state:msgs", [])) || [])); return true; });
     const P = await W.im(D, () => import("../../modules/maDesign2/plan/planGesten.js"));
     const toasts = [];
     await netzWeg(() => W.im(D, () => P.kannNicht({ e: { baustelle: "BS Q8 Nord", tag: 5 }, dd: null, name: ANNA.name, me: ANNA, setMsgs, toast: (t, art) => toasts.push([t, art]) })));
-    expect(toasts).toEqual([["Absage im Chat gespeichert — Benachrichtigung nicht gesendet", "warn"]]);
+    expect(toasts).toEqual([["Kein Netz — die Absage liegt auf deinem Telefon und geht von allein raus. Die Einsatzleitung weiß noch nichts: ruf bitte an.", "warn"]]);
     klar(toasts[0][0]);
   }, 120000);
   it("③ Urlaub / Krank : la demande attend dans la file → submit dit WARTET_TEXT (wartetInSchlange(state:antraege))", async () => {
@@ -421,12 +422,12 @@ describe("(d) réseau coupé : le Mitarbeiter lit une phrase allemande claire", 
     expect(await W.im(D, () => E.wartetInSchlange("state:antraege"))).toBe(true);
     klar(E.WARTET_TEXT);
   }, 120000);
-  it("④ Check-in : statusMelden rend « Status nicht gespeichert », jamais le message du fetch", async () => {
+  it("④ Check-in : sans réseau le geste attend sur le téléphone avec son heure (wartet), jamais le message du fetch", async () => {
     const D = await W.sitzung("ma");
     const { statusMelden } = await W.im(D, () => import("../../modules/antraege/checkinStatus.js"));
     const r = await netzWeg(() => W.im(D, () => statusMelden({ ref: "Q8-heute:0:3:anna-a", status: "feierabend" })));
-    expect(r).toEqual({ ok: false, fehler: "Status nicht gespeichert" });
-    expect(r.fehler).not.toMatch(TECHNISCH);
+    expect(r).toEqual({ ok: true, wartet: true });
+    expect(JSON.stringify(r)).not.toMatch(TECHNISCH);
   }, 120000);
   it("⑤ Chat, appareil hors ligne (navigator.onLine = false) : « Gespeichert (Allgemein) — wird gesendet, sobald wieder Netz da ist »", async () => {
     const D = await vorbereitet(["state:msgs"]);

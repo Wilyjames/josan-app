@@ -40,7 +40,7 @@ import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
 import { berlinTag } from "../../../lib/dates.js";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import InfoLage from "./InfoLage.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { baustelleLage } from "../baustelleLage.js"; import { periodenKey, periodenTitel } from "../logic.js"; import { heuteIso } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
 import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
@@ -199,6 +199,11 @@ function WirtschaftInhalt({ ctx }) {
     const eigene = kostenPositionen.filter((k) => k && clean(k.baustelle) === clean(selEff));
     return doppelVerdacht(eigene);
   }, [kostenPositionen, selEff]);
+  /* A6 (23.12.2026) INFO-STANDARD : diese Baustelle in einem Satz, dann ihre Fälle ; AUS = null, die Seite wie bisher. */
+  const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn || !zeile ? null : baustelleLage({ zeile, forderung: stufen.forderung && stufen.forderung.wert, lohnUnbekannt: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat), zeitraum: periodenTitel(periodenKey(ctx.anker, ctx.periode), ctx.periode), heute: heuteIso(),
+    doppel: doppelt, kosten: kostenPositionen, echterKraftstoff: ctx.st && ctx.st.echterKraftstoff, forderungen, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })),
+  [infoAn, zeile, stufen, rentab.lohnDatenFehlen, rentab.ausAgregat, doppelt, kostenPositionen, forderungen, geld, ctx.st, ctx.periode, ctx.anker]);
+  const hin = (ziel) => { const el = typeof document === "undefined" ? null : document.querySelector(`[data-anker="${ziel}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); };
 
   const beitraege = useMemo(() => {
     if (!zeile) return { rang: [], gedeckt: 0, ungedeckt: null, doppeltVermieden: 0 };
@@ -414,6 +419,8 @@ function WirtschaftInhalt({ ctx }) {
         </div>
       </div>
 
+      <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={hin} />
+
       {/* ---------- ③ LES TROIS NIVEAUX D'ERLÖS ---------- */}
       <section className="sec"><div className="sec-b">
         <h3 className="wis-h3" data-anker="wirtschaft.erloes">{tt("Erlöse in drei Stufen")}</h3>
@@ -431,7 +438,7 @@ function WirtschaftInhalt({ ctx }) {
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
           <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>
-          <span>{tt("Ergebnis")}</span>
+          <span>{tt("Ergebnis mit Plan")}</span>
           <b className={zeile.gewinn < 0 ? "wis-rot-t" : "wis-gruen-t"}>{euro(zeile.gewinn)}</b>
           <span>{tt("Marge")}</span>
           <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}

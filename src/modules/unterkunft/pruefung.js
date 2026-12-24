@@ -222,7 +222,7 @@ export function faelleAusPlan({
     // montrait « Angaben fehlen » ou « Unterkunft prüfen » à côté d'une maison où la personne dort cette semaine.
     const teilBett = !vollHier && mitBett > 0
       ? { name: clean((bettTage.find((x) => x && x.hier).hier || {}).name), tageMitBett: mitBett, tage: bettTage.length,
-        ohneAb: fragTage[bettTage.findIndex((x) => !(x && x.hier))] || "" } : null;
+        ohneAb: fragTage[bettTage.findIndex((x) => !(x && x.hier))] || "", ohneTage: fragTage.filter((_, i) => !(bettTage[i] && bettTage[i].hier)) } : null;   // ohneTage : les jours où il rentre vraiment chez lui
     // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
     // logement pour un autre chantier, sa route quotidienne part de là.
     const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
@@ -802,7 +802,7 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
   // semaines = « 6 Tage in Folge », famille « ruhe », stufe « hoch »), là où
   // le repère du Wochenplan (`wochenplanSignal`) et le repli S200-1 comptent
   // le BLOC. Même règle ici : le plus long bloc du séjour.
-  const signal = planSignal({ proTag: kosten.proTag, planTage: tageInFolge(f.tage || []).laenge,
+  const signal = planSignal({ proTag: kosten.proTag, planTage: tageInFolge((f.teilBett && f.teilBett.ohneTage) || f.tage || []).laenge,   // A4 23.12 : une nuit où il a un lit n'est pas « täglich hin und zurück »
     nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
     // Le lit d'un AUTRE chantier ne tait pas le signal : il dit seulement d'où
     // part la route.
