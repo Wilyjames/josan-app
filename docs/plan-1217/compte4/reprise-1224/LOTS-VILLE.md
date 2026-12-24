@@ -2,6 +2,13 @@
 
 **Mission** : réunir la ville (« Digitaler Zwilling ») et tous ses lots pour la production. Page = source ; app = page construite + écrans. COORD2 seule met en ligne. Aucun lot ne doit se perdre.
 
+## Reprise, 24.12., 12:00 (plus neuf que tout ce qui suit)
+- Page `c4/seite-1223` @ **eee393f** : prévision et précision dès la première semaine mesurée, avec le nombre de semaines et de cas ; « Gelernt » n'attend plus 13 semaines ni 100 réponses.
+- App `c4/seite-app-1223` @ **7f21d381e0** : h176 (2cb1d990d49) réunie, un conflit dans un registre généré, refait ; page eee393f construite. **Ce lot emporte cddc6a537dd** (prévision, déjà dans la file) : la page construite embarque ce calcul.
+- Épreuves de la page touchées : 07, 13, 21 vertes à 390 ; 13 verte à 1440.
+- En cours : construction de l'app, endroits de l'ancienne ville, huit essais, vitest, série de la page. **Pas encore à poser.**
+- Pour Z3 : le sha avec `fall` et `weg` dans « uebernehmen » est maintenant 7f21d381e0.
+
 ## Où tout est (poussé)
 | Quoi | Branche | sha |
 |---|---|---|

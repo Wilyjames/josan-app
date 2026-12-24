@@ -42,4 +42,31 @@ Avant de brancher : chercher si la même chose existe déjà ailleurs sous un au
 |---|---|---|---|---|---|
 | | | | | | |
 
+## 4 a. Tableau de FONCTIONS-1 (Lage, Wochenplan, Koordination, Durchführung, Stunden, Abwesenheit, Urlaub, Anträge, Personal, Team, Teamleiter, Lohn, Leistungsnachweise, Projekte, Projektierung, Finanzen, Kosten, Wirtschaft, Rentabilität, Statistik, Bilanz, Zahlen-Cockpit, Josan)
+
+Banc : production h176 (2cb1d990d49) avec les clés de production (KARTE-Z2 sans `kraftstoff:alarm_server`), contre a638160e5ba avec les clés corrigées du 22.12. (KARTE-2212b). Monde inventé. État : **ouvert**, **fermé** (rien à faire, avec la raison) ou **corrigé** (sha).
+
+| Fonction | Où le 22.12. | Aujourd'hui | Largeurs et profils regardés | État, corrigé par | En production à |
+|---|---|---|---|---|---|
+| Team : rappel « notifications désactivées sur cet appareil » (`TeamPushHinweis.jsx`) | déjà pas branché ; le bandeau est dans la page Team elle-même | pareil : `KommTeam.jsx` (l. 465) montre le même bandeau avec le même geste « aktivieren » | code, les deux versions | **fermé** : existe sous un autre fichier, rien à doubler | — |
+| Team : Aufgaben, quatre filtres Für mich, Von mir vergeben, An Abteilungen, Alle (`TeamAufgaben.jsx`) | rubrique « Aufgaben » du rail de Team | pareil : `AufgabenPanel` dans `KommRubriken.jsx`, mêmes quatre filtres (`TEAM_AUFGABEN_FILTER`), même « Für meine Abteilung übernehmen » | code, les deux versions | **fermé** : existe sous un autre nom | — |
+| La marque « Richtigstellung » sur un jour corrigé du Wochenplan (`RichtigstellungMarke.jsx`) | déjà partie | partie | code ; essai `n160-die-richtigstellung-erreicht-den-schirm` ⑧ | **fermé** : retirée par le Chef lui-même le 15.11. (« Retire » : chaque marque relisait le Verlauf, 3,5 s). Ne pas remettre. La correction se lit toujours dans le Verlauf | — |
+| Le bouton « 📊 Quartalsbilanz » (fiche `statistik.quartal_sprung`) | vue Quartal, à côté de « Übersicht · MA · Wochen », pour qui a Rentabilität ; clé `gf:cockpit_periode` allumée | pareil dans le code (`App.jsx` l. 12727) ; à voir à l'écran | code ; écran à faire | ouvert (écran) | — |
+
+---
+
+## 4 bis. Le tableau de FONCTIONS-2 (app du Mitarbeiter et du Sakra, Stammdaten, Dokumente, Verwaltung, Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft, QM, Audit, Tagesberichte, Arbeitsunfall, Chat, Postfach, WhatsApp, Kunden, cloches, recherche, Einstellungen, Tutorial)
+
+Banc : trois apps montées, monde inventé. « Avant » = a638160e5ba avec `controle/CLES-AVANT-1222-CORRIGE.tsv` (sans `concept:v2_erstes_bild_1219`). « Aujourd'hui » = h176 avec les clés de production (les cinq clés de place et `kraftstoff:alarm_server` éteintes). « File » = coord2/probe-reihe-0953, pour ne pas refaire ce qui attend déjà.
+
+| Fonction | Où le 22.12. | Aujourd'hui | Largeurs et profils regardés | Corrigé par | En production à |
+|---|---|---|---|---|---|
+| « Aufs Handy holen » (QR pour recevoir les messages sur le téléphone) | nulle part : retirée de l'accueil le 06.11. par le Chef (« accueil sans rappel des notifications »), jamais remise ailleurs | aucun écran | 1440, Geschäftsführung et Mitarbeiter | lot 1, en cours : sous « Benachrichtigungen » (Konto du bureau, Profil du Mitarbeiter), seulement sur un PC et tant que le compte n'a aucun téléphone ; pas sur l'accueil | |
+| « Deine Lage : heute, 7 und 30 Tage » (`MaLage.jsx`) | déjà remplacée par `DeineLage.jsx` (même carte, mêmes données), montée dans Heute | pareil | lu dans le code des deux versions | rien à faire : double, ne pas brancher | — |
+| « Weitere Schichten heute » (`MaWeitereSchichten.jsx`) | déjà remplacée par `WeitereSchichten.jsx` (« Weitere Schichten in deiner Mappe »), montée dans Heute | pareil | lu dans le code des deux versions | rien à faire : double, ne pas brancher | — |
+| Recharger la page chez le Mitarbeiter ouvre « Plan » | pareil le 22.12. | pareil | 390 | pas une perte | — |
+| Mitarbeiter, Heute, Plan, Stunden, Team, Tank, Material, Anträge, Profil, page fermée | relevé 360 et 390 | 13 écarts, tous des mots changés ou l'état du jour ; « Fahrgemeinschaft: Ich komme? » retiré exprès au conducteur (77d34f939b4) ; « Ersteinrichtung ansehen » revient avec h125 | 360, 390 | reste : feuilles ouvertes par un bouton, sombre, Sakra | |
+
+Ouvert, en cours : le relevé du bureau sur mes modules à 360, 390, 768, 1024, 1440, 1906 (22.12. contre la file) ; les clés « le serveur mène » de Fuhrpark, Material, Kraftstoff, Notation, Bestätigungen.
+
 Refaire le calcul : `compte4/reprise-1224/outils-coord2/inventaire/graph.py` (moins d'une minute).
