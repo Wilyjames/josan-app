@@ -1,6 +1,3 @@
-/* „Jetzt lösen“ auf der Karte einer Sache, am offenen Fall und am Gebäude (LOTS-VILLE, 25.12.2026). Aussehen der Knöpfe: stil-zz9-zz-loesen.css (CSS-BUERO). */
+/* „Jetzt lösen“ am Gebäude (LOTS-VILLE, 25.12.2026). Karte einer Sache, offener Fall und das Aussehen der Knöpfe: stil-zz9-zz-loesen.css. */
 .loes[hidden],.loes-haus:has(>.loes[hidden]){display:none}
 .loes-haus{margin:var(--a3,12px) 0 0}.loes-haus h3{margin:0}.loes-haus h3 small{font-weight:500;color:var(--txt2)}
-.dk>.loes{margin:var(--a3,12px) 0}
-/* Ein voller Knopf je Karte: Steht hier die Lösung, tritt der alte Handgriff zurück */
-.dk:has(>.loes:not([hidden]) .loes-ja) .dkeins,#tafelR:has(.loes:not([hidden]) .loes-ja) .tun>.haupt{background:var(--p2);color:var(--txt);border:1px solid var(--haar2,var(--haar));box-shadow:none}
