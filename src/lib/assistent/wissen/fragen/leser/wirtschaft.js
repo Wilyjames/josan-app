@@ -3,7 +3,7 @@
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
-import { BUERO_PROFILE } from "../../szenario.js";
+import { BUERO_PROFILE } from "../../szenario.js"; import { ansichtenVon } from "../../../../roles.js";
 import { rechtOderListe1219 } from "../../../../rollenRecht1219.js";
 import { reiheMessen } from "../../../anomalien.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.js";
@@ -39,7 +39,7 @@ const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnun
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
 /** Wer Umsatz und Marge sieht : dieselbe Tür wie der Schirm (planspiel1215/host/wirtschaftGeld1222.js). `nur` macht daraus eine Absage, die weiterfragen kann. */
 const GELD_SICHT = ["chefin", "master"];
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; if (!b.verborgen) return null; const nur = BUERO_PROFILE.filter((p) => p !== x.drole && rechtOderListe1219("sonder.gewinn_sehen", p, GELD_SICHT));
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; if (!b.verborgen) return null; const nur = BUERO_PROFILE.filter((p) => p !== x.drole && (rechtOderListe1219("sonder.gewinn_sehen", p, GELD_SICHT) || ["rentab", "statkosten"].every((a) => (ansichtenVon(p) || []).includes(a))));
   return { gemessen: false, recht: true, nur, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB }; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;

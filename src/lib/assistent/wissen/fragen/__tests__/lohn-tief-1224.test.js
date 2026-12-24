@@ -91,7 +91,7 @@ describe("Lohn, die Listen", () => {
 describe("Lohn, die Rechte", () => {
   it("wer die Beträge nicht sieht, bekommt keinen Betrag und keinen Stundensatz-Hinweis", () => {
     const ANDERE = ["teamleiter", "einsatzleiter", "verwaltung", "qm", "statistiker", "projektmanager", "lnb", "fuhrpark", "kraftstoff", "material", "unterkunft", "fahrgemeinschaft"];
-    for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
+    for (const d of ANDERE) for (const [t] of FAELLE) { const e = frag(d, t); if (e && id(e) === "wi-f19") { if (d !== "statistiker") continue; expect(text(e)).toMatch(/^November 2026: [\d.,]+ € Arbeitskosten\./); expect(text(e)).not.toMatch(/Muster|Ben|Anna/); continue; } /* die Summe der Firma steht auf seinem Schirm ; für Teamleiter und Projektmanager liest die Quelle nichts (statistik-zahlen-1224.test.js) */ if (e) expect(`${d} ${t} ${text(e)}`).not.toMatch(/\d,\d\d €/); }
   });
   it("den Stundensatz nennt Wily nur Lohn, Geschäftsführung und Administrator, so wie der Schirm (Chef, 24.12., 21:39)", () => {
     for (const d of ["lohn", "chefin", "master"]) { const t = text(frag(d, "Welchen Stundenlohn hat Max Muster?")); expect(t).toContain("Gilt ab 01.10.2026"); expect(t).toContain("325 BÜP: 19,00 € je Stunde"); expect(t).not.toContain("100 SI"); }
