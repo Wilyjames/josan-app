@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 03:52. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 04:03. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (tête abad7f0c93c, clés neuves éteintes) ; S8 à S12, P1 et P2 sont réparés et revus ; pas FINI : restent K2 et T1 (avant d'allumer leurs clés), l'attente de 13 s malgré la copie, D6, D7, D16, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (tête abad7f0c93c, clés neuves éteintes) ; S8 à S12, P1 et P2 sont réparés et revus ; pas FINI : restent K2 et T1 (avant d'allumer leurs clés), D6, D7, D16, un vrai téléphone et les suites de tests.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -45,7 +45,7 @@
 | P0 | Plan en panne ou refusé : « Heute frei », « 0 Schichten », « 0:00 h » aux 6 personnes | MA-1 | FAIT, revu sur 2a87aac4644 et abad7f0c93c |
 | P1 | Réponse vide du serveur : « Erneut laden » ne ramenait jamais le plan | MA-1 | FAIT, revu sur 8826b5b380a (6 personnes) |
 | P2 | Personne sans Schicht, rouvert hors ligne : rien sur ce qui a été lu en dernier | MA-1 | FAIT, revu sur 8826b5b380a |
-| P3 | App rouverte pendant une panne, avec une copie : 13 à 14 s de « WIRD GELADEN », environ 670 demandes | MA-3 | MANQUE, déjà ainsi avant |
+| P3 | App rouverte pendant une panne, avec une copie : 13 à 14 s de « WIRD GELADEN », environ 670 demandes | MA-3 | FAIT, revu sur 2e5df3133d6 : 5 s et 28 demandes avec `netz:lese_bremse_1224` ; clé à voir au bureau avant de l'allumer |
 | K1 | Krank aujourd'hui : « Fahrgemeinschaft: Ich komme? » encore demandé | Z5 | FAIT, revu sur abad7f0c93c |
 | K2 | Krank aujourd'hui : « Weitere Schichten in deiner Mappe » montre la Schicht de l'absence | Z5 | MANQUE ; `ma:krank_heute_1223` reste éteinte |
 | Z | « Zurück » ferme la feuille, la page reste ; une saisie n'est pas jetée sans question | MA-TELEFON | FAIT, 11 feuilles sur 11 sur abad7f0c93c |

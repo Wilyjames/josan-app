@@ -248,7 +248,7 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 | Paie des deux têtes | identique au centime, 300 mois inventés | |
 | Cinq ordres de paie du Zwilling | **BON** à l'exécution | une seule écriture chacun, même en double clic ou à deux fenêtres |
 | `koordination:wiederkehr_melden_1223` (517eb09f714) | **BON** | une seule Aufgabe, elle se met à jour ; sa fermeture seule n'a été vue que par épreuve |
-| `planspiel:neuer_auftrag_1223` | **BON** à la Projektleitung et au Fuhrpark | Einsatzleitung, Material et Unterkunft ne reçoivent pas le fait : droits d'aujourd'hui, gardés |
+| `planspiel:neuer_auftrag_1223` | **BON** à la Projektleitung et au Fuhrpark | corrigé le 24.12., 04:00 : Einsatzleitung, Material et Unterkunft le reçoivent aussi, dans leurs cas, sous « Später » |
 | `baustelle:karte_1223` | **BON**, Einsatzleitung 390 et 1440 | fermée en bas du Kasten, aucun montant |
 | `c4/personalkosten-monate-1223` @ ef5bead0580 | lu, 15 épreuves sur 15 | pas vu à l'écran |
 
@@ -259,3 +259,17 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 - **R28 (petit)** : la carte « Neuer Auftrag » montre quatre préparations sur cinq ; la cinquième, le Fuhrpark, seulement après « Alle Folgen ».
 - **Verlust buchen, réponse du serveur perdue** : le stock est juste, avant comme après (30 → 27 → 25). Je n'ai pas réussi à provoquer la double baisse d'avant ; seule l'épreuve la montre.
 - **Pas vu** : Nein et Rückgängig d'un ordre de paie, Abschluss et DATEV préparés, Rückgabe en double, vitesse du démarrage, vrai staging, vrai téléphone.
+
+## 24.12., 03:10 à 04:00 : la suite, contre la production b0fc4a154d08
+| Quoi | Verdict | À savoir |
+|---|---|---|
+| Page unique 76f942813e7, avec « Neuer Auftrag » et Lohn | **BON**, 15 profils, 390 et 1440 | « Durchspielen », Simulation, Stopp et gestes qui écrivent : pas encore rejoués |
+| `c4/h98-suite-1224` @ abad7f0c93c, puis `c4/h98-naechste-1224` @ ee74bfef6aa | **BON**, 186 vues | vaut pour ce commit, pas pour la suite de la branche |
+| Paie | identique au centime, 300 mois inventés | |
+
+- **Listes longues** : elles défilent dans leur boîte. À 360 : Datencenter 295 975 → 3 589 px, Koordination 52 430 → 3 532, Cockpit 87 181 → 25 744. « Fälle zeigen » ouvre tous les cas du groupe, chacun avec son bouton.
+- **Konflikte du Wochenplan** : Material et LN-Beauftragte 22 → 3, comme l'Einsatzleitung ; un vrai Nachweis expiré reste un conflit.
+- **Ouvrir des pages pendant une panne de lecture** : Chefin 78 écritures → 8, Unterkunft 5 → 0. Les 8 restantes : alertes, Nachweis-Ablauf, Aufträge existants redemandés (la production le fait aussi).
+- **« n von 55 Fahrtagen » (réparé)** : 19 partout, avant 19, 16 ou 3 selon l'écran.
+- **R29 (petit, ouvert)** : à 390, la première carte remplit exactement la boîte (Koordination, Datencenter, Stammdaten) ; rien ne montre que d'autres lignes suivent.
+- **Pas vu** : vrai staging, vrai téléphone, Edge et mails, vitesse ; les cartes Lohn-Monat du téléphone sont mesurées (rien ne dépasse), pas jugées à l'œil.

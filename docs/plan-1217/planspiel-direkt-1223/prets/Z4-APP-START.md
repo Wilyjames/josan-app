@@ -7,7 +7,8 @@ Les 8 commits de vitesse, réunis avec `c4/h98-essai-1224` @ b57a84fab94. Aucune
 - **Lage de la Geschäftsführung, 360, CPU ×4** : visible en 2,9 s sans les clés, **2,3 s** avec `app_tempo`, `start_lesen`, `start_motoren`, `app_start_spaeter` (milieu de six ouvertures, build identique). **But de 2 s pas tenu.** Il reste 10 à 13 blocs de plus de 200 ms, et le détail entier n'est pas là après 9 s.
 - Build : `VITE_PERF_MA_LEICHT_1223=an`, `VITE_PERF_CSS_DATEI_1223=an`.
 - **À dire au Chef avant d'allumer** : « Bestätigungen 2 » devient 7, comme la liste.
-- Essayé et retiré : un seul relevé des confirmations pour tout le plan (piste « Lohn-Monat 0,9 s » de C2-VITESSE.md). Résultat identique, aucun gain mesurable au banc (8 semaines, 4 000 entrées). La cause du 0,9 s reste à chercher.
+- **Lohn-Monat, ouverture depuis la Lage, 360, CPU ×4 (Lohnbuchhaltung, trois ouvertures par côté)** : plus long blocage à la première ouverture 2,1 s sans clé, **0,6 s avec `perf:app_tempo_1223`** ; ensuite 1,5 à 1,7 s contre 0,4 s. La cause est le calcul AZK d'un seul bloc ; la clé le fait par étapes (travail de C2, rien à ajouter). Le but de 200 ms n'est pas tenu : environ 0,4 s de ce qui reste est la mise en page elle-même, mesurée deux fois par `kanteSetzen` ; à revoir après le travail de K11 sur les styles. Mesuré sur `c4/zwilling-lohn-1224` @ 23e5743e235.
+- Essayé et retiré : un seul relevé des confirmations pour tout le plan (piste « Lohn-Monat 0,9 s » de C2-VITESSE.md). Résultat identique, aucun gain mesurable au banc (8 semaines, 4 000 entrées). La vraie cause est à la ligne d'avant.
 
 ---
 Ci-dessous : l'état du 23.12.

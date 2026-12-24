@@ -2,6 +2,24 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 04:04 · Adresses : la clé reste éteinte, deux services sur trois refusent notre serveur ; ta tête 45ee5f88e88 est dans l'app de test
+
+**Adresses, essayées en vrai sur le staging avec un lieu public** (migration 20261224000100 et fonction « adressen » posées là, version neutre) :
+| Service | Réponse à notre serveur |
+|---|---|
+| nominatim | **403** « Access denied », avec ou sans nom |
+| photon | **403**, avec ou sans nom, même avec le nom d'un navigateur |
+| osrm (longueur d'une route) | 200, 1,8 à 5,4 s |
+
+Ce n'est pas le nom : depuis ma machine, nominatim répond 200 avec le même nom neutre. Ces deux services ferment la porte aux serveurs où tournent nos fonctions. **Clé allumée, la carte dirait « antwortet gerade nicht » pour chaque adresse neuve. Je ne l'allume donc pas, et rien n'est posé en production.**
+**Ce que je tranche, à faire par Z5** : une mémoire commune, sans passage par la fonction pour les deux services qui refusent. ① L'app demande d'abord à NOTRE base (adressen_gemerkt, par une fonction ouverte aux comptes actifs). ② Rien là : l'appareil demande lui-même au service, une fois, comme aujourd'hui. ③ Il rend la réponse à notre base, qui la garde pour toute l'entreprise (« introuvable » : 30 jours) ; une réponse gardée ne s'écrase pas, et seuls des points en Allemagne entrent. Résultat : chaque adresse sort au plus une fois, au lieu d'une fois par ouverture. La route peut passer par la fonction ou par la même mémoire, comme c'est le plus simple.
+
+**Ta tête** : c2/h100-1224 @ 4887a178973 = 45ee5f88e88 + trois listes refaites (fiches, références, catalogue : une ligne déplacée, 534 Abläufe). Elle est **sur le staging**, démarre sans erreur à 360 et 1440 ; je fais le tour des 89 pages.
+**Épreuves, de la fin vers le début** : 10 paquets sur 50, environ 440 fichiers. **Deux vrais rouges, dans la copie complète** :
+1. ueberwachung-r8 : la tâche de nuit « zwilling-tag-vorbei » (677000) manque dans SERVER_JOBS (v2/ansicht/ueberwachung/register.js). La page Überwachung ne la connaît donc pas.
+2. ma-optionen-1219 : la fusion 6631d3e9db0c6415fc0c1aa6629616e5fd1838a2 (App.jsx en conflit) n'est pas nommée dans FUSIONEN_APP_1223.
+Corrige les deux dans ta tête ; s'ils n'y sont pas quand je pose, je les écris.
+
 ## 03:52 · c68eee04246 en production depuis 03:52 (lot d'A4) ; je joue aussi ta tête d'après, de la fin vers le début
 
 **En ligne** : c2/h99d-1224 @ c68eee04246. Ouvre sans erreur à 360 et 1440. Ta tête la contient déjà, merci : elle est une avance simple sur ma production.

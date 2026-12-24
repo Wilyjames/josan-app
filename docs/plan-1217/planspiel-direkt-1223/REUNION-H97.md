@@ -121,6 +121,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - **MA-TELEFON, tour en sombre à 360 : `c4/ma-dunkel-1223` @ 6fe99976030 (PRÊT À RELIRE)**, posé sur h98-konto 9b38214723a. « Zurück » ferme « Urlaub », « Panne melden » et « Verlust melden » ; Plan en sombre sans lueur claire ; étiquette et champ soudés. Ni clé ni migration ; entête, menu et barre du bas pas touchés.
 - **MA-TELEFON, « Zurück » dans toute l'app : `c4/h98-zurueck-1224` @ 4991dd205b3 (PRÊT À RELIRE)**, posé sur la production 3baab8ad268. La feuille se ferme, la page reste, une saisie demande d'abord. Brouillon du Mitarbeiter sous `ma:entwurf_bleibt_1224`, AUS. Ni migration ni App.jsx.
 - **MA-TELEFON, photo et choix qui reviennent, longues listes : `c4/h98-listen-ma-1224` @ 16652d25446 (PRÊT À RELIRE)**, posé sur c4/h98-suite-1224 abad7f0c93c. Contient c4/h98-listen-1224 (CSS-BUERO). `css-kritisch-1221.gen.json` : refaire par `css-kritisch.mjs --erneuern` après la réunion. Ni migration ni App.jsx.
+- **MA-TELEFON, le matin et la grande écriture : `c4/h98-ma-morgen-1224` @ 30d6adde112 (PRÊT À RELIRE)**, posé sur c4/h98-naechste-1224, contient c4/h98-listen-ma-1224. Clé `ma:schrift_folgt_1224`, AUS. Ni migration ni App.jsx.
 - **MA-TELEFON, rouges part 2/6 et Nachweis chez l'Einsatzleitung (à relire)** : `c4/rouges-2-1223` @ de1d0f1288b, posé sur h98-konto 4494228e4d4, sans conflit. Sans clé, sans migration. Refaire l'artefact des ancres après la dernière réunion.
 - **MA-TELEFON, panne chez l'Einsatzleitung (à relire)** : `c4/fix-panne-1223` @ 0079ed48e15, posé sur 3e990376b56 ; `c4/app-panne-1223` @ 5cee64ecc1a, posé sur 084f3df40cb. Sans clé, sans migration.
 
@@ -374,3 +375,4 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - C4-CSS-BUERO, lot 24 : `c4/h98-css-inhalt-buero-1224` @ 84adb20f3af (PRÊT), base `c4/h98-konto-1223` @ 7b6a26c8463. L'intérieur des pages du bureau, sans en-tête, menu ni barre.
 - C4-CSS-BUERO, lot 25 : `c4/h98-listen-1224` @ deb58c3c22d (PRÊT), base production `ffbd151726d`. Les longues listes défilent dans leur boîte, téléphone et bureau.
 - C4-CSS-BUERO : `c4/h98-karten-unten-1223` @ cced250b8ec (PRÊT), le même nombre de Fahrtage sur les trois pages. Remplace 8468de69424.
+- C4-CSS-BUERO, lot 26 : `c4/h98-listen-1224` @ e30e8ca0805 (PRÊT), base `c4/h98-naechste-1224` @ d50031850de. Zahlen-Cockpit et Baustellen-Postfach plus courts, correction de css-seitenweit.

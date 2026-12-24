@@ -436,3 +436,11 @@ Banc : Chefin ouvre l'accueil, la Lage, la Rentabilität et le Plan sans rien to
 **Une règle pour tous** : `nichtAllesGeladen()` (lib/planUngelesen.js) avant toute écriture qui ferme, fige ou photographie ; dans un écran, `useAllesGelesen()` (lib/quellenGelesen1223.js), qui repart 5 s après le retour.
 
 Boutons (chasse « un bouton refuse après le clic ») : unterkunft, material, kraftstoff, fuhrpark, verwaltung parcourus, 0 refus vrai.
+
+## Lot 20 — Feuilleter le plan fermait des faits ; les cloches (24.12.)
+| Trouvé | Avant | Après |
+|---|---|---|
+| Passer à la semaine suivante dans le plan, sans panne : faits de cette semaine fermés au serveur pour tous | 8 (4 LN fehlt, 3 Rücklauf zu prüfen, 1 Abwesenheit ungeklärt) | 0 |
+
+Règle : quand la semaine ouverte n'est pas celle d'aujourd'hui, les règles de la semaine ne sont pas mesurées (lib/offeneWoche1224.js). L'écran montre toujours sa semaine.
+**Cloches** (Chefin, 12 écrans, 15 sources en panne l'une après l'autre) : 0 fausse cloche. **Autres métiers** : teamleiter, qm, einsatzleiter : 0 fait fermé à tort en panne ; fahrgemeinschaft reste à passer.
