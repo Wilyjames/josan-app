@@ -71,7 +71,7 @@ const STUNDEN = window.STUNDEN = (() => {
     const n = l.length, sch = n === 1 ? '1 Schicht' : n + ' Schichten'; return { n, l, min: l.reduce((a, q) => a + q.min, 0), was: n ? sch + ' ohne Person und ohne Funktion' : '', satz: n ? `Nicht mitgerechnet: ${sch} ohne Person und ohne Funktion.` : '' };
   }
   /* unter dem Satz einer Ansicht: was fehlt, wo zuerst, und was zu tun ist */
-  const ohneFnT = ziel => { const q = ohneFn(ziel), e = q.l[0]; return e ? ` <span class="hinw" data-ohnefn="${q.n}">${ico('warn')}<span><b>${q.satz}</b> ${q.n > 1 ? 'Zuerst ' : ''}„${e.bn || 'Baustelle ohne Namen'}“, ${zeitW(e.von, e.bis)}. Erst die Funktion eintragen, dann rechnet der Zwilling sie mit. Dran: Einsatzleitung.${e.d >= 0 ? ` <button class="mini" data-ziel="${e.d}">Schicht ansehen${ico('next')}</button>` : ''}</span></span>` : ''; };
+  const ohneFnT = ziel => { const q = ohneFn(ziel), e = q.l[0]; return e ? ` <span class="hinw" data-ohnefn="${q.n}">${ico('warn')}<span><b>${q.satz}</b> ${q.n > 1 ? 'Zuerst ' : ''}„${e.bn || 'Baustelle ohne Namen'}“, ${zeitW(e.von, e.bis)}. Erst die Funktion eintragen, dann rechnet der Zwilling sie mit. Dran: Einsatzleitung.${e.d >= 0 ? `<span class="ofk"><button class="mini" data-ziel="${e.d}">Schicht ansehen${ico('next')}</button></span>` : ''}</span></span>` : ''; };
   return { ohneFn, ohneFnT, gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */

@@ -40,3 +40,6 @@
 @media(max-width:740px){header{height:106px;grid-template-rows:50px 48px;align-content:start}}
 .mittour #meldung{display:none}@media(max-width:740px){#tourBar{gap:6px}}
 #tourBar{top:auto;bottom:102px;padding:5px 12px}.blaett{white-space:nowrap;flex-shrink:0}.teil .split>.chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:1}@media(max-width:740px){#tourBar{bottom:88px}}
+
+/* „Nicht mitgerechnet“: der Knopf steht in seiner eigenen Zeile */
+.ofk{display:block;margin-top:6px}
