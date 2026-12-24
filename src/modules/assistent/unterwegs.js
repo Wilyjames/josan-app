@@ -13,7 +13,7 @@ import { endeInsBild } from "./insBild.js"; import { schickDas } from "./voll122
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme } from "../../lib/assistent/maStimme1224.js";
 import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
-import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
+import { korrigiert } from "./korrektur1224.js"; import { alltag } from "./alltag1224.js"; import { anrufHref } from "../../lib/kontakt.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
@@ -189,9 +189,11 @@ function defekt(q, { welt, kontext, jetzt }) {
   return { f: F(`${txt(f.kennzeichen)} fällt aus.`, { mehr: [wer ? `Zugeordnet ist es ${wer}.` : ""], frage: "Soll der Fuhrpark ein Ersatzfahrzeug stellen?", chips: [{ text: "Ja, Fuhrpark beauftragen", frage: was(txt(f.kennzeichen)) }], gesten }) };
 }
 
-function anruf(q, { welt }) {
+function anruf(q, { welt, kontext }) {
   if (!ANRUF.test(q)) return null; const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) }; if (p.personen.length !== 1) return null;
-  return { f: F("Anrufen kann ich nicht.", { frage: `Soll ich ${p.personen[0].name} schreiben?`, chips: [{ text: "Ja, schreiben", frage: `Schick ${p.personen[0].name} eine Nachricht` }] }) };
+  const n = p.personen[0].name, sd = (welt && welt.data && welt.data.stammdaten) || {}, m = istSichtbar("stamm", kontext) ? (sd.mitarbeiter || []).find((x) => x && (p.personen[0].maId ? txt(x.id) === txt(p.personen[0].maId) : klein(x.name) === klein(n))) : null, href = m ? anrufHref(m.tel) : "";   // A5 24.12 : wer die Nummer sehen darf (Stammdaten), ruft mit einem Tipp an
+  if (href) return { f: F(`${n}: ${txt(m.tel)}`, { gesten: [{ id: "anruf", art: "link", text: "Anrufen", href }], chips: [{ text: "Lieber schreiben", frage: `Schick ${n} eine Nachricht` }] }) };
+  return { f: F(m ? `Bei ${n} ist keine Nummer eingetragen, die ich anrufen kann.` : "Die Nummer habe ich hier nicht.", { frage: `Soll ich ${p.personen[0].name} schreiben?`, chips: [{ text: "Ja, schreiben", frage: `Schick ${p.personen[0].name} eine Nachricht` }] }) };
 }
 function meinEinsatz(q, { welt, kontext, jetzt }) {
   const k = kontext && kontext.person; if (!ICH_EIN.test(q) || !k || !txt(k.name)) return null;
@@ -224,6 +226,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400) return null;
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt); if (sd) return sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
+  { const x = (z.faden || []).at(-1), wartet = x && x.f && x.f.weiter && !FRAGT.test(q); const al = wartet ? null : alltag(q, z); if (al) return al.satz ? { satz: al.satz, zeigt: q, auchFolge: true } : al; }   // A5 24.12 : Uhrzeit, Datum, Feiertag, Rechnen, Wecker, Route
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   if (!folge && offen && offen.befehl && offen.stand === "offen" && /^(?:und\s+)?\S.*\s(?:auch|ebenfalls|genauso)[.!]*$/iu.test(q)) { const k = korrigiert(q, offen, { welt: z.welt }); if (k && k.satz) return { satz: k.satz, statt: offen }; }   // A5 24.12 : « Und Gesa Platzhalter auch » : l'ordre qui attend, avec cette personne en plus
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils

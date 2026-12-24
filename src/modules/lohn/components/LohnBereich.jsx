@@ -1054,8 +1054,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     <div className="kf-lt stk rf-lohn-monat">
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
-      <PruefassistentPanel res={res} azkStand={azkStand} monat={mk} satzWeg={satzWeg} sd={sd} statusMap={statusMap}
-        vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
+      <PruefassistentPanel res={res} monat={mk} satzWeg={satzWeg} sd={sd} statusMap={statusMap}
+        vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen} azkStand={azkStand}
         vormonatBrutto={planUnvoll ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} drole={drole} vormonate={planUnvoll ? null : vormonate}
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} belege={belege} gruende={gruende} nachweise={abzugSperre || satzWeg ? null : nachweise} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
