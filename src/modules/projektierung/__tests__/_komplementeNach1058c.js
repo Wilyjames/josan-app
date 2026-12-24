@@ -74,9 +74,27 @@ export const PROJEKTIERUNG_NACH_1058C = Object.freeze([
     "      {modus === \"sipla\" && aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung key={`${dossier.id}#${dossier.version}`} bearbeiten start={dossier.modell}\n"],   // l.781
 ].map((p) => Object.freeze(p)));
 
+/** 24.12.2026 (P1) : « übernommen » quand le serveur a la semaine, « wartet » sinon. */
+export const PROJEKTIERUNG_ANTWORT_1224 = Object.freeze([
+  ["import { mitAntwort, nachAntwort } from \"../wochenplanAntwort1224.js\"; import { wortOderWartet } from \"../../../lib/ehrlicheRueckmeldung.js\";\n",
+    ""],
+  ["import { PROJEKTIERUNG_DOSSIER_PRAEFIX, dossierIdNeu, projektierungRepository } from \"../repository.js\";\n",
+    "import { dossierIdNeu, projektierungRepository } from \"../repository.js\";\n"],
+  ["export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek: updateWeekRoh, wocheFertig = null, qualis, heute, verf, antraege }) {\n  const updateWeek = useMemo(() => mitAntwort(updateWeekRoh, wocheFertig, (data && data.weeks) || []), [updateWeekRoh, wocheFertig, data]);   // P1 24.12 : « übernommen » quand le serveur a la semaine\n",
+    "export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {\n"],
+  ["    nachAntwort(updateWeek, { toast, text: tt(\"In den Wochenplan übernommen.\") });\n",
+    "    if (toast) toast(tt(\"In den Wochenplan übernommen.\"));\n"],
+  ["      if (toast) toast(tt(r && !r.fehler ? wortOderWartet(\"Das Dossier liegt in den Dokumenten des Hauses.\", \"state:dokumente\") : \"Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.\"));\n",
+    "      if (toast) toast(tt(r && !r.fehler ? \"Das Dossier liegt in den Dokumenten des Hauses.\" : \"Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.\"));\n"],
+  ["    nachAntwort(updateWeek, { toast, text: tt(\"Der Materialbedarf steht in den Schichten des Wochenplans.\"), dann: (art) => { if (art === \"nein\") gemeldetFuer.current = null; } });\n",
+    "    if (toast) toast(tt(\"Der Materialbedarf steht in den Schichten des Wochenplans.\"));\n"],
+  ["          {!speicher.fehler && speicher.stand && <span data-anker=\"projektierung-gespeichert\">{tt(wortOderWartet(\"Gespeichert\", PROJEKTIERUNG_DOSSIER_PRAEFIX + dossier.id))}{speicher.stand.geaendert ? <>{\" · \"}<span className=\"tnum\">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}\n",
+    "          {!speicher.fehler && speicher.stand && <span data-anker=\"projektierung-gespeichert\">{tt(\"Gespeichert\")}{speicher.stand.geaendert ? <>{\" · \"}<span className=\"tnum\">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</span>}\n"],
+].map((p) => Object.freeze(p)));
+
 export function ohneProjektierungNeu(quelle) {
   let s = quelle;
-  for (const [neu, alt] of [...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
+  for (const [neu, alt] of [...PROJEKTIERUNG_ANTWORT_1224, ...PROJEKTIERUNG_REUNION_1223, ...PROJEKTIERUNG_NACH_1058C]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`ProjektierungBereich.jsx : ajout trouvé ${n} fois au lieu d'une : ${neu.slice(0, 120)}`);
     s = s.replace(neu, () => alt);
