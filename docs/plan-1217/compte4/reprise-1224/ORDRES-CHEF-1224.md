@@ -96,3 +96,5 @@ Tranché par COORD sur cet ordre :
 3. Statistik, retenues sur le Lohn (Bußgeld, Selbstbeteiligung, Material perdu) : coût net, comme le Chef l'a décidé pour le Kraftstoff ; brut et retenue restent lisibles.
 4. Statistik, part de l'employeur : le taux légal en vigueur est la valeur de départ du champ, marquée « gesetzlicher Satz, ohne Umlagen und Berufsgenossenschaft », changeable. Aucun salaire ne change.
 Pas tranché, parce que c'est une limite du Chef (« Ne touche ni … aux droits ») : a50d3eeb1c0/004100, e3a244494f6/001700, e2158bba1a0, 003400, les sept phrases de Z0, les prix du Mietmaterial pour le Statistiker.
+5. (18:35) Le plafond de 1 du geste « Ersatz über die Ersatzkette einplanen » tombe : jusqu'au niveau 4 (annoncé, Einspruch, fait, rendu compte, Rückgängig). Le niveau réglé ne change pas tout seul, le Chef le met à l'écran.
+6. La Verwaltungspauschale « Betrag im Monat » = un montant de la firme, réparti selon les Schichten.
