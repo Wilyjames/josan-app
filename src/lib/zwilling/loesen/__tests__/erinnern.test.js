@@ -1,7 +1,8 @@
 // JUMEAU-1 (24.12.2026) · Tankbeleg und Leistungsnachweis anfordern, im Demo-Speicher: genau die gezeigten Dinge, eine Glocke je Person, zurück. Erfundene Personen.
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import * as store from "../../../storage.js";
-import { ausfuehren, tuerenSetzen, zuruecknehmen } from "../ausfuehren.js";
+import { ausfuehren, tuerenSetzen, zuruecknehmen, wissenLesen } from "../ausfuehren.js";
+import { lnWissenSetzen } from "../u-erinnern.js";
 import { knoepfeFuer, loesungenSetzen } from "../register.js";
 import { stelleVon } from "../u-erinnern-tueren.js";
 import { glockeVon, stuecke } from "../erinnern.js";
@@ -46,6 +47,10 @@ describe("Leistungsnachweis anfordern", () => {
     expect(G.gesendet.map((g) => [g.an, g.titel])).toEqual([["ma:m1", "2 Leistungsnachweise fehlen"]]); expect(G.gesendet[0].text).toContain("• Probe Nord, 14.12.2026\n• Probe Nord, 15.12.2026");
     const a = M.get("state:lnanfragen"); expect(a).toHaveLength(1); expect(a[0]).toMatchObject({ status: "offen", titel: "Probe Nord", empfaenger: [{ id: "m1", name: "Probe Eins" }] });
     await zuruecknehmen(r.zurueck, r.getan, LNB); expect(M.get("state:lnanfragen")[0].status).toBe("erledigt");
+  });
+  it("der Knopf nennt die Personen, die wirklich eine Nachricht bekommen ; was keinen Nachweis mehr braucht, zählt nicht mit", async () => {
+    const dinge = ["ln:2026-12-14:0-0", "ln:2026-12-14:0-1", "ln:2026-12-14:0-6"].map((id) => ({ id, leute: ["m1", "m2", "m3"] })); expect(await wissenLesen({ ursache: "ln", dinge, wer: LNB })).toBe(true);
+    const k = knoepfeFuer("ln", dinge, LNB).knoepfe[0]; expect(k).toMatchObject({ id: "ln-erinnern", knopf: "Probe Eins jetzt erinnern", n: 2 }); lnWissenSetzen(Object.fromEntries(dinge.map((d) => [d.id, null])));
   });
   it("die ganze Woche einer Baustelle : ein Ding, alle fehlenden Tage in einer Zeile", async () => { const r = await ausfuehren({ ursache: "ln", loesung: "ln-erinnern", dinge: [{ id: "ln-woche:2026-12-14:0:Probe Nord" }], wer: LNB }); expect(r.getan).toHaveLength(1); expect(G.gesendet[0]).toMatchObject({ titel: "Leistungsnachweis fehlt" }); expect(G.gesendet[0].text).toContain("• Probe Nord, 14.12.2026, 15.12.2026"); });
   it("die Kennung ohne Montag meint die laufende Woche", () => { expect(stelleVon("ln:3-2", JETZT)).toEqual({ montag: "2026-12-21", bi: 3, d: 2 }); expect(stelleVon("anfrage:1")).toBe(null); });
