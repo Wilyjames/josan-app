@@ -1,7 +1,7 @@
 // WILY · DIE GESPROCHENEN AUFTRÄGE VON UNTERKUNFT UND FAHRGEMEINSCHAFT (A5, 24.12.2026) — aufgerufen von siebenOrdre1224.js, nur für diese zwei Profile.
 // « nimm den joris raus aus bus 6 » wird der Satz, den der Auftrag liest : die Kurzwörter ausgeschrieben, der Vorname als voller Name. Hier wird NICHTS geschrieben und nichts dazuerfunden : ein Name, ein Tag oder ein Haus, das nicht gesagt ist, bleibt offen.
 import { istA5HausOrdre } from "./voll1224/haus-a5b.js"; import { istA5cOrdre } from "./voll1224/haus-a5c.js"; import { A5D_HAUS_GESTEN } from "./voll1224/haus-a5d.js";
-import { txt, maVon, orteIm, TAGWORT } from "./handelnBueroHilfe.js";
+import { txt, maVon, orteIm, orteImSatz, TAGWORT } from "./handelnBueroHilfe.js";
 
 const WORT = Object.freeze({ is: "ist", nich: "nicht", net: "nicht", ne: "eine", nem: "einem", nen: "einen", fahrn: "fahren", kein: "keinen", ma: "mal", bissl: "etwas", hamse: "haben sie" });
 /** Vornamen, die auch ein gewöhnliches Wort sind : klein geschrieben bleiben sie das Wort. */
@@ -18,6 +18,10 @@ const tagWort = (s) => { const m = new RegExp(`\\b(?:am\\s+|ab\\s+|für\\s+)?(${
 const NAME = "(\\p{Lu}[\\p{L}'’-]+(?:\\s+\\p{Lu}[\\p{L}'’-]+)?)"; const rx = (s, f = "iu") => new RegExp(s, f);
 /** Jede Regel : Satz → Satz, wie der Auftrag ihn liest ; `null` : passt nicht. */
 const REGELN = [
+  (s, { drole, personen }) => { if (drole !== "unterkunft" || personen.length !== 1) return null; const m = rx(`\\b(?:kommt|zieht|reist)\\s+(?:erst|schon|doch)\\s+(?:am\\s+|ab\\s+)?(${TAGWORT})(?=[\\s,.!]|$)`).exec(s); return m && !/\b(?:raus|aus|ab)\s*[.!]*$/iu.test(s) ? `Verschieb den Einzug von ${personen[0]} auf ${m[1]}` : null; },
+  (s, { drole }) => { if (drole !== "unterkunft" || !/\b(?:preis|miete)\b/iu.test(s) || !/\b(?:hoch|steigt|erhöh\S*|teurer|sinkt|runter|neu\S*)\b/iu.test(s)) return null; const m = /\bab\s+(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/iu.exec(s), b = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euro)/iu.exec(s), h = /\b(pension|hotel|haus|wohnung|gasthof)(?:\s+\p{Lu}\p{L}+)?/u.exec(s) || /\b(pension|hotel|haus|wohnung|gasthof)\b/iu.exec(s); if (!m || !b) return null;
+    const n = ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"].indexOf(m[1].toLowerCase()) + 1, d = new Date(), j = d.getFullYear() + (n <= d.getMonth() + 1 ? 1 : 0); return `Erinnere mich am 01.${String(n).padStart(2, "0")}.${j}: Neuer Preis ${h ? gross(h[0]) : "der Unterkunft"}, ${b[1]} Euro, in der Unterkunft eintragen`; },
+  (s) => { const m = /^(?:bitte\s+)?(?:meld|bring|schick|gib)\S*\s+(?:den\s+|das\s+|die\s+)?(.+?)\s+(?:für\s+die|in\s+die|zur)\s+werkstatt(?:\s+an)?\s*[,:.]?\s*(.*)$/iu.exec(s); return m ? fuge("Frag den Fuhrpark:", `${gross(m[1])} muss in die Werkstatt${m[2] ? `, ${m[2].replace(/[.!\s]+$/u, "")}` : ""}. Wann passt es?`) : null; },
   (s, { personen }) => { const m = /\b(?:tauschen|tauscht)\b/iu.test(s) && rx(`${NAME}\\s+fährt\\b`, "u").exec(s.replace(/^.*?tausch\S*/iu, "")); const f = m && personen.find((n) => n === m[1]); return f ? fuge("Mach", f, tagWort(s) ? `am ${tagWort(s)}` : "", "zum Fahrer") : null; },
   (s, { drole, personen }) => { const p = personen[0]; if (drole !== "fahrgemeinschaft" || personen.length !== 1 || !/\braus\b|\bheraus\b/iu.test(s) || !/^(?:bitte\s+)?(?:nimm|nehm|hol|schmeiß|tu)/iu.test(s)) return null; return fuge("Nimm", p, tagWort(s) ? `am ${tagWort(s)}` : "", "aus dem Auto"); },
   (s, { drole, orte }) => (drole === "fahrgemeinschaft" && /\b(?:fahrt|auto)\b/iu.test(s) && !/\b(?:nicht|fahrten|autos)\b/iu.test(s) && /\b(?:fällt\s+aus|lösch\S*|streich\S*|absagen|abgesagt)\b/iu.test(s) && !/^(?:bitte\s+)?(?:lös|streich|stornier|beend)/iu.test(s) ? fuge("Lösch die Fahrt", tagWort(s) ? `am ${tagWort(s)}` : "", orte[0] ? `nach ${orte[0]}` : "") : null),
@@ -30,6 +34,6 @@ const REGELN = [
 /** @returns der Satz für den Auftrag · der Satz selbst (der Auftrag liest ihn schon) · null (kein Auftrag dieser zwei Bereiche) */
 export function hausFahrtOrdre(roh, { welt = null, kontext = null } = {}) {
   const drole = kontext && kontext.drole; if (!roh || /\?\s*$/u.test(roh) || roh.length > 200) return null; const s = hausFahrtKlar(roh, welt); if (FRAGT.test(s)) return null;
-  const klein = s.toLowerCase(), personen = maVon(welt).map((m) => txt(m && m.name)).filter((n) => n && s.includes(n)).sort((a, b) => s.indexOf(a) - s.indexOf(b)), orte = orteIm(welt).filter((x) => klein.includes(x.toLowerCase()));
-  if (istA5cOrdre(s, kontext) || A5D_HAUS_GESTEN.some((g) => g.re.test(s) && g.passt(s))) return s; if (s === roh && istA5HausOrdre(roh)) return null; for (const r of REGELN) { const neu = r(s, { drole, personen, orte }); if (neu) return neu; } return s !== roh && istA5HausOrdre(s) ? s : null;
+  const personen = maVon(welt).map((m) => txt(m && m.name)).filter((n) => n && s.includes(n)).sort((a, b) => s.indexOf(a) - s.indexOf(b)), orte = orteImSatz(s, welt);
+  const einzug = REGELN[0](s, { drole, personen, orte }); if (einzug) return einzug; if (istA5cOrdre(s, kontext) || A5D_HAUS_GESTEN.some((g) => g.re.test(s) && g.passt(s))) return s; if (s === roh && istA5HausOrdre(roh)) return null; for (const r of REGELN) { const neu = r(s, { drole, personen, orte }); if (neu) return neu; } return s !== roh && istA5HausOrdre(s) ? s : null;
 }

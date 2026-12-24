@@ -15,7 +15,7 @@ import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein } 
 import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { alltag } from "./alltag1224.js"; import { anrufHref } from "../../lib/kontakt.js"; import { SACHE_FRAGE } from "../../lib/assistent/gesprochenZwilling1224.js"; import { antwortAufDeutsch } from "../../lib/assistent/antwortSprachen1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
-import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
+import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js"; import { hausFahrtOrdre } from "./hausFahrtOrdre1224.js"; import { siebenOrdre, siebenFragt } from "./siebenOrdre1224.js"; import { teamSatz } from "./voll1224/teamBescheid.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag, berlinTagPlus } from "../../lib/dates.js";
 
@@ -237,6 +237,7 @@ const verliert = (alt, neu) => { if (/:\s+\S/u.test(alt)) return true; const f =
  */
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }; if (!q || q.length > 400 || SACHE_FRAGE.test(q)) return null;
+  if (!folge && /^(?:unterkunft|fahrgemeinschaft)$/u.test(z.kontext.drole || "") && !(((z.faden || []).at(-1) || {}).f || {}).weiter) { const h = hausFahrtOrdre(q, z); if (h) return h === q ? null : { satz: h, zeigt: q }; }   // A5 24.12 : « kleinwagen 7 statt 8 für den arvid, der 8er springt nich an » ist ein Tausch, keine Panne
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   { const x = (z.faden || []).at(-1), wartet = x && x.f && x.f.weiter && !FRAGT.test(q); const al = wartet ? null : alltag(q, z); if (al) return al.satz ? { satz: al.satz, zeigt: q, auchFolge: true } : al; }   // A5 24.12 : Uhrzeit, Datum, Feiertag, Rechnen, Wecker, Route
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle

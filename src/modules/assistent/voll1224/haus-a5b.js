@@ -1,10 +1,10 @@
 // JOSAN HANDELN 16 (A5, 24.12.2026) — Unterkunft und Fahrgemeinschaft, zweite Reihe : Treffpunkt und Abfahrt eines Autos ändern, eine Fahrgemeinschaft auflösen,
 // das Bett wechseln, einen Aufenthalt stornieren. Jede Tür ist die des Bildschirms (aendern, statusSetzen, belegungAendern, aufenthaltEntfernen, freigeben) ; nichts geht ohne « Ja ».
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
-import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, stand, nachrichten, tagLesen, TAGWORT, orteImSatz, RUECKNAHME } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm } from "./haus-hilfe.js"; import { hausIm, UK_TUER } from "./haus-unterkunft.js"; import { A5_TUER, A5_INNEN, A5_HAUS_GESTEN, neuesEnde } from "./haus-a5.js";
 
-const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO } = A5_INNEN;
+const { lebend, gleich, bildFg, KEINE_FRAGE, leute, fahrtText, autoWort, autos, UK_NICHT, FG_NICHT, GRUND, UK, FG, AUTO, tagVon } = A5_INNEN; const LEBT = ["Bestätigt", "Problem", "Änderung erforderlich"];
 export const A5B_TUER = Object.freeze({ ANGABEN: "fahrtAngabenSetzen", BETT: "unterkunftBettSetzen", STORNO: "unterkunftAufenthaltStornieren", VERTRAG_BIS: "unterkunftVertragBis", VERTRAG_ENDE: "unterkunftVertragBeenden" });
 const bildAngabe = (f) => [f.status, txt(f.treffpunkt), txt(f.abfahrtZeit)].join("|");
 
@@ -21,8 +21,10 @@ export function treffpunktIm(satz) {
   return m ? txt(m[1]).replace(new RegExp(`\\s+(?:${TAGWORT})$`, "iu"), "") : "";
 }
 async function einAuto(o, ohne = []) {
-  const { personen, halt } = leuteIm(o.satz, o, ohne); if (halt) return { halt }; const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const { tag, l } = A; const zeilen = [["Tag", anzeigeTag(tag)]];
-  if (!l.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} steht keine bestätigte Fahrgemeinschaft. Das geht: Stell die Autos für diesen Tag zusammen.` };
+  const { personen, halt } = leuteIm(o.satz, o, ohne); if (halt) return { halt }; const A = await autos(o, personen); if (!A) return { halt: FG_NICHT }; const orte = orteImSatz(o.satz, o.welt).filter((x) => !ohne.some((y) => klein(x).includes(klein(y)) || klein(y).includes(klein(x)))), hin = (f) => !orte.length || orte.some((x) => klein(x) === klein(f.baustelle));
+  if (orte.length && !A.gesagt && !personen.length) { const heute = berlinTag(o.jetzt), n = A.W.fgs.filter((f) => f && !f.deletedAt && LEBT.includes(f.status || "Bestätigt") && tagVon(f) >= heute && hin(f)).map(tagVon).sort()[0]; if (n) { A.tag = n; A.l = A.W.fgs.filter((f) => f && !f.deletedAt && LEBT.includes(f.status || "Bestätigt") && tagVon(f) === n); } }
+  const { tag } = A, l = A.l.filter(hin), zeilen = [["Tag", anzeigeTag(tag)], ...(orte.length ? [["Baustelle", orte.join(", ")]] : [])];
+  if (!l.length) return { zeilen, halt: `Am ${anzeigeTag(tag)} steht keine bestätigte Fahrgemeinschaft${orte.length ? ` nach ${orte.join(", ")}` : ""}. Das geht: Stell die Autos für diesen Tag zusammen.` };
   const drin = personen.length ? l.filter((f) => personen.some((p) => leute(f).some((x) => gleich(x, p)))) : l;
   if (!drin.length) return { zeilen, halt: `${personen.map((p) => p.name).join(", ")}: am ${anzeigeTag(tag)} in keiner bestätigten Fahrgemeinschaft. Es fahren: ${kurz(l.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}.` };
   if (drin.length > 1) return { zeilen, halt: `Welches Auto? Am ${anzeigeTag(tag)} fahren: ${kurz(drin.map((f) => txt((f.fahrer || {}).name) || "Fahrer offen"))}. Nenn bitte den Fahrer.` };
@@ -104,8 +106,8 @@ async function vertragBisLesen(o) {
 }
 async function vertragEndeLesen(o) {
   const i = o.satz.indexOf(":"); const grund = i > 0 ? txt(o.satz.slice(i + 1)).replace(/[.!]+$/u, "") : ""; const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const A = await vertragVon({ ...o, satz: kopf }, BSP_ENDE); if (!A.v) return A; const { v, u, heute, zeilen } = A;
-  const m = new RegExp(`\\b(?:zum|bis(?:\\s+zum)?|am|per|ab)\\s+(${TAGWORT})`, "iu").exec(kopf); const tag = m ? tagLesen(m[1], o.jetzt) : null; const ende = neuesEnde(kopf.replace(/\bzum\s+ende\b/iu, "bis Ende"), "", o.jetzt) || tag;
-  if (!ende) return { zeilen, halt: `Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (v.von && ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
+  const m = new RegExp(`\\b(?:zum|bis(?:\\s+zum)?|am|per|ab)\\s+(${TAGWORT})`, "iu").exec(kopf); const tag = m ? tagLesen(m[1], o.jetzt) : null; const ende = neuesEnde(kopf.replace(/\bzum\s+ende\b/iu, "bis Ende"), "", o.jetzt) || tag || (/\b(?:nächstmöglich\S*|sofort|so\s+früh\s+wie\s+möglich|frühestens)\b/iu.test(kopf) && Number(v.kuendigungsfristTage) > 0 ? berlinTagPlus(heute, Number(v.kuendigungsfristTage)) : null);
+  if (!ende) return { zeilen, halt: `${/\bnächstmöglich/iu.test(kopf) ? "Bei diesem Vertrag ist keine Kündigungsfrist eingetragen, den nächstmöglichen Tag kennt Wily deshalb nicht. " : ""}Zu welchem Tag? ${BSP_ENDE.replace("Pension Linde", txt(u.name))}` }; if (v.von && ende < txt(v.von).slice(0, 10)) return { zeilen, halt: "Dieser Tag liegt vor dem Beginn des Vertrags." };
   if (!grund) return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)]], halt: `Es fehlt der Grund. Schreib ihn nach einem Doppelpunkt. ${BSP_ENDE.replace("Pension Linde", txt(u.name)).replace("31.01.2027", anzeigeTag(ende))}` };
   const frist = Number(v.kuendigungsfristTage) || 0; const fruehestens = frist ? berlinTagPlus(heute, frist) : ""; const noch = wohntNach(u, ende);
   return { zeilen: [...zeilen, ["Ende neu", anzeigeTag(ende)], ["Dein Grund", grund]], offen: [...(fruehestens && ende < fruehestens ? [`Die Kündigungsfrist ist ${frist} Tage: nach dem Vertrag frühestens zum ${anzeigeTag(fruehestens)}. Wily trägt deinen Tag ein, die Frist klärst du mit dem Vermieter.`] : []), ...(noch.length ? [`Nach diesem Tag wohnen dort noch: ${kurz(noch)}. Ihre Aufenthalte ändert Wily nicht.`] : []), "Die Kündigung an den Vermieter schickst du selbst: Wily trägt nur das Ende ein."],

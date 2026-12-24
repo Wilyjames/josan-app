@@ -67,16 +67,16 @@ const HAUS_ART = "(?:unterkunft|pension|hotel|wohnung|ferienwohnung|haus|gasthof
 async function neuLesen(o) {
   const q = await o.lesen.unterkuenfte(); if (!q) return { halt: UK_NICHT }; const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const rest = i > 0 ? txt(o.satz.slice(i + 1)) : "";
   const km = new RegExp(`\\b(?:neue[ns]?\\s+)?(${HAUS_ART})\\s+(.*)$`, "iu").exec(kopf); const roh = km ? txt(` ${km[2]}`.replace(/(?:\s+(?:an|ein|auf|hinzu|neu))+\s*[.!]*$/iu, "").replace(/^\s*(?:namens|mit\s+dem\s+namen)\s+/iu, "").replace(/[„“"»«]/gu, "")) : "";
-  const art = km && /^(?:pension|hotel|gasthof)$/iu.test(km[1]) ? `${km[1][0].toUpperCase()}${km[1].slice(1).toLowerCase()} ` : ""; const name = /^\p{Lu}/u.test(roh) ? `${art}${roh}` : ""; if (!name) return { halt: `Wie heißt die Unterkunft? ${BSP_NEU}` };
+  const art = km && /^(?:pension|hotel|gasthof)$/iu.test(km[1]) ? `${km[1][0].toUpperCase()}${km[1].slice(1).toLowerCase()} ` : ""; const nachher = !roh && i > 0 ? /^\p{Lu}[^,;]*?(?=\s*[,;.]|$)/u.exec(rest) : null, name = nachher ? txt(nachher[0]) : /^\p{Lu}/u.test(roh) ? `${art}${roh}` : ""; if (!name) return { halt: `Wie heißt die Unterkunft? ${BSP_NEU}` };
   if (lebend(q).some((u) => klein(u.name) === klein(name))) return { halt: `${name} gibt es schon. Ändern kannst du sie in der Unterkunft.`, zeilen: [["Name", name]] };
-  const orte = orteIm(o.welt); const d = { name, adresse: "", plaetze: "", kostenMonat: "", baustelle: "" }; const adr = [];
-  for (const t of rest.split(/\s*[,;]\s*/u).map((x) => txt(x).replace(/[.!]+$/u, "")).filter(Boolean)) {
+  const orte = orteIm(o.welt); const d = { name, adresse: "", plaetze: "", kostenMonat: "", baustelle: "" }; const adr = [], offenPreis = [];
+  for (const t of (nachher ? rest.slice(nachher[0].length) : rest).split(/\s*[,;]\s*/u).map((x) => txt(x).replace(/[.!]+$/u, "")).filter(Boolean)) {
     const b = /^(\d{1,3})\s*(?:betten|bett|plätze|platz|schlafplätze)$/iu.exec(t); const e = /^(?:miete\s+)?(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|euro)(?:\s+(?:miete|im\s+monat|monatlich|pro\s+monat))*$/iu.exec(t); const bs = /^(?:für\s+)?(?:die\s+)?baustelle\s+(.+)$/iu.exec(t); const ort = orte.find((x) => klein(x) === klein(bs ? bs[1] : t));
-    if (b) d.plaetze = Number(b[1]); else if (e) d.kostenMonat = Number(e[1].replace(",", ".")); else if (ort) d.baustelle = ort; else if (bs) return { halt: `Die Baustelle „${txt(bs[1])}“ steht nicht im Plan. Schreib sie bitte so wie in der App.`, zeilen: [["Name", name]] }; else adr.push(t);
+    if (b) d.plaetze = Number(b[1]); else if (e) d.kostenMonat = Number(e[1].replace(",", ".")); else if (ort) d.baustelle = ort; else if (bs) return { halt: `Die Baustelle „${txt(bs[1])}“ steht nicht im Plan. Schreib sie bitte so wie in der App.`, zeilen: [["Name", name]] }; else if (/\b(?:pro|je)\s+(?:nacht|bett|person|kopf|woche)\b/iu.test(t)) offenPreis.push(t); else adr.push(t);
   }
   d.adresse = adr.join(", "); const fehlt = [!d.adresse && "Adresse", !d.plaetze && "Betten", !d.baustelle && "Baustelle"].filter(Boolean);
   return { zeilen: [["Name", name], ["Adresse", d.adresse || "nicht genannt"], ["Betten", d.plaetze ? String(d.plaetze) : "nicht genannt"], ["Baustelle", d.baustelle || "nicht genannt"], ...(d.kostenMonat !== "" ? [["Miete im Monat", `${d.kostenMonat.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €`]] : [])],
-    offen: [...(fehlt.length ? [`Nicht genannt: ${fehlt.join(", ")}. Das trägst du in der Unterkunft nach, oder du sagst es gleich dazu. ${BSP_NEU}`] : []), "Vermieter, Vertrag und Kaution trägst du in der Unterkunft ein."],
+    offen: [...(fehlt.length ? [`Nicht genannt: ${fehlt.join(", ")}. Das trägst du in der Unterkunft nach, oder du sagst es gleich dazu. ${BSP_NEU}`] : []), ...(offenPreis.length ? [`Der Preis „${offenPreis.join(", ")}“ wird nicht gespeichert: die App führt die Miete im Monat. Sag zum Beispiel: 1200 Euro im Monat.`] : []), "Vermieter, Vertrag und Kaution trägst du in der Unterkunft ein."],
     schritt: { porte: A5_TUER.NEU, args: { daten: d, ...profil(o) }, text: `Die Unterkunft ${name} anlegen` } };
 }
 

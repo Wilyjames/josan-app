@@ -18,6 +18,10 @@ export function hausEinsetzen(satz, haeuser = []) {
 const r = (id, re, x = {}) => ({ id, re, ...x });
 /** `wenn(t, da)` : was sonst noch im Satz stehen muss ; `nur` : bloß im eigenen Profil, weil das Wort anderswo etwas anderes heißt. */
 const REGELN = [
+  r("pers-f11", /\b(?:handy|telefon|mobil)? ?nummer\b|\b(?:handy|telefon|mobil)nummer\b/, { wenn: (t, da) => da.person, nur: 1, nicht: /\b(?:haus|zimmer|konto|personal|kenn|auftrags?)nummer\b/ }),
+  r("pers-f1", /\bg ?(?:20|25|26|37|39|41)\b|\btauglichkeit\w*/, { wenn: (t, da) => da.person, nur: 1 }),
+  r("plan-f5", /\bruhezeit\w*|\bgenug ruhe\b/, { wenn: (t, da) => da.person, nur: 1 }),
+  r("dok-f3", /\bwer hat\b.*\b(?:geandert|verschoben|eingetragen|geloscht)\b/, { nur: 1, wenn: (t) => /\b(?:abfahrt\w*|treffpunkt\w*|fahrt|fahrten|belegung\w*|unterkunft|auszug|einzug|mitfahrer)\b/.test(t) }),
   r("unt-f18", /\b(?:heizung|dusche|toilette|klo|wasser|strom|herd|schimmel|mangel|schaden|problem\w*|defekt\w*|kaputt\w*|meldung\w*)\b/, { rest: "#mangel", wenn: (t, da) => da.haus && /\b(?:gemeldet|offen\w*|erledigt|schon|bekannt|gibt es|welche\w*|ist)\b/.test(t) }),
   r("unt-f18", /\b(?:wlan|wifi|internet|kuche|kochen|waschmaschine|trockner|fernseher|parkplatz|parkplatze|kuhlschrank|bettwasche|handtucher|ausstattung|ausgestattet)\b/, { rest: "#ausstattung", wenn: (t, da) => da.haus }),
   r("unt-f18", /\bcheck ?in\b|\beinchecken\b|\b(?:ab wann|wie viel uhr|um wie viel uhr|wann)\b.*\brein\b|\banreisezeit\b/, { rest: "#checkin", wenn: (t, da) => da.haus }),

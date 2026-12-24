@@ -11,7 +11,7 @@ const FG = { view: "fahrgemeinschaft" };
 const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
 const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spanne";
 const tageDer = (x) => { if (!x.f.zeit.genannt && /#voll/.test(x.f.text)) return Array.from({ length: 7 }, (_, i) => plusTage(x.heute, i)); if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
-const wort = (x) => (mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
+const wort = (x) => (!x.f.zeit.genannt && /#voll/.test(x.f.text) ? "In den nächsten 7 Tagen" : mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
 /** Derselbe Fahrer, derselbe Tag, dieselbe Baustelle, dieselbe Abfahrt : une seule Fahrt, même si elle est dans les deux registres (MA-2 : 6 pour 3). Une heure vide d'un côté : la même. */
 const wer = (f) => txt(f.fahrerId) || txt(f.fahrerName).toLowerCase(), ort = (f) => txt(f.baustelle || f.zielOrt).toLowerCase();
 const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName) && txt(a.fahrerName).toLowerCase() === txt(b.fahrerName).toLowerCase())) && ort(a) === ort(b) && (!txt(a.abfahrtZeit) || !txt(b.abfahrtZeit) || txt(a.abfahrtZeit) === txt(b.abfahrtZeit));
