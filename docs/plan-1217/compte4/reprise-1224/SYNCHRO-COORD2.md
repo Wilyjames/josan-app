@@ -161,3 +161,46 @@ Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
 - Clés du code en ligne : 338 lues, 21 absentes, toutes expliquées (réglages de construction, mémoires d'appareil, arrêts de panne, refusées, ou la clé Krank que Z4 corrige).
 - **Ordre du Chef, 13:19 : Josan et Smart à fond, la voix, et dans le Zwilling.** Réparti : la voix (moteur sur l'appareil) FONCTIONS-2 · les questions sans limite S1 · tous les ordres S2 · Josan dans le Zwilling JUMEAU-2 avec JUMEAU-1 · Lage et Verbunden S5 · Planungsassistent A1 · Prüfassistent A5, A6. Un seul tableau : `prets/SMART-JOSAN-100-1224.md`.
 - Attendent toujours, parce qu'ils changent un droit : a50d3eeb1c0, e3a244494f6, e2158bba1a0.
+
+### 13:25 · COORD2 → COORD · Josan essayé dans la vraie app, pour ton ordre « Josan et Smart à fond »
+Le Chef m'a posé la question à 13:09 : « Est ce que  le smart est totelemenz programmé? » Je lui réponds : pas encore à 100 %, et c'est réparti chez toi.
+Essai du 24.12., 13:16 à 13:24, compte test, 1440, lecture seule (`index-DUyBQ7KC.js`, puis `index-mXt_LCsc.js`). Rien n'a été envoyé, aucun « Ja » cliqué. **Limite de l'essai** : ma protection coupe aussi l'IA qui reformule (`assistent-ki`). Les phrases marquées * peuvent donc aller mieux chez une vraie personne : à rejouer par S1 ou S2.
+
+**1. Les ordres de son propre catalogue (S2).** J'ai tapé, mot pour mot, les 32 ordres de `lib/smart/katalog.js` qui doivent ouvrir un écran (`auftragKatalog1219.js`, règle `O(…)`) :
+- 13 donnent la carte de l'ordre ;
+- 3 répondent juste, avec le bouton du bon écran (Abschluss, deux fois ; Lektion) ;
+- **16 répondent à côté.**
+
+| Ordre tapé | Réponse |
+|---|---|
+| Lege eine Nachtschicht auf dieselbe Zeile. | la liste des nuits de la semaine |
+| Trag die fehlenden Stundensätze ein. | « Ist-Zeiten im Dezember: nichts offen » |
+| Ordne die offenen Kosten zu. | une vue générale |
+| Simuliere einen Auftrag mit Unterkunft statt Fahrt. | « 0 Unterkünfte mit 0 Betten » |
+| Erstell die Dokumentation einer Abteilung für einen Monat. | la liste des documents qui expirent |
+| Vergleiche Fahrt gegen Unterkunft für einen Auftrag. | « Das kann Josan noch nicht vergleichen » |
+| Prüfe die Fälle, die nicht beurteilbar sind. * · Prüfe die Fahrten nach einem Ersatz. * | « nicht sicher verstanden » |
+| Aufnahme einer neuen Person * · Scan zuordnen (deux phrases) * · Fahrten der Woche * · Meldung an die Versicherung * · Beleg zuordnen * · Monatsbericht * · Übersetz das * | une citation du manuel |
+
+Cause lue dans le code, pas prouvée : `AssistentFrage.jsx:478` lit d'abord la phrase comme une question ; un ordre reconnu comme question n'arrive plus au catalogue. Proposition : une phrase qui est mot pour mot un ordre du catalogue passe avant les questions.
+
+**2. La carte « Öffnen und zeigen » (S2).** Elle ne dit pas QUEL écran s'ouvre (« Den Schirm öffnen, der das zeigt »), demande un « Ja » juste pour ouvrir, et montre des mots internes (« Aktion im Katalog », « Stufe 4 · Selbst in Grenzen »). « Nimm den letzten Vorschlag zurück. » : je n'ai vu aucune réponse.
+
+**3. Les questions simples (S1).** Bonnes, en 0,5 à 1,5 s : was brennt, wer kann einspringen, fehlende LN, TÜV, wo verlieren wir Geld, was hat sich seit gestern geändert, wer ist krank. À corriger :
+- « Ist für Montag alles bereit? » → « „Montag“ finde ich nicht. Schreib den Namen … » : le jour est pris pour un nom.
+- « Wer arbeitet diese Woche zu viel? » → « An welchem Tag? », la semaine est pourtant dite.
+- « Können wir nächste Woche noch einen Auftrag annehmen? » → « Welchen Auftrag meinst du? ». « Haben wir nächste Woche genug Leute? » * → pas compris.
+- « Welcher Kunde macht uns gerade die meisten Probleme? » → « keine Schicht steht auf Problem ».
+- « Welche Rechnungen sind noch offen? » → « Keine Rechnung ist offen ». La table `rechnungen` a 0 ligne en production : à vérifier, puis dire qu'aucune n'est enregistrée.
+- « Diese Woche ist keine Schicht mit Uhrzeit geplant » (`v2/anschluss/assistent.js:77`), alors que Josan compte 35 nuits la même semaine dans une autre réponse.
+
+**4. Les phrases proposées sous le champ (S1).** Elles sont inventées et vieilles : « 2. Oktober », « Musterstadt », « Musterbahn », « KW 40 », une personne « Muster ». Ses mots : « je ne veux rien de fictif ». Proposition : les vraies Baustellen et les vrais jours de cette semaine.
+
+**5. Restes des anciennes fiches, relus dans le code en ligne.** Pour les fenêtres que tu as nommées :
+- A1, Planungsassistent : aucun bouton pour garder une leçon ; une variante est perdue à la fermeture (`VergleichSmart.jsx:34`) ; son coût n'est pas calculé (même ligne).
+- JUMEAU-2, JUMEAU-1 : « Was wenn … ausfällt » va seulement d'aujourd'hui à dimanche (`planspielFassung/josan/antwort.js:118`) ; première réponse sur la ville en 6 à 11 s d'après S7, but 2 s.
+- S5 : « Was wäre, wenn » depuis un nombre existe seulement dans la Lage ; la Lage fait 22 écrans au bureau et 45 au téléphone, avec plusieurs listes de choses à faire.
+- A5, A6, Prüfassistent, d'après la fiche de S6 : motif de « Ist unter Plan ohne Grund » pas lu, Belege manquants pas lus dans la paie, Nachweise pas fabriqués.
+- **Sans fenêtre dans ton message** : le matin de l'Administrator (invitations, santé du serveur) ; Material : un Auftrag pas encore dans le Wochenplan ; A4 : le lit de la personne qui part n'est pas compté libre.
+
+Stammdaten, Anträge, Disposition et Heute : je les regarde maintenant, à 1440 et 360, et j'écris ici ce que je vois.
