@@ -51,7 +51,7 @@ function lage(x) {
 const PUNKT_ZIEL = { bestaetigt: MONAT, ist: AUTO, ln: { view: "ln" }, klaerung: LOHNZ, konstat: AUTO };
 const OHNE_GELD = "Beträge prüft nur der Prüfassistent im Lohn-Monat. Tankbelege und Kosten-Vorschläge zähle ich hier nicht mit.";
 /** Der Prüfpunkt « Stundensatz » des Bildschirms, für wen die Beträge gelesen werden dürfen (Quelle lohnGeld ; sonst null). Nur derselbe Monat zählt. Ungelesen : die Antwort sagt es. */
-const satzPunkt = (x, L) => { const g = x.q.lohnGeld; return g && g.mk === L.mk && g.jetzt ? g.jetzt.zeilen.reduce((n, z) => n + z.ohneSatz, 0) : null; };
+const satzPunkt = (x, L, wer = () => true) => { const g = x.q.lohnGeld; return g && g.mk === L.mk && g.jetzt ? g.jetzt.zeilen.filter(wer).reduce((n, z) => n + z.ohneSatz, 0) : null; };
 const satzText = (n) => `${zahlWort(n, "Schicht hat", "Schichten haben")} keinen Stundensatz`;
 const grenzeGeld = (n) => (n == null ? `Ob Stundensätze fehlen, ist hier nicht geprüft. ${OHNE_GELD}` : OHNE_GELD);
 const leer = (L) => satz(`${L.wort}: Im geladenen Plan steht keine Schicht. Ob der Monat fertig ist, kann ich so nicht sagen.`, [], { ziel: MONAT });
@@ -77,15 +77,16 @@ export const LOHN = {
     titel: "Monatsabschluss", quelle: "Lohn-Monat (Prüfpunkte vor dem Abschluss)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["lohnGeld"],
     leser(x) {
       const L = lage(x);
-      if (L.zu) return satz(`${L.wort} ist schon geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
+      const gefragt = /^geschlossen\b/.test(x.f.text);   // « Ist der November geschlossen? » : d'abord oui ou non
+      if (L.zu) return satz(`${gefragt ? "Ja, " : ""}${L.wort} ist ${gefragt ? "" : "schon "}geschlossen${datum(L.am) ? `, seit ${datum(L.am)}` : ""}.`, [], { ziel: MONAT });
       if (!L.im.length) return leer(L);
       const ohne = satzPunkt(x, L), auf = [...(ohne ? [{ id: "satz", ohne }] : []), ...L.punkte.filter((p) => p.offen)], frueh = L.laeuft ? `Der Monat läuft noch, der Abschluss geht ab ${datum(abschliessbarAb(L.mk))}.` : "";
-      return satz(`${L.wort}: ${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : "Der Monat ist noch offen. Kein geprüfter Punkt hält den Abschluss auf."}`,
+      return satz(`${gefragt ? `Nein, ${L.wort} ist noch offen. ` : `${L.wort}: `}${auf.length ? `${zahlWort(auf.length, "Punkt hält", "Punkte halten")} den Abschluss auf.` : L.laeuft ? frueh : `${gefragt ? "" : "Der Monat ist noch offen. "}Kein geprüfter Punkt hält den Abschluss auf.`}`,
         [...auf.map((p) => ({ text: p.ohne ? satzText(p.ohne) : punktWort(p, L), ziel: PUNKT_ZIEL[p.id] || MONAT })), ...(auf.length && frueh ? [{ text: frueh, ziel: MONAT }] : [])], { ziel: MONAT, grenze: grenzeGeld(ohne) });
     },
   },
   "lohn-f3": {
-    titel: "Abrechnung einer Person", quelle: "Lohn (Klärungen, Bestätigungen, Ist-Zeiten), Verwaltung (Nachweise)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["verwaltung"],
+    titel: "Abrechnung einer Person", quelle: "Lohn (Klärungen, Bestätigungen, Ist-Zeiten), Verwaltung (Nachweise)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["verwaltung", "lohnGeld"],
     leser(x) {
       const L = lage(x), v = x.q.verwaltung, mein = (l, n = (e) => e.name, id = (e) => e.maId) => l.filter((e) => istPerson(x, n(e), id(e)));
       if (!x.f.person) {
@@ -97,7 +98,8 @@ export const LOHN = {
       const typen = v ? liste(v.dokumentTypen).map((t) => (istMedizinisch(t.kategorie) ? { ...t, name: "ein weiterer Nachweis" } : t)) : [];
       const sperren = v ? einmal(mein(lohnSperrenBaustelle({ einsaetze: im.map((e) => ({ ...e, datum: isoDay(e.date) })), sd: x.sd, maDokumente: v.maDokumente, dokumentTypen: typen, jetzt: x.jetzt }), (e) => e.name, () => "").flatMap((e) => e.gruende).map((g) => (g.includes("ein weiterer Nachweis") ? "ein weiterer Nachweis" : g))) : [];
       if (!im.length && !kl.length) return satz(`${x.f.person} hat im ${L.wort} keine Schicht im geladenen Plan.`, [], { ziel: LOHNZ });
-      const zeilen = [...kl.map((f) => ({ text: `Lohn-Klärung${f.nummer ? ` ${f.nummer}` : ""} ist offen`, ziel: LOHNZ })), ...un.map((e) => ({ text: `Schicht nicht bestätigt: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: MONAT })),
+      const ohne = satzPunkt(x, L, (z) => istPerson(x, z.name, z.maId));
+      const zeilen = [...(ohne ? [{ text: satzText(ohne), ziel: MONAT }] : []), ...kl.map((f) => ({ text: `Lohn-Klärung${f.nummer ? ` ${f.nummer}` : ""} ist offen`, ziel: LOHNZ })), ...un.map((e) => ({ text: `Schicht nicht bestätigt: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: MONAT })),
         ...ist.map((e) => ({ text: `Ist-Zeit nicht entschieden: ${tagWort(isoDay(e.date))}, ${e.baustelle}`, ziel: AUTO })), ...sperren.map((g) => ({ text: `Es fehlt: ${g}`, ziel: { view: "dokumente" } }))];
       return satz(zeilen.length ? `${x.f.person}, ${L.wort}: ${zahlWort(zeilen.length, "Punkt ist", "Punkte sind")} noch offen.` : `${x.f.person}, ${L.wort}: Es ist nichts offen.`, zeilen, { ziel: LOHNZ, grenze: `${v ? "" : "Die Nachweise der Person konnte ich nicht lesen. "}Beträge prüft nur der Prüfassistent im Lohn-Monat.` });
     },
@@ -170,6 +172,10 @@ export const LOHN = {
   "lohn-f10": {   // le dépôt dit quand le fichier est parti ; ce qui a bougé depuis se lit sur l'heure des Ist-Zeiten et de la clôture. Aucun montant.
     titel: "DATEV-Datei des Monats", quelle: "Abgelegte Lohn-Dateien, Lohn-Monat und Ist-Zeiten", ansicht: "lohnmonat", braucht: ["plan", "stammdaten", ...PRUEF, "lohnExporte"],
     leser(x) {
+      if (x.f.zuletzt && !x.f.zeit.genannt) {   // « Wann wurde sie zuletzt erstellt? » : tous les mois, la plus récente d'abord
+        const l = x.q.lohnExporte.filter((e) => e.typ === "DATEV" && txt(e.ts)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), was = (e) => `${monatWort(e.monat)}, ${e.kanal === "buero" ? "Büro" : "Baustelle"}`;
+        return satz(l.length ? `Die letzte DATEV-Datei ist vom ${zeitpunkt(l[0].ts)} (${was(l[0])}).` : "Es ist keine DATEV-Datei abgelegt.", l.slice(1, 6).map((e) => ({ text: `Davor: ${zeitpunkt(e.ts)} (${was(e)})`, ziel: MONAT })), { ziel: MONAT, grenze: "Eine Datei, die ohne Ablage heruntergeladen wurde, sehe ich hier nicht." });
+      }
       const L = lage(x), da = x.q.lohnExporte.filter((e) => e.typ === "DATEV" && e.monat === L.mk), je = new Set(L.im.map((e) => e.id));
       const grenze = "Geprüft sind Ist-Zeiten und Abschluss der Baustelle. Ob sich ein Satz, ein Abzug oder ein Betrag geändert hat, prüfe ich nicht.";
       if (!da.length) return satz(`${L.wort}: Es ist keine DATEV-Datei abgelegt.`, L.zu ? [{ text: "Der Monat ist schon geschlossen", ziel: MONAT }] : [], { ziel: MONAT, grenze: "Eine Datei, die ohne Ablage heruntergeladen wurde, sehe ich hier nicht." });

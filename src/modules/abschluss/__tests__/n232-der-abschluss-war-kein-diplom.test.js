@@ -60,7 +60,8 @@ function sansCommentaires(rel) {
 /** Les litteraux passes a tt("...") dans un fichier d ecran. */
 function clesEcran(rel) {
   const src = sansCommentaires(rel);
-  return [...new Set([...src.matchAll(/tt\("([^"]*)"\)/g)].map((m) => m[1]))];
+  // 24.12. : tt(cond ? "a" : "b") demande aussi ses deux phrases (après un Nachtrag compensé, l'écran dit l'autre)
+  return [...new Set([...src.matchAll(/tt\((?:[^"?]*\? *"([^"]*)" *: *)?"([^"]*)"\)/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean))];
 }
 
 const ECRAN_MOIS = join("modules", "abschluss", "components", "MonatsAbschluss.jsx");

@@ -82,7 +82,7 @@ export const firmenSeaue = (q) => durchziehen(firmenSeaueSchritte(q)); function*
   for (const name of namen) {
     const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
     if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue; yield;
-    const fichen = firmenFichenGleichName(sd, st);   // lohn:gruppe_maid_1122 (M3.w12) : AUS / nom non partagé → null, le chemin d'aujourd'hui
+    const fichen = firmenFichenGleichName(sd, st, antraegeJe.get(namensSchluessel(st.ma.name)));   // lohn:gruppe_maid_1122 (M3.w12) : AUS / nom non partagé → null, le chemin d'aujourd'hui
     if (fichen) { for (const f of fichen) { if (gesehen.has(f.ma.id) || istBuero(f.ma)) continue; gesehen.add(f.ma.id);
       const q = firmenQuellenDerFiche({ ma: f.ma, antraege: antraegeJe.get(namensSchluessel(f.ma.name)) || [], einsaetze: einsaetzeJe.get(namensSchluessel(f.ma.name)) || [], sdVoll: sd || {} });
       for (const monat of monate) { const kats = kategorienAusDaten({ monat, ma: f.ma, antraege: q.antraege, schulungen, feiertage, einsaetze: q.einsaetze, sd: f.sd, ist, befund }).filter((k) => drin(k.datum)); if (kats.length) kategorien += geldLinie(kategorienLohn(f.sd, f.ma, kats).betrag); } }

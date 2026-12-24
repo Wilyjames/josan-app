@@ -14,7 +14,7 @@
 //  mois clos (leçon de S050 — « le bouton peut se cacher, le magasin doit
 //  refuser »). Le sortir en composant évite la sixième copie du même bloc.
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState } from "react";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { kfWort } from "../kfWort.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 
@@ -32,7 +32,7 @@ export default function RevisionKnopf({
     setBusy(true);
     try {
       await tun(clean(grund));
-      toast && toast(zeichen + " " + (erfolg || tt("Erledigt")));
+      toast && toast(kfWort(zeichen + " " + (erfolg || tt("Erledigt"))));
       setOffen(false); setGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);

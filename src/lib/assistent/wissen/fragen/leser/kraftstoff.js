@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : KRAFTSTOFF (fuel-f1 … fuel-f7). Les calculs sont ceux du Leitstand (belegFehlt, rueckzahlungsFaelle, kraftstoffProBaustelle, plausibilitaet).
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
-import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, rueckzahlungsFaelle, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js";
+import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js"; import { faelleHeute } from "../../../../../modules/kraftstoff/teilRueckforderung1224.js"; import { nichtDurchgefuehrtAn, nichtDurchgefuehrtLeser } from "../../../../../modules/kraftstoff/nichtDurchgefuehrt1224.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
@@ -35,17 +35,17 @@ export const KRAFTSTOFF = {
     titel: "Wer schuldet noch etwas", quelle: "Kraftstoff (Belege, Rückzahlungen, Abweichungen)", braucht: ["plan", "kraftstoff"],
     leser(x) {
       const K = x.q.kraftstoff, { l, wo } = auswahl(x), drin = new Set(l.map((a) => a.id)), je = new Map(l.map((a) => [a.id, a]));
-      const durch = ({ tag: w, bi, d, pi, name }) => { const r = ((K.durchfuehrung || {})[`${w}_${name}`] || {}).schichten; return !!(r && r[`b${bi}:t${d}:p${pi}`] && r[`b${bi}:t${d}:p${pi}`].status === "nicht_durchgefuehrt"); };
+      const durch = nichtDurchgefuehrtLeser(K.durchfuehrung), ungelesen = nichtDurchgefuehrtAn() && !K.durchfuehrung;   // une lecture tombée se dit, elle ne vaut pas « durchgeführt »
       const belege = l.filter((a) => belegFehlt(a, x.jetzt));
-      const neu = rueckzahlungsFaelle({ anfragen: l, weeks: x.weeks, rueckzahlungen: K.rueckzahlungen, durchfuehrungNicht: durch });
+      const neu = faelleHeute({ anfragen: l, weeks: x.weeks, rueckzahlungen: K.rueckzahlungen, durchfuehrungNicht: durch });
       const posten = [
         ...belege.map((a) => ({ a, was: `Tankbeleg${seit(x, a)}`, geld: false })),
         ...K.rueckzahlungen.filter((r) => r.status === "offen" && drin.has(r.anfrageId)).map((r) => ({ a: je.get(r.anfrageId), was: "Rückzahlung ist gefordert und offen", geld: true })),
         ...neu.map((f) => ({ a: f.anfrage, was: `Rückzahlung zu prüfen, ${txt(f.grundLabel).replaceAll(" — ", ", ") || "die Schicht fand nicht statt"}`, geld: null })),
         ...K.belegdifferenzen.filter((d) => d.status === "offen" && drin.has(d.anfrageId)).map((d) => ({ a: je.get(d.anfrageId), was: "Differenz zwischen Auszahlung und Beleg", geld: true })),
       ];
-      const n = (g) => einmal(posten.filter((p) => p.geld === g).map((p) => wer(x, p.a))).length, grenze = "Beträge und Konten einer Person zeige ich hier nicht. Sie stehen im Modul Kraftstoff.";
-      if (!posten.length) return satz(`${wo}${x.f.person ? `${x.f.person} schuldet` : "Niemand schuldet"} ${x.f.person ? "keinen Beleg und keinen Betrag" : "einen Beleg oder einen Betrag"}.`, [], { ziel: FUEL });
+      const n = (g) => einmal(posten.filter((p) => p.geld === g).map((p) => wer(x, p.a))).length, grenze = `${ungelesen ? "Die Durchführung ist nicht gelesen: Rückzahlungen für nicht durchgeführte Schichten können fehlen. " : ""}Beträge und Konten einer Person zeige ich hier nicht. Sie stehen im Modul Kraftstoff.`;
+      if (!posten.length) return ungelesen ? satz(`${wo}Kein offener Beleg und kein offener Betrag gefunden, aber die Durchführung ist nicht gelesen.`, [], { ziel: FUEL, grenze }) : satz(`${wo}${x.f.person ? `${x.f.person} schuldet` : "Niemand schuldet"} ${x.f.person ? "keinen Beleg und keinen Betrag" : "einen Beleg oder einen Betrag"}.`, [], { ziel: FUEL });
       return satz(`${wo}${n(false) ? zahlWort(n(false), "Person schuldet", "Personen schulden") : "Niemand schuldet"} einen Beleg, ${n(true) ? zahlWort(n(true), "Person", "Personen") : "niemand"} einen Betrag${n(null) ? `. Bei ${zahlWort(n(null), "Person", "Personen")} ist eine Rückzahlung zu prüfen` : ""}.`,
         posten.map((p) => ({ text: `${wer(x, p.a)}: ${p.was}${wofuer(p.a) ? ` (${wofuer(p.a)})` : ""}`, ziel: FUEL })), { ziel: FUEL, grenze });
     },

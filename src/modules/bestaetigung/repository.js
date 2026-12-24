@@ -36,11 +36,11 @@ import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErled
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
 import { eigeneSchichtenVon } from "./logic.js";   // I157d (19.12) : ma:sicht_nur_ich_1219, AUS = rien
-import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js"; import { gehoertPerson } from "./rueckMaId.js"; import { nachMaIdAn } from "./abwesendNachMaId1224.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
+import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js"; import { nachMaIdAn } from "./abwesendNachMaId1224.js"; import { gehoertPerson } from "./rueckMaId.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { gehalteneAntwortSpuren } from "./gehaltenerVerlauf.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
-import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js"; import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
+import { ficheSchluessel, ficheNameVon, ficheFelder } from "./zellnameFiche.js"; import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitGrundFuer, abwesenheitStatusFuer, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js"; import { krankTagAn, krankTagBeantwortet } from "../../lib/krankTagAntwort1224.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
@@ -1002,7 +1002,10 @@ const _rueckRepositoryRoh = {
     try { abschluss = await sGet("state:monatsabschluss", {}); } catch { abschluss = null; }
     const geschlossen = (monat) => !abschluss || typeof abschluss !== "object"
       || ((abschluss[monat] || {}).status === "geschlossen");
-    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen });
+    // lohn:krank_tag_antwort_1224 : une Schicht qui porte la réponse « a travaillé » ou « parti malade » n'est plus un conflit ; la rendre « noch unsicher » lui ôterait ses heures. Réponses pas lues : rien n'est touché.
+    let beantwortet = null;
+    if (krankTagAn()) try { beantwortet = krankTagBeantwortet(await sGet("state:durchfuehrung", {}), week.tag); } catch { return { faelle: [], notifs: [] }; }
+    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, { geschlossen, beantwortet });
     if (!konflikte.length) return { faelle: [], notifs: [] };
     // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
     // après clôture peut légitimement re-remonter).

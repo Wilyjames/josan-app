@@ -43,9 +43,9 @@ describe("LN : ein Nachweis, der sich nicht öffnen lässt, ist nicht gelesen", 
     const b = VUE.slice(VUE.indexOf("const oeffnen = async (e, d) => {"), VUE.indexOf("const ungelesen ="));
     expect(b.indexOf("await ansicht.oeffnen(")).toBeLessThan(b.indexOf("geoeffnet.current.add(")); expect(b).toContain("if (da) { geoeffnet.current.add(");
   });
-  it("beide Tore : annehmen verlangt gelesen, ablehnen geht auch mit unlesbarer Datei", () => {
+  it("beide Tore : 24.12.2026 (ordre du Chef), kein Tor verlangt mehr eine geöffnete Datei", () => {
     const tor = (n) => { const a = VUE.indexOf(`const ${n} = async (e) => {`); return VUE.slice(a, a + 160); };
-    expect(tor("akzeptieren")).toContain("if (mussOeffnen(e)) return"); expect(tor("ablehnenSenden")).toContain("if (mussOeffnen(e) && !nichtLesbar(e)) return");
+    for (const n of ["akzeptieren", "ablehnenSenden"]) expect(tor(n)).not.toMatch(/mussOeffnen|öffnen"/);
     expect(typeof eintragKarte).toBe("function");
   });
 });

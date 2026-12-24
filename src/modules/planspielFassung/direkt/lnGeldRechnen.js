@@ -1,6 +1,7 @@
 // PLANSPIEL-FASSUNG, DIRECT · K2 (23.12.2026) — de la Stunde au Leistungsnachweis à la Rechnung, Schicht par Schicht. PUR.
 // Aucune règle neuve : l'état du Nachweis vient de `lnManagementListe` (l'écran LN), la Rechnung de `rechnungAbgleich` (l'écran Rechnung),
 // le paiement de `rechnungKreis1213`. Une source non lue = null, « nicht gelesen », jamais 0. Aucun montant, aucun nom, rien de la paie.
+import { schichtBestaetigt } from '../../../lib/abwesendGedeckt1224.js'
 import { lnManagementListe } from '../../ln/management.js'
 import { lnVorhanden } from '../../ln/logic.js'
 import { rechnungAbgleich } from '../../ln/rechnung.js'
@@ -40,7 +41,7 @@ export function lnGeldWoche(woche, { lnState = null, stamm = null, dokumente = n
   const std = new Map(), an = einFensterAn(), jetzt = `${heute} ${uhr}`
   const noch = (d, von, bis) => { if (!an) return false; const e = endeText(d, von, bis); return e == null ? d >= heute : e > jetzt }
   for (const e of weekEinsaetze(woche)) {
-    const h = (Number(e.net) || 0) / 60; if (h <= 0 || istKeinName(e.name) || !geplanteSchicht(e) || e.unbestaetigt) continue
+    const h = (Number(e.net) || 0) / 60; if (h <= 0 || istKeinName(e.name) || !schichtBestaetigt(e, geplanteSchicht(e))) continue
     const k = `${e.block}-${e.tag}`, d = isoDay(dayDate(woche.monday, e.tag)), s = std.get(k) || { alle: 0, vorbei: 0 }
     s.alle += h; if (d <= heute && !noch(d, e.von, e.bis)) s.vorbei += h; std.set(k, s)
   }

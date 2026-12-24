@@ -220,6 +220,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         fname: (rec && rec.fname) || "",
         lnId: (rec && rec.lnId) || null,
         lnStatus, planX, reFlag,
+        durchBox: boxNeuer ? boxRec : null,   // 24.12.2026 : ce jour est accepté par la carte entière (« Akzeptieren » du Zeitraum) — la décision est prise
         motiv: rec && rec.st === "abgelehnt" ? (rec.motiv || "") : "",
         note: (rec && rec.note) || "",
         grundId: (rec && rec.grundId) || "",
@@ -292,14 +293,11 @@ export function dateienVonEintrag(e) {
   return (e && e.fileId) ? [{ fileId: e.fileId, fname: e.fname || "" }] : [];
 }
 
-/** Ce qui reste à ouvrir avant de pouvoir décider. `gelesen` = Set de fileId. */
+/** Les fichiers pas encore ouverts : une information, plus un verrou (24.12.2026, ordre du Chef). `gelesen` = Set de fileId. */
 export function ungeleseneDateien(e, gelesen) {
   const g = gelesen && typeof gelesen.has === "function" ? gelesen : new Set();
   return dateienVonEintrag(e).filter((d) => d && d.fileId && !g.has(d.fileId));
 }
-
-/** La porte : décider exige d'avoir ouvert TOUT ce qui a été déposé. */
-export const entscheidungGesperrt = (e, gelesen) => ungeleseneDateien(e, gelesen).length > 0;
 
 export function sakraZiele(e) {
   const fns = (e && e.teamFns) || [];

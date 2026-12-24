@@ -21,7 +21,7 @@ let V;
 beforeAll(() => {
   const { tage } = erzeugeKontrollen();
   V = Object.values(tage).flat().find((g) => g.tor === "kraftstoffRepository.erinnern" && /\|veraltet\|/.test(g.id));
-});
+}, 60_000);   // 24.12. : 5 s seul, plus de 20 s sur une machine chargée
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true);
   await sSet(FUELREQ_KEY, {

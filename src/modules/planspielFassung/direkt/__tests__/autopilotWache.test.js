@@ -158,7 +158,7 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
     aus = true; const b = await lauf(1, a.K); expect(b.z).toBe('fehler'); expect(b.l.fehlt.length).toBeGreaterThan(0); w = lesungAn(w, b.l, T0 + M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + M).ok).toBe(false)
     const c = await lauf(7, b.K); expect(c.z).toBe('fehler'); expect(c.K.werte.has('PLAN')).toBe(false); expect(c.l.fehlt).toContain('Schichten'); w = lesungAn(w, c.l, T0 + 7 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 7 * M).ok).toBe(false)
     aus = false; const d = await lauf(8, c.K); expect(d.l.fehlt).toEqual([]); w = lesungAn(w, d.l, T0 + 8 * M).w; expect(w.laeuft).toBe(false); expect(freigeben(w, mensch, T0 + 8 * M).ok).toBe(true)
-  })
+  }, 60_000)   // 24.12. : 11 s seul, plus de 20 s sur une machine chargée
   it('eine gefallene Tabelle hinter etwas, das ein Bauer nur „gern“ nimmt: Die Seite kommt, der Autopilot bleibt angehalten, bis sie wirklich gelesen ist', async () => {
     let aus = false; const hol = async (K) => { const r = await K.sb.rest.fetch('https://x.supabase.co/rest/v1/schichten?select=*', { method: 'GET' }); return r }, sb = { rest: { fetch: async () => (aus ? new Response('{"message":"weg"}', { status: 503 }) : new Response('[1]')) } }
     for (const wirft of [false, true]) for (const erst of [false, true]) {

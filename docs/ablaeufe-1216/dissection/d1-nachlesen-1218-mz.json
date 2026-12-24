@@ -323,7 +323,7 @@
    ]
   },
   "src/modules/abwesenheit/logic.js": {
-   "lignes": 802,
+   "lignes": 805,
    "tranches": [
     [
      1,
@@ -357,8 +357,8 @@
     ],
     [
      651,
-     802,
-     "Types qui occupent des jours (urlaub, krank), statuts en vigueur/ouverts, abwesenheitUnentschieden ; abwesenheitUeberschneidung (même typ, maId sous zfMineurs sinon clé de nom, archivées ignorées, en vigueur prioritaire) ; textes du refus et période ; abwesenheitDatumFehler (forme du jour, bis avant von) ; réexports de regeln.js. Pur."
+     805,
+     "Types qui occupent des jours (urlaub, krank), statuts en vigueur/ouverts, abwesenheitUnentschieden ; abwesenheitUeberschneidung (même typ, maId sous zfMineurs sinon clé de nom, archivées ignorées, en vigueur prioritaire) ; textes du refus et période ; abwesenheitDatumFehler (forme du jour, bis avant von) ; réexports de regeln.js. Pur. 24.12 (Z5) : la liste compte les jours dans l'unité du compte (maFuerListe) et porte maId ; deux absences se comparent au maId quand il est connu des deux côtés, sinon au nom ; artAmTag, l'absence lue ce jour-là. Pur."
     ]
    ]
   },
@@ -403,7 +403,7 @@
    ]
   },
   "src/modules/abwesenheit/repository.js": {
-   "lignes": 484,
+   "lignes": 485,
    "tranches": [
     [
      1,
@@ -427,18 +427,18 @@
     ],
     [
      385,
-     484,
-     "T06 : aenderungSchreiben (ligne relue identique : statut, dates, aenderung), aenderungBeantragen (clé, nom = demandeur — par nom seulement, pas de garde maId comme w12c : homonyme possible, constat), aenderungEntscheiden (refus motivé, acceptation rejugée aux jours passés, storno ou nouvelles dates, Wirkung de solde, traces) ; abwesenheitAenderungTor avec la même garde."
+     485,
+     "T06 : aenderungSchreiben (ligne relue identique : statut, dates, aenderung), aenderungBeantragen (clé, nom = demandeur — par nom seulement, pas de garde maId comme w12c : homonyme possible, constat), aenderungEntscheiden (refus motivé, acceptation rejugée aux jours passés, storno ou nouvelles dates, Wirkung de solde, traces) ; abwesenheitAenderungTor avec la même garde. 24.12 (Z5) : maId dans la garde des jours déjà posés, et ausDurchfuehrungErledigen ne prend jamais la Krankmeldung d'un homonyme."
     ]
    ]
   },
   "src/modules/abwesenheit/resturlaub.js": {
-   "lignes": 43,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     43,
-     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     45,
+     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : le reste et le droit de l'année montrée, comme la Verwaltung (urlaubMaKonto, urlaubAnspruchAnzeige). Lecture seule."
     ]
    ]
   },
@@ -483,7 +483,7 @@
    ]
   },
   "src/modules/abwesenheit/urlaubGenehmigung.js": {
-   "lignes": 130,
+   "lignes": 141,
    "tranches": [
     [
      1,
@@ -492,8 +492,8 @@
     ],
     [
      85,
-     130,
-     "P103 (clé abwesenheit:auswirkungen_urlaub, AUS = texte d'avant au bit près) : les conséquences d'abord ; stornoDetails ; urlaubKontoZiel (urlaubverw sinon abwesenheiten sinon rien, selon les vues du rôle). Pur."
+     141,
+     "P103 (clé abwesenheit:auswirkungen_urlaub, AUS = texte d'avant au bit près) : les conséquences d'abord ; stornoDetails ; urlaubKontoZiel (urlaubverw sinon abwesenheiten sinon rien, selon les vues du rôle). Pur. 24.12 (Z5) : l'aperçu de l'accord compte dans l'unité du compte et, en janvier, montre le reste de la nouvelle année ; nachBuchung = le compte tel que urlaubVerbuchen l'écrira. Pur, rien n'est écrit."
     ]
    ]
   },
@@ -593,7 +593,7 @@
    ]
   },
   "src/modules/bestaetigung/repository.js": {
-   "lignes": 1173,
+   "lignes": 1176,
    "tranches": [
     [
      1,
@@ -637,8 +637,8 @@
     ],
     [
      1113,
-     1173,
-     "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement."
+     1176,
+     "seedeDemoBestaetigung : semaine de démonstration (noms inventés, retours WhatsApp et téléphone fictifs) écrite par sSet sans attendre — démo seulement. 24.12 (Z5) : sous lohn:krank_tag_antwort_1224, les réponses du jour Krank sont lues dans state:durchfuehrung avant de rendre une Schicht « noch unsicher » ; lecture tombée : rien n'est touché. Aucune écriture neuve."
     ]
    ]
   },
@@ -658,12 +658,12 @@
    ]
   },
   "src/modules/bestaetigung/rueckMaId.js": {
-   "lignes": 34,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     34,
-     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur."
+     45,
+     "n°149 sous ma:homonym_kein_namensrueckfall (AUS) : clé de groupe id:<maId> de la cellule, fiche par maId sinon maByName (lib/lohn.js — appel seulement, paie : B). Pur. 24.12 (Z5) : gehoertPerson(x, { name, maId }) : sous la clé, deux numéros décident ; un numéro manquant ou clé éteinte : le nom, comme avant. Pur. 24.12 (Z5) : werZeile(z) : { name, maId } quand la ligne porte un numéro, sinon le nom."
     ]
    ]
   },
