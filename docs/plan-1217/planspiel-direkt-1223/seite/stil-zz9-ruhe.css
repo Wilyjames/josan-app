@@ -23,15 +23,7 @@ html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a
 html.ruhe #rahmen>#motoren button:not([aria-current]):is(:hover,:focus-visible)>:is(.mvz,.mvt){display:block}
 /* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
 @media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:not([aria-current]):is(:hover,:focus-visible)) #toast{translate:0 88px}}
-/* 2 · Die Namen auf der Stadt : dein Platz, der Weg des Falls und was hängt behalten ihren Namen ; die anderen Orte sind leuchtende Punkte, der Name kommt beim Zeigen und beim Fokus. Die Bahnhöfe behalten ihre Nummer. */
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible) .n{display:none}
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
-html.ruhe #schilder .s.neb:hover,html.ruhe #schilder .s.neb:focus-visible{z-index:40}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible) .n{display:none}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
-html.ruhe #schilder .s.ruhe-pt:hover,html.ruhe #schilder .s.ruhe-pt:focus-visible{z-index:40}
+/* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
 html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
 html.ruhe #legL{display:none}

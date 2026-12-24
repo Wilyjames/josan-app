@@ -5,7 +5,7 @@ const ZF = { x: C.rot, w: C.gelb, ok: C.mint, s: C.soft }, mini = (d, t) => `<bu
 /* Regelkreis eines Profils: Soll, Ist, Abweichung, Stellgröße */
 const rkBlock = (pr, cl = 'eng') => pr && pr.rk && pr.rk.s.length ? teil(`<div class="split"><h3>Ziel und Maßnahmen: ${PN[S.profil]}</h3>${mini('regelkreis', 'Ansehen')}</div><div class="rk4">${pr.rk.s.map(q => `<button data-do="regelkreis" class="${q[3] === 'spaet' ? 'sp' : ''}"><small>${q[0]}</small><b>${String(q[1]).replace(/ F(all|älle)(?= |$)/, '')}</b></button>`).join('')}</div><p class="kleinp">${pr.rk.satz}</p>`, cl) : '';
 /* Eine Zeile der Liste: Zeichen, Titel, darunter wann oder wer ; antippen öffnet den Fall */
-const fallZeile = f => { const c = f.z === 'x' ? C.rot : C.gelb, k = KLAR.karte(f), g = KLAR.gruppe(f); return `<button class="zeile folge" data-do="fallId:${f.id}" style="--t:${c}">${sym(icV(oid(f.ort)), c)}<strong>${KLAR.titel(f)}<small>${g < 2 ? k[1] : `${f.wer}, ${KLAR.frist(f).t}`}</small></strong><span class="st">${ico('next')}</span></button>`; };
+const fallZeile = f => { const c = f.z === 'x' ? C.rot : C.gelb, k = KLAR.karte(f), g = KLAR.gruppe(f); return `<button class="zeile folge" data-do="fallId:${f.id}" style="--t:${c}">${sym(icV(oid(f.ort)), ORTF(oid(f.ort)))}<strong>${KLAR.titel(f)}<small>${g < 2 ? k[1] : `${f.wer}, ${KLAR.frist(f).t}`}</small></strong><span class="st">${ico('next')}</span></button>`; };
 /* Die Woche in sieben Säulen: wie viele Schichten, wie viele davon in Gefahr. Antippen zeigt die Schichten des Tages. */
 function wocheTeil() {
   const ohne = UNGELESEN.has('faelle'), l = KLAR.woche().map(q => (ohne && BALD ? { ...q, rot: 0 } : q)); if (!l.length) return ''; const max = Math.max(...l.map(q => q.n), 1);

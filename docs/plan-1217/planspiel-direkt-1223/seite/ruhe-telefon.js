@@ -54,7 +54,7 @@ const RUHET = (() => {
   const k0 = kopf; kopf = (...a) => { const o = k0(...a); knopf(); return o; };
   /* ---------- Die Karte: von Weitem nur dein Platz und der Ort des dringendsten Falls mit seinem Weg. Beim Heranholen kommen alle anderen ---------- */
   let ALLE_N = 0; document.addEventListener('change', e => { if (/^(namen|alle|bruecken|kette)$/.test(e.target.dataset.eb || '')) ALLE_N = e.target.checked ? 1 : 0; }, true);   /* wer in „Ebenen“ selbst Namen anhakt, bekommt sie auch von Weitem */
-  const weg = (k, o) => { if (!an() || S.zoom >= 1.38 || S.live || S.tour || ALLE_N || $('rahmen').classList.contains('mitrund')) return false; return !(o.hot || o.dein); };
+  const weg = (k, o) => { if (!an() || S.zoom >= 1.38 || S.live || S.tour || ALLE_N || $('rahmen').classList.contains('mitrund')) return false; return !(o.hot || o.dein || /^prof\./.test(k)); };
   RUHE.weg = weg; RUHE.oben = () => (an() && !S.modus && !S.live && !S.haus ? 12 : 62); RUHE.karte = () => (an() && S.blp && !S.haus ? 1.24 : 1);   /* ohne Zahlen und Blasen darf die Stadt größer sein: Sie füllt die Fläche, die Ränder laufen aus */
   { const alt = schilder; schilder = (...a) => { $('rahmen').classList.toggle('rnah', S.zoom > 1.01 || !!S.px || !!S.py); return alt(...a); }; }
   kopf(); lage(); akteure();
