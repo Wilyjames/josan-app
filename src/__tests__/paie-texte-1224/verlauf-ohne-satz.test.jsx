@@ -1,4 +1,4 @@
-// 24.12.2026 (ABNAHME-2) — Mitarbeiter-Verlauf : sans le taux, « 0,00 € » n'est pas un montant. Profil qui ne lit pas les taux : « nicht sichtbar » ;
+// 24.12.2026 (ABNAHME-2) — Mitarbeiter-Verlauf : sans le taux, « 0,00 € » n'est pas un montant. Profil qui ne lit pas les taux : un tiret ;
 // lecture tombée : « nicht gelesen » ; taux lu mais absent de la fiche : « ohne Satz » / « kein Satz » ; taux présent : les montants. Noms inventés.
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createElement } from "react";
@@ -17,15 +17,15 @@ const zeigen = (drole, std) => renderToStaticMarkup(createElement(QueryClientPro
 beforeEach(() => { welt.fehler = false; });
 
 describe("Mitarbeiter-Verlauf ohne Satz", () => {
-  it("Teamleiter ohne das Recht auf Sätze : « nicht sichtbar », keine 0,00 €, die Stunden bleiben", () => {
+  it("Teamleiter ohne das Recht auf Sätze : ein Strich, keine 0,00 €, die Stunden bleiben", () => {
     expect(saetzeLesbar("teamleiter")).toBe(false); const t = zeigen("teamleiter", 0);
-    expect(t).toContain("nicht sichtbar"); expect(t).not.toMatch(/0,00\s*€/); expect(t).toMatch(/8:00|8,0/); expect(t).not.toContain("nicht gelesen");
+    expect(t).toContain(">–<"); expect(t).not.toMatch(/0,00\s*€/); expect(t).toMatch(/8:00|8,0/); expect(t).not.toContain("nicht gelesen");
   });
   it("die Sätze sind gefallen : « nicht gelesen » und ein Satz warum", () => {
     welt.fehler = true; const t = zeigen("lohn", 0); expect(t).toContain("nicht gelesen"); expect(t).toContain("lohn-verlauf-ungelesen"); expect(t).not.toMatch(/0,00\s*€/);
   });
   it("gelesen, aber nicht eingetragen : « ohne Satz » in der Zeile, « kein Satz » im Detail", () => {
-    const t = zeigen("lohn", 0); expect(t).toContain("ohne Satz"); expect(t).toContain("kein Satz"); expect(t).not.toMatch(/0,00\s*€/); expect(t).not.toMatch(/nicht gelesen|nicht sichtbar/);
+    const t = zeigen("lohn", 0); expect(t).toContain("ohne Satz"); expect(t).toContain("kein Satz"); expect(t).not.toMatch(/0,00\s*€/); expect(t).not.toMatch(/nicht gelesen/);
   });
   it("mit Satz : die Beträge stehen da, auch wenn eine andere Lesung fiel", () => {
     welt.fehler = true; const t = zeigen("lohn", 20); expect(t).toMatch(/160,00\s*€/); expect(t).not.toContain("nicht gelesen");
