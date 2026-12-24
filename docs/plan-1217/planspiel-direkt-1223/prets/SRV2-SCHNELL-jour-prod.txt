@@ -1,0 +1,184 @@
+-- SRV2-SCHNELL (24.12.2026, compte 4) : LECTURE SEULE, pour COORD2. Où passe le temps de la base AUJOURD'HUI, pas depuis le 22.10.
+-- Aucune donnée : des noms de fonctions, de tâches et de tables, des nombres, des durées. Les textes entre apostrophes sont masqués.
+-- Une seule fois suffit pour J1 : je soustrais le relevé du 23.12. 16:09 (compte2/besoins/top-24h-1223-RESULTATS.md).
+-- Résultat attendu dans prets/SRV2-SCHNELL-jour-prod.txt
+-- J0 : heure de la lecture, départ des compteurs
+lu_le	stats_reset
+2026-12-24 05:22:48.385223+00	2026-10-22 16:03:12.253864+00
+
+-- J1 : par fonction appelée, toutes variantes réunies (même calcul que le relevé d'hier), les 80 plus chères
+fonction	appels	total_ms	moyenne_ms
+SELECT wal->>$5 as type, wal->>$6 as schema, wal->>$7 as table, COALESCE(wal->>$8, $9) as 	7742167	73436348	9.5
+waechter_uhr_ticken	15544	48188887	3100.2
+kv_zeilen_lesen	158481	16465107	103.9
+kv_tabellen_lesen	89789	13309946	148.2
+WITH pgrst_source AS ( SELECT "public"."app_state"."value", "public"."app_state"."version"	895712	11487886	12.8
+zwilling_fakten_lesen	98568	8587731	87.1
+kv_tabellen_lesen_versioniert	126917	7305403	57.6
+app_state_eigen_viele_lesen	44506	7264800	163.2
+app_state_eigen_lesen	50084	6117921	122.2
+ln_mail_lns	53814	4825585	89.7
+app_state_datei_waisen_berechnen	948	4555225	4805.1
+WITH pgrst_source AS ( SELECT "public"."app_state"."key", "public"."app_state"."value", "p	136645	4170373	30.5
+dokumente_ketten_der_ids	3329	4000784	1201.8
+konto_vor_anfrage	1433375	3508415	2.4
+select key, value from public.app_state where key like $1 or key like $2 or key like $3 --	1482	3479049	2347.5
+plan_wochen_lesen	16706	2935225	175.7
+WITH pgrst_source AS (UPDATE "public"."app_state" SET "updated_at" = "pgrst_body"."updated	96175	2702426	28.1
+netz_motor_ticken	2241	2503178	1117.0
+verlauf_seite	17881	2319096	129.7
+zwilling_katalog_stand	94836	2172629	22.9
+WITH pgrst_source AS ( SELECT "public"."app_state"."version", "public"."app_state"."update	91429	1772948	19.4
+dokumente_ma_koepfe_lesen	3321	1771773	533.5
+WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse A	9170	1542137	168.2
+verlauf_seite_brut	11092	1392958	125.6
+zwilling_fakten_melden	3816	1386008	363.2
+netz_zwilling_verlauf	430	1384222	3219.1
+zwilling_konto_profile	794	1381898	1740.4
+dokument_version_archivieren	377	1328541	3524.0
+plan_woche_lesen	72675	1296131	17.8
+app_state_eigen_schreiben	2168	1266462	584.2
+glocke_meldungen	34764	1205983	34.7
+chat_faden_bilanz	37815	1183527	31.3
+push_uhr_ticken	90079	1041203	11.6
+kv_zeilen_setzen	7641	933051	122.1
+dokumente_blob_nachziehen	71599	896236	12.5
+WITH pgrst_source AS ( SELECT "public"."app_state"."key", "public"."app_state"."value" FRO	4253	818537	192.5
+WITH pgrst_source AS ( SELECT "public"."notifications"."id", "public"."notifications"."que	153625	749579	4.9
+dokument_setzen	1198	731479	610.6
+dokumente_wahlkoepfe_lesen	4779	650132	136.0
+netz_eskalation_lesen	248	614950	2479.6
+dokumente_koepfe_stand_seit	3942	580113	147.2
+dokumente_ma_koepfe_seit	1261	570206	452.2
+zwilling_regler_lesen	507	564712	1113.8
+app_state_praefix_lesen	12467	522105	41.9
+dokumente_koepfe_stand_lesen	3460	516780	149.4
+tagesbericht_vertretungsplan	813	514764	633.2
+zwilling_mein_zwilling_spiegeln	750	510920	681.2
+zwilling_autonomie_lesen	422	489699	1160.4
+netz_vorschlaege_folgen	2045	465723	227.7
+zwilling_selbststaendigkeit_lesen	405	465479	1149.3
+select coalesce(jsonb_agg(to_jsonb(t)), $1::jsonb) r from (select "key", "version", "updat	169	464149	2746.4
+team_anforderung_auto_erinnern	3971	461834	116.3
+tagesbericht_netz_ereignisse_plan	682	447076	655.5
+dokumente_ketten_lesen	721	441399	612.2
+zwilling_mein_zwilling_profil_lesen	1098	434028	395.3
+tagesbericht_team	1213	419911	346.2
+planspiel_buendel_lesen_1223	443	415552	938.0
+verlauf_nutzung	5050	409896	81.2
+WITH pgrst_source AS ( SELECT "public"."app_state"."key", "public"."app_state"."version", 	19565	406906	20.8
+tagesbericht_vorrat_ruhe	9018	355682	39.4
+SELECT name FROM pg_timezone_names	4585	355622	77.6
+zwilling_ablauf_kontrolle	687	332046	483.3
+planspiel_lese_sicht_1223	221	329541	1491.1
+netz_dossier_profil_lesen	508	324475	638.7
+plan_woche_schreiben_zeile	1631	322991	198.0
+select schemaname, tablename, format($2, schemaname, tablename)::regclass as oid from pg_p	134822	311331	2.3
+dokumente_zeilen_setzen	458	310627	678.2
+team_buendel_lesen	3879	308480	79.5
+tagesbericht_lesen	6342	305566	48.2
+zwilling_katalog_lesen	589	291018	494.1
+netz_perf_weiter	31158	268966	8.6
+verlauf_gezielt	603	263652	437.2
+josan_gedaechtnis_lesen	70205	260380	3.7
+glocke_unveraendert_lesen	13504	236348	17.5
+netz_signal_regler_waechter_tage	10360	230132	22.2
+ma_fristen_glocken	49	225987	4612.0
+SELECT read_allowed, write_allowed FROM realtime.authorize( role_name => $1, topic_name =>	20682	224188	10.8
+zwilling_vorausblick_fakten	927	223079	240.6
+smart_relais_lage	2140	222261	103.9
+zwilling_meine_ablaeufe	851	221339	260.1
+
+-- J2 : les demandes nées depuis hier (nouveaux textes : leurs moyennes sont celles d'aujourd'hui)
+demande	appels	total_ms	moyenne_ms	stats_since
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_rufe" FROM json_to_record(pgrst_payload.jso	439	415517	946.5	2026-12-23 23:03:08.740477+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_tabellen", "p_schluessel" FROM json_to_reco	221	329541	1491.1	2026-12-23 07:01:19.203492+00
+WITH pgrst_source AS ( SELECT "public"."planspiel_fassung"."teil", "public"."planspiel_fassung"."inhalt", "public"."planspiel_fassung"."hinterlegt_am" FROM "pub	131	203925	1556.7	2026-12-23 08:15:22.534623+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_rufe" FROM json_to_record(pgrst_payload.jso	69	146622	2125.0	2026-12-23 22:36:47.014116+00
+do $x$ declare r record; v jsonb := '…'; j jsonb; w text[]; st text[]; t0 timestamptz; ms1 numeric; ms2 numeric; m1 text; m2 text; m3 text; m4 text; i int := 0;	2	144255	72127.7	2026-12-24 04:04:47.844887+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_fassung", "p_gelesen", "p_teile" FROM json_	42	99082	2359.1	2026-12-23 08:16:46.393564+00
+select md5(x.key) k, x.version v, md5(coalesce(x.value,$1)) w, x.da::text || $2 || x.quelle || $3 || coalesce(x.grund,$4) g from generate_series($5, $6) s, late	71	83692	1178.8	2026-12-23 10:50:16.15375+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."planspiel_kom_lesen"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_s	137	51052	372.6	2026-12-23 07:01:37.994117+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_bis" FROM json_to_record(pgrst_payload.json	134	42670	318.4	2026-12-23 07:02:25.784234+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."planspiel_signale_zahlen"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_res	136	29843	219.4	2026-12-23 07:02:25.224343+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_element", "p_wert", "p_tage" FROM json_to_r	1651	25509	15.5	2026-12-23 07:01:32.203264+00
+select public.abwesenheit_abgleich_ticken(now())	42	24431	581.7	2026-12-23 19:04:00.085973+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."planspiel_fassung_fakten"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_res	282	23052	81.7	2026-12-23 07:02:01.676054+00
+WITH pgrst_source AS ( SELECT "public"."app_state"."key", "public"."app_state"."version", "public"."app_state"."updated_at" FROM "public"."app_state" WHERE NOT 	611	14461	23.7	2026-12-23 14:00:05.376787+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_tag", "p_block", "p_tagnr", "p_pi" FROM jso	24	14229	592.9	2026-12-23 11:25:01.616966+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."zwilling_schirm_mein_lesen"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_r	62	13860	223.6	2026-12-23 21:57:00.753939+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_rufe" FROM json_to_record(pgrst_payload.jso	12	11559	963.3	2026-12-24 03:59:21.530079+00
+with a as (select clock_timestamp() t) select (public.sicherung_kv_schreiben(id))::text kv, (public.sicherung_einstellungen_schreiben(id))::text einst, round(ex	1	11138	11137.8	2026-12-23 12:18:24.856601+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_montag" FROM json_to_record(pgrst_payload.j	237	9273	39.1	2026-12-23 07:02:13.966107+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."zwilling_schirm_lage_lesen"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_r	58	9215	158.9	2026-12-23 22:36:48.988759+00
+WITH pgrst_source AS ( SELECT "public"."unterkunft_entscheidungen".* FROM "public"."unterkunft_entscheidungen" LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_r	444	8133	18.3	2026-12-23 07:01:24.279981+00
+with r as (select key, value::jsonb j from public.app_state where octet_length(value::text) < $1 and (key like $2 or key in ($3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$1	1	7974	7973.8	2026-12-23 13:03:04.648447+00
+WITH pgrst_source AS ( SELECT "public"."unterkunft_kandidaten".* FROM "public"."unterkunft_kandidaten" LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_se	293	7036	24.0	2026-12-23 07:01:24.245276+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_fragen" FROM json_to_record(pgrst_payload.j	6	6910	1151.7	2026-12-23 22:40:49.218556+00
+WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_tage" FROM json_to_record(pgrst_payload.jso	252	6848	27.2	2026-12-23 07:01:21.951141+00
+
+-- J3 : les tâches de l'horloge, vingt-quatre heures : combien de fois, combien de secondes, la plus longue
+tache	fois	secondes	pire_s	pas_reussies
+waechter-uhr	288	394.2	8.25	0
+netz-motor	96	96.5	2.75	0
+team-anforderung-auto-erinnern	24	84.4	17.29	0
+waisen-berechnen-stuendlich	24	67.2	8.53	0
+push-uhr	1440	35.2	0.21	0
+abwesenheit-abgleich-server	42	24.6	2.99	0
+netz-perf-weiter	1440	21.2	2.02	0
+v2-befund-l2	96	20.1	0.77	0
+sicherung-taeglich	1	16.7	16.73	0
+v2-ereignisse-r10	96	14.8	0.52	0
+komm-autopilot-1214	48	14.0	0.66	0
+dokumente-blob-nachzug	1440	13.6	0.12	0
+netz-vorschlaege	96	7.6	0.28	0
+ma-fristen-glocken	1	7.5	7.49	0
+kraftstoff-lexoffice	288	7.3	0.10	0
+vernetzung-tick	96	6.8	0.22	0
+l1-abgelehnt-ohne-ersatz	24	6.7	0.92	0
+netz-vorschlaege-folgen	96	6.2	0.40	0
+v2-ueberwachung-waechter	96	5.1	0.15	0
+josan-wachen	145	4.9	0.10	0
+zwilling-fenster-lauf	41	4.6	0.67	0
+smart-dauerauftraege	96	4.4	0.12	0
+ln-mail	144	3.6	0.08	0
+planungsfall-offen-erinnern	24	2.9	0.51	0
+tagesbericht-anhang-loeschen	144	2.2	0.05	0
+
+-- J4 : l'écoute en direct (la plus grosse dépense du relevé d'hier : 7,6 millions de lectures) : quelles tables sont écoutées, par combien d'abonnements
+
+
+
+
+publiee
+public.app_state_signal
+public.role_permissions
+
+-- J5 : les tables les plus écrites (chaque ligne écrite réveille l'écoute et les gardes)
+table	creees	changees	retirees	lignes
+eventlog_archiv_marken	5328233	0	5260270	60541
+zwilling_fakten	1110	3277666	0	660
+app_state_ma_zellen	96849	0	95503	1346
+event_log_2026_10	117989	234	0	158065
+push_uhr	0	109973	0	1
+app_state	537	101191	27	728
+app_state_signal	591	94818	0	636
+notifications	21197	63766	8	22336
+event_idempotenz	76514	0	0	59150
+zwilling_melde_puls	55	37323	0	55
+smart_konto_ablage	76	29321	0	76
+schicht_bestaetigungen	1647	26909	19	1483
+tagesbericht_netz_vorschlaege	275	25863	273	2
+waechter_uhr	1	25091	0	1
+event_log_2026_11	24651	1	0	23999
+kv_zeilen	10365	12981	0	10180
+zwilling_fakt_stunden	119	14997	0	119
+kv_lese_form	211	13774	0	209
+netz_frist_mindest_journal	11276	0	0	11276
+push_dispatch_verbraucht	5361	0	5359	2
+schicht_zeilen	4522	4522	1505	4039
+wochen_bestaetigungen	304	10085	0	304
+schichten	1358	8701	84	1540
+audit_kette	10011	0	0	9499
+kv_zeilen_form	127	8467	0	125
+
