@@ -1,0 +1,24 @@
+# zwilling:ein_gedaechtnis_1224 — « Ein Gedächtnis » pour Wily, Smart et la ville (ZWILLING-SMART-4, T6, 24.12.2026)
+
+**Clé** : `read_from["zwilling:ein_gedaechtnis_1224"] = "an"` — **livrée AUS** (absente). Client seulement ; aucune migration.
+Modules : `src/lib/gedaechtnisEins1224/`. Sources lues par leur propre porte, aucune nouvelle : `lib/erfahrung/repository.js` (state:lehren), la lecture de la ville par Wily (`planspielFassung/josan/lesung.js` : Z_ged, ENTSCHIEDEN), `modules/assistent/lernenRepository.js` (josan_rueckmeldung).
+
+**Retour / Rückweg** : « aus » ou absente → aucune lecture, `null` ; les écrans d'hier, à l'octet.
+
+## Le défaut
+
+La mémoire vit à quatre endroits : les Lehren écrites à la main (Smart), le « Gelernt » de la ville recompté à chaque lecture, les décisions et leur effet (ENTSCHIEDEN), le retour donné à Wily. Chaque écran en montre un morceau, avec son propre nombre. Personne ne voit « ce que j'ai appris » en entier, ni ne peut le corriger à un seul endroit.
+
+## Ce qui change, clé allumée
+
+Lot 5 (ce commit) : la lecture unique. `gedaechtnisEins()` (pur) prend les quatre lectures telles que leurs portes les rendent et donne UNE liste de même forme (texte, où, depuis quand, état, preuve, correction possible), UN nombre et UNE phrase (« 10 Sachen gelernt. »). `gedaechtnisLeser()` lit une fois par compte et par profil, garde une minute : Wily, Smart et la ville reçoivent le même objet, donc le même nombre. Une source pas lue est nommée, jamais « rien appris ». Une source pas demandée (qui n'ouvre pas la ville n'a pas la ville) ne compte pas.
+
+Corriger passe par les portes qui existent : une Lehre se clôt ou se rouvre avec un motif (droit « erfahrung » de la matrice) ; un « weniger davon » de Wily se remet à zéro, pour soi seulement. Une ligne comptée (réponses, décisions) ne se corrige pas ici : elle change avec les faits.
+
+## Ce qui ne change pas
+
+Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. Aucun écran ne lit encore cette liste (lot 7).
+
+## Essais
+
+`src/lib/gedaechtnisEins1224/__tests__/ein-gedaechtnis-1224.test.js` (monde inventé) : même forme et même nombre ; Lehre close lisible et non comptée ; pas lu ≠ rien appris ; clé éteinte = aucune lecture ; trois demandes = une lecture, le même objet ; correction par la porte de la source.
