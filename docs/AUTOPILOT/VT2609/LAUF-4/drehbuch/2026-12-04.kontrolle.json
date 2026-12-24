@@ -7599,7 +7599,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -12132,7 +12132,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1138 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -20513,7 +20513,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2251 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2252 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -20847,7 +20847,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1665 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -21216,7 +21216,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1628 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -21374,7 +21374,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1097 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -21596,7 +21596,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1590 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",
@@ -29499,7 +29499,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -34719,7 +34719,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -34792,7 +34792,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -34868,7 +34868,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -35984,7 +35984,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"

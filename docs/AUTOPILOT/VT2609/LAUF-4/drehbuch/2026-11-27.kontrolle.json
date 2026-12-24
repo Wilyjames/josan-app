@@ -4480,7 +4480,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:166"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:168"
      },
      {
       "was": "état final",
@@ -4517,7 +4517,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:166"
+      "clefQuelle": "src/modules/kraftstoff/maNachtraeglich.js:168"
      },
      "endzustand": "la porte est sérialisée sur state:fuelreq (l.180) : la seconde déclaration, rejouée sur l'état frais, remplace le marqueur du premier onglet (le dernier motif l'emporte) ; rien d'autre ne change"
     }
