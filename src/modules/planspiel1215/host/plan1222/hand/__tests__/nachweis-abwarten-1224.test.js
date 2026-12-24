@@ -23,6 +23,7 @@ describe("Nachweise: erst die Antwort, dann das Urteil", () => {
     it(`${n} : pas de réponse, « nicht gelesen », rien ne part`, async () => {
       const x = welt(null), plan = await handPlan([a], { porten: x.p }), s = plan.schritte[0]; expect(s.stand).toBe("nicht_gelesen"); expect(s.grund).toContain("noch nicht geprüft"); expect(s.grund).not.toContain("darf für diese Schicht nicht");
       await handAusfuehren(plan, { ja: true, porten: x.p }); expect(x.namen()).toEqual([]);
+      const zwei = await handPlan([a, { id: "s", art: "plan.senden", werte: { weekTag: "KW52" } }], { porten: x.p }); expect(zwei.schritte[1]).toMatchObject({ stand: "nicht_gelesen", grund: "Wartet auf den Schritt davor." }); expect(zwei.darfStarten).toBe(false);
     });
   }
   it("un serveur muet n'arrête pas la feuille", async () => { let n = 0; const r = await urteilGefragt({ nachweise: () => new Promise(() => {}) }, () => { n += 1; return { ok: false, offen: true }; }, 20); expect(r.offen).toBe(true); expect(n).toBe(2); });
