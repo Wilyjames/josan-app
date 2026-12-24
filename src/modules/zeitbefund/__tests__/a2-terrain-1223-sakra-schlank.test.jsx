@@ -16,10 +16,10 @@ const schirm = (sicht, n) => renderToStaticMarkup(h(QueryClientProvider, { clien
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); setActiveLang("de"); });
 
 describe("Zeiterfassung des Sakra", () => {
-  it("drei Personen : keine Büro-Sätze, keine Auswahllisten, eigenes Wort, kurze leere Uhrzeit", () => {
+  it("drei Personen : keine Büro-Sätze, die drei Auswahllisten wieder da (Chef, 24.12.), eigenes Wort, kurze leere Uhrzeit", () => {
     const t = schirm("sakra", 3);
     expect(t).toContain("Testperson 2 (erfunden)");
-    expect(t).not.toContain('data-anker="ze-wo"'); expect(t).not.toContain('data-anker="ze-filter-person"');
+    expect(t).not.toContain('data-anker="ze-wo"'); for (const x of ["baustelle", "person", "kanal"]) expect(t).toContain(`data-anker="ze-filter-${x}"`);
     expect(t).toContain("Nach der Schicht zu erfassen"); expect(t).not.toContain("Vor dem Abschluss zu erfassen");
     expect(t).not.toContain("Uhrzeit wählen"); expect(t).toMatch(/class="zeit-anzeige"[^>]*>von</);
   });

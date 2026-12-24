@@ -199,7 +199,7 @@ export function naechsteStufe(z) {
   const stufe = Number(z && z.stufe) || 1, grenze = Number(z && z.grenze) || 1;
   const v = (z && z.verlauf) || {};
   const a = Number(v.ausgefuehrt) || 0, k = Number(v.korrigiert) || 0, f = Number(v.fehler) || 0, erlaubt = Number(v.erlaubt) || 2;
-  const n = stufe + 1;
+  const n = stufe + 1, z3 = Number(v.faelle_3) || 10, z4 = Number(v.faelle_4) || 30;   // réglés par l'Administrator (20261224003800) : le serveur ne les dit que s'ils ne sont plus 10 et 30
   if (stufe >= 4) return { stufe: 5, zustand: "spaeter", text: "Stufe 5 kommt später." };
   if (n > grenze) return { stufe: n, zustand: "grenze", text: grenze === 1 ? "Bleibt bei Stufe 1: Obergrenze dieser Zeile." : `Obergrenze dieser Zeile: Stufe ${grenze}.` };
   if (n <= 2 || n <= erlaubt) return { stufe: n, zustand: "bereit", text: n <= 2 ? "Kann von der Geschäftsführung sofort freigegeben werden." : `Der Verlauf reicht: bereit für Stufe ${n}.` };
@@ -207,10 +207,10 @@ export function naechsteStufe(z) {
   const anteil = gesamt ? Math.round(((k + f) / gesamt) * 100) : 0;
   const fehlt = [];
   if (n === 3) {
-    if (a < 10) fehlt.push(`noch ${10 - a} ${10 - a === 1 ? "Lauf" : "Läufe"}`);
+    if (a < z3) fehlt.push(`noch ${z3 - a} ${z3 - a === 1 ? "Lauf" : "Läufe"}`);
     if ((k + f) * 10 > gesamt && gesamt) fehlt.push(`höchstens 10 % korrigiert (jetzt ${anteil} %)`);
   } else {
-    if (a < 30) fehlt.push(`noch ${30 - a} ${30 - a === 1 ? "Lauf" : "Läufe"}`);
+    if (a < z4) fehlt.push(`noch ${z4 - a} ${z4 - a === 1 ? "Lauf" : "Läufe"}`);
     if ((k + f) * 20 > gesamt && gesamt) fehlt.push(`höchstens 5 % korrigiert (jetzt ${anteil} %)`);
     if (f > 0) fehlt.push(`kein Fehler in 4 Wochen (jetzt ${f})`);
   }
@@ -253,6 +253,7 @@ export const VERLAUF_ARTEN = Object.freeze({ frist: "Frist geändert", soll: "So
 export function verlaufZiel(h, namen = {}) {
   const z = String((h && h.ziel) || "");
   const art = h && h.art;
+  if (z.startsWith("zahl:stufe")) return `Ab wie vielen Fällen: Stufe ${z.charAt(10)}`;
   if (art === "autonomie") return "Eine Zeile des Katalogs";
   if (art === "szenario") return (h.nachher && h.nachher.titel) || "Gespeichertes Szenario";
   const glied = /^glied:(\d)$/.exec(z);

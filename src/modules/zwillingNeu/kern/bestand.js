@@ -13,7 +13,7 @@ export function zahlenVon(liste, rotVon = (e) => e.dringend) {
   if (!Array.isArray(liste.zeilen)) return { offen: liste.eintraege.length, rot: liste.eintraege.filter(rotVon).length };
   const nr = (e) => [e.id, ...(e.ids || [])].map((i) => String(i).toLowerCase()), bekannt = new Set(liste.zeilen.flat()), rot = new Set(liste.eintraege.filter(rotVon).flatMap(nr));
   const weitere = (liste.karten || liste.eintraege).filter((e) => !nr(e).some((i) => bekannt.has(i)));
-  return { offen: liste.zeilen.length, ...(Number.isFinite(liste.faelleOffen) ? { faelle: liste.faelleOffen } : {}), weitere: weitere.length, rot: liste.zeilen.filter((z) => z.some((i) => rot.has(i))).length + weitere.filter(rotVon).length };
+  return { offen: liste.zeilen.length, ...(Number.isFinite(liste.faelleOffen) ? { faelle: liste.faelleOffen } : {}), ...(liste.faelleSpaeter > 0 ? { spaeter: liste.faelleSpaeter } : {}), weitere: weitere.length, rot: liste.zeilen.filter((z) => z.some((i) => rot.has(i))).length + weitere.filter(rotVon).length };
 }
 const SAMMEL = /^(.*\D): \d+$/;
 

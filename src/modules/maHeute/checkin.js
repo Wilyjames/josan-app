@@ -9,7 +9,7 @@
 //  Pure et injectable : le banc l'appelle avec des espions.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { statusMelden as statusMeldenEcht } from "../antraege/checkinStatus.js";
+import { statusMelden as statusMeldenEcht, wartetText } from "../antraege/checkinStatus.js";
 
 export async function checkinAusfuehren({ sa, me, schicht, nurLesen = false, tagFehler = "", toast = null, statusMelden = statusMeldenEcht }) {
   if (nurLesen || tagFehler || !me || !schicht || !sa) return { ok: false, grund: nurLesen ? "nurLesen" : tagFehler ? "tag" : "fehlt" };
@@ -28,7 +28,7 @@ async function ausfuehren({ sa, me, schicht, toast, statusMelden }) {
   let r;
   try { r = await statusMelden({ ref: schicht.ref, status: "vorort", startIso: schicht.startIso, baustelle: schicht.baustelle }); }
   catch (e) { r = { ok: false, fehler: e && e.message }; }
-  if (r && r.wartet) { toast && toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist.")); return { ok: true, status: true, wartet: true }; }   // MA-TELEFON 23.12
+  if (r && r.wartet) { toast && toast(tt(wartetText(r))); return { ok: true, status: true, wartet: true }; }   // MA-TELEFON 23.12
   if (!r || !r.ok) { toast && toast(tt((r && r.fehler) || "Status nicht gespeichert"), "warn"); return { ok: true, status: false }; }
   return { ok: true, status: true };
 }

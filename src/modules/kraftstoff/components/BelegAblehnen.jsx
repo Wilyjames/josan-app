@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegWahl.css";   import "./belegKommentar.css";   // B1+B5 (M3 b15n) : les lignes de choix, bornées à .kf-wahl-liste
 import { euro, tsLabel } from "../../../lib/format.js";
-import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen, ablehnbar, ablehnungFehler, belegAblehnenAn, letzteAblehnung, verbuchtVon } from "../belegAblehnen.js";
+import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, darfAblehnen, ablehnbar, ablehnungFehler, belegAblehnenAn, letzteAblehnung, verbuchtVon } from "../belegAblehnen.js"; import { BLATT_FUSS } from "./blattFuss.js";
 
 function FeldFehler({ x }) { return x ? <div className="hint rot" role="alert" data-fehler={x.feld}>{tt(x.text)}</div> : null; }
 
@@ -61,7 +61,7 @@ export function BelegAblehnenDialog({ a, beleg, onBestaetigen = async () => {}, 
             placeholder={tt("z. B. Betrag auf dem Foto nicht lesbar — bitte neu fotografieren")}
             onChange={(e) => setF((x) => ({ ...x, kommentar: e.target.value }))} style={{ width: "100%", boxSizing: "border-box" }} />
           <FeldFehler x={fehlerVon("kommentar")} />
-          <div className="btn-row" style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12 }}>
+          <div className="btn-row" style={BLATT_FUSS}>
             <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy} data-knopf="ablehnen" data-anker="kraftstoff.beleg-ablehnen-bestaetigen">
               {busy ? tt("Wird gespeichert …") : "✗ " + tt("Beleg ablehnen")}</button>

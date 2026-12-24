@@ -31,7 +31,6 @@ const HANDELN = { text: "Einweisung angefordert", rueckgaengig: async () => ({ z
 const szene = (B, view = "plan") => r(h(B, { view, drole: "einsatzleiter", faelle: [fall("a", { anzahl: 2 }), fall("b", { schwere: "rot", text: "Schicht ohne Besetzung" })],
   listeOffen: true, jetzt: "2026-12-14T09:00:00.000Z", handelnSzene: HANDELN }));
 const LEERE_KACHEL = '<li class="zp-zahl" data-ton="ungemessen" data-anker="zwilling.modul-band.stunden"><span>Stunden im Spiel</span><b>nicht gemessen</b></li>';
-const mitLeererKachel = (html) => html.replace(/(<li class="zp-zahl"[^>]*data-anker="zwilling\.modul-band\.anzahl">.*?<\/li>)/, `$1${LEERE_KACHEL}`);
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 // Relevé sur 46145857ee (prod), même scène, mêmes clés : la bande premium d'aujourd'hui.
 const PROD_MD5 = { plan: "0e4edab3be5ab5be691489948b2e7d8f", durchfuehrung: "6f97a4f2841584e4c2a5d9e6357df985" };
@@ -42,9 +41,9 @@ describe("BandPremium — groupe 1 (concept:band_premium_reste_1214)", () => {
       const B = await lade(w === undefined ? BASIS : { ...BASIS, [K]: w });
       for (const view of ["plan", "durchfuehrung"]) {
         const html = szene(B, view);
-        // 23.12. (C2-BAUSTELLE-GANZ) : la tuile « Stunden im Spiel · nicht gemessen » ne se montre plus sans heures ; remise ici, le reste est jugé à l'octet.
-        expect(html).not.toContain("zwilling.modul-band.stunden");
-        expect(md5(mitLeererKachel(html)), `${String(w)} ${view}`).toBe(PROD_MD5[view]);
+        // 24.12. (Chef : les écrans comme avant) : la tuile est de nouveau là, même sans heures ; tout est jugé à l'octet.
+        expect(html).toContain(LEERE_KACHEL);
+        expect(md5(html), `${String(w)} ${view}`).toBe(PROD_MD5[view]);
         expect(html).not.toMatch(/data-geste="gehandelt"|data-satz="geplant"|data-lebendig|data-geste="faden"/);
       }
     }

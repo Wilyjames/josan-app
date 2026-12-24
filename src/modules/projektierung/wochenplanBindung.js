@@ -30,7 +30,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { ZUSTAND, modellMitKorrekturen, planVon } from "./dossier.js";
 import { FELD_STATUS, geltung, schichtSchluessel, schichtenLesen, vorschlagFuerSchicht, wochenplanPatch, zusatzAbgleich } from "./wochenplan.js";
 import { SICHERUNGS_CODES, STUFE, bedarfVon, besetzungPruefen } from "./besetzung.js";
-import { nummerKanon } from "./siplaNummer.js";
+import { nummerKanon } from "./siplaNummer.js"; import { keinWerktag } from "./werktag1224.js";
 
 export { STUFE };
 
@@ -142,11 +142,11 @@ const innerhalb = (a, b) => a[0] >= b[0] && a[1] <= b[1];
 const ueberhang = (a, b) => Math.max(0, b[0] - a[0]) + Math.max(0, a[1] - b[1]);
 
 /** La Schicht contre UNE fenêtre du plan : innerhalb, ueberragt (minutes), tageszeit, ausserhalb. */
-function gegenFenster(iv, s, f) {
+function gegenFenster(iv, s, f, stammdaten) {
   if (f.art === "taeglich") {
     if ((f.vonTag && s.datum < f.vonTag) || (f.bisTag && s.datum > f.bisTag)) return { urteil: "ausserhalb" };
-    // « werktags » : montags à samedi. Un dimanche n'en est pas un (les jours fériés dépendent du Land et ne se jugent pas ici).
-    if (f.werktags && new Date(`${s.datum}T12:00:00Z`).getUTCDay() === 0) return { urteil: "ausserhalb" };
+    // « werktags » : lundi à samedi, sans les jours fériés légaux du Bundesland de la Baustelle (werktag1224.js).
+    const frei = f.werktags ? keinWerktag(s.datum, { stammdaten, namen: [s.baustelle, s.adresse] }) : null; if (frei) return { urteil: "ausserhalb", frei };
     const a = minVon(f.vonZeit), b = minVon(f.bisZeit);
     const basis = tagZahl(s.datum) * 1440;
     // La fenêtre du jour, et celle de la veille quand elle passe minuit.
@@ -260,10 +260,10 @@ function schichtBefunde(s, k) {
   if (k.zeiten.fenster.length && lage !== "vor" && lage !== "nach") {
     if (!iv) melde("schichtzeit_fehlt", STUFE.HINWEIS, { uhrzeit: s.uhrzeit });
     else {
-      const urteile = k.zeiten.fenster.map((f) => ({ ...gegenFenster(iv, s, f), fenster: f })).filter((u) => u.urteil);
+      const urteile = k.zeiten.fenster.map((f) => ({ ...gegenFenster(iv, s, f, k.stammdaten), fenster: f })).filter((u) => u.urteil);
       const bestes = urteile.sort((a, b) => GUETE[a.urteil] - GUETE[b.urteil])[0];
       const dazu = bestes ? { schicht: `${s.von}–${s.bis}`, plan: bestes.fenster.text } : null;
-      if (bestes && bestes.urteil === "ausserhalb") melde("schicht_ausserhalb_arbeitszeit", STUFE.ABWEICHUNG, dazu);
+      if (bestes && bestes.urteil === "ausserhalb") { const tag = bestes.frei && bestes.frei.grund === "feiertag"; melde(tag ? "schicht_an_feiertag" : "schicht_ausserhalb_arbeitszeit", STUFE.ABWEICHUNG, tag ? { ...dazu, datum: s.datum, land: bestes.frei.land || null } : dazu); }
       if (bestes && bestes.urteil === "ueberragt") melde("schicht_ueberragt_arbeitszeit", STUFE.HINWEIS, { ...dazu, minuten: bestes.minuten });
       if (bestes && bestes.urteil === "tageszeit") melde("schicht_ausserhalb_tageszeit_des_plans", STUFE.HINWEIS, dazu);
     }
@@ -326,7 +326,7 @@ export function bindung({ dossier, plan = null, weeks = [], heute = null, qualis
   const bedarf = bedarfVon(rechnung);
   const vorschlag = vorschlagFuerSchicht(modell, rechnung, { zustand: dossier.zustand, bedarf });
   const zeiten = arbeitszeiten(modell);
-  const k = { dossier, zustand: dossier.zustand, geltung: g, zeiten, werte, betra: modell.kopf.betra || "", ort: planOrt(modell, rechnung) };
+  const k = { dossier, stammdaten, zustand: dossier.zustand, geltung: g, zeiten, werte, betra: modell.kopf.betra || "", ort: planOrt(modell, rechnung) };
 
   const schichten = schichtenLesen(weeks, nummer).filter((s) => s.nummern.includes(nummer)).map((roh) => {
     const tageBis = heute && roh.datum ? tageZwischen(heute, roh.datum) : null;

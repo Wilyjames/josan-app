@@ -1,6 +1,6 @@
 // S3-PROFILE (23.12.2026) — « Dein Abend » du Mitarbeiter, dans Heute, à partir de 16 h (Berlin). Clé josan:zwilling_eins_1223 ; AUS : rien.
 import { useInsertionEffect } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { treffpunktOhneWort, treffpunktTeile } from "../../../lib/treffpunkt.js";
 import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";
 import { maAbend, maGeaendert } from "./maAbend.js";
@@ -35,7 +35,7 @@ export function MaGeaendertAnsicht({ l, onPlan = null, onSchicht = null }) {
     <section className="pt" data-anker="profil.ma.geaendert" aria-labelledby="pt-mg-t">
       <div className="pt-kopf"><h3 id="pt-mg-t">{tt("Geändert seit deiner Bestätigung")}</h3></div>
       <ul>{l.slice(0, 5).map((s) => { const x = <span className="pt-w"><b>{[tagKurz(s.tag), s.uhrzeit || tt("ohne Uhrzeit"), s.baustelle].filter(Boolean).join(" · ")}</b>
-        {(s.was || []).map((w) => <span key={w.feld} className="pt-leise">{tt(w.feld)}: <s>{w.alt}</s> → <b>{w.neu}</b></span>)}</span>;
+        {(s.was || []).map((w) => <span key={w.feld} className="pt-leise">{tt(w.feld)}: <s>{anzeigeTag(w.alt)}</s> → <b>{anzeigeTag(w.neu)}</b></span>)}</span>;
         const auf = onSchicht && s.ziel && s.ziel.weekTag != null ? () => onSchicht(s.ziel) : onPlan; return <li key={s.id}>{auf ? <button type="button" className="pt-z pt-gelb" onClick={auf}>{x}</button> : <div className="pt-z pt-gelb">{x}</div>}</li>; })}
         {l.length > 5 ? <li className="pt-leise">+{l.length - 5} {tt("weitere")}</li> : null}</ul>
     </section>

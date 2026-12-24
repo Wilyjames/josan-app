@@ -178,13 +178,13 @@ describe("lot 6 · ce que l'écran dit dès l'ouverture", () => {
     letzteProjektierung.merken("s20"); await malen(el({ akteur: A.name })); await warte(100);
     expect(halt.geholt).toEqual(["f-20"]);
   });
-  it("M2 : le Zwilling parle sous Ergebnis et Personal, pas au-dessus du contrôle ni des fonctions", async () => {
+  it("M2 : le Zwilling parle sous chaque vue du dossier, jamais au-dessus", async () => {
     await anlegen("s21"); letzteProjektierung.merken("s21"); const e = el({ akteur: A.name }); let b = await malen(e);
     expect(an(b, "zwilling-stub")).toHaveLength(1);
     const folge = finden(b, "data-anker", () => true).map((n) => n.props["data-anker"]);
     expect(folge.indexOf("zwilling-stub")).toBeGreaterThan(folge.indexOf("projektierung-kopf"));   // le résultat d'abord
-    b = await reiter(e, b, "Prüfen und freigeben"); expect(an(b, "zwilling-stub")).toHaveLength(0);
-    b = await reiter(e, b, "Alle Funktionen"); expect(an(b, "zwilling-stub")).toHaveLength(0);
+    b = await reiter(e, b, "Prüfen und freigeben"); expect(an(b, "zwilling-stub")).toHaveLength(1);
+    b = await reiter(e, b, "Alle Funktionen"); expect(an(b, "zwilling-stub")).toHaveLength(1);
     b = await reiter(e, b, "Personal und Material"); expect(an(b, "zwilling-stub")).toHaveLength(1);
   });
   it("M4 : un plan expiré se dit dans Ergebnis", async () => {

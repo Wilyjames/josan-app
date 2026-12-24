@@ -267,8 +267,10 @@ for (const MODUS of ["tables", "kv"]) describe(`K1-MATERIAL-FIX Teil A · jede M
     const T = B.T;
     const r = (id, menge) => ({ id, artikelId: "art-x", baustelle: BS, menge, maId: "ma-berta", maName: "Berta Muster", status: "pruefung" });
     const nur = T.maRueckgabeAnzeige({ rueckgaben: [r("p1", 2)], ungesendet: new Set(["p1"]), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
-    expect(nur).toEqual({ pending: 0, ungesendet: 2, gesperrt: false, knopf: "Ins Lager zurückbringen", zeile: T.NICHT_GESENDET_WORT });
+    expect(nur).toEqual({ pending: 0, ungesendet: 2, wartet: 0, gesperrt: false, knopf: "Ins Lager zurückbringen", zeile: T.NICHT_GESENDET_WORT });
     expect(T.NICHT_GESENDET_WORT).not.toMatch(/geprüft|Prüfung|nachgeholt/);
+    const wartend = T.maRueckgabeAnzeige({ rueckgaben: [r("p1", 2)], ungesendet: new Set(["p1"]), wartend: new Set(["p1"]), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
+    expect(wartend, "wartet aufs Netz : sie geht von allein raus, kein zweites Mal").toEqual({ pending: 0, ungesendet: 0, wartet: 2, gesperrt: true, knopf: "Rückgabe wartet auf Netz", zeile: null });
     const gemischt = T.maRueckgabeAnzeige({ rueckgaben: [r("p1", 1), r("s1", 1)], ungesendet: new Set(["p1"]), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
     expect({ pending: gemischt.pending, gesperrt: gemischt.gesperrt, zeile: gemischt.zeile }).toEqual({ pending: 1, gesperrt: false, zeile: T.NICHT_GESENDET_WORT });
     const gesendet = T.maRueckgabeAnzeige({ rueckgaben: [r("s1", 2)], ungesendet: new Set(), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
@@ -279,7 +281,7 @@ for (const MODUS of ["tables", "kv"]) describe(`K1-MATERIAL-FIX Teil A · jede M
     expect(jsx).toMatch(/const pruefung = useMemo\(\(\) => ohneUngesendete\(rueckgaben, ungesendet\)/);
     expect(jsx).toMatch(/const anz = maRueckgabeAnzeige\(/);
     expect(jsx).toMatch(/↩ \{tt\(anz\.knopf\)\}/);
-    expect(jsx).toMatch(/rueckgaben=\{ohneUngesendete\(rueckgaben, ungesendet\)\}/);
+    expect(jsx).toMatch(/rueckgaben=\{mitWartenden\(ohneUngesendete\(rueckgaben, ungesendet\)\)\}/);   // 23.12. (1364a68e8d4) : une Rückgabe qui attend le réseau reste dans la liste
     expect(jsx).toMatch(/rg && rg\.nichtGesendet/);
     expect(jsx).not.toMatch(/pending >= m\.menge \? tt\(/);
   }, 240000);

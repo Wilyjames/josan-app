@@ -60,10 +60,14 @@ export function sonstigeSatz(a, { kollege = "", jetzt = new Date() } = {}) {
   }
 }
 
+/** J8 · 24.12.2026 : solange die Zeile auf dem Telefon liegt (WartetAufNetz), hat sie niemand. « liegt beim Büro » wäre falsch. */
+export const NOCH_AUF_TELEFON = "Noch auf deinem Telefon. Geht raus, sobald du Netz hast.";
+
 /** Eine Tankanfrage. */
 export function tankSatz(a, jetzt = new Date()) {
   if (!a || a.zurueckgezogen) return "";
   if (a.offlineWartend) return "Noch auf deinem Telefon. Sie geht raus, sobald du Netz hast.";
+  if (a.belegWartet) return "Dein Beleg ist noch auf deinem Telefon. Er geht raus, sobald du Netz hast.";
   const n = tageSeit(a.createdAt, jetzt), geld = tag(a.transaktion && a.transaktion.gesendetAm);
   if (a.status === "eingereicht") return satz(n != null && n >= 0 ? `Von dir ${wann(n)} gestellt, wird geprüft.` : "Wird geprüft.", "Das Geld kommt erst, wenn sie angenommen ist.");
   if (a.status === "abgelehnt") return a.ablehnungsgrund ? "" : "Ein Grund ist nicht eingetragen. Frag im Chat Kraftstoff nach.";

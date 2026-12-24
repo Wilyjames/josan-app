@@ -9,11 +9,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js"; import { datumAnzeigeAn } from "../datumAnzeige.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   // I163e : fix:datum_anzeige_1219
 import { VerdiktChip } from "../Teile.jsx"; import { appSupabase } from "../../kern/appTor.js";
-import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
+import { appStand } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { bueroPorten, bueroFehlerText } from "./echt.js";
 import { seitBesuch, NICHT_GEMESSEN } from "./modell.js";
-import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
+import { unternehmenEcht, fristenEcht, fristenZusammen, karteEcht, karteFiltern, ECHT_SATZ } from "./reel.js";
 import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
 import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
 import { graphDaten, standardAnsicht } from "./graph.js";
@@ -38,7 +38,7 @@ async function rpcLesen(name, args) {
 /** Le plan déposé par le relais, relu à chaque dépôt. `stand` passé (banc) : il prime. */
 function useStand(stand) {
   const [, setV] = useState(0);
-  useEffect(() => (stand === undefined ? appStandAbonnieren(() => setV((x) => x + 1)) : undefined), [stand]);
+  useEffect(() => (stand === undefined ? appStandLesend(() => setV((x) => x + 1)) : undefined), [stand]);
   return stand === undefined ? appStand() : stand;
 }
 
@@ -92,8 +92,8 @@ export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefi
         {!fr.gelesen ? <><p className="v2z-wert v2e-ng">{tt("nicht gelesen")}</p><p className="v2e-leise" data-fristen="nicht-gelesen">{tt(fr.text)}</p></>
           : <>
             <p className="v2e-leise">{tt("Frist in den nächsten")} {fr.stunden} {tt("Std.")}: {fr.bald.length}{fr.abgelaufen.length ? ` · ${tt("schon abgelaufen")}: ${fr.abgelaufen.length}` : ""}</p>
-            {fr.bald.map((f) => <div key={f.id} className="v2z-zeile" data-frist={f.id}><span><b>{f.titel}</b></span><span>{tt(tagKurz(f.frist))}</span></div>)}
-            {fr.abgelaufen.map((f) => <div key={f.id} className="v2z-zeile" data-frist-ab={f.id}><span>{f.titel}</span><span className="v2e-leise">{tt("abgelaufen")} {tt(tagKurz(f.frist))}</span></div>)}
+            {fristenZusammen(fr.bald, { jeTag: true }).map((f) => <div key={f.id} className="v2z-zeile" data-frist={f.id}><span><b>{f.titel}</b>{f.zahl > 1 ? ` · ${f.zahl} ×` : ""}</span><span>{tt(tagKurz(f.frist))}</span></div>)}
+            {fristenZusammen(fr.abgelaufen).map((f) => <div key={f.id} className="v2z-zeile" data-frist-ab={f.id}><span>{f.titel}{f.zahl > 1 ? ` · ${f.zahl} ×` : ""}</span><span className="v2e-leise">{tt(f.zahl > 1 ? "abgelaufen seit" : "abgelaufen")} {tt(tagKurz(f.frist))}</span></div>)}
           </>}
       </div>
       <div className="v2e-karte" data-anker="v2.modi.seit">

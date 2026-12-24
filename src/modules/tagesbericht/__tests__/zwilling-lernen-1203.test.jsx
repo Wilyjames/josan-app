@@ -27,11 +27,11 @@ const S1 = (n, median_wt = 5, extra = {}) => ({ ablauf_id: "baustelle_vorbereite
 const ids = (r) => r.liste.map((z) => `${z.ablaufId}#${z.nr}`);
 
 describe("① (a) délais depuis la médiane mesurée", () => {
-  it("le jeu : trois propositions, triées par cas ; médiane, n, source", () => {
+  it("le jeu : quatre propositions (24.12 : dès le premier cas), triées par cas ; médiane, n, source", () => {
     const r = fristVorschlaege({ messung: LMESS, modelle: LM });
     expect(r.gelesen).toBe(true);
-    expect(ids(r)).toEqual(["baustelle_vorbereiten#1", "monatsabschluss_lohn#1", "auslagen#3"]);
-    expect(r.liste.map((z) => [z.alt, z.neu])).toEqual([[3, 5], [2, 4], [2, 1]]);
+    expect(ids(r)).toEqual(["baustelle_vorbereiten#1", "monatsabschluss_lohn#1", "auslagen#3", "baustelle_vorbereiten#3"]);
+    expect(r.liste.map((z) => [z.alt, z.neu])).toEqual([[3, 5], [2, 4], [2, 1], [2, 6]]);
     expect(fristZeile(r.liste[0])).toBe("Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage)");
     expect(r.liste[0].entwurf).toEqual({ art: "frist", ablaufId: "baustelle_vorbereiten", nr: 1, signal: null, wert: 5, quelle: "lernen",
       beleg: { median_wt: 5, n: 9, tage: 30 }, alt: 3 });
@@ -39,13 +39,14 @@ describe("① (a) délais depuis la médiane mesurée", () => {
   });
   it("Lohn / Geld (réponse M3 n° 3) : le délai est proposé, marqué lohnGeld ; les autres non", () => {
     const r = fristVorschlaege({ messung: LMESS, modelle: LM, funktionen: LF });
-    expect(r.liste.map((z) => [`${z.ablaufId}#${z.nr}`, z.lohnGeld])).toEqual([["baustelle_vorbereiten#1", false], ["monatsabschluss_lohn#1", true], ["auslagen#3", true]]);
+    expect(r.liste.map((z) => [`${z.ablaufId}#${z.nr}`, z.lohnGeld])).toEqual([["baustelle_vorbereiten#1", false], ["monatsabschluss_lohn#1", true], ["auslagen#3", true], ["baustelle_vorbereiten#3", false]]);
     expect(LERN_TEXT.lohn_marke).toBe("Lohn/Geld – nur Vorschlag, Leitung entscheidet");
   });
-  it("seuil EXACT : 4 cas → rien ; 5 cas → la médiane", () => {
-    expect(fristVorschlaege({ messung: mit([S1(4)]), modelle: LM }).liste).toEqual([]);
-    const r = fristVorschlaege({ messung: mit([S1(5)]), modelle: LM });
-    expect(r.liste.map((z) => [z.beleg.n, z.neu])).toEqual([[5, 5]]);
+  it("plus de seuil (ordre du 24.12, hier 5) : 0 cas → rien ; 1 cas → la médiane, « aus 1 erledigten Schritt »", () => {
+    expect(fristVorschlaege({ messung: mit([S1(0)]), modelle: LM }).liste).toEqual([]);
+    const r = fristVorschlaege({ messung: mit([S1(1)]), modelle: LM });
+    expect(r.liste.map((z) => [z.beleg.n, z.neu])).toEqual([[1, 5]]);
+    expect(fristZeile(r.liste[0])).toContain("aus 1 erledigten Schritt,");
   });
   it("bornes du serveur (R4 M3) : médiane 0 → 0 ; médiane 40 → 30 ; égale au délai actuel → rien ; médiane absente → rien", () => {
     expect(fristVorschlaege({ messung: mit([S1(6, 0)]), modelle: LM }).liste[0].neu).toBe(0);
@@ -73,16 +74,16 @@ describe("① (a) délais depuis la médiane mesurée", () => {
 });
 
 describe("② (b) brouillons d'escalade", () => {
-  it("< 80 % dans le délai, ≥ 5 avec délai ; Lohn / Geld : Erinnerung seulement (jamais au-delà du 1er palier)", () => {
+  it("< 80 % dans le délai, dès le premier cas avec délai ; Lohn / Geld : Erinnerung seulement (jamais au-delà du 1er palier)", () => {
     const r = eskalationVorschlaege({ messung: LMESS, modelle: LM, funktionen: LF });
-    expect(ids(r)).toEqual(["auslagen#3", "monatsabschluss_lohn#1", "baustelle_vorbereiten#1"]);
-    expect(r.liste.map((z) => [z.anteil, z.paliers])).toEqual([[17, ["erinnerung"]], [25, ["erinnerung"]], [33, ["erinnerung", "vertretung", "leitung"]]]);
-    expect(r.liste[2].entwurf).toMatchObject({ art: "eskalation", ablaufId: "baustelle_vorbereiten", nr: 1, wert: ["erinnerung", "vertretung", "leitung"], quelle: "lernen" });
+    expect(ids(r)).toEqual(["baustelle_vorbereiten#3", "auslagen#3", "monatsabschluss_lohn#1", "baustelle_vorbereiten#1"]);
+    expect(r.liste.map((z) => [z.anteil, z.paliers])).toEqual([[0, ["erinnerung", "vertretung", "leitung"]], [17, ["erinnerung"]], [25, ["erinnerung"]], [33, ["erinnerung", "vertretung", "leitung"]]]);
+    expect(r.liste[3].entwurf).toMatchObject({ art: "eskalation", ablaufId: "baustelle_vorbereiten", nr: 1, wert: ["erinnerung", "vertretung", "leitung"], quelle: "lernen" });
     for (const z of r.liste) if (z.schutz.includes("paie") || z.schutz.includes("geld")) expect(z.entwurf.wert).toEqual(["erinnerung"]);
   });
-  it("80 % pile : rien ; 4 avec délai : rien", () => {
+  it("80 % pile : rien ; aucun cas avec délai : rien", () => {
     expect(eskalationVorschlaege({ messung: mit([S1(5, 5, { mit_frist: 5, im_soll: 4 })]), modelle: LM }).liste).toEqual([]);
-    expect(eskalationVorschlaege({ messung: mit([S1(5, 5, { mit_frist: 4, im_soll: 0 })]), modelle: LM }).liste).toEqual([]);
+    expect(eskalationVorschlaege({ messung: mit([S1(5, 5, { mit_frist: 0, im_soll: 0 })]), modelle: LM }).liste).toEqual([]);
     expect(eskalationVorschlaege({ messung: mit([S1(5, 5, { mit_frist: 5, im_soll: 3 })]), modelle: LM }).liste.map((z) => z.anteil)).toEqual([60]);
   });
 });
@@ -96,11 +97,11 @@ describe("③ (c) étapes déplaçables (indice, partagé avec l'Entlastung)", (
       nach_offen: 1, nach_ueberfaellig: 0, nach_median_wt: 1 });
     expect(r.liste[1].entwurf).toMatchObject({ art: "traeger", ablaufId: "fahrzeugwechsel", nr: 1, wert: "fuhrpark_uebergabe", alt: "einsatzleitung", quelle: "lernen" });
   });
-  it("exclus : Wochenplan / planen, Lohn (catalogue), Geld (mot, même avec un voisin Fuhrpark), archivé, < 5 cas", () => {
+  it("exclus : Wochenplan / planen, Lohn (catalogue), Geld (mot, même avec un voisin Fuhrpark), archivé, aucun cas", () => {
     const r = verschiebbareSchritte({ modelle: LM, funktionen: LF, messung: LMESS, max: 50 });
     for (const x of ["baustelle_vorbereiten#3", "monatsabschluss_lohn#1", "auslagen#1", "auslagen#3", "alt#1"]) expect(ids(r)).not.toContain(x);
-    const vier = verschiebbareSchritte({ modelle: LM, funktionen: LF, messung: mit([{ ...LMESS.schritte[1], n: 4 }]) });
-    expect(vier.liste).toEqual([]);
+    const keiner = verschiebbareSchritte({ modelle: LM, funktionen: LF, messung: mit([{ ...LMESS.schritte[1], n: 0 }]) });
+    expect(keiner.liste).toEqual([]);
   });
   it("minFaelle 0 : toutes les étapes candidates, la preuve quand elle existe ; sans mesure : gelesen faux", () => {
     const M2 = [...LM, { id: "transport", name: "Transport", schritte: [{ nr: 1, funktion_id: "einsatzleitung", titel: "Transporter anfragen", frist_werktage: 2 }] }];
@@ -171,7 +172,7 @@ describe("⑤ rendu", () => {
     expect(t).toContain("Entwurf: Erinnerung → Vertretung → Leitung");
     expect(t).toContain("Einsatzleitung → Sicherung (passt zu Sicherung)");
     expect(r.finde((k) => k.tag === "button" && k.props["data-lern-geste"]).map((k) => k.props["data-lern-geste"]))
-      .toEqual(["frist", "frist", "frist", "eskalation", "eskalation", "eskalation", "wandern", "wandern"]);
+      .toEqual(["frist", "frist", "frist", "frist", "eskalation", "eskalation", "eskalation", "eskalation", "wandern", "wandern"]);
     expect(text(KARTE(r)[0])).toContain("Median 5 Werktage aus 9");
     const marken = r.finde((k) => k.props && k.props["data-lern-schutz"] !== undefined);   // l'étiquette Lohn / Geld : Monatsabschluss · 1 et Auslagen · 3
     expect(marken.length).toBe(2);
@@ -188,7 +189,7 @@ describe("⑤ rendu", () => {
     expect(r.finde((k) => k.props && k.props["data-lern-meldung"] === "geoeffnet").length).toBe(1);
     knopf(r, "wandern", 1).props.onClick(); r = zeichnen(el);
     expect(entwurfAktuell()).toMatchObject({ art: "traeger", ablaufId: "fahrzeugwechsel", nr: 1, wert: "fuhrpark_uebergabe" });
-    knopf(r, "eskalation", 0).props.onClick(); zeichnen(el);
+    knopf(r, "eskalation", 1).props.onClick(); zeichnen(el);
     expect(entwurfAktuell()).toMatchObject({ art: "eskalation", ablaufId: "auslagen", nr: 3, wert: ["erinnerung"] });
     expect(c.rufe.length).toBe(vorher);
     weg();
@@ -207,7 +208,7 @@ describe("⑤ rendu", () => {
     expect(a.r.finde((k) => k.props && k.props["data-lern-nicht-gelesen"] !== undefined).length).toBe(1);
     expect(a.r.finde((k) => k.tag === "button" && k.props["data-lern-geste"]).length).toBe(0);
     zuruecksetzen();
-    const b = await zwei({ messung: mit([S1(4)]) });
+    const b = await zwei({ messung: mit([S1(0)]) });
     expect(b.r.allesText()).toContain(LERN_TEXT.zu_wenig);
     zuruecksetzen();
     const c = await zwei({ messung: mit([{ ...S1(6, 2), nr: 2, funktion_id: "verwaltung" }]) });   // Unterlagen ablegen : médiane = délai, 100 %, pas l'Einsatzleitung
