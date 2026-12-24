@@ -153,5 +153,6 @@
 .shell .stk table.st-rent tr.zt-zeile>td{display:block}
 .shell .zt{position:static;width:100%;padding:var(--sp-3)}
 .shell .zt .btn{min-height:var(--tap);padding-inline:var(--sp-3);flex:0 0 auto}
-.shell .zahl-auf{min-height:var(--tap);margin:calc(var(--sp-3) * -1) 0}
+.shell .zahl-auf{min-height:var(--tap)}
+.shell .stk table.st-rent .zahl-auf{margin:calc(var(--sp-2) * -1) 0}
 }
