@@ -38,9 +38,9 @@ describe("Der Zwilling löst · Geld", () => {
     await T[r.zurueck.porte](r.zurueck.args, LN); expect(H.tat.filter((x) => x[0] === "aufheben").map((x) => x[1].key)).toEqual([`${W1}|0`]);
   });
   it("eine Zeile mit mehreren Wochen : die Wochen stehen zur Wahl, eine oder alle, und der Druck trägt immer ein", async () => {
-    const H = haus(), T = geldTueren(H), W = (await T.geldWochenWahl({ dinge: ["ergebnis:b-1"] }, LN)).wahl; expect(W.map((x) => x[0])).toEqual(["alle", `${W2}|0`, `${W1}|0`]); expect(W[0][1]).toBe("Alle 2 offenen Wochen"); expect(W[1][1]).toMatch(/^KW 50, 07\.12\.2026 bis 08\.12\.2026$/u);
+    const H = haus(), T = geldTueren(H), W = (await T.geldWochenWahl({ dinge: ["ergebnis:b-1"] }, LN)).wahl; expect(W.map((x) => x[0])).toEqual(["alle|test strecke nord", `${W2}|0`, `${W1}|0`]); expect(W[0][1]).toBe("Alle 2 offenen Wochen"); expect(W[1][1]).toMatch(/^KW 50, 07\.12\.2026 bis 08\.12\.2026$/u);
     const l = LOESUNGEN.find((x) => x.id === "rechnung-nummer"), a = l.args([{ id: "ergebnis:b-1" }], { eingabe: { nr: "X-77", woche: `${W2}|0` } }); expect((await T[l.porte](a, LN)).getan).toHaveLength(1); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W2}|0`]);
-    expect((await T[l.porte](l.args([{ id: "ergebnis:b-1" }], { eingabe: { nr: "X-77", woche: "alle" } }), LN)).text).toMatch(/bei 2 Wochen/u); expect((await T[l.porte]({ dinge: ["ergebnis:b-1"], nr: "X", woche: "weg|0" }, LN)).text).toBe("Diese Woche ist nicht mehr offen.");
+    expect((await T[l.porte](l.args([{ id: "ergebnis:b-1" }], { eingabe: { nr: "X-77", woche: W[0][0] } }), LN)).text).toMatch(/bei 2 Wochen/u); expect((await T[l.porte]({ dinge: ["ergebnis:b-1"], nr: "X", woche: "weg|0" }, LN)).text).toBe("Diese Woche ist nicht mehr offen.");
   });
   it("Rechnungsnummer ohne Zeitraum im Register : zwei Wochen offen, nichts wird geraten", async () => { const H = haus(), r = await geldTueren(H).geldRechnungNummer({ dinge: ["ergebnis:b-1"], nr: "X-77" }, LN); expect(H.tat).toEqual([]); expect(r.text).toContain("Es fehlen 2 Wochen"); });
   it("die Meldung meint genau ihre Woche ; das Projekt alle seine Baustellen", async () => {
@@ -78,13 +78,19 @@ describe("Der Zwilling löst · Geld", () => {
     const z = await T[r.zurueck.porte](r.zurueck.args, { drole: "chefin" }); expect(z.getan).toHaveLength(2); expect(H.tat.slice(3).map((x) => x[0])).toEqual(["aufheben", "aufheben", "weg"]);
   });
   it("Defizit : die Statistik prüft, die Projektleitung den Nachtrag", async () => { const H = haus(), T = geldTueren(H); for (const l of LOESUNGEN.filter((x) => x.ursache === "defizit")) expect((await T[l.porte](l.args(["projekt:p-1", "ergebnis:b-1"]), { drole: "chefin" })).getan, l.id).toHaveLength(2); expect(H.tat.map((x) => [x[1].besitzerRolle, x[1].titel.endsWith(`: ${ORT}`)])).toEqual([["statistiker", true], ["projektmanager", true], ["lnb", true]]); });
+  it("mehrere Zeilen : die Wahl nennt die Baustelle, nur die gemeinte Zeile ist getan ; zurück nennt wieder die Zeile", async () => {
+    const g = "16.11-22.11.26", X = { ...(await haus().rechnungen()), weeks: [...weeks(), woche(g, new Date(2026, 10, 16), "Test Süd")], lnState: { ...lnState, [lnKey(g, 0, 0)]: { st: "geprueft" }, [lnKey(g, 0, 1)]: { st: "geprueft" } } }, H = haus({ baustellen: async () => [], rechnungen: async () => X }), T = geldTueren(H), D = [`ergebnis:${ORT}`, "ergebnis:Test Süd"];
+    const w = (await T.geldWochenWahl({ dinge: D }, LN)).wahl; expect(w[0][1]).toBe(`${ORT}, alle 2 offenen Wochen`); expect(w.at(-1)).toEqual([`${g}|0`, "Test Süd, KW 47, 16.11.2026 bis 17.11.2026"]);
+    const r = await T.geldRechnungNummer({ dinge: D, nr: "X-9", woche: `${g}|0` }, LN); expect(r.getan).toEqual([D[1]]); expect(r.nicht).toEqual([[D[0], "Hier fehlt die Rechnung weiter."]]);
+    const K = await T.geldKostenEntscheiden({ dinge: ["kosten-gruppe:alle"], status: "bestaetigt" }, ST); expect((await T[K.zurueck.porte](K.zurueck.args, ST)).getan).toContain("kosten-gruppe:alle");
+  });
   it("nachfassen nennt nur, was überfällig ist", () => {
     const D = [{ id: "rechnung:A", grund: "1,00 € offen" }, { id: "rechnung:B", grund: "1,00 € offen, 4 Tage überfällig" }], k = knoepfeFuer("zahlung", D, { drole: "chefin" }).knoepfe; expect(k.map((x) => [x.knopf, x.n])).toEqual([["Beim Kunden nachfassen", 1], ["2 Rechnungen als bezahlt eintragen", 2]]);
     expect(knoepfeFuer("zahlung", D.slice(0, 1), { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-bezahlt");
   });
   it("so wie die Stadt es schickt : die Meldung mit ihrem Haus davor, die Zeile mit mehreren Kosten", async () => {
     const id = "stoerungen:kompass:rechnung_fehlt:aelter|test-strecke-nord", H = haus(), T = geldTueren(H); expect(knoepfeFuer("rechnung", [{ id }], { drole: "chefin" }).knoepfe.map((x) => x.id)).toEqual(["rechnung-loesen", "rechnung-nummer", "aufgabe-rechnung"]);
-    const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-1", woche: "alle" }, LN); expect(r.getan).toEqual([id]); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W1}|0`]); expect(knoepfeFuer("zahlung", [{ id: "stoerungen:kompass:rechnung_ueberfaellig:re-1" }], { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-nachfassen");
+    const r = await T.geldRechnungNummer({ dinge: [id], nr: "X-1", woche: "alle|test strecke nord" }, LN); expect(r.getan).toEqual([id]); expect(H.tat.map((x) => x[1].e.key)).toEqual([`${W1}|0`]); expect(knoepfeFuer("zahlung", [{ id: "stoerungen:kompass:rechnung_ueberfaellig:re-1" }], { drole: "chefin" }).knoepfe[0].id).toBe("zahlung-nachfassen");
     const G = haus(), l = LOESUNGEN.find((x) => x.id === "zuordnung-ort"), k = await geldTueren(G)[l.porte](l.args([{ id: "kosten:k1", name: "2 Kosten ohne Baustelle", auch: ["kosten:k1", "kosten:k2"] }], { eingabe: ORT }), ST); expect(k.getan).toEqual(["kosten:k1"]); expect(G.tat.map((x) => x[1].kostenId)).toEqual(["k1", "k2"]); expect(k.zurueck.args.dinge).toEqual(["kosten:k1", "kosten:k2"]);
   });
   it("ohne Recht oder ohne Lesung wird nichts geschrieben", async () => {

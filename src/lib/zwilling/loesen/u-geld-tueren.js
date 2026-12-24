@@ -80,19 +80,20 @@ async function rechnungPassend({ dinge }, wer, H) {
   return { ...r, halb, text: posten.length ? `${viele(new Set(posten.map((x) => klein(x.nr))).size, "Rechnung", "Rechnungen")} bei ${viele(posten.length, "Woche", "Wochen")} eingetragen, ${uhr()}${rest ? `. ${viele(rest, "Woche bleibt", "Wochen bleiben")} offen: dort passt keine eindeutig.` : ""}` : (r.nicht[0] || [])[1] || "Keine Rechnung zugeordnet", zurueck: zurueckRechnung(posten) };
 }
 
-const ALLE_WOCHEN = "alle", WOCHE_WEG = "Diese Woche ist nicht mehr offen.";
+const ALLE_WOCHEN = "alle", WOCHE_WEG = "Diese Woche ist nicht mehr offen.", NICHT_GEMEINT = "Hier fehlt die Rechnung weiter.";
 /** Die Wochen zur Wahl : genau die, für die auf dieser Zeile die Rechnung fehlt ; bei mehreren zuerst « alle ». */
 async function wochenWahl({ dinge }, wer, H) {
   const R = await H.rechnungen(); if (!R) return { wahl: [] }; const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), l = [...new Map(L(dinge).flatMap((id) => (wo.get(id).grund ? [] : wochenVon(wo.get(id), je))).map((e) => [e.key, e])).values()].sort((a, b) => b.von.localeCompare(a.von));
-  const orte = new Set(l.map((e) => klein(e.title))).size, w = l.map((e) => [e.key, `KW ${isoWeek(new Date(`${e.von}T12:00:00`))}, ${anzeigeTag(e.von)}${e.bis === e.von ? "" : ` bis ${anzeigeTag(e.bis)}`}${orte > 1 ? `, ${txt(e.title)}` : ""}`]); return { wahl: w.length > 1 ? [[ALLE_WOCHEN, `Alle ${w.length} offenen Wochen`], ...w] : w };
+  const orte = [...new Set(l.map((e) => txt(e.title)))], ort = (t) => (orte.length > 1 ? `${t}, ` : ""), w = l.map((e) => [e.key, `${ort(txt(e.title))}KW ${isoWeek(new Date(`${e.von}T12:00:00`))}, ${anzeigeTag(e.von)}${e.bis === e.von ? "" : ` bis ${anzeigeTag(e.bis)}`}`]);
+  const alle = orte.map((o) => [o, l.filter((e) => txt(e.title) === o).length]).filter(([, n]) => n > 1).map(([o, n]) => [`${ALLE_WOCHEN}|${klein(o)}`, `${ort(o)}${orte.length > 1 ? "alle" : "Alle"} ${n} offenen Wochen`]); return { wahl: [...alle, ...w] };   // eine Rechnung gehört zu einer Baustelle : « alle » gilt je Baustelle
 }
 async function rechnungNummer({ dinge, nr, woche = "" }, wer, H) {
   if (!darf("ln", wer)) return nichts(dinge, KEIN_RECHT); const n = txt(nr); if (!n) return nichts(dinge, "Bitte die Rechnungsnummer eintragen."); const R = await H.rechnungen(); if (!R) return nichts(dinge, UNGELESEN);
   const [je, wo] = await Promise.all([offeneWochen(R, H.heute()), orteVon(dinge, H)]), reg = L(R.rechnreg.rows).find((x) => klein(x.nr) === klein(n)), posten = [], { rechnungZeitraum } = await import("../../../modules/ln/rechnung.js");
   const r = await einzeln(dinge, async (id) => {
     const z0 = wo.get(id); if (z0.grund) return z0.grund; const l = wochenVon(z0, je); if (!l.length) return KEINE_MEHR; if (reg && /^storn/iu.test(txt(reg.status))) return `Rechnung ${n} ist storniert.`;
-    const z = reg ? rechnungZeitraum(reg) : { hat: false }, inZeit = z.hat ? l.filter((e) => e.von <= isoDay(z.bis) && e.bis >= isoDay(z.von)) : [], mit = woche === ALLE_WOCHEN ? l : woche ? l.filter((e) => e.key === woche) : l.length === 1 ? l : inZeit;
-    if (!mit.length && woche) return WOCHE_WEG; if (!mit.length) return z.hat ? `Rechnung ${n} gehört zu einer anderen Zeit als die ${l.length} offenen Wochen.` : `Es fehlen ${l.length} Wochen, und zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang. Bitte die Woche wählen.`;
+    const z = reg ? rechnungZeitraum(reg) : { hat: false }, inZeit = z.hat ? l.filter((e) => e.von <= isoDay(z.bis) && e.bis >= isoDay(z.von)) : [], mit = woche.startsWith(`${ALLE_WOCHEN}|`) ? l.filter((e) => klein(e.title) === woche.slice(ALLE_WOCHEN.length + 1)) : woche ? l.filter((e) => e.key === woche) : l.length === 1 ? l : inZeit;
+    if (!mit.length && woche) return L(dinge).length > 1 ? NICHT_GEMEINT : WOCHE_WEG; if (!mit.length) return z.hat ? `Rechnung ${n} gehört zu einer anderen Zeit als die ${l.length} offenen Wochen.` : `Es fehlen ${l.length} Wochen, und zu Rechnung ${n} steht kein Zeitraum im Rechnungsausgang. Bitte die Woche wählen.`;
     for (const e of mit) { await H.zuordnen({ e, nr: reg ? txt(reg.nr) : n, betrag: reg && reg.eingNetto != null ? reg.eingNetto : null, akteur: wer.name, manuell: true }); posten.push(postenVon(id, e, n)); }
     return "";
   });
@@ -126,7 +127,7 @@ const kostenId = (id) => dingTeile(id).schluessel, felder = (l) => ({ daten: Obj
 function teilen(dinge, K, braucht = null, auch = null) {
   const gut = [], nicht = [];
   for (const [id, eins] of L(dinge).flatMap((id) => { const l = L(auch && auch[id]); return l.length ? l.map((x) => [id, x]) : [[id, id]]; })) { if (dingTeile(id).art === "kosten-gruppe") { const l = [...K.je.values()].filter((x) => K.ziel.get(String(x.id)) === kostenId(id)); if (l.length) gut.push(...l.map((x) => [id, x])); else nicht.push([id, "Schon entschieden."]); continue; } const x = K.je.get(kostenId(eins)); if (!x) nicht.push([id, "Diese Kosten gibt es nicht mehr."]); else if (x.status !== "vorschlag") nicht.push([id, "Schon entschieden."]); else { const g = braucht && braucht(x); if (g) nicht.push([id, g]); else gut.push([id, x]); } } return { gut, nicht }; }
-const zurueckKosten = (l) => (l.length ? { porte: "geldKostenZurueck", args: { dinge: l.map(([, x]) => `kosten:${x.id}`), ...felder(l.map(([, x]) => x)) } } : null);
+const zurueckKosten = (l) => (l.length ? { porte: "geldKostenZurueck", args: { dinge: l.map(([, x]) => `kosten:${x.id}`), zeilen: [...new Set(l.map(([id]) => id))], ...felder(l.map(([, x]) => x)) } } : null);
 
 async function kostenEntscheiden({ dinge, status, auch }, wer, H) {
   if (!darf("kosten", wer)) return nichts(dinge, KEIN_RECHT); const K = await offeneKosten(H); if (!K) return nichts(dinge, UNGELESEN);
@@ -142,9 +143,9 @@ async function kostenBaustelle({ dinge, baustelle, auch }, wer, H) {
   const offen = r.nicht.map(([k, g]) => [nach.get(k)[0], g]);
   return { getan: [...new Set(r.getan.map((k) => nach.get(k)[0]))], nicht: [...nicht, ...offen], text: r.getan.length ? `${viele(r.getan.length, "Kostenposten", "Kostenposten")} bei ${ort}, ${uhr()}` : ([...nicht, ...offen][0] || [])[1] || "Nichts geändert", zurueck: zurueckKosten(r.getan.map((k) => nach.get(k))) };
 }
-async function kostenZurueck({ dinge, daten, kategorien }, wer, H) {
+async function kostenZurueck({ dinge, zeilen, daten, kategorien }, wer, H) {
   if (!darf("kosten", wer)) return nichts(dinge, KEIN_RECHT); let r; try { r = await (await H.statistik()).zuordnungenZuruecksetzen({ kostenIds: L(dinge).map(kostenId), akteur: wer.name, drole: wer.drole, grund: RUECK, daten, kategorien }); } catch (e) { return nichts(dinge, wort(e)); }
-  const zu = new Map(L(r.gesperrt).map((x) => [String(x.kostenId || x.id), txt(x.grund)])); return { getan: L(dinge).filter((id) => !zu.has(kostenId(id))), nicht: L(dinge).filter((id) => zu.has(kostenId(id))).map((id) => [id, zu.get(kostenId(id))]), text: `Zurückgenommen, ${uhr()}`, zurueck: null };
+  const zu = new Map(L(r.gesperrt).map((x) => [String(x.kostenId || x.id), txt(x.grund)])); return { getan: [...new Set([...L(dinge).filter((id) => !zu.has(kostenId(id))), ...(zu.size ? [] : L(zeilen))])], nicht: L(dinge).filter((id) => zu.has(kostenId(id))).map((id) => [id, zu.get(kostenId(id))]), text: `Zurückgenommen, ${uhr()}`, zurueck: null };
 }
 
 // ---------- Aufgabe ----------

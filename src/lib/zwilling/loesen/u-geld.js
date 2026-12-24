@@ -26,9 +26,9 @@ export const LOESUNGEN = Object.freeze([
     knopf: (n) => n1(n, "Rechnung zuordnen oder schreiben lassen", (z) => `${z} Rechnungen zuordnen oder schreiben lassen`),
     wirkung: () => "Steht die passende Rechnung im Rechnungsausgang, kommt ihre Nummer in den Plan. Für alles andere entsteht eine Aufgabe an das LN-Management: Rechnung schreiben.",
     args: (dinge) => ({ dinge: ids(dinge) }) },
-  { ...RECHNUNG, id: "rechnung-nummer", ursache: "rechnung", haupt: false, einzeln: true, nurEinzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
+  { ...RECHNUNG, id: "rechnung-nummer", ursache: "rechnung", haupt: false, einzeln: true, porte: GELD_TUER.NUMMER, eingabe: [{ id: "nr", art: "text", wort: "Rechnungsnummer" }, { id: "woche", art: "wahl", wort: "Woche", quelle: GELD_TUER.WOCHEN }],
     knopf: () => "Rechnungsnummer eintragen", wirkung: () => "Trägt die Nummer bei der gewählten Woche ein, oder bei allen offenen Wochen dieser Baustelle.",
-    args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
+    args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), nr: txt(eingabe && typeof eingabe === "object" ? eingabe.nr : eingabe), woche: txt(eingabe && eingabe.woche) }) },
   // --- Zahlung offen
   { ...ZAHLUNG, recht: null, passt: (d) => ZAHLUNG.passt(d) && (!txt(d && d.grund) || /überfällig|überschritten/u.test(d.grund)), id: "zahlung-nachfassen", ursache: "zahlung", haupt: true, aufgabe: true, einzeln: true, porte: GELD_TUER.AUFGABE,
     knopf: (n) => n1(n, "Beim Kunden nachfassen", (z) => `Bei ${z} Rechnungen nachfassen`), wirkung: () => "Die Verwaltung bekommt eine Aufgabe bis morgen: beim Kunden nach jeder überfälligen Zahlung fragen. An den Kunden geht von hier nichts.",
