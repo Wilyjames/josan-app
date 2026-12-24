@@ -7,6 +7,7 @@
 import { einGedaechtnisAn, QUELLEN } from "../../lib/gedaechtnisEins1224/eins.js";
 
 export const GELERNT_FRAGE = /^(?:und\s+)?(?:was\s+(?:hast\s+du|habt\s+ihr|hat\s+(?:der\s+)?(?:zwilling|wily|smart))\s+(?:bisher\s+|schon\s+|alles\s+)*gelernt|was\s+weißt\s+du\s+aus\s+erfahrung|zeig(?:e)?\s+(?:mir\s+)?(?:dein\s+|das\s+)gedächtnis|das\s+habe\s+ich\s+gelernt)\s*[?.!]*$/iu;
+export const GELERNT_WARTET = Object.freeze({ sprache: "de", art: "antwort", saetze: [{ text: "Ich schaue ins Gedächtnis …", kopf: true }], gesten: [] });
 export const gelerntFragt = (text) => einGedaechtnisAn() && GELERNT_FRAGE.test(String(text || "").trim());
 
 /** Pur : la liste unique → la réponse de Wily. Une phrase de tête (LA phrase), puis par source son nombre et ses lignes comptées. */
