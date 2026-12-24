@@ -8,7 +8,7 @@ import { useMemo } from "react";
 import { conceptResteAn } from "./schalter.js";
 import { useConceptPlan, useServerFakten } from "./laden.js";
 import { mitStunden, nachEffektSortieren, summeImSpiel, schichtenFuerFakt } from "./effekt.js"; import { chiffresEinsatzAn, stundenEinmal, stundenBasisText } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
-import { berlinTag } from "../../../lib/dates.js";
+import { berlinTag } from "../../../lib/dates.js"; import { vorbeiZuletzt } from "../../../lib/ausfallVorbei1224.js";
 import { useStundenAbgleich } from "../messung/stundenAbgleich.js";   // MESURE 76 : heures déposées au serveur (zwilling:messung_alles_1213 ; AUS : rien)
 
 /** L'état de la bande, ses faits annotés et triés par heures en jeu. `plan` null : la bande telle quelle. */
@@ -16,7 +16,7 @@ export function bandMitStunden(s, plan, { heute = berlinTag(new Date()) } = {}) 
   if (!s || !plan || !Array.isArray(plan.schichten)) return s;
   const lohn = s.schutz === "lohn";
   if (lohn) return s;   // écran de paie : l'avancement seul, aucune Schicht ni personne n'est relue
-  const faelle = nachEffektSortieren(mitStunden(s.faelle, plan.schichten, { heute }));
+  const faelle = vorbeiZuletzt(nachEffektSortieren(mitStunden(s.faelle, plan.schichten, { heute })), `${heute}T12:00:00Z`);
   const gemessen = faelle.filter((e) => !e.nichtGemessen);
   const stunden = summeImSpiel(gemessen);
   if (chiffresEinsatzAn()) { const b = stundenEinmal(gemessen, (e) => schichtenFuerFakt(e, plan.schichten, { heute })); return { ...s, faelle, stunden: b ? b.stunden : s.stunden, ...(b && stundenBasisText(b) ? { stundenBasis: stundenBasisText(b) } : {}), beste: gemessen[0] || null }; }   // hotfix:chiffres_einsatz_1215 : chaque Schicht une fois, et la base (AUS : la somme d'aujourd'hui)

@@ -12251,7 +12251,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {profil:drole})}
             onGehZu={oeffneZiel?(ziel)=>{setZDetail(null);setVbSid(null);oeffneZiel(ziel);}:null}/>}
           <BearbeitetGerade art="schicht" id={D.sid||(week.tag+"|"+zDetail.bi+"|"+zDetail.d)} ich={!nurLesen}/><SchichtDetail z={D.z} tag={zDetail.d} planAp={D.ap||""}
-            kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
+            kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||"",status:D.status||""}}
             /* PHASE C · 29.09.2026 — la clé du chantier, `${week.tag}|${bi}`,
                celle que le Postfach, le LN-Management, le carburant et les
                photos emploient déjà. Elle ouvre les deux portes de la Schicht
