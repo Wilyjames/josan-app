@@ -15,10 +15,9 @@
 import V2 from "../../modules/tagesbericht/profilVerteilungV2.json";
 import V2_1216_ROH from "../../modules/planspiel1215/lesen/ablaeufeV2_1216.gen.json"; import { motorKatalog, motorSchritt, motorId } from "./motorId1217.js";
 const V2_1216 = motorKatalog(V2_1216_ROH);   // C8 17.12 : les 8 ids de plus de 40 caractères → id moteur (motorId1217.js) ; les autres, inchangés
-import { schalterAn } from "../schalterKarte.js";
+import { JUMEAU_SCHALTER, jumeauAn, jumeauSignaleAn } from "./jumeauSchalter.js"; import { schalterAn } from "../schalterKarte.js";
 import { SIGNALE_V2_SCHALTER, SIGNALE, signaleFuerProfil, planspielPlan } from "../../modules/signale1216/signalPlan.js";
 
-export const JUMEAU_SCHALTER = "concept:jumeau_ablaeufe_1216";
 /** Les profils qui ne reçoivent rien dans un Mein Zwilling : `jedes` (chacun pour soi) et `lohn` (titre seul). */
 export const NICHT_VERTEILT = Object.freeze(["jedes", "lohn"]);
 
@@ -27,21 +26,7 @@ const liste = (v) => (Array.isArray(v) ? v : []);
 const zahl = (n) => (Number.isFinite(Number(n)) ? Number(n) : 0);
 const schluessel = (a, nr) => `${txt(a)}#${zahl(nr)}`;
 
-/** `an` : une porte `(clé) => bool` (défaut : schalterAn de la carte read_from) ou une carte `{ clé: "an" }`. */
-function leser(an) {
-  if (typeof an === "function") return an;
-  if (an && typeof an === "object") return (k) => an[k] === "an";
-  return schalterAn;
-}
-
-/** La clé du jumeau. Seule la valeur exacte « an » allume ; toute erreur = AUS. */
-export function jumeauAn(an = schalterAn) {
-  try { return leser(an)(JUMEAU_SCHALTER) === true; } catch { return false; }
-}
-/** Les signaux SIGNALE dans le jumeau : les deux clés « an » (concept:jumeau_ablaeufe_1216 ET concept:signale_v2_1216). */
-export function jumeauSignaleAn(an = schalterAn) {
-  try { return jumeauAn(an) && leser(an)(SIGNALE_V2_SCHALTER) === true; } catch { return false; }
-}
+export { JUMEAU_SCHALTER, jumeauAn, jumeauSignaleAn };   // les deux clés vivent dans jumeauSchalter.js, sans le catalogue (START-APP-TEILE 24.12.2026)
 
 /**
  * Le catalogue que voit le jumeau. AUS : { an: false, quelle: "v2", verteilung: <profilVerteilungV2.json, même objet> }.

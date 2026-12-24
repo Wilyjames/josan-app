@@ -1,0 +1,51 @@
+// ============================================================
+//  24.12.2026 · « FRAG WILY » — LE CHAT (clé team:wily_faden_1224), dans la forme des fils de Team : enfant direct de .macontent, .mx-team-fil,
+//  en-tête .mx-ch-h, messages .mx-msgs, champ dans 80 px. Dedans, UN SEUL cerveau : `Feld` est l'AssistentFrage de l'hôte, avec les mêmes portes et
+//  les mêmes données que le champ de « Heute » (`wily`, App.jsx). Ici : l'accueil, l'en-tête, l'habit (stil/). Rien n'est compris, répondu ni gardé ici.
+//   · `reiter` "start" : l'accueil, et du champ seulement la ligne où l'on écrit ; la première question passe à "gespraech" (onReiter) ;
+//   · `frage` : une question apportée (« Für dich ») part toute seule ; `auftrag` : l'ordre qui attend, il revient avec son vrai brouillon ;
+//   · les prises viennent de S5 (assistent/wirt1224.js) : tout le fil (`ganzerFaden`), les classes de Team (`klassen`), « Abbrechen » (`diktatAus`).
+// ============================================================
+import { useCallback, useEffect, useRef, useState } from "react";
+import { grussVorname } from "../ma-design/kopfLogik.js";
+import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
+import { tt } from "../../i18n.js";
+import WilyKopf from "./WilyKopf.jsx";
+import WilyStart, { WER_ICH_BIN } from "./WilyStart.jsx";
+import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
+import { tuerenImTeam, erstDerFinger } from "./tueren.js";
+import "./stil/grund.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
+
+const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
+const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
+
+export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZurueck, frage = null, auftrag = null }) {
+  const { Feld, tueren, ...rest } = wily;
+  const wurzel = useRef(null), zahl = useRef(0);
+  const [reiter, setReiter] = useState(frage ? "gespraech" : "start");
+  const [start, setStart] = useState(() => (frage ? { text: frage, t: "0", entwurfId: auftrag } : null));
+  const [begruesst, setBegruesst] = useState(false), [abbruch, setAbbruch] = useState(0);
+  const spricht = useFadenMarken(wurzel);
+  useEffect(() => erstDerFinger(wurzel.current), []);
+  const antwortDa = useCallback(() => setReiter("gespraech"), []);
+  const fragen = useCallback((text) => { zahl.current += 1; setStart({ text, t: String(zahl.current) }); }, []);
+  const vorname = grussVorname(name), beginn = reiter !== "gespraech";
+  const lesen = () => {
+    if (!beginn) { const k = letzterLeseKnopf(wurzel.current); if (k) k.click(); return; }
+    if (begruesst) { vorlesenStoppen(); setBegruesst(false); return; }
+    const aus = () => setBegruesst(false);
+    setBegruesst(vorlesen(`${tt("Hallo")}${vorname ? ` ${vorname}` : ""}. ${tt(WER_ICH_BIN)}`, { sprache: "de", onEnde: aus, onFehler: aus }) === true);
+  };
+  // « Das passiert nach deinem Ja » tient sur deux lignes ; un toucher l'ouvre, un autre le replie.
+  const auf = (e) => { const l = e.target.closest && e.target.closest("section.jab .jab-vorschau"); if (l) l.toggleAttribute("data-auf"); };
+  return (
+    <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>
+      {beginn ? <div className="wtm-nacht" aria-hidden="true"><i /></div> : null}
+      <WilyKopf onZurueck={onZurueck} onLesen={vorlesenVerfuegbar() === true ? lesen : null} spricht={beginn ? begruesst : spricht} />
+      {beginn ? <WilyStart vorname={vorname} onFrage={fragen} /> : null}
+      <Feld {...rest} tueren={tuerenImTeam(tueren, onListe)} ganzerFaden klassen={KLASSEN} ohneKopf ohneReiter ohneKi ohneBriefing beispiele={KEINE_BEISPIELE} reiter={reiter} onReiter={setReiter}
+        onAntwort={antwortDa} startFrage={start} diktatAus={abbruch} />
+      <button type="button" className="wtm-abbruch" data-anker="ma-team.wily.abbrechen" onClick={() => setAbbruch((n) => n + 1)}>{tt("Abbrechen")}</button>
+    </div>
+  );
+}

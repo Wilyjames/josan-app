@@ -8,6 +8,7 @@ import E from "../../../../../lib/zwilling/entsprechung1216.gen.json";
 import { id1217, katalog1217Angereichert } from "../../../lesen/katalog1217.js";
 import { DOMAENE_NAME } from "../../../lesen/pupitre.js";
 import { TRAEGER_TEXT } from "../../../lesen/innen/ablauf.js";
+import { modellId } from "../../../../../lib/zwilling/motorId1217.js";
 import { werMacht, werMachtText } from "../../../lesen/werMacht1223.js";
 
 export const BEREICHE = Object.freeze(["plan", "terrain", "res", "ln", "projekte", "verw", "komm", "geld", "notation", "netz", "lohn"]);
@@ -29,14 +30,14 @@ export function katalogHeute() {
     return { id: a.id, name: a.name, bereich: lohn ? "lohn" : a.bereich, bereichName: DOMAENE_NAME[lohn ? "lohn" : a.bereich] || a.bereich, lohn,
       schritte: lohn ? [] : a.schritte.filter((s) => s.profil !== "lohn").map((s) => ({ nr: s.nr, titel: s.titel, funktion: s.profil, funktionName: TRAEGER_TEXT[s.profil] || s.profil, macht: (werMacht(a.id, s.gesteId, s.profil) || {}).profil || null, machtText: werMachtText(a.id, s.gesteId, s.profil), schirm: s.schirm || null })),
       folgt: a.weiter || [], kommtVon: kommt.get(a.id) || [], frueher: [...(frueher.get(a.id) || [])] }; });
-  const wert = { ablaeufe, vonFrueher: vonFrueher(), je: new Map(ablaeufe.map((a) => [a.id, a])), bereiche: BEREICHE.map((id) => ({ id, name: DOMAENE_NAME[id], ablaeufe: ablaeufe.filter((a) => a.bereich === id) })) };
+  const wert = { ablaeufe, vonFrueher: vonFrueher(), vonModell: new Map(ablaeufe.map((a) => [modellId(a.id), a.id])), je: new Map(ablaeufe.map((a) => [a.id, a])), bereiche: BEREICHE.map((id) => ({ id, name: DOMAENE_NAME[id], ablaeufe: ablaeufe.filter((a) => a.bereich === id) })) };
   CACHE = { K, wert };
   return wert;
 }
 
 /** L'Ablauf d'aujourd'hui d'un Vorgang et son pas (par le titre ; sinon null, jamais deviné) ; sans reprise unique → null. */
 export function heuteVon(ablauf, schritt) {
-  const id = id1217(ablauf) || katalogHeute().vonFrueher.get(`${ablauf}#${schritt && schritt.nr}`) || null, a = id ? katalogHeute().je.get(id) : null;
+  const id = id1217(ablauf) || katalogHeute().vonFrueher.get(`${ablauf}#${schritt && schritt.nr}`) || katalogHeute().vonModell.get(ablauf) || null, a = id ? katalogHeute().je.get(id) : null;
   if (!a) return null;
   const t = norm(schritt && schritt.titel), s = t ? a.schritte.filter((x) => norm(x.titel) === t) : [];
   return { id, nr: s.length === 1 ? s[0].nr : null };

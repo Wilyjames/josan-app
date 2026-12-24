@@ -128,6 +128,7 @@ export function quelleTexte(code, datei = "") {
       if (par.type === "NewExpression" || par.type === "ThrowStatement") return;
       if (par.type === "ObjectProperty" && cur.key === "value") {
         const k = par.key.type === "Identifier" ? par.key.name : par.key.type === "StringLiteral" ? par.key.value : "";
+        if (/^[A-Z]+$/.test(k) && text.includes("|")) return;   // eine Hörliste (« WANN: "quand|c'est quand" ») : was Wily versteht, nie was er zeigt
         if (LABEL_KEYS.test(k)) return nimm(n, `prop:${k}`, text);
       }
       if (/^(BinaryExpression|SwitchCase|MemberExpression)$/.test(par.type) && cur.key !== "consequent") {

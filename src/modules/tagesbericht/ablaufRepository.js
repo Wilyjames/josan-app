@@ -41,13 +41,13 @@ import { ketteAktuell, dossierModellLesen } from "./ablaufKette.js";   // lot DP
 import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot DP
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
 import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js"; import { anlassBrauchtNamen, anlassKlar, anlassNamenLesen } from "./anlassName.js"; import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
-import { berlinTagPlus } from "../../lib/dates.js"; import { altWegAn, istAltAblauf } from "../../lib/altWeg1217.js";
+import { berlinTagPlus } from "../../lib/dates.js"; import { istAltesDossier as alterDossier } from "../../lib/altWeg1217.js";
 import { schliessenKatalogAn, katalogDarfSchliessen } from "../zwillingRegler/schliessen.js";   // Z1 (13.12) : clé zwilling:schliessen_katalog_1213 (AUS : jamais appelé)
 import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 /** C2-BLOCKADEN (23.12) : un dossier d'un Ablauf supprimé le 17.12. (même clé, hotfix:alt_weg_1217) n'attend plus personne : il ne se montre ni ne se compte. Le Monatsabschluss (paie) reste comme hier ; rien n'est effacé. */
 const AUFGABE_ZU = Object.freeze(["erledigt", "geprueft", "storniert", "verworfen"]);   // JUMEAU-2 24.12 : une tâche fermée ne se referme pas
-const alterDossier = (k) => { const id = k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.id; return altWegAn() && istAltAblauf(id) && !/lohn/i.test(String(id)); };
+//  La règle vit dans lib/altWeg1217.js (istAltesDossier) : la lecture en un seul appel (zwillingNeu/ablaeufe/laden.js) suit la même.
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
 const GESPEICHERT_NICHT = "Ablauf nicht gespeichert — bitte erneut versuchen.";

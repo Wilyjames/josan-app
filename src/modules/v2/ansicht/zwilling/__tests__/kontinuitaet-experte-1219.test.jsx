@@ -250,6 +250,6 @@ describe("⑥ règles des sources", () => {
     const v = lies(`${d}/V2Zwilling.jsx`), b = lies(`${d}/BueroEcht.jsx`);
     expect((v.match(/<EinstellungenSuche|<Fachleute|<StrategieUnterschied/g) || []).length).toBe(5);
     expect((v.match(/v2KontinuitaetAn\(\) \?|v2KontinuitaetAn\(\) &&|kont && /g) || []).length).toBe(4);
-    expect((b.match(/kont \? <>|!audit && (um && )?kont \?/g) || []).length).toBe(3);
+    expect((b.match(/kont \? <>|!audit && (um && )?kont \?/g) || []).length).toBe(4);   // 24.12 : le quatrième, la même suite passée à bueroAnsicht1224.jsx, sous la même clé
   });
 });

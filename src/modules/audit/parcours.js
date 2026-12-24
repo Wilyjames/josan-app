@@ -30,7 +30,7 @@ import {
   MAILLONS, MAILLON_STAND, ketteFuer, gleisBefunde, befundeZusammenfuehren, umfangWaehlen,
 } from "../../lib/audit/auditMappe.js";
 import { DB_ANFORDERUNGEN } from "../../lib/audit/db-anforderungen.js";
-import { nkStatus, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
+import { NK_ERGEBNIS_WORT, nkErgebnis, nkStatus, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
 import { auditKennzahlen } from "../../lib/audit/kennzahlen.js";
 import { QM_PHASEN } from "./qmLage.js";
 import { mappeBaustellen, baustellenAusWochen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen } from "./mappeQuellen.js";
@@ -319,10 +319,10 @@ export const KENNZAHL_QUELLE_WORT = Object.freeze({
   paketLaeufe: "Nachweis-Pakete", vorschlaege: "Vorschläge", ergebnisse: "Ergebnisse",
   nichtkonformitaeten: "Nichtkonformitäten",
 });
-/** Trois absences, trois phrases : rien ne l'enregistre encore ; l'app le sait
+/** Deux absences, deux phrases : l'app le sait
  *  mais cet écran ne le compte pas ; le registre n'a pas répondu. */
-const NIE_ERFASST = Object.freeze(["risiken", "paketLaeufe", "ergebnisse"]), HIER_NICHT = Object.freeze(["lnDeckung", "vorschlaege"]);
-const kennzahlOhneWert = (q, gesucht = false) => { const wort = KENNZAHL_QUELLE_WORT[q] || q || "—"; return NIE_ERFASST.includes(q) ? `${wort} werden in der App noch nicht erfasst` : HIER_NICHT.includes(q) && !gesucht ? `${wort} werden in dieser Ansicht nicht gezählt` : gesucht === "laedt" ? wort : `Quelle nicht gelesen: ${wort}`; };
+const HIER_NICHT = Object.freeze(["lnDeckung", "vorschlaege", "paketLaeufe"]);   // N6 24.12 : Risiken, Pakete und Ergebnisse haben jetzt ihre Quelle
+const kennzahlOhneWert = (q, gesucht = false) => { const wort = KENNZAHL_QUELLE_WORT[q] || q || "—"; return HIER_NICHT.includes(q) && !gesucht ? `${wort} werden in dieser Ansicht nicht gezählt` : gesucht === "laedt" ? wort : `Quelle nicht gelesen: ${wort}`; };
 
 /** Les sources du moteur depuis le registre. `nks` non lu (pas une liste) :
  *  aucune clé, donc « nicht gemessen ». `ids` : la population d'une Mappe,
@@ -339,7 +339,12 @@ export function kennzahlenQuellen({ nks = null, ids = null, zeitraum = null } = 
     return true;
   };
   const auswahl = nks.filter((n) => n && (!nur || nur.has(n.id)) && imZeitraum(n));
+  const lebend = (n) => (Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => m && !m.zurueckgezogenAm);
   return {
+    // N6 24.12 : erkannt = der Tag der Erfassung ; Frist = die früheste einer geltenden Maßnahme. Ohne Maßnahme : ohne Datum, nie 0.
+    risiken: auswahl.map((n) => ({ id: n.id, erkanntAm: n.erfasstAm || null, faellig: lebend(n).map((m) => txt(m.frist).slice(0, 10)).filter(Boolean).sort()[0] || null })),
+    // jede erledigt gemeldete Maßnahme ; ohne Eintrag « unbekannt »
+    ergebnisse: auswahl.flatMap((n) => lebend(n).filter((m) => m.gemeldetAm).map((m) => { const e = nkErgebnis(m); return { id: m.id, beobachtetAm: e ? e.beobachtetAm : null, ergebnis: e ? e.wert : "unbekannt" }; })),
     nichtkonformitaeten: auswahl.map((n) => ({
       id: n.id, erfasstAm: n.erfasstAm || null,
       wirksamkeitGeprueftAm: n.wirksamkeit ? n.wirksamkeit.am || null : null,
@@ -385,17 +390,22 @@ const tage = (x) => `${komma(x)} ${Math.abs(x) === 1 ? "Tag" : "Tage"}`;
 export function kennzahlZeile(m, { gesucht = false } = {}) {   // gesucht : dieser Schirm liest LN und Vorschläge selbst ; fehlt der Wert, ist die Lesung gefallen
   if (!m) return { wert: "—", basis: "" };
   if (m.nichtGemessen) {
-    return { wert: NIE_ERFASST.includes(m.fehlendeQuelle) ? "noch nicht erfasst" : HIER_NICHT.includes(m.fehlendeQuelle) && !gesucht ? "nicht gezählt" : gesucht === "laedt" ? "wird gelesen …" : "nicht gelesen", basis: kennzahlOhneWert(m.fehlendeQuelle, gesucht), stumm: true };
+    return { wert: HIER_NICHT.includes(m.fehlendeQuelle) && !gesucht ? "nicht gezählt" : gesucht === "laedt" ? "wird gelesen …" : "nicht gelesen", basis: kennzahlOhneWert(m.fehlendeQuelle, gesucht), stumm: true };
   }
   const p = m.population || {};
   if (m.einheit === "tage") {
     const wert = m.mittel == null ? "kein gemessener Fall"
-      : `Mittel ${tage(m.mittel)} · Median ${tage(m.median)} · längster ${tage(m.schlechtester)}`;
+      : `Mittel ${tage(m.mittel)} · Median ${tage(m.median)} · ${m.schluessel === "vorlauf" ? "kürzester" : "längster"} ${tage(m.schlechtester)}`;
     const basis = `gemessen ${p.gemessen} von ${p.gesamt}${p.ohneDatum ? ` · ohne Datum ${p.ohneDatum}` : ""}${m.nichtWirksam ? ` · nicht wirksam ${m.nichtWirksam}` : ""}`;
     return { wert, basis };
   }
+  if (m.schluessel === "ergebnisse") { const a = m.aufteilung || {}, n = p.gesamt - (a.unbekannt || 0), w = Object.entries(NK_ERGEBNIS_WORT).filter(([k]) => a[k]).map(([k, x]) => `${x.toLowerCase()} ${a[k]}`).join(" · "); return { wert: p.gesamt ? String(n) : "noch keine Maßnahme erledigt", basis: p.gesamt ? `von ${p.gesamt} erledigten Maßnahmen${w ? ` · ${w}` : ""}${n < p.gesamt ? ` · ohne Ergebnis ${p.gesamt - n}` : ""}` : "" }; }
   const teile = m.aufteilung ? Object.entries(m.aufteilung).filter(([, v]) => v).map(([k, v]) => `${AUFTEILUNG_WORT[k] || k} ${v}`).join(" · ") : "";
   return { wert: String(m.anzahl), basis: `von ${p.gesamt}${teile ? ` · ${teile}` : ""}` };
 }
 
 export const MAILLON_WORT = Object.freeze(Object.fromEntries(MAILLONS.map((m) => [m.code, m.wort])));
+
+/** Die Vorbereitung je Mappe : angelegt → erstes fertiges Nachweis-Paket. Nicht gelesen → null. Eine Mappe ohne Paket hat kein Ende. */
+export const paketLaeufeAus = (mappen, zeitraum = null) => (Array.isArray(mappen) ? mappen.filter((m) => m && !m.zurueckgezogen).map((m) => ({ id: m.id, begonnenAm: m.angelegtAm || null, fertigAm: (m.paket && m.paket.fertigAm) || null }))
+  .filter((x) => { const t = berlinTag(x.fertigAm || x.begonnenAm) || ""; return !zeitraum || (t >= (zeitraum.von || "") && t <= (zeitraum.bis || "9999")); }) : null);
