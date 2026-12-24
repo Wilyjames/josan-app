@@ -442,10 +442,10 @@ export default function AssistentFrage({
   // qu'on a quitté sa page est un défaut, pas un confort.
   useEffect(() => () => { vorlesenStoppen(); if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); }, []);   // audit 11.11 : en quittant l'écran, ce qui a été entendu ne se pose plus comme question
   useEffect(() => {
-    if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
+    if (gross && faden.length && fragen.an()) fragen.zeigen(); /* un seul saut, après le dessin : deux sauts bloquaient l'écran (S1-FRAGEN) */ else if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
       ende.current.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
-  }, [faden.length, gross]);
+  }, [faden.length, gross, fragen]);
 
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
