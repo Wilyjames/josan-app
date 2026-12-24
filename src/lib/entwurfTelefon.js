@@ -6,12 +6,14 @@
 //   · la feuille se ferme pendant que l'app vit (envoyée, ou abandonnée exprès) → son brouillon s'efface ; seul l'arrêt brusque le laisse ;
 //   · un formulaire posé dans la page : effacé quand le champ se vide ou quand son écran reste et lui part ; gardé si l'on change d'écran ;
 //   · un seul compte par appareil : un autre compte s'annonce → tout s'efface ; après trois jours aussi ;
-//   · jamais un mot de passe, une recherche, une photo (à choisir de nouveau : c'est dit).
+//   · une photo (entwurfFoto.js), un choix de liste (JosanWahl), un Ja / Nein reviennent aussi, l'un après l'autre, puis le texte ;
+//   · jamais un mot de passe, une recherche, une photo qui partirait dès qu'on la choisit : rien ne s'envoie sans un doigt.
 //  AUS : rien n'est écrit, rien n'est lu. Fiche : docs/schalter/ma-entwurf-bleibt-1224.md.
 // ============================================================
 import { kontoAktuell } from "./storage.js";
 import { schalterAn } from "./schalterKarte.js";
-import { offeneBlaetter } from "./zurueckTelefon.js";
+import { offeneBlaetter, wahlKnopf } from "./zurueckTelefon.js";
+import { fotoLager } from "./entwurfFoto.js";
 
 export const ENTWURF_TELEFON_SCHALTER = "ma:entwurf_bleibt_1224";
 export const ENTWURF_TELEFON_KEY = "v2:entwurf-telefon";
@@ -19,6 +21,9 @@ export const HALTBAR_MS = 3 * 86400000;
 export function entwurfTelefonAn() { try { return schalterAn(ENTWURF_TELEFON_SCHALTER) === true; } catch { return false; } }
 
 const FELD = 'textarea,input:not([type]),input[type="text"],input[type="number"],input[type="tel"],input[type="date"],input[type="time"]';
+const LISTE = "button.jw-knopf", JA = "[data-ja],[data-nein],#wf-unfall";
+/** Ces photos partent dès qu'on les choisit, ou vivent dans une discussion : jamais gardées, jamais rejouées. */
+const FOTO = 'input[type="file"]', FOTO_NICHT = '#pfFoto,[data-anker="nachweis-datei-nachreichen"],.mx-comp input,.maapp nav input';
 const NICHT = /such|filter|passwort|iban|\bpin\b/i;
 const wort = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -50,36 +55,79 @@ export function einsetzen(f, w) {
   Object.getOwnPropertyDescriptor(C.prototype, "value").set.call(f, w); f.dispatchEvent(new Event("input", { bubbles: true })); f.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
-export function entwurfTelefonInstallieren({ win = window, doc = document, an = entwurfTelefonAn, konto = kontoAktuell, melden = hinweis } = {}) {
+const fotos = (box) => [...box.querySelectorAll(FOTO)].filter((f) => !f.disabled && !f.matches(FOTO_NICHT));
+const listen = (box) => [...box.querySelectorAll(LISTE)];
+const jaName = (k) => "K:" + (k.getAttribute("data-ja") || k.getAttribute("data-nein") || k.id);
+
+export function entwurfTelefonInstallieren({ win = window, doc = document, an = entwurfTelefonAn, konto = kontoAktuell, melden = hinweis, lager } = {}) {
   let sp = null; try { sp = win.localStorage; } catch { /* stockage fermé */ }
   if (!sp) return null;
-  const magasin = entwurfMagasin({ sp, konto }), formen = new Map();   // boîte → { name, ort } ; le nom se fige à l'ouverture
+  const magasin = entwurfMagasin({ sp, konto }), formen = new Map();   // boîte → { name, ort, offen } ; le nom se fige à l'ouverture ; offen : ce qui doit encore revenir
+  const fach = new WeakMap(); let bilder = lager;                      // un champ de photo garde son nom, même si son libellé change
+  const foto = () => { if (bilder === undefined) { bilder = fotoLager({ konto, haltbar: HALTBAR_MS }); if (bilder) bilder.kehren(); } return bilder; };
   const ort = () => win.location.pathname; let uhr = null;
   const boxen = () => { const b = offeneBlaetter(doc); return b.length ? b : [...doc.querySelectorAll(".maapp form,.maapp .mcard,.maapp .mx-card,.maapp section")].filter((e) => e.querySelector("textarea") && !e.querySelector("form,.mcard,.mx-card,section")); };
   const boxVon = (f) => { for (const b of formen.keys()) if (b.contains(f)) return b; return null; };
-  function pruefen() {
-    uhr = null; if (!an() || !doc.querySelector(".maapp") || !konto()) return;
-    for (const [b, e] of formen) if (!b.isConnected || !b.getClientRects().length) { formen.delete(b); if (e.blatt || e.ort === ort()) magasin.weg(e.name); }
-    for (const b of boxen()) {
-      if (formen.has(b) || !felder(b).length) continue;
-      const e = { name: formName(b, ort()), ort: ort(), blatt: b.matches('.modal-bg,[aria-modal="true"],dialog') }; formen.set(b, e);
-      const alt = magasin.form(e.name), alle = felder(b); let n = 0;
-      for (const f of alle) { const w = alt[feldName(f, alle)]; if (w && !wort(f.value)) { einsetzen(f, w); n += 1; } }
-      if (n) melden(doc);
+  const fotoName = (f, b) => { if (!fach.has(f)) fach.set(f, "F:" + feldName(f, fotos(b))); return fach.get(f); };
+  const lauft = () => an() && !!doc.querySelector(".maapp") && !!konto();
+  const weg = (name) => { const hat = Object.keys(magasin.form(name)).some((k) => k.startsWith("F:")); magasin.weg(name); if (hat && foto()) foto().weg(name); };
+  /** Garder un choix : la boîte est connue, et ce que le doigt a touché n'a plus à revenir. */
+  const halten = (el, schluessel, w) => { const b = boxVon(el); if (!b) return null; const e = formen.get(b), k = schluessel(b, e); delete e.offen[k]; magasin.setzen(e.name, k, w); return { b, e, k }; };
+
+  /** Un pas : UN choix (l'écran se redessine avant le suivant), sinon tout le texte, sinon une photo. Rend vrai s'il reste un pas à faire tout de suite. */
+  function zurueckgeben(b, e) {
+    const o = e.offen; if (e.laedt) return false;
+    for (const k of listen(b)) { const n = "W:" + feldName(k, listen(b)), g = k.josanWahl; if (!(n in o) || !g) continue; if (g.wert === o[n]) { delete o[n]; continue; } if (g.setzen(o[n])) { delete o[n]; e.n += 1; return true; } }
+    for (const k of b.querySelectorAll(JA)) { const n = jaName(k); if (!(n in o) || k.disabled) continue; const kasten = k.type === "checkbox"; if (!kasten && !k.hasAttribute("data-" + o[n])) continue;
+      delete o[n]; if (kasten ? k.checked : k.getAttribute("aria-pressed") === "true") continue; k.click(); e.n += 1; return true; }
+    const alle = felder(b); for (const f of alle) { const n = feldName(f, alle); if (!(n in o)) continue; if (!wort(f.value)) { einsetzen(f, o[n]); e.n += 1; } delete o[n]; }
+    for (const f of fotos(b)) {
+      const n = fotoName(f, b); if (!(n in o)) continue; delete o[n]; const l = foto(); e.laedt = true;
+      Promise.resolve(l ? l.holen(e.name, n) : null).then((d) => { e.laedt = false; if (!f.isConnected) return;
+        if (!d || !d.length) { e.fehlt = true; magasin.setzen(e.name, n, ""); }
+        else { const dt = new win.DataTransfer(); (f.multiple ? d : d.slice(0, 1)).forEach((x) => dt.items.add(x)); e.eigen = true; try { f.files = dt.files; f.dispatchEvent(new Event("change", { bubbles: true })); e.n += 1; } finally { e.eigen = false; } }
+        planen(40); });
+      return false;
     }
+    if (e.n || e.fehlt) { melden(doc, !!e.fehlt); e.n = 0; e.fehlt = false; }
+    return false;
+  }
+  function pruefen() {
+    uhr = null; if (!lauft()) return; let mehr = false;
+    for (const [b, e] of formen) if (!b.isConnected || !b.getClientRects().length) { formen.delete(b); if (e.blatt || e.ort === ort()) weg(e.name); }
+    for (const b of boxen()) {
+      if (!formen.has(b)) { if (!felder(b).length && !listen(b).length && !fotos(b).length) continue;
+        const name = formName(b, ort()); formen.set(b, { name, ort: ort(), blatt: b.matches('.modal-bg,[aria-modal="true"],dialog'), offen: { ...magasin.form(name) }, n: 0 }); }
+      if (zurueckgeben(b, formen.get(b))) mehr = true;
+    }
+    if (mehr) planen(30);
   }
   const planen = (ms) => { if (uhr === null) uhr = win.setTimeout(pruefen, ms); };
-  doc.addEventListener("input", (ev) => { const f = ev.target; if (!f || !f.matches || !f.matches(FELD) || !an() || !doc.querySelector(".maapp")) return;
-    if (uhr !== null) { win.clearTimeout(uhr); pruefen(); }
-    const b = boxVon(f); if (!b) return; const alle = felder(b); if (alle.includes(f)) magasin.setzen(formen.get(b).name, feldName(f, alle), f.value); }, true);
+  const sofort = () => { if (uhr !== null) { win.clearTimeout(uhr); pruefen(); } };
+  doc.addEventListener("input", (ev) => { const f = ev.target; if (!f || !f.matches || !f.matches(FELD) || !lauft()) return;
+    if (!boxVon(f)) sofort(); const b = boxVon(f); if (!b) return; const alle = felder(b); if (alle.includes(f)) halten(f, () => feldName(f, alle), f.value); }, true);
+  // avant l'écran : il vide le champ de photo aussitôt lu
+  doc.addEventListener("change", (ev) => { const f = ev.target; if (!f || f.type !== "file" || !lauft()) return; if (!boxVon(f)) sofort(); const b = boxVon(f);
+    if (!b || !fotos(b).includes(f) || formen.get(b).eigen) return; const d = [...(f.files || [])], h = halten(f, () => fotoName(f, b), d.length ? "1" : ""), l = h && foto(); if (!l) return;
+    if (d.length) l.legen(h.e.name, h.k, d, f.multiple); else l.weg(h.e.name, h.k); }, true);
+  doc.addEventListener("click", (ev) => { const z = ev.target; if (!z || !z.closest || !ev.isTrusted || !lauft()) return;
+    const liste = wahlKnopf(doc, z); if (liste) { halten(liste, (b) => "W:" + feldName(liste, listen(b)), z.closest(".jw-zeile").getAttribute("data-wert")); return; }
+    const ja = z.closest(JA); if (ja) { halten(ja, () => jaName(ja), ja.type === "checkbox" ? (ja.checked ? "ja" : "") : ja.hasAttribute("data-ja") ? "ja" : "nein"); return; }
+    const k = z.closest("button"), b = k && boxVon(k); if (!b) return;
+    const sagt = wort(k.getAttribute("aria-label")) || wort(k.textContent);
+    if (/entfernen/i.test(sagt) || (sagt === "×" && !k.matches(".m-x,.mx-x"))) { const e = formen.get(b), gleich = [...b.querySelectorAll("button")].filter((x) => (wort(x.getAttribute("aria-label")) || wort(x.textContent)) === sagt), da = fotos(b).filter((f) => fotoName(f, b) in magasin.form(e.name)), l = da.length && foto();
+      if (l) for (const f of da) { l.ohne(e.name, fotoName(f, b), gleich.indexOf(k), da.length === 1 ? gleich.length : -1); if (da.length > 1 || gleich.length < 2) magasin.setzen(e.name, fotoName(f, b), ""); } }
+    else if (k.hasAttribute("aria-pressed")) win.setTimeout(() => { if (!b.isConnected || !formen.has(b)) return; const alle = felder(b); for (const f of alle) if (f.type === "text" && wort(f.value)) magasin.setzen(formen.get(b).name, feldName(f, alle), f.value); }, 60);   // « Heute: … » écrit la Baustelle dans son champ
+  }, true);
+  win.setTimeout(() => { if (lauft()) foto(); }, 5000);   // une fois par ouverture : ce qui est trop vieux part
   new win.MutationObserver(() => planen(160)).observe(doc.body, { childList: true, subtree: true });
   return { pruefen, magasin };
 }
 
 /** Une ligne calme, au-dessus de la barre, qui part seule. */
-function hinweis(doc) {
+function hinweis(doc, ohneFoto) {
   const z = doc.createElement("div"); z.setAttribute("role", "status"); z.setAttribute("data-anker", "ma.entwurf.wieder");
-  z.textContent = "Dein angefangener Text ist wieder da. Ein Foto bitte neu wählen.";
-  z.style.cssText = "position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);z-index:9999;pointer-events:none;padding:.75rem 1rem;border-radius:.75rem;background:var(--flaeche-hoch);color:var(--tinte);border:1px solid var(--linie);font-size:.875rem;line-height:1.4;box-shadow:var(--sh-2)";
+  z.textContent = "Deine angefangene Eingabe ist wieder da. Bitte kurz prüfen." + (ohneFoto ? " Das Foto bitte neu wählen." : "");
+  z.style.cssText = "position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);z-index:9999;pointer-events:none;padding:.75rem 1rem;border-radius:.75rem;background:var(--flaeche-hoch);color:var(--tinte);border:1px solid var(--linie);font-size:var(--fs-md);line-height:1.4;box-shadow:var(--sh-2)";
   doc.body.appendChild(z); setTimeout(() => z.remove(), 6000);
 }

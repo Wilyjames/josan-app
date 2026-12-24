@@ -8,7 +8,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
 import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
-import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
+import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
 
@@ -23,11 +23,11 @@ const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   if (!an()) return null;
   if (vorabGesperrt("zwilling_fakten_lesen", {}, zwillingBuero)) return null;   // FIX-SERVEUR 16.12 B1 : pas de profil du bureau → pas d'appel
-  let d; if (rpc === echtesRpc) begonnen += 1;
-  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
-  if (!d || !Array.isArray(d.fakten)) return null;
-  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: faktenFuer(ich, d.fakten), ich, gelesenAm: d.gelesen_am || null };
-  zustandSetzen(s);
+  let d; if (rpc === echtesRpc) begonnen += 1; ersteDateiBeginnt();
+  try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { ersteDateiGefallen(e && e.code); refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
+  if (!d || !Array.isArray(d.fakten)) { ersteDateiGefallen(); return null; }
+  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: festeReihe(faktenFuer(ich, d.fakten)), ich, gelesenAm: d.gelesen_am || null };
+  zustandSetzen(s); ersteDateiGelesen();
   return s;
 }
 
@@ -106,4 +106,12 @@ export function useZwillingZustand() {
     return () => { aus = true; clearInterval(t); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
+}
+
+/** K7 (24.12.2026) : le serveur range par Frist, puis par début ; à égalité (des faits publiés ensemble) son ordre changeait d'une lecture à l'autre,
+ *  et le premier cas de la Koordination avec lui. Seules ces égalités-là se rangent ici, par numéro ; le reste garde l'ordre du serveur. */
+export function festeReihe(fakten) {
+  const aus = [], gleich = (a, b) => !!a && !!b && !!a.erste_am && a.erste_am === b.erste_am && (a.frist || null) === (b.frist || null), nr = (x) => String((x && x.id) || "");
+  for (let i = 0, j; i < fakten.length; i = j) { j = i + 1; while (j < fakten.length && gleich(fakten[i], fakten[j])) j++; aus.push(...fakten.slice(i, j).sort((a, b) => (nr(a) < nr(b) ? -1 : nr(a) > nr(b) ? 1 : 0))); }
+  return aus.some((x, i) => x !== fakten[i]) ? aus : fakten;
 }

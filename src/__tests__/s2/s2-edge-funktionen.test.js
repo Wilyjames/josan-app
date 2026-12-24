@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { transformWithOxc } from "vite";
 
 const lies = (slug) => readFileSync(new URL(`../../../supabase/functions/${slug}/index.ts`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-const BROWSER = ["admin-accounts", "assistent-ki", "backfill", "kartenlink", "konfig", "notify"];
+const BROWSER = ["admin-accounts", "adressen", "assistent-ki", "backfill", "kartenlink", "konfig", "notify"];
 
 async function block(src, name, rueckgabe) {
   const von = src.indexOf(`// ---- ${name}`);

@@ -35,6 +35,9 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
  .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
+ /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
+ .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste)${LANG}{${BOX}}
+ .maapp :is(.mx-tkl,.mx-pfs-liste,.zwma-liste,.kf-liste)${LANG}>*{flex-shrink:0}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}
 }
 /* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */

@@ -9,7 +9,7 @@
 //
 //  AUS (clé absente ou ≠ "an") : zustandAn() faux → rien n'est lu, rien n'est publié, la file d'hier à l'octet.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { nichtAllesGeladen } from "../../lib/planUngelesen.js"; import { faktenFuer } from "./abweichungTitel.js"; import { radarEinmal, radarVonGestern } from "./radarEinmal.js";
 import { spaeterAn, spaeterOffen } from "../../lib/start1223/schlange.js"; import { REGEL_ANKER } from "../zwillingRegler/anker.js"; import { conceptResteAn } from "../zwillingRegler/conceptReste/schalter.js"; import { objektFuerFakt } from "../zwillingRegler/conceptReste/objekte.js";   // Z1 C-reste (13.12) R7 — AUS : rien
 
 export const ZUSTAND_SCHALTER = "zwilling:ein_zustand_1213";
@@ -134,7 +134,7 @@ const abdruck = (m) => JSON.stringify([m.gemessen, m.fakten.map((f) => [f.id, f.
 
 /** Appelé à chaque calcul de la file (clé AN) : retient la dernière mesure et la publie plus tard. */
 export function zustandBeobachten(messung, { jetzt = Date.now(), planen = (f, ms) => setTimeout(f, ms) } = {}) {
-  if (!messung || !messung.gemessen.length) return false;
+  if (!messung || !messung.gemessen.length || nichtAllesGeladen()) return false;   // A4 24.12 : une lecture tombée → rien ne part ; le serveur fermait « LN fehlt » pour tous, faute de l'avoir relu ici
   GEMESSEN = messung; const a = abdruck(messung);
   if (a === letzterAbdruck && !(pulsAn() && letzteZeit > 0 && jetzt - letzteZeit >= PULS_MS)) return false;   // K-R8 : AUS → comme hier
   wartend = messung; MELDUNG = "unterwegs"; GEMELDET = false; const eilt = gewachsen(messung);   // Z0 23.12 (en bas) : ce que le serveur ne connaît pas encore part en secondes, pas après une minute

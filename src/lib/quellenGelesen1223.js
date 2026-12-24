@@ -5,7 +5,7 @@
 // Un veilleur attend encore 5 s après la dernière lecture revenue : les semaines entrent dans l'écran l'une après l'autre.
 import { useEffect, useState } from "react";
 import { leseFehlerFuer } from "./leseFehler.js";
-import { planTagUngelesen, planUngelesenAbonnieren, planWochenFehlen } from "./planUngelesen.js";
+import { nichtAllesGeladen, planTagUngelesen, planUngelesenAbonnieren, planWochenFehlen } from "./planUngelesen.js";
 import { usePlanUngelesen } from "./planUngelesenHook.js";
 
 export const NACH_LESUNG_MS = 5000;
@@ -31,6 +31,12 @@ export function useQuellenGelesen({ weeks = [], mitarbeiter = null, tag = "" } =
   const plan = useRuhig(tag ? tagUngelesen(weeks, tag) : planWochenFehlen(weeks || []));
   const stamm = useRuhig(stammFehlt(mitarbeiter));
   return { plan, stamm };
+}
+/** Pour ce qui ferme, fige ou photographie au serveur : rien n'est tombé (ou tout est revenu depuis 5 s). */
+export function useAllesGelesen() {
+  const [, neu] = useState(0);
+  useEffect(() => planUngelesenAbonnieren(() => neu((n) => n + 1)), []);
+  return useRuhig(nichtAllesGeladen());
 }
 
 export const CONF_KEYS = Object.freeze(["state:conf", "state:conf2"]);

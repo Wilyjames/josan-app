@@ -775,7 +775,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     <div className="kf-lt rf-dispo-notation" data-anker="notation">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span>
-          <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
+          <span className="sec-t">{tt("STELLUNGNAHMEN")} ({zahlOderStrich(offen.length, QUELLE.notation)} {tt("offen")})</span>
           {offeneFragen.length > 0 &&
             <span className="kf-chip orange st-kopf-chip">
               ⚖ {offeneFragen.length} {tt("Schuldfrage(n) zu entscheiden")}</span>}
