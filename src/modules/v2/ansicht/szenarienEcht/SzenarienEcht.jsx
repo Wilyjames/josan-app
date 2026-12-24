@@ -9,7 +9,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke, VerdiktChip } from "../Teile.jsx";
-import { appStand, appStandAbonnieren, appStandVersion } from "../../anschluss/appStand.js";
+import { appStand, appStandVersion } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { aktuellerLeser } from "../../anschluss/sicht.js";
 import { FRAGEN, BAND, wocheLesen, personenDerWoche, ausfall, fahrzeugeLesen, fahrzeugWeg } from "./modell.js";
 import { useLadephase } from "../../../../lib/ladephase.js"; import { v2InfoWertEchtAn, auskunftBeiAusfall } from "./infoWertEcht.js";   // K-INFO-WERT-ECHT (clé AUS : rien de plus à l'écran)
@@ -120,7 +120,7 @@ function Antwort({ id, w, stand, heute, zuTab, start = null, startInfo = false }
 /** `stand`/`heute` : pour le banc ; sinon l'état déposé par l'app et le jour de Berlin. `start` ({ frage, wahl }) : banc seulement
  *  (rendu statique d'une réponse ; `info` : la carte « Welche Auskunft entscheidet? » ouverte) ; absent dans l'app → rien de choisi, comme hier. */
 export function SzenarienEcht({ zuTab = null, stand = undefined, heute = undefined, profil = undefined, start = null }) {
-  useSyncExternalStore(appStandAbonnieren, appStandVersion, appStandVersion);
+  useSyncExternalStore(appStandLesend, appStandVersion, appStandVersion);
   const st = stand === undefined ? appStand() : stand;
   const tag = heute || heuteIsoBerlin();
   const wer = profil === undefined ? ((aktuellerLeser() || {}).profil || null) : profil;   // le profil qui lit : la règle des noms en dépend

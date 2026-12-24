@@ -21,7 +21,7 @@ const tankPalette = (q) => !/MeineAnfragen/.test(q.replace(/^\/\/.*$/gm, ""))
   && /else setBlatt\(\{ art: "beleg", id \}\)/.test(q)
   && /getElementById\("tk-liste"\)/.test(q);
 const neuMitRueckweg = (q) => /<button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick=\{onClose\}>/.test(q)
-  && /data-a="nkAbbrechen" onClick=\{onClose\}/.test(q) && /onFertig=\{onClose\}/.test(q) && /className="mx-sh-b mxb3-nk"/.test(q);
+  && /data-a="nkAbbrechen" onClick=\{\(\) => \{ [^\n]*onClose\(\); \}\}/.test(q) && /onFertig=\{onClose\}/.test(q) && /className="mx-sh-b mxb3-nk"/.test(q);
 
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 const fehlt = { id: "a1", nummer: "KA-118", status: "angenommen", besonderheit: false, schichtId: "s1", schichtInfo: { baustelle: "BS-021 · Hafenblock" },
@@ -60,7 +60,7 @@ describe("Tank · Senden et Neue Anfrage en feuilles palette", () => {
     expect(mut).not.toBe(TANK); expect(tankPalette(mut)).toBe(false);
   });
   it("Mutant : ✕ ou « Abbrechen » sans retour → ROUGE", () => {
-    for (const mut of [NEU.replace('aria-label="Schließen" onClick={onClose}', 'aria-label="Schließen"'), NEU.replace('data-a="nkAbbrechen" onClick={onClose}', 'data-a="nkAbbrechen"')]) {
+    for (const mut of [NEU.replace('aria-label="Schließen" onClick={onClose}', 'aria-label="Schließen"'), NEU.replace("entwurfVerwerfen(me && me.id); onClose(); }}", "entwurfVerwerfen(me && me.id); }}")]) {
       expect(mut).not.toBe(NEU); expect(neuMitRueckweg(mut)).toBe(false);
     }
   });

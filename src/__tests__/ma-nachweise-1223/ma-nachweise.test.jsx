@@ -89,11 +89,9 @@ describe("④ une session Mitarbeiter ne demande rien du bureau", () => {
 describe("⑤ Leistungsnachweis", () => {
   const PLAN = quelle("src/modules/maDesign2/plan/Plan.jsx");
   it("la fenêtre du Plan offre la photo quand ln:foto_pdf est allumée", () => expect(PLAN).toContain("accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} hidden"));
-  it("92 acceptés : dix lignes et un bouton qui dit le nombre (le toucher : app montée) ; dix ou moins : pas de bouton", () => {
-    const mit = (n) => renderToStaticMarkup(<SakraLnSuivi eintraege={Array.from({ length: n }, (_, i) => ({ key: "k" + i, status: "akzeptiert", baustelle: "B" + i, dd: tag("2026-12-01"), dateien: [] }))} zeitraumVon={() => ({})} setZr={() => {}} />);
-    const n = (h) => h.split('data-anker="ln-suivi.zeile"').length - 1;
-    expect(n(mit(92))).toBe(10); expect(mit(92)).toMatch(/ln-suivi\.erledigt-alle[^>]*>Alle zeigen \(92\)|Alle zeigen<!-- --> \(<!-- -->92/);
-    expect(n(mit(10))).toBe(10); expect(mit(10)).not.toContain("erledigt-alle");
+  it("92 acceptés : les 92 lignes sont là, sans bouton, dans une boîte qui défile (ordre du Chef, 24.12.)", () => {
+    const h = renderToStaticMarkup(<SakraLnSuivi eintraege={Array.from({ length: 92 }, (_, i) => ({ key: "k" + i, status: "akzeptiert", baustelle: "B" + i, dd: tag("2026-12-01"), dateien: [] }))} zeitraumVon={() => ({})} setZr={() => {}} />);
+    expect(h.split('data-anker="ln-suivi.zeile"').length - 1).toBe(92); expect(h).not.toContain("Alle zeigen"); expect(h).toContain('class="ln-suivi-zeilen mx-pfs-liste"');
   });
   it("le LN ne « fehlt » qu'après la fin de la Schicht", () => {
     const week = { monday: "2026-12-21T00:00:00" }, e = { tag: 2, von: "07:00", bis: "15:00", wirk: { zaehlt: true } };
