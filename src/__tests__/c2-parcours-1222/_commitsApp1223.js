@@ -3,6 +3,9 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 (MaHeute.jsx) : la Schicht de nuit en cours garde l'en-tête et son Feierabend
+  "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ma:start_ohne_akte_1224 (éteinte) : un Mitarbeiter sans Akte lit ce qu'il a à faire
+  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), « Bei dir » et « Mehr zur Lage »
   "baafecc390132f283967b68b307e2cc7ef535497",   // COORD4 (24.12) : Wochenplan, le filtre se pose sur la réponse de la porte (nurSicher)
   "37f4f65f55be6194d85ec31369a631f5a64fe8dd",   // COORD4 (24.12) : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit (nurSicher, medizinStand)
   "7016a476a5f5a01397784a33d99778ce867fcf4b",   // A6 (24.12) : Lohn-Monat au téléphone, une carte par personne ; seulement des classes et des noms de colonnes, aucun montant
@@ -181,6 +184,7 @@ export const COMMITS_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
   "c599bba9a8943055de979e85e8b15154abe53cce",   // Suite : 03dd8c42dbb (A4) ; les imports des deux côtés, sans doublon
   "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f (A4), déjà dedans ; notre ligne d'import gardée
   "0a2bcbf77adfb43c2294a09fa7ca107133d79485",   // COORD4, suite (90ed6f06a2f) ; App.jsx relu : ouvrir une page n'écrit plus rien pendant une panne
@@ -244,6 +248,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
   "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Réunion c4/h98-suite-1224 (abad7f0c93c) ; MaHeute.jsx relu : les gestes des deux côtés (antwortFehlt, mappeH, platz), rien d'autre
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
   "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Réunion c4/h98-essai-1224 (b57a84fab94) ; MaHeute.jsx : notre ligne entière (platz, unten), rien d'autre
