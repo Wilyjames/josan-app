@@ -77,8 +77,8 @@ export const LOHN_REPRISE = Object.freeze({
   "lo.DL.lohn.freigabeZuruecknehmen.freigabeZuruecknehmen": FREIGABE_ZURUECK,
   // ---------- Klärung ----------
   "lo.DL.lohn.klaerungFall.klaerungAnlegen": geld("Lohn-Klärungsfall anlegen",
-    (c) => ({ name: txt(c.name), monat: txt(c.monat), schicht: txt(c.schicht), grund: txt(c.grund) || GRUND, frist: txt(c.frist) || null, rolle: rolle(c) }),
-    async (e, ctx) => { const f = await (await klaerung()).anlegen({ name: e.name, monat: e.monat, schicht: e.schicht, grund: e.grund, frist: e.frist }, wer(ctx)); return { id: f && f.id ? String(f.id) : null }; },
+    (c) => ({ name: txt(c.name), maId: txt(c.maId), monat: txt(c.monat), schicht: txt(c.schicht), grund: txt(c.grund) || GRUND, frist: txt(c.frist) || null, rolle: rolle(c) }),
+    async (e, ctx) => { const f = await (await klaerung()).anlegen({ name: e.name, maId: e.maId, monat: e.monat, schicht: e.schicht, grund: e.grund, frist: e.frist }, wer(ctx)); return { id: f && f.id ? String(f.id) : null }; },
     async (e, ctx, ergebnis = {}) => { if (ergebnis.id) await (await klaerung()).fallVerwerfen(ergebnis.id, RUECK, wer(ctx), rolleJetzt(e, ctx)); }),
   "lo.DL.lohn.klaerungFall.klaerungFragen": geld("Einsatzleitung zum Klärungsfall fragen", (c) => ({ id: txt(c.id), frage: txt(c.frage) }),
     async (e, ctx) => { if (!e.frage) throw new Error("Frage fehlt"); await (await klaerung()).fragen(e.id, e.frage, wer(ctx)); return { id: e.id }; }),

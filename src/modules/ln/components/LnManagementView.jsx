@@ -42,7 +42,7 @@ import {
   wochenTage, anrDerBoxen,
   kaestenDerWoche, kaestenImZeitraum, kaestenNachAnr, anrDerKaesten,
   tankbelegeProKasten,
-  dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
+  dateienVonEintrag, ungeleseneDateien,
 } from "../management.js"; import { reOhneLnText } from "../rechnungLnPflicht.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
 import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anhangAusDatencenter } from "../klaerung.js";
@@ -381,7 +381,7 @@ export default function LnManagementView(props) {
     bump((x) => x + 1);
   };
   const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current); const dateiZuerst = !boxDateiZuerstAn() ? null : (box) => { const offen = boxDateien(box, lnState, geoeffnet.current), lesen = (fileId, fname) => oeffnen(null, { fileId, fname }), d = offen.find((x) => !unlesbar.current.has(x.fileId)) || offen[0]; return { offen, zu: boxAbgelehnt(box, lnState), bleibt: boxBleibtAbgelehnt(box, lnState), alle: boxDateien(box, lnState).length, lesen, weiter: () => lesen(d.fileId, d.fname), kaputt: offen.length > 0 && offen.every((x) => unlesbar.current.has(x.fileId)) }; };   // A2 23.12, lot 27
-  const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current); const nichtLesbar = (e) => { const u = ungelesen(e); return u.length > 0 && u.every((d) => unlesbar.current.has(d.fileId)); };
+  const nichtLesbar = (e) => { const u = ungelesen(e); return u.length > 0 && u.every((d) => unlesbar.current.has(d.fileId)); };
 
   // ============================================================
   //  04.09.2026 · §F — L'OBJET DE LA DÉCISION, NOMMÉ.
@@ -401,9 +401,7 @@ export default function LnManagementView(props) {
   };
 
   const akzeptieren = async (e) => {
-    if (mussOeffnen(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
-    // §F — la garde « ouvrir avant de juger » passe d'abord ; la question
-    // ensuite ; le magasin en dernier. PAS de mot d'irréversibilité : la porte
+    // §F — la question d'abord (24.12.2026, ordre du Chef : plus d'obligation d'ouvrir le fichier) ; le magasin en dernier. PAS de mot d'irréversibilité : la porte
     // de retour est dans ce fichier (`mgmt.akzeptanzZurueck`, plus bas).
     if (!await frage({
       titel: tt("Nachweis akzeptieren?"),
@@ -425,7 +423,6 @@ export default function LnManagementView(props) {
   };
   const ablehnenStart = (e) => { setAblehnZiel(e.key); setGrundId(ABLEHNUNG_GRUENDE[0].id); setNote(""); };
   const ablehnenSenden = async (e) => {
-    if (mussOeffnen(e) && !nichtLesbar(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
     // §F — le motif standardisé est TOUJOURS choisi (le <select> a un défaut) ;
     // la note libre, elle, est facultative à l'écran. Si elle est déjà écrite,
     // la boîte la relit ; sinon elle la DEMANDE (Pflicht) — un refus qui ne dit
@@ -553,7 +550,7 @@ export default function LnManagementView(props) {
 
   const strukturDa = (x) => (x !== "projekte" || lnPostfachDesign1212An()) && (x !== "dossier" || !!dossier) && (x !== "klassisch" || !!klassisch); const strukturWocheKw = strukturAn && week && week.monday ? strukturKw(kwVonIso(strukturBerlinTag(week.monday))) : ""; const strukturFile = strukturAn ? zuPruefenFile({ liste: mgmt.liste || [], maAnfragen: ar.maAnfragen, dossiers: lnDossiers.lesung ? lnDossiers.lesung.dossiers : [], offen: (d) => eingangOffen(d) || (zurueck || []).includes(d), woche: week && week.tag, inWoche: (d) => dossierInWoche(kwsVonDossier(d), strukturWocheKw) }) : null; const strukturZahlen = strukturAn ? kopfZahlen({ bilanz, boxBilanz, rgBilanz, pruefenAnzahl: strukturFile.anzahl, pruefenVollstaendig: !!lnDossiers.lesung && !lnDossiers.fehler, reOffen: (mgmt.liste || []).filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsRe && !e.needsLn).length, tankOffen: tankbelegeTeilen(tankbelege).aFaire }) : null; if (strukturAn && strukturZahlen) { const zb = mgmt.zaehlerLaedt ? null : { pruefen: strukturZahlen.pruefen, fehlend: strukturZahlen.fehlend, abrechnung: strukturZahlen.abrechnung };   /* revue C-3 ② : pendant le chargement, aucune pastille */ if (JSON.stringify(zb) !== JSON.stringify(strukturZahlenBand)) setStrukturZahlenBand(zb); }   /* C-3 : les compteurs « à faire » des onglets de la bande */   // LN-STRUKTUR C : la file (un document une fois) et les quatre chiffres ; AUS : rien n'est calculé
   // -------------------- Carte d'un Baustellen-Tag --------------------
-  const EintragCard = (e) => eintragKarte(e, { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel });
+  const EintragCard = (e) => eintragKarte(e, { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel });
 
   // -------------------- Carte d'une Baustellenbox (Leistungszeitraum) --------------------
   const BoxCard = (box, kompakt = false) => boxKarte(box, { dateiZuerst, CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt });

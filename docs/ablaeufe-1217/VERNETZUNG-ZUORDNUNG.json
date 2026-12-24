@@ -40008,7 +40008,7 @@
   {
    "ablauf": "DL.lohn.pruefAnomalien",
    "nr": 2,
-   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
+   "text": "D4 antraege.vorschussAbziehen — Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:384) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege.",
    "art": "E3 Glocke/Signal fehlt",
    "ziel": null,
    "domaene": "lohn",

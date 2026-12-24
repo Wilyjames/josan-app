@@ -5,17 +5,17 @@
 //  parti, et fermait la carte. Hors ligne, la quittance le DIT et la carte
 //  reste ouverte jusqu'au vrai retour du serveur. Aucun montant changé.
 // ============================================================
-import { euro } from "../../lib/format.js";
+import { euro } from "../../lib/format.js"; import { WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 
 /** Le poste est-il hors ligne ? (le doute = en ligne : on ne crie pas). */
 export const istOffline = () => typeof navigator !== "undefined" && navigator.onLine === false;
 
 /** `{ text, schliessen }` pour la réponse `r` de `annehmen`. */
-export function freigabeQuittung(r, { offline = false, tt = (x) => x } = {}) {
-  const kopf = offline
-    ? `⏳ ${tt("Offline gespeichert — wird gesendet, sobald Netz da ist")} — `
+export function freigabeQuittung(r, { offline = false, wartet = false, tt = (x) => x } = {}) {   // A4 24.12 : `wartet` = serveur en panne, l'écriture est encore dans la file
+  const kopf = offline || wartet
+    ? `⏳ ${tt(offline ? "Offline gespeichert — wird gesendet, sobald Netz da ist" : WARTET_TEXT)} — `
     : `✓ ${tt("Angenommen")} — `;
   const text = kopf + euro(r && r.betragFreigegeben)
     + (r && r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : "");
-  return { text, schliessen: !offline };
+  return { text, schliessen: !offline && !wartet };
 }

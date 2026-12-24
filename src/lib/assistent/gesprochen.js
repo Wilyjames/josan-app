@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js";
+import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -15,7 +15,7 @@ const WORTE = Object.freeze({
   gibts: "gibt es", isses: "ist es", wers: "wer es", wieviele: "wie viele", wieviel: "wie viel", offn: "offen", offne: "offene", fehln: "fehlen", fehlnd: "fehlend", arbeitn: "arbeiten", stundn: "stunden", schichtn: "Schichten", rechnungn: "Rechnungen", leistungsnachweisse: "Leistungsnachweise",
   schafft: "arbeitet", malocht: "arbeitet", ackert: "arbeitet", kreuzt: "kreuzt", autos: "Autos", sprit: "Sprit", nochn: "noch ein", werd: "werde", konnt: "könnte", mussn: "müssen", mussen: "müssen", kriegn: "kriegen", zugesacht: "zugesagt", bezalt: "bezahlt", besezt: "besetzt", wan: "wann", kan: "kann", mus: "muss", anfangn: "anfangen", anfang: "anfange", schickn: "schicken", nechste: "nächste", nechsten: "nächsten", ubrstunden: "Überstunden", wochenend: "Wochenende",
 });
-const DEUTSCH = /^ (wessen|alles|läuft|lauft|geht|kilometerstand|spesen|urlaub|resturlaub|stunden|plan|lohn|abrechnung|lohnabrechnung|nachweise|zeig|zeige|nenn|nenne|sag|mussen|muessen|muss|arbeitet|kommt|darf) |(^| )(von|habe|ich|wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
+const DEUTSCH = /^ (reichen|reicht|langen|langt|schaffen|klappt|wessen|alles|läuft|lauft|geht|kilometerstand|spesen|urlaub|resturlaub|stunden|plan|lohn|abrechnung|lohnabrechnung|nachweise|zeig|zeige|nenn|nenne|sag|mussen|muessen|muss|arbeitet|kommt|darf) |(^| )(von|habe|ich|wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
 const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|cine|este)( |$)/;
 const ORT_VOR = new Set(["in", "auf", "bei", "nach", "aus", "von", "zu", "richtung"]);
 
@@ -251,7 +251,7 @@ const ALLTAG_MA = [
   B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
-const MEHR = mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION });
+const MEHR = [...ressourcenFragen({ B, P, Z, ZEIT: WANN_MEHR }), ...mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION })];
 const FREMDE = fremdeFragen({ B, Z });
 const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [
@@ -358,8 +358,10 @@ export function schriftlich(text, woerter = null, drole = null) {
     if (punkt || ORT_VOR.has(v)) { const g = ORT_VOR.has(v) ? ganz(wort, orte) : ganz(wort, [...orte, ...leute]); if (g) return g; }
     return alles;
   });
+  satz = satz.replace(/\bfür (?:den |diesen |kommenden |nächsten )?(?=(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b)/gi, "am ");   // « Ist für Montag alles bereit? » : ein Tag, nie ein Name
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
+  satz = satz.replace(/\b(der|den|dem|das) (\d{2,4})er(?=\s|$|[?!.,])/giu, "$1 $2");   // « der 103er » : das Auto mit der 103 im Kennzeichen
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
   for (const [re, neu, nur, stelle] of drole ? [...MEHR, ...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? (GESTERN.test(kern) && WOCHENTAG.test(f) ? `${f} war` : f) : `${f}?`; }
   return satz;

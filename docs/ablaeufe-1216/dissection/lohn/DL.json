@@ -305,7 +305,9 @@
   "src/modules/lohn/zeilenLauf1223.js",
   "src/modules/lohn/auszahlung1224.js",
   "src/modules/lohn/tagBezahlt1224.js",
-  "src/modules/lohn/krankTagBoden1224.js"
+  "src/modules/lohn/krankTagBoden1224.js",
+  "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx",
+  "src/modules/lohn/klaerungPerson.js"
  ],
  "stufen": [
   {
@@ -340,8 +342,8 @@
    7,
    8
   ],
-  "fichiers": 304,
-  "lignes": 55784
+  "fichiers": 306,
+  "lignes": 56018
  },
  "gestes": [
   {
@@ -1241,7 +1243,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
    ]
   },
   {
@@ -1259,7 +1261,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
    ]
   },
   {
@@ -1665,7 +1667,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1673,7 +1675,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:43"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
    ]
   },
   {
@@ -2997,7 +2999,7 @@
    "id": "lohn.mindestGrundPruefen",
    "titel": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
    "schreibt": "nichts (Wächter vor zeitbefund-Schreibung)",
-   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
+   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/lib/roles.js:1137",
@@ -3161,7 +3163,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/pruefassistent.js:201"
+    "src/modules/lohn/pruefassistent.js:216"
    ]
   },
   {
@@ -3182,7 +3184,7 @@
    "notiz": "D5bis, DL.lohn.pruefAnomalien",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/pruefassistent.js:597"
+    "src/modules/lohn/pruefassistent.js:612"
    ]
   },
   {
@@ -4935,7 +4937,7 @@
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "nr": 2,
      "titel_de": "Stundenlohn als datierte Kondition plus Soll ab erstem offenen Monat",
      "beleg": "src/modules/lohn/bueroPersonal.js:221",
@@ -4952,7 +4954,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:140",
       "4": null,
       "5": null
      },
@@ -5276,7 +5278,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -5294,7 +5296,7 @@
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "nr": 1,
      "titel_de": "Fiche anlegen, danach Konditionen",
      "beleg": "src/modules/lohn/bueroPersonal.js:252",
@@ -5315,7 +5317,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:130",
       "4": null,
       "5": null
      },
@@ -5329,7 +5331,7 @@
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "nr": 2,
      "titel_de": "Fiche-Felder aendern (inkl. Austritt, Urlaubsanspruch, nicht abrechnen)",
      "beleg": "src/modules/lohn/bueroPersonal.js:297",
@@ -5346,7 +5348,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:154",
       "4": null,
       "5": null
      },
@@ -5360,7 +5362,7 @@
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "nr": 3,
      "titel_de": "Weich loeschen (Marke geloescht, Pflichtgrund)",
      "beleg": "src/modules/lohn/bueroPersonal.js:379",
@@ -5377,7 +5379,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:168",
       "4": null,
       "5": null
      },
@@ -5391,7 +5393,7 @@
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "nr": 4,
      "titel_de": "Geloeschte Fiche wiederherstellen (nur master/chefin)",
      "beleg": "src/modules/lohn/bueroPersonal.js:411",
@@ -5410,7 +5412,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:179",
       "4": null,
       "5": null
      },
@@ -7503,13 +7505,13 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7520,7 +7522,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
       "4": null,
       "5": null
      },
@@ -7628,7 +7630,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -7680,7 +7682,7 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
      "nr": 2,
      "titel_de": "Kondition in state:lohnkonditionen, Motor sofort, Verlauf lohn_kondition_gesetzt, Glocken chefin+lohn",
      "beleg": "src/modules/lohn/repository.js:906",
@@ -7714,10 +7716,10 @@
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
      "nr": 3,
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
      "schreibt": "Lohn-Konditionen (zurueckgenommen)",
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -7731,7 +7733,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
       "4": null,
       "5": null
      },
@@ -8631,7 +8633,7 @@
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1668",
      "nr": 1,
      "titel_de": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
      "beleg": "src/modules/lohn/mindestGrund.js:55",
@@ -9241,7 +9243,7 @@
     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/pruefassistent.js:201 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:193 (lohnBlocker)",
+    "heute": "src/modules/lohn/pruefassistent.js:216 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:208 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
    },
    "signal": {
@@ -9259,7 +9261,7 @@
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 1,
      "titel_de": "Zeilen aus dem Lohnergebnis bauen und zwölf Regeln anwenden (Zukunft, 0 h, Überschneidung, ohne Durchführung, unbestätigt, doppelt, >14 h, abwesend, Zuschlag, AZK, Vorschuss, Kraftstoff, Vertrag, Zulage)",
-     "beleg": "src/modules/lohn/pruefassistent.js:201",
+     "beleg": "src/modules/lohn/pruefassistent.js:216",
      "schreibt": "nichts (reine Berechnung)",
      "auch": [
       "chefin",
@@ -9268,10 +9270,10 @@
      "rechtZeile": "src/modules/lohn/rechte.js:27",
      "stufen": {
       "1": "Der Zwilling meldet jeden Ursachencode mit den verantwortlichen Rollen (PRUEF_URSACHE) als Fakt in die geschützte Warteschlange – ohne Beträge, Namen oder maId.",
-      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:567.",
+      "2": "Regler ohne Wirkung: kein Vorschlag je Anomalie (z. B. ‚Klärungsfall anlegen‘ oder ‚Vorschuss abziehen‘); anzuschließen an pruefGruppen(ziel) in src/modules/lohn/pruefassistent.js:582.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja; möglich wäre lohnKlaerungRepository-Anlage je Ursache, nach Bestätigung durch lohn.",
       "4": "Regler ohne Wirkung: Schutz paie (katalog.js:154) deckelt auf 1; nichts korrigiert sich selbst – die Regel ‚jamais un chiffre corrigé en douce‘ steht im Kopf.",
-      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:627) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
+      "5": "Regler ohne Wirkung: pruefGedaechtnis (src/modules/lohn/pruefassistent.js:642) zählt wiederkehrende Ursachen über drei Monate, aber nichts liest es, um Schwellen (LOHN_PRUEF_REGELN_STANDARD) zu lernen."
      },
      "ausfuehrung": {
       "1": "src/modules/zwillingZustand/lohnPruefung.js:36",
@@ -9293,7 +9295,7 @@
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "nr": 2,
      "titel_de": "Kopfsatz ‚Monat abschließbar?‘ mit blockierenden Ursachen",
-     "beleg": "src/modules/lohn/pruefassistent.js:597",
+     "beleg": "src/modules/lohn/pruefassistent.js:612",
      "schreibt": "nichts (Anzeige)",
      "auch": [
       "einsatzleiter",
@@ -9317,7 +9319,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/pruefassistent.js:597"
+      "beleg": "src/modules/lohn/pruefassistent.js:612"
      },
      "schutz": "S-katalog-paie-ablauf"
     },
@@ -9365,7 +9367,7 @@
     },
     {
      "nach": "D4 antraege.vorschussAbziehen",
-     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:369) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
+     "anschluss_de": "Regel ⑦ vorschuss_offen (src/modules/lohn/pruefassistent.js:384) als Signal an den Abzugs-Ablauf statt nur Sprungziel lohnSeg abzuege."
     },
     {
      "nach": "Lohn-Klärung (klaerung.js)",
@@ -9761,7 +9763,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9835,7 +9837,7 @@
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:151",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -10326,7 +10328,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:63",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:64",
       "3": null,
       "4": null,
       "5": null
@@ -12377,7 +12379,7 @@
    "ablauf": "DL.lohn.bueroPersonalPflegen",
    "art": "app_eingabe",
    "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122",
+   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123",
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
     "fehlt_de": "Ein neues Dispo-Profil (state:dispoprofiles) erzeugt kein Signal 'Fiche/Kondition fehlt'; ein gesetzter Austritt loest keine Schlussabrechnung aus."
@@ -12601,7 +12603,7 @@
    "ablauf": "DL.lohn.konditionSetzen",
    "art": "app_eingabe",
    "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
     "fehlt_de": null
@@ -12757,7 +12759,7 @@
    "text_de": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
    "erkennung": {
-    "heute": "src/modules/lohn/pruefassistent.js:201 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:193 (lohnBlocker)",
+    "heute": "src/modules/lohn/pruefassistent.js:216 (lohnAnomalien) + src/modules/lohn/pruefassistent.js:208 (lohnBlocker)",
     "fehlt_de": "Keine serverseitige oder zeitgesteuerte Erkennung: ohne geöffneten Schirm entsteht kein Befund. Anzuschließen wäre ein frist_cron vor Monatsende, der lohnZeilenAus/lohnAnomalien auf dem berechneten Monat fährt."
    },
    "signal": {
@@ -14473,7 +14475,7 @@
    "quelle": "D4",
    "eintrag": "antraege.vorschussEntscheiden: Glocke vorschuss_genehmigt an lohnSchreibRollen('lohn_abzuege')",
    "ablauf": "DL.lohn.pruefAnomalien",
-   "beleg": "src/modules/lohn/pruefassistent.js:369",
+   "beleg": "src/modules/lohn/pruefassistent.js:384",
    "lot": 5
   },
   {
@@ -14813,7 +14815,7 @@
     "src/modules/antraege/lohnAuditFix1208.js:21",
     "src/modules/lohn/components/LohnabzuegeTab.jsx:367",
     "src/modules/lohn/logic.js:838",
-    "src/modules/lohn/pruefassistent.js:369",
+    "src/modules/lohn/pruefassistent.js:384",
     "supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql:85",
     "supabase/migrations/20261207070500_netz_profil_teile.sql:104"
    ],

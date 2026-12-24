@@ -3007,13 +3007,13 @@
        "art": "notification",
        "typ": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1078"
+       "beleg": "src/modules/bestaetigung/repository.js:1081"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1060"
+       "beleg": "src/modules/bestaetigung/repository.js:1063"
       }
      ],
      "quelle": "D1"
@@ -13058,9 +13058,9 @@
       "chefin"
      ],
      "gesteId": "bestaetigung.abwesenheitAbgleichen",
-     "geste": "src/modules/bestaetigung/repository.js:1055",
+     "geste": "src/modules/bestaetigung/repository.js:1058",
      "schirm": "src/legacy/App.jsx:7641",
-     "rechtZeile": "src/modules/bestaetigung/repository.js:1097",
+     "rechtZeile": "src/modules/bestaetigung/repository.js:1100",
      "ausloeser": {
       "art": "laden"
      },
@@ -13070,13 +13070,13 @@
        "art": "notification",
        "typ": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1077"
+       "beleg": "src/modules/bestaetigung/repository.js:1080"
       },
       {
        "art": "verlauf",
        "typ": "abwesenheit_abgeglichen (akteur System)",
        "an": [],
-       "beleg": "src/modules/bestaetigung/repository.js:1059"
+       "beleg": "src/modules/bestaetigung/repository.js:1062"
       }
      ],
      "quelle": "D1"
@@ -14074,7 +14074,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_beantragt",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:428"
+       "beleg": "src/modules/abwesenheit/repository.js:429"
       },
       {
        "art": "notification",
@@ -14126,7 +14126,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_angenommen",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:475"
+       "beleg": "src/modules/abwesenheit/repository.js:476"
       },
       {
        "art": "notification",
@@ -14173,7 +14173,7 @@
        "art": "verlauf",
        "typ": "urlaub_aenderung_abgelehnt",
        "an": [],
-       "beleg": "src/modules/abwesenheit/repository.js:475"
+       "beleg": "src/modules/abwesenheit/repository.js:476"
       },
       {
        "art": "notification",
@@ -14302,7 +14302,7 @@
       "master"
      ],
      "gesteId": "abwesenheit.krankAusDurchfuehrungZuruecknehmen",
-     "geste": "src/modules/abwesenheit/repository.js:289",
+     "geste": "src/modules/abwesenheit/repository.js:290",
      "schirm": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
      "rechtZeile": "src/lib/roles.js:1543",
      "ausloeser": {
@@ -41013,7 +41013,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.praesenzMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:361",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:362",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/logic.js:187",
      "ausloeser": {
@@ -41047,7 +41047,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "zeitbefund.istSakraMelden",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
      "schirm": "src/modules/ma/MaPlan.jsx:380",
      "rechtZeile": "src/modules/zeitbefund/maRecht.js:77",
      "ausloeser": {
@@ -41100,7 +41100,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.praesenzQualifizieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:365",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:366",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41140,7 +41140,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenAlleAnwesend",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:561",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:562",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41174,7 +41174,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeQualifizierung",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:696",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41228,7 +41228,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.istSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:373",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:374",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41290,7 +41290,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:606",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41324,7 +41324,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeNachPlan",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:691",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41377,7 +41377,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.durchfuehrungSetzen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:403",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:404",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41410,7 +41410,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.kastenDurchgefuehrt",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:619",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41465,7 +41465,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.abwesenheitEintragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:650",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41499,7 +41499,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.ruecknahmeAbwesenheit",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:700",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41548,7 +41548,7 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrigieren",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:424",
      "schirm": "src/legacy/App.jsx:5771",
      "rechtZeile": "src/lib/roles.js:1137",
      "ausloeser": {
@@ -41586,7 +41586,7 @@
     "d4_zeitbefund_lohn_abrechnung"
    ],
    "weiterOffen": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:675)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ]
   },
@@ -41626,8 +41626,8 @@
       "master"
      ],
      "gesteId": "zeitbefund.korrekturGesehen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1587",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1590",
      "rechtZeile": "src/modules/zeitbefund/logic.js:259",
      "ausloeser": {
       "art": "klick"
@@ -41644,7 +41644,7 @@
     }
    ],
    "weiterOffen": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:781), non bloquante"
    ]
   },
   {
@@ -41664,8 +41664,8 @@
      ],
      "profil": "chefin",
      "gesteId": "zeitbefund.abrechnungNachtragen",
-     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453",
-     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1670",
+     "geste": "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+     "schirm": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1673",
      "rechtZeile": "src/modules/zeitbefund/abrechnung.js:146",
      "ausloeser": {
       "art": "klick"

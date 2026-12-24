@@ -770,6 +770,16 @@
      "abwesendeLesen (state:antraege et urlaubFreigaben ; lecture tombée = null) et wochenMitAbwesenden : pose abwesendGedeckt sur une copie de chaque semaine, règle de deckung.js, seulement les Anträge qui touchent la semaine. Lecture seule, rien n'est écrit."
     ]
    ]
+  },
+  "src/modules/abwesenheit/components/StundenTrotzAbwesenheit.jsx": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Une ligne par jour où une absence et une Schicht comptée existent toutes deux, ouverte depuis le Prüfassistent du Lohn ; l'écran se place dessus. Aucune décision, aucune écriture."
+    ]
+   ]
   }
  },
  "manques": [],

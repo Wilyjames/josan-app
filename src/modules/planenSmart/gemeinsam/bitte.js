@@ -6,12 +6,14 @@
 //  La même demande, le même jour, a la même id : un double clic ne demande pas deux fois.
 // ============================================================
 import { antwortFehlt, mitZweiterFrage } from "../../../lib/assistent/antwortFehlt.js";
+import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { schichtSegment, berlinTeile, berlinMinuten, plusTage } from "../../v2/kern/zeit.js";
 
 export const BITTE = Object.freeze({
   ist: { kurz: "ist", titel: "Ist-Zeiten anfordern", text: "Bitte trage deine Arbeitszeiten ein:" },
-  bestaetigung: { kurz: "bst", titel: "An Bestätigung erinnern", text: "Bitte bestätige diese Schichten:" },
+  bestaetigung: { kurz: "bst", titel: "An Bestätigung erinnern", text: "Bitte bestätige diese Schichten:", ohne: "Bitte bestätige deine offenen Schichten im Plan." },
   beleg: { kurz: "tank", titel: "Belege anfordern", text: "Bitte schick den fehlenden Tankbeleg.", typ: "tankbeleg_anfordern" },
+  nachweis: { kurz: "nw", titel: "Nachweis anfordern", typ: "dokument_anfordern", kopf: "Josan fragt jede Person einzeln, nur nach ihren eigenen Nachweisen. Frist" },
 });
 export const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
 const rein = (s) => String(s == null ? "" : s).trim();
@@ -22,15 +24,22 @@ export function fristVorschlag(jetztMs) {
   return { iso: new Date(berlinMinuten(morgen, "18:00") * 60000).toISOString(), text: `${datumDe(morgen)}, 18:00 Uhr` };
 }
 
-/** personen : [{ maId, name, schichten: [{ datum, baustelle }] }] → une demande par personne ; sans maId : à part, jamais perdue. */
+/** Ein Nachweis : sein Name, soweit er genannt werden darf ; ein medizinischer heißt nur « Nachweis ». Mehrere : ihre Zahl vorn, die Namen darunter. */
+function nachweisDetails(p) {
+  const n = (p.sachen || []).map(rein).filter(Boolean), mehr = p.mehr || 0, alle = n.length + mehr, zeilen = [...n, ...(mehr ? [mehr === 1 ? "1 Nachweis, den du in deinem Profil siehst" : `${mehr} Nachweise, die du in deinem Profil siehst`] : [])];
+  return { kennung: kurzHash(zeilen.join("|")).slice(0, 8), details: { dokument: (alle > 1 ? `${alle} Nachweise` : n[0] || "Nachweis").slice(0, 120),
+    text: alle > 1 ? `Bitte schick diese Nachweise. Unter „Profil“ kannst du sie hochladen.\n${zeilen.join("\n")}` : `Bitte schick diesen Nachweis. Unter „Profil“ ${n.length ? "kannst du ihn hochladen" : "siehst du, welcher fehlt, und kannst ihn hochladen"}.` } };
+}
+
+/** personen : [{ maId, name, schichten: [{ datum, baustelle }] }] (Nachweis : { maId, name, sachen, mehr }) → une demande par personne ; sans maId : à part, jamais perdue. */
 export function bittenBauen({ art, personen = [], jetztMs }) {
   const B = BITTE[art], frist = fristVorschlag(jetztMs), heute = berlinTeile(Math.floor(jetztMs / 60000)).tag.replaceAll("-", "");
   const ohneAkte = personen.filter((p) => p && !rein(p.maId)).map((p) => rein(p.name));
   const bitten = personen.filter((p) => p && rein(p.maId)).map((p) => {
     const l = [...(p.schichten || [])].sort((a, b) => String(a.datum).localeCompare(String(b.datum))), zeilen = [...new Set(l.map((s) => [datumDe(s.datum), rein(s.baustelle)].filter(Boolean).join(" · ")))];
-    const erste = l[0] ? String(l[0].datum).slice(0, 10).replaceAll("-", "") : "0";
+    const nw = art === "nachweis" ? nachweisDetails(p) : null, erste = nw ? nw.kennung : l[0] ? String(l[0].datum).slice(0, 10).replaceAll("-", "") : "0";
     return { name: rein(p.name), id: `josan-${B.kurz}-${heute}-${erste}-${rein(p.maId).replace(/[^A-Za-z0-9._:-]/g, "")}`.slice(0, 80), typ: B.typ || "erinnerung", frist: frist.iso, an: [`ma:${rein(p.maId)}`],
-      details: { text: zeilen.length ? `${B.text}\n${zeilen.join("\n")}` : B.text } };
+      details: nw ? nw.details : { text: zeilen.length ? `${B.text}\n${zeilen.join("\n")}` : B.ohne || B.text } };
   });
   return { bitten, ohneAkte, frist };
 }

@@ -16,7 +16,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { FRAGEN } from "../../../lib/assistent/faktenraum.js";
+import { FRAGEN } from "../../../lib/assistent/faktenraum.js"; import { beispielSatz } from "../platzhalter.js";
 import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { dikatVerfuegbar } from "../stimme.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
 
@@ -50,7 +50,7 @@ export default function AssistentFrageSpaet(props) {
   }, [Echt]);
 
   const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : Object.keys(FRAGEN);
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …");
+  const platzhalter = FRAGEN[liste[0]] ? tt(beispielSatz(liste[0], props.welt)) : tt("Frag mich etwas …");
   const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …"));
 
   if (Echt) return <Echt {...props} startText={text} />;

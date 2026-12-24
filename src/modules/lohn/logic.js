@@ -48,7 +48,7 @@ import { minijobBaustelleMindest } from "./minijobMindest.js";   // T47 d)
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js"; import { verlaufJahrSummeAn, jahrGeldAusMonaten } from "./verlaufJahrSumme.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { rund2 } from "../../lib/format.js"; import { erstattungenIm } from "../kraftstoff/erstattung1224.js"; import { verlaufJahrSummeAn, jahrGeldAusMonaten } from "./verlaufJahrSumme.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -424,7 +424,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       const gn = G ? G.name(name) : null; const st = lohnStamm(gn ? gn.sd : (sd || {}), (gn && gn.name) || name);   // lohn:gruppe_maid_1122 : AN, un nom partagé n'a pas de fiche (ligne à part)
       const ma = st && st.ma;
       const kl = kategorienLohn((st && st.sd) || sd, ma || { name }, kats || []);
-      if (!kl.stunden && !Object.keys(kl.je).length) continue; // rien à documenter
+      if (!kl.stunden && !Object.keys(kl.je).length && !(kats || []).some((x) => x && x.krankFrage)) continue; // rien à documenter
       // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
       const k = gn ? gn.key : namensSchluessel(name);
       const A = map[k] || (map[k] = neuA((gn && gn.name) || name, gn && gn.sd));
@@ -604,7 +604,7 @@ export function maVerlauf(alles = {}) { const { einsaetze = [], sd, konfig, ist 
       const kl = kategorienLohn(sdKat, ma, kats);
       // même critère que berechneLohnMonat : une période sans heures de
       // catégorie ne crée rien ; des heures NON payées documentent (0 €).
-      if (!kl.stunden && !Object.keys(kl.je).length) continue;
+      if (!kl.stunden && !Object.keys(kl.je).length && !(kats || []).some((x) => x && x.krankFrage)) continue;
       // Décision 27 : le mois d'une catégorie payée compte comme celui d'un
       // Einsatz — il porte de l'argent, il entre dans le tri de la Freigabe.
       for (const k of kats) merkeMonat(key, String((k && k.datum) || "").slice(0, 7));
@@ -871,7 +871,7 @@ export function abzuegeJeMitarbeiter({ antraege = [], kraftstoff = [], monat, fu
     }
   }
   for (const l of kraftstoff || []) {
-    if (!l || l.status !== "bestaetigt") continue;
+    if (!l || l.status !== "bestaetigt") continue; for (const e of erstattungenIm(l, m)) zu(l.maName, -e.betrag, l.maId, `Kraftstoff · zu viel abgezogen (Lohn ${l.monat})`);   // 24.12.2026 : die Rückgabe steht in IHREM Monat, der Monat des Abzugs bleibt unverändert
     if (String(l.monat || "").slice(0, 7) !== m) continue;
     // S52 : `lohnabzuege[].grund` — « Rückzahlung Kraftstoff KW37 »,
     // « Tankbeleg-Differenz »… c'est le motif que la Kraftstoff a signé.
@@ -1945,7 +1945,7 @@ export function mindestAusGeld(G, { imZeitraum = null, sonderfaelle = undefined,
     if (!e || !e.date || !G.rateBy || !(e.id in G.rateBy)) continue;
     const k = monthKey(e.date) + "|" + namensSchluessel(e.name);
     const A = jeMannMonat[k] || (jeMannMonat[k] = { name: e.name, rows: [] });
-    A.rows.push({ date: e.date, e, L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });   // L12 (M1.ba-03b) : l'Einsatz voyage — `mindestZeileIstBuero` / `mindestZeileIstAusfall` lisent `r.e.funktion` / `r.e.status`, comme la paie
+    A.rows.push({ date: e.date, e, lmEntschieden: !!(G.lohnEntschieden && G.lohnEntschieden.has(e.id)), L: { netMin: +G.netBy[e.id] || 0, rate: +G.rateBy[e.id] || 0 } });   // L12 (M1.ba-03b) : l'Einsatz voyage — `mindestZeileIstBuero` / `mindestZeileIstAusfall` lisent `r.e.funktion` / `r.e.status`, comme la paie
   }
   const jeName = {}; let summe = 0;
   for (const A of Object.values(jeMannMonat)) {

@@ -341,7 +341,7 @@ describe("⑤ garde statique", () => {
     L(APP, 5620, '<div className="content">'); L(APP, 5847, '<div className="seg no-print rf-komm-volet" data-anker="abw-volet" role="tablist"');
     L(APP, 5856, '{abwVolet==="uebersicht"&&<AbwesenheitenView ');
     L(APP, 5878, '{view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
-    L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
+    L(APP, 5891, '{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/>');
     L(LAT, 457, "<>"); L(LAT, 459, '<section className="sec">'); L(LAT, 471, '<div className="sec-b">'); L(LAT, 472, '<div className="hint">');
     L(ABW, 525, '<div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}'); L(ABW, 526, '<section className="sec">');
     L(ABW, 535, '<div className="sec-b">'); L(ABW, 536, '<div className="hint">');
@@ -376,7 +376,7 @@ const A5_LOT11 = lot11Zeilen(git) ? LOT11 : "aucun";
 // Vertretung après une décision. Ils sont NOMMÉS ; un ⑥ de plus prouve qu'aucun n'écrit un fichier de calcul de la paie. Leurs mots sont une LISTE FERMÉE
 // [aujourd'hui, base], chacun trouvé au plus le nombre de fois dit ; retirés, l'écran est celui de BASIS_NEU. Tout autre écart reste rouge.
 // (782ae638f47 et 976d306c5db ne sont que dans la version d'après : leurs paires ne retirent rien ici.)
-const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports)
+const SICHT_1223 = ["22b513686c1", "eb1ef0a47ab", "d152033adde", "782ae638f47", "976d306c5db", "0fa44742fe1", "52c0a98857", "e12feab09b", "3e0f3ac431"];   // MA-3 24.12 : 52c0a98857 (782ae638f47 posé sur h98), e12feab09b (ses imports) · MA-TELEFON 24.12 : le dernier, l'ouverture depuis le Prüfassistent
 const benannt = (c) => c.startsWith(A5_LOT11) || SICHT_1223.some((x) => c.startsWith(x));
 const ABW_PAARE = [
   [/^import \{ oderLuecke, zahlOderStrich(?:, QUELLE)? \} from "\.\.\/\.\.\/\.\.\/lib\/planUngelesen\.js"; /gm, "", 1],
@@ -387,6 +387,12 @@ const ABW_PAARE = [
   [/\(\{zahlOderStrich\(offen\.length, QUELLE\.abwesend\)\}\)/g, "({offen.length})", 2],
   [/ queryClient\.invalidateQueries\(\{ queryKey: \["vertretung"\] \}\);/g, "", 2],
   [/\{resturlaubWort\(rest\.get\(z\.name\), z\)\}/g, '{(() => { const r = rest.get(z.name); return !r || r.unbekannt ? "—" : String(r.wert).replace(".", ","); })()}', 1],
+  // MA-TELEFON 24.12.2026 : ouvert depuis « Abwesend und trotzdem Stunden », l'écran part du mois, de la personne et des jours en cause
+  [/ import \{ abwesenheitWunsch \} from "\.\.\/\.\.\/lohn\/monatWunsch1223\.js"; import StundenTrotzAbwesenheit from "\.\/StundenTrotzAbwesenheit\.jsx";/g, "", 1],
+  [/const \[wunsch\] = useState\(abwesenheitWunsch\), \[nurAktuelle/g, "const [nurAktuelle", 1],
+  [/useState\(wunsch \? wunsch\.name : ""\)/g, 'useState("")', 1],
+  [/useState\(wunsch \? wunsch\.monat : ""\)/g, 'useState("")', 1],
+  [/\{wunsch && wunsch\.faelle\.length && filterMonat === wunsch\.monat && filterName === wunsch\.name \? <StundenTrotzAbwesenheit faelle=\{wunsch\.faelle\} zeilen=\{raster\.zeilen\} \/> : null\}/g, "", 1],
   // 24.12.2026 : ein gewählter Monat sagt nicht « Niemand … », wenn die Abwesenheiten nicht gelesen wurden
   [/\{raster\.zeilen\.length \|\| !abwUngelesen \? (<MonatsRaster raster=\{raster\} \/>) : <div className="hint" role="status">\{tt\("nicht gelesen — die Abwesenheiten konnten nicht geladen werden"\)\}<\/div>\}/g, "<MonatsRaster raster={raster} />", 1],
 ];
