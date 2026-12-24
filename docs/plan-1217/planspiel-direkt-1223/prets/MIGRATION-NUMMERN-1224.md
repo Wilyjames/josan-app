@@ -197,3 +197,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224015200 | dok_eskalation_crlf_1224 (l'escalade posée malgré les fins de ligne Windows) | Z1, c4/z1-dok-glocke-rest-1224, donné par COORD |
 | 20261224015300 | dok_ablauf_bestand_rest_1224 (les cloches restées dehors) | Z1, c4/z1-dok-glocke-rest-1224, donné par COORD |
 | 20261224013400 | lese_sicht_teil_1224 (« que voit ce compte ? » sans calculer la part) | Z1, c4/z1-sicht-teil-1224, donné par COORD |
+| 20261224015400 | lohnkosten_server_abschluss_1224 (la somme du serveur lit aussi `state:monatsabschluss` : un mois clos ne change pas) | Z4, c4/lohn-krank-sofort-1224 |
