@@ -18,7 +18,7 @@ import { naeheStufe, NAEHE_KM } from "../../../lib/planungsAssistent.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { nachWirkung, stundenSumme } from "../etape5/impakt.js";
 import { notationAchse } from "../notationImRang.js";   // 163 / A9 : clé propre zwilling:notation_im_rang_1213, AUS = aucun axe
-import { schalterAn } from "../../../data/backendFlag.js"; import { lehrenNebenan, kundeAusWochen } from "./gedaechtnis.js";   // N4 13.12 · 203 suite (raccordements 3 et 7) : le juge unique d'Erfahrung, via r36
+import { lehreWirktAn, wegen } from "../../../lib/erfahrung/lehreWirkt1224.js"; import { lehreMeine } from "../../../lib/erfahrung/lehrenEigen1224.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { lehrenNebenan, kundeAusWochen } from "./gedaechtnis.js";   // N4 13.12 · 203 suite (raccordements 3 et 7) : le juge unique d'Erfahrung, via r36
 
 /** N4 · 13.12.2026 — ligne 203 (M4.5, raccordements 3/6/7) : dans le brouillon de la SEMAINE, les lignes portent sur des
  *  chantiers différents ; ce qui tient au lieu (logement déjà manquant, matériel pas prêt) n'y vaut donc plus « pour tous
@@ -229,13 +229,13 @@ export function vorschlaegeNachWirkung(zeilen, { ctxFuer = null, welt = null, le
     const achsen = kandidatAchsen(z.vorschlag, { ctx: ctxVon(z), adresse: z.adresse || "", ort, funktion: z.funktion || "" });
     const amOrt = ortImRangAn() ? ortMinus(achsen, ort) : [];
     const erfahrung = ortImRangAn() ? erfahrungAmOrt(lehren, { baustelle: z.baustelle, funktion: z.funktion, wochen }) : [];
-    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT + erfahrung.length * ERFAHRUNG_GEWICHT, amOrt, erfahrung };
+    return { zeile: z, i, achsen, offeneStunden: 0, rot: wirkungsGewicht(achsen) + amOrt.length * ORT_GEWICHT + erfahrung.length * ERFAHRUNG_GEWICHT, amOrt, erfahrung, wort: lehreWirktAn() ? wegen(erfahrung.every((t) => lehren.some((l) => l && l.text === t && lehreMeine(l)))) : "Aus der Erfahrung" };
   });
   // Les postes vides ne concourent pas avec les propositions : ils ferment la liste, dans l'ordre du plan.
   const voll = nachWirkung(optionen.filter((o) => !o.leer));
   const leer = optionen.filter((o) => o.leer);
   return [...voll, ...leer].map((o, k) => ({ zeile: o.zeile, rang: k + 1, achsen: o.achsen,
-    grund: o.leer ? "" : erfahrungGrund(ortGrund(begruendung(o.achsen), o.amOrt), o.erfahrung), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
+    grund: o.leer ? "" : erfahrungGrund(ortGrund(begruendung(o.achsen), o.amOrt), o.erfahrung, o.wort), offeneStunden: o.leer ? o.offeneStunden : 0, leer: !!o.leer }));
 }
 
 /** La raison, complétée (clé AN) de ce que le lieu fait peser sur le rang de la ligne. */
@@ -246,7 +246,7 @@ function ortGrund(grund, amOrt) {
 
 /** La raison, complétée (clé AN) des leçons qui ont pesé : leur texte, raccourci, jamais un nom de personne ajouté. */
 const kurz = (t, n = 90) => { const x = txt(t); if (x.length <= n) return x; const s = x.slice(0, n - 1); const i = s.lastIndexOf(" "); return `${(i > n / 2 ? s.slice(0, i) : s).replace(/[\s,;:—–-]+$/u, "")} …`; };
-function erfahrungGrund(grund, erfahrung) {
+function erfahrungGrund(grund, erfahrung, wort = "Aus der Erfahrung") {
   if (!Array.isArray(erfahrung) || !erfahrung.length) return grund;
-  return `${String(grund).replace(" · Ort gilt für alle gleich", "")} · Aus der Erfahrung: ${erfahrung.map((t) => kurz(t)).join(" / ")}`;
+  return `${String(grund).replace(" · Ort gilt für alle gleich", "")} · ${wort}: ${erfahrung.map((t) => kurz(t)).join(" / ")}`;
 }

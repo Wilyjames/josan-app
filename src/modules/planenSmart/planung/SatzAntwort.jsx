@@ -96,7 +96,7 @@ function Planen({ befehl, onKasten, tagText, onFertig, auto, onErgebnis }) {
     if (onKasten(kasten, { ...w, d: befehl.tage[0], tage: befehl.tage }) === false) return { offen: true, text: "Der Plan hat Nein gesagt: Der Monat ist abgeschlossen." }; onFertig(); return { getan: true, text: `${w.baustelle} ist angelegt: ${befehl.tage.map(tagText).join(", ").replace(/\.$/u, "")}.` }; }, onErgebnis);
   return (<>
     <p className="pa2-wer">{w.baustelle || "…"} · {befehl.tage.map(tagText).join(", ")} · {w.von ? `${w.von}-${w.bis}` : "…"}</p>
-    {w.posten.length ? <p className="ps-satz">{w.posten.map((x) => `${x.anzahl} × ${x.funktion}`).join(" · ")} · {tt("je Tag")}</p> : null}
+    {w.posten.length ? <p className="ps-satz">{w.posten.map((x) => `${x.anzahl} × ${x.funktion}`).join(" · ")} · {tt("je Tag")}</p> : null}{(befehl.satz.lehre || []).map((x) => <p key={x} className="ps-satz" data-anker="planung.satz-lehre-wirkt">{tt(x)}</p>)}
     {fehlt.length ? <p className="ps-satz ps-offen" data-anker="planung.satz-fehlt">{tt("Es fehlt noch")}: {fehlt.map((f) => tt(FEHLT[f] || f)).join(", ")}.</p>
       : <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onKasten || !kasten} onClick={() => { if (onKasten(kasten, { ...w, d: befehl.tage[0], tage: befehl.tage }) !== false) onFertig(); }}>{tt("Baustelle anlegen")}</Knopf><Knopf onClick={onFertig}>{tt("Verwerfen")}</Knopf></div>}
   </>);
