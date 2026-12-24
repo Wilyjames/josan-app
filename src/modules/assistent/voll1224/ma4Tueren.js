@@ -1,16 +1,18 @@
 // MA-3 (24.12.2026) — LES PORTES DES RÉPONSES (ma4.js) : la commande de la Bestätigung, le mot « ✋ ABSAGE » et sa cloche (planGesten.js), le registre des Fahrgemeinschaften, les Anträge Tausch. Tout se charge au « Ja ».
 import { nein, RUECKNAHME, txt } from "../handelnBueroHilfe.js"; import { schichtText } from "./ma4.js";
 
+/** Un message au bureau et sa cloche, comme les boutons du Plan. `ruf` est son identité : redonné (réseau coupé), il ne part pas deux fois. */
+export const wortAnsBuero = (K) => async (a, art, text, vorDem = null) => {
+  if (typeof K.setMsgs !== "function") return nein("kein_chat", "Der Chat ist gerade nicht bereit. Es ist nichts gesendet."); const [{ rueckmeldung }, { maMeldungSenden }, { notificationsRepository }] = await Promise.all([import("../../../lib/ehrlicheRueckmeldung.js"), import("../../notifications/maMeldung.js"), import("../../notifications/repository.js")]);
+  let alt = null; const m = { id: a.ruf, maId: K.me && K.me.id, name: K.name, from: "ma", topic: a.thema || "allgemein", text, ts: new Date().toISOString(), rd: false, rm: true };
+  const r = await rueckmeldung(K.setMsgs((p) => { const l = p || []; if (vorDem) alt = vorDem(l); return l.some((x) => x && x.id === m.id) ? p : [...l, m]; }), "state:msgs"); if (r && !r.ok) return nein("nicht_gesendet", "Die Nachricht ist nicht gesendet. Bitte versuch es gleich noch einmal.");
+  if (alt) { try { const { absageGlockenIds } = await import("../../notifications/absageZurueck1124.js"); await notificationsRepository.zurueckziehenAlle(absageGlockenIds(alt)); } catch { /* la cloche reste : le message neuf dit le contraire */ } }
+  const laut = await maMeldungSenden(notificationsRepository, art, { msgId: m.id, text, von: K.name }).catch(() => false); return { ok: true, id: m.id, ...(laut ? {} : { hinweis: "Im Chat gespeichert. Die Benachrichtigung ist nicht gesendet, ruf im Zweifel bitte an." }) };
+};
+
 export function ma4Tueren(K, tuer, finde, WEG, antwort) {
   const ich = () => ({ maId: (K.me && K.me.id) || null, name: K.name });
-  /** Un message au bureau et sa cloche, comme les boutons du Plan. `ruf` est son identité : redonné (réseau coupé), il ne part pas deux fois. */
-  const wort = async (a, art, text, vorDem = null) => {
-    if (typeof K.setMsgs !== "function") return nein("kein_chat", "Der Chat ist gerade nicht bereit. Es ist nichts gesendet."); const [{ rueckmeldung }, { maMeldungSenden }, { notificationsRepository }] = await Promise.all([import("../../../lib/ehrlicheRueckmeldung.js"), import("../../notifications/maMeldung.js"), import("../../notifications/repository.js")]);
-    let alt = null; const m = { id: a.ruf, maId: K.me && K.me.id, name: K.name, from: "ma", topic: "allgemein", text, ts: new Date().toISOString(), rd: false, rm: true };
-    const r = await rueckmeldung(K.setMsgs((p) => { const l = p || []; if (vorDem) alt = vorDem(l); return l.some((x) => x && x.id === m.id) ? p : [...l, m]; }), "state:msgs"); if (r && !r.ok) return nein("nicht_gesendet", "Die Nachricht ist nicht gesendet. Bitte versuch es gleich noch einmal.");
-    if (alt) { try { const { absageGlockenIds } = await import("../../notifications/absageZurueck1124.js"); await notificationsRepository.zurueckziehenAlle(absageGlockenIds(alt)); } catch { /* la cloche reste : le message neuf dit le contraire */ } }
-    const laut = await maMeldungSenden(notificationsRepository, art, { msgId: m.id, text, von: K.name }).catch(() => false); return { ok: true, id: m.id, ...(laut ? {} : { hinweis: "Im Chat gespeichert. Die Benachrichtigung ist nicht gesendet, ruf im Zweifel bitte an." }) };
-  };
+  const wort = wortAnsBuero(K);
   const absage = async (a) => { const x = finde(a); if (!x) return WEG; return wort(a, "absage", `✋ ABSAGE · ${schichtText(x)}: ${a.grund}`); };
   /** Aussi le retour d'une Absage (widerruf1224/ma.js) : même message, nouvelle identité. */
   const doch = async (a) => {

@@ -10,5 +10,10 @@ export const MA_WIDERRUF = Object.freeze({
   maMaterialFehlt: { porte: "maMaterialFehltZurueck", text: "Die Meldung zum Material zurückziehen" },
   maTausch: { porte: "maTauschZurueck", text: "Die Tauschanfrage zurückziehen, solange niemand entschieden hat" },
   maAnliegen: { porte: "maAntragZurueck", text: "Dein Anliegen zurückziehen, solange niemand entschieden hat" },
+  maTankAnfrage: { porte: "maTankAnfrageWeg", text: "Die Tankanfrage zurückziehen, solange das Büro sie nicht geprüft hat" },
+  maVerfuegbar: { porte: "maVerfuegbarZurueck", text: "Deine Verfügbarkeit wieder wie vorher eintragen" },
+  maMeineDaten: { porte: "maMeineDatenZurueck", text: "Deine Daten wieder auf den alten Stand setzen" },
+  maKollegeFehlt: { porte: "maKollegeDa", text: "Diese Person wieder als anwesend melden" },
+  maNichtStoeren: { porte: "maNichtStoerenZurueck", text: "Die Benachrichtigungen wieder wie vorher einstellen" },
   maAbweichung: { porte: "maAbweichungZurueck", text: "Zur Meldung nachtragen, dass sie zurückgenommen ist" },
 });

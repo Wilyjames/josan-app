@@ -17,9 +17,9 @@ import { laufMelden, laufNehmen, laufRuf, NEHMEN_REFUS } from "./handelnKonto.js
 export const JA_WARTET = "josan:wily:ja:warten:";
 /** Une réponse est là : { id, titel, lauf }. La carte du fil et l'écran l'écoutent. */
 export const JA_DA = "josan:wily-ja";
-const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "logEreignis"]);
+const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "maTankAnfrage", "maTankAnfrageZurueckziehen", "maBelegVerloren", "maUebergabeAntwort", "maMaterialVerlust", "maZeitMeldung", "maAntragWeg", "maVerfuegbar", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maUnfall", "maMeineDaten", "maKollegeFehlt", "maKollegeSchreiben", "maTeamSchreiben", "maNichtStoeren", "maProblem", "maAllesGelesen", "logEreignis"]);
 /** Vor Ort, Feierabend, Team : l'heure du « Ja », pas celle de l'envoi (voll1224/ma3Tueren.js). */
-const MIT_UHR = new Set(["maPraesenz", "maTeamDa"]);
+const MIT_UHR = new Set(["maPraesenz", "maTeamDa", "maKollegeFehlt"]);
 
 /** Peut-il attendre ? Tous ses pas sont des gestes de la personne. */
 export const kannWarten = (auftrag) => !!auftrag && Array.isArray(auftrag.schritte) && auftrag.schritte.length > 0 && auftrag.schritte.every((s) => !!s && TUEREN.has(s.porte));
