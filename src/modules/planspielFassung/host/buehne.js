@@ -17,6 +17,7 @@ import { fuerProfil, siehtBetraege } from '../direkt/ohneBetraege.js'
 import { ichVonSeite } from '../direkt/ich.js'
 import { dranSeite } from '../direkt/dranSeite.js'
 import { wegeSeite } from '../direkt/teile/wege.js'
+import { ruheAn } from '../direkt/ruheSchalter.js'
 
 export const PULS_MS = 20000, GEDULD_MS = 45000, ERST_BILD_MS = 5000, HOLT_MS = 2500, WIEDER_SEITE_MS = 15000
 /** « Verbindung unterbrochen » ne se dit que si plus rien ne répond (COORD2, 23.12. : vu en production pendant que l'app lisait, sur un appareil lent).
@@ -37,7 +38,9 @@ export const sitzungDa = (wer) => !!(SITZUNG && wer && SITZUNG.wer.startsWith(we
 export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, wer = null, werJetzt = () => wer, ich, mensch = null, zeige, schliessen = () => {}, rechte = null, lebt: serverLebt = null, netzDa = () => typeof navigator === 'undefined' || navigator.onLine !== false, planen = (f, ms) => setTimeout(f, ms), abbrechen = (t) => clearTimeout(t) }) {
   // le droit se relit à chaque fois : retiré dans la matrice, la ville gardée avec les montants ne revient pas
   const werIch = () => { if (!wer) return null; const { geld, tank } = ichVonSeite(ich.k); return `${wer}|${ich.k}|${geld}|${tank}${rechte ? '|' + JSON.stringify(rechte()) : ''}` }
-  const mitR = (d3) => (rechte ? { ...d3, planspielRechte: rechte() } : d3)
+  // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
+  const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true }; if (!ruheAn()) delete d3.ruhe; return d3 }
+  const mitR = (d3) => mitRuhe(rechte ? { ...d3, planspielRechte: rechte() } : d3)
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
   let lebt = true, kannNicht = false, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
   let recht = werIch()
