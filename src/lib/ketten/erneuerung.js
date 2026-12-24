@@ -191,7 +191,7 @@ export function fristGruppen(vorschlaege) {
     g.get(k).fristen.push(v);
   }
   return [...g.values()].map((x) => {
-    const fristen = [...x.fristen].sort(nah), schichten = new Set(fristen.flatMap((v) => v.betroffen.map((s, i) => txt(s.id) || txt(s.sid) || `${v.id}|${i}`)));
+    const fristen = [...x.fristen].sort(nah), schichten = new Set(fristen.flatMap((v) => v.betroffen.map((s, i) => (txt(s.tag) && `${tagIso(s.tag)}|${txt(s.sid) || txt(s.baustelle)}`) || txt(s.sid) || txt(s.id) || `${v.id}|${i}`)));
     return { ...x, fristen, frist: fristen[0].frist, schichten: schichten.size };
   }).sort((a, b) => nah(a, b) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de"));
 }

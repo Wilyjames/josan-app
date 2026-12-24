@@ -32,6 +32,8 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
   // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
   const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
   const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || geheim(v.name, false)) ? tt("Pflichtnachweis") : v.name);
+  const kurz = (g) => [g.frist ? `${tt(g.fristen.length > 1 ? "Nächste" : "Frist")} ${anzeigeTag(g.frist)}` : tt("Keine Frist bekannt"), g.fristen.length > 1 ? `${g.fristen.length} ${tt("Fristen")}` : g.person ? wort(g.fristen[0]) : "",
+    g.schichten ? `${g.schichten} ${tt(g.schichten === 1 ? "Schicht" : "Schichten")}` : ""].filter(Boolean).join(" · ");
   return (
     <section className="lage-fristketten sx-karte" data-anker="lage.fristketten" aria-labelledby="lage-fristketten-t">
       <div className="sx-karte-kopf">
@@ -45,15 +47,14 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
           : (
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (
-                <li key={g.id} className="sx-tun-li" data-anker="lage.fristkette.objekt">
+                <li key={g.id} className="sx-tun-li" data-anker="lage.fristkette.objekt" style={{ paddingBlock: "var(--sp-1)" }}>
                   <details>
-                    <summary className="sx-tun-text" style={{ cursor: "pointer" }}>
-                      <b className="sx-tun-verb">{g.name}</b>
-                      <span className="sx-tun-sub">
-                        {g.frist ? <span>{tt(g.fristen.length > 1 ? "Nächste Frist" : "Frist")} {anzeigeTag(g.frist)}</span> : <span>{tt("Keine Frist bekannt")}</span>}
-                        {g.fristen.length > 1 ? <span> · {g.fristen.length} {tt("Fristen")}</span> : g.person ? <span> · {wort(g.fristen[0])}</span> : null}
-                        {g.schichten ? <span> · {g.schichten} {tt(g.schichten === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
+                    <summary style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)", padding: 0, cursor: "pointer", listStyle: "none" }}>
+                      <span className="sx-tun-text" style={{ flex: 1, minWidth: 0 }}>
+                        <b className="sx-tun-verb">{g.name}</b>
+                        <span className="sx-tun-sub"><span>{kurz(g)}</span></span>
                       </span>
+                      <span className="lage-fristpfeil" aria-hidden="true">›</span>
                     </summary>
                     {g.fristen.map((v) => (
                       <div key={v.id} data-anker="lage.fristkette" data-quelle={v.quelle} style={{ display: "grid", gap: "var(--sp-2)", paddingTop: "var(--sp-3)" }}>
@@ -61,7 +62,7 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
                           <b className="sx-tun-verb">{wort(v)}</b>
                           <span className="sx-tun-sub">
                             {v.frist ? <span data-anker="lage.fristkette.frist">{tt("Frist")} {anzeigeTag(v.frist)}</span> : <span>{tt("Keine Frist bekannt")}</span>}
-                            {v.betroffen.length ? <span data-anker="lage.fristkette.schichten"> · {v.betroffen.length} {tt(v.betroffen.length === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
+                            {v.betroffen.length ? <span data-anker="lage.fristkette.schichten">{v.betroffen.length} {tt(v.betroffen.length === 1 ? "Schicht betroffen" : "Schichten betroffen")}</span> : null}
                           </span>
                         </div>
                         {v.vorschlaege.map((k) => (
