@@ -1,6 +1,6 @@
 // JOSAN HANDELN 12 (24.12.2026) — Kraftstoff : « Ordne einen Beleg seiner Fahrt zu. » et « Schlag eine Einbehaltung vor. », par les portes du Leitstand.
 import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js"; import { ausfall } from "./rsLesen.js"; import { txt, klein, nein, stand, darf, RUECKNAHME, orteImSatz } from "../handelnBueroHilfe.js";
-import { eine, euro, betragIm, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js";
+import { eine, euro, betragIm, tagVoll, tagWort, kurz, wer } from "./geldHilfe.js"; import { tagVorbei } from "./rsKraftBelege.js";
 
 export const KRAFT_TUER = Object.freeze({ BELEG: "tankbelegZuordnen", ABZUG: "einbehaltungVorschlagen" });
 const FUEL = "state:fuelreq"; const ZUORDNUNG = "state:tankbelegzuordnung";
@@ -21,7 +21,7 @@ const nenn = (b) => [b.maName, tagDes(b) ? tagWort(tagDes(b)) : "", euro(b.beleg
 async function belegLesen(o) {
   if (!darf(["dateien"], o.kontext)) return { halt: "Das gehört nicht zu deinem Bereich." }; const l = await lesenVon(o); const weeks = ((o.welt && o.welt.data) || {}).weeks; if (!l) return ausfall("r_kraftstoff", o.satz); if (!Array.isArray(weeks)) return { halt: NICHT };
   const p = eine(o.satz.replace(/\bBeleg\p{L}*/gu, "beleg"), o); if (p.halt) return p; const { tankbelegeLeitstand, baustellenkaesten } = await import("../../kraftstoff/logic.js"); const kaesten = baustellenkaesten(weeks);
-  const alle = tankbelegeLeitstand({ anfragen: l.anfragen, zuordnung: l.zuordnung, kaesten }).map((b) => ({ ...b, maId: txt((l.anfragen.find((a) => a.id === b.anfrageId) || {}).maId) })); const tag = tagVoll(o.satz); const betrag = betragIm(o.satz);
+  const alle = tankbelegeLeitstand({ anfragen: l.anfragen, zuordnung: l.zuordnung, kaesten }).map((b) => ({ ...b, maId: txt((l.anfragen.find((a) => a.id === b.anfrageId) || {}).maId) })); const tag = tagVoll(o.satz) || tagVorbei(o.satz, o.jetzt); const betrag = betragIm(o.satz);
   const passt = (b) => (!p.person || (b.maId ? b.maId === p.person.maId : klein(b.maName) === klein(p.person.name))) && (!tag || tagDes(b) === tag) && (!betrag || Number(b.belegBetrag) === betrag || Number(b.betrag) === betrag);
   const treffer = alle.filter(passt); const offen = treffer.filter((b) => b.status !== "manuell"); const genau = !!(p.person || tag || betrag);
   if (!offen.length) return treffer.length === 1 && genau ? { halt: "Dieser Beleg ist schon zugeordnet. Ändern kannst du das beim Kraftstoff.", zeilen: [["Beleg", nenn(treffer[0])], ["Baustelle", treffer[0].baustelle]] } : { halt: genau ? "Dazu findet Wily keinen offenen Beleg." : "Es gibt keinen Beleg, der noch zugeordnet werden muss." };
@@ -57,6 +57,7 @@ async function abzugLesen(o) {
 
 export const KRAFT_GESTEN = Object.freeze([
   { id: "tankbeleg-zuordnen", titel: "Tankbeleg zuordnen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["tankbeleg_zuordnung"], re: /^(?:bitte\s+)?(?:ordne?|weis|weise)\b.*\b(?:tank)?belege?\b.*\bzu\b/iu, lesen: belegLesen },
+  { id: "tankbeleg-setzen", titel: "Tankbeleg zuordnen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["tankbeleg_zuordnung"], re: /(?:^|\s)(?:tank)?(?:beleg|bon|quittung)(?!\p{L}).*\s(?:auf|zu|zur|nach|für)\s/iu, passt: (s, welt) => !/\?\s*$/u.test(s) && /^(?:bitte\s+)?(?:setz|leg|buch|pack|häng|verschieb|änder|korrigier)\p{L}*(?!\p{L})|(?:setzen|buchen|zuordnen|verschieben|umhängen|umbuchen)[.!]*$|\sgehört\s/iu.test(s) && orteImSatz(s, welt).length === 1, lesen: belegLesen },
   { id: "einbehaltung", titel: "Einbehaltung vorschlagen", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?(?:schlag|schlage|bereite)\b.*(?:\beinbehalt|\blohnabzug|\babzug\b).*\bvor\b/iu, lesen: abzugLesen },
 ]);
 
