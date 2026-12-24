@@ -52,10 +52,10 @@ describe("② Frist d'étape, depuis le rejeu réel", () => {
     expect(v).toMatchObject({ aktuell: 2, vorschlag: 3, richtung: "weiter", quoteHeute: 50, quoteVorschlag: 83 });
     expect(v.begruendung).toContain("Mit 2 Werktagen waren nur 50 % fristgerecht; mit 3 Werktagen wären es 83 % gewesen (10 von 12)");
   });
-  it("trop peu de données (5 < 8) : AUCUNE proposition, « Zu wenig Daten »", () => {
+  it("cinq Schritte suffisent (ordre du 24.12, hier 8) : le Vorschlag se calcule et dit « 5 Schritte »", () => {
     const r = V.fristVorschlag(ziel(), par(ziel(), 3));
-    expect(r.vorschlag).toBeUndefined();
-    expect(r.ohne.grund).toMatch(/^Zu wenig Daten — 5 von mindestens 8/);
+    expect(r.vorschlag).toBeUndefined();   // le délai convient déjà
+    expect(r.ohne.grund).toBe("Passt: 80 % der letzten 5 Schritte waren fristgerecht.");
   });
   it("hors du champ mesuré : aucune supposition", () => {
     const z = ziel();
@@ -90,11 +90,13 @@ describe("③ Soll %", () => {
     expect(v).toMatchObject({ art: "soll", objektiv: "ablauf_fristgerecht:aufnahme", aktuell: 95, vorschlag: 82, stichprobe: 10, sicher: true });
     expect(v.begruendung).toBe("Die 4 besten von 10 gemessenen Wochen lagen im Median bei 81,5 % fristgerecht (50 Schritte in 12 Wochen).");
   });
-  it("déjà dérivé du Verlauf : rien ; trop peu de semaines : rien ; écart < 3 points : rien", () => {
+  it("déjà dérivé du Verlauf : rien ; dès la première semaine (ordre du 24.12, hier 4) ; écart < 3 points : rien", () => {
     expect(V.sollVorschlag(ziel({ sollHerkunft: "verlauf" })).ohne.grund).toContain("folgt schon");
-    expect(V.sollVorschlag(ziel({ wochen: [80, 90, 70] })).ohne.grund).toMatch(/^Zu wenig Daten — 3 von mindestens 4/);
+    expect(V.sollVorschlag(ziel({ wochen: [80, 90, 70] })).vorschlag).toMatchObject({ vorschlag: 80, stichprobe: 3 });
+    expect(V.sollVorschlag(ziel({ wochen: [70] })).vorschlag.begruendung).toMatch(/^Die eine gemessene Woche lag bei 70 %/);
+    expect(V.sollVorschlag(ziel({ wochen: [] })).ohne.grund).toBe("Noch keine gemessene Woche.");
     expect(V.sollVorschlag(ziel({ sollWert: 83 })).ohne.grund).toMatch(/^Passt/);
-    expect(V.sollVorschlag(ziel({ sollHerkunft: "ausgangswert", wochen: [80] })).ohne.grund).toMatch(/^Zu wenig Daten/);
+    expect(V.sollVorschlag(ziel({ sollHerkunft: "ausgangswert", wochen: [] })).ohne.grund).toBe("Noch keine gemessene Woche.");
     expect(V.sollVorschlag(ziel({ sollHerkunft: "ausgangswert" })).ohne.grund).toContain("nicht von der Leitung gesetzt");
   });
   it("toutes les propositions d'un objectif : 3 (Soll, Schritt 1, Schritt 2), 1 sans (Schritt 3)", () => {

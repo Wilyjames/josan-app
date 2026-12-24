@@ -40,6 +40,7 @@ const URSACHE = Object.freeze({
   schicht_beginn_gleich_ende: ["Beginn und Ende berichtigen.", "Die Schicht zählt. Heute zählt sie 0 Stunden.", "Wochenplan öffnen"],
   schichten_ueberschneiden: ["Die Uhrzeiten berichtigen.", "Dieselbe Stunde wird nur einmal bezahlt.", "Wochenplan öffnen"],
   stunden_ohne_durchfuehrung: ["Feststellen, ob die Schicht stattgefunden hat.", "Nur geleistete Stunden werden bezahlt.", "Durchführung öffnen"],
+  krank_rest_offen: ["Krankmeldung genehmigen oder die Antwort bei „Durchführung“ ändern.", "Der Rest der Schicht wird bezahlt.", "Durchführung öffnen"],
   abwesend_mit_stunden: ["Abwesenheit oder Schicht berichtigen.", "Der Tag wird nicht doppelt bezahlt.", "Abwesenheiten öffnen"],
   zukunft_gezaehlt: ["Bis nach der Schicht warten.", "Der Monat zählt dann nur geleistete Schichten.", "Wochenplan öffnen"],
   zulage_falsch: ["Zulage und Funktion vergleichen und berichtigen.", "Die Zulage passt zur Funktion.", "Stundenlöhne öffnen"],

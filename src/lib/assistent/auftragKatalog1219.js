@@ -25,6 +25,7 @@
 //  `auftragAusSatz` suit alors son chemin d'hier, à l'octet.
 //  Pur : aucune lecture, aucune écriture, aucune porte appelée.
 // ============================================================
+import { fragenAn } from "./wissen/fragen/schalter.js";
 import { schalterAn as katalogSchalterAn } from "../schalterKarte.js";
 import { normalisieren } from "./lesehilfe.js";
 import { zuAuftrag, TUER } from "./auftragKatalog.js";
@@ -64,6 +65,7 @@ export const KATALOG_AUFTRAG_1219 = Object.freeze({
 });
 
 const schluessel = (s) => normalisieren(String(s || "")).replace(/[^a-z0-9]+/g, " ").trim();
+const ohneE = (k) => k.replace(/^([a-z]{3,}?)e /, "$1 ");
 
 let _index = null;
 function index() {
@@ -80,7 +82,9 @@ function index() {
 /** L'entrée du catalogue dont la phrase est exactement `text`, ou `null`. */
 export function katalogEintragFuer(text) {
   const k = schluessel(text);
-  return k ? index().get(k) || null : null;
+  if (!k) return null; const da = index().get(k); if (da || !fragenAn()) return da || null;
+  const kurz = ohneE(k); for (const [satz, e] of index()) if (ohneE(satz) === kurz) return e;   // « Suche » et « Such », « Schlage » et « Schlag » : le même ordre (S1-FRAGEN, josan:zwilling_eins_1223)
+  return null;
 }
 
 function oeffnenAuftrag(ansicht, tueren) {

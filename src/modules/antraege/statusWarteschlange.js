@@ -32,6 +32,12 @@ export function statusParken({ konto, ref, status, am = new Date().toISOString()
   if (l.some((x) => x.konto === konto && x.ref === ref && x.status === status)) return true;   // le premier geste garde son heure
   return schreiben([...l, { konto, ref, status, am, ...(abgelehnt ? { abgelehnt } : {}) }].slice(-MAX));
 }
+/** A4 24.12 (ma:netz_stumm_1223) — les gestes gardés PENDANT cette page, donc de ce compte : leur attente se dit en haut de l'écran. */
+const HIER = new Set(), schluessel = (x) => `${x.konto}|${x.ref}|${x.status}`;
+export const statusHierMerken = (x) => { HIER.add(schluessel(x)); };
+export const statusHierWartend = () => (HIER.size ? statusWartende().filter((x) => !x.abgelehnt && HIER.has(schluessel(x))) : []);
+/** Le serveur a répondu « oui » après coup : le geste n'attend plus. */
+export function statusAngekommen(x) { HIER.delete(schluessel(x)); if (statusWartende().some(gleich(x))) schreiben(statusWartende().filter((y) => !gleich(x)(y))); }
 let lauf = null;
 /** Envoie ce qui attend pour CE compte, dans l'ordre. `rufen(eintrag)` → { error }. Rend le nombre parti. */
 export function statusNachsenden({ konto, rufen }) {

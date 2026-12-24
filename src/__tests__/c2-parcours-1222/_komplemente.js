@@ -374,6 +374,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["[uv.rest,k.betrag!=null?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
   Object.freeze(["uv&&(uv.rest||k.betrag!=null)", "k.fehlend.length>0"]),
+  Object.freeze(["||\"\",status:D.status||\"\"}}", "||\"\"}}"]),   /* A1 24.12 : une Schicht « Storniert » ne se juge plus contre son Sicherungsplan */
 ]);
 // A1 ENDE
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
@@ -449,9 +450,17 @@ export const A5_APP = Object.freeze([
 export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["<b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "<b>{euro(lohnS)}</b>{ohneSatz?<span"]),   // sans la phrase devant : la tête B dit aussi les Ausfälle sur cette ligne
+  // S5 (24.12) : au bureau, l'écran de démarrage reste jusqu'au premier dessin (plus de second écran d'attente), avec les premières choses de « Bei dir »
+  Object.freeze(["  const bootBild=()=><div className=\"boot\"><AppStil css={css}/>", "  if(!loaded)return<div className=\"boot\"><AppStil css={css}/>"]),
+  Object.freeze(["\n    </div></div>;if(!loaded)return bootBild();", "\n    </div></div>;"]),
+  Object.freeze(["if(account.role===\"disposition\"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */\n", "\n"]),
+  Object.freeze(["import ZentraleBand from \"../modules/gemeinsam/zentraleBandTor.jsx\";", "const ZentraleBand=faul(()=>import(\"../modules/gemeinsam/ZentraleBand.jsx\"));"]),
   // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
   Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
   Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),
+  // Z4 (24.12) : « Einzelne in der Zeiterfassung entscheiden » ouvre le Lohn-Monat sur ce volet (lohnZeitWunsch ; personne ne l'a posé : « alle », comme hier) ; avant la paire de S5, qui lit le même import
+  Object.freeze(["import { lohnMonatWunsch, lohnZeitWunsch } from", "import { lohnMonatWunsch } from"]),
+  Object.freeze(["const[seg,setSeg]=useState(()=>lohnZeitWunsch()?\"zeit\":\"alle\");", "const[seg,setSeg]=useState(\"alle\");"]),
   // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
@@ -525,25 +534,6 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
-  // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
-  Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
-  Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
-  Object.freeze(["         <td data-l={tt(\"Material\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["         <td data-l={tt(\"Menge\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["         <td data-l={tt(\"Box\")}>{istAtws(m)", "         <td>{istAtws(m)"]),
-  Object.freeze(["         <td data-l={tt(\"Status\")}><JosanWahl ", "         <td><JosanWahl "]),
-  Object.freeze(["         <td data-l={tt(\"Standort\")}><Geduldiges", "         <td><Geduldiges"]),
-  Object.freeze(["table-scroll tbl-karten tk-dicht\"><table cla", "table-scroll\"><table cla"]),
-  Object.freeze(["lassName=\"b\" data-l={tt(\"Artikel\")}>{artikelLag", "lassName=\"b\">{artikelLag"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Kategorie\")}>{tt(matKate", "ssName=\"fns\">{tt(matKate"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Gruppe\")}>{a.gruppe||", "ssName=\"fns\">{a.gruppe||"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Gesamt\")}>{a.bestand}", "ame=\"r mono\">{a.bestand}"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Draußen\")}>{a.draussen", "ame=\"r mono\">{a.draussen"]),
-  Object.freeze(["me=\"r mono\" data-l={tt(\"Defekt\")} style={{colo", "me=\"r mono\" style={{colo"]),
-  Object.freeze(["=\"r mono b\" data-l={tt(\"Verfügbar\")} style={{colo", "=\"r mono b\" style={{colo"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Mindest\")}>{a.mindest?", "ame=\"r mono\">{a.mindest?"]),
-  Object.freeze(["ame=\"r mono\" data-l={tt(\"Wert €\")}>{a.preis?eu", "ame=\"r mono\">{a.preis?eu"]),
-  Object.freeze(["ssName=\"fns\" data-l={tt(\"Standort\")}>{a.standort", "ssName=\"fns\">{a.standort"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", ""]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),

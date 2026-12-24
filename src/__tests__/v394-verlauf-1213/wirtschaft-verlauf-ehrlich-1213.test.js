@@ -5,7 +5,7 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { pilotUebersicht } from "../../modules/statistik/wirtschaft.js";
+import { pilotUebersicht, wirtschaftsAlarme } from "../../modules/statistik/wirtschaft.js";
 import { VERLAUF_EHRLICH_SCHALTER } from "../../lib/zwilling/verlaufEhrlich.js";
 
 const an = () => _readFromFuerBank({ [VERLAUF_EHRLICH_SCHALTER]: "an" });
@@ -25,16 +25,16 @@ describe("V394 ③ · Wirtschaft · clé AUS = hier", () => {
 });
 
 describe("V394 ③ · Wirtschaft · clé AN", () => {
-  it("3 jours courus : pas de Prognose, ni de signal tiré d'elle ; la base est dite", () => {
-    an(); const a = A(lauf(3));
-    expect(a.prognose).toBe(null);
-    expect(a.prognoseVerlauf).toEqual({ tage: 3, mindest: 14, text: "Noch zu wenig Verlauf: 3 Tage gelaufen – Prognose ab 14 Tagen." });
-    expect(a.status.gruende.join(" ")).not.toMatch(/Prognose/);
+  it("dès le premier jour : la Prognose d'hier et sa base (ordre du Chef, 24.12.2026) ; ni couleur ni cloche avant 14 jours", () => {
+    const schlecht = (t) => pilotUebersicht({ zeilen: [zeile("BAU-A")], restKostenBy: { "bau-a": 50000 }, zeitraumBy: { "bau-a": { tageGelaufen: t, tageRest: 60, projekte: 1 } } });
+    for (const [t, text] of [[1, "aus 1 gelaufenem Tag"], [3, "aus 3 gelaufenen Tagen"]]) {
+      aus(); const ref = A(schlecht(t)).prognose; an(); const r = schlecht(t), a = A(r);
+      expect(a.prognose).toEqual(ref); expect(a.prognoseBasis).toEqual({ tage: t, text, ohneSignal: true }); expect(a.prognoseVerlauf).toBeUndefined();
+      expect(a.status.gruende.join(" ")).not.toMatch(/Prognose/); expect(wirtschaftsAlarme({ rows: r.rows }).map((x) => x.typ)).not.toContain("prognose_rot");
+    }
+    const lang = schlecht(20); expect(A(lang).status.gruende.join(" ")).toMatch(/Prognose/); expect(wirtschaftsAlarme({ rows: lang.rows }).map((x) => x.typ)).toContain("prognose_rot"); expect(A(lang).prognoseBasis).toEqual({ tage: 20, text: "aus 20 gelaufenen Tagen" });
   });
-  it("20 jours courus : la ligne d'hier", () => {
-    aus(); const ref = JSON.stringify(lauf(20));
-    an(); expect(JSON.stringify(lauf(20))).toBe(ref);
-  });
+  it("aucun jour couru : pas de Prognose, dit", () => { an(); const a = A(lauf(0)); expect(a.prognose).toBe(null); expect(a.prognoseVerlauf).toEqual({ tage: 0, text: "Noch kein Verlauf: noch kein Tag gelaufen – keine Prognose." }); });
   it("aucun temps connu : rien de projeté, rien à dire (la ligne d'hier)", () => {
     aus(); const ref = JSON.stringify(A(lauf(3)) && pilotUebersicht({ zeilen: [zeile("BAU-B")] }));
     an(); expect(JSON.stringify(pilotUebersicht({ zeilen: [zeile("BAU-B")] }))).toBe(ref);

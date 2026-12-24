@@ -1,5 +1,6 @@
 // S1-FRAGEN · ce que TOUTES les questions tiennent : sans source « wird gelesen », source tombée « nicht gelesen » (jamais zéro), droit du catalogue, une source nommée, une source connue de l'hôte.
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { fragenStellen, darfFrage, ALLE_FRAGEN } from "../index.js";
 import { LESER } from "../leser/index.js";
 import { FRAGEN_QUELLEN, GRUPPEN } from "../../../../../modules/assistent/wissen/fragen-quellen/index.js";
@@ -13,6 +14,10 @@ const fragen = ALLE_FRAGEN.filter((e) => LESER[e.id] && !LESER[e.id].familie);  
 
 describe("S1-FRAGEN · alle Fragen", () => {
   it("jede Frage des Katalogs hat ihren Leser", () => expect(ALLE_FRAGEN.filter((e) => !LESER[e.id]).map((e) => e.id)).toEqual([]));
+  it("keine Nummer zweimal : weder im Katalog noch bei den Lesern", () => {
+    const D = "src/lib/assistent/wissen/fragen/leser/", leser = fs.readdirSync(D).filter((n) => n.endsWith(".js")).flatMap((n) => [...fs.readFileSync(D + n, "utf8").matchAll(/^ {2}"([a-z]+-f\d+)": ?\{/gm)].map((m) => m[1])), kat = ALLE_FRAGEN.map((e) => e.id);
+    expect(leser.filter((k, i) => leser.indexOf(k) !== i)).toEqual([]); expect(kat.filter((k, i) => kat.indexOf(k) !== i)).toEqual([]); expect(leser.length).toBeGreaterThan(100);
+  });
   it("jede Quelle eines Lesers gibt es beim Host, keine doppelt", () => {
     const namen = Object.values(GRUPPEN).flatMap((g) => Object.keys(g)); expect(new Set(namen).size).toBe(namen.length);
     for (const [id, L] of Object.entries(LESER)) for (const n of [...(L.braucht || []), ...(L.gern || [])]) expect(HOST.includes(n) || !!FRAGEN_QUELLEN[n], `${id}: ${n}`).toBe(true);

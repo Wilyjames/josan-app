@@ -34,7 +34,7 @@ import { useDurchfuehrung } from "../hooks.js";
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js"; import KlaerungFristChip from "../../ln/components/KlaerungFristChip.jsx";   // L3 v2 (C11) : ln:klaerung_frist_1130
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
-import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
+import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js"; import { planRefVon } from "../planTor.js"; import KrankAmTag, { krankFolgetag, krankTagFrage } from "./KrankAmTag.jsx"; import { krankTagAn } from "../../../lib/krankTagAntwort1224.js"; import { ZEITBEFUND_QK } from "../../zeitbefund/logic.js"; import { zeitbefundRepository } from "../../zeitbefund/repository.js";   // DURCH-1 (21.11) : l'empreinte de la ligne voyage avec le geste (durchfuehrung:plan_tor_1121, AUS = rien de plus)
 import { widersprueche, schichtDifferenz, istJeSchicht } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht,
@@ -97,7 +97,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
   // hook ne s'appellerait pas au même rang à chaque rendu.
-  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
+  const abwQ = useQuery({ queryKey: ["antraege", "durchfuehrung"], queryFn: () => sGet("state:antraege", []) }); const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list(), enabled: krankTagAn() }); /* A6 1224 : les décomptes, pour dire ce que la paie compte */ const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
@@ -227,7 +227,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));
   // §5.2 — ce que le geste de masse peut réellement faire : les Schichten
   // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
-  const abwesend = abwesenheitsPruefer({ antraege: Array.isArray(abwQ.data) ? abwQ.data : [], monday: week.monday }); const ohneAbwesende = (() => { try { return schalterAn(MASSE_ABWESEND_SCHALTER) === true; } catch { return false; } })();   /* A2-TERRAIN 1223 : la même règle que « Situation bestätigen » (deckung.js) */ const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z) && !(ohneAbwesende && abwesend(z)));
+  const abwesend = abwesenheitsPruefer({ antraege: Array.isArray(abwQ.data) ? abwQ.data : [], monday: week.monday }); const ohneAbwesende = (() => { try { return schalterAn(MASSE_ABWESEND_SCHALTER) === true; } catch { return false; } })();   /* A2-TERRAIN 1223 : la même règle que « Situation bestätigen » (deckung.js) */ const keineOffenText = df.liste.some((z) => z.status === "offen" && !imAbschluss(z)) ? "Offen sind nur Schichten von Personen, die laut Antrag abwesend sind — einzeln feststellen." : "Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen."; /* A6 1224 : la vraie raison */ const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z) && !(ohneAbwesende && abwesend(z)));
 
   const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
@@ -498,13 +498,13 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           )}
           {darf && befundeDa && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
-              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt("Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")} onClick={() => alleBestaetigen()}>
+              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy || !machbareOffene.length} title={machbareOffene.length ? "" : tt(keineOffenText)} onClick={() => alleBestaetigen()}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
                     Schichten d'un mois clos en sont exclues, promettre 22 et
                     en faire 0 serait pire que de ne rien proposer. */}
                 ✓ {tt("Alle offenen als durchgeführt bestätigen")} ({machbareOffene.length})
               </button>
-              <span className="fns" data-testid="df-alle-hinweis">{tt(machbareOffene.length ? "Nur die Ausnahmen danach einzeln erfassen." : "Alle offenen Schichten liegen in einem abgeschlossenen Monat — einzeln mit Grund erfassen.")}</span>
+              <span className="fns" data-testid="df-alle-hinweis">{tt(machbareOffene.length ? "Nur die Ausnahmen danach einzeln erfassen." : keineOffenText)}</span>
             </div>}
         </div>
       </section>
@@ -522,7 +522,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {(befundeDa ? sichtbar : []).map((z) => {
             const m = durchMeta(z.status);
             const offenAusfall = ausfallFuer === zeilenId(z);
-            return (
+            const danach = krankFolgetag(z, { abwesend, state: df.state, week, ist, zusatz: zusatzQ.data }), krankTag = krankTagFrage(z, { state: df.state, week, antrag: abwesend(z) || danach, folgetag: !!danach, ist, zusatz: zusatzQ.data, liste: df.liste, sd }); const fragt = !!krankTag && !krankTag.antwort && darf && !imAbschluss(z); return (
               <div key={zeilenId(z)} data-anker="df.zeile" data-such-key={dfSchluessel(z)} className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
                 : z.status === "nicht_durchgefuehrt" ? "rot" : "")}>
                 <div className="kf-item-h">
@@ -535,9 +535,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
-                </div>{z.status === "offen" && abwesend(z) && <div className="kf-item-z" data-testid="df-abwesend"><span className="fns">⚠ {tt("Laut genehmigtem Antrag an diesem Tag abwesend")}</span></div>}{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Proprietaire) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
+                </div>{z.status === "offen" && abwesend(z) && !krankTag && <div className="kf-item-z" data-testid="df-abwesend"><span className="fns">⚠ {tt("Laut genehmigtem Antrag an diesem Tag abwesend")}</span></div>}{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Proprietaire) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
 
-                {z.status === "nicht_durchgefuehrt" &&
+                {krankTag ? <KrankAmTag z={z} frageStand={krankTag} fragt={fragt} busy={df.busy} setze={setze} zeileText={zeileText} /> : null}{z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">
                     <span>⛔ {tt(grundLabel(z.grundId)) || tt("Nicht durchgeführt")}
                       {z.notiz ? ` · 📝 „${z.notiz}“` : ""}</span>
@@ -548,7 +548,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
                 {darf &&
                   <div className="kf-lt-akt no-print">
-                    {z.status !== "durchgefuehrt" &&
+                    {z.status !== "durchgefuehrt" && !fragt &&
                       <button className="bst-ok" data-anker="df.durchgefuehrt" disabled={df.busy}
                         title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                         onClick={() => (imAbschluss(z)
@@ -556,7 +556,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                           : hakenSetzen(z, { setze, zeileText }))}>
                         ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
-                    {z.status !== "nicht_durchgefuehrt" &&
+                    {z.status !== "nicht_durchgefuehrt" && !fragt &&
                       <button className="btn-ghost sm" data-anker="df.nicht-durchgefuehrt" disabled={df.busy}
                         onClick={() => { setAusfallFuer(offenAusfall ? null : zeilenId(z)); setNotiz(""); setGrundId(""); /* MOD-DF-1111 ② : le motif repart VIDE à chaque ouverture (S-072) — celui d'une autre ligne ne se propose pas */ }}>
                         ✗ {tt("Nicht durchgeführt")}

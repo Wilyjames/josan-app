@@ -59,7 +59,7 @@ describe("V394 · avant / après, 390 / 2560×1080, clair / sombre", () => {
       expect(nach.abdeckung).toEqual(["zu_wenig", "zu_wenig"]);
       expect(nach.text).toContain("Verlauf: 1 von 4 Wochen (seit 04.12.)");
       expect(nach.text).toContain("Noch zu wenig Verlauf: 1 Woche – ein belastbarer Test braucht mindestens 2 Wochen.");
-      expect(nach.text).toContain("Noch zu wenig Verlauf: 2 bezahlte LN – Prognose für Reichweite und Nachtrag-Bedarf ab 3.");
+      expect(nach.text).toContain("Prognose für Reichweite und Nachtrag-Bedarf aus 2 bezahlten LN.");
     }, 180000);
   }
   it("kein / voll (390, hell)", async () => {

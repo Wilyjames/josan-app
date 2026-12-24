@@ -538,7 +538,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
-    const VIDE_PAR_DESSEIN = [ "antraege/RueckfrageAntworten", /* MA-3 (24.12) : sans Rückfrage à qui répondre, pas de bouton, `return null` ; peint nourri dans antraege/__tests__/ma3-rueckfrage-antworten-1224 */ "ln/PlanAbgleich", /* 24.12 : sans plan lu ou sans écart avec le Wochenplan → null ; peint nourri dans ln/__tests__/plan-abgleich-karte-1224 */ "statistik/Ohne", /* 24.12 : la note « ohne … » sous un chiffre ; sans donnée, rien ne manque : `return null`, voulu */ "einsatzsteuerung/DispoInsBlock", /* A1 (24.12, seite:ein_block_1224, AUS) : une enveloppe, elle rend ce qu on lui donne ; sans panneau, rien */ "einsatzsteuerung/BaustelleKarte", /* A1 (23.12, baustelle:karte_1223, AUS) : sans Baustelle gelesen, `return null` ; peinte nourrie dans einsatzsteuerung/__tests__/baustelle-karte-1223 */
+    const VIDE_PAR_DESSEIN = [ "fahrgemeinschaft/FgWartet", /* MA-1 24.12 : une enveloppe autour de la phrase de l'écran ; sans phrase, `return null`, voulu */ "ln/PlanAbgleich", /* 24.12 : sans plan lu ou sans écart avec le Wochenplan → null ; peint nourri dans ln/__tests__/plan-abgleich-karte-1224 */ "statistik/Ohne", /* 24.12 : la note « ohne … » sous un chiffre ; sans donnée, rien ne manque : `return null`, voulu */ "einsatzsteuerung/DispoInsBlock", /* A1 (24.12, seite:ein_block_1224, AUS) : une enveloppe, elle rend ce qu on lui donne ; sans panneau, rien */ "einsatzsteuerung/BaustelleKarte", /* A1 (23.12, baustelle:karte_1223, AUS) : sans Baustelle gelesen, `return null` ; peinte nourrie dans einsatzsteuerung/__tests__/baustelle-karte-1223 */
   "antraege/StatusOffen",   // MA-1 23.12. : rien qui attende, rien de refusé → null ; peint nourri : __tests__/ma1-arbeit-1223/ma1-feierabend-netz-1223
 
   "koordination/HauptZahl",   // MA-3 23.12. : ohne Inhalt nichts ; sie setzt nur eine Zahl aus einer gelesenen Quelle
@@ -546,7 +546,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "statistik/Ohne",   // 24.12. : alles gelesen → kein Vermerk ; gemalt in statistik/__tests__/quellen-gelesen-1224
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
       "fuhrpark/FsEintragen1223",   // A4 (23.12) : sans personne, sans profil ou sans le droit « Führerscheine pflegen » → null
-      "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
+      "durchfuehrung/KrankAmTag", "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
       "smart/RelaisVoll",   // S2-HANDELN (23.12, josan:zwilling_eins_1223) : `r` undefined = éteint → null ; pas lu et liste vide se DISENT ; peint nourri : josan-handeln-1223/relais-rendu.test.jsx
       "koordination/HauptZahl",   // MA-3 (23.12) : le grand chiffre d'une Kachel, nu il n'a pas d'enfant ; peint nourri dans koordination/GfCockpit
       "verwaltung/UrlaubVoraus",   // A3 (23.12) : sans konto, ou sans jour accordé pour l'année suivante → rien ; peint nourri : verwaltung/__tests__/a3-urlaub-voraus-1223
@@ -563,7 +563,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "abwesenheit/UrlaubArbeitHinweis",   // audit 10.11 Urlaub B1 : `if (!konflikte.length) return null` — sans Urlaub sur un jour travaillé, rien à dire ; sa liste est bancée dans lohn/__tests__/audit1011-urlaub-arbeit-geht-vor (④⑤)
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "arbeitsunfall/MeineUnfaelle",       // MA-2 (23.12) : sans déclaration lue, `return null` ; lecture ratée = dite ; peinte nourrie (`start`) par son banc
-      "antraege/MaSonstigeKurz",           // MA-3 (23.12) : sans Vorschuss ni Tausch, il rend la phrase vide de son hôte (`leer`), nue = null ; peinte nourrie : ma-profil/__tests__/ma-sachen-1223
+      "antraege/RueckfrageAntworten", /* MA-3 (24.12) : sans Rückfrage, pas de bouton ; peint nourri : __tests__/ma3-rueckfrage-antworten-1224 */ "antraege/MaSonstigeKurz",           // MA-3 (23.12) : sans Vorschuss ni Tausch, il rend la phrase vide de son hôte (`leer`), nue = null ; peinte nourrie : ma-profil/__tests__/ma-sachen-1223
       "anschlaege/AushangWarnung", "lohn/LohnUngeklaertSignal",   // `if (!offen.length) return null` · M3.w11d (22.11) : lohn:gruppe_maid_1122 AUS, ou rien sans maId au nom partagé → null ; peint nourri : m3-w11d-1122/lohn-ungeklaert-signal
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       "ln/LnErledigt",                     // M9 (03.12) LN-STRUKTUR C-2 : la coque « ✓ Erledigt » ne peint que ses enfants (aucun sans appelant) ; peinte nourrie : ln-struktur-1203/ln-struktur-c

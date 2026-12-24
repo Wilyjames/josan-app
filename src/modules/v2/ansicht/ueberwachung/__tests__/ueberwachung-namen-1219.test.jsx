@@ -30,7 +30,8 @@ const ROH = {
 // le sha de l'écran sur la prod caa573cb95 SANS le lot (UTC et Europe/Berlin), mesuré avant tout changement
 // 24.12 (677000) : une tâche de nuit de plus dans SERVER_JOBS, « zwilling-tag-vorbei » ; avant elle : b57a975f2410e1a3 et 22915ce82f0753e4
 // 24.12 (LOTS-RESTES) : 21 jobs planifiés en production de plus, huit jobs fondus sous leur job commun ; avant : a50e1412cc6c8bad et 187b434368e0f580
-const AUS_SHA = { lu: "c87c25f36ecc3a80", ohneJobs: "e251a78f750eb5bf" };
+// 24.12 (Z0) : une tâche de nuit de plus, « ketten-medizin-kopie-weg », posée en production avec 20261224000400 ; avant : c87c25f36ecc3a80 et e251a78f750eb5bf
+const AUS_SHA = { lu: "05e0d3d32b56d562", ohneJobs: "e323f8274aa5a26e" };
 const sichtbar = (html) => html.replace(/<[^>]*>/g, " ");   // le texte seul : les attributs data-* gardent l'id, c'est voulu
 
 describe("clé AUS : l'écran à l'octet", () => {
