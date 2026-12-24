@@ -62,6 +62,8 @@ export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heu
   if (status === 503 || status === 404) { aus = true; return null; }
   if (!r || r.error || !r.data) return null;
   const a = kiAntwortLesen(r.data, text);
+  //  « enno » revient « Enno Sandmark » quand un seul nom de la maison le porte : la phrase relue nomme la bonne personne.
+  for (const [j, wort] of Object.entries(karte)) { const l = /^⟦P/.test(j) ? woerter && woerter.personen : /^⟦B/.test(j) ? woerter && woerter.baustellen : null, w = wort.toLowerCase(), da = [...new Set((l || []).filter((n) => String(n).toLowerCase() === w || String(n).toLowerCase().split(/[\s,/()]+/).includes(w)))]; if (da.length === 1) karte[j] = da[0]; }
   if (!a) return null; const { pruefen } = await import("../../lib/ki/pruefen1224.js"), p = pruefen(text, a, { jetzt: heute ? `${String(heute).slice(0, 10)}T12:00:00` : null }), zurueck = (x) => zuruecksetzen(x, karte);
   if (p.art === "wahl") return { auswahl: p.saetze.map(zurueck), gesendet: text }; if (p.art === "fehlt") return { fehlt: zurueck(p.sinn), gesendet: text };
   if (p.art !== "nimm") return a.art === "unklar" || a.art === "umschreibung" ? (kontext ? { unklar: true, gesendet: text } : null) : null;

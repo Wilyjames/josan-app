@@ -18,7 +18,7 @@ export function alleLoesungen() {
 /** Pour les bancs. */
 export const loesungenSetzen = (l) => { ALLE = l; };
 
-export const darf = (l, wer) => { try { return l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined)); } catch { return false; } };
+export const darf = (l, wer) => { try { return (!l.darf || !!l.darf(wer)) && (l.recht === null || l.recht.some((r) => darfSchreiben(r, wer.drole, wer.schreibRechte || schreibRechteAktuell() || undefined))); } catch { return false; } };
 const passend = (l, dinge, wer) => (l.passt ? dinge.filter((d) => { try { return !!l.passt(d, wer); } catch { return false; } }) : dinge);
 
 /**
@@ -36,7 +36,7 @@ export const loesungMit = (id, ursache, dinge, wer) => loesungenFuer(ursache, di
 
 /** Un bouton, en mots et sans fonction : ce que l'écran montre (KNOPF du contrat). */
 export function knopfVon({ loesung: l, dinge, haupt = !!l.haupt }) {
-  const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle }));
+  const n = dinge.length, f = felder(l).map((e, i) => ({ id: e.id || `f${i}`, art: e.art, wort: e.wort, vor: typeof e.vor === "function" ? e.vor(dinge) ?? "" : e.vor || "", ...(e.wahl ? { wahl: e.wahl(dinge) } : {}), quelle: !!e.quelle, ...(e.frei ? { frei: true } : {}) }));
   return { id: l.id, knopf: l.knopf(n, dinge), kurz: (typeof l.kurz === "function" ? l.kurz(n, dinge) : l.kurz) || l.knopf(n, dinge), wirkung: l.wirkung(n, dinge), haupt: !!haupt, n, dinge: ids(dinge), ...(f.length ? { eingabe: f } : {}), ...(l.bestaetigen ? { bestaetigen: typeof l.bestaetigen === "function" ? l.bestaetigen(n, dinge) : l.bestaetigen } : {}) };
 }
 /** Tout ce qu'une fenêtre montre : { knoepfe, zeilen: { [ding.id]: [KNOPF] } }. Une ligne ne porte que ses propres gestes ; la tâche seulement si elle n'a rien d'autre. */

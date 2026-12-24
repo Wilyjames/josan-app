@@ -27,7 +27,7 @@
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
 import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js"; import { useGesehen } from "../useBandMessung.js"; import { useLesenUnterwegs } from "../../../lib/lesenUnterwegs.js";
-import "../bandRuhig1224.css"; import "../loesen1224.css"; import "../kartenRuhig1224.css"; import "../listenRuhig1224.css"; import "../../unterkunft/hausRuhig1224.css"; import "../../antraege/personalRuhig1224.css"; import "../arbeitRuhig1224.css"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
+import "../bandRuhig1224.css"; import "../loesen1224.css"; import "../kartenRuhig1224.css"; import "../listenRuhig1224.css"; import "../../unterkunft/hausRuhig1224.css"; import "../../antraege/personalRuhig1224.css"; import "../arbeitRuhig1224.css"; import "../../statistik/geldRuhig1224.css"; import "../../koordination/koordRuhig1224.css"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // 04.11 : « 2026-11-04 » se lit « 04.11.2026 » (UI allemande)
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js"; import { warumErstesAn } from "../warumErstes.js"; import { BandWarumKette } from "./WarumErstes.jsx"; import JosanTat from "./JosanTat.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 

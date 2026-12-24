@@ -39,7 +39,7 @@ import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen, leereZelle, leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
-import { istOrdre, ordreVorbereiten, ordreSchreiben } from "./planOrdre1224.js"; import { istRaus, rausVorbereiten, rausSchreiben } from "./planRaus1224.js"; import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
+import { istOrdre, ordreVorbereiten, ordreSchreiben } from "./planOrdre1224.js"; import { istRaus, rausVorbereiten, rausSchreiben } from "./planRaus1224.js"; import { istEntfernen, entfernenSchreiben } from "./planEntfernen.js"; import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
 
 const R = (code, text) => Object.freeze({ code, text });
 
@@ -258,7 +258,7 @@ export function planSchreibenTuer(h = {}) {
     const von = clean(args && args.von);
     if (!von) wirf(PLAN_REFUS.ohne_freigabe);
     if (typeof h.updateWeek !== "function" || typeof h.logEreignis !== "function") wirf(PLAN_REFUS.ohne_tuer);
-    const darf = typeof h.darf === "function" ? h.darf : null;
+    if (istEntfernen(args)) return entfernenSchreiben(h, args); const darf = typeof h.darf === "function" ? h.darf : null;
     if (!darf) wirf(typeof h.darf === "undefined" ? PLAN_REFUS.ohne_tuer : PLAN_REFUS.nicht_gelesen);
 
     if (istTausch(args)) return tauschSchreiben(h, args); if (istOrdre(args)) return ordreSchreiben(h, args); if (istRaus(args)) return rausSchreiben({ ...h, zeileNeu: zeileNeuAn() }, args, planSchichtVorbereiten);

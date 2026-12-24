@@ -125,7 +125,7 @@ import {
   // lohnFreigabeId : lu par lohnZeileFreigabeId (lohnGruppeMaId.js) depuis M3.w11c
 } from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatJeZeile, konstatDerZeile, datevPrueflingeZeilen } from "../lohnBereichFiche.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
-import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
+import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js"; import { azkStandVergleich } from "../azkStandVergleich1224.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
@@ -536,11 +536,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     [suche, gezeigteZeilen, resA]);
   const summeBlind = satzWeg && gezeigteZeilen.some((A) => A.ohneSatz > 0);
   const heuteTag = heuteIso();
-  const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
+  const azkStand = useMemo(() => (azkSperre || !azkAuszahlungFuer ? null : azkStandVergleich({ monat: mk, sd, einsaetze, kategorienJeMaFuer, ist, befund, ...(azkAuszahlungFuer.quellen || {}) })), [azkSperre, azkAuszahlungFuer, mk, sd, einsaetze, kategorienJeMaFuer, ist, befund]); const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
     lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
-      kraftstoff: kraftstoffOffen, statusMap, sd }),
+      kraftstoff: kraftstoffOffen, statusMap, sd, azkStand }),
     null, heuteTag)),
-  [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd, heuteTag]);
+  [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd, azkStand, heuteTag]);
 
   // n°236 : les cas de Klärung encore ouverts sur CE mois. MÊME queryKey que
   // l'onglet Klärung — un seul enregistrement lu, une seule vérité ; le
@@ -1055,7 +1055,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} satzWeg={satzWeg} sd={sd} statusMap={statusMap}
-        vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
+        vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen} azkStand={azkStand}
         vormonatBrutto={planUnvoll ? null : vormonatBrutto} auszahlungBisher={resA.summe.auszahlung} onZiel={onZiel} drole={drole} vormonate={planUnvoll ? null : vormonate}
         kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} pruefung={pruefung} offenIm={offenIm} belege={belege} gruende={gruende} nachweise={abzugSperre || satzWeg ? null : nachweise} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} sperre={abzugSperre || (planFrueher ? { art: "frage", text: planFrueherText(kwFrueher) } : null)} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenMonat} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
