@@ -87,7 +87,7 @@ const freigeben = (k, id, teil = null) => als(k, "select public.kraftstoff_lexof
 const anzahl = async () => Number((await eins("select count(*)::int n from public.kraftstoff_lexoffice_belege")).n);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261224009000_lexoffice_nie_automatisch_1224.sql"] });   // 24.12 : wie lexoffice-streng-1208, hier werden Zustände direkt gesetzt
 }, 900_000);
 afterAll(async () => { await db?.close(); });
 
