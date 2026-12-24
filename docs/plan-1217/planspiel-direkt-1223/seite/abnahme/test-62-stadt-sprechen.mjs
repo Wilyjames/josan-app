@@ -46,4 +46,9 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   }
   const o8 = await js(() => { document.getElementById('fenster').close(); act('profil:gf'); const l = faelle(), z = l[l.length - 1].id; fallSetzen(z, null); act('josan'); const t = (document.querySelector('#fenster .sprich') || {}).innerText || ''; return S.fall === z && t.trim().startsWith(KLAR.titel(FALL.find(f => f.id === z))); });
   pruefe('Mit offenem Fall spricht Wily von diesem', o8);
+  /* 9 · „Mach das“ im Fenster: der Auftrag geht in den Assistenten; ohne Vorschlag bleibt es eine Frage an die Stadt; „Nein“ schließt */
+  await js(() => document.getElementById('fenster').close()); const auftrag = 'Such einen Ersatz für Probe Person am 25.12.2026 in Probestadt', mit = () => antwort({ fragen: [{ text: 'Ja, Ersatz suchen', frage: auftrag }, { text: 'Weiter: nächste Schicht', frage: 'Mach weiter' }] });
+  for (const wort of ['Mach das', 'Ja, mach das.', 'ok']) { const vor9 = (await T.letzte('josan-frage') || {}).nr || 0; await frag(mit()); await js(w => { document.getElementById('josanText').value = w; act('josanFrage:eigen'); }, wort); await T.p.waitForTimeout(200); const m = await T.letzte('josan-frage') || {}; pruefe(`„${wort}“: der Auftrag geht in die App`, m.nr > vor9 && m.text === auftrag, JSON.stringify(m)); }
+  { const vor9 = (await T.letzte('josan-frage') || {}).nr; await frag(mit()); await js(() => JOSAN.schicken('Nein')); pruefe('„Nein“: das Fenster ist zu, nichts geht hinaus', await js(() => !document.getElementById('fenster').open) && (await T.letzte('josan-frage')).nr === vor9);
+    await frag(antwort()); await js(() => JOSAN.schicken('Mach das')); await T.p.waitForTimeout(200); pruefe('ohne Vorschlag: „Mach das“ ist eine Frage wie bisher', (await T.letzte('josan-hier')).text === 'Mach das' && (await T.letzte('josan-frage')).nr === vor9); }
 });
