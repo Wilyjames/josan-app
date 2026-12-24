@@ -62,3 +62,7 @@ select case when position('any (array(select ''plan:week:'' || x' in p.prosrc) >
 -- 20261224010100 (oeffnung_teil_nur_wo_noetig_1224) : la part propre seulement là où la ligne est refusée. Attendu : une ligne « ok ».
 select case when position('20261224010100' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as oeffnung_teil
   from pg_proc p where p.oid = to_regprocedure('public.oeffnung_buendel_lesen(jsonb)');
+
+-- 20261224010800 (schutz_abdruck_schluessel_1224) : l'empreinte ne prend que les clés lues. Attendu : deux lignes « ok ».
+select p.proname, case when position('20261224010800' in p.prosrc) > 0 then 'ok' else 'FEHLT' end as stand
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_schutz_abdruck_1223', 'netz_schutz_karte_1223') order by 1;
