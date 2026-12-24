@@ -1,5 +1,5 @@
 # C4 · Téléphone : Qualitäts-Cockpit, dates, pages trop longues (24.12.)
-Branche `c4/h98-listen-telefon-1224` @ 1fdb5598e05, contient `c4/h98-naechste-1224` @ f7a3af578ee et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
+Branche `c4/h98-listen-telefon-1224` @ 48646db2c4a, contient `c4/h98-naechste-1224` @ 99464d27f90 et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
 
 **Texte coupé (360, 414 ; clair et sombre au 360)** : 0 au Qualitäts-Cockpit (38 au banc avant). Un titre ou un lieu trop long prend la ligne suivante. Même règle pour les autres listes « une ligne par chose » du Zwilling et pour les cartes fermées tout en bas.
 À savoir : une ligne qui ne tient pas dépasse donc les 56 px de la règle « une ligne par chose » du 23.12., 19:40. Une ligne qui tient ne change pas.
@@ -23,5 +23,5 @@ Aussi : les boutons collants d'une carte ne couvrent plus son texte dans une lis
 La branche contient la fin du lot Rentabilität (2d0b4152b45).
 Gardes remises au vert : `css-seitenweit` et `t3-zentrale-regeln` (deux lignes de t3-zentrale.css).
 
-**Tests** : les séries ciblées sont vertes, sauf deux rouges déjà sur suite (abad7f0c93c) sans mes lignes : `wortlaut-507` et `hotfix-ecrans-bureau-1111/lot1`. Série entière pas lancée ici (demande de COORD4) ; vrai téléphone : pas fait.
+**Tests** : les séries ciblées sont vertes, et les deux rouges qui venaient de suite (`wortlaut-507`, `hotfix-ecrans-bureau-1111/lot1`) sont verts après la réunion. Série entière pas lancée ici (demande de COORD4) ; vrai téléphone : pas fait.
 Images : `inventaire/listen-telefon-1224/`.
