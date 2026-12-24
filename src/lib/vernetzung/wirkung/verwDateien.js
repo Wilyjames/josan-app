@@ -27,7 +27,7 @@
 import { dateienRepository as dateien } from "../../../modules/dateien/repository.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
-import { sGet } from "../../storage.js";
+import { sGet } from "../../storage.js"; import { ichPflicht } from "../ich.js";
 import { berlinTag } from "../../dates.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -59,7 +59,8 @@ export const VERW_DATEIEN_GESTEN = Object.freeze([
     ausfuehren: async (e) => {
       await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: e.belegId, grund: `Doppelt: gleiche Datei wie Beleg ${e.erster} (Vorschlag des Zwillings)`, akteur: "" });
       return { belegId: e.belegId };
-    } },
+    },
+    rueckgaengig: async (e) => { const i = ichPflicht(); await kraftstoffRepository.tankbelegWiederherstellen({ belegId: e.belegId, grund: "Rückgängig: vom Zwilling entfernter Tankbeleg zurückgeholt", bearbeiter: i.name, rolle: i.drole }); } },
   nur("dateien.fotoHinzufuegen", A.foto, "dateien.fotoHinzufuegen", "Foto zum Kasten des Tages legen", "Keine Eingangsliste: ein Foto kommt nur über das Hochladen"),
   nur("dateien.fotoVerschieben", A.foto, "dateien.fotoVerschieben", "Foto zur richtigen Baustelle verschieben", "Kein Merkmal zeigt ein Foto einer anderen Baustelle"),
   { id: "dateien.fotoLoeschen", ablauf: A.foto, schritt: "dateien.fotoLoeschen", text: "Doppeltes Foto in den Papierkorb legen (gleiche Datei im selben Kasten)",

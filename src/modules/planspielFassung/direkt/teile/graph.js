@@ -7,16 +7,14 @@
 //  . la file des cas est relue elle aussi (dans l'app, le Kompass la tient ; sans lui elle vaudrait « nicht gelesen »).
 // Une lecture tombée vaut null : l'app rend dans ce cas son miroir de l'appareil, qui n'est pas une lecture fraîche.
 import { nachmessen } from '../hilfe/nachmessen.js'
+import { frisch } from '../hilfe/frisch.js'
 const P1222 = {
   dinge: () => import('../../../planspiel1215/host/plan1222/dinge/laden.js'),
   anschluss: () => import('../../../planspiel1215/host/plan1222/stunde/anschluss.js'),
   stand: () => import('../../../planspiel1215/host/plan1222/stunde/stand.js'),
 }
 
-/** Une clé de l'app → { da, wert } ; da = le serveur vient de répondre (une clé absente : da, wert null). Un repli de l'appareil : pas lu. */
-export async function frisch(SG, key) {
-  try { const r = await SG.sGetStand(key, null); return r.gefallen ? { da: false, wert: null } : { da: true, wert: r.wert ?? null } } catch { return { da: false, wert: null } }
-}
+export { frisch }
 /** Les clés que la porte « Zusatz » lit, et ce qu'elles donnent à l'état de l'app. */
 const ZUSATZ = { 'state:fuhrpark': ['fuhrpark', 'fuehrerscheine'], 'state:material': ['material'], 'state:unterkunft': ['unterkuenfte'], 'state:verwaltung': ['dokumentTypen', 'maDokumente', 'schulungen'] }
 /** L'étiquette de semaine (« 21.12-27.12.26 ») du lundi demandé, dans les semaines lues ; null = cette semaine n'est pas au plan. */

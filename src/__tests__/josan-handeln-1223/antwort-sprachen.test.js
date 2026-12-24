@@ -20,3 +20,15 @@ describe("la réponse dans la langue de la personne", () => {
     expect((sag("No, because it rains") || {}).ja).toBeUndefined();
   });
 });
+
+describe("« Welche Woche? » : la réponse courte suffit", () => {
+  it("« KW 52 » complète l'ordre qui attend", () => { const x = { id: "x1", text: "Ordne einen Scan der Baustelle Musterstadt Gbf zu", stand: "offen", befehl: { blockiert: true, pruefungen: [{ text: "Diese Baustelle läuft in mehreren Wochen. Welche Woche? Zum Beispiel: KW 52" }] } };
+    expect(unterwegs("KW 52", { welt, kontext, faden: [x], jetzt })).toMatchObject({ satz: "Ordne einen Scan der Baustelle Musterstadt Gbf zu KW 52" }); });
+  const wartet = (text, frage) => ({ id: "x2", text, stand: "offen", befehl: { blockiert: true, pruefungen: [{ text: frage }] } }), sagt = (q, x) => unterwegs(q, { welt, kontext, faden: [x], jetzt });
+  it("« Nummer 2 », « 2 », « Nr. 2 » choisissent dans la liste montrée ; un second choix remplace le premier", () => {
+    const f = "In dieser Woche steht die Baustelle mehrmals im Plan. Welche Nummer? Zum Beispiel: Nummer 1", t = "Ordne einen Scan der Baustelle Musterstadt Gbf zu KW 52";
+    for (const q of ["Nummer 2", "2", "Nr. 2", "die 2"]) expect(sagt(q, wartet(t, f)), q).toMatchObject({ satz: `${t}, Nummer 2` });
+    expect(sagt("Nummer 3", wartet(`${t}, Nummer 2`, f))).toMatchObject({ satz: `${t}, Nummer 3` });
+  });
+  it("« Welcher Scan? » : le nom du fichier suffit", () => { expect(sagt("blatt-zwei.pdf", wartet("Ordne einen Scan der Baustelle Hanau zu", "Welcher Scan? Zum Beispiel: Ordne den Scan a.pdf der Baustelle Hanau zu, KW 52"))).toMatchObject({ satz: "Ordne einen Scan der Baustelle Hanau zu blatt-zwei.pdf" }); });
+});

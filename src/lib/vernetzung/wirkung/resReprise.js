@@ -15,6 +15,7 @@
 // ============================================================
 import { grundVon, wer } from "../wer.js";
 import { fahrgemeinschaftRepository, fgVorschlagRepository, fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../../../modules/fahrgemeinschaft/repository.js";
+import { vorschlagKorb, vorschlagKorbAn } from "../../../modules/fahrgemeinschaft/vorschlagKorb1224.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { fuhrparkPapierkorb, papierkorbAn } from "../../../modules/fuhrpark/papierkorb1224.js";
 import { fuhrparkAbzugTuer } from "../../../modules/fuhrpark/abzugTuer.js";
@@ -127,7 +128,10 @@ export const RES_REPRISE = Object.freeze({
   "rs.fahrgemeinschaft.ablauf.storno.stornoKaskade": nur(G.OBJEKT, 2),
   "rs.fahrgemeinschaft.ablauf.vorschlag.speichern": nur(G.OBJEKT, 2),
   "rs.fahrgemeinschaft.ablauf.vorschlag.bestaetigen": nur(G.OBJEKT, 2),
-  "rs.fahrgemeinschaft.ablauf.vorschlag.entfernen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await fgVorschlagRepository.entfernen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.vorschlag.entfernen": { entwurf: (c) => ({ id: txt(c.id) }), deckelFuer: () => (vorschlagKorbAn() ? 4 : 3), deckelFuerGrund: UNWIDERRUF,   // fahrgemeinschaft:vorschlag_korb_1224
+    ausfuehren: async (e, ctx) => { if (!vorschlagKorbAn()) { await fgVorschlagRepository.entfernen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }
+      return { id: e.id, geloeschtAm: await vorschlagKorb.entfernen(e.id, wer(ctx), grundVon(ctx)) || "" }; },
+    rueckgaengig: async (e, ctx, erg) => { await vorschlagKorb.wiederherstellen({ id: e.id, geloeschtAm: (erg && erg.geloeschtAm) || "-", grund: RUECK, akteur: wer(ctx) }); } },
   // ================= Fuhrpark =================
   "rs.fuhrpark.ablauf.anfrage.anfrageZuordnen": nur(G.OBJEKT, 2),
   "rs.fuhrpark.ablauf.anfrage.fahrzeugAnfrageErledigen": drei((c) => ({ id: txt(c.id), antwort: txt(c.antwort), entscheidung: txt(c.entscheidung) || null, rolle: r0(c) }),

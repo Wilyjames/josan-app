@@ -133,6 +133,10 @@ const R8 = [
   ["  const hatQuelle = !!quellen;\n", "  const hatQuelle = !!quellen, gelesen = usePlanUngelesen();\n"],
   ["fabriken, piAn, prognoseIstPorte]);", "fabriken, piAn, prognoseIstPorte, gelesen]);"],
   ["import { vorausblickSicht } f", "import { quellenEhrlich, lvEhrlich } from \"../quellenEhrlich1223.js\"; import { usePlanUngelesen } from \"../../../../lib/planUngelesenHook.js\"; import { vorausblickSicht } f"],
+  // JUMEAU-2 (24.12) : « nur für Einsatzleitung und Verwaltung » a son bouton pour le leur demander
+  ["import { nichtLesbar, gross }", "import FragWerEsWeiss from \"../../../planenSmart/gemeinsam/FragWerEsWeiss.jsx\"; import { nichtLesbar, gross }"],
+  ["{ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">", "{ab.stand === NICHT_GEMESSEN ? <><p className=\"z6v-hinweis\">"],
+  ["tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p> : (", "tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p><FragWerEsWeiss grund={ab.grund} /></> : ("],
 ];
 
 describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
