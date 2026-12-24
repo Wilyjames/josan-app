@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-24T01:59:45.770Z",
+  "erzeugtAm": "2026-12-24T02:06:48.497Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -126790,7 +126790,7 @@
     {"modul":"smart","fonction":"useMessung","datei":"src/modules/smart/useBandMessung.js","zeile":49,"profile":[],"weg":"aufruf","via":["src/modules/smart/useBandMessung.js#rpc"]},
     {"modul":"smart","fonction":"QUELLEN","datei":"src/modules/smart/verbundenQuellen.js","zeile":24,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#backendFuer","lnRepository.list"]},
     {"modul":"smart","fonction":"verbundenAlleAn","datei":"src/modules/smart/verbundenSchalter.js","zeile":19,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte"]},
-    {"modul":"smart","fonction":"warumErstesAn","datei":"src/modules/smart/warumErstes.js","zeile":19,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn"]},
+    {"modul":"smart","fonction":"warumErstesAn","datei":"src/modules/smart/warumErstes.js","zeile":20,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#schalterAn"]},
     {"modul":"smart","fonction":"zieleStilEinsetzen","datei":"src/modules/smart/zieleStil.js","zeile":41,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#ladeKonfig","src/data/backendFlag.js#readFromKarte","src/modules/smart/schalter.js#smartSchalterAn"]},
     {"modul":"stammdaten","ecran":"standardLesen","datei":"src/modules/stammdaten/ArbzgRegelungSchalter.jsx","zeile":34,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#leseReadFrom"]},
     {"modul":"stammdaten","ecran":"Regelung","datei":"src/modules/stammdaten/PlanungNachVertrag.jsx","zeile":60,"profile":[],"weg":"aufruf","via":["src/data/backendFlag.js#leseReadFrom","src/modules/stammdaten/planungNachVertragQuellen.js#frischLesen","src/modules/stammdaten/planungNachVertragQuellen.js#umschalten"]},
