@@ -349,7 +349,7 @@ const imText = (text, namen) => {
 //  le droit de PLANIFIER dans `DISPO_PLAN_SCHREIBT`. L'assistant ne s'en donne
 //  aucun autre : il ne montre que ce que l'écran du profil montre déjà.
 // ------------------------------------------------------------
-const BEKANNT_NEUN = "Bekannt sind neun Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind; zwei Zeiträume oder Baustellen vergleichen; was wäre wenn jemand ausfällt; Auffälligkeiten; eine Prozedur Schritt für Schritt.";
+const BEKANNT_NEUN = "Sag es bitte mit anderen Worten. Eine Person, eine Baustelle, ein Fahrzeug oder ein Tag im Satz hilft mir.";
 export const REFUS = Object.freeze({
   leer: { code: "leer", text: "Bitte eine Frage eingeben." },
   nicht_erkannt: {
@@ -1309,7 +1309,7 @@ function frageLesen(text, kontext = null, welt = null) {
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
     const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
     if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
-    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: "Das habe ich nicht sicher verstanden. Meintest du:", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
+    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(roh, kontext, welt) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: nah.length === 1 ? "Das habe ich nicht sicher verstanden. Meinst du:" : "Das habe ich nicht sicher verstanden. Meinst du das eine oder das andere?", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
     return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
   }
   //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.

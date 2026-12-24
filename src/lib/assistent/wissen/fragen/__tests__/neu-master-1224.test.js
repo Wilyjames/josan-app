@@ -7,7 +7,7 @@ describe("Administration", () => {
   jede("master", [
     ["geht alles", "sys-f1", "Das System läuft"], ["Welche Funktion ist kaputt?", "sys-f1", "Das System läuft"], ["Wer hat sich heute angemeldet?", "sys-f4", "2 Personen haben sich angemeldet"], ["Wer hat welche Rechte?", "sys-f3", "jede mit eigenen Rechten"],
     ["Welche Daten sind doppelt?", "sys-f5", "3 Stellen sind doppelt"], ["Wann war die letzte Sicherung?", "koo-f7", "Sicherung"], ["Wie viele Nutzer haben wir?", "sys-f6", "4 Konten sind aktiv"], ["Wer ist gerade online?", "sys-f4", "angemeldet"],
-    ["Was wurde heute geändert?", "dok-f3", "16.12.2026"], ["Wer hat den Plan geändert?", "plan-f10", "1 Änderung am Plan"], ["Welche Benutzer haben kein Konto?", "sys-f6", "2 Mitarbeiter haben kein Konto"], ["Welche Schalter sind an?", "koo-f7", "Schalter"],
+    ["Was wurde heute geändert?", "dok-f20", "16.12.2026"], ["Wer hat den Plan geändert?", "plan-f10", "1 Änderung am Plan"], ["Welche Benutzer haben kein Konto?", "sys-f6", "2 Mitarbeiter haben kein Konto"], ["Welche Schalter sind an?", "koo-f7", "Schalter"],
     ["Gibt es Fehler im System?", "sys-f1", "Das System läuft"], ["Wer ist gesperrt?", "pers-f2", "nicht oder nur teilweise planbar"], ["Welche Version haben wir?", "koo-f7", "Version"], ["Wer hat das Passwort vergessen?", "koo-f7", "Passwort"],
     ["Wie viele Mails sind nicht rausgegangen?", "koo-f7", "führt die App nicht"], ["Qui a changé les droits ?", "sys-f8", "keine Änderung an den Rechten"], ["Wer darf den Lohn sehen?", "sys-f7", "Lohn: "], ["Welches Gerät hat eine alte Version?", "koo-f7", "Version"],
   ]);
