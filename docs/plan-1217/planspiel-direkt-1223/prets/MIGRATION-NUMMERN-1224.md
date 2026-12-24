@@ -99,3 +99,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006900 | oeffnung_buendel_zeilen_1224 (`oeffnung_buendel_lesen` : le paquet d'ouverture livre les lignes, chaque clé une fois) | Z1 |
 
 **Prochain libre : 20261224007000**
+
+| 20261224007000 | search_path_fixe_1224 (S4 : les fonctions de public sans search_path fixe, sans changer un corps ni un droit) | K7 |
+
+**Prochain libre : 20261224007100**
