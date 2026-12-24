@@ -6,7 +6,7 @@
 //  wer = { drole, name, schreibRechte } ; der Plan und seine Türen kommen aus haus.js (Bänke : wer.haus).
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoDay, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js"; import { funktionsCode } from "../../funktionen.js";
-import { PLAN_LOESEN, planDing } from "./u-plan.js"; import { hausJetzt } from "./haus.js";
+import { PLAN_LOESEN, planDing, zusageWissenSetzen } from "./u-plan.js"; import { hausJetzt } from "./haus.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase(), viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`;
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", uhrVon = (d) => new Date(d).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -77,7 +77,7 @@ async function ohneZusage({ dinge, namen = {}, nur = null }, wer, H, { vergangen
     }
   }
   for (const id of L(dinge)) if (!je.has(id) && !nicht.some(([x]) => x === id)) nicht.push([id, ungesendet.has(id) ? "Der Plan ist noch nicht gesendet. Sende ihn zuerst, dann kann die Person zusagen." : vorbei.has(id) ? "Diese Schicht ist vorbei. Die Zusage trägst du selbst ein." : nur ? `${nur.name} hat schon geantwortet.` : "Alle haben schon geantwortet."]);
-  return { je, nicht };
+  return { je, nicht, vorbei, ungesendet };
 }
 const personKey = (e) => txt(e.maId) || klein(e.name);
 async function erinnern(a, wer, H) {
@@ -115,7 +115,14 @@ async function ersatzListe(a, wer, H) {
   if (!darf("plan", wer)) return { wahl: [] }; const r = await ohneZusage(a, wer, H, { vergangen: false }), [id] = L(a.dinge), raus = [], o = karte(wer, H); let l = r ? r.je.get(id) || [] : [];
   if (r && !l.length) l = L(((await ohneZusage(a, wer, H, { vergangen: true })) || { je: new Map() }).je.get(id)).filter((x) => isoDay(dayDate(x.week.monday, x.e.tag)) >= berlinTag(H.jetzt()));   // Plan noch nicht gesendet : ein Ersatz geht trotzdem
   for (const x of l.slice(0, 3)) { const iso = isoDay(dayDate(x.week.monday, x.e.tag)), e = await H.ersatz({ welt: o.welt, person: x.e.name, von: iso, bis: iso, jetzt: o.jetzt }), s = e && e.gelesen ? e.stellen.find((y) => klein(y.baustelle) === klein(x.e.baustelle)) || null : null; for (const p of L(s && s.personen).slice(0, 4)) raus.push([wahl({ aus: x.e.name, neu: p.name, iso, ort: x.e.baustelle }), l.length > 1 ? `${p.name} für ${x.e.name}` : p.name, gutWort(p)]); }
-  return { wahl: raus };
+  zusageWissenSetzen({ [txt(id)]: { ersatz: raus.length > 0 } }); return { wahl: raus.length ? raus : [["", l.length ? "Im Moment ist niemand frei, der hier einspringen darf" : "Hier fehlt keine Zusage mehr"]] };
+}
+/** Vor den Knöpfen gelesen : welcher Weg bei welcher Zeile etwas tun kann. So steht kein Knopf da, der danach nichts tut. Ersatz wird nur für wenige Zeilen gerechnet, sonst beim Öffnen. */
+async function zusageWissen({ dinge: roh }, wer, H) {
+  const alle = L(roh), dinge = alle.map((d) => txt(d && typeof d === "object" ? d.id : d)), namen = Object.fromEntries(alle.filter((d) => typeof d === "object" && txt(d.name || d.n)).map((d) => [txt(d.id), txt(d.name || d.n)])); zusageWissenSetzen(null);
+  const r = await ohneZusage({ dinge, namen }, wer, H); if (!r) return null; const da = (id) => r.je.has(id), offen = (id) => da(id) || r.vorbei.has(id) || r.ungesendet.has(id);
+  zusageWissenSetzen(Object.fromEntries(dinge.map((id) => [id, { erinnern: da(id), eintragen: offen(id), senden: !da(id) && r.ungesendet.has(id), ersatz: da(id) || r.ungesendet.has(id) }])));
+  const l = dinge.filter((id) => da(id) || r.ungesendet.has(id)); if (l.length <= 6 && darf("plan", wer)) await Promise.all(l.map((id) => ersatzListe({ dinge: [id], namen }, wer, H).catch(() => null))); return null;
 }
 async function ersatz(a, wer, H) {
   if (!darf("plan", wer)) return nichts(a.dinge, KEIN_RECHT); const id = L(a.dinge).slice(0, 1), w = gewaehlt(a.eingabe); if (!w || !w.aus || !w.neu) return nichts(id, "Bitte wähle, wer einspringt.");
@@ -191,7 +198,7 @@ async function zurueck({ ergebnisse, dinge }, wer, H) {
   try { for (const e of [...L(ergebnisse)].reverse()) { const r = await hausVon(wer).tueren.planZuruecknehmen({ ergebnis: e, von: wer.name }); if (r && r.ok === false) throw new Error((r.refus && r.refus.text) || UNGELESEN); n += 1; } } catch (e) { return nichts(dinge, n ? `${n} von ${ergebnisse.length} zurückgenommen. ${wort(e)}` : wort(e)); }
   return { getan: L(dinge), nicht: [], text: `Zurückgenommen, ${uhrVon(H.jetzt())}.`, zurueck: null };
 }
-const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
+const T = PLAN_LOESEN, alle = { [T.ERINNERN]: erinnern, [T.BESTAETIGEN]: bestaetigen, [T.BESTAETIGT_ZURUECK]: bestaetigtZurueck, [T.ERSATZ]: ersatz, [T.ERSATZ_LISTE]: ersatzListe, [T.WISSEN]: zusageWissen, [T.SENDEN]: senden, [T.ZEIT]: uhrzeit, [T.SAKRA]: sakra, [T.SAKRA_LISTE]: sakraListe, [T.ZURUECK]: zurueck };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const planLoesenTueren = (H = PLAN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, (a, wer) => f(a || {}, wer || {}, H)]));
 export const TUEREN = Object.freeze(planLoesenTueren());
