@@ -74,8 +74,8 @@ const HAUS = {
     verfuegbarkeit_beantwortet | Antwort: Zeit für eine Schicht | person
     anschlag | Aushang zur Baustelle | auskunft`,
   "verwaltung dokumente": `
-    dokument_ablauf_liste | Nachweise laufen ab | ablauf
-    eskalation_dokument_ablauf_liste | Nachweise nicht erneuert | ablauf
+    dokument_ablauf_liste | Nachweise laufen ab | person
+    eskalation_dokument_ablauf_liste | Nachweise nicht erneuert | person
     dokument_angefordert | Dokument angefordert | person
     unterlage_angefordert | Unterlage angefordert | person
     dokument_unterschrieben | Dokument unterschrieben | auskunft

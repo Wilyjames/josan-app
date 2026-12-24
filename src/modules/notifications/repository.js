@@ -1898,7 +1898,7 @@ async function senden(offen, fn) {
 //  il part comme avant. Lecture refusée ou porte absente : on envoie comme
 //  avant — le serveur reste le garant.
 // ============================================================
-let unveraendertTuerFehlt = false;
+let unveraendertTuerFehlt = false; let ablaufTuerFehlt = false;
 const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
 async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
   if (unveraendertTuerFehlt) return 0;
@@ -2087,6 +2087,13 @@ const _notificationsRepositoryRoh = {
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables" && kvAus("notifications")) return tables.tabelleMeldungen(typen);
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
+  },
+  /** 24.12.2026 (20261224013700) : was von diesen Papieren und Personen schon gesagt ist, auch Zurückgezogenes und Gelistetes ; `null` = die Tür fehlt. */
+  async ablaufGesagt(dok, ma) {
+    { const w = konfigBereit(); if (w) await w; } if (ablaufTuerFehlt || notificationsBackend() !== "tables") return null;
+    const { data, error } = await (await sb()).rpc("dok_ablauf_gesagt_lesen_1224", { p_dok: dok, p_ma: ma });
+    if (error) { if (error.code === "PGRST202" || error.code === "42883") ablaufTuerFehlt = true; return null; }
+    return data;
   },
   async zurueckziehenAlle(ids) {
     vergiss(ids); if (karteNichtGelesen()) warteschlangeVergessen(ids); { const o = ohneKarte("zurueckziehenAlle", null, [ids]); if (o) return o; }

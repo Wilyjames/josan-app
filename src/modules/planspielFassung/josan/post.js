@@ -15,11 +15,12 @@ export function fallNehmen(jetzt = Date.now()) { if (fall && jetzt - fall.seit >
 /** Le cas apporté, pour la première question seulement : la réponse en parle une fois, pas à chaque phrase qui suit. */
 export function fallZeigen(jetzt = Date.now()) { const f = fallNehmen(jetzt); if (!f || !fall.neu) return null; fall.neu = false; return f }
 
-/** Ce que la ville sait ouvrir : { fall, zeig? } | { ausfall: { wie, name } } | { haus, raum? }. Autre chose : null. */
+/** Ce que la ville sait ouvrir : { fall, zeig? } | { ausfall: { wie, name } } | { haus, raum? } | { modus: 'simulation' } (le bouton « Simulation » de « Start », 24.12. ; une page plus ancienne l'accuse et reste sur « Jetzt »). Autre chose : null. */
 export function zielRein(z) {
   if (!z || typeof z !== 'object') return null
   const f = fallAus({ fall: { id: z.fall } }); if (f) return { fall: f.id, ...(z.zeig === true ? { zeig: true } : {}) }   // zeig (stadtSprechen, T1) : la ville montre aussi la chaîne de ce qui en dépend
   if (z.ausfall && ['person', 'fahrzeug'].includes(z.ausfall.wie) && T(z.ausfall.name, 200)) return { ausfall: { wie: z.ausfall.wie, name: T(z.ausfall.name, 200) } }
+  if (z.modus === 'simulation') return { modus: 'simulation' }
   return typeof z.haus === 'string' && /^[a-z0-9._]{1,40}$/i.test(z.haus) ? { haus: z.haus, ...(T(z.raum, 80) ? { raum: T(z.raum, 80) } : {}) } : null
 }
 export function zielLegen(z, jetzt = Date.now()) { const r = zielRein(z); ziel = r ? { z: r, seit: jetzt } : null; return !!r }

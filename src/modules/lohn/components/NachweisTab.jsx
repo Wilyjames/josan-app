@@ -13,7 +13,7 @@ import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 ·
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum, azkKorrekturSperre, nachweisUnlesbarNamen } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
 import { nachweisFicheVon, nachweisFicheWert, nachweisFicheSicht } from "../nachweisFiche.js";   // M3.w10c · lohn:gruppe_maid_1122 : AUS = maByName, mêmes sd/einsaetze
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, AUSFALL_MOTIVE, kombiLohnHinweis } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
@@ -361,7 +361,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     8,08 h payées, damier à zéro. Leur colonne n'apparaît que
                     lorsqu'elles existent : le gabarit officiel reste intact. */}
                 {n.zaehler.ohneFunktion > 0 && <th className="r">{tt("(offen)")}</th>}
-                {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
+                {[...ZEIT_KATEGORIEN, ...AUSFALL_MOTIVE].filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab" && (!z.motiv || n.zaehler.kategorien[z.id] > 0))
                   .map((z) => <th key={z.id} className="r" title={z.name}>{z.kuerzel}</th>)}
               </tr></thead><tbody><tr>
                 {FUNKTIONS_KATALOG.map((f) => <td key={f.code} className="r tnum" data-lbl={`${f.code} ${f.kuerzel}`}>{fh(n.zaehler.funktionen[f.code])}</td>)}
@@ -371,7 +371,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     existent. On ne lui ajoute donc ni `tnum` ni `data-lbl` —
                     la règle du banc porte le FOND, pas la forme. */}
                 {n.zaehler.ohneFunktion > 0 && <td className="r">{fh(n.zaehler.ohneFunktion)}</td>}
-                {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
+                {[...ZEIT_KATEGORIEN, ...AUSFALL_MOTIVE].filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab" && (!z.motiv || n.zaehler.kategorien[z.id] > 0))
                   .map((z) => <td key={z.id} className="r tnum" data-lbl={z.kuerzel}>{fh(n.zaehler.kategorien[z.id])}</td>)}
               </tr></tbody></table>
             </div>
@@ -423,7 +423,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.fest ? euro(x.fest.satz) : x.zusatz ? euro(x.zusatz) : "—"}</td>
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>), ...(xi ? [(<tr key={f.code + "-implizit"}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel} (implizit)</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(xi.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{xi.zusatz ? euro(xi.zusatz) : "—"}</td><td className="r tnum" data-lbl={tt("Summe")}>{xi.summe ? euro(xi.summe) : "—"}</td></tr>)] : [])];
                   })}
-                  {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
+                  {[...ZEIT_KATEGORIEN, ...AUSFALL_MOTIVE].filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
                     const x = n.lohnkosten.kategorien[z.id];
                     return (<tr key={z.id}><td data-lbl={tt("Funktion")}>{z.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.bezahlt ? euro(x.satz) : "—"}</td>
