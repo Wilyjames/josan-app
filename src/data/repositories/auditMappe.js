@@ -113,7 +113,7 @@ export function mappeNormalisieren(m) {
     baustellen: Array.isArray(x.baustellen) ? x.baustellen : [],
     hand: x.hand && typeof x.hand === "object" ? x.hand : {},
     gleis: x.gleis && typeof x.gleis === "object" ? x.gleis : {},
-    zurueckgezogen: x.zurueckgezogen && typeof x.zurueckgezogen === "object" ? x.zurueckgezogen : null, ...(x.rahmen && typeof x.rahmen === "object" ? { rahmen: rahmenNormalisieren(x.rahmen) } : {}),   // P82 : une Mappe sans cadre se relit exactement comme avant
+    zurueckgezogen: x.zurueckgezogen && typeof x.zurueckgezogen === "object" ? x.zurueckgezogen : null, ...(x.rahmen && typeof x.rahmen === "object" ? { rahmen: rahmenNormalisieren(x.rahmen) } : {}), ...(x.paket && x.paket.fertigAm ? { paket: x.paket } : {}),   // P82 : une Mappe sans cadre se relit exactement comme avant
   };
 }
 
@@ -469,3 +469,13 @@ const _rahmenTor = seriellesRepository(AUDIT_MAPPE_KEY, { rahmenSetzen }, {
   verweigert: (grund) => amRefus("keine_berechtigung", { grund }),
 });
 auditMappeRepository.rahmenSetzen = _rahmenTor.rahmenSetzen;
+
+/** N6 · 24.12.2026 (Z3) — DAS ERSTE FERTIGE NACHWEIS-PAKET EINER MAPPE : der Tag steht von selbst da, niemand tippt ihn.
+ *  Beginn der Vorbereitung = die Mappe wurde angelegt. Ein weiteres Paket ändert den Tag nicht. */
+async function paketFertig({ id, vollstaendig = false, von = null, jetzt = null } = {}) {
+  const r1 = await schreiben({ id, von, jetzt, geste: "paket" }, (alt, { am }) => (alt.paket ? { unveraendert: true, art: "paket" }
+    : { neu: { ...alt, paket: { fertigAm: am, vollstaendig: vollstaendig === true } }, vorher: null, nachher: vollstaendig ? "vollständig" : "mit Lücken", details: null, art: "paket" }));
+  if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_paket", ...r1.spur });
+  return ergebnis(r1);
+}
+auditMappeRepository.paketFertig = seriellesRepository(AUDIT_MAPPE_KEY, { paketFertig }, { wache: torWache("audit_mappe"), verweigert: (grund) => amRefus("keine_berechtigung", { grund }) }).paketFertig;

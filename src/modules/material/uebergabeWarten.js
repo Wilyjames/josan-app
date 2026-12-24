@@ -20,3 +20,5 @@ export const uebergabeWarten = warteliste({
 /** La porte de l'écran : mêmes arguments que `materialRepository.uebergabeBestaetigen` ; sans réseau → { wartet: true }. */
 export const uebergabeAntworten = (id, maName, details) =>
   uebergabeWarten.sendenOderWarten({ id, maName, details: { am: new Date().toISOString(), ...details } });
+/** Les réponses refusées dont la carte n'est plus à l'écran (`offen` : les remises encore affichées). */
+export const nichtGezaehlt = (warten, offen) => (warten || []).filter((w) => w && w.fehler && !(offen || []).some((b) => b.id === w.id));

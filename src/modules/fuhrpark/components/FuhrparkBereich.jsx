@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { kostenFuerNehmen } from "../kostenFuer1224.js"; import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -2045,7 +2045,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
     catch(err){toast&&toast(tt(err&&err.message?err.message:"Versicherung nicht gelöscht"),"err");}};
   return <section className="sec rf-fuhrpark rf-fuhrpark-versicherung" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
-      {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
+      {!form&&<button data-anker="fuhrpark-versicherung-neu" className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>{!lot3An() ? <>＋ {tt("Versicherung")}</> : <>{fzI("＋")}{tt("Versicherung")}</>}</button>}</div>
     <div className="sec-b">
       <Erklaerung><div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div></Erklaerung>{rows.length>0&&<ListenFilter lf={lf} label={tt("Versicherungen filtern")} platzhalter={tt("Kennzeichen, Versicherungsnummer …")} einheit={["Versicherung", "Versicherungen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
@@ -2054,7 +2054,7 @@ function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim(
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
-        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<ZahlFeld className="inp" data-ziel-feld="beitrag" min="0" geld value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
         <label className="lbl">{tt("Beitrag bis Januar (€)")}<ZahlFeld className="inp" min="0" geld value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
         <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
       </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
@@ -2128,8 +2128,8 @@ function KfzKostenTab({ fp, toast }) {
             imputait en silence une dépense de flotte à une plaque qui n'avait
             rien demandé, et ce montant remonte tel quel au Statistiker et à la
             Verwaltung. Le vide d'abord, comme la boîte Fahrzeug anfragen. */}
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: heuteTag() })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
+        {!form && <button data-anker="fuhrpark-kfzkosten-neu" className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: kostenFuerNehmen(), bezeichnung: "", betrag: "", datum: heuteTag() })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
       </div>
       <div className="sec-b">
         <Erklaerung><div className="hint">{tt("Kfz-Steuer, Versicherung, Leasing und Reparaturen — fließen in die Statistik (Statistiker) und sind für die Verwaltung sichtbar.")}</div></Erklaerung>
@@ -2156,7 +2156,7 @@ function KfzKostenTab({ fp, toast }) {
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>{/* AUD-D10-308 (04.11.2026) : la Reparatur d'une panne se RELIE à son Ereignis — sinon le même coût comptait deux fois (Ereignisse 5 260 € + Kfz-Kosten 5 503,40 €) */}{fp.ereignisse.some((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0) && <label className="lbl">{tt("Gehört zu Ereignis (Panne/Unfall)")}<JosanWahl className="inp" value={form.ereignisId || ""} onChange={(e) => { const ev = fp.ereignisse.find((x) => x.id === e.target.value); setForm({ ...form, ereignisId: e.target.value || null, ...(ev && !clean(form.betrag) ? { betrag: String(ev.kosten) } : {}) }); }}><option value="">{tt("— keinem Ereignis zugeordnet —")}</option>{fp.ereignisse.filter((e) => e.fahrzeugId === form.fahrzeugId && (+e.kosten || 0) > 0).map((e) => <option key={e.id} value={e.id}>{tagLbl(e.datum)} · {tt(ereignisTypLabel(e.typ))} · {euro(e.kosten)}</option>)}</JosanWahl><span className="fns">{tt("Zugeordnet: der Betrag zählt nur hier, nicht zusätzlich beim Ereignis.")}</span></label>}
               <label className="lbl">{tt("Betrag (€)")} *
-                <ZahlFeld className="inp" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+                <ZahlFeld className="inp" data-ziel-feld="betrag" min="0" geld value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
               <label className="lbl">{tt("Datum")}
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>

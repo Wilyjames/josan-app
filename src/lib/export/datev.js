@@ -14,7 +14,7 @@
 //  Fonctions PURES et testées. Le déclenchement du download est séparé
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
-import { csvMitBom } from "./brand.js";
+import { csvMitBom } from "./brandText.js";
 import { dateiAusgeben } from "../dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 
 const two = (n) => String(n).padStart(2, "0");

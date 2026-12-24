@@ -80,13 +80,13 @@ describe("③ un vrai build, AN", () => {
     M = JSON.parse(fs.readFileSync(path.join(dist, ".vite", "manifest.json"), "utf8"));
   }, 300000);
   afterAll(() => { if (eigen) fs.rmSync(eigen, { recursive: true, force: true }); });
-  const SPAET = /\/geteilt-(buero|frage|lauf|spaet|mz)-/;
+  const SPAET = /\/geteilt-(buero|app-spaet|blaetter|frage|lauf|spaet|mz)-/;
   it("App et la coque du Mitarbeiter ne tirent aucun de ces morceaux ; ils existent bien", () => {
-    const alle = Object.values(M).map((e) => "/" + e.file); for (const n of ["buero", "frage", "lauf"]) expect(alle.some((f) => f.includes(`/geteilt-${n}-`)), n).toBe(true);
+    const alle = Object.values(M).map((e) => "/" + e.file); for (const n of ["buero", "app-spaet", "frage", "lauf"]) expect(alle.some((f) => f.includes(`/geteilt-${n}-`)), n).toBe(true);
     expect([...dateien("index.html"), ...dateien("src/legacy/App.jsx"), ...dateien("src/ma/MaSchlank.jsx")].filter((f) => SPAET.test(f))).toEqual([]);
   });
   it("les onglets du Mitarbeiter non plus ; la réserve hors ligne tient le bureau", () => {
     for (const q of ["src/modules/maTeamB1/TeamMaB1.jsx", "src/modules/maB3/KraftstoffEinstieg.jsx", "src/modules/maB3/MaterialMaEinstieg.jsx", "src/modules/smart/components/LageMitarbeiter.jsx"]) if (M[q]) expect(dateien(q).filter((f) => SPAET.test(f)), q).toEqual([]);
-    const liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]); for (const n of ["buero", "frage", "lauf"]) expect(liste.some((f) => f.includes(`/geteilt-${n}-`)), n).toBe(true);
+    const liste = JSON.parse(fs.readFileSync(path.join(dist, "sw.js"), "utf8").match(/MA_VORRAT ?= ?(\[[^;]*?\])/)[1]); for (const n of ["buero", "app-spaet", "frage", "lauf"]) expect(liste.some((f) => f.includes(`/geteilt-${n}-`)), n).toBe(true);
   });
 });

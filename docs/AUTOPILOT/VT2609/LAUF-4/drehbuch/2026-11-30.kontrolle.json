@@ -6096,7 +6096,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -6191,7 +6191,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-      "quelle": "src/modules/lohn/fuhrparkAbzug.js:81"
+      "quelle": "src/modules/lohn/fuhrparkAbzug.js:86"
      },
      "gelesen": "une seule décision bestaetigt, une seule paire de cloches (Mitarbeiter et Fuhrpark), une seule ligne fuhrpark_lohnabzug_bestaetigt : le second appel (file sérialisée, l.126) ne trouve plus la proposition parmi les ouvertes (l.57, bussgeld.js:169-171)"
     },
@@ -6248,7 +6248,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|ohne-grund|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6280,7 +6280,7 @@
      "filter": {
       "key": "eq.state:lohnabzug_fuhrpark"
      },
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:90"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:95"
     }
    },
    "erwartet": {
@@ -6329,7 +6329,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -6368,13 +6368,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-    "quelle": "src/modules/lohn/fuhrparkAbzug.js:81",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:86",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnabzug_fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:90"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:95"
      },
      {
       "was": "état final",
@@ -6408,12 +6408,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:81",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:86",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnabzug_fuhrpark",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:90"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:95"
      },
      "endzustand": "une seule décision bestaetigt (60 €, Lohn 2026-11) ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus la proposition ouverte"
     }
@@ -6434,7 +6434,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",
@@ -12337,7 +12337,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_entscheidung_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2474"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2486"
      },
      {
       "was": "état final",
@@ -12374,7 +12374,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_entscheidung_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2474"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2486"
      },
      "endzustand": "les deux seuils sont posés (kandidatAbKm 350 et mindestTageInFolge 3) : la seconde relit les paramètres frais avant de fusionner son patch, rien de perdu"
     }
@@ -12513,7 +12513,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für {name} ab dem {von} ist bereits eine Entscheidung festgehalten {(wahl)}. Erst zurücknehmen, dann neu entscheiden.",
-      "quelle": "src/modules/unterkunft/repository.js:2142"
+      "quelle": "src/modules/unterkunft/repository.js:2249"
      },
      "gelesen": "une seule décision vivante pour m05, B07 et le 2026-12-01, une seule ligne unterkunft_entscheidung_festgehalten, un seul avis par destinataire : le second appel trouve la décision déjà tenue et se fait refuser"
     },
@@ -13063,7 +13063,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2008"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2020"
      },
      {
       "was": "état final",
@@ -13100,7 +13100,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_regeln",
-      "clefQuelle": "src/modules/unterkunft/repository.js:2008"
+      "clefQuelle": "src/modules/unterkunft/repository.js:2020"
      },
      "endzustand": "les deux seuils sont posés (warnAuslastung 0.75 et vertragWarnTage 45) : la seconde relit les Regeln fraîches avant de fusionner son patch, rien de perdu"
     }
@@ -14234,7 +14234,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Stornierung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:1689"
+    "quelle": "src/modules/unterkunft/repository.js:1701"
    },
    "lesen": [
     {
@@ -14256,7 +14256,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Stornierung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:1689"
+     "quelle": "src/modules/unterkunft/repository.js:1701"
     }
    ],
    "deckt": [
@@ -14545,7 +14545,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_vertraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1695"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1707"
      },
      {
       "was": "état final",
@@ -14584,7 +14584,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_vertraege",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1695"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1707"
      },
      "endzustand": "le contrat est Storniert une fois ; la seconde, rejouée sur l'état frais (porte sérialisée, seriellesRepository l.1599), relit le statut Storniert et est refusée, le premier motif reste"
     }
@@ -14892,7 +14892,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1866"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1878"
      },
      {
       "was": "état final",
@@ -14929,7 +14929,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1866"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1878"
      },
      "endzustand": "les deux versements s'additionnent (350 € puis 100 €, betragIst 450 €) : la seconde, rejouée sur l'état frais, relit l'échéance avec le premier versement et y ajoute le sien"
     }
@@ -15245,7 +15245,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1769"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1781"
      },
      {
       "was": "état final",
@@ -15282,7 +15282,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1769"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1781"
      },
      "endzustand": "le plan est aligné une seule fois : la seconde, rejouée sur l'état frais, relit la liste (l.1662), la trouve conforme et n'écrit rien"
     }
@@ -15588,7 +15588,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1741"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1753"
      },
      {
       "was": "état final",
@@ -15625,7 +15625,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1741"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1753"
      },
      "endzustand": "les deux échéances (décembre et novembre) sont dans state:unterkunft_zahlungen : la seconde, rejouée sur l'état frais, relit la liste avec la première et s'y ajoute"
     }
@@ -26296,7 +26296,7 @@
     "anker": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1791 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -26388,7 +26388,7 @@
     "anker": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1729 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1730 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -26475,7 +26475,7 @@
     "anker": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1827 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:1828 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell »"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -32590,7 +32590,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -36611,7 +36611,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/fuhrparkAbzug.js:107"
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:112"
    },
    "lesen": [
     {
@@ -36633,7 +36633,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:107"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:112"
     }
    ],
    "deckt": [
@@ -36652,7 +36652,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkAbzugTuer.abzugVorschlagen#kontrolle"
@@ -36683,7 +36683,7 @@
      "filter": {
       "key": "eq.state:lohnabzug_fuhrpark"
      },
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:119"
     }
    },
    "erwartet": {
@@ -36732,7 +36732,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -36771,13 +36771,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-    "quelle": "src/modules/lohn/fuhrparkAbzug.js:109",
+    "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnabzug_fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:119"
      },
      {
       "was": "état final",
@@ -36811,12 +36811,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vorschlag nicht gefunden oder bereits entschieden",
-     "quelle": "src/modules/lohn/fuhrparkAbzug.js:109",
+     "quelle": "src/modules/lohn/fuhrparkAbzug.js:114",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lohnabzug_fuhrpark",
-      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:114"
+      "clefQuelle": "src/modules/lohn/fuhrparkAbzug.js:119"
      },
      "endzustand": "une seule décision abgelehnt, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus la proposition ouverte"
     }
@@ -36837,7 +36837,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.ablehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✕ Ablehnen (Grund Pflicht) »"
    },
    "nach": [
     "2026-11-28|lohn|passage|fuhrparkAbzugRepository.ablehnen#kontrolle",
@@ -39502,7 +39502,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-    "quelle": "src/modules/unterkunft/repository.js:2340"
+    "quelle": "src/modules/unterkunft/repository.js:2352"
    },
    "lesen": [
     {
@@ -39524,7 +39524,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
-     "quelle": "src/modules/unterkunft/repository.js:2340"
+     "quelle": "src/modules/unterkunft/repository.js:2352"
     }
    ],
    "deckt": [
@@ -39650,7 +39650,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-      "quelle": "src/modules/unterkunft/repository.js:2345"
+      "quelle": "src/modules/unterkunft/repository.js:2357"
      },
      "gelesen": "une seule reprise, une seule ligne unterkunft_entscheidung_zurueckgenommen, un seul avis par destinataire : le second appel trouve la décision déjà reprise et se fait refuser"
     },
@@ -39854,7 +39854,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-    "quelle": "src/modules/unterkunft/repository.js:2345",
+    "quelle": "src/modules/unterkunft/repository.js:2357",
     "werte": [
      {
       "was": "collision du magasin",
@@ -39894,7 +39894,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Entscheidung wurde bereits zurückgenommen.",
-     "quelle": "src/modules/unterkunft/repository.js:2345",
+     "quelle": "src/modules/unterkunft/repository.js:2357",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -40731,7 +40731,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft_zahlungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1942"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1954"
      },
      {
       "was": "état final",
@@ -40768,7 +40768,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft_zahlungen",
-      "clefQuelle": "src/modules/unterkunft/repository.js:1942"
+      "clefQuelle": "src/modules/unterkunft/repository.js:1954"
      },
      "endzustand": "la seconde relit l'échéance fraîche (betragIst 300 déjà posé) et y change bezahltAm : les deux corrections sont là, rien de perdu"
     }
@@ -40826,7 +40826,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:1963"
+    "quelle": "src/modules/unterkunft/repository.js:1975"
    },
    "lesen": [
     {
@@ -40848,7 +40848,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:1963"
+     "quelle": "src/modules/unterkunft/repository.js:1975"
     }
    ],
    "deckt": [
@@ -46073,7 +46073,7 @@
     "anker": [
      "lohn-fuhrpark-abzug-bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugRepository.bestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › FUHRPARK-ABZÜGE › ✓ Bestätigen (frage « Vom Lohn abziehen? ») »"
    },
    "nach": [
     "2026-11-30|lohn|passage|fuhrparkAbzugRepository.bestaetigen#kontrolle",

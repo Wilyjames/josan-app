@@ -17,7 +17,7 @@
 //  Classes et jetons existants seulement : .kpi .ka .kv (feuille
 //  commune, clair et sombre), .ja-satz, .ja-karte-z, --st-gefahr, --st-ok, --akzent, --fs-*, --sp-*.
 //  Pas .kpis : sous 420 px la feuille la force en une colonne (!important). La rangée (.jz-reihe) est dans
-//  src/styles/assistentModul.js : un trait fin entre deux chiffres, aucune boîte.
+//  src/styles/refonte/assistentModul.js : un trait fin entre deux chiffres, aucune boîte.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { zahlenKarte } from "./zahlen.js";
