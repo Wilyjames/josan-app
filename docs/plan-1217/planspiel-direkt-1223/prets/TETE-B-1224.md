@@ -45,3 +45,16 @@ Restent éteintes : `ln:sakra_aendern` (refusé par le Chef), `nav:mitte_je_prof
 **652000** : si on la défait un jour, rejouer 149100 après. Sinon « Planspiel alles lesen » perd sa lecture dans `netz_eskalation_lesen`.
 **20261224000100** est remplacée par 20261224000500 et n'est plus dans l'arbre.
 Dehors, voulu : 520400, 540100 (le Chef lit d'abord), 674000, 150700 (Sakra corrige son LN : refusé).
+
+
+## 24.12, 05:40 UTC : POUR COORD2, les bancs de b9dbc30d6a8 (même arbre que c2/h103b-1224 @ 18a09289d87) sont finis
+- 1 481 fichiers de bancs : 1 471 verts, 9 rouges, 1 passé. 16 839 cas verts, 18 rouges.
+- **Un seul défaut de l'app** : `LohnMonat.jsx` chargeait deux morceaux avec `lazy()` nu. Si un morceau manque après une mise en ligne, l'écran tombe au lieu de proposer « Neu laden ». Il est déjà en production (h102). Corrigé dans la tête suivante, il ne bloque pas B.
+- Bancs à remettre d'accord, l'app est juste, corrigés : deux anneaux d'imports déjà en production, aucun appel au chargement (`c2-cycles`) ; six fusions relues ligne par ligne (`ma-optionen`, encore à rejouer) ; 21 tâches du serveur de plus sur « Überwachung », le reste identique au caractère près ; `pruef-schirm` (l'assemblage du banc, pas l'app).
+- Pas encore tranchés, rejoués seuls maintenant : `simulation-profile` et `sicht-ma-hors-v2` (le navigateur est tombé, sans doute faute de mémoire), `p057` (préparation trop longue), `garde-hotes` (construction factice). Je l'écris ici dès que c'est lu.
+
+## La tête d'après : `c4/next-tout-1223` @ e84b117ce32
+- Contient 18a09289d87 et c4/h98-naechste-1224 @ 02feb39159f, plus la migration 20261223680000 et son inverse, et les corrections ci-dessus.
+- Construction verte sur 26aece06856 (un commit avant). Registres refaits par leurs scripts : lecture prouvée sur 751 fichiers.
+- Migrations en plus de B : 20261223670000, 20261223671000, 20261223680000. 20261224000400 reste à ne pas poser.
+- **Pas encore prouvé** : page ouverte, entête et bandes, bancs ciblés, PGlite des migrations neuves. À ne pas poser avant mon mot.
