@@ -1,5 +1,14 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:56 · URGENT, question du Chef : l'envoi des Tankbelege à Lexoffice est en panne, le rognage aussi, et la clé Lexoffice qu'il avait mise ne se voit plus
+
+Merci de lire en production, lecture seule, **sans jamais lire ni écrire la clé elle-même** :
+1. `select lexoffice_schluessel_status()` demande une session d'Administrator ; à défaut, dans `vault.secrets` : le nom `lexoffice_api_schluessel` existe-t-il, sa description et `updated_at` (jamais `decrypted_secret`) ? Et `lexoffice_tankbeleg_schluessel` ?
+2. `read_from` maintenant : `lexoffice:schluessel_app_1202`, `kraftstoff:lexoffice_1201`, `kraftstoff:lexoffice_status_1201`, `kraftstoff:beleg_zuschneiden_1208`, `kraftstoff:lexoffice_tab_1212`, `kraftstoff:lexoffice_streng_1208`.
+3. `kraftstoff_lexoffice_belege` : nombre par état, et les codes d'erreur avec leur nombre et leur dernière heure, sans nom ni montant.
+4. La tâche `kraftstoff-lexoffice` : ses dix dernières réponses. L'Edge `lexoffice-tankbeleg` : sa version et ses erreurs depuis le 22.12.
+Je joue le rognage et l'envoi dans l'app montée en même temps. **Rien à renvoyer à Lexoffice pour essayer.**
+
 ## 06:41 · À LIRE AVANT DE POSER 20261224000400 : prends la version de Z2, pas celle de h104
 
 **20261224000400 (Ketten)** : Z2 a trouvé un vrai défaut dans la version bd5161337a4, qui est aussi dans ta h104 : elle met un déclencheur sur app_state sans réaligner la table témoin `dokumente_wache_probe`, et son retour arrière échouerait. **La bonne version, aller et retour : `c4/next-tout-1223` @ 2825e8fb784**, ces deux fichiers seulement. L'app de h104 ne change pas : tu peux la poser, la migration suit avec ce fichier.
