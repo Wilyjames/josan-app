@@ -19,11 +19,12 @@ export function nachtWochen(idx, heute) {
   const h = Date.parse(`${heute}T12:00:00Z`);
   return [...new Set(idx || [])].filter((t) => { const e = tagEnde(t); return !e || (e.getTime() >= h - VOR_TAGE * TAG && e.getTime() <= h + NACH_TAGE * TAG); });
 }
-async function plan({ db, karte, heute }) {
+/** Les semaines que `waehlen(tags)` garde, dans la forme de l'app. */
+export async function planLesen({ db, karte, waehlen }) {
   const ausKv = await kvLesen(db, "plan:index", karte, null), tabellen = !(karte.planung === "kv" || karte.planung === "dual");   // absent = « tables » (TEAM_STANDARD)
   const zeilen = tabellen ? (await db.planWochen()).filter((z) => z && z.tag) : [], idx = [...new Set([...(ausKv || []), ...zeilen.map((z) => z.tag)])];
   if (!idx.length) throw new Error("plan:index nicht lesbar");
-  const tags = nachtWochen(idx, heute), meine = zeilen.filter((z) => tags.includes(z.tag));
+  const tags = waehlen(idx), meine = zeilen.filter((z) => tags.includes(z.tag));
   if (meine.some((z) => !z.monday)) throw new Error("plan_wochen: Woche ohne Montag");
   const gelesen = meine.length ? await db.planWochenLesen([...new Set(meine.map((z) => z.monday))]) : [], aus = [];
   for (const tag of tags) {
@@ -37,7 +38,7 @@ async function plan({ db, karte, heute }) {
 }
 /** L'état, dans la forme de appStand(). null = « nicht gelesen », jamais une liste vide inventée. */
 export async function standLesen({ db, karte, heute }) {
-  const l = (k) => kvLesen(db, k, karte, null), weeks = await plan({ db, karte, heute });
+  const l = (k) => kvLesen(db, k, karte, null), weeks = await planLesen({ db, karte, waehlen: (idx) => nachtWochen(idx, heute) });
   // Fuhrpark, Material, Unterkünfte, Verwaltung : la lecture de l'app elle-même. Une clé tombée y devient null (« nicht gelesen ») : ici elle doit lever.
   let gefallen = null; const lesen = async (k) => { try { return await l(k); } catch (e) { gefallen ||= e; throw e; } };
   const [sdRoh, verf, antraege, qualis, teil] = await Promise.all([l("app:stammdaten"), l("state:verf"), l("state:antraege"), l("state:qualis"), zusatzLesen({ lesen, dossierSichtbar: () => true })]);

@@ -98,6 +98,15 @@ describe("la nuit au serveur", () => {
     await karte({ [AN]: "aus" }); const vorher = await plan(), r = await nachtMessen({ ...teile(), heute, tag: morgen }); expect(r).toMatchObject({ messen: true, gelesen: true }); expect(r.pannen).toBeGreaterThan(3); expect(r.scheibe.bis).toBeGreaterThan(0);
     expect(JSON.stringify(r)).not.toMatch(/Testmann|pa-ma/); expect(await lauf()).toBe(null); expect(await plan()).toBe(vorher);
   });
+  it("à côté de la page : les mêmes empreintes que le souvenir gardé par un bureau, écart 0 ; aucun nom", async () => {
+    const k = await karteLesen(), T = Date.now(), stand = await standLesen({ db: quelle, karte: k, heute }); let n = 0;
+    const r = await nachtMessen({ ...teile(), heute, tag: morgen, vergleich: true, jetzt: () => T, uhr: () => (n += 0.01) }); expect(r.scheibe.bis).toBe(r.pannen); expect(JSON.stringify(r)).not.toMatch(/Testmann|pa-ma/);
+    schalterLeserSetzen(() => k); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, fuehrerscheinStatus, sitzplaetze, artikelStand, materialVerlauf, suchLinks, suchFiche }); const merk = merkAus(probeRechnen(eingangBauen(stand, T), { tag: morgen }), T);
+    await q("insert into public.zwilling_nacht_probe (tag, merk, gerechnet_am) values ($1, $2::jsonb, now()) on conflict (tag) do update set merk = excluded.merk", [morgen, JSON.stringify(merk)]);
+    const sql = (inhalt) => q(`with server as (select x from jsonb_array_elements(($1::jsonb) -> 'plaene') x), seite as (select x from public.zwilling_nacht_probe p, jsonb_array_elements(p.merk -> 'plaene') x where p.tag = ($1::jsonb ->> 'tag')::date)
+      select (select count(*) from (select x from server except select x from seite) a)::int nur_server, (select count(*) from (select x from seite except select x from server) b)::int nur_seite, (select count(*) from server)::int server, (select count(*) from seite)::int seite`, [JSON.stringify(inhalt)]);
+    const g = (await sql(r))[0]; expect(g).toMatchObject({ nur_server: 0, nur_seite: 0 }); expect(g.server).toBe(g.seite); expect(g.server).toBeGreaterThan(3); expect((await sql({ ...r, plaene: r.plaene.slice(1) }))[0].nur_seite).toBe(1);
+  }, 120000);
   it("l'inverse retire tout, et se rejoue", async () => {
     await db.exec(INV); await db.exec(INV); expect(await eins("select to_regclass('public.zwilling_nacht_lauf')")).toBe(null); expect(await q("select 1 from cron.job")).toEqual([]); await db.exec(MIG); expect(await lauf()).toBe(null);
   });

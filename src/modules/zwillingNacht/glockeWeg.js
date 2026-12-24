@@ -20,10 +20,13 @@ const teileEcht = async () => {
   return { liste: () => Q.queryClient.getQueriesData({ queryKey: ["notifications"] }).flatMap(([, d]) => (Array.isArray(d) ? d : [])),
     zelle: (w, o) => { const z = P.zelleVon(w, o) || {}; return z.abgerechnet ? z.abMaId || z.abgerechnet : z.maId; }, weg: (ids) => R.notificationsRepository.zurueckziehenAlle(ids) };
 };
+// retirée une fois, par cloche ET par heure : « Rückgängig » la fait sonner de nouveau sous le même id, avec une heure neuve ; elle doit alors pouvoir se retirer encore,
+// même si la liste de cet appareil n'a pas été relue entre-temps
 const schon = new Set();
 export async function glockenRaeumen(weeks, { teile = teileEcht } = {}) {
-  const T = await teile(), ids = erledigteGlocken(T.liste(), weeks, T.zelle).filter((i) => !schon.has(i)); if (!ids.length) return [];
-  ids.forEach((i) => schon.add(i)); try { await T.weg(ids); } catch (e) { ids.forEach((i) => schon.delete(i)); throw e; } return ids;
+  const T = await teile(), liste = T.liste(), am = (i) => L(liste).filter((n) => n && n.id === i).map((n) => txt(n.created_at)).sort().pop() || "", merk = (i) => `${i}|${am(i)}`;
+  const ids = erledigteGlocken(liste, weeks, T.zelle).filter((i) => !schon.has(merk(i))); if (!ids.length) return [];
+  const m = ids.map(merk); m.forEach((i) => schon.add(i)); try { await T.weg(ids); } catch (e) { m.forEach((i) => schon.delete(i)); throw e; } return ids;
 }
 /** Un passage calme toutes les 30 s, tant que la coque prête son plan. */
 export const RAEUM_MS = 30000;

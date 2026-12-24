@@ -107,7 +107,7 @@ const navyStops = (() => {
   const roh = String(R.wert(m, "background") || "");
   const bg = /#[0-9a-f]{6}/i.test(roh) ? roh : (/--rf-nacht-verlauf:([^;]+);/.exec(REFONTE_SIDE_CSS) || [])[1] || "";
   // Le premier arrêt (Silbergrau, 0 %) est le coin en haut à gauche, sous la tuile blanche du logo : aucun texte ne s'y pose. Décidé sur l'image du Proprietaire.
-  const alle = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]), s = roh === bg ? alle : alle.slice(1);
+  const alle = [...bg.matchAll(/#[0-9a-fA-F]{6}/g)].map((x) => x[0]), s = alle[0] === "#787C85" ? alle.slice(1) : alle;
   expect(s.length, "le dégradé de .side doit avoir ses arrêts").toBeGreaterThan(1);
   return s;
 })();

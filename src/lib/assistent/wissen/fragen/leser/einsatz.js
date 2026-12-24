@@ -39,7 +39,7 @@ export const EINSATZ = {
   "plan-f21": {
     titel: "Zwei Schichten am selben Tag", quelle: "Wochenplan", ansicht: "plan", braucht: ["plan"],
     leser(x) {
-      const z = abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
+      const z = /gab es|hatte|waren|\bwar\b/i.test(txt(x.f.roh)) ? zeitraum(x.f, "monat") : abHeute(x, zeitraum(x.f)), leer = ohneWoche(x, z); if (leer) return leer;
       const je = new Map(); for (const e of schichtenIn(x, z).filter((k) => istPerson(x, k.name, k.maId)).sort(nachTag)) { const k = `${e.iso}|${txt(e.maId) || namensSchluessel(e.name)}`; if (!je.has(k)) je.set(k, []); je.get(k).push(e); }
       const l = [...je.values()].filter((g) => new Set(g.map((e) => `${e.block}|${uhr(e)}`)).size > 1), wer = einmal(l.map((g) => g[0].name));
       return satz(l.length ? `${z.wort}: ${zahlWort(wer.length, "Person hat", "Personen haben")} mehr als eine Schicht am selben Tag.` : x.f.person ? `${z.wort}: ${x.f.person} hat an keinem Tag zwei Schichten.` : `${z.wort}: Niemand hat zwei Schichten am selben Tag.`,

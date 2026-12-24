@@ -3,7 +3,7 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA, SEITE_VERLAUF } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
 export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; import { CSS_RESPONSIVE_GESAMT } from "./styles/responsive-gesamt.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
@@ -227,7 +227,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    ecrites sans leur fonction pour que la digue ne compte que le code).
    Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
    et trois couleurs en dur disparaissent avec le code mort. */
-.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}
+.side{background:${SEITE_VERLAUF};box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;height:100dvh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -1955,7 +1955,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .seg2{background:rgba(255,255,255,.05)}
 [data-theme=dark] .seg2 button{color:#AEB9C6}
 [data-theme=dark] .seg2 button.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#1a1206;box-shadow:0 2px 8px rgba(194,154,75,.35)}
-/* 24.12 : le dégradé de la barre vit dans refonte/side.js (--rf-nacht-verlauf), le même dans les deux thèmes */
+/* .side en sombre : le dégradé de jour vaut aussi la nuit (refonte/side.js, ordre du Chef du 24.12.) */
 [data-theme=dark] .side-ov{background:rgba(4,8,14,.62)}
 .pause-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .pause-in{width:82px!important;flex:0 0 auto;text-align:center}
@@ -2687,7 +2687,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .ub-konflikt{background:#2E2213;border-color:#4A3A1E;color:#E3C089}
 
 /* ---------- P3 · Kraftstoff-Anfrage MA (Stepper 5 étapes + Meine Anfragen) ---------- */
-.kf-entry{border-color:${C.primSoft}!important;background:linear-gradient(180deg,#fff,${C.primPale})!important}
+.kf-entry.kf-entry.kf-entry.kf-entry.kf-entry{border-color:${C.primSoft};background:linear-gradient(180deg,#fff,${C.primPale})}
 .kf-bereich{display:flex;flex-direction:column;gap:10px}
 .kf-head{display:flex;align-items:center;gap:10px;min-height:18px}
 .kfs{display:flex;flex-direction:column;gap:12px}
@@ -2874,7 +2874,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 [data-theme=dark] .kf-beleg{background:#2E2213;border-color:#4A3A1E}
 [data-theme=dark] .kf-beleg-h{color:#E3C089}
 [data-theme=dark] .kf-chip.grau{background:var(--hd-nacht-1);color:#93A0AF}
-[data-theme=dark] .kf-entry{background:#26221A!important;border-color:#4A3A1E!important}
+[data-theme=dark] .kf-entry.kf-entry.kf-entry.kf-entry.kf-entry{background:#26221A;border-color:#4A3A1E}
 [data-theme=dark] .kfs-dot i{background:var(--hd-nacht-1);color:#93A0AF}
 [data-theme=dark] .kfs-bar{background:#232C39}
 

@@ -1,5 +1,5 @@
 // Z3 24.12.2026 — jeder Knopf des QM-Registers und der Schulungen lässt sich sagen : Karte, « Ja », Rückgängig. Vraies portes, monde inventé.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -11,7 +11,7 @@ const { auftragAusfuehren, rueckgaengigAusfuehren } = await import("../../lib/as
 const { nichtkonformitaetenRepository: nk } = await import("../../lib/audit/nichtkonformitaeten.js");
 const { verwaltungRepository: vw } = await import("../../modules/verwaltung/repository.js");
 
-const JETZT = new Date(), T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10), de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(), T = (n) => berlinTagPlus(berlinTag(JETZT), n), de = (iso) => iso.split("-").reverse().join(".");
 const MA = [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }], WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA }, weeks: [{ tag: "KWx", monday: (() => { let d = new Date(); while (d.getUTCDay() !== 1) d = new Date(d.getTime() - 864e5); return d.toISOString().slice(0, 10); })(), blocks: ["Hanau", "Kassel"].map((t) => ({ titles: Array(7).fill(t), days: Array.from({ length: 7 }, () => ({ uhrzeit: "06:00-14:00" })), pers: [] })) }] } }, Q = { drole: "qm", person: { name: "Quin Prüfer" } }, C = { drole: "chefin", person: { name: "Cora Chef" } }, V = { drole: "verwaltung", person: { name: "Vera Akte" } };
 const karte = (satz, k = Q, welt = WELT) => { const b = bueroBefehl(satz, { welt, kontext: k, jetzt: JETZT }); return b && b.buero ? bueroLesen(b, { welt, kontext: k, jetzt: JETZT, lesen: {} }) : Promise.resolve(b); };
 const Tu = () => mitBueroTueren({ sende: async () => ({}), gehZu: () => {} }), ja = (b, k = Q) => auftragAusfuehren(b.auftrag, { akteur: { name: k.person.name, rolle: k.drole }, tueren: Tu(), speicher: null, frage: "x" }), zurueck = (l, k = Q) => rueckgaengigAusfuehren(l, { tueren: Tu(), akteur: { name: k.person.name } });
