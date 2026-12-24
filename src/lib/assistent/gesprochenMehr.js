@@ -33,8 +33,13 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`(?:ist|sind|klappt|geht) (?:die |unsere |alle )?(?:schichten|schicht|das|der plan|einsätze|einsatz)${ZEIT}(?: so| denn| wirklich)*(?: möglich| machbar| zu schaffen| durchführbar| abgesichert| gesichert| besetzt und bereit)`, Z("plan-f28", "$1"), GANZ),
   // Chef 24.12., 18:44, Recht 6 : die Verwaltung fragt nach den fehlenden Dokumenten des PERSONALS (nicht der Audit-Mappe) und nach dem Verlauf einer Person in IHREM Bereich
   B(`(?:welche|was für|wo|bei wem|wem)(?: sind)? ?(?:dokumente|unterlagen|papiere|nachweise|scheine|pflichtnachweise|pflicht-nachweise) fehl(?:en|t)(?: uns| noch| gerade| denn| bei uns| beim personal| im personal| bei den mitarbeitern| bei den leuten| vom personal| in der personalakte| in den personalakten| in den akten| dokumente| unterlagen| nachweise)*`, Z("pers-f2", "dokumente personal"), VERW),
-  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
-  [...B(`(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)?(?: den| der| im)? ?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?)${ZEIT}`, Z("dok-f3", "wer geaendert 〔$1〕$2"), VERW), 1],
+  [...B(`(?:(?:zeig(?:e)?(?: mir)?|öffne|gib mir|was ist|wie ist|was steht im)(?: bitte)? ?)?(?:den |der |im )?verlauf (?:von|für|zu) (.+?) in (?:dieser|der) woche`, Z("dok-f3", "wer geaendert 〔$1〕 diese woche"), VERW), 1],
+  [...B(`was ist${ZEIT} (?:mit|bei) (.+?)${ZEIT} passiert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
+  [...B(`wer hat${ZEIT} (?!.*(?:lohn|gehalt|stundensatz))(.+?) (?:von|bei) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$3〕$1$4"), VERW), 3],
+  B(`(?:wem|bei wem) fehl(?:en|t)(?: noch| gerade| denn)*(?: ein| eine| einen)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal"), VERW),
+  [...B(`(?:welche|was für) (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?) fehl(?:en|t)(?: noch)? (?:bei|von|für) (.+)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
+  [...B(`fehl(?:en|t)(?: noch)? (?:bei )?(.+?)(?: noch)?(?: ein| eine| etwas| irgendein)? (?:dokumente?|unterlagen?|papiere?|nachweise?|scheine?|pflichtnachweise?)`, Z("pers-f2", "dokumente personal 〔$1〕"), VERW), 1],
   [...B(`was (?:wurde|hat sich)${ZEIT} (?:bei|an|für) (.+?)${ZEIT} geändert`, Z("dok-f3", "wer geaendert 〔$2〕$1$3"), VERW), 2],
   // Leistungsnachweise und Dateien, wie P1 sie im Büro gefragt hat (24.12.)
   B(`welche[rsn]? ${NACHWEIS} (?:muss|soll|kann|müssen|sollen) (?:ich|wir)(?: heute| noch| jetzt)* (?:prüfen|kontrollieren|anschauen|ansehen|freigeben)`, Z("ln-f7")),
