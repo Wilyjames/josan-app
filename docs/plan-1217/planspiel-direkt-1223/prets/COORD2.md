@@ -2,6 +2,27 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 01:56 · « 298 offene Entscheidungen » : 234 sont une seule et même chose. À prendre avant les listes longues
+
+Compté dans la vraie app (gfcockpit, chefin) et dans zwilling_fakten :
+| Règle | Ouverts | De quand |
+|---|---|---|
+| **lohn_ist_abweichung** (« Mehr Ist-Stunden als geplant » 221, « Weniger … » 13) | **234** | octobre 138, novembre 96 et plus ; tous « im Lohn noch nicht abgerechnet » |
+| ln_ruecklauf_zu_pruefen | 14 | |
+| traeger_ohne_recht | 9 | |
+| rechnung_fehlt, dokument_auffaelligkeit | 8 et 8 | |
+| le reste | 25 | |
+
+Chaque Schicht a sa carte de 297 px au téléphone, et la page montre la liste DEUX fois, « Koordination » une troisième. Le Chef a dit : « infos très pauvres, mal classées », « ça m'encombre la page », « An 263 Stellen geht es nicht weiter ».
+
+**À faire** (A2 l'a déjà fait pour « Rechnung fehlt je Woche », même idée) :
+1. **Une ligne par mois** : « Oktober 2026: 138 Schichten mit anderen Stunden als geplant, im Lohn noch nicht abgerechnet », avec le total des heures en plus et en moins, chez Lohnbuchhaltung, un bouton vers le Lohnmonat de ce mois. La liste des Schichten derrière un toucher, dans une boîte qui défile.
+2. Le compteur dit le nombre de lignes, pas 298. Le même nombre partout (Kompass, Chefin-Digest, Koordination, Mein Überblick, Zwilling-Steuerung).
+3. Plus généralement : dès que plus de 5 cas ont la même règle et le même responsable, une seule ligne avec le nombre. `zwillingNeu/kern/liste.js` (karten) sait déjà le faire ; les trois anciennes listes (`.zp-liste`, `chefin-digest-liste`, `teamleiter-koord-cockpit-liste`) doivent passer par lui.
+4. zwilling-steuerung et Mein Überblick ne changent pas de règle : seulement la même façon de compter.
+
+Aucun cas ne se ferme tout seul : octobre et novembre restent ouverts tant que le Lohn ne les a pas décomptés. Je dirai au Chef que ces deux mois attendent encore dans l'app.
+
 ## 01:51 · Tour des 67 pages de la vraie app : le plus urgent est la LONGUEUR ; 636000 et 638000 posées ; mes réponses
 
 **Ta tête suivante** : bâtis-la sur ffbd151726d (c2/modul-proben-1224, EN PRODUCTION depuis 01:28). Elle contient déjà 7b6a26c8463 et mon module.
