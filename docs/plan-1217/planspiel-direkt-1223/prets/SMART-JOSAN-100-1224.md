@@ -796,6 +796,14 @@ Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans
 | Administrator | besetzen, erinnern, anfordern, anmahnen | Rechte, doppelte Akten : la personne décide |
 
 « Nachfragen » : la chose est à un autre métier ; la question part à lui, la réponse revient. Jamais le nom d'un document dans la question.
+### N10 : les 255 phrases du concept V5, jouées chez Josan (lot b766fbf51b9, `c4/z0-smart-v5-1224`, pas en ligne)
+Le détail, phrase par phrase et avec le nom de la fenêtre pour chaque défaut : `prets/SMART-V5-SAETZE-1224.md`.
+
+| Quoi | Avant | Ce lot | Vu | Ce qui manque |
+|---|---|---|---|---|
+| Les 255 phrases de V5 §4.2, §7.4, §7.5, §8, §3 tapées chez Josan, sous le profil du domaine | jamais mesuré | mesuré : 126 répondent, 30 ouvrent un écran, 56 cartes (27 où il manque une donnée), 14 disent qui a le droit, 15 pas comprises, 2 « nicht gelesen » | banc, 1440 (Mitarbeiter 390) | 40 défauts donnés à S1, S2, A5, A1, MA-3 ; vrais nombres pas vérifiés un par un |
+| Neuf phrases du plan (Entfernung, wer am nächsten wohnt, fehlende Strecken, Warum A und nicht B, Reihenfolge, Varianten, was der Woche fehlt) | « Diese Frage kenne ich nicht » | FAIT : carte « Im Plan vorbereiten », le « Ja » ouvre le plan, le Planungsassistent répond | 1440 et 390, Einsatzleitung | vraies distances |
+| « Mach weiter » (V5 §8.4) | répondait par un manuel | FAIT au bureau : la liste de ce qui attend la personne | Teamleiter, Lohn | téléphone du Mitarbeiter (MA-3) |
 <!-- Z0-ENDE -->
 
 <!-- S5-ANFANG -->
