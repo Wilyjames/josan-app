@@ -168,11 +168,12 @@ const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr:
 export function DeinStandKetteKarte({ kette, jetzt: fuerDich = null, tueren = {}, nurLesen = false, ungelesen = false, ein = null, platz = false, unten = null, danach = undefined }) {
   if (nurLesen || !kette) return null;
   const jetzt = ein ? ein.naechste : naechsterSchritt(kette, fuerDich, tueren);   // Z1 13.12 : le maillon le plus grave passe avant la tâche de « Für dich »
-  const schritt = jetzt && jetzt.verb ? (
-    <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
-      knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
+  const zeile = (j) => (
+    <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${j.zahl ? `${j.zahl} ` : ""}${tt(j.verb)}`} grund={ohneBetrag(j.sub)}
+      knopf={typeof j.tuer === "function" ? <ZpAktion onClick={j.tuer} data-geste="dein-stand.jetzt">{tt(j.knopf || "Öffnen")}</ZpAktion> : null} />);
+  const schritt = jetzt && jetzt.verb ? zeile(jetzt) : ein && ein.nichtGelesen.length ? <NichtGelesen ein={ein} /> : null;
   // MA-1 (24.12) : l'ordre du 22.12. Ce que SA chaîne demande reste en haut ; la ligne reprise de « Noch offen » vient juste après cette liste (`danach` : sa place dans Heute).
-  const spaeter = danach !== undefined && !!(jetzt && jetzt.verb) && jetzt.quelle !== "kette" && !/^glied-/.test(String(jetzt.id || "")), erst = spaeter ? null : schritt;
+  const spaeter = danach !== undefined && !!(jetzt && jetzt.verb) && jetzt.quelle !== "kette" && !/^glied-/.test(String(jetzt.id || "")), eigener = spaeter ? naechsterSchritt(kette, null, tueren) : null, erst = spaeter ? (eigener ? zeile(eigener) : null) : schritt;   // le Führerschein du conducteur reste en haut même quand la liste commence par autre chose
   const nachListe = spaeter && danach ? createPortal(<Zp anker="dein-stand-danach"><ZpKarte anker="dein-stand-danach.karte" label={tt("Als Nächstes")}>{schritt}</ZpKarte></Zp>, danach) : null;
   if (platz && maZwillingSichtbarAn()) {   // ma:platz_1223 : en haut ce qui demande un geste, tout le reste en bas de Heute ; rien n'est caché
     const jetztDran = kette.glieder.filter((g) => ["offen", "warn", "gefahr"].includes(g.stand));

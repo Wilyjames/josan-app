@@ -5,7 +5,7 @@ const heute = readFileSync("src/modules/ma-design/MaHeute.jsx", "utf8"), stand =
 const reihe = (q) => { const l = q.match(/const aufgaben = <>[\s\S]*?<\/>;/)[0], held = q.match(/held = antwortFehlt[^\n]*/)[0];
   const a = l.indexOf("<AufgabenKarte"), n = l.indexOf("ref={setNachOffen}"), m = l.indexOf("{morgenKarte}");
   return a >= 0 && n > a && m > n && !held.includes("{morgenKarte}") && /danach=\{nachOffen\}/.test(q); };
-const nurListe = (q) => /spaeter = danach !== undefined && [^\n]*jetzt\.quelle !== "kette"[^\n]*erst = spaeter \? null : schritt;/.test(q) && (q.match(/\{nachListe\}/g) || []).length === 3;
+const nurListe = (q) => /spaeter = danach !== undefined && [^\n]*jetzt\.quelle !== "kette"[^\n]*eigener = spaeter \? naechsterSchritt\(kette, null, tueren\) : null, erst = spaeter \? \(eigener \? zeile\(eigener\) : null\) : schritt;/.test(q) && (q.match(/\{nachListe\}/g) || []).length === 3;
 
 describe("Heute, l'ordre du 22.12.", () => {
   it("la liste, puis « Als Nächstes », puis « Morgen »", () => expect(reihe(heute)).toBe(true));
