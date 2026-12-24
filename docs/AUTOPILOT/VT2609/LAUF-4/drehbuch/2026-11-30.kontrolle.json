@@ -14369,7 +14369,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Vertrag ist bereits storniert.",
-      "quelle": "src/modules/unterkunft/logic.js:2128"
+      "quelle": "src/modules/unterkunft/logic.js:2140"
      },
      "gelesen": "un seul contrat Storniert et une seule ligne vertrag_storniert : le second clic relit le contrat déjà storniert et vertragStornoFehler le refuse (logic.js) ; avec la même clientRequestId, la porte rend le contrat sans rien écrire (l.1579)"
     },
@@ -14539,7 +14539,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vertrag ist bereits storniert.",
-    "quelle": "src/modules/unterkunft/logic.js:2128",
+    "quelle": "src/modules/unterkunft/logic.js:2140",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14579,7 +14579,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vertrag ist bereits storniert.",
-     "quelle": "src/modules/unterkunft/logic.js:2128",
+     "quelle": "src/modules/unterkunft/logic.js:2140",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
