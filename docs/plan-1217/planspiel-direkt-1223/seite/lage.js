@@ -45,11 +45,11 @@ const LAGE = (() => {
   }
   /* Die Karte: eine Liste ohne Kasten. Was fehlt, steht leise und in Worten da. */
   const leer = t => `<span class="lfehlt">${t}</span>`, zl = (n, h) => `<div><dt>${n}</dt><dd>${h}</dd></div>`;
-  function block(f, ziel) {
+  function block(f, ziel, loesen = '') {   /* loesen: „Jetzt lösen“ steht gleich unter dem, was daraus folgt ; so ist der Knopf auch am Telefon ohne Blättern zu sehen */
     if (liste(f).length > 1) ziel = `data-do="zahl:f:${f.id}"`; const q = von(f), eigen = !!(f.f.lage && f.f.lage.warum);
     const wann = [q.seit ? (q.seitDa ? q.seit : leer(q.seit)) : '', q.bis ? (q.bisDa ? `<b class="${q.ue ? 'ue' : ''}">${q.bis}</b>` : leer(q.bis)) : leer('keine Frist eingetragen')].filter(Boolean).join('<br>');
     const warum = eigen ? (q.grund ? q.warum : leer(q.warum)) : [q.warum, q.grund && q.warum ? '' : leer('Der Grund ist nicht eingetragen.')].filter(Boolean).join(' ');
-    return `<p class="folgeS" style="--t:${KLAR.gruppe(f) > 2 ? C.soft : f.z === 'x' ? C.rot : C.gelb}">${q.folge || leer('Was daraus folgt, ist nicht eingetragen.')}</p><dl class="lage">${zl('Wen', `<button class="karte lz" ${ziel}><span><strong>${q.wen}</strong>${q.dazu.map(t => `<small>${t}</small>`).join('')}</span><span class="pf">${ico('next')}</span></button>`)}${zl('Wann', wann)}${zl('Warum', warum + (q.versucht ? `<small>${q.versucht}</small>` : ''))}</dl>`;
+    return `<p class="folgeS" style="--t:${KLAR.gruppe(f) > 2 ? C.soft : f.z === 'x' ? C.rot : C.gelb}">${q.folge || leer('Was daraus folgt, ist nicht eingetragen.')}</p>${loesen}<dl class="lage">${zl('Wen', `<button class="karte lz" ${ziel}><span><strong>${q.wen}</strong>${q.dazu.map(t => `<small>${t}</small>`).join('')}</span><span class="pf">${ico('next')}</span></button>`)}${zl('Wann', wann)}${zl('Warum', warum + (q.versucht ? `<small>${q.versucht}</small>` : ''))}</dl>`;
   }
   const tun = f => { const t = von(f).tun; return t ? `<p class="lagetun"><b>Was tun:</b> ${t}</p>` : ''; };
   const fuss = f => { const q = von(f); return `<div class="dran">${ico('user')}<span>Dran: <b>${q.wer}</b></span></div><p class="woher">Quelle: ${q.woher || 'nicht eingetragen'}</p>`; };

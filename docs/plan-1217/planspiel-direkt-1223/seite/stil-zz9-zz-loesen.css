@@ -36,3 +36,6 @@
 .loes-e :is(input,select):focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
 .loes-p{display:flex;align-items:center;gap:var(--a2,8px)}
 .loes-p:empty{display:none}
+/* Ein offener Fall mit „Jetzt lösen“ (ZWILLING-SMART-4, 25.12.2026): ein voller Knopf je Tafel. Der Weg zum Bildschirm unten bleibt, aber ruhig und nicht über dem Text. */
+#rahmen #tafelR:has(.t-kopf .loes[data-loes]:not([hidden])) .tun>.haupt{position:static;background:none;color:var(--txt,#eef4f9);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
+#rahmen #tafelR .t-kopf>.loes{margin:var(--a4,16px) 0}
