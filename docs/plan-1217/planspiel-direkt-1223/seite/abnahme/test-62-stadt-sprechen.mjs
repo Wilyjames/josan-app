@@ -39,4 +39,11 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z, zeig: true } } })); }, ziel); await new Promise(r => setTimeout(r, 900)); const a8 = await lage(); await T.bild('zeig-aus-app');
   pruefe('Ziel aus der App mit zeig: der Fall und Was daran hängt', a8.fall === ziel && a8.folgen === 1 && a8.modus === 0);
   await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
+  /* 8 · Wily öffnen, während „Das brennt“ an der Tafel steht: sein erster Satz ist der erste Fall der Tafel; mit offenem Fall bleibt er bei diesem */
+  for (const p of ['gf', 'el', 'fp']) {
+    const r = await js(q => { document.getElementById('fenster').close(); act('profil:' + q); S.modus = 0; S.haus = ''; S.folgen = 0; S.ueb = 1; S.uebw = ''; const l = faelle(); if (!l.length) return null; S.fall = l[l.length - 1].id; malen({ alles: true }); const zeile = document.querySelector('.uebers .uebf'), id = zeile && zeile.dataset.id; act('josan'); const t = (document.querySelector('#fenster .sprich') || {}).innerText || ''; return { id, erster: SPRICH.erster().id, fall: S.fall, passt: !!id && t.trim().startsWith(KLAR.titel(FALL.find(f => f.id === id))), t: t.slice(0, 90) }; }, p);
+    pruefe(`Wily beginnt mit dem ersten Fall der Tafel (${p})`, !!r && r.id === r.erster && r.fall === r.id && r.passt, JSON.stringify(r)); if (p === 'gf') await T.bild('wily-erster-fall');
+  }
+  const o8 = await js(() => { document.getElementById('fenster').close(); act('profil:gf'); const l = faelle(), z = l[l.length - 1].id; fallSetzen(z, null); act('josan'); const t = (document.querySelector('#fenster .sprich') || {}).innerText || ''; return S.fall === z && t.trim().startsWith(KLAR.titel(FALL.find(f => f.id === z))); });
+  pruefe('Mit offenem Fall spricht Wily von diesem', o8);
 });
