@@ -353,3 +353,9 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 **Z1 · V5, les verdicts gardés (24.12., 20:30)** — `c4/z1-schutz-abdruck-1224` @ bfdaf5e25d1. Migration 20261224010800.
 - Lecture n° 14 : 410 verdicts gardés, 0 encore valable. L'empreinte prenait la ligne entière des clés. Elle ne prend plus que celles que le juge lit : toutes les `netz:…` et quatre autres, liste tirée du code de la base.
 - Au banc, après une clé étrangère allumée : `netz_eskalation_lesen` 160 → 30 ms, `netz_zwilling_verlauf` 1 228 → 493 ms. Après la pose, un premier calcul complet, puis plus.
+
+**Z1 · V5, l'ouverture, les semaines (24.12.)** — `c4/z1-oeffnung-kopie-1224` @ 8feb57a0bbc. Migration 20261224010900.
+- Lecture n° 15 : 15 semaines, 15 copies anciennes, 15 égales au plan. Elles voyageaient toutes (1,6 Mo).
+- Maintenant : une copie égale revient sans sa valeur, l'app la refait du plan. Une copie différente voyage entière et s'écrit dans `kv_lese_abweichungen` (domaine `plan`), une fois par version.
+- Au banc (15 semaines, 2,7 Mo de copies) : réponse 6,5 → 2,9 Mo ; serveur 255 → 210 ms ; la première fois après un changement du plan, 505 ms (comparaison entière), puis le verdict est gardé.
+- Même contenu : md5 des 15 copies avant et après f3871d86af927756f79f92a7a5f4cf08. Tirage : 60 changements de neuf sortes, comparés à la voie d'hier.

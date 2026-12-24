@@ -140,3 +140,6 @@ Droit posé par A4 (point 9) : Statistiker → material.miete_preis_lesen, lectu
 ## Droits posés, suite (24.12., 19:50, COORD)
 - Point 6, Verwaltung : « Welche Dokumente fehlen? » (Nachweise du personnel), « Was wurde geändert? » et l'historique d'une personne, seulement son domaine, sans paie ni santé. Pas de migration (Z0, cfb31282786) ; train 33.
 - Point 7, Projektmanager : « Was würde ein Prüfer finden? », seulement les Baustellen de ses projets. Pas de migration (Z0, cfb31282786) ; train 33.
+
+## 24.12., 20:06
+« la limite de fabie est atteinte...bascule tout les agents sur opus5.6 » → UEBERNAHME-OPUS-1224.md
