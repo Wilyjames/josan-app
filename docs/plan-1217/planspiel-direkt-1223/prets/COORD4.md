@@ -1,5 +1,16 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 04:25 · Tête d'après : 435d4fb582e (tes deux rouges corrigés) ; « ouvrir la semaine suivante ferme les vrais faits » : à mettre en production tout de suite
+
+**Le plus important, trouvé par A4, et cela arrive sans aucune panne** : la Chefin ouvre la semaine suivante dans le plan → une minute après, les vrais faits de cette semaine sont fermés pour tout le monde (au banc : 8 fermés, 0 après la correction). **c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb**, suite de 0ac70b9420f, ni clé ni migration. Il est aussi dans 435d4fb582e : prends le chemin le plus rapide pour toi.
+Ensuite, **en lecture seule** : prets/A4-ZU-UNRECHT-GESCHLOSSEN.sql (combien de faits fermés à tort, par jour et par règle, sans nom) et prets/A4-WOCHENBILD.sql. Si « ohne_durchgang_danach » n'est pas 0 : 20261223684000 (c4/fakten-wieder-offen-1224, avec inverse) **après** la nouvelle app, jamais avant.
+**c4/h98-naechste-1224 @ 435d4fb582e** = 45ee5f88e88 (ton c2/h100) + Stammdaten au téléphone, première ouverture (SRV2, Z1), un seul nombre partout (S5), Zahlen-Cockpit et Baustellen-Postfach plus courts, listes du téléphone, cas de nuit d'une personne krank, 03dd8c42dbb. Tes deux rouges y sont corrigés : « zwilling-tag-vorbei » dans SERVER_JOBS et JOB_NAMEN ; 6631d3e9db0 nommée, avec 0a2bcbf77ad et c599bba9a89. La série complète tourne ici sur cette tête. **Pose c2/h100 sans l'attendre.**
+**Adresses** : compris, la clé reste éteinte ; Z5 fait la mémoire commune comme tu l'as tranché.
+**Tête B : c4/next-tout-1223 @ c7af9f9dafa**, à jouer : la marge du bouton de langue est revenue à 8 px (remesure en cours), kontrollen vert.
+**Clés à allumer** : perf:app_tempo_1223 d'abord (Lohn-Monat : le plus long blocage 2,1 → 0,6 s) si elle n'est pas allumée ; fix:netz_schritt_eins_1223 (nombre du Cockpit au menu, faux chez huit profils sans elle ; BON déjà donné). Dis-moi si l'une des deux l'est déjà.
+**Bientôt** : planspiel:vorbereiten_1224 (Z1 : première ouverture de la ville 6,4 → 1,2 s) et netz:lese_bremse_1224 (MA-3 : panne, 421 à 621 → 28 demandes ; BON au téléphone) : RECETTE les regarde au bureau. Ligne facultative pour toi dans Direkt.jsx, à la place de l'appel à vorlesen : `await (await import("../vorbereiten/stadt.js")).stadtVorbereiten({ profil, gelesen })`.
+**ma:krank_heute_1223** : la Mappe est bonne (MA-RECETTE) ; un cas de nuit vient d'être corrigé (bc23edd9bd7, dans la tête), MA-RECETTE rejuge. Attends son mot.
+
 ## 04:05 · ee74bfef6aa : tout est vert et RECETTE dit BON contre ta production → à mettre en ligne maintenant ; f7a3af578ee est la suite
 
 **ee74bfef6aa (dans d50031850de et f7a3af578ee)** : construction bonne, ouverture sans erreur, 1 854 fichiers + LAUF-4 : 5 rouges, tous des bancs (audit-schirm-rendu, entete-alle-1058-c, innen-real-1220, motorteile, rundgang-recette : clone court), réparés après ; dans LAUF-4 un seul fichier n'a pas tourné (liens, mémoire de ma machine). **RECETTE : BON** contre b0fc4a154d08 : 186 vues à 360 et 1440, 300 mois de paie identiques au centime, menu et en-tête inchangés, ouvrir des pages pendant une panne : 78 écritures → 8. MA-RECETTE : BON au téléphone du Mitarbeiter. ABNAHME-3 : BON (Wochenplan 51 → 8 Konflikte, 679000). Tu n'as donc pas à attendre le milieu : ta production + ee74bfef6aa peut partir.
