@@ -112,6 +112,9 @@ function Rahmen({ seite, rahmen, ecken, onRahmen, onEcken, gesperrt }) {
     </div>);
 }
 
+//  24.12 : au téléphone, « Als PDF speichern » était sous le bord de la fenêtre, et l'image (touch-action:none) ne laisse pas défiler : les deux boutons restent visibles.
+const FUSS = Object.freeze({ position: "sticky", bottom: 0, zIndex: 2, display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12, padding: "10px 0", background: "var(--flaeche)", borderTop: "1px solid var(--linie-weich, rgba(0,0,0,.12))" });
+
 /** La boîte de dialogue : `dateiId` = l'ORIGINAL. `onFertig(zid)` reçoit l'id du PDF rogné. */
 export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = null, onFertig, onAbbrechen, toast = null, startSeiten = null, onGesehen = null }) {   // onGesehen : la pièce s'est affichée entière (vaut « ouverte » pour la Prüfung)
   const [datei, setDatei] = useState(null);
@@ -190,7 +193,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
             <span className="fns">{tt("Seite")} {nr + 1} / {seiten.length}</span>
             <button type="button" className="btn-ghost" aria-label={tt("Nächste Seite")} disabled={busy || nr >= seiten.length - 1} onClick={() => setNr(nr + 1)}>›</button>
           </div>}
-          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12 }}>
+          <div data-anker="kraftstoff.zuschnitt-fuss" style={FUSS}>
             <button type="button" className="btn-ghost" disabled={busy && !!s} onClick={onAbbrechen}>{tt("Abbrechen")}</button>
             <button type="button" className="btn-prim" style={{ marginTop: 0 }} data-anker="kraftstoff.zuschnitt-speichern" disabled={busy || !s} title={!s ? (fehler || tt("Beleg wird geladen …")) : undefined} onClick={speichern}>
               {busy && s ? tt("Wird gespeichert …") : "✂ " + tt("Als PDF speichern")}</button>
