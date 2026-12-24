@@ -190,8 +190,8 @@ it("sys-a3 : la photo gardée revient après le Ja, seulement avec le mot de l'�
   const s = grund(ohne).split("Sag: ")[1]; const b = await ist(s, "sicherung"); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("für alle ersetzt"); expect(grund(await karte(s, { kontext: als("chefin") }))).toMatch(/nur der Administrator|nicht zu deinem Bereich/u);
   MEM["app:stammdaten"] = { mitarbeiter: [{ id: "m9", name: "Neu Danach" }], kunden: [] }; const lauf = await ja(b); expect(lauf.ok, JSON.stringify(lauf.bericht)).toBe(true); expect(leute().map((m) => m.id)).toContain("m1"); const netz = JSON.stringify(await B.vorWiederherstellungBackup()); expect((await ja(b)).bericht[0].ergebnis.hinweis).toContain("schon eingespielt"); expect(JSON.stringify(await B.vorWiederherstellungBackup())).toBe(netz); expect(rueckgaengigPlan(lauf)[0].art).toBe("nichts"); expect(await B.vorWiederherstellungBackup()).toBeTruthy(); ruhig(["Wann war die letzte Sicherung?"]);
 });
-it("kom-a3 : Josan ne fait pas semblant de traduire ; il dit la langue et la phrase qui marche", async () => {
-  const b = await ist("Übersetz das für eine Person.", "uebersetzen"); expect(b.blockiert).toBe(true); expect(grund(b)).toContain("übersetzt keine Nachrichten"); const welt = { ...WELT, data: { ...WELT.data, stammdaten: { mitarbeiter: [{ ...MA[0], sprache: "pl" }, MA[1]] } } }; expect((await karte("Übersetze das für Max Muster", { welt })).entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Sprache in der App", "Polnisch"]]);
+it("kom-a3 : sans texte, la carte demande ; la langue de la personne est dite (la traduction : uebersetzen.test.js)", async () => {
+  const b = await ist("Übersetz das für eine Person.", "uebersetzen"); expect(b.blockiert).toBe(true); expect(grund(b)).toContain("Für wen"); const welt = { ...WELT, data: { ...WELT.data, stammdaten: { mitarbeiter: [{ ...MA[0], sprache: "pl" }, MA[1]] } } }; expect((await karte("Übersetze das für Max Muster", { welt })).entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Sprache in der App", "Polnisch"]]);
 });
 
 // ---- lohn-a4 ----

@@ -1,8 +1,7 @@
 // JOSAN HANDELN 12 (24.12.2026) — « Spiel eine Sicherung ein. » : les photos que l'app garde elle-même se remettent sans fichier, avec toutes les protections de
 // l'écran Diagnose (Administrator, mot WIEDERHERSTELLEN, refus de la porte). Un fichier enregistré par une personne se choisit à l'écran, jamais ici.
-// Et « Übersetz das für eine Person. » : la maison ne traduit pas de message (i18n.js, 26.10.2026) ; la carte le dit, sans faire semblant.
-import { txt, maVon, nein, rufNeu } from "../handelnBueroHilfe.js";
-import { eine, wer } from "./geldHilfe.js";
+import { txt, nein, rufNeu } from "../handelnBueroHilfe.js";
+import { wer } from "./geldHilfe.js";
 import { berlinZeit } from "../../../lib/dates.js";
 
 export const SYSTEM_TUER = Object.freeze({ SICHERUNG: "sicherungEinspielen" });
@@ -26,14 +25,8 @@ async function sicherungLesen(o) {
     schritt: { porte: SYSTEM_TUER.SICHERUNG, args: { art: k, stand: zeitVon(s[k]), ruf: rufNeu(), ...wer(o) }, text: `Den Stand vom ${wann(zeitVon(s[k]))} für die ganze App einspielen` } };
 }
 
-async function uebersetzenLesen(o) {
-  const p = eine(o.satz, o); if (p.halt) return p; const m = p.person ? maVon(o.welt).find((x) => txt(x.id) === p.person.maId) || {} : {}; const spr = txt(m.sprache).toLowerCase();
-  const NAME = { de: "Deutsch", fr: "Französisch", en: "Englisch", tr: "Türkisch", pl: "Polnisch", ro: "Rumänisch" }; const name = p.person ? p.person.name : "Max Muster";
-  return { zeilen: [["Person", p.person ? p.person.name : "nicht genannt"], ...(p.person ? [["Sprache in der App", NAME[spr] || "nicht eingetragen"]] : [])], halt: `Die App übersetzt keine Nachrichten. Josan schreibt deshalb nichts, was niemand geprüft hat. Auf Deutsch geht es sofort. Sag zum Beispiel: Schick ${name} eine Nachricht: Treffpunkt ist um 6 Uhr` };
-}
 export const SYSTEM_GESTEN = Object.freeze([
   { id: "sicherung", titel: "Sicherung einspielen", auftrag: "aufgabe-zuweisen", ansichten: ["diagnose", "speicher"], re: /^(?:bitte\s+)?(?:spiele?\b.*\bsicherung\b.*\bein\b|stelle?\b.*\bsicherung\b.*\bwieder\s*her\b)/iu, lesen: sicherungLesen },
-  { id: "uebersetzen", titel: "Nachricht übersetzen", auftrag: "nachricht-senden", ansichten: ["msgs"], re: /^(?:bitte\s+)?übersetze?(?=\s)/iu, lesen: uebersetzenLesen },
 ]);
 /** Les cartes déjà exécutées : un second « Ja » photographierait l'état remis par-dessus celui d'avant, et le chemin du retour serait perdu. */
 const GETAN = new Set();

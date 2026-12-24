@@ -5,7 +5,7 @@ vi.mock("../../modules/antraege/repository.js", async (o) => ({ ...(await o()), 
 vi.mock("../../modules/abwesenheit/repository.js", () => ({ zeilenSchreiber: () => () => true, abwesenheitTor: { zurueckziehen: async (a) => { S.abw.push(a); return { ok: true, antrag: { id: a.id } }; } } }));
 vi.mock("../../modules/abwesenheit/rueckzugGlocke.js", () => ({ rueckzugMelden: () => {} }));
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js"; import { bueroBefehl, bueroLesen, mitBueroTueren } from "../../modules/assistent/handelnBuero.js"; import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../lib/assistent/auftragLauf.js";
-import { maFrageArt } from "../../modules/assistent/maHeute.js"; import { datumZahlen } from "../../modules/assistent/handelnBueroHilfe.js"; import { maGeste } from "../../modules/assistent/voll1224/ma.js";
+import { maFrageArt } from "../../modules/assistent/maHeute.js"; import { datumZahlen, wochenLesen, unbekannt } from "../../modules/assistent/handelnBueroHilfe.js"; import { maGeste } from "../../modules/assistent/voll1224/ma.js";
 
 const JETZT = new Date("2027-01-06T10:00:00Z"); let K, msgs;
 const kontext = { drole: null, person: { name: "Max Muster", maId: "m1" } }; const s = (tag, datum, ort) => ({ key: `KW02:0:${tag}:0`, weekTag: "KW02", block: 0, tag, pi: 0, datum, baustelle: ort, uhrzeit: "07:00-15:00", label: `${datum} · ${ort}` });
@@ -27,7 +27,7 @@ describe("la suite des ordres du Mitarbeiter", () => {
   });
   it("Urlaub « vom 11. bis 15. Januar », « für morgen krank » : les bons jours", async () => {
     expect((await karte("Ich möchte vom 11. bis 15. Januar Urlaub")).auftrag.schritte[0].args).toMatchObject({ typ: "urlaub", ab: "2027-01-11", bis: "2027-01-15" });
-    expect((await karte("Melde mich für morgen krank")).auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-07", bis: "2027-01-07" });
+    expect((await karte("Ich bin seit gestern krank")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-05", bis: "2027-01-06" }); expect((await karte("Melde mich vom 07.01. bis 09.01. krank")).auftrag.schritte[0].args).toMatchObject({ ab: "2027-01-07", bis: "2027-01-09" }); expect((await karte("Melde mich für morgen krank")).auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2027-01-07", bis: "2027-01-07" });
   });
   it("les mois en mots deviennent des chiffres ; une date déjà en chiffres et le texte après « : » ne changent pas", () => {
     const l = [["vom 11. bis 15. Januar", "vom 11.01. bis 15.01."], ["am 3. März 2027", "am 03.03.2027"], ["vom 04.01.2027 bis 08.01.2027", "vom 04.01.2027 bis 08.01.2027"], ["vom 04.01. bis 08.01.", "vom 04.01. bis 08.01."], ["vom 28. Dezember bis 3. Januar", "vom 28.12. bis 03.01."], ["Schreib Max: bis 5. Mai", "Schreib Max: bis 5. Mai"], ["1. Maisfeld prüfen", "1. Maisfeld prüfen"]];
@@ -51,4 +51,8 @@ describe("la suite des ordres du Mitarbeiter", () => {
     const l = await ja(await karte("Ich brauche neue Handschuhe")); expect(l.ok).toBe(true); const [typ, p] = K.submit.mock.calls[0]; expect(typ).toBe("sonstige"); expect(p).toMatchObject({ grund: "Ich brauche neue Handschuhe", detail: "Ich brauche neue Handschuhe" }); expect((await zurueck(l)).ok).toBe(true); expect(S.abw[0].id).toBe(p.entwurfId);
   });
   it("la vue empruntée n'écrit rien", async () => { const b = await karte("Ich brauche neue Handschuhe"); K.nurLesen = true; expect((await ja(b)).ok).toBe(false); expect(K.submit).not.toHaveBeenCalled(); });
+});
+it("un mois dit : ses semaines jusqu'à aujourd'hui, et ce n'est pas un nom", () => {
+  const w = (monday) => ({ tag: monday, monday, blocks: [] }), welt = { data: { weeks: ["2026-11-23", "2026-11-30", "2026-12-07", "2026-12-21", "2026-12-28"].map(w), stammdaten: {} } }, j = new Date("2026-12-24T10:00:00Z");
+  expect(wochenLesen("Fordere die fehlenden Ist-Zeiten für Dezember an", welt, j).map((x) => x.tag)).toEqual(["2026-11-30", "2026-12-07", "2026-12-21"]); expect(wochenLesen("… im November", welt, j).map((x) => x.tag)).toEqual(["2026-11-23", "2026-11-30"]); expect(unbekannt("Fordere die fehlenden Ist-Zeiten für Dezember an", welt)).toBe(null);
 });
