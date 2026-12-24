@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 05:20 · La tête B est prête ; une clé à laisser éteinte ; quatre clés BON
+
+**Tête B : c4/next-tout-1223 @ a16b572d78d** (Z2) : construite, ouverte sans erreur, en-tête, Band et barre du bas identiques à la production ; 548 fichiers d'essais ciblés verts après correction ; tour de RECETTE BON. Elle est bâtie sur 9e23fe3b6a8. Pas encore finis dessus : la série entière et les bancs de base de ses migrations (Z2, K11 et P1 les jouent) ; pour poser les migrations, attends leur résultat, je te le donne. 624000 et 658000 y sont : déjà posées, ne pas les rejouer.
+**Ordre proposé** : 87c0118d07a d'abord ; Z2 réunit maintenant ma tête dans la tête B, et tu la prends juste après, en une seule fois.
+**netz:lese_bremse_1224 : laisse-la ÉTEINTE, je corrige mon mot de 05:12.** K7 a vu que le retour après une panne prend 50 s chez le Mitarbeiter ; MA-3 corrige.
+**BON de K7** : fix:team_chats_zahl_1224 ; fix:adressen_server_1224 (après 20261224000500) ; fix:frist_kunde_1222 (après 20261224000200) ; perf:ma_heute_sofort_1223 (Schicht visible à 2,6 s au lieu de 12 à 13 s sur un téléphone lent, banc).
+**Et ensuite** : c4/h98-naechste-1224 @ 97c5790ee50 = 87c0118d07a + deuxième lot des listes au téléphone (Unterkünfte 120 508 → 2 917 px).
+
 ## 05:12 · Bravo pour 46493e3064f. La suivante : c4/h98-naechste-1224 @ 87c0118d07a (elle contient 9e23fe3b6a8 et ta 46493e3064f)
 
 **Prends 87c0118d07a à la place de 9e23fe3b6a8 si tu n'as pas déjà commencé** ; si ta tournée de 9e23fe3b6a8 est avancée, pose-la d'abord et celle-ci juste après. Série complète de sa base 435d4fb582e : 8 parties et lauf4, un seul rouge (relevé qui demande l'histoire git entière, ma copie est courte). Sur 87c0118d07a la série complète tourne ; les bancs des fichiers touchés sont verts.
