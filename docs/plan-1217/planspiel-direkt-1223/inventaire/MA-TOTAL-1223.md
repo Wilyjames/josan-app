@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 05:52. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 06:57. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent G3, G4, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
+**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent J1 à J8 (journée avec panne), G3, G4, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -58,6 +58,15 @@
 | G3 | Avant 5 h, Heute dit « Schöne Nacht », Stunden et Team « Guten Abend » à la même minute | MA-1 | MANQUE, pas bloquant |
 | U1 | Teilzeit préparée pour janvier : les congés de 2026 tombaient de 24 à 12 jours | A6 | FAIT avec `urlaub:vertrag_am_1224`, revu à 360 sur 98ae7fae3a1 (Stunden et Frag Josan) ; le report de fin d'année est jugé au bureau |
 | G4 | Personne sans aucun Einsatz : « Vertrag 18,5 h/Woche » dès décembre pour un contrat qui commence en janvier | MA-1 | MANQUE, pas bloquant |
+| J1 | Tank, Beleg envoyé sans réseau : « Beleg erhalten · Dein Beleg wird geprüft. Du musst nichts tun. » alors qu'il est encore dans le téléphone | proposé : MA-3 | MANQUE, déjà en production |
+| J2 | Fahrgemeinschaft, absage sans réseau : « Die Einsatzleitung organisiert neu. », sans « wartet auf Netz » | proposé : MA-1 | MANQUE, déjà en production |
+| J3 | Feierabend arrivé en base mais réponse perdue : « wartet auf Netz » reste plus de 4 minutes, jusqu'au prochain retour de réseau | proposé : MA-TELEFON | MANQUE, déjà en production |
+| J4 | Serveur en panne : Zeiten et Fahrgemeinschaft refusés avec une fausse raison (« dieses Profil darf … nicht ändern », « Monat ist geschlossen ») | proposé : MA-1 | MANQUE, déjà en production |
+| J5 | Serveur en panne : Leistungsnachweis et Tankbeleg ne sont pas gardés ; l'écran montre le texte brut du serveur | proposé : MA-2, MA-3 | MANQUE, déjà en production |
+| J6 | « Abmelden » avec un envoi en attente : la personne suivante voit « 1 wartet auf dein OK · Prüfen & senden » pour l'entrée d'une autre | proposé : MA-TELEFON | MANQUE, déjà en production |
+| J7 | App rouverte pendant une longue panne : « Keine Verbindung zum Server » ne part pas seul (la clé `start_wiederholt_1223` existe, éteinte) | proposé : COORD4 | MANQUE, déjà en production |
+| J8 | Urlaub et Vorschuss en attente : « liegt beim Büro » ou « wartet auf die Geschäftsführung » à côté de « wartet auf Netz » | proposé : MA-3 | MANQUE, déjà en production |
+| AB | « Abmelden » avec un brouillon (texte et photo), avec et sans réseau | MA-TELEFON | FAIT, revu sur cd722aa4e0a : plus rien sur le téléphone |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir
