@@ -16,6 +16,7 @@ export function krankTagFrage(z, { state, week, antrag, ist } = {}) {
 }
 
 export default function KrankAmTag({ z, frageStand, fragt, busy, setze, zeileText }) {
+  if (!z || !frageStand) return null;
   const { antwort, istFehlt, beide } = frageStand;
   if (antwort) return <div className="kf-item-z" data-testid="krank-tag-antwort"><span>{antwort === "gearbeitet"
     ? tt("Hat trotz Krankmeldung gearbeitet: bezahlt wird die Schicht, Krank zählt an diesem Tag nicht.")

@@ -544,7 +544,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "statistik/Ohne",   // 24.12. : alles gelesen → kein Vermerk ; gemalt in statistik/__tests__/quellen-gelesen-1224
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben
       "fuhrpark/FsEintragen1223",   // A4 (23.12) : sans personne, sans profil ou sans le droit « Führerscheine pflegen » → null
-      "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
+      "durchfuehrung/KrankAmTag", "durchfuehrung/LageZuerst",   // A2-TERRAIN (23.12, durchfuehrung:lage_zuerst_1223) : sans Lage lue → null ; peint nourri : durchfuehrung/__tests__/a2-terrain-1223-lage-zuerst
       "smart/RelaisVoll",   // S2-HANDELN (23.12, josan:zwilling_eins_1223) : `r` undefined = éteint → null ; pas lu et liste vide se DISENT ; peint nourri : josan-handeln-1223/relais-rendu.test.jsx
       "diagnose/SystemLage", "verwaltung/PersonalLage",   // A3 INFO-STANDARD (23.12, personal:lage_zuerst_1223) : clé AUS → rien rendu
       "ln/BoxDateienKnopf",   // A2-TERRAIN (23.12, ln:box_datei_zuerst_1223) : rien à ouvrir → null ; peint nourri : ln/__tests__/a2-terrain-1223-box-datei-zuerst
