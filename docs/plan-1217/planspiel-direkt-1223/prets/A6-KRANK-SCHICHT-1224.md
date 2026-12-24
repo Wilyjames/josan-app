@@ -1,6 +1,6 @@
 # A6 · Krank et Schicht le même jour : une réponse, un seul salaire (24.12., 06:10Z)
 
-`c4/h98-krank-gearbeitet-1224` @ 15bc47c687c, base fda97057cb0. Clé **`lohn:krank_tag_antwort_1224`, éteinte**. Aucune migration. Relecture : Z4.
+`c4/h98-krank-gearbeitet-1224` @ **308c2b829d3** (remplace 15bc47c687c), réuni avec la production 73884fbbf7f. Clé **`lohn:krank_tag_antwort_1224`, éteinte**. Aucune migration. Relecture : Z4.
 
 ## Ce qui change (clé allumée)
 Dans « Durchführung », la ligne de la personne demande « Krankmeldung und Schicht am selben Tag. Was stimmt? » :
@@ -12,6 +12,11 @@ Dans « Durchführung », la ligne de la personne demande « Krankmeldung und Sc
 | Ist krank gegangen, Ist-Zeit freigegeben | heures faites | non |
 | Ist krank gegangen, sans Ist-Zeit | comme sans réponse, et l'écran le dit | |
 | aucune | comme aujourd'hui : l'alerte reste, le mois ne se clôt pas | |
+
+## Le jour se juge en entier (deux défauts trouvés par Z4, corrigés)
+- Deux Schichten le même jour, « Hat gearbeitet » puis « Ist krank gegangen » sans Ist-Zeit : Krank reste compté et l'alerte reste, jusqu'à l'Ist-Zeit. Avant : 270 € au lieu de 160 €, sans alerte.
+- Décompte du Lohn-Manager à 0 minute : Krank reste payé. Avant : 0 €.
+- Rejoué : les huit cas de Z4 ; 600 autres mois avec 431 décomptes au hasard, 1.634 cas, 0 faux ; deux Schichten à l'écran, texte et salaire d'accord ; après la réunion, 487 fichiers, 5.045 essais verts.
 
 ## Un choix à connaître
 La Krankmeldung elle-même n'est **pas** raccourcie : seul ce jour ne compte plus. Sinon, une personne venue un seul jour perdrait ses jours malades suivants. La Verwaltung reçoit une cloche et décide si la Krankmeldung doit finir plus tôt. Les droits sont ceux du constat d'aujourd'hui.

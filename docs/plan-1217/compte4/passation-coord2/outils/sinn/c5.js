@@ -1,0 +1,5 @@
+const f = F(); const t0 = Date.now(); await f.locator('[data-do="inapp"]').filter({ visible: true }).first().click({ timeout: 8000 });
+const da = await warte(async () => p.evaluate(() => { const d = document.querySelector('dialog[data-geste=""], dialog.pfg-dialog'); return !!d && (!!d.querySelector('[data-hand="liste"]:not([aria-busy]),.hd-satz,.pfg-selbst')); }), 45000);
+await p.waitForTimeout(800); const d1 = ((Date.now() - t0) / 1000).toFixed(1); await bild('liste-der-app');
+const x = await p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog, dialog[data-geste=""]'); if (!d) return null; return { text: d.innerText.slice(0, 2600), pas: [...d.querySelectorAll('[data-hand-pas]')].map((q) => [q.dataset.handPas, q.dataset.handStand || q.dataset.stand || '', q.innerText.replace(/\s+/g, ' ').slice(0, 400)]), knoepfe: [...d.querySelectorAll('button')].map((b) => [b.innerText.trim(), b.disabled, b.dataset.handJa !== undefined]) }; });
+return { da, dauer: d1, x, inapp: await f.evaluate(() => (document.querySelector('[data-inapp]') || {}).innerText || null) };

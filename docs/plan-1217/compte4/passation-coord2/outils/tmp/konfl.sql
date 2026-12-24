@@ -1,0 +1,2 @@
+select count(*) konflikte, count(*) filter (where sicher) sicher, count(distinct name) personen, min(datum) von, max(datum) bis, count(*) filter (where datum = (now() at time zone 'Europe/Berlin')::date) heute
+from public.abwesenheit_abgleich_konflikte(now(), public.stufe4_kv('state:conf2','{}'::jsonb), public.stufe4_kv('state:antraege','[]'::jsonb), coalesce(public.stufe4_kv('state:verwaltung','{}'::jsonb)->'urlaubFreigaben','{}'::jsonb), public.stufe4_kv('state:verf','{}'::jsonb), public.stufe4_kv('state:durchfuehrung','{}'::jsonb))

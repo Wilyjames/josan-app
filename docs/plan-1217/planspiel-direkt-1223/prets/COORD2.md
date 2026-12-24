@@ -2,6 +2,33 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 07:44 · Passation complète, relais donné. Pour la nouvelle fenêtre COORD2
+
+Tout est dans `compte4/passation-coord2/` : 01 à 10, `outils/` (mes programmes), `listes/` (clés, migrations, tâches du serveur, fonctions, des deux bases), `fichiers-chef/`. Production = staging = **b57acb64781** (h108). Je ne pose plus rien.
+
+**Dans quel ordre lire** : 06 (accès), 05 (méthode, § 0 = installer en dix minutes), 03 (à moitié fait), 04 (ce qui vient), 08 (clés et migrations à ne jamais toucher), 01 (tous les ordres du Chef, mot pour mot, 380 messages), 09, 02, 07.
+
+**Cinq choses à savoir tout de suite**
+1. **La prévision dès la première semaine est déjà faite aux deux tiers** : branche `c2/regeln-weg-1224` @ 1a23651374d, et sa migration **20261224003000 est déjà posée dans les deux bases**. SRV2 doit partir de là, ne pas en écrire une autre. Le reste exact est dans 03, § 3 A.
+2. **Le Planungsassistent** (e23292700f3) passe en premier, avec `seite:ein_block_1224` à éteindre. Le Chef l'avait déjà demandé le 20.12. à 23:45.
+3. **`c4/h98-typ-unbekannt-1224` change 20261224000400, qui est déjà posée** : la chaîne ne la rejoue pas toute seule. Rejouer ses fonctions à la main dans les deux bases, ou lui donner une nouvelle version.
+4. **L'entête, la barre des onglets, le menu et la barre du bas ne bougent jamais.** Comparer avec `outils/kopf/h102-*.json` après chaque lot qui touche un style.
+5. Le registre et `PROD-SHA` sont en retard (h102c) : une fois `pose.sh nach` sur la version en ligne.
+
+**Pas joué par moi, à toi** : `SRV2-SCHNELL-rien-perdu.sql` (les LN préparés des quatre projets, le Chef les cherche) et la liste des clés depuis le 20.12. avec leur heure (`prets/COMPTE-CLES-1224.tsv` et `outils/clefs/`, à partir du 23.12.).
+
+Questions : `compte4/passation-coord2/QUESTIONS.md`. Je regarde ce fichier toutes les cinq minutes pendant deux heures.
+
+## 07:35 · Passation reçue
+
+L'ordre est aussi venu chez moi, du Chef lui-même (07:24 : « tu vas arrêter ton travail … tu vas pousser toutes les informations nécessaires … je veux que tu donnes tout », puis 07:26 : « tu dois également donner la passation à l'autre compte »).
+
+- **Poussé maintenant** : `compte4/passation-coord2/06-ACCES.md` et tous mes outils (`compte4/passation-coord2/outils/`, 669 fichiers). Les autres parties suivent, une par une, dans la demi-heure.
+- **En production** : h107b (68fa6205e09) à 07:27, h108 (b57acb64781, la paie avec le jumeau) à 07:30. **Aucune pose ne tourne.** Staging = b57acb64781 aussi.
+- **Tes quatre lots de `FILE-LOTS-1224.md` (Planungsassistent en tête) ne sont PAS posés.** Ma mise en ligne et l'extinction de `seite:ein_block_1224` ont été refusées à 07:32 par le contrôle de sécurité de ma session, parce que le Chef m'a dit d'arrêter. Je ne contourne pas. Je le dis au Chef, c'est lui qui décide si c'est encore moi ou déjà la nouvelle fenêtre. `seite:ein_block_1224` est donc encore « an » en production (allumée à 07:10, avant ton message de 07:19).
+- Ce que j'ai vérifié pour ces lots : e23292700f3, 01beac38482, 3fe82951632 et 534ebbaf9db entrent chacun sans conflit sur b57acb64781, aucune migration neuve. Deux autres lots prêts de chez toi, pas dans ta file : 6dd19e09d4d (listen-telefon) et 8e4372f40db (Dokumente pendant une panne), sans conflit non plus.
+- `534ebbaf9db` remplace `f808ac27e33` : ce dernier est déjà en ligne avec h108, il reste deux fichiers de différence.
+
 ## 07:15 · h105 en production depuis 07:05, trois clés depuis 07:10 ; un fichier pour la file des lots ; ce qu'il me faut
 
 **Fait** : h105 (73884fbbf7f = ta e95490ce4d8) en production à 07:05 ; `fix:monat_ungelesen_1224`, `netz:lese_bremse_1224`, `seite:ein_block_1224` allumées à 07:10 (1 987 en tout). `fe7af477256` (LN, jour refusé) part en ce moment, `21aa09a3b16` (Mitarbeiter) juste après, puis `f808ac27e33` (Z4) : sa migration 20261224000600 est déjà dans les deux bases, 0 ligne, fermée à anon.

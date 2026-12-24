@@ -123,6 +123,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - **MA-TELEFON, photo et choix qui reviennent, longues listes : `c4/h98-listen-ma-1224` @ 16652d25446 (PRÊT À RELIRE)**, posé sur c4/h98-suite-1224 abad7f0c93c. Contient c4/h98-listen-1224 (CSS-BUERO). `css-kritisch-1221.gen.json` : refaire par `css-kritisch.mjs --erneuern` après la réunion. Ni migration ni App.jsx.
 - **MA-TELEFON, « Abmelden » efface le brouillon : `c4/h98-entwurf-weg-1224` @ 1ff9a5fe8e3 (PRÊT À RELIRE, avant d'allumer `ma:entwurf_bleibt_1224`)**. Petit commit seul sur c4/h98-naechste-1224. Déjà dans c4/h98-ma-morgen-1224.
 - **MA-TELEFON, le matin et la grande écriture : `c4/h98-ma-morgen-1224` @ 2413e93d5db (PRÊT À RELIRE)**, posé sur c4/h98-naechste-1224, contient c4/h98-listen-ma-1224. Clé `ma:schrift_folgt_1224`, AUS. Ni migration ni App.jsx.
+- **MA-TELEFON, téléphone réglé à l'ouest de Berlin : `c4/h98-ma-zone-1224` @ bb675646ca2 (PRÊT À RELIRE)**, posé sur c4/h98-ma-reste-1224 @ f44706a2f92. Ni clé, ni migration, ni App.jsx.
 - **MA-TELEFON, petits restes : `c4/h98-ma-reste-1224` @ f44706a2f92 (PRÊT À RELIRE)**, réuni avec c4/h98-naechste-1224 @ e95490ce4d8, contient c4/h98-ma-abend-1224 @ 21aa09a3b16. Ni clé, ni migration, ni App.jsx.
 - **MA-TELEFON, l'après-midi sans réseau : `c4/h98-ma-abend-1224` @ 21aa09a3b16 (PRÊT À RELIRE)**, posé sur c4/h98-naechste-1224, contient c4/h98-ma-morgen-1224. Ni clé nouvelle, ni migration, ni App.jsx.
 - **MA-TELEFON, rouges part 2/6 et Nachweis chez l'Einsatzleitung (à relire)** : `c4/rouges-2-1223` @ de1d0f1288b, posé sur h98-konto 4494228e4d4, sans conflit. Sans clé, sans migration. Refaire l'artefact des ancres après la dernière réunion.
@@ -379,3 +380,4 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - C4-CSS-BUERO, lot 25 : `c4/h98-listen-1224` @ deb58c3c22d (PRÊT), base production `ffbd151726d`. Les longues listes défilent dans leur boîte, téléphone et bureau.
 - C4-CSS-BUERO : `c4/h98-karten-unten-1223` @ cced250b8ec (PRÊT), le même nombre de Fahrtage sur les trois pages. Remplace 8468de69424.
 - C4-CSS-BUERO, lot 26 : `c4/h98-listen-1224` @ e30e8ca0805 (PRÊT), base `c4/h98-naechste-1224` @ d50031850de. Zahlen-Cockpit et Baustellen-Postfach plus courts, correction de css-seitenweit.
+- C4-CSS-BUERO : `c4/ecrans-remis-buero-1224` @ 3f80f62895e (PRÊT), base `c4/planungsassistent-oben-1224` @ e23292700f3. Les outils que mes feuilles descendaient ou fermaient sont revenus.

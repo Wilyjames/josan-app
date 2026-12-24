@@ -1,0 +1,2 @@
+select a.geste, count(*) as nombre, count(*) filter (where a.ausgefuehrt_am is not null) as ausgefuehrt from public.zwilling_auftraege a
+ where a.erstellt_am > now() - interval '30 days' and a.geste ~ '^[A-Za-z0-9_:.-]{2,60}$' and a.geste !~* '(lohn|gehalt|stundensatz)' group by 1 order by 2 desc, 1 limit 40

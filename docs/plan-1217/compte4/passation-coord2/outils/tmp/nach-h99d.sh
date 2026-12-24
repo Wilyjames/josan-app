@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-h94 'h99d: einen Bildschirm öffnen schließt, friert und fotografiert nichts mehr, wenn eine Lesung ausgefallen ist'

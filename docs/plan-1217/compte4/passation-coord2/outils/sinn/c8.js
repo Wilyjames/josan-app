@@ -1,0 +1,11 @@
+await p.locator('dialog.pfg-dialog button', { hasText: 'Schließen' }).last().click({ timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); const f = F();
+const danach = await f.evaluate(() => ({ inapp: (document.querySelector('[data-inapp]') || {}).innerText || null, offen: !!document.querySelector('[data-do="inapp"]') })); await bild('seite-nach-nein');
+const k = (sel) => f.locator(sel).filter({ visible: true }).first();
+const ab = f.locator('.fenster button, dialog button, [role=dialog] button').filter({ hasText: 'Abbrechen', visible: true }).first(); await ab.click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(500);
+const hat = await f.evaluate(() => ({ modus: S.modus, sim: S.sim, fall: String(S.fall || '').slice(0, 8), opt: S.opt })); if (hat.modus !== 2) await f.evaluate(() => act('modus:2'));
+await warte(async () => f.evaluate(() => !!document.querySelector('[data-do="opt:2"]')), 20000); await k('[data-do="opt:2"]').click({ timeout: 8000 }); await p.waitForTimeout(800); await bild('weg-c');
+await k('[data-do="nehmen"]').click({ timeout: 8000 }); await p.waitForTimeout(1000); await k('[data-do="inapp"]').click({ timeout: 8000 });
+const da = await warte(async () => p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); return !!d && d.querySelectorAll('[data-hand-pas]').length > 0 && !/Der Stand wird gelesen/.test(d.innerText); }), 60000);
+await p.waitForTimeout(600); await p.evaluate(() => { const e = document.querySelector('dialog.pfg-dialog [data-hand-pas]'); if (e) e.scrollIntoView({ block: 'center' }); }); await bild('liste-weg-c');
+const t = await p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); const t = d ? d.innerText : ''; const i = t.indexOf('Das macht die App'); return t.slice(i < 0 ? 0 : i, (i < 0 ? 0 : i) + 2000); });
+return { danach, hat, da, t };

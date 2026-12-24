@@ -1,0 +1,6 @@
+const aus = {}; const db = async () => (await sql("select (select version from public.plan_wochen where tag = '21.12-27.12.26') as version, (select count(*) from public.notifications) as glocken, (select version from app_state where key = 'state:msgs') as mitteilungen, (select version from app_state where key = 'state:wa') as versand"))[0];
+aus.frage = await p.evaluate(() => { const d = [...document.querySelectorAll('div,dialog')].map((x) => (x.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => /Einsatzplan an alle Eingeplanten senden\?/.test(t) && /Senden/.test(t) && /eingeplant/.test(t)).sort((a, b) => a.length - b.length)[0]; return d ? d.slice(0, 600) : null; });
+let t0 = Date.now();
+aus.ab = await p.evaluate(() => { const b = [...document.querySelectorAll('button')].filter((x) => x.offsetParent && /^(Abbrechen|Nein.*)$/.test(x.innerText.trim())).pop(); if (!b) return false; const t = b.innerText; b.click(); return t; });
+aus.ergebnis = await warte(async () => p.evaluate(() => { const d = [...document.querySelectorAll('dialog[open],[role=dialog]')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()).find((t) => /übernommen|erledigt|geändert/.test(t) && !/Ja, diese/.test(t)); return d ? d.slice(0, 1500) : null; }), 40000); aus.sek = ((Date.now() - t0) / 1000).toFixed(1);
+aus.db = await db(); await bild('zusage-ergebnis'); return aus;

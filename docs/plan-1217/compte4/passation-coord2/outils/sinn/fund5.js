@@ -1,0 +1,4 @@
+async () => { const w = ms => new Promise(r => setTimeout(r, ms)), aus = {};
+  ZUSATZ.planspielRechte = { lesen: true, simulieren: false, einstellen: false, tief: false }; profil('fp'); await w(1800);
+  const n = document.querySelector('.uebnav'), b = n && n.querySelector('.bascule'); aus.profil = S.profil; aus.nurLesen = NURLESEN.uebernehmen(); aus.nav = n ? [n.outerHTML.slice(0, 600), Math.round(n.getBoundingClientRect().height)] : 'keine'; aus.kn = b ? [...b.children].map(q => [getComputedStyle(q).display, Math.round(q.getBoundingClientRect().height)]) : 0;
+  aus.teile = [...document.querySelectorAll('#tafelR .uebers>*, #tafelR>*')].map(q => (q.className || q.tagName) + '|' + (q.id || '') + '|' + Math.round(q.getBoundingClientRect().top) + '|' + Math.round(q.getBoundingClientRect().height)); aus.motoren = [6, 8].map(i => document.querySelector(`#motoren [data-motor="${i}"]`).innerText.replace(/\s+/g, ' ')); return aus; }

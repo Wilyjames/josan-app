@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/431028195639/scratchpad/wt-h94
+for n in 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20; do p=/tmp/h102b/e.$n; echo "== e.$n $(date +%H:%M:%S)"; grep -vE "chromium" $p > $p.ohne; TZ=UTC nice npx vitest run --maxWorkers=3 --testTimeout=90000 $(cat $p.ohne) > $p.log 2>&1; grep -E "^ *(Test Files|Tests|Errors)|^ FAIL" $p.log | sort -u | cut -c1-260; done; echo "FERTIG $(date +%H:%M:%S)"

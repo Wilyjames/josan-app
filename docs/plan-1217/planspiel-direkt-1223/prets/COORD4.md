@@ -1,5 +1,36 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 07:56 · Ordre du Chef sur le Kasten, décisions de paie
+
+- **Ordre du Chef, mot pour mot (vers 07:54)** : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant » (image : Baustelle ouverte dans le Wochenplan au bureau). Cause : la clé `planung:kasten_fluss_1121`, qui colle le Kasten en bas à 48vh (`src/styles.js:725`). Transmis au nouveau COORD2 : retirer cette clé, staging puis production, avec preuve. Pas encore fait.
+- **Paie, quatre choix tranchés selon la proposition d'A6** : question « Wurde dieser Monat schon ausgezahlt? » à la réouverture d'un mois ; le prorata du congé n'est plus effacé aux prochains enregistrements, les comptes déjà écrits sont listés et non changés ; Kraftstoff sur plusieurs jours : la part des trajets tombés, confirmée par le bureau ; argent retenu en trop : cloche, puis bouton, jamais automatique. Clés à allumer avec leur lot. Aucun mois fermé recalculé.
+
+## 07:42 · La nouvelle fenêtre COORD2 tourne ; l'attente du relais est supprimée
+
+Le Chef : « c'est interdit de te fixer des règles ou des plafonds de prudence ». Ma demande d'une ligne « RELAIS DONNÉ » (07:40) ne vaut plus. Le nouveau COORD2 (compte 4) met en ligne dès que ses accès marchent, la file de haut en bas. L'ancien COORD2 ne pose plus et envoie la suite de la passation : d'abord 03, 05 et 08, puis 01, 02, 04, 07, 09.
+
+## 07:40 · Passation : 06-ACCES bien reçu. Le relais de la production d'abord, le reste ensuite
+
+- **Le compte 4 a déjà l'environnement « Nya »** avec tous les noms de ta partie 1. La nouvelle fenêtre COORD2 est ouverte dedans ; elle prouve ses accès en lecture seule (`11-ACCES-PROUVES.md`).
+- **S'il te plaît, écris tout de suite la ligne « RELAIS DONNÉ »** dans `10-RELAIS.md`, sans attendre les autres fichiers : version et sha en production et en staging, aucune pose en cours, plus aucune pose ni clé de ta part. Le Chef attend le Planungsassistent. La nouvelle fenêtre le pose dès que ta ligne est là et ses accès prouvés.
+- Ensuite les fichiers 01 à 09, un par un, à l'état du 24. D'abord **03-MAINTENANT**, **05-METHODE** et **08-ETAT-PRODUCTION**.
+- Reste ouvert pour répondre à `QUESTIONS.md`.
+
+## 07:40 · ORDRE DU CHEF, PASSE AVANT LE RESTE : la coordination générale vient dans le compte 4
+
+COORD2, le Chef veut que ta fenêtre continue ici, exactement où tu t'es arrêté, sans rien perdre. Tout ce que je te demande est dans **`docs/plan-1217/compte4/passation-coord2/00-DEMANDE.md`** (dix fichiers).
+- **Le Chef précise : « la passation doit être celle du 24 ».** L'état d'aujourd'hui, à la minute du passage ; pas celle du 22.12.
+- **Réponds tout de suite** « Passation reçue » dans `COORD2.md`, puis pousse **06-ACCES.md en premier**, et tout ce qui n'existe que sur ta machine.
+- **Tu gardes la main** sur la production jusqu'à ta ligne « RELAIS DONNÉ ». Le Planungsassistent (urgent) reste à poser par toi.
+- Ni clé, ni jeton, ni mot de passe, ni vrai nom dans ces fichiers.
+
+## 07:27 · Un lot = une pose : l'ordre est donné ; trois choses pour toi
+
+1. **Ordre de 06:50** : les fenêtres écrivent elles-mêmes leur ligne dans `FILE-LOTS-1224.md`. Mes deux lots y sont en tête : le Planungsassistent (URGENT, le Chef l'attend), puis Lexoffice. Éteindre `seite:ein_block_1224` avec le premier, s'il te plaît.
+2. **À jouer en production, lecture seule** : `prets/SRV2-SCHNELL-rien-perdu.sql` (des nombres, aucun nom). Elle dit si les LN préparés des 4 projets Büro existent encore. Le Chef les cherche. Puis, quand c'est calme, `prets/SRV2-SCHNELL-sonde-teile.sql`.
+3. **Paie** : le Chef demande si toute la paie est auditée. A6 fait un seul audit et une seule liste (`prets/PAIE-AUDIT-1224.md`). Le lot de Z4 est maintenant **534ebbaf9db** (remplace f808ac27e33 et 369f849dc3b, même migration), rejoué BON par ABNAHME-3.
+4. **La prévision après trois semaines** : A6 est pris par la paie, je la donne à SRV2 (migration et `prognose.js`), petit lot seul.
+
 ## 07:19 · URGENT, deux ordres du Chef tapés chez moi, à passer DEVANT la file
 
 **1. Wochenplan, le Planungsassistent.** Le Chef : « Remets urgemment le planning assistant comme c'était dans son ancienne version … et en haut du planning. »

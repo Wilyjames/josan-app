@@ -1,0 +1,1 @@
+await bild('einst-wo'); return await F().evaluate(() => ({ einst: S.einst, haus: S.haus, modus: S.modus, tafel: (document.querySelector('aside') || {}).innerText ? document.querySelector('aside').innerText.slice(0, 700) : null, da: typeof EINST !== 'undefined' && EINST.da, fam: typeof EINST !== 'undefined' && EINST.st ? Object.keys(EINST.st) : null }));

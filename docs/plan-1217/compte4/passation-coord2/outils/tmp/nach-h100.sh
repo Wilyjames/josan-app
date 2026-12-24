@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-h94 'h100: Telefon viel kürzer (Stammdaten, Lohn-Monat, Listen), Wochenplan ohne falsche Konflikte, keine falschen Nullen, Blättern im Plan schließt keine Fakten mehr'

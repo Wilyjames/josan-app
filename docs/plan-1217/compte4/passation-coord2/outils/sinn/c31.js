@@ -1,0 +1,4 @@
+const z = () => p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); return d ? { offen: d.open, busy: !!d.querySelector('[data-hand][aria-busy="true"]'), frage: !!d.querySelector('.frage-bg'), fragen: [...d.querySelectorAll('.frage-bg')].map((q) => q.outerHTML.slice(0, 200)), knoepfe: [...d.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim() + (b.disabled ? ' (zu)' : '')) } : null; });
+const vor = await z(); await bild('schliessen-vor'); const v = [];
+for (let i = 0; i < 3; i++) { let g = null; const t0 = Date.now(); try { await p.locator('dialog.pfg-dialog button').filter({ hasText: /^Schließen$/ }).click({ timeout: 4000 }); } catch (e) { g = String(e.message).replace(/\s+/g, ' ').slice(0, 500); } await p.waitForTimeout(500); const n = await z(); v.push([Date.now() - t0, g, n && n.offen, n && n.frage]); if (!n) break; }
+return { vor, v };

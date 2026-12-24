@@ -1,0 +1,7 @@
+const aus = {}; const db = async () => (await sql("select (select version from public.plan_wochen where tag = '21.12-27.12.26') as version, (select count(*) from public.notifications) as glocken, (select version from app_state where key = 'state:msgs') as mitteilungen, (select version from app_state where key = 'state:wa') as versand"))[0];
+const text = () => p.evaluate(() => { const d = [...document.querySelectorAll('dialog[open],[role=dialog]')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()).find((t) => /Aus dem Planspiel/.test(t)); return d ? d.slice(-900) : null; });
+aus.ergebnis = await warte(async () => { const t = await text(); return t && /Rückgängig machen|Alles rückgängig|Schließen/.test(t) ? t : null; }, 30000); await bild('zusage-ergebnis2');
+aus.knoepfe = await p.evaluate(() => [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].map((b) => b.innerText.trim()).filter(Boolean));
+const t0 = Date.now();
+aus.klick = await p.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].find((x) => /^(Alles )?Rückgängig/i.test(x.innerText.trim()) || /rückgängig machen/i.test(x.innerText)); if (!b) return false; const t = b.innerText.trim(); b.click(); return t; });
+aus.nachher = await warte(async () => { const t = await text(); return t && /zurückgenommen/.test(t) ? t.slice(-420) : null; }, 60000); aus.sek = ((Date.now() - t0) / 1000).toFixed(1); aus.db = await db(); await bild('zusage-zurueck'); return aus;

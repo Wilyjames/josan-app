@@ -1,0 +1,2 @@
+import { sql } from './st-oeffnen.mjs'; const r = await sql(`select value from app_state where key='app:stammdaten'`); let v = r[0].value; if (typeof v === 'string') v = JSON.parse(v); console.log(typeof r[0].value, JSON.stringify(v.funktionen).slice(0, 1800));
+const M = v.mitarbeiter; for (const n of ['R9 Testperson', 'R9-Testfiche', 'VT-R9 Testmitarbeiter']) { const i = M.findIndex((m) => m.name === n); console.log(i, JSON.stringify({ ...M[i], tel: M[i].tel ? 'x' : '', email: M[i].email ? 'x' : '' })); }

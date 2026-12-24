@@ -1,0 +1,439 @@
+     JOSAN                                                                 REVUE FONCTIONNELLE   /   22.12.2026
+
+
+
+
+Planspiel
+Le jumeau numérique V2 à l’essai
+
+
+
+
+Vue de la ville dans la maquette fournie / Détail de l’écran « Jetzt »
+
+
+
+RECOMMANDATION
+
+
+Garder la ville. Fiabiliser les décisions.
+Les quatre modes et les neuf moteurs sont accessibles. Les bâtiments rendent les opérations
+concrètes. La priorité est de faire circuler la même décision entre le cas individuel, le planning
+de la semaine et ses conséquences.
+
+
+
+
+Le test décisif
+Après un refus, les trois solutions du cas deviennent impossibles. Pourtant, le meilleur plan propose
+encore la personne indisponible dans six étapes. Avant tout usage opérationnel, il faut corriger cet
+écart.
+
+Périmètre / Maquette HTML autonome, examinée hors connexion. Le serveur JOSAN reste à évaluer.
+
+
+JOSAN     /     USAGE INTERNE                           22 DÉCEMBRE 2026                             01   /   08
+      JOSAN              PLANSPIEL         /      REVUE V2                                                  01    /    EXPÉRIENCE
+
+
+
+
+Ce qu’il faut conserver
+Le Planspiel donne une forme concrète à l’entreprise. Dans le parc automobile, on comprend où se
+trouve un véhicule et quelle action attend son responsable.
+
+
+
+
+Parc automobile « Fuhrpark » / Six zones relient la demande, le départ, l’entretien et les pannes.
+
+
+
+Une base utile à plusieurs métiers
+Une ville que l’on peut explorer                                          Des entrées par responsabilité
+Les toits s’ouvrent, les pièces sont aménagées et                         Les 17 profils et les trois visites guident la lecture
+les trajets suivent les rues. Les sept gares décrivent                    par cas, par bâtiment ou par moteur. Les quatre
+le parcours d’une heure de travail. Les huit ponts                        modes séparent le présent, l’historique, la
+montrent les conditions à réunir.                                         simulation et les prévisions.
+
+
+
+
+    Bureau et téléphone
+    À 1 440 pixels de large, la carte et la fiche se lisent côte à côte. À 390 × 844, la fiche passe sous la carte
+    et les actions restent accessibles. Quand toutes les étiquettes sont visibles, le trajet à suivre se perd
+    parmi les autres informations.
+
+
+Repères / HTML, lignes 318 à 372, 614 à 616 et 769 à 774. Cahier, sections B, C, F et H.
+
+
+
+JOSAN      /     USAGE INTERNE                              22 DÉCEMBRE 2026                                          02   /       08
+       JOSAN                PLANSPIEL       /     REVUE V2                                                   02    /    COUVERTURE
+
+
+
+
+Où en sont les neuf moteurs ?
+Les neuf fonctions ont une place dans l’interface. L’évaluation ci-dessous distingue ce que la maquette
+montre de ce qu’il reste à prouver par un calcul ou un essai en situation.
+
+
+   MOTEUR ET ÉTAT                                      CONSTAT ET PREUVE ATTENDUE
+
+                                                       Un objectif en heures sélectionne des étapes. Les personnes et
+  01    Simulation inversée
+                                                       véhicules affichés restent ceux du plan complet. Voir page 5.
+            Partiel
+
+
+                                                       La semaine et ses huit conditions sont visibles. Il faut revérifier les
+  02    Faisabilité globale
+                                                       contraintes communes après chaque changement de disponibilité.
+            Partiel
+
+
+                                                       La vue des conséquences relie l’incident aux services concernés.
+  03    Effets en cascade
+                                                       Chaque variante doit actualiser les effets jusqu’au justificatif et à la
+            Partiel                                    facture.
+
+
+                                                       Le choix local retient la première solution compatible. Le plan global
+  04    Optimisation
+                                                       conserve ses combinaisons préparées, même après un refus. Voir
+            Partiel                                    page 4.
+
+
+                                                       La maquette montre des pertes de ressources et des crises par étapes.
+  05    Résistance aux crises
+                                                       Mesurer ensuite la couverture restante et la dernière heure de départ
+            Bien illustré                              viable.
+
+
+                                                       Cinq horizons sont proposés, de l’heure suivante à 90 jours. Pour
+  06    Prévisions
+                                                       mesurer la fiabilité, confronter chaque projection aux événements
+            Bien illustré                              survenus ensuite.
+
+
+                                                       La direction voit les chiffres par projet. Il manque le surcoût propre à
+  07    Impact financier
+                                                       chaque choix, avec les montants inconnus clairement signalés.
+            Partiel
+
+
+                                                       Le bilan des propositions et décisions est présent. Vérifier si une issue
+  08    Mémoire et apprentissage
+                                                       observée modifie une recommandation future et si le motif est
+            À démontrer                                consultable.
+
+
+                                                       Les niveaux d’autonomie sont visibles. Tester les droits, la suspension
+  09    Autopilote
+                                                       si les données vieillissent, la reprise humaine et le journal des actions.
+            À démontrer
+
+
+
+« Bien illustré » évalue la présentation. « Partiel » indique un écart observé ou un raccordement manquant. « À
+démontrer » exige une preuve au-delà de cette consultation hors connexion.
+
+
+Repères / HTML, lignes 525 à 532, 664 à 687, 698 et 770. Cahier, dossier métier, sections 6, 8 et 9.
+
+
+
+JOSAN      /      USAGE INTERNE                              22 DÉCEMBRE 2026                                          03    /      08
+     JOSAN               PLANSPIEL        /      REVUE V2                                          03    /   ESSAIS REPRODUITS
+
+
+
+
+Quand deux écrans se contredisent
+Ces deux essais partent du premier cas du profil « Geschäftsführung ». Recharger la maquette entre les
+essais pour repartir du même état.
+
+
+ESSAI 01         /      REFUS DE REMPLACEMENT
+
+Le plan global réutilise la personne indisponible
+Dans « Simulation », ouvrir « Dieser Fall », puis cocher le premier refus. Les trois options locales
+deviennent impossibles et la validation se bloque. Ouvrir ensuite « Der beste Plan ».
+
+
+
+
+           01    AVANT LE REFUS                          02    APRÈS LE REFUS                       03   PLAN GLOBAL
+
+
+
+
+Le plan A proposait 40,1 h récupérables, dont 0 h assurée. Après le refus, il tombe à 0 h. Le plan global
+conserve ses 86,9 h et la personne refusée dans 6 de ses 20 étapes.
+
+Les totaux portent sur deux périmètres différents. Le défaut est la réutilisation de la personne. Il faut
+recalculer la semaine ou signaler explicitement qu’elle affiche encore la situation initiale.
+
+
+
+
+ESSAI 02         /      CHOIX ET VALIDATION
+
+Le plan B est choisi, le texte du plan A reste affiché
+Sélectionner B, puis « Übernehmen » et « Ja ». Dans l’état « Danach », comparer la description et la
+première ligne du journal. Les deux extraits proviennent du même écran.
+
+
+DESCRIPTION      /   1 PERSONNE                                        JOURNAL   /   2 PERSONNES
+
+
+
+
+    Correction prioritaire
+    Utiliser la même option pour la carte, le texte, les heures, les personnes, les conséquences et le journal.
+    Après « Zurücknehmen », rejouer la séquence et vérifier le retour complet à l’état initial.
+
+
+
+Repères / HTML, lignes 481, 525 à 526, 650, 653, 678 à 682, 802 à 827 et 861.
+
+
+
+JOSAN      /     USAGE INTERNE                             22 DÉCEMBRE 2026                                       04   /   08
+      JOSAN              PLANSPIEL          /     REVUE V2                                                           04   /    ESSAI 03
+
+
+
+
+La simulation inversée reste partielle
+Dans « Simulation », ouvrir « Vom Ziel her » et conserver le premier objectif. Lire les chiffres, puis
+déplacer le curseur de 157 h à 1 h. Les captures montrent les résultats obtenus.
+
+
+OBJECTIF INITIAL            /       157 H                                OBJECTIF RÉDUIT               /       1 H
+
+
+
+
+   INDICATEUR                                                                                    AVANT                         APRÈS
+
+   Objectif demandé                                                                              157 h                          1h
+
+   Étapes retenues                                                                                     19                            1
+
+   Personnes en renfort                                                                                    2                         2
+
+   Véhicules à réaffecter                                                                                  2                         2
+
+   Heures annoncées comme récupérées                                                             159 h                         8,5 h
+
+
+Ce qui pose problème
+Le curseur retient une seule étape. Son détail ne mentionne ni renfort ni véhicule supplémentaire. Les
+compteurs reprennent pourtant les deux personnes et les deux véhicules de l’objectif complet.
+
+
+
+Récupérer 8,5 h pour un objectif de 1 h peut être cohérent si une vacation doit être couverte en entier. La
+maquette ne donne pas la raison du dépassement. La sélection des étapes préparées ne prouve pas qu’il
+s’agit de la meilleure combinaison possible.
+
+
+
+
+    Résultat attendu
+    À chaque mouvement du curseur, compter les ressources distinctes des seules étapes retenues.
+    Afficher séparément l’objectif, le gain potentiel et la part confirmée. Justifier tout dépassement et
+    proposer une autre combinaison si elle mobilise moins de moyens.
+
+
+
+Repères / HTML, lignes 527, 675, 680, 803 à 804 et 862. Cahier, dossier métier, section 6, moteur 1.
+
+
+
+JOSAN      /     USAGE INTERNE                              22 DÉCEMBRE 2026                                              05     /       08
+      JOSAN              PLANSPIEL         /     REVUE V2                                                        05    /    MOUVEMENT
+
+
+
+
+Faire suivre le trajet de bout en bout
+Le dessin des rues, l’orientation des véhicules et les intérieurs donnent de la crédibilité à la ville. La
+visite doit préserver le mouvement qui explique comment un service passe le relais au suivant.
+
+
+
+
+    Essai 04 / Le document reste au départ pendant la visite
+    Dans « Geführte Tour » puis « Dieser Fall », le compteur avance, mais le document conserve sa
+    position sur les deux premières étapes observées. En lecture normale, le même document progresse
+    dans la rue. La visite et le déplacement utilisent deux horloges distinctes.
+
+
+
+
+La séquence de référence à conserver
+Ajouter ce parcours aux visites actuelles par cas, par bâtiment et par moteur. L’exemple du lundi sert de
+test stable, même quand les données du jour changent.
+
+
+      05 h 41           Einsatzleitung                 La recherche démarre. Le remplaçant reste à confirmer.
+
+
+      05 h 44           Unterkunft                     Vérifier la disponibilité du lit pour la bonne nuit.
+
+
+      05 h 44           Materialwirtschaft             Montrer la préparation des radios par le magasinier.
+
+
+      05 h 48           Fuhrpark                       Après accord, le véhicule quitte le parc.
+
+
+      05 h 52           Baustelle A                    Le véhicule arrive. L’équipe peut prendre son poste.
+
+
+      13 h 30           LN-Management                  Le justificatif circule. Montrer sa réception à 13 h 32.
+
+
+
+   Visite sur la minute de référence                                  Départ à 5 s       /   6 haltes de 5,5 s   /    durée de 88 s
+
+
+
+Trois réglages visuels à prioriser
+1. Suivre la ressource active avec la caméra, atténuer les étiquettes secondaires et laisser l’utilisateur
+reprendre la main.
+2. Donner des rythmes distincts à la marche, au fourgon, aux palettes et au justificatif. Conserver le même
+objet entre la rue et la pièce.
+3. Distinguer le présent du futur simulé par un tracé et un libellé. Suspendre la scène pendant chaque halte,
+puis reprendre au même instant.
+
+
+Repères / HTML, lignes 509, 599 à 603, 748 à 751 et 769 à 774. Cahier, sections D à G.
+
+
+
+JOSAN      /     USAGE INTERNE                             22 DÉCEMBRE 2026                                                06   /     08
+      JOSAN               PLANSPIEL         /      REVUE V2                                                    06     /   MISE EN SERVICE
+
+
+
+
+De la simulation à la décision
+Le fichier indique qu’il utilise une copie du planning et qu’aucune confirmation n’envoie de message
+ni n’enregistre de changement. C’est une limite normale de cette démonstration autonome.
+
+
+
+Les preuves à demander dans l’application connectée
+
+  1      Partager les hypothèses entre tous les écrans
+         Conserver la version du planning, le refus, les ressources et le plan choisi. Recalculer les
+         conséquences, les coûts et les prévisions avec ces mêmes hypothèses. Signaler toute vue qui
+         montre encore le planning initial.
+
+
+  2      Vérifier la faisabilité juste avant d’agir
+         Contrôler les horaires, les qualifications, les déplacements, les places disponibles, le matériel et le
+         logement requis. Si une ressource vient de disparaître, bloquer la confirmation et proposer un autre
+         plan ou expliquer l’impasse.
+
+
+  3      Séparer la proposition, l’accord et le résultat
+         Identifier qui doit répondre et dans quel délai. Une demande envoyée reste en attente. Après
+         accord, suivre le départ, l’arrivée, les heures réalisées, le justificatif reçu et l’écart financier par
+         rapport à la simulation.
+
+
+  4      Garder la maîtrise de l’automatisation
+         Montrer ce que le système propose, exécute ou suspend, avec la raison et le responsable. Une
+         information périmée doit interrompre l’action concernée. Prévoir une reprise manuelle et conserver
+         la trace des corrections.
+
+
+
+
+Ce que signifie « Live »                                                   Diffusion du fichier
+Le fichier rejoue les 60 derniers événements                               La maquette contient des données nominatives et
+intégrés. Afficher « Relecture » avec la date de la                        opérationnelles. Le changement de profil agit sur
+copie. Réserver la mention du direct à un flux dont                        l’affichage. Avant tout partage élargi, préparer un
+on peut vérifier la dernière synchronisation.                              exemplaire anonymisé et vérifier les droits dans la
+                                                                           version connectée.
+
+
+
+
+Ces points restent à vérifier côté serveur. Aucun envoi réel ni changement de planning n’a été testé.
+
+Repères / HTML, lignes 509, 684 à 698, 749, 799 à 827 et 875. Cahier, sections I et J, dossier métier, sections 8 et 9.
+
+
+
+JOSAN      /      USAGE INTERNE                               22 DÉCEMBRE 2026                                               07   /   08
+      JOSAN            PLANSPIEL      /     REVUE V2                                                 07    /    VALIDATION
+
+
+
+
+Ordre de correction et tests de réception
+Commencer par les contradictions qui peuvent changer une décision. Rejouer ces tests après chaque
+correction et conserver une capture du résultat avec la version testée.
+
+
+  PRIORITÉ 1       /      COHÉRENCE DU CALCUL
+
+ 01     Refus                         Rejeter la première personne. Les trois options locales sont bloquées. Aucune
+                                      étape du plan recalculé ne réutilise la personne refusée.
+
+
+ 02     Choix B et retour             Confirmer B. Retrouver les deux remplaçants dans le texte, la carte et le journal.
+                                      Annuler puis rejouer sans conserver un effet du choix annulé.
+
+
+ 03     Objectif de 1 h               Rapprocher chaque compteur des seules étapes retenues. Expliquer les 8,5 h
+                                      proposées ou présenter une solution mieux adaptée.
+
+
+
+  PRIORITÉ 2       /      FAISABILITÉ ET PARCOURS
+
+ 04     Ressource retirée             Retirer un véhicule entre calcul et accord. Vérifier le blocage de la proposition
+                                      périmée et le nouveau calcul avant tout envoi.
+
+
+ 05     Coût et faisabilité           Comparer deux options à heures égales. Afficher le surcoût du trajet et du lit. Si
+                                      le tarif manque, indiquer que le coût est incomplet.
+
+
+ 06     Visite et téléphone           Suivre le document en visite et en lecture normale. Vérifier les six haltes, la
+                                      pause et la reprise sur ordinateur et sur un écran de 390 pixels.
+
+
+
+  PRIORITÉ 3       /      CONTRÔLE DANS LA DURÉE
+
+ 07     Direct et historique          Distinguer relecture, prévision et état confirmé. Contrôler qu’une interruption
+                                      du flux signale la dernière donnée reçue.
+
+
+ 08     Mémoire et contrôle           Comparer une prévision à l’issue constatée, retrouver le choix et son motif, puis
+                                      tester la suspension et la reprise de l’autopilote.
+
+
+
+
+PÉRIMÈTRE ET SOURCES
+
+JOSAN-Planspiel-echt.html / Version reçue le 22 décembre 2026, examinée hors connexion.
+JOSAN-Planspiel-Programmation-ville-animee-2026-12-22.md / Cahier de référence.
+Méthode / Lecture du fichier, essais interactifs et captures ciblées sur ordinateur. Contrôle du format mobile à 390 × 844.
+Les renvois aux lignes concernent la copie fournie. Aucun fichier source n’a été modifié.
+
+
+
+
+JOSAN     /     USAGE INTERNE                       22 DÉCEMBRE 2026                                           08   /     08
+

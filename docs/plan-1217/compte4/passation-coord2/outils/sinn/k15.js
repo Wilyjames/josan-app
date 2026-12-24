@@ -1,0 +1,11 @@
+const aus = {}; const db = async () => (await sql("select (select version from public.plan_wochen where tag = '21.12-27.12.26') as version, (select count(*) from public.notifications) as glocken, (select version from app_state where key = 'state:msgs') as mitteilungen, (select version from app_state where key = 'state:wa') as versand"))[0];
+const l = await p.evaluate(() => { const d = [...document.querySelectorAll('dialog[open],[role=dialog]')].find((x) => /Das macht die App nach deinem Ja/.test(x.innerText)); return [...d.querySelectorAll('li, .psd-karte, [data-schritt]')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter((t) => /Betroffen:/.test(t)); });
+const namen = [...new Set(l.flatMap((t) => ((/Betroffen: (.*?)(?: Rückgängig| Nicht rückgängig| Weglassen|$)/.exec(t) || [])[1] || '').split(', ').map((x) => x.trim())))].filter((x) => x && x !== 'Unterkunft');
+const k = await sql("select m.name n, count(u.id) konten, count(u.id) filter (where u.email not like '%.invalid') echte from public.mitarbeiter m left join public.profiles p on p.mitarbeiter_id::text = m.id::text left join auth.users u on u.id::text = p.id::text where m.name in (" + namen.map((n) => "'" + n.replace(/'/g, "''") + "'").join(',') + ") group by 1").catch((e) => String(e.message).slice(0, 200));
+aus.konten = Array.isArray(k) ? k.map((x) => [Number(x.konten), Number(x.echte)]) : k;
+if (!Array.isArray(k) || k.some((x) => Number(x.echte) > 0)) return { ...aus, halt: 'echtes Konto oder nicht gelesen, kein Ja' };
+aus.vor = await db(); const t0 = Date.now();
+await p.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].find((x) => /^Ja, diese/.test(x.innerText.trim())); b.click(); });
+aus.frage = await warte(async () => p.evaluate(() => { const d = [...document.querySelectorAll('dialog,[role=dialog],[role=alertdialog],.modal,div')].map((x) => x.innerText || '').filter((t) => /Einsatzplan an alle Eingeplanten senden\?/.test(t)).sort((a, b) => a.length - b.length)[0]; return d ? d.replace(/\s+/g, ' ').trim().slice(0, 700) : null; }), 60000);
+aus.sekFrage = ((Date.now() - t0) / 1000).toFixed(1); await bild('zusage-sendefrage'); aus.dbVorDemSenden = await db();
+return aus;

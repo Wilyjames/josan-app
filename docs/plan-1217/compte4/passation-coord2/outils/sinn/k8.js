@@ -1,0 +1,17 @@
+const f = F(); const aus = {}; const sp = await sql("select string_agg(column_name, ',') as s from information_schema.columns where table_name = 'zwilling_bereich_stopp'"); aus.spalten = sp[0].s;
+const db = async () => (await sql("select (select count(*) from zwilling_bereich_stopp) as stopp, (select count(*) from zwilling_regler_verlauf) as verlauf"))[0];
+const blatt = () => p.evaluate(() => { const d = document.querySelector('dialog.pfs-dialog'); return d ? d.innerText.replace(/\s+/g, ' ').trim() : null; });
+aus.nachJa = await blatt(); aus.dbNachStopp = await db(); await bild('stopp-ergebnis');
+await p.evaluate(() => { const b = [...document.querySelectorAll('dialog.pfs-dialog button')].find((x) => /Schließen/.test(x.textContent)); if (b) b.click(); });
+await p.waitForTimeout(1200);
+aus.seite = await f.evaluate(() => [...document.querySelectorAll('[data-stopp="notation"]')].map((e) => e.textContent.trim().replace(/\s+/g, ' ')));
+await bild('stopp-stadt');
+const k = await f.$('[data-do="stopp:notation:start"]'); if (!k) return { ...aus, halt: 'kein „Wieder starten“' };
+await k.click({ timeout: 20000 });
+aus.frage2 = await warte(async () => { const x = await blatt(); return x && !/wird gelesen/.test(x) ? x : null; }, 20000); await bild('start-frage');
+let t = Date.now(); await p.click('dialog.pfs-dialog [data-pfs-ja]', { timeout: 20000 });
+aus.nachStart = await warte(async () => { const x = await blatt(); return x && !/Ja, wieder starten|Wird umgestellt/.test(x) ? x : null; }, 25000); aus.sekStart = ((Date.now() - t) / 1000).toFixed(1);
+aus.dbNachStart = await db(); await bild('start-ergebnis');
+await p.evaluate(() => { const b = [...document.querySelectorAll('dialog.pfs-dialog button')].find((x) => /Schließen/.test(x.textContent)); if (b) b.click(); }); await p.waitForTimeout(800);
+aus.seite2 = await f.evaluate(() => [...document.querySelectorAll('[data-stopp="notation"]')].map((e) => e.textContent.trim().replace(/\s+/g, ' ')));
+aus.fehler = fehler; return aus;

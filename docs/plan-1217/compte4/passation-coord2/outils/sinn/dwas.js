@@ -1,0 +1,1 @@
+() => { const r = s => { const e = document.querySelector(s); if (!e) return s + ' –'; const q = e.getBoundingClientRect(); return s + ' ' + [q.left, q.top, q.right, q.bottom].map(Math.round).join(','); }; return ['#motoren', '#werte', '.farben,#legende,#farben', '#werkzeug', '#zband', '#flaeche', '#seite', 'header'].map(r).join(' | '); }

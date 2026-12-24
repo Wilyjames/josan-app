@@ -1,0 +1,4 @@
+import { sql } from './st-oeffnen.mjs';
+// Wie sieht ein genehmigter Abwesenheitsantrag im Staging aus ? Namen geschwärzt.
+const r = await sql(`select value from app_state where key='state:antraege'`); let v = r[0].value; const t = typeof v; if (typeof v === 'string') v = JSON.parse(v); const L = Array.isArray(v) ? v : Object.values(v); console.log(t, Array.isArray(v), L.length); const st = {}; for (const x of L) st[`${x.art || x.typ}/${x.status}`] = (st[`${x.art || x.typ}/${x.status}`] || 0) + 1; console.log(JSON.stringify(st)); const g = L.filter((x) => /genehm|bestät/i.test(x.status || '')).slice(-2); for (const x of g) console.log(JSON.stringify({ ...x, name: x.name ? 'NN' : '', von_name: undefined }).slice(0, 900));
+const a = await sql(`select table_name from information_schema.tables where table_schema='public' and table_name ~ 'abwesen|antrag|urlaub|krank'`); console.log(a.map((x) => x.table_name).join(', '));

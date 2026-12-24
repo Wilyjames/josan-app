@@ -1,0 +1,16 @@
+import {execFileSync} from 'node:child_process'; import fs from 'node:fs';
+const g=(...a)=>execFileSync('git',a,{encoding:'utf8',maxBuffer:1<<28});
+const F='src/modules/ma-design/__tests__/_ma1-1223-zeilen.js', M='src/modules/ma-design/MaHeute.jsx', C='bc23edd9bd7';
+const lade=async(t,n)=>{const p=`/tmp/_zeilen_${n}.mjs`; fs.writeFileSync(p,t); return (await import(p+'?'+Date.now())).MA1_HEUTE_PAARE;};
+const alt=await lade(g('show',`${C}^:${F}`),'alt'), neu=await lade(fs.readFileSync(F,'utf8'),'neu');
+const a=g('show',`${C}^:${M}`).split('\n'), b=g('show',`${C}:${M}`).split('\n');
+console.log('Zeilen',a.length,b.length); const ch=[]; for(let i=0;i<b.length;i++) if(a[i]!==b[i]) ch.push([b[i]+'\n',a[i]+'\n']);
+console.log('geänderte Zeilen',ch.length);
+const key=(p)=>JSON.stringify(p); const A=new Set(alt.map(key)), N=new Set(neu.map(key));
+const nurAlt=alt.filter(p=>!N.has(key(p))), nurNeu=neu.filter(p=>!A.has(key(p)));
+console.log('Paare alt',alt.length,'neu',neu.length,'nur alt',nurAlt.length,'nur neu',nurNeu.length);
+const an=(liste,t)=>liste.reduce((t,[n,v])=>{const x=t.split(n);return x.length===2?x.join(v):t;},t);
+const fertig=[...ch,...alt.filter(()=>true),...neu.filter(p=>!A.has(key(p))&&!nurNeu.includes(p))];
+for(const r of [C,`${C}^`,'HEAD']) console.log(r, 'gleich dem Elternstand:', an(fertig,g('show',`${r}:${M}`))===an(fertig,g('show',`${C}^:${M}`)));
+console.log('HEAD: neu allein == fertig:', an(neu,g('show',`HEAD:${M}`))===an(fertig,g('show',`HEAD:${M}`)));
+fs.writeFileSync('/tmp/paare.json',JSON.stringify({ch,nurAlt,nurNeu}));

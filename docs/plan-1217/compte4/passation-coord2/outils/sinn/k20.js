@@ -1,0 +1,26 @@
+const aus = {}; const db = async () => (await sql("select (select version from public.plan_wochen where tag = '21.12-27.12.26') as version, (select count(*) from public.notifications) as glocken, (select version from app_state where key = 'state:msgs') as mitteilungen, (select version from app_state where key = 'state:wa') as versand"))[0];
+aus.auf = await planspiel(); const f = F();
+const id = await warte(async () => f.evaluate(() => (FALL.find((x) => x.id.startsWith('zusage-fehlt')) || {}).id || null), 60000); if (!id) return { ...aus, halt: 'Fall nicht da' };
+const liste = async (weg) => {
+  await f.evaluate((i) => act('fallId:' + i), id); await p.waitForTimeout(600); await f.evaluate(() => act('modus:2'));
+  await warte(async () => f.evaluate(() => opts().length > 0), 40000); await p.waitForTimeout(800);
+  await f.evaluate((n) => act('opt:' + n), weg); await p.waitForTimeout(700); await f.evaluate(() => act('nehmen')); await p.waitForTimeout(900);
+  await f.evaluate(() => document.querySelector('[data-do="inapp"]').click());
+  return warte(async () => p.evaluate(() => { const d = [...document.querySelectorAll('dialog[open],[role=dialog]')].find((x) => /Das macht die App nach deinem Ja/.test(x.innerText)); if (!d) return null; const l = [...d.querySelectorAll('li, .psd-karte, [data-schritt]')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter((t) => /Betroffen:/.test(t)); return l.length ? l : null; }), 40000);
+};
+const zu = async () => { await p.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].find((x) => /^Abbrechen$/.test(x.innerText.trim())); if (b) b.click(); }); await p.waitForTimeout(900); await f.evaluate(() => { try { act('zu'); } catch (e) { /* */ } }); await p.waitForTimeout(400); };
+const lies = (l) => { const n = (t) => ((/Betroffen: (.*?)(?: Rückgängig| Nicht rückgängig| Weglassen|$)/.exec(t || '') || [])[1] || '').split(', ').map((x) => x.trim()).filter(Boolean); const ein = l.filter((t) => /^Person einplanen|^Ersatz/.test(t)), s = l.find((t) => /^Plan senden/.test(t)); return { schritte: l.length, neu: [...new Set(ein.map((t) => (/bereit (.*?) arbeitet/.exec(t) || [])[1]))], raus: [...new Set(ein.map((t) => (/arbeitet statt (.*?) am /.exec(t) || [])[1]))], senden: n(s), satz: s }; };
+const C = await liste(2); const c = lies(C); aus.wegC = { schritte: c.schritte, neu: c.neu.length, senden: c.senden.length, alleNeuenDrin: c.neu.every((x) => c.senden.includes(x)), rausDrin: c.raus.filter((x) => c.senden.includes(x)).length }; await bild('wegC-liste'); await zu();
+const A = await liste(0); const a = lies(A); aus.wegA = { schritte: a.schritte, neu: a.neu.length, senden: a.senden.length, alleNeuenDrin: a.neu.every((x) => a.senden.includes(x)), rausDrin: a.raus.filter((x) => a.senden.includes(x)).length, satz: a.satz }; await bild('wegA-liste');
+const namen = [...new Set([...a.neu, ...a.raus, ...a.senden])].filter(Boolean);
+const k = await sql("select m.name n, count(u.id) konten, count(u.id) filter (where u.email not like '%.invalid') echte from public.mitarbeiter m left join public.profiles p on p.mitarbeiter_id::text = m.id::text left join auth.users u on u.id::text = p.id::text where m.name in (" + namen.map((n) => "'" + n.replace(/'/g, "''") + "'").join(',') + ") group by 1"); aus.konten = k.map((x) => [Number(x.konten), Number(x.echte)]);
+if (!k.length || k.some((x) => Number(x.echte) > 0)) return { ...aus, halt: 'echtes Konto, kein Ja' };
+aus.vor = await db();
+await p.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].find((x) => /^Ja, diese/.test(x.innerText.trim())); b.click(); });
+aus.frage = await warte(async () => p.evaluate(() => { const d = [...document.querySelectorAll('div,dialog')].map((x) => (x.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => /Einsatzplan an alle Eingeplanten senden\?/.test(t) && /eingeplante Mitarbeiter/.test(t)).sort((x, y) => x.length - y.length)[0]; return d ? d.slice(0, 300) : null; }), 60000); await bild('wegA-sendefrage');
+aus.wegA_neuInFrage = a.neu.every((n) => (aus.frage || '').includes(n));
+await p.evaluate(() => { const b = [...document.querySelectorAll('button')].filter((x) => x.offsetParent && /^Abbrechen$/.test(x.innerText.trim())).pop(); if (b) b.click(); });
+await warte(async () => p.evaluate(() => [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].some((x) => /^Alles rückgängig$/.test(x.innerText.trim()))), 30000); await p.waitForTimeout(500);
+const t0 = Date.now(); aus.klick = await p.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button,[role=dialog] button')].find((x) => /^Alles rückgängig$/.test(x.innerText.trim())); if (!b) return false; b.click(); return true; });
+aus.zurueck = await warte(async () => p.evaluate(() => { const d = [...document.querySelectorAll('dialog[open],[role=dialog]')].map((x) => x.innerText.replace(/\s+/g, ' ')).find((t) => /zurückgenommen/.test(t)); return d ? (/(Alles ist zurückgenommen\.|Nur teilweise zurückgenommen[^.]*\.)/.exec(d) || [null])[0] : null; }), 60000); aus.sekZurueck = ((Date.now() - t0) / 1000).toFixed(1);
+aus.nach = await db(); await bild('wegA-zurueck'); aus.fehler = fehler; return aus;

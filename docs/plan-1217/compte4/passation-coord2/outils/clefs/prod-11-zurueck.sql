@@ -1,0 +1,1 @@
+update public.app_config set value = (((((((value - 'ln:kopf_alle_baustellen_1223') - 'ma:platz_1223') - 'ressourcen:platz_1223') - 'zwilling:rechte_geliehen_1223') - 'perf:geraete_versetzt_1223') - 'zwilling:kontingent_einmal_1223') - 'planspiel:neuer_auftrag_1223') where key='read_from';

@@ -1,0 +1,1 @@
+const l = []; for (const f of p.frames()) l.push([f.url().replace(/.*workers.dev/, '').slice(0, 60), await f.evaluate(() => [typeof FALL, window.FERTIG, document.visibilityState, innerWidth]).catch((e) => String(e.message).slice(0, 60))]); await bild('rahmen'); return l;

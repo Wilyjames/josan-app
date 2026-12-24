@@ -1,5 +1,9 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, écrans remis : `c4/ecrans-remis-buero-1224` @ 3f80f62895e
+Base : `c4/planungsassistent-oben-1224` @ e23292700f3. Aucune clé, aucune migration. Le détail : `prets/ECRANS-CSS-BUERO.md`. Remplace les fermetures des lots 26 et 27.
+**Tests** : 61 fichiers visés, puis les 6 rouges du fichier généré rejoués verts. Reste rouge : `ma-optionen-1219` (rouge aussi sur la base 27ec79023e6). Suite entière pas jouée.
+
 ## PRÊT, lot 26 (Zahlen-Cockpit et Baustellen-Postfach plus courts) : `c4/h98-listen-1224` @ e30e8ca0805
 Base : `c4/h98-naechste-1224` @ d50031850de. Aucune clé, aucune migration, aucun calcul touché.
 

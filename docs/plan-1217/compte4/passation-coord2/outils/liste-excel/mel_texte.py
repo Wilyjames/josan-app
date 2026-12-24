@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+# Les mises en ligne en production, depuis le 23.12. au soir. (Tag, Uhr, was, Version)
+MEL = [
+ ("23.12.2026", "18:55", "Grande version de l'autre compte : ville avec calendrier, neuf moteurs, visite guidée, messages clairs.", "ddf6e4d22f1"),
+ ("23.12.2026", "19:41", "Navigation remise comme avant.", "77d4d83ed4f"),
+ ("23.12.2026", "20:11", "Phrases claires dans le Verlauf : qui, pour qui, où, quand.", "ff84dade7e6"),
+ ("23.12.2026", "20:30", "Le jumeau range seul ce qui est vieux et dit pourquoi une chose attend. Sans Sperre, plus aucun blocage.", "3e990376b56"),
+ ("23.12.2026", "21:49", "Le Wochenplan garde les saisies pendant une panne. L'Ersatz apprend sa Schicht.", "24503a60c15"),
+ ("23.12.2026", "23:37", "Lage courte et claire. « Mein digitaler Zwilling » sans bandeau sombre. Le Wochenplan dit pourquoi une valeur est refusée.", "0b56871027a"),
+ ("23.12.2026", "23:55", "Phrases claires dans le Verlauf, Quality Manager. App du Mitarbeiter plus légère de 6 Mo.", "687d5d688d6"),
+ ("24.12.2026", "00:09", "La grande salutation, avec le ciel de l'heure.", "98ae6366d8c"),
+ ("24.12.2026", "00:24", "Plus de faux messages sur des Nachweise manquants. Paie plus rapide.", "9b2b70eddf5"),
+ ("24.12.2026", "00:40", "Ce qui est déjà lu s'affiche tout de suite. Les cartes des modules sont tout en bas.", "a969fa5e268"),
+ ("24.12.2026", "01:12", "Module « Mein digitaler Zwilling » à trois onglets. Zwilling-Steuerung refaite. Les deux nouveaux noms.", "3baab8ad268"),
+ ("24.12.2026", "01:31", "Dix cartes tout en bas et fermées. L'Ersatz trouve de vraies personnes. 28 clés allumées.", "ffbd151726d"),
+ ("24.12.2026", "02:37", "Les corrections de l'autre compte réunies avec le nouveau module.", "face9b3f74b"),
+ ("24.12.2026", "03:10", "Règles inventées enlevées. Bouton « Zurück » du téléphone. Démarrage plus rapide.", "b0fc4a154d0"),
+ ("24.12.2026", "03:32", "Un plan pas lu ne dit plus « Heute frei » au téléphone.", "0e1bf612559"),
+ ("24.12.2026", "03:52", "Ouvrir un écran ne ferme plus rien quand une lecture est tombée.", "c68eee04246"),
+ ("24.12.2026", "04:30", "Pages beaucoup plus courtes au téléphone. Wochenplan sans faux conflits. Plus de faux zéros.", "46493e3064f"),
+ ("24.12.2026", "04:59", "Le même nombre partout. Première ouverture plus rapide.", "140ac79f4ff"),
+ ("24.12.2026", "05:25", "Dokumente et Baustellen-Postfach courts au téléphone. Une Frist pour un client entier.", "8e8b22d0e34"),
+ ("24.12.2026", "05:58", "Longues listes courtes au téléphone. « LN fehlt » reste ouvert jusqu'à ce que ce soit réglé.", "5252a476ae6"),
+ ("24.12.2026", "06:57", "Les deux grandes versions de l'autre compte : la paie corrigée, la ville neuve, Josan qui répond à chaque profil. Dix clés.", "e693a0bb127"),
+ ("24.12.2026", "07:05", "La suite de l'autre compte : un seul bloc d'informations tout en bas, huit écrans plus courts au téléphone, quarante réponses de Josan, moins de demandes pendant une panne.", "73884fbbf7f"),
+]

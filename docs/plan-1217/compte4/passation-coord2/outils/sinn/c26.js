@@ -1,0 +1,1 @@
+return await F().evaluate(() => { const r = EINST.Z.r; const g = {}; for (const x of r) { const k = String(x[0]).split('.')[0]; g[k] = (g[k] || 0) + 1; } return { n: r.length, arten: g, beispiele: r.filter((x) => x[15] && x[11] != null && !/lohn/i.test(x[0])).slice(0, 200).filter((x, i) => i % 9 === 0).map((x) => [x[0], x[3], x[6], x[7], x[11], x[12], x[13], x[18]]) }; });

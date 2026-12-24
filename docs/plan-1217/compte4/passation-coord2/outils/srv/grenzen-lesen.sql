@@ -1,0 +1,1 @@
+select p.proname, (select string_agg(btrim(l), E'\n') from regexp_split_to_table(p.prosrc, E'\n') l where l ~ 'max_(aktionen|glocken)' ) as zeilen from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prosrc ~ 'max_(aktionen|glocken)' order by 1

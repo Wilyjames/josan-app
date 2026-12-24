@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/431028195639/scratchpad; cd $S/bus; source $S/prod/umgebung-pose.sh; time bash $S/bus/docs/plan-1217/outils/pose/pose.sh nach $S/wt-h94 'h99b: Kopf b57a84fab94 (18 749 Proben grün, 186 Ansichten), erfundene Regeln entfernt, „Zurück“ am Telefon, Baustellen-Karte ganz unten, schnellerer Start'

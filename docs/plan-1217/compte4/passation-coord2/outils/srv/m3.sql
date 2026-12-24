@@ -1,0 +1,3 @@
+select now() at time zone 'Europe/Berlin' as heure, s.queryid::text, s.calls, round(s.total_exec_time) as ms_total, left(regexp_replace(s.query, '\s+', ' ', 'g'), 60) as debut,
+       (regexp_match(s.query, 'json_to_record\([^)]*\) AS _?\(?([^)]{0,120})'))[1] as parametres, (regexp_match(s.query, '"?public"?\."?([a-z0-9_]+)"?\('))[1] as fonction
+  from extensions.pg_stat_statements s order by s.total_exec_time desc limit 120

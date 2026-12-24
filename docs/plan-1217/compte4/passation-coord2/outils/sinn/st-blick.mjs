@@ -1,0 +1,11 @@
+// st-blick.mjs <ziel> : ein Profil öffnet « Mein Zwilling » und das Planspiel auf Staging ; Bilder, Rahmen, Fehler (keine Namen in der Ausgabe)
+import fs from 'node:fs'; import { oeffne } from './st-oeffnen.mjs'; const [, , ZIEL, W = '1440', H = '900'] = process.argv; fs.mkdirSync(ZIEL, { recursive: true });
+const { b, c, p, fehler, ende } = await oeffne({ drole: process.env.DROLE || 'chefin', W: +W, H: +H, vor: undefined }); const kons = []; p.on('console', (m) => { if (m.type() === 'error' || /planspiel-fassung/.test(m.text())) kons.push(m.type() + ' ' + m.text().slice(0, 1400)) });
+const schlecht = {}; p.on('response', (r) => { if (r.status() >= 400) { const k = r.status() + ' ' + new URL(r.url()).pathname; schlecht[k] = (schlecht[k] || 0) + 1 } });
+const geh = (u) => p.evaluate((x) => { history.pushState({}, '', x); dispatchEvent(new PopStateEvent('popstate')) }, u);
+await p.waitForSelector('nav, [role=navigation]', { timeout: 90000 }).catch(() => console.log('kein nav')); await p.waitForTimeout(4000); await p.screenshot({ path: ZIEL + '/1-start.png' });
+await geh(process.env.WEG || '/mein_zwilling'); await p.waitForTimeout(6000); await p.screenshot({ path: ZIEL + '/2-zwilling.png' });
+console.log('Adresse', p.url().replace(/^https:\/\/[^/]+/, '')); console.log('Knöpfe', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('button,[role=tab],a')].map((x) => (x.textContent || '').trim()).filter((x) => /planspiel|zwilling|fassung/i.test(x)).slice(0, 12))));
+const q = process.env.KNOPF || 'Planspiel'; const ok = await p.evaluate((w) => { const x = [...document.querySelectorAll('[role=tab],button')].find((y) => (y.textContent || '').trim().startsWith(w)); if (x) { x.click(); return true } return false }, q); console.log('geklickt', ok);
+for (const s of [3, 9, 18]) { await p.waitForTimeout(s * 1000); await p.screenshot({ path: `${ZIEL}/3-nach-${s}.png` }); console.log('Rahmen', JSON.stringify(p.frames().map((f) => f.url().replace(/^https:\/\/[^/]+/, '').slice(0, 60)))); if (p.frames().some((f) => /\/planspiel-fassung\/stadt/.test(f.url())) && s > 3) break }
+console.log('Fehler', JSON.stringify(schlecht), 'Konsole', '\n' + kons.join('\n').slice(0, 7000), 'Seite', JSON.stringify(fehler).slice(0, 400)); await ende().catch(() => {}); process.exit(0);

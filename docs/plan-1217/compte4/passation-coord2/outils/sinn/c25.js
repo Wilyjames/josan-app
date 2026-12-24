@@ -1,0 +1,3 @@
+await p.locator('dialog.pfg-dialog button').filter({ hasText: /^Schließen$/ }).click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(600); const f = F();
+await f.evaluate(() => { try { zuF(); } catch { /* zu */ } act('modus:0'); }); await p.waitForTimeout(800);
+return await f.evaluate(() => { const aus = {}; try { aus.einst = Object.keys(DATEN.einst || {}).slice(0, 40); } catch (e) { aus.e1 = String(e); } try { aus.häuser = Object.keys(DATEN.def || {}); } catch (e) { aus.e2 = String(e); } try { aus.ein = typeof EIN === 'function' ? Object.keys(DATEN.def).map((h) => { try { const q = EIN(h); return [h, q && q.l ? q.l.length : null]; } catch { return [h, 'x']; } }) : null; } catch (e) { aus.e3 = String(e); } return aus; });

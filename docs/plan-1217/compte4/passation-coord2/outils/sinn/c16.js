@@ -1,0 +1,4 @@
+const f = F(); const k = (sel) => f.locator(sel).filter({ visible: true }).first(); await bild('noch-die-probe');
+const t0 = Date.now(); await k('[data-do="zu"]').click({ timeout: 5000 }); await p.waitForTimeout(500); await k('[data-do="modus:0"]').click({ timeout: 5000 }); await p.waitForTimeout(1500); await bild('stadt-mit-neuem-stand');
+const lies = () => f.evaluate(() => ({ faelle: FALL.map((x) => x.id.replace(/(-).*/, '$1…')), jetzt: new Date(ZUSATZ.kern.jetzt * 60000).toISOString(), band: ([...document.querySelectorAll('body *')].filter((e) => e.offsetParent && e.children.length < 6 && /Stand \d\d:\d\d/.test(e.innerText || '')).map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter((t) => t.length < 120)[0]), tafel: (document.querySelector('aside') || {}).innerText ? document.querySelector('aside').innerText.slice(0, 600) : null }));
+return { ms: Date.now() - t0, ...(await lies()) };

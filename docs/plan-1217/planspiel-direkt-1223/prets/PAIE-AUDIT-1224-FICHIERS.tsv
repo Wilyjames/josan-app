@@ -1,0 +1,479 @@
+fichier	lignes	relu	par	défaut (numéro du tableau, ou -)	à quoi il sert
+src/components/LohnAusgleichHinweis.jsx	40	oui	A6 24.12.	-	Bandeaux « déjà payé / Ausgleich » dans la sous-vue Lohn-Monat, lecture seule.
+src/components/lohnAusgleichSaetze.js	21	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/arbeitstage.js	193	oui	A6 24.12.	-	jours de travail datés de la personne
+src/lib/datevPersonalnr.js	147	oui	A6 24.12.	-	Numéro DATEV d'une personne, garde de saisie et Prüfliste.
+src/lib/export/datev.js	382	oui	A6 24.12.	-	Formats DATEV (date, montant, CSV) et passage des pièces en écritures.
+src/lib/export/datevBuchungsstapel.js	300	oui	A6 24.12.	-	Fichier EXTF 700 complet et son validateur.
+src/lib/feiertagListe.js	101	oui	A6 24.12.	-	édition de la liste des Feiertage
+src/lib/feiertageLand.js	162	oui	A6 24.12.	-	Feiertage par Land et Land du chantier
+src/lib/krankTagAntwort1224.js		oui	Z4 (lot Krank, pas en production)	-	ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu.
+src/lib/lohn.js	1510	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/lib/lohnEinstellungenWirkung.js	65	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnEntscheide1111.js	56	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/lib/lohnKontoProfile.js	30	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnMineurs.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnPauseDeklariert.js	97	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnRecht1223.js	6	oui	A6 24.12.	-	Qui a l'écran Lohn voit la chaîne (sauf Einsatzleitung, QM).
+src/lib/lohnSchalter1114.js	35	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnSchalter1117.js	16	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnSchalter1117b1.js	17	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnSchalter1117b1e.js	20	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnWocheSchaetzung.js	26	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnarten.js	78	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/lohnsaetze.js	1239	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/lib/pauseRegel.js	7	oui	A6 24.12.	-	La pause déduite des minutes brutes (30/45/60).
+src/lib/tutorial/kapitel/lohn.js	98	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/urlaubRegel.js	149	oui	A6 24.12.	-	règle réglable du droit annuel
+src/lib/vertragsWochen.js	106	oui	A6 24.12.	-	heures hebdomadaires du contrat et Soll
+src/lib/vorschau/lohn.js	45	oui	registre D-LOHN (16.-23.12.)	-	
+src/lib/woche.js	1338	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/abschluss/components/MonatsAbschluss.jsx	591	oui	A6 24.12.	-	Panneau de clôture et de réouverture du mois : points ouverts, photo, écart.
+src/modules/abschluss/dialogTexte.js	84	oui	A6 24.12.	-	Textes et petites gardes des dialogues de clôture (motif, double tap, mois du formulaire).
+src/modules/abschluss/index.js	15	oui	A6 24.12.	-	Ré-exports du module.
+src/modules/abschluss/lnDokumente1213.js	23	oui	A6 24.12.	-	Donne à la clôture les LN-documents depuis le cache.
+src/modules/abschluss/logic.js	641	oui	A6 24.12.	-	Points de clôture, photo du mois, écart, vermerk DATEV.
+src/modules/abschluss/monatUnlesbar.js	52	oui	A6 24.12.	-	Un mois dont l'état n'est pas lu se traite comme clos pour les gestes.
+src/modules/abschluss/monatVeraendertSchalter.js	48	oui	A6 24.12.	-	Réveille l'onglet Abschluss après une écriture.
+src/modules/abschluss/monatZuKlartext.js	49	oui	A6 24.12.	-	Dit le refus du mois clos avant de demander un motif.
+src/modules/abschluss/offen.js	50	oui	A6 24.12.	-	Liste nominative des points ouverts du mois.
+src/modules/abschluss/repository.js	495	oui	A6 24.12.	-	Fermer et rouvrir un mois, verrou fail-closed, cloches, livres.
+src/modules/abwesenheit/aenderung.js	99	oui	A6 24.12.	-	règle pure : raccourcir ou annuler un Urlaub accordé
+src/modules/abwesenheit/aenderungGlocke.js	51	oui	A6 24.12.	-	cloches de la demande d'Änderung et de son refus
+src/modules/abwesenheit/aenderungMaId.js	34	oui	A6 24.12.	-	garde par fiche (maId) de la demande d'Änderung
+src/modules/abwesenheit/aenderungSpur.js	12	oui	A6 24.12.	-	traces Verlauf de l'Änderung
+src/modules/abwesenheit/antragMaId.js	30	oui	A6 24.12.	-	pose le maId sur le dépôt du Mitarbeiter
+src/modules/abwesenheit/arbeitStattUrlaub.js	67	oui	A6 24.12.	-	liste les jours d'Urlaub qui cèdent au travail
+src/modules/abwesenheit/ausDurchfuehrung.js	61	oui	A6 24.12.	-	Krankmeldung ouverte puis retirée par la Durchführung
+src/modules/abwesenheit/components/AbwesenheitWaechter.jsx	85	oui	A6 24.12.	-	sentinelle des AU manquantes
+src/modules/abwesenheit/components/AbwesenheitenView.jsx	573	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx	37	oui	A6 24.12.	-	liens « Ersatz suchen » et bandeau du haut
+src/modules/abwesenheit/components/MaAntragAktionen.jsx	34	oui	A6 24.12.	-	motif, info et réponse sous la demande du MA
+src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx	70	oui	A6 24.12.	-	bouton de retrait de sa demande par le MA
+src/modules/abwesenheit/components/MaAuNachreichen.jsx	69	oui	A6 24.12.	-	dépôt tardif de l'AU par le MA
+src/modules/abwesenheit/components/MaUrlaubAenderung.jsx	72	oui	A6 24.12.	-	formulaire MA « Änderung beantragen »
+src/modules/abwesenheit/components/UrlaubAenderungen.jsx	84	oui	A6 24.12.	-	liste du bureau pour trancher les Änderungen
+src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx	41	oui	A6 24.12.	-	avertissement Urlaub sur jour travaillé
+src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx	17	oui	A6 24.12.	-	ligne « Rest vorher → nachher » sur la carte
+src/modules/abwesenheit/deckung.js	83	oui	A6 24.12.	-	une Schicht est-elle couverte par une absence accordée
+src/modules/abwesenheit/ersatzSchichten.js	32	oui	A6 24.12.	-	Schichten encore tenues par un absent
+src/modules/abwesenheit/krankDfSchalter.js	14	oui	A6 24.12.	-	lecteur de clé krank_df
+src/modules/abwesenheit/krankDfTexte.js	4	oui	A6 24.12.	-	texte de cloche non envoyée
+src/modules/abwesenheit/krankIst.js	87	oui	A6 24.12.	-	Ist en conflit avec une AU confirmée
+src/modules/abwesenheit/krankOffenHinweis.js	66	oui	A6 24.12.	-	marque « Krankmeldung offen » au plan
+src/modules/abwesenheit/logic.js	802	oui	A6 24.12.	-	listes, filtres, grille, CSV, relances AU, chevauchement, contrôle de dates
+src/modules/abwesenheit/luSchalter.js	37	oui	A6 24.12.	-	clés du couloir Urlaub
+src/modules/abwesenheit/maAntragListe.js	44	oui	A6 24.12.	-	motif et formulaire dans la liste du MA
+src/modules/abwesenheit/maAu.js	29	oui	A6 24.12.	-	quelle Krankmeldung attend son AU
+src/modules/abwesenheit/regeln.js	55	oui	A6 24.12.	-	règles partagées : AU, unbezahlt, en vigueur, motifs
+src/modules/abwesenheit/repository.js	484	oui	A6 24.12.	2.6	porte d'écriture de state:antraege
+src/modules/abwesenheit/resturlaub.js	43	oui	A6 24.12.	2.5	colonne Resturlaub des Abwesenheiten
+src/modules/abwesenheit/rueckzugGlocke.js	108	oui	A6 24.12.	-	cloches de retrait et de décision
+src/modules/abwesenheit/sucheQuellen.js	35	oui	A6 24.12.	-	sources de recherche des absences
+src/modules/abwesenheit/urlaubFeiertageQuelle.js	80	oui	A6 24.12.	-	source des Feiertage pour le décompte
+src/modules/abwesenheit/urlaubGenehmigung.js	130	oui	A6 24.12.	2.4, 2.8	aperçu et textes de l'accord d'un Urlaub
+src/modules/abwesenheit/useAbwesenheitsPruefer.js	27	oui	A6 24.12.	-	crochet du prédicat de couverture
+src/modules/abwesenheit/useBerlinTag.js	23	oui	A6 24.12.	-	jour de Berlin à l'écran
+src/modules/abwesenheit/useIstFuerUrlaub.js	23	oui	A6 24.12.	-	lecture de l'Ist pour les écrans Urlaub
+src/modules/abwesenheit/useUrlaubVorschau.js	46	oui	A6 24.12.	-	données de l'aperçu d'accord
+src/modules/abwesenheit/vorschussTag.js	22	oui	A6 24.12.	-	un Vorschuss ouvert par jour
+src/modules/abwesenheit/wirkung.js	350	oui	A6 24.12.	-	suites d'une absence : compte, cloches, messages
+src/modules/abwesenheit/zeitMeldungFolgeTor.js	39	oui	A6 24.12.	-	marque « erledigt » d'une Nachmeldung
+src/modules/abwesenheit/zeitraumZusatz.js	9	oui	A6 24.12.	-	période affichée une seule fois
+src/modules/abwesenheit/zurueckziehenMaId.js	38	oui	A6 24.12.	-	garde par fiche du retrait
+src/modules/antraege/logic.js	1172	oui	A6 24.12.	-	Statuts, échéance du 15, droits, Tausch, check-in.
+src/modules/antraege/lohnAuditFix1208.js	51	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/antraege/repository.js	1845	oui	A6 24.12.	3.1, 3.4	Écritures des Anträge, coupe et reprise d'un Vorschuss, check-ins.
+src/modules/antraege/vorschussNichtSelbst.js	53	oui	A6 24.12.	-	Personne ne décide son propre Vorschuss.
+src/modules/dateien/lohnexport.js	506	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/dokumentation/buecher/lohn.js	222	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/durchfuehrung/components/KrankAmTag.jsx		oui	Z4 (lot Krank, pas en production)	-	ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu.
+src/modules/durchfuehrung/krankTag1224.js		oui	Z4 (lot Krank, pas en production)	-	ABSENT de wt-lese ; seulement sur la branche c4/h98-krank-gearbeitet-1224. Non lu.
+src/modules/durchfuehrung/krankZurueck.js	39	oui	A6 24.12.	-	Cloche à la Verwaltung quand un constat « Krank » est corrigé.
+src/modules/fuhrpark/abzugTuer.js	133	oui	A6 24.12.	3.2, 3.3	Le Fuhrpark propose une retenue ou la retire.
+src/modules/fuhrpark/austrittRueckholung1223.js	76	oui	A6 24.12.	-	Voiture et clé à récupérer chez une personne partie.
+src/modules/fuhrpark/bussgeld.js	224	oui	A6 24.12.	-	Règles pures de l'amende : conducteur à l'heure, retenue proposable.
+src/modules/fuhrpark/lohnEntscheidung.js	49	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/fuhrpark/meineAbzuege.js	16	oui	A6 24.12.	-	Avis de retenue d'un MA, un par retenue.
+src/modules/kraftstoff/belegAblehnen.js	144	oui	A6 24.12.	4.10	Refus d'un Tankbeleg déposé : droit, motif, garde de paie, contre-écriture de la différence.
+src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx	295	oui	A6 24.12.	-	Écran Rückzahlungen : cas détectés, demander, solder, retenir sur la paie, fehlendes Geld, rouvrir.
+src/modules/kraftstoff/logic.js	2352	oui	A6 24.12.	4.4, 4.5	Règles pures : montants, soldes, détection des remboursements, OCR, rapports, demandes sur plusieurs jours.
+src/modules/kraftstoff/repository.js	4272	oui	A6 24.12.	4.1, 4.11, 4.2, 4.3, 4.6, 4.7, 4.8	Toutes les écritures de state:fuelreq : demandes, Belege, compte, Lohnabzug, Rückzahlung, Teilbelege.
+src/modules/kraftstoff/rueckzahlungAusnahme.js	220	oui	A6 24.12.	4.9	Exception du Tankmanager : ligne d'exception, témoins, retour à « offen ».
+src/modules/lohn/abrechnungGlocke.js	39	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abrechnungenGruppenSchalter.js	31	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abwesenheitHinweise.js	101	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abzugBearbeiter.js	20	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abzugFolgeMonat.js	45	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abzugGlocke.js	26	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/abzugSperre.js	67	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/abzugVerfuegbar.js	72	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/arbeitstageFeld.js	79	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/auditFix1208.js	32	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/aufstockungSpalte.js	25	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/ausgetretenePersonal.js	60	oui	A6 24.12.	-	Le dernier mois d'une personne partie : absences jusqu'à la sortie.
+src/modules/lohn/azk.js	188	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkAuszahlungMonat.js	261	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/azkAuszahlungRegel.js	234	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkEinstellungen.js	186	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkEinstellungenRegel.js	207	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkFolgemonat.js	106	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkJournalTag.js	19	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkMonatsentscheidRegel.js	165	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/azkVormonatGrund.js	120	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bestaetigtRichter.js	54	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/betragLive.jsx	22	oui	A6 24.12.	-	Dit dans la question ouverte que le montant a changé.
+src/modules/lohn/bruttoHinweis.js	19	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/buero.js	1543	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Diff lu, plus eintragenVieleRoh ; doute (c) sans effet.
+src/modules/lohn/bueroAusgleich.js	68	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroAussendienst.js	51	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroDatiert.js	71	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/bueroEinsaetze.js	27	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroExportVermerk.js	45	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroKalender.js	396	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/bueroNachweisEuro.js	49	oui	A6 24.12.	-	Le Nachweis Büro prend l'euro de la paie Büro.
+src/modules/lohn/bueroNachweisExcel.js	166	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/bueroNachweisPdf.js	112	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/bueroNetz.js	16	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroPersonal.js	489	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroPlausi.js	203	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/bueroUrlaubHalbtag.js	48	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/AbwesenheitHinweise.jsx	50	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/ArbeitstageKaesten.jsx	43	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/AzkAuszahlungFelder.jsx	88	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/AzkEinstellungen.jsx	188	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/AzkModusJeMa.jsx	62	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Diff lu ; doute (b) réglé.
+src/modules/lohn/components/AzkMonatsentscheid.jsx	118	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/BueroKalender.jsx	436	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/BueroPersonal.jsx	306	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/BueroTab.jsx	1045	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/DatevPnrFeld.jsx	38	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/DatevPnrUebernahme.jsx	108	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/EinsatzbereichFeld.jsx	82	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/FeiertageListe.jsx	77	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx	106	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/IstzeitFehltHinweis.jsx	61	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/KlaerungTab.jsx	599	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/KonditionenGueltigAb.jsx	363	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/LohnBereich.jsx	2848	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	6.4, 6.5	Diff lu ; en plus VerlaufTab et KonditionenTab : deux défauts (exports du Verlauf, règle dans un mois clos).
+src/modules/lohn/components/LohnBetragHinweis.jsx	25	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/LohnPostfach.jsx	35	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/LohnSperreBand.jsx	27	oui	A6 24.12.	-	Bandeau « lecture tombée » avec relecture.
+src/modules/lohn/components/LohnSperrenBaustelle.jsx	47	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/LohnUngeklaertSignal.jsx	34	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/LohnabzuegeTab.jsx	653	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/MonatRuhig1223.jsx	38	oui	A6 24.12.	-	Prépare le mois en étapes avant de montrer l'écran.
+src/modules/lohn/components/NachweisSammelPdf.jsx	44	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/NachweisTab.jsx	644	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	6.8	Diff lu ; texte faux sur le bouton Excel Büro (VMA) ; doute (g) vérifié.
+src/modules/lohn/components/PruefassistentPanel.jsx	386	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/RechnungsausgangImport.jsx	40	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/SammelFreigabeKnopf.jsx	63	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/SammelRuecknahmeKnopf.jsx	81	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/StundensatzMatrix.jsx	83	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/UrlaubKuerzungEntscheidung.jsx	57	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/VertragsWochenstunden.jsx	115	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/VmaAussendienstFeld.jsx	35	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/VwsZeileEingabe.jsx	60	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/ZuschlagRegelZusatz.jsx	88	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/ZuschlagSaetze.jsx	116	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/components/bueroPersonalSchirm.js	36	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/klaerungSchirm.js	35	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/monatGeteilt.js	24	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/nachweis/AussendienstKnopf.jsx	61	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/nachweis/schirmRegeln.js	74	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/nachweis/stammdatenSchreiben.js	4	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/sammelRueckfrage.jsx	35	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/zahlLesbar.js	7	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/components/zuschlagSaetzeSchirm.js	17	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/datevGrundlage.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/datevOhnePnr.js	61	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/datevPnrUebernahme.js	181	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/doppelzeile.js	89	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/einheit.js	212	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/einstellungen/LohnEinstellungen.jsx	161	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/einstellungen/katalog.js	117	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/einstellungen/regel.js	151	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/einstellungen/repository.js	66	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/export.js	100	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/exportGesagt.js	24	oui	A6 24.12.	-	Le message d'un export vide ou incomplet.
+src/modules/lohn/farben.js	50	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/feiertagAltEditor.js	21	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/feiertagImUrlaub.js	27	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/feiertagSchreiben.js	33	oui	A6 24.12.	-	Refuse un Feiertag qui touche un mois clos.
+src/modules/lohn/freigabeNetz.js	22	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/freigabeVorab.js	32	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/freigabeWartet.js	151	oui	A6 24.12.	-	Suit les Freigaben encore dans la file, leurs cloches et refus.
+src/modules/lohn/fuhrparkAbzug.js	126	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/grundlageAusgleich.js	55	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/grundlageFreigabe.js	43	oui	A6 24.12.	-	Dit qui n'est pas freigegeben avant l'export Grundlage.
+src/modules/lohn/grundlageTeile.js	37	oui	A6 24.12.	-	Nomme les parts du Brutto (Aufstockung, AZK, Ausgleich).
+src/modules/lohn/grundlohnVersionen.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/hooks.js	92	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/index.js	38	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/istGilt.js	106	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/kette1223/kette.js	180	oui	A6 24.12.	-	Les dix étapes du mois et leur état.
+src/modules/lohn/kette1223/lesen.js	115	oui	A6 24.12.	-	Lit les magasins et calcule le mois pour la chaîne.
+src/modules/lohn/kette1223/ohneBetraege.js	35	oui	A6 24.12.	-	Liste blanche sans montant pour les profils sans droit.
+src/modules/lohn/kette1223/vorbereiten.js	56	oui	A6 24.12.	-	Les ordres que le Zwilling prépare dans la paie (clé éteinte).
+src/modules/lohn/klaerung.js	820	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Diff lu ; doute (e) réglé.
+src/modules/lohn/klaerungMonatSchalter.js	21	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/klaerungNummer.js	57	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/kollisionText.js	24	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/konditionen.js	659	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/konditionenVorladen.js	36	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/krankAmAustritt.js	20	oui	A6 24.12.	-	Avertit si la personne est malade le jour de sa sortie.
+src/modules/lohn/lnAbgleichVergleich.js	174	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lnVersionenMarke.js	20	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/logic.js	2100	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	6.2	Lu en entier, diff compris ; le plancher de 8 h de la Statistik (mindestAusGeld) perd la décision du Lohn-Manager.
+src/modules/lohn/lohnAusgleich.js	178	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnBereichFiche.js	48	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGeteilt1223.js	20	oui	A6 24.12.	-	Places de cache partagées du mois.
+src/modules/lohn/lohnGruppeAbzuege.js	41	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGruppeKategorien.js	41	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGruppeMaId.js	245	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGruppeQuelle.js	17	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGruppeSonderfall.js	63	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnGruppeZeile.js	92	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnMonatQuelle.js	198	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/lohnMonatRezept.js	106	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnPostfach.js	91	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/lohnSegmentMerken.js	36	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnSperren1223.js	24	oui	A6 24.12.	-	Qui est bloqué par ses documents.
+src/modules/lohn/lohnSperrenBaustelle.js	46	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/lohnStand.js	21	oui	A6 24.12.	-	Heure de la dernière lecture complète.
+src/modules/lohn/lohnStandGeaendert.js	27	oui	A6 24.12.	-	Compare montants et Freigaben avant et après la question.
+src/modules/lohn/lohnUngeklaert.js	39	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/lohnabrechnungen.js	34	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/meineAbrechnungen.js	79	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/mindestGrund.js	60	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/minijobMindest.js	25	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/monatExportSpalten.js	43	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/monatListe.js	26	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/monatSchritte1223.js	28	oui	A6 24.12.	-	Le calcul du mois en étapes.
+src/modules/lohn/monatVorab1223.js	24	oui	A6 24.12.	-	Premier affichage sans AZK-Geld pendant la lecture.
+src/modules/lohn/monatWunsch1223.js	5	oui	A6 24.12.	-	Retient 30 s le mois demandé par un autre écran.
+src/modules/lohn/monatsende.js	77	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/monatsgrenze.js	36	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachtGestern.js	21	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweis.js	1373	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	6.1	Lu en entier, diff compris ; l'ÜZ du jour compte des Schichten non payées (l.278).
+src/modules/lohn/nachweisFestsatz.js	108	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweisFiche.js	47	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweisGrundzeile.js	31	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/nachweisPauseAbrechnung.js	19	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweisPdf.js	425	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweisQuellen.js	46	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/nachweisSammelPdf.js	20	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/nachweisVorlage.js	266	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/planTor.js	24	oui	A6 24.12.	-	Question quand une semaine antérieure manque.
+src/modules/lohn/pruefassistent.js	672	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/rechnungsausgangImport.js	45	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/rechte.js	92	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/repository.js	1143	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/sammelFrisch.js	30	oui	A6 24.12.	-	Retire du Sammel-PDF les Freigaben périmées.
+src/modules/lohn/sammelfreigabe.js	357	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Diff lu ; doute (a) réglé par la garde serveur.
+src/modules/lohn/satzUngelesen.js	14	oui	A6 24.12.	-	Distingue « sans taux » et « pas lu ».
+src/modules/lohn/sonderfall.js	146	oui	registre D-LOHN (16.-23.12.)	6.7	
+src/modules/lohn/sonderfallNamen.js	96	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stammdatenRueckleser.js	35	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stunden1224/faelle.js	94	oui	A6 24.12.	-	Les Schichten qui diffèrent du plan, en groupes.
+src/modules/lohn/stunden1224/setzen.js	54	oui	A6 24.12.	5.2	Décompte ou « vu » pour un groupe, une Schicht après l'autre.
+src/modules/lohn/stundenkontoGutschrift.js	175	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stundenlohnFeld.js	25	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stundenlohnTabelle.js	175	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stundensatz.js	125	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/stundenzettelRegel.js	410	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/tagBezahlt1224.js	44	oui	A6 24.12.	-	Les minutes payées des autres Schichten du jour.
+src/modules/lohn/uezEditorSperre.js	36	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/upStunden.js	19	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/urlaubKuerzung.js	90	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/urlaubKuerzungRepository.js	78	oui	registre D-LOHN (16.-23.12.)	6.6	
+src/modules/lohn/urlaubsentgelt.js	77	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/useAzkAuszahlung.js	73	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/useLohnAusgleich.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/verlaufJahrSumme.js	35	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/vertragAbDatum.js	72	oui	A6 24.12.	-	Date d'effet du contrat, Soll partagé (éteint).
+src/modules/lohn/vertragAbFrage.js	31	oui	A6 24.12.	-	Demande « gültig ab » et refuse un mois clos.
+src/modules/lohn/vertragVerlaufNachtrag.js	78	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/vertragsWochen.js	2	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/lohn/vormonatVergleich.js	14	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/zeilenDerPerson.js	15	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/lohn/zeilenLauf1223.js	41	oui	A6 24.12.	-	Cache des lignes pendant un calcul.
+src/modules/lohn/zuschlagSaetze.js	293	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/ma-profil/lohnNeuMarke.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/stammdaten/AustrittPlanBand.jsx	28	oui	A6 24.12.	-	Bande du Wochenplan : libérer les Schichten d'une personne partie.
+src/modules/stammdaten/austrittLohnGlocke.js	83	oui	A6 24.12.	3.5	Cloche au Lohn lors d'un départ.
+src/modules/stammdaten/austrittNachlesen1223.js	10	oui	A6 24.12.	-	Relit les absences après un départ.
+src/modules/stammdaten/austrittPlan1223.js	62	oui	A6 24.12.	-	Schichten encore tenues par une personne partie : cloche et geste.
+src/modules/statistik/components/DatevEinstellungen.jsx	77	oui	A6 24.12.	-	Réglages du Buchungsstapel.
+src/modules/statistik/components/DatevKonten.jsx	45	oui	A6 24.12.	-	Montre les écritures sans compte avant l'export.
+src/modules/statistik/components/LohnkostenAblage.jsx	95	oui	A6 24.12.	-	Dépôt de l'agrégat des coûts salariaux depuis le Lohn.
+src/modules/statistik/lohnPforte.js	53	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	6.3	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/statistik/lohnSichtbarkeit.js	22	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/statistik/lohnkosten.js	584	oui	registre D-LOHN (16.-23.12.) ; A6 24.12., changements relus	-	Changement relu avec le code autour ; aucun défaut trouvé.
+src/modules/tagesbericht/vertretungQuelle.js	210	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/unterkunft/kautionSchluessel.js	184	oui	A6 24.12.	3.6	Kaution, clés et protocoles sur le contrat de l'Unterkunft.
+src/modules/verlauf/lohnMaske.js	129	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx	75	oui	A6 24.12.	-	bouton Jahreswechsel pour tous
+src/modules/verwaltung/components/UrlaubVoraus.jsx	9	oui	A6 24.12.	-	puce « +n für Folgejahr »
+src/modules/verwaltung/urlaubAnspruch.js	52	oui	A6 24.12.	-	Anspruch à stocker et source affichée
+src/modules/verwaltung/urlaubAnteilig.js	166	oui	A6 24.12.	-	prorata d'entrée et de sortie
+src/modules/verwaltung/urlaubEinheit.js	205	oui	A6 24.12.	2.2	unité du compte (lun-ven ou personne), mesure et conversion
+src/modules/verwaltung/urlaubEinheitSchreiben.js	111	oui	A6 24.12.	-	porte d'écriture de la conversion d'unité
+src/modules/verwaltung/urlaubFreigabenLesen.js	63	oui	A6 24.12.	-	lecture sûre des Freigaben
+src/modules/verwaltung/urlaubHalbtag.js	27	oui	A6 24.12.	-	demi-journée au registre
+src/modules/verwaltung/urlaubJahresregeln.js	113	oui	A6 24.12.	-	règles du passage d'année (Dezember, volles Jahr, minus)
+src/modules/verwaltung/urlaubMaAnzeige.js	23	oui	A6 24.12.	-	compte tel que le MA le voit
+src/modules/verwaltung/urlaubMinimum.js	128	oui	A6 24.12.	2.9	avertissement sous le minimum légal
+src/modules/verwaltung/urlaubMonatZu.js	111	oui	A6 24.12.	-	gel d'affichage d'un mois clos
+src/modules/verwaltung/urlaubMonatZuApp.js	28	oui	A6 24.12.	-	branchement de la lecture du verrou de mois
+src/modules/verwaltung/urlaubNichtNegativ.js	33	oui	A6 24.12.	-	bornes de saisie non négatives
+src/modules/verwaltung/urlaubOp.js	81	oui	A6 24.12.	-	identité d'une opération du compte
+src/modules/verwaltung/urlaubSaisieFest.js	92	oui	A6 24.12.	2.1	Anspruch saisi, fiche vers compte, droit standard
+src/modules/verwaltung/urlaubVertragAm.js	21	oui	A6 24.12.	-	contrat de l'année du compte
+src/modules/verwaltung/urlaubVoraus1223.js	24	oui	A6 24.12.	-	jours déjà accordés pour l'an prochain
+src/modules/verwaltung/urlaubZahlZelle.js	16	oui	A6 24.12.	-	style de cellule
+src/modules/zeitbefund/abrechnung.js	807	oui	A6 24.12.	1.5	Règles pures du décompte du Lohn-Manager : motifs, minutes, proposition, écart, regards, Nachtrag.
+src/modules/zeitbefund/adapter.js	632	oui	A6 24.12.	1.1, 1.2, 1.7	Recompose le Zeitbefund depuis les anciens magasins et retrouve l'entrée du sidecar pour la paie.
+src/modules/zeitbefund/components/IstOhnePerson.jsx	113	oui	A6 24.12.	-	Fenêtre qui rattache les heures sans personne.
+src/modules/zeitbefund/components/MindestGrundFeld.jsx	27	oui	A6 24.12.	-	Champ du motif sous 8 h.
+src/modules/zeitbefund/components/Zeiterfassung.jsx	1778	oui	A6 24.12.	1.4, 1.6	L'écran Zeiterfassung et ses gestes.
+src/modules/zeitbefund/durchfuehrungErwartet.js	29	oui	A6 24.12.	-	Exige l'état vu avant un constat.
+src/modules/zeitbefund/einbindung.js	240	oui	A6 24.12.	-	Traduit une clé de case en ordre pour les portes.
+src/modules/zeitbefund/index.js	74	oui	A6 24.12.	-	Exports du module.
+src/modules/zeitbefund/istAbweichungGlocke.js	80	oui	A6 24.12.	-	Retire la cloche d'écart quand l'Ist est tranché.
+src/modules/zeitbefund/istDurchfuehrung.js	64	oui	A6 24.12.	-	Textes et règles du constat posé après l'Ist du Lohn.
+src/modules/zeitbefund/istMaId.js	138	oui	A6 24.12.	-	Quel maId porte une case d'Ist.
+src/modules/zeitbefund/istOhnePerson.js	108	oui	A6 24.12.	-	Liste et rattachement des heures sans personne.
+src/modules/zeitbefund/istSchritte.js	70	oui	A6 24.12.	-	Pose la Durchführung manquante après l'Ist libéré par le Lohn.
+src/modules/zeitbefund/leser.js	236	oui	A6 24.12.	-	Carte de lecture par Einsatz, utilisée par la paie.
+src/modules/zeitbefund/logic.js	474	oui	A6 24.12.	1.7	Objet Zeitbefund, identité, gardes et ce qui manque.
+src/modules/zeitbefund/maIstAnzeige.js	14	oui	A6 24.12.	-	Un libellé.
+src/modules/zeitbefund/maIstHinweis.js	67	oui	A6 24.12.	-	Phrases tolérance et pauses pour le Mitarbeiter.
+src/modules/zeitbefund/maLohnSicht.js	171	oui	A6 24.12.	-	Marques et cloches au Mitarbeiter après correction.
+src/modules/zeitbefund/maRecht.js	90	oui	A6 24.12.	-	Quelles cases un Mitarbeiter ou Sakra peut écrire.
+src/modules/zeitbefund/maStundenZeitraum.js	84	oui	A6 24.12.	-	Schichten finies et période fixe de l'écran Stunden.
+src/modules/zeitbefund/maTagesBoden.js	29	oui	A6 24.12.	-	Complément 8 h affiché au Mitarbeiter.
+src/modules/zeitbefund/namenUmhaengen.js	69	oui	A6 24.12.	-	Recopie les Zeitbefunde lors d'un renommage (démo).
+src/modules/zeitbefund/qualifiziertGlocke.js	47	oui	A6 24.12.	-	Retire la cloche d'absence une fois qualifiée.
+src/modules/zeitbefund/repository.js	1567	oui	A6 24.12.	1.3, 1.4	Toutes les portes d'écriture : présence, Ist, absence, constat, correction, décompte, Nachtrag.
+src/modules/zeitbefund/sakraRolleKnoepfe.js	42	oui	A6 24.12.	-	Boutons masqués au Sakra.
+src/modules/zeitbefund/schichtFahrtNachtrag.js	10	oui	A6 24.12.	-	Lecture d'un interrupteur.
+src/modules/zeitbefund/spaeteKorrektur.js	57	oui	A6 24.12.	-	Demande le motif sur un mois clos.
+src/modules/zeitbefund/spiegel.js	60	oui	A6 24.12.	-	Heures retenues, vues par le Mitarbeiter.
+src/modules/zeitbefund/zbMaId.js	50	oui	A6 24.12.	-	Pose le maId manquant sur une entrée du sidecar.
+src/modules/zeitbefund/zeTeamDesktop.js	16	oui	A6 24.12.	-	Mise en page desktop sous clé.
+src/modules/zeitbefund/zeitLage.js	61	oui	A6 24.12.	-	Résumé des causes à régler en tête d'écran.
+src/modules/zeitbefund/zeitTag.js	83	oui	A6 24.12.	-	Jour vécu d'un Ist et formats de date.
+src/modules/zeitbefund/zeiterfassung.js	770	oui	A6 24.12.	1.8	Lignes, filtres, gestes de masse, clôture et exports de l'écran.
+src/modules/zeitbefund/zf06Leser.js	30	oui	A6 24.12.	-	Lecture du miroir ist_zeiten et journal.
+src/modules/zeitbefund/zf06Spiegel.js	116	oui	A6 24.12.	-	Détecte une case sans ligne miroir.
+src/modules/zeitbefund/zfMineurs.js	16	oui	A6 24.12.	-	Lecture d'un interrupteur.
+src/modules/zwillingMa/lohnEigen.js	59	oui	A6 24.12.	5.4	Ce que le Mitarbeiter lit sur ses heures et son Abrechnung.
+src/modules/zwillingNeu/ablaeufe/LohnMonat.jsx	117	oui	A6 24.12.	-	La feuille du mois de paie du jumeau.
+src/modules/zwillingNeu/ablaeufe/LohnStunden.jsx	114	oui	A6 24.12.	-	Écran du décompte par groupe et du « vu ».
+src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js	42	oui	A6 24.12.	-	Ordres de paie préparés, Ja ou Nein (clé éteinte).
+src/modules/zwillingNeu/ablaeufe/lohnMonat.css	12	oui	A6 24.12.	-	Style de la feuille.
+src/modules/zwillingNeu/ablaeufe/lohnSchalter.js	7	oui	A6 24.12.	-	La clé de la chaîne.
+src/modules/zwillingNeu/ablaeufe/lohnSicht.js	60	oui	A6 24.12.	-	Garde le mois cinq minutes et relit au changement.
+src/modules/zwillingNeu/ablaeufe/lohnStufen.js	38	oui	A6 24.12.	-	Règle les Stufen des Abläufe de paie (clé éteinte).
+src/modules/zwillingNeu/ablaeufe/lohnStunden.css	20	oui	A6 24.12.	-	Style du décompte par groupe.
+src/modules/zwillingNeu/entscheidung/lohn/LohnEntscheidungen.jsx	46	oui	A6 24.12.	-	Montre les décisions de la paie.
+src/modules/zwillingNeu/entscheidung/lohn/LohnTeil.jsx	20	oui	A6 24.12.	-	Lit et relit les décisions.
+src/modules/zwillingNeu/entscheidung/lohn/ausKette.js	50	oui	A6 24.12.	-	Transforme les étapes en décisions.
+src/modules/zwillingNeu/entscheidung/lohn/faelle.js	136	oui	A6 24.12.	-	Texte de chaque décision du mois.
+src/modules/zwillingNeu/entscheidung/lohn/quelle.js	45	oui	A6 24.12.	5.3	Assemble chaîne et détail, dont les Vorschüsse.
+src/modules/zwillingNeu/entscheidung/lohnPerson.js	17	oui	A6 24.12.	-	Ouvre la personne dans Stundenlöhne.
+src/modules/zwillingRegler/verhalten/jahreslohn1223.js	6	oui	A6 24.12.	-	Lit une clé du Controlling.
+src/modules/zwillingZustand/lohnPruefung.js	37	oui	registre D-LOHN (16.-23.12.)	-	
+src/modules/zwillingZustand/lohnStand1223.js	43	oui	A6 24.12.	-	Nombre de points bloquants dit hors de l'écran.
+supabase/migrations/20260813120000_app_state_lohn_rollen.sql	123	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260827140000_anon_execute_widerrufen.sql	202	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260828070000_n370_lohnsaetze_geburt.sql	65	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260828120000_n370_lohnsaetze_geste4_blob_raeumen.sql	94	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql	106	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql	1474	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260924070000_lohnklaerung_antwort_der_einsatzleitung.sql	314	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20260924100000_jeder_sieht_seine_eigene_lohnabrechnung.sql	115	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261008100000_w477_fuenf_reprisen_folgen_dem_depot.sql	1276	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261010150000_w532_lohnsaetze.sql	199	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261021225500_cpu_2110_kein_40001_mehr.sql	167	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261026230800_kvs_zeitbefunde.sql	154	oui	A6 24.12.	-	Miroir de state:zeitbefunde en table (droit de lecture refait par 20261027040400).
+supabase/migrations/20261026231200_kvs_lohnsaetze.sql	157	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261027011100_kvs_lohn.sql	372	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261027011200_kvs_lohnkosten.sql	94	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261027040600_verlauf_betraege_lohn_saetze.sql	129	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261027040785_vorschuss_entscheiden_recht.sql	77	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261029165200_r34_kaskade_lohnmonat_serverseitig.sql	197	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261029165400_r34_kaskade_vorschau_name_glocke.sql	295	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261029190000_r35_kvs_monatsabschluss.sql	156	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031070000_ext_e_lohnsaetze_form.sql	153	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031091000_ext_f1_monatsabschluss_lesen.sql	152	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031098000_ext_f2_lohn_buero_form.sql	405	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031099700_lohn_zuschlaege_bearbeiten_recht.sql	101	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031163310_u3_lohnsaetze_zeile_anmelden.sql	37	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031173310_u3_lohnsaetze_saetze_und_zeile.sql	65	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031540000_d9_zeilentabelle_ohne_spiegel.sql	188	oui	A6 24.12.	-	Table et miroirs des sept clés restantes.
+supabase/migrations/20261031560100_r3637_u3l_kvs_lohnsaetze_geaendert_von.sql	109	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261031560110_r3637_u3l_lohnsaetze_zeile_sperrfolge.sql	66	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261103160300_lohnsaetze_spiegel_angleichen.sql	63	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261103176000_perf_app_state_ausloeser_when.sql	256	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261107152600_lohndroits_d2_monatsabschluesse_daten.sql	72	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261107152700_lohndroits_d3_kraftstoff_konto.sql	127	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261107152800_lohndroits_d45_vorschuss_genehmigt.sql	105	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261107152900_lohndroits_d6_lohnabzug_monat_sperre.sql	125	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261110121000_paie_lohn_klaerung_nummer.sql	109	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111109100_geld_sicht_schalter.sql	234	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql	74	oui	A6 24.12.	-	Part Mitarbeiter des Zeitbefunde (refaite par 20261118150000 et 150300).
+supabase/migrations/20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql	118	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql	102	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql	133	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429100_s2_vorschuss_nicht_selbst.sql	177	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429430_m2_lohnabzug_folgemonat_buchen.sql	136	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429810_m2_lohn_monat_nachweis_garde_schalter.sql	118	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429820_m2_lohn_monat_azk_buero_sonderfall_garde_schalter.sql	215	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429940_vorschuss_abzug_monat_garde.sql	183	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql	214	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261111429943_abschluss_journal_nur_anfuegen.sql	64	oui	A6 24.12.	-	Journaux de clôture en ajout seul (clé allumée).
+supabase/migrations/20261111429944_lohnmonat_geschlossen_schluessel_zuerst.sql	99	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261112431130_m2_t14_plan_monat_zu_server.sql	481	oui	A6 24.12.	-	Le plan d'un mois clos est fermé au serveur (clé allumée).
+supabase/migrations/20261112431350_m2_verlauf_lohn_verdeckt.sql	203	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261112431400_m2_lohn_abrechnung_nur_lohn_schalter.sql	151	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261112431410_verlauf_lohn_maske_anwenden_crlf.sql	89	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261113432280_a2_buero_alter_monat_sperre.sql	96	oui	A6 24.12.	-	Le verrou Büro juge aussi l'ancien mois.
+supabase/migrations/20261113432320_t06_urlaub_aenderung_garde.sql	243	oui	A6 24.12.	-	Le Mitarbeiter demande le changement d'un Urlaub accordé.
+supabase/migrations/20261113432850_a2m_reprise_mineurs.sql	1143	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261113432990_e7_w1d1_buero_ueberlappung_server.sql	124	oui	A6 24.12.	-	Refuse deux heures de bureau qui se recouvrent.
+supabase/migrations/20261113433100_d8_buero_tag_schicht_zeilen.sql	83	oui	A6 24.12.	-	Un jour Büro d'absence n'est pas doublé par une Schicht.
+supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql	94	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261113433305_p26_kvs_azkeinstellungen.sql	62	oui	A6 24.12.	-	Miroir des réglages AZK.
+supabase/migrations/20261113433310_b5_urlaubkuerzung_entscheidung.sql	144	oui	A6 24.12.	-	Droit et garde de la décision Urlaubkürzung.
+supabase/migrations/20261113433315_p49_lohneinstellungen.sql	212	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql	208	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118140500_lohn_monat_zuweisung_garde_induit.sql	58	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118150000_lohn_sakra_zeitbefunde_server.sql	156	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118150100_lohn_sakra_zeitbefunde_tempo.sql	111	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118150200_lohn_sakra_zb_korrektur.sql	76	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118150300_lohn_sakra_zb_ma_id.sql	193	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118150400_lohn_zb_fremd_schreiben.sql	127	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql	178	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261119100100_p60b_buero_ma_eigene_tage.sql	90	oui	A6 24.12.	-	Le Mitarbeiter lit ses jours de bureau confirmés.
+supabase/migrations/20261119120000_zb_team_nur_sakra.sql	68	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261119130000_zb_team_nur_sakra_schalter.sql	69	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261125210000_tagesbericht_vorrat.sql	564	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261128250000_lohn_umbenennen_mois_clos_empreinte.sql	122	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261128420000_urlaub_hausfeiertage_lesen.sql	65	oui	A6 24.12.	-	Rend les Feiertage réglés à qui accorde un congé.
+supabase/migrations/20261130140000_papierkorb_zeitbefund_monat_zu.sql	118	oui	A6 24.12.	-	La corbeille ne rend pas un Zeitbefund dans un mois clos.
+supabase/migrations/20261202000520_netz_echt_alles.sql	980	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261202000530_netz_echt_alles_woerter.sql	112	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261204200300_netz_paie_schritt.sql	329	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261204200500_netz_verteilung.sql	690	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261206120500_netz_profil_empfang.sql	1254	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261207070500_netz_profil_teile.sql	1483	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261208000500_netz_teile_lohn_darf_audit.sql	60	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261208013200_fuhrpark_abzug_entscheid_status.sql	76	oui	A6 24.12.	-	Le Fuhrpark lit le statut de sa retenue, sans montant.
+supabase/migrations/20261213630900_zwilling_messung_vorschuss.sql	34	oui	registre D-LOHN (16.-23.12.)	-	
+supabase/migrations/20261217200400_fix_eine_abwesenheit.sql	179	oui	A6 24.12.	-	Une seule règle d'absence du bureau (buero_abwesend_am refaite par 20261222125300).
+supabase/migrations/20261223147000_abwesenheit_abgleich_server_1223.sql	257	oui	A6 24.12.	-	Abgleich absence et Schicht confirmée au serveur (ticken refaite par 147200).
+supabase/migrations/20261223147200_abwesenheit_abgleich_sammelglocke_1223.sql	137	oui	A6 24.12.	-	Même Abgleich avec une cloche groupée.
+supabase/migrations/20261223460000_lohn_feiertag_namen_1223.sql	31	oui	A6 24.12.	-	Le Lohn peut écrire le nom d'un Feiertag.
+supabase/migrations/20261223638000_dossier_lohn_einmal_1223.sql	67	oui	A6 24.12.	-	Cache du jugement « étape Lohn » pendant une lecture.

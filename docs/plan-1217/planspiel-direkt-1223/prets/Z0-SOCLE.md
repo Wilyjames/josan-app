@@ -322,3 +322,5 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Migration 20261224000400 CHANGÉE en place : elle n'était posée nulle part. Poser cette version, pas celle de bd5161337a4. Même inverse, toujours pas de nettoyage.
 - Reste : une chaîne ouverte avant ce lot avec un nom anodin garde ce nom à la lecture ; la garde du serveur la corrige au premier enregistrement des Ketten.
 - Tests : 1 066 + 2 626 verts, 0 rouge, retour de la migration compris. Pas essayé dans le navigateur.
+
+- **07:55, remplace la ligne « migration changée en place » ci-dessus** : 20261224000400 est rendue comme elle est posée. Mes changements sont dans 20261224003100 (+ inverse). Branche réunie avec b57acb64781 : 7dddbe4a723. 800 essais verts. Le job `ketten-medizin-kopie-weg` est posé : le passer de SERVER_JOBS_NOCH_NICHT à SERVER_JOBS reste à faire.

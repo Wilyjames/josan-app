@@ -1,0 +1,7 @@
+// texte.mjs <kopie> <daten.json> : je Fall die Angaben, aus denen die erste Seite spricht ; Namen von Menschen ersetzt
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const [, , KOPIE, DAT] = process.argv; process.env.PS_DIREKT = KOPIE + '/oeff'; process.env.PS_APP_DATEN = DAT; const { oeffne } = await import(KOPIE + '/abnahme/lib.mjs');
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1440, height: 900 } }), p0 = await c.newPage(); const p = await oeffne(p0, ''); await p.waitForTimeout(500);
+const r = await p.evaluate(() => { const namen = new Set(); for (const m of MA) for (const w of String(m.n).split(/\s+/)) if (w.length > 2) namen.add(w); const nl = [...namen].sort((a, b) => b.length - a.length).map((w) => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi')); const M = (t) => { t = String(t); for (const x of nl) t = t.replace(x, 'P'); return t; };
+  return FALL.map((f) => M(JSON.stringify({ id: f.id, n: f.n, ti: f.f.ti, x: f.f.x, u: f.f.u, karte: f.karte, st: f.st, stt: f.f.stt, bis: f.bis, wer: f.wer, seit: f.f.seit, z: f.z, sig: f.f.sig, b: f.f.b, fo: f.f.fo.slice(0, 3).map((q) => [q[0], q[1], q[2], q[3]]), er: f.f.er ? [f.f.er.g, f.f.er.m] : null, opt: f.f.opt.slice(0, 2).map((o) => [o.n, o.t, o.std, o.si]), bed: f.f.bed.map((q) => q.join('|')).join(' ; '), s: f.s.map((s) => s.art + ':' + s.z + ':' + s.l).slice(0, 9) }))); });
+console.log(r.join('\n')); await b.close(); process.exit(0)

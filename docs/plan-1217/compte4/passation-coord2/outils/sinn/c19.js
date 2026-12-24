@@ -1,0 +1,1 @@
+await bild('wo'); return { url: p.url().replace(/#.*/, ''), rahmen: p.frames().map((f) => f.url().slice(0, 100)), titel: await p.title(), text: (await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 500))), fehler: fehler.slice(-4) };

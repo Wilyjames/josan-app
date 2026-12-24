@@ -1,0 +1,3 @@
+const f = F(); await f.evaluate(() => act('zu')); await p.waitForTimeout(700); const o = await f.evaluate(() => [document.getElementById('fenster').open, S.einst, typeof EINST !== 'undefined' ? EINST.st.offen + '/' + EINST.st.tab : null]);
+if (!/^r54/.test(o[2])) { await f.evaluate(() => act('eAuf:r54')); await p.waitForTimeout(900); }
+await bild('einst-offen'); return { o, l: await f.evaluate(() => [...document.querySelectorAll('[data-do]')].filter((e) => e.offsetParent && /r54/.test(e.dataset.do)).map((e) => e.dataset.do + ' · ' + (e.getAttribute('aria-label') || e.innerText).replace(/\s+/g, ' ').trim().slice(0, 200))), offen: await f.evaluate(() => EINST.st.offen) };

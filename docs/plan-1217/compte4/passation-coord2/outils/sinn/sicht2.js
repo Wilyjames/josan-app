@@ -1,0 +1,1 @@
+async () => { const w = ms => new Promise(r => setTimeout(r, ms)); RECHTP.setze({ lesen: true, simulieren: true, einstellen: true, tief: false }); profil('el'); for (let i = 0; i < 300 && !MOTV.fertig; i++) await w(100); act('einst:einsatzleitung'); await w(900); return S.profil; }

@@ -1,0 +1,1 @@
+async () => { const w = n => new Promise(r => setTimeout(r, n)); S.spielt = false; act('modus:1'); await w(500); act('woche:0'); await w(1200); const m = document.getElementById('meldung'); return JSON.stringify([WOCHE.an(), m.getClientRects().length, document.getElementById('rahmen').className]); }

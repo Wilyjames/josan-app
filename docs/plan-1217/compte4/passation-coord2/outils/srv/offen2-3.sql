@@ -1,0 +1,2 @@
+select regexp_replace(n.quelle_id, '^antrag:.*?((:(lohn|gf|p:[^:]+))?(:sv2:[^:]+)?)$', 'antrag:…\1') as form, count(*) from public.notifications n
+ where n.an = 'dispo:chefin' and n.typ = 'antrag_neu' and n.bestaetigt_am is null and n.zurueckgezogen_am is null group by 1 order by 2 desc

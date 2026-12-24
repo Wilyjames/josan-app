@@ -1,0 +1,5 @@
+const da = await warte(async () => p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); return !!d && d.querySelectorAll('[data-hand-pas]').length > 0 && !/Der Stand wird gelesen/.test(d.innerText); }), 60000);
+await p.waitForTimeout(700); await bild('liste-gelesen');
+const x = await p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); if (!d) return null; const t = d.innerText; const i = t.indexOf('Das macht die App'); return { text: t.slice(i, i + 2600), pas: [...d.querySelectorAll('[data-hand-pas]')].map((q) => ({ ...q.dataset })), knoepfe: [...d.querySelectorAll('button')].map((b) => [b.innerText.replace(/\s+/g, ' ').trim(), b.disabled ? 'zu' : 'offen', Object.keys(b.dataset).join(',')]) }; });
+await p.evaluate(() => { const d = document.querySelector('dialog.pfg-dialog'); const e = d.querySelector('[data-hand-pas]'); if (e) e.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(400); await bild('liste-schritte');
+return { da, x, neu: schreiben.map((q) => q.was), fehler: antworten.slice(-6) };

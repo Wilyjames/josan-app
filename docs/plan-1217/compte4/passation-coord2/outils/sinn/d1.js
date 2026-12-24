@@ -1,0 +1,2 @@
+const da = await planspiel(); const t1 = uhr(); await bild('stadt'); const x = await warte(async () => F() && F().evaluate(() => { const l = FALL.map((x) => x.id.replace(/(-).*/, '$1…')); return l.length ? l : false; }), 120000); await bild('faelle');
+return { da, t1, t2: uhr(), x, marken: await F().evaluate(() => ['geste', 'einstellen', 'stopp'].map((k) => k + '=' + sessionStorage.getItem('josan-planspiel-' + k + '-an'))) };

@@ -1,0 +1,10 @@
+// st-verlauf.mjs <ziel> [w] [h] : Planspiel, Reiter Verlauf (Testkonto, Staging)
+import fs from 'node:fs'; import { oeffne } from './st-oeffnen2.mjs'
+const [, , ZIEL, W = '1440', H = '900'] = process.argv; fs.mkdirSync(ZIEL, { recursive: true })
+const { p, ende } = await oeffne({ drole: process.env.DROLE || 'chefin', W: +W, H: +H, vor: undefined })
+await p.waitForSelector('nav, [role=navigation]', { timeout: 90000 }).catch(() => {}); await p.waitForTimeout(3000)
+await p.evaluate(() => { history.pushState({}, '', '/mein_zwilling'); dispatchEvent(new PopStateEvent('popstate')) }); await p.waitForTimeout(5000)
+await p.evaluate(() => { const x = [...document.querySelectorAll('[role=tab],button')].find((y) => (y.textContent || '').trim().startsWith('Planspiel')); x && x.click() })
+const t0 = Date.now(); let f = null; while (Date.now() - t0 < 60000) { await p.waitForTimeout(700); f = p.frames().find((x) => /planspiel-fassung\/stadt/.test(x.url())); if (!f) continue; const t = await f.evaluate(() => document.body.innerText || '').catch(() => ''); if (t.length > 200 && !/wird gelesen/i.test(t)) break }
+for (const w of (process.env.KLICKS || 'Verlauf').split('|')) { const ok = await f.evaluate((w) => { const x = [...document.querySelectorAll('button,[role=tab]')].find((y) => (y.textContent || '').trim().startsWith(w) && y.getClientRects().length); if (x) x.click(); return !!x }, w); console.log(w, ok); await p.waitForTimeout(2600) }
+await p.screenshot({ path: ZIEL + '/verlauf-' + W + '.png' }); const kal = await f.evaluate(() => { const l = [...document.querySelectorAll('button')].filter((x) => x.getClientRects().length && /kalender/i.test((x.getAttribute('aria-label') || '') + ' ' + (x.title || '') + ' ' + x.className + ' ' + (x.id || ''))); if (l[0]) l[0].click(); return l.map((x) => (x.getAttribute('aria-label') || '') + '|' + x.className + '|' + x.id) }); console.log('Kalender', JSON.stringify(kal)); await p.waitForTimeout(1500); await p.screenshot({ path: ZIEL + '/kalender-' + W + '.png' }); console.log(((Date.now() - t0) / 1000).toFixed(1)); await ende().catch(() => {}); process.exit(0)
