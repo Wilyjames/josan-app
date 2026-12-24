@@ -57,10 +57,17 @@ export function sacheVon(a) {
   return o && !txt(a.text).includes(o) ? o : "";
 }
 
+/** « Jetzt lösen » ne donne que l'écran. La ligne touchée porte sa règle (`data-regel`) : le premier cas de cette règle qui mène à cet écran est celui que la ligne nomme. null : la porte d'avant. */
+export function fallAusZeile(z, faelle, ereignis = globalThis.window && globalThis.window.event) {
+  const el = ereignis && ereignis.target && ereignis.target.closest ? ereignis.target.closest("[data-regel]") : null, regel = el && el.getAttribute("data-regel"); if (!regel || !z || !z.view) return null;
+  return (Array.isArray(faelle) ? faelle : []).find((a) => a && txt(a.regel) === regel && a.aktion && a.aktion.view === z.view && (a.aktion.anker || null) === (z.anker || null)) || null;
+}
+
 /** La porte de la Lage, pour toutes ses lignes : `fall` nomme le cas ; sans `fall`, ou l'interrupteur éteint, la porte d'avant, à l'identique. */
-export function fallTuer(onGehZu, drole, heute = null) {
+export function fallTuer(onGehZu, drole, heute = null, faelle = null) {
   if (!onGehZu) return onGehZu;
   return (z) => {
+    if (z && !z.fall && faelle) { const f = fallAusZeile(z, faelle()); if (f) z = { ...z, fall: f }; }
     if (!z || !z.fall) return onGehZu(z);
     const { fall, ...rest } = z;
     if (!zwillingEinsAn() || !fall.aktion || !fall.aktion.view) return onGehZu(rest);

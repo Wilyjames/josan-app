@@ -117,7 +117,7 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null && autonomieKlickMelden()) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
-    if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null, ...(i === 0 && a.erste ? { fall: a.erste } : {}) });
+    if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
   const bedOffen = bed.filter((b) => b.faelle > 0);
