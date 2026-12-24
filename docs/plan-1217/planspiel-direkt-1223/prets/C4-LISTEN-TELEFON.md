@@ -1,5 +1,5 @@
 # C4 · Téléphone : Qualitäts-Cockpit, dates, pages trop longues (24.12.)
-Branche `c4/h98-listen-telefon-1224` @ 48646db2c4a, contient `c4/h98-naechste-1224` @ 99464d27f90 et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
+Branche `c4/h98-listen-telefon-1224` @ 5ccaf103d89, contient `c4/h98-naechste-1224` @ 99464d27f90 et `c4/h98-listen-1224` @ e30e8ca0805. Aucune clé, aucune migration, aucun droit, aucune donnée changée. Entête, menu et barre du bas : rien.
 
 **Texte coupé (360, 414 ; clair et sombre au 360)** : 0 au Qualitäts-Cockpit (38 au banc avant). Un titre ou un lieu trop long prend la ligne suivante. Même règle pour les autres listes « une ligne par chose » du Zwilling et pour les cartes fermées tout en bas.
 À savoir : une ligne qui ne tient pas dépasse donc les 56 px de la règle « une ligne par chose » du 23.12., 19:40. Une ligne qui tient ne change pas.
@@ -10,7 +10,7 @@ Branche `c4/h98-listen-telefon-1224` @ 48646db2c4a, contient `c4/h98-naechste-12
 | Page | Noms courants | Noms très longs | Remarque |
 |---|---|---|---|
 | Baustellen-Postfach | 6 045 | 6 387 | parti des 6 958 de CSS-BUERO ; la recherche reste, les autres filtres s'ouvrent au toucher (« Filter (n) » dit combien sont posés) |
-| Dokumente | 6 048 | 6 122 à 6 248 | la liste « vor einer geplanten Schicht » était exclue de la boîte par sa classe |
+| Dokumente | 6 024 | 6 146 à 6 224 | la section « vor einer geplanten Schicht » était exclue de la boîte ; elle défile dès la deuxième carte |
 | Qualitäts-Cockpit | 5 820 (qm), 5 828 (chefin) | 5 944 ; 6 469 avec cent lignes partout | chaque liste dans une boîte plus basse |
 | Urlaub | | 4 690 | cent lignes par liste ; tenue par la boîte de CSS-BUERO |
 | Alle Aufgaben | | 4 068 | idem |
