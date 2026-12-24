@@ -44,6 +44,9 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 /** Les écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
   [".content>.dispo-plan>.fsearch", [["Kosten", ".dispo-plan>.geld-banner:not(.reihe,:has(button,input,.jw))"]]],
+  // 24.12. (Z2) : la carte du Zwilling reste après l'écran, une ligne y mène
+  ['.co-finanzen .sec', [["Zwilling · Wirtschaftlichkeit", `.co-finanzen>${Z}`]]],
+  ['[data-anker="statistik.wirtschaft"] .sec', [["Zwilling · Defizite", `[data-anker="statistik.wirtschaft"]>${Z}`]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
     ["Stundenlöhne je Mitarbeiter", '.content>div>[data-anker="lohn-zustaendig-loehne"]~.sec:has(+.hint)']]],
 ];

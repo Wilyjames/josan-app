@@ -61,4 +61,6 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
  .shell .content .dz-tabelle>.table-scroll:not(.tbl-karten)${LANG_TABELLE}{${BOX}}}
+/* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */
+@media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}
 `;
