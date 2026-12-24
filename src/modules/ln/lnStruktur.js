@@ -37,7 +37,7 @@ const zahl = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math
 //  (`segAn`), qui portent leurs cartes — reçues d'un côté, manquantes de l'autre, RE à part.
 export const LN_ZONEN = Object.freeze([
   { id: "pruefen", icon: "inbox", ic: "📥", titel: "Zu prüfen", unter: "Eingegangene Leistungsnachweise annehmen oder ablehnen.",
-    segs: ["pruefen"] },
+    segs: ["pruefen", "projekte"] },   // 24.12.2026 (Chef) : « projekte » = les LN préparés des projets Büro, à un clic (avant : Archiv › Postfach › Projekte)
   { id: "fehlend", icon: "link", ic: "🔎", titel: "Fehlend", unter: "Baustellen, für die noch ein Leistungsnachweis fehlt.",
     segs: ["fehlend"] },
   { id: "abrechnung", icon: "euro", ic: "🧾", titel: "Abrechnung", unter: "RE setzen, Rechnungen, Tankbelege.",
@@ -49,7 +49,7 @@ export const LN_ZONEN = Object.freeze([
 ]);
 export const LN_ZONE_START = "pruefen";
 /** Les sous-onglets NEUFS (rendus par LnStrukturSicht). */
-export const LN_SEGS_NEU = Object.freeze(["pruefen", "fehlend", "re", "entscheidungen"]);
+export const LN_SEGS_NEU = Object.freeze(["pruefen", "projekte", "fehlend", "re", "entscheidungen"]);
 /** Les onglets d'hier, tous (l'inventaire : un banc les relit dans le code de la vue). */
 export const LN_SEGS_HEUTE = Object.freeze(["ar", "zeitraum", "offen", "praesenz", "rechnung", "tankbelege", "lnw",
   "postfach", "kanal", "qualitaet", "dateien", "verlauf", "dossier", "klassisch"]);
@@ -61,7 +61,7 @@ export const SEG_ZONE = Object.freeze(Object.fromEntries([...LN_SEGS_HEUTE, ...L
 /** La zone d'un onglet ; inconnu → l'entrée (Zu prüfen). */
 export const zoneVonSeg = (seg) => SEG_ZONE[txt(seg)] || LN_ZONE_START;
 /** Le libellé d'un sous-onglet neuf (les autres : LN_REITER_LABEL d'hier). */
-export const LN_NEU_LABEL = Object.freeze({ pruefen: "Zu prüfen", fehlend: "Fehlend", re: "RE setzen", entscheidungen: "Entscheidungen" });
+export const LN_NEU_LABEL = Object.freeze({ pruefen: "Zu prüfen", projekte: "Vorbereitete LN der Projekte", fehlend: "Fehlend", re: "RE setzen", entscheidungen: "Entscheidungen" });
 /** Les sous-onglets d'une zone, filtrés par ce qui existe (dossier, klassisch : seulement s'ils sont montés). */
 export function zoneSegs(zoneId, da = () => true) {
   const z = LN_ZONEN.find((x) => x.id === zoneId);

@@ -59,7 +59,7 @@
 .lgn-dims details[open]>summary{margin:0 -.75rem}
 .lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
 .lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}
-.lgn-alt{display:flex;justify-content:center}
+.lgn-alles:empty{display:none}
 @container zn (min-width:56rem){.lgn-raster{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem}}
 .lgn-falte{border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);padding:0 .75rem;min-width:0}
 .lgn-falte>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte);cursor:pointer}

@@ -79,7 +79,7 @@ function FehlZeile({ tage, karte, titel, stand }) {
 export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
   anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
-  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
+  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null, projekte = null,
   andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
   const lnGefallen = !!useLeseFehler("state:ln");   // 23.12. : « Nichts zu prüfen » nur, wenn die LN gelesen sind
@@ -138,6 +138,15 @@ export default function LnStrukturSicht({
             zusatz={`${tt(e.lnStatus === "akzeptiert" ? "angenommen" : "abgelehnt")}${erledigtWerWann(e.rec) ? ` · ${erledigtWerWann(e.rec)}` : ""}${e.lnStatus === "abgelehnt" ? ` · → ${tt("neuer LN unter Fehlend")}` : ""}`} />)}
         </ErledigtHuelle>}
     </>);
+  }
+
+  // 24.12.2026 (ordre du Chef) : l'endroit réservé aux LN préparés des projets Büro, à un clic ; avant, sous Archiv › Postfach › Projekte (qui reste)
+  if (seg === "projekte") {
+    return (
+      <LnSec n="📥" t="Vorbereitete Leistungsnachweise der Projekte" anker="ln.struktur.projekte"
+        sub="Je Büro-Projekt: zuerst die vorbereiteten Leistungsnachweise, darunter, zugeklappt, alle anderen nach Kalenderwoche.">
+        {typeof projekte === "function" ? projekte() : null}
+      </LnSec>);
   }
 
   if (seg === "fehlend") {
