@@ -123,3 +123,8 @@ Sur les 106 : 64 sont un vrai « pas le droit » (Lohn du Teamleiter, coûts par
 
 Deuxième lot, 12 écrans et 10 profils mesurés de nouveau : **14** textes. 4 viennent du banc sans service de trajets, 4 du banc sans statistique du serveur, 4 de la prévision sans semaine finie, 2 d'une source que le QM ne lit pas (« Zusage fehlt »).
 Pas encore fait : gfcockpit (cases de la Lage, JUMEAU-2), Kraftstoff (montant du plan sans distance), chaque source vidée puis en panne une fois. Rien n'a été essayé en production.
+
+### N6, sources en panne (Z3, 18:50)
+- **Chaque lecture tombe une fois** (4 profils, 17 écrans, 698 lectures tombées) : 16 textes au plus, 6 encore là après 18 s ; le reste s'est relu seul. Deux endroits ne se relisaient jamais : la Kette du Cockpit et la partie Lohn des Entscheidungen. Corrigé dans le troisième lot ; ils ne paraissent plus. Les textes qui restent sont la ligne « Die App liest von allein neu » (relectures à 15 s, 60 s, 3 min).
+- **La source reste en panne** (Administrator, 8 sources, 8 écrans essayés) : trois phrases fausses, toutes de mon premier lot, corrigées : la Fahrzeugliste disait « nicht eingetragen », les Kfz-Kosten comptaient le Kraftstoff absent sans le dire, le QM disait « nicht gezählt ».
+- **Pas fait** : les autres sources laissées en panne, chaque source vidée une à une, la production.
