@@ -844,3 +844,8 @@ Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type
 
 **Rien de faux trouvé** pour Lohn, QM, Verwaltung, Einsatzleitung, Material, Unterkunft, Kraftstoff, Fuhrpark, Fahrgemeinschaft, Statistiker, Teamleiter. Limite : l'outil compare les phrases « fehlt / 0 / keine » à celles de la Geschäftsführung ; un chiffre faux sans ces mots lui échappe.
 Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'appareil avait déjà lu une fois, le tout premier démarrage n'est pas essayé.
+
+**Défaut 3 : Wochenplan (/plan), 58 Konflikte au lieu de 8** (KW 52, mêmes données).
+- Projektmanager, LN-Beauftragte, Material, Unterkunft, Kraftstoff, Fuhrpark, Statistiker : 58, et « 23 × Pflichtnachweis » en rouge. Geschäftsführung, Einsatzleitung, Teamleiter, QM, Lohn : 8, aucun Pflichtnachweis.
+- Chaque ligne en trop dit « Pflichtnachweis (Prüfung nicht möglich) » : ces profils n'ont pas le droit de poser la question à `planbar_medizinisch`, l'app ne la pose pas, et le Plan compte « pas de réponse » comme un conflit. Même famille que M4.
+- N'apparaît que si les types Bahnarzt et Psycho existent dans le catalogue (dans mon monde, la Geschäftsführung les sème en ouvrant l'app).
