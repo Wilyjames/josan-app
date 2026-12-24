@@ -38,7 +38,7 @@ describe("Im Plan aufgefallen", () => {
     expect(r.map((g) => [g.text, g.zeilen.length])).toEqual([[PLAN_TEXT.ruhe, 1], [PLAN_TEXT.kein_bett, 2]]);
   });
   it("le dépôt : même contenu, personne n'est réveillé ; rien de lu, rien d'inventé", async () => {
-    const f = vi.fn(), weg = planHinweiseHoeren(f), S = []; wochenHinweiseMelden(W, S, undefined); wochenHinweiseMelden(W, S, undefined); await Promise.resolve();
-    expect(f).toHaveBeenCalledTimes(1); expect(planHinweiseStand().tag).toBe("KW 32"); weg(); wochenHinweiseMelden(null, undefined, undefined); expect(lies({})).toEqual([]);
+    const f = vi.fn(), weg = planHinweiseHoeren(f), S = []; wochenHinweiseMelden({ week: W, planSaetze: S }); wochenHinweiseMelden({ week: W, planSaetze: S }); await Promise.resolve();
+    expect(f).toHaveBeenCalledTimes(1); expect(planHinweiseStand().tag).toBe("KW 32"); weg(); wochenHinweiseMelden({}); expect(lies({})).toEqual([]);
   });
 });
