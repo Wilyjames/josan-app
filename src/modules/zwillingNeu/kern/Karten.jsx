@@ -46,7 +46,7 @@ export function ZnGrosseKarte({ eintrag: e, tun, tunTeil = null }) {
       </div>
       {e.teile ? <ul className="zn-teile" aria-label={tt("Wen es trifft")}>{e.teile.map((x) => <li key={x.id}><span><strong>{x.dokument}</strong>{x.person ? <small>{x.person}</small> : null}</span>{tunTeil ? <ZnKnopf aria-label={[tt(x.geste), x.dokument, x.person].filter(Boolean).join(": ")} onClick={() => tunTeil(x)}>{kurzGeste(tt(x.geste))}</ZnKnopf> : null}</li>)}</ul> : null}
       {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt onClick={tun}>{tt(e.geste)}</ZnKnopf>}
-      <JosanTat e={e} klasse="zn-knopf" />
+      {e.tun ? null : <JosanTat e={e} klasse="zn-knopf" />}{/* `tun` : le bouton d'au-dessus est déjà un ordre à Josan (assistent/HeuteListe.jsx), pas deux fois */}
       {e.auch && tunTeil ? e.auch.map((x) => <ZnKnopf key={x.geste} onClick={() => tunTeil(x)}>{tt(x.geste)}</ZnKnopf>) : null}
       {mehr && nur.length ? <InfoAntworten id={id} nur={nur} punkt={punktVon(e)} ohne={["folge"]} /> : null}
     </div>

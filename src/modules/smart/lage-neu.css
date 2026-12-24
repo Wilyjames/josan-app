@@ -64,7 +64,7 @@
 .lgn-falte{border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);padding:0 .75rem;min-width:0}
 .lgn-falte>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte);cursor:pointer}
 .lgn-falte[open]{padding-bottom:.75rem}
-.lgn-hilfe{margin:0 0 .5rem;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte)}
+.lgn-smart{margin:0 0 .5rem;font-size:var(--fs-md);line-height:1.4;color:var(--zn-tinte)}.lgn-smart b{font-size:var(--fs-3xl);font-weight:800;font-variant-numeric:tabular-nums}.lgn-hilfe{margin:0 0 .5rem;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte)}
 .lgn-zahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem}
 .lgn-zahlen>div{padding:.5rem .625rem;border-radius:.5rem;background:var(--zn-kasten)}
 .lgn-zahlen dt{font-size:var(--fs-md);color:var(--zn-leise)}.lgn-zahlen dd{margin:0;font-size:var(--fs-xl);font-weight:680;color:var(--zn-tinte)}
