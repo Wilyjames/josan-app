@@ -1,0 +1,29 @@
+// « Frag Wily » · CE QUE L'HABIT LIT DANS UNE PHRASE DÉJÀ ÉCRITE — pur, sans DOM : l'icône d'un fait, le mot d'état d'un ordre, le rôle d'une ligne.
+//  Rien n'est compris ni changé ici : le texte d'AssistentFrage reste entier, l'habit choisit seulement où et en quelle taille il se pose.
+
+const txt = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").trim();
+
+const ZEICHEN = [
+  ["auto", /fahrgemeinschaft|mitfahr|einstieg|\bfahr(?:t|er|erin|zeug)\b|\bauto\b|kennzeichen/i],
+  ["uhr", /^(?:um |ab |von )?\d{1,2}[:.]\d{2}\b/i],
+  ["ort", /treffpunkt|einsatzort|adresse|^(?:baustelle|ort|wo)\b/i],
+  ["tag", /^(?:mo|di|mi|do|fr|sa|so)\.?,? |^(?:mon|diens|donners|frei|sams|sonn)tag|^mittwoch|^\d{1,2}\.\s?\d{1,2}\.|urlaub|feiertag|\bfrei\b/i],
+  ["uhr", /\buhr\b|stunden|pause|arbeitszeit|schicht/i],
+  ["papier", /nachweis|bescheinigung|ausweis|unterlage|dokument|vertrag|befähigung|lehrgang|unterweisung|untersuchung/i],
+  ["person", /kolleg|\bteam\b|\bmit \p{Lu}|sakra|ansprechpartner|einsatzleiter/iu],
+];
+/** L'icône d'une ligne de fait ; « punkt » quand rien ne la nomme. */
+export const zeichenFuer = (satz) => { const t = txt(satz), z = ZEICHEN.find(([, r]) => r.test(t)); return z ? z[0] : "punkt"; };
+
+/** Le mot d'état de la carte d'un ordre : « Entwurf — wartet auf dein Ja » → « Wartet auf dein Ja » (le point d'or le dit déjà : c'est un brouillon). */
+export const standWort = (t) => { const s = txt(t).replace(/^Entwurf\s*[—–-]\s*/i, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+/** Où en est l'ordre : « wartet » (le point est en or), « fertig » (déjà fait, rien à décider), « da » pour le reste. */
+export const zustandFuer = (t) => (/wartet auf dein Ja$/i.test(txt(t)) ? "wartet" : /^Schon erledigt/i.test(txt(t)) ? "fertig" : "da");
+
+/** Le plus long mot d'une phrase, en deux pas (null : tout tient) : « Krankenversicherungsnummer » est plus large que la carte d'un téléphone de 360 px à la grande taille. */
+export const wortWeit = (satz) => { const n = Math.max(0, ...txt(satz).split(/[\s/–—-]+/).map((m) => m.replace(/^\P{L}+|\P{L}+$/gu, "").length)); return n > 28 ? "2" : n > 21 ? "1" : null; };
+
+const WORT = /^(?:Deine Frage|Frage|Nachricht|Deine Nachricht|Text|Mitteilung|Anliegen|Dein Anliegen|Aufgabe)$/i;
+const AN = /^(?:Kommt an|Geht an|An|Empfänger)(?: \(\d+\))?$/i;
+/** Le rôle d'une ligne de la carte : « wort » (ce qui partira : c'est le titre), « an » (à qui), sinon rien. */
+export const zeilenRolle = (dt) => { const t = txt(dt).replace(/:$/, ""); return WORT.test(t) ? "wort" : AN.test(t) ? "an" : ""; };
