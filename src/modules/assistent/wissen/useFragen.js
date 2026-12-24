@@ -36,6 +36,8 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
     beginnt(q, statt = null) { if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
     vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
+    /** Après un ordre exécuté par Josan : la question suivante lit l'état d'après, pas la lecture d'il y a une minute. */
+    nachAuftrag() { if (vorrat.nachAuftrag) vorrat.nachAuftrag(); },
     antwort(q, f, woerter) { if (!an() || !fragenTuer() || !f || f.folge || (G() && G().satz && G().satz !== q)) return;   // une réponse en retard ne remplace pas la question qui a suivi
       if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
     /** La réponse du jumeau arrive par étapes : la question en haut à l'envoi, puis une seule fois avec la première réponse ; après, l'écran ne bouge plus sous le doigt. */
