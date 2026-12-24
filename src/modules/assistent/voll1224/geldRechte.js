@@ -22,7 +22,7 @@ const namen = (l) => kurz(l.map((r) => DROLE_LABEL[r] || r), 16);
 /** Les serrures de l'écran, une fois pour la carte et une fois pour la porte. `null` : permis. */
 function sperre(Q, e, rolle, an, ich) {
   if (!Q.darfRechteAendern(ich)) return "Rechte ändert nur der Administrator."; if (!Q.rechteGeladen()) return "Die Rechte sind nicht vom Server gelesen. Es wird nichts geändert.";
-  if (rolle === ich) return "Deine eigenen Rechte ändert Josan nicht."; if (rolle === "master") return "Der Administrator behält alle Rechte. Daran ändert niemand etwas.";
+  if (rolle === ich) return "Deine eigenen Rechte ändert Wily nicht."; if (rolle === "master") return "Der Administrator behält alle Rechte. Daran ändert niemand etwas.";
   if (Q.nurAdministrator(e.recht) || !Q.rechtImSchirm(e.recht)) return "Dieses Recht lässt sich nicht vergeben."; if (!an && (e.unentziehbar || []).includes(rolle)) return `${DROLE_LABEL[rolle] || rolle} behält dieses Recht immer.`; if (an && Q.maSpalteGesperrt(rolle, e.recht, e)) return "Dieses Recht ist für diese Rolle nicht vorgesehen.";
   const jetzt = Q.schreibRollen(e.bereich, null); const neu = an ? [...new Set([...jetzt, rolle])] : jetzt.filter((r) => r !== rolle); return Q.schreibRechteFehler(e.bereich, neu.includes("master") ? neu : ["master", ...neu]);
 }
@@ -31,7 +31,7 @@ async function rechtLesen(o) {
   const t = rechtTeile(o.satz); const rolle = profilIm(t.rolle); const alle = Q.rechteKatalog().filter((e) => e.art === "schreiben").map((e) => ({ ...e, bereich: e.recht.slice("schreiben.".length) })); const k = nurZeichen(t.bereich);
   const genau = k ? alle.filter((e) => nurZeichen(e.label) === k || nurZeichen(e.bereich) === k) : []; const l = genau.length ? genau : k.length > 3 ? alle.filter((e) => nurZeichen(e.label).includes(k)) : []; const e = l.length === 1 ? l[0] : null;
   const zeilen = [["Rolle", rolle ? DROLE_LABEL[rolle] || rolle : "fehlt"], ["Schreibrecht", e ? e.label : "fehlt"]];
-  if (!rolle || !e) return { halt: l.length > 1 ? `Mehrere Rechte passen: ${kurz(l.map((x) => x.label), 5)}. Nenn bitte das ganze Wort.` : `Josan braucht die Rolle und den Bereich. ${BSP}`, zeilen: [...zeilen, ...(!rolle ? [["Rollen", namen(Object.keys(DROLE_LABEL))]] : [])] };
+  if (!rolle || !e) return { halt: l.length > 1 ? `Mehrere Rechte passen: ${kurz(l.map((x) => x.label), 5)}. Nenn bitte das ganze Wort.` : `Wily braucht die Rolle und den Bereich. ${BSP}`, zeilen: [...zeilen, ...(!rolle ? [["Rollen", namen(Object.keys(DROLE_LABEL))]] : [])] };
   const vorher = Q.schreibRollen(e.bereich, null); const hat = vorher.includes(rolle); zeilen.push(["Vorher", hat ? "darf schreiben" : "darf nur lesen"], ["Nachher", t.an ? "darf schreiben" : "darf nur lesen"]); if (hat === t.an) return { halt: "Das ist schon so. Es gibt nichts zu ändern.", zeilen }; const zu = sperre(Q, e, rolle, t.an, ich); if (zu) return { halt: zu, zeilen };
   return { zeilen: [...zeilen, ["Bisher dürfen schreiben", namen(vorher)]], offen: ["Das gilt sofort und für alle Personen mit dieser Rolle.", "Geschäftsführung, Administrator und die Rolle selbst bekommen eine Nachricht.", ...(Q.PAIE_BEREICHE.includes(e.bereich) ? ["Dieses Recht betrifft den Lohn."] : [])],
     schritt: { porte: RECHT_TUER.SETZEN, args: { recht: e.recht, bereich: e.bereich, rolle, an: t.an, vorher: [...vorher].sort(), ...wer(o) }, text: `${DROLE_LABEL[rolle] || rolle}: Schreibrecht „${e.label}“ ${t.an ? "geben" : "entziehen"}` } };

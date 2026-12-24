@@ -54,7 +54,7 @@ export function netzKlient(basis, G) {
 export const MA_UUID = "00000000-0000-4000-8000-00000008a001";
 export const MA2_UUID = "00000000-0000-4000-8000-00000008a002";
 export const STAMMDATEN = {
-  firma: "Josan (erfunden)", schreibrechte: {},
+  firma: "Wily (erfunden)", schreibrechte: {},
   mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "0151 000001" },
     { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "0151 000002" },

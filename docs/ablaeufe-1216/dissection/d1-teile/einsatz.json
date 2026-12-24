@@ -673,11 +673,11 @@
     }
    ],
    "ecran": "Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
-   "bouton": "Josan",
+   "bouton": "Wily",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "droit": "src/lib/roles.js:1096 (plan, standard DISPO_PLAN_SCHREIBT src/lib/roles.js:922) ; nurLesen=zu App.jsx:9908",
-   "doutes": "Boutons « Josan » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91)."
+   "doutes": "Boutons « Wily » / « Fremdfirma » / « unbekannt » (BaustelleEigentum.jsx:82) et champ Firma (:91)."
   },
   {
    "signaux": [],

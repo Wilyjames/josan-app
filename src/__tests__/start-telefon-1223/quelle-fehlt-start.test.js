@@ -79,7 +79,7 @@ describe("④ au démarrage « wird geladen »", () => {
     _ladephaseSetzen(Date.now()); expect(ladephase()).toBe(true); expect(ladephase(Date.now() + LADEPHASE_MS)).toBe(false);
     leseFehlerMelden("state:conf", { status: 503 }); expect(ladephase()).toBe(false);
   });
-  it("la phrase de Josan", () => {
+  it("la phrase de Wily", () => {
     expect(heuteBueroTeile({ laedt: true }).map((t) => t.text)).toEqual(["Offene Schichten heute werden geladen …", "Wartende Anträge werden geladen …"]);
     expect(heuteBueroTeile({}).map((t) => t.text)).toEqual(["Offene Schichten heute nicht gelesen", "Wartende Anträge nicht gelesen"]);
     expect(heuteBueroTeile({ schichten: 3, antraege: 0, laedt: true }).map((t) => t.zahl)).toEqual([3, 0]);

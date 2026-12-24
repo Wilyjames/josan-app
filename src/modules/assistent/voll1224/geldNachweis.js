@@ -32,7 +32,7 @@ async function nachweiseLesen(o) {
   return { zeilen, offen: [...offen, "Nur Personen, deren Lohn freigegeben ist. Büro-Nachweise machst du im Lohn selbst.", `${namen.length === 1 ? "Die Person bekommt" : "Alle diese Personen bekommen"} die Nachricht „Stundenzettel bereit“. Das lässt sich nicht zurücknehmen.`],
     schritt: { porte: NACHWEIS_TUER.PDF, args: { monat, stempel: l.stempel, ruf: rufNeu(), ...wer(o) }, text: `Ein PDF mit ${namen.length === 1 ? "1 Nachweis" : `${namen.length} Nachweisen`} auf diesem Gerät speichern` } };
 }
-export const NACHWEIS_GESTEN = Object.freeze([{ id: "nachweise-monat", titel: "Nachweise des Monats", auftrag: "monat-pruefen", ansichten: ["lohnauto", "lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:bereite?|erstelle?|erzeuge?|mache?|drucke?)\b(?!.*\bleistungsnachweis).*(?:\bnachweise?\b|\bstundenzettel\b)/iu, lesen: nachweiseLesen }]);
+export const NACHWEIS_GESTEN = Object.freeze([{ id: "nachweise-monat", titel: "Nachweise des Monats", auftrag: "aufgabe-zuweisen", ansichten: ["lohnauto", "lohnmonat"], recht: ["lohn"], re: /^(?:bitte\s+)?(?:bereite?|erstelle?|erzeuge?|mache?|drucke?)\b(?!.*\bleistungsnachweis).*(?:\bnachweise?\b|\bstundenzettel\b)/iu, lesen: nachweiseLesen }]);
 
 /** Les cartes déjà exécutées : un second « Ja » n'enregistre pas un second fichier et ne sonne chez personne. */
 const GETAN = new Set();

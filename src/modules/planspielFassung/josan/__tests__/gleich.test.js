@@ -24,7 +24,7 @@ const ORT = {
 }
 const de = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE')
 
-describe('même question, même nombre, chez Josan et à l’écran de la ville', () => {
+describe('même question, même nombre, chez Wily et à l’écran de la ville', () => {
   it('chaque question a sa place à l’écran', () => { expect(Object.keys(ORT).sort()).toEqual(Object.keys(FRAGEN).sort()) })
   for (const [id, f] of Object.entries(FRAGEN)) it(`${id} : « ${f.beispiel} »`, async () => {
     expect(frageLesen(f.beispiel)).toEqual({ art: 'zahl', id })

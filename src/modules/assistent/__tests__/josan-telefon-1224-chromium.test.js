@@ -13,13 +13,13 @@ const seite = (ma, hoert) => { const ja = `<section class="card ja${ma ? "" : " 
   return ma ? `<div class="maapp"><div class="macontent">${ja}</div><nav class="mx-tabbar"><button>Heute</button></nav></div>` : `<div class="shell"><div class="content">${ja}</div></div><nav class="mobbar" style="position:fixed;bottom:0;left:0;right:0;height:64px">x</nav>`; };
 let c, skript; beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) { skript = await buendeln(BUEHNE); } }, 120000); afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
-describe("Josan au téléphone", () => {
+describe("Wily au téléphone", () => {
   it("n'écoute pas : rien ; écoute : l'état et la phrase entière", () => {
     expect(renderToStaticMarkup(el(JosanHoert, { an: false, text: SATZ }))).toBe("");
     const h = renderToStaticMarkup(el(JosanHoert, { an: true, text: SATZ })); expect(h).toContain("Ich höre zu"); expect(h).toContain(SATZ); expect(h).toContain('role="status"');
     expect(renderToStaticMarkup(el(JosanHoert, { an: true, text: "" }))).not.toContain("<span>");
   });
-  for (const breite of [360, 390]) for (const [wer, ma] of [["Mitarbeiter", true], ["Büro", false]]) for (const hoert of [false, true]) it(`${breite} · ${wer} · ${hoert ? "Josan écoute" : "au repos"}`, async (ctx) => {
+  for (const breite of [360, 390]) for (const [wer, ma] of [["Mitarbeiter", true], ["Büro", false]]) for (const hoert of [false, true]) it(`${breite} · ${wer} · ${hoert ? "Wily écoute" : "au repos"}`, async (ctx) => {
     if (!c.browser) { ctx.skip(); return; }
     const page = await c.seite(skript, { breite, hoehe: 780, css, touch: true }); await page.evaluate((h) => window.__start(h), seite(ma, hoert));
     for (const px of [0, 340]) { await page.evaluate((p) => window.__tast(p), px); const l = await page.evaluate(() => window.__lage()), msg = `clavier ${px} ${JSON.stringify(l)}`;

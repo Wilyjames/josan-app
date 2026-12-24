@@ -474,10 +474,10 @@ export default function PlanungsPanel({
                   <span className="pa2-was">
                     <b>{p.baustelle || tt("ohne Titel")}</b>
                     {p.art === ZU_TUN.OFFEN
-                      ? <span> · {p.funktion} · {tt("Posten offen")}</span>
+                      ? (p.ohneFunktion ? <span> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {p.funktion} · {tt("Posten offen")}</span>)
                       : <span> · {p.name}{p.funktion ? ` (${p.funktion})` : ""} · {p.grund}</span>}
                   </span>
-                  {p.art === ZU_TUN.OFFEN && kannVorschlagen ? (
+                  {p.art === ZU_TUN.OFFEN && kannVorschlagen && !p.ohneFunktion ? (
                     <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                       onClick={() => vorschlagen({ art: "schicht", tage: [p.d], kaesten: [p.bi], d: p.d, baustelle: p.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
                   ) : null}
@@ -536,10 +536,10 @@ export default function PlanungsPanel({
                             <div key={"o" + z.bi} className="pa2-zeile pa2-gruppe" data-anker={"planung.zutun-" + ZU_TUN.OFFEN}>
                               <span className="pa2-was">
                                 <b>{z.baustelle || tt("ohne Titel")}</b>
-                                <span> · {z.anzahl} {tt("Posten offen")}</span>
+                                {z.ohneFunktion && z.ohneFunktion === z.anzahl ? <span data-anker="planung.funktion-fehlt"> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {z.anzahl} {tt("Posten offen")}</span>}
                                 <span className="pa2-funktionen">{funktionenText(z.funktionen)}</span>
                               </span>
-                              {kannVorschlagen ? (
+                              {kannVorschlagen && !(z.ohneFunktion && z.ohneFunktion === z.anzahl) ? (   /* sans fonction, le brouillon ne peut proposer personne */
                                 <span className="pa2-akt">
                                   <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                                     onClick={() => vorschlagen({ art: "schicht", tage: [t.d], kaesten: [z.bi], d: t.d, baustelle: z.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
@@ -550,7 +550,7 @@ export default function PlanungsPanel({
                               ) : null}
                               {onKastenOeffnen ? (
                                 <button type="button" className="pa2-btn" data-anker="planung.kasten-oeffnen"
-                                  onClick={() => onKastenOeffnen(z.bi)}>{tt("Öffnen")}</button>
+                                  onClick={() => onKastenOeffnen(z.bi)}>{z.ohneFunktion ? tt("Funktion eintragen") : tt("Öffnen")}</button>
                               ) : null}
                             </div>
                           ))) : null}
@@ -611,7 +611,7 @@ export default function PlanungsPanel({
                           onClick={() => uebernehmen({ ...v, art: ZU_TUN.OFFEN }, f.name)}>→ {v.baustelle || tt("ohne Titel")} · {v.funktion}</button>
                       ))}
                     </span>
-                  ) : f.laeuft ? <span className="pa2-leer">{tt("Josan prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
+                  ) : f.laeuft ? <span className="pa2-leer">{tt("Wily prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
                 </div>
               ))}
             </section>
@@ -636,7 +636,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Wily prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>

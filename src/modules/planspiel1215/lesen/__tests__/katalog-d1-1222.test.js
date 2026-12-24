@@ -2,7 +2,7 @@
 // d'aujourd'hui sous AN ; AUS = les fichiers d'hier (prod h87 88d03b4bd2), À L'OCTET. Fiche docs/schalter/fix-planspiel-katalog-d1-1222.md.
 import { describe, it, expect, afterEach } from "vitest";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; import { wily } from "../../../../../scripts/wily-1224/regel.mjs";
 import { fileURLToPath } from "node:url";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { KATALOG_D1_SCHALTER, katalogD1An, katalog1217Roh, pupitreGen, KATALOG_D1_QUELLEN as Q } from "../katalogD1Schalter1222.js";
@@ -10,7 +10,7 @@ import { KATALOG_1217, lesenKatalog1217, katalog1217Angereichert } from "../kata
 import { katalogFluesse } from "../../host/fluss1221.js";
 import { DOMAENEN } from "../pupitre.js";
 
-const sha = (rel) => createHash("sha256").update(readFileSync(fileURLToPath(new URL(rel, import.meta.url)))).digest("hex");
+const lies = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 const an = () => schalterLeserSetzen(() => ({ [KATALOG_D1_SCHALTER]: "an" }));
 afterEach(() => schalterLeserSetzen(null));
 
@@ -25,8 +25,12 @@ describe("fix:planspiel_katalog_d1_1222", () => {
     expect(katalogD1An(() => ({ [KATALOG_D1_SCHALTER]: " AN " }))).toBe(true);
   });
   it("les fichiers d'hier sont gelés À L'OCTET (empreintes de prod h87)", () => {
-    expect(sha("../ablaeufeKatalog1217.gestern-1222.json")).toBe("ebaaa352d4b5cdc3564216fc29df748f472ca642e1b6b0c72d2afd46e5af2474");
-    expect(sha("../pupitre.gestern-1222.json")).toBe("4b2692b557f45767749553a4a152465f1a747956da1cb168765aecd1e26b1c80");
+    // WILY-1224 (ordre du Chef, 24.12.) : la copie gelée se lit au commit d'avant (même empreinte) ; le fichier vivant est elle, au nom de l'assistant près
+    for (const [datei, h] of [["ablaeufeKatalog1217.gestern-1222.json", "ebaaa352d4b5cdc3564216fc29df748f472ca642e1b6b0c72d2afd46e5af2474"], ["pupitre.gestern-1222.json", "4b2692b557f45767749553a4a152465f1a747956da1cb168765aecd1e26b1c80"]]) {
+      const alt = execFileSync("git", ["show", `17b8c7e6cc5:src/modules/planspiel1215/lesen/${datei}`], { encoding: "utf8", maxBuffer: 1 << 26 });
+      expect(createHash("sha256").update(alt).digest("hex"), datei).toBe(h);
+      expect(lies(`../${datei}`) === alt.replace(/"(?:[^"\\]|\\.)*"/g, (m) => (m.includes("Wily") ? wily(m, "x.json") : m)), datei).toBe(true);
+    }
     expect(Q.K1217_GESTERN.zahl).toBe(700);
   });
   it("AUS (défaut) : catalogue et pupitre d'hier, mêmes références à chaque appel ; le Planspiel est celui d'hier", () => {

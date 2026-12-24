@@ -87,9 +87,9 @@ describe("n°307 UNIT — dispoEintragFaellig", () => {
   });
 
   it("la clé est l'e-mail en minuscules, la fiche garde l'e-mail TEL QU'ÉCRIT", () => {
-    const e = dispoEintragFaellig({ email: "  Neu@Josan.DE ", drole: "lohn", dispoProfiles: {}, zuletzt: null });
+    const e = dispoEintragFaellig({ email: "  Neu@Wily.DE ", drole: "lohn", dispoProfiles: {}, zuletzt: null });
     expect(e.schluessel).toBe("neu@josan.de");
-    expect(e.eintrag.email).toBe("  Neu@Josan.DE ");
+    expect(e.eintrag.email).toBe("  Neu@Wily.DE ");
   });
 
   it("fiche présente au MÊME drole : aucune écriture (la promesse d'origine)", () => {

@@ -12,6 +12,8 @@ const nameVon = (name, profil) => (geheim(name) && !darfMedizin(profil) ? "Ein N
 const LAUFEND = Object.freeze({ fehlt: ["Fehlt", "Nachweis fehlt", "Ein Nachweis fehlt vor einer geplanten Schicht"], unbekannt: ["Gültigkeit unbekannt", "Nachweis: Gültigkeit unbekannt", "Ob ein Nachweis die geplanten Schichten deckt, ist nicht bekannt"], ab: ["Abgelaufen", "Nachweis abgelaufen", "Ein Nachweis ist abgelaufen, eine Schicht ist geplant"], bald: ["Läuft ab", "Nachweis läuft ab", null] });
 const PFLICHT = Object.freeze({ fehlt: ["Fehlt", "Nachweis fehlt"], abgelaufen: ["Abgelaufen", "Nachweis abgelaufen"], pruefung: ["Nicht geprüft", "Nachweis nicht geprüft"], abgelehnt: ["Abgelehnt", "Nachweis abgelehnt"], teilweise: ["Reicht nicht", "Nachweis reicht nicht"], konflikt: ["Widerspruch", "Nachweis widersprüchlich"] });
 const EIN = "Ein Nachweis";
+/** La ligne ne nomme aucune pièce (« Nachweis fehlt ») : le nom est caché à ce profil, ou inconnu. Deux telles lignes pour la même personne sont mot pour mot les mêmes. */
+export const ohneNamen = (kurz) => [...Object.values(LAUFEND), ...Object.values(PFLICHT)].some((l) => l[1] === kurz);
 /** La phrase entière d'un Pflicht-Nachweis qui ne « manque » pas : il est là, mais ne vaut pas. */
 const PFLICHT_SATZ = Object.freeze({ ab: "Ein Pflicht-Nachweis ist vor dem Einsatz abgelaufen", bald: "Ein Pflicht-Nachweis läuft vor dem Einsatz ab", pruefung: "Ein Pflicht-Nachweis ist vor dem Einsatz nicht geprüft", abgelehnt: "Ein Pflicht-Nachweis ist abgelehnt", teilweise: "Ein Pflicht-Nachweis reicht für den Einsatz nicht", konflikt: "Ein Pflicht-Nachweis ist widersprüchlich" });
 /** L'état d'un Nachweis, un seul mot : fehlt, unbekannt, ab, bald, pruefung, abgelehnt, teilweise, konflikt. */

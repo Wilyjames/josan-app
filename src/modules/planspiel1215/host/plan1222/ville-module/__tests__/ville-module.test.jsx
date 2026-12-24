@@ -93,7 +93,7 @@ describe("le pied", () => {
     expect(piedFuer("prof.x", { pieds: [haupt, pied] })).toEqual({ pied: haupt, props: { p: 1 } });
     moduleEintragen([DEF]);
     const f = piedFuer("prof.x", { pieds: [pied, haupt] }), F = await f.pied.laden();
-    const h = html(<F {...f.props} {...f.pied.dazu(null)} />); expect(h.startsWith("<i>Haupt</i>")).toBe(true); expect(h.includes("Was Josan hier tut") && h.includes("Testmodul")).toBe(true);
+    const h = html(<F {...f.props} {...f.pied.dazu(null)} />); expect(h.startsWith("<i>Haupt</i>")).toBe(true); expect(h.includes("Was Wily hier tut") && h.includes("Testmodul")).toBe(true);
     expect(piedFuer("bed.x", { pieds: [pied, haupt] })).toEqual({ pied, props: { ort: "bed.x" } });
   });
 });

@@ -26,7 +26,7 @@ export const planRecht = (profil) => (profil ? darfSchreiben("plan", profil, sch
 // La règle des gestes des leviers du Planspiel, dans l'ordre de la V2 (concept 14.6) : geste humain (« aufgabe » : une tâche
 // pour un humain ; « tausch_umsetzen » : Tausch « Vorschlag, dann Bestätigung ») ; geste de l'inventaire : sa décision (mensch,
 // server, netz, auto après Einspruch) ; sinon le niveau lu du domaine (≥ 4 allein, 3 nach Ja, ≤ 2 Vorschlag, non lu : Vorschlag).
-const MENSCH = Object.freeze({ aufgabe: "Aufgabe für einen Menschen: Josan schreibt nichts beim Anbieter.", tausch_umsetzen: "Tausch: Vorschlag, dann Bestätigung durch einen Menschen." });
+const MENSCH = Object.freeze({ aufgabe: "Aufgabe für einen Menschen: Wily schreibt nichts beim Anbieter.", tausch_umsetzen: "Tausch: Vorschlag, dann Bestätigung durch einen Menschen." });
 export function planspielTor(op, lage = {}, { recht } = {}) {
   const g = String((op && op.geste) || ""), d = (op && op.modul) || null;
   const stufe = lage && lage.stufen && Number.isInteger(lage.stufen[d]) ? lage.stufen[d] : null;
@@ -39,10 +39,10 @@ export function planspielTor(op, lage = {}, { recht } = {}) {
   if (!inv) return r("verboten", `Kein bestehender Schritt „${g || "leer"}“.`);
   if (recht !== true) return r("vorschlag", recht === false ? "Recht fehlt für diesen Schritt." : "Recht nicht gelesen: nur Vorschlag.");
   if (stufe == null) return r("vorschlag", "Stufe nicht gelesen: nur Vorschlag.");
-  if (stufe <= 2) return r("vorschlag", `Stufe ${stufe}: Josan schlägt vor.`);
+  if (stufe <= 2) return r("vorschlag", `Stufe ${stufe}: Wily schlägt vor.`);
   if (stufe === 3) return r("nach_ja", "Stufe 3: wartet auf dein Ja.");
   if (inv.entscheid === "auto_24h") return r("ankuendigen", "Erst ankündigen, dann 24 Std. Einspruchsfrist.");
-  return r("allein", `Stufe ${stufe}: Josan macht es selbst, du kannst widersprechen.`);
+  return r("allein", `Stufe ${stufe}: Wily macht es selbst, du kannst widersprechen.`);
 }
 
 export function entscheidungAnlegen(app, { an = entscheidungAn, oeffnen = zuSchirm } = {}) {

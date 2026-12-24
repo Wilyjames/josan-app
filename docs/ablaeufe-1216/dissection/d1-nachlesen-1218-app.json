@@ -556,7 +556,7 @@
     [
      9253,
      9280,
-     "setKastenEigentum (Maßnahme Josan / Fremdfirma : mois clos, lecture seule, kastenEigentumNormalisieren, mut, trace plan_eigentum_geaendert ; absente = « unbekannt »)"
+     "setKastenEigentum (Maßnahme Wily / Fremdfirma : mois clos, lecture seule, kastenEigentumNormalisieren, mut, trace plan_eigentum_geaendert ; absente = « unbekannt »)"
     ],
     [
      9281,
@@ -886,7 +886,7 @@
     [
      11162,
      11170,
-     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
+     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Wily denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11171,
@@ -896,7 +896,7 @@
     [
      11212,
      11217,
-     "Frage an Josan (AssistentFrageSpaet : trois questions reconnues, aucun modèle ; contexte, monde lu, portes sende/logEreignis/gehZu)"
+     "Frage an Wily (AssistentFrageSpaet : trois questions reconnues, aucun modèle ; contexte, monde lu, portes sende/logEreignis/gehZu)"
     ],
     [
      11218,

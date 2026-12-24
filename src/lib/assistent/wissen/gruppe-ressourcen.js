@@ -536,7 +536,7 @@ function leseDokumente(p, welt) {
   const kopf = person
     ? (auswahl.length ? `${txt(person.name)}: ${zahlWort(auswahl.length, "Dokument ist", "Dokumente sind")} abgelaufen oder laufen bald ab.` : `${txt(person.name)}: kein Dokument abgelaufen oder bald fällig.`)
     : (liste.length ? `${zahlWort(liste.length, "Dokument", "Dokumente")}: ${ab} abgelaufen, ${liste.length - ab} laufen bald ab.` : "Kein Dokument ist abgelaufen oder läuft bald ab.");
-  return antwort(kopf, hat(p, ABSICHT.ZAEHLEN) ? [] : auswahl.map((d) => dokZeile(d, ziel)), { ziel, grenze: "Medizinische Unterlagen nennt Josan nicht." });
+  return antwort(kopf, hat(p, ABSICHT.ZAEHLEN) ? [] : auswahl.map((d) => dokZeile(d, ziel)), { ziel, grenze: "Medizinische Unterlagen nennt Wily nicht." });
 }
 
 function leseQualifikationen(p, welt) {

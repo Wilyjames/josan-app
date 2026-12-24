@@ -78,21 +78,23 @@ async function alleAus() {
 }
 
 // L'OR, relevé le 19.12.2026 sur origin/reprise/pose-1218-n-essai @ e47cec2c41 (sans le lot) par Q6_GOLD_OUT, UTC.
+// 24.12.2026 (ordre du Chef, « aucun plafond inventé » : MIN_WOCHEN 4 → 2 dans q6/wirkung.js, pour tous les chemins) : les scènes de moins de
+// quatre semaines sont mesurées ; leur or est relevé de nouveau par Q6_GOLD_OUT : leer/R47_DREI, datum/KAP15_FORMAT, datum/R47_DREI, datum/JAHR. Les autres n'ont pas bougé.
 const GOLD = Object.freeze({
   "leer/KAP15": "f7c9824f528bd541586b426514076ad4cbfe1732850748efdf03b161130234ec",
   "leer/KAP15_UMGEKEHRT": "f7c9824f528bd541586b426514076ad4cbfe1732850748efdf03b161130234ec",
   "leer/KAP15_FORMAT": "7ee537d874f59eade02e68e191824c1f7dea389ed83a25722b0dffcbc3710852",
   "leer/R47_LUECKE": "ba04b63ab77d55747190af01d6190d2bd0c51627cbadea674e37efc5ea82cd04",
-  "leer/R47_DREI": "50894cd36d9160a900c6042be3654603c3aee64997fa7c2e9104450b65baee2c",
+  "leer/R47_DREI": "ec02b3fa5b941c612e1e77b5d8962824ab5b8ab7628bccbab8acff9647b34fb2",
   "leer/R47_FLACH": "f883a7b0fe1c41ea1110209d3f2daac46be60fb2b54226dc69dca34a80f36ae3",
   "leer/JAHR": "7325ae1d526de9c0a6099d836f726d92bcb26726d71e46ab2b3747ed450640f3",
   "datum/KAP15": "2d9d1ee36e09229a019218b58651cd30d3e6daf8f530e899d3cdc20f2c11f55d",
   "datum/KAP15_UMGEKEHRT": "2d9d1ee36e09229a019218b58651cd30d3e6daf8f530e899d3cdc20f2c11f55d",
-  "datum/KAP15_FORMAT": "900140964169e3417dfb09c86f4ef1df38abdab55e33fdbc612350f706a1c3da",
+  "datum/KAP15_FORMAT": "e0a07cddf7e9c23dd06e42cfa8ce4a2b9f40ac39f4a0884f7cdd0b61d9dc52c8",
   "datum/R47_LUECKE": "1fca504ba23de241d1665caa8f7e5100c90d5fd85db8e0da7cc961609d3df12a",
-  "datum/R47_DREI": "fd1aaccfbf6f334fe7d69e88f76c6d9bdca640e12322d15ffa15e2da1e991f77",
+  "datum/R47_DREI": "439273eb36bf8be3ac4dccee6b4355cee0b340c6e62023378faae9408c1642e0",
   "datum/R47_FLACH": "0cd495b54d8821642cd8812133c34dd0be01a060c6e8c4015fcc0af8aa521987",
-  "datum/JAHR": "1bac830ac47d8857011457f1c9dd3c83bd5fdda8b1349d0515a0d939844493c9",
+  "datum/JAHR": "ccd3f7eb0975ee2a34d71217b6d11ffb40e5bb57fe418360486e0945524bedbe",
 });
 
 describe("① AUS : l'app d'avant, à l'octet (avec et sans hotfix:wirkung_datum_1215)", () => {
@@ -159,12 +161,11 @@ describe("④ R47 : zéro mesuré, absence, trop peu de paires, série constante
     expect(w.wirkt).toEqual([{ nr: 3 }, { nr: 5, r: 1, n: 4, gesamt: 6 }]);
     expect(w.gegenlaeufig).toEqual([]);
   });
-  it("trois paires seulement : rien n'est mesuré, aucun r", async () => {
+  it("trois paires : mesuré et dit avec son nombre de semaines (24.12., ordre du Chef : plus de minimum de 4)", async () => {
     const m = await lade({ [SCHALTER]: "an" });
     const w = m.W.wirkungGemessen(m.K.anteileAusHistorie(R47_DREI), 3, HEBEL);
-    expect(w).toMatchObject({ gemessen: false, grund: "zu_wenig_verlauf", n: 3, nArt: "gemeinsam", methode: "q6-v2", gegenlaeufig: [] });
-    expect(JSON.stringify(w)).not.toMatch(/"r":/);
-    expect(r(h(m.WA.WirktAuf, { w }))).toContain("zu wenig Verlauf");
+    expect(w).toMatchObject({ gemessen: true, methode: "q6-v2", wirkt: [{ nr: 3 }, { nr: 5, r: 1, n: 3, gesamt: 6 }], gegenlaeufig: [] });
+    expect(r(h(m.WA.WirktAuf, { w }))).toContain("(Gleichlauf 1 · 3 gemeinsame Wochen)");
   });
   it("aval constant : non interprétable, nommé", async () => {
     const m = await lade({ [SCHALTER]: "an" });

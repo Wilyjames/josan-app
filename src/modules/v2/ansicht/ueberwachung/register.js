@@ -70,7 +70,7 @@ export const bereichVonJob = (name) => (BEREICH_NACH_NAME.find(([re]) => re.test
 /** Ce qui ne tourne QUE dans un navigateur ouvert (preuve : la ligne de code). */
 export const BROWSER = Object.freeze([
   { id: "kompass", quelle: "kompass", text: "Kompass-Prüfungen (Regeln, die ein offener Browser misst und meldet)", bereich: "alle Bereiche",
-    beleg: "src/modules/zwillingZustand/zustand.js:157" },
+    beleg: "src/modules/zwillingZustand/zustand.js:158" },
   { id: "assistent", quelle: "assistent", text: "Befunde der Assistenten", bereich: "alle Bereiche", beleg: "src/modules/zwillingZustand/laden.js:50" },
   { id: "vernetzung-faellig", quelle: null, text: "Fällige Vernetzungs-Aufträge ausführen", bereich: "Zwilling und Vernetzung",
     beleg: "src/modules/zwillingRegler/vernetzung/ZwillingAuftraege.jsx:26", hinweis: "Der Server macht sie fällig (vernetzung-tick); ausgeführt werden sie erst, wenn jemand „Mein Überblick“ öffnet." },

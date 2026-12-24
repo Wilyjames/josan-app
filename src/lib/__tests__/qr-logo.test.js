@@ -16,7 +16,7 @@ import { LOGO } from "../logo.js";
 
 const svg = (o) => qrSvg("https://josan-cockpit.de/?mat=A-42", o);
 
-describe("le logo Josan sur tous les QR", () => {
+describe("le logo Wily sur tous les QR", () => {
   it("① le QR par défaut porte la marque", () => {
     expect(svg()).toContain("<image");
     expect(svg(), "et c'est bien le logo de la source unique").toContain(LOGO.slice(0, 60));

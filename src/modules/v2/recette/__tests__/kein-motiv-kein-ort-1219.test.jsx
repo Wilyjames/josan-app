@@ -144,7 +144,7 @@ describe("① AUCUN MOTIF : 0 « TESTMOTIV », pour chaque profil et chaque écr
         expect(treffer(t, "TESTMOTIV")).toEqual([]);
       });
     }
-    it(`${profil} · Josan`, () => {
+    it(`${profil} · Wily`, () => {
       welt(profil);
       expect(treffer(josan(), "TESTMOTIV")).toEqual([]);
     });
@@ -166,7 +166,7 @@ describe("② AUCUNE VILLE d'autrui chez le MA lecteur (MA-03) ; sa propre ville
       expect(treffer(await text(el("mitarbeiter")), "TESTORT")).toEqual([]);
     });
   }
-  it("mitarbeiter · Josan : 0 « TESTORT »", () => {
+  it("mitarbeiter · Wily : 0 « TESTORT »", () => {
     welt("mitarbeiter");
     expect(treffer(josan(), "TESTORT")).toEqual([]);
   });
@@ -180,7 +180,7 @@ describe("② AUCUNE VILLE d'autrui chez le MA lecteur (MA-03) ; sa propre ville
     welt("mitarbeiter");
     const gesehen = [];
     for (const [name, el] of Object.entries(MA_ECRANS)) for (const m of ohneCss(await text(el("mitarbeiter"))).matchAll(/Stadt-[A-Z]+/g)) gesehen.push(`${name}: ${m[0]}`);
-    for (const m of josan().matchAll(/Stadt-[A-Z]+/g)) gesehen.push(`Josan: ${m[0]}`);
+    for (const m of josan().matchAll(/Stadt-[A-Z]+/g)) gesehen.push(`Wily: ${m[0]}`);
     expect(gesehen.filter((g) => !g.endsWith(ORT_EIGEN))).toEqual([]);
   });
 });

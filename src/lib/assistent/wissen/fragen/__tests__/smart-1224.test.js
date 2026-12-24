@@ -19,7 +19,7 @@ const mitSmart = (anders = {}) => { const w = welt(), S = { ...SMART, ...anders 
 const frag = (drole, t, w = mitSmart()) => fragenStellen(schriftlich(t, W, drole), drole === "ma" ? { person: { name: "Max Muster", maId: "m1" } } : { drole, person: { name: "Muster Büro" } }, w, { roh: t });
 const soll = (drole, l, w) => { for (const [t, ziel, ...teile] of l) it(`${drole} · ${t}`, () => { const e = frag(drole === "ma" ? null : drole, t, w); expect(id(e)).toBe(ziel); for (const x of teile) expect(text(e)).toContain(x); }); };
 
-describe("Smart bei Josan : jede Funktion hat ihren Satz", () => {
+describe("Smart bei Wily : jede Funktion hat ihren Satz", () => {
   soll("einsatzleiter", [
     ["Welche Dossiers sind offen?", "sm-f1", "1 Dossier ist offen.", "Posten ohne Person (Bahnhof Muster)"],
     ["Öffne die Dossiers", "sm-f1", "1 Dossier ist offen."],
@@ -52,7 +52,7 @@ describe("Smart bei Josan : jede Funktion hat ihren Satz", () => {
   ]);
 });
 
-describe("Smart bei Josan : Rechte und Ehrlichkeit", () => {
+describe("Smart bei Wily : Rechte und Ehrlichkeit", () => {
   it("ein Dossier eines anderen Profils sieht man nicht ; die Geschäftsführung sieht alle", () => {
     expect(text(frag("lohn", "Welche Dossiers sind offen?"))).toContain("Kein Dossier ist offen.");
     expect(text(frag("chefin", "Welche Dossiers sind aufgeschoben?"))).toContain("1 Dossier ist aufgeschoben.");

@@ -65,7 +65,7 @@ const LESER = {
     const schaden = t.replace(/(?: das| bitte| mal)*(?: (?:gegangen )?(?:melden|meld|melde|eintragen|trag ein|buchen|aufnehmen|eintrag|vermerken|notieren|gegangen))(?: das| bitte)*$/, "").replace(/^(?:meld|melde|trag) /, "");
     if (/\b(?:kaputt|defekt|beschadigt|zerbrochen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)$/.test(schaden)) {
       const wort = a || txt(klar.replace(/[.!\s]*$/u, "").replace(/\s+(?:ist|sind|wurden?|worden|gerade|jetzt|leider|haben wir|hab ich|habe ich|kaputt|defekt|beschädigt|zerbrochen|gegangen|geklaut|gestohlen|verschwunden|verloren|weg|futsch|hin)(?=\s|$)/giu, "").replace(/^(?:das|die|der|ein|eine|einen|unser|unsere)\s+/iu, "")); if (!wort || wort.split(" ").length > 4) return null;
-      return `Ein ${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
+      const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
     if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
@@ -99,9 +99,9 @@ const LESER = {
     const beleg = /\b(?:tank)?(?:belege?n?|bons?|quittung\w*|zettel|tankzettel)\b/.test(t);
     if (beleg && /\b(?:ordne|zuordnen)\b|\bzur\b.*\bfahrt\b/.test(t)) return p ? `Ordne den Beleg von ${p} seiner Fahrt zu` : "Ordne einen Beleg seiner Fahrt zu.";
     if (beleg && /\b(?:frag\w*|mahn\w*|anmahnen|erinnere?n?|anfordern|fordere?|brauche|schreib\w*|sag)\b/.test(t)) return p ? `Fordere den Tankbeleg von ${p} an` : "Fordere die fehlenden Belege an.";
-    if (!p || beleg) return null; const grund = (/\b(?:weil|wegen|grund:?|ist)\s+(.+)$/iu.exec(klar) || /\b((?:viel )?zu (?:teuer|viel|hoch|weit|oft)|falsch\w*|doppelt|kein \p{L}+ dabei)\b/iu.exec(klar) || [])[1];
-    if (/\b(?:ablehnen|ablehn\w*|abgelehnt|lehn\w*|nein|stopp\w*)\b|\b(?:kriegt|bekommt) (?:kein|nichts|keinen)\b/.test(t)) return `Lehn die Tankanfrage von ${p} ab${grund ? `, ${txt(grund).replace(/[.!]+$/, "")}` : ""}`;
-    if (/\b(?:genehmig\w*|freigeben|frei|ok|okay|bewillig\w*|passt|zahl\w*|auszahlen|ja|geht klar|in ordnung)\b/.test(t) && !/\bnicht\b/.test(t)) return `Gib die Tankanfrage von ${p} frei`;
+    if (!p || beleg) return null; const grund = (/\b(?:weil|wegen|grund:?|ist)\s+(.+)$/iu.exec(klar) || /\b((?:viel )?zu (?:teuer|viel|hoch|weit|oft)|falsch\w*|doppelt|kein \p{L}+ dabei)\b/iu.exec(klar) || [])[1]; const warum = grund ? `, ${(/\b(weil|wegen)\s/iu.exec(klar) || [""])[0].toLowerCase()}${txt(grund).replace(/[.!]+$/, "")}` : "";
+    if (/\b(?:ablehnen|ablehn\w*|abgelehnt|lehn\w*|nein|stopp\w*)\b|\b(?:kriegt|bekommt) (?:kein|nichts|keinen)\b/.test(t)) return `Lehn die Tankanfrage von ${p} ab${warum}`;
+    if (/\b(?:genehmig\w*|freigeben|frei|ok|okay|bewillig\w*|passt|zahl\w*|auszahlen|ja|geht klar|in ordnung)\b/.test(t) && !/\bnicht\b/.test(t)) return `Gib die Tankanfrage von ${p} frei${warum}`;
     return null;
   },
   qm({ t, klar, p, ort }) {

@@ -45,7 +45,7 @@ beforeAll(async () => {
   await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`,
     [J({ "antraege.form_check": "ein", eigen_eintrag: "ein" })]);
   await q("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value",
-    [J({ firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "1" }, { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "2" }] })]);
+    [J({ firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@m2droits.test", tel: "1" }, { id: "bernd-b", name: "Bernd Baum", email: "ma2@m2droits.test", tel: "2" }] })]);
   await q("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value", [J(ALT)]);
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });

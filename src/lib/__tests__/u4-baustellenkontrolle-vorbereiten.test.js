@@ -364,14 +364,14 @@ describe("U4 ⑤ · ce qui reste À L'INSPECTEUR — et rien ne s'y glisse", () 
 });
 
 // ============================================================
-describe("U4 ⑥ · « Ausführende Firma » ne vaut JAMAIS Josan par défaut", () => {
+describe("U4 ⑥ · « Ausführende Firma » ne vaut JAMAIS Wily par défaut", () => {
   it("mesure de JOSAN : la firme est remplie, et la propriété est dite", () => {
     const r = bereite();
     expect(r.entwurf.felder.ausfuehrende_firma.wert).toBe("Josan GmbH");
     expect(r.entwurf.felder.massnahme_eigentum.wert).toBe("JOSAN");
   });
 
-  it("mesure d'une autre entreprise SANS nom : blanc, avec le motif — pas « Josan »", () => {
+  it("mesure d'une autre entreprise SANS nom : blanc, avec le motif — pas « Wily »", () => {
     const r = kontrolleVorbereiten({
       week: welt({ eigentum: { massnahme: "fremd" } }), bi: 0, tage: [0], sd: SD,
     });
@@ -379,7 +379,7 @@ describe("U4 ⑥ · « Ausführende Firma » ne vaut JAMAIS Josan par défaut", 
     expect(r.entwurf.felder.massnahme_eigentum.wert).toBe("Fremdfirma");
     expect(r.entwurf.zuErgaenzen.find((m) => m.feld === "ausfuehrende_firma").grund)
       .toBe(KONTROLLE_GRUENDE.firma_fremd);
-    expect(JSON.stringify(r.entwurf.felder)).not.toContain("Josan");
+    expect(JSON.stringify(r.entwurf.felder)).not.toContain("Wily");
   });
 
   it("propriété inconnue : blanc aussi — l'inconnu ne se montre pas comme un fait", () => {

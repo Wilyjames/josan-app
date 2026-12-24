@@ -187,7 +187,7 @@ describe("R04 · A13 — chaque mouvement de compteur porte son humain et son re
     await verwaltungRepository.urlaubVerbuchen({
       maId: VOLL.id, antragId: "A-R04-SPUR", von: "2026-06-01", bis: "2026-06-05", akteur: "Teamleiter Ott" });
     await verwaltungRepository.urlaubStornieren({
-      maId: VOLL.id, antragId: "A-R04-SPUR", akteur: "Chefin Josan", grund: "Banc: geprüfte Löschung" });
+      maId: VOLL.id, antragId: "A-R04-SPUR", akteur: "Chefin Wily", grund: "Banc: geprüfte Löschung" });
 
     const spur = await verlaufListe("verwaltung");
     const meins = spur.filter((e) => JSON.stringify(e.details || {}).includes(VOLL.id)
@@ -202,7 +202,7 @@ describe("R04 · A13 — chaque mouvement de compteur porte son humain et son re
     for (const e of meins) expect(String(e.akteur || "").trim(), `${e.aktion} sans humain`).not.toBe("");
     expect(meins.find((e) => e.aktion === "urlaubkonto_korrigiert").akteur).toBe("Verwaltung Ida");
     expect(meins.find((e) => e.aktion === "urlaub_verbucht").akteur).toBe("Teamleiter Ott");
-    expect(meins.find((e) => e.aktion === "urlaub_storniert").akteur).toBe("Chefin Josan");
+    expect(meins.find((e) => e.aktion === "urlaub_storniert").akteur).toBe("Chefin Wily");
   });
 
   it("② la ligne dit d'où l'on vient et où l'on va — un chiffre sans son avant ne se relit pas", async () => {

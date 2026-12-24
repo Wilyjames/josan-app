@@ -8,7 +8,7 @@
 import { startTransition, useEffect, useMemo } from "react";
 import { fragenAn } from "../../../lib/assistent/wissen/fragen/schalter.js";
 import { fragenTuer, fragenTuerLaden } from "../../../lib/assistent/wissen/fragen/tuer.js";
-import { fragenVorrat } from "./fragenLaden.js"; import { fragenUngelesen } from "./ungelesen1224.js"; import { insBild } from "../insBild.js";
+import { fragenVorrat } from "./fragenLaden.js"; import { fragenUngelesen } from "./ungelesen1224.js"; import { insBild } from "../insBild.js"; import { aufLeseWiederDa } from "../../../data/leseBremse.js";
 
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
 const RUNDEN = 4;
@@ -22,10 +22,25 @@ function zeigen() {
   requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel"), e = l[l.length - 1]; insBild(e); }));
 }
 
+/** Zweimal nicht gelesen, und dann ist das Netz wieder da : die Frage stellt sich selbst neu, an derselben Stelle (MA-1, 24.12.2026). Ein Zeichen (Lese-Bremse, « online »), sonst nach 6 und nach 20 Sekunden ;
+ *  höchstens viermal, nur für die letzte Frage. `ab` : eine andere Frage kam, sie wird in Ruhe gelassen. */
+export const RUECK_MS = Object.freeze([6000, 20000]);
+export function rueckkehrWache({ hoeren = aufLeseWiederDa, fenster = typeof window === "undefined" ? null : window, ruhe = 700, max = 4 } = {}) {
+  let offen = null; const mal = new Map();
+  const ab = () => { if (offen) { offen.ab(); clearTimeout(offen.uhr); clearTimeout(offen.los); offen = null; } };
+  return { ab, satz: () => (offen ? offen.satz : null), warten(id, satz, nochmal) {
+    ab(); const n = mal.get(id) || 0; if (n >= max) return; const o = { satz, uhr: null, los: null, ab: () => {} }; offen = o;
+    const los = () => { if (offen === o && !o.los) o.los = setTimeout(() => { if (offen !== o) return; ab(); mal.set(id, n + 1); nochmal(); }, ruhe); };
+    const h = hoeren(los); if (fenster && fenster.addEventListener) fenster.addEventListener("online", los);
+    o.ab = () => { h(); if (fenster && fenster.removeEventListener) fenster.removeEventListener("online", los); };
+    if (n < RUECK_MS.length) { o.uhr = setTimeout(los, RUECK_MS[n]); if (o.uhr && o.uhr.unref) o.uhr.unref(); }
+  } };
+}
+
 const GEMEINSAM = new Map();
 const leute = (kontext) => { const k = kontext || {}, p = k.person || {}; return (k.kontoId ? [k.kontoId, k.drole] : [k.drole, p.maId, p.name]).map((x) => String(x || "")).join("|"); };
 
-export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtnis = new Map(), wer = () => "" } = {}) {
+export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtnis = new Map(), wer = () => "", rueck = rueckkehrWache() } = {}) {
   const runden = new Map(); let davor = null, wartet = null, stand = null;
   const G = () => gedaechtnis.get(wer()) || null, setzen = (g) => { if (g) gedaechtnis.set(wer(), g); else gedaechtnis.delete(wer()); };
   return {
@@ -34,7 +49,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
     /** La suite d'une conversation → { satz } | { f } | { geste } | null (une phrase entière, ou la clé éteinte). */
     folge: (q, o) => (an() && fragenTuer() ? fragenTuer().folgeLesen(q, G(), o) : null),
     /** Une phrase part : la question d'avant ne vaut plus, sa réponse à elle arrive. `vergessen` la rend si la phrase n'était pas une question (un ordre) ou n'a pas été comprise. */
-    beginnt(q, statt = null) { if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
+    beginnt(q, statt = null) { if (rueck.satz() !== q) rueck.ab(); if (!an() || !fragenTuer() || (statt && G() && G().satz !== statt)) return; if (!wartet || G() !== wartet) davor = G(); stand = null; wartet = fragenTuer().gemerkt(q, null, null); setzen(wartet); },
     vergessen() { if (an() && wartet && G() === wartet) setzen(davor); wartet = null; },
     antwort(q, f, woerter) { if (!an() || !fragenTuer() || !f || f.folge || (G() && G().satz && G().satz !== q)) return;   // une réponse en retard ne remplace pas la question qui a suivi
       if (!stand && (f.art === "refus" || (f.art === "praezisierung" && !f.kurz))) { this.vergessen(); return; } wartet = null; setzen(fragenTuer().gemerkt(q, stand, f, woerter)); },
@@ -47,7 +62,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn, gedaechtni
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       const alt = G(); if (!satz || !alt || !alt.satz || alt.satz === satz) { stand = e.frageStand || null; if (stand) { const neu = { ...(alt || {}), stand }; if (alt && alt === wartet) wartet = neu; setzen(neu); } else if (alt && alt !== wartet) setzen(null); }
       const laedt = e.laedt && e.laedt.length ? e.laedt : altOffen(e, vorrat.nachgelesen) ? ALT_NAMEN.map((l) => ({ ...l, marke: `alt:${e.frage}` })) : null;
-      if (!laedt) { runden.delete(id); if (e.antwort && e.antwort.panne && vorrat.vergessen) vorrat.vergessen(); zeigen(); return null; }
+      if (!laedt) { runden.delete(id); if (e.antwort && e.antwort.panne && vorrat.vergessen) { vorrat.vergessen(); rueck.warten(id, satz, () => startTransition(nochmal)); } zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
       return vorrat.holen(laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre

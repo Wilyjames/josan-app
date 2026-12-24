@@ -22,7 +22,7 @@ function woche(eigentum) {
 }
 
 describe("Wortlaut 293 — l'Eigentum du Kasten survit au chemin des tables", () => {
-  it("« Josan » posé au Kasten revient après weekToRows puis rowsToWeek", () => {
+  it("« Wily » posé au Kasten revient après weekToRows puis rowsToWeek", () => {
     const w = woche({ massnahme: "josan" });
     const back = rowsToWeek(w.tag, weekToRows(w).schichten);
     expect(back.blocks[0].eigentum).toEqual({ massnahme: "josan" });
@@ -34,7 +34,7 @@ describe("Wortlaut 293 — l'Eigentum du Kasten survit au chemin des tables", ()
     expect(back.blocks[0].eigentum).toEqual({ massnahme: "fremd", firma: "Beispielbau GmbH" });
   });
 
-  it("TÉMOIN NÉGATIF — un Kasten sans marque revient sans marque, jamais « Josan »", () => {
+  it("TÉMOIN NÉGATIF — un Kasten sans marque revient sans marque, jamais « Wily »", () => {
     const w = woche(undefined);
     const back = rowsToWeek(w.tag, weekToRows(w).schichten);
     expect(back.blocks[0].eigentum).toBeUndefined();
@@ -43,7 +43,7 @@ describe("Wortlaut 293 — l'Eigentum du Kasten survit au chemin des tables", ()
 
 describe("Wortlaut 293 — la fusion de deux enregistrements croisés garde l'Eigentum et le Nachweis", () => {
   const kopie = (o) => JSON.parse(JSON.stringify(o));
-  it("je pose « Josan », le serveur a bougé ailleurs : « Josan » reste", () => {
+  it("je pose « Wily », le serveur a bougé ailleurs : « Wily » reste", () => {
     const basis = woche(undefined);
     const meins = kopie(basis); meins.blocks[0].eigentum = { massnahme: "josan" };
     const server = kopie(basis); server.blocks[0].addr = "Gleis 4";

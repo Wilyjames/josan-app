@@ -120,7 +120,7 @@ describe("PORTE — une Genehmigung se retire, tant que rien n'a été exécuté
     expect(vor.abzugFaellig, "n°115 : l'échéance est posée à l'accord").toBeTruthy();
 
     const neu = await sonstigeAntraegeRepository.genehmigungZuruecknehmen({
-      id, grund: MOTIF, akteur: "Frau Josan", rolle: "chefin" });
+      id, grund: MOTIF, akteur: "Frau Wily", rolle: "chefin" });
 
     expect(neu.status).toBe("pruefung");
     expect(neu.ruecknahmeGrund).toBe(MOTIF);
@@ -135,7 +135,7 @@ describe("PORTE — une Genehmigung se retire, tant que rien n'a été exécuté
       id, grund: MOTIF, akteur: "Lager", rolle: "material" }))
       .rejects.toThrow(/zust[äa]ndige Stelle/);
     await expect(sonstigeAntraegeRepository.genehmigungZuruecknehmen({
-      id, grund: "  ", akteur: "Frau Josan", rolle: "chefin" }))
+      id, grund: "  ", akteur: "Frau Wily", rolle: "chefin" }))
       .rejects.toThrow(/Grund/);
     expect((await lies(id)).status).toBe("genehmigt");
   });
@@ -145,7 +145,7 @@ describe("PORTE — une Genehmigung se retire, tant que rien n'a été exécuté
     await sonstigeAntraegeRepository.vorschussAbziehen({
       id, monat: MONAT, abgezogenVon: "Irina Lohn" });
     await expect(sonstigeAntraegeRepository.genehmigungZuruecknehmen({
-      id, grund: MOTIF, akteur: "Frau Josan", rolle: "chefin" }),
+      id, grund: MOTIF, akteur: "Frau Wily", rolle: "chefin" }),
     "l'argent parti est un fait : il a sa propre porte (`abzugStornieren`)")
       .rejects.toThrow(/bereits abgezogen/);
   });
@@ -153,7 +153,7 @@ describe("PORTE — une Genehmigung se retire, tant que rien n'a été exécuté
   it("VERLAUF et CLOCHE — le demandeur apprend que l'accord ne tient plus", async () => {
     const id = await genehmigt();
     await sonstigeAntraegeRepository.genehmigungZuruecknehmen({
-      id, grund: MOTIF, akteur: "Frau Josan", rolle: "chefin" });
+      id, grund: MOTIF, akteur: "Frau Wily", rolle: "chefin" });
 
     const e = (await antraegeVerlauf()).find((x) => x.aktion === "antrag_genehmigung_zurueckgenommen");
     expect(e.vorher).toBe("genehmigt");
@@ -213,7 +213,7 @@ describe("PORTE — une coupe de Vorschuss écrite sur la paie se stornie", () =
       id, grund: " ", akteur: "Irina Lohn", rolle: "lohn" }))
       .rejects.toThrow(/Grund/);
 
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(sonstigeAntraegeRepository.abzugStornieren({
       id, grund: MOTIF, akteur: "Irina Lohn", rolle: "lohn" }),
     "la fiche de paie est partie : on ne corrige pas dans le dos de la clôture")

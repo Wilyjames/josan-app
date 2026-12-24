@@ -19,12 +19,12 @@
     "Soll-Kaskade": "zw.tuerme", Bedingungen: "bed.gleis", "Festwerte (nicht einstellbar)": "zw.tuerme",
     Simulation: "org.sim", "Simulation · Eingaben": "org.sim", Szenarien: "org.sim", "Und wenn? · Simulatoren": "org.sim",
     Wochenplan: "g2", "LV-Hülle": "g7", "Netz · Signale": "org.sinne", Katalog: "kat", "Verteilung · 11 Regeln": "org.stimme",
-    Handlungsketten: "org.haende", "Josan-Aufträge": "org.stimme", "Assistenten · Josan": "org.stimme", "Ausnahmen · Optionen": "org.vorschlag", "Assistenten · Ketten": "org.haende",
+    Handlungsketten: "org.haende", "Wily-Aufträge": "org.stimme", "Assistenten · Wily": "org.stimme", "Ausnahmen · Optionen": "org.vorschlag", "Assistenten · Ketten": "org.haende",
     "Assistenten · Mitarbeiter-App": "prof.mitarbeiter", "Assistenten · Smart": "org.stimme", "Assistenten · Planung": "g2", "Assistenten · Module": "ort.fenster",
     "Zeit · Zoomstufen": "ort.zeit", "Zeit · Zeitfenster": "ort.zeit", "Zeit · Abspielen und Tempo": "ort.zeit", "Pläne und Blicke": "ort.fenster", Ebenen: "ort.fenster", Korrekturen: "ort.umsetzung", Umsetzung: "ort.umsetzung",
   };
   const NACH_THEMA = { Soll: "zw.tuerme", Fristen: "zw.tuerme", "Bahnhöfe und Bedingungen": "zw.tuerme", "Profile und Vertretung": "zw.tuerme", "Regler und Simulation": "zw.tuerme", "Leitstand und Kette": "zw.tuerme", "Netz und Abläufe": "netz",
-    Verteilung: "org.stimme", Selbstständigkeit: "org.haende", "Handlungsketten und Josan": "org.haende", "Organe und Assistenten": "zw.tuerme", Module: "ort.fenster", "Zeit, Blicke, Umsetzung": "ort.zeit", Weitere: "zw.tuerme", Schalter: "ort.umsetzung" };
+    Verteilung: "org.stimme", Selbstständigkeit: "org.haende", "Handlungsketten und Wily": "org.haende", "Organe und Assistenten": "zw.tuerme", Module: "ort.fenster", "Zeit, Blicke, Umsetzung": "ort.zeit", Weitere: "zw.tuerme", Schalter: "ort.umsetzung" };
   // l'état lu en production remplace la valeur de départ du relevé pour les clés de l'autopilote (Stand 15.12., 10:47 UTC)
   const PROD_SCHLUESSEL = { "autopilot.meister": "zwilling:autopilot_1214", "autopilot.domaene.netz": "zwilling:autopilot_1214", "autopilot.domaene.plan": "autopilot:plan_1214", "autopilot.domaene.terrain": "autopilot:terrain_1214", "autopilot.domaene.ln": "autopilot:ln_1214",
     "autopilot.domaene.geld": "autopilot:geld_1214", "autopilot.domaene.res": "autopilot:res_1214", "autopilot.domaene.verw": "autopilot:verw_1214", "autopilot.domaene.komm": "autopilot:komm_1214" };

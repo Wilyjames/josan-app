@@ -5,10 +5,20 @@
 //  WAS FEHLTE. `stimme.js` hängt an `SpeechRecognition` des Browsers : nichts
 //  auf dem installierten iPhone, nichts in Brave oder Firefox, « network »
 //  anderswo. Hier steht ein Motor IN der App : Vosk (Kaldi in WebAssembly) in
-//  einem Worker, kleines deutsches Modell, von UNSERER Seite geladen
-//  (`dist/stimme/`, gelegt von `scripts/stimme-assets.mjs`), erst beim ersten
-//  Griff zum Mikrofon, danach auf dem Gerät behalten. Entscheidung 56 bleibt
-//  wahr : kein Ton verlässt das Gerät.
+//  einem Worker, kleines deutsches Modell, von UNSERER Seite geladen, erst
+//  beim ersten Griff zum Mikrofon, danach auf dem Gerät behalten.
+//  Entscheidung 56 bleibt wahr : kein Ton verlässt das Gerät.
+//
+//  ZWEI HÄLFTEN. `lib/stimme/geraet.js` (SRV2) lädt, prüft (SHA-256) und
+//  behält Modell und Motor, und macht aus Abtastwerten Text ; es öffnet nie
+//  ein Mikrofon. DIESE Datei öffnet das Mikrofon, gibt den Ton weiter, erkennt
+//  das Satzende, macht den Text für Wily lesbar und wählt den Motor.
+//
+//  WORTLISTE : KEINE. Gemessen am 24.12. : Vosk verwirft jedes Wort, das sein
+//  Wörterbuch nicht kennt (« Ignoring word missing in vocabulary : sandmark,
+//  testmann, musterfeld … »), eine Liste rettet also keinen Namen ; und selbst
+//  mit genau den 177 Wörtern der 40 Probesätze stimmen nur 9 Sätze statt 16.
+//  Eine Frage an Wily ist frei : das ganze Vokabular bleibt offen.
 //
 //  GEMESSEN am 24.12. (40 Sätze von Josan, eine gute künstliche Stimme, sauber
 //  und mit Baustellenlärm 10 dB unter der Stimme ; dazu 33 echte Stimmen) :
@@ -25,11 +35,11 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { dikatVerfuegbar, dikatErlaubt, diktieren } from "./stimme.js";
+import * as GERAET from "../../lib/stimme/geraet.js";
 
 export const GERAET_SCHALTER = "josan:stimme_geraet_1224";
-export const WORKER_PFAD = "/stimme/vosk-worker.js";
-/** Sprache → Modell. Der Pfad trägt die Fassung ; « #3 » = drei Teile (.00, .01, .02). */
-export const MODELLE = Object.freeze({ de: "/stimme/de-015/modell.tar.gz#3" });
+/** Sprachen, für die ein Modell auf dem Gerät liegt (lib/stimme/geraet-liste.js). */
+export const SPRACHEN = Object.freeze(["de"]);
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */
 export const STILLE_MS = 9000;
 /** Längste Aufnahme : danach wird gesagt, was gehört wurde. */
@@ -42,7 +52,7 @@ export const geraetAn = () => schalterAn(GERAET_SCHALTER);
 export function geraetVerfuegbar(w = fenster()) {
   if (!w) return null;
   const md = w.navigator && w.navigator.mediaDevices;
-  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object"
+  return !!(typeof w.Worker === "function" && typeof w.WebAssembly === "object" && typeof w.DecompressionStream === "function" && w.caches
     && (w.AudioContext || w.webkitAudioContext) && md && typeof md.getUserMedia === "function");
 }
 
@@ -116,42 +126,6 @@ export function textAufbereiten(roh) {
   return t ? t[0].toUpperCase() + t.slice(1) : "";
 }
 
-/** Vertrauen 0..1 aus den Wörtern von Vosk (Mittel), `null` ohne Wörter. */
-export function vertrauen(woerter) {
-  const l = Array.isArray(woerter) ? woerter.filter((x) => x && Number.isFinite(x.conf)) : [];
-  return l.length ? Math.round((l.reduce((s, x) => s + x.conf, 0) / l.length) * 100) / 100 : null;
-}
-
-// ─── Der Worker : einer für die ganze App, das Modell wird EINMAL geladen ────
-let motor = null;   // { worker, bereit: Promise<true>, sprache }
-let laufend = 0;
-
-function motorHolen(sprache, w, onAnteil) {
-  if (motor && motor.sprache === sprache) { motor.melder.add(onAnteil); return motor; }
-  if (motor) { try { motor.worker.postMessage({ action: "terminate" }); } catch { /* schon weg */ } motor = null; }
-  const worker = new w.Worker(WORKER_PFAD);
-  const melder = new Set([onAnteil]);
-  const teile = Number(MODELLE[sprache].split("#")[1] || 1);
-  const m = { worker, sprache, melder, bereit: null };
-  m.bereit = new Promise((gut, schlecht) => {
-    const hoer = (ev) => {
-      const d = ev && ev.data; if (!d) return;
-      if (d.event === "ladeteil") melder.forEach((f) => { try { f(d.teil / (teile + 1)); } catch { /* der Schirm ist weg */ } });
-      else if (d.event === "load") { worker.removeEventListener("message", hoer); if (d.result) gut(true); else schlecht(new Error("load")); }
-      else if (d.event === "error" && !d.recognizerId) { worker.removeEventListener("message", hoer); schlecht(new Error(String(d.error || "error"))); }
-    };
-    worker.addEventListener("message", hoer);
-    worker.addEventListener("error", (e) => schlecht(new Error(String((e && e.message) || "worker"))));
-    worker.postMessage({ action: "load", modelUrl: MODELLE[sprache] });
-  });
-  m.bereit.catch(() => { if (motor === m) motor = null; try { worker.terminate(); } catch { /* schon weg */ } });
-  motor = m;
-  return m;
-}
-
-/** Für Bänke : den Motor vergessen (der nächste Griff lädt neu). */
-export function motorVergessen() { if (motor) { try { motor.worker.terminate(); } catch { /* schon weg */ } } motor = null; }
-
 const mikroGrund = (e) => {
   const n = e && e.name;
   if (n === "NotAllowedError" || n === "SecurityError" || n === "PermissionDeniedError") return "fehler:not-allowed";
@@ -160,25 +134,28 @@ const mikroGrund = (e) => {
 
 /** EINE Aufnahme mit dem Motor auf dem Gerät. Vertrag von `diktieren` (stimme.js). Gründe am Ende :
  *  « ende », « fehler:not-allowed », « fehler:audio-capture », « fehler:no-speech », « fehler:geraet »
- *  (der Motor oder das Modell ließ sich nicht laden), « nicht_verfuegbar », « nicht_erlaubt ». */
-export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster() } = {}) {
+ *  (Motor oder Modell ließ sich nicht laden ; `onZustand("fehler", { grund, text })` nennt den Kode von
+ *  lib/stimme/geraet.js : platz, speicher, browser, netz, beschaedigt …), « nicht_verfuegbar », « nicht_erlaubt ».
+ *  `geraet` : nur für Bänke. */
+export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnde, onZustand, w = fenster(), geraet = GERAET } = {}) {
   const nichts = { stop: () => {}, verwerfen: () => {} };
-  if (geraetVerfuegbar(w) !== true || !MODELLE[sprache]) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
+  if (geraetVerfuegbar(w) !== true || !SPRACHEN.includes(sprache)) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
 
-  const id = "r" + (++laufend);
   let fertig = false, gestoppt = false, verworfen = false, gesagt = false;
-  let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, m = null, uhrStille = null, uhrMax = null, hoer = null;
+  let gehoert = "", strom = null, ctx = null, knoten = null, quelle = null, h = null, uhrStille = null, uhrMax = null;
+  const abbruch = typeof w.AbortController === "function" ? new w.AbortController() : null;
   const zustand = (z, mehr) => { if (onZustand && !fertig) { try { onZustand(z, mehr || {}); } catch { /* der Schirm ist weg */ } } };
 
   const aufraeumen = () => {
     if (uhrStille != null) w.clearTimeout(uhrStille);
     if (uhrMax != null) w.clearTimeout(uhrMax);
+    try { if (abbruch) abbruch.abort(); } catch { /* schon abgebrochen */ }
     try { if (knoten) { knoten.onaudioprocess = null; knoten.disconnect(); } } catch { /* schon getrennt */ }
     try { if (quelle) quelle.disconnect(); } catch { /* schon getrennt */ }
     try { if (strom) strom.getTracks().forEach((t) => t.stop()); } catch { /* nichts zurückzugeben */ }
     try { if (ctx && ctx.state !== "closed") ctx.close(); } catch { /* schon zu */ }
-    if (m) { m.melder.delete(anteil); if (hoer) m.worker.removeEventListener("message", hoer); try { m.worker.postMessage({ action: "remove", recognizerId: id }); } catch { /* Worker weg */ } }
+    try { if (h) h.zu(); } catch { /* schon zu */ }
   };
   const ende = (g) => {
     if (fertig) return;
@@ -187,13 +164,17 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
     aufraeumen();
     if (onEnde) onEnde(g);
   };
-  const anteil = (a) => zustand("laedt", { anteil: a });
-  const schluss = () => {   // sagen, was gehört wurde : der Worker gibt den letzten Stand heraus
-    if (fertig) return;
+  const motorFehler = (e) => { zustand("fehler", { grund: (e && e.code) || "start", text: (e && e.message) || "" }); ende("fehler:geraet"); };
+  const schluss = () => {   // « Aufnahme beenden » : sagen, was gehört wurde
+    if (fertig || gestoppt) return;
     gestoppt = true;
-    if (!m || !hoer) return ende("ende");
-    try { m.worker.postMessage({ action: "retrieveFinalResult", recognizerId: id }); } catch { return ende("ende"); }
-    w.setTimeout(() => ende(gehoert.trim() ? "ende" : "fehler:no-speech"), 1500);   // Wache : ein Worker, der nicht mehr antwortet
+    if (!h) return ende("ende");
+    zustand("denkt");
+    Promise.resolve().then(() => h.fertig()).then((alles) => {
+      if (fertig) return;
+      if (String(alles || "").trim()) gehoert = String(alles);
+      ende(gehoert.trim() ? "ende" : "fehler:no-speech");
+    }, (e) => { if (!fertig) { if (gehoert.trim()) ende("ende"); else motorFehler(e); } });
   };
 
   (async () => {
@@ -202,42 +183,38 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
     catch (e) { return ende(mikroGrund(e)); }
     if (fertig || gestoppt) return ende("ende");
 
-    // ② Der Motor (einmal je Sitzung ; das Modell bleibt danach auf dem Gerät).
-    zustand("laedt", { anteil: 0 });
-    try { m = motorHolen(sprache, w, anteil); await m.bereit; }
-    catch { m = null; return ende("fehler:geraet"); }
+    // ② Das Modell : nur beim ersten Mal, mit Anteil ; danach liegt es auf dem Gerät.
+    try {
+      const st = await geraet.stand();
+      if (!st || !st.kann) return motorFehler({ code: (st && st.grund) || "browser" });
+      if (!st.da) {
+        zustand("laedt", { anteil: 0, mb: st.fehltMb });
+        await geraet.laden({ onFortschritt: (a) => zustand("laedt", { anteil: a, mb: st.fehltMb }), signal: abbruch ? abbruch.signal : undefined });
+      }
+    } catch (e) { return fertig ? undefined : motorFehler(e); }
     if (fertig || gestoppt) return ende("ende");
 
-    // ③ Zuhören.
+    // ③ Zuhören. Der Motor startet im Hintergrund ; was währenddessen gesagt wird, wartet und geht nicht verloren.
     const AC = w.AudioContext || w.webkitAudioContext;
     try { ctx = new AC(); if (ctx.state === "suspended") await ctx.resume(); } catch { return ende("fehler:audio-capture"); }
-    const rate = ctx.sampleRate;
-    hoer = (ev) => {
-      const d = ev && ev.data; if (!d || d.recognizerId !== id || fertig) return;
-      if (d.event === "partialresult") {
-        const t = String((d.result && d.result.partial) || "");
-        if (t && t !== gehoert) { gehoert = t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; } if (onText && !verworfen) onText(textAufbereiten(t), false); }
-      } else if (d.event === "result") {
-        const t = String((d.result && d.result.text) || "");
-        if (t.trim()) {   // Vosk hat das Satzende selbst erkannt (Pause)
-          gehoert = t;
-          if (!verworfen && !gesagt) { gesagt = true; if (onText) onText(textAufbereiten(t), true, { konfidenz: vertrauen(d.result.result), woerter: d.result.result || [] }); }
-          ende("ende");
-        } else if (gestoppt) ende(gehoert.trim() ? "ende" : "fehler:no-speech");
-      } else if (d.event === "error") ende("fehler:geraet");
-    };
-    m.worker.addEventListener("message", hoer);
-    m.worker.postMessage({ action: "create", recognizerId: id, sampleRate: rate });
-    m.worker.postMessage({ action: "set", recognizerId: id, key: "words", value: true });
+    const takt = ctx.sampleRate;
+    h = geraet.hoerer({
+      onTeil: (t) => {
+        if (fertig || verworfen || !t || t === gehoert) return;
+        gehoert = t; if (uhrStille != null) { w.clearTimeout(uhrStille); uhrStille = null; }
+        if (onText) onText(textAufbereiten(t), false);
+      },
+      onText: (t) => {   // Vosk hat das Satzende selbst erkannt (Pause)
+        if (fertig || gestoppt || !String(t || "").trim()) return;
+        gehoert = String(t);
+        if (!verworfen && !gesagt) { gesagt = true; if (onText) onText(textAufbereiten(gehoert), true); }
+        ende("ende");
+      },
+    });
     try {
       quelle = ctx.createMediaStreamSource(strom);
       knoten = ctx.createScriptProcessor(4096, 1, 1);
-      knoten.onaudioprocess = (ev) => {
-        if (fertig || gestoppt) return;
-        const ein = ev.inputBuffer.getChannelData(0), daten = new Float32Array(ein.length);
-        for (let i = 0; i < ein.length; i++) daten[i] = ein[i] * 0x8000;   // Kaldi erwartet den Bereich eines int16
-        try { m.worker.postMessage({ action: "audioChunk", recognizerId: id, data: daten, sampleRate: rate }, [daten.buffer]); } catch { /* Worker weg : die Wache beendet */ }
-      };
+      knoten.onaudioprocess = (ev) => { if (!fertig && !gestoppt) h.ton(ev.inputBuffer.getChannelData(0), takt); };
       quelle.connect(knoten); knoten.connect(ctx.destination);
     } catch { return ende("fehler:audio-capture"); }
     zustand("hoert");
@@ -256,7 +233,7 @@ export function diktierenGeraet({ sprache = "de", speicher = null, onText, onEnd
  *  wenn es ihn gibt, und sonst wird der Grund genannt. */
 export function diktierenWahl(opt = {}) {
   const w = opt.w === undefined ? fenster() : opt.w;
-  if (!geraetAn() || geraetVerfuegbar(w) !== true || !MODELLE[opt.sprache || "de"]) return diktieren(opt);
+  if (!geraetAn() || geraetVerfuegbar(w) !== true || !SPRACHEN.includes(opt.sprache || "de")) return diktieren(opt);
   let aktuell = null;
   const onEnde = (grund) => {
     if (grund === "fehler:geraet" && dikatVerfuegbar(w) === true) { aktuell = diktieren(opt); return; }

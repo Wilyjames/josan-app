@@ -45,7 +45,7 @@ async function rpc(name, args) {
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
-  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => (hatRecht("ansicht.entscheidungen", profil) ? <EntscheidungenNeu profil={profil} /> : null),   // dieselbe Liste wie der Schirm « Entscheidungen » ; das alte Formular bleibt unter « Alle Funktionen und Abläufe »
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} nachGeste={() => { zustandNeuLesen(); }} />, entscheidung: (profil) => (hatRecht("ansicht.entscheidungen", profil) ? <EntscheidungenNeu profil={profil} /> : null),   // dieselbe Liste wie der Schirm « Entscheidungen » ; das alte Formular bleibt unter « Alle Funktionen und Abläufe »
  
   dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli

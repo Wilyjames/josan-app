@@ -22,7 +22,7 @@ import { isoWoche, istIsoTag } from "../kern/zeit.js";
 import { wochenPaare as raWochenPaare, MIN_PAARE as RA_MIN_PAARE } from "../l0/regeln.js";
 import { reihenAusKetteWoche } from "../zeit/lesen/ketteWoche.js";
 
-export const MIN_PAARE = RA_MIN_PAARE;   // = 4 = q6/wirkung.js:9 MIN_WOCHEN, appliqué aux PAIRES alignées (§15.1 point 3)
+export const MIN_PAARE = RA_MIN_PAARE;   // = 2 = q6/wirkung.js MIN_WOCHEN (24.12. : plus de minimum de 4 ; deux points, sinon aucune corrélation n'existe), appliqué aux PAIRES alignées (§15.1 point 3)
 export const SCHWELLE = 0.5;             // = q6/wirkung.js:10
 export const METHODE = "v2-wochen-1216 (l0/regeln.js wochenPaare + Umfang)";
 const STANDARD_UMFANG = "betrieb";   // zwilling_kette_woche (PK montag, glied) : un seul périmètre, toute l'entreprise
@@ -107,7 +107,7 @@ export function zusammenhangAusgerichtet(a = [], b = []) {
     ausschlussText: j.ausgeschlossen.map((x) => `${x.montag}: ${GRUND_TEXT[x.grund] || x.grund}`) };
   if (j.ra.length > 1) return { ...basis, messbar: false, grund: "mehrere_umfaenge", text: "Zusammenhang nicht messbar · mehrere Umfänge gemischt, bitte einen wählen" };
   const r0 = j.ra[0] || { zustand: "zu_wenig", r: null };
-  if (r0.zustand === "zu_wenig") return { ...basis, messbar: false, grund: "zu_wenig_paare", text: `Zusammenhang nicht messbar · ${n} gemeinsame ${n === 1 ? "Woche" : "Wochen"} von ${j.gesamtWochen}, mindestens ${MIN_PAARE} nötig` };
+  if (r0.zustand === "zu_wenig") return { ...basis, messbar: false, grund: "zu_wenig_paare", text: `Zusammenhang nicht messbar · ${n} gemeinsame ${n === 1 ? "Woche" : "Wochen"} von ${j.gesamtWochen} · ein Zusammenhang zeigt sich erst ab der zweiten Woche` };
   if (r0.zustand === "flach") return { ...basis, messbar: false, grund: "konstant", text: `Zusammenhang nicht messbar · eine Reihe ist über ${n} gemeinsame Wochen gleich` };
   const rr = r0.r;
   const richtung = rr > 0 ? "positiv" : rr < 0 ? "negativ" : "keiner";

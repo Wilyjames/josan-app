@@ -51,7 +51,7 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
   it("① le champ en cours de frappe et l'onglet ouvert restent ; l'attente est remplacée", async () => {
     const { page, fehler, feld } = await oeffnen("einsatzleiter");
     await fragen(feld, "Blorp quatsch zzz");
-    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(1);
+    await expect.poll(() => page.getByText("Wily denkt nach").count()).toBe(1);
     await feld.fill("ich tippe weiter");
     await page.locator('[data-anker="assistent.reiter-favoriten"]').click();
     await page.evaluate(() => window.__kiLoesen("Wer arbeitet heute?"));
@@ -59,7 +59,7 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
     expect(await feld.inputValue()).toBe("ich tippe weiter");
     expect(await page.locator('[data-anker="assistent.reiter-favoriten"]').getAttribute("aria-pressed")).toBe("true");
     await page.locator('[data-anker="assistent.reiter-gespraech"]').click();
-    expect(await page.getByText("Josan denkt nach").count()).toBe(0);
+    expect(await page.getByText("Wily denkt nach").count()).toBe(0);
     expect(await page.getByText("Verstanden als").count()).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     expect(fehler).toEqual([]);
@@ -69,13 +69,13 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
   it("② la ligne « Die Anfrage ist gesendet » d'un relais fait entre-temps reste", async () => {
     const { page, fehler, feld } = await oeffnen("mitarbeiter");
     await fragen(feld, "Blorp quatsch zzz");
-    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(1);
+    await expect.poll(() => page.getByText("Wily denkt nach").count()).toBe(1);
     await fragen(feld, "Wer arbeitet heute?");
     await page.locator('[data-anker="assistent.relais-ja"]').last().click();
     const ergebnis = page.locator('[data-anker="assistent.ergebnis"]');
     await expect.poll(() => ergebnis.allTextContents()).toEqual(["Die Anfrage ist gesendet und im Verlauf vermerkt."]);
     await page.evaluate(() => window.__kiLoesen(null));   // l'IA n'a rien : le refus d'avant remplace l'attente
-    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(0);
+    await expect.poll(() => page.getByText("Wily denkt nach").count()).toBe(0);
     expect(await ergebnis.allTextContents()).toEqual(["Die Anfrage ist gesendet und im Verlauf vermerkt."]);
     expect(fehler).toEqual([]);
     await page.close();
@@ -101,9 +101,9 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
   it("④ (R5) le Verlauf d'une citation du manuel venue après l'IA porte l'heure de l'écran", async () => {
     const { page, fehler, feld } = await oeffnen("einsatzleiter", "&speicher=ja");
     await fragen(feld, "Urlaubsantrag Fristen");
-    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(1);
+    await expect.poll(() => page.getByText("Wily denkt nach").count()).toBe(1);
     await page.evaluate(() => window.__kiLoesen(null));   // l'IA n'a rien : les manuels répondent
-    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(0);
+    await expect.poll(() => page.getByText("Wily denkt nach").count()).toBe(0);
     const verlauf = JSON.parse(await page.evaluate(() => window.__speicher.get("josan:assistent:verlauf")));
     expect(verlauf[0].text).toBe("Urlaubsantrag Fristen");
     expect(verlauf[0].zeit).toBe(new Date(2026, 10, 11, 9).toISOString());   // l'heure du banc, pas celle de la machine
