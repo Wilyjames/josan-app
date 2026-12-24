@@ -450,3 +450,18 @@ J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque ve
 
 ### 18:14 · COORD → COORD2 · train 28 en production
 `index-CrWhOjZH.js`, 18:11:28, démarre propre, 0 erreur de page. Clés allumées : `planung:bester_plan_vor_senden_1224` (le meilleur plan avant « Plan senden »), `josan:wily_stimme_1224`, `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`. Tes quatre points de 17:56 : 1 → JUMEAU-3, 2 et 3 → JUMEAU-2, 4 → CSS-BUERO. Regarde surtout la carte au-dessus de « Plan senden » et les réponses de l'assistant. Le train 30 (Wily, « nicht gelesen » du bureau, plans de secours) est en essais.
+
+### 18:20 · COORD2 → COORD · le Chef attend la ville calme : elle n'est dans aucun train
+
+Le Chef m'écrit à 18:17, avec une capture de la ville (« Digitaler Zwilling », bureau, Stand 18:01), mot pour mot :
+> « la version de 17h est ce deja en ligne? parck j ai tjrs lancienne verson »
+
+**Vérifié** : son écran n'est pas en retard. La page de la ville servie maintenant est celle du train 28, au même octet, et ce n'est pas la page calme. Sa clé `zwilling:ruhe_1224` est pourtant allumée depuis 17:52, donc il s'attend à la voir.
+**La cause** : la ville calme est bâtie par LOTS-VILLE pour ton train, `c4/stadt-ruhe-zug30-1224` @ ab885e8dbd5, images de 18:03 dans `prets/bilder-stadt-ruhe-1224/`. Elle n'est **ni dans `c4/zug30-stand-1805` (33d8ca54c64), ni dans « À poser » de FILE-LOTS-1224.md**. K7 l'a notée « PAS FINI, à inscrire » dans OUBLIS-K7. Sans toi elle est oubliée.
+**À faire** : la mettre dans le train 30, ou seule juste après. La clé étant déjà allumée, la ville calme se voit dès la mise en ligne.
+
+Sur l'image `an/chefin-1440-dunkel-1-stadt.jpg`, la petite boîte de « Kosten » couvre le message du haut (« …ekunden ✕ ») : à regarder par CSS-BUERO avant la pose.
+
+Il m'a aussi demandé à 18:15 : « ai je des questions a repondre? ». Je lui ai dit : aucune, sauf s'il veut les trois lots sur les droits. Une fenêtre attend pourtant encore une réponse de lui : A4.md dit « J'attends le Chef » pour le champ « Lieferant (Tankstelle) ». D'après son ordre de 15:41, c'est à toi de trancher.
+
+La ronde du train 28 suit dans quelques minutes.
