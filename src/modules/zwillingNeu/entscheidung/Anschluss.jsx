@@ -76,8 +76,8 @@ export function EntscheidungDossier({ fallId, FAELLE, DRAN = null, gelesen = nul
   return <div className="zne" data-anker="entscheidung-dossier">{N.meldung}<ol className="zne-liste"><Fall e={e} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={N.nehmen} onZiel={N.ziel} /></ol>{N.blatt}</div>;
 }
 
-export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, weiteresTitel = "Bisherige Ansicht", goto = null }) {
-  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [mehr, setMehr] = useState(false), [lohn, setLohn] = useState(false), jetzt = useMinute(p);
+export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECHT, weiteres = null, goto = null }) {
+  const p = useMemo(() => ({ ...ECHT, ...porten }), [porten]), [profil] = useState(() => gegeben || profilJetzt()), Q = useRef(null), [bild, setBild] = useState(null), [lohn, setLohn] = useState(false), jetzt = useMinute(p);
   useEffect(() => { if (!profil) return undefined; const q = p.quelle({ profil, zeige: setBild }); Q.current = q; return () => q.stop(); }, [p, profil]);
   const B = bild || {}, gelesen = B.gelesen || null, stand = useStand({ ...B, profil, jetzt });
   const fertig = stand !== undefined; useEffect(() => { if (!fertig) return undefined; const t = setTimeout(() => setLohn(true), 0); return () => clearTimeout(t); }, [fertig]);   // la paie passe après l'affichage des décisions, et reste
@@ -85,12 +85,14 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   const gemacht = useMemo(() => (!profil || B.ENTSCHIEDEN === null ? null : B.ENTSCHIEDEN ? zusammen(entschieden(B.ENTSCHIEDEN, { zeit: zeitText }), dossiers) : undefined), [B.ENTSCHIEDEN, dossiers, profil]);
   const eben = useMemo(() => ebenEntschieden(stand && stand.offen, gemacht, gelesen), [stand, gemacht, gelesen]);
   const N = useNehmen({ p, profil, gelesen, jetzt, eben, nachJa: () => { if (Q.current) Q.current.neu(); } });
+  // Ordre du Chef, 24.12. : la recherche, les cinq filtres et les boutons de chaque carte sont à leur place d'avant, en haut, sans clic ; les décisions avec leurs Wege suivent dessous.
+  const wieFrueher = !!weiteres && ansichtenVon(profil).includes("gfcockpit");
   return (
     <>
+      {wieFrueher ? <div className="zne-bisher" data-anker="zne.bisher">{weiteres()}</div> : null}
       {N.meldung}
-      <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} standUm={gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      <Entscheidungen titel={wieFrueher ? "Entscheidungen mit Lösungsweg" : undefined} stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} standUm={gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
       {ansichtenVon(profil).includes("lohnauto") && !NUR_SUIVI_ROLLEN.includes(profil) ? <div className="zne-lohn-auf" data-anker="zne.lohn-auf">{lohn ? <Suspense fallback={<p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>}><LohnTeil profil={profil} onZiel={(z, f) => N.lohn(z, goto, f)} /></Suspense> : null}</div> : null}
-      {weiteres && ansichtenVon(profil).includes("gfcockpit") ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>
   );
