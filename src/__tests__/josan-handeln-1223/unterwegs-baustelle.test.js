@@ -32,13 +32,15 @@ describe("Josan: der Teamleiter spricht von der Baustelle", () => {
   });
   it("il manque quelqu'un : la Einsatzleitung est demandée ; qui planifie voit qui est libre", () => {
     const r = u("Ich brauche noch zwei Leute morgen"); expect(texte(r)[0]).toBe("Verstanden, morgen fehlen zwei Leute."); expect(fragen(r)[0]).toBe("Weise der Einsatzleitung eine Aufgabe zu: Für Beispielhausen Bf am 25.12.2026 fehlen noch zwei Leute. Bitte einteilen, bis 24.12.2026");
-    expect(texte(u("Uns fehlt ein Mann"))[0]).toBe("Verstanden, heute fehlt ein Mann."); expect(fragen(u("Ich brauche noch zwei Leute morgen", { drole: "einsatzleiter" }))).toEqual(["Wer hat am 25.12.2026 frei?"]); expect(u("Wer kann heute Nacht einspringen?").satz).toBe("Wer hat heute frei?"); expect(u("Wer kann für ihn einspringen")).toBeNull();
+    expect(texte(u("Uns fehlt ein Mann"))[0]).toBe("Verstanden, heute fehlt ein Mann."); expect(fragen(u("Ich brauche noch zwei Leute morgen", { drole: "einsatzleiter" }))).toEqual(["Wer hat am 25.12.2026 frei?"]); const w = { ...WELT, data: { ...WELT.data, stammdaten: { mitarbeiter: [...MA, { id: "m7", name: "Nova Frei" }, { id: "m8", name: "Piet Weg" }, { id: "m10", name: "Alt Fort", ausgetreten: "2026-01-01" }] } }, antraege: [{ name: "Piet Weg", maId: "m8", typ: "krank", status: "eingereicht", von: "2026-12-24", bis: "2026-12-24" }] };
+    expect(texte(u("Wer kann heute Nacht einspringen?", { welt: w }))).toEqual(["Heute ist 1 Person ohne Schicht.", "Nova Frei.", "Ruhezeit und Nachweise sind hier nicht geprüft."]); expect(texte(u("Wer kann heute einspringen?", { welt: { ...w, antraege: null } })).join(" ")).toMatch(/Piet Weg.*Abwesenheiten sind gerade nicht gelesen/);
+     expect(u("Wer kann für ihn einspringen")).toBeNull();
   });
   it("fini, heures, matériel, carburant, congé", () => {
     expect(texte(u("Wir sind fertig um vier"))).toEqual(["Verstanden, ihr seid fertig.", "Feierabend meldet jeder selbst in seiner App.", "Welches Team soll ich an den Feierabend erinnern?"]); expect(nach("Wir sind fertig um vier", "Musterstadt").satz).toMatch(/^Schick dem Team von Musterstadt Gbf am 24\.12\.2026 eine Nachricht: Bitte meldet/);
     expect(texte(u("Trag für alle acht Stunden ein"))[0]).toBe("Die Stunden trägt jeder selbst in seiner App ein."); expect(texte(u("Die Schienenzange fehlt"))[0]).toBe("Verstanden: Schienenzange fehlt."); expect(nach("Die Schienenzange fehlt", "ja").satz).toBe("Weise der Materialwirtschaft eine Aufgabe zu: Schienenzange fehlt, bitte Ersatz bereitstellen, bis 24.12.2026");
     expect(u("Das Funkgerät ist kaputt")).toBeNull();   // le lot Ressourcen (A4) le prépare
-     expect(nach("Wir brauchen Diesel", "ja").satz).toMatch(/^Weise der Kraftstoffabteilung/); expect(u("Ich will nächste Woche Urlaub").satz).toBe("Urlaub beantragen");
+     expect(nach("Wir brauchen Diesel", "ja").satz).toMatch(/^Weise der Kraftstoffabteilung/); expect(u("Ich will nächste Woche Urlaub").satz).toBe("Melde Urlaub");
   });
   it("une question ouverte n'avale pas une nouvelle Meldung ; ce qui répond à la question reste une réponse", () => {
     expect(texte(nach("Das Auto springt nicht an", "Wir stehen im Stau"))[0]).toBe("Verstanden, ihr kommt später."); expect(texte(nach("Das Auto springt nicht an", "XX-UE 101"))).toEqual(texte(u("Kaputt ist das Fahrzeug XX-UE 101")));

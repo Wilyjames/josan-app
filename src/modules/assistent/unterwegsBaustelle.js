@@ -8,7 +8,7 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, dayDate, isoDay, anzeigeTag } from "../../lib/dates.js";
 import { ANDERER_KRANK_SATZ, anAlle } from "../../lib/assistent/kolonneSatz1224.js";
-import { txt, darf } from "./handelnBueroHilfe.js";
+import { txt, darf, maVon } from "./handelnBueroHilfe.js"; import { istBuero } from "../../lib/einsatzbereich.js";
 import { MA_WORTE } from "./unterwegsMa.js";
 
 const { FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB } = MA_WORTE;
@@ -36,7 +36,7 @@ export function unterwegsBaustelle(q, z, h) {
   if (anAlle(q)) return teamWahl("Verstanden, eine Nachricht an ein Team.", "Welches Team meinst du?", (o) => h.anTeam(q, o, iso));
 
   if (WIR_WANN.test(q) && !LANG.test(q) || WIR_WO.test(q)) return { f: beginn(welt, iso, t, F, h) };
-  if (EINSPRINGEN.test(q)) return { satz: `Wer hat ${iso === heute ? "heute" : `am ${anzeigeTag(iso)}`} frei?` };
+  if (EINSPRINGEN.test(q)) return { f: frei(welt, iso, t, F, h) };
   if (ZEITEN_FUER.test(q)) return teamWahl("Die Stunden trägt jeder selbst in seiner App ein.", "Welches Team soll ich daran erinnern?", (o) => `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: Bitte tragt eure Stunden in der App ein.`);
   if (FRAGE.test(q)) return null;
   if (/\bwir\b|^(?:feierabend|fertig|schluss|sind|schicht)\b/iu.test(q) && FERTIG.test(q) && !NICHT_FERTIG.test(q) && !/\bfertig\s+mit\b|\bmit\b.*\bfertig\b/iu.test(q)) return teamWahl("Verstanden, ihr seid fertig.", "Welches Team soll ich an den Feierabend erinnern?", (o) => `Schick dem Team von ${o} am ${anzeigeTag(iso)} eine Nachricht: Bitte meldet in der App euren Feierabend.`, ["Feierabend meldet jeder selbst in seiner App."]);
@@ -48,8 +48,17 @@ export function unterwegsBaustelle(q, z, h) {
   if (TANKEN.test(q) && !BELEG.test(q) && /\b(?:brauch\S*|muss|müssen|leer|kein\S*)\b/iu.test(q) && rolle !== "kraftstoff") return { f: F("Geld zum Tanken beantragt der Fahrer in seiner App, im Bereich Tank.", { frage: "Soll ich der Kraftstoff-Abteilung Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Kraftstoffabteilung", "Wir brauchen Kraftstoff, bitte bei mir melden") }] }) };
   const g = DING_FEHLT.test(q) && !/\bfehlt\s+(?:heute|morgen)\s+auf\b/iu.test(q) ? GERAET.exec(q) : null;
   if (g && rolle !== "material") { const kaputt = /\b(?:kaputt|defekt|leer)\b/iu.test(q), ding = g[1][0].toUpperCase() + g[1].slice(1); return { f: F(`Verstanden: ${ding} ${kaputt ? "geht nicht mehr" : "fehlt"}.`, { frage: "Soll ich der Materialwirtschaft Bescheid geben?", chips: [{ text: "Ja, Bescheid geben", frage: auftrag("der Materialwirtschaft", `${ding} ${kaputt ? "ist kaputt" : "fehlt"}, bitte Ersatz bereitstellen`) }] }) }; }
-  if ((URLAUB.test(q) || WUNSCH_URLAUB.test(q)) && !/\bbrauch\S*\s+(?:die|den|das|eine)\b/iu.test(q)) return { satz: "Urlaub beantragen" };
+  if ((URLAUB.test(q) || WUNSCH_URLAUB.test(q)) && !/\bbrauch\S*\s+(?:die|den|das|eine)\b/iu.test(q)) return { satz: "Melde Urlaub" };   // l'ordre que Josan prépare : il ouvre le formulaire, envoyé là-bas seulement
   return null;
+}
+
+/** Qui n'a ni Schicht ni absence ce jour-là. La raison d'une absence ne se dit pas ; ce qui n'est pas lu se dit. */
+function frei(welt, iso, t, F, h) {
+  const alle = maVon(welt).filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !m.deletedAt && !istBuero(m)), stand = alle.map((m) => ({ name: txt(m.name), ...h.tagVon({ name: txt(m.name), maId: txt(m.id) }, iso) }));
+  if (!alle.length || stand.some((x) => x.schichten === null)) return F(`Der Wochenplan ${t} ist nicht gelesen.`);
+  const l = stand.filter((x) => !x.schichten.length && !x.weg).map((x) => x.name).sort((a, b) => a.localeCompare(b, "de")), T = t[0].toUpperCase() + t.slice(1), gesten = h.zumPlan(null);
+  if (!l.length) return F(`${T} ist niemand frei.`, { gesten, tag: iso });
+  return F(`${T} ${l.length === 1 ? "ist 1 Person" : `sind ${l.length} Personen`} ohne Schicht.`, { mehr: [`${l.slice(0, 12).join(", ")}${l.length > 12 ? ` und ${l.length - 12} weitere` : ""}.`], grenze: `Ruhezeit und Nachweise sind hier nicht geprüft.${stand.some((x) => x.weg === undefined) ? " Die Abwesenheiten sind gerade nicht gelesen." : ""}`, gesten, tag: iso });
 }
 
 /** Quand et où les équipes commencent ce jour-là, d'après le Wochenplan. */
