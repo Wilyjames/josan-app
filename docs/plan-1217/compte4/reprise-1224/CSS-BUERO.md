@@ -1,7 +1,7 @@
 # CSS-BUERO · reprise du 24.12., 12:07 (compte neuf) : ce qui suit est le plus neuf
 
-**`c4/bureau-tete-c-1224` @ fbe13c6ac32** = 155e0d809b7 + 2caac606744 (Finanzen, la carte reste en haut) + production h176. Aucun conflit.
-- Styles et parcours : 664 essais verts, 0 rouge (les trois règles récrites tiennent). Modules : en cours.
+**PRÊT, dans « À poser » : `c4/bureau-tete-c-1224` @ e4b06f789d2** = 155e0d809b7 + 2caac606744 (Finanzen, la carte reste en haut) + production h176. Aucun conflit.
+- Styles et parcours : 664 essais verts, 0 rouge (les trois règles récrites tiennent). Modules nommés : environ 18 500 verts, un rouge déjà en production (ma-optionen-1219).
 - Fristketten de la Lage : plus de boîte au bureau, comme le 22.12. (COORD4). Dans le grand monde d'essai la liste est plus longue parce que l'app compte maintenant les Nachweise manquants : 464 Fristen au lieu de 35.
 - Boîtes neuves au bureau contre le 22.12. : une seule, le Kompass du Zahlen-Cockpit (COORD4, jusqu'à Z0).
 - Outil : `scripts/css-messung-1223/hoehen.mjs` (hauteur, place de chaque ancre, boîtes ; « --vergleich »).
@@ -17,7 +17,11 @@ Hauteurs avec le BON « avant » (a638160e5ba + CLES-AVANT-1222-CORRIGE.tsv), gr
 | Kosten | 2 080 → 2 174 | 3 325 → 3 329 |
 | WhatsApp | 2 036 → 2 130 | 3 421 → 3 518 |
 | Kosten-Zuordnung | 3 561 → 3 775 | 373 819 → 4 283 |
+| Lohn (automatisch) | 3 869 → 4 171 | |
 | Zahlen-Cockpit | 183 651 → 4 826 | 727 884 → 6 634 |
+
+**Pour A5** : Lohn (automatisch), « Kommt wieder » a une boîte neuve au bureau (176 px pour 283, `lohnAutoZiele.css`, max-height 11rem) ; le mois commence à 1 347, le 22.12. à 1 113.
+**Pour S5** : dans la Lage, « Wartet auf dich » et le Radar viennent après les Fristketten, donc très bas quand il y a beaucoup de Fristen.
 
 Le tableau plus bas dans cette page vient de l'ancien « avant » : ne plus s'en servir.
 

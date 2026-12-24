@@ -1,0 +1,7 @@
+// D6 : mots techniques. Push sans clé serveur ; Material/Checkliste ; caméra refusée. + la date dans Heute (geaendert)
+const o=[];const BAD=/NotFoundError|NotAllowed|kein_schluessel|nicht_bereit|kein_sw|Eigentum der Maßnahme|undefined|\bnull\b|NaN|\b20\d\d-\d\d-\d\d\b|TEMPLATE_|\[object/;
+for(const w of ["heute","geaendert","fahrer","nacht"]){const s=await neu("d6"+w,w,360,uhrAuf("09:00"));const p=s.page;p.setDefaultTimeout(5000);await p.waitForSelector("[data-anker=ma-tab-plan]",{timeout:15000});await s.ruhig(8000,900);const f=new Set();const T=async(n)=>{for(const l of (await p.evaluate(()=>document.body.innerText)).split("\n"))if(BAD.test(l))f.add(n+": "+l.slice(0,120))};
+for(const t of ["heute","plan","stunden","chat","tank","material"]){await tab(s,t);await T(t)}
+await tab(s,"plan");const push=p.locator("[data-anker='ma-plan.push']").filter({visible:true});if(await push.count()){await push.first().click();await p.waitForTimeout(1200);await T("push");o.push(w+" push "+JSON.stringify(await toast(p)))}const n=await p.locator('[data-anker="ma-plan-karte"]').count();for(let i=0;i<n;i++){await p.locator('[data-anker="ma-plan-karte"]').nth(i).click().catch(()=>{});await p.waitForTimeout(500);await T("Schicht"+i);await p.keyboard.press("Escape");await p.waitForTimeout(250)}
+for(const u of ["profil","antr"]){await p.evaluate((x)=>{history.pushState({},"","/ma/"+x);dispatchEvent(new PopStateEvent("popstate"))},u);await p.waitForTimeout(1500);await T(u)}
+o.push(w+" "+n+" Schichten · "+(JSON.stringify([...f])));await s.zu()}return o.join("\n");
