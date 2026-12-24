@@ -10,7 +10,7 @@
 //  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
 //  d'absence : le tableau ne compte que des heures et des unités.
 // ============================================================
-import { nichtAllesGeladen, QUELLE } from "../../../../lib/planUngelesen.js"; import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
+import { nichtAllesGeladen, QUELLE } from "../../../../lib/planUngelesen.js"; import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres) import { isoTageLesbar } from "../../../../lib/dates.js";
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
@@ -138,6 +138,6 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quell
   });
   const tragfaehig = gemeinsamTragfaehig(achsen.map((a, i) => ({ name: a.name, q: { traegtEntscheidung: a.traegt, grund: a.grund, frischeText: achsen[i].frischeText } })));
   // C2-SEUL-A06-6 : `umfang54` true seulement si la clé concept:v2_audit54_1219 est « an » ; sinon aucun champ ajouté.
-  const extra54 = umfang54 === true ? { gleicherUmfang: umfangVergleich(verdikte, stand) } : {};
+  const extra54 = umfang54 === true ? { gleicherUmfang: umfangVergleich(verdikte, stand) } : {}; if (extra54.gleicherUmfang) extra54.gleicherUmfang.text = isoTageLesbar(extra54.gleicherUmfang.text);   // CSS-TELEFON 24.12. : « Stand 24.12.2026 », jamais le jour ISO
   return { ...extra54, kopie: !!quelle.kopie, stand: stand || "nicht gelesen", umfang, zeilen: t.zeilen, prozente: t.prozente, achsen, tragfaehig, quellen, schwellen: { frischMin: STANDARD_FRISCHE.frischMin, veraltetMin: STANDARD_FRISCHE.veraltetMin } };
 }
