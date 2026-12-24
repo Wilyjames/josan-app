@@ -24,6 +24,10 @@ plan as (select s.id, s.datum, s.von, s.bis, s.projekt_nr, w.tag || '|' || p.blo
 kai as (select * from dok where zustand in ('Entwurf', 'zu ergänzen') and (projekt = 'offenbach-g011513011' or ort ilike '%Kaiserlei%') and '2026-12-14' between von and coalesce(bis, von)),
 kai_zeilen as (select k.id, count(*) n from kai k, jsonb_each(k.tabellen) t, jsonb_array_elements(case when jsonb_typeof(t.value) = 'array' then t.value else '[]' end) z where t.key ~ '^blatt\d+$' and coalesce(z ->> 'name', '') <> '' group by 1),
 kai_plan as (select distinct p.*, exists (select 1 from kai k where k.sids ? p.sid) am_ln from plan p join kai k on p.datum::text between k.von and coalesce(k.bis, k.von) where (p.projekt_nr = 'G011513011' or p.titel ilike '%Kaiserlei%') and p.personen > 0),
+nacht as (select k.id, k.von, k.bis, k.unterschriften, k.frei, p.sid, z.gemeldet_name wer, p.datum,
+            (select string_agg(coalesce(r ->> 'von', '') || '-' || coalesce(r ->> 'bis', ''), ',') from jsonb_each(k.tabellen) t, jsonb_array_elements(case when jsonb_typeof(t.value) = 'array' then t.value else '[]' end) r
+              where t.key ~ '^blatt\d+$' and lower(btrim(coalesce(r ->> 'name', ''))) = lower(btrim(z.gemeldet_name)) and left(r ->> 'datumLang', 3) = to_char(p.datum, 'DD') || '.') am_ln
+            from kai k join kai_plan p on not p.am_ln and p.datum::text between k.von and coalesce(k.bis, k.von) join public.schicht_zeilen z on z.schicht_id = p.id and coalesce(btrim(z.gemeldet_name), '') <> ''),
 -- 5
 arch as (select d.*, exists (select 1 from plan p where p.kasten = d.kasten and (p.projekt_nr = 'G011513011' or p.titel ilike '%Kaiserlei%')) kasten_kai from dok d where d.zustand = 'archiviert'),
 -- 6 : le manque nomme la personne et le jour (« Arbeitszeit — Name, TT.MM.JJJJ »)
@@ -40,6 +44,11 @@ select * from (values
   (47, '4 Kaiserlei', 'Schichten 20:00-06:00 im Plan', (select count(*) from kai_plan where von = '20:00' and bis = '06:00')),
   (48, '4 Kaiserlei', 'davon am LN', (select count(*) from kai_plan where von = '20:00' and bis = '06:00' and am_ln)),
   (49, '4 Kaiserlei', 'Schichten ohne gespeicherte Nummer (dann sagt Zeile 45 nichts)', (select count(*) from kai_plan where sid = '—')),
+  (401, '4 Kaiserlei', 'Tage im Zeitraum des LN (hoechstens ein Monat)', (select max(coalesce(bis, von)::date - von::date + 1)::bigint from kai)),
+  (402, '4 Kaiserlei', 'LN schon unterschrieben oder freigegeben (dann keine Knoepfe)', (select count(*) from kai where unterschriften > 0 or frei)),
+  (403, '4 Kaiserlei', 'fehlende Personen, an dem Tag nicht am LN: Zeile aufnehmen', (select count(*) from nacht where am_ln is null)),
+  (404, '4 Kaiserlei', 'fehlende Personen, an dem Tag mit 20:00-06:00 am LN: Schicht uebernehmen', (select count(*) from nacht where am_ln like '%20:00-06:00%')),
+  (405, '4 Kaiserlei', 'fehlende Personen, an dem Tag mit anderer oder ohne Uhrzeit am LN', (select count(*) from nacht where am_ln is not null and am_ln not like '%20:00-06:00%')),
   (51, '5 Archiv', 'archivierte LN im Kasten oder Projekt Kaiserlei', (select count(*) from arch where kasten_kai or projekt = 'offenbach-g011513011')),
   (52, '5 Archiv', 'davon: das Papier nennt Kaiserlei', (select count(*) from arch where (kasten_kai or projekt = 'offenbach-g011513011') and ort ilike '%Kaiserlei%')),
   (53, '5 Archiv', 'davon: das Papier nennt Offenbach, nicht Kaiserlei', (select count(*) from arch where (kasten_kai or projekt = 'offenbach-g011513011') and ort ilike '%Offenbach%' and ort not ilike '%Kaiserlei%')),

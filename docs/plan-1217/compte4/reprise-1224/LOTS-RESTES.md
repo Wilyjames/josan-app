@@ -53,3 +53,7 @@ Méthode : une réparation = une petite branche sur la version en ligne, essais 
 - 12:10 : livrés 369099f699f, 1771faa644f, b553a9053b0, dans cet ordre (chacun contient le précédent). Outils : outils-LOTS-RESTES/kopf.mjs + les morceaux `.part` mis bout à bout.
 - Reste : LN-Archiv au téléphone, autres profils du module LN, point 5 (lecture en production par COORD).
 - 12:20 : module LN comparé en entier (ECRANS-LOTS-RESTES.md). Attend COORD : poser les trois lots, éteindre `ln:box_datei_zuerst_1223`, lire le point 5 en production.
+
+## 24.12., suite : Kaiserlei, puis RECETTE
+- a292993343e (c4/ln-zeit-schicht-1224) dans « À poser ». Gestes pour le Chef : `prets/ECRANS-LOTS-RESTES.md`, dernière partie.
+- Ensuite : RECETTE, reprise ici (COORD, 12:19). Compte des écrans, de 267 à 0.
