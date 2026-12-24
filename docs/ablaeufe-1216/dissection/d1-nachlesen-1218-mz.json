@@ -1378,12 +1378,17 @@
    ]
   },
   "src/modules/einsatzsteuerung/besterPlan/sicht.js": {
-   "lignes": 156,
+   "lignes": 160,
    "tranches": [
     [
      1,
      156,
      "Relu 24.12 : pur : phrases, lignes par personne et jour, message pour la feuille Übernehmen ; rien n'est recalculé ni écrit."
+    ],
+    [
+     157,
+     160,
+     "Relu 24.12 : une partie décochée ne crée plus de tâche pour les pas retirés ; titre et motif disent ce qui est vraiment repris ; pur."
     ]
    ]
   },
@@ -1424,6 +1429,16 @@
      61,
      72,
      "Relu 24.12 : chaque nuit à vérifier porte son motif (lit double, autre chantier, adresse) et le compte par motif ; pur, rien n'est écrit."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planSenden.js": {
+   "lignes": 1164,
+   "tranches": [
+    [
+     1153,
+     1164,
+     "Relu 24.12 : après l'envoi, bettenMitteilen dit aussi le lit réservé en silence (clé zwilling:ziel_drei_plaene_1224, éteinte ; unterkunft/stilleBetten.js) ; un échec se dit sans faire tomber l'envoi."
     ]
    ]
   }

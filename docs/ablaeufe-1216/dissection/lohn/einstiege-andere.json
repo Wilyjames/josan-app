@@ -17,7 +17,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "verwaltung.urlaubJahrUebernehmen",
-  "text": "id=verwaltung.urlaubJahrUebernehmen | titre_de=Jahreswechsel eines Urlaubskontos buchen | ecran=VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70) | bouton=↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen | declencheur=ouverture de la fiche (effet VB:1869) ; clic | profil=verwaltung | droit=src/modules/ve"
+  "text": "id=verwaltung.urlaubJahrUebernehmen | titre_de=Jahreswechsel eines Urlaubskontos buchen | ecran=VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:71) | bouton=↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen | declencheur=ouverture de la fiche (effet VB:1869) ; clic | profil=verwaltung | droit=src/modules/ve"
  },
  {
   "quelle": "D4",

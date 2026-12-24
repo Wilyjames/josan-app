@@ -1486,10 +1486,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Der Fuhrpark schlaegt einen Lohnabzug vor (state:lohnabzug_fuhrpark, offen).",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:30"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29",
+    "heute": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:30",
     "fehlt_de": "Nur Liste am Schirm (unter fuhrpark:bussgeld_abzug); ob eine Glocke an dispo:lohn geht, liegt im Fuhrpark-Modul."
    },
    "signal": {
@@ -1502,15 +1502,15 @@
       "mitarbeiter (Glocke)",
       "fuhrpark (Glocke)"
      ],
-     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78",
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80",
      "schutz": "lohn.katalog.paie",
      "nr": 1,
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "titel_de": "Abzug bestaetigen (bei geschlossenem Monat: Folgemonat)",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
      "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Vorschlag des Fuhrparks mit Beleg in der Liste.",
@@ -1520,28 +1520,28 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:67",
-      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:69",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:28"
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79",
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 2,
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "titel_de": "Abzug ablehnen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49",
      "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1552,20 +1552,20 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:52",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:54",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:28"
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29"
      }
     }
    ],
    "endSignal": {
     "name": "Toast Abgezogen / Abgelehnt (+ glockeHinweis)",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:43"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:45"
    },
    "weiter": [],
    "weiter_soll": [
@@ -2095,7 +2095,7 @@
    "quelle": "D5bis",
    "eintrag": "zwillingRegler/raccord7/stimme.js:88 MA-Band schliesst Faeden bussgeld und kf-abzug aus",
    "ablauf": "DL.lohn.fuhrparkAbzugEntscheiden",
-   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44"
   },
   {
    "quelle": "D5bis",
@@ -2318,17 +2318,17 @@
   },
   {
    "id": "lohn.fuhrparkAbzugBestaetigen",
-   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
    "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131"
   },
   {
    "id": "lohn.fuhrparkAbzugAblehnen",
-   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49",
    "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131"
   },
   {
    "id": "lohn.datevPnrUebernehmen",

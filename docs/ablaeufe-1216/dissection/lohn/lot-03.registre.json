@@ -486,7 +486,7 @@
    ]
   },
   "src/modules/lohn/fuhrparkAbzug.js": {
-   "lignes": 126,
+   "lignes": 131,
    "tranches": [
     [
      1,
@@ -502,6 +502,11 @@
      102,
      126,
      "ablehnen: Grund Pflicht, Entscheidung abgelehnt (sSet Z.114), Glocken MA und Fuhrpark, Verlauf fuhrpark_lohnabzug_abgelehnt (Z.120). seriellesRepository mit torWache(lohn). Kein Zwillings-Regler, kein Auto-Bestätigen (Kommentar: rien n'est automatique)."
+    ],
+    [
+     127,
+     131,
+     "Relu 24.12 : les retenues « matériel perdu » passent par la même porte (clé material:verlust_lohnabzug_1224) : propositions, message au bon bureau, Verlauf nommé."
     ]
    ]
   },

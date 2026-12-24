@@ -119,7 +119,7 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1333 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1334 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -505,7 +505,7 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 | anschlaege.aushangVeroeffentlichen | `src/modules/anschlaege/hooks.js:154` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | anschlaege.erinnern | `src/modules/anschlaege/hooks.js:272` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | bautagebuch.eintragSpeichern | `src/modules/bautagebuch/components/BautagebuchEintrag.jsx:106` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| bautagebuch.ausstehendeSenden | `src/modules/bautagebuch/repository.js:139` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| bautagebuch.ausstehendeSenden | `src/modules/bautagebuch/repository.js:151` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | bautagebuch.freigeben | `src/modules/bautagebuch/components/BautagebuchBuero.jsx:41` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | dokumentation.erstellen | `src/modules/dokumentation/components/DokumentationBereich.jsx:152` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | dokumentation.fuerAuftraggeber | `src/modules/dokumentation/components/DokumentationBereich.jsx:183` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -703,29 +703,30 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 | material.bsQrErgaenzen | `src/modules/material/baustellenQr.js:140` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | material.rueckgabenNachsenden | `src/modules/material/rueckgabeTuer.js:79` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | material.waechterGlocken | `src/modules/material/components/MaterialWaechter.jsx:51` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
+| unterkunft.unterkunftZuordnen | `src/lib/befehle.metier.js:165` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.aufenthaltEntfernen | `src/modules/unterkunft/aufenthaltEntfernen.js:28` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| unterkunft.mitarbeiterEntfernt | `src/modules/unterkunft/repository.js:910` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.planErzeugen | `src/modules/unterkunft/repository.js:1778` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.planen | `src/modules/unterkunft/repository.js:1726` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.planAbgleichen | `src/modules/unterkunft/repository.js:1753` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.mitarbeiterEntfernt | `src/modules/unterkunft/repository.js:921` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.planErzeugen | `src/modules/unterkunft/repository.js:1790` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.planen | `src/modules/unterkunft/repository.js:1738` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.planAbgleichen | `src/modules/unterkunft/repository.js:1765` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.kautionBuchen | `src/modules/unterkunft/kautionSchluessel.js:176` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.schluesselAusgeben | `src/modules/unterkunft/kautionSchluessel.js:177` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.schluesselZurueck | `src/modules/unterkunft/kautionSchluessel.js:178` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | unterkunft.protokollAnlegen | `src/modules/unterkunft/kautionSchluessel.js:179` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| unterkunft.kandidatHinzufuegen | `src/modules/unterkunft/repository.js:2099` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.kandidatEntfernen | `src/modules/unterkunft/repository.js:2146` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.entscheidungFesthalten | `src/modules/unterkunft/repository.js:2221` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.schrittSetzen | `src/modules/unterkunft/repository.js:2197` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.rueckblickSetzen | `src/modules/unterkunft/repository.js:2170` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.entscheidungZuruecknehmen | `src/modules/unterkunft/repository.js:2336` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.kandidatHinzufuegen | `src/modules/unterkunft/repository.js:2111` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.kandidatEntfernen | `src/modules/unterkunft/repository.js:2158` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.entscheidungFesthalten | `src/modules/unterkunft/repository.js:2233` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.schrittSetzen | `src/modules/unterkunft/repository.js:2209` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.rueckblickSetzen | `src/modules/unterkunft/repository.js:2182` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.entscheidungZuruecknehmen | `src/modules/unterkunft/repository.js:2348` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.sucheBeauftragen | `src/modules/unterkunft/planBedarf.js:133` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| unterkunft.problemMelden | `src/modules/unterkunft/repository.js:2573` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| unterkunft.parameterSetzen | `src/modules/unterkunft/repository.js:2404` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.problemMelden | `src/modules/unterkunft/repository.js:2585` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| unterkunft.parameterSetzen | `src/modules/unterkunft/repository.js:2416` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | unterkunft.pruefungAbgleichen | `src/modules/unterkunft/components/UnterkunftWaechter.jsx:116` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | unterkunft.leerstandBedarfMelden | `src/modules/unterkunft/components/UnterkunftWaechter.jsx:232` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | unterkunft.freigabeMelden | `src/modules/unterkunft/components/UnterkunftWaechter.jsx:282` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
 | unterkunft.uebersichtMelden | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:410` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | liste à part |
-| unterkunft.demoSeeden | `src/modules/unterkunft/repository.js:972` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
+| unterkunft.demoSeeden | `src/modules/unterkunft/repository.js:983` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | liste à part |
 | fuhrpark.schadenMelden | `src/modules/fuhrpark/repository.js:1820` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | fuhrpark.panneStatusSetzen | `src/modules/fuhrpark/repository.js:1821` | D3 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | fuhrpark.reparaturFreigeben | `src/modules/fuhrpark/components/ReparaturFreigabe.jsx:35` | D3 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -1494,7 +1495,7 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 | durchfuehrung.fahrerAusfallKaskade | `src/modules/durchfuehrung/repository.js:102` | D1 | DurchfuehrungBoard / PraesenzKontrolle (cascade du constat négatif, via setzen l.438) |
 | maTeamB1.pushProbeSenden | `src/modules/maTeamB1/teamPush.js:36` | D1 | Team MA — bandeau « Benachrichtigungen aus » |
 | anschlaege.anforderungBeantworten | `src/modules/anschlaege/anforderungSchliessen.js:44` | D2 | aucun (tâche de fond après alsGelesen) |
-| bautagebuch.ausstehendeSenden | `src/modules/bautagebuch/repository.js:139` | D2 | aucun (BautagebuchKnopf.jsx:35 / BautagebuchEintrag.jsx:59 arment wacheStarten) |
+| bautagebuch.ausstehendeSenden | `src/modules/bautagebuch/repository.js:151` | D2 | aucun (BautagebuchKnopf.jsx:35 / BautagebuchEintrag.jsx:59 arment wacheStarten) |
 | ln.lnAnfordern | `src/modules/ln/anfrageRepository.js:88` | D2 | LnManagementView, carte de Baustellenbox |
 | ln.anfrageErledigen | `src/modules/ln/anfrageRepository.js:135` | D2 | aucun (suite du dépôt dans LnManagementView) |
 | ln.lnAblehnen | `src/modules/ln/hooks.js:406` | D2 | EintragKarte (LnManagementView.jsx, dialogue de refus) |
@@ -1749,7 +1750,7 @@ Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de le
 | unterkunft.leerstandBedarfMelden | `src/modules/unterkunft/components/UnterkunftWaechter.jsx:232` | D3 | system |
 | unterkunft.freigabeMelden | `src/modules/unterkunft/components/UnterkunftWaechter.jsx:282` | D3 | system |
 | unterkunft.uebersichtMelden | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:410` | D3 | system |
-| unterkunft.demoSeeden | `src/modules/unterkunft/repository.js:972` | D3 | system |
+| unterkunft.demoSeeden | `src/modules/unterkunft/repository.js:983` | D3 | system |
 | fuhrpark.tuevGlockeSenden | `src/modules/fuhrpark/components/FuhrparkWaechter.jsx:19` | D3 | system |
 | fuhrpark.fuehrerscheinGlockeSenden | `src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx:13` | D3 | system |
 | fuhrpark.bedarfGlockeSenden | `src/modules/fuhrpark/bedarfGlocke.js:16` | D3 | system |

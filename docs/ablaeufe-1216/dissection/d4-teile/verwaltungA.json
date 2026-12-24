@@ -1918,7 +1918,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
     "src/modules/verwaltung/hooks.js:145",
-    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011"
    ],
    "ecrit": [
@@ -1927,7 +1927,7 @@
      "cible": "verwaltungRepository.urlaubJahrUebernehmen → state:verwaltung.urlaubKonto[maId] (+ Verlauf urlaub_jahreswechsel)"
     }
    ],
-   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70)",
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:71)",
    "bouton": "↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen",
    "declencheur": "ouverture de la fiche (effet VB:1869) ; clic",
    "suivants": [
@@ -3388,7 +3388,7 @@
     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1860"
    },
    "erkennung": {
-    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68 (bandeau)",
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:69 (bandeau)",
     "brancher": "un job serveur au 01.01 qui passe tous les comptes (aujourd'hui fiche par fiche ou bouton)"
    },
    "signal_aus": [
@@ -3437,7 +3437,7 @@
      "profil": "verwaltung",
      "ecran": "Urlaub › Dossier (src/modules/verwaltung/components/VerwaltungBereich.jsx:1869) / bandeau Jahreswechsel",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (effet à l'ouverture d'une fiche, une fois par fiche et par année) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61 (lot, clic)",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (effet à l'ouverture d'une fiche, une fois par fiche et par année) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62 (lot, clic)",
      "stufen": {
       "1": "bandeau « Urlaubskonten stehen noch im Vorjahr »",
       "2": "aperçu compte par compte",
@@ -3446,9 +3446,9 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68",
+      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:69",
       "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:50",
-      "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+      "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },

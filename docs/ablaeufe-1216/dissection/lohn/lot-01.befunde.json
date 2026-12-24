@@ -1290,7 +1290,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44"
    },
    "erkennung": {
     "heute": "abzugBestaetigenMitAusweg src/modules/lohn/abzugFolgeMonat.js:36",
@@ -1313,7 +1313,7 @@
       "master"
      ],
      "rechtZeile": "src/lib/roles.js:1436",
-     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+     "schirm": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
      "stufen": {
       "1": "Sagt unter lohn:fuhrpark_abzug_glocke_1121, ob die Benachrichtigung verloren ging.",
       "2": "Regler ohne Wirkung: -",

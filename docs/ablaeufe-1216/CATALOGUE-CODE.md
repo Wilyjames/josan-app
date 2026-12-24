@@ -17,10 +17,10 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6748 |
-| fonctions qui écrivent | 763 |
+| fichiers lus | 6771 |
+| fonctions qui écrivent | 764 |
 | gestes (atteints par un écran) = Schritte | 453 |
-| tâches du système (aucun écran) | 310 |
+| tâches du système (aucun écran) | 311 |
 | gestes couverts par un Ablauf | 453 / 453 = 100 % |
 | Abläufe | 135 |
 | Schritte en titre seul (paie) | 1 |
@@ -427,11 +427,11 @@
 | Kv | 17. Rueckgabe Neu Entscheiden | `src/modules/material/repository.js:2058` | `src/modules/material/components/MaterialVerfolgung.jsx:687` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 18. Bewegung Menge Korrigieren | `src/modules/material/repository.js:2185` | `src/modules/material/components/MaterialVerfolgung.jsx:729` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Kv | 19. Storno Aufheben | `src/modules/material/repository.js:2470` | `src/modules/material/components/MaterialVerfolgung.jsx:768` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2655` | `src/modules/material/components/VerlustMelden.jsx:76` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2708` | `src/modules/material/components/VerlustMelden.jsx:95` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 20. Verlust Feststellen | `src/modules/material/repository.js:2655` | `src/modules/material/components/VerlustMelden.jsx:78` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Kv | 21. Verlust Nachtraeglich Stornieren | `src/modules/material/repository.js:2708` | `src/modules/material/components/VerlustMelden.jsx:97` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Material | 1. S Set | `src/modules/material/repository.js:3231` | `src/legacy/App.jsx:1509` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 | Material | 2. Lesen | `src/modules/material/repository.js:3764` | `src/legacy/App.jsx:4434` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
-| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3674` | `src/modules/material/components/VerlustMelden.jsx:146` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
+| Verlust Ma Kv | 1. Verlust Ma Entscheiden | `src/modules/material/repository.js:3674` | `src/modules/material/components/VerlustMelden.jsx:149` | material | einsatzleiter | material (module, `src/lib/roles.js:1097`) |
 
 ## Module notation
 
@@ -605,31 +605,31 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 |  marken | 1. Setzen | `src/modules/unterkunft/elMarke.js:77` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  regeln | 1. Setzen | `src/modules/unterkunft/repository.js:1993` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  regeln | 1. Setzen | `src/modules/unterkunft/repository.js:2005` | `src/legacy/App.jsx:14702` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 1. Anlegen | `src/modules/unterkunft/repository.js:147` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 2. Aendern | `src/modules/unterkunft/repository.js:183` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 3. Belegung Aendern | `src/modules/unterkunft/repository.js:510` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 4. Wer | `src/modules/unterkunft/repository.js:599` | `src/legacy/App.jsx:3902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 5. Zahlung Loeschen | `src/modules/unterkunft/repository.js:718` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 6. Belegung Wieder Oeffnen | `src/modules/unterkunft/repository.js:806` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  roh | 7. Nachfass Bestaetigen | `src/modules/unterkunft/repository.js:863` | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:283` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:865`) |
-|  roh | 8. Freigeben | `src/modules/unterkunft/repository.js:740` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 3. Belegung Aendern | `src/modules/unterkunft/repository.js:521` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:335` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 4. Wer | `src/modules/unterkunft/repository.js:610` | `src/legacy/App.jsx:3902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 5. Zahlung Loeschen | `src/modules/unterkunft/repository.js:729` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:658` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 6. Belegung Wieder Oeffnen | `src/modules/unterkunft/repository.js:817` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:615` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  roh | 7. Nachfass Bestaetigen | `src/modules/unterkunft/repository.js:874` | `src/modules/unterkunft/components/UnterkunftUebersicht.jsx:283` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:876`) |
+|  roh | 8. Freigeben | `src/modules/unterkunft/repository.js:751` | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx:591` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
 |  roh | 9. Loeschen | `src/modules/unterkunft/repository.js:228` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 1. Anlegen | `src/modules/unterkunft/repository.js:1512` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 2. Aendern | `src/modules/unterkunft/repository.js:1553` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1589` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 4. Beenden | `src/modules/unterkunft/repository.js:1621` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  vertraege | 5. Stornieren | `src/modules/unterkunft/repository.js:1684` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:106` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 1. Erfassen | `src/modules/unterkunft/repository.js:1809` | `src/legacy/App.jsx:13314` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 2. Klaerung | `src/modules/unterkunft/repository.js:1876` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:185` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 3. Korrigieren | `src/modules/unterkunft/repository.js:1906` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:226` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zahlungen Neu | 4. Loeschen | `src/modules/unterkunft/repository.js:1959` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 1. Anlegen | `src/modules/unterkunft/repository.js:1289` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 2. Aendern | `src/modules/unterkunft/repository.js:1343` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1460` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-|  zuordnungen | 4. Beenden | `src/modules/unterkunft/repository.js:1372` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
-| Unterkunft | 1. Unterkunft Problem Uebernehmen | `src/modules/unterkunft/repository.js:2654` | `src/modules/unterkunft/components/UkProbleme.jsx:41` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2655`) |
-| Unterkunft | 2. Unterkunft Problem Erledigen | `src/modules/unterkunft/repository.js:2673` | `src/modules/unterkunft/components/UkProbleme.jsx:31` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2674`) |
+|  vertraege | 1. Anlegen | `src/modules/unterkunft/repository.js:1524` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 2. Aendern | `src/modules/unterkunft/repository.js:1565` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1601` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 4. Beenden | `src/modules/unterkunft/repository.js:1633` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  vertraege | 5. Stornieren | `src/modules/unterkunft/repository.js:1696` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:106` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 1. Erfassen | `src/modules/unterkunft/repository.js:1821` | `src/legacy/App.jsx:13314` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 2. Klaerung | `src/modules/unterkunft/repository.js:1888` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:185` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 3. Korrigieren | `src/modules/unterkunft/repository.js:1918` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:226` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zahlungen Neu | 4. Loeschen | `src/modules/unterkunft/repository.js:1971` | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:247` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 1. Anlegen | `src/modules/unterkunft/repository.js:1301` | `src/legacy/App.jsx:4902` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 2. Aendern | `src/modules/unterkunft/repository.js:1355` | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:214` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 3. Wieder Oeffnen | `src/modules/unterkunft/repository.js:1472` | `src/legacy/App.jsx:4936` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+|  zuordnungen | 4. Beenden | `src/modules/unterkunft/repository.js:1384` | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:90` | unterkunft | einsatzleiter, verwaltung | unterkunft (module, `src/lib/roles.js:1310`) |
+| Unterkunft | 1. Unterkunft Problem Uebernehmen | `src/modules/unterkunft/repository.js:2666` | `src/modules/unterkunft/components/UkProbleme.jsx:41` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2667`) |
+| Unterkunft | 2. Unterkunft Problem Erledigen | `src/modules/unterkunft/repository.js:2685` | `src/modules/unterkunft/components/UkProbleme.jsx:31` | unterkunft | einsatzleiter, verwaltung | unterkunft (geste, `src/modules/unterkunft/repository.js:2686`) |
 
 ## Module v2
 

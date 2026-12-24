@@ -905,7 +905,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:361",
+     "ou": "src/lib/assistent/auftragLauf.js:364",
      "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
@@ -917,7 +917,7 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:573",
     "src/modules/assistent/vollHandelnTueren.js:85",
-    "src/lib/assistent/auftragLauf.js:323"
+    "src/lib/assistent/auftragLauf.js:324"
    ],
    "ecrit": [
     {
@@ -1851,7 +1851,7 @@
       "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
       "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:263) + ligne Aufträge",
-      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:323"
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:324"
      },
      "stufen": {
       "1": "Informer : ligne dans Aufträge, rien ne part",
@@ -1875,7 +1875,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:299) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:300) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
       "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
       "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
       "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"

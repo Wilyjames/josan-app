@@ -1363,12 +1363,17 @@
    ]
   },
   "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx": {
-   "lignes": 106,
+   "lignes": 108,
    "tranches": [
     [
      1,
      106,
      "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208."
+    ],
+    [
+     107,
+     108,
+     "Relu 24.12 : la même liste montre aussi les propositions du matériel, avec ses mots et la lecture manquée dite ; la décision reste à la paie."
     ]
    ]
   },
@@ -1918,7 +1923,7 @@
    ]
   },
   "src/modules/lohn/fuhrparkAbzug.js": {
-   "lignes": 126,
+   "lignes": 131,
    "tranches": [
     [
      1,
@@ -1934,6 +1939,11 @@
      102,
      126,
      "ablehnen: Grund Pflicht, Entscheidung abgelehnt (sSet Z.114), Glocken MA und Fuhrpark, Verlauf fuhrpark_lohnabzug_abgelehnt (Z.120). seriellesRepository mit torWache(lohn). Kein Zwillings-Regler, kein Auto-Bestätigen (Kommentar: rien n'est automatique)."
+    ],
+    [
+     127,
+     131,
+     "Relu 24.12 : les retenues « matériel perdu » passent par la même porte (clé material:verlust_lohnabzug_1224) : propositions, message au bon bureau, Verlauf nommé."
     ]
    ]
   },

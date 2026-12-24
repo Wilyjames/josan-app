@@ -343,7 +343,7 @@
    8
   ],
   "fichiers": 306,
-  "lignes": 56080
+  "lignes": 56087
  },
  "gestes": [
   {
@@ -1163,7 +1163,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/fuhrparkAbzug.js:126",
+   "recht": "src/modules/lohn/fuhrparkAbzug.js:131",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1171,7 +1171,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36"
+    "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37"
    ]
   },
   {
@@ -1181,7 +1181,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/fuhrparkAbzug.js:126",
+   "recht": "src/modules/lohn/fuhrparkAbzug.js:131",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1189,7 +1189,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47"
+    "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49"
    ]
   },
   {
@@ -2702,7 +2702,7 @@
    "id": "lohn.fuhrparkAbzugGlocke",
    "titel": "Zustellung der Glocke zur Entscheidung als gesendet/verloren melden",
    "schreibt": "nichts selbst (Rückgabe und Log-Details)",
-   "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+   "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/lib/roles.js:1436",
@@ -6508,7 +6508,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44"
    },
    "erkennung": {
     "heute": "abzugBestaetigenMitAusweg src/modules/lohn/abzugFolgeMonat.js:36",
@@ -6520,13 +6520,13 @@
    },
    "endSignal": {
     "name": "Toast Abgezogen / Abgelehnt (+ glockeHinweis)",
-    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:43"
+    "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:45"
    },
    "schritte": [
     {
      "geste": "lohn.fuhrparkAbzugGlocke",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
      "nr": 1,
      "titel_de": "Zustellung der Glocke zur Entscheidung als gesendet/verloren melden",
      "beleg": "src/modules/lohn/abzugGlocke.js:22",
@@ -6591,16 +6591,16 @@
     {
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:78",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:80",
      "nr": 3,
      "titel_de": "Abzug bestaetigen (bei geschlossenem Monat: Folgemonat)",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
      "schreibt": "state:lohnabzug_fuhrpark (bestaetigt) + Glocke MA/Fuhrpark (im Repository)",
      "auch": [
       "mitarbeiter (Glocke)",
       "fuhrpark (Glocke)"
      ],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Vorschlag des Fuhrparks mit Beleg in der Liste.",
@@ -6610,28 +6610,28 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:67",
-      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+      "2": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:69",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:28"
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29"
      },
      "schutz": "lohn.katalog.paie"
     },
     {
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:79",
+     "ecran": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:81",
      "nr": 4,
      "titel_de": "Abzug ablehnen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:47",
+     "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:49",
      "schreibt": "state:lohnabzug_fuhrpark (abgelehnt) + Glocke",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:126",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:131",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -6642,14 +6642,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:52",
+      "3": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:54",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:28"
+      "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:29"
      },
      "schutz": "lohn.buero.pflichtgrund"
     }
@@ -6659,7 +6659,7 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:36",
+     "schreibt": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:37",
      "liest": "src/modules/lohn/logic.js:758",
      "signal": "décisions Fuhrpark confirmées lues par abzuegeJeMitarbeiter"
     }
@@ -12505,7 +12505,7 @@
    "ablauf": "DL.lohn.fuhrparkAbzugEntscheiden",
    "art": "app_eingabe",
    "text_de": "Lohnbuchhaltung bestätigt einen Fuhrpark-Abzug (Bußgeld/Schaden).",
-   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
    "erkennung": {
     "heute": "abzugBestaetigenMitAusweg src/modules/lohn/abzugFolgeMonat.js:36",
     "fehlt_de": null
@@ -13764,7 +13764,7 @@
    "id": "S.lohn.fuhrpark_monat",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/fuhrparkAbzug.js:49",
+   "beleg": "src/modules/lohn/fuhrparkAbzug.js:50",
    "text_de": "Fuhrpark-Abzug nur in offenem Zielmonat; unter lohn:audit_fix_1208 failclosed bei unlesbarer Sperre.",
    "als_regler_de": "Harte Garde.",
    "lot": 3
@@ -14272,7 +14272,7 @@
    "quelle": "D5bis",
    "eintrag": "zwillingRegler/raccord7/stimme.js:88 MA-Band schliesst Faeden bussgeld und kf-abzug aus",
    "ablauf": "DL.lohn.fuhrparkAbzugEntscheiden",
-   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:42",
+   "beleg": "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx:44",
    "lot": 2
   },
   {

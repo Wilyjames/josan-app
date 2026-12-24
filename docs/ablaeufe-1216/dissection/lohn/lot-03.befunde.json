@@ -739,7 +739,7 @@
     "beleg": "src/modules/fuhrpark/abzugTuer.js:92"
    },
    "erkennung": {
-    "heute": "fuhrparkAbzugRepository.uebersicht src/modules/lohn/fuhrparkAbzug.js:62",
+    "heute": "fuhrparkAbzugRepository.uebersicht src/modules/lohn/fuhrparkAbzug.js:66",
     "fehlt_de": null
    },
    "signal": {
@@ -751,14 +751,14 @@
      "nr": 1,
      "geste": "lohn.fuhrparkAbzugBestaetigen",
      "titel_de": "Abzug bestätigen (Zielmonat offen, sonst Folgemonat)",
-     "beleg": "src/modules/lohn/fuhrparkAbzug.js:90",
+     "beleg": "src/modules/lohn/fuhrparkAbzug.js:95",
      "schreibt": "state:lohnabzug_fuhrpark + Glocken MA/Fuhrpark + Verlauf",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:42",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:43",
      "schirm": "src/modules/lohn/components/LohnabzuegeTab.jsx:650",
      "stufen": {
       "1": "Glocke an Lohn existiert (Fuhrpark-Tür).",
@@ -770,7 +770,7 @@
      "ausfuehrung": {
       "1": "src/modules/fuhrpark/abzugTuer.js:92",
       "2": null,
-      "3": "src/modules/lohn/fuhrparkAbzug.js:90",
+      "3": "src/modules/lohn/fuhrparkAbzug.js:95",
       "4": null,
       "5": null
      },
@@ -785,14 +785,14 @@
      "nr": 2,
      "geste": "lohn.fuhrparkAbzugAblehnen",
      "titel_de": "Abzug ablehnen mit Grund",
-     "beleg": "src/modules/lohn/fuhrparkAbzug.js:114",
+     "beleg": "src/modules/lohn/fuhrparkAbzug.js:119",
      "schreibt": "state:lohnabzug_fuhrpark + Glocken + Verlauf",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:42",
+     "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:43",
      "schirm": "src/modules/lohn/components/LohnabzuegeTab.jsx:650",
      "stufen": {
       "1": "Regler ohne Wirkung: keine eigene Meldung.",
@@ -804,7 +804,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/fuhrparkAbzug.js:114",
+      "3": "src/modules/lohn/fuhrparkAbzug.js:119",
       "4": null,
       "5": null
      },
@@ -818,7 +818,7 @@
    ],
    "endSignal": {
     "name": "Glocke fuhrpark_lohnabzug an MA und Fuhrpark",
-    "beleg": "src/modules/lohn/fuhrparkAbzug.js:92"
+    "beleg": "src/modules/lohn/fuhrparkAbzug.js:97"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1649,7 +1649,7 @@
    "id": "S.lohn.fuhrpark_monat",
    "art": "garde_paie",
    "deckel": 3,
-   "beleg": "src/modules/lohn/fuhrparkAbzug.js:49",
+   "beleg": "src/modules/lohn/fuhrparkAbzug.js:50",
    "text_de": "Fuhrpark-Abzug nur in offenem Zielmonat; unter lohn:audit_fix_1208 failclosed bei unlesbarer Sperre.",
    "als_regler_de": "Harte Garde."
   }
@@ -1859,17 +1859,17 @@
   },
   {
    "id": "lohn.fuhrparkAbzugBestaetigen",
-   "beleg": "src/modules/lohn/fuhrparkAbzug.js:90",
+   "beleg": "src/modules/lohn/fuhrparkAbzug.js:95",
    "schreibt": "state:lohnabzug_fuhrpark + Glocken MA/Fuhrpark + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:42"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:43"
   },
   {
    "id": "lohn.fuhrparkAbzugAblehnen",
-   "beleg": "src/modules/lohn/fuhrparkAbzug.js:114",
+   "beleg": "src/modules/lohn/fuhrparkAbzug.js:119",
    "schreibt": "state:lohnabzug_fuhrpark + Glocken + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:42"
+   "rechtZeile": "src/modules/lohn/fuhrparkAbzug.js:43"
   },
   {
    "id": "lohn.nachweisErzeugt",

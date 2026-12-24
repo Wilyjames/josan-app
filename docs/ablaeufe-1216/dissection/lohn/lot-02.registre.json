@@ -531,12 +531,17 @@
    ]
   },
   "src/modules/lohn/components/FuhrparkAbzuegeTeil.jsx": {
-   "lignes": 106,
+   "lignes": 108,
    "tranches": [
     [
      1,
      106,
      "Fuhrpark-Abzuege im Lohn (nur unter fuhrpark:bussgeld_abzug): liest fuhrparkAbzugRepository.uebersicht, Bestaetigen mit frage() (Gefahr) -> abzugBestaetigenMitAusweg / fuhrparkAbzugRepository.bestaetigen (bei geschlossenem Monat Frage nach Folgemonat), Ablehnen mit Pflichtgrund; Recht darfAbzug, Porte torWache lohn. Vorschlag vom Fuhrpark, Entscheidung nur durch den Menschen (Stufe 3); entschiedeneZeigen filtert unter lohn:audit_fix_1208."
+    ],
+    [
+     107,
+     108,
+     "Relu 24.12 : la même liste montre aussi les propositions du matériel, avec ses mots et la lecture manquée dite ; la décision reste à la paie."
     ]
    ]
   },

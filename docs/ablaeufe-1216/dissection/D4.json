@@ -1786,7 +1786,7 @@
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
     "src/modules/verwaltung/hooks.js:145",
-    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+    "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:2011",
     "src/modules/verwaltung/repository.js:2154"
    ],
@@ -1800,7 +1800,7 @@
      "cible": "state:verwaltung.urlaubKonto[maId] (jahr, genommenJahre replié)"
     }
    ],
-   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:70)",
+   "ecran": "VerwaltungBereich › Urlaub-Verwaltung › Dossier / bandeau Jahreswechsel (src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:71)",
    "bouton": "↻ erneut übernehmen / ↻ Jahreswechsel für alle buchen",
    "declencheur": "ouverture de la fiche (effet VB:1869) ; clic",
    "suivants": [
@@ -12799,7 +12799,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/lib/assistent/auftragLauf.js:361",
+     "ou": "src/lib/assistent/auftragLauf.js:364",
      "quoi": "jaMessen « korrigiert » (Messung, keine Verlaufsspur)",
      "devrait": false
     }
@@ -12811,7 +12811,7 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:576",
     "src/modules/assistent/vollHandelnTueren.js:85",
-    "src/lib/assistent/auftragLauf.js:323"
+    "src/lib/assistent/auftragLauf.js:324"
    ],
    "ecrit": [
     {
@@ -17727,7 +17727,7 @@
     "ou": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1860"
    },
    "erkennung": {
-    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68 (bandeau)",
+    "heute": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (à l'ouverture d'une fiche) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:69 (bandeau)",
     "brancher": "un job serveur au 01.01 qui passe tous les comptes (aujourd'hui fiche par fiche ou bouton)"
    },
    "signal_aus": [
@@ -17778,7 +17778,7 @@
      "profil": "verwaltung",
      "ecran": "Urlaub › Dossier (src/modules/verwaltung/components/VerwaltungBereich.jsx:1869) / bandeau Jahreswechsel",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (effet à l'ouverture d'une fiche, une fois par fiche et par année) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61 (lot, clic)",
+     "auto_beleg": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1869 (effet à l'ouverture d'une fiche, une fois par fiche et par année) ; src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62 (lot, clic)",
      "stufen": {
       "1": "bandeau « Urlaubskonten stehen noch im Vorjahr »",
       "2": "aperçu compte par compte",
@@ -17787,9 +17787,9 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:68",
+      "1": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:69",
       "2": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:50",
-      "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:61",
+      "3": "src/modules/verwaltung/components/UrlaubJahreswechselKnopf.jsx:62",
       "4": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1866",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
@@ -30716,7 +30716,7 @@
       "daten": "niveau de la ligne du catalogue autonomieVon src/lib/assistent/wissen/vollHandeln.js:107 (zwilling_autonomie_lesen) ; contrôles handeln.js:150 (ArbZG, plan, destinataire)",
       "schwelle": "niveau ≥ 4 ET aucun contrôle « verweigert » ET ArbZG frei ; plan-schreiben seulement sur une ligne libre (planTuerDarf)",
       "sichtbar": "compte rendu AuftragKarte + Verlauf assistent_anfrage_gesendet (src/lib/assistent/auftragLauf.js:263) + ligne Aufträge",
-      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:323"
+      "zurueck": "rueckgaengigAusfuehren src/lib/assistent/auftragLauf.js:324"
      },
      "stufen": {
       "1": "Informer : ligne dans Aufträge, rien ne part",
@@ -30740,7 +30740,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:299) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
+      "daten": "lauf.rueckgaengig (rueckgaengigPlan src/lib/assistent/auftragLauf.js:300) ; refus prouvé du serveur (src/modules/assistent/planBestaetigt.js:69)",
       "schwelle": "le serveur a refusé l'écriture OU l'humain défait dans le délai ; jamais pour un message déjà parti",
       "sichtbar": "compte rendu du retour (AuftragKarte.jsx:120) + jaMessen « korrigiert »",
       "zurueck": "fehlt (un retour ne se défait pas ; un message reste parti, AuftragKarte.jsx:125)"

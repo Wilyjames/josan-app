@@ -182,7 +182,7 @@
    ]
   },
   "src/modules/bautagebuch/repository.js": {
-   "lignes": 158,
+   "lignes": 170,
    "tranches": [
     [
      1,
@@ -193,6 +193,11 @@
      88,
      158,
      "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
+    ],
+    [
+     159,
+     170,
+     "Relu 24.12 : envoi à deux téléphones : vereinen puis schreiben (lecture de l'entrée, bautagebuch_schreiben_stand, nouvel essai si devancé, porte d'hier si la migration manque) ; la fin du fichier est décalée de douze lignes."
     ]
    ]
   },
@@ -1216,20 +1221,22 @@
   {
    "id": "bautagebuch.eintragSpeichern",
    "titre_de": "Bautagebuch-Eintrag der Schicht speichern",
-   "fichier_ligne": "src/modules/bautagebuch/repository.js:82",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:80",
    "appels": [
     "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:106",
-    "src/modules/bautagebuch/repository.js:82",
-    "src/modules/bautagebuch/repository.js:62"
+    "src/modules/bautagebuch/repository.js:62",
+    "src/modules/bautagebuch/repository.js:80",
+    "src/modules/bautagebuch/repository.js:84",
+    "src/modules/bautagebuch/repository.js:85"
    ],
    "autres_lieux": [
-    "src/modules/bautagebuch/repository.js:104 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
+    "src/modules/bautagebuch/repository.js:116 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
     "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:91 (anhangOderOhneNetz : photo)"
    ],
    "ecrit": [
     {
      "art": "rpc",
-     "cible": "bautagebuch_schreiben → public.bautagebuch_eintraege (correction gardée)"
+     "cible": "bautagebuch_schreiben (un appareil, ou porte pas encore posée) / bautagebuch_schreiben_stand (deux téléphones, 20261224011400) → public.bautagebuch_eintraege (correction gardée)"
     },
     {
      "art": "upload",
@@ -1325,13 +1332,13 @@
   {
    "id": "bautagebuch.ausstehendeSenden",
    "titre_de": "Bautagebuch-Entwürfe bei Netz automatisch senden",
-   "fichier_ligne": "src/modules/bautagebuch/repository.js:139",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:151",
    "appels": [
-    "src/modules/bautagebuch/repository.js:139",
-    "src/modules/bautagebuch/repository.js:141"
+    "src/modules/bautagebuch/repository.js:151",
+    "src/modules/bautagebuch/repository.js:153"
    ],
    "autres_lieux": [
-    "src/modules/bautagebuch/repository.js:115-102 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
+    "src/modules/bautagebuch/repository.js:127-102 (localStorage : file vidée, refus → bautagebuch:abgelehnt)"
    ],
    "ecrit": [
     {
@@ -1363,7 +1370,7 @@
     },
     {
      "type": "cloche",
-     "ou": "src/modules/bautagebuch/repository.js:120-102",
+     "ou": "src/modules/bautagebuch/repository.js:132-102",
      "quoi": "un refus au rejeu reste sur l'appareil ; l'Einsatzleitung ne sait pas qu'une journée manque",
      "devrait": true
     }
@@ -1372,18 +1379,18 @@
    "ereignis": {
     "art": "signal",
     "was": "retour du réseau (window online) avec brouillons en attente",
-    "erkannt": "src/modules/bautagebuch/repository.js:139",
+    "erkannt": "src/modules/bautagebuch/repository.js:151",
     "brancher": ""
    },
    "signal_aus": "statut du bouton (BautagebuchKnopf.jsx:42) ; cloches Behinderung (repository.js:61)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/bautagebuch/repository.js:136-122 (wacheStarten : online + montage)"
+    "beleg": "src/modules/bautagebuch/repository.js:148-122 (wacheStarten : online + montage)"
    },
    "stufen": {
     "1": {
      "tut": "Rejoue seul à la reconnexion",
-     "pfad": "src/modules/bautagebuch/repository.js:139"
+     "pfad": "src/modules/bautagebuch/repository.js:151"
     },
     "ref": "keiner",
     "regler": "aucun niveau (mécanisme de rejeu)"
@@ -1392,10 +1399,10 @@
   {
    "id": "bautagebuch.freigeben",
    "titre_de": "Bautagebuch-Element an Auftraggeber freigeben",
-   "fichier_ligne": "src/modules/bautagebuch/repository.js:131",
+   "fichier_ligne": "src/modules/bautagebuch/repository.js:143",
    "appels": [
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:41",
-    "src/modules/bautagebuch/repository.js:131"
+    "src/modules/bautagebuch/repository.js:143"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -1952,9 +1959,9 @@
   },
   {
    "appels": [
-    "src/modules/bautagebuch/repository.js:127",
-    "src/modules/bautagebuch/repository.js:129",
-    "src/modules/bautagebuch/repository.js:153",
+    "src/modules/bautagebuch/repository.js:139",
+    "src/modules/bautagebuch/repository.js:141",
+    "src/modules/bautagebuch/repository.js:165",
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
     "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:78"
    ],
@@ -2408,7 +2415,7 @@
   },
   {
    "was": "rejeu hors ligne seulement à l'événement online",
-   "beleg": "src/modules/bautagebuch/repository.js:139"
+   "beleg": "src/modules/bautagebuch/repository.js:151"
   },
   {
    "was": "seuils réservés au droit sonder.doku_schwellen",
@@ -2436,7 +2443,7 @@
   "Les lignes anschlaege portent domaene « leistung » alors que autopilot_bereich('komm') rend 'kommunikation' (supabase/migrations/20261214120200_autopilot_autonomie.sql:178) : deux bereiche pour un même Brett, aucun lu.",
   "bautagebuch et dokumentation tombent dans le bereich « projekte » (départ 2, supabase/migrations/20261214120200_autopilot_autonomie.sql:62-68) et non dans terrain/konformitaet comme leur domaene du catalogue le laisse croire.",
   "Les lignes d'art entscheidung (14ea195683, 1fdeddccb5, d5dbb5a417) gardent le niveau d'hier 1/2 (supabase/migrations/20261214120200_autopilot_autonomie.sql:98-99).",
-  "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:136-122), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau.",
+  "Seuls automatismes réels du lot : rejeu hors ligne du Bautagebuch (src/modules/bautagebuch/repository.js:148-122), fermeture de l'Anforderung à la quittance (src/modules/anschlaege/hooks.js:205), archivage du mois au Monatsabschluss (src/modules/abschluss/repository.js:290) — aucun ne lit un niveau.",
   "Le jumeau aushangVorSchicht (clé zwilling:modul_verhalten_1213) détecte le manque d'Aushang avant une Schicht mais ne lit aucun niveau et ne propose rien.",
   "Les Auffälligkeiten des 15 livres (seuils doku_regeln) sont des détecteurs d'événements qui ne sortent jamais de la pièce : matière prête pour des signaux par Abteilung."
  ],

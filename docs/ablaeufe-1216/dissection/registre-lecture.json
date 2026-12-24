@@ -267,7 +267,7 @@
    ]
   },
   "src/modules/bautagebuch/repository.js": {
-   "lignes": 158,
+   "lignes": 170,
    "tranches": [
     [
      1,
@@ -278,6 +278,11 @@
      88,
      158,
      "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 24.12 : Sous ma:zwei_geraete_1224, l'entrée est relue (l.72, bautagebuch_schicht_lesen) et réunie avant le même bautagebuch_schreiben. Aucune écriture neuve."
+    ],
+    [
+     159,
+     170,
+     "Relu 24.12 : envoi à deux téléphones : vereinen puis schreiben (lecture de l'entrée, bautagebuch_schreiben_stand, nouvel essai si devancé, porte d'hier si la migration manque) ; la fin du fichier est décalée de douze lignes."
     ]
    ]
   },
