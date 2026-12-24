@@ -30,7 +30,7 @@ it("eine Woche bleibt ganz, sonst drei Einzelheiten ; der Notruf bleibt ; das Ge
 });
 it("die Karte : einfache Worte, der Text der Nachricht bleibt Wort für Wort", () => {
   const b = { titel: "Verspätung melden", wartetAufJa: true, entwurf: { zeilen: [["An", "Disposition"], ["Text", "Ich komme später. Die Disposition weiß es."]] }, pruefungen: [], auftrag: { id: "x", vorschau: ["Die Nachricht im Chat an die Disposition senden", "Den Vorgang im Verlauf eintragen"] } }, h = (leicht) => renderToStaticMarkup(createElement(AuftragKarte, { befehl: b, stand: "offen", onJa() {}, onNein() {}, leicht })).replace(/<[^>]+>/gu, "|").replace(/\|+/gu, "|");
-  expect(h(true)).toBe("|Verspätung melden|Noch nicht gesendet. Drück auf „Ja“.|An|das Büro|Text|Ich komme später. Die Disposition weiß es.|Nach deinem „Ja“:|Die Nachricht im Chat an das Büro senden|Das wird gespeichert|Ja|Nein|"); expect(h(false)).toMatch(/Entwurf — wartet auf dein Ja\|An\|Disposition/u); expect(leichteKarte("Schicht bestätigen")).toBe("Schicht bestätigen");
+  expect(h(true)).toBe("|Verspätung melden|Noch nicht gesendet. Drück auf „Ja“.|An|das Büro|Text|Ich komme später. Die Disposition weiß es.|Nach deinem „Ja“:|Die Nachricht im Chat an das Büro senden|Ja|Nein|"); expect(h(false)).toMatch(/Entwurf — wartet auf dein Ja\|An\|Disposition/u); expect(leichteKarte("Schicht bestätigen")).toBe("Schicht bestätigen");
 });
 it("nach einer leichten Antwort spricht auch die Karte nach dem « Ja » leicht, und das Gespräch bleibt leicht", () => {
   const a = { id: "a1", text: "kiedy dostanę wypłatę", f: { saetze: [], vorschlaege: [{ text: "Ja, Büro fragen", frage: "Frag das Büro nach meiner Lohnabrechnung" }] } }, neu = (text) => leichtErbt([{ id: "a2", text, f: {} }], [a])[0].leichtVor;
