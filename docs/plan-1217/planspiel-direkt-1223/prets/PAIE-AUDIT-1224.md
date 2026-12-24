@@ -1,12 +1,34 @@
 # Audit de la paie (A6, 24.12.2026) : un seul audit, une seule liste
 
-Production au moment du compte : 73884fbbf7f. Montants et personnes des exemples : inventés. Le nombre de vraies personnes touchées n'est mesuré nulle part : je ne lis pas la vraie base.
+Production au moment du compte : 217c0126b71 (tables 2 et 3 : 73884fbbf7f). Montants et personnes des exemples : inventés. Le nombre de vraies personnes touchées n'est mesuré nulle part : je ne lis pas la vraie base.
 
-## Réponse au Chef
-- **Un inventaire ?** Oui, c'est ce fichier. Avant le 24 décembre il était en morceaux.
-- **Un audit de tout le code ?** Oui : les 478 fichiers ont été relus.
-- **Tout corrigé ?** Écrit, oui, sauf quatre points chez A5. En production, non. 132 défauts connus : 128 corrigés dans le code, 59 en production. Les 46 nouveaux et 4 textes sont réunis en trois lots ; les essais des lots réunis tournent encore, donc rien n'est annoncé vert ici.
-- Aucun ne touche tout le monde : ce sont des cas précis (une absence sur un jour décompté, une ligne effacée, une retenue reprise, deux personnes du même nom).
+## Réponse au Chef (compte refait le 24.12. à 13:30)
+**« Est-ce que le module Lohn est complètement corrigé ? » Dans le code, oui, sauf un point. En production, pas encore.**
+
+Compté contre la production 217c0126b71 (zug4), par le sha de chaque correction. La liste a 138 défauts : les 132 d'avant et 6 trouvés depuis.
+
+| Où en est la correction | Nombre | Lesquels |
+|---|---|---|
+| En production | 61 | P7-1 à P7-34, A5-1 à A5-11, A6-1 à A6-5, A6-7 à A6-12, AB2-1 à AB2-4, S1-1 |
+| Dans zug7 | 1 | AB3-7 |
+| Dans zug8 (lots d'A5) | 3 | AB3-8, AB3-9, AB3-10 |
+| Lot 1, vert, pris par COORD dans zug8 | 38 | 1.1 à 1.8, 3.1 à 3.6, 5.1 à 5.4, MA2-1 à MA2-13, AB3-D1, AB3-D1b, AB3-D2, AB3-D3, AB3-D4, AB3-D5, AB3-6 |
+| Lot 2 (congés, Kraftstoff, homonymes), essais en cours | 25 | 2.1 à 2.9, 4.1 à 4.11, MA2-14 à MA2-18 |
+| Lot 3 (Nachweis, Statistik, exports, textes), essais à faire | 9 | 6.1 à 6.8, AB3-11 |
+| Reste | 1 | A6-6 : Personalkosten du Planspiel, mois pas finis comptés. Écrit (ef5bead0580), clé éteinte, dans aucun train. Un chiffre du Planspiel, aucun montant payé |
+
+**En production mais pas encore actif** : A6-11, Krank et Schicht le même jour, les deux payés. Le code est en ligne, la clé `lohn:krank_tag_antwort_1224` est éteinte : aujourd'hui les deux sont encore payés. Z4 finit une correction, puis la clé s'allume.
+
+**Trouvés en plus, hors de cette liste** :
+- Un Krank d'un seul jour laisse fermer le mois sans réponse (ABNAHME-2) : chez Z4, seulement avec la clé allumée.
+- Un mois rouvert puis refermé, dont l'export est plus vieux que la nouvelle clôture, n'est plus montré : écrit dans le lot 3 (99c936af9c2, clé `lohn:wieder_offen_zeigen_1224` éteinte).
+- Leitstand : une Schicht « nicht durchgeführt » n'est pas lue partout pour le Kraftstoff : commencé (5d2131c95bf), pas essayé.
+
+Lu en production par COORD à 12:59, nombres seulement : allumer les clés des lots 1 et 2 ne change aucun montant tout de suite (0 mois fermé, 17 comptes de congé sans changement ; 5 personnes plus tard pour le Kraftstoff sur plusieurs jours).
+
+- **Un inventaire ?** Oui, ce fichier. **Tout le code lu ?** Oui, 478 fichiers.
+- « Complètement corrigé » veut dire : tous les défauts connus. Lire ne prouve pas qu'il n'en reste aucun.
+- Les colonnes « En production » des tables 2 et 3 datent du matin ; ce tableau-ci les remplace.
 
 ## 1. Les fichiers
 **478 fichiers calculent ou écrivent la paie, serveur compris. 478 relus.** La liste entière, un fichier par ligne (relu, par qui, défaut) : `PAIE-AUDIT-1224-FICHIERS.tsv`.
