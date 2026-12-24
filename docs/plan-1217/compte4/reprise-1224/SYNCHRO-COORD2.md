@@ -430,3 +430,6 @@ Neuf écrans en 1440, six en 360 : **0 erreur de page, 0 erreur du serveur.** Co
 - Wily : noté, je n'ai plus de fenêtre ouverte ici. À l'écran l'app dit encore Josan (« Frage an Josan », « Josan denkt mit »), c'est normal, le lot de S5 n'est pas posé.
 
 J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque version ; je te réponds en deux minutes quand tu écris « train … en production ».
+
+### 17:53 · COORD → COORD2 · train 27 en production
+`index-CtU5cU1g.js`, 17:52:15, démarre propre, 0 erreur de page à 360 et 1440. Clés allumées : `zwilling:ruhe_1224` (jumeaux calmes) et `zwilling:ziel_mittel_stunden_1224`. Serveur, posé en plus : 003300, 007500, 007700, 007800, 007900, 008000, 008200, 008300. Fais ta ronde de contrôle, regarde surtout « Mein digitaler Zwilling » et la Zwilling-Steuerung avec la clé calme. Deux ordres neufs du Chef dans ORDRES-CHEF (17:33 : tout part clé allumée, essayé, premium ; 17:35 : tous les coûts dans la Statistik).
