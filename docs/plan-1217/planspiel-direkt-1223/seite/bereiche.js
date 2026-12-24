@@ -40,7 +40,7 @@ const AUFBAU = (() => {
     ['Geld', ['zuordnung', 'kosten', 'wirtschaft', 'defizit', 'monat', 'quartal', 'bilanz', 'lohn', 'abschluss'], ['Zahlen-Cockpit', 'Berichte', 'Monat & Statistik', 'Kosten & Erlöse', 'Rentabilität je Baustelle', 'Kosten-Zuordnung', 'Kostenmodell', 'Wirtschaft', 'Kosten', 'Lohn (automatisch)', 'Lohnabrechnungen', 'Lohn-Monat', 'Stundenlöhne']],
     ['Ressourcen', ['fuhrpark', 'fahrgemeinschaft', 'kraftstoff', 'material', 'unterkunft'], ['Fahrgemeinschaft', 'Unterkunft', 'Kraftstoff', 'Material', 'Material-QR', 'Fahrzeugliste', 'Auto ↔ Mitarbeiter', 'Übergabe-Protokolle', 'Fahrzeugpostfach', 'Führerscheine', 'ADAC', 'TÜV & Wartung', 'Ereignisse', 'Fahrten je Fahrzeug', 'Versicherung', 'Kfz-Kosten', 'Fahrzeuge meines Teams']],
     ['Verwaltung und Nachweise', ['stammdaten', 'datencenter', 'audit', 'rechte_konto', 'verlauf', 'diagnose'], ['Stammdaten', 'Datencenter', 'Dokumentation', 'Verlauf (wer hat was getan)', 'Abweichungen & Maßnahmen', 'QM-Übersicht', 'Audit-Mappe', 'Dokumente & Scheine', 'Schulungen', 'Urlaub', 'Bestätigungen (Personal)', 'PSA & Kleidung', 'Medizin. Unterlagen', 'Speicher', 'System-Health', 'Mein Konto']],
-    ['Kommunikation und Josan', ['dispoteam', 'notifications', 'chat', 'assistent', 'erfahrung'], ['WhatsApp', 'Mitteilungen', 'Josan-Assistent', 'Showroom']],
+    ['Kommunikation und Wily', ['dispoteam', 'notifications', 'chat', 'assistent', 'erfahrung'], ['WhatsApp', 'Mitteilungen', 'Wily', 'Showroom']],
     ['Wochenplan und Zentrale', [], ['Wochenplan', 'Wochen-Übersicht', 'Wochenbilanz', 'Cockpit', 'Lage', 'Entscheidungen']],
   ];
   const klar = t => String(t).replace(/&amp;/g, '&');
@@ -58,8 +58,8 @@ const AUFBAU = (() => {
   const VERB = [
     ['org.voraus', 'Ein Stand für alle', 'Jeder Bildschirm liest dieselbe Liste vom Server.', ['zwilling:ein_zustand_1213']], ['org.sinne', 'Alle Sinne melden hinein', 'Was ein Assistent findet, steht mit Frist und Stunden in dieser Liste.', ['zwilling:ein_zustand_1213', 'zwilling:alle_sinne_1213']],
     ['org.vorschlag', 'Eine Reihenfolge', 'Alle Vorschläge sind nach ihrer Wirkung auf Bett, Fahrt, Material und Vertrag geordnet.', ['zwilling:raccord_36_1213']], ['org.sim', 'Eine Probe', 'Jede Probe rechnet auf derselben Kopie des Betriebs.', ['zwilling:regler_1213']],
-    ['org.haende', 'Eine Hand', 'Josan, Ketten und Abläufe führen dieselben Handgriffe mit denselben Stufen aus.', ['zwilling:alle_sinne_1213', 'concept:v2_ein_ausfuehrer_1219']], ['org.gedaechtnis', 'Ein Gedächtnis', 'Was schon einmal schiefging, zählt bei Plan und Ketten mit.', ['zwilling:raccord_36_1213']],
-    ['org.stimme', 'Eine Stimme', 'Josan antwortet mit dem Weg der Stunde, der Vorschau und der Probe.', ['josan:wissen_voll_1213', 'josan:voll_handeln_1213']],
+    ['org.haende', 'Eine Hand', 'Wily, Ketten und Abläufe führen dieselben Handgriffe mit denselben Stufen aus.', ['zwilling:alle_sinne_1213', 'concept:v2_ein_ausfuehrer_1219']], ['org.gedaechtnis', 'Ein Gedächtnis', 'Was schon einmal schiefging, zählt bei Plan und Ketten mit.', ['zwilling:raccord_36_1213']],
+    ['org.stimme', 'Eine Stimme', 'Wily antwortet mit dem Weg der Stunde, der Vorschau und der Probe.', ['josan:wissen_voll_1213', 'josan:voll_handeln_1213']],
   ];
   function verb() { const a = ((ZUSATZ.einst || {}).key || {}).anschluss, m = Array.isArray(a) ? new Map(a) : null; return VERB.map(([o, n, t, k]) => { const an = m && k.filter(x => m.get(x) === 'an' || m.get(x) === 'ein').length; return { o, n, t, k: k.length, an, z: !m ? 's' : an === k.length ? 'ok' : 'w' }; }); }
   const leiter = () => ['gf', 'ad'].includes(S.profil);

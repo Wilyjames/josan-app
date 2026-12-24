@@ -9,12 +9,12 @@ const RUHET = (() => {
   const HOERT = window.SpeechRecognition || window.webkitSpeechRecognition;
   /* ---------- Eine Suche: Orte, Fälle, Personen, Befehle und Josan ---------- */
   const B = document.createElement('div'); B.id = 'ruheSuche'; B.setAttribute('role', 'search');
-  B.innerHTML = `<button type="button" class="rsuch" data-do="suche">${ico('search')}<span>Suchen oder Josan fragen</span></button>${HOERT ? `<button type="button" class="rmik" data-do="ruheMikro" aria-label="Sprechen">${ico('mikro')}</button>` : ''}`;
+  B.innerHTML = `<button type="button" class="rsuch" data-do="suche">${ico('search')}<span>Suchen oder Wily fragen</span></button>${HOERT ? `<button type="button" class="rmik" data-do="ruheMikro" aria-label="Sprechen">${ico('mikro')}</button>` : ''}`;
   $('seite').prepend(B);
   const FRAGE = /\?\s*$|^(wer|was|wie|wo|wohin|wann|warum|wieso|welche[rsnm]?|wieviel|hat|haben|ist|sind|kann|können|gibt|zeig|zeige|öffne|erkläre?)\b/i;
   { const alt = suchen; suchen = function (w, ...x) {
     const o = alt(w, ...x), t = $('treffer'), q = String(w || '').trim(); if (!t || !$('ruheHoert')) return o; $('ruheHoert').hidden = true;
-    if (q) { const z = `<button class="rfrag" data-do="ruheFrage">${sym('chat', C.mint)}<span>Josan fragen<small>${rein(q)}</small></span>${ico('next')}</button>`, leer = !t.querySelector('button'); if (leer) { t.innerHTML = z; $('trefferN').textContent = 'Kein Ort und kein Fall mit diesem Namen.'; } else t.insertAdjacentHTML(FRAGE.test(q) ? 'afterbegin' : 'beforeend', z); }
+    if (q) { const z = `<button class="rfrag" data-do="ruheFrage">${sym('chat', C.mint)}<span>Wily fragen<small>${rein(q)}</small></span>${ico('next')}</button>`, leer = !t.querySelector('button'); if (leer) { t.innerHTML = z; $('trefferN').textContent = 'Kein Ort und kein Fall mit diesem Namen.'; } else t.insertAdjacentHTML(FRAGE.test(q) ? 'afterbegin' : 'beforeend', z); }
     return o; }; }
   const oeffneSuche = () => { act('suche'); const f = $('suche'); if (f) f.placeholder = 'Name, Tag oder Frage …'; };
   /* ---------- Zuhören: Der gesprochene Satz steht im Feld. „Zeig mir den Fuhrpark“ bewegt die Stadt, eine Frage geht an Josan ---------- */
@@ -33,7 +33,7 @@ const RUHET = (() => {
     try { r.start(); } catch (e) { R = null; sagt('Das Mikrofon ließ sich nicht öffnen.'); }
   }
   $('fenster').addEventListener('close', () => { if (!$('fenster').open) stille(); });   /* „close“ kommt verspätet: Ist das Fenster schon wieder offen, hört Josan weiter zu */
-  { const alt = fenster; fenster = function (t, h, art = '', ...x) { const such = art === 'suche' && t === 'Alles finden'; const o = alt(such ? 'Suchen oder Josan fragen' : t, h, art, ...x);
+  { const alt = fenster; fenster = function (t, h, art = '', ...x) { const such = art === 'suche' && t === 'Alles finden'; const o = alt(such ? 'Suchen oder Wily fragen' : t, h, art, ...x);
     if (such) { const f = $('suche'), z = document.createElement('div'); z.className = 'rfeld'; f.before(z); z.append(f); if (HOERT) z.insertAdjacentHTML('beforeend', `<button type="button" class="rmik" data-do="ruheMikro" aria-label="Sprechen">${ico('mikro')}</button>`); z.insertAdjacentHTML('afterend', '<p id="ruheHoert" role="status" hidden></p><p id="josanSagt" role="status"></p>'); } return o; }; }
   /* ---------- „Mehr“ ---------- */
   const GR = [['Verstehen', ['tourStadt', 'tour', 'legende', 'josan']], ['Nachsehen', ['glocke', 'motoren', 'ebenen', 'zeitAuf', 'kamFolgen', 'live', 'listeA', 'profile', 'wb']], ['Üben und prüfen', ['uebung', 'liste', 'voll']]];
