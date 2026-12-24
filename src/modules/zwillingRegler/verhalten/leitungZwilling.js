@@ -17,7 +17,7 @@
 //   · les AUSNAHMEN : chaque perte d'un chantier à un maillon, puis chaque condition de la file qui bloque des heures.
 // ============================================================
 import { tageText } from "../../../lib/einFenster1222.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
-import { ketteSumme, wocheMessen, bedingungenMessen, GLIEDER } from "../stundenKette.js";
+import { ketteSumme, wocheMessen, bedingungenMessen, BEDINGUNGEN, GLIEDER } from "../stundenKette.js";
 import { istUeberfaellig, massgeblicheFrist, istArchiviert, berichtStatus } from "../../koordination/logic.js";
 
 const TAG_MS = 86400000;
@@ -83,6 +83,9 @@ export function berichteBefund({ berichte = [], todos = [], jetzt = new Date(), 
   };
 }
 
+/** Un fait de cette condition nomme une Schicht d'aujourd'hui ou plus tard : la Kette ne compte que les Schichten finies, elle n'a donc pas d'heures à en dire. « Ohne Bezug » serait faux (24.12.). */
+const kommend = (faelle, key, heute) => { const regeln = (BEDINGUNGEN.find((b) => b.key === key) || {}).regeln || []; return !!heute && (Array.isArray(faelle) ? faelle : []).some((f) => f && !f.nichtGemessen && regeln.includes(f.regel) && f.tag && String(f.tag).slice(0, 10) >= heute); };
+
 /** Le Befund du GF-Cockpit : la chaîne de la semaine et ses exceptions. `heute` : ISO (Berlin), `stand` : ISO. */
 export function kettenBefund({ week = null, lnState = null, faelle = [], heute = "", stand = null, zuEntscheidungen = null, quelle = null } = {}) {
   // PLAN 1222 (fix:ein_fenster_1222) : `quelle` = wocheQuelle(...) du Leitstand — la même mesure que la Lage, le Planspiel et la Zwilling-Steuerung ; AUS : null, le calcul d'hier
@@ -104,7 +107,7 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
   }
   for (const b of quelle ? quelle.modell.bed : bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
     if (!b.faelle) continue;
-    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} ${b.faelle === 1 ? "Fall" : quelle ? "Fälle" : "Falle"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
+    zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} ${b.faelle === 1 ? "Fall" : quelle ? "Fälle" : "Falle"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : kommend(faelle, b.key, heute) ? "betrifft Schichten, die noch kommen — in Fällen gezählt" : "ohne Bezug zu einer Schicht — in Fällen gezählt",
       warum: [`Verantwortlich: ${DROLE_LABEL[b.profil] || b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
