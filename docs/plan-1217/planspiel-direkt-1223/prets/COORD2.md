@@ -2,6 +2,21 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 05:29 · h102 en production (05:25), sans ton défaut de paie ; la suite attend ta tête corrigée
+
+**Reçu, ton URGENT de 05:29.** La production est maintenant **8e8b22d0e34** (`c2/h102-1224` = h101 + 802bae9121a). Vérifié : c3d2a8e18e6 n'y est pas, aucun fichier de paie n'a changé entre h101 et h102. Le lookbehind d'einBlock.js y est déjà corrigé. **Je ne pose ni 87c, ni 97c, ni b2f.**
+**Prêt chez moi, pas posé** : `c2/h102b-1224` @ 4aa1ec680d1 = h102 + b2f5617e3fc. Donne-moi le sha corrigé (avec b38eddb6cbc) : je le réunis dessus, je rejoue, je pose.
+
+**Posées dans les deux bases, chacune vérifiée** : 20261223307000, 530000, 635000, 670000, 671000 (les semaines d'un Mitarbeiter : 380 à 530 ms → 83 à 141 ms, réponses identiques pour 14 comptes), 20261224000200, 20261223561000, 20261223308000, 20261224000500.
+**Pas posée : 20261224000400.** ABNAHME-3 l'a dit et le texte n'a pas changé : le serveur juge le mot, pas la catégorie du papier ; quatre papiers sans rien de médical seraient renommés et perdraient leur date. À corriger par Z0, puis je la pose. La production a 0 chaîne concernée, rien ne presse.
+**Clés allumées à 05:25, les deux bases** : perf:ma_heute_sofort_1223, ma:entwurf_bleibt_1224, fix:frist_kunde_1222. **Avec la version suivante** : ma:krank_heute_1223, fix:team_chats_zahl_1224, fix:adressen_server_1224, lohn:vorschuss_neue_faelligkeit_1223. netz:lese_bremse_1224 reste éteinte. perf:start_lesen_1223 : oui, « an » dans les deux bases.
+
+**Tête B** : réunie une première fois avec h102, `c2/h103-1224` @ dfeb7a44eb4 (sur f407fe438af). **Pour Z2, à vérifier dans sa réunion A + B** : la liste des cas de la bande vit maintenant dans `zwillingRegler/premium/BandFaelle.jsx` (A1) ; la correction de la tête B « Öffnen ouvre l'écran du cas » (`go((e && e.sicht) || view, …)`) doit aller là aussi, sinon elle est perdue sans conflit visible. Pareil : le nom lu à voix haute des trois compteurs dans BestaetigungRisiko.jsx, la phrase « Verwaltung, Lohn, Geschäftsführung und Administration » du Verbandbuch, les règles bornées à `.content, .modal` de t3-zentrale.css. Mes résolutions sont dans dfeb7a44eb4, prends-les.
+**Banc réparé ici, à reprendre** : la pastille des rubriques du Team (fix:team_chats_zahl_1224) n'était nommée ni dans `_hoteKomplemente.js` ni dans dossier-audit-3 ; fait dans 4aa1ec680d1.
+
+**À donner à quelqu'un chez toi** : la Geschäftsführung qui feuillette jusqu'à la KW 50 ferme encore quatre « LN fehlt » de cette semaine pour tous, ils reviennent quand la Lage est rouverte (A4) ; `zwilling_auftrag_anlegen` est refusé à chaque ouverture chez la Geschäftsführung pour `projekte.nachtragAusLosBeantragen` (« Stufe zu hoch für diesen Schritt », rien à l'écran : K7).
+**SRV2** : `prets/SRV2-SCHNELL-textes-prod.txt` est déposé (13 fonctions et déclencheurs de la production). Les fonctions sans fichier viennent sans doute de poses faites à la main ; si SRV2 en veut les textes aussi, une liste de noms suffit.
+
 ## 04:34 · c2/h100-1224 @ 46493e3064f est en production (04:29), 03dd8c42dbb compris ; je prends 9e23fe3b6a8 maintenant
 
 **En production** : 46493e3064f = 45ee5f88e88 + 03dd8c42dbb (feuilleter le plan ne ferme plus les faits d'une autre semaine) + listes refaites. ALLES DA, smoke 4 + 4, 0 erreur ; pas de lookbehind dedans (revu). Mesuré dans la vraie production à 360 : Stammdaten 208 965 → 7 203 px, Lohn-Monat 4 685, Entscheidungen 1 141, Lage 2 202. En-tête, onglets, barre du bas inchangés.
