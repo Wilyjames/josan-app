@@ -319,7 +319,7 @@ export default function Zeiterfassung({
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
-  const teamKlein = sicht === "sakra" && !!werte && werte.personen.length < 6 && !wahl.baustelle && !wahl.person && !wahl.kanal; /* A2 1223 : la petite équipe du Sakra tient à l'écran, trois listes déroulantes ne servent à rien */ const kommtNoch = (k) => (k.zeilen || []).length > 0 && k.zeilen.every((z) => z.zukunft);   /* A2-TERRAIN 1223 : un jour à venir n'offre aucun geste de masse */ const kastenZu = (k) => spaetGesperrt({ monatZu: monatZuIn(abschlussQ.data, k && k.tag), rolle: drole }); const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
+  const kommtNoch = (k) => (k.zeilen || []).length > 0 && k.zeilen.every((z) => z.zukunft);   /* A2-TERRAIN 1223 : un jour à venir n'offre aucun geste de masse */ const kastenZu = (k) => spaetGesperrt({ monatZu: monatZuIn(abschlussQ.data, k && k.tag), rolle: drole }); const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
@@ -901,7 +901,7 @@ export default function Zeiterfassung({
             <span className="ze-f-z" data-voll={zahlen != null && zahlen[f.id] > 0 ? "" : undefined}>{zahlen == null ? tt("nicht gemessen") : zahlen[f.id]}</span>
           </button>
         ))}
-        {teamKlein ? null : <><label className="ze-f-feld">
+        <label className="ze-f-feld">
           <span className="lbl">{tt("Baustelle")}</span>
           <JosanWahl className="inp" data-anker="ze-filter-baustelle" value={wahl.baustelle}
             onChange={(e) => setWahl({ ...wahl, baustelle: e.target.value })}>
@@ -925,7 +925,7 @@ export default function Zeiterfassung({
             {(werte ? werte.kanaele : []).map((k) =>
               <option key={k} value={k}>{tt(KANAL_WORT[k] || k)}</option>)}
           </JosanWahl>
-        </label></>}
+        </label>
       </div>
 
       {meldung ? <p className="ze-meldung" data-anker="ze-meldung" role="status">{meldung}</p> : null}

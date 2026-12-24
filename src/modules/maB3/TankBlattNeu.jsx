@@ -9,7 +9,7 @@
 //  (portée .mxb3-nk). Banc : src/modules/maB3/__tests__/tank-senden-palette.test.jsx.
 // ============================================================
 import { tt } from "../../i18n.js";
-import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx";
+import KraftstoffAnfrage from "../kraftstoff/components/KraftstoffAnfrage.jsx"; import { entwurfVerwerfen } from "../kraftstoff/anfrageEntwurf.js";
 
 const TANK = "M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M15 9h2a2 2 0 0 1 2 2v5.5a1.5 1.5 0 0 0 3 0V8l-3-3M7 7h5";
 
@@ -33,7 +33,7 @@ export default function TankBlattNeu({ me, name, sd, toast, onClose, onZurBestae
         <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={onClose} onZurBestaetigung={onZurBestaetigung} korrektur={korrektur} />
       </div>
       <div className="mx-sh-f">
-        <button type="button" className="mx-btn line" data-a="nkAbbrechen" onClick={onClose}>{tt("Abbrechen")}</button>
+        <button type="button" className="mx-btn line" data-a="nkAbbrechen" onClick={() => { if (!korrektur) entwurfVerwerfen(me && me.id); onClose(); }}>{tt("Abbrechen")}</button>
       </div>
     </>
   );

@@ -7,7 +7,7 @@ import { anfrageZeitpunkt, belegFehlt, routenPunkte, notizFuerMa } from "../kraf
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
 export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, onTeam, onBeleg, akte = null }) {
   const frise = anfrageFrise(a.status);
-  const labels = { eingereicht: a.offlineWartend ? "⏳ wartet auf Netz" : "eingereicht", angenommen: "angenommen", beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
+  const labels = { eingereicht: a.offlineWartend ? "⏳ wartet auf Netz" : "eingereicht", angenommen: "angenommen", beleg_erhalten: "Beleg erhalten", ...(a.belegWartet ? { "Beleg erhalten": "⏳ Beleg wartet auf Netz" } : {}), abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
   const punkte = routenPunkte(a.entwurf || a).filter((x) => x.adresse);
   const betrag = anfrageBetrag(a);
   const fehlt = belegFehlt(a);
