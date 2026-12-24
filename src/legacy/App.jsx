@@ -5730,7 +5730,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><QuartalView data={data} zurQuartalsbilanz={gfCockpitPeriodeAn()&&allow.includes("rentab")?()=>{periodeSchreiben((()=>{try{return sessionStorage;}catch{return null;}})(),"quartal");go("rentab");}:null} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/></>}
-        {view==="bilanz"&&<ZwVh.BilanzZwilling drole={drole} weeks={data.weeks} welt={menueWelt} akten={bilanzAkten}/>}{view==="bilanz"&&(week?<Bilanz goto={go} week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege}/>:<KeineWoche go={go}/>)}
+        {view==="bilanz"&&<ZwVh.BilanzZwilling drole={drole} weeks={data.weeks} welt={menueWelt} akten={bilanzAkten}/>}{view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege} goto={go}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -17265,7 +17265,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   //  Statistik ; Selbstkosten et Kundenanteil restent, sans Gewinn.
   // ------------------------------------------------------------
   return(<div className="co-finanzen" data-anker="finanzen">
-    <ZwVh.FinanzenZwilling drole={drole} goto={goto} recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund}/><div className="plan-toolbar no-print">
+    <ZwVh.FinanzenZwilling recht={kannStatistik} data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund} drole={drole} goto={goto}/><div className="plan-toolbar no-print">
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
         <button className={mode==="woche"?"on":""} onClick={()=>setMode("woche")}>{tt("Woche")}</button>

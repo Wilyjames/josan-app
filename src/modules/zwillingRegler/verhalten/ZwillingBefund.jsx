@@ -16,11 +16,8 @@ import { tt } from "../../../i18n.js";
 import { modulVerhaltenAn } from "./schalter.js"; import WennZahl from "../../smart/components/WennZahl.jsx"; const WENN = Object.freeze({ "zwilling.geld-wirtschaft": "rentab", "zwilling.geld-defizit": "defizit", "zwilling.geld-kosten": "statkosten" });   // « Was wäre, wenn … » sous les nombres (24.12)
 import { ZVH_CSS } from "./stil.js"; import "./bandRuhig1224.css"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { ZahlenKnoepfe, GrundKnoepfe } from "./befundKnoepfe1214.jsx"; import EinsatzRuhig from "./EinsatzRuhig1215.jsx"; import BefundAntworten from "./BefundAntworten1223.jsx"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import BefundImBlock from "./BefundImBlock.jsx"; import { useBefundMelden } from "./befundStand1224.js"; const Frei = ({ children }) => children;   // hotfix:abdeckung_1214 : tuiles et fonctions cliquables (seulement si le Befund en porte)
 
-const MAX = 6;
-/** Z2 24.12 : die Teile hinter den Beträgen (geldTeile1224.js) ; ohne : der Befund von gestern. */
-const Teile = createContext(null);
-const zt = (t, z, k) => ({ za: t.za, k, z, drole: t.drole, goto: t.goto, fest: true, rechne: t.rechne });
-export const ZVH_RUHIG_CSS = `
+const MAX = 6; /* Z2 24.12 : die Teile hinter den Beträgen (geldTeile1224.js) ; ohne : der Befund von gestern */ const Teile = createContext(null);
+const zt = (t, z, k) => ({ za: t.za, k, z, drole: t.drole, goto: t.goto, fest: true, rechne: t.rechne }); export const ZVH_RUHIG_CSS = `
 @media(min-width:1800px){.zvh-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.zvh-liste>li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:2400px){.zvh-zahlen{max-width:none}}
 .zvh[data-ruhig]{flex-direction:row;align-items:center;gap:12px;padding:12px 16px}
@@ -32,7 +29,7 @@ export const ZVH_RUHIG_CSS = `
 .zvh-ruhig-t span.zvh-sub{font-size:var(--fs-md)}
 .zvh-warum-zeile{margin-left:10px;vertical-align:baseline}.zvh-warum-zeile>summary{min-height:0!important;padding:0!important}.zvh-warum-zeile[open]{display:block;margin-left:0}
 .zvh-kopf>.zvh-k{max-width:100%}@media(max-width:640px){.zvh-kopf>.zvh-k{white-space:normal;text-align:center;line-height:1.3;padding:10px 14px}}
-.zvh-teile{grid-column:1/-1;min-width:0}.zvh-teile:empty{display:none}.zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
+.zvh-z[data-ton=info]{border-left-color:var(--st-info)}.zvh-z[data-ton=ok]{border-left-color:var(--st-ok)}.zvh-z[data-ton=ok] .zvh-grund{color:var(--st-ok)}
 `;
 
 function Ruhig({ anker, ueber, text, sub, fehler = false }) {

@@ -1495,8 +1495,7 @@ function sortLabel(f) {
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
 export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec > .sec-b > .st-form:not([style])) */   // c-stat 05 : exporté pour son banc (double tap)
-  const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
-  const offen = zahlOeffnetAn() && typeof goto === "function" ? new Set(ansichtenVon(drole)) : null, tuer = (k) => { const z = offen && k.satzModus !== "satz" ? positionZiel(k, (v) => offen.has(v)) : null; return z ? () => zumEintrag(goto, z) : null; };   // Z2 24.12 : der Betrag öffnet seinen Eintrag
+  const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" }; const offen = zahlOeffnetAn() && typeof goto === "function" ? new Set(ansichtenVon(drole)) : null, tuer = (k) => { const z = offen && k.satzModus !== "satz" ? positionZiel(k, (v) => offen.has(v)) : null; return z ? () => zumEintrag(goto, z) : null; };   // Z2 24.12 : der Betrag öffnet seinen Eintrag
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
   // Cet écran ne le demandait jamais : les boutons restaient armés pour tout

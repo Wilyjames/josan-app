@@ -136,6 +136,7 @@
 .shell .zahl-auf:hover,.shell .zahl-auf[aria-expanded=true]{text-decoration-style:solid}
 .shell .stk table.st-rent tr.zt-zeile>td,.shell table tr.zt-zeile>td{padding:0 0 var(--sp-3);background:transparent;text-align:left;white-space:normal}
 .shell table tr.zt-zeile,.shell table tr.zt-zeile:hover{background:transparent}
+.shell .zvh-teile{grid-column:1/-1;min-width:0}.shell .zvh-teile:empty{display:none}
 .shell .zvh-teile>.zt{margin-top:var(--sp-2)}
 .shell .ki-teile{padding:0 14px var(--sp-3)}
 .shell .zvh .zahl-auf{padding-block:0}
