@@ -227,7 +227,15 @@ export function unterwegs(roh, o = {}, folge = false) {
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
   if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf((!z.kontext.drole && jaNein(q)) || q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, z)); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
-  return lesen(q, z);
+  return lesen(q, z) || (folge ? null : nichtsBereit(q, z.faden));
+}
+/** ZWILLING-SMART-1 24.12 : « Mach das » alors que rien n'attend. Vu dans l'app montée : Wily répondait « Diese Frage kenne ich nicht » et ses neuf questions. Il dit maintenant pourquoi il ne fait rien ; rien ne part. */
+const MACH = /^(?:(?:ja|ok|okay) )?(?:mach(?: das| es)?|ausführen)(?: bitte)?$/iu;
+function nichtsBereit(q, faden) {
+  if (!MACH.test(txt(q).replace(/[.!]+$/u, "").replace(/\s*,\s*/gu, " "))) return null;
+  const f = ((faden || []).at(-1) || {}).f || {}, namen = (f.gesten || []).filter((g) => g && g.art === "auftrag").map((g) => txt(g.label || g.text)).filter(Boolean);
+  if (/…$/u.test(txt(((f.saetze || [])[0] || {}).text))) return { f: F("Ich rechne noch. Warte bitte, bis meine Antwort da ist.") };
+  return { f: namen.length > 1 ? F(`Ich habe dir ${namen.length} Wege vorgeschlagen. Tippe oben auf den, den du willst.`, { mehr: new Set(namen).size > 1 ? [...new Set(namen)].map((n) => `${n}.`) : [] }) : F("Hier wartet nichts, was ich ausführen kann. Sag mir, was ich tun soll.") };
 }
 // Z0 24.12 : « Öffne den 22.12. im Plan » ouvre le plan sur la semaine de ce jour. Un jour dit sans année est le plus proche d'aujourd'hui (le 22.12. dit le 24.12. est avant-hier, pas l'an prochain).
 const PLAN_TAG = new RegExp(`^(?:bitte\\s+)?(?:öffne|zeig\\S*|geh\\S*)\\s+(?:mir\\s+)?(?:(?:(?:den|zum|auf\\s+den)\\s+)?(${TAGWORT})\\s+im\\s+(?:wochen)?plan|(?:den\\s+)?(?:wochen)?plan\\s+(?:am|vom|für\\s+den|für)\\s+(${TAGWORT}))[.!]*$`, "iu");
