@@ -60,8 +60,8 @@ export const HOTE = Object.freeze({
       [`import { quellenNamen } from "../quellenNamen.js"; `, ""],   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom
       ['quellenNamen(d.fehlendeQuellen)', 'd.fehlendeQuellen.join(", ")'],
       ['tt(leerText(nichtGelesen, NICHT_GELESEN.dokumente, "Noch keine Dokumente einem Objekt zugeordnet."))', 'tt("Noch keine Dokumente einem Objekt zugeordnet.")'],
-      // 33f4c9bcd87 (24.12) : rien de lu ne se lit plus comme 0
-      [' import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
+      // MA-3 (785efcfa2c1, 24.12) : ni 0 ni « kein » d'une source non lue
+      [` import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";`, ""],
       ['tt(leerSatz("Kein Dokument zeigt auf dieses Objekt."))', 'tt("Kein Dokument zeigt auf dieses Objekt.")'],
       ["{zahlOderStrich(d.ohneZeiger.length)}", "{d.ohneZeiger.length}"],
     ].map((p) => Object.freeze(p))),
@@ -77,7 +77,10 @@ export const HOTE = Object.freeze({
       // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
       [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
       ["{zahlOderStrich(zahl)}", "{zahl}"],
-      ...["neu", "in_bearbeitung", "bearbeitet", "archiviert"].map((k) => [`: zahlOderStrich(dz.bilanz.${k})}`, `: dz.bilanz.${k}}`]),   // 33f4c9bcd87 (24.12)
+      ["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"],
+      ["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"],
+      ["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"],
+      ["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({

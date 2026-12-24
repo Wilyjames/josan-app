@@ -52,6 +52,6 @@ describe("la demande", () => {
   it("compte rendu exact : envoyé, déjà demandé, sans accès, refusé ; un échec n'arrête pas les autres", async () => {
     const b = ["A", "B", "C", "D", "E"].map((name) => ({ name, id: name })), antwort = { A: { neu: true, ohne_konto: [] }, B: { neu: false, ohne_konto: [] }, C: { neu: true, ohne_konto: ["ma:3"] } };
     const r = await bittenSenden(b, async (a) => { expect(a.name).toBeUndefined(); if (a.id === "D") throw new Error("Kein Empfänger mit Konto"); if (a.id === "E") throw new Error("Keine Berechtigung"); return antwort[a.id]; });
-    expect(r).toEqual({ gesendet: ["A"], schon: ["B"], ohneKonto: ["C", "D"], fehler: [{ name: "E", text: "Keine Berechtigung" }] });
+    expect(r).toEqual({ gesendet: ["A"], schon: ["B"], ohneKonto: ["C", "D"], fehler: [{ name: "E", text: "Keine Berechtigung" }], unklar: [] });
   });
 });

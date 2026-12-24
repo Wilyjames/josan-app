@@ -25,9 +25,9 @@ const GELESEN_3 = Object.freeze([
   Object.freeze(["{zahlOderStrich(dossiers.zahlen[k], [\"state:dossiers\"])}", "{dossiers.zahlen[k]}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([...GELESEN_3, ...LAGE_JSX_WAHR,
-  // 24.12 : le compteur dit des lignes, le même nombre que le Kompass (lib/entscheidungZeilen.js)
-  Object.freeze([" import { kompassZahl } from \"../../../lib/entscheidungZeilen.js\";", ""]),
-  Object.freeze(["const offen = kompassZahl(k);   // S5 (24.12) : des lignes, le même nombre que le Kompass", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),
+  // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
+  Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
+  Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),
   Object.freeze(["nPlan + (offen || 0)", "nPlan + (k && k.gelesen ? k.aufgaben.length : 0)"]),
   Object.freeze([" ohneTag = false, teil = null, vorausblick = ", " ohneTag = false, vorausblick = "]),
   Object.freeze(["radar = useRadarLage(teil === \"oben\" ? null : drole, { laden", "radar = useRadarLage(drole, { laden"]),

@@ -154,7 +154,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:wartezeit_krank_baustelle": [["abschluss"],["antraege"],["erloeszuordnung"],["ln"],["lohn"],["nachweis"]],
   "lohn:zb_fremd_schreiben_1118": [["verwaltung"],["zeitbefund"]],
   "lohn:zb_ma_id_1118": [["zeitbefund"]],
-  "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["notation"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["tagesbericht"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["zwilling-ma"]],
+  "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["lohn"],["planungsfaelle"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["zwilling-ma"]],
   "plan:kopie_nur_eigene": [["einsatzsteuerung"]],
   "plan:material_veraltet": [["bestaetigung"],["einsatzsteuerung"],["kraftstoff"]],
   "plan:nicht_gesendet_plan_am": [["durchfuehrung"],["einsatzsteuerung"],["ketten"],["projekte"],["projektierung"]],

@@ -15,7 +15,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { VERNETZUNG_SCHALTER } from "../stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../leser.js";
 import { gesteRegistrieren, _bancGestenLeeren } from "../gesten.js";
-import { stufeHandeln, jaSagen } from "../ausfuehren.js";
+import { STUMM_TEXT, stufeHandeln, jaSagen } from "../ausfuehren.js";
 import { schalterLeserSetzen } from "../../schalterKarte.js";
 import { JA_VERALTET_SCHALTER, JA_VERALTET_TEXT, jaVeraltetAn, entwurfGleich } from "../jaVeraltet1220.js";
 
@@ -152,7 +152,7 @@ describe("③ clé AN, migration absente : le Ja d'hier, rien de cassé", () => 
     schalterLeserSetzen(karte("an"));
     const S = server(); S.jaVersion = vi.fn(async () => ({ fehler: true, code: "08006" }));
     const r1 = await stufeHandeln(EIN({}), Q3, S);
-    expect(await jaSagen(r1.auftrag, {}, S)).toEqual({ lief: false, grund: "server", code: "08006" });
+    expect(await jaSagen(r1.auftrag, {}, S)).toEqual({ lief: false, grund: "server", code: "08006", text: STUMM_TEXT.ja });   // 24.12 : 08006 = la connexion est tombée, le Ja est peut-être écrit
     expect(AUSGEFUEHRT).toEqual([]);
   });
 });

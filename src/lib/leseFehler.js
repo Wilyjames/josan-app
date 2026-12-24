@@ -207,12 +207,12 @@ const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { tr
 const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
 
 /** Eine Lesung von `key` ist gefallen. Der Originaltext bleibt für die Diagnose. */
-export function leseFehlerMelden(key, e) {
+export function leseFehlerMelden(key, e, kopie = false) {
   const k = grund(key);
   if (!k) return;
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
-  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || ""), kurz: leseFehlerVoruebergehend(e) });
+  FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || ""), kurz: leseFehlerVoruebergehend(e), kopie: kopie === true });
   if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else if (gnadeGilt() && leseFehlerVoruebergehend(e) && (!GNADE_NACHLESEN.has(k) || netzGeradeZurueck())) { if (!GNADE_NACHLESEN.has(k)) inGnade(k); } else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet · TRAIN 37 (lesen:fehler_gnade) : vorübergehend → einmal neu lesen, erst dann das Band
   if (neu) melden();
 }
@@ -236,6 +236,9 @@ export function leseFehlerFuer(keys) {
     if (liste.some((k) => (k.endsWith("*") ? f.key.startsWith(k.slice(0, -1)) : f.key === k))) return f;
   return null;
 }
+
+/** MA-1 24.12 : gefallen UND keine Kopie auf dem Gerät — der Schirm hält nur den leeren Vorgabewert, jede « 0 » daraus ist erfunden. */
+export const leseFehlerOhneKopie = (keys) => { const l = [].concat(keys).map(grund); for (const f of FEHLER.values()) if (!f.kopie && l.includes(f.key)) return f; return null; };
 
 weltFehlerFrageSetzen((k) => leseFehlerFuer([k]));
 

@@ -3,6 +3,7 @@
 //  Un geste = { art, titel, bereich, lesen, pruefen, satz, betroffen, zurueck, tun, rueck, ziel } ; voir ../katalog.js.
 // ============================================================
 import { ART } from "../_vertrag.js";
+import { planAm } from "../../../../../../lib/schichtStand.js";
 import { txt, gleich, datum, wocheText, TAGE, tagIso, HandNein, neinWenn, RUECK_GRUND, eingeplantUrteil } from "../form.js";
 
 const ort = (w) => ({ block: Number(w.block), tag: Number(w.tag), pi: Number(w.pi) });
@@ -23,8 +24,13 @@ export async function wocheStellen(p, tag) {
 export async function wocheNachziehen(p, f, w, r, name) {
   if (!f || typeof f.updateWeek !== "function") return;
   const m = await p.plan();
-  f.updateWeek(w.weekTag, (x) => m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null));
+  // avec la case vient l'heure de son changement, posée par le serveur : sans elle, « Plan senden » juste après disait « Alle Eingeplanten haben den aktuellen Plan schon »
+  f.updateWeek(w.weekTag, (x) => { const da = m.uebernehmen(x, r.woche, ort(w), (r.ergebnis || {}).nachher || null); if (da) standNachziehen(x, r.woche, ort(w)); return da; });
   for (let i = 0; name && i < 20; i += 1) { const x = wocheApp(p, w.weekTag); if (!x || gleich((m.lage(x, ort(w)) || {}).abwesender, name)) break; await p.warten(150); }
+}
+function standNachziehen(x, neu, { block, tag }) {
+  const tagVon = (q) => (((((q || {}).blocks || [])[block] || {}).days || [])[tag]) || null, von = tagVon(neu), nach = tagVon(x), am = (q) => planAm(q && q.stand) || "";
+  if (von && nach && am(von) > am(nach)) nach.stand = JSON.parse(JSON.stringify(von.stand));
 }
 export const abwesendGemeldet = (liste, name, tag) => liste.some((a) => a && gleich(a.name, name) && !a.deletedAt && !["abgelehnt", "storniert"].includes(txt(a.status))
   && (!tag || (txt(a.von) && txt(a.von) <= tag && tag <= (txt(a.bis) || txt(a.von)))));
