@@ -387,7 +387,7 @@ export const MA_APP = Object.freeze([
   Object.freeze(["lohnZeitWunsch, abwesenheitWuenschen } from \"../modules/lohn/monatWunsch1223.js\";", "lohnZeitWunsch } from \"../modules/lohn/monatWunsch1223.js\";"]),
   Object.freeze(["if(z.view===\"abwesenheiten\"){abwesenheitWuenschen(z);if(z.monat)setAbwVolet(\"uebersicht\");}", ""]),
   Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
-  Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
+  Object.freeze(["{zeitraumZusatz(a)}{a.fileId?(a.typ===\"krank\"?tt(\" · 📎 AU\"):` · 📎 ${tt(\"Dokument\")}`):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
   Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
 ]);
 // S5-LAGE (23.12, c4/ln-offen-beendet-1223) : SANS clé, l'alarme « LN fehlt » ne compte que les Schichten finies ; prouvé par ln/__tests__/coquille-app-lnoffen et ln-schicht-beendet-1223.
