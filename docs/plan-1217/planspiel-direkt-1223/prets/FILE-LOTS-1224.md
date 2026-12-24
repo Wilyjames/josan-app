@@ -25,6 +25,9 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - d8f53148870d36ce3ebc4125f082ea5c6e8ff36c | c4/lot-bancs-rouges-1224 | Rien de visible : onze bancs du serveur, rouges sur la production, remis au vert (essais et liste des écarts seulement, aucun code de l'app) | — | —
 - **ORDRE DU CHEF** : 7aa0253bf3269e4475389055dcc9f359730da275 | c4/entscheidungen-sichtbar-1224 | Entscheidungen : la recherche, les cinq filtres et Öffnen, Übernehmen, Delegieren, Schließen, Dossier de chaque carte sont de nouveau dans la page, en haut, sans clic ; les décisions avec Lösungsweg et la paie suivent dessous | — | aucune clé neuve ; aucune éteinte
 - **ORDRE DU CHEF** : 8a9d5909807b95dfd1af062321dda61ec8d8c905 | c4/ma3-ecrans-1224 | Mitarbeiter, Anträge › Leistungsnachweise : toutes les lignes acceptées sont de nouveau là, dans une boîte qui défile, au lieu de dix et « Alle zeigen » | — | —
+- 18d8c994e72f8987138010a0fc7d713f3e5cbe59 | c4/lot-lese-sicht-1224 (premier commit) | La ville s'ouvre plus vite : la question des droits ne compte plus 2 001 lignes du Verlauf | 20261224001100, seule (supabase/migrations) | aucune clé
+- edef1252ab8473a11744932ddb343348f70ada07 | c4/lot-lese-sicht-1224 (second commit, après la ligne au-dessus) | La ville s'ouvre plus vite : la question des droits ne lit plus les valeurs de 91 clés | 20261224001200, APRÈS 20261224001100 (sinon elle avertit et ne change rien) | aucune clé
+- 835f7297cc9c9cbff714a4c3a91faad98ca9f69e | c4/lot-planspiel-zeit-1224 | La ligne du temps du Planspiel arrive plus vite (134 ms en production aujourd'hui, environ huit fois moins au banc) | 20261224001500, seule (supabase/migrations) | aucune clé
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
