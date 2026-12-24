@@ -58,4 +58,11 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Wily, le micro (`josan:stimme_geraet_1224`) | c4/ma-tasten-telefon-1224 @ 1d46a88b613 | non | « Ich höre zu » avant d'écouter ; pour cent dans le champ ; l'accord disait que la voix part ailleurs | refait, joué avec le vrai moteur (52 MB) |
 | Les suites avant un geste (`zwilling:folgen_vor_geste_1224`) | idem | non | la boîte coupait la réponse, boutons en escalier | refait : « Ansehen » en feuille par-dessus l'écran |
 | `zwilling:wege_messen_1224`, `zwilling:ziel_fahrer_zuerst_1224`, `josan:wily_stimme_1224` | idem | **oui** | rien de neuf à l'écran (une phrase au plus) | peut partir |
+| Ville calme, version du train 30 (`zwilling:ruhe_1224`) | LOTS-VILLE, ab885e8dbd5 | **oui** (écran d'accueil, 390 clair et sombre, 360) | | peut partir |
+| `zwilling:nacht_probe_1224` | SMART-3 | **oui**, 390 clair et sombre | | peut partir |
+| `zwilling:stadt_sprechen_1224` | SMART-1 | **oui**, 390 clair | sombre pas regardé | peut partir |
+| `ma:zwei_geraete_1224` | MA-3 | **oui**, 390 et 360 | l'encadré de connexion était vert (« fini ») | doré, dans c4/ma-fenster-telefon-1224 |
+| `zwilling:ziel_drei_plaene_1224` | SMART-4, puis c4/ma-tasten2-telefon-1224 @ 4f85e6e706f | **oui** avec la réparation | quinze fois « Nachweis offen » | refait : nom à gauche, Ruhe à droite |
+| `zwilling:ln_ruecklauf_karte_1224` | JUMEAU-3 61b0e5d38df, puis c4/ma-ln-ruecklauf-telefon-1224 @ 2f4a1f21973 | **oui** avec la réparation | semaines en liste à puces | refait : une ligne par semaine |
+| Kraftstoff, Zeiterfassung, Kompass, Zahlen-Cockpit | c4/ma-fenster-telefon-1224 @ 786d1bd7bac | non | onglets sans effet visible, dates coupées, boutons morts | refait, 390 et 360, clair et sombre |
 <!-- /Telefon -->
