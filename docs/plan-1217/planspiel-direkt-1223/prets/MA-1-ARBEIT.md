@@ -153,3 +153,18 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - Mesures et lignes pour la construction : `prets/MA-1-FUER-COORD2-BUILD.md`. Elles remplacent la mesure fausse d'hier.
 - Relu : c4/h98-ma-gelesen-1223 @ 0917fea9265, BON (lecture du code et bancs, pas rejoué à l'écran).
 - **Piège :** `bank.mjs` efface les variables VITE_ ; `ma-offline.mjs` reconstruit tout paquet qui n'a pas sa carte et ne lit pas build-schalter.json. Toujours regarder les fichiers du paquet avant de comparer.
+
+## « Heute frei » et les autres « 0 » jamais lus (24.12., 05:30)
+
+| Branche | Sha | Base | Contenu |
+|---|---|---|---|
+| `c4/h98-plan-fehlt-prod-1224` | 46475da8baf351b3b71d6252f9343b277692c6fb | ffbd151726d | plan pas lu, version production |
+| `c4/h98-plan-fehlt-1224` | 8826b5b380a3e96be09a42b34141d5afe2aaf187 | 9ed1a0987f6 | la même chose, déjà dans h98-naechste-1224 |
+| `c4/h98-ma-gelesen-1224` | 155aaa89cd70d9bcf5ad65b9bdc7081f86ef7679 | h98-naechste-1224 @ 27ec79023e6 | Stunden, Team, documents de la Schicht, entreprise neuve |
+| `c4/h98-ma-optionen-1224` | e8cfe59a3b96b7c492513d7b6d934799d3bc9d35 | h98-naechste-1224 @ 27ec79023e6 | garde ma-optionen seule, déjà contenue dans la branche du dessus |
+
+- **À poser par COORD2 :** `20261223561000_plan_da_1224.sql`, avec son inverse. Une lecture qui dit oui ou non : « y a-t-il un plan dans cette maison ? ». Aucun droit changé, aucune donnée touchée, pas de clé. Sans elle, une entreprise neuve lit « nicht geladen » au lieu de « frei ».
+- **À ne pas prendre seul :** 171c7bcc1c3 (ma première version de ma-gelesen) faisait tomber Team à l'ouverture d'un fil. Corrigé dans b66c83faa37.
+- **Garde ma-optionen :** encore rouge, plus à cause de MaHeute.jsx. Restent sept commits d'App.jsx d'autres fenêtres : 6631d3e9db0, 0a2bcbf77ad, baafecc3901, 37f4f65f55b, 7016a476a5f, 4e27cdbde20, 636ce56336f.
+- **Rouges aussi sur la base, sans moi :** dossier-audit-3-hote (deux essais, Datencenter), ressourcen-css ④ (ZentraleBand).
+- **Relu :** c4/h98-ma-gelesen-1223 @ 1df828d520f, BON (joué à 320 et 1440).
