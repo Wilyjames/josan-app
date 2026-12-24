@@ -30,7 +30,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { pauschalZusatz } from "../wirtschaftGleich1224.js"; import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+import { pauschalZusatz, OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js"; import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -1343,7 +1343,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                   alors que la maison en a un : `berlinZeit` (lib/dates.js), le
                   meme qui signe le controle d'un document. Une forme de date
                   ecrite a deux endroits finit par differer d'un endroit. */}
-              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}
+              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}{". "}{tt(OHNE_SATZ_UNBEKANNT)}
               {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}{res.summe && res.summe.lohnkostenFehlen ? " — " + tt(LOHNKOSTEN_FEHLEN_WORT) + ": " + res.summe.lohnkostenFehlen.baustellen.join(", ") + " (" + tt("Erlös") + " " + eur(res.summe.lohnkostenFehlen.erloes) + ") · " + tt("nicht in Gewinn und Marge der Summe") : ""}
             </div>}
 

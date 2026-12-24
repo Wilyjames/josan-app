@@ -16,7 +16,9 @@ export function lohnFehltIn(zeile, rentab) {
 export function gegenSicht(zeile, rentab) {
   if (!zeile) return null;
   const f = lohnFehltIn(zeile, rentab);
-  const zusatz = f.profil ? " " + OHNE_LOHN_WORT : "";
+  // Steht « ohne Lohn » schon an der Zeile (`zeile.ohne`, die Lücke der Rentabilität), schreibt es der Schirm mit <Ohne/> : nicht zweimal.
+  const schonGesagt = Array.isArray(zeile.ohne) ? zeile.ohne.includes("lohn") : !!(zeile.ohne && zeile.ohne.lohn);
+  const zusatz = f.profil && !schonGesagt ? " " + OHNE_LOHN_WORT : "";
   if (f.baustelle) {
     return { fehlt: f, kosten: euro(zeile.kosten) + " " + OHNE_LOHN_WORT, ergebnis: "— " + LOHNKOSTEN_FEHLEN_WORT, ton: "still", marge: "—",
       hinweis: "Für diese Baustelle ist kein Lohn hinterlegt. Gewinn und Marge wären zu hoch." };
@@ -65,10 +67,20 @@ export function pauschalZusatz(pauschal, tt = (x) => x, fmt = euro) {
   return "";
 }
 
+/** D3 : der Hinweis « Mitarbeiter ohne Lohnsatz » kann für ein Profil ohne Lohnsätze nicht gerechnet werden (er stand stumm auf 0). Das wird gesagt. */
+export const OHNE_SATZ_UNBEKANNT = "Ob ein Mitarbeiter ohne Lohnsatz dabei ist, sieht dieses Profil nicht.";
+
 /** D5 : der Lohn kommt aus der Ablage (Profil ohne Lohnsätze). Der Stand der Ablage stand nur in der Rentabilität. `zeit` = berlinZeit. */
 export function lohnAblageHinweis(rentab, zeit = (t) => String(t)) {
   if (!rentab || !rentab.ausAgregat) return null;
   const wann = rentab.agregatTs ? ` (${zeit(rentab.agregatTs)})` : "";
   const fehlend = +rentab.fehlend > 0 ? ` ${+rentab.fehlend} Baustelle(n) ohne hinterlegte Lohnkosten.` : "";
-  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Später geänderte Stunden sind nicht drin.${fehlend}`;
+  return `Lohnkosten aus der hinterlegten Summe je Baustelle${wann}. Später geänderte Stunden sind nicht drin. ${OHNE_SATZ_UNBEKANNT}${fehlend}`;
+}
+
+/** D2 : fehlt der Lohn, ist das Bild nicht vollständig. Die Lücke für « Datenbild » der Wirtschaft (sie sperrt das Wort « bestätigt »). */
+export function lohnLuecke(zeile, rentab) {
+  const f = lohnFehltIn(zeile, rentab);
+  if (!zeile || !f.einer) return [];
+  return [{ art: "betrag_unbekannt", ref: (zeile.baustelle || "") + ":lohn", text: f.baustelle ? "Lohnkosten fehlen für diese Baustelle" : "Lohnkosten fehlen: dieses Profil sieht sie nicht" }];
 }
