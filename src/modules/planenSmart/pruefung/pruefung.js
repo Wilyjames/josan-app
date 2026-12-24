@@ -6,12 +6,12 @@
 //  A6 (23.12) : ce qui est OUVERT (Bestätigung, Ist-Zeiten) vient des listes de la clôture (`abschluss/offen.js`), dont l'écran montre la longueur.
 //  Les Schichten payées (`zeilen`) ne le savent pas : une Schicht non confirmée n'a pas d'heures payées, elle y manque.
 // ============================================================
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js"; import { isoDay } from "../../../lib/dates.js";
 import { normalisieren } from "../../../lib/assistent/lesehilfe.js";
 import { PRUEF_URSACHE, pruefGruppen, gemischteStunden, lohnZeilenAus, lohnAnomalien, pruefPunkte } from "../../lohn/pruefassistent.js";
 import { personenIm } from "../gemeinsam/namen.js";
 import { punktText, PUNKT_ZIEL } from "../../abschluss/offen.js";
-import { maByName } from "../../../lib/lohn.js";
+import { maByName } from "../../../lib/lohn.js"; import { istUnterPlan } from "./quellen1224.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 export const MONATE = Object.freeze(["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]);
@@ -21,7 +21,7 @@ const satzVon = (typ) => (PRUEF_URSACHE[typ] || {}).satz || (typ === "ist_fehlt"
 /** Les Schichten ouvertes, rangées par personne (la fiche par le nom quand la case du plan ne la porte pas). */
 export function nachPerson(liste = [], sd = null) {
   const je = new Map();
-  for (const s of liste) { if (!je.has(s.name)) je.set(s.name, { maId: s.maId || (maByName(sd, s.name) || {}).id || "", name: s.name, schichten: [] }); je.get(s.name).schichten.push(s); }
+  for (const s of liste) { const maId = s.maId || (maByName(sd, s.name) || {}).id || "", k = maId || s.name; if (!je.has(k)) je.set(k, { maId, name: s.name, schichten: [] }); je.get(k).schichten.push(s); }   // par la fiche : deux personnes du même nom reçoivent chacune SES Schichten
   return [...je.values()];
 }
 /** Ce qui retient la clôture, tel que l'écran le compte : les causes du Lohn, puis les autres points du Monatsabschluss. `gelesen` : la clôture a été lue. */
@@ -111,9 +111,10 @@ export function ohneOffene({ res = null, zeilen = [], punkte = [] } = {}) {
 const NICHT_NACHGELESEN = new Set(["vorschuss_offen", "kraftstoff_abzug_offen", "kraftstoff_ueber_schaetzung"]);   // le mois passé ne les relit pas : un « 0 → 1 » serait faux
 const summe = (res) => ({ brutto: R2((res.rows || []).reduce((s, r) => s + (+r.brutto || 0), 0)), stunden: R2((res.rows || []).reduce((s, r) => s + (+r.netMin || 0), 0) / 60), personen: (res.rows || []).length });
 
-export const PRUEF_BEISPIELE = Object.freeze(["Was blockiert den Abschluss?", "Was blockiert Adel?", "Welche Ist-Zeiten fehlen?", "Fordere die fehlenden Ist-Zeiten an", "Erinnere an die Bestätigung", "Wer hat Ist unter Plan?", "Wie viele Überstunden hat das Team Hanau?", "Simuliere den Abschluss ohne die offenen Punkte", "Was war im Vormonat anders?", "Was wiederholt sich?", "Bereite den Abschluss vor"]);
+export const PRUEF_BEISPIELE = Object.freeze(["Was blockiert den Abschluss?", "Was blockiert Adel?", "Welche Ist-Zeiten fehlen?", "Fordere die fehlenden Ist-Zeiten an", "Erinnere an die Bestätigung", "Wer hat Ist unter Plan ohne Grund?", "Welche Belege fehlen?", "Wie viele Überstunden hat das Team Hanau?", "Simuliere den Abschluss ohne die offenen Punkte", "Was war im Vormonat anders?", "Was wiederholt sich?", "Bereite die Nachweise vor", "Bereite den Abschluss vor"]);
 const antwort = (titel, zeilen = [], extra = {}) => ({ titel, zeilen, hinweis: null, bitte: null, ziel: null, ...extra });
 const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
+const isoTag = (d) => (d instanceof Date ? isoDay(d) : d);
 const planZiel = (s) => (s.weekTag ? { view: "plan", weekTag: s.weekTag, bi: s.block, tag: s.tag } : { view: "plan" });
 const schichtZeile = (name, s) => ({ text: `${name} · ${datumDe(s.datum)}${s.baustelle ? ` · ${s.baustelle}` : ""}`, ziel: planZiel(s) });
 const zahl = (x) => R2(x).toLocaleString("de-DE"), eur = (x) => R2(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -122,7 +123,7 @@ const anz = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 /** La question → la réponse ; `null` : pas compris (l'écran montre les exemples).
  *  welt : { zeilen, punkte, kopf, res, monat, sd, vergangen:[{monat, zeilen, punkte, res}], orte } */
 export function pruefAntwort(frage, welt) {
-  const n = normalisieren(String(frage || "")), { zeilen = [], punkte = [], kopf = null, res = null, monat = "", sd = null, vergangen = [], orte = null, heute = "", offen = null, pruefung = null, gedaechtnis = null } = welt;
+  const n = normalisieren(String(frage || "")), { zeilen = [], punkte = [], kopf = null, res = null, monat = "", sd = null, vergangen = [], orte = null, heute = "", offen = null, pruefung = null, gedaechtnis = null, belege = null, gruende = null } = welt;
   if (!n.trim()) return null;
   const P = personenIm(frage, sd), wer = P.personen[0] || null, mi = MONATE.findIndex((m) => new RegExp(`(^|[^a-z])${normalisieren(m)}($|[^a-z])`).test(n)), hier = +String(monat).slice(5) - 1;
   const mehr = P.mehrdeutig.length && !P.personen.length ? antwort("Welche Person meinst du? Schreib bitte den ganzen Namen.", [], { auswahl: P.mehrdeutig[0] }) : null;
@@ -147,6 +148,11 @@ export function pruefAntwort(frage, welt) {
     const s = summe(res);
     return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${euro(s.brutto)} → ${euro(o.brutto)}` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: `Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt.${offen && offen.bestaetigung && offen.bestaetigung.length ? ` ${anz(offen.bestaetigung.length, "nicht bestätigte Schicht ist", "nicht bestätigte Schichten sind")} in beiden Zahlen nicht enthalten.` : ""}` });
   }
+  if (/\b(?:stunden)?(?:nachweise?n?|zettel)\b/.test(n) && /\bbereite|\bvorbereit|\bmach|\berstell|\berzeug|\bdruck|\bpdf\b/.test(n)) {   // Z2 : le document lui-même ; il ne sort qu'après un Ja
+    if (mehr) return mehr;
+    return antwort(P.personen.length ? `Nachweis vorbereiten: ${P.personen.map((p) => p.name).join(", ")}` : `Nachweise vorbereiten, ${monatWort(monat)}`, [], { dokument: { art: "nachweise", maIds: P.personen.map((p) => p.id).filter(Boolean) } });
+  }
+  if (/\bleistungsnachweis/.test(n)) { const p = ((pruefung && pruefung.punkte) || []).find((x) => x.id === "ln"); return antwort(!p ? "Die Leistungsnachweise sind hier nicht gelesen." : p.offen ? punktText(p) : "Alle Leistungsnachweise des Monats sind angenommen.", [], { ziel: PUNKT_ZIEL.ln, knopf: "Leistungsnachweise öffnen" }); }
   if (/\buberstunden|\bueberstunden/.test(n)) {
     if (!res) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
     const je = new Map(); let min = 0, treffer = 0, uez = 0;
@@ -155,11 +161,22 @@ export function pruefAntwort(frage, welt) {
     return antwort(`${zahl(uez)} Überstunden bei ${zahl(min / 60)} Stunden`, [...je].sort((a, b) => b[1] - a[1]).map(([k, h]) => ({ text: `${k}: ${zahl(h)} h` })), { hinweis: "Gezählt sind die Stunden, für die der Lohn einen Überstundenzuschlag rechnet." });
   }
   if (/\bburo|\bbuero/.test(n)) { const l = zeilen.map((z) => ({ z, g: gemischteStunden(z) })).filter((x) => x.g.gemischt); return antwort("Büro und Baustelle werden getrennt gerechnet, jede mit eigenem Nachweis und eigenem Abschluss.", l.map(({ z, g }) => ({ text: `${clean(z.name)}: ${zahl(g.baustelle.stunden)} h Baustelle, ${zahl(g.buero.stunden)} h Büro` })), { hinweis: l.length ? "Der Gesamtbetrag addiert beide Rechnungen. Ein Satz wird nie gemittelt." : "In diesem Monat hat niemand beides." }); }
-  if (/\bbeleg|\btankbeleg/.test(n)) { const ps = P.personen.map((p) => ({ maId: p.id, name: p.name, schichten: [] })); if (mehr) return mehr; return ps.length ? antwort("Tankbelege anfordern", [], { bitte: { art: "beleg", personen: ps } }) : antwort("Welche Belege fehlen, steht beim Kraftstoff. Hier werden sie nicht gelesen.", [], { ziel: { view: "fuel" }, hinweis: "Für eine Anforderung bitte die Namen schreiben, zum Beispiel: Fordere den Tankbeleg von Adel an." }); }
+  if (/\bbeleg|\btankbeleg/.test(n)) {
+    if (mehr) return mehr;
+    if (!belege) { const ps = P.personen.map((p) => ({ maId: p.id, name: p.name, schichten: [] })); return antwort("Die Tankbelege sind hier nicht gelesen.", [], { ziel: { view: "fuel" }, knopf: "Zum Kraftstoff", ...(ps.length ? { bitte: { art: "beleg", personen: ps } } : {}) }); }
+    const l = P.personen.length ? belege.filter((b) => P.personen.some((x) => (b.maId ? x.id === b.maId : x.name === b.name))) : belege, alt = l.filter((b) => b.frueher).length, leute = nachPerson(l, sd), wer1 = P.personen.map((p) => p.name).join(", ");
+    if (!l.length) return antwort(wer1 ? `Bei ${wer1} fehlt kein Tankbeleg.` : "Es fehlt kein Tankbeleg.");
+    return antwort(`${wer1 ? `${wer1}: ` : ""}${anz(l.length, "Tankbeleg fehlt", "Tankbelege fehlen")}${wer1 ? "" : ` (${anz(leute.length, "Person", "Personen")})`}`, l.map((b) => ({ text: `${[b.name, datumDe(b.datum), b.baustelle].filter(Boolean).join(" · ")}${b.tage > 0 ? `, seit ${anz(b.tage, "Tag", "Tagen")}` : ""}`, ziel: { view: "fuel" } })),
+      { bitte: { art: "beleg", personen: leute }, ziel: { view: "fuel" }, knopf: "Zum Kraftstoff", hinweis: alt ? `Davon ${alt} aus früheren Monaten.` : null });
+  }
   if (/\bist\b.*\bunter\b|\bweniger\b.*\bplan\b/.test(n)) {
     if (!res) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
-    const l = res.rows.flatMap((r) => (r.rows || []).filter((e) => e.L && e.L.ist && +e.net > 0 && +e.L.netMin < +e.net).map((e) => ({ r, e }))), mitIst = res.rows.some((r) => (r.rows || []).some((e) => e.L && e.L.ist));
-    return antwort(l.length ? `${l.length} Schichten liegen unter dem Plan` : mitIst ? "Keine Schicht liegt unter dem Plan." : "In diesem Monat sind noch keine Ist-Zeiten eingerechnet.", l.map(({ r, e }) => ({ text: `${clean(r.name)}${e.baustelle ? ` · ${e.baustelle}` : ""}: ${zahl(e.net / 60)} h geplant, ${zahl(e.L.netMin / 60)} h Ist`, ziel: planZiel(e) })), { hinweis: [l.length ? "Ob ein Grund eingetragen ist, wird hier nicht gelesen. Bitte bei der Schicht ansehen." : "", offen && offen.istOffen ? offen.istOffen.length ? `${anz(offen.istOffen.length, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht entschieden und hier nicht mitgezählt.` : "" : "Die offenen Ist-Zeiten sind hier nicht gelesen."].filter(Boolean).join(" ") || null });
+    if (mehr) return mehr;
+    const alle = istUnterPlan({ res, gruende }).filter((x) => !P.personen.length || P.personen.some((p) => (x.maId ? p.id === x.maId : p.name === x.name))), mitIst = res.rows.some((r) => (r.rows || []).some((e) => e.L && e.L.ist));
+    const nurOhne = /\bohne\b.*\bgrund|\bgrund\b.*\bfehl|\bfehl\w*\b.*\bgrund/.test(n), l = nurOhne && gruende ? alle.filter((x) => !x.grund) : alle, mit = alle.length - alle.filter((x) => !x.grund).length;
+    const titel = l.length ? `${anz(l.length, "Schicht liegt", "Schichten liegen")} unter dem Plan${nurOhne && gruende ? ", ohne Grund" : ""}` : alle.length ? "Jede Schicht unter dem Plan hat einen Grund." : mitIst ? "Keine Schicht liegt unter dem Plan." : "In diesem Monat sind noch keine Ist-Zeiten eingerechnet.";
+    return antwort(titel, l.map(({ name, e, grund }) => ({ text: `${name}${e.baustelle ? ` · ${datumDe(isoTag(e.date))} · ${e.baustelle}` : ""}: ${zahl(e.net / 60)} h geplant, ${zahl(e.L.netMin / 60)} h Ist${!gruende || nurOhne ? "" : grund ? `. Grund: ${grund.text}` : ". Kein Grund eingetragen"}`, ziel: planZiel(e) })),
+      { hinweis: [l.length && !gruende ? "Die Gründe sind hier nicht gelesen. Bitte bei der Schicht ansehen." : "", nurOhne && l.length && mit ? `${anz(mit, "weitere Schicht hat", "weitere Schichten haben")} einen eingetragenen Grund.` : "", offen && offen.istOffen ? offen.istOffen.length ? `${anz(offen.istOffen.length, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht entschieden und hier nicht mitgezählt.` : "" : "Die offenen Ist-Zeiten sind hier nicht gelesen."].filter(Boolean).join(" ") || null });
   }
   const istF = /\bist\b.*\bzeit|\bistzeit|\bist-zeit/.test(n), bstF = /\b(?:un)?besta(?:e)?tig/.test(n);
   if (istF || bstF) {
