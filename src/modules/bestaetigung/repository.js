@@ -21,7 +21,7 @@
 //  seedeDemoBestaetigung() avec les 4 états visibles.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js"; import { offeneFaelleAlleWochen } from "./planungsfaelleAlle.js";   // F3 C03 (30.11)
+import { torWache } from "../../lib/torwache.js"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js"; import { offeneFaelleAlleWochen } from "./planungsfaelleAlle.js";   // F3 C03 (30.11)
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js"; import { abbildNachEinfuegen, abbildNachLoeschung, positionsSchluessel, rueckPositionenNachziehen, faellePositionenNachziehen } from "./positionen.js";   // revue 11.11 (D3)
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
 import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js"; import { monatGeschlossenSperre } from "./monatSperre.js";   // AUDIT2-1113 A2-gestes-03
@@ -161,7 +161,7 @@ const kv = {
     // La porte de confirmation (lib/woche.js) lit ces deux cartes : chaque
     // list() — donc chaque invalidation après une réponse, un retour WhatsApp
     // ou un événement temps réel — la rafraîchit. Un seul point de passage.
-    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); appTorSetzen({ bestaetigungsTorGeladen: true }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
+    try { setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) }); appTorSetzen({ bestaetigungsTorGeladen: !antwortenUngelesen() }); } catch { /* hors app */ }   // P002-1 (revue 11.11) : la MÊME normalisation que le chargement de l'App — une clé à l'ancienne graphie ne sort plus la Schicht de Stunden et de la paie
     return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
   },
 

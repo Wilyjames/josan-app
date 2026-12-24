@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-12-24T05:31:01.244Z",
+ "erzeugtAm": "2026-12-24T05:42:21.923Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "b1809478029a"
+   "empreinte": "f3f9d7539416"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
@@ -28,19 +28,19 @@
   ]
  },
  "summe": {
-  "liens": 10209,
+  "liens": 10213,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
   "gestesPorteurs": 6103,
-  "liensOuverts": 10209,
-  "liensFermes": 1007,
+  "liensOuverts": 10213,
+  "liensFermes": 1008,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 622,
   "chaines": 17,
   "portesCiteesInconnues": 54,
-  "lectures": 14210,
+  "lectures": 14208,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -16923,7 +16923,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -24125,6 +24129,10 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
     "fuhrparkRepository.protokollAnlegen>lokal:josan.glocke.rueckzug",
@@ -107691,6 +107699,7 @@
       "lien:fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:notifv2",
       "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:notifv2",
       "lien:fuhrparkRepository.loeschen>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:fuhrparkRepository.panneMelden>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
@@ -108015,6 +108024,7 @@
       "lien:fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:notifv2",
       "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:notifv2",
       "lien:fuhrparkRepository.loeschen>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:fuhrparkRepository.panneMelden>kv:state:notifv2",
       "lien:fuhrparkRepository.panneStatusSetzen>kv:state:notifv2",
       "lien:fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
@@ -112641,6 +112651,7 @@
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:notifv2",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
     "fuhrparkRepository.panneMelden>kv:state:fuhrpark",
     "fuhrparkRepository.panneMelden>kv:state:notifv2",
     "fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
@@ -161372,7 +161383,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "fuhrpark",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -161415,7 +161430,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "gf",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -165791,6 +165810,10 @@
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:notifv2",
     "fuhrparkRepository.protokollAnlegen>lokal:josan.glocke.rueckzug",
@@ -191016,7 +191039,11 @@
      "tor": "fuhrparkRepository.mitarbeiterEntfernt",
      "akteur": "verwaltung",
      "deckt": [
-      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+      "lien:fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications"
      ]
     },
     {
@@ -191379,6 +191406,10 @@
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:tagesbericht_netz_vorschlaege",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>tabelle:zwilling_fakten",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.rueckzug",
+    "fuhrparkRepository.mitarbeiterEntfernt>lokal:josan.glocke.warteschlange",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
     "lohnRepository.freigabeZuruecknehmen>kv:state:eventlog",
     "lohnRepository.freigabeZuruecknehmen>kv:state:eventlog_stand",
@@ -196271,6 +196302,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -203732,6 +203764,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -210776,6 +210809,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",
@@ -215754,6 +215788,7 @@
     "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
     "fuhrparkRepository.fahrzeugAnfrageStellen>tabelle:notifications",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:notifications",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:notifications",
     "fuhrparkRepository.panneStatusSetzen>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
@@ -216330,6 +216365,7 @@
     "fuhrparkAbzugTuer.abzugVorschlagen>tabelle:notifications",
     "fuhrparkRepository.fahrzeugAnfrageStellen>tabelle:notifications",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:notifications",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:notifications",
     "fuhrparkRepository.panneStatusSetzen>tabelle:notifications",
     "fuhrparkRepository.protokollAnlegen>tabelle:notifications",
@@ -219228,6 +219264,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:tagesbericht_netz_vorschlaege",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:zwilling_fakten",
+    "fuhrparkRepository.mitarbeiterEntfernt>tabelle:notifications",
     "fuhrparkRepository.panneMelden>tabelle:app_config",
     "fuhrparkRepository.panneMelden>tabelle:app_state",
     "fuhrparkRepository.panneMelden>tabelle:app_state_eigen_spec",

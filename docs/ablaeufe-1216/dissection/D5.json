@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94441
+  "lignes": 94467
  },
  "gestes": [
   {
@@ -21523,7 +21523,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:24"
+      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:23"
      },
      "schutz": null
     },

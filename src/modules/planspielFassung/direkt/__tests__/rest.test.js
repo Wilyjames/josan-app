@@ -45,6 +45,10 @@ describe('planspielFassung · direkt · rest (D2)', () => {
     const FAELLE = [{ id: 'a', titel: 'A', ort: 'fuhrpark', zustaendig: 'fuhrpark', ablauf: { vorgang: 'k1' } }, { id: 'b', titel: 'B', ort: 'qm', zustaendig: 'qm' }], DRAN = { vorgaenge: [{ id: 'k1', dran: 'material' }], vertretung: null, verdeckt: [] }
     expect(restForm({ ...basis, FAELLE }).f.map((q) => q.wer)).toEqual(['fp', 'qm']); const f = restForm({ ...basis, FAELLE, DRAN }).f; expect(f.map((q) => q.wer)).toEqual(['ma', 'qm']); expect(f[0].p).toEqual(expect.arrayContaining(['gf', 'ma', 'fp']))
   })
+  it('springt die Vertretung ein, steht das zuständige Profil dabei; wer die Abwesenheit nicht sieht, liest dasselbe Profil', () => {
+    const FAELLE = [{ id: 'a', titel: 'A', ort: 'fuhrpark', zustaendig: 'fuhrpark' }], f = (DRAN) => { const { wer, fuer } = restForm({ ...basis, FAELLE, DRAN }).f[0]; return [wer, fuer] }
+    expect(f({ vorgaenge: [], vertretung: { fuhrpark: 'material' }, verdeckt: [] })).toEqual(['ma', 'fp']); expect(f({ vorgaenge: [], vertretung: {}, verdeckt: ['fuhrpark'] })).toEqual(['fp', undefined])
+  })
   it('eine Korrektur bringt beide Werte mit; ohne gelesenen Verlauf fehlt das Zeichen dafür', () => {
     const d = restForm({ ...basis, VERLAUF: { ereignisse: [V.ereignisse[0], { ...V.ereignisse[1], korrektur: { was: 'Uhrzeit', alt: '06:00–14:30', neu: '07:00–15:30', spaet: 2 } }] } })
     expect(d.kor).toBe(1); expect(d.e[0]).toHaveLength(9); expect(d.e[1][9]).toEqual(['Uhrzeit', '06:00–14:30', '07:00–15:30', 2]); expect(restForm({ ...basis, VERLAUF: null })).not.toHaveProperty('kor')

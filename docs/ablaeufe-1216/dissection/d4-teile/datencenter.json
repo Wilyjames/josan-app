@@ -7,12 +7,12 @@
     [
      1,
      58,
-     "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Vue pure CockpitMetierAnsicht : tuiles KPI (data-kennzahl) cliquables vers onGehZu({view:k.ziel}) et liste des 8 premières tâches dues (clic → view « todos ») ; aucune écriture, navigation seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      59,
      75,
-     "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "CockpitMetierInnen lit useMeineTodos et metierKennzahlen(drole, welt) ; tâches non lues → null (« nicht geladen »). Point d'entrée gardé par istMetier(drole) et l'interrupteur cockpit:metier ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -147,7 +147,7 @@
     [
      1,
      106,
-     "QUELL_KEYS (18 clés sources) ; quelleGeaendert relit seulement la source changée (gezieltLesen → datencenterRepository.quellen({nur}) puis setQueryData) ou invalide tout ; state:dateien_status invalide sa requête ; aucune écriture métier, seulement du cache. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "QUELL_KEYS (18 clés sources) ; quelleGeaendert relit seulement la source changée (gezieltLesen → datencenterRepository.quellen({nur}) puis setQueryData) ou invalide tout ; state:dateien_status invalide sa requête ; aucune écriture métier, seulement du cache. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      107,
@@ -162,7 +162,7 @@
     [
      264,
      317,
-     "anzeigeSetzen : tri/ordre des catégories appliqués en session, persistés par einstellungenSpeichern l.267 seulement si darfSchreiben(\"dateien\") ; expose bearbStatusSetzen l.285, unterlageAnfordern l.289, dokumentSetzen l.293 en passant drole à la porte ; refresh relit les trois requêtes. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "anzeigeSetzen : tri/ordre des catégories appliqués en session, persistés par einstellungenSpeichern l.267 seulement si darfSchreiben(\"dateien\") ; expose bearbStatusSetzen l.285, unterlageAnfordern l.289, dokumentSetzen l.293 en passant drole à la porte ; refresh relit les trois requêtes. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -172,7 +172,7 @@
     [
      1,
      126,
-     "Imports et état : akteur = personne de session sinon libellé du profil ; darfDateien = darfSchreiben(\"dateien\") l.97 cache les boutons d'écriture ; protocole de suppression lu par loeschProtokollLesen, relu sur aufSchreiben(BAUSTELLE_DELETE_AUDIT_KEY) l.115 (écoute, pas écriture) ; dokumentAnsicht ouvre phaseC. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Imports et état : akteur = personne de session sinon libellé du profil ; darfDateien = darfSchreiben(\"dateien\") l.97 cache les boutons d'écriture ; protocole de suppression lu par loeschProtokollLesen, relu sur aufSchreiben(BAUSTELLE_DELETE_AUDIT_KEY) l.115 (écoute, pas écriture) ; dokumentAnsicht ouvre phaseC. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      127,
@@ -197,12 +197,12 @@
     [
      446,
      620,
-     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen ». · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "verschieben réordonne les catégories via dz.kategorienSetzen (préférence) ; rendu : DatencenterZwilling, en-tête (Kategorien ordnen, Papierkorb), onglets des regards, DomaenenPostfach derrière POSTFACH_SCHALTER, KPI Neu/In Bearbeitung/Bearbeitet/Archiviert, barres Mein Bereich/Ganzes Haus/Nur unerledigte, recherche, tri (sortSetzen), bouton « Text der Dateien lesen ». · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      621,
      800,
-     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand)."
+     "Filtres de catégorie, squelette, avis de lecture tombée, vides distincts ; tableau : select Stand (désactivé au Papierkorb ou sans droit) → standSetzen ; boutons Ansehen, Details, Dokument-Ansicht, puis si darfDateien : Wiederherstellen (Papierkorb) ou Prüfen, Bearbeiten, 🗑, « Wieder in Arbeit » (archiviert/geloescht), « Stand entfernen » (hatManuellenStand). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      801,
@@ -222,7 +222,7 @@
     [
      1,
      66,
-     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Regard « Zu klären » : porte() traduit refus/erreur en toast ; état laeuft/plan/planErledigt, b5An = interrupteur datencenter:plan_erledigt_bleibt ; clé datencenter:zeiger_zeile_1123 pour data-zeiger. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      67,
@@ -232,12 +232,12 @@
     [
      107,
      171,
-     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Rendu : avis de sources non lues, DatencenterZuordnen et DatencenterPlan si darfSchreiben ; file ① « Zuordnungen zu bestätigen » avec boutons « Vorschläge suchen », « Bestätigen », « Verwerfen », « Plan ansehen » (tous gardés darfSchreiben = darfDateien de la vue). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      172,
      230,
-     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "② Pflicht nicht gedeckt vor dem Einsatz (lecture de situationen.deckung, bouton Plan ansehen → planFuerFehlendeDeckung) ; ③ pièces du registre sans Zeiger avec « Ziel zuordnen » ; ④ DatencenterAuffaelligkeiten (veille). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,7 +337,7 @@
     [
      1,
      50,
-     "Lecture du report partagé (tuer.reportLesen) au montage, mode geteilt/lokal ; filtre les anomalies de la veille masquées par ausgeblendet. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Lecture du report partagé (tuer.reportLesen) au montage, mode geteilt/lokal ; filtre les anomalies de la veille masquées par ausgeblendet. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
@@ -347,7 +347,7 @@
     [
      80,
      121,
-     "Rendu : liste des Auffälligkeiten avec « Plan ansehen », « Ziel zuordnen » (zeiger_ohne_ziel/ohne_zeiger), « Zurückstellen » ; liste des reportées avec « Zurückholen » ; boutons gardés darfSchreiben. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Rendu : liste des Auffälligkeiten avec « Plan ansehen », « Ziel zuordnen » (zeiger_ohne_ziel/ohne_zeiger), « Zurückstellen » ; liste des reportées avec « Zurückholen » ; boutons gardés darfSchreiben. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -497,12 +497,12 @@
    ]
   },
   "src/modules/datencenter/nachweisPaketVorbereiten.js": {
-   "lignes": 135,
+   "lignes": 133,
    "tranches": [
     [
      1,
      65,
-     "erwartungenFuer filtre les attentes du Postfach LN par Kasten et période ; pur. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "erwartungenFuer filtre les attentes du Postfach LN par Kasten et période ; pur."
     ],
     [
      66,
@@ -511,8 +511,8 @@
     ],
     [
      99,
-     135,
-     "nachweisPaketVorbereiten : couverture, katalogAusHaus, constat dokumentkatalogRepository.katalogBeobachten l.124 (écriture state:dokumentkatalog), regelStand, nachweisPaketErstellen ; rend manifest/deckung/regeln. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     133,
+     "nachweisPaketVorbereiten : couverture, katalogAusHaus, constat dokumentkatalogRepository.katalogBeobachten l.124 (écriture state:dokumentkatalog), regelStand, nachweisPaketErstellen ; rend manifest/deckung/regeln."
     ]
    ]
   },
@@ -552,12 +552,12 @@
     [
      146,
      267,
-     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "personenDeckungsLage : sources manquantes → faelle null ; katalogAusHaus, leseDatencenter, deckungAusLesung par vacation à sa date ; agrège un cas par (personne, code) avec pflichtId, première vacation, frist la plus proche, blockierend OU ; pièces non contrôlées à part (pruefungOffen → ma_nicht_planbar) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      268,
      382,
-     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "pflichtVorEinsatzAusLage met les cas à la forme de la file (frist = première vacation, abgelaufenAm à part) ; pflichtVorEinsatzFuerSchale (un seul bâtisseur pour GfCockpit et la coque) ; radarAusLage compte les hommes bloqués aujourd'hui ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -667,12 +667,12 @@
     [
      1,
      69,
-     "useDatencenterLesung : requête [dokumentregister, dc-blicke] (liste + zeiger), jour de Berlin rafraîchi chaque minute, instant = midi local du jour de Berlin ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "useDatencenterLesung : requête [dokumentregister, dc-blicke] (liste + zeiger), jour de Berlin rafraîchi chaque minute, instant = midi local du jour de Berlin ; lecture seule."
     ],
     [
      70,
      103,
-     "lesung = leseDatencenter avec registre ; lage = personenDeckungsLage (chute → null + lageFehler nommé) ; refresh relit le registre ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "lesung = leseDatencenter avec registre ; lage = personenDeckungsLage (chute → null + lageFehler nommé) ; refresh relit le registre ; aucune écriture."
     ]
    ]
   },
@@ -777,7 +777,7 @@
     [
      1,
      128,
-     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Regard « Dossiers » : un <details> par objet avec compte, propositions, état de couverture (nicht gemessen / Pflicht offen / Prüfung offen / gedeckt), lacunes, lignes ⓘ Details ; rubriques « Ohne Zuordnung » et « Vom System erzeugt » ; lecture seule. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -787,7 +787,7 @@
     [
      1,
      103,
-     "Fiche d'une pièce : origine, validité, versions, « Wer nutzt es » (bouton Ziel zuordnen si onZuordnen), liens clos (bouton « Wieder öffnen » si onWiederOeffnen), exigences couvertes ; n'écrit rien, appelle les rappels de la vue. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Fiche d'une pièce : origine, validité, versions, « Wer nutzt es » (bouton Ziel zuordnen si onZuordnen), liens clos (bouton « Wieder öffnen » si onWiederOeffnen), exigences couvertes ; n'écrit rien, appelle les rappels de la vue. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1699,7 +1699,7 @@
     "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:46",
     "src/modules/datencenter/components/DatencenterNachweisPaket.jsx:51",
     "src/modules/datencenter/nachweisPaketVorbereiten.js:113",
-    "src/modules/datencenter/nachweisPaketVorbereiten.js:126",
+    "src/modules/datencenter/nachweisPaketVorbereiten.js:124",
     "src/modules/datencenter/katalogRepository.js:75",
     "src/modules/datencenter/katalogRepository.js:81"
    ],

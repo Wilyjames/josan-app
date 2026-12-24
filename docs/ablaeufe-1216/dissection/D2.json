@@ -26,7 +26,7 @@
   "n_gestes": 242,
   "n_ablaeufe": 111,
   "n_techniques": 49,
-  "n_lectures": 152,
+  "n_lectures": 153,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -26873,6 +26873,13 @@
     "src/modules/tagesbericht/zwillingSignalSchwelle.js:49"
    ],
    "raison": "netz_signal_schwellen_lesen : lecture",
+   "lot": "tagesbericht4"
+  },
+  {
+   "appels": [
+    "src/modules/tagesbericht/anlassName.js:40"
+   ],
+   "raison": "projekteRepository.liste : la liste des projets sous les droits du compte, pour nommer l'Anlass d'un Ablauf ; lecture, aucune écriture",
    "lot": "tagesbericht4"
   }
  ],

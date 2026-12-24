@@ -82,7 +82,7 @@ describe("VERNETZUNG V4 · ④ l'écran « Ketten »", () => {
     expect(ketteStufe(BANK["kette:a"], { a: { stufe: 3, quelle: "kette" }, b: { stufe: 3, quelle: "kette" } })).toBe(3);
     expect(ketteStufe(BANK["kette:a"], { a: { stufe: 3, quelle: "kette" }, b: { stufe: 2, quelle: "eigen" } })).toBe(null);
   });
-  it("Grund facultatif (24.12.2026, 162aedd3a30) ; chaîne et membre ; paie jamais ; refus nommé", async () => {
+  it("Grund libre (24.12, K7 : règle non demandée retirée), trop long refusé ; chaîne et membre ; paie jamais ; refus nommé", async () => {
     const P = { lesen: vi.fn(async () => ({ stufen: { a: { stufe: 3, quelle: "kette" }, b: { stufe: 3, quelle: "kette" } }, darf: true })),
       kette: vi.fn(async (a) => (a.p_stufe === 5 ? { fehler: true, code: "42501" } : { kette: a.p_kette })), ablauf: vi.fn(async (a) => ({ ablauf: a.p_ablauf })) };
     const el = createElement(KettenRegler, { porten: P, ketten: BANK });
@@ -91,7 +91,8 @@ describe("VERNETZUNG V4 · ④ l'écran « Ketten »", () => {
     expect(t).toContain("Antrag stellen"); expect(t).toContain("Monatsabschluss"); expect(t).toContain("mit Lohn"); expect(t).toContain("Stufe 3");
     const zahl = (x) => r.finde((k) => k.tag === "button" && k.props.className === "zrg-chip" && r.text(k) === x);
     expect(zahl("4").length).toBe(1);   // une seule chaîne réglable (kette:x n'a que de la paie)
-    expect(zahl("4")[0].props.disabled).toBe(false);   // sans Grund : permis, le journal dit « Ohne Grund »
+    expect(zahl("4")[0].props.disabled).toBe(false);
+    r.finde((k) => k.tag === "input")[0].props.onChange({ target: { value: "x".repeat(301) } }); r = zeichnen(el); expect(zahl("4")[0].props.disabled).toBe(true);
     r.finde((k) => k.tag === "input")[0].props.onChange({ target: { value: "Banc Grund" } }); r = zeichnen(el);
     await zahl("4")[0].props.onClick(); await ruhe(); r = zeichnen(el);
     expect(P.kette).toHaveBeenCalledWith({ p_kette: "kette:a", p_stufe: 4, p_grund: "Banc Grund" });

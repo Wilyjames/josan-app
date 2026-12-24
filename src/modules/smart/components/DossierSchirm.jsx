@@ -39,13 +39,13 @@ import { dimensionWort } from "../../../lib/smart/dimensionen.js";
 // 07.10.2026, vu au navigateur : l'origine montrait des clés de machine. Les mots
 // de la maison pour les sources, la couche et la provenance vivent dans un
 // seul fichier, que la Herkunft peut relire aussi.
-import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quellenWorte.js";
+import { melderWort, quelleWort, schichtWort } from "../../../lib/smart/quellenWorte.js";
 // Wortlaut 454 : le dossier qui DURE. Son état, ses décisions et ses gestes
 // viennent du registre (`lib/smart/dossierBestand.js`) ; la page ne décide
 // d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
 import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
   dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
-import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import VerbundenKnopf from "./VerbundenKnopf.jsx"; import { dossierSichtbar as dossierSichtbarA2 } from "../../../lib/smart/dossierBestand.js"; import { readFromKarte as readFromKarteA2 } from "../../../data/backendFlag.js";   /* AUDIT2-1113 A2-outils-08 : posé sur une ligne existante */   // PLAN SMART 12.11 · CH5
 
@@ -324,7 +324,7 @@ export default function DossierSchirm({
     );
   }
 
-  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier;   // AUDIT2-1113 A2-outils-08
+  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier; const herkunftOrt = ursprung.gelesen ? [...(ursprung.zustaendig ? [DROLE_LABEL[ursprung.zustaendig] || ursprung.zustaendig] : []), ...ursprung.quellen.map(quelleWort)] : [];   // AUDIT2-1113 A2-outils-08
   const stand = dossierStandLesen(dossier);
 
   return (
@@ -378,21 +378,12 @@ export default function DossierSchirm({
         ausserhalb={ursprung.gelesen ? null : <Ungelesen grund={ursprung.grund} />}>
         {ursprung.gelesen ? (
           <dl className="ds-paare">
-            <dt>{tt("Ebene")}</dt><dd>{ursprung.schicht ? tt(schichtWort(ursprung.schicht)) : "—"}</dd>
-            <dt>{tt("Herkunft")}</dt>
-            <dd>{ursprung.herkunft
-              ? herkunftTeile(ursprung.herkunft).map((h, i) => (
-                <span key={i} className="ds-herkunft-teil">{i ? " · " : ""}{tt(h.wort)}{h.zahl ? <> <span className="ds-zahl">{h.zahl}</span></> : null}{h.zusatz ? ` ${h.zusatz}` : ""}</span>
-              ))
-              : "—"}</dd>
-            <dt>{tt("Quellen")}</dt><dd>{ursprung.quellen.length ? ursprung.quellen.map((q) => tt(quelleWort(q))).join(" · ") : "—"}</dd>
-            <dt>{tt("Gelesen aus")}</dt><dd>{ursprung.gelesen_quelle ? tt(quelleWort(ursprung.gelesen_quelle)) : "—"}</dd>
-            {/* L'auteur et l'heure n'existent que si l'objet les portait :
-                aucune date n'est calculée à partir de rien. */}
-            <dt>{tt("Erfasst von")}</dt><dd>{ursprung.autor || tt("nicht angegeben")}</dd>
-            {/*  BUGS-947/S188-1 : l heure de la maison (Europe/Berlin), comme
-                 partout ailleurs sur cette page — et non l horodatage brut. */}
-            <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit ? berlinZeit(ursprung.zeit) : tt("nicht angegeben")}</dd>
+            {/* 23.12 : en mots de tous les jours, et rien de vide. La provenance d'une règle (« Konzept SMART, Lot J ») est l'affaire du code :
+                elle reste dans la file, plus à l'écran. L'heure n'existe que si l'objet la portait. */}
+            <dt>{tt("Gemeldet von")}</dt><dd>{ursprung.autor || tt(melderWort(ursprung.gelesen_quelle))}</dd>
+            {herkunftOrt.length ? <><dt>{tt(herkunftOrt.length > 2 ? "Quellen" : "Quelle")}</dt><dd>{herkunftOrt.map((w) => tt(w)).join(", ")}</dd></> : null}
+            {ursprung.schicht ? <><dt>{tt("Ebene")}</dt><dd>{tt(schichtWort(ursprung.schicht))}</dd></> : null}
+            {ursprung.zeit ? <><dt>{tt("Gemeldet am")}</dt><dd>{berlinZeit(ursprung.zeit)}</dd></> : null}
             {!!ursprung.grundText && (<><dt>{tt("Grund")}</dt><dd>{ursprung.grundText}</dd></>)}
           </dl>
         ) : null}

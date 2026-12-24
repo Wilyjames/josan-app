@@ -186,12 +186,12 @@
     [
      1,
      135,
-     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "Fuenf Fristketten (Schalter smart.vorschau_kette): erneuerung_nachweis (verwaltung), erneuerung_tuev (fuhrpark), erneuerung_fuehrerschein (fuhrpark), erneuerung_material (material), je zwei todoSpeichern-Aufgaben (erneuern kern + einsaetze_sichern einsatzleiter); ersatz_schichten (einsatzleiter suchen, verwaltung nachweis pruefen). Kette-ID = objektId klein, Pflicht ohne_objekt. ERNEUERUNG_AUFGABEN_KETTEN fuer repository.js. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      242,
-     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -306,7 +306,7 @@
     [
      151,
      303,
-     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "handelnde, darfBereichFuer (Matrix darfSchreiben/schreibRechteAktuell; ohne Profil laesst alles durch), spure Verlauf domaene kette, ketteId deterministisch (Schicht+abwesender bzw. Aufgaben-id), definitionVon mit mitLektionSchritten/mitSendePflicht/folgeDefinition, KETTEN_REFUS. lageLesen (nur abwesenheit): abwesenheit_belegt aus abwesenheitTor.liste (abgelehnt/storniert/geloescht ausgenommen), ersatz_planbar ueber darfEingeplantWerden, plan_basis_frisch, plan_geschrieben, kundenregel_geprueft nur durch Menschen, optional ersatz_plan_gesendet. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      304,
@@ -321,7 +321,7 @@
     [
      571,
      755,
-     "AUSFUEHRER-Tabelle (plan_ersetzen, bestaetigung_anfordern, informationen, dokumente_pruefen, unterkunft_fahrt zwei Aufgaben, alle Aufgabenketten, Lektion-Schritte, kundeninformation an teamleiter). liste/holen mit abgeleitetem Stand. vorschau mit eineHandLesen. vorbereiten: oeffnet Dossier ohne Effekt und ohne Ja (deterministische ID, Pflicht-Refus, F47-Platz-Uebernahme, ersatz_gesperrt nach Start, jaAnErsatz-Schalter setzt Freigaben bei Ersatzwechsel zurueck + Glocke), sSet state:ketten, Verlauf kette_eroeffnet/kette_kontext_geaendert. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "AUSFUEHRER-Tabelle (plan_ersetzen, bestaetigung_anfordern, informationen, dokumente_pruefen, unterkunft_fahrt zwei Aufgaben, alle Aufgabenketten, Lektion-Schritte, kundeninformation an teamleiter). liste/holen mit abgeleitetem Stand. vorschau mit eineHandLesen. vorbereiten: oeffnet Dossier ohne Effekt und ohne Ja (deterministische ID, Pflicht-Refus, F47-Platz-Uebernahme, ersatz_gesperrt nach Start, jaAnErsatz-Schalter setzt Freigaben bei Ersatzwechsel zurueck + Glocke), sSet state:ketten, Verlauf kette_eroeffnet/kette_kontext_geaendert. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      756,
@@ -341,7 +341,7 @@
     [
      1152,
      1313,
-     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "dossierStand Rest: beobachtet aus Todo-Status erledigt/geprueft je zugewiesenem Schritt, dossierAbschluss, ersatzSichtbarkeit. kettenRepository = seriellesRepository mit torWache(kette). Lektion-Schritte (lektion_beachten_ln/unterkunft/material) nur fuer baustellenende, Schalter ketten.ja_an_ersatz, Import funktion_folge (tagesbericht/ablaufKette.js). Schalter ketten:bestaetigung_nach_senden_1130 fuegt Vorbedingung ersatz_plan_gesendet (zelleBestaetigbar, state:wa) ein; ersatzZiel fuer Glocke. Import eineHandLesen/eineHandMessen am Ende. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -501,12 +501,12 @@
     [
      1,
      152,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,
      335,
-     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      336,

@@ -57,7 +57,7 @@
     [
      1,
      100,
-     "Pré-contrôle ArbZG d'une cellule du plan AVANT écriture : copie de la semaine (wocheMitZelle l.34), jugement arbzgSchreibPruefung sous josan.arbzg_tor + planung:arbzg_streng (l.63-69), exception par hatRecht(sonder.arbzg_ausnahme) l.72 et règle 4 jours GF l.75 ; arbzgAusnahmeOffen l.91 liste les exceptions à poser. Aucune écriture : la porte T37 écrit. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Pré-contrôle ArbZG d'une cellule du plan AVANT écriture : copie de la semaine (wocheMitZelle l.34), jugement arbzgSchreibPruefung sous josan.arbzg_tor + planung:arbzg_streng (l.63-69), exception par hatRecht(sonder.arbzg_ausnahme) l.72 et règle 4 jours GF l.75 ; arbzgAusnahmeOffen l.91 liste les exceptions à poser. Aucune écriture : la porte T37 écrit."
     ]
    ]
   },
@@ -87,17 +87,17 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
      455,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4d6db71ea1a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      456,
      734,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      735,
@@ -122,7 +122,7 @@
     [
      1,
      116,
-     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Panneau « Aufträge » : liste les ordres de l'appareil avec niveau (STUFE_WORT l.28) et état, relance « wartet seit gestern » (l.63), boutons « Ja, ausführen » / « Verwerfen » seulement si brauchtJa && OFFEN (l.77, l.96-103) ; n'écrit rien, rend onAnnehmen/onVerwerfen à l'hôte. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,7 +132,7 @@
     [
      1,
      150,
-     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -182,7 +182,7 @@
     [
      1,
      106,
-     "Client RPC des ordres permanents serveur : standardRpc supabase.rpc l.33 ; setzen → smart_dauerauftrag_setzen l.55, uebernehmen (boucle l.58), antworten → smart_vorbereitung_antworten l.74 ; vorbereitungsGesten ja/nein/sichern l.90-95 ; mitEinerHand l.101 pose le niveau « Vom Server vorbereitet » (dauerauftragHand) mais le champ darf n'est lu nulle part. Préparation serveur par pg_cron */15 (migration 20261112420400 l.329). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Client RPC des ordres permanents serveur : standardRpc supabase.rpc l.33 ; setzen → smart_dauerauftrag_setzen l.55, uebernehmen (boucle l.58), antworten → smart_vorbereitung_antworten l.74 ; vorbereitungsGesten ja/nein/sichern l.90-95 ; mitEinerHand l.101 pose le niveau « Vom Server vorbereitet » (dauerauftragHand) mais le champ darf n'est lu nulle part. Préparation serveur par pg_cron */15 (migration 20261112420400 l.329). · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -202,7 +202,7 @@
     [
      1,
      67,
-     "Règles pures du fil : phrase lue par le moteur (lesartSatz l.19), correction sans casse (stelleOhneCase l.26, korrigierteFrage l.37), Rückmeldung seulement sous une vraie réponse (l.48), traduction du résultat d'un relais en ligne ergebnis (relaisErgebnis l.60). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Règles pures du fil : phrase lue par le moteur (lesartSatz l.19), correction sans casse (stelleOhneCase l.26, korrigierteFrage l.37), Rückmeldung seulement sous une vraie réponse (l.48), traduction du résultat d'un relais en ligne ergebnis (relaisErgebnis l.60). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -222,12 +222,12 @@
     [
      1,
      152,
-     "Sous josan.handeln (handelnAn l.63) : handelnBefehl l.95 transforme un ordre (plan-schreiben, erinnern, nachricht-senden, urlaub/krank/material) en brouillon « wartet auf Ja » avec contrôles : ArbZG via porte arbzgVorschau (l.109-116), planVorab (l.117), Zwilling (l.118-122), destinataire via empfaengerFuer (l.130-133), étape ketteStarten ajoutée si la phrase parle d'absence (l.134-139) ; un contrôle « verweigert » bloque le oui (l.150). Aucune écriture de la maison. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.handeln (handelnAn l.63) : handelnBefehl l.95 transforme un ordre (plan-schreiben, erinnern, nachricht-senden, urlaub/krank/material) en brouillon « wartet auf Ja » avec contrôles : ArbZG via porte arbzgVorschau (l.109-116), planVorab (l.117), Zwilling (l.118-122), destinataire via empfaengerFuer (l.130-133), étape ketteStarten ajoutée si la phrase parle d'absence (l.134-139) ; un contrôle « verweigert » bloque le oui (l.150). Aucune écriture de la maison. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,
      297,
-     "zwillingPruefung l.156, ketteVorschlag l.169 (mots d'absence l.61), wartendeEntwuerfe l.183 (lecture du livre des ordres pour la Lage). ÉCRITURES sur le livre des ordres de l'appareil/compte : entwurfMerken → auftragMerken l.197, entwurfSchliessen → auftragSetzen l.203, entwurfNachLauf → auftragSetzen GESCHEITERT l.281. Formulaires Antrag urlaub/krank/sonstige (ANTRAG_FORM l.234) ouverts par la porte antragVorbereiten ; clés josan.antrag_arten l.222 et josan:nachricht_vorab_1121 l.295. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "zwillingPruefung l.156, ketteVorschlag l.169 (mots d'absence l.61), wartendeEntwuerfe l.183 (lecture du livre des ordres pour la Lage). ÉCRITURES sur le livre des ordres de l'appareil/compte : entwurfMerken → auftragMerken l.197, entwurfSchliessen → auftragSetzen l.203, entwurfNachLauf → auftragSetzen GESCHEITERT l.281. Formulaires Antrag urlaub/krank/sonstige (ANTRAG_FORM l.234) ouverts par la porte antragVorbereiten ; clés josan.antrag_arten l.222 et josan:nachricht_vorab_1121 l.295. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -407,7 +407,7 @@
     [
      1,
      131,
-     "Sous josan:voll_handeln_1213 : portes ajoutées au livre des ordres (mitVollTueren l.68) — szenarioSpeichern → p.speichern (zwilling_szenario_speichern, l.74), szenarioVerwerfen → p.verwerfen (l.82), jaMessen → RPC zwilling_josan_ja_messen (echtesRpc l.40, appel l.62) qui ÉCRIT la mesure d'autonomie ; GEMESSEN Map en mémoire (delete l.61 = Map.delete) ; szenarioBefehl (l.91, modus entwurf pour chefin/master l.95), gesteVoll (l.113), szenarioNachrechnen lecture vorschau (l.118). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Sous josan:voll_handeln_1213 : portes ajoutées au livre des ordres (mitVollTueren l.68) — szenarioSpeichern → p.speichern (zwilling_szenario_speichern, l.74), szenarioVerwerfen → p.verwerfen (l.82), jaMessen → RPC zwilling_josan_ja_messen (echtesRpc l.40, appel l.62) qui ÉCRIT la mesure d'autonomie ; GEMESSEN Map en mémoire (delete l.61 = Map.delete) ; szenarioBefehl (l.91, modus entwurf pour chefin/master l.95), gesteVoll (l.113), szenarioNachrechnen lecture vorschau (l.118). · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -467,7 +467,7 @@
     [
      1,
      91,
-     "Chargeurs de LECTURE (groupe ressourcen) gardés par la vue (darf l.15) : fuhrpark.uebersicht sans coûts (l.34-40), kraftstoff.leitstand sans konten ni lohnabzuege (l.44-45), unterkunft.liste (l.49), fahrgemeinschaften.liste (l.55), material.uebersicht (l.60), verwaltung.uebersicht sans pièces medizinisch (l.66-76), compte postfach (l.81), dateien.statusList (l.86). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "Chargeurs de LECTURE (groupe ressourcen) gardés par la vue (darf l.15) : fuhrpark.uebersicht sans coûts (l.34-40), kraftstoff.leitstand sans konten ni lohnabzuege (l.44-45), unterkunft.liste (l.49), fahrgemeinschaften.liste (l.55), material.uebersicht (l.60), verwaltung.uebersicht sans pièces medizinisch (l.66-76), compte postfach (l.81), dateien.statusList (l.86). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -492,12 +492,12 @@
    ]
   },
   "src/modules/assistent/woher.js": {
-   "lignes": 123,
+   "lignes": 132,
    "tranches": [
     [
      1,
-     123,
-     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture."
+     132,
+     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -647,17 +647,17 @@
    ]
   },
   "src/modules/rechte/RechteMatrix.jsx": {
-   "lignes": 165,
+   "lignes": 167,
    "tranches": [
     [
      1,
      134,
-     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
-     165,
-     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre."
+     167,
+     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

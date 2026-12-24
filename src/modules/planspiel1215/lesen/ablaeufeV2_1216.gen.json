@@ -35627,7 +35627,7 @@
      "gesteId": "verwaltung.dokumentAblaufMelden",
      "geste": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3068",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3066",
-     "rechtZeile": "src/modules/verwaltung/ablaufBestand.js:111",
+     "rechtZeile": "src/modules/verwaltung/ablaufBestand.js:110",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -45455,7 +45455,7 @@
     }
    ],
    "weiterOffen": [
-    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:134)",
+    "kraftstoff : décision de la Tankanfrage (vue fuel, src/modules/audit/nachfassen.js:130)",
     "antraege : décision de l'Urlaubsantrag (vue antr)"
    ]
   },

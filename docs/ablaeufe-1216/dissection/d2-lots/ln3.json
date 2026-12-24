@@ -217,17 +217,17 @@
     [
      1,
      170,
-     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "R34 · R1 : un clic = la Zuordnung ET le plan, attendus. rechnungImPlanSetzen relit la semaine du magasin (planungRepository.readWeek l.27, lecture), pose rechnr et RE, écrit par writeWeekZusammengefuehrt (l.34) et vérifie le retour. rechnungZuordnenMitPlan : lit l'état d'avant (list l.47), appelle rechnungRepository.bestaetigen (l.48) puis le plan ; si le plan refuse, retour automatique à l'état d'avant (aufheben l.54, ablehnen l.55 si c'était un refus, sinon zuruecksetzen sous ln:rechnung_rueckweg) et l'erreur remonte. schonZugeordnetAuf dit avant le geste les autres chantiers qui portent déjà la facture. Appelé par hooks.js:1120, 1141, 1191 (RechnungAbgleich, profil lnb). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 120,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     120,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -247,7 +247,7 @@
     [
      1,
      235,
-     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "Sidecar d'audit state:rechnungzuordnung. meldeZuordnung (S16) : cloche info rechnung_zugeordnet à dispo:chefin et dispo:projektmanager, id déterministe (l.66). Décision du propriétaire 28.10 « erlauben, aber verfolgen » : geschlosseneMonate interroge abschlussRepository.istGeschlossen (l.114, lecture du verrou de paie, sans le modifier) et note « nach Abschluss » au Verlauf. bestaetigen : idempotence avant le verrou (n°465), R9 (lnRepository.list l.213 lecture), écrit le rec (sSet l.223) + logEreignis rechnung_zugeordnet/manuell (l.224) puis la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      236,
@@ -442,7 +442,7 @@
     [
      1,
      31,
-     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8b8e70ba365) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,7 +452,7 @@
     [
      1,
      69,
-     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis 4574e038e2e) ; le contenu du changement n'est pas relu ici."
+     "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

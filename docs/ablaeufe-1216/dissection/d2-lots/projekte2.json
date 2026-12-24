@@ -247,7 +247,7 @@
     [
      1,
      150,
-     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Relu en entier le 23.12 : plan non lu → heures et consommation « – » avec « Wochenplan nicht gelesen », jamais 0 ; prix ou budget absent → Standardwert nommé."
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 23.12 : planFehlt (planWochenFehlen), les heures disent « nicht gelesen » quand une semaine du plan n'est pas lue ; lecture seule."
     ]
    ]
   },
@@ -422,7 +422,7 @@
     [
      1,
      102,
-     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu 23.12 : après l'enregistrement, pontEnde annonce la fin de « Projekt aufsetzen » (l'id du projet seulement ; clé éteinte : rien)."
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu en entier le 24.12 : après l'écriture acceptée, pontEnde dit la fin de « Projekt aufsetzen » avec l'id du projet seulement (clé éteinte : rien)."
     ]
    ]
   }

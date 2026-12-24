@@ -768,7 +768,7 @@
     {
       "id": "ma-profil.passwortAendern",
       "titre_de": "Passwort ändern",
-      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:350", "src/modules/ma-profil/ProfilOhneAkte.jsx:11", "src/modules/ma-profil/StartOhneAkte.jsx:13"],
+      "appels": ["src/modules/ma-profil/ProfilMaquette.jsx:350", "src/modules/ma-profil/ProfilOhneAkte.jsx:11"],
       "ecrit": [{"art": "auth", "cible": "supabase.auth.updateUser (password)"}],
       "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:737",
       "bouton": "Passwort speichern",

@@ -1,7 +1,7 @@
 // ZWILLING NEU — LA LISTE NE BOUGE PAS SOUS LE DOIGT (réception C4-ABNAHME-3, 23.12.2026).
 // Une carte déjà montrée garde sa place, avec son contenu d'aujourd'hui ; réglée, elle part. Ce qui arrive ensuite prend les places libres dessous ;
 // quand il n'y en a plus, il est seulement compté (`neue`), et la personne le demande (« 3 neue anzeigen »). `eintraege` et les nombres ne changent pas.
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { VORN } from "./liste.js";
 
 /** Pendant le premier calcul, trois cartes au plus de ce que la personne ne porte pas ; les autres places restent pour ce que le calcul apporte. */

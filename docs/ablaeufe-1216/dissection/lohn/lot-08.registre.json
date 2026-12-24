@@ -1,5 +1,15 @@
 {
  "fichiers": {
+  "src/modules/lohn/lohnAutoZiele.css": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Nur CSS der Lohn-Schirme (Klickflächen), keine Logik."
+    ]
+   ]
+  },
   "src/lib/lohnRecht1223.js": {
    "lignes": 6,
    "tranches": [

@@ -7,7 +7,7 @@
     [
      1,
      42,
-     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "AV-08 : WeakMap ORIGINAL qui relie un type masqué à son original ; entmaskiert(typ) rend le vrai nom avant écriture si la clé verwaltung:medizin_name_bewahren est « an » (l.19-22, lecteur schalterAn). Logique pure, aucune écriture ; consommé par le chemin dokumentTypSpeichern. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -17,7 +17,7 @@
     [
      1,
      63,
-     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "liestGesundheit(drole) = hatRecht('personal.gesundheit_lesen', repli master/chefin/verwaltung l.42) ; typenMaskiert remplace le nom des types médicaux ou de catégorie inconnue par « Pflichtuntersuchung » et garde l'original (merkeOriginal) ; cache WeakMap. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
@@ -32,17 +32,17 @@
     [
      1,
      125,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      126,
-     275,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     256,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     276,
+     257,
      354,
-     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -182,7 +182,7 @@
     [
      1,
      65,
-     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Hotfix 10.11 : Bahnarzt et Psycho (Pflicht reconnus par le nom) ne ferment pas Helfer 200, BAE 250, SAS 300 ; pflichtRestFunktionen rend les fonctions encore fermées. Module-feuille, pure logique, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -242,7 +242,7 @@
     [
      71,
      151,
-     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,7 +262,7 @@
     [
      157,
      190,
-     "psaArtikelAusgabeBuchenKv : corps de verwaltungRepository.psaArtikelAusgabeBuchen ; lit state:verwaltung, applique la règle, sSet(state:verwaltung,{psaArtikel}) l.181, Verlauf psa_bestand_ausgabe(_storniert) l.183, invalide la requête. Refuse si la clé est AUS. Commentaire l.160 cite sSeriell (pas une écriture). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "psaArtikelAusgabeBuchenKv : corps de verwaltungRepository.psaArtikelAusgabeBuchen ; lit state:verwaltung, applique la règle, sSet(state:verwaltung,{psaArtikel}) l.181, Verlauf psa_bestand_ausgabe(_storniert) l.183, invalide la requête. Refuse si la clé est AUS. Commentaire l.160 cite sSeriell (pas une écriture)."
     ]
    ]
   },
@@ -277,12 +277,12 @@
    ]
   },
   "src/modules/verwaltung/radarSchale.js": {
-   "lignes": 34,
+   "lignes": 32,
    "tranches": [
     [
      1,
-     34,
-     "radarQuellenFuerSchale : calcule pour la coque maNichtPlanbar (nichtPlanbar) et nachweisLaeuftAb (ablaufVorschau/vorschauQuelle) seulement si la Verwaltung et les Nachweise sont lus ; sinon clé absente (« nicht gemessen »). Calcul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     32,
+     "radarQuellenFuerSchale : calcule pour la coque maNichtPlanbar (nichtPlanbar) et nachweisLaeuftAb (ablaufVorschau/vorschauQuelle) seulement si la Verwaltung et les Nachweise sont lus ; sinon clé absente (« nicht gemessen »). Calcul, aucune écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -597,7 +597,7 @@
     [
      58,
      92,
-     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -632,12 +632,12 @@
    ]
   },
   "src/modules/verwaltung/zugaengeLesen.js": {
-   "lignes": 25,
+   "lignes": 19,
    "tranches": [
     [
      1,
-     25,
-     "darfZugaengeLesen : la liste des accès (admin-accounts list) lisible avec ansicht.diagnose (repli master). Droit de lecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     19,
+     "darfZugaengeLesen : la liste des accès (admin-accounts list) lisible avec ansicht.diagnose (repli master). Droit de lecture, aucune écriture."
     ]
    ]
   },
@@ -657,7 +657,7 @@
     [
      1,
      229,
-     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "En-tête (state:verwaltung, backend kv/tables) ; imports ; spure (Verlauf best-effort) ; melde l.55-59 (envoi de cloche best-effort, rend {ok,grund}) ; cascade du départ : nachweiseArchivieren (sSeriell + sSet state:qualis l.85/91, deletedAt+archiviertGrund), freigabenEntfallen (sSet state:verwaltung.urlaubFreigaben offen → entfallen l.127, garde H3), antraegeArchivieren (sSeriell + sSet state:antraege l.161/171). l.148 = commentaire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      230,
@@ -667,7 +667,7 @@
     [
      480,
      699,
-     "akteLesen/zusammenfuehren/ohneSensibles (n°403 : fichier, nom, note dans state:personalakte) ; kv.uebersicht (lecture) ; personalakteTrennen (montage : sSet personalakte l.553 + state:verwaltung l.555, Verlauf personalakte_getrennt, gardes H3) ; dokumentTypSpeichern (h3, zelleAufStand, entmaskiert AV-08, normCodes, sSet l.622, Verlauf dokumenttyp_angelegt/pflicht/warnstufen l.639) ; dokumentTypPflichtUmschalten (cible explicite, l.670) ; début de dokumentTypLoeschen (motif, refuse si des pièces vivantes, corbeille l.698). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "akteLesen/zusammenfuehren/ohneSensibles (n°403 : fichier, nom, note dans state:personalakte) ; kv.uebersicht (lecture) ; personalakteTrennen (montage : sSet personalakte l.553 + state:verwaltung l.555, Verlauf personalakte_getrennt, gardes H3) ; dokumentTypSpeichern (h3, zelleAufStand, entmaskiert AV-08, normCodes, sSet l.622, Verlauf dokumenttyp_angelegt/pflicht/warnstufen l.639) ; dokumentTypPflichtUmschalten (cible explicite, l.670) ; début de dokumentTypLoeschen (motif, refuse si des pièces vivantes, corbeille l.698)."
     ],
     [
      700,
@@ -682,7 +682,7 @@
     [
      1140,
      1319,
-     "mitarbeiterEntfernt suite : branches freigaben, antraege, sonstigeAntraegeRepository.mitarbeiterEntfernt l.1151, fuhrpark l.1174, fahrgemeinschaft(en) l.1207/1211, unterkunft l.1219, material l.1227, notifications l.1254 — chacune best-effort, marquée au journal de cascade ; Verlauf mitarbeiter_entfernt l.1263. dokumentPruefen : statut + motif, h3, double verdict ignoré, sSet personalakte l.1297 et verwaltung l.1298, cloche ma: dok-pruefung l.1307, retraits sous clés l.1311, Verlauf l.1312, freigabeMeldungen (EL et Lohn) l.1315."
+     "mitarbeiterEntfernt suite : branches freigaben, antraege, sonstigeAntraegeRepository.mitarbeiterEntfernt l.1151, fuhrpark l.1174, fahrgemeinschaft(en) l.1207/1211, unterkunft l.1219, material l.1227, notifications l.1254 — chacune best-effort, marquée au journal de cascade ; Verlauf mitarbeiter_entfernt l.1263. dokumentPruefen : statut + motif, h3, double verdict ignoré, sSet personalakte l.1297 et verwaltung l.1298, cloche ma: dok-pruefung l.1307, retraits sous clés l.1311, Verlauf l.1312, freigabeMeldungen (EL et Lohn) l.1315. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1320,
@@ -712,7 +712,7 @@
     [
      2569,
      2868,
-     "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "dokumentAblaufMelden : liste des échéances (laeuftAbListe), drossel par jour/Datenstand, lecture du Bestand des cloches, retrait des avis périmés par paquets de 50 l.2644 (seulement sur lecture sûre), cloches dispo:verwaltung et ma:<id> (Bestandsschutz maAblaufFaellig) envoyées en lot par melde l.2708 ; n'écrit pas state:verwaltung ; schonDa.delete l.2651 = Set en mémoire. einsatzFreigaben (lecture). urlaubStornieren : motif, mois clos (ou abwesenheitMonatsWache avec correction), branche orpheline (Freigabe hinfällig l.2774, cloche ma: l.2780), chemin normal : plan de storno, jours rendus par année, Freigabe hinfällig, sSet l.2840, cloche ma: urlaub-storno l.2853, Verlauf urlaub_storniert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 26aece06856) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2869,
@@ -4842,10 +4842,10 @@
   {
    "appels": [
     "src/modules/verwaltung/medizinUrteil.js:118",
-    "src/modules/verwaltung/medizinUrteil.js:199",
-    "src/modules/verwaltung/medizinUrteil.js:201",
-    "src/modules/verwaltung/medizinUrteil.js:205",
-    "src/modules/verwaltung/medizinUrteil.js:212"
+    "src/modules/verwaltung/medizinUrteil.js:194",
+    "src/modules/verwaltung/medizinUrteil.js:208",
+    "src/modules/verwaltung/medizinUrteil.js:216",
+    "src/modules/verwaltung/medizinUrteil.js:221"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },

@@ -1,6 +1,7 @@
 // PLANSPIEL-FASSUNG, DIRECT · K5 — « Wer ist dran? », PUR. Ein Vorgang liegt immer bei genau EINEM Profil (oder bei seiner Vertretung).
 // Eingabe: die laufenden Abläufe und Aufgaben, wie die App sie liest. Nicht gelesen heißt null, nie eine leere Liste und nie ein altes Profil.
 import { ergebnisseVon } from '../../planspiel1215/host/plan1222/ville-passation/dossiers.js'
+import { anlassKlar } from '../../tagesbericht/anlassName.js'
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? '').trim(), ms = (x) => { const t = Date.parse(s(x)); return Number.isFinite(t) ? t : null }
 const ZU = new Set(['erledigt', 'geprueft', 'storniert', 'verworfen'])
 const iso = (t) => (t == null ? null : new Date(t).toISOString())
@@ -25,7 +26,7 @@ export function hand(rolle, vertretung) {
 const verlauf = (a) => L(a && a.statusVerlauf).map((v) => ({ t: ms(v.ts), nach: s(v.nach), rolle: s(v.rolle) || null, wer: s(v.wer) || null })).filter((v) => v.t != null).sort((x, y) => x.t - y.t)
 
 /** Ein laufender Ablauf: der Schritt, der jetzt dran ist, und jede Übergabe von Profil zu Profil, die wirklich eingetragen ist. */
-export function vorgangAusAblauf(e, { heute, vertretung }) {
+export function vorgangAusAblauf(e, { heute, vertretung, namen = null }) {
   const k = e && e.kette; if (!k || k.abgebrochen) return null
   const E = ergebnisseVon(e, heute); if (!E.length) return null
   const offen = E.filter((x) => x.stand !== 'erledigt'), jetzt = offen.filter((x) => x.stand === 'offen' || x.stand === 'hakt'); if (!offen.length) return null
@@ -33,7 +34,7 @@ export function vorgangAusAblauf(e, { heute, vertretung }) {
   // die Hand geht weiter, wenn ein Schritt erledigt ist und der nächste einem anderen Profil gehört
   E.forEach((x, n) => { const y = E[n + 1], t = x.stand === 'erledigt' ? ms(x.aufgabe && x.aufgabe.erledigtAm) : null; if (!y || t == null || !x.profil || !y.profil || x.profil === y.profil) return; const l = verlauf(x.aufgabe).pop(); wechsel.push({ t: iso(t), von: x.profil, nach: y.profil, was: x.titel, wer: (l && l.wer) || null }) })
   const seit = ms(vor && vor.aufgabe && vor.aufgabe.erledigtAm) ?? ms(a.createdAt) ?? ms(k.eroeffnetAm)
-  return { id: s(k.id), art: 'ablauf', name: s(k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.name) || 'Ablauf', anlass: s(k.kontext && k.kontext.anlass) || null,
+  return { id: s(k.id), art: 'ablauf', name: s(k.kontext && k.kontext.folge && k.kontext.folge.modell && k.kontext.folge.modell.name) || 'Ablauf', anlass: anlassKlar(k.kontext && k.kontext.anlass, namen) || s(k.kontext && k.kontext.anlass) || null,
     titel: j.profil === 'lohn' ? 'Lohn, bleibt außen' : j.titel, schritt: j.nr, von: new Set(E.map((x) => x.nr)).size, stand: j.stand === 'hakt' ? 'blockiert' : j.stand, status: j.status, grund: j.grund || null, frist: j.frist || null, seit: iso(seit),
     ...h, daneben: [...new Set(jetzt.slice(1).map((x) => x.profil).filter((p) => p && p !== j.profil))], vorher: vor && vor.stand === 'erledigt' && vor.profil !== j.profil ? vor.profil : null, wechsel }
 }
@@ -46,8 +47,8 @@ export function vorgangAusAufgabe(a, { vertretung }) {
 }
 
 /** Alles, was gerade bei jemandem liegt. `ketten` oder `aufgaben` null: nicht gelesen, und so gesagt. */
-export function dranBauen({ ketten = null, aufgaben = null, regler = null, meinZwilling = null, profil = null, heute, gelesen = null }) {
-  const vertretung = vertretungHeute({ regler, meinZwilling, profil }), o = { heute, vertretung }, nicht = []
+export function dranBauen({ ketten = null, aufgaben = null, regler = null, meinZwilling = null, profil = null, heute, gelesen = null, namen = null }) {
+  const vertretung = vertretungHeute({ regler, meinZwilling, profil }), o = { heute, vertretung, namen }, nicht = []
   if (!Array.isArray(ketten)) nicht.push('Laufende Abläufe'); if (!Array.isArray(aufgaben)) nicht.push('Aufgaben'); if (!vertretung) nicht.push('Vertretung')
   const v = [...L(ketten).map((e) => vorgangAusAblauf(e, o)), ...L(aufgaben).map((a) => vorgangAusAufgabe(a, o))].filter(Boolean).sort((a, b) => a.id.localeCompare(b.id))
   const je = Array.isArray(ketten) && Array.isArray(aufgaben) ? {} : null

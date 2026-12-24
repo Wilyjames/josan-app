@@ -534,7 +534,7 @@
     "verwaltung.dokumentErneuern"
    ],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/ablaufBestand.js:111 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
+   "droit": "src/modules/verwaltung/ablaufBestand.js:110 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
    "peutAussi": [
     "master",
     "chefin",
@@ -13293,7 +13293,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Derrière koordination:befund_wiederkehr (AUS). Appelée depuis le 23.12 par wiederkehrMelden1223.js (koordination:wiederkehr_melden_1223, AUS) ; depuis le 24.12 une seule Aufgabe groupée, que la porte ferme elle-même, signée « Automatisch » (sammelGesehen).",
+   "doutes": "Derrière l'interrupteur koordination:befund_wiederkehr (AUS) ; ko.faktenGesehen n'a aucun appelant dans src. Le profil de l'appelant est déduit (digest GF).",
    "teil": "koordination"
   },
   {
@@ -16540,8 +16540,7 @@
    "titre_de": "Passwort ändern",
    "appels": [
     "src/modules/ma-profil/ProfilMaquette.jsx:350",
-    "src/modules/ma-profil/ProfilOhneAkte.jsx:11",
-    "src/modules/ma-profil/StartOhneAkte.jsx:13"
+    "src/modules/ma-profil/ProfilOhneAkte.jsx:11"
    ],
    "ecrit": [
     {

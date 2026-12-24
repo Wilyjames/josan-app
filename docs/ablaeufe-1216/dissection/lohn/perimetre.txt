@@ -299,3 +299,4 @@ src/modules/lohn/tagBezahlt1224.js
 src/modules/lohn/vertragAbDatum.js
 src/modules/lohn/vertragAbFrage.js
 src/modules/lohn/zeilenLauf1223.js
+src/modules/lohn/lohnAutoZiele.css

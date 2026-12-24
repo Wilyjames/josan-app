@@ -1,3 +1,4 @@
+src/modules/lohn/lohnAutoZiele.css
 src/lib/lohnRecht1223.js
 src/modules/lohn/ausgetretenePersonal.js
 src/modules/lohn/betragLive.jsx

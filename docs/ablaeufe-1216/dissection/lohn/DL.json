@@ -302,7 +302,8 @@
   "src/modules/lohn/tagBezahlt1224.js",
   "src/modules/lohn/vertragAbDatum.js",
   "src/modules/lohn/vertragAbFrage.js",
-  "src/modules/lohn/zeilenLauf1223.js"
+  "src/modules/lohn/zeilenLauf1223.js",
+  "src/modules/lohn/lohnAutoZiele.css"
  ],
  "stufen": [
   {
@@ -337,8 +338,8 @@
    7,
    8
   ],
-  "fichiers": 301,
-  "lignes": 55605
+  "fichiers": 302,
+  "lignes": 55626
  },
  "gestes": [
   {
@@ -7508,7 +7509,7 @@
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
      "stufen": {
-      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:86).",
+      "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
       "3": "Heute: Klick „Übernehmen“/„Speichern“ in der Zeile.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
