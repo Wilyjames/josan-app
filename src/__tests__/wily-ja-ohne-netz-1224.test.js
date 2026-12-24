@@ -49,3 +49,7 @@ it("Schalter aus, Foto nötig oder nicht ablegbar: das Nein von gestern", async 
   expect(kannWarten(auftrag("maTankbeleg"))).toBe(false); expect(kannWarten(auftrag("planSchreiben"))).toBe(false); expect(kannWarten(null)).toBe(false);
   expect(await behalten(auftrag("maTankbeleg"))).toBe(null); S.an = false; expect(await behalten()).toBe(null); expect(await jaWarten.wartende()).toEqual([]);
 });
+it("vor Ort ohne Netz: die Uhrzeit des Ja reist mit, auch wenn es später rausgeht", async () => {
+  const vor = Date.now(); await behalten(auftrag("maPraesenz", { st: "vorort" })); const [x] = await jaWarten.wartende(), am = Date.parse(x.auftrag.schritte[0].args.am);
+  expect(am).toBeGreaterThanOrEqual(vor); expect(am).toBeLessThanOrEqual(Date.now()); expect(x.auftrag.schritte[1].args && x.auftrag.schritte[1].args.am).toBeFalsy();
+});
