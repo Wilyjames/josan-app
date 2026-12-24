@@ -21,6 +21,7 @@ import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
 import { folgenSicht, kostenSatz, std } from "../sicht.js";
 import { mitPersonId, mitSchichtId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
 import FolgenTor from "../FolgenTor.jsx";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -256,5 +257,52 @@ describe("T2 · lot 4 · Schicht absagen (Wochenplan)", () => {
     folgenVorGesteSetzen(true);
     expect(el()).toContain('data-geste="folgen-fragen"');
     expect(el()).not.toContain("zwilling.folgen\"");
+  });
+});
+
+describe("T2 · lot 5 · la chaîne « Genehmigen und Ersatz übernehmen » (kette.js)", () => {
+  const zeit = () => { let t = 0; return { uhr: () => t, warten: async (ms) => { t += ms; } }; };
+  it("le geste arrive dans l'app : la suite s'ouvre, une fois, et son retour est rendu", async () => {
+    let n = 0, auf = 0;
+    const k = await nachGeste({ istDa: () => ++n >= 3, dann: async () => { auf += 1; return true; }, ...zeit() });
+    expect([k, n, auf]).toEqual([{ art: "offen", wert: true }, 3, 1]);
+  });
+  it("le geste n'arrive pas (refusé dans sa boîte) : rien ne s'ouvre après le délai ; écran quitté : rien non plus", async () => {
+    let auf = 0; const dann = async () => { auf += 1; };
+    expect(await nachGeste({ istDa: () => false, dann, bis: 2000, ...zeit() })).toEqual({ art: "nicht", grund: "zeit" });
+    expect(await nachGeste({ istDa: () => true, dann, bleibt: () => false, ...zeit() })).toEqual({ art: "nicht", grund: "weg" });
+    expect(await nachGeste({ istDa: () => { throw new Error("pas lu"); }, dann, bis: 800, ...zeit() })).toEqual({ art: "nicht", grund: "zeit" });
+    expect(auf).toBe(0);
+  });
+  it("une seule chaîne à la fois : la nouvelle arrête l'ancienne", async () => {
+    let auf = 0; const z = zeit();
+    const alt = nachGeste({ istDa: () => false, dann: async () => { auf += 1; }, ...z });
+    const neu = nachGeste({ istDa: () => true, dann: async () => "b", ...z });
+    expect(await alt).toEqual({ art: "nicht", grund: "neu" });
+    expect(await neu).toEqual({ art: "offen", wert: "b" });
+    _ketteHalt(); expect(auf).toBe(0);
+  });
+  it("« accordée » se lit dans l'état de l'app ; le bouton du geste est celui de la même rangée, jamais un bouton éteint", () => {
+    const stand = { antraege: [{ id: "a1", status: "in_pruefung" }, { id: 7, status: "genehmigt" }] };
+    expect([antragGenehmigt(stand, "a1"), antragGenehmigt(stand, "7"), antragGenehmigt(null, "a1"), antragGenehmigt(stand, null)]).toEqual([false, true, false, false]);
+    const knopf = (disabled) => ({ closest: (s) => (s === ".antrag-btns" ? { querySelector: (q) => (q === "button.ok" ? { disabled } : null) } : null) });
+    expect(gesteKnopf(knopf(false))).toEqual({ disabled: false });
+    expect([gesteKnopf(knopf(true)), gesteKnopf(null), gesteKnopf({ closest: () => null })]).toEqual([null, null, null]);
+  });
+  it("la feuille ne redemande pas l'absence que la chaîne vient d'inscrire ; le reste du message est intact", () => {
+    const r = spiel("p3", MI, MI), plan = besterPlanSicht(r, { name: namenAus(voll()), fahrzeug: fahrzeugeAus(voll()) }), g = gesteAus(r, plan, { ruf: "t" });
+    expect(g.offen.some((x) => /^Zuerst die Abwesenheit/.test(x.text))).toBe(true);
+    const k = ohneAbwesenheitSchritt(g);
+    expect(k.offen.some((x) => /^Zuerst die Abwesenheit/.test(x.text))).toBe(false);
+    expect(k.offen.length).toBe(g.offen.length - 1);
+    expect({ ...k, offen: null }).toEqual({ ...g, offen: null });
+    expect(wahlLesen(k).ok).toBe(true);
+    expect(ohneAbwesenheitSchritt(null)).toBeNull();
+  });
+  it("à l'écran : le bouton dit ce qu'il fait", () => {
+    const r = spiel("p3", MI, MI), s = folgenSicht(r);
+    const html = renderToStaticMarkup(h(FolgenZeile, { sicht: s, geste: "urlaub", onNehmen: () => {}, onAuf: () => {}, nehmenText: "Genehmigen und Ersatz übernehmen" }));
+    expect(s.loesung.da).toBe(true);
+    expect(html).toContain(">Genehmigen und Ersatz übernehmen</button>");
   });
 });

@@ -20,6 +20,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt } from "./kette.js";
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -73,7 +74,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen" }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -89,7 +90,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
-    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt("Übernehmen")}</button> : null}
+    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
   </div>;
@@ -128,10 +129,11 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
  * @param geste   un nom de ereignis.js#GESTEN ; `daten` : ce que l'écran tient déjà (antrag …)
  * @param still   dans une liste (une ligne par carte) : seulement quand le geste touche quelque chose ; ni « rechnet », ni « nichts betroffen »
  * @param sonst   la phrase quand le moteur ne lit pas le geste (ligne demandée par un clic) ; sans elle : silence
+ * @param kette   Anträge : « Übernehmen » devient « Genehmigen und Ersatz übernehmen » (kette.js) ; sans bouton du geste à côté : la feuille seule, comme avant
  * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
  * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
  */
-export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
@@ -155,15 +157,25 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
   const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
+  const mitKette = kette && (geste === "urlaub" || geste === "krank") && !!(daten && daten.antrag && daten.antrag.id != null);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
   if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
   if (!sicht && sonst && !still) return <FolgenZeile sicht={{ art: "ruhig", satz: sonst }} geste={geste} mehr={mehr} />;   // demandé par un clic : une réponse, même « pas lu »
   if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
-  const nehmen = async () => {
+  const nehmen = async (ev) => {
+    const knopf = mitKette ? gesteKnopf(ev && ev.currentTarget) : null;
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;
+      if (knopf) {   // la chaîne : le geste d'abord (son bouton, ses questions), la feuille de la solution dès qu'il est dans l'app
+        const ort = globalThis.location ? globalThis.location.pathname : "", ST = await import("../../lib/storage.js");
+        knopf.click();
+        const k = await nachGeste({ takt: 1500, istDa: async () => antragGenehmigt({ antraege: await ST.sGet("state:antraege", null) }, daten.antrag.id), bleibt: () => !globalThis.location || globalThis.location.pathname === ort,
+          dann: () => f({ ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }) });
+        if (k.art === "offen" && !k.wert) toast(tt("Genehmigt. Der Ersatz lässt sich hier gerade nicht übernehmen: er steht in der Einsatzsteuerung."), "err");
+        return;
+      }
       if (!(await f({ ...g, titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120) }))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
@@ -173,7 +185,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <FolgenZeile nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
     onNehmen={R.nehmen ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 
