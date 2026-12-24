@@ -25,6 +25,7 @@ import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenTex
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
 import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { alsFrage, nurFragenAn, FRAGE_BEISPIELE, NUR_FRAGEN, NUR_FRAGEN_TEXT } from "../../planenSmart/planung/nurFragen.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import { HinweiseImPlan } from "../../planenSmart/planung/HinweiseImPlan.jsx"; import { LehrenDerWoche } from "../../planenSmart/planung/LehrenDerWoche.jsx"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
+import { zweiOrtePunkte } from "../../../lib/planung/zweiOrte1224.js"; import { FolgenZweiOrte } from "../../zwillingFolgen/FolgenTor.jsx";
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
 import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js";
@@ -140,7 +141,8 @@ export default function PlanungsPanel({
     () => { void medTakt; const l = zuTun({ week, stammdaten, tuerKontext, t: tt });
       // F-BA02-02 : la Schicht refusée attend son remplaçant ; une ligne déjà
       // nommée par la porte (même bi|pi|d) n'est pas comptée deux fois.
-      const ab = l.gemessen ? abgelehnteDerWoche(week, statusVon, tt) : [];
+      // wochenplan:zwei_orte_1224 : zur selben Zeit auf zwei Baustellen ist ein Konflikt (AUS : leer)
+      const ab = l.gemessen ? [...zweiOrtePunkte({ week, art: ZU_TUN.TUER, t: tt }), ...abgelehnteDerWoche(week, statusVon, tt)] : [];
       if (!ab.length) return l;
       const schon = new Set(l.punkte.map((x) => `${x.bi}|${x.pi}|${x.d}`));
       const punkte = [...l.punkte, ...ab.filter((x) => !schon.has(`${x.bi}|${x.pi}|${x.d}`))]
@@ -463,7 +465,7 @@ export default function PlanungsPanel({
       </nav>
 
       {reiter === "zutun" ? (
-        <div className="pa2-liste" data-anker="planung.zutun">{smart ? <HinweiseImPlan week={week} punkte={liste.gemessen ? liste.punkte : FREI_LEER} onKastenOeffnen={onKastenOeffnen} /> : null}
+        <div className="pa2-liste" data-anker="planung.zutun">{week ? <FolgenZweiOrte week={week} /> : null}{smart ? <HinweiseImPlan week={week} punkte={liste.gemessen ? liste.punkte : FREI_LEER} onKastenOeffnen={onKastenOeffnen} /> : null}
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
             : !liste.punkte.length ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
               : (() => {

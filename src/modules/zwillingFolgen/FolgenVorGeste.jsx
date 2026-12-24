@@ -32,6 +32,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
 .zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.zfg[data-geste=zwei_orte] .zfg-fall{text-transform:none;letter-spacing:0;font-size:var(--fs-sm);color:var(--tinte)}
 .zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
 .zfg-was b{font-weight:650;color:var(--tinte)}

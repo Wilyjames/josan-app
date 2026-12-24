@@ -12,7 +12,7 @@ import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { FolgenZeile, rechteJetzt, geldVon } from "./FolgenVorGeste.jsx";
 import { ohneAbwesenheitSchritt, tagDerSchicht, nachGeste, gesteStelle } from "./kette.js";
-import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
+import { berlinTag } from "../../lib/dates.js"; import { tageKurz } from "../../lib/tageKurz1224.js"; import { zweiOrteDerWoche, zweiOrteGruppen, zweiOrteTage } from "../../lib/planung/zweiOrte1224.js"; import { gleicherName } from "../../lib/format.js"; import { effektiveZelle } from "../../lib/schichtKern.js";
 
 const keinEintrag = (x) => !/^Im Wochenplan eintragen/.test(String((x && x.text) || ""));
 /** Le calcul après l'affichage, une fois par empreinte. → { e } : undefined (en route) | null (pas lu, ou pas le droit) | { sicht, r, stand, titelVon } */
@@ -54,6 +54,36 @@ export function tauschGeste(e, plan, antrag, ruf) {
   if (!plan || plan.art !== "besser" || !tag) return null;
   const g = gesteAus(e.r, plan, { ruf }); if (!g || !g.schichten.length || g.schichten.some((x) => x.id !== id)) return null;
   return { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus: [{ name: antrag.name, id: antrag.mitarbeiterId || "", von: tag, bis: tag }] };
+}
+/** « Übernehmen » d'une personne inscrite sur deux Baustellen à la même heure : elle garde l'une, la solution prend sa place sur l'autre. → { g, saetze } | null (la solution toucherait une autre Schicht : elle se lit). */
+export function zweiOrteGeste(e, plan, gruppe, ruf) {
+  if (!e || !plan || plan.art !== "besser") return null;
+  const frei = new Set(gruppe.liste.map((k) => (k.a.id === e.frei.id || k.a.block === e.frei.block && k.a.weekTag === e.frei.weekTag ? k.a : k.b).id)), g = gesteAus(e.r, plan, { ruf }); if (!g || !g.schichten.length || g.schichten.some((x) => !frei.has(x.id))) return null;
+  // qui prend SA place (même fonction, une par Schicht) ; les autres comblent ce qui manquait déjà là : ça ne se dit pas « von <Name> »
+  const wer = new Map(), dazu = new Map(), merke = (m, n, d) => m.set(n, [...(m.get(n) || []), d]);
+  for (const s of g.schichten) { const d = Number(s.id.split("|")[2]), i = Math.max(0, s.personen.findIndex((p) => gleicherName(p.funktion, e.frei.funktion))); s.personen.forEach((p, j) => merke(j === i ? wer : dazu, p.name, d)); }
+  return { g: { ...ohneAbwesenheitSchritt(g), titel: `${tt("Ersatz")}: ${plan.titel}`.slice(0, 120), faelltAus: e.tage.map((t) => ({ name: gruppe.name, id: gruppe.maId || "", von: t, bis: t })) },
+    saetze: [`${gruppe.name} bleibt auf ${e.bleibt.baustelle}.`, ...[...wer].map(([n, d]) => `${n} übernimmt ${e.frei.baustelle}, ${tageKurz(d, tt)}, von ${gruppe.name}.`), ...[...dazu].map(([n, d]) => `${n} springt dort außerdem ein, ${tageKurz(d, tt)}.`)] };
+}
+/** Une Schicht commencée ne se règle plus ici. */
+const kommtNoch = (k, jetzt) => { const n = jetzt || new Date(), tag = berlinTag(n), uhr = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n); return k.datum > tag || (k.datum === tag && k.b.zeit.padStart(11, "0").slice(0, 5) > uhr); };
+/** « Zu tun » (Planungsassistent) : une ligne par personne et par paire de Baustellen, les jours qui viennent (le passé se lit, il ne se règle plus ici). */
+export function FolgenZweiOrte({ week, jetzt = null, rechnen = null, rechte = null, uebergeben = null, toast = () => {} }) {
+  const gruppen = useMemo(() => zweiOrteGruppen(zweiOrteDerWoche({ week }).filter((k) => kommtNoch(k, jetzt))), [week, jetzt]);
+  return gruppen.map((g) => <EinKonflikt key={g.id} g={g} week={week} {...{ rechnen, rechte, uebergeben, toast }} />);
+}
+function EinKonflikt({ g, week, rechnen, rechte, uebergeben, toast }) {
+  const R = useMemo(() => rechte || rechteJetzt(), [rechte]), [auf, setAuf] = useState(false);
+  const k = useMemo(() => JSON.stringify([g, week.stand || "", (week.blocks || []).map((b) => (b.pers || []).map((z) => (z.perDay || []).map((c) => (c ? effektiveZelle(c).name : ""))))]), [g, week]);
+  const { e, plan } = useNachher(k, async (geld) => (rechnen || (await import("./rechnen.js")).zweiOrteRechnen)(g, { geld }), R);
+  const z = useMemo(() => { try { return e && plan ? zweiOrteGeste(e, plan, g, `folgen-${Date.now()}`) : null; } catch { return null; } }, [e, plan, g]);
+  const fall = `${g.name}, ${zweiOrteTage(g, tt)}: ${g.a.baustelle} ${g.a.zeit} ${tt("und")} ${g.b.baustelle} ${g.b.zeit}`;
+  if (!e) return e === undefined ? <FolgenZeile sicht={{ art: "rechnet" }} geste="zwei_orte" /> : null;
+  const nehmen = async () => {
+    try { if (!(await (uebergeben || (await import("./rechnen.js")).folgenUebergeben)(z.g))) toast(tt("Übernehmen ist hier gerade nicht möglich. Der Plan bleibt, wie er ist."), "err"); }
+    catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
+  };
+  return <FolgenZeile sicht={e.sicht} plan={plan} zwei={z ? z.saetze : null} geste="zwei_orte" fall={fall} auf={auf} onAuf={() => setAuf(!auf)} onNehmen={R.nehmen && z ? nehmen : null} />;
 }
 /** La solution touche une DEUXIÈME Schicht : le collègue peut prendre la place, mais il en perd une autre (repos trop court …), et c'est elle que la solution remplit. Il faut donc les deux : l'échange, puis
  *  l'Ersatz dans la Schicht du collègue. → { g, saetze: [les deux changements, en clair] } | null (un seul changement, ou une Schicht que le collègue ne tient pas : ça se lit, sans bouton). */
