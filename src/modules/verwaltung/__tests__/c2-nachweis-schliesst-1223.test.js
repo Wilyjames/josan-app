@@ -99,6 +99,6 @@ describe("⑤ Kosten je Baustelle : keine Prognose ist nicht « 0 € »", () =>
   it("nichts gemessen : « noch nicht möglich »", () => {
     const b = kostenBefund({ posten: [], einsaetze, heute: "2026-12-23", von: "2026-09-24" });
     expect(b.titel).toMatch(/^Kosten je Baustelle: 0\s€ gemessen, Prognose noch nicht möglich$/);
-    expect(b.zahlen[1]).toEqual({ n: "–", text: "Prognose 8 Wochen — nicht gemessen", ton: "info" });
+    expect(b.zahlen[1]).toEqual({ n: "–", text: "Prognose 8 Wochen: noch keine Kosten eingetragen", ton: "info" });
   });
 });
