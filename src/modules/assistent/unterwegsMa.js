@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte avec le bouton vers l'écran qui fait le travail, ou une phrase que Josan sait
 //  déjà lire (`satz`). Rien sur l'absence d'un collègue : elle ne se montre pas ici. Une question reste une question : null, le chemin d'hier.
 // ============================================================
+import { notfallJetzt, beinaheUnfall, BEINAHE_KOPF } from "./unterwegsUnfall.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { berlinTag, berlinTagPlus, dayDate, isoDay } from "../../lib/dates.js";
 import { LN_AKZEPTIERT_ST } from "../ln/logic.js";
@@ -99,7 +100,8 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   const heute = berlinTag(jetzt), tage = /übermorgen/iu.test(q) ? 2 : /\bmorgen\b/iu.test(q) && !/\bheute\b/iu.test(q) ? 1 : 0, iso = tage ? berlinTagPlus(heute, tage) : heute, s = meineSchicht(welt, person, iso);
   const problem = s ? "Öffne deine Schicht und tippe auf „Problem auf dieser Baustelle melden“." : "Geh auf Team, „Anträge & Belege“, „Problem melden“."; const melden = [schichtTaste(s), TEAM];
 
-  if (UNFALL.test(q) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
+  if (beinaheUnfall(q)) return { f: F(BEINAHE_KOPF, { mehr: [`Danach melden: ${problem}`, "Eingetragen ist noch nichts."], gesten: melden }) };
+  if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
   if (RATLOS.test(q)) return { f: F("Kein Problem. Sag mir in einem kurzen Satz, was du brauchst.", { frage: "Zum Beispiel:", chips: [{ text: "Wo arbeite ich morgen?", frage: "Wo arbeite ich morgen?" }, { text: "Wen kann ich anrufen?", frage: "Wen kann ich anrufen?" }, { text: "Was kannst du?", frage: "Was kannst du?" }] }) };
