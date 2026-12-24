@@ -47,6 +47,6 @@ describe("die wahre Ursache", () => {
     for (const t of ["Wer ist nicht planbar?", "Warum ist Max Muster nicht planbar?"]) { const e = frag("chefin", t, welt((v) => ({ dokumentTypen: v.dokumentTypen.filter((x) => x.id !== "med").map(({ id, name, kategorie }) => ({ id, name, kategorie })), maDokumente: v.maDokumente.filter((d) => d.typId !== "med") }))); expect(e.antwort.gemessen, t).toBe(false); expect(text(e), t).not.toMatch(/sind planbar|ist planbar/); }
   });
   it("die Quelle gibt der Regel den ganzen Stand, nur mit dem Schlüssel", () => { const q = fs.readFileSync("src/modules/assistent/wissen/quellen-ressourcen.js", "utf8"); expect(q).toContain("planbarFrageAn() ? { voll:"); });
-  it("Schlüssel aus : die Antwort von gestern", () => { karte = PROD; expect(text(frag("chefin", "Wer ist nicht planbar?"))).toContain("sind deshalb nicht planbar"); });
+  it("Schlüssel aus : die Antwort von gestern", () => { karte = PROD; expect(text(frag("chefin", "Wer ist nicht planbar?"))).toContain("; 1 Mitarbeiter ist deshalb nicht planbar."); });
   it("« Kannst du Max einplanen? » ist nicht die Frage des Radars", () => { expect(fragtPlanbar("Kannst du Max Muster einplanen?")).toBe(false); expect(fragtPlanbar("Ist Max planbar?")).toBe(true); });
 });
