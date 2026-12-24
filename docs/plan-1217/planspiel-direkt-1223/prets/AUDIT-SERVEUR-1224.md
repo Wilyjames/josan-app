@@ -404,3 +404,5 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - `c4/z1-dok-glocke-rest-1224` @ 7c0b1e768ec. 015100 n'avait pas pris sur `erinnerungen_verarbeiten` : le corps de production porte des fins de ligne Windows. 015200 compare sans elles et s'arrête si une ancre manque. **À retenir pour tous : une ancre de plusieurs lignes ne prend pas sur un tel corps, et un simple avertissement passe inaperçu.**
 - 015300 : trois comptes n'avaient pas reçu la liste, parce que `trg_01_signale_v2` refuse « dispo:verwaltung » à qui ne porte pas la Verwaltung en profil principal. Ils la reçoivent à leur adresse. Les copies sans papier du 23.12. entrent dans la liste.
 - `c4/z1-sicht-teil-1224` @ db07ecd4c8a, 013400 : la question calculait toute la part d'une clé pour n'en garder qu'un mot (state:fuelreq 186 ms en production). Mêmes mots, sans ce calcul.
+
+**Z1 · l'app ne renvoie plus les cloches déjà dites (24.12.)** — `c4/z1-dok-glocke-app-1224` @ c2f51b2b5fd. Avant d'envoyer, l'app demande `dok_ablauf_gesagt_lesen_1224` : cloches retirées, dites dans une liste, personnes sans compte. Porte absente : comme avant.
