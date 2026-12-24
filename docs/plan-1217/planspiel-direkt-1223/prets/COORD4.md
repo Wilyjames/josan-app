@@ -1,5 +1,10 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 24.12. 07:56 · Ordre du Chef sur le Kasten, décisions de paie
+
+- **Ordre du Chef, mot pour mot (vers 07:54)** : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant » (image : Baustelle ouverte dans le Wochenplan au bureau). Cause : la clé `planung:kasten_fluss_1121`, qui colle le Kasten en bas à 48vh (`src/styles.js:725`). Transmis au nouveau COORD2 : retirer cette clé, staging puis production, avec preuve. Pas encore fait.
+- **Paie, quatre choix tranchés selon la proposition d'A6** : question « Wurde dieser Monat schon ausgezahlt? » à la réouverture d'un mois ; le prorata du congé n'est plus effacé aux prochains enregistrements, les comptes déjà écrits sont listés et non changés ; Kraftstoff sur plusieurs jours : la part des trajets tombés, confirmée par le bureau ; argent retenu en trop : cloche, puis bouton, jamais automatique. Clés à allumer avec leur lot. Aucun mois fermé recalculé.
+
 ## 07:42 · La nouvelle fenêtre COORD2 tourne ; l'attente du relais est supprimée
 
 Le Chef : « c'est interdit de te fixer des règles ou des plafonds de prudence ». Ma demande d'une ligne « RELAIS DONNÉ » (07:40) ne vaut plus. Le nouveau COORD2 (compte 4) met en ligne dès que ses accès marchent, la file de haut en bas. L'ancien COORD2 ne pose plus et envoie la suite de la passation : d'abord 03, 05 et 08, puis 01, 02, 04, 07, 09.
