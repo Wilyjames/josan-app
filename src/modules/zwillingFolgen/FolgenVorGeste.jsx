@@ -25,9 +25,10 @@ import { nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmi
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
-.zfg[data-art=ruhig] svg{flex:none;color:var(--akzent-tx)}
+.zfg[data-art=ruhig]{align-items:flex-start}
+.zfg[data-art=ruhig] svg{flex:none;margin-top:1.5px;color:var(--akzent-tx)}
 .zfg[data-art=rechnet]{color:var(--tx-muted)}
-.zfg[data-geste=tausch][data-art=folgen]~.eim,.zfg[data-geste=tausch][data-ton=nein]~.eim{display:none}
+.zfg[data-geste=tausch][data-art=folgen]~.eim,.zfg[data-geste=tausch][data-art=ruhig]~.eim{display:none}
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
 .zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
@@ -50,7 +51,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-auf p.zfg-leise{color:var(--tx-muted)}
 .zfg-auf .zfg-tun{margin-top:12px;padding-bottom:4px}
 .zfg-mehr{margin-top:8px}
-@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun{min-width:0}.zfg-tun button{flex:1 1 auto;min-width:0;max-width:100%;min-height:44px;padding-inline:10px;white-space:normal}.zfg-tun button.btn-prim{flex-basis:100%}.zfg-frist{flex:1 1 100%;min-height:44px}.zfg-auf li{flex-direction:column;gap:0}}
+@media (max-width:620px){.zfg{padding:12px 14px}.zfg-satz{flex-basis:100%}.zfg-was{flex-basis:100%}.zfg-tun{flex:1 1 100%}.zfg-tun{min-width:0}.zfg-tun button{flex:1 1 auto;min-width:0;max-width:100%;min-height:44px;padding-inline:10px;white-space:normal}.zfg-tun button[data-lang]{flex-basis:100%}.zfg-frist{flex:1 1 100%;min-height:44px}.zfg-auf li{flex-direction:column;gap:0}}
 .zfg-blatt{box-sizing:border-box;position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;margin:0;padding:0 16px max(12px,env(safe-area-inset-bottom));border:0;border-radius:18px 18px 0 0;background:var(--flaeche);color:var(--tinte);overflow-y:auto;overscroll-behavior:contain;text-align:left}
 .zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
 .zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
@@ -95,7 +96,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   </>);
   const zeilen = (plan && plan.zeilen) || [], klaeren = (plan && plan.klaeren) || [];
   const tun = <div className="zfg-tun">
-    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
+    {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-lang={nehmenText.length > 14 ? "" : undefined} data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
     {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
@@ -169,7 +170,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const e = erg.k === schluessel ? erg.e : undefined;
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel), wer: e.wer || "" }) : null), [e]);
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
-  const ohnePlatz = geste === "person_weg" && !!daten && daten.platz === false;
+  const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
   // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
   const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung";   // un refus n'est pas une absence non plus
   const plan = useMemo(() => (planRoh && ohneAbwesenheit ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, ohneAbwesenheit, ohnePlatz]);
@@ -185,6 +186,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
     setHinweis("");
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {
       const f = uebergeben || (await import("./rechnen.js")).folgenUebergeben;

@@ -190,7 +190,7 @@ export async function tauschRechnen(antrag, { standVon = null, fernLaden = null,
   const ohne = mitPersonId(mitSchichtId([{ art: "ausfall", personId: txt(a.mitarbeiterId) || `name:${txt(a.name)}`, zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }], roh), roh).filter((x) => x.von);
   const e = await nachherRechnen(roh, { woche: txt(alt.tag), alt, neu, ohne }, (vor, nach) => SI.nachherOffen(vor, nach).map((x) => x.schichtId), jetzt);
   const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
-  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon } : null;
+  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "" } : null;
 }
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {
