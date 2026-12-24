@@ -16691,7 +16691,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="print-title">{tt("Lohn-Monat ·")} {monthLabel(mk)} {tt("· Josan-Bahnbetrieb")}</div><LohnAusgleichHinweis lmq={lmq} sd={sd} ist={ist} befund={befund} mk={mk}/>{/* LN-ABGLEICH · lot E1 (05.11.2026) : bereits ausgezahlt / Ausgleich Vormonat, lecture seule, comme LohnBereich */}
     <Sec n="€" t={`LOHN-GRUNDLAGE ${monthLabel(mk).toUpperCase()} — ALLE MITARBEITER`}
       sub="Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze.">
-      <div className="table-scroll ts-karten"><table className="tbl tbl-karten lohn-tbl">
+      <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th>{tt("abgerechnet")}</th><th/></tr></thead>
         {/* n°377 : la cellule montre le NOM (`v.nom`), plus la clé de
             comparaison qui l'indexe ; la recherche cherche ce que l'oeil

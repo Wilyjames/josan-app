@@ -106,7 +106,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { harnischOhneNetz } from "../../lib/demoWeltNetz.js";
-import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { istNetzAusfall, rpcPanne } from "../../lib/netzAusfall.js";
 import { demoTagesbericht, demoStoerung } from "./demo.js";
 import { demoAuftrag } from "./auftragDemo.js"; import { vorabRpc, REGEL } from "../../lib/refusVorab1218.js"; import { v2BueroRelais } from "./v2BueroRelais.js"; import { vertretungAntwortMerken } from "../v2/anschluss/vertretungErlaubt1221.js";   /* fix:v2_vertretung_nicht_erlaubt_1221 : la V2 garde le refus 42501 (AUS : sans effet) */   // A52 (b) : concept:v2_buero_listen_1219 (AUS : rien)
 import { HINWEIS_TEXT_FASSUNG } from "./konstanten.js"; import { heuteIso } from "../../lib/dates.js";
@@ -172,6 +172,7 @@ async function aufruf(generisch, rufen) {
     return fehlerAus(e, generisch);
   }
   const { data, error } = res || {};
+  if (rpcPanne(res)) return { fehler: OHNE_NETZ_TEXT, code: error.code || null, ohneNetz: true, serverPanne: true };   // MA-3 24.12 : rien n'est jugé, l'éditeur garde le jour et réessaie
   if (error) return fehlerAus(error, generisch);
   return data;
 }

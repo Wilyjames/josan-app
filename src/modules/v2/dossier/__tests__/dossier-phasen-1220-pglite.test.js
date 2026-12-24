@@ -14,6 +14,8 @@ import { weltAufbauen, als, code, KONTEN } from "../../../../__tests__/m2-s-droi
 const B = path.join(process.cwd(), "docs/plan-1217/compte3/besoins");
 const ALLER = fs.readFileSync(path.join(B, "concept-v2-dossier-phasen-1220.sql"), "utf8");
 const INVERSE = fs.readFileSync(path.join(B, "concept-v2-dossier-phasen-1220_inverse.sql"), "utf8");
+// 20261224001900 : la première note est vérifiée aussi (avant : NULL laissait passer toute flèche)
+const ERSTE = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261224001900_dossier_phase_erste_note_1224.sql"), "utf8");
 const ID = "ent-00000000000000a1";
 let W;
 const q = async (sql, p) => (await W.query(sql, p)).rows;
@@ -24,12 +26,15 @@ const lesen = (wer, ids = [ID]) => als(W, wer, async () => (await W.query("selec
 let DEFS;
 const defs = async () => (await q(`select p.proname, pg_get_functiondef(p.oid) d from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and p.proname like 'zwilling_entscheidung%' order by 1, 2`));
+const fremde = (l) => l.filter((d) => !["zwilling_entscheidung_phase_notieren", "zwilling_entscheidung_phasen_lesen"].includes(d.proname));   // rangées dans supabase/ : le monde les a déjà
 
 beforeAll(async () => {
   W = await weltAufbauen();
+  // le bureau agit sous la clé du Regler (zwilling:regler_1213), allumée en production : sans elle, ses portes refusent 55000 avant tout le reste
+  await schalter({ "zwilling:regler_1213": "an" });
   await q("insert into public.zwilling_entscheidungen (id, objekt, phase) values ($1, 'Baustelle B-7', 'gespeichert')", [ID]);
   DEFS = await defs();
-  await W.exec(ALLER);
+  await W.exec(ALLER); await W.exec(ERSTE);
 }, 900000);
 afterAll(async () => { if (W) await W.close(); });
 
@@ -69,9 +74,22 @@ describe("④ droits, rien d'autre ne bouge", () => {
     expect(await code(notieren("ma", "genehmigt", "in_ausfuehrung"))).toBe("42501");
     expect(await code(als(W, "anon", () => W.query("select public.zwilling_entscheidung_phasen_lesen(array[$1])", [ID])))).toBe("42501");
     expect(await code(als(W, "chefin", () => W.query("select * from public.zwilling_entscheidung_phasen")))).toBe("42501");
-    const nach = (await defs()).filter((d) => !["zwilling_entscheidung_phase_notieren", "zwilling_entscheidung_phasen_lesen"].includes(d.proname));
-    expect(nach).toEqual(DEFS);
+    expect(fremde(DEFS).length).toBeGreaterThan(0);
+    expect(fremde(await defs())).toEqual(fremde(DEFS));
     expect((await q("select phase from public.zwilling_entscheidungen where id = $1", [ID]))[0].phase).toBe("gespeichert");
+  });
+});
+
+describe("20261224001900 : la première note", () => {
+  it("ROUGE avant : le texte d'hier accepte « ausgefuehrt → geprueft » sur un dossier gespeichert sans note ; retour exact ; rejouable", async () => {
+    const zurueck = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261224001900_dossier_phase_erste_note_1224_inverse.sql"), "utf8"), N2 = "ent-00000000000000a2";
+    const text = async () => (await q("select md5(replace(pg_get_functiondef(oid), chr(13), '')) d, proacl::text a from pg_proc where proname = 'zwilling_entscheidung_phase_notieren'"))[0], neu = await text();
+    await q("insert into public.zwilling_entscheidungen (id, objekt, phase) values ($1, 'Baustelle B-8', 'gespeichert')", [N2]);
+    expect(await code(notieren("chefin", "ausgefuehrt", "geprueft", N2))).toBe("PT409");
+    await W.exec(zurueck); expect(await text()).toEqual({ d: "91d9d6305d0489d5c4328d950ff0188e", a: neu.a });   // l'empreinte lue en production le 24.12.
+    expect(await code(notieren("chefin", "ausgefuehrt", "geprueft", N2))).toBe("ok");
+    await W.exec(ERSTE); await W.exec(ERSTE); expect(await text()).toEqual(neu);
+    expect(await code(notieren("chefin", "geprueft", "abgeschlossen", N2))).toBe("ok");   // une note déjà écrite reste le départ
   });
 });
 
@@ -79,8 +97,8 @@ describe("⑤ inverse, re-aller", () => {
   it("inverse : plus de journal ni de RPC ; re-aller : vide", async () => {
     await W.exec(INVERSE);
     expect(await q("select to_regclass('public.zwilling_entscheidung_phasen') t")).toEqual([{ t: null }]);
-    expect(await defs()).toEqual(DEFS);
-    await W.exec(ALLER);
+    expect(await defs()).toEqual(fremde(DEFS));
+    await W.exec(ALLER); await W.exec(ERSTE);
     expect(await lesen("chefin")).toEqual({});
   });
 });
