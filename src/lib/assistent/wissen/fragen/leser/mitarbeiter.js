@@ -183,11 +183,11 @@ export const MITARBEITER = {
     titel: "Meine Lohnabrechnungen", quelle: "Meine Lohnabrechnungen (Profil)", braucht: ["maAbrechnungen"],
     leser(x) {
       const l = [...liste(x.q.maAbrechnungen)].sort((a, b) => txt(b.monat).localeCompare(txt(a.monat))), wort = (m) => (/^\d{4}-\d{2}/.test(txt(m)) ? monatWort(txt(m).slice(0, 7)) : txt(m) || "ohne Monat");
-      const zeile = (a) => ({ text: `${wort(a.monat)}${datum(a.ts) ? `, bereitgestellt am ${datum(a.ts)}` : ""}${a.datei ? "" : ", Datei nicht mehr vorhanden"}`, ziel: PROFIL }), opt = { ziel: PROFIL, grenze: "Den Betrag kann ich nicht lesen. Er steht in der Datei." };
-      if (!l.length) return satz("Deine Lohnabrechnung ist noch nicht da.", [], { ziel: PROFIL, grenze: "Sobald sie da ist, steht sie in deinem Profil. Fragen dazu beantwortet die Lohnbuchhaltung." });
+      const zeile = (a) => ({ text: `${wort(a.monat)}${datum(a.ts) ? `, bereitgestellt am ${datum(a.ts)}` : ""}${a.datei ? "" : ", Datei nicht mehr vorhanden"}`, ziel: PROFIL }), opt = { ziel: PROFIL, grenze: "Einen Betrag nenne ich nicht. Er steht in der Datei." };
+      if (!l.length) return satz("Für dich ist noch keine Lohnabrechnung abgelegt.", [], { ziel: PROFIL, grenze: "Fragen dazu beantwortet die Lohnabteilung." });
       const m = x.f.zeit.genannt === "monat" ? x.f.zeit.monat : null; if (!m) return satz(`Deine neueste Lohnabrechnung ist ${wort(l[0].monat)}.`, l.map(zeile), opt);
       const da = l.filter((a) => txt(a.monat).slice(0, 7) === m);
-      return satz(da.length ? `Ja, deine Lohnabrechnung ${wort(m)} ist da.` : `Nein, deine Lohnabrechnung ${wort(m)} ist noch nicht da.`, (da.length ? da : l).map(zeile), opt);
+      return satz(da.length ? `Ja, deine Lohnabrechnung ${wort(m)} ist da.` : `Nein, für ${wort(m)} ist noch keine Lohnabrechnung abgelegt.`, (da.length ? da : l).map(zeile), opt);
     },
   },
   "ma-f14": {

@@ -3,7 +3,6 @@ import { PLANUNG } from "./planung.js";
 import { PERSONEN } from "./personen.js";
 import { LN } from "./ln.js";
 import { LOHN } from "./lohn.js";
-import { LOHN_GELD, LOHN_REKLAMATION, MEIN_VORSCHUSS } from "./lohnGeld.js";
 import { MATERIAL } from "./material.js";
 import { FUHRPARK } from "./fuhrpark.js";
 import { KRAFTSTOFF } from "./kraftstoff.js";
@@ -18,4 +17,4 @@ import { DOKUMENTE } from "./dokumente.js";
 import { SYSTEM } from "./system.js";
 import { MITARBEITER } from "./mitarbeiter.js";
 
-export const LESER = Object.freeze({ ...PLANUNG, ...PERSONEN, ...LN, ...LOHN, ...LOHN_GELD, ...LOHN_REKLAMATION, ...MEIN_VORSCHUSS, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER });
+export const LESER = Object.freeze({ ...PLANUNG, ...PERSONEN, ...LN, ...LOHN, ...MATERIAL, ...FUHRPARK, ...KRAFTSTOFF, ...UNTERKUNFT, ...FAHRT, ...WIRTSCHAFT, ...PROJEKTE, ...QUALITAET, ...KOORDINATION, ...KOMMUNIKATION, ...DOKUMENTE, ...SYSTEM, ...MITARBEITER });

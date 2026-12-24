@@ -3,8 +3,6 @@ import { describe, it, expect } from "vitest";
 import { ALLE_FRAGEN, darfFrage, frageAnsicht, frageAntworten } from "../index.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { DROLE_LABEL, profileMitAnsicht } from "../../../../roles.js";
-import { LESER } from "../leser/index.js";
-import { relaisVorschlagen } from "../../../staffelstab.js";
 import { welt } from "./welt.js";
 
 const text = (id, drole) => frageAntworten({ id, zeit: {}, verstanden: [] }, { drole }, welt()).refus.text;
@@ -29,10 +27,7 @@ describe("S1-FRAGEN · wer es sehen kann", () => {
   });
   it("die Weitergabe geht nur an Profile, die antworten können", () => {
     const falsch = [];
-    for (const { id } of ALLE_FRAGEN) if (!id.startsWith("ma-") && frageAnsicht(id)) for (const drole of profileMitAnsicht(frageAnsicht(id))) if (!darfFrage(id, { drole }) && !LESER[id].darf) falsch.push([id, drole]);
+    for (const { id } of ALLE_FRAGEN) if (!id.startsWith("ma-") && frageAnsicht(id)) for (const drole of profileMitAnsicht(frageAnsicht(id))) if (!darfFrage(id, { drole })) falsch.push([id, drole]);
     expect(falsch).toEqual([]);
-  });
-  it("Lohn mit Beträgen: nur Lohn, Geschäftsführung, Administrator ; das QM öffnet den Bildschirm, sieht aber keine Beträge", () => {
-    for (const id of ["lohn-f13", "lohn-f14", "lohn-f15", "lohn-f16", "lohn-f17"]) { const refus = frageAntworten({ id, zeit: {}, verstanden: [] }, { drole: "verwaltung" }, welt()).refus; expect(relaisVorschlagen(null, { profil: "verwaltung", refus, ansicht: frageAnsicht(id), frage: "?" }).an, id).toEqual(["lohn", "chefin", "master"]); }
   });
 });
