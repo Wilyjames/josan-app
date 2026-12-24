@@ -433,7 +433,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                   </div>
                 )
                 : (
-                  <div className="kf-liste ganz">
+                  <div className={vorschau.dossiers.length > 4 ? "kf-liste" : "kf-liste ganz"}>{/* CSS-TELEFON 24.12 (Chef : « scrolling, pas trop encombrant ») : une longue liste défile dans la boîte commune, une courte se lit en entier */}
                     {vorschau.dossiers.map((d) => (
                       <div key={d.id} className={"kf-item "
                         + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
