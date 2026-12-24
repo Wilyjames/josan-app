@@ -8,6 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
+import { istAenderungsauftrag } from "../../lib/assistent/auftragOffen1224.js";
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein } from "../../lib/assistent/maStimme1224.js";
@@ -98,15 +99,19 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
   if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]}${b[3] ? ` ${b[3]}` : ""}`;   // « dass ihre Stunden fehlen » → « deine Stunden fehlen »
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
   const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
-  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit »
-  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (_, e) => `dein${e || ""}`); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
+  const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit » ; « … da sein soll » : ce « sein » est le verbe, il reste
+  const dein = (t) => t.replace(/^er$/iu.test(m[1]) ? /\bsein(e[nmrs]?)?\b/giu : /\bihr(e[nmrs]?)?\b/giu, (x, e, i, g) => (!e && /^sein$/iu.test(x) && i + x.length === g.length ? x : `dein${e || ""}`)); if (tr) return `du ${tr[2]} ${dein(m[2])} ${tr[1]}`;
   if (du) return `du ${du} ${dein(m[2])}`;
   const v = /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : `${m[1]} ${m[3]} ${m[2]}`;
 }
 const BESATZUNG = /^(?:bitte\s+)?\S+\s+(?:an\s+)?(?:die|der|den)\s+(?:besatzung|mitfahrern?|fahrgemeinschaft)(?![\p{L}])/iu;   // « Informiere die Besatzung von X » : die Karte nennt jedem seine Fahrt, da fehlt kein Text
+const GIB_SACHE = /^(?:bitte\s+)?gib\b(?!.*\b(?:bescheid|nachricht|info)\b)/iu;
+/** Les deux-points qui ouvrent un texte ; ceux d'une heure (« um 5:30 Uhr ») n'en sont pas : la dictée écrit toutes les heures ainsi. */
+const DOPPEL = /(?:^|\D):\s*\S|\d:(?!\d\d(?:\D|$))\s*\S/u;
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q) || BESATZUNG.test(q)) return null;
+  if (GIB_SACHE.test(q)) return null;   // « Gib den Urlaub von X frei », « Gib X die Tankkarte » : eine Freigabe oder eine Ausgabe, keine Nachricht (Z0, Prüfung 24.12.)
+  if (!SCHREIB.test(q) || DOPPEL.test(q) || istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q) || BESATZUNG.test(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
@@ -202,6 +207,8 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
 }
 
 const k0 = (q) => klein(q);
+/** Antwortet der Satz auf « Was soll ich schreiben? », oder fängt etwas Neues an ? */
+const anderesThema = (q, weiter, z) => { if (istAenderungsauftrag(q) || /\d+(?:[.,]\d+)?\s*(?:€|euro\b)|\b(?:kriegt|bekommt|verdient)\b.*\d/iu.test(q)) return true; const p = personenImSatz(q, maVon(z.welt)).personen || []; return p.length > 0 && p.every((x) => !txt(weiter).includes(x.name)); };
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
 function antwortDarauf(gesagt, faden, z = {}) { const { welt, ordre } = z;
   const x = (faden || []).at(-1), q = x ? antwortAufDeutsch(gesagt, { vorher: x.text, offen: !!x.befehl && x.stand === "offen" && !(ordre && ordre(gesagt)) }) : gesagt, k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k.replace(/\s*,\s*/gu, " "))   /* « Ja, mach das. » : la virgule ne change rien */, nein = NEIN.test(k); if (x && x.f && x.f.nachfrage && !x.befehl && (ja || nein)) return nein ? { f: F("Gut, ich frage nicht.") } : { satz: x.f.vorschlaege[0].frage, ...(x.f.vorschlaege[0].sofort ? { sofort: true } : {}) }; { const g1 = ja && x && x.f && !x.befehl && x.f.kurz === undefined && x.f.art !== "refus" ? (x.f.gesten || []).filter((g) => g && g.art === "auftrag") : []; if (g1.length === 1) return { geste: g1[0], von: x }; }   /* « Mach das » après CHAQUE proposition de Wily (T1, 24.12.) : la réponse propose UN ordre (son bouton) → le oui le pose, il attend alors son propre « Ja ». Deux boutons ou plus : on ne devine pas. */
@@ -210,6 +217,10 @@ function antwortDarauf(gesagt, faden, z = {}) { const { welt, ordre } = z;
   if (x.befehl && x.stand === "offen") { const paket = x.paket ? faden.filter((y) => y.paket === x.paket && y.stand === "offen" && !y.befehl.blockiert) : []; if (nein) return paket.length > 1 ? { nein: x, alle: paket } : { nein: x }; if (!ja) { const k = korrigiert(q, x, { welt }); return !k || (!/^(?:nein|nee|doch|lieber|sondern|ich\s+mein)/iu.test(k0(q)) && ordre && ordre(q)) ? null : k.nein ? { nein: x } : { satz: k.satz, statt: x }; } if (paket.length > 1) return { ja: x, alle: paket }; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
   if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage, ...(v[0].sofort ? { sofort: true } : {}) }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
+  if (/^Schick\b/u.test(txt(f.weiter)) && f.weiter.endsWith(": ") && !FRAGT.test(q) && !SCHREIB.test(q) && anderesThema(q, f.weiter, z)) {   // Z0, Prüfung 24.12. : « cleo kriegt ab januar 19,50 » ging als Nachricht an Alba. Nennt der Satz jemand anderen, Geld oder einen Auftrag, fragt Wily, bevor daraus ein Brief wird
+    const wem = txt(f.weiter).replace(/^Schick\s+/u, "").replace(/\s+eine Nachricht:.*$/u, "");
+    return { f: F(`„${txt(q)}“`, { frage: "Soll ich das so schreiben, oder ist es etwas Neues?", chips: [{ text: `An ${wem} schreiben`, frage: `${f.weiter}${satzende(q)}` }, { text: "Etwas Neues", frage: txt(q) }] }) };
+  }
   if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && !(!f.weiter.endsWith(": ") && (ordre && ordre(q) || lesen(q, z)))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
@@ -237,7 +248,7 @@ export function unterwegs(roh, o = {}, folge = false) {
 }
 /** ZWILLING-SMART-1 24.12 : « Mach das » alors que rien n'attend. Vu dans l'app montée : Wily répondait « Diese Frage kenne ich nicht » et ses neuf questions. Il dit maintenant pourquoi il ne fait rien ; rien ne part. */
 const MACH = /^(?:(?:ja|ok|okay) )?(?:mach(?: das| es)?|ausführen)(?: bitte)?$/iu;
-function nichtsBereit(q, faden) {
+export function nichtsBereit(q, faden) {
   if (!MACH.test(txt(q).replace(/[.!]+$/u, "").replace(/\s*,\s*/gu, " "))) return null;
   const f = ((faden || []).at(-1) || {}).f || {}, namen = (f.gesten || []).filter((g) => g && g.art === "auftrag").map((g) => txt(g.label || g.text)).filter(Boolean);
   if (/…$/u.test(txt(((f.saetze || [])[0] || {}).text))) return { f: F("Ich rechne noch. Warte bitte, bis meine Antwort da ist.") };
@@ -263,7 +274,7 @@ const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) 
   anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
   if (istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
-  if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
+  if (DOPPEL.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
   if (z.kontext && z.kontext.drole && teamSatz(q) && orteIm(z.welt).some((o) => klein(q).includes(klein(o)))) return null;   // S2 24.12 : « Schick dem Team in Hanau die Adresse » : le geste lit l'équipe et l'adresse dans le plan (avant : le texte envoyé était « … die Adresse. »)
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));

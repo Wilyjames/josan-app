@@ -25,7 +25,7 @@ const imSatz = (x, namen) => { const s = ` ${teile(x.f.text).join(" ")} `; retur
 /** Telefon und E-Mail einer Person : nur, wer die Stammdaten öffnen darf. */
 const kontakt = (x, nurMail = false) => ({ ...kontaktSatz(x, nurMail), quelle: "Stammdaten" });
 function kontaktSatz(x, nurMail) {
-  if (!x.menu.includes("stamm")) return { gemessen: false, kopf: `Die Kontaktdaten von ${x.f.person} siehst du mit deinem Profil nicht.`, zeilen: [], grenze: "Sie stehen in den Stammdaten." };
+  if (!x.menu.includes("stamm")) return { gemessen: false, recht: true, kopf: `Die Kontaktdaten von ${x.f.person} siehst du mit deinem Profil nicht.`, zeilen: [], grenze: "Sie stehen in den Stammdaten." };
   const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel: STAMM });
   const mail = txt(m.email), tel = txt(m.tel);
   if (nurMail) return satz(mail ? `${txt(m.name)}: ${mail}` : `${txt(m.name)}: Es ist keine E-Mail eingetragen.`, tel ? [{ text: `Telefon: ${tel}`, ziel: STAMM }] : [], { ziel: STAMM });
@@ -158,7 +158,7 @@ export const ALLTAG = {
     titel: "Adresse", quelle: "Adressbuch der Baustellen", ansicht: "plan", nenntSelbst: true, braucht: ["stammdaten"],
     leser(x) {
       const buch = x.sd.baustellenAdr || {}, wo = x.f.baustelle || imSatz(x, Object.keys(buch));
-      if (!wo && x.f.person) return { gemessen: false, kopf: "Die private Adresse einer Person nenne ich hier nicht.", zeilen: [], grenze: "Sie steht in den Stammdaten.", ...(x.menu.includes("stamm") ? { ziel: STAMM } : {}) };
+      if (!wo && x.f.person) return { gemessen: false, recht: true, kopf: "Die private Adresse einer Person nenne ich hier nicht.", zeilen: [], grenze: "Sie steht in den Stammdaten.", ...(x.menu.includes("stamm") ? { ziel: STAMM } : {}) };
       if (!wo) return rueckfrage("Von welcher Baustelle?", einmal(schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 13) }).map((e) => e.baustelle)).sort((a, b) => a.localeCompare(b)));
       const adr = baustellenAdresse(buch, wo), tp = einmal(schichtenIn(x, { von: x.heute, bis: plusTage(x.heute, 13) }).filter((e) => klein(e.baustelle) === klein(wo)).map((e) => e.tp));
       return satz(adr ? `${wo}: ${adr}.` : `${wo}: Es ist keine Adresse eingetragen.`, tp.map((t) => ({ text: `Treffpunkt im Plan: ${t}`, ziel: PLAN })), { ziel: PLAN });

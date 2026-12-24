@@ -25,7 +25,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";import { zustandVersionMenue } from "../modules/zwillingZustand/zustand.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
-import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { handFensterMelden } from "../modules/planspiel1215/host/plan1222/hand/fenster.js";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */ import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js"; import GfAbteilungLeiste from "../modules/koordination/components/GfAbteilungLeiste.jsx"; import { gfSteuerungUntenAn } from "../modules/koordination/gfSteuerungUnten.js"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   /* T45.5 (19.11) : outils de pilotage par Abteilung pour la GF, clé gf:abteilung_steuerung_1119 (AUS : rend null) */import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { weltFuerKoordination } from "../modules/koordination/sichten.js"; import { handFensterLeihen } from "../modules/planspiel1215/host/plan1222/hand/leihe.js"; import { handFensterMelden } from "../modules/planspiel1215/host/plan1222/hand/fenster.js";   /* PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : ne garde rien) : « Übernehmen » appelle les gestes de l'app */ import { gfMenuGruppe } from "../modules/koordination/gfKontrolle.js"; import GfAbteilungLeiste from "../modules/koordination/components/GfAbteilungLeiste.jsx"; import { gfSteuerungUntenAn } from "../modules/koordination/gfSteuerungUnten.js"; import { stammdatenStartSucheAn, stammStartSuche } from "../modules/koordination/stammZiel.js";   /* T45.5 (19.11) : outils de pilotage par Abteilung pour la GF, clé gf:abteilung_steuerung_1119 (AUS : rend null) */import { toastRueckgaengigAn, RUECKGAENGIG_MS } from "../modules/rueckgaengig/angebot.js"; import { meldeWieder } from "../modules/rueckgaengig/wiederMelden.js"; import { rueckgaengigGesperrt } from "../modules/rueckgaengig/monatGarde.js";   // T29 12.11 : interrupteur read_from["ui:toast_rueckgaengig"], AUS par défaut (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/LinienLogo.jsx"; import { PwIcon, PwTitel } from "../components/ProfilWahlZier.jsx"; import { PW_STIL } from "../components/profilWahlStil.js";   // 06.11 design : le logo au trait (barre, chargement, portail)
@@ -4507,12 +4507,12 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
       &&Array.isArray(vwAssistent.maDokumente)&&Array.isArray(vwAssistent.dokumentTypen)&&Array.isArray(vwAssistent.schulungen)
       &&ukMenueQ.isSuccess&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter);
     if(!gelesen)return null;
-    const kontext=planungsKontext({stammdaten:data.stammdaten,
+    const bauen=(week)=>{const kontext=planungsKontext({stammdaten:data.stammdaten,
       maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,maFunktionen:vwAssistent.maFunktionen,
       antraege:props.antraege,schulungen:vwAssistent.schulungen,verfuegbarkeit:props.verf,
       qualis:props.qualis,arbzg:arbzgMapGeregelt(week),unterkuenfte:ukMenueQ.data});
-    return (name,dd,funktion,zweitfunktion="")=>darfEingeplantWerden(personDerZelle(data.stammdaten,{gemeldet:name}).ma,{datum:dd,funktion,name,zweitfunktion},kontext);
-  },[vwAssistent,props.antraege,props.qualis,props.verf,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,week]);
+    return (name,dd,funktion,zweitfunktion="")=>darfEingeplantWerden(personDerZelle(data.stammdaten,{gemeldet:name}).ma,{datum:dd,funktion,name,zweitfunktion},kontext);};return Object.assign(bauen(week),{fuer:bauen});   /* T5 lot 6c (24.12.) : le même jugement pour une autre semaine que celle à l écran */
+  },[vwAssistent,props.antraege,props.qualis,props.verf,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,week]);handFensterLeihen({weeks:data.weeks,week,stammdaten:data.stammdaten,updateWeek:props.updateWeek,antraege:props.antraege,darf:planTuerDarf});useEffect(()=>()=>handFensterLeihen(null),[]);   /* T5 lot 6c (COORD, 24.12. 20:15) : le plan prêté au Zwilling depuis n importe quel écran du bureau ; clé zwilling:ersatz_stufe_1224 éteinte : rien */
   const planSaetze=useMemo(()=>view!=="plan"?undefined:beifahrerPlanQuelle({week,jetzt:isoDay(new Date()),   /* PERF 05.11 : les phrases du plan ne se lisent QUE sur le plan (les deux lecteurs passent `view==="plan"?planSaetze:undefined`) — ailleurs, rien n est calculé */
       maDokumente:vwSchale.maDokumente!=null?vwSchale.maDokumente:null,
       dokumentTypen:vwSchale.dokumentTypen!=null?vwSchale.dokumentTypen:null,
@@ -6316,7 +6316,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // tant que le statut tient — la notification se lit une fois, le radar dure.
   problemSchichten(week).forEach(b=>
     warns.push({t:`🚧 ${tt("Schicht auf Problem-Status")}: ${b.name} — ${tt(DAYS[b.tag])}${b.uhrzeit?` · ${b.uhrzeit}`:""} — ${tt("Ursache klären")}`,tag:b.tag,c:C.red,ziel:{view:"plan"}}));
-  msgs.filter(m=>m.from==="ma"&&!m.rd&&m.text&&m.text.startsWith("✋ ABSAGE")&&absageKommt(m.text,now)).forEach(m=>
+  msgs.filter(m=>m.from==="ma"&&!m.rd&&m.text&&m.text.startsWith("✋ ABSAGE")&&absageKommt(m.text,now,m.ts)).forEach(m=>
     warns.push({t:`${m.text.split(": ")[0].slice(0,110)} — ${m.name}`,c:C.amber,ziel:{view:"msgs"}}));
   if(week)E.forEach(e=>{const m=maByName(data.stammdaten,e.name);const dd=dayDate(week.monday,e.tag);
     if(m&&dd&&((verf||{})[m.id]||{})[isoDay(dd)]==="nein")
@@ -6348,7 +6348,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
       {week&&!antwortenUngelesen()&&<Ring pct={confGesamt?confN/confGesamt:0} label={`${confN}/${confGesamt} ${tt("Leute bestätigt")}`}/>}
     </div>
     <div className="kpis big">
-      <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
+      <Kpi l="Einsätze heute" v={heute.filter(e=>!abwC(e)).length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
       <Kpi l={`${tt("Schichten Woche")} ${tt("bestätigt")} · ${zahlOderStrich(SZ.geplant,QUELLE.plan)} ${tt("geplant")}`} v={SZ.bestaetigt} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
       <Kpi l={`${tt("Netto-h Woche")} ${tt("bestätigt")} · ${zahlOderStrich(fmtH(SZ.nettoGeplant),QUELLE.plan)} ${tt("geplant")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined} q={QUELLE.plan}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
@@ -6372,7 +6372,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
             // aucun pendant sombre : crème sur charbon. `.wchip green` est le
             // jeton vert de la maison, et il a ses deux thèmes.
             return<span className="wchip green">{tt(l)}</span>;})()}
-          {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}{e.nurPersonen&&<span className="wchip red">{tt("ohne Uhrzeit")}</span>}</span></span>
+          {e.auto&&<span className="hm-auto" title={tt("Fahrzeug")}>🚗</span>}{abwC(e)&&<span className="wchip amber">{tt("abwesend")}</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}{e.nurPersonen&&<span className="wchip red">{tt("ohne Uhrzeit")}</span>}</span></span>
         </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
           {tt(leerSatz(week?"Heute keine Einsätze.":"Für heute ist keine Woche angelegt.",QUELLE.plan))}</Empty>}
       </Sec>

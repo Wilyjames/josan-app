@@ -14,20 +14,20 @@ const A = '.v2e [data-buero-neu]';
 export const BUERO_CSS = `
 
 ${A} .bn-kopf{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0}
-${A} .bn-kopf button{appearance:none;background:none;border:0;padding:0;margin:0;min-height:2.75rem;font:inherit;font-size:.78125rem;color:inherit;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer;white-space:nowrap;box-shadow:none}
+${A} .bn-kopf button{appearance:none;background:none;border:0;padding:0;margin:0;min-height:2.75rem;font:inherit;font-size:var(--fs-sm);color:inherit;text-decoration:underline;text-underline-offset:.1875rem;cursor:pointer;white-space:nowrap;box-shadow:none}
 ${A} .bn-konten{display:flex;flex-wrap:wrap;gap:.5rem}
-${A} .bn-konten button{appearance:none;min-height:2.25rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;box-shadow:none}
+${A} .bn-konten button{appearance:none;min-height:2.25rem;padding:0 .75rem;border:1px solid var(--linie);border-radius:.5rem;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:500;cursor:pointer;box-shadow:none}
 ${A} .bn-konten button[aria-pressed="true"]{border-color:var(--akzent);background:color-mix(in oklab,var(--akzent) 12%,var(--flaeche));font-weight:600}
 ${A} .bn-spalten{display:grid;gap:1rem;min-width:0}
 .v2e .v2e-karte[data-buero-neu]>details{border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none}
-${A} .bn-spalte{min-width:0;font-size:.875rem;line-height:1.3125rem}
-${A} .bn-spalte h3{margin:0 0 .25rem;font-size:.78125rem;line-height:1.125rem;font-weight:600;color:var(--tx-muted)}
+${A} .bn-spalte{min-width:0;font-size:var(--fs-md);line-height:1.3125rem}
+${A} .bn-spalte h3{margin:0 0 .25rem;font-size:var(--fs-sm);line-height:1.125rem;font-weight:600;color:var(--tx-muted)}
 ${A} .bn-spalte p{margin:0;color:var(--tx-muted)}
 ${A} .bn-punkt{padding:.375rem 0;overflow-wrap:anywhere}
 ${A} .bn-punkt b{font-weight:600}
 ${A} .bn-frist{white-space:nowrap}
-${A} .bn-wer .bn-frist{font-size:.875rem;color:var(--tinte)}
-${A} .bn-wer{display:block;font-size:.78125rem;line-height:1.125rem;color:var(--tx-muted)}
+${A} .bn-wer .bn-frist{font-size:var(--fs-md);color:var(--tinte)}
+${A} .bn-wer{display:block;font-size:var(--fs-sm);line-height:1.125rem;color:var(--tx-muted)}
 @container v2e (max-width:33.99rem){${A} .bn-spalte[data-leer]{display:none}${A} .bn-konten button{min-height:2.75rem}}
 @container v2e (min-width:34rem){${A} .bn-kopf{justify-content:flex-start;gap:.375rem}${A} .bn-kopf span::after{content:" ·"}${A} .bn-kopf button{min-height:0}${A} .bn-spalten{grid-template-columns:1fr 1fr;gap:1rem 0}${A} .bn-spalte{padding-inline:1rem;border-inline-start:1px solid var(--linie-weich)}${A} .bn-spalte:nth-child(2n+1){padding-inline-start:0;border-inline-start:0}}
 @container v2e (min-width:60rem){${A} .bn-spalten{grid-template-columns:repeat(4,minmax(0,1fr))}${A} .bn-spalte:nth-child(n+2){padding-inline-start:1rem;border-inline-start:1px solid var(--linie-weich)}}

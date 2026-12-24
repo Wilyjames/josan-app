@@ -62,12 +62,12 @@
    ]
   },
   "src/modules/audit/nkGeste.js": {
-   "lignes": 62,
+   "lignes": 63,
    "tranches": [
     [
      1,
-     62,
-     "Pur : nkListeNachGeste remplace/insère le dossier rendu dans le cache react-query ; NK_GESTE_WORT donne le mot allemand des 13 gestes du registre ; nkSchreibFehler traduit un refus serveur (42501/403 → keine_berechtigung, kollision, sinon abgelehnt). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Pur : nkListeNachGeste remplace/insère le dossier rendu dans le cache react-query ; NK_GESTE_WORT donne le mot allemand des 13 gestes du registre ; nkSchreibFehler traduit un refus serveur (42501/403 → keine_berechtigung, kollision, sinon abgelehnt). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -102,12 +102,12 @@
    ]
   },
   "src/modules/audit/components/AuditKennzahlen.jsx": {
-   "lignes": 72,
+   "lignes": 89,
    "tranches": [
     [
      1,
-     72,
-     "KennzahlenListe (rendu pur des messungen de auditKennzahlen, « nicht gemessen » si stumm) et AuditKennzahlenKarte (useQuery NK_QK, qmZeitraum 90 jours, parcoursKennzahlen) montée sous clé audit:parcours_gefuehrt. Lecture seule du registre."
+     89,
+     "KennzahlenListe (rendu pur des messungen de auditKennzahlen, « nicht gemessen » si stumm) et AuditKennzahlenKarte (useQuery NK_QK, qmZeitraum 90 jours, parcoursKennzahlen) montée sous clé audit:parcours_gefuehrt. Lecture seule du registre. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -132,7 +132,7 @@
     [
      1,
      135,
-     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "En-tête, tables de mots (statut, Fehlt, Schwere, Art), filtres (offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle) et composant Geste : bouton désactivé si darfSchreiben(bereich, drole, schreibRechte) faux, avec le motif en infobulle (l.115-133). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
@@ -142,12 +142,12 @@
     [
      321,
      545,
-     "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Dossier : affichage (Herkunft, Ergänzungen, Schwere, Wesentlich, Sofortmaßnahme, Wirksamkeit, Fehlt) et gestes par état : Erledigt melden / Zurückziehen (massnahme), Frage zurückziehen, Bewerten, Ursachen, Erklärung anfordern (bearbeiten), Sofortmaßnahme, Maßnahme hinzufügen (massnahme), Wirksamkeit prüfen seulement quand toutes les mesures sont déclarées faites (S093-7), Dossier schließen / Wieder öffnen (abschluss). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      546,
      839,
-     "Panneaux GestenPanel : chaque panneau appelle onPorte avec son nom de porte — bewerten l.601, sofortmassnahme l.630, ursacheFesthalten l.643, massnahmeHinzufuegen l.666 (verantwortlichId sous projekte:fix_gros3_1208, sinon nkVerantwortlichArg), erklaerungAnfordern l.710 (par maId, S094-1), erklaerungZurueckziehen l.733, korrekturMelden l.745, massnahmeZurueckziehen l.761, wirksamkeitPruefen l.774, schliessen l.804 (Ausnahme motivée si étapes R13 manquantes), wiedereroeffnen l.829. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Panneaux GestenPanel : chaque panneau appelle onPorte avec son nom de porte — bewerten l.601, sofortmassnahme l.630, ursacheFesthalten l.643, massnahmeHinzufuegen l.666 (verantwortlichId sous projekte:fix_gros3_1208, sinon nkVerantwortlichArg), erklaerungAnfordern l.710 (par maId, S094-1), erklaerungZurueckziehen l.733, korrekturMelden l.745, massnahmeZurueckziehen l.761, wirksamkeitPruefen l.774, schliessen l.804 (Ausnahme motivée si étapes R13 manquantes), wiedereroeffnen l.829. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      840,
@@ -252,12 +252,12 @@
    ]
   },
   "src/modules/audit/parcours.js": {
-   "lignes": 401,
+   "lignes": 411,
    "tranches": [
     [
      1,
      146,
-     "Interrupteur audit:parcours_gefuehrt (valeur « ein », readFromKarte) ; six pas du parcours ; MAILLON_PHASE et MAILLON_DB_QUELLEN (exigences DB par source) ; titelVorschlag, baustellenAusProjekten, parcoursBaustellen, baustellenDerPeriode via umfangWaehlen. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Interrupteur audit:parcours_gefuehrt (valeur « ein », readFromKarte) ; six pas du parcours ; MAILLON_PHASE et MAILLON_DB_QUELLEN (exigences DB par source) ; titelVorschlag, baustellenAusProjekten, parcoursBaustellen, baustellenDerPeriode via umfangWaehlen. Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      147,
@@ -266,8 +266,8 @@
     ],
     [
      244,
-     401,
-     "KORREKTUR_WORT/korrekturStand lus sur nkStatus, lebendeMassnahme, wirksamkeitsNachweis (texte + Beleg ou Nachkontrolle datée non future), kennzahlenQuellen/mappeNkIds/parcoursKennzahlen (auditKennzahlen), qmZeitraum 90 jours, kennzahlZeile. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     411,
+     "KORREKTUR_WORT/korrekturStand lus sur nkStatus, lebendeMassnahme, wirksamkeitsNachweis (texte + Beleg ou Nachkontrolle datée non future), kennzahlenQuellen/mappeNkIds/parcoursKennzahlen (auditKennzahlen), qmZeitraum 90 jours, kennzahlZeile. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -287,7 +287,7 @@
     [
      233,
      306,
-     "AuditMappeKlassisch : lit Mappen, Projekte, mappeQuellenLaden ; darf = darfSchreiben(audit_mappe) l.247 ; ketten/luecken/pakete calculés ; tun() invalide audit/mappe-quellen et la liste ; ÉCRITURES MAGASIN.anlegen l.296 et MAGASIN.umfangSetzen l.299 (refus si Von > Bis) ; paketAusMappe l.279 = téléchargement (mappePaketHerunterladen)."
+     "AuditMappeKlassisch : lit Mappen, Projekte, mappeQuellenLaden ; darf = darfSchreiben(audit_mappe) l.247 ; ketten/luecken/pakete calculés ; tun() invalide audit/mappe-quellen et la liste ; ÉCRITURES MAGASIN.anlegen l.296 et MAGASIN.umfangSetzen l.299 (refus si Von > Bis) ; paketAusMappe l.279 = téléchargement (mappePaketHerunterladen). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      307,
@@ -307,7 +307,7 @@
     [
      1,
      190,
-     "Parcours guidé : lit Mappen, Projekte, Quellen, registre NK ; droits darf (audit_mappe), darfNkZuweisen (melden+massnahme), darfNkMelden (massnahme), darfNkPruefen (bearbeiten) l.118-121 ; tun() invalide Mappe et NK_QK. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Parcours guidé : lit Mappen, Projekte, Quellen, registre NK ; droits darf (audit_mappe), darfNkZuweisen (melden+massnahme), darfNkMelden (massnahme), darfNkPruefen (bearbeiten) l.118-121 ; tun() invalide Mappe et NK_QK. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      191,
@@ -332,17 +332,17 @@
    ]
   },
   "src/modules/audit/mappePaket.js": {
-   "lignes": 118,
+   "lignes": 119,
    "tranches": [
     [
      1,
      82,
-     "Pur : mappePaketZiele (Kästen du Wochenplan des chantiers de la Mappe dans la période, sans storniert), mappePaketBefunde (chaque maillon en point de contrôle, nicht gemessen = non évalué), mappePaketZeitraum. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Pur : mappePaketZiele (Kästen du Wochenplan des chantiers de la Mappe dans la période, sans storniert), mappePaketBefunde (chaque maillon en point de contrôle, nicht gemessen = non évalué), mappePaketZeitraum. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      83,
-     118,
-     "mappePaketVorbereiten → nachweisPaketVorbereiten (datencenter, import dynamique) ; mappePaketHerunterladen télécharge le manifeste JSON puis le PDF (lib/dokument/geraet.js) ; ne jette jamais ; aucune écriture de la Mappe (téléchargement local)."
+     119,
+     "mappePaketVorbereiten → nachweisPaketVorbereiten (datencenter, import dynamique) ; mappePaketHerunterladen télécharge le manifeste JSON puis le PDF (lib/dokument/geraet.js) ; ne jette jamais ; aucune écriture de la Mappe (téléchargement local). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -887,7 +887,7 @@
     [
      1,
      53,
-     "En-tête bande « Wily denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
+     "En-tête bande « Wily denkt mit » : rendu seul de beifahrer.js, geste sans porte non rendu ; JosanMarke SVG ; JosanSatz exporté pour la Lage avec état Warum local ; correctif du 07.10 qui fait traverser onDossier jusqu'à la phrase. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      54,
@@ -902,17 +902,17 @@
    ]
   },
   "src/modules/smart/components/KatalogSchirm.jsx": {
-   "lignes": 164,
+   "lignes": 171,
    "tranches": [
     [
      1,
      56,
-     "En-tête écran « Was kann ich dich fragen? » : phrases venues de katalog.js seul, droits jugés par katalogFuer sur roles.js, l'interdit reste visible grisé avec ses porteurs ; profilWort et passt (recherche sans casse ni accent). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête écran « Was kann ich dich fragen? » : phrases venues de katalog.js seul, droits jugés par katalogFuer sur roles.js, l'interdit reste visible grisé avec ses porteurs ; profilWort et passt (recherche sans casse ni accent). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      57,
-     164,
-     "KatalogSchirm : recherche, case « auch zeigen, was mein Profil nicht darf », domaines en <details> fermés (M13) ouverts par une recherche ; bouton phrase seulement si onFrage, « Öffnen » si zeigt.anker, « noch nicht lesbar » via katalogLesbar (Z1). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     171,
+     "KatalogSchirm : recherche, case « auch zeigen, was mein Profil nicht darf », domaines en <details> fermés (M13) ouverts par une recherche ; bouton phrase seulement si onFrage, « Öffnen » si zeigt.anker, « noch nicht lesbar » via katalogLesbar (Z1). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -982,7 +982,7 @@
     [
      204,
      290,
-     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
+     "Heute (plan du jour : Leute, Baustellen, Schichten, unbestätigt) avec porte Tagesplan ; Erledigen : une ligne par porte avec compte, « Alles erledigt » seulement si tout est lu (zwilling:katalog_verteilung_1213), ungelesen dit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      291,
@@ -992,7 +992,7 @@
     [
      358,
      445,
-     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici."
+     "Lage : charge radar et relais (lecture), calcule ouvert/ruhig, en-tête du jour, Leitstand ou StundenKette pour chefin/master, Regelkreis, Mein Zwilling, MorgenAbend, Heute + Erledigen ; tout est rendu et renvoi. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1bcc670e536) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      446,
@@ -1002,7 +1002,7 @@
     [
      513,
      600,
-     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Wily (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "« Mehr » : horizons avec JosanSatz (onDossier), piles de dossiers offen/aufgeschoben/erledigt via onDossiers, sept dimensions, bilan, Aufträge an Wily (annehmen/verwerfen chez l'hôte) ; radarOeffnenErlaubt (smart:radar_oeffnen_recht) ; c3oxUtc ; imports en bas. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -2030,7 +2030,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:790)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:797)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -2097,7 +2097,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:699) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:706) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -3990,10 +3990,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:699"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:706"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:699 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:706 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -4029,7 +4029,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:699",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:706",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -4038,7 +4038,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:699 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:706 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -4262,7 +4262,7 @@
    "appels": [
     "src/modules/audit/components/AuditMappe.jsx:279",
     "src/modules/audit/mappePaket.js:110",
-    "src/modules/audit/mappePaket.js:112"
+    "src/modules/audit/mappePaket.js:113"
    ],
    "raison": "téléchargement local du Nachweis-Paket (manifeste JSON + PDF) par la porte du Datencenter ; la Mappe n'est pas écrite"
   },

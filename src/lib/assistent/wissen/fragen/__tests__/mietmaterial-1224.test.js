@@ -12,7 +12,7 @@ describe("wi-f17", () => {
   });
   it("ein Monat : nur sein Teil", () => { expect(frag("chefin", "Was kostet das Mietmaterial im November?").antwort.kopf).toBe("Das Mietmaterial kostet im November 2026 300,00 €."); });
   it("kein Preis da : keine Summe ; nichts gemietet : gesagt", () => {
-    const a = frag("statistiker", "Was kostet das Mietmaterial?", mit("mietmaterial", [M[2]])).antwort; expect(a.gemessen).toBe(false); expect(a.kopf).toMatch(/weiß ich nicht/); expect(a.kopf).not.toMatch(/€/);
+    const a = frag("statistiker", "Was kostet das Mietmaterial?", mit("mietmaterial", [M[2]])).antwort; expect(a.leer).toBe(true); expect(a.kopf).toMatch(/weiß ich nicht/); expect(a.kopf).not.toMatch(/€/);
     expect(frag("statistiker", "Was kostet das Mietmaterial?", mit("mietmaterial", [])).antwort.kopf).toBe("Es ist kein Mietmaterial eingetragen.");
   });
   it("dieselbe Summe wie die Statistik, auch abgelegt ; storniert zählt nie", async () => {

@@ -410,6 +410,6 @@ describe("⑨ hygiène du fichier", () => {
     const repo = lies("src/modules/notifications/repository.js").split("\n").filter((z) => /signalEinmal/.test(z));
     expect(repo).toHaveLength(1);
     expect(repo[0]).toContain("lot T3");
-    expect(repo[0]).toContain("signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn)");
+    expect(repo[0]).toContain("signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht)");
   });
 });
