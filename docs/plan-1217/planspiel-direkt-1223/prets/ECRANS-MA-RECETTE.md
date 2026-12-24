@@ -11,6 +11,10 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 | Schicht passée | « Kann nicht — Einsatzleitung informieren » | parti | D3 : on ne peut plus refuser une Schicht finie | laissé ainsi |
 | Heute › « Alles ansehen » | onze thèmes ouverts (Schichten, Zeiten, LN …) | en bas, derrière « Alles, was über dich läuft » | nouveau « Mein digitaler Zwilling », demandé par le Chef | laissé ainsi |
 | Profil | « Ersteinrichtung ansehen » | s'appelle « Diese Seite erklären » | nom changé | rien à faire |
+| Stunden au téléphone | jours planifiés en haut, toutes les heures faites | « Geplant (4) » fermé, sept lignes puis « Alle zeigen (17) », explication fermée | `ma:platz_1223` | **e2c81c747d7** (c4/ma-stunden-offen-1224) : tout visible ; l'explication et le graphique restent en bas, ouverts |
+| Anträge › Leistungsnachweise | 112 lignes | dix, puis « Alle zeigen » | 821cf1db41d | **8a9d5909807** (MA-3), rejoué : BON |
+| Tank et Material | titre et explication visibles | titre parti, explication fermée | `ma:platz_1223` | **e01ed41bd90** (MA-3), rejoué : BON |
+| Heute, « Mein digitaler Zwilling » | sous la Schicht | tout en bas, ouvert | `ma:platz_1223`, ordre du Chef du 23.12. | laissé ainsi |
 | Le reste | | là, à la même place ; le Bautagebuch est en plus | | |
 
 ## Teamleiter (bureau) : tout son menu et les onglets, 1440 ; 31 écrans à 390
@@ -29,3 +33,10 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 | Unterkunft, Kraftstoff, Material : onglets | avec pictogrammes | mêmes onglets, autres noms ou sans pictogramme | | rien à faire, sauf avis contraire de A4, K11, Z4 |
 | Toutes les pages, en bas | « Josan denkt mit … Lage öffnen » | partie | à chercher | S1 |
 | Stammdaten, Datencenter, Postfach à 390 | sections ouvertes | repliées | | déjà pris par C4 (branches zurueck-…) |
+
+## Deuxième passage, 24.12. après 08:00
+- **Correction** : mon premier passage avait 13 clés de retard, dont `ma:platz_1223`, et ne comptait pas les listes raccourcies. Les écrans principaux sont refaits sur c2a7bf47348 (h124) avec la carte H96, les clés allumées et à allumer de COMPTE-CLES-1224, sans `css:info_unten_1223`, `seite:ein_block_1224` ni `planung:kasten_fluss_1121`. Ce n'est pas une lecture de la production.
+- **Fiches et fenêtres** ouvertes depuis les écrans du Sakra et du Teamleiter, 390 et 1440 (281 fenêtres avant chez le Teamleiter, 61 chez le Sakra), jouées sur b57acb64781 avec l'ancienne carte : une seule avait perdu son contenu, l'« Akte » (réparée, voir plus haut). Au plus 34 sortes de boutons par écran ; les boutons qui envoient, effacent ou enregistrent n'ont pas été touchés.
+- **Lage du Teamleiter** avec h123 : 6 825 de haut au lieu de 1 180 (7 459 avant). « Deine Schritte nach Profil » et « Abläufe zeigen » n'y sont toujours pas (S5).
+- **À vérifier par COORD2** : `ressourcen:platz_1223` est notée « à allumer avec la tête B » dans COORD2.md et « éteinte en production » dans ECRANS-Z3.md. Allumée, elle raccourcit au téléphone Material (5 143 → 2 487), Kraftstoff (3 726 → 2 415) et Unterkunft (4 209 → 3 694) chez le Teamleiter, dans mon banc ; la cause exacte par écran n'est pas séparée.
+- Stammdaten du Teamleiter : les liens « Zu den Stundenlöhnen » et « Zu den Konditionen » ne sont plus là. Droit ou perte : pas vérifié (ABNAHME-2).

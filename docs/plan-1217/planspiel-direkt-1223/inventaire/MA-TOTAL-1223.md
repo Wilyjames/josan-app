@@ -2,7 +2,7 @@
 
 État le 24.12., 06:57. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent J1 à J8 (journée avec panne), G3, G4, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
+**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent J1 à J8 (journée avec panne), D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -55,9 +55,9 @@
 | G1 | Stunden, Team, Dokumente : « 0:00 h », « Gesendet · 0 », « Noch keine Nachrichten » avant une vraie lecture | MA-1 | FAIT, revu sur 155aaa89cd7 |
 | G2 | Maison toute neuve sans plan : « Dein Plan konnte gerade nicht geladen werden » | MA-1 | FAIT, revu sur 155aaa89cd7 ; la migration 20261223561000 doit être posée ; sans elle, l'app dit comme avant |
 | OA | Compte sans fiche : quoi faire, et son mot de passe | ABNAHME-2 | FAIT, revu sur 4e27cdbde20 |
-| G3 | Avant 5 h, Heute dit « Schöne Nacht », Stunden et Team « Guten Abend » à la même minute | MA-1 | MANQUE, pas bloquant |
+| G3 | Avant 5 h, Heute dit « Schöne Nacht », Stunden et Team « Guten Abend » à la même minute | MA-TELEFON | RÉPARÉ, rejoué le 24.12. (9e66eb15021), dans la file |
 | U1 | Teilzeit préparée pour janvier : les congés de 2026 tombaient de 24 à 12 jours | A6 | FAIT avec `urlaub:vertrag_am_1224`, revu à 360 sur 98ae7fae3a1 (Stunden et Frag Josan) ; le report de fin d'année est jugé au bureau |
-| G4 | Personne sans aucun Einsatz : « Vertrag 18,5 h/Woche » dès décembre pour un contrat qui commence en janvier | MA-1 | MANQUE, pas bloquant |
+| G4 | Personne sans aucun Einsatz : « Vertrag 18,5 h/Woche » dès décembre pour un contrat qui commence en janvier | MA-TELEFON | RÉPARÉ, rejoué le 24.12. (9e66eb15021), dans la file |
 | J1 | Tank, Beleg envoyé sans réseau : « Beleg erhalten · Dein Beleg wird geprüft. Du musst nichts tun. » alors qu'il est encore dans le téléphone | proposé : MA-3 | MANQUE, déjà en production |
 | J2 | Fahrgemeinschaft, absage sans réseau : « Die Einsatzleitung organisiert neu. », sans « wartet auf Netz » | proposé : MA-1 | MANQUE, déjà en production |
 | J3 | Feierabend arrivé en base mais réponse perdue : « wartet auf Netz » reste plus de 4 minutes, jusqu'au prochain retour de réseau | proposé : MA-TELEFON | MANQUE, déjà en production |
