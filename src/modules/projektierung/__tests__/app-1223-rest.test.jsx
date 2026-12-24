@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("react", async (orig) => { const { miniReact } = await import("../../../modules/anforderungen/__tests__/miniHooks.js"); const m = miniReact(await orig()); return { ...m, default: { ...m.default, ...m } }; });
 const React = await import("react");
-const { rendern, finden, text } = await import("../../../modules/anforderungen/__tests__/miniHooks.js");
+const { rendern, finden } = await import("../../../modules/anforderungen/__tests__/miniHooks.js");
 const { beispielModell, beispielVon } = await import("../beispiel.js");
 const D = await import("../dossier.js");
 const { blattPlan } = await import("../blattPlan.js");
