@@ -1,13 +1,14 @@
 # Reprise SRV2-SCHNELL (compte 4), 24.12.2026, 09:55
 
-## État du 24.12., 13:25 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
+## État du 24.12., 14:10 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
 | Quoi | Branche @ sha | État |
 |---|---|---|
 | Brotli, `perf:brotli_1221` | c4/lot-brotli-1224 @ f5badca6ddc | en production depuis 13:05 ; le « br » sur le vrai Cloudflare est contrôlé par COORD |
 | Base neuve = production, avec les migrations sans fichier | c4/h98-prod-gleich-1224 @ dd491ef2e52 (contient b10e9d43402) | dans la file ; une seule migration à poser, 20261224004200 : cinq tables entrent dans la photo de nuit |
 | Neuf bancs rouges de la production | c4/lot-rouges-erster-fall-1224 | dans la file, essais seulement |
 | Photo de nuit de 41 Mo | `prets/SRV2-SCHNELL-3.md`, section 33 | expliquée |
-| Fichiers dans le stockage, base de test | `prets/SRV2-SCHNELL-DATEIEN-TEST.md` | les pas 3 à 6 attendent COORD, seul à avoir l'accès |
+| Fichiers dans le stockage, base de test | `prets/SRV2-SCHNELL-DATEIEN-TEST.md` | les pas 3 à 6 sont écrits en commandes exactes ; COORD les joue |
+| Josan sur la ville, fraîche en 0,2 à 0,6 s | c4/josan-stadt-bereit-1224 @ c8c790c3d28 | dans la file, clé `josan:stadt_bereit_1224` éteinte ; `prets/SRV2-JOSAN-VITE.md` |
 | 20261224001700 | c4/lot-ja-recht-1224 @ e3a244494f6 | attend le mot du Chef |
 
 Restent rouges sur la production, pas au serveur : `app-kopplung`, `erfassungs-stand`, `entlastung-belegt-1219` (sources anciennes d'App.jsx et de V2).

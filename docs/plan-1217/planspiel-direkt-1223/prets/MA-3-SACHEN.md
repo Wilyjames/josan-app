@@ -213,3 +213,26 @@ Branche `c4/h98-ma-sachen-1224` @ 6233dcfbf68, réunie avec `c4/h98-suite-1224` 
 
 **Reste ouvert :**
 - « Die Gesamtschleife ist noch nicht gelesen » reste environ 2 min après une panne, clé allumée ou éteinte (donné à Z2).
+
+## Lot 15 : Josan-Assistent dans l'app du Mitarbeiter, au téléphone (24.12., ordre du Chef de 13:19)
+Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra qui conduit à 360, puis passager, nuit et compte tout neuf à 390.
+
+**Vingt questions : 15 justes, 5 ratées.** Justes : demain, où, avec qui, qui monte, heures de décembre, Überstunden (renvoie au Blatt Stunden), Urlaub genehmigt, reste d'Urlaub, samedi, prochain jour libre, Unterkunft, Tankbeleg, argent (dit que la date n'est pas dans l'app), Material, Führerschein.
+| Ratée | Josan répond | À qui |
+|---|---|---|
+| Was mache ich nächste Woche? | des passages de Handbuch | S1 |
+| Muss ich heute noch etwas machen? | pas compris | S1 |
+| Wer ist mein Chef auf der Baustelle? | des passages de Handbuch | S1 |
+| Mit welchem Auto fahre ich morgen? | qui monte, pas le véhicule | S1 |
+| Wann muss ich losfahren? | le trajet déjà fait ; l'heure seulement plus bas | S1 |
+| en plus : Wen rufe ich an, wenn ich mich verspäte? | pas compris | S1 |
+| en plus : Wo ist mein Leistungsnachweis? | les Nachweise du profil | S1 |
+
+**Dix ordres : 4 compris, 6 ratés.** Compris : krank, morgen krank, Tankbeleg, Handschuhe. Ratés, tous à S2 : Urlaub vom … bis …, Vorschuss 200 €, später kommen, Abweichung, Nachricht an die Disposition, Schicht tauschen. S2 les fait dans c4/josan-auftraege-voll-1224.
+
+**Corrigé ici**, `c4/ma3-josan-telefon-1224` @ 02c4fa300c67, sans clé, sans migration :
+- « Melde mich für morgen krank » ouvrait la Krankmeldung à AUJOURD'HUI. Elle s'ouvre au jour dit. Pareil pour lundi, et pour Urlaub.
+- « Ich brauche neue Handschuhe » : le mot est écrit dans le formulaire.
+- Tankbeleg : l'onglet Tank s'ouvre, plus l'ancien Kraftstoff sous Anträge.
+- Après un ordre, on ne voyait que « Ja, ausführen ». Le titre et le jour sont maintenant à l'écran. Une fois sur quatorze, l'ancien défilement est revenu ; cause pas trouvée, plus jamais revu ensuite.
+
