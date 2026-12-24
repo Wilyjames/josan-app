@@ -1,16 +1,17 @@
 // ZWILLING-SMART-3 · 24.12.2026 · T5 lot 6 — DE BOUT EN BOUT, niveau 4 réglé dans le MONDE INVENTÉ du banc seulement (base PGlite en mémoire) :
 // la Krankmeldung est accordée → la carte annonce le remplaçant (aucun message) → la fin du délai d'Einspruch est avancée dans le banc et le tic
 // du serveur passe → l'app inscrit le remplaçant toute seule → la Lage le dit → la direction le reprend dans la Zwilling-Steuerung → le plan est
-// revenu comme avant. NEIN=1 : « Nicht einsetzen » sur la carte, puis le délai passe et rien n'est inscrit.
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> [BREITE=390] [NEIN=1] [AN=…] node scripts/zwilling-nacht-1224/stufe.mjs <dossier>   (code 1 si un contrôle est faux)
+// revenu comme avant. Lot 6c : le délai finit au plus tard 2 h avant la Schicht ; TROIS postes ouverts ailleurs que dans « Mein digitaler Zwilling »,
+// un seul écrit. EILT=1 : les postes sont à deux heures du début, aucun ordre, « Übernehmen » reste, une cloche, la carte devant « Bei dir ». NEIN=1 : « Nicht einsetzen » sur la carte, puis le délai passe et rien n'est inscrit.
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> [BREITE=390] [NEIN=1 | EILT=1] [AN=…] node scripts/zwilling-nacht-1224/stufe.mjs <dossier>   (code 1 si un contrôle est faux)
 import fs from "node:fs";
 import path from "node:path";
 import { bankStarten, WURZEL } from "../planspiel-abnahme-1222/bank.mjs";
-const [aus = "stufe"] = process.argv.slice(2), NEIN = process.env.NEIN === "1", B = Number(process.env.BREITE) || 1440, ID = "D1.app.ersatzKette", z = {}, pruef = {};
+const [aus = "stufe"] = process.argv.slice(2), NEIN = process.env.NEIN === "1", EILT = process.env.EILT === "1", B = Number(process.env.BREITE) || 1440, ID = "D1.app.ersatzKette", z = {}, pruef = {};
 const MIG = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261224011100_ersatz_deckel_hoch_1224.sql"), "utf8");
 const bank = await bankStarten({ karte: process.env.KARTE, ohne: ["autopilot:geld_1214"],
   ...(process.env.DIST ? { dist: process.env.DIST } : {}),
-  an: ["zwilling:nacht_probe_1224", "zwilling:autopilot_bericht_1224", "zwilling:ersatz_stufe_1224", ...(process.env.AN || "").split(",").filter(Boolean)] });
+  an: ["zwilling:nacht_probe_1224", "zwilling:schon_ausgefallen_1224", "zwilling:autopilot_bericht_1224", "zwilling:ersatz_stufe_1224", ...(process.env.AN || "").split(",").filter(Boolean)] });
 // après la carte des clés : la migration du plafond lit vernetzung:auto_max_1217 (rejouable)
 await bank.db.exec(MIG);
 await bank.db.query("insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle) values ($1, 4, 'eigen') on conflict (ablauf_id) do update set stufe = 4, quelle = 'eigen'", [ID]);
@@ -24,7 +25,9 @@ const plan = async () => new Map((await q(`select w.tag || '|' || b.block_index 
 const anders = (v, n) => [...new Set([...v.keys(), ...n.keys()])].filter((k) => v.get(k) !== n.get(k)).map((k) => ({ zelle: k, vorher: v.get(k) ?? null, nachher: n.get(k) ?? null }));
 const kurz = (l) => l.map((x) => x.pfad.replace("/rest/v1/", ""));
 const nachrichten = (l) => l.filter((x) => /msgs|chat|notif|glocke|push|ln-mail|plan_senden/.test(x.pfad + x.body)).map((x) => `${x.pfad} ${x.body.slice(0, 160)}`);
-const auf = (drole) => bank.sitzung({ drole, breite: B, planspiel: false, skala: 2 });
+// EILT : l'heure des postes seule avance (05:00 demain, Berlin) ; la base garde la sienne, comme un vrai serveur qu'on n'arrête pas
+const morgen5 = () => { const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() + 86400000)); return new Date(`${t}T04:00:00Z`); };
+const auf = (drole) => bank.sitzung({ drole, breite: B, planspiel: false, skala: 2, ...(EILT ? { uhr: morgen5() } : {}) });
 let s = await auf("einsatzleiter");
 const bild = async (name, ort = null) => { if (ort) await ort.scrollIntoViewIfNeeded().catch(() => {});
   for (const d of [false, true]) { await s.page.evaluate((x) => { if (x) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme; }, d); await s.page.waitForTimeout(300); await s.bild(path.join(aus, `${B}-${d ? "dunkel" : "hell"}-stufe-${name}.png`)); }
@@ -43,11 +46,31 @@ try {
   if (await best.count()) { await best.click(); await s.page.waitForTimeout(400); }
   const blatt = s.page.locator('[data-anker="zwilling.ersatzplan-sofort"]').first();
   gut("die Karte kommt", await blatt.waitFor({ timeout: 90000 }).then(() => true, () => false));
+  if (EILT) {
+    gut("die Karte sagt, dass es eilt", await s.page.locator('[data-anker="zwilling.ersatzplan-eilt"]').first().waitFor({ timeout: 30000 }).then(() => true, () => false));
+    sag("karteText", glatt(await blatt.innerText().catch(() => ""))); await s.ruhig(15000, 900); await bild("eilt-karte");
+    gut("„Übernehmen“ bleibt auf der Karte", (await blatt.locator('[data-geste="ersatzplan-uebernehmen"]').count()) === 1);
+    gut("kein Auftrag, der von allein läuft", (await auftraege()).length === 0); gut("der Plan ist unverändert", anders(planVorher, await plan()).length === 0);
+    // das Banc führt die Glocken im Magazin (state:notifv2), nicht in der Tabelle : glocke_senden selbst ist hier NICHT geprobt
+    const glocken = async () => { const v = (await q("select value from public.app_state where key = 'state:notifv2'"))[0], l = typeof v?.value === "string" ? JSON.parse(v.value) : v?.value; return (Array.isArray(l) ? l : []).filter((x) => x && x.typ === "ersatz_eilt"); };
+    const gl = await glocken(); sag("glocke", gl);
+    gut("eine Glocke an die Einsatzleitung", gl.length === 1 && gl[0].an === "dispo:einsatzleiter");
+    await s.page.locator('[data-geste="ersatzplan-spaeter"]').click().catch(() => {}); await s.zu(); s = await auf("einsatzleiter"); await s.geh("/lage"); await s.ruhig(15000, 900);   // ein anderer Schreibtisch
+    const e = s.page.locator('[data-anker="lage.ersatz-eilt"]').first(); gut("die Lage zeigt es vor „Bei dir“", await e.waitFor({ timeout: 60000 }).then(() => true, () => false));
+    sag("lageEilt", glatt(await e.innerText().catch(() => ""))); await bild("eilt-lage", e); sag("ersatzplaene", glatt(await s.page.locator('[data-anker="lage.ersatzplaene"]').first().innerText().catch(() => "")));
+    await e.locator("button").click().catch(() => {}); gut("„Übernehmen“ öffnet den Ersatzplan", await s.page.locator('[data-geste="ersatzplan-uebernehmen"]').first().waitFor({ timeout: 90000 }).then(() => true, () => false));
+    await s.ruhig(15000, 900); gut("danach noch immer dieselbe eine Glocke", (await glocken()).length === 1);
+    throw Object.assign(new Error("fertig"), { fertig: true });
+  }
   gut("der Ersatz ist angekündigt", await s.page.locator('[data-anker="zwilling.ersatzplan-angekuendigt"]').first().waitFor({ timeout: 30000 }).then(() => true, () => false));
   sag("karteText", glatt(await blatt.innerText().catch(() => ""))); sag("knoepfe", await blatt.locator("button").allInnerTexts().catch(() => []));
   await s.ruhig(15000, 900); await bild("angekuendigt");
   const a1 = await auftraege(); sag("nachAnkuendigung", a1); sag("geschriebenBisAnkuendigung", kurz(s.schreiben.slice(mark)));
   gut("jeder Auftrag steht in der Einspruchsfrist", a1.length > 0 && a1.every((a) => a.status === "einspruch_frist" && a.stufe === 4 && a.frist));
+  const frist = await q("select einspruch_bis, erstellt_am from public.zwilling_auftraege where ablauf = $1", [ID]), beginn = async (e) => (await q("select s.uhrzeit, w.monday::text as mo from public.schichten s join public.plan_bloecke b on b.id = s.block_id join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 and b.block_index = $2 and s.wochentag = $3 and s.deleted_at is null", [e.weekTag, e.block, e.tag]))[0];
+  const st0 = await beginn(a1[0].entwurf).catch((x) => ({ fehler: String(x.message) })); sag("frist", { ...frist[0], schicht: st0 });
+  const rest = (Date.parse(`${new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(Date.now() + 86400000))}T07:00:00+01:00`) - Date.parse(frist[0].einspruch_bis)) / 3600000; sag("stundenVorBeginn", rest);
+  gut("die Frist endet spätestens 2 Stunden vor der Schicht", rest >= 2 && Date.parse(frist[0].einspruch_bis) - Date.parse(frist[0].erstellt_am) >= 3600000);
   gut("der Plan ist bei der Ankündigung unverändert", anders(planVorher, await plan()).length === 0);
   sag("nachrichtenVorFrist", nachrichten(s.schreiben.slice(mark)));
   if (NEIN) {
@@ -61,11 +84,14 @@ try {
     await s.page.locator('[data-geste="ersatzplan-spaeter"]').click().catch(() => {});
     const t1 = await lage("lage-angekuendigt"); sag("lageAngekuendigt", t1); gut("die Lage nennt die Ankündigung", /Einspruch bis/.test(t1));
     sag("tick", await fristVorbei());
-    await s.zu(); s = await auf("einsatzleiter"); const m = s.schreiben.length;   // un bureau s'ouvre après le délai : l'app exécute seule, sans clic
-    await s.page.waitForTimeout(12000); const w1 = await auftraege(); sag("ohnePlan", w1.map((a) => a.status)); gut("ohne geladenen Plan wartet der Auftrag, er scheitert nicht", w1.every((a) => ["faellig", "ausgefuehrt"].includes(a.status)));
-    await s.geh("/mein_zwilling");
+    await s.zu(); const m = 0;   // trois postes s'ouvrent après le délai, aucun dans « Mein digitaler Zwilling » : l'app exécute seule, une fois
+    const posten = await Promise.all([["einsatzleiter", "/plan"], ["chefin", "/lage"], ["einsatzleiter", "/antr"]].map(async ([d, w]) => { const x = await auf(d); await x.geh(w); return x; })); s = posten[0];
     for (let i = 0; i < 50; i++) { const l = await auftraege(); if (l.every((a) => !["einspruch_frist", "faellig", "laeuft"].includes(a.status))) break; await s.page.waitForTimeout(1500); }
-    await s.ruhig(15000, 900); const a2 = await auftraege(), planNach = await plan(); sag("nachFrist", a2); sag("geschriebenNachFrist", kurz(s.schreiben.slice(m))); sag("nachrichtenNachFrist", nachrichten(s.schreiben.slice(m)));
+    await s.ruhig(15000, 900); const a2 = await auftraege(), planNach = await plan(); sag("nachFrist", a2); const alles = posten.flatMap((x) => x.schreiben); sag("geschriebenNachFrist", kurz(alles)); sag("nachrichtenNachFrist", nachrichten(alles));
+    sag("posten", posten.map((x) => ({ wo: new URL(x.page.url()).pathname, reserviert: kurz(x.schreiben).filter((y) => /einmal_reservieren/.test(y)).length, fertig: kurz(x.schreiben).filter((y) => /einmal_abschliessen/.test(y)).length })));
+    gut("drei Posten offen, einer hat es getan", posten.reduce((n, x) => n + kurz(x.schreiben).filter((y) => /einmal_abschliessen/.test(y)).length, 0) === a2.length);
+    gut("kein Posten wurde auf einen anderen Schirm geführt", posten.map((x) => new URL(x.page.url()).pathname).join().replace(/\/plan\/kw\d+-\d+/, "/plan") === "/plan,/lage,/antr");
+    await Promise.all(posten.slice(1).map((x) => x.zu()));
     gut("die App hat jeden Ersatz allein eingesetzt", a2.length === a1.length && a2.every((a) => a.status === "ausgefuehrt"));
     const neu = anders(planVorher, planNach); sag("planGeaendert", neu);
     gut("der Ersatz steht im Plan, und nur er", neu.length === a2.length && a2.every((a) => neu.some((x) => x.zelle === [a.entwurf.weekTag, a.entwurf.block, a.entwurf.tag, a.entwurf.pi].join("|") && String(x.nachher).includes(a.entwurf.ersatzMaId))));
@@ -81,6 +107,6 @@ try {
   }
   const st = await stufe(); gut("die Stufe hat niemand geändert", st && st.stufe === 4 && st.quelle === "eigen");
   gut("keine Anfrage nach draußen", s.fremd.length === 0);
-} catch (e) { gut("durchgelaufen", false); sag("fehler", String((e && e.stack) || e).slice(0, 700)); await s.bild(path.join(aus, `${B}-fehler.png`)).catch(() => {}); }
+} catch (e) { if (!(e && e.fertig)) { gut("durchgelaufen", false); sag("fehler", String((e && e.stack) || e).slice(0, 700)); await s.bild(path.join(aus, `${B}-fehler.png`)).catch(() => {}); } }
 sag("konsole", s.konsole.slice(0, 10)); sag("http4", s.http4.slice(0, 10));
 await s.zu().catch(() => {}); await bank.zu(); process.exit(Object.values(pruef).every(Boolean) ? 0 : 1);
