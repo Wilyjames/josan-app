@@ -964,3 +964,13 @@ J'avais écrit « aucun mot Bahnarzt / Psycho dans les réponses du serveur ». 
 ## 24.12.2026 · Rentabilität, fichiers PDF, Excel, CSV : BON, avec un petit manque
 - Lecture du carburant tombée : « nicht gelesen » dans les cases et « (ohne Kraftstoff) » dans les titres Kosten, Gewinn, Marge des trois fichiers. Après le retour : fichiers comme avant la panne. Projektmanager : mêmes mentions.
 - **Petit manque** : quand le carburant n'est lu qu'en partie, l'écran dit « nicht alles gelesen », les trois fichiers montrent le montant partiel seul (0,48 au lieu de 10,96 ; Summe 1,42 au lieu de 63,82), sans mention dans la case. Montants inventés.
+
+## 24.12.2026 · nettoyage des chaînes, 20261224000400 @ faf5ea930de (version avec copie et retour) : BON pour le retour, un défaut sur ce qu'il touche
+Vingt chaînes d'essai avec un papier et trois d'une autre sorte, posées à la main, données inventées.
+- **Il ne touche pas que des noms médicaux.** 4 papiers non médicaux deviennent aussi « Pflichtnachweis » sans Frist : Lichtbild, Bankverbindung, Schweißer-Zulassung, Hochspannung Zulassung. Cause : un mot inconnu compte comme médical.
+- **Il laisse un nom médical** : « Nachweis Stufe 2 », de catégorie médicale mais au nom anodin. La garde à l'écriture laisse passer le même. Je l'avais écrit « lu, non essayé » : maintenant essayé.
+- Cause commune : le serveur juge le mot. La catégorie du type est dans `state:verwaltung`. À corriger chez Z0 : regarder d'abord la catégorie, le mot seulement si le type est inconnu.
+- Bien : SiPo-Schein, Aufenthaltstitel, Erste Hilfe, Führungszeugnis, Prüfungsschein, TÜV, Führerschein et Krank : inchangés. « dt-g2 » n'est pas confondu avec « dt-g25 ». Texte libre des Aufgaben inchangé, leurs liens suivent. Compter n'écrit rien. Un second passage : 0.
+- **Retour essayé** : chaînes, Aufgaben et cloches exactement comme avant, une chaîne ajoutée entre-temps reste. Marche aussi après l'inverse. Copie fermée aux comptes de l'app. Effacée après 30 jours : 31 jours part, 29 reste.
+- Dans l'app, avec cette version : une ancienne app écrit toujours sans le nom, la nouvelle retrouve la chaîne rangée.
+- Banc : `scripts/planspiel-direkt-wege-1223/ketten-aufraeumen-nur-medizin.mjs`.
