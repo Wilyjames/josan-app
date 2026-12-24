@@ -94,5 +94,11 @@ describe("Auf der Seite (Chromium)", () => {
     const p = await seite("an=1&josan=1"); expect((await lesen(p)).block.kopf).toBe("3 Punkte warten hierZuerst: Etwas fehlt");
     await p.click('[data-anker="seite.ein-block"] summary'); await p.click('[data-anker="josan-spaeter"]'); expect(await p.evaluate(() => window.spaeter)).toBe(1); await p.close();
   }, 240000);
+  it("was css:info_unten_1223 nur nach unten schob, kommt hinein : eine Zeile je Karte, feste Reihenfolge ; ein Link öffnet Block und Zeile ; ohne den Schlüssel bleibt sie stehen", async () => {
+    const wo = (p) => p.evaluate(() => ({ drin: [...document.querySelectorAll(".eb .eb-mehr > summary")].map((x) => x.textContent), offen: [...document.querySelectorAll(".eb-mehr[open]")].length, block: !!document.querySelector(".eb")?.open, da: document.querySelectorAll('[data-testid="erste"]').length }));
+    const p = await seite("an=1&info=1"); expect(await wo(p)).toEqual({ drin: ["Erste40", "Zweite"], offen: 0, block: false, da: 1 });
+    await p.evaluate(() => window.oeffnen("tief")); expect(await wo(p)).toMatchObject({ offen: 1, block: true }); await p.close();
+    for (const w of ["an=1", ""]) { const q = await seite(w); expect(await wo(q)).toMatchObject({ drin: [], da: 1 }); await q.close(); }
+  }, 240000);
   it("ohne Schlüssel gibt es nirgends einen Block", () => { expect(einBlockFuer("ln")).toBe(false); });
 });
