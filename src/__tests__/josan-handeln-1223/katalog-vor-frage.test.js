@@ -53,3 +53,7 @@ it("« Öffne … » : l'écran par son nom du menu, tout de suite ; un mot de p
   expect([["Öffne den Lohn-Monat", "lohnmonat"], ["Geh zum Wochenplan", "plan"], ["Mach bitte den Plan auf.", "plan"], ["Bring mich zu den Aufgaben", "todos"], ["Öffne die Fahrzeuge", "fzliste"]].filter(([s, v]) => wohin(s) !== v)).toEqual([]);
   for (const s of ["Öffne den November wieder", "Mach den Plan fertig", "Öffne den Leistungsnachweis von Hanau", "Geh"]) expect([s, katalogOrdre(s)]).toEqual([s, null]); const k = katalogOrdre("Öffne den Lohn-Monat"); expect(schirmAuf(katalogSchirm(k), { kontext, kat: k }).f.saetze).toHaveLength(1); expect(schirmAuf(katalogSchirm(k), { kontext: { drole: "fuhrpark" }, kat: k }).ziel).toBe(null);
 });
+it("A5 24.12. : « Zeig mir den Lohn-Monat November » öffnet den Lohn-Monat ; eine Person dahinter ist kein Bildschirm", () => {
+  expect(katalogOrdre("Zeig mir den Lohn-Monat November")).toMatchObject({ ansicht: "lohnmonat", schirm: true }); expect(katalogOrdre("Zeig mir die Lohnabzüge")).toMatchObject({ ansicht: "lohnauto", schirm: true }); expect(katalogOrdre("Öffne die Stundensätze")).toMatchObject({ ansicht: "loehne" });
+  expect((katalogOrdre("Zeig mir die Lohnabrechnung von Max Muster") || {}).schirm).toBeUndefined(); expect((katalogOrdre("Zeig mir den Lohn von November") || {}).schirm).toBeUndefined();
+});
