@@ -67,3 +67,5 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 61 | `zwilling_entscheidung_phase_notieren` : première étape non vérifiée | 20261224001900 | une étape impossible est refusée | VERTE, DANS LA FILE |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
+| 62 | Planspiel, Regler : « Rückgängig » efface un objectif standard | app seule | la valeur standard revient | VERTE, DANS LA FILE |
+| 63 | `planspiel_lese_sicht_1223` : 3,4 s relevées par COORD2 | sonde demandée | — | CAUSE PAS TROUVÉE |
