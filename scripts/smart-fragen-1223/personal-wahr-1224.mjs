@@ -63,5 +63,7 @@ for (const [q, da, soll] of J) { const vor = await da(), feld = s.page.locator('
   const kam = await ja.waitFor({ timeout: 15000 }).then(() => true, () => false), ms = Date.now() - t0, r = kam ? await karte.innerText() : (await seite()).slice(-1200); if (kam && process.env.BILD) await karte.screenshot({ path: process.env.BILD.replace(".png", `-${J.findIndex((x) => x[0] === q)}.png`) });
   if (kam) await ja.click(); let nach = false; for (let i = 0; i < 40 && !nach; i++) { await s.page.waitForTimeout(250); nach = await da(); } await s.page.waitForTimeout(600);
   melde(`${q} → Ja`, kam && !vor && nach && soll.every((t) => W(r).includes(W(t))), `Karte: ${r} | vorher ${vor}, nachher ${nach}`, ms); }
+// Danach gefragt : die Antwort ist schon der neue Stand, ohne den Schirm neu zu laden
+await s.page.waitForTimeout(3500); for (const [q, soll, nie] of [[`Wie ist die Telefonnummer von ${n(h)}?`, ["491702222222"], []], ["Wer fehlt heute?", [n(d)], []]]) { const { r, ms } = await frag(q); melde(`${q} (nach dem Auftrag)`, soll.every((t) => W(r).includes(W(t))) && !nie.some((t) => r.includes(t)), r, ms); }
 if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD });
 console.log(`${aus.filter((x) => x.gut).length} von ${aus.length} wahr ; http ≥ 400: ${s.http4.length}`, s.http4.slice(0, 5)); if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(aus, null, 1)); await s.zu(); await bank.zu(); process.exit(schlecht ? 1 : 0);

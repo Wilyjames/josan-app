@@ -23,7 +23,7 @@ import "../wochenplanMitte1224.css"; import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, ersatzLauf, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
-import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import { HinweiseImPlan } from "../../planenSmart/planung/HinweiseImPlan.jsx"; import { LehrenDerWoche } from "../../planenSmart/planung/LehrenDerWoche.jsx"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
+import PlanungsVergleich from "./PlanungsVergleich.jsx"; import { inRuhe } from "../../../lib/planung/inRuhe.js"; import { planenSmartAn } from "../../planenSmart/schalter.js"; import { richterHolen } from "../../planenSmart/planung/laden.js"; import { BettZiel } from "../../planenSmart/planung/bettZiel.js"; import { alsFrage, nurFragenAn, FRAGE_BEISPIELE, NUR_FRAGEN, NUR_FRAGEN_TEXT } from "../../planenSmart/planung/nurFragen.js"; import { useFreiUrteile } from "../../planenSmart/planung/useFreiUrteile.js"; import { HinweiseImPlan } from "../../planenSmart/planung/HinweiseImPlan.jsx"; import { LehrenDerWoche } from "../../planenSmart/planung/LehrenDerWoche.jsx"; import SatzAntwort, { SatzBeispiele } from "../../planenSmart/planung/SatzAntwort.jsx"; import { satzLesen as satzVerstehen, ART as SATZ_ART } from "../../planenSmart/planung/saetze.js"; import { MachbarKopf, ZuBestaetigen } from "../../planenSmart/planung/Machbar.jsx";   // S6-PLANEN (josan:zwilling_eins_1223, AUS : rien ne change)
 // 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
@@ -63,7 +63,7 @@ const isoAus = (week, d) => { try { return isoDay(dayDate(week.monday, d)); } ca
 
 export default function PlanungsPanel({
   week = null, ctxFuer = null, gewichte = null, stammdaten = null, tuerKontext = null,
-  sprache = "de", nurLesen = false,
+  sprache = "de", nurLesen = false, profil = "",   // 24.12 : das Profil sagt, ob ein Leser das Satzfeld zum Fragen bekommt (planenSmart/planung/nurFragen.js) ; kein Satz schreibt dann
   // F-BA02-02 (M1.ba-02) : le statut de confirmation de chaque Schicht
   // (`useBestaetigung(week).statusVon` chez l'hôte). Absent : rien ne change.
   statusVon = null,
@@ -98,7 +98,7 @@ export default function PlanungsPanel({
   //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
   //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
   //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
-  const [smart] = useState(planenSmartAn);   // S6-PLANEN : lue une fois au montage
+  const fragen = nurFragenAn(profil, nurLesen), [smart] = useState(planenSmartAn);   // S6-PLANEN : lue une fois au montage
   const matrix = (einstellungen && einstellungen.matrix) || null, laufNr = useRef(0), autoFuellen = useRef(false);   // 24.12 : « Füll die offenen Posten » dit dans Josan, Ja déjà donné
   const zwillingStart = () => {
     const bl = zwillingBlaseLesen();
@@ -263,7 +263,7 @@ export default function PlanungsPanel({
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
   useEffect(() => {   // 24.12 : le Ja donné dans Josan vaut « Alle übernehmen » : ligne par ligne, par la porte de l'écran, jusqu'au premier Nein
     if (!autoFuellen.current || !r || !r.gemessen) return; autoFuellen.current = false;
-    if (!offeneZeilen.length) { jaMelden({ offen: true, text: "Der Plan hat für die offenen Posten niemanden gefunden, der passt." }); return; }
+    if (!offeneZeilen.length) { jaMelden({ offen: true, text: r.zeilen.length ? "Der Plan hat für die offenen Posten niemanden gefunden, der passt." : "Für diese Woche ist nichts offen." }); return; }
     (async () => { const e = await alleBisZumErstenNein(offeneZeilen, (z) => uebernehmen(z, z.vorschlag)); setAlleStopp(e.abgelehnt ? { ...e, r } : null);
       jaMelden(e.abgelehnt ? { offen: true, text: `${e.uebernommen} von ${e.gesamt} Posten sind eingetragen. Beim nächsten hat der Plan Nein gesagt: Er steht dort.` } : { getan: true, text: `${e.uebernommen} ${e.uebernommen === 1 ? "Posten ist" : "Posten sind"} im Plan eingetragen.` }); })();
   }, [r]);   // eslint-disable-line react-hooks/exhaustive-deps -- une fois, quand le brouillon est mesuré
@@ -302,7 +302,7 @@ export default function PlanungsPanel({
   const [jaErg, setJaErg] = useState(null); const jaMelden = (e) => { setJaErg(e || null); planErgebnisMelden(e); };
   const [befehl, setBefehl] = useState(null), satzNr = useRef(0);   // S6 : { tag, nr, b, satz } ; AUS : toujours null
   const satzLesen = (t = satz, auto = false) => {
-    const b = smart && week ? satzVerstehen(t, { week, stammdaten }) : null;
+    const b0 = smart && week ? satzVerstehen(t, { week, stammdaten }) : null, b = nurLesen && fragen ? alsFrage(b0 || (planSatz(t, { week }).erkannt ? { art: SATZ_ART.PLANEN } : null)) : b0; if (auto && b && b.art === NUR_FRAGEN) jaMelden({ offen: true, text: NUR_FRAGEN_TEXT });
     if (b && b.art === SATZ_ART.FUELLEN) { setBefehl(null); setGelesen(null); if (auto) autoFuellen.current = true; return vorschlagen(b.kaesten ? { art: "baustelle", kaesten: b.kaesten, tage: b.tage, baustelle: b.baustelle } : b.tage ? { art: "tag", tage: b.tage, d: b.tage.length === 1 ? b.tage[0] : null } : { art: "woche" }); }
     if (b && b.art === SATZ_ART.BEWERTBAR) { setBefehl(null); setGelesen(null); if (auto) jaMelden({ offen: true, text: "Der Plan zeigt dort, was der Woche fehlt. Eingetragen ist nichts." }); if (ein && typeof ein.reparaturen === "function") setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) }); setReiter("einstellungen"); setTimeout(() => document.querySelector('[data-anker="planung.verantwortung"]')?.scrollIntoView({ block: "center" }), 80); return setTiroir(true); }   // A1 SMART : la même liste que « Prüfen »
     if (b) { satzNr.current += 1; setGelesen(null); return setBefehl({ tag: wochenTag, nr: satzNr.current, b, satz: t, auto }); }
@@ -409,24 +409,24 @@ export default function PlanungsPanel({
 
       {/* Lot H — la phrase. Elle ne pose rien : elle se LIT, le brouillon se
           montre, et « Kasten anlegen » passe par la porte de l'hôte. */}
-      {!nurLesen ? (
+      {!nurLesen || (fragen && smart) ? (
         <div className="pa2-satz" data-anker="planung.satz">
           <input className="pa2-satz-feld" data-anker="planung.satz-feld" type="text" value={satz}
-            aria-label={tt("In einem Satz planen")}
-            placeholder={tt("Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
+            aria-label={tt(nurLesen ? "In einem Satz fragen" : "In einem Satz planen")}
+            placeholder={tt(nurLesen ? "Wer wohnt am nächsten an Hanau?" : "Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
             onChange={(e) => { setSatz(e.target.value); setGelesen(null); setBefehl(null); setPostWeg(true); setJaErg(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && satz.trim()) satzLesen(); }} />
           <button type="button" className="pa2-btn" data-anker="planung.satz-lesen" disabled={!satz.trim() || !week}
             title={!week ? tt("Der Plan ist noch nicht gelesen.") : !satz.trim() ? tt("Zuerst einen Satz schreiben.") : ""}
-            onClick={() => satzLesen()}>{tt("Entwurf zeigen")}</button>
+            onClick={() => satzLesen()}>{tt(nurLesen ? "Fragen" : "Entwurf zeigen")}</button>
           {satzR && !satzR.erkannt
             ? <p className="pa2-leer pa2-satz-antwort" data-anker="planung.satz-antwort">{smart ? tt("Das habe ich nicht verstanden. Unten stehen Beispiele.") : tt("Das ist kein Planungssatz. Er beginnt mit „Plane“, dann Baustelle, Tag, Uhrzeit und Funktionen.")}</p> : null}
           {jaErg && jaErg.text ? <p className={jaErg.getan ? "pa2-hinweis" : "pa2-leer"} data-anker="planung.satz-ergebnis" role="status">{jaErg.getan ? "✓ " : ""}{tt(jaErg.text)}</p> : null}
           {befehlDa ? <SatzAntwort key={befehlDa.nr} befehl={befehlDa.b} satz={befehlDa.satz} week={week} ctxFuer={ctxFuer} gewichte={gewichte} stammdaten={stammdaten} matrix={matrix} vorschlag={r} strategie={ein ? ein.strategie : null} istDaten={ein ? ein.istDaten : null}
-            tagText={(d) => tagText(isoAus(week, d), sprache)} rechnen={rechnenSmart} onWahl={satzNeu} auto={!!befehlDa.auto} onErgebnis={jaMelden} onUebernehmen={onUebernehmen} onKasten={onKastenAnlegen} onDuplizieren={onDuplizieren} onWocheKopieren={onWocheKopieren}
-            onStrategie={ein ? ein.onStrategie : null} onAdressen={onAdressenErfassen} onFertig={() => { setBefehl(null); setSatz(""); }} /> : null}
-          {smart ? <SatzBeispiele onWahl={satzNeu} /> : null}
-          {satzR && satzR.erkannt ? (
+            tagText={(d) => tagText(isoAus(week, d), sprache)} rechnen={rechnenSmart} onWahl={satzNeu} auto={!!befehlDa.auto} onErgebnis={jaMelden} nurFragen={nurLesen} onUebernehmen={nurLesen ? null : onUebernehmen} onKasten={onKastenAnlegen} onDuplizieren={onDuplizieren} onWocheKopieren={onWocheKopieren}
+            onStrategie={ein && !nurLesen ? ein.onStrategie : null} onAdressen={onAdressenErfassen} onFertig={() => { setBefehl(null); setSatz(""); }} /> : null}
+          {smart ? <SatzBeispiele onWahl={satzNeu} {...(nurLesen ? { liste: FRAGE_BEISPIELE } : {})} /> : null}
+          {satzR && satzR.erkannt && !nurLesen ? (
             <div className="pa2-ersatz pa2-satz-antwort" data-anker="planung.satz-antwort">
               <p className="pa2-wer">
                 {satzR.werte.baustelle || "…"} · {satzR.werte.datum ? tagText(satzR.werte.datum, sprache) : "…"} · {satzR.werte.von ? `${satzR.werte.von}-${satzR.werte.bis}` : "…"}

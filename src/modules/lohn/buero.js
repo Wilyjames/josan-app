@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { antragDerFiche } from "./lohnGruppeKategorien.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { netMinutes, grundlohnAm, kategorienLohn, feiertageFuerJahr } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { antragDerFiche } from "./lohnGruppeKategorien.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
 import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze, bueroKeineStundenText, bueroBeginnGleichEnde, bueroUeberlappungGrenze } from "./bueroPlausi.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "../../lib/lohnEntscheide1111.js"; import { bueroAussendienstDazu, bueroAussendienstDatev } from "./bueroAussendienst.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag · 09.11.2026 LN-OPTIMIERUNG ⑦b : VMA Außendienst Büro
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -1291,7 +1291,7 @@ export function bueroArbeitstage(monat, feiertage = []) {
   return at;
 }
 export function bueroFixAbzug(zeile, ma, sd, monat, kats) {
-  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const feiertage = feiertageFuerJahr(((sd && sd.zuschlaege && sd.zuschlaege.feiertage) || []).map((f) => (f && f.datum) || f), +String(monat).slice(0, 4), sd);   // 24.12. : die Liste des Hauses endet 2026, wie im Nachweis
   const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit_168" };
   const tage = new Set();
   for (const x of kats || []) {

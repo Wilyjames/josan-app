@@ -33,14 +33,17 @@
 }
 /* La ligne des suites, partout où elle est : un trait fin au lieu d'un cadre, et le bouton plein reste celui du geste. */
 .zfg.zfg.zfg { margin: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+.zfg.zfg.zfg:not(:last-child) { margin-bottom: 16px; }
 .zfg.zfg.zfg .zfg-zahl { font-size: 15px; line-height: 21px; font-weight: 650; }
 .zfg.zfg.zfg .zfg-was { font-size: 14px; line-height: 21px; }
 .zfg.zfg.zfg .zfg-was b { font-weight: 600; }
 .zfg.zfg.zfg .zfg-satz { gap: 0 8px; }
-.zfg.zfg.zfg .zfg-tun > button { min-height: 36px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--tinte); }
+.zfg.zfg.zfg .zfg-tun button:not(.zfg-frist button) { min-height: 36px; padding: 0 14px; border: 1px solid var(--linie); border-radius: 8px; background: var(--flaeche); box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--tinte); }
 .zfg.zfg.zfg[data-art="ruhig"], .zfg.zfg.zfg[data-art="rechnet"] { font-size: 14px; line-height: 21px; }
 .zfg.zfg.zfg .zfg-auf { margin-top: 12px; }
 .zfg.zfg.zfg .zfg-auf h4 { padding: 12px 0 4px; font-size: 12.5px; line-height: 18px; font-weight: 600; color: var(--tx-muted); }
 .zfg.zfg.zfg .zfg-auf :is(li, p) { font-size: 14px; line-height: 21px; }
 .zfg.zfg.zfg .zfg-auf p { padding: 2px 0; }
-@media (max-width: 640px) { .zfg.zfg.zfg .zfg-tun > button { min-height: 44px; } }
+@media (max-width: 640px) { .zfg.zfg.zfg .zfg-tun button:not(.zfg-frist button) { min-height: 44px; } }
+/* Rückmeldung erfassen am Telefon : le jour gardait 180 px, le « ✕ » sortait de la carte (MA-TELEFON, 24.12.). */
+@media (max-width: 640px) { .ub-erf.ub-erf .ub-erf-s > span { min-width: 0; } }

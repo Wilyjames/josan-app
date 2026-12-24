@@ -30,11 +30,18 @@ export const LAGE_JSX_ZAHL = Object.freeze([
   Object.freeze([" import { Gezaehlt } from \"../../zwillingNeu/kern/zahlFertig.js\";", ""]),
   Object.freeze(["{\" \"}<Gezaehlt>{zuTun", "{\" \"}{zuTun"]),
   Object.freeze(["tt(\"Alles im grünen Bereich.\")}</Gezaehlt>", "tt(\"Alles im grünen Bereich.\")}"]),
-  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
+  Object.freeze(["aufgaben.zahl\"><Gezaehlt>{offen ? zeilenFaelle(wieOben ? wieOben.zeilen : kompassZahl(k), offen) : zahlOderStrich(offen)}</Gezaehlt></span>", "aufgaben.zahl\">{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}</span>"]),
   Object.freeze(["<Gezaehlt kurz><span", "<span"]),
   Object.freeze(["}</span></Gezaehlt> : null}", "}</span> : null}"]),
 ]);
 export const LAGE_JSX_S5 = Object.freeze([
+  // A1 24.12 : « 14 Baustellen » étaient 14 Kästen de 5 Baustellen ; un seul nombre d'Anträge sur la page
+  Object.freeze(["<Stat zahl={orteZahl(h.baustellen)} wort={orteZahl(h.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\"}", "<Stat zahl={h.baustellen.length} wort={h.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\"}"]),
+  Object.freeze(["{tt(h.baustellen.length - MAX === 1 ? \"weiterer Einsatz\" : \"weitere Einsätze\")}", "{tt(h.baustellen.length - MAX === 1 ? \"weitere Baustelle\" : \"weitere Baustellen\")}"]),
+  Object.freeze(["<b>{orteZahl(heute.baustellen)}</b> {tt(orteZahl(heute.baustellen) === 1 ? \"Baustelle\" : \"Baustellen\")}.", "<b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? \"Baustelle\" : \"Baustellen\")}."]),
+  Object.freeze(["darf drole={drole} onGehZu={onGehZu} /> : null, zeilen) : heuteBueroDazu(", "darf drole={drole} onGehZu={onGehZu} /> : null) : heuteBueroDazu("]),
+  Object.freeze(["heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null, zeilen)}{/* Z1 étape 3", "heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3"]),
+  Object.freeze(["import { orteZahl } from \"../../../lib/smart/startTag.js\"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from \"../fallOeffnen1224.js\"; ", "import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from \"../fallOeffnen1224.js\"; "]),
   Object.freeze(["const namen = a ? [a.baustelle, sacheVon(a), a.tag", "const namen = a ? [a.baustelle, a.tag"]),
   Object.freeze(["new Set([e.baustelle, sacheVon(e), e.tag", "new Set([e.baustelle, e.tag"]),
   // A1 24.12 (josan:zwilling_eins_1223) : la porte de chaque ligne va au cas nommé (modules/smart/fallOeffnen1224.js)
@@ -50,6 +57,10 @@ export const LAGE_JSX_S5 = Object.freeze([
   Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),
   Object.freeze(["erledigen = null, ersatz = null,", "erledigen = null,"]),
   ...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
+  // 24.12 (zug33) : la Lage reprend le même nombre que la pastille du haut (lageBestand1224.js)
+  Object.freeze([" import { useGleicherBestand } from \"../lageBestand1224.js\";", ""]),
+  Object.freeze(["export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,", "export default function Lage({"]),
+  Object.freeze(["const offen = wieOben ? wieOben.faelle : kompassFaelle(k);", "const offen = kompassFaelle(k);"]),
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
   Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),

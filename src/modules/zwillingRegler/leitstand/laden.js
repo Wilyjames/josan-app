@@ -274,7 +274,8 @@ export async function leitstandLesen(heute, { porten = leitstandPorten(), profil
     ...(lnVersand !== undefined ? { lnVersand } : {}),         // Q1 #56 : clé AN seulement
     quellen: {
       ziele: koord && Array.isArray(koord.ziele) ? koord.ziele : undefined,
-      befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : undefined,
+      // JUMEAU-2 (24.12.2026) : le magasin des Befunde naît au premier Befund ; absent et lu sans erreur = aucun Befund (lu et vide), plus « Die Quelle ist gerade nicht gelesen. »
+      befunde: bef && Array.isArray(bef.befunde) ? bef.befunde : profil === "statistiker" && bef == null && !leseFehlerFuer("state:statistik_befunde") ? [] : undefined,
       vorschuss: antr && Array.isArray(antr.antraege) ? ohneBetrag(antr.antraege) : undefined,
       lv_erschoepft: lvMeldungen || undefined,
       ...f2b,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, uk_anpassung, uk_leer, wirtschaft, miete, fahrt_person

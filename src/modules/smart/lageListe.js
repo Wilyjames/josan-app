@@ -15,7 +15,7 @@ import { gruppeVon } from "../zwillingNeu/kern/info.js"; import { woText } from 
 import { berlinJetzt } from "../zwillingNeu/kern/zeit.js";
 import { GRUPPEN } from "../gemeinsam/info/info.js";
 import { zustandStand } from "../zwillingZustand/zustand.js";
-import { wocheMitTag } from "../../lib/smart/startTag.js";
+import { orteZahl, wocheMitTag } from "../../lib/smart/startTag.js";
 import { DIMENSION, DIMENSIONEN, dimensionVonRegel } from "../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND, BEIFAHRER_MAX, fremderSatz, gleicheZusammen } from "../../lib/smart/beifahrer.js";
 import { erfahrungSaetze } from "../../lib/smart/erfahrungSaetze.js";
@@ -83,7 +83,7 @@ export function lageSatz(gruppen, tag = null) {
   const n = (k) => (gruppen.find((g) => g.k === k) || { anzahl: 0 }).anzahl, jetzt = n("jetzt"), heute = n("heute"), aus = [];
   if (tag && tag.plan) {
     if (!tag.schichten) aus.push("Heute ist niemand eingeplant.");
-    else { const b = tag.baustellen.length; aus.push(`Heute ${tag.leute === 1 ? "arbeitet 1 Person" : `arbeiten ${tag.leute} Personen`} auf ${b === 1 ? "einer Baustelle" : `${b} Baustellen`}${tag.unbestaetigt ? `, ${tag.unbestaetigt === 1 ? "eine Schicht ist" : `${tag.unbestaetigt} Schichten sind`} noch nicht bestätigt.` : ", alle Schichten sind bestätigt."}`); }
+    else { const b = orteZahl(tag.baustellen); aus.push(`Heute ${tag.leute === 1 ? "arbeitet 1 Person" : `arbeiten ${tag.leute} Personen`} auf ${b === 1 ? "einer Baustelle" : `${b} Baustellen`}${tag.unbestaetigt ? `, ${tag.unbestaetigt === 1 ? "eine Schicht ist" : `${tag.unbestaetigt} Schichten sind`} noch nicht bestätigt.` : ", alle Schichten sind bestätigt."}`); }
   }
   if (jetzt) aus.push(`${jetzt === 1 ? "Eine Sache ist" : `${jetzt} Sachen sind`} schon überfällig.`);
   if (heute) aus.push(`${heute === 1 ? "Eine Sache ist" : `${heute} Sachen sind`} heute noch zu retten.`);
@@ -98,6 +98,8 @@ export function horizonteVon(liste, jetzt) {
   return aus;
 }
 
+/** S5, 24.12 : un titre replié dit ce qu'il contient (« Zwilling 3 », « Kette 2 » ne disaient rien au téléphone). La phrase dessous reste. */
+export const DIMENSION_TITEL = Object.freeze({ zwilling: "Berechnete Fälle", vorschau: "Fehlt in den nächsten Tagen", assistent: "Deine offenen Aufträge an Wily", erfahrung: "Aus früheren Fehlern", kompass: "Deine ganze Liste", kette: "Laufende Abläufe", radar: "Für die nächste Prüfung" });
 /**
  *  LES SEPT DIMENSIONS, chacune avec son compte : tiré de la même liste, jamais d'un second calcul.
  *  `zahl` null = nicht gelesen. Le Kompass porte le compte de toute la liste.
@@ -114,7 +116,7 @@ export function dimensionenVon(liste, { auftraege, lektionen } = {}) {
     [DIMENSION.ASSISTENT]: [Array.isArray(auftraege) ? auftraege.filter((a) => a && s(a.stand) === "offen").length : null, []],
     [DIMENSION.ERFAHRUNG]: [Array.isArray(lektionen) ? lektionen.filter((x) => x && x.stand === "treffen").length : null, []],
   };
-  return DIMENSIONEN.map((d) => ({ id: d.id, wort: d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
+  return DIMENSIONEN.map((d) => ({ id: d.id, wort: DIMENSION_TITEL[d.id] || d.wort, satz: d.satz, zahl: zahl[d.id][0], eintraege: zahl[d.id][1] }));
 }
 
 const SCHWERE = (e) => (e.schwere === "rot" || e.dringend ? "rot" : e.schwere || "info");

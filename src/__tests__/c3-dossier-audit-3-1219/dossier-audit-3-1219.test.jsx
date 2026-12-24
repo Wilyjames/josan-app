@@ -115,12 +115,8 @@ describe("③ gardes", () => {
     // planspiel:fassung_1223 (ordre du Chef 23.12. ; AUS : le bouton rend null) : LISTE FERMÉE des deux compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
     const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];   // « Leitwerk » (le nouveau nom, 23.12) est nommé une seule fois : _komplemente.js
     const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
-    // Regler (07df0378a08, 24.12, sans clé) : « erreichbar » dit le nombre de semaines quand la mesure n'en a que 2 ou 3. LISTE FERMÉE, un ajout par écran.
-    const WOCHEN = { "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": '${s.wochen >= 2 && s.wochen < 4 ? ` (${tt("aus")} ${s.wochen} ${tt("Wochen")})` : ""}',
-      "src/modules/zwillingRegler/premium/LeitstandPremium.jsx": '${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}' };
-    const ohneWochen = (t, f) => { if (!WOCHEN[f]) return t; expect(t.split(WOCHEN[f]).length, f).toBe(2); return t.replace(WOCHEN[f], () => ""); };
     // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
-    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(vorModul1224(f, ohneWochen(lies(f), f)), f)), f) !== amBasis(f)).join("\n")).toBe("");
+    expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(vorModul1224(f, lies(f)), f)), f) !== amBasis(f)).join("\n")).toBe("");
     const s = lies("src/lib/dossierAudit3_1219.js");
     expect(s).not.toMatch(/\(\?<[!=]|\d+px|lohn/i);
     expect(s.match(/^import .*$/gm)).toEqual(['import { schalterAn } from "./schalterKarte.js";']);

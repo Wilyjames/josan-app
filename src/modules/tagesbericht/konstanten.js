@@ -162,9 +162,9 @@ export const HINWEIS_TEXT = [
     + "Kalenderjahres nach dem Berichtstag, danach werden sie gelöscht. Entwürfe auf deinem Gerät höchstens 14 Tage; "
     + "beim Abmelden werden sie sofort gelöscht. Vorschläge, die du nicht übernimmst, 90 Tage. Wenn du einen Text "
     + "änderst, wird der alte Text nicht aufbewahrt — nur, dass er geändert wurde.",
-  "KI: Josan, der Assistent der App, kann dir einen Entwurf oder eine Formulierung vorschlagen. Dafür kann der "
+  "KI: Wily, der Assistent der App, kann dir einen Entwurf oder eine Formulierung vorschlagen. Dafür kann der "
     + "betreffende Text an das Sprachmodell eines Dienstleisters übermittelt werden [Anbieter und Vertrag nach "
-    + "Art. 28 DSGVO — von der Geschäftsführung einzutragen]. Josan schlägt nur vor: Nichts wird ohne deine "
+    + "Art. 28 DSGVO — von der Geschäftsführung einzutragen]. Wily schlägt nur vor: Nichts wird ohne deine "
     + "Bestätigung übernommen. Status und Uhrzeiten setzt die KI nie, Lohndaten werden nie übermittelt. Es gibt keine "
     + "automatisierte Entscheidung über dich (Art. 22 DSGVO).",
   "Wiederkehrende Aufgaben: Sobald diese Funktion eingeschaltet ist, sucht die App in den Texten „Erledigt“ und "
@@ -205,7 +205,7 @@ export const HINWEIS_TEXT = [
     + "Berichts einen Vorschlag zeigen, nur aus deinen eigenen Spuren: dein letzter Tag mit „Geplant“ (höchstens 14 "
     + "Tage zurück), die Zahl deiner eigenen Vorgänge des Tages im Verlauf der App (nur Anzahl und Art des Vorgangs aus "
     + "einer festen Liste — nie Inhalte, Namen oder Uhrzeiten, nie Lohn, Urlaub, Abwesenheit oder Zeiten) und die Zahl "
-    + "deiner an dem Tag erledigten Josan-Aufträge. Das gilt nur für heute und die sieben Tage davor; an einem Tag mit "
+    + "deiner an dem Tag erledigten Wily-Aufträge. Das gilt nur für heute und die sieben Tage davor; an einem Tag mit "
     + "Status Urlaub, Krank oder Frei wird nichts gelesen. Der Vorschlag wird nur gezeigt: Nichts wird ohne deine "
     + "Bestätigung übernommen. Er folgt festen Regeln; kein Text geht an ein Sprachmodell. Nur du siehst den "
     + "Vorschlag; die Geschäftsführung und die Administration sehen weder den Vorschlag noch die Zahlen noch die Marke "

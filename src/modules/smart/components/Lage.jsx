@@ -41,7 +41,7 @@ import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetze
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
 import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
-import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import Kompass from "../../../components/Kompass.jsx"; import { kompassFaelle, kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { useGleicherBestand } from "../lageBestand1224.js"; import { spaeterFaelle, zeilenFaelle } from "../../../components/zeilenWorte.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
@@ -219,7 +219,7 @@ function Heute({ h, onPlan, onGehZu }) {
       ) : (<>
         <div className="sx-stats" data-anker="start.heute.zahlen">
           <Stat zahl={h.leute} wort={h.leute === 1 ? "Person" : "Leute"} anker="start.heute.leute" />
-          <Stat zahl={h.baustellen.length} wort={h.baustellen.length === 1 ? "Baustelle" : "Baustellen"} anker="start.heute.baustellen" />
+          <Stat zahl={orteZahl(h.baustellen)} wort={orteZahl(h.baustellen) === 1 ? "Baustelle" : "Baustellen"} anker="start.heute.baustellen" />
           <Stat zahl={h.schichten} wort={h.schichten === 1 ? "Schicht" : "Schichten"} anker="start.heute.schichten" />
           {h.beginn ? <div className="sx-stat sx-stat-zeit" data-anker="start.heute.beginn">
             <b className="sx-stat-n">{h.beginn}</b><span className="sx-stat-w">{tt("erster Beginn")}</span></div> : null}
@@ -242,7 +242,7 @@ function Heute({ h, onPlan, onGehZu }) {
           })}
         </ul>
         {h.baustellen.length > MAX
-          ? <p className="sx-mehr-zeile">+{h.baustellen.length - MAX} {tt(h.baustellen.length - MAX === 1 ? "weitere Baustelle" : "weitere Baustellen")}</p> : null}
+          ? <p className="sx-mehr-zeile">+{h.baustellen.length - MAX} {tt(h.baustellen.length - MAX === 1 ? "weiterer Einsatz" : "weitere Einsätze")}</p> : null}
       </>)}
     </section>
   );
@@ -373,7 +373,7 @@ const SCHWERE_TON = { rot: "rot", hoch: "rot", kritisch: "rot", orange: "gelb", 
  * @param {object}   [p.heute]      design/lage-real : `dispoHeute` (null = Plan nicht gelesen)
  * @param {Array}    [p.erledigen]  design/lage-real : `dispoErledigen` (null = nichts gelesen)
  */
-export default function Lage({
+export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
   onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
@@ -394,7 +394,7 @@ export default function Lage({
   const k = l.kompass || null;
   // Die Aufgaben des Kompass, nach Regel gebündelt : « 3 × Einweisung fehlt ».
   const gruppen = startKacheln(k, 5);
-  const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté
+  const offen = wieOben ? wieOben.faelle : kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel), fall: a }) : null;
   const zeilen = Array.isArray(erledigen) ? ersatzZuerst(erledigenEhrlich(erledigen), ersatz) : [];
   const kw = startKw(zeit);
@@ -426,7 +426,7 @@ export default function Lage({
           <h2 className="lage-gruss sx-gruss" data-anker="start.gruss">{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2>
           {heute && heute.plan && heute.schichten ? (
             <p className="sx-satz" data-anker="start.satz">
-              {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{heute.baustellen.length}</b> {tt(heute.baustellen.length === 1 ? "Baustelle" : "Baustellen")}.
+              {tt(heute.leute === 1 ? "Heute arbeitet" : "Heute arbeiten")} <b>{heute.leute}</b> {tt(heute.leute === 1 ? "Person" : "Leute")} {tt("auf")} <b>{orteZahl(heute.baustellen)}</b> {tt(orteZahl(heute.baustellen) === 1 ? "Baustelle" : "Baustellen")}.
               {" "}<Gezaehlt>{zuTun ? <><b>{nOffen}</b> {tt(nOffen === 1 ? "Punkt wartet auf dich." : "Punkte warten auf dich.")}</> : ruhig === false || (lesbarAn() && (ungelesenVon(zeilen).length || !(k && k.gelesen))) ? tt("Noch nicht alles gemessen.") : tt("Alles im grünen Bereich.")}</Gezaehlt>
             </p>
           ) : <p className="sx-satz">{tt("Hier siehst du, was heute ist und was jetzt zu tun ist.")}</p>}
@@ -434,7 +434,7 @@ export default function Lage({
         <p className="sx-stand" data-anker="start.stand"><span className="sx-live" aria-hidden="true" />{tt("Aktualisiert")} {startStand(zeit)}</p>
       </header></>}{l.profilWelt && !ohneTag ? <ProfilTag drole={drole} lage={l} plan={vorausblick} radar={radar} jetzt={zeit} onGehZu={onGehZu} /> : null}
       {/* 24.12 : « Heute im Einsatz » et « Jetzt erledigen » : plus bas, à leur place du 22.12. */}
-      {teil ? heuteBueroDazu(drole, mitLeitstand && leitstandAn() ? <Leitstand teil="rest" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : null) : heuteBueroDazu(drole, (drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null)}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
+      {teil ? heuteBueroDazu(drole, mitLeitstand && leitstandAn() ? <Leitstand teil="rest" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : null, zeilen) : heuteBueroDazu(drole, (drole === "chefin" || drole === "master") && leitstandAn() ? <Leitstand faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : stundenKetteAn() && (drole === "chefin" || drole === "master") ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : null, zeilen)}{/* Z1 étape 3 (13.12) : clé zwilling:stundenkette_1213 — la chaîne de l'heure en tête du Leitstand (AUS : rien) ; zwilling:leitstand_voll_1213 AN : le Leitstand complet à sa place */}
       {/* 06.11.2026, hotfix Proprietaire : pas de rappel des notifications sur l'accueil de la Dispo (ni invitation, ni QR « aufs Handy ») */}
       {null}
       <NachZahlen an={drole === "chefin" || drole === "master"}><EntlastenGruppe><EntlastenFalte id="lage.regelkreis" titel={tt("Mein Regelkreis")}>{leitstandAn() ? <ProfilZieleVoll drole={drole} kompass={k} onGehZu={onGehZu} heute={berlinTag(zeit)} regelkreisLesen={l.regelkreisLesen || null} /> : regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} lesen={l.regelkreisLesen || null} onGehZu={onGehZu} /> : null}</EntlastenFalte>{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien ; zwilling:leitstand_voll_1213 AN : les objectifs du ch. 11 complets */}
@@ -446,7 +446,7 @@ export default function Lage({
       <section className="start-aufgaben sx-karte sx-aufgaben" data-anker="start.aufgaben" aria-labelledby="sx-auf-t">
         <div className="sx-karte-kopf">
           <h3 className="sx-h start-aufgaben-kopf" id="sx-auf-t"><StartIcon name="liste" />{tt("Deine Aufgaben")}</h3>
-          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl"><Gezaehlt>{offen ? zeilenFaelle(kompassZahl(k), offen) : zahlOderStrich(offen)}{spaeterFaelle(k && k.vertagt)}</Gezaehlt></span> : null}
+          {offen !== null ? <span className="sx-zaehler" data-anker="start.aufgaben.zahl"><Gezaehlt>{offen ? zeilenFaelle(wieOben ? wieOben.zeilen : kompassZahl(k), offen) : zahlOderStrich(offen)}{spaeterFaelle(k && k.vertagt)}</Gezaehlt></span> : null}
         </div>
         {offen === null ? <p className="sx-leer" data-anker="lage.nicht-gelesen">{tt(k && k.laedt ? MORGEN_ABEND_TEXT.LAEDT : "Die Warteschlange wurde nicht gelesen.")}</p>
           : gruppen.length ? (
@@ -595,6 +595,6 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 
 // M3 c3ox (29.11) : un instant SANS fuseau se lit en UTC (on ajoute « Z »), comme `instantTag` (kraftstoff/belegStellvertretend.js) ; un jour seul, une Date et un illisible passent tels quels.
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
-import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
+import { orteZahl } from "../../../lib/smart/startTag.js"; import { ERSATZ_STELLE, fallTuer, kettenOeffner, sacheVon } from "../fallOeffnen1224.js"; import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
 import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

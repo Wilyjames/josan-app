@@ -242,3 +242,11 @@ export function erneuerungVorschlaegeFuer(profil, vorschlaege, opt = {}) {
       .map((k) => ({ ...k, oeffnen: darf })) }))
     .filter((v) => v.vorschlaege.length);
 }
+
+/** JUMEAU-2 (24.12.2026) — un profil qui ne porte aucune de ces Fristen et ne peut pas ouvrir une Kette ne lira jamais ces sources : la carte disait
+ *  « nicht gemessen » pour toujours (Lohn, QM, Statistik, Kraftstoff). Elle dit chez qui ces Fristen sont. → les profils responsables, ou null si le profil
+ *  en porte une ou peut ouvrir (alors « nicht gemessen » reste vrai quand rien n'est lu). PUR. */
+export function fristenBeiAnderen(profil, darfOeffnen = false) {
+  const p = txt(profil), wer = [...new Set(ERNEUERUNG_QUELLEN.map((q) => q.verantwortlich))];
+  return !p || darfOeffnen || wer.includes(p) ? null : wer;
+}

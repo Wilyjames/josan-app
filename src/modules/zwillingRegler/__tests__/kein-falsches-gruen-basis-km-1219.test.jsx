@@ -101,7 +101,7 @@ describe("② KetteResteKarte", () => {
       for (const [g, wochen] of [[{ gemessen: true, wirksam: 0 }, WOCHEN], [{ gemessen: true, wirksam: 0 }, WOCHEN.slice(1)], [{ gemessen: true, wirksam: 113.5 }, WOCHEN]]) {
         G1.wert = g;
         const a = await karte(Alt, wochen);
-        expect(await karte(Neu, wochen)).toBe(a);
+        expect((await karte(Neu, wochen)).replace(/(Basis [^<·]*?) aus beendeten Schichten/, "$1 beauftragt")).toBe(a);   // 24.12, Punkt 10 : ein Wort, die Basis zählt beendete Schichten
         if (/Basis 0/.test(rahmen(a) || "")) gesehen += 1;
       }
       expect(gesehen).toBe(2);   // contre-épreuve : la prod montre bien « Basis 0 … » dans les deux cas à 0

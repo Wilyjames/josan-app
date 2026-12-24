@@ -34,6 +34,11 @@ describe("N2 · le Verlauf voit les fériés calculés", () => {
     schalter.an[NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER] = true;
     expect(feiertag(kategorienVerlauf(arg))).toContain("2027-01-01");
   });
+  it("Z4 24.12. : sans aucun Antrag en 2027, le 01.01.2027 y est aussi ; un mois à venir ne s'ouvre pas", () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2027-01-02T09:00:00Z")); schalter.an[NACHWEIS_VERLAUF_FEIERTAGE_SCHALTER] = true;
+    try { const f = feiertag(kategorienVerlauf({ ...arg, antraege: [] })); expect(f).toContain("2027-01-01"); expect(f.filter((x) => x > "2027-01-31")).toEqual([]);
+      expect(feiertag(kategorienVerlauf({ ...arg, ma: { ...ma, aktiv: false }, antraege: [] }))).not.toContain("2027-01-01"); } finally { vi.useRealTimers(); }
+  });
   it("interrupteur AUS : comme avant", () => {
     expect(feiertag(kategorienVerlauf(arg))).not.toContain("2027-01-01");
   });

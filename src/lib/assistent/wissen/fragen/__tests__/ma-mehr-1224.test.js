@@ -10,7 +10,7 @@ const ich = { drole: null, person: { name: "Max Muster", maId: "m1" } };
 const frag = (t, w = welt()) => fragenStellen(schriftlich(t, W, null), ich, { ...w, maWochen: w.data.weeks }, { roh: t });
 const F = [
   ["Was mache ich nächste Woche?", "ma-f1", "KW 52 (21.12.2026 bis 27.12.2026): Du hast keine Schicht"], ["Was mache ich morgen?", "ma-f1", "Morgen hast du 2 Schichten."],
-  ["Muss ich heute noch etwas machen?", "ma-f24", "Für dich sind noch 2 Sachen offen, 1 davon dringend."], ["Was ist noch offen?", "ma-f24", "2 Sachen"], ["Was muss ich heute noch machen?", "ma-f24", "2 Sachen"],
+  ["Muss ich heute noch etwas machen?", "ma-f24", "Für dich: 2 Sachen offen, 1 davon dringend."], ["Was ist noch offen?", "ma-f24", "2 Sachen"], ["Was muss ich heute noch machen?", "ma-f24", "2 Sachen"],
   ["Wer ist mein Chef auf der Baustelle?", "ma-f20", "Ansprechpartner"], ["Mit welchem Auto fahre ich morgen?", "ma-f8", "Morgen fährst du mit dem Auto MU-ST 1, du fährst selbst."],
   ["Wann muss ich losfahren?", "ma-f8", "Morgen ist Abfahrt um 05:15 Uhr"], ["Um wie viel Uhr ist morgen Abfahrt?", "ma-f8", "05:15"], ["Wen rufe ich an, wenn ich mich verspäte?", "ma-f22", "Nummer"],
   ["Wo ist mein Leistungsnachweis?", "ma-f25", "4 Leistungsnachweise fehlen noch, 1 abgelehnt, 1 hochgeladen, 1 geprüft."], ["Fehlt noch ein LN von mir?", "ma-f25", "fehlen noch"], ["Welche Nachweise fehlen mir?", "ma-f14", ""],

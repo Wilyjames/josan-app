@@ -204,7 +204,7 @@ export function methodenVergleich(reihen = {}, nr, hebel = {}) {
     if (neuWirkt.has(w.nr)) continue;
     const g = gegen.get(w.nr), m = nicht.get(w.nr);
     const grund = g ? "gegenlaeufig" : m ? "nicht_messbar" : "unter_schwelle";
-    const text = g ? `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet gegenläufig (r = ${g.r}) · Vorschlag prüfen`
+    const text = g ? `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet gegenläufig (r = ${g.r}, aus ${g.n} Wochen) · Vorschlag prüfen`
       : m ? `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet nicht messbar · Vorschlag prüfen`
       : `Glied ${w.nr}: alte Methode r = ${w.r}, ausgerichtet unter der Schwelle · Vorschlag prüfen`;
     zuPruefen.push({ nr: w.nr, altR: w.r, neuR: g ? g.r : null, grund, text });

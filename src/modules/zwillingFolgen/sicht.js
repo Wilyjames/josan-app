@@ -20,24 +20,30 @@ const ohnePunkt = (t) => txt(t).replace(/[.\s]+$/, "");
  *   | { art: "ruhig", satz }                              le geste ne touche aucune Schicht
  *   | { art: "folgen", zahl, was, loesung: { da, satz }, satz, teile: [{ key, label, text }], dazu: [texte], wer: [texte], kosten: satz|"", nichtGelesen: [texte] }
  */
-export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel } = {}) {
+export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o) => o.titel, wer: person = "" } = {}) {
   if (!r || r.gelesen !== true || !r.lage || !r.summe) return null;
   if (!L(r.ereignisse).length) return null;
-  const minuten = r.summe.minuten, S = L(r.schichten);
+  // le moteur nomme toute Schicht qui CHANGE, même quand seule son heure bouge : une suite, c'est une heure ouverte, une personne perdue ou un état qui bascule
+  const minuten = r.summe.minuten, S = L(r.schichten).filter((x) => x && (x.minutenOffen > 0 || L(x.verloren).length > 0 || x.vorher !== x.danach));
   if (!(minuten > 0) && !S.length) return { art: "ruhig", satz: "Keine geplante Schicht betroffen. Der Plan bleibt, wie er ist." };
   // une Schicht annulée n'est pas « offen » : ses heures sortent de l'Auftrag et son équipe est libre. Qui doit le savoir vient du moteur (profile).
   if (minuten > 0 && S.length && S.every((s) => s && s.danach === "faellt_weg")) {
-    const frei = new Set(S.flatMap((s) => L(s.personen))).size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
-    const was = "fallen aus dem Auftrag", satz = [frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wen.length ? `Betroffen: ${wen.join(", ")}.` : ""].filter(Boolean).join(" ");
-    return { art: "folgen", zahl: std(minuten), was, loesung: { da: false, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
-      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+    const team = new Set(S.flatMap((s) => L(s.personen)).map(String)), frei = team.size, wen = L(r.profile).filter((p) => p && p.rolle === "betroffen").map((p) => txt(p.label)).filter(Boolean);
+    // l'équipe libérée peut-elle tenir une Schicht ouverte ailleurs ? Seulement si l'option du moteur emploie vraiment l'une d'elles
+    const x = L(r.optionen)[0], hilft = x && x.minutenGerettet > 0 && L(x.schritte).some((q) => q && team.has(String(q.personId || ""))), offen = hilft ? x.lage.minutenOffen : 0;
+    const freiSatz = frei ? `${mz(frei, "Person wird", "Personen werden")} frei.` : "", wohin = hilft ? `Beste Lösung für andere offene Schichten: ${ohnePunkt(titelVon(x))}. ${offen ? `Danach bleiben in der Woche ${std(offen)} offen.` : "Danach ist alles besetzt."}` : wen.length ? `Betroffen: ${wen.join(", ")}.` : "";
+    const was = "fallen aus dem Auftrag", satz = [freiSatz, wohin].filter(Boolean).join(" ");
+    return { art: "folgen", zahl: std(minuten), was, loesung: { da: !!hilft, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(), teile: [], dazu: [],
+      wer: L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6), kosten: hilft && geld ? kostenSatz(x, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
   }
   const o = L(r.optionen)[0] || null, vorher = r.lage.vorher.minutenOffen;
   const rest = o ? Math.max(0, o.lage.minutenOffen - vorher) : null;
   // le moteur compte l'heure par Schicht : une Schicht déjà ouverte avant le geste n'ouvre aucune heure de plus, mais elle perd une personne. Dit ainsi, jamais « 0 Std. »
   const schon = !(minuten > 0), n = S.length;
   const zahl = schon ? mz(n, "Schicht", "Schichten") : std(minuten);
-  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : `offen in ${mz(n, "Schicht", "Schichten")}`;
+  // le moteur compte l'heure de toute l'équipe de la Schicht. Quand UNE personne manque (wer), sa part est dite à côté : chaque nombre porte son mot.
+  const eigen = txt(person) && !schon ? eigeneMinuten(S) : 0, team = eigen > 0 && eigen < minuten;
+  const was = schon ? (n === 1 ? "ist schon offen und verliert noch eine Person" : "sind schon offen und verlieren noch eine Person") : team ? `im Team offen in ${mz(n, "Schicht", "Schichten")}, davon ${std(eigen)} von ${txt(person)}` : `offen in ${mz(n, "Schicht", "Schichten")}`;
   const danach = schon ? (o && o.lage.minutenOffen < vorher ? (o.lage.minutenOffen ? `Danach bleiben in der Woche ${std(o.lage.minutenOffen)} offen.` : "Danach ist alles besetzt.") : "") : rest ? `Davon bleiben ${std(rest)} offen.` : "Davon bleibt nichts offen.";
   const loesung = o && o.minutenGerettet > 0
     ? { da: true, satz: `Beste Lösung: ${ohnePunkt(titelVon(o))}.${danach ? ` ${danach}` : ""}` }
@@ -50,6 +56,18 @@ export function folgenSicht(r, { geld = false, bettJeNacht = null, titelVon = (o
   const wer = L(r.profile).map((p) => txt(p && p.grund)).filter(Boolean).slice(0, 6);
   return { art: "folgen", zahl, was, loesung, satz: `${zahl} ${was}. ${loesung.satz}`, teile, dazu, wer,
     kosten: geld && o ? kostenSatz(o, bettJeNacht) : "", nichtGelesen: L(r.nichtGelesen).map(txt).filter(Boolean) };
+}
+/** La part des personnes que le geste retire : la Schicht compte « minuten » pour toute son équipe (celles qui restent + celles perdues), à parts égales.
+ *  Une part qui ne tombe pas juste à la minute n'est pas dite (0). */
+export function eigeneMinuten(S) {
+  let m = 0;
+  for (const s of L(S)) {
+    const v = new Set(L(s && s.verloren).map(String)), alle = new Set([...L(s && s.personen).map(String), ...v]);
+    if (!v.size) continue;
+    const je = s.minuten / alle.size; if (!Number.isInteger(je)) return 0;
+    m += je * v.size;
+  }
+  return m;
 }
 /** Le coût de l'option, pour qui voit les montants : les nuits à chercher (comptées par le moteur) au prix de la maison. Sans prix lu : les nuits seules, aucun montant, jamais 0. */
 export function kostenSatz(o, bettJeNacht = null) {
@@ -75,4 +93,48 @@ export function sendenSicht(V, i) {
   return { kopf, offen, satz: [kopf, offen].filter(Boolean).join(" "),
     wer: [...(problem ? [`${mz(problem.zahl, "Schicht geht", "Schichten gehen")} mit Problem-Status hinaus.`] : []), ...L(o.betroffen).map((b) => (b && txt(b.label) && txt(b.was) ? `${txt(b.label)}: ${txt(b.was)}.` : "")).filter(Boolean)],
     nichtGelesen: L(V && V.nichtGelesen).map(txt).filter(Boolean) };
+}
+
+/** Les Schichten qu'un geste laisse plus ouvertes qu'avant : la même semaine jugée avant (`vor`) et après (`nach`). `ids` : des Schichten nouvelles (copiées), comptées en entier. */
+export function nachherOffen(vor, nach, ids = []) {
+  if (!vor || !nach || vor.gelesen !== true || nach.gelesen !== true) return [];
+  const alt = new Map(L(vor.woche).map((x) => [x.schichtId, x.minutenOffen]));
+  return L(nach.woche).map((x) => ({ ...x, mehr: ids.includes(x.schichtId) ? x.minutenOffen : alt.has(x.schichtId) ? x.minutenOffen - alt.get(x.schichtId) : 0 })).filter((x) => x.mehr > 0);
+}
+const grundVon = (x) => L(x && x.gruende).map((g) => ohnePunkt(g && g.text)).filter(Boolean).join(", ");
+/** La ligne d'un geste jugé « avant / après » : les heures qu'il ouvre, la meilleure option du moteur pour ces Schichten (`r`), ou la raison quand il n'y en a pas. */
+function nachherZeile(offen, was, nach, { r = null, titelVon = (o) => o.titel, geld = false, bettJeNacht = null } = {}) {
+  const minuten = offen.reduce((s, x) => s + x.mehr, 0), o = L(r && r.optionen)[0] || null, da = !!(o && o.minutenGerettet > 0), grund = grundVon(offen[0]);
+  const danach = da ? new Map(L(o.woche).map((x) => [x.schichtId, x.minutenOffen])) : null, rest = da ? offen.reduce((s, x) => s + Math.min(x.mehr, danach.has(x.schichtId) ? danach.get(x.schichtId) : x.minutenOffen), 0) : 0;
+  const satz = da ? `Beste Lösung: ${ohnePunkt(titelVon(o))}. ${rest ? `Davon bleiben ${std(rest)} offen.` : "Davon bleibt nichts offen."}` : grund ? `Grund: ${grund}.` : "";
+  return { art: "folgen", zahl: std(minuten), was, loesung: { da, satz }, satz: `${std(minuten)} ${was}. ${satz}`.trim(),
+    teile: offen.slice(0, 6).map((x, i) => ({ key: `nachher-${i}`, label: txt(x.baustelle) || "Schicht", text: `${std(x.mehr)} offen${grundVon(x) ? `: ${grundVon(x)}` : ""}.` })),
+    dazu: [], wer: [], kosten: da && geld ? kostenSatz(o, bettJeNacht) : "", nichtGelesen: L(nach.nichtGelesen).map(txt).filter(Boolean) };
+}
+/**
+ * « Jour copié » : ce que la copie laisse ouvert, à partir du moteur avant (`vor`) et après (`nach`), sans événement. PUR.
+ * @param ids  les Schichten copiées (« semaine|bloc|jour ») ; `mit.r` : le même moteur, qui cherche pour les Schichten ouvertes par la copie
+ * @returns null (pas lu, ou aucune Schicht copiée dans la fenêtre lue) | { art: "ruhig", satz } | { art: "folgen", … }
+ */
+export function kopieSicht(vor, nach, ids, mit = {}) {
+  if (!vor || !nach || vor.gelesen !== true || nach.gelesen !== true) return null;
+  const dabei = L(nach.woche).filter((x) => ids.includes(x.schichtId)); if (!dabei.length) return null;
+  const alle = nachherOffen(vor, nach, ids), offen = alle.filter((x) => ids.includes(x.schichtId)), sonst = alle.filter((x) => !ids.includes(x.schichtId));
+  if (!alle.length) return { art: "ruhig", satz: `${mz(dabei.length, "kopierte Schicht ist", "kopierte Schichten sind")} besetzt.` };
+  const wo = [offen.length ? mz(offen.length, "kopierten Schicht", "kopierten Schichten") : "", sonst.length ? mz(sonst.length, "anderen Schicht", "anderen Schichten") : ""].filter(Boolean).join(" und ");
+  return nachherZeile([...offen, ...sonst], `offen in ${wo}`, nach, mit);
+}
+/** « Schichttausch » : ce que l'échange change à la Besetzung. `id` : la Schicht échangée ; pas dans la fenêtre lue : null. */
+export function tauschSicht(vor, nach, id, mit = {}) {
+  if (!vor || !nach || vor.gelesen !== true || nach.gelesen !== true) return null;
+  const s = L(nach.woche).find((x) => x.schichtId === id); if (!s) return null;
+  const offen = nachherOffen(vor, nach), a = L(vor.woche).find((x) => x.schichtId === id), wer = txt(mit.wer) || "der Kollege";
+  if (!offen.length) return { art: "ruhig", satz: a && a.minutenOffen > s.minutenOffen ? `Mit ${wer} ist die Schicht besser besetzt: ${std(a.minutenOffen - s.minutenOffen)} weniger offen.` : `Mit ${wer} bleibt der Plan so besetzt wie jetzt.` };
+  return nachherZeile(offen, `mit ${wer} offen in ${mz(offen.length, "Schicht", "Schichten")}`, nach, mit);
+}
+/** L'app refuserait d'inscrire cet échange au plan : le motif de sa règle, avant la décision. */
+export function tauschNein(v, texte = {}) {
+  const g = v && v.grund, wer = txt(v && v.wer), wo = txt(v && v.wo);
+  const t = g === "doppelt" && wer ? `${wer} ist an diesem Tag schon eingeplant${wo ? ` (${wo})` : ""}` : g === "abgerechnet" && wer ? `Die Schicht ist schon auf ${wer} abgerechnet` : ohnePunkt((texte || {})[g]) || "Die Schicht steht nicht mehr an ihrer Stelle im Plan";
+  return { art: "ruhig", ton: "nein", satz: `${t}. Dieser Tausch lässt sich nicht in den Plan eintragen.` };
 }

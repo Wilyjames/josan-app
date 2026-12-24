@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import { stufeFuer, netzZuStufe, netzDeckel, NETZ_ZU_STUFE, VERNETZUNG_SCHALTER, grundText } from "../stufe.js";
 import { ABLAUF_DOMAENE } from "../domaenen.gen.js";
 import { FAELLE, quellenVon } from "./_faelle-v1.js";
-const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
+const V2_LESER = ["src/modules/assistent/wissen/fragen-quellen/zwilling.js", "src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js", "src/modules/tagesbericht/netzSteuerung.js",
   "src/modules/zwillingRegler/etape7/ReglerSeite.jsx", "src/modules/zwillingRegler/selbst/selbst.js",
   "src/data/backendFlag.js", "src/modules/zwillingRegler/vernetzung/SchutzRegler.jsx",
   "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx",   // + V4 : l'écran des chaînes
@@ -49,6 +49,8 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
   // + 23.12 (Z1, Z2, compte 4, clé zwilling:nach_planspiel_1223 AUS : non chargés) : Mein digitaler Zwilling et la Steuerung agissent par l'exécuteur
   //   UNIQUE (ausfuehren.js, gesten.js, lauf.js) ; beginn.js lit deux tables générées, sans exécuteur
+  "src/modules/verwaltung/anforderungSammeln.js" /* JUMEAU-2 24.12. : fasst die Dokument-Bitten eines Laufs je Person in eine Glocke zusammen ; die Aufträge selbst laufen wie bisher */,
+  "src/modules/zwillingNacht/ersatzTun.js" /* SMART-3 24.12. : der Ausführer des Schritts « Ersatz über die Ersatzkette einplanen » (nur im Kommentar genannt) */, "src/modules/zwillingNacht/sofortStufe.js" /* SMART-3 24.12. : liest die Stufe und stellt den Auftrag durch stufeHandeln, die gemeinsame Tür */,
   "src/modules/zwillingNeu/ablaeufe/lohnAuftraege.js" /* Z4 : die vorbereiteten Lohn-Aufträge im Lohn-Monat */, "src/modules/zwillingNeu/ablaeufe/lohnStufen.js" /* Z4 : liest, ob die fünf Lohn-Abläufe eingestellt sind */, "src/modules/zwillingNeu/mein/Auftraege.jsx" /* 39af34a8bea (24.12) : le nom de la case d'un ordre (pflege1223.js#zusatzGeste, une table) ; aucun exécuteur */, "src/modules/zwillingNeu/mein/MeinZwillingTor.jsx", "src/modules/zwillingNeu/steuerung/Host.jsx", "src/modules/zwillingNeu/steuerung/beginn.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
@@ -96,15 +98,20 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     const nutzer = out.split("\n").filter(Boolean).filter((f) => !f.startsWith("src/lib/vernetzung/") && !f.includes("/__tests__/"));   // les bancs lisent la Vernetzung pour la prouver : hors liste
     expect(nutzer.sort()).toEqual(V2_LESER);
   });
+  it("la source « Zwilling » de Wily ne fait que LIRE les ordres (24.12.)", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/assistent/wissen/fragen-quellen/zwilling.js"), "utf8");
+    expect([...new Set([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1]))]).toEqual(["lesen"]);
+    expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|jaSagen|neinSagen|AUFTRAG_PORTEN\[/);
+  });
   it("plan1222/motor/lesen.js ne fait que LIRE la file : ni oui, ni non, ni ordre posé, ni retour", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lesen.js"), "utf8");
     expect([...t.matchAll(/AUFTRAG_PORTEN\.(\w+)/g)].map((m) => m[1])).toEqual(["lesen"]);
-    expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
+    expect(t).toContain("ausfuehrerAn() ? auftraegeGanz(AUFTRAG_PORTEN.lesen) : null");   // auftraegeGanz.js (24.12.) : la même lecture, sans perdre les ordres au-delà des 200 derniers
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
   });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
-    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
+    expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";', 'import { istGekuerzt } from "../../../../../lib/vernetzung/auftraegeGanz.js";']);   // istGekuerzt : pur (manque-t-il des ordres ?)
     expect(t).not.toMatch(/import\(|stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
   });
   it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {

@@ -49,7 +49,7 @@ describe("Essai 5 · l'ancien calcul Q6 donne +1, le calcul aligné −1", () =>
   it("§15.1 point 6 : comparaison des deux méthodes, le maillon 5 est listé « zu prüfen », rien n'est corrigé seul", () => {
     const v = methodenVergleich(reihenAusHistorie(zeilen()), 3);
     expect(v.alt.methode).not.toBe(v.neu.methode);
-    expect(v.zuPruefen).toEqual([{ nr: 5, altR: 1, neuR: -1, grund: "gegenlaeufig", text: "Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1) · Vorschlag prüfen" }]);
+    expect(v.zuPruefen).toEqual([{ nr: 5, altR: 1, neuR: -1, grund: "gegenlaeufig", text: "Glied 5: alte Methode r = 1, ausgerichtet gegenläufig (r = -1, aus 4 Wochen) · Vorschlag prüfen" }]);
     expect(v.autonomErlaubt).toBe(false);
   });
   it("V2 : jointure par lundi ISO + année + périmètre → 4 paires S2–S5, r = −1, aucune suggestion positive", () => {

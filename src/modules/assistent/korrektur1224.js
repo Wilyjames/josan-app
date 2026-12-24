@@ -40,6 +40,8 @@ export function korrigiert(q, x, { welt = null } = {}) {
   const so = /\bsondern\s+(.+)$/iu.exec(r); if (so) { gesagt = true; r = so[1]; } if (gesagt && WEG.test(r)) return { nein: true }; if (!r) return null;
   const frage = b.blockiert ? txt(((b.pruefungen || []).filter((p) => p && !p.laeuft && /\?/u.test(txt(p.text))).at(-1) || {}).text) : ""; if (!gesagt && !frage) return null;
   const alt = zerlegen((b.buero && b.buero.satz) || (x.text || "")), neu = { ...alt }; if (!alt.kopf) return null; let rest = r;
+  const nr = /(?:^|\s)Nummer\s+\d/u.test(frage) ? /^(?:die\s+)?(?:(?:nummer|nr\.?)\s*)?(\d{1,2})$/iu.exec(r) : null, blatt = /^Welcher\s+Scan\b/u.test(frage) && /^\S.*\.(?:pdf|jpe?g|png|heic|tiff?)$/iu.test(r);   // « Nummer 2 », ou le nom du fichier : le choix dans la liste montrée
+  if (nr || blatt) { const wort = nr ? `, Nummer ${nr[1]}` : ` ${r}`, NR = /,?\s*\bNummer\s*\d{1,2}\b/iu, wo = neu.text && nr ? "text" : "kopf"; neu[wo] = `${nr ? neu[wo].replace(NR, "") : neu[wo]}${wort}`; return { satz: fuegen(neu) }; }
   const nimm = (re) => { const m = re.exec(rest); if (!m) return null; rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`; return m; };
   const setz = (re, wert) => { if (re.test(neu.text)) neu.text = neu.text.replace(re, () => wert); else if (re.test(neu.kopf)) neu.kopf = neu.kopf.replace(re, () => wert); else neu.kopf = `${neu.kopf} ${wert}`; };
 

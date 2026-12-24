@@ -55,6 +55,7 @@ export const NICHT_ERHALTEN_FEHLER = Object.freeze({
   OHNE_PERSON: "Ohne Person kann nicht gemeldet werden, wer die Ausrüstung erwartet",
   OHNE_SCHICHT: "Ohne Schicht und ohne Baustelle fehlt der Meldung ihr Ort",
   OHNE_GRUND: "Ohne Grund wird eine Meldung nicht zurückgezogen",
+  SCHON_DA: "Das Lager hat das Material inzwischen ausgegeben. Die Meldung ist damit erledigt",
 });
 
 /** L'état d'un signalement, tel que la LECTURE le calcule. Il n'est écrit
