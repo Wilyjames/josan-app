@@ -16,7 +16,7 @@ const zeile = { baustelle: "Musterhausen", kunde: "Kunde A", erloes: 400, eingeg
     { id: "schaetzung:a", spalte: "kraftstoff", kategorie: "kraftstoff", label: "x", quelle: "schaetzung", datum: "2026-12-01", betrag: 7 }, { id: "schaetzung:c", spalte: "kraftstoff", kategorie: "kraftstoff", label: "x", quelle: "schaetzung", datum: "2026-12-02", betrag: 5 }] };
 const zwei = { ...zeile, baustelle: "Probedorf", erloes: 0, eingegangen: 0, zuKassieren: 0, lohn: 999, arbeitgeber: 0, kraftstoff: 0, material: 0, sonstige: 0, pauschalUmlage: 0, kosten: 999, gewinn: -999, marge: null, herkunft: [] };
 const res = { zeilen: [zeile, zwei], pauschal: { items: [{ id: "p1", label: "Halle", betrag: 25, schluessel: "pro_kopf_tag" }, { id: "p2", label: "offen", betrag: 9, schluessel: "nicht_zugeordnet" }], verteilt: 25, carburant: 0 },
-  summe: { erloes: 400, lohn: 1399.33, kraftstoff: 12, material: 30, unterkunft: 0, sonstige: 5, pauschalUmlage: 10, kosten: 1526.33, gewinn: -1126.33, marge: -281.6, seaue: [{ art: "buero", betrag: 60, schluessel: "b" }, { art: "offen", betrag: 10, schluessel: "o" }] } };
+  summe: { erloes: 400, lohn: 1459.33, kraftstoff: 12, material: 30, unterkunft: 0, sonstige: 5, pauschalUmlage: 10, kosten: 1526.33, gewinn: -1126.33, marge: -281.6, seaue: [{ art: "buero", betrag: 60, schluessel: "b" }, { art: "offen", betrag: 10, schluessel: "o" }] } };
 const q = { res, geld, weeks: [{ tag: "30.11-06.12.26" }], alleKosten: [{ id: "material:aus:b7", quelle: "material_ausgabe", quelleId: "b7" }, { id: "k9", eigen: true }, { id: "p1", eigen: true }], periode: "monat", anker: d("15") };
 const an = () => schalterLeserSetzen(() => ({ [ZAHL_OEFFNET_SCHALTER]: "an" }));
 afterEach(() => schalterLeserSetzen(null));

@@ -30,7 +30,7 @@ export function ZahlTeile({ za, k, z = k, q, drole, goto, fest = false, name = "
   if (!offen) return null;
   const { k: jetzt, s } = za.auf, menue = new Set(drole ? ansichtenVon(drole) : []), darf = (v) => typeof goto === "function" && menue.has(v);
   const x = rechne ? rechne(za.auf, darf) : zahlTeile({ ...q, k: jetzt, s, darf, tagWort: (t) => anzeigeTag(berlinTag(new Date(t))) }); if (!x) return null;
-  const hin = (z) => { if (z.haus) zielSetzen("unterkunft", "haus:fokus", { hausId: z.haus, seg: "haeuser" }); goto(z.view, z.opt); if (z.feld) feldZiel({ feld: z.feld }); };
+  const hin = (z) => { if (z.haus) zielSetzen("unterkunft", "haus:fokus", { hausId: z.haus, seg: "haeuser" }); goto(z.view, z.opt); if (z.feld) feldZiel({ feld: z.feld, oeffner: z.oeffner || null }); };
   const ln = s === "erloes" && !x.teile.length && darf("ln") ? lnZielVon({ geld: q.geld, weeks: q.weeks, baustelle: jetzt, heute: berlinTag(new Date()) }) : null;
   const zeigt = alle ? x.teile : x.teile.slice(0, ZUERST), wert = s === "marge" ? prozent(x.wert) : geld2(x.wert);
   return (
