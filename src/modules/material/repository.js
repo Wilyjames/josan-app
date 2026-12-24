@@ -2549,7 +2549,7 @@ const kv = {
    *  l'autorité que `bewegungBuchen` interroge, l'exclut.
    *  ============================================================ */
   async verlustBuchen({ artikelId, art, baustelle, menge, grund, wer, fotoId, fotoName,
-    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null, meldungId = null }) {
+    empfaenger, empfaengerId, rolle, schreibRechte, einheitNr = null, meldungId = null, clientRequestId = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     if (art !== "verlust" && art !== "schaden") throw new Error("Unbekannte Bewegung");
@@ -2611,7 +2611,7 @@ const kv = {
       ? Math.round(Math.max(0, bestandVorher - m) * 100) / 100 : bestandVorher;
     const defektNachher = Math.round((art === "schaden" ? stand.defekt + m : stand.defekt) * 100) / 100;
     const artikelNeu = { ...artikel, bestand: bestandNachher };
-    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id, ...(meldungId ? { meldungId } : {}),
+    const audit = [...S.audit, { id: uid(), aktion: "material_" + art, zielId: neu.id, ...(meldungId ? { meldungId } : {}), ...(clientRequestId ? { clientRequestId } : {}),
       artikelId, artikel: artikel.name, baustelle: neu.baustelle, menge: m,
       wer: neu.wer, empfaenger: neu.empfaenger, grund: clean(grund), ts,
       vorher: { bestand: bestandVorher, draussen, defekt: stand.defekt },
@@ -2657,7 +2657,7 @@ const kv = {
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((x) => x.id === a.artikelId);
-    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });   const schon = verlustMitMeldung(S, a && a.meldungId); if (schon) return schon;   // audit ba-16 MA-04 : une déclaration MA reprise UNE fois (clef = meldungId, portée par la ligne d'audit, que la porte serveur garde telle quelle)
+    const lage = verlustLage(artikel, S.bewegungen, a.baustelle, { verbrauch: S.verbrauch });   const schon = verlustMitMeldung(S, a && a.meldungId) || verlustMitMeldung(S, a && a.clientRequestId, "clientRequestId"); if (schon) return schon;   // A6 24.12 : la réponse du serveur s'est perdue, la personne reclique — la même perte est rendue, le Bestand ne baisse pas deux fois   // audit ba-16 MA-04 : une déclaration MA reprise UNE fois (clef = meldungId, portée par la ligne d'audit, que la porte serveur garde telle quelle)
     if (artikel && clean(a.baustelle) && lage.draussen > 0) {
       const r = await kv.verlustBuchen({ ...a, art: "verlust" });
       return { weg: "ausgabe", eintrag: r };
@@ -2666,7 +2666,7 @@ const kv = {
   },
 
   async verlustNachtraeglichBuchen({ artikelId, baustelle, menge, grund, wer, feststellungsDatum = null, vermutetesDatum = null,
-    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte, meldungId = null }) {
+    empfaenger = null, empfaengerId = null, fotoId = null, fotoName = null, rolle, schreibRechte, meldungId = null, clientRequestId = null }) {
     const rechtFehler = materialRechtFehler(rolle, schreibRechte);
     if (rechtFehler) throw new Error(rechtFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
@@ -2688,7 +2688,7 @@ const kv = {
       empfaenger: clean(empfaenger) || null, empfaengerId: clean(empfaengerId) || null,
       fotoId: fotoId || null, fotoName: clean(fotoName) || null, wer: clean(wer) || null,
       bestandVorher, bestandNachher, ts };
-    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), artikelId,
+    const auditZeile = { id: uid(), aktion: "material_verlust_nachtraeglich", zielId: eintrag.id, ...(meldungId ? { meldungId } : {}), ...(clientRequestId ? { clientRequestId } : {}), artikelId,
       artikel: artikel.name, baustelle: eintrag.baustelle, menge: m, wer: eintrag.wer, grund: eintrag.grund, ts,
       vorher: { bestand: bestandVorher }, nachher: { bestand: bestandNachher }, daten: { ...eintrag } };
     const tuer = !DEMO && istTeamModus() ? await verlustTuerSenden({ eintrag, audit: auditZeile }) : null; if (tuer && tuer.gesendet && clean(tuer.id)) eintrag.id = clean(tuer.id);   // APP-AUDIT MAT 28.11 : la porte écrit SON id ('vn-…') — le Verlauf (ref) et verlustMaEntscheiden({ verlustId }) le reprennent
@@ -3696,9 +3696,9 @@ const verlustMaKv = {
 // audit ba-16 MA-04 (12.11.2026) — la reprise d'une déclaration de perte du MA est IDEMPOTENTE :
 // si une perte porte déjà ce meldungId (ligne d'audit material_verlust* ; la porte H-MAT garde
 // p_audit tel quel, alors qu'elle filtre les champs de l'entrée), on la rend sans rebaisser le Bestand.
-function verlustMitMeldung(S, meldungId) {
-  if (!meldungId) return null;
-  const z = [...(S.audit || [])].reverse().find((x) => x && x.meldungId === meldungId && /^material_verlust/.test(String(x.aktion || "")));
+function verlustMitMeldung(S, wert, feld = "meldungId") {
+  if (!wert) return null;
+  const z = [...(S.audit || [])].reverse().find((x) => x && x[feld] === wert && /^material_verlust/.test(String(x.aktion || "")));
   if (!z) return null;
   const nachtraeglich = z.aktion === "material_verlust_nachtraeglich";
   const e = nachtraeglich ? (S.verlusteNachtraeglich || []).find((v) => v.id === z.zielId) : (S.bewegungen || []).find((b) => b.id === z.zielId);
