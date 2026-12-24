@@ -9,7 +9,7 @@
 // ============================================================
 import { schalterAn } from "../schalterKarte.js";
 import { VERNETZUNG_SCHALTER } from "./stufe.js";
-import { ausfuehrerAn, vernetzungQuellen, REAL_STANDARD_SCHALTER } from "./leser.js";
+import { ausfuehrerAn, vernetzungQuellen, REAL_STANDARD_SCHALTER, ketteAn, ablaufStufen, ablaufStufenLaden } from "./leser.js";
 import { stufeHandeln, AUFTRAG_PORTEN } from "./ausfuehren.js";
 import { stufeFuer } from "./stufe.js";
 import { ABLAUF_DOMAENE } from "./domaenen.gen.js";
@@ -36,6 +36,17 @@ export function laufQuellen() {
   for (const d of AUTOPILOT_DOMAENEN) { const n = autopilotStufe(d); if (n != null) domaenen[d] = n; }
   return vernetzungQuellen({ ablaufDomaene: ABLAUF_DOMAENE, domaenen, ...(wirkungAn("lohn") ? { lohnWirkung: true } : {}) });   // LOT 54 : paie reliée → plus de plafond 0 « Schutz: Lohn » (clé AUS : la source d'hier)
 }
+
+/**
+ * 24.12.2026 (K7 : « Stufe zu hoch für diesen Schritt » à chaque ouverture) — LES SOURCES D'UNE DEMANDE D'ORDRE. projekte, notation et lohn n'ont pas de
+ * niveau de Bereich au serveur (autopilot_bereich) : sans réglage propre de l'Ablauf, vernetzung_stufe y compte 1. L'app comptait le standard 4 et demandait
+ * un ordre toujours refusé. Même compte ici : niveau 1 = la cloche d'aujourd'hui, aucune demande. Les autres domaines, et l'affichage (laufQuellen) : inchangés.
+ */
+export const OHNE_BEREICH = Object.freeze(WIRKUNG_DOMAENEN.filter((d) => !AUTOPILOT_DOMAENEN.includes(d)));
+export const anfrageQuellen = () => ({ ...laufQuellen(), nurEigen: OHNE_BEREICH });
+/** Un ordre refusé pour son niveau (22023) : pas redemandé à chaque passage de cette session, pour aucun fait du même geste. Le réglage peut changer sur un autre poste : une demande par heure le verra. */
+export const ABGELEHNT_MS = 60 * 60 * 1000;
+const abgelehnt = new Map();
 
 /** Les fichiers de branchement, chargés seulement sous leur clé. */
 const domaeneLaden = (d) => () => Promise.resolve(WIRKUNG_DOMAENE[d]);   // pose 1217 : import statique (modules sans effet de bord) — le morceau à part faisait 141 assets > 140 ; rien n'est APPELÉ sans la clé
@@ -104,7 +115,8 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     const out = { gelesen: 0, faelle: 0, ergebnisse: {}, fehler: 0 };
     if (!ausfuehrerAn()) return out;
     const cache = new Map();
-    const quellen = laufQuellen();
+    if (ketteAn() && !ablaufStufen()) await ablaufStufenLaden();   // réglages pas encore lus (ou lecture tombée au démarrage) : lus ici, sinon un Ablauf réglé passerait pour non réglé
+    const quellen = anfrageQuellen();
     const alle = [];
     for (const a of ausloeser.values()) {
       if (!wirkungAn(a.domaene)) continue;
@@ -119,7 +131,9 @@ export function vernetzungLauf(porten = AUFTRAG_PORTEN) {
     for (const { a, f } of alle) {
       if (weg >= NETZ_WEG_MAX) { out.netzWeg = alle.length - out.faelle; return out; }
       out.faelle += 1;
-      const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, tueren);
+      const tuer = { ...tueren, anlegen: (x) => { const k = `${x.p_geste}|${x.p_stufe}`; if (!da.has(txt(x.p_schluessel)) && Date.now() - (abgelehnt.get(k) ?? -Infinity) < ABGELEHNT_MS) return Promise.resolve({ fehler: true, code: "22023" });
+        return tueren.anlegen(x).then((z) => { if (z && z.fehler && z.code === "22023") abgelehnt.set(k, Date.now()); else if (z && !z.fehler) abgelehnt.delete(k); return z; }); } };
+      const r = await stufeHandeln({ geste: a.geste, ablauf: a.ablauf, schritt: a.schritt, schluessel: f.schluessel, ctx: f.ctx || {} }, quellen, tuer);
       if (r.stufe === 4 && r.auftrag && r.auftrag.status === "wartet_ja" && Object.hasOwn(HEBUNGEN, a.geste)) heben.push(f.schluessel);
       const k = r.lief ? r.effekt : `nicht:${r.grund}`;
       out.ergebnisse[k] = (out.ergebnisse[k] || 0) + 1;
@@ -145,4 +159,4 @@ export function automatikStufe({ ablauf, schritt = null } = {}) {
   return Math.max(0, Math.min(4, Number(r.wirksam) || 0));
 }
 /** Bancs seulement. */
-export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); laeuft = null; fertigAm = 0; }
+export function _bancLaufLeeren() { ausloeser.clear(); geladen.clear(); abgelehnt.clear(); laeuft = null; fertigAm = 0; }
