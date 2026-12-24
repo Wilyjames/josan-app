@@ -1,0 +1,78 @@
+/* 24.12.2026 · CSS-BUERO (ordre du Chef : seulement des écrans premium) : Koordination, Zahlen-Cockpit, Ziele, Überwachung et la Lage au bureau.
+   Un chiffre n'a plus sa case, un mot n'a plus sa pastille, une carte ne contient plus d'autres cartes. */
+@media screen and (min-width: 641px) {
+  .shell .content .ko-schirm :is(.kf-chip, .wchip) { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none !important; box-shadow: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .ko-schirm .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+
+  /* les montants : un trait entre deux, pas de cadre */
+  .shell .content .ko-schirm .kf-lt-betraege.koo-betraege { gap: 16px 0; margin: 12px 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .shell .content .ko-schirm .koo-betraege > .kf-lt-b { flex: 1 1 120px; min-width: 0; padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .ko-schirm .koo-betraege > .kf-lt-b:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .ko-schirm .koo-betraege > .hk-zeile { padding: 0; background: none; border: 0; }
+  .shell .content .ko-schirm .koo-betraege .lbl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .ko-schirm .koo-betraege .kf-lt-b > b { font-size: 22px; line-height: 28px; font-weight: 650; }
+
+  /* Abteilungen : une grille à traits fins au lieu de douze cartes */
+  .shell .content .ko-schirm .gf-kacheln { gap: 0; }
+  .shell .content .ko-schirm .gf-kacheln > .kf-item.kf-item { margin: 0; padding: 16px; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .shell .content .ko-schirm .gf-kacheln > .kf-item.kf-item:nth-child(-n + 3) { border-top: 0; }
+  .shell .content .ko-schirm .gf-kacheln > .kf-item.klickbar:hover { background: color-mix(in srgb, var(--tinte) 3%, transparent); }
+
+  /* listes */
+  .shell .content .ko-schirm .kf-liste > .kf-item.kf-item { border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .ko-schirm .koo-wartet { font-weight: 500; }
+  .shell .content .ko-schirm .okrow { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 500; }
+  .shell .content .ko-schirm .table-scroll.koo-tbl { border-radius: 0; border-inline: 0; }
+  .shell .content .ko-schirm table.tbl thead th, .shell .content .ko-schirm table.tbl tfoot th { background: var(--flaeche); border-bottom: 1px solid var(--linie-weich); }
+  .shell .content .ko-schirm table.tbl tbody td { background: var(--flaeche) !important; border-bottom: 1px solid var(--linie-weich); }
+  .shell .content .ko-schirm .d4-filter { min-width: 36px; min-height: 36px; border-radius: 8px; }
+
+  /* Kompass : la carte est déjà là, le bloc n'en ajoute pas une */
+  .shell .content .ko-schirm .sec .zp-karte, .shell .content .ko-gfcockpit .zp-karte { padding: 4px 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .ko-gfcockpit .zp-karte::before { content: none; }
+  .shell .content .ko-gfcockpit .zp-marke { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .ko-gfcockpit .zp-titel { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .ko-gfcockpit .zp-held > b { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .ko-gfcockpit .zp-held > span { font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .ko-gfcockpit .zp-zahlen { gap: 0; }
+  .shell .content .ko-gfcockpit .zp-zahl { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .ko-gfcockpit .zp-zahl:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .ko-gfcockpit .zp-zahl > span { font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .ko-gfcockpit .zp-zahl > b { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .ko-gfcockpit .zp-liste { border: 0; border-radius: 0; background: none; }
+  .shell .content .ko-gfcockpit .zp-zeile { padding: 14px 0; border: 0; border-top: 1px solid var(--linie-weich); background: none; }
+  .shell .content .ko-gfcockpit .zp-zeile-titel { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .ko-gfcockpit .zp-chips { gap: 0 16px; }
+  .shell .content .ko-gfcockpit .zp-st { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .ko-gfcockpit .zp-zeile-meta { font-size: 12.5px; line-height: 18px; }
+  .shell .content .ko-gfcockpit .zp-aktion { min-height: 36px; padding: 0 14px; border-radius: 8px; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .ko-gfcockpit .zp-zeile:not(:first-child) .zp-aktion { background: none; }
+
+  /* Lage, dans sa page et sous le Zahlen-Cockpit : boutons et mots comme partout */
+  .shell .content .v2e.v2e .v2e-karte { border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
+  .shell .content .v2e.v2e .v2e-karte.v2e-neu::before { content: none; }
+  .shell .content .v2e.v2e .v2e-karte .v2e-karte { padding: 4px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .v2e.v2e .v2e-karte .v2e-karte > summary { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .v2e.v2e .v2e-ueber { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
+  .shell .content .v2e.v2e .v2e-karte > h3, .shell .content .v2e.v2e .v2l-kopf > h3 { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .shell .content .v2e.v2e .v2e-knopf { min-height: 36px; padding: 0 14px; border-radius: 8px; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .v2e.v2e .v2l-chip { min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .v2e.v2e .v2e-chip { min-height: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; }
+  .shell .content .v2e.v2e .v2e-vd { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .v2e.v2e .v2l-zahl { width: auto; height: auto; border: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; }
+  .shell .content .v2e.v2e .v2l-zeile { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .v2e.v2e .v2l-zeile b { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .v2e.v2e .v2l-zeile small { font-size: 12.5px; line-height: 18px; }
+  .shell .content .v2e.v2e .v2l-volet { border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
+  .shell .content .v2e.v2e .v2lk-optionen > li { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .v2e.v2e .v2l-kz { gap: 12px 0; }
+  .shell .content .v2e.v2e .v2l-kz > * { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .v2e.v2e .v2l-kz > :first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .v2e.v2e .v2l-kette { gap: 12px 0; }
+  .shell .content .v2e.v2e .v2l-kette > * { padding: 0 12px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; }
+  .shell .content .v2e.v2e .v2l-kette > :first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .v2e.v2e .v2lk-kette { gap: 0; }
+  .shell .content .v2e.v2e .v2lk-kette > li { padding: 10px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .v2e.v2e .v2lk-kette > li b { font-weight: 600; }
+  .shell .content .v2e.v2e .v2w { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+}
