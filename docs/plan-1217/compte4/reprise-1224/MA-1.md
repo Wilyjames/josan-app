@@ -112,3 +112,4 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - 9f3302a4f88 : les 17 phrases ouvertes sont comprises. Elles ont été réparées une à une : ce n'est pas une nouvelle mesure à l'aveugle.
 - 43 demandes rejouées dans l'app montée, sur deux comptes : réponse courte pour les phrases étrangères.
 - Pas essayé : vrai téléphone, vraie voix, vraie base.
+- 6d75e8cfc7c : c4/ma-fragen-rest-suite-1224 réunit S5, MA-3 et mon lot, conflits réglés. « Je ne viens pas » menait au Wochenplan ; maintenant Wily demande si la personne est malade.
