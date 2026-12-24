@@ -1,0 +1,4 @@
+const s=Z.E=await Z.auf("einsatzleiter"),p=s.page;Z.kaesten=async()=>(await G("plan:week:16.11-22.11.26")).blocks.map(b=>(b.t||b.titles||[]).find(Boolean)).join(" / ");
+await s.geh("/plan/kw47-2026");await p.locator('[data-anker="wochenplan.karte"]').first().waitFor({timeout:40000});await p.waitForTimeout(4000);const c=p.locator('[data-anker="wochenplan.karte"]').first();await c.scrollIntoViewIfNeeded();await c.locator('[data-anker="wochenplan.besetzung"]').first().click();await p.waitForTimeout(4000);
+await p.locator('[data-anker="kasten.duplizieren"][data-id="0"]').first().click();await p.waitForTimeout(2500);await p.locator("[role=dialog] button:visible").last().click();await p.waitForTimeout(9000);log(await Z.kaesten());
+let t=await Z.monat();log("[6 dupliziert]\n"+Z.diff(Z.letzte,t));Z.letzte=t;await s.zu();
