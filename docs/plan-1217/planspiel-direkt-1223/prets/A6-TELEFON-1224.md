@@ -22,3 +22,26 @@ Trouvé, à faire :
 2. **Stammdaten** : page de 44 582 px ; Dokumente 17 042 ; Lohn (automatisch) 12 092.
 3. L'explication vient avant le contenu : Schulungen, Urlaub, Kosten, PSA, Medizinische Unterlagen, Stundenlöhne. C'est l'ordre du Chef de 19:40, pas encore fait ici.
 4. PSA, Bestellungen : le mot « OFFEN/BESTELLT » se coupe avant son dernier T.
+
+## Les quatre points corrigés (24.12., 02:30Z), sans clé, base `c4/h98-essai-1224` @ b57a84fab94
+Tout est mesuré dans l'app montée avec des données inventées. L'en-tête, le menu et la barre ne sont pas touchés.
+
+| Point | Branche @ sha | Avant | Après |
+|---|---|---|---|
+| Stammdaten | `c4/h98-listen-stamm-1224` @ 52b0504400f | 56 589 px à 360 (24 personnes) | 5 807 px, soit 7,4 écrans ; 5 591 à 390 ; Verwaltung 4 516 |
+| Lohn-Monat | `c4/h98-lohnmonat-telefon-1224` @ 7016a476a5f | 776 px de large pour 306 | une carte par personne, plus rien à glisser |
+| Explications en bas | `c4/h98-erklaerung-unten-1224` @ 821138bd44d | avant le contenu | après le contenu : Schulungen, Urlaub, Kosten, PSA-Bestand, PSA-Ausgabe |
+| Mot coupé dans PSA | rien à prendre | coupé sur `next-tout` | entier sur h98, à 360 et 390 |
+
+**Stammdaten.** La branche contient déjà la boîte de CSS-BUERO (c4/h98-listen-1224 @ c6b4dc7a61e). Avec elle seule, la page fait 20 214 px. Le reste vient de 25 sections empilées : au téléphone, chacune montre son titre, un toucher l'ouvre. La liste des Mitarbeiter reste ouverte. Au bureau (1440) et à l'impression, le repli ne change rien : 14 494 px avant et après sur le banc.
+Cliqué : six sauts de la barre (chacun ouvre sa section), ouvrir et fermer au doigt et au clavier, une saisie commencée reste, recherche d'une personne, passage de 360 à 1000 et retour. Pas cliqué : les sauts depuis « Was fehlt » et « Liste einlesen » (testés dans le code seulement).
+C'est un changement de geste, pas seulement de style : si le Chef n'en veut pas, prendre la seule boîte (fee4cf202ab, 20 214 px).
+
+**Lohn-Monat.** Aucun montant ne change : seulement des classes et des noms de colonne. Sans la boîte commune, la page passe de 4 148 à 7 837 px ; prendre les deux ensemble.
+
+**Laissé en haut exprès.** Medizinische Unterlagen (« Jeder Zugriff wird protokolliert » prévient avant le geste) ; Stundenlöhne (ses textes disent « unten », « oben ») ; Dokumente (dit comment ouvrir une personne).
+
+**Essais.** Lohn-Monat : 148 fichiers, 20 rouges déjà rouges sur la base, un banc adapté. Personal : 160 fichiers, 3 bancs adaptés, puis verts. Stammdaten : 89 fichiers ; 2 rouges de la base et 6 qui viennent de c4/h98-listen-1224 (lot1, r311, r35 deux fois, wortlaut-474, wortlaut-507 : la fin de styles.js a changé). Suite complète pas jouée, vrai téléphone pas essayé.
+Images : `bilder-A6-LOHN/stamm-360-nachher.jpg`, `bilder-A6-LOHN/lohnmonat-360-vorher-nachher.jpg`.
+
+**Vu en passant, pas corrigé.** La Lage du profil Master fait 50 427 px à 360 ; « Fristen, die eine Kette brauchen » en prend 19 180. Restent aussi à glisser : Lohn (automatisch) 1 462 px, Dokumente 5 679 px, Stundenlöhne 1 092 et 1 167 px.
