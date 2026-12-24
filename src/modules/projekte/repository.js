@@ -6,7 +6,7 @@
 //  genehmigt/abgelehnt → abgerechnet). Chaque acte entre au Verlauf ;
 //  eingereicht/entschieden sonnent la cloche.
 // ============================================================
-import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, aufRejeu } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { uid, clean, euro, zahlAusDe } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
 // 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
@@ -22,7 +22,7 @@ import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 import { notificationsRepository } from "../notifications/repository.js"; import { nachtragGlocke1223 } from "./projektZiel1223.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
-import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage, vorlaeufigeKlaeren } from "./nachtragNummer.js"; import { nurBekannt } from "./nurBekannt1224.js"; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js"; import { refsVon } from "./nachtragGruppe1223.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
@@ -331,7 +331,7 @@ const _projekteRepositoryRoh = {
     let neu = null;
     let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
-      const alle = await sGet(PROJEKTE_KEY, []);
+      const lage = {}; const alle = nurBekannt(lage, await sGet(PROJEKTE_KEY, null, lage));
       // 23.09.2026 (Gate Sweep ⑦) — LE MÊME PROJET CRÉÉ DEUX FOIS. Le
       // formulaire (ou la proposition tirée du plan) reste ouvert le temps de
       // l'écriture : un second clic posait un second projet identique, avec
@@ -640,7 +640,7 @@ const _projekteRepositoryRoh = {
     let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
-      const alle = await sGet(NACHTRAG_KEY, []);
+      const lage = {}; const alle = nurBekannt(lage, await sGet(NACHTRAG_KEY, null, lage));
       // 23.09.2026 (Gate Sweep ⑦) — LE MÊME AVENANT SAISI DEUX FOIS. Un second
       // clic sur « Erfassen » (le candidat de la machine ou le formulaire
       // libre, tous deux ouverts pendant l'écriture) posait N-002 à côté de
@@ -670,7 +670,7 @@ const _projekteRepositoryRoh = {
           .map((p) => ({ nr: clean(p && p.nr), kurztext: clean(p && p.kurztext), einheit: clean(p && p.einheit),
             preis: Math.round((+(p && p.preis) || 0) * 100) / 100, menge: +(p && p.menge) || 0, ...(p && p.neu === true && lvDbAn() ? { neu: true, preisFreigabe: "offen" } : {}) }))   // M3 LV DB (08.12) : sous projekte:lv_db_1208 seulement, une Nachtragsposition hors LV garde sa marque « EP zur Freigabe »
           .filter((p) => p.nr && p.menge > 0) } : {}),
-        status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
+        ...(lage.gefallen ? { nrVorlaeufig: true } : {}), status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
     if (schon) return { ...schon, schonVorhanden: true };
@@ -695,7 +695,8 @@ const _projekteRepositoryRoh = {
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
     let n = null; let gleich = false; const autorStempel = status === "eingereicht" ? await nachtragAutorStempel() : {};   // L3 (C18) : AUS → {}
     await sSeriell(NACHTRAG_KEY, async () => {
-      const alle = await sGet(NACHTRAG_KEY, []);
+      const lage = {}; let alle = await sGet(NACHTRAG_KEY, [], lage);
+      if (!lage.gefallen) alle = (await vorlaeufigeKlaeren(alle, { nur: id })) || alle;   // P1 24.12 : avant de sortir de la maison, son numéro est à lui seul
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status; if (alt === status) { n = alle[i]; gleich = true; return; }   // audit 11.11 — LE SECOND CLIC REJOUAIT LE PAS : l'écran propose le pas d'après SON rendu ; le double tap sur « einreichen » arrivait ici avec von === nach, que la table laisse passer — seconde ligne au verlauf, second événement, secondes cloches (et « abgerechnet » rejoué sans numéro EFFAÇAIT la Rechnungs-Nr.). Le pas est fait : rien ne s'écrit.
@@ -950,3 +951,16 @@ function nachweisDifferenz(jetzt, basis, neu) {
   return nachtragNachweis({ dateien: eine(jetzt.dateien, basis.dateien, neu.dateien), einsaetze: eine(jetzt.einsaetze, basis.einsaetze, neu.einsaetze), lnIds: eine(jetzt.lnIds, basis.lnIds, neu.lnIds) });
 }
 import { n3Emittieren, projektEreignis } from "../zwillingZustand/n3Emittenten1213.js";   // Z1 N3 A5 — import en bas : aucune ligne du haut ne bouge
+
+/** Une saisie gardée vient d'arriver au serveur : les numéros provisoires se règlent sur la liste relue. Rien à régler : aucune écriture. */
+export async function nachtragNummernKlaeren() {
+  let anders = false;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const lage = {}; const wert = await sGet(NACHTRAG_KEY, [], lage); if (lage.gefallen || !Array.isArray(wert)) return;
+    const neu = await vorlaeufigeKlaeren(wert); if (!neu) return;
+    await sSet(NACHTRAG_KEY, neu); anders = true;
+  });
+  if (anders) await invalidiere();
+  return anders;
+}
+aufRejeu((key) => (key === NACHTRAG_KEY ? nachtragNummernKlaeren() : null));

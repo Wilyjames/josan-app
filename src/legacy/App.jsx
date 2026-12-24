@@ -265,7 +265,7 @@ import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
 import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx" ; import WirkungVorab from "../modules/zwillingRegler/vorSpeichern/WirkungVorab.jsx";
 import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx" ; import ImpaktVorschau from "../modules/zwillingRegler/etape5/ImpaktVorschau.jsx"; import MaZwilling from "../modules/zwillingRegler/raccord7/MaZwilling.jsx";   /* Z1 raccordement 7 (13.12) : aperçu d'impact (Einsatztabelle, Urlaub) et bande du MA, clé zwilling:raccord_7_1213 (AUS : rien rendu, rien lu) */
 import { wochenbildFaellig, wocheVon } from "../lib/smart/bilanzWoche.js";
-import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
+import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js"; import { ganzOderLetzte, knopfGanz, useZaehlen } from "../modules/zwillingNeu/kern/zahlFertig.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js"; import { planSchreibGemeldet, planBestaetigungTuer, tauschPlanWeiter } from "../modules/assistent/planBestaetigt.js";   /* n°1021 */
 // Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
@@ -719,7 +719,7 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx")),MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js").then((m)=>({default:m.MeinZwilling})));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */const MaterialModulKopf=faul(()=>import("../modules/material/components/MaterialModulKopf.jsx"));const ZentraleBand=faul(()=>import("../modules/gemeinsam/ZentraleBand.jsx"));const DispoTeamLeiste=faul(()=>import("../modules/dispoteam/components/DispoTeamLeiste.jsx"));   /* 03.11 Dispo-Team : Präsenz + Direktnachrichten, zeilenneutral */const MitteilungenZentrale=faul(()=>import("../modules/mitteilungen/components/MitteilungenZentrale.jsx"));   // 03.11.2026 : Kopf + Bereiche des Moduls Material ; die Zentralen (gemeinsam/zentralen.js)
+const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */const MaterialModulKopf=faul(()=>import("../modules/material/components/MaterialModulKopf.jsx"));import ZentraleBand from "../modules/gemeinsam/zentraleBandTor.jsx";const DispoTeamLeiste=faul(()=>import("../modules/dispoteam/components/DispoTeamLeiste.jsx"));   /* 03.11 Dispo-Team : Präsenz + Direktnachrichten, zeilenneutral */const MitteilungenZentrale=faul(()=>import("../modules/mitteilungen/components/MitteilungenZentrale.jsx"));   // 03.11.2026 : Kopf + Bereiche des Moduls Material ; die Zentralen (gemeinsam/zentralen.js)
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // 30.09.2026 · F1 (update 12, clause 219) — « Material-Lage mit Verbrauch » :
 // le plan contre le geste, une ligne par article, et la seule colonne qui
@@ -3031,13 +3031,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       gastgeberPruefen={async(pw)=>(await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
       onAbmelden={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);setKundenSperre(null);}}}
       onVerlassen={()=>setKundenSperre(null)}/></div>;
-  if(!loaded)return<div className="boot"><AppStil css={css}/>
+  const bootBild=()=><div className="boot"><AppStil css={css}/>
     <div className="boot-c">
       <LinienLogo farbe="gold" breite={200} className="boot-logo"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
       <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/><StartLetzterPlan konto={account}/>
-    </div></div>;
+    </div></div>;if(!loaded)return bootBild();
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
   const demoBanner=demoGlobal?<div style={{position:"fixed",top:0,left:0,right:0,zIndex:9999,
@@ -3133,7 +3133,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       </div></div>);
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
-  if(account&&!session&&screen!=="profilwahl")
+  if(account&&!session&&screen!=="profilwahl")if(account.role==="disposition"&&!demoGlobal&&lageNeuAn())return bootBild();else/* S5 24.12 : im Büro bleibt das Startbild stehen, bis die App gezeichnet ist */
     return(<div className="app-bg"><AppStil css={css}/>{demoBanner}
       {/* 05.09.2026, coquille premium — L'ATTENTE N'AVAIT AUCUNE FORME : un mot
           gris pose en style EN LIGNE au milieu de l'ivoire, en #8894A2, soit
@@ -4623,11 +4623,11 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
   // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
   const altZaehler=useMemo(()=>({antr:openA+sonstigeOffen,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Proprietaire 08.11 23:52Z) */
     fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
-    [openA,sonstigeOffen,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
+    [openA,sonstigeOffen,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);const zaehltNoch=useZaehlen(drole),menueGanz=useMemo(()=>ganzOderLetzte(drole,"menue",{f:fileZaehler,a:altZaehler},zaehltNoch)||{f:{},a:{}},[drole,fileZaehler,altZaehler,zaehltNoch]);
   /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
-  const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);const menueGo=useRef(null);const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);
+  const zaehler=(id)=>menueZaehler(id,menueGanz.f,menueGanz.a);const menueGo=useRef(null);const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);
   /** Le mot qui dit pourquoi une pastille est grise — vide quand tout va. */
-  const zaehlerWort=(id)=>{const z=zaehler(id);
+  const zaehlerWort=(id)=>{const z=zaehler(id);if(zaehltNoch)return tt("Wird gezählt");
     if(z.zahl==null)return tt("Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.");
     if(!z.vollstaendig||fileUnvollstaendig.includes(id))
       return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
@@ -5293,8 +5293,8 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
       {menueVorn.map(([id,lbl,ic])=><button key={"vorn-"+id} type="button" className="tut-tor no-print" style={{order:0}} data-anker={"menue-vorn-"+id} onClick={()=>{if(go(id))setMenuOpen(false);}}>{ic}<span>{tt(ohneKlammer(lbl).name)}</span></button>)}{NAVS.map(([grp,items])=>{
         const go=menueGoStabil;const zugeklappt=istGruppeZu(menueGeraet,grp);   /* PERF 03.11 : chaque groupe est un GemerkterTeil ; go est ici la porte STABLE (menueGoStabil) qui appelle le go du dernier rendu */
         const gopen=!zugeklappt&&openGrp===grp;
-        const gz=gruppenZaehler(gruppeSichtbareAnsichten(items.map(it=>it[0]),NAV),fileZaehler,altZaehler);
-        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;const aktivHier=items.some(([id])=>{const m=menueZentrale(id,NAV);return view===id||(m&&m.kopf&&m.glieder.includes(view));})?view:null;const zSig=JSON.stringify(items.map(([id])=>{const m=menueZentrale(id,NAV);const zk=m&&m.kopf?m:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler):zaehler(id);return[id,zaehlerAnzeige(z),z.zahl==null,zaehlerWort(id),zk?zk.titel:"",zk?zk.glieder.join(","):""];}));
+        const gz=gruppenZaehler(gruppeSichtbareAnsichten(items.map(it=>it[0]),NAV),menueGanz.f,menueGanz.a);
+        const gztext=zaehlerAnzeige(gz);const einzeln=items.filter(([id])=>{const m=menueZentrale(id,NAV);return !m||m.kopf;}).length===1;const aktivHier=items.some(([id])=>{const m=menueZentrale(id,NAV);return view===id||(m&&m.kopf&&m.glieder.includes(view));})?view:null;const zSig=JSON.stringify(items.map(([id])=>{const m=menueZentrale(id,NAV);const zk=m&&m.kopf?m:null;const z=zk?gruppenZaehler(zk.glieder,menueGanz.f,menueGanz.a):zaehler(id);return[id,zaehlerAnzeige(z),z.zahl==null,zaehlerWort(id),zk?zk.titel:"",zk?zk.glieder.join(","):""];}));
         return(<GemerkterTeil key={grp} deps={[grp,zugeklappt,gopen,gztext,gz.zahl==null,einzeln,aktivHier,zSig,menueGeraet,openGrp===grp]} render={()=>(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp} data-einzeln={einzeln?"ja":undefined}
           className={"side-grp"+(gopen?" gopen":"")+(zugeklappt?" zu":"")}>
         {/* Le chevron ouvre et ferme comme avant ; le cadenas, lui, est le
@@ -5353,7 +5353,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           //    d'explication ; l'explication vit dans l'infobulle. » Rien
           //    n'est jeté : ce que la parenthèse disait devient le titre.
           const{name,klammer}=ohneKlammer(lbl);
-          const mz=menueZentrale(id,NAV);const zk=mz&&mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,fileZaehler,altZaehler):zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
+          const mz=menueZentrale(id,NAV);const zk=mz&&mz.kopf?mz:null;const z=zk?gruppenZaehler(zk.glieder,menueGanz.f,menueGanz.a):zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
           const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
           return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id} data-zentrale={mz?mz.id:undefined} data-zentrale-kopf={zk?"ja":undefined}
             className={view===id||(zk&&zk.glieder.includes(view))?"on":""} title={zk?tt(zk.titel):(titel||tt(name))} aria-label={zk?tt(zk.titel):tt(name)}
@@ -6015,7 +6015,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
-          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="planspiel_freigabe"&&<PlanspielFreigabe tt={tt}/>}{view==="stamm"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}{view==="auditprobe"&&<AuditProbeSchirm weeks={data.weeks}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel} qualis={props.qualis}/>
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="planspiel_freigabe"&&<PlanspielFreigabe tt={tt}/>}{view==="stamm"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}{view==="auditprobe"&&<AuditProbeSchirm weeks={data.weeks}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel} qualis={props.qualis}/>
         {view==="stamm"&&kontingentAn()&&kontingentDurchgehendAn()&&<Sec anker="stammdaten.planung_nach_vertrag" n="⚖" t={tt(PNV_TEXT.titel)} sub={tt(PNV_TEXT.sub)}><PlanungNachVertrag sd={data.stammdaten} weeks={data.weeks} drole={drole} vonName={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||""} mutiere={props.mutiereStammdaten||((mu)=>Promise.resolve(props.setStammdaten(mu(data.stammdaten))))} toast={props.toast}/></Sec>/* 20.11 · planung:vertrag_kontingent_durchgehend_1120 (AUS = rien) : l écran « Planung nach Vertrag », en tête des Stammdaten ; il reprend la section ci-après */}{!kontingentDurchgehendAn()&&<>{view==="stamm"&&kontingentAn()&&<Sec anker="stammdaten.wochenkontingent" n="⏳" t={tt("Wochenkontingent ohne Vertrag")} sub={tt("Nur für die Planung, nie für den Lohn: das Wochenkontingent eines Mitarbeiters ohne Vertrag. Ein Vertrag ersetzt es.")}><WochenkontingentListe sd={data.stammdaten} drole={drole} mutiere={props.mutiereStammdaten||((mu)=>Promise.resolve(props.setStammdaten(mu(data.stammdaten))))} toast={props.toast}/></Sec>/* HOTFIX 19.11 · Planung nach Vertrag (planung:vertrag_kontingent_1119, AUS = rien) : la saisie vit ici, l écran Stammdaten reste octet pour octet (t36/e1, e2) */}</>}{view==="stamm"&&arbzgRegelungRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel} sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre."><ArbzgRegelungSchalter toast={props.toast}/></Sec>}{view==="stamm"&&<Stammdaten key={stammdatenStartSucheAn()?"stamm|"+stammStart.n:undefined} {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel} startSuche={stammdatenStartSucheAn()?stammStart.suche:undefined}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
@@ -6152,7 +6152,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
       const hier=lageNeu?knopfVon(lageL,josanBeifahrer):josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
         planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
       return <div className="jt-tor" data-anker="josan-tiroir.tor">
-        <JosanKnopf zahl={hier} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanKnopf zahl={knopfGanz(drole,hier,zaehltNoch,lageNeu&&!!(lageL&&lageL.laedt&&lageL.laedt.length))} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
         <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
           kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
           beifahrer={hier.beifahrer}
@@ -12251,7 +12251,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {profil:drole})}
             onGehZu={oeffneZiel?(ziel)=>{setZDetail(null);setVbSid(null);oeffneZiel(ziel);}:null}/>}
           <BearbeitetGerade art="schicht" id={D.sid||(week.tag+"|"+zDetail.bi+"|"+zDetail.d)} ich={!nurLesen}/><SchichtDetail z={D.z} tag={zDetail.d} planAp={D.ap||""}
-            kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
+            kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||"",status:D.status||""}}
             /* PHASE C · 29.09.2026 — la clé du chantier, `${week.tag}|${bi}`,
                celle que le Postfach, le LN-Management, le carburant et les
                photos emploient déjà. Elle ouvre les deux portes de la Schicht
@@ -15649,28 +15649,28 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
     <Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+((ft3()?bi:anzeigeIndex)+1));
       return(<Kurz key={bi} {...blockZeile(b,title,engpass,{week,tt})}><Sec anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
         sub={"Baustellen-Tage: "+(dayLabels(b)||"—")}>
-        {b.mat.length>0?<Spalten><div className="table-scroll tbl-karten"><table className="tbl">
+        {b.mat.length>0?<Spalten><div className="table-scroll"><table className="tbl">
           {/* UPDATE 15 · 29.09.2026 (clause 220) : la colonne existe pour toute
               la table — une colonne qui apparaîtrait et disparaîtrait d'une
               ligne à l'autre casserait l'alignement ; c'est la CELLULE qui
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
           <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" data-such-key={`pos:${bi}:${mi}`} title={matZu||undefined}>
-            <td data-l={tt("Tag · Datum")} style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
+            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td data-l={tt("Material")}><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} listId={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"name",v)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
                 Le mot vient de l'écran (`tt("Box")`, cinq langues) : `matAnzeige`
                 reste pure et ne tire pas i18n.js dans lib/. La légende
                 n'apparaît que pour un ATWS ; ailleurs elle répéterait mot pour
                 mot les champs d'à côté. */}
-            <td data-l={tt("Menge")}><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
+            <td><GeduldigesFeld className="inp cell mat-mg" readOnly={!kannMaterial||!!matZu} value={m.menge??""} placeholder={tt("Mg.")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"menge",v)}/>
               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
             {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                 cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                 l'absence est une question (n°450). */}
-            <td data-l={tt("Box")}>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
+            <td>{istAtws(m)?<GeduldigesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial||!!matZu} value={m.boxen??""} placeholder={tt("Box")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}/>:null}</td>
             {/* n°141 : DIRE D'OÙ VIENT LE STATUT AUTOMATIQUE — l'écran du
                 Wochenplan le fait depuis toujours (« QR · bei Mitarbeiter ») ;
                 celui-ci, qui porte le MÊME réglage, affichait « Automatisch:
@@ -15682,10 +15682,10 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td data-l={tt("Status")}><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial||!!matZu} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-            <td data-l={tt("Standort")}><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
+            <td><GeduldigesFeld className="inp cell" readOnly={!kannMaterial||!!matZu} value={m.standort||""} placeholder={auto.standort||tt("Standort")} sichern pauseMs={800} onCommit={v=>setPlanMaterial(bi,mi,"standort",v)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} aria-label={tt("Position löschen")} data-anker="material-woche-position-editer" data-id={bi+":"+mi} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
@@ -15863,18 +15863,18 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
           <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
-      {inventar.length?<div className="table-scroll tbl-karten tk-dicht"><table className="tbl">
+      {inventar.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Defekt")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
         <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id} data-such-key={"artikel:"+a.id}>
-          <td className="b" data-l={tt("Artikel")}>{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
-          <td className="fns" data-l={tt("Kategorie")}>{tt(matKategorieLabel(a.kategorie))}</td>
-          <td className="fns" data-l={tt("Gruppe")}>{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
-          <td className="r mono" data-l={tt("Gesamt")}>{a.bestand} {a.einheit}</td>
-          <td className="r mono" data-l={tt("Draußen")}>{a.draussen||"–"}</td>
+          <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
+          <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className="fns">{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
+          <td className="r mono">{a.bestand} {a.einheit}</td>
+          <td className="r mono">{a.draussen||"–"}</td>
           {/* 09.08 : la casse a sa colonne. Sans elle, « Verfügbar » tombe
               sous « Gesamt » sans que rien n'explique pourquoi — et le
               magasinier croit à une erreur de comptage. */}
-          <td className="r mono" data-l={tt("Defekt")} style={{color:a.defekt?kvFarbe(C.red):undefined}}
+          <td className="r mono" style={{color:a.defekt?kvFarbe(C.red):undefined}}
             title={a.defekt?tt("Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit"):""}>{a.defekt||"–"}</td>
           {/* 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (d) de la vague 3) : LA
               BRANCHE AMBRE EST MORTE, ELLE S'EN VA. Elle disait
@@ -15891,10 +15891,10 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               peut pas se declencher n'avertit personne — elle fait seulement
               croire que le cas est couvert. Le cas, lui, est desormais dit
               ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
-          <td className="r mono b" data-l={tt("Verfügbar")} style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
-          <td className="r mono" data-l={tt("Mindest")}>{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
-          <td className="r mono" data-l={tt("Wert €")}>{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
-          <td className="fns" data-l={tt("Standort")}>{a.standort||"–"}</td>
+          <td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
+          <td className="r mono">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
+          <td className="r mono">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
+          <td className="fns">{a.standort||"–"}</td>
           <td className="no-print">{kannMaterial&&<><button className="linkbtn" aria-label={tt("Bearbeiten")} onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis,_basis:a})}>✎</button> <button className="linkbtn" aria-label={tt("Löschen")} data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}

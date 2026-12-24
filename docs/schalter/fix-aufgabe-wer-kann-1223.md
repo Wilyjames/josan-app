@@ -9,3 +9,4 @@ Livrée éteinte. C2-ROLLEN16, 23.12.2026.
 **Éteinte (retour).** La file d'hier.
 
 **Autres règles.** Ajouter `werKann` à la règle dans `src/lib/entscheidungen.js`.
+**24.12 (A4) : les cas déjà ouverts aussi.** Le serveur additionne les porteurs d'un cas et n'en retire jamais : « Rechnung fehlt », ouvert avant l'allumage, restait chez les 15 profils. La liste lue suit maintenant le droit (`src/modules/zwillingZustand/werKann1224.js`). Vu dans l'app : Fuhrpark 81 → 8 cas, LN-Management inchangé (87).

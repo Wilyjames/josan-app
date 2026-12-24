@@ -21,6 +21,8 @@ const MIGRATION = "20261213640400_q6_vorausblick_fakten.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
+const M36 = lies("supabase/migrations/20261224003600_vorausblick_ab_erster_woche_1224.sql");
+const M36_INV = lies("supabase/rollback/20261224003600_vorausblick_ab_erster_woche_1224_inverse.sql");
 const LS = "zwilling:leitstand_voll_1213";
 const Q6 = "zwilling:q6_konzept_1213";
 let W;
@@ -97,17 +99,33 @@ describe("② clés et droits", () => {
 });
 
 describe("③ 16.6 : les faits nourrissent la prévision", () => {
-  it("semaines closes comptées, moyenne des 4 dernières, hors de l'habitude ; historique court : rien de fragile", async () => {
+  it("semaines closes comptées, moyenne des 4 dernières, hors de l'habitude ; historique court : ses seules semaines, dites (ordre du Chef, 24.12.2026)", async () => {
     const H = helfer(W);
     await H.schalter({ [LS]: "an", [Q6]: "an" });
     const r = await blick(H, 8);
-    expect(r.mindest_wochen).toBe(5);
+    expect(r.mindest_wochen).toBe(1);
     const ln = r.regeln.find((x) => x.regel === "ln_fehlt");
     expect(ln.wochen.map((w) => w.neu)).toEqual([0, 0, 2, 2, 2, 2, 2, 2]);
     expect(ln.diese_woche).toBe(10);
     expect(ln).toMatchObject({ stand: "gemessen", prognose_naechste: 2, prognose_art: "schnitt_4_wochen", ungewoehnlich: true, verlauf_wochen: 6 });
     const abw = r.regeln.find((x) => x.regel === "abwesenheit_offen");
-    expect(abw).toMatchObject({ stand: "zu_wenig_verlauf", prognose_naechste: null, ungewoehnlich: false });
+    expect(abw).toMatchObject({ stand: "gemessen", prognose_naechste: 1, verlauf_wochen: 2, ungewoehnlich: false });   // 1 + 1 sur 2 semaines, pas 0,5 sur 4
+  });
+  it("20261224003600 : l'inverse rend le texte d'hier à l'octet, rejouer ne change rien ; 8 semaines : même réponse ; première semaine en cours : aucun chiffre ; droits inchangés", async () => {
+    const H = helfer(W); await H.schalter({ [LS]: "an", [Q6]: "an" });
+    const text = async () => (await H.q("select pg_get_functiondef('public.zwilling_vorausblick_fakten(int)'::regprocedure) t, proacl::text a from pg_proc where oid = 'public.zwilling_vorausblick_fakten(int)'::regprocedure"))[0];
+    for (let w = 1; w <= 9; w += 1) for (let n = 0; n < (w % 3) + 1; n += 1) await H.fakt(`banc:lv:${w}:${n}`, "lv_alarm", w);
+    await H.fakt("banc:unt:0", "unterkunft_fehlt", 0);
+    await H.fakt("banc:mat:1", "material_nicht_bereit", 1); await H.fakt("banc:mat:1b", "material_nicht_bereit", 1); await H.fakt("banc:mat:1c", "material_nicht_bereit", 1);
+    const neu = await text(), rn = await blick(H, 8), von = (r, k) => r.regeln.find((x) => x.regel === k);
+    await W.exec(M36_INV); const alt = await text(), ra = await blick(H, 8);
+    const rumpf = (t) => t.slice(t.indexOf("declare")).replace(/\s+$/, ""), datei = MIG.slice(MIG.indexOf("declare"), MIG.indexOf("$$;")).replace(/\s+$/, "");
+    expect(rumpf(alt.t.slice(0, alt.t.lastIndexOf("$function$")))).toBe(datei); expect(ra.mindest_wochen).toBe(5);
+    expect(von(ra, "material_nicht_bereit")).toMatchObject({ stand: "zu_wenig_verlauf", prognose_naechste: null });
+    expect(von(rn, "lv_alarm")).toEqual(von(ra, "lv_alarm"));
+    expect(von(rn, "material_nicht_bereit")).toMatchObject({ stand: "gemessen", prognose_naechste: 3, verlauf_wochen: 1 });
+    expect(von(rn, "unterkunft_fehlt")).toMatchObject({ stand: "zu_wenig_verlauf", prognose_naechste: null, verlauf_wochen: 0, ungewoehnlich: false });
+    await W.exec(M36); expect(await text()).toEqual(neu); await W.exec(M36); expect(await text()).toEqual(neu); expect(neu.a).toBe(alt.a);
   });
 });
 

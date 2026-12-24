@@ -31,3 +31,18 @@ export async function nachtragNrVergeben(nachtraege, projektId, anfrage) {
   const n = await nummerZiehen({ domaene: "nachtrag", bereich, boden: nachtragBoden(nachtraege, projektId), anfrage });
   return n ? "N-" + String(n).padStart(3, "0") : lokal;
 }
+
+// P1 · 24.12.2026 — LE NUMÉRO DONNÉ PENDANT UNE PANNE. Ni la liste ni le compteur du serveur ne sont lisibles : le numéro local peut déjà être
+// pris par quelqu'un d'autre, et les deux Nachträge portaient le même « N-002 » après la fusion. Un tel numéro est marqué `nrVorlaeufig` ; dès que
+// la liste est relue au serveur, le marqué garde son numéro s'il est seul, sinon il en reçoit un neuf (`nrVorher` garde l'ancien). Les autres
+// Nachträge ne bougent jamais.
+export async function vorlaeufigeKlaeren(nachtraege, { nur = null, vergeben = nachtragNrVergeben } = {}) {
+  let liste = nachtraege, anders = false;
+  for (const n of nachtraege) {
+    if (!n || n.nrVorlaeufig !== true || (nur && n.id !== nur)) continue;
+    const fest = { ...n }; delete fest.nrVorlaeufig;
+    if (liste.some((x) => x && x.id !== n.id && x.projektId === n.projektId && x.nr === n.nr)) { fest.nrVorher = n.nr; fest.nr = await vergeben(liste, n.projektId, `klaeren-${n.id}`); }
+    liste = liste.map((x) => (x && x.id === n.id ? fest : x)); anders = true;
+  }
+  return anders ? liste : null;
+}

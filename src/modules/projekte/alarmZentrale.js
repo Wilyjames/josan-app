@@ -87,7 +87,7 @@ function block(tl, los, par, nachtraege = []) {
     ohneMenge: zeilen.filter((z) => !(z.gesamt > 0)).map((z) => z.nr),
     ln: tl.ln, abrufe: los.abrufe || [],
     posAlarm: k.posAlarm, posAchtung: k.posAchtung,
-    ...(k.prognoseVerlauf ? { prognoseVerlauf: k.prognoseVerlauf } : {}),   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : absent)
+    ...(k.prognoseVerlauf ? { prognoseVerlauf: k.prognoseVerlauf } : k.prognoseBasis ? { prognoseBasis: k.prognoseBasis } : {}),   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : absent)
   };
 }
 

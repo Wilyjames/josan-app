@@ -57,11 +57,16 @@ build AN avec Worker AUS → des `.br` publiés que personne ne demande.
    `content-type: text/javascript; charset=utf-8`, taille = celle de `dist/assets/vendor-Dbd1nKM8.js.br` (310 072 octets si
    le fichier n'a pas changé) ; `curl -s --compressed …` rend le fichier d'origine à l'octet ; sans `br` :
    `curl -sH 'Accept-Encoding: gzip'` → gzip de Cloudflare, comme aujourd'hui. L'app s'ouvre (Lage), hors ligne aussi.
+   Aussi avec l'en-tête d'un vrai navigateur, `gzip, deflate, br, zstd` : même taille que le `.br`. À contrôler sur le vrai
+   serveur : le simulateur local (`wrangler dev`) remet lui-même en gzip dès que « gzip » est nommé avant « br ».
 3. Puis la prod (`wrangler.jsonc`).
 
 **Retour** : `"ASSETS_BROTLI_1221": "aus"` (Worker) suffit ; la clé de build peut rester.
 
 **Banc** : `src/__tests__/c2-vitesse-1221/brotli-1221.test.js` (la vraie porte devant un serveur d'assets simulé, `.br`
 écrits par le vrai script ; AUS = aujourd'hui à l'octet ; sans `.br`, sans `br`, `br;q=0`, Range : aujourd'hui).
+
+**24.12.2026** : allumée dans `build-schalter.json` et les deux wrangler (la clé était prête depuis le 22.12., oubliée). Contrôle local
+avec `wrangler dev` : 358 fichiers de `dist/assets/`, tous rendus en brotli, chacun égal à l'original à l'octet ; 332 `.br`, 76,6 → 15,2 Mo.
 
 Empfehlung: an

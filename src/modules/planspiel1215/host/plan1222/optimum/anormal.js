@@ -10,7 +10,7 @@
 //   · une même cause = un seul signal (toute l'équipe a fini tard → la Schicht ; la moitié des Belege d'une semaine sans
 //     Schicht → le plan de cette semaine est à vérifier, pas les personnes) ;
 //   · l'habitude se mesure sur l'historique SEUL (la valeur d'aujourd'hui ne déplace pas sa propre règle), avec la médiane et
-//     l'écart médian d'assistent/anomalien.js, au moins 8 valeurs lues, un écart fort ET utile (SCHWELLEN).
+//     l'écart médian d'assistent/anomalien.js, dès la première valeur lue (le texte dit sur combien il s'appuie), un écart fort ET utile (SCHWELLEN).
 //
 //  auffaelligkeiten(daten, { regeln, erledigt }) — daten (tout est facultatif ; absent ou null = non lu) :
 //    jetzt      minute epoch
@@ -36,8 +36,8 @@ export const SCHWELLEN = Object.freeze({
   istMinuten: { wert: 60, einheit: "Min.", herkunft: "vier Mal die Toleranz der App (15 Min.)" },
   istMaxMinuten: { wert: 840, einheit: "Min.", herkunft: "Regel der Zeiterfassung (14 Std.)" },
   verbrauchProzent: { wert: 20, einheit: "%", herkunft: "Regel im Modul Kraftstoff (Verbrauch gegen Fahrzeug)" },
-  verbrauchMessungen: { wert: 2, einheit: "Strecken", herkunft: "eine einzelne Strecke sagt noch nichts" },
-  reihePunkte: { wert: 8, einheit: "Werte", herkunft: "darunter ist noch keine Gewohnheit messbar" },
+  verbrauchMessungen: { wert: 1, einheit: "Strecken", herkunft: "ab der ersten gemessenen Strecke" },
+  reihePunkte: { wert: 1, einheit: "Werte", herkunft: "ab dem ersten früheren Wert" },
   reiheAbstand: { wert: 6, einheit: "übliche Schwankungen", herkunft: "doppelt so streng wie der Standard der App (3)" },
   reiheProzent: { wert: 25, einheit: "%", herkunft: "kleinere Unterschiede ändern keine Entscheidung" },
   gemeinsamAnteil: { wert: 50, einheit: "%", herkunft: "betrifft es die Hälfte, liegt es an der Quelle" },
@@ -175,8 +175,8 @@ export function auffaelligkeiten(daten = {}, { regeln = {}, erledigt = [] } = {}
     geprueft.verbrauch += 1;
     const pz = ((v.ist - v.soll) / v.soll) * 100;
     if (Math.abs(pz) < R.verbrauchProzent.wert) { stumm("VERBRAUCH", `Unterschied unter ${R.verbrauchProzent.wert} %`); continue; }
-    sag({ id: `VERBRAUCH|${v.fahrzeugId}`, art: "VERBRAUCH", titel: "Verbrauch passt nicht zum Fahrzeug", text: `${zahl(v.ist)} l/100 km gemessen (${v.messungen} Strecken), ${zahl(v.soll)} l/100 km laut Fahrzeug. Bitte km-Stand, Beleg und Fahrzeug prüfen.`, gemessen: { wert: Math.round(pz), einheit: "%" },
-      schwelle: schwelle("verbrauchProzent", `ab ${R.verbrauchProzent.wert} % Unterschied, ab ${R.verbrauchMessungen.wert} Strecken`), quelle: ["Kraftstoff · von Tank zu Tank", "Fuhrpark"], objekt: { art: "fahrzeug", id: v.fahrzeugId }, rolle: "kraftstoff",
+    sag({ id: `VERBRAUCH|${v.fahrzeugId}`, art: "VERBRAUCH", titel: "Verbrauch passt nicht zum Fahrzeug", text: `${zahl(v.ist)} l/100 km gemessen (${v.messungen} ${Number(v.messungen) === 1 ? "Strecke" : "Strecken"}), ${zahl(v.soll)} l/100 km laut Fahrzeug. Bitte km-Stand, Beleg und Fahrzeug prüfen.`, gemessen: { wert: Math.round(pz), einheit: "%" },
+      schwelle: schwelle("verbrauchProzent", `ab ${R.verbrauchProzent.wert} % Unterschied, ab ${R.verbrauchMessungen.wert} ${R.verbrauchMessungen.wert === 1 ? "Strecke" : "Strecken"}`), quelle: ["Kraftstoff · von Tank zu Tank", "Fuhrpark"], objekt: { art: "fahrzeug", id: v.fahrzeugId }, rolle: "kraftstoff",
       geste: { code: "FAHRZEUG_PRUEFEN", text: "km-Stand und letzten Beleg des Fahrzeugs prüfen" }, staerke: Math.abs(pz) / R.verbrauchProzent.wert });
   }
 
@@ -185,13 +185,13 @@ export function auffaelligkeiten(daten = {}, { regeln = {}, erledigt = [] } = {}
     if (!r || !r.id || !r.jetzt) continue;
     if (r.jetzt.wert == null || !Number.isFinite(Number(r.jetzt.wert))) { stumm("GEWOHNHEIT", "aktueller Wert nicht gelesen"); continue; }
     const m = reiheMessen(liste(r.vorher).map((p) => ({ gemessen: true, ...p })), { mindestens: R.reihePunkte.wert, schwelle: R.reiheAbstand.wert });
-    if (!m.gemessen) { stumm("GEWOHNHEIT", "zu wenige frühere Werte"); continue; }
+    if (!m.gemessen) { stumm("GEWOHNHEIT", "noch kein früherer Wert"); continue; }
     geprueft.reihen += 1;
     const w = Number(r.jetzt.wert), ab = w - m.median;
     const grenze = Math.max(m.streuung * R.reiheAbstand.wert, Math.abs(m.median) * (R.reiheProzent.wert / 100), Number(r.mindestAbstand) || 0);
     if (!grenze || Math.abs(ab) <= grenze) { stumm("GEWOHNHEIT", "im üblichen Bereich"); continue; }
     const von = m.median - grenze, bis = m.median + grenze, e = txt(r.einheit);
-    sag({ id: `GEWOHNHEIT|${r.id}|${txt(r.jetzt.titel)}`, art: "GEWOHNHEIT", titel: `${txt(r.titel)}: ungewohnter Wert`, text: `${zahl(w)} ${e}, üblich sind ${zahl(m.median)} ${e} (Wert in der Mitte aus ${m.gelesene} früheren Werten). Bitte nachsehen, was heute anders ist.`,
+    sag({ id: `GEWOHNHEIT|${r.id}|${txt(r.jetzt.titel)}`, art: "GEWOHNHEIT", titel: `${txt(r.titel)}: ungewohnter Wert`, text: `${zahl(w)} ${e}, ${m.gelesene === 1 ? `davor waren es ${zahl(m.median)} ${e} (bisher nur ein früherer Wert)` : `üblich sind ${zahl(m.median)} ${e} (Wert in der Mitte aus ${m.gelesene} früheren Werten)`}. Bitte nachsehen, was heute anders ist.`,
       gemessen: { wert: w, einheit: e }, schwelle: { wert: Math.round(grenze * 10) / 10, einheit: e, text: ab > 0 ? `über ${zahl(bis)} ${e}` : `unter ${zahl(von)} ${e}`, herkunft: `${R.reiheAbstand.wert} ${R.reiheAbstand.einheit}, mindestens ${R.reiheProzent.wert} %` },
       quelle: [txt(r.quelle) || "Verlauf"], objekt: r.objekt || { art: "reihe", id: r.id }, rolle: r.rolle || "teamleiter", geste: r.geste || { code: "NACHSEHEN", text: "Ursache nachsehen und kurz festhalten" }, staerke: Math.abs(ab) / grenze });
   }

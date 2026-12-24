@@ -15,7 +15,7 @@
 // ============================================================
 import { dauerWort } from "./logic.js"; import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { verlaufAkteur } from "../../lib/verlauf.js"; import { REGEL, vorabRpc } from "../../lib/refusVorab1218.js";   // P015-F5 · F-080-8
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
-import { statusParken, statusNachsenden, statusWartende, netzFehlt } from "./statusWarteschlange.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
+import { statusParken, statusNachsenden, statusWartende, netzFehlt, statusHierMerken, statusHierWartend, statusAngekommen } from "./statusWarteschlange.js"; import { netzStummAn } from "../../lib/netzStumm1223.js";   // MA-TELEFON 23.12 : sans réseau, le geste attend avec son heure
 
 export const CHECKIN_STATUS = [
   { key: "unterwegs", api: "unterwegs", label: "🚗 Unterwegs", toast: "🚗 Unterwegs gemeldet" },
@@ -67,11 +67,11 @@ const ERST = "erst vor Ort melden";
 /** `wartet: true` = pas de réseau : gardé sur le téléphone, part tout seul.
  *  MA-1 (D20) : `vorOrtAm` = l'arrivée déjà à l'écran (souvent notée par l'équipe). Si le serveur ne l'a pas, « Feierabend » la porte d'abord, à
  *  CETTE heure, jamais « maintenant » ; sans réseau les deux gestes attendent, dans l'ordre. `bleibt: true` = refusé, mais gardé et dit à l'écran. */
-export async function statusMelden({ ref, status, startIso = null, baustelle = null, vorOrtAm = null }) {
+async function jetztMelden({ ref, status, startIso = null, baustelle = null, vorOrtAm = null, am = new Date().toISOString() }) {
   const s = CHECKIN_STATUS.find((x) => x.key === status);
   if (!s) return { ok: false, fehler: "Status unbekannt" };
   if (DEMO) return { ok: true, demo: true };   // V-21 (11.11.2026) : en démo, la confirmation seule — plus de toast « Demo » sous « Ich bin vor Ort » (chemin prod inchangé)
-  const am = new Date().toISOString(), ende = status === "feierabend";
+  const ende = status === "feierabend";
   const parken = async (supabase, abgelehnt = null) => { const konto = await kontoVon(supabase); return (!ende || !vorOrtAm || statusParken({ konto, ref, status: "vorort", am: vorOrtAm })) && statusParken({ konto, ref, status, am, abgelehnt }); };
   const warten = async (err) => { try { const { supabase } = await import("../../supabase.js"); if (netzFehlt(err) && await parken(supabase)) return { ok: true, wartet: true }; } catch { /* le mot d'échec ci-dessous */ } return null; };
   try {
@@ -93,6 +93,28 @@ export async function statusMelden({ ref, status, startIso = null, baustelle = n
     return { ok: true, zeile: data, ...(nachgereicht ? { vorOrtAm } : {}) };
   } catch (e) { return (await warten(e)) || { ok: false, fehler: "Status nicht gespeichert" }; }
 }
+
+/** A4 24.12 (ma:netz_stumm_1223) — LE RÉSEAU EST ANNONCÉ, MAIS RIEN NE PASSE : l'appel restait suspendu sans un mot, bouton compris. Après 4 s de silence le geste est
+ *  gardé sur le téléphone, avec SON heure, et l'écran le dit ; il repart de lui-même. L'appel suspendu continue : s'il aboutit, le geste n'attend plus (le serveur
+ *  garde le premier geste, un envoi répété ne change rien). AUS : la réponse seule, comme avant. */
+export const STATUS_STILL_MS = 4000, STATUS_NOCHMAL_MS = 15000;
+export async function statusMelden(a, { ms = STATUS_STILL_MS } = {}) {
+  if (DEMO || !netzStummAn()) return jetztMelden(a);
+  const am = new Date().toISOString(), lauf = jetztMelden({ ...a, am }); let uhr = null, hier = [], da = false;
+  const still = new Promise((ok) => { uhr = setTimeout(async () => { try {
+    const { supabase } = await import("../../supabase.js"), konto = await kontoVon(supabase);
+    hier = [...(a.status === "feierabend" && a.vorOrtAm ? [{ konto, ref: a.ref, status: "vorort", am: a.vorOrtAm }] : []), { konto, ref: a.ref, status: a.status, am }];
+    if (da || !hier.every(statusParken)) return;   // pas gardé : on n'annonce rien, on attend la réponse
+    hier.forEach(statusHierMerken); nochmal(); ok({ ok: true, wartet: true, stumm: true });
+  } catch { /* la réponse du serveur reste seule juge */ } }, ms); });
+  lauf.then((r) => { da = true; if (r && r.ok && !r.wartet) hier.forEach(statusAngekommen); }, () => { da = true; }).finally(() => clearTimeout(uhr));
+  return Promise.race([lauf, still]);
+}
+let nochmalUhr = null;
+/** Sans événement « online » (le téléphone se croit en ligne) : un essai toutes les 15 s, tant qu'un geste de cette page attend. */
+function nochmal() { if (nochmalUhr) return; nochmalUhr = setTimeout(() => { nochmalUhr = null; if (!statusHierWartend().length) return; wartendeStatusSenden().finally(() => {}); nochmal(); }, STATUS_NOCHMAL_MS); }
+/** Ce que la personne lit quand son geste attend. */
+export const wartetText = (r) => (r && r.stumm ? "Netz antwortet nicht. Gespeichert, wird automatisch gesendet." : "Kein Netz — wird automatisch gesendet, sobald Netz da ist.");
 
 export async function statusLesen(seit = null) {
   if (DEMO) return null; const d = (verlaufAkteur() || {}).drole; if (d && !darfSchreiben("plan", d, schreibRechteAktuell())) return null;   // F-080-8 (11.11.2026) : le profil connecté n'écrit pas le plan — la RPC le refuserait (403), on ne la demande pas
