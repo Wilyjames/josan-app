@@ -127,7 +127,8 @@ const DBS = {}; let U = {}; let M = {}; let WEISS = null;
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (f !== S1 && f !== S1_EIN) await spielen(db, f);
+  // 20261223659100 (Leitwerk, alles lesen) greffe sur le corps de 20261223621000, qui n'existe pas dans ce monde (S1 absente) : elle refuse, à raison. Hors du monde ; son propre banc la juge
+  for (const f of migrationsListe()) if (f !== S1 && f !== S1_EIN && f !== "20261223659100_planspiel_alles_lesen_schluessel_1223.sql") await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   // les droits de PRODUCTION (Rechte-Editor, 03.11.) et les interrupteurs de prod

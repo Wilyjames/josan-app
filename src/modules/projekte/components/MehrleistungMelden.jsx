@@ -9,6 +9,7 @@
 //  avec ses deux pas du terrain (Nachweis beifügen, Mehrleistung bestätigen).
 // ============================================================
 import { useRef, useState } from "react";
+import { ehrlichesWort } from "../ehrlichToast1224.js";
 import { useQuery } from "@tanstack/react-query";
 import { heuteIso } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
@@ -57,7 +58,7 @@ function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
   const [laeuft, setLaeuft] = useState(false);
   const crid = useRef(null);
   const [hinweis, setHinweis] = useState(null);
-  const melde = (t, art) => { setHinweis({ t, art: art || "ok" }); if (toast) toast(t, art); };   // le Kasten n'a pas de toast : le mot se dit aussi dans le panneau
+  const melde = (roh, a0) => { const { text: t, art } = ehrlichesWort(roh, a0); setHinweis({ t, art: art || "ok" }); if (toast) toast(t, art); };   // le Kasten n'a pas de toast : le mot se dit aussi dans le panneau
   const fotoWahl = async (ev) => {
     const files = ev.target.files; ev.target.value = "";
     try { const neu = await fotosVorbereiten(files, fotos); setFotos((f) => [...f, ...neu]); } catch (e) { melde(tt(e.message), "err"); }

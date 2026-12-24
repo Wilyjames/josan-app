@@ -99,7 +99,7 @@ function regeln(css) {
 const geteilt = (sel) => { const t = []; let d = 0, s = ""; for (const c of sel) { if (c === "(") d++; if (c === ")") d--; if (c === "," && !d) { t.push(s); s = ""; } else s += c; } t.push(s); return t.map((x) => x.trim()); };
 function pruefen(css) {
   const fehler = [];
-  for (const r of regeln(css)) for (const s of geteilt(r.sel)) if (!s.startsWith('[data-anker="lage.schirm"]')) fehler.push("nicht gezielt: " + s);
+  for (const r of regeln(css)) for (const s of geteilt(r.sel)) if (!s.startsWith(':is([data-anker="lage.schirm"],[data-anker="lage.rest"])')) fehler.push("nicht gezielt: " + s);
   const px = (css.match(/(?<![\w-])\d*\.?\d+px/g) || []).filter((x) => x !== "1px");
   if (px.length) fehler.push("px: " + px.join(","));
   if (/<select|select\s*\{/i.test(css)) fehler.push("select");

@@ -22,7 +22,7 @@
 import { KOLLISION_MELDUNG } from "./storage.js";
 import { rechteKatalog } from "./rechteKatalog.js";
 import { kollisionsMeldung } from "./kollisionsText.js";
-import { schalterAn } from "./schalterKarte.js";   // P101 (42) : lecteur pur, posé par backendFlag ; sans lecteur = AUS
+import { klartext } from "./klartext1223.js"; import { schalterAn } from "./schalterKarte.js";   // P101 (42) : lecteur pur, posé par backendFlag ; sans lecteur = AUS
 
 const NETZ = "Keine Verbindung zum Server — bitte Internet prüfen und erneut versuchen.";
 const FRIST = "Der Server hat nicht rechtzeitig geantwortet — bitte erneut versuchen.";
@@ -313,7 +313,7 @@ export function fehlerKlartext(e) {
     return merken(roh, ohneSchluessel(roh));
   }
   const deko = (roh.match(/^\s*([⚠⛔❌✖✗]️?\s*)/u) || [])[1] || "";
-  const aus = kopf ? `${kopf.replace(/^\s*[⚠⛔❌✖✗]️?\s*/u, "")} — ${satz}` : satz;
+  const aus = kopf ? `${kopf.replace(/^\s*[⚠⛔❌✖✗]️?\s*/u, "")} — ${klartext(satz)}` : klartext(satz);   // A4 24.12 : fix:klartext_1223, la phrase sans mot d'informatique, aussi dans une phrase composée
   return merken(roh, deko + aus);
 }
 

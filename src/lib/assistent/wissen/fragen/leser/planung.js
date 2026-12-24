@@ -62,7 +62,7 @@ export const PLANUNG = {
   "plan-f4": {
     titel: "Schicht-Bestätigungen", quelle: "Wochenplan, Zusagen der Mitarbeiter", braucht: ["plan"], gern: ["bestStand"],
     leser(x) {
-      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer;
+      const z = zeitraum(x.f), leer = ohneWoche(x, z); if (leer) return leer; if (x.welt.ungelesen && x.welt.ungelesen.fehlt("antworten")) return nichtGelesen(this.titel, "Die Zusagen konnten gerade nicht gelesen werden. Das ist keine Null.", PLAN);
       const alle = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId)), ziel = PLAN;
       if (!alle.length) return satz(`${z.wort}${ortWort(x)}: keine Schicht geplant.`, [], { ziel });
       // « 4 offen » und « 1 abgelehnt » stehen im Schirm Bestätigungen getrennt : ein Nein ist keine fehlende Antwort.

@@ -15,7 +15,7 @@
 //  (oder nur liest), sieht den Knopf NICHT — er fehlt, er ist nie disabled.
 //  Der Dépôt geht erst auf den Geste los (`ablegen`), nie beim Öffnen.
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useState } from "react";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { Fragment, useState } from "react";
 import { tt } from "../../../i18n.js"; import { InsBlock } from "../../gemeinsam/ImBlock.jsx";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { useStatistik } from "../hooks.js";
@@ -56,6 +56,7 @@ export function ablageSatz(stand, fehler) {   // eslint-disable-line react-refre
   return { art: "info", text: tt("Nichts abzulegen") + (stand.grund ? " — " + tt(stand.grund) : "") };
 }
 
+const NurLesen = ({ children }) => <InsBlock id="lohn.lohnkosten-ablage" titel={tt("Lohnkosten für die Statistik")}>{children}</InsBlock>;
 export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, befund, drole, schreibRechte, nurLesen, ...p }) { return <GeldRuhig data={data} fin={fin} fuelwk={fuelwk} rechnreg={rechnreg} ist={ist} befund={befund ?? null} warten={<section className="lka" data-anker="lohn.lohnkosten-ablage" aria-busy="true" aria-label={tt("Lohnkosten für die Statistik")}><style>{STIL}</style><b>{tt("Lohnkosten für die Statistik")}</b><small role="status">{tt("Wird gerechnet …")}</small></section>}><Ablage {...p} {...{ data, fin, fuelwk, rechnreg, ist, befund, drole, schreibRechte, nurLesen }} /></GeldRuhig>; } function Ablage({ data, fin, fuelwk, rechnreg, ist, befund = null, drole, schreibRechte = null, nurLesen: nurLesenVon = null }) {
   // Wer das Recht nicht hat, liest nur : der Knopf FEHLT (nie disabled).
   const nurLesen = nurLesenVon === null ? !darfSchreiben("lohnkosten_ablage", drole, schreibRechte) : !!nurLesenVon;
@@ -73,8 +74,10 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
   const motiv = rentab.lohnDatenFehlen ? tt("Ohne Lohnsätze kein Aggregat — nichts abzulegen.")
     : leer ? tt(oderLuecke("Keine Einsätze in dieser Periode — nichts abzulegen."))
     : (ablegen && !satz) ? tt("Wird abgelegt …") : null;
+  // Un geste de travail reste sur la page (COORD4, 24.12) ; seul qui ne fait que lire le trouve dans le bloc du bas.
+  const Platz = nurLesen ? NurLesen : Fragment;
   return (
-    <InsBlock id="lohn.lohnkosten-ablage" titel={tt("Lohnkosten für die Statistik")}><section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
+    <Platz><section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
       <style>{STIL}</style>
       <div className="lka-kopf">
         <b>{tt("Lohnkosten für die Statistik")}</b>
@@ -90,6 +93,6 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
       <small>{tt("Je Baustelle die Summe der Lohnkosten — ohne Einzellöhne. Die Statistik liest sie, ohne die Sätze zu sehen.")}</small>
       {!nurLesen && motiv && <small id="lka-motiv" data-anker="lohn.lohnkosten-ablage.motiv">{motiv}</small>}
       {satz && <small className={satz.art === "fehler" ? "lka-fehler" : satz.art === "ok" ? "lka-ok" : ""} role={satz.art === "fehler" ? "alert" : "status"}>{satz.text}</small>}
-    </section></InsBlock>
+    </section></Platz>
   );
 }

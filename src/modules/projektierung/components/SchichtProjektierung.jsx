@@ -104,7 +104,7 @@ export function KontrolleBlock({ kontrolle, mitOk = true }) {
 }
 
 function Kontrolle({ id, version, eingabe }) {
-  const schluessel = JSON.stringify([id, version, eingabe.datum, eingabe.von, eingabe.bis, eingabe.z, eingabe.personen, eingabe.planMaterial, eingabe.titel, eingabe.adresse, eingabe.heute, Array.isArray(eingabe.qualis) ? eingabe.qualis.length : null]);
+  const schluessel = JSON.stringify([id, version, eingabe.datum, eingabe.von, eingabe.bis, eingabe.z, eingabe.personen, eingabe.planMaterial, eingabe.titel, eingabe.adresse, eingabe.status, eingabe.heute, Array.isArray(eingabe.qualis) ? eingabe.qualis.length : null]);
   const q = useQuery({ queryKey: ["projektierung", "kontrolle", schluessel], queryFn: () => kontrollieren(id, eingabe), enabled: Boolean(id), staleTime: EINE_MINUTE });
   if (q.isLoading) return <div className="fns">{tt(kontrolleSatz({ code: "wird_geprueft" }))}</div>;
   if (!q.isSuccess || !q.data || q.data.fehler) return <div className="fns">{tt(kontrolleSatz({ code: (q.data && q.data.fehler) || "dossier_nicht_gelesen" }))}</div>;
@@ -164,12 +164,13 @@ function Zeilen({ z, datum, gehZu, eingabe }) {
  * @param {string} [p.von]          début de la Schicht « HH:MM » ; [p.bis] fin
  * @param {Array}  [p.planMaterial] le matériel du chantier (nachweis.js `materialAusPlan`) ; null = pas lu
  * @param {string} [p.titel]        le nom du Kasten ; [p.adresse] son adresse (lieu, km)
+ * @param {string} [p.status]       le statut de la Schicht (« Storniert » : pas jugée)
  * @param {Array}  [p.qualis]       le registre des titres ; absent = pas lu ici (dit comme Hinweis)
  */
-export default function SchichtProjektierung({ z, baustelleKey = "", tag = 0, datum = null, drole = null, gehZu = null, personen = null, von = "", bis = "", planMaterial = null, titel = "", adresse = "", qualis = null }) {
+export default function SchichtProjektierung({ z, baustelleKey = "", tag = 0, datum = null, drole = null, gehZu = null, personen = null, von = "", bis = "", planMaterial = null, titel = "", adresse = "", qualis = null, status = "" }) {
   if (!projektierungModulAn() || !projektierungDarf(drole)) return null;
   const tagIso = datum || schichtTag(baustelleKey, tag);
-  const eingabe = Array.isArray(personen) ? { z, datum: tagIso, tag, von, bis, personen, planMaterial, titel, adresse, qualis: Array.isArray(qualis) ? qualis : qualisGemerkt(), heute: berlinTag(new Date()) } : null;
+  const eingabe = Array.isArray(personen) ? { z, datum: tagIso, tag, von, bis, personen, planMaterial, titel, adresse, status, qualis: Array.isArray(qualis) ? qualis : qualisGemerkt(), heute: berlinTag(new Date()) } : null;
   return <Zeilen z={z} datum={tagIso} gehZu={gehZu} eingabe={eingabe} />;
 }
 

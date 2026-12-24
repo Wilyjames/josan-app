@@ -14,7 +14,7 @@
 // ============================================================
 import { ttFor } from "../../i18n.js";
 import { woerterDerWelt } from "../../lib/assistent/faktenraum.js";
-import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js";
+import { handbuchSuche, handbuchSaetze } from "../../lib/assistent/handbuch.js"; import { wortNormal } from "../../lib/assistent/worte.js"; import { fragenAn } from "../../lib/assistent/wissen/fragen/schalter.js";
 import { kiBereit } from "./ki.js";
 import { berlinTag } from "../../lib/dates.js";   // SM-11 / T-04
 import { handbuecher } from "../../lib/assistent/handbuch.js"; import { HANDBUECHER as HANDBUECHER_PROD } from "../../lib/assistent/handbuchIndex.js";   // n°112 T-12 (nuit 21.11) : l'index servi (prod, ou titres allemands sous assistent:handbuch_deutsch_titel_1121)
@@ -31,6 +31,15 @@ export function kiVerstanden(f, satz, sprache) {
     quelle: "ki", quelleText: t("KI — nur umformuliert"), grenze: true }, ...(f.saetze || [])] };
 }
 
+/** S1-FRAGEN (24.12.2026, clé josan:zwilling_eins_1223 ; AUS : toujours vrai) : « Welches Auto … ? », « Wer … ? » attend une donnée, pas « Dazu steht etwas in 3 Abschnitten » parce qu'un seul mot (Baustelle, Mitarbeiter) tombe dans un manuel.
+ *  Au bureau, une telle question ne cite un manuel que si deux mots porteurs s'y trouvent, dont un dans le titre. « Wie … ? » et le Mitarbeiter : comme hier. */
+const DATEN_FRAGE = /^\s*(?:wer|wen|wem|wessen|welche[rsnm]?|wie ?viele?|wie (?:hoch|teuer|lange|oft|alt|weit)|wann|hat|haben|ist|sind|gibt|gab|qui|quel(?:le)?s?|combien|kto|ile|kim|cine)(?=\s)/i;
+export function passtZurFrage(x, q, kontext) {
+  if (!fragenAn() || !(kontext && kontext.drole) || !DATEN_FRAGE.test(String(q || ""))) return true;
+  const w = [...new Set((x.woerter || []).map(String).filter((k) => k.length >= 6 && !LEERE_WOERTER.has(k)))], titel = wortNormal(x.titel);
+  return w.length >= 2 && w.some((k) => titel.includes(k));
+}
+
 export function handbuchAntwort(q, e, sprache, kontext = null) {
   if (e && e.erkannt) return null;
   if (deutschZuerstAn() && deutschGefragt(q, sprache)) return handbuchAntwortDeutsch(q, sprache, kontext);   // SMART-JA02 (josan.deutsch_zuerst, AUS = la suite, inchangée)
@@ -41,6 +50,7 @@ export function handbuchAntwort(q, e, sprache, kontext = null) {
   const gesehen = new Set();
   const treffer = handbuchSuche(q, { max: 6 })
     .filter((x) => (x.woerter || []).some((w) => String(w).length >= 6 && !LEERE_WOERTER.has(w)))
+    .filter((x) => passtZurFrage(x, q, kontext))
     .filter((x) => { const k = x.handbuch + "|" + x.titel; if (gesehen.has(k)) return false; gesehen.add(k); return true; })
     .slice(0, 3);
   if (!treffer.length) return null;
@@ -168,7 +178,7 @@ const traegt = (x) => (x.woerter || []).some((w) => String(w).length >= 6 && !LE
 function handbuchAntwortDeutsch(q, sprache, kontext) {
   const gesehen = new Set();
   const alle = handbuchSuche(q, { max: handbuecher().length * 1000 })
-    .filter(traegt)
+    .filter(traegt).filter((x) => passtZurFrage(x, q, kontext))
     .filter((x) => { const k = x.handbuch + "|" + x.titel; if (gesehen.has(k)) return false; gesehen.add(k); return true; });
   if (!alle.length) return null;
   const eigen = eigeneUnterweisung(kontext);

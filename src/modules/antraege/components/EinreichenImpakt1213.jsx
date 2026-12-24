@@ -5,7 +5,7 @@
 //  pourrait reprendre (rangé par effet), et ce qui suit la personne (lit, Einweisung, matériel). Lecture seule.
 //  Ne dit PAS qui traite ni la suite du dossier (lot J2). Styles propres (préfixe eim-), jetons de l'app, clair et sombre.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import StilEinmal from "../../gemeinsam/StilEinmal.jsx"; import { tt } from "../../../i18n.js";
 import { useEinreichenImpakt } from "../einreichenImpaktLesen1213.js";
 import { kopfTon } from "../einreichenImpakt1213.js";
 import { modulBandAn } from "../../zwillingRegler/etape5/schalter.js";
@@ -47,7 +47,7 @@ const CSS = `
 @keyframes eim-w{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.eim-laedt{animation:none}}
 `;
-const Stil = () => <style>{CSS}</style>;
+const Stil = () => <StilEinmal id="eim-stil" css={CSS} />;
 const ART = Object.freeze({ unterkunft: "Unterkunft", einweisung: "Einweisung", material: "Material" });
 const KOPF = Object.freeze({
   gefahr: { pille: "Unter Bedarf", ikon: "!" }, warn: { pille: "Prüfen", ikon: "!" },

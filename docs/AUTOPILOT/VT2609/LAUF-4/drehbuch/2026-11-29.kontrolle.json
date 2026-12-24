@@ -9855,7 +9855,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_archiviert",
-      "quelle": "src/lib/dokument/ablage.js:1776"
+      "quelle": "src/lib/dokument/ablage.js:1774"
      },
      "gelesen": "une seule ligne ausgangsdokument_archiviert et une seule étape archiviert dans le verlauf de la fiche"
     },
@@ -9867,7 +9867,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la fiche déjà archivée, la porte refuse schon_archiviert : aucune seconde étape, aucune seconde ligne",
-     "quelle": "src/lib/dokument/ablage.js:1565"
+     "quelle": "src/lib/dokument/ablage.js:1563"
     },
     {
      "porte": "dokumentAblage.archivieren",
@@ -9877,7 +9877,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1565"
+     "quelle": "src/lib/dokument/ablage.js:1563"
     },
     {
      "porte": "dokumentAblage.archivieren",
@@ -10032,7 +10032,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_archiviert",
-    "quelle": "src/lib/dokument/ablage.js:1776",
+    "quelle": "src/lib/dokument/ablage.js:1774",
     "werte": [
      {
       "was": "collision du magasin",
@@ -10072,7 +10072,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1776",
+     "quelle": "src/lib/dokument/ablage.js:1774",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -10190,7 +10190,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel tire un PDF neuf (dateiId dokp-<uid>), remplace ausgabe et écrit une nouvelle ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:1681"
+     "quelle": "src/lib/dokument/ablage.js:1679"
     },
     {
      "porte": "dokumentAblage.exportieren",
@@ -10200,7 +10200,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_exportiert",
-     "quelle": "src/lib/dokument/ablage.js:1686"
+     "quelle": "src/lib/dokument/ablage.js:1684"
     },
     {
      "porte": "dokumentAblage.exportieren",
@@ -10579,7 +10579,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une version déjà libérée, la porte rend la décision qui existe (unveraendert true) sans tirer de PDF ni écrire de ligne",
-     "quelle": "src/lib/dokument/ablage.js:900"
+     "quelle": "src/lib/dokument/ablage.js:898"
     },
     {
      "porte": "dokumentAblage.freigeben",
@@ -10589,7 +10589,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_freigegeben",
-     "quelle": "src/lib/dokument/ablage.js:943"
+     "quelle": "src/lib/dokument/ablage.js:941"
     },
     {
      "porte": "dokumentAblage.freigeben",
@@ -10908,7 +10908,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel ajoute un fait de partage et une ligne au Verlauf ; seule la marque verteilt est posée une fois (la première sortie fait foi) et l'état reste gesendet",
-     "quelle": "src/lib/dokument/ablage.js:1922"
+     "quelle": "src/lib/dokument/ablage.js:1920"
     },
     {
      "porte": "dokumentAblage.geteilt",
@@ -10918,7 +10918,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
-     "quelle": "src/lib/dokument/ablage.js:1922"
+     "quelle": "src/lib/dokument/ablage.js:1920"
     },
     {
      "porte": "dokumentAblage.geteilt",
@@ -11243,7 +11243,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel ajoute une entrée de circulation et une ligne au Verlauf ; la version n'est pas figée et aucune marque verteilt n'est posée",
-     "quelle": "src/lib/dokument/ablage.js:1173"
+     "quelle": "src/lib/dokument/ablage.js:1171"
     },
     {
      "porte": "dokumentAblage.heruntergeladen",
@@ -11253,7 +11253,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_heruntergeladen",
-     "quelle": "src/lib/dokument/ablage.js:1173"
+     "quelle": "src/lib/dokument/ablage.js:1171"
     },
     {
      "porte": "dokumentAblage.heruntergeladen",
@@ -11509,7 +11509,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_genannten_mangel",
-    "quelle": "src/lib/dokument/ablage.js:1177"
+    "quelle": "src/lib/dokument/ablage.js:1175"
    },
    "lesen": [
     {
@@ -11531,7 +11531,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_genannten_mangel",
-     "quelle": "src/lib/dokument/ablage.js:1177"
+     "quelle": "src/lib/dokument/ablage.js:1175"
     }
    ],
    "deckt": [
@@ -11651,7 +11651,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "une demande identique encore ouverte (même version, même art, même personne, même motif, mêmes cellules) est retrouvée et rendue (wiederholung true) : rien n'est écrit, rien n'entre au journal",
-     "quelle": "src/lib/dokument/ablage.js:1066"
+     "quelle": "src/lib/dokument/ablage.js:1064"
     },
     {
      "porte": "dokumentAblage.korrekturAnfordern",
@@ -11661,7 +11661,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_korrektur_angefordert",
-     "quelle": "src/lib/dokument/ablage.js:1072"
+     "quelle": "src/lib/dokument/ablage.js:1070"
     },
     {
      "porte": "dokumentAblage.korrekturAnfordern",
@@ -11980,7 +11980,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'empreinte des octets est pesée avant le dépôt : si la fiche porte déjà cette pièce pour la même version et la même semaine, elle est rendue telle quelle (wiederholung true), rien n'est déposé ni écrit ; une autre pièce remplace la précédente ; sans WebCrypto rien ne se compare",
-     "quelle": "src/lib/dokument/ablage.js:1643"
+     "quelle": "src/lib/dokument/ablage.js:1641"
     },
     {
      "porte": "dokumentAblage.rueckgabe",
@@ -11990,7 +11990,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_rueckgabe",
-     "quelle": "src/lib/dokument/ablage.js:1682"
+     "quelle": "src/lib/dokument/ablage.js:1680"
     },
     {
      "porte": "dokumentAblage.rueckgabe",
@@ -12320,7 +12320,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la porte relit qui cette version a déjà atteint et ne sonne que chez les autres ; si tous l'ont déjà et que le responsable de collecte ne change pas, rien n'est tiré, rien ne sonne, rien n'est écrit (wiederholung true)",
-     "quelle": "src/lib/dokument/ablage.js:1829"
+     "quelle": "src/lib/dokument/ablage.js:1827"
     },
     {
      "porte": "dokumentAblage.versenden",
@@ -12330,7 +12330,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
-     "quelle": "src/lib/dokument/ablage.js:1843"
+     "quelle": "src/lib/dokument/ablage.js:1841"
     },
     {
      "porte": "dokumentAblage.versenden",
@@ -12739,7 +12739,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_nachfolger",
-      "quelle": "src/lib/dokument/ablage.js:1713"
+      "quelle": "src/lib/dokument/ablage.js:1711"
      },
      "gelesen": "une seule version 2 chaînée à la version 1 et une seule ligne ausgangsdokument_version ; le second clic est refusé et nomme la suite qui existe"
     },
@@ -12751,7 +12751,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une version qui a déjà une suite, la porte refuse schon_nachfolger en nommant la suite : la chaîne ne bifurque pas, rien n'est écrit",
-     "quelle": "src/lib/dokument/ablage.js:1529"
+     "quelle": "src/lib/dokument/ablage.js:1527"
     },
     {
      "porte": "dokumentAblage.versionAnlegen",
@@ -12761,7 +12761,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_version",
-     "quelle": "src/lib/dokument/ablage.js:1536"
+     "quelle": "src/lib/dokument/ablage.js:1534"
     },
     {
      "porte": "dokumentAblage.versionAnlegen",
@@ -12912,7 +12912,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_nachfolger",
-    "quelle": "src/lib/dokument/ablage.js:1713",
+    "quelle": "src/lib/dokument/ablage.js:1711",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12952,7 +12952,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_nachfolger",
-     "quelle": "src/lib/dokument/ablage.js:1713",
+     "quelle": "src/lib/dokument/ablage.js:1711",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -13159,7 +13159,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
-     "quelle": "src/lib/dokument/ablage.js:1556"
+     "quelle": "src/lib/dokument/ablage.js:1554"
     },
     {
      "porte": "dokumentAblage.zustand",
@@ -15546,7 +15546,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ln_zeitraum_manuell",
-     "quelle": "src/modules/ln/managementRepository.js:712"
+     "quelle": "src/modules/ln/managementRepository.js:703"
     },
     {
      "porte": "lnManagementRepository.boxManuellZuordnen",
@@ -26376,7 +26376,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "rueckweg_nur_beteiligte",
-    "quelle": "src/lib/dokument/ablage.js:1373"
+    "quelle": "src/lib/dokument/ablage.js:1371"
    },
    "lesen": [
     {
@@ -26398,7 +26398,7 @@
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
      "motif": "rueckweg_nur_beteiligte",
-     "quelle": "src/lib/dokument/ablage.js:1373",
+     "quelle": "src/lib/dokument/ablage.js:1371",
      "erwartung": "V1 contredit par la source : le droit dateien est retiré à l'Einsatzleitung, qui n'a ni signé ni ouvert le LN ; la porte la refuse alors comme non participante, alors qu'avec le droit elle passait"
     }
    ],
@@ -32625,7 +32625,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée tant que la version et le nombre de signatures n'ont pas bougé, la porte retrouve le retour existant : rien n'est tiré, rien ne sonne, rien n'est écrit",
-     "quelle": "src/lib/dokument/ablage.js:427"
+     "quelle": "src/lib/dokument/ablage.js:426"
     },
     {
      "porte": "dokumentAblage.anManagerZurueck",
@@ -32635,7 +32635,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_zurueck_an_manager",
-     "quelle": "src/lib/dokument/ablage.js:1240"
+     "quelle": "src/lib/dokument/ablage.js:1238"
     },
     {
      "porte": "dokumentAblage.anManagerZurueck",
@@ -32814,7 +32814,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_unterschrift_kein_rueckweg",
-    "quelle": "src/lib/dokument/ablage.js:1371"
+    "quelle": "src/lib/dokument/ablage.js:1369"
    },
    "lesen": [
     {
@@ -32836,7 +32836,7 @@
      "bedeutung": "Das Recht folgt einer TATSACHE des Dokuments (@recht-folgt-tatsache, im Export ohne Bereich erklärt): das Tor lehnt ab, solange die benannte Tatsache fehlt — wer handeln darf, bestimmt der Sachverhalt, kein Bereich der Matrix (Wortlaut 263 ⑥)",
      "ergebnis": "refus",
      "motif": "ohne_unterschrift_kein_rueckweg",
-     "quelle": "src/lib/dokument/ablage.js:1371",
+     "quelle": "src/lib/dokument/ablage.js:1369",
      "erwartung": "W4 : tant que le document ne porte aucune signature, la porte refuse ; dès qu'une zone est signée le même appel passe"
     }
    ],
@@ -33062,7 +33062,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_korrigiert",
-     "quelle": "src/lib/dokument/ablage.js:779"
+     "quelle": "src/lib/dokument/ablage.js:778"
     },
     {
      "porte": "dokumentAblage.korrigieren",

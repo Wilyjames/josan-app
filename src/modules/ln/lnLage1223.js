@@ -65,5 +65,8 @@ export function lnLage({ liste, file = null, gelesen = true } = {}) {
     `Für ${wort(da)} von ${wort(pflicht.length)} Einsatztagen ist der Leistungsnachweis da`,
     ...(fehlt.length ? [`${wort(fehlt.length)} ${fehlt.length === 1 ? "fehlt" : "fehlen"}`] : []), ...(wartet ? [`${wort(wartet)} ${wartet === 1 ? "wartet" : "warten"} auf eine Entscheidung`] : []), ...(kommt ? [`${wort(kommt)} ${kommt === 1 ? "kommt" : "kommen"} noch, weil die Schicht nicht beendet ist`] : [])].join(", ") + ".";
   const deckt = Object.fromEntries([["ln_fehlt", fehlt], ["ln_abgelehnt", abgelehnt]].filter(([, l]) => l.length).map(([r, l]) => [r, { n: l.length, sids: l.map((e) => e.sid).filter(Boolean) }]));   // ce que la liste commune dit aussi (gemeinsam/einBlock.js)
-  return { punkte, deckt, satz, hinweis: gelesen ? "" : "Das Postfach ist noch nicht gelesen: Es können Eingänge dazukommen." };
+  // La pastille du menu compte les Nachweise qui manquent et, quand le Postfach est lu, ceux à décider (ln_ruecklauf_zu_pruefen).
+  const rest = [dazu && "Eingänge ohne Tag", re.length && "ohne Rechnung"].filter(Boolean), menue = [{ n: fehlt.length + karten.length, dazu: rest }, { n: fehlt.length, dazu: [karten.length && "Nachweise zu entscheiden", ...rest].filter(Boolean) }];
+  const zurueck = karten.map((e) => { const t = s(e.key).split("|"); return `kl:${t.slice(0, 2).join("|")}#${s(e.fileId) || t[2]}`; }); if (zurueck.length) deckt.ln_ruecklauf_zu_pruefen = { n: karten.length, ids: zurueck };   // le même Nachweis dans la liste commune (postfachAdapter.js) : compté une fois
+  return { punkte, deckt, menue, satz, hinweis: gelesen ? "" : "Das Postfach ist noch nicht gelesen: Es können Eingänge dazukommen." };
 }

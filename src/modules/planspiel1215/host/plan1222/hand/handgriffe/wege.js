@@ -22,6 +22,7 @@ export const fahrzeug = {
       // VILLE-FRISTEN 22.12 (accord : clé planspiel:ville_fristen_1222) : les refus du Fuhrpark (permis, deuxième véhicule sans motif) sont dits AVANT le Ja, dans son ordre, avec ses fonctions et ses phrases
       ...(p.accord ? { schein: w.mitarbeiterId && s.fuehrerscheine ? fuehrerscheinSperrText(s.fuehrerscheine[w.mitarbeiterId], w.mitarbeiterName, p.jetzt()) || "" : "", ...((a) => (a && !txt(w.grund) ? { zweites: zweitesFahrzeugText(txt(w.mitarbeiterName), a), zweitesId: txt(a.id) } : { zweites: "" }))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
   },
+  schonDa: (w, l) => (l.fahrzeug && l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   // un pas d'avant dans la même liste rend l'ancien véhicule libre : au moment du geste, la personne n'en a plus d'autre
   pruefen: (w, l, p) => (l.schein || l.tuev || (l.zweites && !wirdFrei(p, l.zweitesId)) ? l.schein || (l.tuev && `${l.tuev}.`) || l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
   satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von + (l && l.achtung ? ` Achtung: ${l.achtung.replace(/\s—\s/, ". ")}.` : ""); },

@@ -30,7 +30,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenFehlenAusSumme, LOHNKOSTEN_FEHLEN_WORT } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { OhneLohnsatz } from "./FinanzHinweise.jsx"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -1360,7 +1360,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
               cadre qui laisse la feuille replier chaque ligne en carte sous
               620 px. Chaque cellule porte donc son etiquette `data-lbl` —
               sans elle, la carte afficherait onze chiffres nus. */}
-          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && <div className="hint" data-anker="rentab.mit-plan">{tt("Die Tabellen rechnen mit Plan: auch die Schichten nach heute zählen in Kosten, Gewinn und Marge. „Gewinn bis heute“ steht weiter unten im Zwilling.")}</div>}{!!res.zeilen.length && (
+          {res.summe && res.summe.margeBasis === "rechnung" && <div className="hint" data-anker="rentab.marge-rechnung">{tt("Erlös = fakturiert (netto, ohne Storno) · Marge auf Rechnungen")} · {tt("Eingegangen")}: <b>{eur(res.summe.eingegangen)}</b> · {tt("Noch zu kassieren")}: <b>{eur(res.summe.zuKassieren)}</b></div>}{!!res.zeilen.length && <div className="hint" data-anker="rentab.mit-plan">{tt("Die Tabellen rechnen mit Plan: auch die Schichten nach heute zählen in Kosten, Gewinn und Marge. „Gewinn bis heute“ steht weiter unten im Zwilling.")}</div>}{!!res.zeilen.length && <OhneLohnsatz zahl={ctx.rentab.ohneSatz} anker="rentab.ohne-lohnsatz" />}{!!res.zeilen.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl st-rent">
                 <thead><tr>
@@ -2171,6 +2171,6 @@ function useFirmenKosten(basis, roh, fkQ, data, periode, anker, ist = {}, befund
     if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
     const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
       quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });
-    return { ...basis, res, lohnSeaue };
+    return { ...basis, res, lohnSeaue, ohneSatz: roh.lohnDatenFehlen ? 0 : lohnOhneSatz(roh.geld, { periode, anker }) };   // 24.12.2026 : ohne diese Zahl blieb der Hinweis « Mitarbeiter ohne Lohnsatz » in CSV, PDF und Excel immer leer
   }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund]);
 }

@@ -14638,7 +14638,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1651"
+      "quelle": "src/lib/dokument/ablage.js:1649"
      },
      "gelesen": "une seule décision angenommen pour la version courante et une seule ligne ausgangsdokument_angenommen"
     },
@@ -14650,7 +14650,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même version, la porte relit la dernière décision (angenommen, même version) et refuse schon_angenommen : aucune seconde décision, aucune seconde ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:1483"
+     "quelle": "src/lib/dokument/ablage.js:1481"
     },
     {
      "porte": "dokumentAblage.akzeptieren",
@@ -14660,7 +14660,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1507"
+     "quelle": "src/lib/dokument/ablage.js:1505"
     },
     {
      "porte": "dokumentAblage.akzeptieren",
@@ -14811,7 +14811,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_angenommen",
-    "quelle": "src/lib/dokument/ablage.js:1651",
+    "quelle": "src/lib/dokument/ablage.js:1649",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14851,7 +14851,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1651",
+     "quelle": "src/lib/dokument/ablage.js:1649",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -14979,7 +14979,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'empreinte SHA-256 des octets est pesée avant le dépôt et comparée aux arrivées papier encore en circulation : le même scan retrouve son dossier (wiederholung true), rien n'est déposé ni écrit ; sans WebCrypto l'empreinte est null et la porte dépose comme avant (ohneEmpreinte)",
-     "quelle": "src/lib/dokument/ablage.js:1410"
+     "quelle": "src/lib/dokument/ablage.js:1408"
     },
     {
      "porte": "dokumentAblage.papierLnAnlegen",
@@ -14989,7 +14989,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_papier_erfasst",
-     "quelle": "src/lib/dokument/ablage.js:1441"
+     "quelle": "src/lib/dokument/ablage.js:1439"
     },
     {
      "porte": "dokumentAblage.papierLnAnlegen",
@@ -15412,7 +15412,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un nouvel essai identique ne réécrit rien : la porte compare le rangement visé au rangement actuel et rend unveraendert true, sans décision ni ligne de plus",
-     "quelle": "src/lib/dokument/ablage.js:1323"
+     "quelle": "src/lib/dokument/ablage.js:1321"
     },
     {
      "porte": "dokumentAblage.zuordnen",
@@ -15422,7 +15422,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_zugeordnet",
-     "quelle": "src/lib/dokument/ablage.js:1343"
+     "quelle": "src/lib/dokument/ablage.js:1341"
     },
     {
      "porte": "dokumentAblage.zuordnen",
@@ -15595,7 +15595,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "revision_kollision",
-    "quelle": "src/lib/dokument/ablage.js:1448",
+    "quelle": "src/lib/dokument/ablage.js:1446",
     "werte": [
      {
       "was": "collision du magasin",
@@ -15635,7 +15635,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "revision_kollision",
-     "quelle": "src/lib/dokument/ablage.js:1448",
+     "quelle": "src/lib/dokument/ablage.js:1446",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -54707,7 +54707,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_genannten_mangel",
-    "quelle": "src/lib/dokument/ablage.js:1688"
+    "quelle": "src/lib/dokument/ablage.js:1686"
    },
    "lesen": [
     {
@@ -54729,7 +54729,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_genannten_mangel",
-     "quelle": "src/lib/dokument/ablage.js:1688"
+     "quelle": "src/lib/dokument/ablage.js:1686"
     }
    ],
    "deckt": [
@@ -54835,7 +54835,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "nicht_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1694"
+      "quelle": "src/lib/dokument/ablage.js:1692"
      },
      "gelesen": "le second appel trouve une dernière décision qui n'est plus l'acceptation (la correction vient d'être posée) et refuse nicht_angenommen : une seule reprise"
     },
@@ -54847,7 +54847,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit le document (l.1615-1616) et refuse : la dernière décision n'est plus l'acceptation (l.1620)",
-     "quelle": "src/lib/dokument/ablage.js:1618"
+     "quelle": "src/lib/dokument/ablage.js:1616"
     },
     {
      "porte": "dokumentAblage.akzeptanzZuruecknehmen",

@@ -8,7 +8,7 @@
 //     refusée, et pourquoi ; une Einweisung sera confirmée par l'Einsatzleitung).
 //  Styles propres (préfixe tpr-, jetons de l'app), clair et sombre, 390 px à 2560 px.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import StilEinmal from "../../gemeinsam/StilEinmal.jsx"; import { tt } from "../../../i18n.js";
 import { STUFE, tauschPruefen } from "../tauschPruefung1213.js";
 import { useTauschPruefungDaten } from "../useTauschPruefung1213.js";
 
@@ -48,7 +48,7 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.tpr-laedt{animation:none}.tpr-bahn,.tpr-bahn::after{transition:none}}
 @media(pointer:coarse){.tpr-schalter{min-height:44px}}
 `;
-const Stil = () => <style>{CSS}</style>;
+const Stil = () => <StilEinmal id="tpr-stil" css={CSS} />;
 
 const KOPF = {
   [STUFE.OK]: { satz: "Qualifikation geprüft — der Tausch kann genehmigt werden", pille: "Geprüft", ikon: "✓" },

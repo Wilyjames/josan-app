@@ -2,8 +2,9 @@
 //  LOT K · LE BANC DE « NOMMER UNE ANOMALIE ».
 //
 //  CE QU'IL GARDE, dans l'ordre d'importance :
-//   ① UNE SÉRIE TROP COURTE NE JUGE PAS. Sur trois points, « le troisième
-//     sort » est une opinion, pas une mesure. Le module rend son motif.
+//   ① PLUS DE MINIMUM INVENTÉ (ordre du Chef, 24.12.2026 ; hier cinq points). Le
+//     calcul se fait dès le premier point et dit sur combien il s'appuie ; un
+//     appelant peut encore demander plus, et la série courte rend son motif.
 //   ② L'ANOMALIE NE DÉPLACE PAS LA RÈGLE QUI LA JUGE. Avec une moyenne, un
 //     point énorme tire la règle vers lui et finit par ne plus dépasser. Avec
 //     la médiane, non. Ce banc le montre par le cas qui l'a décidé.
@@ -24,26 +25,27 @@ const pt = (titel, wert, quelle = "planung/wochenLots.stundenJePerson") =>
 const trou = (titel, grund = "plan_ungelesen") =>
   ({ titel, gemessen: false, grund, quelle: "planung/wochenLots.stundenJePerson" });
 
-describe("K · une série trop courte ne juge pas, elle le dit", () => {
-  it("quatre points lus, le minimum en demande cinq : aucun verdict", () => {
+describe("K · une série courte juge aussi, et dit sur combien de points", () => {
+  it("quatre points lus : le verdict, avec son compte ; l’appelant qui en demande cinq reçoit le motif", () => {
     const r = anomalien({ punkte: [pt("KW 36", 100), pt("KW 37", 102), pt("KW 38", 98), pt("KW 39", 400)] });
-    expect(r.gemessen).toBe(false);
-    expect(r.grund).toBe(GRUND.ZU_KURZ);
-    expect(r.ausreisser, "une anomalie a été nommée sur quatre points").toHaveLength(0);
+    expect(r.gemessen).toBe(true);
+    expect(r.gelesene).toBe(4);
+    expect(r.ausreisser.map((a) => a.titel)).toEqual(["KW 39"]);
     expect(r.mindestens).toBe(MINDEST_PUNKTE);
-    expect(satzSchluessel(r)).toBe("anomalie.reihe_zu_kurz");
+    const fuenf = reiheMessen([pt("KW 36", 100), pt("KW 37", 102), pt("KW 38", 98), pt("KW 39", 400)], { mindestens: 5 });
+    expect(fuenf.grund).toBe(GRUND.ZU_KURZ);
+    expect(satzSchluessel(fuenf)).toBe("anomalie.reihe_zu_kurz");
   });
 
-  it("le minimum ne descend jamais sous trois, même si on le demande", () => {
-    // Une médiane de deux points EST leur moyenne : on retomberait exactement
-    // sur ce que ce module évite.
-    const r = reiheMessen([pt("a", 1), pt("b", 99)], { mindestens: 1 });
-    expect(r.mindestens).toBe(3);
-    expect(r.grund).toBe(GRUND.ZU_KURZ);
+  it("deux points : aucun ne sort, chacun est aussi loin du milieu que l’autre ; sans aucun point, le motif", () => {
+    const r = reiheMessen([pt("a", 1), pt("b", 99)]);
+    expect(r.mindestens).toBe(1);
+    expect(r.ausreisser).toHaveLength(0);
+    expect(reiheMessen([])).toMatchObject({ gemessen: false, grund: "nichts_gelesen" });
   });
 
   it("« je ne trouve rien » et « je ne peux pas chercher » ne se disent pas pareil", () => {
-    const courte = anomalien({ punkte: [pt("a", 1), pt("b", 2)] });
+    const courte = anomalien({ punkte: [] });
     const plate = anomalien({ punkte: [pt("a", 5), pt("b", 5), pt("c", 5), pt("d", 5), pt("e", 5)] });
     const sage = anomalien({ punkte: [pt("a", 10), pt("b", 11), pt("c", 9), pt("d", 10), pt("e", 11)] });
     expect(new Set([satzSchluessel(courte), satzSchluessel(plate), satzSchluessel(sage)]).size).toBe(3);

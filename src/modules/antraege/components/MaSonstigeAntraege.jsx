@@ -15,7 +15,7 @@ import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung
 const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
 import { uid, gleicherName, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
+import { DAYS, dayDate, dateLabel, isoDay, berlinZeit } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
@@ -25,7 +25,7 @@ import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, dauerWort, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
 } from "../logic.js";
-import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
+import { tagesStand, anwesenDerSchicht } from "../../maHeute/tagesStand.js"; import { useAnwesen } from "../../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { CHECKIN_STATUS, checkinStatusStufe, aktuellerStatus, statusMelden, wartetText, eigeneStatusLesen } from "../checkinStatus.js"; import { tauschPruefungAn } from "../tauschPruefung1213.js"; import { MaTauschZusage } from "./TauschPruefung1213.jsx";   // N3 Q2 (13.12)   // 07.11. ma-checkin-ns (c)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
@@ -84,7 +84,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
-    if (r.wartet) toast && toast(tt("Kein Netz — wird automatisch gesendet, sobald Netz da ist."));
+    if (r.wartet) toast && toast(tt(wartetText(r)));
     else if (r.ok) toast && toast(tt(st.toast));
     else toast && toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
   };
@@ -104,8 +104,8 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
           <div key={s.ref} className="kf-item" data-anker="mitarbeiter-checkin" data-id={s.ref}>
             <div className="kf-item-h"><b className="kf-item-t">{tt(DAYS[s.tag])} · {s.baustelle || "—"}</b>
               <span className="grow" /><span className="kf-chip grau">{s.uhrzeit || "—"}</span></div>
-            {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + tagLbl(planOrt.ts) : ""}</div>}
-            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {tagLbl(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} ${tt("zu spät")}` : ""}</div>}
+            {planOrt && <div className="checkin-ok">{tt(planOrt.st === "feierabend" ? "Feierabend gemeldet" : "Vor Ort gemeldet")}{planOrt.ts ? " · " + berlinZeit(planOrt.ts) : ""}</div>}
+            {ci && done && <div className="checkin-ok">{puenktlichkeitInfo(ci.stufe).ic} {tt("Vor Ort gemeldet")} · {berlinZeit(ci.am)}{ci.minuten > 0 ? ` · ${dauerWort(ci.minuten)} ${tt("zu spät")}` : ""}</div>}
             {(() => {
               // 07.11.2026 · ma-checkin-ns (c) — « Dein Status ». Règle de mise en page
               // (maquette v22, responsive) : le bouton principal « 📍 Ich bin vor Ort »

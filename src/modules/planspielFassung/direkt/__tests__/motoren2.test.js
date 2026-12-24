@@ -9,7 +9,7 @@ describe('direkt · motoren2 (Kommt, Kosten, Gelernt)', () => {
     expect(h(K, 'heute')).toMatchObject({ von: '05.01.2027', bis: '05.01.2027', fristen: 1, schichten: { anzahl: 1 } }); expect(h(K, '7')).toMatchObject({ bis: '12.01.2027', schichten: { anzahl: 2, personen: 3 } }); expect(h(K, '7').grundlage).toMatch(/^Fristen bis 12\.01\.2027; Stunden: Noch keine abgeschlossene Woche/); expect(h(K, '30')).toMatchObject({ fristen: 2, jeOrt: { einsatzleitung: 1, fuhrpark: 1 } }); expect(e(K, 'kommt').ueberfaellig).toBe(1)
   })
   it('sagt, wie oft die Stunden wirklich nachgerechnet sind', async () => {
-    const m = { ...geber().MOTLES, kette: kette(4) }, { K } = await spiele([teil], { MOTLES: m }); expect(h(K, '7')).toMatchObject({ verlaesslich: 'Fristen sicher, Stunden erst 1 Mal nachgerechnet', grundlage: 'Fristen bis 12.01.2027; Stunden aus 4 gemessenen Wochen' }); expect(h(K, '90').verlaesslich).toMatch(/noch nie/)
+    const m = { ...geber().MOTLES, kette: kette(4) }, { K } = await spiele([teil], { MOTLES: m }); expect(h(K, '7')).toMatchObject({ verlaesslich: 'Fristen sicher, Stunden erst 3 Mal nachgerechnet', grundlage: 'Fristen bis 12.01.2027; Stunden aus 4 gemessenen Wochen' }); expect(h(K, '90').verlaesslich).toMatch(/noch nie/)
     const g = (n) => ({ horizonte: [{ key: '7t', wert: 1, geprueft: n }] }); expect(verlaesslich([g(6), g(6)], '7t')).toBe('Fristen sicher, Stunden 6 Mal nachgerechnet'); expect(verlaesslich([g(0), g(1)], '7t')).toMatch(/nicht an jedem Bahnhof/); expect(verlaesslich(null, '7t')).toMatch(/nicht gelesen/)
   })
   it('nennt, was den Kosten fehlt, mit den Jahren aus den Daten', () => {

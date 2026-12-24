@@ -17,7 +17,7 @@ import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import
 import { anzeigeTag } from "../../../lib/dates.js";
 import { SCHRITT_WORT } from "../wortlaut.js";
 import { fristGruppen } from "../../../lib/ketten/erneuerung.js";
-import { darfMedizin, geheim } from "../../zwillingNeu/kern/nachweisName.js";
+import { darfMedizin, DOKUMENT, geheim } from "../../zwillingNeu/kern/nachweisName.js";
 import AufgabenKetteBlock from "./AufgabenKetteBlock.jsx";
 
 /**
@@ -31,7 +31,7 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
   if (vorschlaege === undefined) return null;
   // 24.12 : une ligne par objet (fristGruppen). La personne est nommée : sans le droit, le nom d'une pièce médicale ne s'écrit pas à côté d'elle
   const gruppen = fristGruppen(vorschlaege), sieht = darfMedizin(drole);
-  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.name);
+  const wort = (v) => (v.quelle === "fuehrerscheinLaeuftAb" ? tt("Führerschein") : v.quelle === "nachweisLaeuftAb" && !sieht && (v.medizinisch || (!v.typFrei && geheim(v.name, false))) ? tt("Pflichtnachweis") : v.quelle === "nachweisLaeuftAb" && !sieht && v.typUnbekannt ? tt(DOKUMENT) : v.name);
   const kurz = (g) => [g.frist ? `${tt(g.fristen.length > 1 ? "Nächste" : "Frist")} ${anzeigeTag(g.frist)}` : tt("Keine Frist bekannt"), g.fristen.length > 1 ? `${g.fristen.length} ${tt("Fristen")}` : g.person ? wort(g.fristen[0]) : "",
     g.schichten ? `${g.schichten} ${tt(g.schichten === 1 ? "Schicht" : "Schichten")}` : ""].filter(Boolean).join(" · ");
   return (
@@ -48,7 +48,7 @@ export default function ErneuerungVorschlaege({ vorschlaege, drole = null, von =
             <ul className="sx-tun" data-anker="lage.fristketten.liste">
               {gruppen.map((g) => (
                 <li key={g.id} className="sx-tun-li" data-anker="lage.fristkette.objekt" style={{ paddingBlock: "var(--sp-1)" }}>
-                  <details open>{/* Ordre du Chef, 24.12. : rien de replié ; une ligne par objet, qui se referme encore */}
+                  <details open={g.fristen.length === 1}>{/* 24.12 : une Frist = ouverte, avec ses boutons, comme le 22.12. ; plusieurs réunies = une ligne, tout s'ouvre d'un clic (sans boîte au bureau, la page aurait 16 000 px de plus) */}
                     <summary style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)", padding: 0, cursor: "pointer", listStyle: "none" }}>
                       <span className="sx-tun-text" style={{ flex: 1, minWidth: 0 }}>
                         <b className="sx-tun-verb">{g.name}</b>

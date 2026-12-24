@@ -13,7 +13,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, allEinsaetze } from "../../../lib/woche.js";
-import { dayDate } from "../../../lib/dates.js";
+import { dayDate, alsBerlin } from "../../../lib/dates.js";   // alsBerlin : une heure de Schicht est une heure de Berlin (h125), quelle que soit l'horloge de la machine
 import { schichtEnde, istGeleistet, maStundenZeitraum, maStundenTeilen,
   wocheImZeitraum, MA_STUNDEN_WOCHEN } from "../maStundenZeitraum.js";
 
@@ -40,7 +40,7 @@ const summe = (l) => l.reduce((s, e) => s + e.sp.echt, 0);
 const NET = einsaetze({ weeks: [woche(new Date(2026, 10, 2), [0])] })[0].net;
 
 // Donnerstag 05.11.2026, 10:00 — die Woche vom 02.11. läuft.
-const JETZT = new Date(2026, 10, 5, 10, 0, 0);
+const JETZT = alsBerlin(new Date(2026, 10, 5, 10, 0, 0));
 const MO = (y, m, d) => new Date(y, m, d);
 
 describe("03-H1 · geleistet = Schicht vorbei, die Zukunft ist „geplant“", () => {
@@ -63,17 +63,17 @@ describe("03-H1 · geleistet = Schicht vorbei, die Zukunft ist „geplant“", (
 
   it("die laufende Schicht wird um 15:00 geleistet, nicht vorher", () => {
     const heute = alle.find((e) => e.date.getDate() === 5);
-    expect(istGeleistet(heute, new Date(2026, 10, 5, 14, 59))).toBe(false);
-    expect(istGeleistet(heute, new Date(2026, 10, 5, 15, 0))).toBe(true);
+    expect(istGeleistet(heute, alsBerlin(new Date(2026, 10, 5, 14, 59)))).toBe(false);
+    expect(istGeleistet(heute, alsBerlin(new Date(2026, 10, 5, 15, 0)))).toBe(true);
   });
 
   it("Nachtschicht endet am Folgetag ; ohne Endzeit um Mitternacht", () => {
     const d = new Date(2026, 10, 4);
-    expect(schichtEnde({ date: d, von: "22:00", bis: "06:00" })).toEqual(new Date(2026, 10, 5, 6, 0));
-    expect(schichtEnde({ date: d, von: "", bis: "" })).toEqual(new Date(2026, 10, 5, 0, 0));
+    expect(schichtEnde({ date: d, von: "22:00", bis: "06:00" })).toEqual(alsBerlin(new Date(2026, 10, 5, 6, 0)));
+    expect(schichtEnde({ date: d, von: "", bis: "" })).toEqual(alsBerlin(new Date(2026, 10, 5, 0, 0)));
     // der Reflex (Ist-Zeit) hat Vorrang vor dem Plan
     expect(schichtEnde({ date: d, von: "07:00", bis: "15:00", sp: { von: "07:00", bis: "17:30" } }))
-      .toEqual(new Date(2026, 10, 4, 17, 30));
+      .toEqual(alsBerlin(new Date(2026, 10, 4, 17, 30)));
   });
 });
 
