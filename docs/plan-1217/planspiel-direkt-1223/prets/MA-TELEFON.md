@@ -268,3 +268,10 @@ Aucune clé, aucune migration, rien posé.
 - **Sur un téléphone à Berlin** : rien ne change.
 - **Tests** : 776 fichiers, 5912 essais, un rouge, qui fixait le texte de la ligne changée ; mis à jour, vert.
 - **Reste** : ligne 125 (fin de Schicht à l'heure du téléphone). Pas prouvé : un vrai téléphone, Safari.
+
+## « Tutorial » et « Ersteinrichtung ansehen » remis ; fin de Schicht à l'heure de Berlin · c4/ma-tutorial-zurueck-1224
+- **Où** : `c4/ma-tutorial-zurueck-1224` @ 5661b96ba88, base h137 (e6c08ed7f9b). Contient 9e66eb15021 et 97eb712c361. Ni clé, ni migration.
+- **Remis** : la ligne « Tutorial » du menu du portrait ; le nom d'avant du bouton en bas du Profil. Essayés à 360.
+- **Fin de Schicht** : `alsBerlin` (src/lib/dates.js). À Berlin, même résultat : 12 810 fins de Schicht identiques, mêmes heures à l'écran. À Londres et New York : 144:00 h au lieu de 136:00 h.
+- **Tests** : 43 375 verts, aucun rouge avant la réunion ; après, 3 170 verts et 2 rouges sur des fichiers que la branche ne change pas (titel-normal-ma-1222 : App.jsx ; css-seitenweit : kommRahmen.css).
+- **Pas prouvé** : un vrai téléphone, Safari.

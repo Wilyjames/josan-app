@@ -907,6 +907,14 @@ Le premier total envoyé (818) comparait mal la page Start (Entscheidungen contr
 | ma/stunden | Netto je Woche | titre | plus bas (508 → 1653) | 390 |
 | ma/tank | dann tanken. | titre | parti ou autre mot | 390 |
 
+**Relu à la main par MA-TELEFON (Team, Chat, Profil)**
+| Page | Élément | Avant | Aujourd'hui | Remis |
+|---|---|---|---|---|
+| ma/chat | Ich bin da | bouton de la carte du jour | toujours là ; dit « Vor Ort gemeldet » quand la personne est déjà annoncée | rien à faire |
+| ma/chat | Direkt an die Abteilung | même phrase sous chaque Abteilung | à quoi sert chaque Abteilung | rien à faire |
+| ma/profil | Ersteinrichtung ansehen (erste Anmeldung) | bas du Profil | renommé le 23.12. | c4/ma-tutorial-zurueck-1224 @ 5661b96ba88 |
+| menu du portrait | Tutorial | sous « Profil » | caché le 23.12. | c4/ma-tutorial-zurueck-1224 @ 5661b96ba88 |
+
 ## S2, ABNAHME-2 · Stammdaten, Dateien, Konten
 
 | Page | Élément | Sorte | Aujourd'hui | Largeur |
