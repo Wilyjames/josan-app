@@ -39,9 +39,9 @@ const kvFrage = (url, body) => {
 const WOCHEN_MAX = 40, PLAN_TUER = /\/rest\/v1\/rpc\/plan_wochen_lesen$/
 const wochenFrage = (url, body) => { if (!PLAN_TUER.test(url) || typeof body !== 'string') return null; let b; try { b = JSON.parse(body) } catch { return null } const l = b && b.p_tags; return Array.isArray(l) && l.length > 0 && l.length <= WOCHEN_MAX && l.every((x) => typeof x === 'string') && Object.keys(b).length === 1 ? [...new Set(l)] : null }
 
-export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now() }) {
+export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now(), geraet = null }) {
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
-  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS }), netz = B.fetch
+  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS, geraet }), netz = B.fetch
   const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), wochen: new Map(), sammeln: null, vorab: false })
   // ——— ① une demande quelconque
   const lesbar = (u) => { try { return decodeURIComponent(u) } catch { return u } }

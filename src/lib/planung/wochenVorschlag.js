@@ -28,7 +28,7 @@
 // ============================================================
 import { amStueck, PAUSE } from "./inRuhe.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
-import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js"; import { sichereGruende } from "../../modules/verwaltung/medizinUrteil.js";
 import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
@@ -239,7 +239,7 @@ export const ZU_TUN = Object.freeze({ OFFEN: "offen", TUER: "tuer" });
 export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = (x) => x } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   const punkte = offenePosten(week).map((p) => ({ art: ZU_TUN.OFFEN, ...p }));
-  const tuerGemessen = !!tuerKontext;
+  const tuerGemessen = !!tuerKontext; let ungeprueft = 0;   // 24.12 : sans réponse sur les Pflichtnachweise, ce n'est ni un conflit ni rien : compté à part
   if (tuerGemessen) {
     for (let d = 0; d < 7; d++) {
       const dd = dayDate(week.monday, d);
@@ -251,16 +251,17 @@ export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = 
           if (!name) return;
           const ma = personDerZelle(stammdaten, z).ma;
           const u = darfEingeplantWerden(ma, { datum: dd, funktion: clean(z.funktion), name, zweitfunktion: clean(z.zweitfunktion) || "" }, tuerKontext);
-          if (u && u.erlaubt === false) {
+          const g = u && u.erlaubt === false ? sichereGruende(u.gruende) : []; if (u && u.erlaubt === false && g.length < (u.gruende || []).length) ungeprueft += 1;
+          if (u && u.erlaubt === false && (g.length || !(u.gruende || []).length)) {
             punkte.push({ art: ZU_TUN.TUER, bi, pi, d, datum: isoDay(dd), name, funktion: clean(z.funktion),
-              baustelle: clean((b.titles && b.titles[d]) || ""), grund: sperrText(u.gruende, t), gruende: u.gruende });
+              baustelle: clean((b.titles && b.titles[d]) || ""), grund: sperrText(g, t), gruende: g });
           }
         });
       });
     }
   }
   punkte.sort((a, b) => (a.d - b.d) || (a.bi - b.bi) || (a.pi - b.pi));
-  return { gemessen: true, punkte, tuerGemessen,
+  return { gemessen: true, punkte, tuerGemessen, ...(ungeprueft ? { ungeprueft } : {}),
     zahl: { offen: punkte.filter((x) => x.art === ZU_TUN.OFFEN).length, tuer: punkte.filter((x) => x.art === ZU_TUN.TUER).length } };
 }
 

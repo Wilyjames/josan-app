@@ -43,9 +43,10 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("VERNETZUNG V6 · migration 20261217120500", () => {
-  it("① 700 Abläufe et leur domaine = domaenen.gen.js ; fichiers à jour", async () => {
+  // 24.12 (P1) : 700 + les cinq Abläufe de 20261222124000 (demoLadenModule, erinnerungMitteilungenAblegen, wochenprojektionSetzen, planLvGlockeSenden, wochenkontingentSetzen)
+  it("① 705 Abläufe et leur domaine = domaenen.gen.js ; fichiers à jour", async () => {
     const rows = await q("select ablauf_id, domaene from public.zwilling_ablauf_domaene");
-    expect(rows.length).toBe(700);
+    expect(rows.length).toBe(705);
     for (const r of rows) expect(r.domaene, r.ablauf_id).toBe(ABLAUF_DOMAENE[r.ablauf_id]);
     expect(() => execFileSync("node", ["scripts/vernetzung/wirkung-bauen.mjs", "--check"], { encoding: "utf8" })).not.toThrow();
   });

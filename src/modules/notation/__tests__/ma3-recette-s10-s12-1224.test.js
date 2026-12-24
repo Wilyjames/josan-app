@@ -11,6 +11,7 @@ describe("nicht gelesen ist nicht leer", () => {
   it("S12 Bewertungen : keine Zahl aus einer gefallenen Lesung", () => {
     const s = lies("src/modules/notation/components/StellungnahmeBereich.jsx");
     expect(s).toContain("zahlOderStrich(noten.length, QUELLE.notation)");
+    expect(s).toContain("zahlOderStrich(offen.length, QUELLE.notation)");   // « STELLUNGNAHMEN (0 offen) », vu au bureau
     expect(s).toContain('nichtAllesGeladen(QUELLE.notation) ? "" : `(${ohneNote.length})`');
   });
   it("S12 Fahrgemeinschaft : « VORSCHLÄGE (0) » nur mit gelesenem Plan", () => {

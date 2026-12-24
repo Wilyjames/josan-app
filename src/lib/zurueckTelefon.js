@@ -33,14 +33,20 @@ const karte = (f) => { for (let e = f.parentElement; e && !e.matches(SEITE); e =
 const wert = (f) => (f.type === "checkbox" || f.type === "radio" ? (f.checked ? "an" : "") : f.isContentEditable ? f.textContent : f.value) || "";
 const nurSuche = (f) => SUCHE.test(`${f.getAttribute("placeholder") || ""} ${f.getAttribute("aria-label") || ""} ${f.getAttribute("role") === "searchbox" ? "such" : ""}`);
 
+/** La ligne touchée dans la feuille d'une JosanWahl → le bouton de sa liste ; un filtre (`lesen`, un span) n'est pas une saisie. */
+export function wahlKnopf(doc, ziel) {
+  const z = ziel && ziel.closest && ziel.closest(".jw-zeile"), b = z && !z.disabled && z.closest(".jw-blatt");
+  return b && b.id ? [...doc.querySelectorAll("button.jw-knopf")].find((k) => k.getAttribute("aria-controls") === b.id) || null : null;
+}
+
 export function zurueckTelefonInstallieren({ win = window, doc = document, fragen = frageStellen } = {}) {
-  const start = new WeakMap(), geaendert = new Set();   // champ → sa valeur avant ; les champs touchés
+  const start = new WeakMap(), geaendert = new Set(), gewaehlt = new Set();   // champ → sa valeur avant ; les champs touchés ; une photo ou une ligne de liste choisie
   const rahmen = new Map();                              // feuille → { ab } : l'entrée posée pour elle ; ab null : la feuille a la sienne
   let ruhe = { state: win.history.state, ort: win.location.href }, jetzt = ruhe, uhr = null, frage = null, frei = false;
   const stand = () => ({ state: win.history.state, ort: win.location.href });
   const merken = () => { jetzt = stand(); };
 
-  const saisie = (blatt) => { for (const f of geaendert) { if (!f.isConnected) { geaendert.delete(f); continue; } if (blatt.contains(f) && wert(f) !== (start.get(f) ?? "")) return true; } return false; };
+  const saisie = (blatt) => { for (const f of gewaehlt) { if (!f.isConnected) gewaehlt.delete(f); else if (blatt.contains(f)) return true; } for (const f of geaendert) { if (!f.isConnected) { geaendert.delete(f); continue; } if (blatt.contains(f) && wert(f) !== (start.get(f) ?? "")) return true; } return false; };
 
   /** Un texte long commencé dans la page elle-même, à côté d'un bouton qui l'enverra. Le champ d'une discussion garde déjà son propre brouillon. */
   const inDerSeite = () => { for (const f of geaendert) if (f.tagName === "TEXTAREA" && f.isConnected && sicht(f) && wort(f.value) && f.value !== (start.get(f) ?? "") && !/nachricht/i.test(f.placeholder) && karte(f)) return true; return false; };
@@ -73,7 +79,7 @@ export function zurueckTelefonInstallieren({ win = window, doc = document, frage
     if (frage || (oben ? saisie(oben) : !letztes && amTelefon(win) && !durch && inDerSeite())) {
       ev.stopImmediatePropagation(); try { win.history.pushState(jetzt.state, "", jetzt.ort); } catch { /* refusé : la feuille reste quand même */ }
       if (frage) { const f = frage; frage = null; f(); return; }
-      frage = fragen({ verwerfen: () => { frage = null; geaendert.clear(); frei = true; win.history.back(); }, weiter: () => { frage = null; } });
+      frage = fragen({ verwerfen: () => { frage = null; geaendert.clear(); gewaehlt.clear(); frei = true; win.history.back(); }, weiter: () => { frage = null; } });
       return;
     }
     ruhe = jetzt = stand(); planen();
@@ -84,6 +90,9 @@ export function zurueckTelefonInstallieren({ win = window, doc = document, frage
   doc.addEventListener("focusin", (e) => { const f = e.target; if (f && f.matches && f.matches(FELD) && !start.has(f)) start.set(f, wert(f)); }, true);
   const getippt = (e) => { const f = e.target; if (!f || !f.matches || !f.matches(FELD) || nurSuche(f)) return; if (!start.has(f)) start.set(f, "");   /* un brouillon revenu : écrit sans doigt, le champ était vide */ geaendert.add(f); };
   doc.addEventListener("input", getippt, true); doc.addEventListener("change", getippt, true);
+  // une photo choisie (son champ se vide aussitôt) ou une ligne de liste touchée : aussi une saisie commencée
+  doc.addEventListener("change", (e) => { const f = e.target; if (f && f.type === "file" && f.files && f.files.length) gewaehlt.add(f); }, true);
+  doc.addEventListener("click", (e) => { const k = wahlKnopf(doc, e.target); if (k) gewaehlt.add(k); }, true);
   // envoyé ou enregistré : le texte de la page n'attend plus personne (la feuille, elle, se ferme d'elle-même)
   doc.addEventListener("click", (e) => { const k = e.target.closest && e.target.closest("button"); if (k && SENDEN.test(wort(k.textContent)) && !k.closest(FENSTER)) for (const f of geaendert) { const c = karte(f); if (c && c.contains(k)) geaendert.delete(f); } }, true);
   const mo = new win.MutationObserver(() => planen()); mo.observe(doc.body, { childList: true, subtree: true });

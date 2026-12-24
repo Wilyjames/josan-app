@@ -213,7 +213,10 @@ describe("① AUS : le moteur d'hier à l'octet", () => {
     for (const f of Object.keys(HIER)) {
       const gesetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");   // M10-A3 (04.12) lot T14 : 20261204200310 repose netz_motor_stufe + une ligne « -- lot T14 » (jugée par netz-paie-schritt-1204-pglite) ; sans elle, celui-ci (hier : le corps posé tel quel) — M10-A16c : repris à la fusion T14 × intégration 6
       // M10-A1 (04.12) intégration 4 : netz_zwilling_verlauf est reposé en dernier par 20261204200010 (corps G2 + lignes « -- lot T0 ») ; sans les lignes « -- lot G2 », c'est le corps de 20261204200000 À L'OCTET — les assertions d'hier jugent ce corps-là (hier : jetzt = prosrc tel quel)
-      const jetzt = f === "netz_zwilling_verlauf" ? gesetzt.split("\n").filter((l) => !l.includes("-- lot G2")).join("\n") : gesetzt;
+      // P1 (24.12) : 20261223149100 (Leitwerk, alles lesen) change UNE ligne de netz_zwilling_verlauf, nommée ici mot pour mot ; son propre banc la juge
+      const WER_149100 = "v_wer uuid := case when public.netz_motor_an() and public.planspiel_alles_lesen() /* 149100 */ then auth.uid() else public.netz_motor_leitung() end;";
+      expect(gesetzt.split(WER_149100).length - 1, f).toBe(f === "netz_zwilling_verlauf" ? 1 : 0);
+      const jetzt = f === "netz_zwilling_verlauf" ? gesetzt.replace(WER_149100, "v_wer uuid := public.netz_motor_leitung();").split("\n").filter((l) => !l.includes("-- lot G2")).join("\n") : gesetzt;
       expect(jetzt, f).toBe(korpus(MIG, f));
       expect(md5(ohneT0(jetzt)), f).toBe(md5(HIER[f]));
       const plus = jetzt.split("\n").filter((l) => l.includes("-- lot T0"));

@@ -256,6 +256,7 @@ export const A1_APP = Object.freeze([
   Object.freeze(["warnGruende, warnTitel, warnWort, lueckenWort, confTitel } from \"../modules/einsatzsteuerung/karteGruende1223.js\"; import { ", ""]),
   Object.freeze(["import { useVorausNachholen } from \"../modules/zwillingRegler/q2/vorausNachholen1223.js\"; import { prognoseArt } from \"../modules/zwillingRegler/q2/bandPrognose.js\"; ", ""]),
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
+  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),   // avant la paire suivante, qui contient la même ligne d'import
   Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze([", zwillingBlaseNachruecken } from \"../modules/einsatzsteuerung/zwillingBlase.js\"; import { kastenMerken, zwillingZellen } from \"../modules/einsatzsteuerung/zwillingAbschluss1223", " } from \"../modules/einsatzsteuerung/zwillingBlase"]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
@@ -363,11 +364,14 @@ export const Z4_HEUTE_APP = Object.freeze([
 ]);
 /** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
 const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
+// Z5 : à retirer AVANT A1_APP, dont la paire porte la ligne d'import entière d'ErsatzSuchenLinks.
+const ERSATZ_OBEN_ERST = Object.freeze([
+  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
+]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
   // Z5 (23.12, antraege:ersatz_oben_1223, AUS : rien) : la bande en haut des Anträge et le but « Ersatzkette »
-  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
   Object.freeze(["weekTag:z.weekTag||null,ersatz:z.ersatz||null,t:Date.now()", "weekTag:z.weekTag||null,t:Date.now()"]),
   Object.freeze(["week&&week.blocks[planZiel.bi]){openKasten(planZiel.bi);const ez=planZiel.ersatz;if(ez&&!nurLesen&&week.tag===planZiel.weekTag&&(week.blocks[planZiel.bi].pers||[])[ez.pi])setErsatzKette({bi:planZiel.bi,pi:ez.pi,d:ez.d});}", "week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);"]),
   Object.freeze(["<ErsatzOben antraege={antraege.filter(sees)} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>", ""]),
@@ -411,8 +415,14 @@ export const A5_APP = Object.freeze([
 export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
+  // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
+  Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
+  Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
   Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
   Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
+  // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
+  Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
+  Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
 ]);
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
@@ -442,6 +452,17 @@ export const A3_APP = Object.freeze([
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
+  // 24.12 : Lohn-Monat au téléphone, la ligne devient une carte (classes et étiquettes, aucun chiffre).
+  Object.freeze(["<div className=\"table-scroll ts-karten\"><table className=\"tbl tbl-karten lohn-tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}", "<div className=\"table-scroll\"><table className=\"tbl\">\n        <thead><tr><th>{tt(\"Mitarbeiter\")}</th><th className=\"r\">{tt(\"Einsätze\")}</th><th className=\"r\">{tt(\"Netto h\")}</th><th className=\"r\">{tt(\"Grundlohn\")}"]),
+  Object.freeze(["<td className=\"r\" data-lbl={tt(\"Einsätze\")}>{v.count}</td><td className=\"r pet\" data-lbl={tt(\"Netto h\")}>{fmtH(v.net)}</td>\n            <td className=\"r\" data-lbl={tt(\"Grundlohn\")}>{euro(v.grund)}</td><td className=\"r\" data-lbl={tt(\"Zuschläge\")}>{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\" data-lbl={tt(\"Brutto €\")}>{euro(v.brutto)}</td>\n            <td data-lbl={tt(\"abgerechnet\")} onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}", "<td className=\"r\">{v.count}</td><td className=\"r pet\">{fmtH(v.net)}</td>\n            <td className=\"r\">{euro(v.grund)}</td><td className=\"r\">{v.zu?euro(v.zu):\"–\"}</td>\n            <td className=\"r b\">{euro(v.brutto)}</td>\n            <td onClick={e=>e.stopPropagation()}><label className=\"chk\"><input type=\"checkbox\" checked={!!abM[id]}"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Funktion\")}>{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail", "<td className=\"r fns\">{funktionAnzeige(r.funktion,r.zweitfunktion)||\"—\"}</td>\n            {/* n°195 : la ligne de detail"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Netto h\")}>{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>", "<td className=\"r fns\">{(r.L.ist&&r.L.von&&r.L.bis)?`${r.L.von}-${r.L.bis}`:(r.uhrzeit||\"—\")} · {fmtH(r.L.net)}</td>"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Grundlohn\")}>{r.L.rate?euro(r.L.grund):tt(\"kein Satz\")}\n              {(()=>{const h=satzHerkunft(sd,id,r.funktion,r.date);", "<td className=\"r fns\">{r.L.rate?euro(r.L.grund):tt(\"kein Satz\")}\n              {(()=>{const h=satzHerkunft(sd,id,r.funktion,r.date);"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Zuschläge\")}>{r.L.zu.list.map(z=>`${z.name.split(\" \")[0]} ${euro(z.eur)}`).join(\" · \")||\"–\"}</td>\n            {/* n°230", "<td className=\"r fns\">{r.L.zu.list.map(z=>`${z.name.split(\" \")[0]} ${euro(z.eur)}`).join(\" · \")||\"–\"}</td>\n            {/* n°230"]),
+  Object.freeze(["<td className=\"r fns\" data-lbl={tt(\"Brutto €\")}>{euro(einsatzAnzeigeTotal(r.L))}</td><td/><td/></tr>))}\n          {/* n282", "<td className=\"r fns\">{euro(einsatzAnzeigeTotal(r.L))}</td><td/><td/></tr>))}\n          {/* n282"]),
+  Object.freeze(["<tr className=\"totrow2 st-sum\"><td className=\"b\">{tt(\"Summe\")}{grundlageTeile(", "<tr className=\"totrow2\"><td className=\"b\">{tt(\"Summe\")}{grundlageTeile("]),
+  Object.freeze(["<td className=\"r b\" data-lbl={tt(\"Einsätze\")}>{tot.count}</td>\n          <td className=\"r b\" data-lbl={tt(\"Netto h\")}>{fmtH(tot.net)}</td><td className=\"r b\" data-lbl={tt(\"Grundlohn\")}>{euro(tot.grund)}</td>\n          <td className=\"r b\" data-lbl={tt(\"Zuschläge\")}>{tot.zu?euro(tot.zu):\"–\"}</td><td className=\"r pet\" data-lbl={tt(\"Brutto €\")}>{euro(tot.brutto)}</td><td/><td/></tr>", "<td className=\"r b\">{tot.count}</td>\n          <td className=\"r b\">{fmtH(tot.net)}</td><td className=\"r b\">{euro(tot.grund)}</td>\n          <td className=\"r b\">{tot.zu?euro(tot.zu):\"–\"}</td><td className=\"r pet\">{euro(tot.brutto)}</td><td/><td/></tr>"]),
+  Object.freeze(["<td className=\"r\" data-lbl={tt(\"Einsätze\")}>{s.anzahl}</td><td className=\"r pet\" data-lbl={tt(\"Netto h\")}>{fmtH(s.net)}</td>\n              <td className=\"r\" data-lbl={tt(\"Grundlohn\")}>–</td><td className=\"r\" data-lbl={tt(\"Zuschläge\")}>–</td><td className=\"r\" data-lbl={tt(\"Brutto €\")}>–</td><td/><td/></tr>);})}", "<td className=\"r\">{s.anzahl}</td><td className=\"r pet\">{fmtH(s.net)}</td>\n              <td className=\"r\">–</td><td className=\"r\">–</td><td className=\"r\">–</td><td/><td/></tr>);})}"]),
   Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
   Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),
   Object.freeze([" const trendWochen=useMemo(()=>letzteBegonneneWochen(data.weeks,{montagVon:w=>revDate(w.monday)}),[data.weeks]);const trendPerioden=useMemo(()=>trendWochen.map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[trendWochen]);", " const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);"]),
@@ -565,6 +586,11 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
+    Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
+    Object.freeze([".ziel===\"verweigert\";const maStartHilfe=maOhneAkte&&account.role===\"mitarbeiter\"&&!demoOn&&authSchalterAn(\"ma:start_ohne_akte_1224\");   // 24.12.2026 : quoi faire, et son mot de passe ; AUS : le texte d'avant", ".ziel===\"verweigert\";"]),
+    Object.freeze([":maStartHilfe?tt(\"Deine Akte fehlt noch.\"):tt(\"Kein Mitarbeiter-Datensatz\")", ":tt(\"Kein Mitarbeiter-Datensatz\")"]),
+    Object.freeze([":maStartHilfe?<><div style={{fontSize:\"var(--fs-lg)\"}}>{tt(\"Bitte melde dich im Büro.\")}</div><StartOhneAkte email={account.email||\"\"}/></>:<div style", ":<div style"]),
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
@@ -680,7 +706,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
@@ -696,6 +722,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // 9a447e04349 (24.12, C2-UEBUNG O7) : la case du coin reste au-dessus des noms qui défilent
+  Object.freeze([".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"]),
   // A6 (b08e77a6d01) : le Lohn-Monat s'imprime en paysage ; Tutoriel : le compte se lit sans transparence
   Object.freeze([" .table-scroll,.tbl-wrap,.matrix-scroll,.shell .sec-b{max-height:none!important;overflow:visible!important;max-width:none} @page quer{size:A4 landscape}.app-bg:has([data-anker=lohnauto],[data-anker=lohnmonat],[data-anker=quartal]){page:quer} /* M8 21.11 (druck-tabellen, OUI M3) : tableaux larges entiers sur le papier, lohnauto et quartal en A4 paysage */", " .table-scroll,.tbl-wrap,.matrix-scroll,.shell .sec-b{max-height:none!important;overflow:visible!important;max-width:none} @page quer{size:A4 landscape}.app-bg:has([data-anker=lohnauto],[data-anker=quartal]){page:quer} /* M8 21.11 (druck-tabellen, OUI M3) : tableaux larges entiers sur le papier, lohnauto et quartal en A4 paysage */"]),
   Object.freeze([".tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700}", ".tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}"]),
