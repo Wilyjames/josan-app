@@ -18,7 +18,7 @@ bd00539945061e634d2b8f4ab764043531106d1c|h141-1224|Akte der Baustelle: « Verbun
 2a51ae8914f5f1dab8261ae953345aa5c5e5da2b|h144-1224|Material: die Echtzeit-Übersicht zeigt wieder 200 Zeilen, am Telefon 10
 ad84d4dd2aed4dca1bdabdddd9fe16d5c2ca91a2|h169-1224|Bisherige Ansicht am Telefon: die Zeile « Echt · Echte Daten · Stand » ist wieder da
 2cf5c6d0ef9613bb50535ac1d8e3f0d769494f74|h170-1224|Steuerpult: der Administrator findet Einstellen, Motor und Ketten wieder
-be91c3880f6d7dadde1376c5237ea1fd9581b7a1|h135-1224|Stammdaten wieder wie am 22.12., am Telefon eine Zeile je Rubrik mit « Alle öffnen »; Dokumente am Telefon wieder als Tabelle
+#be91c3880f6d7dadde1376c5237ea1fd9581b7a1|h135-1224|Stammdaten wieder wie am 22.12., am Telefon eine Zeile je Rubrik mit « Alle öffnen »; Dokumente am Telefon wieder als Tabelle
 a8a670e55b167565668ffd04679fcf09e4f82508|h158-1224|Dateien: antwortet der Speicher nicht, öffnet die App nach wenigen Sekunden aus der Datenbank
 db3bdaf21ab1566f7cf5336d53d20f8c174966c6|h160-1224|Nach einer Panne liest die App sofort wieder, das Büro sagt nicht mehr fünf Minuten « nicht gelesen »
 277ef9f04f128dae742a4bbe6a699b666cc87bff|h181-1224|Der Zwilling liest nach einer Panne in 10 Sekunden neu

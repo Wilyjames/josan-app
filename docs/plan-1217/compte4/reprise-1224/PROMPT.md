@@ -63,7 +63,7 @@ Questions encore ouvertes chez le Chef (une seule fois, courtes) : le Lieferant 
 | A5-MITTEILUNGEN | A5 | Chat, Postfach, Lohn-Monat | ee42844390c prêt ; 4c2b221f86c, 1589e9bfa6f à réunir | boutons PDF, Excel, DATEV du Lohn à leur place |
 | P1-PROJEKTE | P1 | Projekte, Projektierung | 7b4bff24135, 40a3cabcc74 prêts ; eca8218e693 pas prêt | voir le bouton d'eca8218e693 à l'écran, essais entiers |
 | S1-FRAGEN | S1 | Josan : réponses | 168c4e86904, 5f688365560, 6626b03a415, 3cbf5028f3e, 1f0a59207b9 prêts ; a10671307f6 pas testé | essayer a10671307f6 |
-| S2-HANDELN | S2 | Josan agit, Stammdaten, Team | be91c3880f6 | vérifier avec le bon « avant » |
+| S2-HANDELN | S2 | Josan agit, Stammdaten, Team | 38cef096a40 prêt ; be91c3880f6 à ne pas poser encore ; 2da0253ddf4 brouillon | revérifier be91c3880f6 avec le bon « avant », tables au téléphone |
 | SRV2-SCHNELL | SRV2 | Vitesse du serveur, fichiers | a8a670e55b1, 6a2d26dbae1, f027b20fbf7 ; fca45b4af5b pas prouvé | finir les essais de fca45b4af5b |
 | K7 | K7 | Autopilote, clés, ville | b9e6c305d6d (ne pas poser : 3 essais rouges) | réparer les 3, regarder les cinq écrans |
 | LOTS-VILLE | LOTS-VILLE | Ville du Planspiel | 08abcb18b83 (pas prouvé), page 74a5f1e45dc | finir les essais, puis file |
