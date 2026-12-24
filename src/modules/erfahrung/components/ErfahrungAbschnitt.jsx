@@ -212,12 +212,12 @@ function Lehre({ l, verlauf, archiv = null, kontakte, aktionen, onSchliessen }) 
   );
 }
 
-function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
+function Festhalten({ erfahrung, onSchreiben, eingebettet = false, vorText = "" }) {
   const kontext = erfahrung.kontext || {};
   const dims = GELTUNG_FELDER.filter((f) => String(kontext[f] || "").trim());
   const kandidaten = Array.isArray(erfahrung.quellenKandidaten) ? erfahrung.quellenKandidaten : [];
   const aktionenHier = Object.entries(LEHRE_AKTIONEN).filter(([, a]) => a.bereich === erfahrung.bereich);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(vorText);   // A1 SMART 24.12 : le texte d'une phrase « Merke dir … », à relire avant d'écrire
   const [geltung, setGeltung] = useState(() => Object.fromEntries(dims.map((f) => [f, true])));
   const [aktion, setAktion] = useState(aktionenHier.length ? aktionenHier[0][0] : "");
   const [abgewaehlt, setAbgewaehlt] = useState({});   // mod-erfahrung 5 : was der Mensch AUSGESCHLOSSEN hat, nach Identität der Quelle (nicht nach Rang — die Liste wird neu gelesen und verschiebt sich)
@@ -248,7 +248,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   // (die kompakte Zeile der Karte klappt es schon auf).
   const Huelle = eingebettet ? "div" : "details";
   return (
-    <Huelle className={eingebettet ? "kp-vertagt-box erf-k-form" : "kp-vertagt-box"} data-anker="erfahrung.festhalten">
+    <Huelle className={eingebettet ? "kp-vertagt-box erf-k-form" : "kp-vertagt-box"} data-anker="erfahrung.festhalten" {...(!eingebettet && vorText ? { open: true } : {})}>
       {eingebettet ? null : <summary>{tt("Lehre festhalten")}</summary>}
       <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich + uid}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
       <textarea id={"erf-text-" + erfahrung.bereich + uid} className="inp" rows={3} value={text}
@@ -292,7 +292,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
 /** Der Körper der Karte (Statistik, Archiv, Lehren, unklar, geschlossen,
  *  Festhalten) — einmal geschrieben, von der vollen und der kompakten Karte
  *  gelesen (r3638 K1-BAU-MATUX). */
-function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false, archivFehler = false }) {
+function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false, archivFehler = false, vorText = "" }) {
   return (<>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
@@ -360,7 +360,7 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
 
       {darfSchreiben && typeof onSchreiben === "function"
         ? <Festhalten key={erfahrung.bereich + JSON.stringify(erfahrung.kontext || null)}
-          erfahrung={erfahrung} onSchreiben={onSchreiben} />
+          erfahrung={erfahrung} onSchreiben={onSchreiben} vorText={vorText} />
         : null}
   </>);
 }
@@ -368,7 +368,7 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
 export function ErfahrungKarte({
   erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
   darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
-  onArchivLaden = null, kompakt = false, archivLaedt = false, archivFehler = false,   // mod-erfahrung 4 · rev-erfahrung D2 : `archivFehler` = die Lesung kam ohne Archiv zurück : der Klick « Archiv laden » ist unterwegs
+  onArchivLaden = null, kompakt = false, archivLaedt = false, archivFehler = false, vorText = "",   // mod-erfahrung 4 · rev-erfahrung D2 : `archivFehler` = die Lesung kam ohne Archiv zurück : der Klick « Archiv laden » ist unterwegs
 }) {
   // r3638 · K1-BAU-MATUX (Inhaber 01.11.) — `kompakt` (Karte des Radars) :
   // leer = EINE dezente Zeile, eingeklappt (« + Lehre festhalten ») ; mit
@@ -439,7 +439,7 @@ export function ErfahrungKarte({
         {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
       </h3>
       <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
-        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} />
+        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} vorText={vorText} />
     </section>
   );
 }
@@ -462,7 +462,7 @@ export function ErfahrungKarte({
 // ============================================================
 export default function ErfahrungAbschnitt({
   bereich, kontext = null, weeks = null, stammdaten = null,
-  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false,
+  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false, vorText = "",
 }) {
   const [archivGeklickt, setArchivGeklickt] = useState(false);
   const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
@@ -507,6 +507,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archivGeklickt && archivLaedt} archivFehler={archivFehler} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archivGeklickt && archivLaedt} archivFehler={archivFehler} vorText={vorText} />
   );
 }

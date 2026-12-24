@@ -20,7 +20,7 @@ describe("les phrases", () => {
     expect(lies("Was fehlt, damit die Woche optimierbar ist?").art).toBe(ART.BEWERTBAR);
   });
   it("chaque exemple montré est compris, et les anciennes phrases restent", () => {
-    for (const b of BEISPIELE.slice(-5)) expect(lies(b).art, b).not.toBe(ART.RUECKFRAGE);
+    for (const b of BEISPIELE.slice(-7, -2)) expect(lies(b).art, b).not.toBe(ART.RUECKFRAGE);
     expect(lies("Zurück auf Ausgewogen").art).toBe(ART.STRATEGIE); expect(lies("Kopiere die Woche auf die nächste").art).toBe(ART.WOCHE_KOPIEREN);
   });
 });

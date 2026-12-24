@@ -54,6 +54,11 @@ export const QUELLEN_AKTIONEN = Object.freeze({
     "material_nicht_erhalten_gemeldet", "ausgabe_fehlgeschlagen", "vorschlag_entschieden",
     "material_verbrauch_erfasst", "ausgabe_storniert",
   ]),
+  // A1 SMART (24.12.2026) : ce qui a changé dans le plan de cette Baustelle, jamais une écriture technique.
+  plan: Object.freeze([
+    "schicht_status_geaendert", "schicht_geaendert", "schicht_entfernt", "aus_schicht_entfernt",
+    "tag_deaktiviert", "schicht_geloescht", "personenzeile_geloescht", "schicht_zugewiesen",
+  ]),
 });
 
 /**
@@ -182,10 +187,10 @@ export function kontakteFuer({ weeks = null, kaesten = [], ansprech = [] } = {})
 export function verlaufsQuellen(verlauf, bereich, kontext) {
   if (verlauf == null) return null;
   const codes = QUELLEN_AKTIONEN[bereich] || [];
-  const bs = txt(kontext && kontext.baustelle);
+  const bs = txt(kontext && kontext.baustelle), b = txt(bereich);
   if (!bs || !codes.length) return [];
   return nurListe(verlauf)
-    .filter((e) => codes.includes(e.aktion) && e.details && gleich(e.details.baustelle, bs))
+    .filter((e) => codes.includes(e.aktion) && ((e.details && gleich(e.details.baustelle, bs)) || (b === "plan" && e.ref && gleich(e.ref.baustelle, bs))))
     .sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)))
     .slice(0, QUELLEN_MAX)
     .map((e) => ({ verlaufId: txt(e.id), am: txt(e.ts) || null, aktion: txt(e.aktion),
