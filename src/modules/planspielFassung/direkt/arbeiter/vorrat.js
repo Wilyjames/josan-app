@@ -39,6 +39,10 @@ const kvFrage = (url, body) => {
 const WOCHEN_MAX = 40, PLAN_TUER = /\/rest\/v1\/rpc\/plan_wochen_lesen$/
 const wochenFrage = (url, body) => { if (!PLAN_TUER.test(url) || typeof body !== 'string') return null; let b; try { b = JSON.parse(body) } catch { return null } const l = b && b.p_tags; return Array.isArray(l) && l.length > 0 && l.length <= WOCHEN_MAX && l.every((x) => typeof x === 'string') && Object.keys(b).length === 1 ? [...new Set(l)] : null }
 
+/** 24.12 (Z1) : diese kleinen Lesungen wartet das erste Bild ab (Leitstand, Häuser, Sakra) ; sie gehen zusammen in den ersten Paketen, nicht mit dem Katalog, der allein über ein Megabyte wiegt. */
+export const BILD_RUFE = new Set(['client_fehler_uebersicht', 'app_state_eigen_lesen', 'netz_schritt_ende_lesen', 'netz_dossier_profil_lesen', 'tagesbericht_vertretungsplan', 'netz_signal_regler_waechter_tage', 'tagesbericht_team', 'tagesbericht_stand', 'verbandbuch_lesen', 'v2_erinnerungen_zurueckgezogen'])
+const fuersBild = (pfad) => (BILD_RUFE.has(pfad.slice(pfad.lastIndexOf('/') + 1)) ? 1 : 0)
+
 export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now(), geraet = null }) {
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
   const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS, geraet }), netz = B.fetch
@@ -106,7 +110,7 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
     async vorholen({ rufe = [], heute, profil, schicken, spuren = SPUREN }) {
       if (!an()) return; const e = E = neu(); e.vorab = true; const klein = (r) => r[0] === 'POST' && !r[3] && BUENDEL.has(r[1].slice(r[1].lastIndexOf('/') + 1)), l = rufe.filter((r) => B.ohne() || !klein(r)).sort((a, b) => PLAN_TUER.test(b[1]) - PLAN_TUER.test(a[1]))   // der Plan zuerst: seine Fragen gehen im selben Augenblick und werden eine
       const einer = async () => { for (let r = l.shift(); r; r = l.shift()) await los(r) }, los = async (r) => { if (E !== e) return; const [m, pfad, leib, accept] = r; Z.vorab++; await Promise.resolve().then(() => schicken(einsetzen(pfad, heute, profil), { method: m, headers: { ...(accept ? { accept } : {}), ...(leib ? { 'content-type': 'application/json' } : {}) }, ...(leib ? { body: einsetzen(leib, heute, profil) } : {}) })).catch(() => null) }
-      await Promise.all([...Array.from({ length: spuren }, einer), ...(B.ohne() ? [] : rufe.filter(klein).map(los))])   // les petites toutes ensemble : elles ne font que quelques demandes
+      await Promise.all([...Array.from({ length: spuren }, einer), ...(B.ohne() ? [] : rufe.filter(klein).sort((a, b) => fuersBild(b[1]) - fuersBild(a[1])).map(los))])   // les petites toutes ensemble : elles ne font que quelques demandes
     },
   }
 }

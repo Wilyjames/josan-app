@@ -31,7 +31,7 @@ describe("la grande écriture", () => {
 });
 
 describe("Stunden et Tank en grande écriture (24.12, l'après-midi)", () => {
-  const wahl = [".mx-srow.mx-srow:not(.st) .mx-sdt", ".mx-kpis.mx-kpis", ".mx-tkc.mx-tkc .mx-l1 b", ".kfs-dot.kfs-dot>i"];
+  const wahl = [".antr-btns.antr-btns.antr-btns", ".mx-srow.mx-srow:not(.st) .mx-sdt", ".mx-kpis.mx-kpis", ".mx-tkc.mx-tkc .mx-l1 b", ".kfs-dot.kfs-dot>i"];
   it("dès 125 % : date au-dessus du chantier, tuiles à l'écran, nom entier, étapes lisibles", () => {
     for (const p of [125, 160, 200]) for (const w of wahl) expect(maSchriftCss(p, true), `${p} ${w}`).toContain(w);
   });
