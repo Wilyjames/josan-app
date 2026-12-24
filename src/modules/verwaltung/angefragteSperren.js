@@ -21,7 +21,7 @@
 import { clean } from "../../lib/format.js";
 import { FUNKTIONS_KATALOG, funktionsKuerzel } from "../../lib/funktionen.js";
 import { tt } from "../../i18n.js";
-import { maPlanbar, funktionsSchluessel, sperrGrundText } from "./logic.js";
+import { maPlanbar, funktionsSchluessel, sperrGrundText } from "./logic.js"; import { sichereGruende } from "./medizinUrteil.js";
 
 /** Les fonctions du catalogue que la porte du plan fermerait à cet homme, et
  *  pourquoi : `{ funktionen, fehlend, andere }`. `codes` par défaut : tout le
@@ -31,9 +31,9 @@ export function angefragteSperren(maDokumente, dokumentTypen, now = new Date(), 
   const funktionen = [], fehlend = [], andere = [];
   for (const code of funktionsSchluessel(codes)) {
     const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen, { maId });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
-    if (p.planbar) continue;
+    const gruende = sichereGruende(p.gruende); if (p.planbar || !gruende.length) continue;   // 24.12 : sans réponse, « gesperrt für: tout » serait faux
     funktionen.push(code);
-    for (const g of p.gruende) {
+    for (const g of gruende) {
       // la queue « — nicht planbar als … » est déjà dite en tête de phrase
       const t = g.fehlt ? (clean(g.typName) || tt("Dokument")) : sperrGrundText({ ...g, funktionen: [] });
       const ziel = g.fehlt ? fehlend : andere;

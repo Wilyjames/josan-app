@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand, nachweiseOffenText } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, vorschlagLauf, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -439,6 +439,7 @@ export default function PlanungsPanel({
         </div>
       ) : null}
 
+      {liste.ungeprueft ? <p className="pa2-stumm" role="status" data-anker="planung.nachweise-offen">{tt(nachweiseOffenText())}</p> : null}
       <nav className="pa2-reiter" data-anker="planung.reiter">
         {[["zutun", "Zu tun", zahlZuTun], ["vorschlag", "Vorschlag", r && r.gemessen ? r.zahl.vorgeschlagen : null],
           ["vergleich", "Vergleich", null], ["einstellungen", "Einstellungen", zahlAdressen || null]]
