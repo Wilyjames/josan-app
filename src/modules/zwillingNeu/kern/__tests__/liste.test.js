@@ -1,4 +1,5 @@
 // La liste commune « Was jetzt bei dir liegt », sur un monde inventé.
+import { punktVon } from "../info.js";
 import { describe, it, expect } from "vitest";
 import { wasLiegtBei, zielVon, zielAusGeste, VORN } from "../liste.js";
 import { BEISPIEL_JETZT as jetzt, BEISPIEL_TEILE as teile } from "../beispiel.js";
@@ -211,6 +212,13 @@ describe("gesehen in der montierten App (23.12.)", () => {
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
     const D = { ...teile.DRAN, vertretung: { fuhrpark: "material" } }, r = (p) => wasLiegtBei({ profil: p, teile: { ...teile, FILES: { [p]: { faelle: [] } }, DRAN: D }, jetzt });
     expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark. Öffnen kann es: Einsatzleitung oder Kraftstoff." }] });
+  });
+  it("R36 : TÜV bei Fuhrpark, heute vertreten: Einsatzleitung (sieht die Vertretung nicht) und Direktion lesen dasselbe Profil, die Direktion dazu die Vertretung", () => {
+    const fall = { id: "tuev-r36", sorte: "TÜV läuft ab", titel: "TÜV Probe", zustand: "blockiert", zustaendig: "fuhrpark", fristIso: "2030-01-09", lage: {} };
+    const r = (p, vertretung, verdeckt = []) => wasLiegtBei({ profil: p, teile: { FILES: { [p]: { faelle: [] } }, FAELLE: { faelle: [fall], nichtGelesen: [] }, DRAN: { ...teile.DRAN, vorgaenge: [], vertretung, verdeckt } }, jetzt }).andere;
+    const mit = r("chefin", { fuhrpark: "material" })[0], ohne = r("chefin", {}, ["fuhrpark"])[0];
+    expect([mit.dran, ohne.dran]).toEqual(["fuhrpark", "fuhrpark"]); expect(mit.warumDu).toBe("Zuständig ist Fuhrpark, heute vertreten durch Materialwirtschaft. Noch niemand hat es übernommen."); expect(ohne.warumDu).toBe("Zuständig ist Fuhrpark. Noch niemand hat es übernommen.");
+    expect(punktVon(mit, jetzt).tun.dran).toBe("Fuhrpark, heute vertreten durch Materialwirtschaft"); expect(punktVon(ohne, jetzt).tun.dran).toBe("Fuhrpark");
   });
   it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
   it("eine Regel, zwei Messungen: die Zahl der Woche und die bestätigten Schichten ohne Nachweis heißen nicht gleich", () => {

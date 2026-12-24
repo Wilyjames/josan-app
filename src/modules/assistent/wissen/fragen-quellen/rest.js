@@ -29,12 +29,18 @@ export const QUELLEN = {
     const l = await kv("state:lohn", []); if (!Array.isArray(l)) return null;
     return l.filter((a) => a && !a.deletedAt).map((a) => ({ maId: txt(a.maId), name: txt(a.name), monat: txt(a.monat), ts: txt(a.ts) }));
   },
-  /** Le Rechnungsausgang, classé par la règle de la maison « Finanzen » (rechnungObjekt) : le même nombre que la ville. Nom, client, échéance et état ; aucun montant ne sort. */
-  async rechnungen() {
-    const [{ JE_FINANZEN_1220 }, { rechnungObjekt }, { isoTag }, { berlinTag }] = await Promise.all([import("../../../planspiel1215/host/innenFinanzenLesen1220.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/finanzen.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/_w3.js"), import("../../../../lib/dates.js")]);
+  /** Le Rechnungsausgang, classé par la règle de la maison « Finanzen » (rechnungObjekt) : le même nombre que la ville. Nom, client, échéance et état ; date et période aussi.
+   *  Le montant net (`netto`) ne sort que pour les profils qui voient déjà Marge et Umsatz (betraegeSicht), sinon null. Un Zahlungseingang daté au LN-Management vaut « bezahlt », comme au Rechnungskreis (rechnungKreis1213.js). */
+  async rechnungen(ctx) {
+    const [{ JE_FINANZEN_1220 }, { rechnungObjekt }, { isoTag }, { berlinTag }, { betraegeSicht }, { rechnungBezahltAn, bezahltNachNr, nrSchluessel }, { RECHNUNG_ZUORDNUNG_KEY }] = await Promise.all([import("../../../planspiel1215/host/innenFinanzenLesen1220.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/finanzen.js"), import("../../../planspiel1215/lesen/innen/modell1222/domaenen/_w3.js"), import("../../../../lib/dates.js"),
+      import("../../../planspiel1215/host/wirtschaftGeld1222.js"), import("../../../ln/rechnungBezahlt.js"), import("../../../ln/rechnungRepository.js")]);
     const R = await JE_FINANZEN_1220.rechnreg(); if (!R || !Array.isArray(R.rows)) return null;
-    const k = { tag: berlinTag(new Date()), bau: () => null, geste: () => null }, gesehen = new Set(), aus = [];
-    for (const r of R.rows) { const nr = txt(r.nr); if (!nr || gesehen.has(nr)) continue; gesehen.add(nr); const o = rechnungObjekt(k, r); aus.push({ name: o.name, stufe: o.stufe, kunde: txt(r.kunde), baustelle: txt(r.baustelle), faellig: isoTag(r.faellig) || "", unklar: o.zustand === "ohne" }); }
+    const Z = rechnungBezahltAn() ? await kv(RECHNUNG_ZUORDNUNG_KEY, {}) : {}; if (!Z) return null;
+    const k = { tag: berlinTag(new Date()), bau: () => null, geste: () => null }, gesehen = new Set(), aus = [], bezahlt = bezahltNachNr(Z), darf = betraegeSicht(ctx && ctx.drole).darf, betrag = (n) => (darf && n != null && txt(n) !== "" && Number.isFinite(Number(n)) ? Number(n) : null);
+    for (const r of R.rows) {
+      const nr = txt(r.nr); if (!nr || gesehen.has(nr)) continue; gesehen.add(nr); const o = rechnungObjekt(k, r), am = o.stufe === "abgeschlossen" ? "" : bezahlt.get(nrSchluessel(nr)) || "";
+      aus.push({ nr, name: o.name, stufe: am ? "bezahlt" : o.stufe, kunde: txt(r.kunde), baustelle: txt(r.baustelle), faellig: isoTag(r.faellig) || "", unklar: !am && o.zustand === "ohne", gestellt: isoTag(r.datum) || "", von: isoTag(r.von) || "", bis: isoTag(r.bis) || isoTag(r.von) || "", bezahltAm: am, teil: !am && Number(r.eingB) > 0 && (o.stufe === "offen" || o.stufe === "ueberfaellig"), netto: betrag(r.netto) });
+    }
     return aus;
   },
   /** « Noch bei mir » de son écran Material (material/logic.js) : ce qui est à SON nom, rien d'un autre. */

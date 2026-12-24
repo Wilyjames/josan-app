@@ -172,12 +172,12 @@
    ]
   },
   "src/modules/maB3/TankNachtraeglich.jsx": {
-   "lignes": 174,
+   "lignes": 181,
    "tranches": [
     [
      1,
-     174,
-     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     181,
+     "T04 (kraftstoff:ma_nachtraeglich) : TankBlattNotfall « Notfall-Tankung » (Beleg + Betrag + Liter + Grund + Motiv Pflicht, Getankt am) — ÉCRITURES saveFile l.52 et einreichen = notfallEinreichen l.53 (clientRequestId ks-notfall:<id>) ; TankMaAktionen : « Korrigieren » → repo.anfrageKorrigieren l.115, « Zurückziehen » → anfrageZurueckziehen l.122, « Beleg verloren » → belegVerlustMelden l.128 (avec avertissement BelegVerlustWarnung sous kraftstoff:beleg_verlust_warnung_1121, case à cocher obligatoire). Profil mitarbeiter (t04 = !nurLesen). D1 cite pour le Notfall les l.169/170 (aujourd'hui l'UI de l'avertissement) et pour les trois autres une l.217 inexistante : les l.52/53 réelles ne sont citées nulle part. Remarque : korrigieren avec texte vide ferme sans rien dire. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : la demande de Notfall-Tankung et ses photos sont gardées sur le téléphone AVANT le premier essai (belegLegen) ; réseau tombé : elle attend (belegWartenLassen) et l'écran le dit ; envoyée ou refusée pour de bon : retirée (belegErledigt)."
     ]
    ]
   },
@@ -564,7 +564,7 @@
  },
  "manques": [
   {
-   "ort": "src/modules/maB3/TankNachtraeglich.jsx:52",
+   "ort": "src/modules/maB3/TankNachtraeglich.jsx:54",
    "ecrit": "datei:saveFile (Tankbeleg de la Notfall-Tankung, ids gardés idsRef)",
    "ecran": "Tank › feuille « Notfall-Tankung » (TankBlattNotfall, montée par TankMa.jsx:375)",
    "bouton": "Senden",
@@ -579,7 +579,7 @@
    "note": "Le geste existe dans D1 mais cite TankNachtraeglich.jsx:169/170 (aujourd'hui l'UI BelegVerlustWarnung) : corriger les appels en l.52/53."
   },
   {
-   "ort": "src/modules/maB3/TankNachtraeglich.jsx:53",
+   "ort": "src/modules/maB3/TankNachtraeglich.jsx:55",
    "ecrit": "repository:notfallEinreichen (kraftstoff/maNachtraeglich.js:87 → state:fuelreq, clientRequestId ks-notfall:<id>)",
    "ecran": "Tank › feuille « Notfall-Tankung »",
    "bouton": "Senden",
@@ -625,7 +625,7 @@
  "bugs": [
   "src/modules/maDesign2/plan/Plan.jsx:759 — « entfernen » du LN reste offert quand le mois est clôturé (lnZu affiché l.719) ; planGesten.js:128-133 supprime quand même la ligne et le fichier et ne fait que journaliser (ln_entfernt nachAbschluss) : pas de garde de Monatsabschluss côté MA.",
   "src/modules/maDesign2/plan/planGesten.js:114 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux.",
-  "src/modules/maB3/TankNachtraeglich.jsx:53 — D1 (maB3.tankNotfallEinreichen) cite l.169/170 et les gestes Korrigieren/Zurückziehen/Beleg verloren une l.217 inexistante (fichier de 174 lignes) : citations périmées, l'écriture réelle du Notfall (l.52/53) n'est citée nulle part.",
+  "src/modules/maB3/TankNachtraeglich.jsx:55 — D1 (maB3.tankNotfallEinreichen) cite l.169/170 et les gestes Korrigieren/Zurückziehen/Beleg verloren une l.217 inexistante (fichier de 174 lignes) : citations périmées, l'écriture réelle du Notfall (l.52/53) n'est citée nulle part.",
   "src/modules/maDesign2/plan/Plan.jsx:644 — « Anrufen » du Sakra construit tel:+<tel> brut, sans normTel (contrairement à l.777) : numéro déjà préfixé « + » ou « 0… » → lien faux.",
   "src/modules/maB3/meinNetto.js:14 — la pastille compte meinMaterial(inventar, bw, maName) sans maId alors que l'écran (MaterialMa.jsx:51) utilise meinMaterialOhneUnterwegs(…, maName, maId) : homonymes / renommage → pastille ≠ écran.",
   "src/modules/maB3/TankMa.jsx:302 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28).",

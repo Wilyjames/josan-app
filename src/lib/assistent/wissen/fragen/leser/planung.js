@@ -169,6 +169,10 @@ export const PLANUNG = {
       const je = new Map(); for (const e of l) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, { net: 0, wer: [] }); const g = je.get(k); g.net += e.net || 0; g.wer.push(e.name); }
       if (/verloren|ausgefallen/i.test(x.f.text || "")) return nichtGelesen("Verlorene Stunden", `Das ist keine Null: Diese Zahl rechnet nur der Digitale Zwilling. ${sehenKann(BUERO_PROFILE.filter((p) => stadtZeigen(p)), x.drole)}`, PLAN);
       if (/gefahr|gefähr|risiko|danger|risk|zagro|tehlike|pericol/i.test(x.f.text || "")) return nichtGelesen("Stunden in Gefahr", `Das ist keine Null: Diese Zahl rechnet nur der Digitale Zwilling. ${sehenKann(BUERO_PROFILE.filter((p) => stadtZeigen(p)), x.drole)}`, PLAN);
+      if (/geleistet/.test(x.f.text)) {   // « gebraucht », « gearbeitet » : was vorbei ist, nie die geplanten Tage danach
+        const b = l.filter((e) => e.iso < x.heute), n = b.reduce((s, e) => s + (e.net || 0), 0), jeB = new Map(); for (const e of b) jeB.set(txt(e.baustelle) || "ohne Baustelle", (jeB.get(txt(e.baustelle) || "ohne Baustelle") || 0) + (e.net || 0));
+        const w = z.bis >= x.heute ? `${z.wort} bis gestern${ortWort(x)}` : wort; return satz(b.length ? `${w}: ${stunden(n)} gearbeitet, in ${zahlWort(b.length, "Schicht", "Schichten")}.` : `${w}: Noch keine beendete Schicht.`, [...jeB].sort((a, c) => c[1] - a[1]).map(([k, m]) => ({ text: `${k}: ${stunden(m)}`, ziel: PLAN })), { ziel: PLAN, max: 12, grenze: "Gezählt nach dem Wochenplan, ohne Pause. Die bestätigten Ist-Zeiten stehen in der Zeiterfassung." });
+      }
       const std = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} Std.`, net = l.reduce((s, e) => s + (e.net || 0), 0);
       const zeilen = [...je].sort((a, b) => b[1].net - a[1].net || a[0].localeCompare(b[0])).map(([k, g]) => ({ text: `${k}: ${std(g.net)}, ${zahlWort(einmal(g.wer).length, "Person", "Personen")}`, ziel: PLAN }));
       if (!l.length) return satz(`${wort}: Es ist keine Schicht geplant.`, [], { ziel: PLAN });

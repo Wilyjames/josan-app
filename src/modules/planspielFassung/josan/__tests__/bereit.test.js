@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { halterNeu, HALTE_MS, MIT_MS } from '../../host/halten.js'
 import { ALLES } from '../../host/horchen.js'
 import { WIRD, GRUND_NEU } from '../../direkt/oeffnen.js'
-import { stadtBereitAn, AUFFRISCHEN_MS } from '../bereit.js'
+import { zuerstDa, VORSPRUNG_MS } from '../lesung.js'
+import { stadtBereitAn, josanLiestWaehrend, josanAbwarten, AUFFRISCHEN_MS } from '../bereit.js'
 
 beforeEach(() => vi.useFakeTimers()); afterEach(() => vi.useRealTimers())
 const K = 'k1|chefin', P = (x) => ({ gelesen: 5000, werte: new Map([['D1', {}]]), nichtGelesen: [], ...x })
@@ -44,5 +45,24 @@ describe('mitlesen', () => {
   })
   it('ein anderes Konto, oder die Klingel ist nicht verbunden: null, und der Motor bleibt, wie er ist', async () => {
     const W = welt(), { m } = await W.auf(); W.pass(m); let a = W.frag('k2|chefin'); await ruhe(); expect(a.p).toBe(null); a = W.frag('k1|qm'); await ruhe(); expect(a.p).toBe(null); W.netz = 'unterbrochen'; a = W.frag(); await ruhe(); expect(a.p).toBe(null); expect(m.stop).not.toHaveBeenCalled(); expect(m.wecken).toHaveBeenCalledTimes(1)
+  })
+})
+describe('zuerstDa: der Motor der Stadt oder Josan selbst', () => {
+  const nach = (ms, w, wirf) => new Promise((ok, nein) => setTimeout(() => (wirf ? nein(new Error(w)) : ok(w)), ms))
+  it('der Motor hat es gleich: Josan liest nichts ; er hat nichts: Josan liest sofort', async () => {
+    const selbst = vi.fn(async () => 'selbst'); expect(await zuerstDa(Promise.resolve('motor'), selbst)).toBe('motor'); await vi.advanceTimersByTimeAsync(5000); expect(selbst).not.toHaveBeenCalled(); expect(await zuerstDa(Promise.resolve(null), selbst)).toBe('selbst'); expect(await zuerstDa(Promise.reject(new Error('x')), selbst)).toBe('selbst'); expect(selbst).toHaveBeenCalledTimes(2)
+  })
+  it('der Motor braucht länger: beide lesen, der erste gilt ; Josan wird nur einmal losgeschickt', async () => {
+    for (const [m, s, wer] of [[8000, 3000, 'selbst'], [2000, 3000, 'motor']]) { const selbst = vi.fn(() => nach(s, 'selbst')), p = zuerstDa(nach(m, 'motor'), selbst); await vi.advanceTimersByTimeAsync(VORSPRUNG_MS - 1); expect(selbst).not.toHaveBeenCalled(); await vi.advanceTimersByTimeAsync(9000); expect(await p).toBe(wer); expect(selbst).toHaveBeenCalledTimes(1) }
+  })
+  it('Josans Lesung fällt: der Motor rettet sie ; fallen beide, kommt der Fehler', async () => {
+    const a = zuerstDa(nach(4000, 'motor'), () => nach(100, 'Netz', true)); await vi.advanceTimersByTimeAsync(5000); expect(await a).toBe('motor')
+    const b = zuerstDa(nach(4000, null), () => nach(100, 'Netz', true)); b.catch(() => {}); await vi.advanceTimersByTimeAsync(5000); await expect(b).rejects.toThrow('Netz')
+  })
+})
+describe('die Vorbereitung lässt Josan zuerst lesen', () => {
+  it('sie wartet, bis seine Lesung fertig ist, auch wenn sie fällt ; höchstens die Frist', async () => {
+    expect(await josanAbwarten()).toBe(true); let nein; const p = josanLiestWaehrend(() => new Promise((_o, n) => { nein = n })); p.catch(() => {}); let da = null; josanAbwarten().then((x) => { da = x }); await vi.advanceTimersByTimeAsync(3000); expect(da).toBe(null); nein(new Error('x')); await vi.advanceTimersByTimeAsync(300); expect(da).toBe(true)
+    let ok; josanLiestWaehrend(() => new Promise((o) => { ok = o })); const q = josanAbwarten(1000); await vi.advanceTimersByTimeAsync(1100); expect(await q).toBe(false); ok()
   })
 })

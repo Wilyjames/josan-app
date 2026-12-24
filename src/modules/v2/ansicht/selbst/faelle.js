@@ -14,7 +14,7 @@ import { NIVEAU_TEXT } from "../../ausfuehrung/wirkung.js";
 import { NAME, AUSGESCHLOSSEN, STOPP_STUFE } from "../selbst.js";
 import { katalogStand } from "../../autonomie/katalog.js";
 import { selbstLibell } from "../libellen/modell.js";
-import { selbstGeldZeileAn, GELD_NAME, GELD_HINWEIS, GELD_NACH } from "./geldZeile1219.js"; import { nurAnsehen } from "../../../../lib/planspielRecht1223.js";   // AUDIT-SELBST D3 (fix:selbst_geld_zeile_1219 ; AUS : à l'octet)
+import { selbstGeldZeileAn, GELD_NAME, GELD_HINWEIS, GELD_NACH, geldAlleinAn, GELD_NICHT_ALLEIN } from "./geldZeile1219.js"; import { nurAnsehen } from "../../../../lib/planspielRecht1223.js";   // AUDIT-SELBST D3 (fix:selbst_geld_zeile_1219 ; AUS : à l'octet)
 
 /** L'ordre de la maquette (#selbst) et de la mission : les sept domaines, puis ce que la page lit en plus. */
 export const REIHE = Object.freeze(["planung", "terrain", "leistung", "ressourcen", "konformitaet", "kommunikation", "ablaeufe", "projekte", "zentral"]);
@@ -79,7 +79,7 @@ export function faelleZeilen(seite, faelle) {
     const z = f.je[b.bereich] || { losgeschickt: null, beantwortet: null, geschlossen: null, versuche: null, stimmig: true };
     return {
       bereich: b.bereich, name: nameVon(b.bereich), wirksam, eigene: Number.isInteger(b.stufe) ? b.stufe : null,
-      gestoppt: wirksam === STOPP_STUFE, modus, modusText: modus ? MODUS_TEXT[modus] : null,
+      gestoppt: wirksam === STOPP_STUFE, modus, modusText: modus ? (b.bereich === "geld" && modus === "allein" && !geldAlleinAn() ? GELD_NICHT_ALLEIN : MODUS_TEXT[modus]) : null,
       losgeschickt: z.losgeschickt, beantwortet: z.beantwortet, geschlossen: z.geschlossen, versuche: z.versuche, stimmig: z.stimmig,
       gemessen: z.losgeschickt != null,
       hinweis: HINWEIS[b.bereich] || (geld && b.bereich === "geld" ? GELD_HINWEIS : null),
