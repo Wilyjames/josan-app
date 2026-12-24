@@ -16,6 +16,7 @@ import LohnTeil from "../entscheidung/lohn/LohnTeil.jsx";
 import "./ablaeufe.css";
 import "./lohnMonat.css";
 
+const LohnAuszahlung = lazy(() => import("./LohnAuszahlung.jsx"));
 const LohnStunden = lazy(() => import("./LohnStunden.jsx")), StundenGesehen = lazy(() => import("./LohnStunden.jsx").then((m) => ({ default: m.StundenGesehen })));
 /** Où se décide, dans l'écran Lohn, ce qui a été refusé à cette étape. */
 const ORT = { abzuege: "abzuege", vorschuss: "abzuege", pruefung: "klaerung", freigabe: "monat" };
@@ -109,7 +110,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
           {s.stand === "offen" || s.stand === "haengt" ? <p className="abn-klein">{tt("Dran")}: {s.beiMir ? tt("du") : wer(s.dran)}</p> : null}
           <Personen s={s} />
           <Vorbereitet A={A} schritt={s.id} oeffnen={darfSehen("lohnauto") ? () => hin(s.geste && s.geste.view === "lohnauto" ? s.geste : { view: "lohnauto", lohnSeg: ORT[s.id] || "monat" }) : null} />
-          {s.geste && darfSehen(s.geste.view) ? <ZnKnopf haupt={s.id === erster} data-geste={`lohn-${s.id}`} data-schirm={s.geste.view} onClick={() => hin(s.geste)}>{tt(s.geste.text)}</ZnKnopf> : null}
+          {s.id === "auszahlung" ? (s.stand === "nicht_gelesen" ? null : <Suspense fallback={null}><LohnAuszahlung s={s} monat={k.monat} profil={profil} neu={z.neu} /></Suspense>) : s.geste && darfSehen(s.geste.view) ? <ZnKnopf haupt={s.id === erster} data-geste={`lohn-${s.id}`} data-schirm={s.geste.view} onClick={() => hin(s.geste)}>{tt(s.geste.text)}</ZnKnopf> : null}
         </div>
       </li>)}
     </ol>

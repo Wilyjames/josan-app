@@ -3,16 +3,15 @@
 //  Vu seulement par qui a déjà le droit de décompter (`abrechnungRolleFehler`) ; un mois clos : la Geschäftsführung, par le Nachtrag d'aujourd'hui.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { ABRECHNUNG_KATEGORIEN, abrechnungKategorieLabel, abrechnungRolleFehler, blickRolleFehler, nachtragRolleFehler } from "../../zeitbefund/abrechnung.js";
+import { ABRECHNUNG_KATEGORIEN, abrechnungKategorieLabel, blickRolleFehler, nachtragRolleFehler } from "../../zeitbefund/abrechnung.js";
 import { GRUPPEN, gruppenVon, hm, monateVon, summe } from "../../lohn/stunden1224/faelle.js";
-import { gruppeAbrechnen, gruppeGesehen, monatWort } from "../../lohn/stunden1224/setzen.js";
+import { gruppeAbrechnen, gruppeGesehen, lohnStundenDarf, monatWort } from "../../lohn/stunden1224/setzen.js";
 import { ZnKnopf } from "../kern/Karten.jsx";
 import "./lohnStunden.css";
 
 const VORN = 8, tagWort = (t) => String(t || "").split("-").reverse().join(".");
 const mz = (n) => `${n} ${tt(n === 1 ? "Schicht" : "Schichten")}`;
 const std = ({ mehr, weniger }) => [mehr ? `${hm(mehr)}` : "", weniger ? `${hm(-weniger)}` : ""].filter(Boolean).join(" / ") + ` ${tt("Std.")}`;
-export const lohnStundenDarf = (profil) => !abrechnungRolleFehler(profil);
 
 /** Les cas, calculés une fois par lecture du mois. @returns { faelle: [] | null (pas lus) | undefined (en cours) } */
 function useFaelle(lesen, am) {
@@ -40,8 +39,8 @@ export default function LohnStunden({ profil, lesen, am, neu, einzelnOeffnen = n
   const roh = useFaelle(lesen, am), alle = start || roh, [weg, setWeg] = useState(() => new Set()), [auf, setAuf] = useState(!!start), [monatW, setMonat] = useState(""), [art, setArt] = useState("baustelle"), [mehr, setMehr] = useState(false);
   const [wahl, setWahl] = useState(() => new Set()), [kat, setKat] = useState(""), [text, setText] = useState(""), [grund, setGrund] = useState(""), [stand, setStand] = useState(null), [meldung, setMeldung] = useState(null), imFlug = useRef(false), ort = useRef(null);
   const faelle = useMemo(() => (alle ? alle.filter((f) => !weg.has(f.id)) : null), [alle, weg]);
-  const monate = faelle ? monateVon(faelle) : [], monat = monate.includes(monatW) ? monatW : monate[0], hier = useMemo(() => (faelle || []).filter((f) => f.monat === monat), [faelle, monat]);
-  const gruppen = useMemo(() => gruppenVon(hier, art), [hier, art]), gewaehlt = hier.filter((f) => wahl.has(f.id) && !f.einzeln);
+  const monate = faelle ? monateVon(faelle) : [], monat = monate.includes(monatW) ? monatW : monate[0], hier = (faelle || []).filter((f) => f.monat === monat);
+  const gruppen = gruppenVon(hier, art), gewaehlt = hier.filter((f) => wahl.has(f.id) && !f.einzeln);
   // le formulaire disparaît avec les cas réglés : la réponse revient sous les yeux
   useEffect(() => { if (meldung && ort.current) ort.current.scrollIntoView({ block: "start" }); }, [meldung]);
   if (!lohnStundenDarf(profil)) return null;
