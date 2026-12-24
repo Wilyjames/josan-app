@@ -24,6 +24,7 @@
 //     3. une écriture REFUSÉE au KV doit l'être aussi au bucket (sonde directe) :
 //        les droits sont les mêmes des deux côtés ;
 //     4. lire par l'enveloppe dans le mode demandé : la valeur du KV ;
+//     4b. (storage) le stockage se tait : la valeur vient quand même, de la base ;
 //     5. effacer l'objet : NON pour tous (DELETE sans policy) — l'objet reste ;
 //     6. le retour : la même clé, enveloppe en `kv` : même valeur, ZÉRO appel Storage ;
 //     7. fin : la clé est remise à null par le chemin de l'application (set null),
@@ -77,9 +78,9 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
   const befund = (t) => { r.befunde.push(t); log(`  ✗ ${rolle} : ${t}`); };
   const ls = new Map();
   const lsApi = { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, v), removeItem: (k) => ls.delete(k) };
-  const huelle = (m, l = lsApi) => {
+  const huelle = (m, l = lsApi, eimer = welt.bucket) => {
     const s = { get: welt.speicher.get, getViele: welt.speicher.getViele, set: welt.speicher.set };
-    return anbinden(s, { bucket: () => welt.bucket, modus: () => m, stand: welt.stand, holen: welt.holen,
+    return anbinden(s, { bucket: () => eimer, modus: () => m, stand: welt.stand, holen: welt.holen,
       warn: () => {}, localStorage: l, onlineQuelle: null });
   };
   const s = huelle(modus);
@@ -156,6 +157,17 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
         r.fremdStatus = fremd.dateienStatus();
         if (!(r.fremdStatus.ausBucket >= 2) || r.fremdStatus.ausKv !== 0) befund(`zweites Gerät : nicht aus dem Bucket (ausBucket ${r.fremdStatus.ausBucket}, ausKv ${r.fremdStatus.ausKv})`);
       }
+    }
+    if (modus === "storage") {
+      // 4b. 24.12.2026 : le stockage se tait (la signature ne revient jamais) : un poste neuf lit quand même, à la base, bien avant les 30 s de l'app
+      const st = huelle(modus, { getItem: () => null, setItem: () => {}, removeItem: () => {} }, { createSignedUrls: () => new Promise(() => {}) });
+      const t = Date.now();
+      let uhr;
+      const x = await Promise.race([st.get(key, true).catch(() => null), new Promise((ok) => { uhr = setTimeout(() => ok("wartet"), 12_000); })]);
+      clearTimeout(uhr);
+      r.stumm = x === "wartet" ? "wartet" : x && x.value === letzter ? "aus der Basis" : "ABWEICHEND";
+      r.stummMs = Date.now() - t;
+      if (r.stumm !== "aus der Basis") befund(`Speicher stumm : ${r.stumm}`);
     }
   } else {
     const z = await s.get(key, true);
