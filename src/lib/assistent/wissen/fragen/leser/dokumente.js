@@ -98,7 +98,7 @@ export const DOKUMENTE = {
   "dok-f3": {
     titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
-      const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : vw ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }, thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
+      const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, seit = g === "tag" && /\bseit\b/i.test(txt(x.f.roh)) ? { von: x.f.zeit.tag, bis: x.heute, wort: `Seit ${datum(x.f.zeit.tag)}` } : null, z = seit || (g ? zeitraum(x.f) : vw ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }), thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
       const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
       if (vw) {
         const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;

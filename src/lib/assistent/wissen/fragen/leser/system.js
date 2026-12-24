@@ -61,18 +61,18 @@ export const SYSTEM = {
     leser(x) {
       const K = liste(x.q.sysKonten), ziel = { view: "stamm" };
       if (!K.some((p) => Object.prototype.hasOwnProperty.call(p, "last_sign_in_at"))) return { gemessen: false, recht: true, kopf: "Die letzte Anmeldung zeigt der Server nur der Administration.", zeilen: [], ziel };
-      const z = zeitraum(x.f, "tag"), l = K.filter((p) => p.last_sign_in_at && inZeit(tagVon(p.last_sign_in_at), z)).sort((a, b) => txt(b.last_sign_in_at).localeCompare(txt(a.last_sign_in_at)));
+      const wer = /^online\b/.test(x.f.text) ? "Wer die App gerade offen hat, sehe ich nicht. " : "", z = zeitraum(x.f, "tag"), l = K.filter((p) => p.last_sign_in_at && inZeit(tagVon(p.last_sign_in_at), z)).sort((a, b) => txt(b.last_sign_in_at).localeCompare(txt(a.last_sign_in_at)));
       const grenze = `Wer angemeldet geblieben ist und die App nur geöffnet hat, steht hier nicht.${z.bis < x.heute ? " Gespeichert ist nur die letzte Anmeldung, eine spätere ersetzt sie." : ""}`;
-      if (!l.length) return satz(`${z.wort}: Niemand hat sich neu angemeldet.`, [], { ziel, grenze });
-      return satz(`${z.wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} sich angemeldet.`, l.map((p) => ({ text: `${kontoName(x, p)} (${profilWort(p)}): ${zeitpunkt(p.last_sign_in_at)}`, ziel })), { ziel, grenze });
+      if (!l.length) return satz(`${wer}${z.wort}: Niemand hat sich neu angemeldet.`, [], { ziel, grenze });
+      return satz(`${wer}${z.wort}: ${zahlWort(l.length, "Person hat", "Personen haben")} sich angemeldet.`, l.map((p) => ({ text: `${kontoName(x, p)} (${profilWort(p)}): ${zeitpunkt(p.last_sign_in_at)}`, ziel })), { ziel, grenze });
     },
   },
   "sys-f5": {
     titel: "Doppelte und widersprüchliche Daten", quelle: "Diagnose (Wochenplan, Stammdaten, Konten)", braucht: ["plan", "stammdaten"], gern: ["sysKonten", "sysDivergenz"],
     leser(x) {
-      const K = x.q.sysKonten, M = divergenzFuerDiagnose(x.q.sysDivergenz), D = diagnose(diagnoseDaten({ weeks: x.weeks, rollen: rollenFuerDiagnose(K), divergenz: M })), z = [];
+      const nurAkten = /^akten\b/.test(x.f.text), K = x.q.sysKonten, M = divergenzFuerDiagnose(x.q.sysDivergenz), D = diagnose(diagnoseDaten({ weeks: x.weeks, rollen: rollenFuerDiagnose(K), divergenz: M })), z = [];
       const NUR = ["doppelte_schichten", "widerspruechliche_schichten", "rollen", "divergenz_offen"], PLAN = { view: "plan" }, STAMM = { view: "stamm" };
-      for (const b of D.probleme.filter((y) => NUR.includes(y.pruefung))) {
+      if (!nurAkten) for (const b of D.probleme.filter((y) => NUR.includes(y.pruefung))) {
         if (b.pruefung === "doppelte_schichten") for (const s of b.betroffen) z.push({ text: `Schicht doppelt eingetragen: ${schichtText(s)}`, ziel: PLAN });
         else if (b.pruefung === "widerspruechliche_schichten") for (const s of b.betroffen) z.push({ text: `Zur gleichen Zeit an zwei Orten: ${schichtText(s)}`, ziel: PLAN });
         else z.push({ text: b.pruefung === "rollen" ? `${zahlWort(b.betroffen.length, "Konto hat", "Konten haben")} keine gültige Rolle` : `Zwei Speicher der App stimmen${datum(M.seit) ? ` seit ${datum(M.seit)}` : ""} nicht überein, das ist noch nicht geklärt`, ziel: b.pruefung === "rollen" ? STAMM : DIAG });
