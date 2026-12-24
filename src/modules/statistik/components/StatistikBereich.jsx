@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
+import { FINANZEN_AUSGABE } from "../kostenQuellen1224.js"; import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
 import { useMemo, useState, useEffect, useRef } from "react"; import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL, datevOhneKontoText, datevOhneKontoSatz } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { controllingInfoAn } from "../wirtschaftLage.js"; import { vorschlagSatz } from "../zahlenLage.js"; import { InfoSatz } from "./InfoLage.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
@@ -1219,10 +1219,11 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   function datevStapel() {
       const fin2 = normFin(ctx.fin);
       const regRows = ((ctx.rechnreg && ctx.rechnreg.rows) || []).filter((r) => !isRegStorno(r.status) && inP(r.datum));
-      const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
-        .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
       // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
-      const positionen = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
+      const alle = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));
+      // 24.12.2026 : die Ausgaben aus Finanzen stehen jetzt in alleKosten ; hier einmal, unter ihrer Art (dem Konto der DATEV-Einstellungen), die monatlichen in jedem Monat
+      const ausgaben = alle.filter((k) => k.quelle === FINANZEN_AUSGABE).map((k) => ({ id: k.quelleId, kategorie: k.art, bezeichnung: k.bezeichnung.split(" · ").slice(1).join(" · "), betrag: k.betrag, datum: k.datum }));
+      const positionen = alle.filter((k) => k.quelle !== FINANZEN_AUSGABE);   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
       // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
       // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
       // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :

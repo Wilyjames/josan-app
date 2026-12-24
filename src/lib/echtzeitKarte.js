@@ -220,7 +220,7 @@ export const ECHTZEIT_KARTE = {
   "state:fahrgemeinschaft_regeln": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
   "state:fahrgemeinschaft_vorschlaege": [["durchfuehrung"],["fahrgemeinschaft"],["verwaltung"]],
   "state:fahrgemeinschaften": [["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["n3"],["verwaltung"],["zwilling-ma"]],
-  "state:finanzen": [["abschluss"],["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["kraftstoff"],["ln"],["notation"],["team-alle"],["team-gruppen-meine"]],
+  "state:finanzen": [["abschluss"],["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["dokumente"],["erloeszuordnung"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["kraftstoff"],["ln"],["lohnkosten"],["notation"],["statistik"],["team-alle"],["team-gruppen-meine"]],
   "state:fuelreq": [["abschluss"],["alle-profil"],["anschlaege"],["dateien"],["datencenter"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["kraftstoff"],["ln"],["lohn"],["nichtkonformitaeten"],["sonstige_antraege"],["tagesbericht"],["team-gruppen-meine"],["unterkunft"],["zwilling-ma"]],
   "state:fuelwk": [["abschluss"],["erloeszuordnung"],["statistik"]],
   "state:fuhrpark": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["n3"],["statistik"],["verwaltung"],["zwilling-ma"]],

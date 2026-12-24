@@ -29,10 +29,10 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
+import { kostenAusKaution } from "./kostenQuellen1224.js"; import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
 import { artikelStand } from "../material/logic.js"; import { artikelPreis, STANDARD_WORT } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
-import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
+import { groessteResteCt, KFZ_BUSSGELD } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js"; export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel"; export function leerstandEineRegelAn() { try { return leerSchalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; } }   // ST-14 : même clé que l'Übersicht (docs/schalter/leerstand-eine-regel.md)
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
@@ -398,7 +398,7 @@ export function kostenAusSchulungen(verwaltung = {}, { mitarbeiter = [] } = {}) 
 // ------------------------------------------------------------
 //  FUHRPARK — pannes, entretiens, contrôles techniques
 // ------------------------------------------------------------
-const EREIGNIS_LABEL = { panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV", sonstiges: "Ereignis" };
+const EREIGNIS_LABEL = { panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV", bussgeld: "Bußgeld", sonstiges: "Ereignis" };
 
 // VT10F-G4-002 (10.09.2026) — LE COÛT D'UNE PANNE COMPTAIT DEUX FOIS.
 //
@@ -426,7 +426,7 @@ export function kostenAusEreignissen(fuhrpark = {}) {
         // 06.11.2026 · LAUF 4, F1-4 — même famille que la même dépense posée
         // au ledger (`hooks.js#kostenAusFuhrpark`, art « reparatur ») : une
         // panne réparée n'est pas un impôt. Le TÜV reste avec Steuer/Versicherung.
-        ...(e.typ === "tuev" ? { kategorie: "steuern" } : { kategorie: "frei", kategorieFrei: "Kfz-Reparatur" }),
+        ...(e.typ === "tuev" ? { kategorie: "steuern" } : { kategorie: "frei", kategorieFrei: e.typ === "bussgeld" ? KFZ_BUSSGELD : "Kfz-Reparatur" }),   // 24.12. : ein Bußgeld ist keine Reparatur
         bezeichnung: `${EREIGNIS_LABEL[e.typ] || "Ereignis"}${kfz ? " " + kfz : ""}`
           + (clean(e.beschreibung) ? ` — ${clean(e.beschreibung)}` : ""),
         betrag: r2(zahl(e.kosten)),
@@ -813,7 +813,7 @@ export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
     ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
     ...kostenAusEreignissen(fuhrpark || {}),
     ...kostenAusUnterkunft(unterkunft || {}, { bisMonat, unterkunftZuordnungen, unterkunftVertraege,
-      unterkunftZahlungen }),
+      unterkunftZahlungen }), ...kostenAusKaution(unterkunftVertraege, (unterkunft && unterkunft.unterkuenfte) || []),   // 24.12. : was der Vermieter behält
   ];
 }
 
@@ -892,7 +892,15 @@ function postfachPositionen(fuelreq = {}, tankbelegZuordnung = {}) {
     if (!b || b.geloescht || !b.direkt || b.transaktionId || b.belegBetrag == null) continue;
     const ziele = zuordnungZieleFreigegeben((tankbelegZuordnung || {})[b.id]);
     const baustelle = ziele.length ? clean(ziele[0].baustelle) : "";
-    if (!baustelle || !(zahl(b.belegBetrag) > 0)) continue;
+    if (!(zahl(b.belegBetrag) > 0)) continue;
+    // 24.12.2026 (ordre du Chef) : sans Baustelle libérée, le Beleg n'existait nulle part. Il ne pèse sur aucun chantier, mais il est
+    // payé : il attend sa Zuordnung, visible (« nicht zugeordnet »), dans le total de l'entreprise. Même id une fois libéré.
+    if (!baustelle) {
+      out.push({ id: "kraftstoff:postfach:" + b.id, kategorie: "kraftstoff", bezeichnung: "Kraftstoff Postfach-Tankbeleg — Baustelle fehlt",
+        betrag: r2(b.belegBetrag), vorlaeufig: true, vorschuss: null, belegBetrag: r2(b.belegBetrag), belegDifferenz: null, datum: tag(b.von) || tag(b.createdAt),
+        baustelle: null, wirkung: "direkt", anr: null, quelle: "kraftstoff_postfach", quelleId: b.id, erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true });
+      continue;
+    }
     const namen = zielNamen(ziele);
     out.push(...aufZieleTeilen({
       id: "kraftstoff:postfach:" + b.id,
@@ -956,7 +964,7 @@ function aufZieleTeilen(p, namen = []) {
 //  und Nebenkosten im Monat des Beginns ; Menge × Preis je Stück) :
 //    · Kategorie « material », an der Baustelle des Mietvorgangs ;
 //    · OHNE die Kaution (hinterlegt, nicht ausgegeben) ;
-//    · OHNE stornierte / archivierte Mietvorgänge ;
+//    · OHNE stornierte Mietvorgänge (archivierte zählen seit 24.12.2026) ;
 //    · ein Monat ohne Kosten gibt keine Position (lieber nichts als 0,00 €).
 //  Die Summe der Monatspositionen eines Mietvorgangs ist sein « Kosten gesamt »
 //  im Schirm Material → Miete, am Cent (Bank lot-a-d2-mietmaterial-…).
@@ -983,12 +991,14 @@ export function kostenAusMietmaterial(material = {}, { heute = null } = {}) {
   const stichtag = mieteTag(heute) || (heute ? berlinTag(heute) : "") || mieteHeute();
   const out = [];
   for (const m of liste) {
-    if (!m || !m.id || istArchiviert(m)) continue;
+    // 24.12.2026 : nur « storniert » hat nie stattgefunden. Ein abgelegter (archivierter) Mietvorgang hat gekostet, bis zur Rückgabe oder bis zum Ablegen.
+    if (!m || !m.id || (istArchiviert(m) && m.archiv.art === "storniert")) continue;
     const beginn = mieteTag(m.beginn);
     if (!beginn) continue;
+    const abgelegt = istArchiviert(m) ? berlinTag(m.archiv.am) : "", bisTag = abgelegt && abgelegt < stichtag ? abgelegt : stichtag;
     const name = clean(m.bezeichnung) || "Mietmaterial";
-    for (const monat of mieteMonateVon(m, stichtag).sort()) {
-      const betrag = kostenImMonat(m, monat, stichtag);
+    for (const monat of mieteMonateVon(m, bisTag).sort()) {
+      const betrag = kostenImMonat(m, monat, bisTag);
       if (!(betrag > 0)) continue;
       out.push({
         id: `material:miete:${m.id}:${monat}`,
