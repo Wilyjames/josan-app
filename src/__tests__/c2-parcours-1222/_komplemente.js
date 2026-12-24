@@ -1024,6 +1024,11 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
+  Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\")); const ", ""]),
+  Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,anwesen,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
   // 24.12 (1cbf138d3e9) : fünf Tage auf einmal entfernt, eine Meldung
   Object.freeze([" import { entferntSammler } from \"../lib/entferntSammeln1224.js\";", ""]),
   Object.freeze(["const entferntMelden=useRef(null);if(!entferntMelden.current)entferntMelden.current=entferntSammler();", ""]),

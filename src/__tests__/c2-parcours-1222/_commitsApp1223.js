@@ -256,6 +256,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0c302055a1ad6dccec347563cb8abc65a7cf64ba",   // Gardes : les lignes neuves nommées une par une, le rappel du Nachweis en dernier
   "3c470aeafbc912932946cadca498e290ddc840dc",   // Lage, Plan, Bereitschaft : chaque chiffre dit ce qu'il compte et ce qui manque (points 10,
   "1cbf138d3e90651eda65d057c8d557158c98c6b1",   // Wochenplan : une ligne de cinq jours supprimée, un seul message ; véhicule : le changement
+  "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
+  "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
