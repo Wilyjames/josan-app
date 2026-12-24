@@ -1,0 +1,24 @@
+# zwilling:loest_alles_1224 — le Zwilling règle chaque problème d'un bouton (JUMEAU-1, 24.12.2026 ; ordre du Chef de 23:08)
+
+**Clé** : `read_from["zwilling:loest_alles_1224"] = "an"`. Lue par le client : `src/modules/planspiel1215/host/plan1222/hand/fenster.js` (l'oreille de la ville),
+`src/modules/planspielFassung/direkt/bauer/loesen.js` (les identifiants que la ville reçoit).
+
+**AUS** : l'app n'écoute aucun message de solution, la ville ne reçoit pas les identifiants et ne montre aucun bouton de plus.
+
+**Migration** : `20261224016000_zwilling_erinnern_1224` (Z1) : le rappel groupé, « wer und wann » pour tout le bureau, le retour. Sans elle, le même rappel part par
+la porte de toujours, une cloche par personne ; seul « wer und wann » manque.
+
+**Droits** : aucun nouveau. Le droit d'écriture du domaine est relu à l'appui ; qui ne l'a pas donne la tâche au service qui peut.
+
+## Ce que fait la clé AN
+
+1. Sous « Dran: … », un bouton plein dit tout son effet (« 6 Personen jetzt erinnern »), à côté les autres chemins ; chaque ligne a son petit bouton.
+2. Un appui suffit. L'app agit sur exactement les lignes montrées, par les portes des écrans. Une personne reçoit une seule cloche, qui nomme toutes ses choses.
+3. Au même endroit : ce qui est fait, les noms, « Rückgängig ». Ce qui n'est pas parti dit pourquoi.
+4. Le rappel d'un Tankbeleg d'ici ne monte pas la Mahnstufe (elle mène à la retenue sur salaire) ; l'écran Kraftstoff la monte toujours, un par un.
+
+Contrat pour ajouter une solution : l'entête de `src/lib/zwilling/loesen/vertrag.js`.
+
+## Empfehlung
+
+**Empfehlung: an** — l'ordre du Chef ; elle s'allume à la pose.

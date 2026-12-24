@@ -8,7 +8,7 @@ import { sprechenLesen, lesenMit, hinZeigen, gefahrMerken, weiterLesen, NOCHMAL 
 import { gefahrAntwort, ketteVon, tagWort, tunVon, mitErsatz } from '../antwort.js'
 import { stadtSprechenAn, STADT_SPRECHEN_SCHALTER } from '../schalter.js'
 import { frageLesen } from '../../josan/frage.js'
-import { antwortAus } from '../../josan/antwort.js'
+import { antwortAus, mitStadtZeile } from '../../josan/antwort.js'
 import { gefahrVon, gefahrZahl, summe, sonntagVon } from '../../josan/gefahr.js'
 import { zwillingFragt, zwillingAntwort } from '../../josan/kopf.js'
 import { zielRein, FALL_FRIST_MS } from '../../josan/post.js'
@@ -296,4 +296,23 @@ describe('« Was wäre, wenn X ausfällt? » puis « Mach das »', () => {
     expect(eins).toContain('verliert 1 schon offene Schicht noch eine Person.'); expect(zwei).toContain('verlieren 2 schon offene Schichten noch je eine Person.'); expect(eins + zwei).not.toMatch(/0 Std/); expect((await frag(0, [platz])).saetze[1].block).toBe('zwilling_schichten_schon'); expect((await frag(480, [platz])).saetze[1].block).toBe('zwilling_schichten')
     expect((await frag(480, [platz])).saetze[0].text).toContain('reißt das 8 Std. auf, in 1 Schicht.')
   })
+})
+
+describe('« Was wäre, wenn X ausfällt? » : une seule réponse, une fois (COORD, 24.12.)', () => {
+  const platz = { iso: '2026-12-25', zeit: '06:00-14:00', baustelle: 'Testdorf BÜ', funktion: '325 BÜP', ersetzt: 'Joris Fernbach', keiner: '', personen: [{ name: 'Kira Vorlage', gut: [], offen: [], tun: false }] }
+  const b = { D1: { ma: [{ n: 'Joris Fernbach' }], o: [], bs: [] }, kern: { f: [], jetzt: 0, heute: HEUTE } }, alt = () => ({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ausfall Joris Fernbach: 7,5 Std. fallen aus.', kopf: true }], gesten: [] })
+  const plan = () => ({ ctxFuer: () => ({}), data: { weeks: [{ tag: 'KW52', monday: '2026-12-21', blocks: [] }], stammdaten: { mitarbeiter: [{ id: 'm', name: 'Joris Fernbach' }] } } }), warte = (ms) => new Promise((r) => setTimeout(r, ms))
+  const spiel = async (stadtMs, summe, schnellMs = 40) => {
+    const gezeigt = [], E = await import('../../../assistent/handelnErsatz.js'), spy = vi.spyOn(E, 'ersatzLesen').mockResolvedValue({ gelesen: true, stellen: [platz] })
+    try { const f = await zwillingAntwort({ q: { art: 'wenn', wer: 'joris fernbach', roh: 'x' }, fall: null }, { drole: 'chefin' }, { alt, plan, schnellMs, zeig: (x) => gezeigt.push(x), sofort: async () => null, werk: { frage: async () => ({ gelesen: true, schichten: [{ bn: 'Testdorf BÜ', wann: 'Fr' }], summe, opt: [], ng: [] }) }, lesung: { holen: async () => { await warte(stadtMs); return b } } }); return { f, gezeigt } } finally { spy.mockRestore() }
+  }
+  const t = (f) => f.saetze.map((x) => x.text).filter(Boolean)
+  it('la ville répond vite : rien d’autre ne s’est montré avant', async () => { const { f, gezeigt } = await spiel(5, 1350, 1500); expect(gezeigt).toEqual([]); expect(t(f)[0]).toContain('reißt das 22,5 Std. auf') })
+  it('la ville tarde : la réponse rapide reste mot pour mot, la ville ajoute une ligne avec le même mot', async () => {
+    const { f, gezeigt } = await spiel(600, 1350); expect(gezeigt).toHaveLength(1); expect(t(f)[0]).toBe(t(gezeigt[0])[0]); expect(t(f)[0]).toContain('7,5 Std. fallen aus')
+    for (const x of t(gezeigt[0])) expect(t(f)).toContain(x); expect(t(f)).toContain('Im ganzen Team fallen damit 22,5 Std. aus: Fehlt einer, kann das Team nicht arbeiten.'); expect(t(f).join(' ')).not.toMatch(/reißt das/)
+    expect(new Set(t(f)).size).toBe(t(f).length); expect(f.vorschlaege[0].text).toBe('Ja, Ersatz für Joris Fernbach suchen'); expect(f.vorschlaege).toHaveLength(1); expect(f.gesten.some((g) => g.art === 'zwilling')).toBe(true)
+  })
+  it('déjà ouverte : aucune heure ne change, la ville dit seulement ce qui s’ajoute', async () => { const { f } = await spiel(600, 0); expect(t(f)[0]).toContain('7,5 Std. fallen aus'); expect(t(f)).toContain('Diese Schicht war im Team schon offen. Es fehlt dort dann eine Person mehr.'); expect(t(f).join(' ')).not.toMatch(/0 Std/ ) })
+  it('sans réponse rapide, ou sans réponse de la ville', () => { const s = { art: 'antwort', saetze: [], gesten: [] }; expect(mitStadtZeile(null, s)).toBe(s); expect(mitStadtZeile(s, null)).toBe(s) })
 })

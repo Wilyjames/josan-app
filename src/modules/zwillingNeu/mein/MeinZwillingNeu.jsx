@@ -63,10 +63,24 @@ function RuheVorn({ eintraege, oeffnen, meldung, gesagt = false }) {
     <ol className="zn-liste" data-anker="zn.ruhe-vorn">{mitAntwort("jetzt", eintraege, (e, i) => <ZnEintrag key={e.id} eintrag={mit(e)} erste={i === 0} oeffnen={(z, x) => oeffnen(z, x, wo("jetzt", e.id, i))} />, meldung)}</ol></>;
 }
 
-function Getan({ getan, laeuft, meldung, onRueck }) {
-  const zeilen = (name, l) => mitAntwort(name, l, (g, i) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${g.um} ${tt("Uhr")}${g.geklaert ? ` · ${tt("von Hand als erledigt bestätigt")}` : ""}${g.entscheidet ? ` · ${tt(g.entscheidet)}` : ""}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag, wo(name, g.id, i))}>{tt("Rückgängig")}</ZnKnopf> : null} />, meldung);
+/** JUMEAU-2 (24.12.2026) : « Heute getan » disait le geste et l'heure, pas sur quoi : on ne savait pas ce que « Rückgängig » reprend. Lu quand la case s'ouvre. */
+function useWorauf(getan, nennen) {
+  const [w, setW] = useState({}), feld = useRef(null), ids = [...getan.zeilen, ...L(getan.andere)].map((g) => g.id).join("|"), stand = useRef(getan);
+  useEffect(() => { stand.current = getan; });
+  useEffect(() => {
+    if (!nennen || !ids) return undefined; let da = true; const zu = feld.current && feld.current.closest("details.zn-zu");
+    const lesen = () => { if (zu && !zu.open) return; if (zu) zu.removeEventListener("toggle", lesen); Promise.resolve(nennen([...stand.current.zeilen, ...L(stand.current.andere)].map((g) => g.auftrag))).then((x) => { if (da && x) setW(x); }, () => {}); };
+    if (zu) zu.addEventListener("toggle", lesen); lesen();
+    return () => { da = false; if (zu) zu.removeEventListener("toggle", lesen); };
+  }, [ids, nennen]);
+  return [w, feld];
+}
+function Getan({ getan, laeuft, meldung, onRueck, nennen }) {
+  const [worauf, feld] = useWorauf(getan, nennen);
+  const zeilen = (name, l) => mitAntwort(name, l, (g, i) => <Reihe key={g.id} data-getan={g.id} was={tt(g.was)} unter={`${worauf[g.id] ? `${worauf[g.id]} · ` : ""}${g.um} ${tt("Uhr")}${g.geklaert ? ` · ${tt("von Hand als erledigt bestätigt")}` : ""}${g.entscheidet ? ` · ${tt(g.entscheidet)}` : ""}`} knopf={g.rueck ? <ZnKnopf disabled={laeuft} data-geste="zn-rueck" onClick={() => onRueck(g.auftrag, wo(name, g.id, i))}>{tt("Rückgängig")}</ZnKnopf> : null} />, meldung);
   const andere = L(getan.andere);
   return <>
+    <span ref={feld} hidden />
     {getan.zeilen.length || hier(meldung, "getan") ? <ul className="zn-reihen">{zeilen("getan", getan.zeilen)}</ul> : null}
     {getan.zeilen.length ? null : <Hinweis>{tt(getan.luecke ? "Heute nichts gefunden, soweit gelesen." : andere.length || getan.mehr ? "Für dich heute noch nichts." : "Heute hat der Zwilling noch nichts selbst erledigt.")}</Hinweis>}
     {andere.length ? <details className="zn-mehr" data-anker="zn.getan.andere"><summary>{tt("Heute für andere im Büro erledigt")}: {zahl(andere.length, "Schritt", "Schritte")}</summary><ul className="zn-reihen">{zeilen("getan-andere", andere)}</ul></details> : hier(meldung, "getan-andere") ? <Antwort meldung={meldung} /> : null}
@@ -94,7 +108,7 @@ function Alle({ lage, karten, stufe, oeffnen, meldung, zu }) {
 /** Le Lohn a son propre compte, à part : le mois contrôlé dans cette session, sinon « noch nicht geprüft ». Un nombre, jamais un nom ni un montant. */
 const LohnReihe = ({ lohn, hin }) => <ul className="zn-reihen"><Reihe data-lohn={lohn.punkte ?? "ungeprueft"} was={tt(lohn.was)} unter={tt(lohn.unter)} knopf={lohn.ziel ? <ZnKnopf onClick={() => hin(lohn.ziel)}>{tt(lohn.geste)}</ZnKnopf> : null} /></ul>;
 
-export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null, lohnMonat = null /* { z, profil, Karte, Blatt } : le mois de paie, chez qui il est au travail */, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
+export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, nennen = null, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null, heute = null, lohn = null, lohnMonat = null /* { z, profil, Karte, Blatt } : le mois de paie, chez qui il est au travail */, vorne = null /* QM : ses cas à la place de « Was jetzt bei dir liegt » */ }) {
   const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle)), [stufe, setStufe] = useState((kam && kam.stufe) || null);
   // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
   const merke = (x) => merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle, stufe }), hin = (z, x, ort) => { merke(x); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
@@ -136,7 +150,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
   const getanZu = (
       <Zu data-anker="zn.getan" bild="check" titel={tt(ruhe ? "Heute getan" : "Was der Zwilling heute getan hat")} zahl={getan === undefined ? "" : getan === null ? tt(NICHT) : getan.zeilen.length ? zahl(getan.zeilen.length, "Schritt", "Schritte") : tt("noch nichts")}>
         <Hinweis>{neben}</Hinweis>
-        {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} />}
+        {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} nennen={nennen} />}
         {getan ? null : ["getan", "getan-andere"].some((x) => hier(meldung, x)) ? <Antwort meldung={meldung} /> : null}
       </Zu>
   );
@@ -182,7 +196,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
           : <Hinweis data-anker="zn.nichts">{tt(laedt.length > 0 ? "Bisher liegt nichts bei dir. Weitere Fälle werden noch gelesen …" : nicht.length ? "Nichts offen, soweit gelesen." : unklar && unklar.zeilen.length ? "Sonst liegt gerade nichts bei dir." : "Gerade liegt nichts bei dir.")}</Hinweis>}
         {!offen && laedt.length > 0 && zeig.length > 0 && zeig.length < (ruhe ? VORN_RUHE : VORN) ? <ul className="zn-liste" aria-hidden="true" data-anker="zn.platz">{Array.from({ length: (ruhe ? VORN_RUHE : VORN) - zeig.length }, (_, i) => <li key={i} className="zn-zeile zn-platz" />)}</ul> : null}
         {eilig.length && !ruhe && !eiligVorn && !offen ? <div data-andere={eilig.length}><p className="zn-zwischen">{tt("Eilig bei anderen")}</p>{eiligListe}</div> : null}
-        {!offen && !wartet && karten.length > zeig.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")}{ganz ? ` (${karten.length})` : ""}</ZnKnopf> : null}
+        {!offen && !wartet && karten.length > zeig.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")}{ganz && !(satzDa && bestand && bestand.offen !== karten.length) ? ` (${karten.length})` : ""}</ZnKnopf> : null}
         </div>
         {!alle && !wartet && liste ? <ZnNeue neue={liste.neue} zeigen={liste.neueZeigen} /> : null}
       </div>}
@@ -200,12 +214,12 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
 }
 
 /** La carte dans la Lage : ce que le Zwilling a fait aujourd'hui, le nombre d'ordres qui attendent, et la porte de la page. */
-export function MeinZwillingKarte({ vorschlaege, getan, weil = null, jeProfil = false, leitung = false, laeuft = false, meldung = null, onRueck, onSeite }) {
+export function MeinZwillingKarte({ vorschlaege, getan, weil = null, jeProfil = false, leitung = false, laeuft = false, meldung = null, onRueck, nennen = null, onSeite }) {
   const mein = vorschlaege ? vorschlaege.gruppen.filter((g) => g.meins) : [], n = (st) => mein.filter((g) => st.includes(g.status)).reduce((x, g) => x + g.anzahl, 0), ja = n(["wartet_ja"]), rest = n(["vorschlag"]), ab = vorschlaege && vorschlaege.mindestens ? `${tt("mindestens")} ` : "";
   return (
     <Zn data-schirm="mein-karte" data-anker="mein-zwilling-karte">
       <ZnAbschnitt data-anker="zn.getan" titel={tt("Was der Zwilling heute getan hat")} neben={tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro")}>
-        {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} />}
+        {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} nennen={nennen} />}
         {getan ? null : hier(meldung, "getan") ? <Antwort meldung={meldung} /> : null}
         {vorschlaege === null && getan !== null ? <Fehlt weil={weil && weil.auftraege} /> : null}
         {ja || rest ? <Hinweis data-anker="zn.karte.offen">{[ja ? `${ab}${ja} ${tt(ja === 1 ? "Auftrag wartet auf ein Ja" : "Aufträge warten auf ein Ja")}` : "", rest ? `${ab}${rest} ${tt(rest === 1 ? "Vorschlag ist noch offen" : "Vorschläge sind noch offen")}` : ""].filter(Boolean).join(" · ")}</Hinweis> : null}

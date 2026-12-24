@@ -29,7 +29,7 @@ const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30r
 .zes h4{margin:0;padding:10px 0 2px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700}
 .zes-klaeren{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-body);overflow-wrap:anywhere}
 .zes-tun{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:40px;margin:0;justify-content:center;white-space:nowrap}
+.zes-tun button{flex:1 1 auto;min-width:max-content;min-height:36px;margin:0;padding:0 14px;border-radius:8px;font-size:.875rem;justify-content:center;white-space:nowrap}
 .zes-an{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--linie-weich);font-size:.875rem;line-height:1.5;color:var(--tinte);overflow-wrap:anywhere}
 body:has(.zes) .toasts{bottom:calc(var(--zes-hoch,0px) + 36px)}
 .zes-fehler{margin:8px 0 0;font-size:var(--fs-sm);color:var(--tx-muted)}

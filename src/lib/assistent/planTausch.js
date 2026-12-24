@@ -10,7 +10,7 @@ import { clean } from "../format.js"; import { monatSatz } from "../monatUngeles
 import { isoDay, dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { niemandVorOrt } from "../woche.js";
-import { zellenEntscheidung, maSuchen, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
+import { leereZeile, zellenEntscheidung, maSuchen, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
 import { planBestaetigungFuer } from "../../modules/assistent/planBestaetigt.js";
 import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";
 import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";
@@ -91,7 +91,7 @@ export const wirf = (refus) => { const e = new Error(refus.text); e.code = refus
 /** Écrit les deux cellules d'un geste, si toutes deux sont encore ce que `pruefen(cell, seite)` attend ; sinon rien. */
 export async function beideSchreiben(h, r, pruefen, setzen, zurueck) {
   const best = planBestaetigungFuer(h); const seit = best ? best.marke() : 0; const zeuge = updaterZeuge(); let gesetzt = false;
-  const beide = (tun) => (w) => { zeuge.lief(); const c = r.seiten.map((s) => zelleVon(w, s, r.tag)); if (!tun.wenn(c)) return; c.forEach((z, i) => tun.los(z, r.seiten[i])); gesetzt = true; };
+  const beide = (tun) => (w) => { zeuge.lief(); const neu = []; const c = r.seiten.map((s) => { const k = s.neueZeile && (w.blocks || [])[s.bi]; if (!k || (k.pers || []).length !== s.pi) return zelleVon(w, s, r.tag); const z = leereZeile(); neu.push(() => { k.pers = [...(k.pers || []), z]; }); return z.perDay[r.tag]; }); if (!tun.wenn(c)) return; neu.forEach((f) => f()); c.forEach((z, i) => tun.los(z, r.seiten[i])); gesetzt = true; };
   h.updateWeek(r.wi, beide({ wenn: (c) => c.every((z, i) => z && pruefen(z, r.seiten[i])), los: setzen }));
   if (!gesetzt && zeuge.an && !(await zeuge.warten())) wirf(PLAN_UPDATER_REFUS);
   if (!gesetzt) wirf(TAUSCH_REFUS.geaendert);
