@@ -11,9 +11,12 @@ bash "$W/muster.sh" "$W/bus" "$W/bau" > "$W/bau.txt"; cp "$R/$B/planspiel-direkt
 cat > "$W/eine.sh" <<'X'
 #!/bin/bash
 W=$1 n=$2 g=$3 o=$1/log/$2-$3.log; cd "$W/bau/seite"; export PS_NUR=$g PS_BILDER=$W/bilder
+# diese Proben brauchen eine Lesung mit nächster Woche. Alles erfunden ; neu holen: BANK_WELT=naechste node scripts/planspiel-direkt-1223/daten-holen.mjs (App), dann je Block gepackt
+case $n in test-54*|test-55-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;; *)
 if [ $n = direkt ]; then timeout 600 node pruefen-direkt.mjs ../oeffentlich/planspiel-fassung ../muster > "$o" 2>&1; r=$?
 else timeout 400 node abnahme/$n.mjs muster.html > "$o" 2>&1; r=$?
-  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE' "$o"; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi
+  # was die direkte Seite braucht, läuft an der direkten Seite: Die Probe sagt es selbst, oder sie prüft dort mehr (direktDa)
+  if grep -qE 'PS_DIREKT|ERR_INVALID_ARG_TYPE|direkten Seite' "$o" || grep -q 'process.env.PS_DIREKT ||' abnahme/$n.mjs; then PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?; fi; fi;; esac
 z=$(grep -oE '[0-9]+/[0-9]+ (in Ordnung|erfüllt)' "$o" | tail -1); [ $r = 124 ] && z="$z ZEIT ABGELAUFEN"; echo "$n@$g ${z:-ohne Zahl, Ausgang $r}"
 X
 chmod +x "$W/eine.sh"; cd "$W/bau/seite"; python3 direkt-bauen.py "$W/bau/oeffentlich/planspiel-fassung" >> "$W/bau.txt"
