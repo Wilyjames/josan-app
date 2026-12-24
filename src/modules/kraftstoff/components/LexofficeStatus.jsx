@@ -9,7 +9,7 @@
 //  Ces valeurs ne nourrissent QUE le payload Lexoffice. Le serveur juge droit et valeurs (42501 / 22023 / 55000).
 // ============================================================
 import { Fragment, useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, freigabeText, lexofficeFreigeben,
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
@@ -149,7 +149,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (toast) toast("✓ " + tt(doch ? "Wird doch an Lexoffice gesendet" : z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
     } catch (e) {
       if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
-      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: String((e && e.message) || "") });   // 24.12 : écrit dans la feuille
+      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: fehlerKlartext(e) });   // 24.12 : écrit dans la feuille
     } finally { setBusy(false); }
   };
   // M3 08.12 schon-da : « Als erledigt markieren » — rien ne part, la ligne passe au vert

@@ -165,7 +165,8 @@ const PAARE = {
     ["strengGesperrt, STRENG_OHNE_GRUND, STRENG_NICHT_MOEGLICH }", "strengGesperrt }"],
     ["setBusy(true); if (vs) setAblehnung(null);   // 24.12 : le refus écrit dans la feuille tient jusqu'à cet essai-ci", "setBusy(true);"],
     [', grund: p.grund || (p.text === STRENG_NICHT_MOEGLICH ? STRENG_OHNE_GRUND : "") });', " });"],
-    ['      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: String((e && e.message) || "") });   // 24.12 : écrit dans la feuille\n', ""],
+    ['      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: fehlerKlartext(e) });   // 24.12 : écrit dans la feuille\n', ""],
+    [' import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";', ""],   // S1 24.12 : la raison du refus en clair
     [" abgelehnt={ablehnung && (ablehnung.teil || null) === (zeilen[blatt.i].teil_id || null) ? ablehnung : null}", ""],
     // 24.12 (le Chef : rogner jusqu'à l'envoi) : le bouton du rognage dans le formulaire et la feuille d'envoi, retiré d'abord.
     ['import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx";', 'import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";'],
