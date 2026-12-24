@@ -20,6 +20,7 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 | Lage › Regelkreis, Ziele, Hebel, Ablauf-Kontrolle, Vorausblick, Ketten | tout de suite visibles | un clic de plus dans « Mehr zur Lage » : « Alle Zahlen und Ansichten », et ce clic n'est pas dans l'ordre du Chef | LageNeu.jsx | S5 |
 | Lage › « Was bei dir liegt » : Signale (11), Vertretung, « Abläufe zeigen » | visible | introuvable, même tout ouvert | à chercher | S5 |
 | Lage › « Fristen, die eine Kette brauchen » : « als Kette vorbereiten » | visible | pas vu, même « Alle Zahlen und Ansichten » ouvert | à chercher | S5 |
+| Baustellen-Postfach › « Akte » › « Verbunden » | ouvert | derrière un bouton | `josan:zwilling_eins_1223` (134517c654f) | **bd005399450** : ouvert d'emblée, avec le nouveau contenu, dont chaque ligne s'ouvre |
 | Mein digitaler Zwilling | page longue | nouvelle page | demandé par le Chef | Z0 |
 | Disposition | liste des Konflikte et Offene Posten par jour | partie | à chercher | A1 |
 | Planung, Material | envoi « An das Team des Tages » | **là** (Z4, 24.12.) : même place, même taille, avant, aujourd'hui et sur b57acb64781 ; envoyé au banc à 390 et 1440, trois messages et trois cloches | au téléphone le champ dit « An das Team (3 MA) … », les noms au toucher long, comme le 22.12. | rien à faire |
