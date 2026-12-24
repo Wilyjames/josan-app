@@ -1,10 +1,12 @@
 // 24.12.2026 · S2 — fällt eine Lesung, sagt die Unterkunft « – » und « nicht gelesen », nie « 0 », nie « kündigen? », und der Wächter tut nichts.
 import { afterEach, describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from "../../../lib/leseFehler.js";
 import { ukFehltAus, useUkFehlt, useNurGelesen } from "../ungelesen.js";
+import { UK_QUELLEN } from "../ungelesenQuellen.js";
 import { UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY } from "../repository.js";
 import UnterkunftUebersicht from "../components/UnterkunftUebersicht.jsx";
 import UnterkunftZuordnungen from "../components/UnterkunftZuordnungen.jsx";
@@ -70,10 +72,15 @@ describe("Baustellen und Buchhaltung", () => {
 describe("Der Wächter", () => {
   const Probe = ({ k }) => { const q = useNurGelesen({ isSuccess: true, data: [] }, k); return h("i", null, String(q.isSuccess)); };
   it("eine gefallene Abfrage gilt als nicht gelesen, auch mit Erfolg und leerer Liste", () => {
-    expect(renderToStaticMarkup(h(Probe, { k: UNTERKUNFT_KEY }))).toBe("<i>true</i>");
+    expect(renderToStaticMarkup(h(Probe, { k: "haus" }))).toBe("<i>true</i>");
     leseFehlerMelden(UNTERKUNFT_KEY, PANNE);
-    expect(renderToStaticMarkup(h(Probe, { k: UNTERKUNFT_KEY }))).toBe("<i>false</i>");
-    expect(renderToStaticMarkup(h(Probe, { k: UNTERKUNFT_VERTRAG_KEY }))).toBe("<i>true</i>");
+    expect(renderToStaticMarkup(h(Probe, { k: "haus" }))).toBe("<i>false</i>");
+    expect(renderToStaticMarkup(h(Probe, { k: "vertrag" }))).toBe("<i>true</i>");
+  });
+  it("jede Abfrage des Wächters nennt eine Quelle, die es gibt", () => {
+    const t = fs.readFileSync("src/modules/unterkunft/components/UnterkunftWaechter.jsx", "utf8"), worte = [...t.matchAll(/\), "(\w+)"\);/g)].map((m) => m[1]);
+    expect(worte.length).toBe(t.split("useNurGelesen(useQuery(").length - 1); expect(worte.length).toBeGreaterThan(8);
+    for (const w of worte) expect([w, typeof UK_QUELLEN[w]]).toEqual([w, "string"]);
   });
 });
 

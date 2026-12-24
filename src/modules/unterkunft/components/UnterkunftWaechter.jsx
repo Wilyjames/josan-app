@@ -43,12 +43,12 @@ import {
   unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftVertragRepository, unterkunftRegelnRepository,
-  UNTERKUNFT_QK, UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_REGELN_KEY, UNTERKUNFT_ENTSCHEIDUNG_KEY, UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY,
+  UNTERKUNFT_QK,
 } from "../repository.js";
 import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js";   // UK-08
-import { kraftstoffRepository, FUELREQ_KEY } from "../../kraftstoff/repository.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository, FAHRGN_KEY, FAHRG_VORSCHLAG_KEY } from "../../fahrgemeinschaft/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";   // N4 (13.12) : sGet ne jette pas — une lecture tombée se lit au Lesefehler-Stand
-import { distanzRepository, DISTANZ_QK, DISTANZ_KEY } from "../../einsatzsteuerung/repository.js";
+import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 //  30.10.2026 · QCM Q-143 (W1K.2) : die drei Glocken dieses Wächters sind
@@ -57,7 +57,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 import { pruefungLauf, fgGelesen, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
-import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK, UK_EL_MARKE_KEY } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
+import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js"; import { useNurGelesen } from "../ungelesen.js";   // S2 24.12 : nicht gelesen ist nicht leer
@@ -81,28 +81,28 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   // aucune requête quand l'écran est ouvert en même temps, et le veilleur ne
   // fabrique pas une seconde lecture du même magasin.
   const qU = useNurGelesen(useQuery({ queryKey: UNTERKUNFT_QK,
-    queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv }), UNTERKUNFT_KEY);
+    queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv }), "haus");
   const qZ = useNurGelesen(useQuery({ queryKey: ["unterkunft", "zuordnungen"],
-    queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv }), UNTERKUNFT_ZUORDNUNG_KEY);
+    queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv }), "zuordnung");
   const qK = useNurGelesen(useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus, enabled: !!aktiv,   // UK-08 : la même lecture que l'écran
-    queryFn: () => unterkunftEntscheidungRepository.beides() }), UNTERKUNFT_ENTSCHEIDUNG_KEY);
+    queryFn: () => unterkunftEntscheidungRepository.beides() }), "entscheidung");
   const qR = useNurGelesen(useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
-    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv }), UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY);
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv }), "entscheidungRegeln");
   const qLt = useNurGelesen(useQuery({ queryKey: ["kraftstoff", "leitstand"],
-    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv }), FUELREQ_KEY);
+    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv }), "kraftstoff");
   const qFg = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
     queryFn: () => fahrgemeinschaftenRepository.liste(), enabled: !!aktiv });
   const qFgV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
   const qD = useNurGelesen(useQuery({ queryKey: DISTANZ_QK,
-    queryFn: () => distanzRepository.lesen(), enabled: !!aktiv }), DISTANZ_KEY);
+    queryFn: () => distanzRepository.lesen(), enabled: !!aktiv }), "distanz");
   const verbrauch = useVerbrauchEinstellungen({ enabled: !!aktiv });   // W1-k : éteint, il ne lit rien
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
   const qVt = useNurGelesen(useQuery({ queryKey: ["unterkunft", "vertraege"],
-    queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv }), UNTERKUNFT_VERTRAG_KEY);
+    queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv }), "vertrag");
   const qRg = useNurGelesen(useQuery({ queryKey: ["unterkunft", "regeln"],
-    queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv }), UNTERKUNFT_REGELN_KEY);
+    queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv }), "regeln");
 
   const qc = useQueryClient();
   const getan = useRef(new Set());
@@ -278,7 +278,7 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
   const qEnt = useNurGelesen(useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, enabled: !!aktiv,   // UK-08 : même clé, même lecture
-    queryFn: () => unterkunftEntscheidungRepository.beides() }), UNTERKUNFT_ENTSCHEIDUNG_KEY);
+    queryFn: () => unterkunftEntscheidungRepository.beides() }), "entscheidung");
   useEffect(() => {
     if (!aktiv) return;
     if (!qEnt.isSuccess || !Array.isArray(qEnt.data) || !gelesen.stamm) return;
@@ -308,7 +308,7 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
   // ============================================================
   const kreis = planKreisAn();
   const qEm = useNurGelesen(useQuery({ queryKey: UK_EL_MARKE_QK, enabled: !!aktiv && kreis,
-    queryFn: () => unterkunftElMarkeRepository.liste() }), UK_EL_MARKE_KEY);
+    queryFn: () => unterkunftElMarkeRepository.liste() }), "elMarke");
   const folgeVersucht = useRef(new Set());
   useEffect(() => {
     if (!aktiv || !kreis) return;

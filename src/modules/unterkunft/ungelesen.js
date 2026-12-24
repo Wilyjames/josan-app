@@ -4,9 +4,9 @@
 import { useSyncExternalStore } from "react";
 import { aufLeseFehler, leseFehlerOhneKopie } from "../../lib/leseFehler.js";
 import { useLeseFehler } from "../../lib/leseFehlerHook.js";
-import { UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY } from "./repository.js";
+import { UK_QUELLEN as QUELLEN } from "./ungelesenQuellen.js";
 
-const TEILE = { haus: UNTERKUNFT_KEY, zuordnung: UNTERKUNFT_ZUORDNUNG_KEY, vertrag: UNTERKUNFT_VERTRAG_KEY, zahlung: UNTERKUNFT_ZAHLUNG_KEY };
+const TEILE = { haus: QUELLEN.haus, zuordnung: QUELLEN.zuordnung, vertrag: QUELLEN.vertrag, zahlung: QUELLEN.zahlung };
 const WORT = { haus: "Unterkünfte", zuordnung: "Zuordnungen", vertrag: "Verträge", zahlung: "Zahlungen" };
 const stand = () => Object.keys(TEILE).filter((k) => leseFehlerOhneKopie([TEILE[k]])).join(",");
 
@@ -21,4 +21,4 @@ export function useUkFehlt() { return ukFehltAus(useSyncExternalStore(aufLeseFeh
 
 const NICHTS = Object.freeze({ isSuccess: false, data: undefined });
 /** Für den Wächter : eine Abfrage, deren Schlüssel gefallen ist, gilt als nicht gelesen. Dann geht keine Glocke raus und keine weg. */
-export function useNurGelesen(abfrage, schluessel) { return useLeseFehler(schluessel) ? NICHTS : abfrage; }
+export function useNurGelesen(abfrage, quelle) { return useLeseFehler(QUELLEN[quelle]) ? NICHTS : abfrage; }
