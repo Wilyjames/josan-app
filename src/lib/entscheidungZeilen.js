@@ -80,5 +80,8 @@ export function zeilenVon(liste, minuten = null) {
 
 /** Les lignes d'un Kompass lu, avec les heures de sa file ; pas lu : null, jamais une liste vide. */
 export const kompassZeilen = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? zeilenVon(k.aufgaben, k.lohnMinuten || null) : null);
-/** Le nombre que tous les écrans disent : des lignes, pas des cas. Pas lu : null. */
+/** Les cas derrière des lignes, comptés comme la pastille du menu (Wortlaut 294, zaehlerFuerMenue) : une source qui ne rend qu'un nombre (`anzahl: 7`) fait sept cas. */
+export const faelleZahl = (faelle) => (Array.isArray(faelle) ? faelle : []).reduce((n, f) => (!f || f.nichtGemessen ? n : n + (Number.isFinite(f.anzahl) && f.anzahl > 0 ? f.anzahl : 1)), 0);
+export const kompassFaelle = (k) => (k && k.gelesen === true && Array.isArray(k.aufgaben) ? faelleZahl(k.aufgaben) : null);
+/** Les lignes du Kompass. Jamais seules à l'écran : « 5 Zeilen · 298 Fälle » (zeilenWorte.js) ; une pastille, elle, dit les cas. Pas lu : null. */
 export const kompassZahl = (k) => { const z = kompassZeilen(k); return z ? z.length : null; };
