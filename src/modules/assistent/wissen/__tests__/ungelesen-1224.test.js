@@ -9,7 +9,7 @@ const jetzt = new Date("2026-12-24T11:00:00Z"), KEYS = ["state:antraege", "state
 const woche = { tag: "21.12-27.12.26", monday: new Date(2026, 11, 21), blocks: [] };
 const antrag = { id: "a1", typ: "urlaub", name: "Alba Testmann", von: "2026-12-29", bis: "2026-12-30", status: "beantragt", createdAt: "2026-12-20T08:00:00Z" };
 const frage = (text, { weeks = [woche], antraege = [antrag], sonstige = [], file = [] } = {}) => {
-  const w = { jetzt, data: { weeks, stammdaten: { mitarbeiter: [{ id: "m1", name: "Alba Testmann" }], kunden: [] } }, antraege, file, fragen: { sonstige: { wert: sonstige, stand: jetzt.toISOString() }, bestStand: { wert: { conf: {}, conf2: {} }, stand: jetzt.toISOString() } } };
+  const w = { jetzt, data: { weeks, stammdaten: { mitarbeiter: [{ id: "m1", name: "Alba Testmann" }], kunden: [] } }, antraege, file, fragen: { gfWartet: { wert: null, stand: jetzt.toISOString() }, sonstige: { wert: sonstige, stand: jetzt.toISOString() }, bestStand: { wert: { conf: {}, conf2: {} }, stand: jetzt.toISOString() } } };
   const e = fragenStellen(text, { drole: "chefin" }, { ...w, ungelesen: fragenUngelesen(w) }); return e.antwort;
 };
 afterEach(() => { KEYS.forEach(leseFehlerFrei); _planUngelesenVergessen(); });

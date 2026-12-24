@@ -87,7 +87,7 @@
    ]
   },
   "src/modules/abschluss/logic.js": {
-   "lignes": 641,
+   "lignes": 645,
    "tranches": [
     [
      1,
@@ -102,11 +102,16 @@
     [
      323,
      622,
-     "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat."
+     "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      623,
-     641,
+     626,
+     "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     627,
+     645,
      "Suite de schnappschuss (abzuege/auszahlung null si inconnus, jeMitarbeiter, rentabilitaet, offenBeimSchliessen), r2 arrondi symétrique, bereitsAusgezahltAus, abweichungZumSchnappschuss (écart brut et versé, auffaellig ≥ 1 €), abschlussVermerk + VERMERK_SPALTEN/vermerkFelder pour les exports, geschlosseneMonate, abschlussFehler, stundenText, monatLaeuftNoch/abschliessbarAb, KONSTAT_PFLICHT_SCHALTER. Pur ; l.544 n'est qu'un commentaire citant fuerMonat."
     ]
    ]
@@ -1684,7 +1689,7 @@
    "ereignis": {
     "art": "frist",
     "quoi": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-    "ou": "src/modules/abschluss/logic.js:623"
+    "ou": "src/modules/abschluss/logic.js:627"
    },
    "erkennung": {
     "heute": null,
@@ -2846,7 +2851,7 @@
   },
   {
    "appels": [
-    "src/modules/abschluss/logic.js:546"
+    "src/modules/abschluss/logic.js:550"
    ],
    "raison": "commentaire citant fuerMonat, aucun appel"
   },

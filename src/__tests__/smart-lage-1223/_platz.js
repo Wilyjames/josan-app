@@ -57,10 +57,6 @@ export const LAGE_JSX_S5 = Object.freeze([
   Object.freeze(["ersatzZuerst(erledigenEhrlich(erledigen), ersatz)", "erledigenEhrlich(erledigen)"]),
   Object.freeze(["erledigen = null, ersatz = null,", "erledigen = null,"]),
   ...LAGE_JSX_ZAHL, ...GELESEN_3, ...LAGE_JSX_WAHR,
-  // 24.12 (zug33) : la Lage reprend le même nombre que la pastille du haut (lageBestand1224.js)
-  Object.freeze([" import { useGleicherBestand } from \"../lageBestand1224.js\";", ""]),
-  Object.freeze(["export default function Lage(p) { const k = p.lage && p.lage.kompass, wieOben = useGleicherBestand(kompassFaelle(k) ? { zeilen: kompassZahl(k), faelle: kompassFaelle(k) } : null); return <LageSchirm {...p} wieOben={wieOben} />; } function LageSchirm({ wieOben = null,", "export default function Lage({"]),
-  Object.freeze(["const offen = wieOben ? wieOben.faelle : kompassFaelle(k);", "const offen = kompassFaelle(k);"]),
   // 24.12 : le compteur dit les lignes et les cas, comme le Kompass (lib/entscheidungZeilen.js)
   Object.freeze([" import { kompassFaelle, kompassZahl } from \"../../../lib/entscheidungZeilen.js\"; import { zeilenFaelle } from \"../../../components/zeilenWorte.js\";", ""]),
   Object.freeze(["const offen = kompassFaelle(k);   // S5 (24.12) : des cas, comme la pastille ; le nombre de lignes est écrit à côté", "const offen = k && k.gelesen ? k.aufgaben.length : null;"]),

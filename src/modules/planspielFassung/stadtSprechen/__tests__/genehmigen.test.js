@@ -39,6 +39,13 @@ describe('la réponse', () => {
     const l = [A('Marco Muster', '2026-12-28', '2026-12-30'), A('Marco Muster', '2027-01-04', '2027-01-04')], r = await genehmigenAntwort(q, porten(l)); expect(r.art).toBe('praezisierung'); expect(r.vorschlaege.map((v) => v.text)).toEqual(['Marco Muster, vom 28.12.2026 bis 30.12.2026', 'Marco Muster, am 04.01.2027'])
     const folgen = vi.fn(porten([]).folgen); await genehmigenAntwort(lies(r.vorschlaege[1].frage), porten(l, folgen)); expect(folgen).toHaveBeenCalledWith('urlaub', l[1])
   })
+  it('« die Abwesenheit » : la sorte se lit dans l’Antrag ; clé « Lösung » allumée : la suite est l’ordre, avec ses dates', async () => {
+    const w = lies('Was passiert, wenn ich die Abwesenheit von Marco Muster vom 28.12.2026 genehmige?'); expect(w).toMatchObject({ was: 'abwesend', wer: 'marco muster', von: '2026-12-28' })
+    const a = A('Marco Muster', '2026-12-28', '2026-12-30', { typ: 'krank' }), folgen = vi.fn(porten([]).folgen), r = await genehmigenAntwort(w, porten([a], folgen)); expect(folgen).toHaveBeenCalledWith('krank', a); expect(r.saetze[1].text).toMatch(/^Gerechnet für: Krankmeldung von Marco Muster/); expect(r.vorschlaege).toEqual([])
+    _readFromFuerBank({ ...KARTE, 'josan:loesung_knopf_1224': 'an' }); const an = await genehmigenAntwort(w, porten([a])); _readFromFuerBank(KARTE)
+    expect(an.saetze.at(-1).text).toBe('Soll ich genehmigen?'); expect(an.vorschlaege).toEqual([{ text: 'Ja, genehmigen', frage: 'Genehmige die Krankmeldung von Marco Muster vom 28.12.2026 bis 30.12.2026' }])
+    const zwei = await genehmigenAntwort(lies('Was passiert, wenn ich die Abwesenheit von Marco Muster genehmige?'), porten([a, A('Marco Muster', '2027-01-04', '2027-01-04')])); expect(zwei.saetze[0].text).toMatch(/^Da sind 2 offene Anträge/); expect(zwei.vorschlaege.map((v) => v.text)).toEqual(['Marco Muster, Krankmeldung vom 28.12.2026 bis 30.12.2026', 'Marco Muster, Urlaubsantrag am 04.01.2027']); expect(zwei.vorschlaege.map((v) => v.frage)[1]).toContain('den Urlaub von Marco Muster vom 04.01.2027')
+  })
   it('aucun, pas lu, pas calculé : Wily le dit, sans nombre à la place', async () => {
     expect((await genehmigenAntwort(q, porten([]))).saetze[0].text).toBe('Für Marco Muster liegt kein offener Urlaubsantrag vor.'); expect((await genehmigenAntwort(q, { stand: async () => null })).saetze[0].text).toMatch(/nicht gelesen/)
     expect((await genehmigenAntwort(q, porten([A('Marco Muster', '2026-12-28', '2026-12-30')], async () => null))).saetze[0].text).toMatch(/nicht gerechnet/)

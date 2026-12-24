@@ -26,7 +26,7 @@ export const freiSaetze = ({ B: b, P: p, Z, ZEIT, LEUTE, HAUS, FU }, B = ganz(b)
   B(`wer (?:wohnt|lebt|kommt aus)(?: der| in der)? ?(?:in der )?nähe(?: von| der| des)* .+`, Z("koo-f7", "naehe")),
   B(`wer bringt(?: uns| mir)?${ZEIT}(?: das| unser)? material(?: mit)?${ZEIT}`, Z("koo-f7", "bringer")),
   B(`wer (?:hat|nimmt|bekommt)${ZEIT}(?: den| die)? schlüssel (?:vom|von dem|für das|für den|zum) (?:auto|wagen|bus|fahrzeug|transporter)`, Z("koo-f7", "autoschluessel")),
-  B(`(?:hat|gibt es) (?:jemand|einen|jemanden|einer)(?: im team| bei uns)?,?(?: der| die)? ?(?:keine|eine abgelaufene|ohne)(?: gültige| gültigen)? (?:g ?25|g ?20|g ?37|tauglichkeit|untersuchung|bahntauglichkeit)(?: hat)?|(?:wer|welche ${LEUTE}) (?:hat|haben) keine(?: gültige)? (?:g ?25|g ?20|g ?37|tauglichkeit|untersuchung|bahntauglichkeit)(?: mehr)?`, Z("pers-f1", "abgelaufen")),
+  B(`(?:hat|gibt es) (?:jemand|einen|jemanden|einer)(?: im team| bei uns)?,?(?: der| die)? ?(?:keine|eine abgelaufene|ohne)(?: gültige| gültigen)? (?:g ?25|g ?20|g ?37|tauglichkeit|untersuchung|bahntauglichkeit)(?: hat)?|(?:wer|welche ${LEUTE}) (?:hat|haben) keine(?: gültige)? (?:g ?25|g ?20|g ?37|tauglichkeit|untersuchung|bahntauglichkeit)(?: mehr)?`, Z("pers-f1", "untersuchung")),
   B(`(?:wer|welche ${LEUTE}) (?:hat|haben|ist|sind)${ZEIT}(?: noch| schon)*(?: im)? (?:urlaub|frei genommen)${ZEIT}`, Z("plan-f8", "urlaub$1$2")),
   B("welche (?:anträge|urlaubsanträge) (?:warten|liegen)(?: noch)? (?:auf|bei) (?:mich|mir|uns)|(?:habe|hab) ich(?: noch)? offene anträge", Z("pers-f6")),
   // Zahlen

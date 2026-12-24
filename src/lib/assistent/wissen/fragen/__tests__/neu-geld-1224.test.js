@@ -24,7 +24,7 @@ describe("Rechnungen eines Kunden, der nicht in den Stammdaten steht", () => {
   it("wann das Geld kam : das Datum, oder der Satz, dass es fehlt ; nie eine Null", () => {
     expect(g("Wann hat Kunde Zwei das letzte Mal bezahlt?")).toContain("Kunde Zwei: Die letzte Zahlung kam am 09.12.2026."); expect(g("Wann hat Kunde Drei zuletzt bezahlt?")).toContain("Kunde Drei: 1 Rechnung ist bezahlt. Wann, ist nicht eingetragen.");
     expect(g("Wie viel Geld ist letzte Woche reingekommen?")).toContain("KW 50 (07.12.2026 bis 13.12.2026): 1 Rechnung ist bezahlt worden, zusammen 5.250,00 € netto."); expect(g("Wie viel Geld ist letzte Woche reingekommen?")).toContain("Bei 1 bezahlten Rechnung ist der Tag der Zahlung nicht eingetragen.");
-    const e = frag("chefin", "Wie viel Geld ist diese Woche reingekommen?", mitR()); expect(e.antwort.gemessen).toBe(false); expect(text(e)).toContain("Das ist keine Null.");
+    const e = frag("chefin", "Wie viel Geld ist diese Woche reingekommen?", mitR()); expect(e.antwort.leer).toBe(true); expect(text(e)).toContain("Das ist keine Null.");
   });
   it("älteste, letzte, gestellt im Monat ; ein Storno zählt nicht", () => {
     expect(g("Welche Rechnung ist am längsten offen?")).toContain("Am längsten offen ist Rechnung UE-1 – Bahnhof Muster, vom 10.11.2026."); expect(g("Wie hoch war die letzte Rechnung?")).toContain("Die letzte Rechnung ist vom 14.12.2026, für Kunde Zwei, 1.800,00 € netto.");

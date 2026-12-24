@@ -42,4 +42,9 @@ describe("PARCOURS 051 · « bestätigt » — un compteur nomme ce qu'il compte
     const b = dispoBestaetigung({ zeilen: [{ wartend: 1 }], offeneRueck: [] }, w);
     expect([b.gesamt, b.schichten, b.bestaetigt]).toEqual([4, 1, 2]);
   });
+  it("dieselbe Zahl, wenn die Woche die Marke der Kette nicht trägt : die Abwesenheit kommt aus den Anträgen (JUMEAU-1, 24.12., 21:40)", () => {
+    const w = woche(), krank = new Set(["0|0|0", "0|1|0"]), abwesend = (e) => krank.has(`${e.block}|${e.tag}|${e.pi}`);
+    expect(dispoBestaetigung({ zeilen: [{ wartend: 1 }], offeneRueck: [], abwesend }, w).bestaetigt).toBe(2);
+    expect(dispoBestaetigung({ zeilen: [{ wartend: 1 }], offeneRueck: [], abwesend: null }, w).bestaetigt).toBe(3);
+  });
 });

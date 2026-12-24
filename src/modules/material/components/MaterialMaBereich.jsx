@@ -23,7 +23,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D09-301 (04.11.2
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { MA_GRUND_PFLICHT } from "../maWorte.js";   // BA-05 · mitarbeiter-1 : une seule autorité
 import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « Der Rest fehlt » n'existe que sous sa clé (AUS), dont le magasin est l'autorité
-import { useMaterial } from "../hooks.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { uebergabeWarten } from "../uebergabeWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import UebergabeWartet from "./UebergabeWartet.jsx";   // MA-TELEFON 23.12
+import { useMaterial } from "../hooks.js"; import { WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { uebergabeWarten } from "../uebergabeWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import UebergabeWartet from "./UebergabeWartet.jsx"; import UebergabeNichtGezaehlt from "./UebergabeNichtGezaehlt.jsx";   // MA-TELEFON 23.12
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, mitWartenden, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (G13 Material, C8)
@@ -238,6 +238,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </div>
       </section>
 
+      <UebergabeNichtGezaehlt warten={antwortWartet} offen={uebergaben} bewegungen={bewegungen} artikelVon={(id)=>inventar.find((x)=>x.id===id)} />
       {uebergaben.length>0&&<section data-anker="mitarbeiter-material-uebergabe" className="sec"><div className="sec-h"><span className="sec-n">{secIkone("📍")}</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
         <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
           {/* n°312 : la carte annonce ce qui est ENCORE DEHORS, pas la

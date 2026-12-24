@@ -58,7 +58,7 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
     expect(a).toMatch(/const MaSchlank = faul\(\(\) => import\("\.\/ma\/MaSchlank\.jsx"\)\);/);
     // Maske und Token rufen appVorladen wie bisher ; bei AN entscheidet darin der Merker
     expect(a).toMatch(/if \(MA_SCHLANK_AN && vorladenZiel\(\) !== "app"\) \{ appVorgeladen = false; if \(vorladenZiel\(\) === "ma"\) maVorladen\(\); return; \}/);
-    expect(a).toMatch(/const maSchlankNachProfil = \(role\) => \{ letzteRolleMerken\(role\); if \(MA_SCHLANK_AN\) \(maSchlankFuer\(role\) \? maVorladen : appVorladen\)\(\); \};/);
+    expect(a).toMatch(/const maSchlankNachProfil = \(role\) => \{ letzteRolleMerken\(role\); weltGewaehlt\(null\); if \(MA_SCHLANK_AN\) \(maSchlankFuer\(role\) \? maVorladen : appVorladen\)\(\); \};/);
     expect(a).toMatch(/if \(erg\.zustand === "ok"\) maSchlankNachProfil\(data && data\.role\);/);
   });
 

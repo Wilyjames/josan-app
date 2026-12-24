@@ -24,6 +24,10 @@ Avec la même clé (Z2, 24.12.2026) :
 - **Deux écritures** : « bau nord » compte avec « Bau Nord », l'écriture du plan.
 - **Saisi à la main et déjà donné par une Abteilung**, l'un des deux sans Baustelle : un avis « doppelt? » dans Wirtschaft et son Cockpit, rien n'est effacé.
 - **Personnes sans Lohnsatz** : le Statistiker voit le même nombre que la Geschäftsführung (`lohnkosten_stand`, 009300), jamais un nom.
+- **Kraftstoff, payé sinon estimation, par semaine** : une semaine sans carte garde son estimation même si une autre semaine du mois est payée ; une semaine payée vaut pour toutes les Baustellen de ce véhicule cette semaine-là.
+- **Coût annuel ou trimestriel** (firme) : un douzième ou un tiers par mois ; DATEV et les listes gardent l'échéance.
+- **« pro Kopf & Tag »** : compte les personnes de chaque jour (dix personnes et une personne : 10 pour 1), plus les Baustellen-jours.
+- **Changé après l'Abschluss** : le coût garde son jour ; l'écran dit « Seit dem Abschluss geändert: 10/2026 (2 Kostenpositionen) ». Aucune somme ne bouge.
 
 Sans clé, toujours actif : le prix d'un Verlust constaté après coup est figé quand le prix de l'article change, comme pour les Ausgaben (K05).
 

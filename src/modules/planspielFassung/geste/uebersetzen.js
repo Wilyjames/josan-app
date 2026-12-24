@@ -54,7 +54,7 @@ export async function uebersetzen(wahl, p) {
     if (!w) { s.personen.forEach((q) => von(satz(q), "Diese Woche ist nicht gelesen.")); continue; }
     const titel = txt((((w.blocks || [])[s.block] || {}).titles || [])[s.tag]);
     if (!titel || (s.bau && klein(titel) !== klein(s.bau))) { s.personen.forEach((q) => von(satz(q), titel ? `An dieser Stelle steht im Wochenplan jetzt ${titel}.` : "An dieser Stelle steht im Wochenplan keine Schicht mehr.")); continue; }
-    const z = zeilen(w, s.block, s.tag), weg = new Set();
+    const z = zeilen(w, s.block, s.tag), weg = new Set(), wegF = [...(s.platzWeg || [])]; let neuN = 0;
     const fehlt = (n) => wahl.faelltAus.some((x) => gleich(x.name, n) && x.von <= tag && tag <= x.bis), bleibt = (n) => s.bleiben && s.bleiben.some((x) => gleich(x, n));
     const springt = new Set(s.personen.map((q) => klein(q.name)));
     for (const q of s.personen) {
@@ -65,6 +65,14 @@ export async function uebersetzen(wahl, p) {
       const krank = (x) => abwesendGemeldet(Array.isArray(f.antraege) ? f.antraege : [], x.wer, tag);
       // d'abord la personne que le cas nomme : une autre, malade le même jour dans la même Schicht, n'est pas celle que ce choix remplace
       const x = frei.find((y) => y.wer && fehlt(y.wer)) || frei.find((y) => y.wer && krank(y)) || frei.find((y) => !y.wer) || frei.find((y) => s.bleiben && y.wer && !bleibt(y.wer));
+      // T2 (24.12) : la ligne de ce poste vient d'être supprimée en entier : elle revient libre au bout du Kasten, avec le même Ja (hand/handgriffe/besetzen.js#zeileZurueck)
+      const neu = x ? -1 : wegF.findIndex((fkt) => gleicheFunktion(q.funktion, fkt));
+      if (neu >= 0) {
+        const neueZeile = wegF.splice(neu, 1)[0], pi = z.length + neuN; neuN += 1;
+        pas.push({ text: satz(q), ziel: schirm, rein: wer.name, raus: "", wt: `${s.weekTag}|${s.tag}`, weekTag: s.weekTag, drin: amTag(w, s.tag, wer.name),
+          aktion: { art: ART.besetzen, objekt: { typ: "schicht", id: s.id, name: s.bau }, werte: { weekTag: s.weekTag, block: s.block, tag: s.tag, pi, name: wer.name, maId: wer.maId, neueZeile }, basis: { person: "" } } });
+        continue;
+      }
       if (!x) { von(satz(q), "Die App findet dafür keinen eindeutigen Platz im Wochenplan."); continue; }
       weg.add(x.pi);
       const platz = { weekTag: s.weekTag, block: s.block, tag: s.tag, pi: x.pi }, objekt = { typ: "schicht", id: s.id, name: s.bau };
