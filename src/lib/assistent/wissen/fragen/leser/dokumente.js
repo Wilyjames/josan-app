@@ -121,7 +121,7 @@ export const DOKUMENTE = {
       if (q.ohneNamen) return { ...satz("Dein Konto hat keinen eigenen Namen. Deshalb kann ich deine Einträge nicht von anderen trennen.", [], { ziel }), gemessen: false };
       const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht. Was die App dabei selbst mitschreibt, zählt mit.${q.gleich ? " Noch jemand im Büro heißt so wie du: Seine Einträge können dabei sein." : ""}`;
       if (!l.length) return satz(`${z.wort}: Von dir steht nichts im Verlauf.`, [], { ziel, grenze });
-      const gleiche = [...l.reduce((m, e) => { const k = `${e.aktion}|${e.ref}`, d = m.get(k); if (d) d.n += 1; else m.set(k, { ...e, n: 1 }); return m; }, new Map()).values()];   // dieselbe Sache mehrmals : eine Zeile, die letzte Uhrzeit
+      const gleiche = [...l.reduce((m, e) => { const k = `${e.aktion}|${KENNUNG.test(txt(e.ref)) ? "" : e.ref}`, d = m.get(k); if (d) d.n += 1; else m.set(k, { ...e, n: 1 }); return m; }, new Map()).values()];   // dieselbe Sache mehrmals : eine Zeile, die letzte Uhrzeit
       return satz(`${z.wort}: Du hast ${zahlWort(l.length, "Änderung", "Änderungen")} gemacht.`, gleiche.map((e) => ({ text: `${verlaufZeile({ ...e, ref: KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : e.ref, akteur: "" })}${e.n > 1 ? `, ${e.n} Mal` : ""}`, ziel })), { ziel, grenze });
     },
   },

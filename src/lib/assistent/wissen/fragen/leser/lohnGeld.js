@@ -169,7 +169,7 @@ export const LOHN_GELD = {
     },
   },
   "lohn-f17": {
-    titel: "Fehlende Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    titel: "Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
     leser(x) {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.ohneSatz && istPerson(x, z.name, z.maId)).sort((a, b) => b.ohneSatz - a.ohneSatz), n = l.reduce((s, z) => s + z.ohneSatz, 0);
       if (x.f.person && /^satz\b/.test(x.f.text)) return satz(`Den Stundensatz von ${x.f.person} nenne ich nicht. Er steht im Modul Lohn.`, [{ text: !zeileVon(x, jetzt).length ? `${wort}: keine Abrechnung bei den Baustellen` : l.length ? `${wort}: Der Stundensatz fehlt bei ${zahlWort(n, "Schicht", "Schichten")}` : `${wort}: Bei jeder Schicht ist ein Stundensatz da`, ziel: LOHNZ }], { ziel: LOHNZ });
