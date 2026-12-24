@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/home/user/josan-app/')('playwright');
+const REF='sbiwnyrmfroabvnbjslj', APP='https://josan-app-staging.josan-cockpit.workers.dev', Z=process.argv[2];
+const sql=async(q)=>{const r=await fetch(`https://api.supabase.com/v1/projects/${REF}/database/query`,{method:'POST',headers:{Authorization:`Bearer ${process.env.SUPABASE_ACCESS_TOKEN}`,'Content-Type':'application/json'},body:JSON.stringify({query:q})});return r.json()};
+const [{email}]=await sql("select u.email from public.profiles p join auth.users u on u.id=p.id where p.drole='chefin' and p.aktiv is not false and u.email like '%.invalid' order by u.email limit 1");
+const a=await fetch(process.env.VITE_SUPABASE_URL_STAGING+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:process.env.VITE_SUPABASE_KEY_STAGING,'Content-Type':'application/json'},body:JSON.stringify({email,password:process.env.JOSAN_V10_KAMPAGNE_PASSWORT})});
+console.log('Anmeldung',a.status); if(a.status!==200) process.exit(2); const sess=await a.json();
+const px=process.env.HTTPS_PROXY, b=await chromium.launch(px?{proxy:{server:px}}:{}), c=await b.newContext({viewport:{width:1440,height:900},ignoreHTTPSErrors:true,serviceWorkers:'block',locale:'de-DE',timezoneId:'Europe/Berlin'});
+await c.addInitScript(([k,v])=>{ if(!localStorage.getItem(k)) localStorage.setItem(k,v)},[`sb-${REF}-auth-token`,JSON.stringify(sess)]);
+const p=await c.newPage(); const f=[]; p.on('pageerror',e=>f.push(String(e.message).slice(0,120)));
+await p.goto(APP+'/plan/kw52-2026',{waitUntil:'domcontentloaded',timeout:60000}); await p.waitForSelector('nav, [role=navigation]',{timeout:60000}).catch(()=>console.log('kein nav')); await p.waitForTimeout(9000);
+await p.evaluate(()=>{history.pushState({},'','/plan/kw52-2026');dispatchEvent(new PopStateEvent('popstate',{state:{}}))}); await p.waitForTimeout(9000); const w=process.argv[3]; if(w){await p.evaluate(w=>{history.pushState({},'',w);dispatchEvent(new PopStateEvent('popstate',{state:{}}))},w); await p.waitForTimeout(8000);}
+const m=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].filter(e=>/Vorbereitete LN der Projekte/.test(e.innerText)&&e.getClientRects().length);b[0]&&b[0].click();return b.map(e=>e.innerText.replace(/\s+/g,' '))}); console.log('Reiter',JSON.stringify(m)); await p.waitForTimeout(4000);
+await p.screenshot({path:Z}); console.log(new URL(p.url()).pathname); console.log('Seitenfehler',f.length,f[0]||''); await b.close();

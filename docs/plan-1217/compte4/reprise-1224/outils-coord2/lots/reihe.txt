@@ -1,0 +1,46 @@
+285419308ed1b291838354cac8f54d81c5968a02|h182-1224|Lohn: abgerechnete Stunden, zwei Grenzfälle
+b69f9a9ba410525404c7d977c5866119b84f4a98|h161-1224|Kraftstoff am Telefon: die drei langen Listen scrollen in ihrem Rahmen
+ba2ca4afedfe56b6beec2a53ab23d3f69b8bdc4f|h143-1224|Fuhrpark, Fahrten je Fahrzeug: alle Fahrzeuge stehen wieder untereinander
+#c597a0bc2b8e084bca9851692c571be54f283ab9|h115-1224|Wochenplan, Rentabilität, Lohn-Monat, Stammdaten, WhatsApp: die Werkzeuge stehen wieder an ihrem Platz
+#44058a2ead1278f1ac7ebe4f7a4b9c3f207cd1e2|h132-1224|Wochenplan wie am 22.12.: jeder Tag der Konflikte offen, ein Klick statt zwei, « Josan denkt mit » am Seitenende
+99f1eb48df204fa2cff9437fdf63a4ffa0a689dc|h178-1224|Am Telefon wieder offen: « Auto · Kraftstoff » und « Material im Einsatz » in der Bilanz
+bc243b80ac3f93be4db3a599d6047aacb628eaa7|h179-1224|Kraftstoff am Telefon: die letzten Knöpfe sind wieder sichtbar
+69aebacb2631528948f367a100a0dc18081124bd|h174-1224|Leistungsnachweise, Fehlend: « Kommen noch » ist wieder offen
+6bbe5a175eb809a794b870482d002b133734f5bf|h130-1224|Mitarbeiter, Tank und Material: Titel wieder oben, Erklärung offen, alle Leistungsnachweise da
+#740abb6dc000662defe61b626063a99018451a89|h180-1224|Mitarbeiter, Heute: Reihenfolge wie am 22.12., « Fahrgemeinschaft: Ich komme? » ist zurück
+5f6883655607772dd74d0ddd9e843fb75d4d5544|h142-1224|Durchführung: « gesammelt feststellen » und die Widersprüche stehen wieder über den beendeten Schichten
+#bbe139722035f9abad0d148a3606155abf181f03|h113-1224|Baustellen-Postfach: die Karte der erwarteten Leistungsnachweise steht wieder oben
+8de4f3902e2d2bcae13082105232bc1265300e05|h114-1224|Sakra, Zeiterfassung: die drei Auswahlen Baustelle, Person und Erfasst von sind wieder da
+af59a75ea2383a3b88629202d7ae0d103fd724c1|h140-1224|Leitwerk: Dienste, Ausfallpunkte und Optionen stehen wieder da, ohne den Wochenplan zu öffnen
+bd00539945061e634d2b8f4ab764043531106d1c|h141-1224|Akte der Baustelle: « Verbunden » wieder ohne Klick lesbar
+7b4bff24135cd98c99027165b56a045d0b3e582a|h162-1224|Projekte: die Seite zeigt ihre vorbereiteten LN; Projektierung wieder offen
+2a51ae8914f5f1dab8261ae953345aa5c5e5da2b|h144-1224|Material: die Echtzeit-Übersicht zeigt wieder 200 Zeilen, am Telefon 10
+ad84d4dd2aed4dca1bdabdddd9fe16d5c2ca91a2|h169-1224|Bisherige Ansicht am Telefon: die Zeile « Echt · Echte Daten · Stand » ist wieder da
+2cf5c6d0ef9613bb50535ac1d8e3f0d769494f74|h170-1224|Steuerpult: der Administrator findet Einstellen, Motor und Ketten wieder
+be91c3880f6d7dadde1376c5237ea1fd9581b7a1|h135-1224|Stammdaten wieder wie am 22.12., am Telefon eine Zeile je Rubrik mit « Alle öffnen »; Dokumente am Telefon wieder als Tabelle
+a8a670e55b167565668ffd04679fcf09e4f82508|h158-1224|Dateien: antwortet der Speicher nicht, öffnet die App nach wenigen Sekunden aus der Datenbank
+db3bdaf21ab1566f7cf5336d53d20f8c174966c6|h160-1224|Nach einer Panne liest die App sofort wieder, das Büro sagt nicht mehr fünf Minuten « nicht gelesen »
+277ef9f04f128dae742a4bbe6a699b666cc87bff|h181-1224|Der Zwilling liest nach einer Panne in 10 Sekunden neu
+b58d90bde5d17a2adbac52c26519eacde58aa0b8|h167-1224|Urlaub: eine Panne beim Speichern wird von selbst nachgeholt (Schalter kommt mit)
+#488ada20abf0a1163cd6b71b84bd5c185a3f4341|h163-1224|Telefon: Filter, Abschnitte und kurze Listen wieder ohne Klick sichtbar
+82f72c3a8988bc040c6d63f555520910e98c5d50|h164-1224|QM-Übersicht: Aufgaben-Nummern und Regeln ohne Raum wieder sichtbar
+c07ba6afb652ecb59005951c6748831b4aec30d3|h165-1224|Tagesberichte: die fünf dringendsten Fälle sofort sichtbar
+38cef096a40ff3aa6dae110831dafed6330f01a2|h154-1224|Anträge am Tablet: der Text neben dem Knopf ist wieder lesbar
+83d08122181b91923716baae3ae948c2ff4d38d8|h155-1224|Lage und Plan öffnen schneller, gleiches Aussehen
+9a893b19cc39f732ba07217ff6611ea09e1bc7b0|h145-1224|Der Zwilling antwortet ab dem ersten Fall und sagt, auf wie viele Fälle er sich stützt
+3cbf5028f3ed1fcdf0cdb0bf9b5003e45b7f4897|h146-1224|Josan: « Kannst du … einplanen? » bereitet den Auftrag wieder vor
+ee42844390ceb96279f2be5263e5d87fbc52ebb1|h116-1224|Dokumente: zwei schnelle Klicks oder eine Panne, keine Speicherung geht mehr verloren
+c457ba53f02062d94976f7fef0ecdfe435759a3b|h147-1224|Entscheidungen, « Übernehmen »: zwei gleichzeitig, nur eine Entscheidung zählt
+31d6c349832c3ef35190e0cda6cb7cf59b3aacad|h166-1224|Projekte: Feld « Auftragssumme (netto) », werktags lässt Feiertage aus
+08acdc77901c048095039ccd1890d1c43f7f06b5|h148-1224|Büro: was nicht gelesen wurde, sagt es, mit « Erneut laden »; Verlauf sparsam
+6a7b2a986a20058569d194b54120fcce2ac2c563|h118-1224|Handy: die ersten drei Dinge von « Bei dir » sofort lesbar; Koordination, Radar und Knopf J sagen dieselbe Zahl
+#e35d3479aacfe229866089cb39e12ea59a473bbe|h119-1224|Anträge friert nicht mehr ein
+dc7258ff8f9fb84f2fcc8e499288bec7b328d107|h171-1224|Das Band oben sagt dasselbe wie die Karte
+7dddbe4a723ccead99ba7e0bdd537266e5e32285|h127-1224|Ein Papier ohne bekannten Typ heißt « Dokument », mit Datum
+5661b96ba885771a8db343c3db9be9ee48668113|h125-1224|Mitarbeiter: Tutorial wieder im Menü; Berliner Zeit und richtige Woche, auch mit fremder Uhr am Telefon
+713d76dd74298c0972106ef2c20bab6ac15959db|h126-1224|Prognose ab der ersten gemessenen Woche
+6a2d26dbae1124f0383149940bce758393b21aeb|h149-1224|Planspiel, Regler: « Rückgängig » bringt auch ein Standardziel zurück
+9b0dea478cbc2a76ad1ce1435ebfcdbe6eec8bc4|h150-1224|Prüfbänke des Servers wieder grün (nichts Sichtbares)
+1f0a59207b991ad7644d14f3aec5e1dac5c0e21e|h183-1224|Prüfbänke wieder grün (nichts Sichtbares)
+#fd414232aea7632a0d62c14cc2be688b165f5a79|h131-1224|Zahlen-Cockpit: Kette, Kennzahlen und Mitarbeiter-Dashboard wieder offen an ihrem Platz
+#6d5b7a96da7eb714429ce5f2871b7fffb0b964f7|h138-1224|Kosten, Lohn-Monat und Zwilling-Steuerung am Schreibtisch wie vorher; Leerstand mit Annehmen und Ablehnen
