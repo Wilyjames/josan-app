@@ -5,7 +5,7 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
-import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
+import { lohnKurzFrage } from "./gesprochenLohnKurz1224.js"; import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
 import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
@@ -356,9 +356,9 @@ const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
 /** MA-1 24.12 : was die Regeln Satz für Satz nicht kennen, liest das Büro nach Ideen (woerterbuch1224.js#BUERO_WORTE). */
 export function schriftlich(text, woerter = null, drole = null) {
-  if (!drole) return nachSatz(text, woerter, drole); const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);
+  if (!drole) return nachSatz(text, woerter, drole); if (drole === "lohn") { const l = lohnKurzFrage(text, woerter, drole); if (l) return l; } const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);   // A5 25.12 : der Lohn, nach dem Thema des Satzes ; bei der Geschäftsführung erst nach den genauen Sätzen
   if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
-  return s.startsWith("⇢") ? s : bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
+  return s.startsWith("⇢") ? s : lohnKurzFrage(text, woerter, drole) || bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
 }
 function nachSatz(text, woerter = null, drole = null) {
   if (drole) { const hf = hausFahrtFrage(text, woerter, drole); if (hf.startsWith("⇢")) return hf; if (hf) text = hf; }   // A5 24.12 : Unterkunft und Fahrgemeinschaft, nach dem Thema des Satzes

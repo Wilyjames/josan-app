@@ -13,5 +13,9 @@ async function speichern(f, frage) {
   const [D, { pdfBytes }, { dateiAusgeben }] = await Promise.all([import("../../lib/export/dokument.js"), import("../../lib/export/pdf.js"), import("../../lib/dateiAusgabe.js")]); const dok = antwortBlatt(f, frage, D);
   await dateiAusgeben({ blob: new Blob([await pdfBytes(dok)], { type: "application/pdf" }), name: dok.dateiname });
 }
+/** Dieselben Zeilen für Excel : eine Spalte je Angabe. */
+export const antwortTabelle = (f) => { const S = ((f && f.saetze) || []).filter((s) => txt(s && s.text)), kopf = S.find((s) => s.kopf) || S[0], z = S.filter((s) => s !== kopf && s.block).map((s) => { const m = /^([^:]{2,60}):\s+(.+)$/u.exec(txt(s.text)); return m ? [m[1], ...m[2].split(/,\s+/u)] : [txt(s.text)]; }), zelle = (v) => `"${(/^[=+\-@]/u.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`; return [[txt(kopf && kopf.text)], ...z].map((r) => r.map(zelle).join(";")).join("\r\n"); };
+async function speichernExcel(f, frage) { const [{ csvMitBom }, { dateiAusgeben }] = await Promise.all([import("../../lib/export/brand.js"), import("../../lib/dateiAusgabe.js")]); const name = `Wily_${gross(txt(frage).replace(/[?!.]+$/u, "")).replace(/[^\p{L}\d]+/gu, "_").slice(0, 50).replace(/^_+|_+$/gu, "") || "Auskunft"}.csv`; await dateiAusgeben({ blob: new Blob([csvMitBom(name, antwortTabelle(f))], { type: "text/csv;charset=utf-8" }), name }); }
+const excel = (frage) => /(?:^|[^\p{L}])(?:excel|xlsx|csv)(?!\p{L})/iu.test(txt(frage));
 /** Verlangt der Satz eine Datei, trägt die Antwort den Knopf dafür. */
-export const mitDatei = (f, e, frage) => (f && e && e.alsDatei && f.art === "antwort" ? { ...f, gesten: [{ id: "als-pdf", art: "tun", text: "Als PDF speichern", tun: () => speichern(f, frage) }, ...(f.gesten || [])] } : f);
+export const mitDatei = (f, e, frage) => (f && e && e.alsDatei && f.art === "antwort" ? { ...f, gesten: [...(excel(frage) ? [{ id: "als-excel", art: "tun", text: "Für Excel speichern", tun: () => speichernExcel(f, frage) }] : []), { id: "als-pdf", art: "tun", text: "Als PDF speichern", tun: () => speichern(f, frage) }, ...(f.gesten || [])] } : f);
