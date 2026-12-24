@@ -46,6 +46,7 @@ export const INNEN = [
   [".kf-lt", AP("zwilling."), false],                                  // Durchführung, Unterkunft
   [A("material"), AP("zwilling."), false],                             // Material
   [".stamm-schirm", AP("zwilling."), false],                           // Stammdaten
+  [".co-finanzen", AP("zwilling."), true],                             // Kosten & Erlöse (24.12) : la carte « Wirtschaftlichkeit » après la liste
   [A("planspiel-1215.tor"), `.v2e,.v2hz,${AP("v2.")},${A("zwilling.gemeinsame-liste")}`, true],   // Mein Zwilling
 ];
 /** La bande « Josan denkt mit » de fin de page : toujours la dernière (« Josan: … » est un apport de clé). */
@@ -76,7 +77,7 @@ export function neuUntenCss() {
 
 /** La feuille, posée dans le fil d'Ariane. AUS → null (aucun nœud). */
 export function neuUntenStil({ an = neuUntenAn } = {}) {
-  const info = infoUnten() || platzStil();   /* allumée, la carte est en bas : aucune place à garder en haut */   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
+  const info = infoUnten() || (an() ? null : platzStil());   /* la carte est en bas dès css:neu_unten_1221 : aucune place à garder en haut */   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
   if (!an()) return info;
   const stil = <style data-neu-unten="">{neuUntenCss()}</style>;
   return info ? <>{stil}{info}</> : stil;
