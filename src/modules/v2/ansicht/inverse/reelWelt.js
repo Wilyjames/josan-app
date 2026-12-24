@@ -16,6 +16,7 @@ import { sucheFuer } from "../haus/hausSchalter.js"; import { sucheMitPraeferenz
 import { strategieVergleich } from "../../ziel/strategie.js";
 import { betraegeFuer, BETRAEGE_STANDARD } from "../../ziel/rahmen.js"; import { betraegeDarf } from "./reelSchalter.js";   // fix:rollen_recht_1219 : porte des montants (AUS : BETRAEGE_STANDARD)
 import { rangReihenfolge } from "../../ziel/abwaegungRang.js";
+import { mittelImHorizont, echtMitAllem, zustandMitMitteln } from "./alleQuellen1224.js";   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, le calcul d'hier)
 import { kriseReserveAn, echteQuellen } from "./kriseReserve1222.js";   // fix:krise_reserve_echt_1222 (AUS : null, le calcul d'hier)
 import { plusTage, berlinTeile } from "../../kern/index.js"; import { zielSatzAn, satzAusPlan } from "./satz1222.js";   // fix:zielsuche_satz_1222
 
@@ -61,6 +62,9 @@ export function wochenGelesen(weeks, heute, tage) {
 const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volumen.text, zustand: v.zustand,
   kosten: v.kosten && v.kosten.text, mehr: v.mehrGegenReferenz && v.mehrGegenReferenz.text, widersteht: liste(v.widersteht).length > 0 } : null);
 
+/** La ligne d'une variante ; avec les 15 sources lues, son état compte aussi véhicule, lit et matériel de ses Schichten. */
+const mitMitteln = (v, m) => { const z = varianteZeile(v); return z && m ? { ...z, zustand: zustandMitMitteln(z.zustand, v.abgedeckt, m) } : z; };
+
 /**
  * Le jumeau inversé sur la semaine réelle, avec la nuit la plus tendue proposée.
  * @param stand          appStand() ou null
@@ -74,7 +78,8 @@ const varianteZeile = (v) => (v ? { key: v.key, titel: v.titel, stunden: v.volum
 export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang = false, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, TAGE_STANDARD);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, echt: echteQuellen(stand) });
+  const mittel = mittelImHorizont(stand, heute, bis), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
   const nacht = angespanntesteNacht(rz.zustand, { von: heute, tage: TAGE_STANDARD, einmal: kriseReserveAn() });
   const mandat = { ...rz.mandat, robustheit: mitStoerung && nacht.stoerung ? [nacht.stoerung] : [],
     empfaenger: { ...rz.mandat.empfaenger, betraegeSehen: [...BETRAEGE_STANDARD] } };
@@ -87,8 +92,9 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
     quellenFehlen: Object.entries(rz.zustand.quellen || {}).filter(([, v]) => v !== "gelesen").map(([k]) => k).sort(),
     nacht, vorschlagAktiv: mitStoerung && !!nacht.stoerung,
     varianten: !e ? [] : rang === true
-      ? rangReihenfolge(roh).map((v, i) => ({ ...varianteZeile(e[v.key]), platz: i + 1 }))
-      : [e.referenz, e.sparsam, e.robust].map(varianteZeile).filter(Boolean),
+      ? rangReihenfolge(roh).map((v, i) => ({ ...mitMitteln(e[v.key], mittel), platz: i + 1 }))
+      : [e.referenz, e.sparsam, e.robust].map((v) => mitMitteln(v, mittel)).filter(Boolean),
+    ...(mittel ? { mittel: mittel.zeilen } : {}),
     offenePosten: e ? liste(e.offenePosten).length : 0,
     hinweise: e ? liste(e.hinweise) : [],
     satz: e ? (zielSatzAn() ? satzAusPlan(e, rz.zustand.engagements) : e.satz) : "nicht gelesen: keine Schicht in dieser Woche",
@@ -104,14 +110,17 @@ export function zielEcht(stand, { heute, mitStoerung = true, rolle = null, rang 
 export function strategieReal(stand, { heute, horizontTage = 30, optionen = ECHT_OPTIONEN, funktion = null, rolle = null, suche = sucheFuer() } = {}) {
   if (!geladen(stand)) return Object.freeze({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const bis = plusTage(heute, horizontTage);
-  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, echt: echteQuellen(stand) });
+  const mittel = mittelImHorizont(stand, heute, bis), voll = echtMitAllem(stand, echteQuellen(stand), mittel);
+  const rz = realZustand({ wochen: stand.weeks, stammdaten: stand.sd || null, verf: stand.verf || null, von: heute, bis, mitRichter: false, echt: voll.echt, mittelQuellen: voll.mittelQuellen });
   const funktionen = [...new Set(rz.zustand.engagements.flatMap((e) => e.posten.map((p) => txt(p.funktion))))].filter(Boolean).sort();
   const f = txt(funktion) || funktionen[0] || "";
   const opt = liste(optionen).map((o) => ({ id: o.id, art: o.art, funktion: f, anzahl: o.anzahl, verfuegbarAb: plusTage(heute, o.ab), annahmen: o.annahme ? [o.annahme] : [] }));
   const r = strategieVergleich({ mandat: rz.mandat, zustand: rz.zustand, heute, horizontTage, optionen: opt, suche });
   return Object.freeze({ gelesen: true, schreibt: false, kopie: true, funktion: f, funktionen,
     wochen: wochenGelesen(stand.weeks, heute, horizontTage), ergebnis: betraegeFuer(r, { rolle, darf: betraegeDarf }),
-    nichtGelesen: ["Langzeitmiete (Fahrzeuge nicht gelesen)", "Umorganisation (Standorte nicht gelesen)"] });
+    ...(mittel ? { mittel: mittel.zeilen } : {}),
+    ...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? { nichtGerechnet: ["Langzeitmiete (die Fahrzeuge sind gelesen; als Option wird sie noch nicht gerechnet)"] } : {}),
+    nichtGelesen: [...(mittel && mittel.quellen.Fahrzeuge === "gelesen" ? [] : ["Langzeitmiete (Fahrzeuge nicht gelesen)"]), "Umorganisation (Standorte nicht gelesen)"] });
 }
 
 /** « AAAA-MM-JJ » → « JJ.MM.AAAA ». */

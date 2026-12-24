@@ -38,6 +38,9 @@ const calc = (o, z = ZUSTAND) => entlastungAusZustand({ mandat: MANDAT, zustand:
 const ESSAI_REF = "origin/reprise/pose-1218-n-essai";
 const KOMPLEMENTE = Object.freeze({
   "src/modules/v2/ansicht/inverse/InverseEcht.jsx": Object.freeze([
+    // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224, AUS : rien de plus au rendu) : les lignes des 15 sources, sur des lignes existantes
+    ["{s.mittel && s.mittel.length ? <p className=\"v2e-leise\" data-mittel=\"\">{tt(\"Im Zeitraum, wie geplant\")}: {s.mittel.map((x) => tt(x)).join(\" · \")}</p> : null}{s.nichtGerechnet ? <p className=\"v2e-leise\" data-nicht-gerechnet=\"\">{s.nichtGerechnet.map((x) => `${tt(\"noch nicht gerechnet\")}: ${tt(x)}`).join(\" · \")}</p> : null}", ""],
+    ["{z.mittel && z.mittel.length ? <p className=\"v2e-leise\" data-mittel=\"\">{tt(\"Fahrzeug, Unterkunft und Material der Schichten, wie geplant\")}: {z.mittel.map((x) => tt(x)).join(\" · \")}</p> : null}<p className=\"v2e-leise\" data-quellen=\"\">{z.mittel && !z.quellenFehlen.length ? tt(\"Alle Quellen gelesen\") : <>{tt(\"nicht gelesen\")}: {z.quellenFehlen.map((q) => tt(q)).join(\", \") || \"—\"}</>}", "<p className=\"v2e-leise\" data-quellen=\"\">{tt(\"nicht gelesen\")}: {z.quellenFehlen.map((q) => tt(q)).join(\", \") || \"—\"}"],
     [' import { EntlastungBelegt } from "./EntlastungBelegt.jsx";   /* C3 K-ENTLASTUNG-BELEGT : concept:v2_entlastung_belegt_1219 (+ echte_daten) ; AUS : rend null, à l\'octet */', ""],
     ["<EntlastungBelegt stand={stand} heute={heute} horizontTage={horizont} option={{ id: o.id, art: o.art, anzahl: r.anzahl, verfuegbarAb: o.verfuegbarAb }} funktion={s.funktion} />", ""],
     // fix:knopf_grund_rest_1220 (c3/rouges-tout1a-1220, clé fix AUS) : son import et les title des deux boutons bloqués, nommés
@@ -213,7 +216,7 @@ describe("④ contre-épreuves", () => {
 describe("⑤ sources", () => {
   it("EntlastungBelegt.jsx : imports fermés, aucune paie, pas de lookbehind, pas de px, pas de <select>", () => {
     const s = lies("src/modules/v2/ansicht/inverse/EntlastungBelegt.jsx");
-    expect([...s.matchAll(/from "([^"]+)"/g)].map((m) => m[1])).toEqual(["react", "../../../../i18n.js", "../../../../lib/schalterKarte.js",
+    expect([...s.matchAll(/from "([^"]+)"/g)].map((m) => m[1])).toEqual(["./alleQuellen1224.js", "./kriseReserve1222.js", "react", "../../../../i18n.js", "../../../../lib/schalterKarte.js",   // JUMEAU-3 24.12 : les 15 sources du moteur, juges sans paie
       "../../versprechen/versprechen.js", "../../ziel/strategie.js", "../../ziel/lesen/realZustand.js", "../haus/hausSchalter.js", "../../kern/index.js"]);
     expect(s).not.toMatch(/lohn|\(\?<[!=]|<select|\d+px\b/i);
   });
