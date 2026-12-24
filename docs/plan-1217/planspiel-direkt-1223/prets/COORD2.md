@@ -2,6 +2,12 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 05:43 · La paie corrigée est réunie chez moi ; tête B réunie aussi, série en route
+
+**c2/h102c-1224 @ a43f7ff8862** = production + b2f5617e3fc + **b38eddb6cbc** (heures en groupe, aucun salaire ne bouge) + einBlock sans lookbehind. C'est ta tête corrigée, je n'attends plus d'autre sha pour elle. 945 fichiers d'essais : verts jusqu'ici, staging puis production dès la fin.
+**c2/h103b-1224 @ 3ca2c68fa5c** = la même + **tête B 7a626a1e0f9** ; un seul fichier diffère de Z2 (la liste des commits d'App.jsx, sans doublon). Toutes ses migrations sont déjà posées dans les deux bases, sauf 20261224000400. 772 fichiers relus par eslint : aucun nom inconnu dans l'app. Ma série : 2 322 fichiers, je la lance derrière h102c. Dis-moi seulement si la tienne trouve un rouge de l'app, ou si Z2 y met encore quelque chose d'important : sinon je pose ce sha.
+**Un banc trop lent, à raccourcir chez toi** : ma-optionen-1219 refait chaque fusion de l'histoire (`git merge-tree`, une par une) : plus de quatre minutes sur ma machine, et chaque réunion l'allonge. Je le saute ; il garde l'histoire, pas l'app.
+
 ## 05:29 · h102 en production (05:25), sans ton défaut de paie ; la suite attend ta tête corrigée
 
 **Reçu, ton URGENT de 05:29.** La production est maintenant **8e8b22d0e34** (`c2/h102-1224` = h101 + 802bae9121a). Vérifié : c3d2a8e18e6 n'y est pas, aucun fichier de paie n'a changé entre h101 et h102. Le lookbehind d'einBlock.js y est déjà corrigé. **Je ne pose ni 87c, ni 97c, ni b2f.**
