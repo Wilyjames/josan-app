@@ -39,7 +39,7 @@ Pas vu : la base d'avant ; les fenêtres du bureau ouvertes à l'intérieur d'un
 - **Fiches et fenêtres** ouvertes depuis les écrans du Sakra et du Teamleiter, 390 et 1440 (281 fenêtres avant chez le Teamleiter, 61 chez le Sakra), jouées sur b57acb64781 avec l'ancienne carte : une seule avait perdu son contenu, l'« Akte » (réparée, voir plus haut). Au plus 34 sortes de boutons par écran ; les boutons qui envoient, effacent ou enregistrent n'ont pas été touchés.
 - **Lage du Teamleiter** avec h123 : 6 825 de haut au lieu de 1 180 (7 459 avant). « Deine Schritte nach Profil » reste absent : ordre du Chef.
 - **Réglé** : `ma:platz_1223` et `ressourcen:platz_1223` sont éteintes en production depuis 09:21. Allumée, `ressourcen:platz_1223` raccourcit au téléphone Material (5 143 → 2 487), Kraftstoff (3 726 → 2 415) et Unterkunft (4 209 → 3 694) chez le Teamleiter, dans mon banc ; la cause exacte par écran n'est pas séparée.
-- Stammdaten du Teamleiter, liens « Zu den Stundenlöhnen » et « Zu den Konditionen » : vus dans l'« avant » faux seulement ; voir la reprise.
+- Stammdaten du Teamleiter : « Zu den Stundenlöhnen » n'était pas là le 22.12. non plus. « Zu den Konditionen » y était, et je ne l'ai pas revu sur la version du jour : à vérifier (ABNAHME-2).
 
 ## J1 à J8 : le cas exact (24.12., écrit à 09:30)
 Joué sur cd722aa4e0a et 8e8b22d0e34, téléphone 360, monde inventé. Rejouer : `scripts/ma-recette-1223/abend/tag1.js` et `tagrun.sh` sur c4/ma-recette-1223. Trois pannes : `netz` (plus de réseau, feuilles déjà chargées), `503` (toute requête sauf la connexion rend 503), `verloren` (la base écrit, la réponse se perd).
