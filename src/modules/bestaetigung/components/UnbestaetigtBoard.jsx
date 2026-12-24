@@ -629,7 +629,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {z.gesendetAm
                 ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Frist")}{" "}
                     {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
-                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}<PlanGeoeffnetZeile tag={week && week.tag} maId={z.maId} gesendetAm={z.gesendetAm} /></>
+                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}<PlanGeoeffnetZeile tag={week && week.tag} wochen={data && data.weeks} maId={z.maId} gesendetAm={z.gesendetAm} geantwortet={!!hatGeantwortet(z)} /></>
                 : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
