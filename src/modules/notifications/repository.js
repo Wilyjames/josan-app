@@ -1997,7 +1997,7 @@ const _notificationsRepositoryRoh = {
   async list(who) {
     const l = (await gestenAnwenden(await backends[notificationsBackend()].list(who), who)).map(eskalationZeile);   // 23.12.2026 : was ohne Karte getippt wurde, steht schon da ; 24.12. (JUMEAU-2) : das Ressort beim Namen
     // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
-    return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
+    return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l, glockeSicht(who)) : l;
   },
   // BUGS-947 S181-7 — MARQUER LA COPIE VISIBLE, C'EST MARQUER LE FAIT.
   // Seul le lecteur qui REPLIE (l'Administrator, `SIEHT_ALLE_DISPO`) est
@@ -2257,7 +2257,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
+}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht); import { glockeNoetigAn, istNoetig, kontoStrengAn, noetigRolle, vorNoetigAb } from "./glockeNoetig.js"; import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2440,7 +2440,16 @@ export function faecherGeschwister(liste, id) {
   return ids.length ? [...new Set(ids)] : [ziel];
 }
 
-export function faecherZusammenfassen(liste) {
+// 24.12.2026 (K7) — BEIM ZUSAMMENLEGEN BLEIBT DIE KOPIE STEHEN, DIE DIE PERSON SIEHT. `glocke:noetig_1208` blendet beim Administrator, bei der
+// Geschäftsführung und der Teamleitung aus, was an andere Bereiche geht ; zusammengelegt wird VORHER. Lag eine ausgeblendete Kopie vorn
+// (gleiche Minute, zufällige Kennung), war die ganze Meldung weg, auch eine kritische. Schlüssel `fix:glocke_eigene_kopie_1224`, AUS geliefert.
+export const EIGENE_KOPIE_SCHALTER = "fix:glocke_eigene_kopie_1224";
+/** null = AUS oder nichts ausgeblendet ; sonst : sieht diese Person die Meldung ? */
+export function glockeSicht(who) {
+  try { if (schalterKarteAn(EIGENE_KOPIE_SCHALTER) !== true || !noetigRolle(who) || !glockeNoetigAn()) return null; } catch { return null; }
+  const kontoStreng = kontoStrengAn(); return (n) => !!n && istNoetig(n, who, { kontoStreng }) && !vorNoetigAb(n);
+}
+export function faecherZusammenfassen(liste, sicht = null) {
   const L = Array.isArray(liste) ? liste : [];
   const basis = faecherBasis;
   const gruppen = new Map();
@@ -2452,6 +2461,7 @@ export function faecherZusammenfassen(liste) {
     const vorhanden = gruppen.get(k);
     if (vorhanden === undefined) { gruppen.set(k, aus.length); aus.push(n); continue; }
     const alt = aus[vorhanden];
+    if (sicht && sicht(alt) !== sicht(n)) { if (!sicht(alt)) aus[vorhanden] = n; continue; }
     // la copie encore à traiter passe devant la copie déjà traitée
     const zaehlt = (x) => !x.gelesen_am || (x.prioritaet === "kritisch" && !x.bestaetigt_am);
     if (!zaehlt(alt) && zaehlt(n)) aus[vorhanden] = n;
@@ -2732,6 +2742,15 @@ async function nachDerKarteSenden(supabase, liste) {
 // ============================================================
 let gestenZeit = null;
 function gesteZeit() { return gestenZeit || new Date().toISOString(); }
+/** 24.12.2026 (K7) : wird eine wartende Geste nachgespielt, hält das die Zeit des Tippens fest, auch wenn vor dem Schreiben noch
+ *  gelesen wird (netz:signal_einmal_1204). `lauf` : eine Geste mit dieser Zeit ; `sah` : stand die Meldung beim Tippen schon da. Sonst null. */
+function gesteHalten() {
+  const z = gestenZeit; if (!z) return null;
+  return {
+    lauf(f) { const vorher = gestenZeit; gestenZeit = z; try { return f(); } finally { gestenZeit = vorher; } },
+    sah: (n) => !(new Date((n && n.created_at) || 0).getTime() > new Date(z).getTime() + GESTE_UHR_MS),
+  };
+}
 const GESTE_OHNE_NETZ = "Keine Verbindung zum Server: Die Eingabe an der Meldung wurde nicht gespeichert.";
 /** null = die Karte ist da, weiter wie immer ; sonst die Antwort der Geste. */
 function ohneKarte(geste, who, args) {
