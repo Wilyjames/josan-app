@@ -41,6 +41,9 @@ function bueroStatt(antwort, bild, zeit, profile, weg) {
   });
 }
 
+/** Steht oben ein Vorschlag mit Knopf ? */
+export const vertretungOffen = (antwort, bild, zeit) => bueroJaAn() && darfVertretung() && bueroVorschlaege(antwort, bild, zeit).length > 0;
+
 const porten1224 = { setzen: async (x) => (await import("../../../zwillingRegler/laden.js")).vertretungSetzen(x), refus: async (r) => (await import("../../../zwillingRegler/laden.js")).refusText(r) };
 
 const NICHT = "Nicht gespeichert — bitte erneut versuchen.";

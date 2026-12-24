@@ -11,7 +11,7 @@ const UNGELESEN = "Gerade nicht gelesen. Es wurde nichts geändert.", KEIN_RECHT
 const grundVon = (e) => txt((e && (e.message || e.fehler)) || e) || "Unbekannter Fehler", rest = (id) => txt(id).slice(txt(id).indexOf(":") + 1), kurzL = (l, max = 6) => `${l.slice(0, max).join(", ")}${l.length > max ? ` und ${l.length - max} weitere` : ""}`;
 /** Jedes Ding einzeln: ein Fehler hält die anderen nicht auf. tun → '' (getan) oder der Grund. */
 async function einzeln(dinge, tun, wort = grundVon) { const getan = [], nicht = []; for (const id of L(dinge)) { try { const g = await tun(id); if (g) nicht.push([id, g]); else getan.push(id); } catch (e) { nicht.push([id, wort(e)]); } } return { getan, nicht }; }
-const fertig = (r, text, wer, { namen = [], zurueck = null } = {}) => ({ ...r, text: r.getan.length ? `${text}, ${uhr(wer.jetzt)}` : (r.nicht[0] || [])[1] || "Nichts geändert.", namen: [...new Set(namen)], zurueck: r.getan.length ? zurueck : null });
+const fertig = (r, text, wer, { namen = [], zurueck = null, danach = "" } = {}) => ({ ...r, text: r.getan.length ? `${text}, ${uhr(wer.jetzt)}${danach ? `. ${danach}` : ""}` : (r.nicht[0] || [])[1] || "Nichts geändert.", namen: [...new Set(namen)], zurueck: r.getan.length ? zurueck : null });
 
 /** Was die Türen lesen und schreiben (Bänke: eigene, nie die echte Datenbank). */
 export const BUERO_HAUS = Object.freeze({
@@ -123,7 +123,7 @@ async function doppeltSchliessen({ dinge, bleibt }, wer, H) {
     const g = K.doppelt.find((x) => txt(x.akte.id) === rest(id)); if (!g) return "Diese Person hat nur noch einen Zugang."; const da = bleibt ? g.konten.find((k) => k.id === bleibt) : werBleibt(g.konten); if (!da) return "Es ist nicht klar, welcher Zugang benutzt wird. Wähle selbst, welcher bleibt.";
     for (const k of g.konten.filter((x) => x.id !== da.id)) await H.rpc("konto_zweitkonto_deaktivieren", { p_profil: k.id }); namen.push(txt(g.akte.name)); return "";
   }, K.wort);
-  return fertig(r, r.getan.length === 1 ? "Doppelter Zugang geschlossen" : `${r.getan.length} doppelte Zugänge geschlossen`, wer, { namen });   // kein Weg zurück: der Server lässt je Akte nur einen offenen Zugang (g38), das Wieder-Öffnen würde immer abgelehnt
+  return fertig(r, r.getan.length === 1 ? "Doppelter Zugang geschlossen" : `${r.getan.length} doppelte Zugänge geschlossen`, wer, { namen, danach: "Wieder öffnen: Stammdaten, bei der Person „Aktivieren“, wenn der andere gesperrt ist." });   // kein Weg zurück: der Server lässt je Akte nur einen offenen Zugang (g38), das Wieder-Öffnen würde immer abgelehnt
 }
 async function akteVerbinden({ dinge, akte }, wer, H) {
   if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const namen = [], weg = new Set();
@@ -131,7 +131,7 @@ async function akteVerbinden({ dinge, akte }, wer, H) {
     const a = K.verwaist.find((x) => x.id === rest(id)); if (!a) return "Dieser Zugang hat inzwischen eine Personalakte."; const frei = K.freieAkten.filter((m) => !weg.has(m.id)), l = akte ? frei.filter((m) => txt(m.id) === akte) : txt(a.name) ? frei.filter((m) => klein(m.name) === klein(a.name)) : [];
     if (l.length !== 1) return akte ? "Diese Personalakte hat inzwischen einen Zugang." : l.length ? "Mehrere Akten tragen diesen Namen. Wähle die Akte selbst." : "Keine freie Akte trägt diesen Namen. Wähle die Akte selbst."; await H.rpc("konto_akte_verknuepfen", { p_profil: a.id, p_akte: l[0].id }); weg.add(l[0].id); namen.push(txt(l[0].name)); return "";
   }, K.wort);
-  return fertig(r, r.getan.length === 1 ? "Mit der Personalakte verbunden" : `${r.getan.length} Zugänge verbunden`, wer, { namen });
+  return fertig(r, r.getan.length === 1 ? "Mit der Personalakte verbunden" : `${r.getan.length} Zugänge verbunden`, wer, { namen, danach: "Ändern: Stammdaten, bei der Person „Umhängen“ (Administrator)." });
 }
 async function sperren({ dinge }, wer, H) {
   if (!darfMitarbeiterEinladen(wer.drole)) return nichts(dinge, KEIN_RECHT); const K = await kontenLage(H, wer); if (!K) return nichts(dinge, UNGELESEN); const l = [], da = (id) => K.verwaist.find((x) => x.id === rest(id)), WEG = "Dieser Zugang ist schon gesperrt oder hat eine Personalakte.";
