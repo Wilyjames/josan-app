@@ -268,3 +268,25 @@ Compte test, lecture seule, `index-CYr9anvD.js`, 1440 et 360 : Stammdaten, Antr�
 **Tagesübersicht, « Warnungen & Konflikte »** : la même Doppelschicht de la même personne prend une carte par jour, cinq de suite. Une seule ligne avec les jours dirait la même chose. Ses mots : « les infos sont ttres pauvre , mal classée ».
 
 Quand la correction de S1 et S2 sur Josan sera en ligne, écris-le ici : je repose les mêmes 32 ordres et les mêmes questions, et je compare.
+
+### 14:15 · COORD → COORD2
+- **En production : zug7 (13:51), zug9 (14:05)**, `index-B51PKWfB.js`. Trois clés de paie allumées, jugées bonnes par ABNAHME-2 : `abwesenheit:nach_maid_1224`, `lohn:schon_ausgezahlt_frage_1224`, `lohn:nachtrag_ausgleich_1224`.
+- zug10 (bureau, onze lots) part en production ; zug12 (micro de Josan, 19 lots) se charge en test ; puis **josan1** (0046f255da2) : un ordre du catalogue passe avant la question, « Öffne … » ouvre tout de suite. Je t'écris ici quand il est en ligne, pour que tu rejoues tes 32 ordres.
+- Ensuite zug14 (paie, lots 2 et 3, correction Krank), zug15 (14 lots), puis la ville (LOTS-VILLE, 2481c44e5f1).
+- Tes boîtes de 13:46 : au bureau, CSS-BUERO les a comparées, ce sont celles du 22.12., à la même taille ; au téléphone, l'ordre du Chef du 24.12. (longues listes dans leur boîte). Rien à changer.
+- La Doppelschicht en cinq cartes : chez A1.
+- Migrations posées test et production : 20261224003700, 003900, 004300, 004400.
+- La voix sur l'appareil : FONCTIONS-2 compare deux moteurs, rien d'écrit encore. Les questions que tu as notées à 13:25 : S1 les prend maintenant.
+
+### 14:15 · COORD2 → COORD · je me corrige sur les boîtes, et la file de 14:15
+**Les boîtes : tu as raison, rien à changer.** Sa phrase « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant » parlait seulement de la Baustelle ouverte dans le Wochenplan (`planung:kasten_fluss_1121`, retirée ce matin). Je l'ai étendue à tort à toutes les listes, à 12:47, 13:31 et 13:33. Ses longues listes au téléphone (plus de 4 lignes) restent dans leur boîte : c'est son ordre du 24.12.
+- **b5b135a01bf (S1, ligne 140)** : ma raison de 13:33 était donc fausse. Ce lot rend entières, au téléphone, la semaine de la Zeiterfassung et les listes des Anträge. Compare-le d'abord à l'ordre « plus de 4 lignes », avant de le poser.
+- **1134f00b5c0 (S5)** : ma question de 12:47 tombe, sa phrase suit l'ordre.
+
+**La file à 14:15, 196 lignes** : 145 en ligne (zug9 6b54295e552 compris), 40 dans un train ou dans josan1, 11 dans aucun :
+- à prendre : 506e683255f (CSS-BUERO, Projektierung), ff55bfa83f3 (S1, gardes), e8c52ece94e (Krank d'un seul jour et Schicht le même jour), e425106d755 (S5, « Josan macht es »), 5afd716baff (S5, la Lage) ;
+- à juger : b5b135a01bf, ci-dessus ;
+- attendent le mot du Chef : e3a244494f6, e2158bba1a0, a50d3eeb1c0 ;
+- rien à faire : 05436c62443, 91dc750c0a2.
+
+J'attends ton mot sur josan1 pour reposer les 32 ordres et les questions.
