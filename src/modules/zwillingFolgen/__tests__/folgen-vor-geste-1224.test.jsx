@@ -17,13 +17,13 @@ import { rechnen } from "../../planspiel1215/host/plan1222/simkern/index.js";
 import { voll, KARTE, MO, MI, DO, SUED, materialWerkzeuge } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
-import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
-import { folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
+import { ereignisseAus, personId, GESTEN_NAMEN, ausPlanAenderung } from "../ereignis.js";
+import { eigeneMinuten, folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
 import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
-import { mitPersonId, mitSchichtId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
-import FolgenTor from "../FolgenTor.jsx";
-import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, _ketteHalt } from "../kette.js";
+import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen, tageDesGestes, mitFernenWochen, wocheHolen } from "../rechnen.js";
+import FolgenTor, { FolgenImBand } from "../FolgenTor.jsx";
+import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
 import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";
@@ -76,7 +76,7 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -357,5 +357,162 @@ describe("T2 · lot 7 · « Plan senden » : les suites de l'envoi dans la carte
     const bester = { art: "bester", satz: "Dein Plan ist der beste, der heute geht." };
     expect(karte(bester)).not.toContain("zwilling.folgen");
     expect(r.gelesen).toBe(true);
+  });
+});
+
+describe("T2 · lot 9 · Schicht ändern : dans le bandeau « Wirkung dieser Änderung », après le geste", () => {
+  const band = (aenderungen, mehr = {}) => ({ id: 1, tag: "KW52-2026", aenderungen, rueckgaengig: false, ...mehr });
+  const zeit = { pfad: ["blocks", "1", "days", "2", "uhrzeit"], alt: "06:00-14:00", neu: "7.30 - 15:30" };
+  it("le bandeau enregistre le geste ; la pièce n'en rejoue que deux, dans une seule case : l'heure, et « Storniert »", () => {
+    expect(ausPlanAenderung(band([zeit]))).toEqual({ geste: "schicht_zeit", daten: { woche: "KW52-2026", block: 1, tag: 2, alt: "06:00-14:00", neu: "7.30 - 15:30" } });
+    expect(ausPlanAenderung(band([{ pfad: ["blocks", "1", "days", "2", "status"], alt: "", neu: "Storniert" }]))).toEqual({ geste: "schicht_absagen", daten: { woche: "KW52-2026", block: 1, tag: 2, vorher: { status: "" } } });
+    expect(ausPlanAenderung(band([zeit], { rueckgaengig: true }))).toBeNull();
+    expect(ausPlanAenderung(band([zeit, { ...zeit, pfad: ["blocks", "1", "days", "3", "uhrzeit"] }]))).toBeNull();   // deux cases : un autre geste
+    expect(ausPlanAenderung(band([{ pfad: ["blocks", "1", "pers", "0", "perDay", "2", "gemeldet"], alt: "", neu: "x" }]))).toBeNull();
+    expect(ausPlanAenderung(band([{ ...zeit, neu: "07:00-15:0" }]))).toBeNull();
+    expect(ausPlanAenderung(null)).toBeNull();
+  });
+  it("l'heure : l'événement porte l'heure d'avant ; le moteur rejoue le changement sur elle, que l'app ait déjà la nouvelle ou pas", () => {
+    const g = ausPlanAenderung(band([{ ...zeit, neu: "22:00-06:00" }])), q = ereignisseAus(g.geste, g.daten);
+    expect(q.ereignisse).toEqual([{ art: "plan_aenderung", schicht: { woche: "KW52-2026", block: 1, tag: 2 }, von: "22:00", bis: "06:00", vorher: { uhrzeit: "06:00-14:00" } }]);
+    expect(q.fall).toBe("Neue Zeit 22:00–06:00 statt 06:00–14:00");
+    const schon = voll(); schon.weeks[0].blocks[1].days[2] = { ...schon.weeks[0].blocks[1].days[2], uhrzeit: "22:00-06:00" };
+    const a = vorherSetzen(schon, q.ereignisse), b = vorherSetzen(voll(), q.ereignisse);
+    expect(a.stand.weeks[0].blocks[1].days[2].uhrzeit).toBe("06:00-14:00");
+    expect(schon.weeks[0].blocks[1].days[2].uhrzeit).toBe("22:00-06:00");   // l'état de l'app n'est pas touché
+    expect(mitSchichtId(a.ereignisse, a.stand)).toEqual([{ art: "plan_aenderung", schichtId: SUED, von: "22:00", bis: "06:00" }]);
+    const ra = R(a.stand, mitSchichtId(a.ereignisse, a.stand)), rb = R(b.stand, mitSchichtId(b.ereignisse, b.stand));
+    expect(ra.abgelehnt).toEqual([]);
+    expect(folgenSicht(ra)).toEqual(folgenSicht(rb));
+    // sur la semaine inventée, ce changement n'ouvre rien (le moteur : « keine Änderung ») : pas de suite, donc pas de ligne
+    expect(ra.summe.minuten).toBe(0);
+    expect(folgenSicht(ra).art).toBe("ruhig");
+  });
+  it("« Storniert » déjà posé : le moteur rejoue l'annulation sur la Schicht d'avant, et dit les heures qui sortent de l'Auftrag", () => {
+    const g = ausPlanAenderung(band([{ pfad: ["blocks", "1", "days", "2", "status"], alt: "", neu: "Storniert" }])), q = ereignisseAus(g.geste, g.daten);
+    const schon = voll(); schon.weeks[0].blocks[1].days[2] = { ...schon.weeks[0].blocks[1].days[2], status: "Storniert" };
+    const a = vorherSetzen(schon, q.ereignisse);
+    expect(a.stand.weeks[0].blocks[1].days[2].status).toBe("");
+    expect(q.fall).toBe("Die Schicht ist abgesagt");
+    expect(folgenSicht(R(a.stand, mitSchichtId(a.ereignisse, a.stand))).satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Betroffen: LN-Management, Fahrgemeinschaft, Fuhrpark, Materialwirtschaft, Unterkunft.");
+  });
+  it("clé éteinte : rien dans le bandeau ; allumée et geste que le moteur ne rejoue pas : rien non plus", () => {
+    expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([zeit]) }))).toBe("");
+    folgenVorGesteSetzen(true);
+    expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([{ pfad: ["blocks", "1", "kunde"], alt: "a", neu: "b" }]) }))).toBe("");
+  });
+});
+
+describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'écrit pas au plan", () => {
+  const r = () => spiel("p3", MI, MI), teile = () => { const x = r(), sicht = folgenSicht(x), plan = besterPlanSicht(x, { name: namenAus(voll()), fahrzeug: fahrzeugeAus(voll()) }); return { sicht, plan }; };
+  it("la solution du moteur devient une Aufgabe pour la Einsatzleitung : son titre, la phrase de la ligne, un pas par ligne", () => {
+    const { sicht, plan } = teile(), a = aufgabeAus({ sicht, plan, fall: "Fahrzeug in die Werkstatt", wer: { name: "Test Fuhrpark", drole: "fuhrpark" }, schluessel: "k" });
+    expect(a).toMatchObject({ besitzerRolle: "einsatzleiter", titel: `Ersatz: ${plan.titel}`, prioritaet: "wichtig", quelle: "zugewiesen", zugewiesenVon: "Test Fuhrpark", gesetztVon: "fuhrpark" });
+    const zeilen = a.beschreibung.split("\n");
+    expect(zeilen[0]).toBe("Aus dem Digitalen Zwilling.");
+    expect(zeilen[1]).toBe(`Fahrzeug in die Werkstatt: ${sicht.satz}`);
+    expect(zeilen.slice(2)).toHaveLength(plan.zeilen.length);
+    expect(zeilen.slice(2).every((z) => z.startsWith("- "))).toBe(true);
+    expect(aufgabeAus({ sicht, plan, schluessel: "k" }).clientRequestId).toBe(a.clientRequestId);   // le même geste redonné : la même demande, pas deux Aufgaben
+    expect(aufgabeAus({ sicht, plan, schluessel: "autre" }).clientRequestId).not.toBe(a.clientRequestId);
+  });
+  it("sans solution : rien à donner ; l'app refuse (ses règles) : le motif revient, mot pour mot", async () => {
+    const { sicht, plan } = teile();
+    expect(aufgabeAus({ sicht: { ...sicht, loesung: { da: false, satz: "" } }, plan })).toBeNull();
+    expect(await anEinsatzleitung(null)).toEqual({ ok: false, grund: "Hier gibt es keinen Vorschlag zum Weitergeben." });
+    const a = aufgabeAus({ sicht, plan, schluessel: "k" });
+    expect(await anEinsatzleitung(a, { todoSpeichern: async (t) => ({ id: "t1", ...t }) })).toEqual({ ok: true, id: "t1" });
+    expect(await anEinsatzleitung(a, { todoSpeichern: async () => { throw new Error("Dein Profil stellt hier keine Aufgabe."); } })).toEqual({ ok: false, grund: "Dein Profil stellt hier keine Aufgabe." });
+  });
+  it("à l'écran : le bouton seulement sans « Übernehmen » ; donné, il le dit et ne se redonne pas", () => {
+    const { sicht } = teile(), z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, ...p }));
+    expect(z({ onWeiter: () => {} })).toContain(">An die Einsatzleitung geben</button>");
+    expect(z({ onWeiter: () => {}, onNehmen: () => {} })).not.toContain("folgen-weitergeben");
+    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="">Bei der Einsatzleitung/);
+    expect(z({})).not.toContain("folgen-weitergeben");
+  });
+  it("la Frist : demandée seulement quand la règle des Aufgaben l'exige, saisie par la personne, jamais déduite", async () => {
+    const { sicht, plan } = teile(), a = aufgabeAus({ sicht, plan, schluessel: "k" });
+    expect(a.deadline).toBe(null);
+    expect(await fristNoetig(a, () => true)).toBe(true);
+    expect(await fristNoetig(a, () => false)).toBe(false);
+    expect(await fristNoetig(null, () => true)).toBe(false);
+    const b = aufgabeAus({ sicht, plan, schluessel: "k", frist: "2026-12-28" });
+    expect(b.deadline).toBe("2026-12-28");
+    expect(b.clientRequestId).toBe(a.clientRequestId);
+    expect(await fristNoetig(b, () => true)).toBe(false);
+    expect(aufgabeAus({ sicht, plan, schluessel: "k", frist: "morgen" }).deadline).toBe(null);
+    const z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, onWeiter: () => {}, frist: { wert: "", onWert: () => {} }, ...p }));
+    expect(z({})).not.toContain("zwilling.folgen.frist");
+    expect(z({ weiter: "frist" })).toContain("Bis wann?");
+    expect(z({ weiter: "frist" })).toMatch(/data-geste="folgen-weitergeben">Geben<\/button>/);
+  });
+});
+
+describe("T2 · lot 11 · la semaine pas chargée se charge, la ligne ne se tait plus à tort", () => {
+  const w = (tag, monday) => ({ tag, monday: `${monday}T11:00:00.000Z`, blocks: [] }), nah = { weeks: [w("21.12-27.12.26", "2026-12-21"), w("28.12-03.01.27", "2026-12-28")] };
+  const fernW = w("18.01-24.01.27", "2027-01-18"), heute = new Date("2026-12-24T10:00:00Z");
+  it("les jours que le geste nomme", () => {
+    expect(tageDesGestes([{ art: "ausfall", von: "2027-01-19", bis: "2027-01-21" }, { art: "plan_aenderung", schicht: { datum: "2026-12-25", block: 0, tag: 4 } }, { art: "panne" }])).toEqual(["2026-12-25", "2027-01-19", "2027-01-21"]);
+  });
+  it("tous les jours dans les semaines chargées : rien n'est lu, le même état", async () => {
+    let n = 0; const r = await mitFernenWochen(nah, [{ von: "2026-12-22", bis: "2026-12-30" }], { laden: async () => { n += 1; return { weeks: [], ungelesen: [] }; }, heute });
+    expect(r).toBe(nah); expect(n).toBe(0);
+  });
+  it("un jour plus loin : la semaine du plan est lue et ajoutée à une copie, dans l'ordre ; l'état de l'app n'est pas touché", async () => {
+    let frage = null; const r = await mitFernenWochen(nah, [{ von: "2027-01-19", bis: "2027-01-21" }], { laden: async (o) => { frage = o; return { weeks: [fernW, nah.weeks[0]], ungelesen: [] }; }, heute });
+    expect(r.weeks.map((x) => x.tag)).toEqual(["21.12-27.12.26", "28.12-03.01.27", "18.01-24.01.27"]);
+    expect(nah.weeks).toHaveLength(2); expect(frage.tage).toBeGreaterThanOrEqual(28);
+  });
+  it("la semaine que le serveur n'a pas rendue, ou la lecture tombée : null, la ligne se tait (jamais « rien ne s'ouvre »)", async () => {
+    const ev = [{ von: "2027-01-19", bis: "2027-01-21" }];
+    expect(await mitFernenWochen(nah, ev, { laden: async () => ({ weeks: [], ungelesen: ["2027-01-18"] }), heute })).toBe(null);
+    expect(await mitFernenWochen(nah, ev, { laden: async () => null, heute })).toBe(null);
+    expect(await mitFernenWochen(nah, ev, { laden: async () => { throw new Error("netz"); }, heute })).toBe(null);
+  });
+  it("aucune semaine dans le plan pour ce jour : rien à ajouter ; un jour passé : le plan d'alors n'est pas rejoué", async () => {
+    expect(await mitFernenWochen(nah, [{ von: "2027-01-19", bis: "2027-01-19" }], { laden: async () => ({ weeks: [], ungelesen: [] }), heute })).toBe(nah);
+    let n = 0; expect(await mitFernenWochen(nah, [{ von: "2026-11-02", bis: "2026-11-03" }], { laden: async () => { n += 1; return null; }, heute })).toBe(nah); expect(n).toBe(0);
+  });
+  it("le Wochenplan pas encore lu dans la séance : il est lu une fois par le chemin de la maison", async () => {
+    let da = false, n = 0;
+    expect(await wocheHolen(() => da, async (o) => { n += 1; expect(o.sofort).toBe(true); da = true; })).toBe(true);
+    expect(await wocheHolen(() => true, async () => { n += 1; })).toBe(true); expect(n).toBe(1);
+    expect(await wocheHolen(() => false, async () => { throw new Error("kein Recht"); })).toBe(false);
+  });
+  it("de bout en bout : Urlaub hors des semaines chargées → la Schicht de la semaine lue s'ouvre dans la ligne", async () => {
+    const st = voll(), zurueck = _workerFabrik(null), ev0 = () => ereignisseAus("urlaub", { antrag: antrag("p3", MI, MI) }).ereignisse; _folgenVergessen();
+    try {
+      const J = Date.parse("2026-12-21T08:00:00Z"), ganz = await folgenRechnen(ev0(), { standVon: () => st, jetzt: J });
+      const eine = st.weeks[0], ohne = { ...st, weeks: [] }, ev = ev0();
+      const leer = await folgenRechnen(ev, { standVon: () => ohne, jetzt: J });
+      const mit = await folgenRechnen(ev, { standVon: () => ohne, jetzt: J, fernLaden: async () => ({ weeks: [eine], ungelesen: [] }) });
+      expect(leer.r.lage ? leer.r.lage.danach.minutenOffen - leer.r.lage.vorher.minutenOffen : 0).toBe(0);   // sans la semaine : le moteur ne voit aucune Schicht
+      expect(mit.r.lage).toBeTruthy();
+      expect(mit.r.lage.danach.minutenOffen).toBe(ganz.r.lage.danach.minutenOffen);
+      expect(mit.r.lage.danach.minutenOffen).toBeGreaterThan(mit.r.lage.vorher.minutenOffen);
+    } finally { zurueck(); }
+  });
+});
+
+describe("T2 · lot 12 · les heures de la personne ET de l'équipe, chaque nombre avec son mot", () => {
+  it("une personne manque dans une Schicht à deux : sa part est dite à côté de l'heure de l'équipe", () => {
+    const r = spiel("p3", MI, MI), s = folgenSicht(r, { wer: "Person p3" });
+    expect(eigeneMinuten(r.schichten)).toBe(450);
+    expect(s.zahl).toBe("15 Std.");
+    expect(s.was).toBe("im Team offen in 1 Schicht, davon 7,5 Std. von Person p3");
+    expect(s.satz.startsWith("15 Std. im Team offen in 1 Schicht, davon 7,5 Std. von Person p3. ")).toBe(true);
+  });
+  it("sans nom (véhicule, lit, Schicht) : la phrase d'avant, mot pour mot", () => {
+    const r = spiel("p3", MI, MI);
+    expect(folgenSicht(r).was).toBe("offen in 1 Schicht");
+    expect(folgenSicht(r, { wer: "" }).satz).toBe(folgenSicht(r).satz);
+  });
+  it("la part égale à celle de l'équipe (personne seule), ou qui ne tombe pas juste : un seul nombre", () => {
+    expect(eigeneMinuten([{ minuten: 450, personen: [], verloren: ["a"] }])).toBe(450);
+    expect(eigeneMinuten([{ minuten: 100, personen: ["b", "c"], verloren: ["a"] }])).toBe(0);
+    expect(eigeneMinuten([{ minuten: 900, personen: ["b"], verloren: [] }])).toBe(0);
+    const r = spiel("p3", MI, MI), allein = { ...r, schichten: r.schichten.map((x) => ({ ...x, personen: [] })) };
+    expect(folgenSicht(allein, { wer: "Person p3" }).was).toBe("offen in 1 Schicht");
   });
 });

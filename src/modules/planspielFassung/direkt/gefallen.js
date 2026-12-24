@@ -27,6 +27,10 @@ const EIGENE = {
   zwilling_ablauf_stufen_lesen: 'Stufen der Abläufe', zwilling_buero_offen_lesen: 'offene Aufgaben des Büros', zwilling_fakten_lesen: 'Fakten des Zwillings', zwilling_messung_lesen: 'Messung', zwilling_profilziel_soll_lesen: 'Ziele der Profile', zwilling_regler_ziel: 'Ziele der Regler', zwilling_stufe5_lesen: 'Stufen des Zwillings',
   zwilling_traeger_lesen: 'Zuständige je Aufgabe', zwilling_auftraege_lesen: 'Aufträge des Zwillings', zwilling_kette_woche_lesen: 'Woche des Zwillings', zwilling_mein_zwilling_profil_lesen: 'Mein Überblick', zwilling_katalog_lesen: 'Katalog der Aufgaben',
   'state:anschlaege': 'Aushänge', 'state:auditmappen': 'Auditmappen', 'state:dateien_status': 'Stand der Dateien', 'state:dokumentationen': 'Dokumentationen',
+  // JUMEAU-1 24.12. (J1-56) : ces clés tombées se disaient « Weitere Angaben » ; chacune dit maintenant son nom
+  'state:wa': 'Versand des Wochenplans', 'state:warueck': 'Rückmeldungen zum Wochenplan', 'state:lnanfragen': 'Anfragen zum Leistungsnachweis', 'state:distanzmatrix': 'Gemessene Strecken', 'state:personalakte': 'Personalakten',
+  'state:lohnsaetze': 'Lohnsätze', 'state:lohnkonfig': 'Einstellungen der Lohnabrechnung', 'state:zeitbefunde': 'Zeitbefunde', 'state:azkeinstellungen': 'Arbeitszeitkonto', 'state:azkkorrektur': 'Arbeitszeitkonto', 'state:nachweis': 'Nachweise der Lohnabrechnung',
+  'state:lohnsonderfall': 'Sonderfälle der Lohnabrechnung', 'state:lohnabzug_fuhrpark': 'Lohnabzüge aus dem Fuhrpark', 'state:lohnexporte': 'Exporte der Lohnabrechnung', 'state:lohnfreigabe': 'Freigabe der Lohnabrechnung', 'state:lohnklaerung': 'Klärungen der Lohnabrechnung', 'state:lohn': 'Lohnabrechnung', 'state:lohnkonditionen': 'Lohnkonditionen',
   app_config: 'Einstellungen der App', app_state: 'Daten der App', zwilling_fakten: 'Fakten des Zwillings', unterkunft_kandidaten: 'Unterkünfte',
 }
 /** Le mot humain d'une source ; null : elle n'en a pas, et son nom technique ne se montre jamais. */

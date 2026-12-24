@@ -107,6 +107,13 @@ describe("V6.verw.3a · ② ③ les déclencheurs", () => {
     ] };
     expect(await finden("vw.nachweisAblauf.dokumentLoeschen")).toEqual([{ schluessel: "vw.dokumentLoeschen:d1", ctx: { dok: "d1", neuer: "d2" } }]);
   });
+  it("un type qui porte une règle, ou dont les pièces ne se lisent pas, n'est jamais « inutilisé » (24.12. : 11 ordres faux)", async () => {
+    R.vw = { dokumentTypen: [TYP("frei"), TYP("vor", { voraussetzungFuerFunktionen: ["100"] }), TYP("streng", { fehltSperrtFuerFunktionen: ["100"] }), TYP("hinweis", { hinweisFuerFunktionen: ["200"] }),
+      TYP("arzt", { kategorie: "medizinisch" }), TYP("ohneKategorie", { kategorie: "" }), TYP("leer", { voraussetzungFuerFunktionen: [] })],
+    dokumentTypenPapierkorb: [TYP("arztAlt", { kategorie: "medizinisch", geloescht: true, deletedAt: "2026-08-01T10:00:00Z" })], maDokumente: [] };
+    expect((await finden("vw.dokumentTypen.dokumentTypLoeschen")).map((x) => x.ctx.typ)).toEqual(["frei", "leer"]);
+    expect(await finden("vw.dokumentTypen.dokumentTypEndgueltigLoeschen")).toEqual([]);
+  });
   it("types : inutilisé et non Pflicht → corbeille ; en corbeille depuis plus de 90 jours sans pièce → purge", async () => {
     R.vw = { dokumentTypen: [TYP("t1"), TYP("t2"), TYP("t3", { pflicht: true })],
       dokumentTypenPapierkorb: [TYP("t4", { geloescht: true, deletedAt: "2026-09-17T21:30:00Z" }), TYP("t5", { geloescht: true, deletedAt: "2026-10-01T10:00:00Z" }),

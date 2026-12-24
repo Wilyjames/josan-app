@@ -25,7 +25,7 @@ Meilleure proposition suivante (décision COORD 24.12 : les hypothèses, jamais 
 
 ## Ce qui ne change pas
 
-Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. Dans la ville, la porte n'existe que là où le lieu « Gedächtnis » V2 est monté (sa propre clé).
+Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La ville d'aujourd'hui est une page statique dans un cadre : la ligne « n Sachen gelernt. · Ansehen » y est posée côté page par JUMEAU-1 (seite/gelernt-eins.js). Côté app : `gedaechtnisEins1224/stadtAnschluss.js` écoute « gelernt-oeffnen » et ouvre Wily sur « Was hast du gelernt? » ; `host/Host.jsx` branche l'écoute et l'arrête au démontage ; `host/buehne.js` joint `gelerntEins = { an, n }` aux données (le nombre d'aujourd'hui, jamais celui d'une lecture gardée). Clé éteinte : pas de champ, donc pas de ligne.
 
 ## Essais
 

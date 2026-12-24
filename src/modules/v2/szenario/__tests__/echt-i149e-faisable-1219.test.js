@@ -74,13 +74,12 @@ describe("concept 7.2 · scène réelle (concept:v2_echte_daten_1217 an) — les
 });
 
 describe("concept 7.5 · scène réelle — niveau 2 « sous conditions » sur le plan lu", () => {
-  it("une demande en 200 (ma-5843 tient Q4 protégé ; ma-5841/5842 sans titre 200 = « à confirmer ») : niveau 2, 0 Std. comptée sûre", () => {
+  it("une demande en 200 (ma-5843 tient Q4 protégé ; ma-5841/5842 sans titre 200 = pas gesperrt) : possible sans confirmation (ordre du Chef du 23.12.)", () => {
     relais();
     const r = frage(N({ posten: [{ funktion: "200", anzahl: 1, pflicht: true }] }));
     expect(r.antwort).toBe("plaene");
-    expect(r.gewissheit).toMatchObject({ fall: "bedingt", stufe: 2, stufeText: "Unter Bedingungen", fuerNaechsteStufe: ["N-5840: Personal bis 2026-12-22 bestätigen"] });
-    expect(r.gewissheit.text).toBe("Möglich, wenn bestätigt ist: N-5840: Personal bis 2026-12-22. Annahmen verbrauchen keine echte Ressource.");
-    expect(r.plaene[0].abdeckung).toMatchObject({ minutenBereit: 0, minutenBedingt: 570, bestandBereit: 1140 });
+    expect(r.gewissheit).toMatchObject({ fall: "bereit_geprueft", stufe: 3, fuerNaechsteStufe: [] });
+    expect(r.plaene[0].abdeckung).toMatchObject({ minutenBereit: 570, minutenBedingt: 0, bestandBereit: 1140 });
     expect(r.plaene[0].verletzt).toEqual([]);
   });
 });

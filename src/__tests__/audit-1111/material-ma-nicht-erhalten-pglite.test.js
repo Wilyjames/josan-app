@@ -34,6 +34,9 @@ const mitMeldung = (x) => { const v = START(); v.nichtErhalten.push(MELDUNG(x));
 const FREMD = { id: "ne-dora", schluessel: "ne-dora", baustelle: BS, artikel: "Aud-Kegel", artikelId: "art-aud", menge: 1,
   person: "Dora Probe", gemeldetAm: "2026-11-10T07:00:00.000Z", gemeldetVon: "Dora Probe", zurueckgezogen: false };
 
+/** 20261224010200 : reprendre SA propre annonce. */
+const ZURUECK = { zurueckgezogen: true, zurueckGrund: "Über Wily zurückgenommen", zurueckAm: "2026-11-11T08:00:00.000Z", zurueckVon: "Berta Probe" };
+
 beforeAll(async () => { await W.aufbauen(START()); }, 300000);
 afterAll(async () => { await W.abbauen(); });
 
@@ -67,11 +70,12 @@ describe("AUDIT-MAT A7 ② · EIN : le salarié peut écrire son propre signalem
     expect(x.nachher.nichtErhalten).toEqual([]);
   }, 300000);
 
-  it("un signalement existant (le sien ou celui d'un autre) ne se change ni ne se retire", async () => {
+  it("un signalement existant ne se change ni ne s'efface ; celui d'un autre ne se reprend pas", async () => {
     const basis = START(); basis.nichtErhalten = [MELDUNG({ zurueckgezogen: false }), FREMD];
     for (const aendern of [
       (v) => { v.nichtErhalten[0].menge = 0; },
-      (v) => { v.nichtErhalten[0].zurueckgezogen = true; },
+      (v) => { Object.assign(v.nichtErhalten[0], ZURUECK, { menge: 0 }); },
+      (v) => { Object.assign(v.nichtErhalten[1], ZURUECK); },
       (v) => { v.nichtErhalten[1].menge = 9; },
       (v) => { v.nichtErhalten = [v.nichtErhalten[0]]; },
     ]) {
