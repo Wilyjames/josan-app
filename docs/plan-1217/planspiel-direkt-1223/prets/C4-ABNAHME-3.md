@@ -1124,3 +1124,9 @@ Six gestes joués sur le banc, dans les deux modes, puis les mêmes sur h124. Ca
 | E. Un autre supprime le document qui attend | la saisie disparaît sans un mot | le document ne revient pas, la saisie reste visible : mieux |
 
 **Verdict : rien ne se perd, rien ne part deux fois, rien d'un autre n'est écrasé dans ces gestes. Un défaut nouveau, A : il faut un toucher de trop, et la phrase est fausse. B existait avant.**
+
+### Pour le Chef, en quatre lignes : la date d'une demande d'Urlaub, vue par le QM
+1. Le Qualitätsmanagement voit la demande d'Urlaub (nom, jours, statut), mais pas depuis quand elle attend ; ce n'est pas nouveau, c'était déjà ainsi le 22.12.
+2. Une clé du serveur cache cette date, avec les motifs, à tous les profils qui ne décident pas des demandes ; elle est allumée depuis la mi-novembre.
+3. L'éteindre montrerait aussi plus de choses à d'autres profils (Material, Fuhrpark, Unterkunft …) ; nous n'y touchons pas.
+4. À décider : le QM doit-il voir la date de la demande, et seulement la date ? Si oui, on l'ajoute pour lui seul.

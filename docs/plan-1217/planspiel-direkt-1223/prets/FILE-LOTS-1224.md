@@ -70,6 +70,8 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 
 ## En cours de pose
 - 3cf8396b4cab7693e4b3498f3e40bf5c78194c5d | c4/planungsassistent-h124-1224 (sur c2a7bf47348) | Planungsassistent au bureau : quand un jour est ouvert, les onglets « Zu tun, Vorschlag, Vergleich, Einstellungen » ne sont plus écrasés ; la liste défile dessous. Images : bilder-C4-ABNAHME-3. À poser avant ou avec 976dce55d50, qui ouvre tous les jours | — | —
+- 82f72c3a8988bc040c6d63f555520910e98c5d50 | c4/ecran-qm-1224 (sur e6c08ed7f9b, h137) | QM-Übersicht : les numéros « Aufgabe » de chaque Raum sont revenus, et les « Regeln, die noch keinem Raum zugeordnet sind » se voient de nouveau sans rien déplier | — | —
+- c07ba6afb652ecb59005951c6748831b4aec30d3 | c4/ecran-wochenvorrat-1224 (sur e6c08ed7f9b, h137) | Tagesberichte, stock de la semaine : les cinq cas les plus pressants se voient tout de suite, « Alle anzeigen » ouvre le reste | — | —
 
 ## Posés (production, heure de Berlin)
 | Heure | Version | Lot |
