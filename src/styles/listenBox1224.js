@@ -45,7 +45,6 @@ export const LISTEN_BOX_1224_CSS = `
 }
 @media screen{
  .shell .content :is(${LISTEN.join(",")})${LANG}{${BOX}}
- .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}
  .shell .content [data-anker="fg.entschieden"]>.sec-b:has(>.uk-karte:nth-of-type(5)){${BOX}}
  .shell .content [data-anker="datencenter.postfach"] ul${LANG}{${BOX}}
  /* le téléphone du Mitarbeiter (MA-TELEFON, scripts/ma-telefon-1223/welt-ma-gross.mjs) : « Meine Anfragen », Nachweise, Dokumente, ce que l'app fait pour toi */
@@ -59,7 +58,10 @@ export const LISTEN_BOX_1224_CSS = `
  .shell .content .lnp-filter>*{min-width:0;width:100%;max-width:none;margin:0}
  .shell .content .kat-wrap.kat-wrap{gap:var(--sp-2)}}
 /* au téléphone seulement : le Kosten-Inventar et la liste d'une carte du Zwilling, courts au bureau */
-@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}}
+@media screen and (max-width:620px){.shell .content :is(.ki-tabelle,.zvh-liste)${LANG}{${BOX}}
+ .shell .content .co-finanzen .fin-bst-liste${LANG}{display:block;${BOX}}}
+/* 24.12. (ordre du Chef : remettre les écrans) : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont de nouveau entiers dans la page */
+@media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}
 /* A4 24.12 : Kraftstoff, « Belege & Konten » : une phase dont un Beleg a des Teile porte « .ganz » (liste entière) ; aujourd'hui chaque Beleg en a, donc aucune des trois listes n'avait sa boîte.
    Au téléphone seulement ; au bureau, la page du 22.12. */
 @media screen and (max-width:620px){.shell .content [data-anker="kraftstoff.belege-phase"] .kf-liste.ganz${LANG}{${BOX}}}

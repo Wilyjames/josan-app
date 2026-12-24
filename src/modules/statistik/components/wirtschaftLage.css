@@ -36,3 +36,5 @@
 /* 24.12.2026 : « ohne Kraftstoff » steht unter seinem Betrag ; in den Karten des Telefons in eigener Zeile, rechts */
 .rent-ohne{display:block;flex:1 0 100%;text-align:right}
 @media(max-width:620px){.stk .tbl-wrap .st-rent td,[data-testid=renta-je-kunde] .tbl td{flex-wrap:wrap}}
+/* 24.12.2026 : les titres longs du pilotage passent sur deux lignes ; « Potenzial » est de nouveau à l'écran */
+.shell .content .tbl.wis-pilot thead th.r{white-space:normal;max-width:7.5rem}
