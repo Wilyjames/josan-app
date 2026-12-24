@@ -38,7 +38,7 @@ import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK, mitTagBezahlt, TAG_BEZAHLT_QK } from "../../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js"; import { useAndereMinutenBezahlt } from "../../lohn/tagBezahlt1224.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { clean, euro } from "../../../lib/format.js"; import { istDurchfuehrungHinweis } from "../istDurchfuehrung.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
@@ -290,9 +290,9 @@ export default function Zeiterfassung({
     zusatzQ.data, monat]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
-  const alleZeilen = useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
+  const alleZeilen = useAndereMinutenBezahlt(useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
     sicht, heute: heuteIso, eigenesTeam, saetzeCent }),
-  [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]);
+  [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]), { an: darfAbrechnen, weeks: wochenListe, magazine: { anwesen: anwesenL, ist: istL, durchfuehrung: durchfuehrungL, antraege, conf, zusatz: zusatzQ.data || null } });   // A6 1224 : le motif sous 8 h se juge sur le jour PAYÉ
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
   const zeilen = useMemo(() => { const l = filtern(alleZeilen, { marken, ...wahl }); return nur && l ? l.filter((z) => nur.includes(z.id)) : l; },
@@ -453,7 +453,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenAmTag(minuten, z), kategorie, text, grund, beleg, mindestGrund, funktion: z.tagFunktion ?? ((z.plan && z.plan.funktion) || ""), andereMinuten: z.andereMinutenTag || 0,
+      minuten: minutenAmTag(minuten, z), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
@@ -464,7 +464,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: z.tagFunktion ?? ((z.plan && z.plan.funktion) || ""), andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
+      minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null, erwartetAbrechnung: (d && d.abrechnung && d.abrechnung.id) || null,   // REV-ZB-17 : le décompte que l'écran voyait
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -1400,10 +1400,10 @@ const ROLLE_WORT = {
 //  K4-GPT-PERF-D2 (33-egress M) : über den Listen-Leser (`dokumenteListeAbfrage`), immer noch erst beim Öffnen —
 //  kv/dual die Zeile wie bisher, tables die Köpfe (belegOptionen liest nur Kopf-Felder : id, wurzel, version, ausgabe, rueckgabe, vorlage, akte, baustelle).
 
-function AbrechnungZelle({ z: zRoh, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = false,
+function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen, rolleAus = false,
   darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen,
   nachtrag = null, details = true }) {
-  const d = zRoh.doppel || null;
+  const d = z.doppel || null;
   // 27.10.2026 — Inhaber-QCM : l'euro d'une personne (ici l'écart du jour,
   // minutes × Grundlohn) ne se lit que par master / chefin / lohn. Les autres
   // profils de la Durchführung (QM, Einsatzleitung, Teamleiter) gardent les
@@ -1417,8 +1417,6 @@ function AbrechnungZelle({ z: zRoh, laeuft, darfAbrechnen, refusAbrechnen, rolle
   const [text, setText] = useState("");
   const [nachtragGrund, setNachtragGrund] = useState(""); const [mindestGrund, setMindestGrund] = useState("");   // ⑨
   const [belegId, setBelegId] = useState(""); const imFlug = useRef(false);   // BUGS-947 S206-1 : verrou d'envoi — hook REMONTÉ ici (il était après le retour anticipé `if (!d)` : React refuse un hook conditionnel)
-  const tagQ = useQuery({ queryKey: [...TAG_BEZAHLT_QK, zRoh.id], queryFn: () => import("../../lohn/tagBezahlt1224.js").then((x) => x.andereBezahltLesen(zRoh)), enabled: !!offen && zRoh.andereMinutenTag > 0, staleTime: 0, retry: 1 });
-  const z = offen ? mitTagBezahlt(zRoh, tagQ.data) : zRoh;   // 24.12 (A6, Z4) : les autres Schichten du jour, seulement si la paie les paie
   const dokQ = useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen }); const sdQ = useQuery({ queryKey: MINDEST_SD_QK, queryFn: mindestStammdatenLesen, enabled: !!offen });   // ⑨ : Minijob (Vertrag) wie die Porte
   // (K4-GPT-PERF-D2 : vorher eigener Schlüssel und der ganze Katalog, unter tables die ganze Zeile state:dokumente)
   const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
@@ -1451,7 +1449,7 @@ function AbrechnungZelle({ z: zRoh, laeuft, darfAbrechnen, refusAbrechnen, rolle
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
   const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
-    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.tagFunktion ?? (z.plan && z.plan.funktion), sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund, andereMinuten: z.andereMinutenTag || 0 });   // ⑨ · audit 10.11 Lohn m2 : par jour
+    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund, andereMinuten: z.andereMinutenTag || 0 });   // ⑨ · audit 10.11 Lohn m2 : par jour
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
   // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
@@ -1635,7 +1633,7 @@ function AbrechnungZelle({ z: zRoh, laeuft, darfAbrechnen, refusAbrechnen, rolle
                 onCommit={setNachtragGrund} />
             </label>
           ) : null}
-          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.tagFunktion ?? (z.plan && z.plan.funktion), sd: sdQ.data || null, name: z.person && z.person.name, andereMinuten: z.andereMinutenTag || 0 }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
+          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, andereMinuten: z.andereMinutenTag || 0 }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
           <label className="ze-abr-feld ze-abr-feld-breit">
           <span className="ze-abr-l">{tt("Beleg")}</span>

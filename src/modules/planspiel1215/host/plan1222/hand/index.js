@@ -139,6 +139,8 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
       const lage = await lesenSicher(h, w, p);
       if (accord && lage && abweichung(erwartet.get(s.id), lage).length) { s.aenderungen = aenderungenVon(s.art, erwartet.get(s.id), lage); s.accord = accordVon(s.aenderungen); }
       if (!lage || (abweichung(erwartet.get(s.id), lage).length && !(accord && s.accord === "gilt"))) throw Object.assign(new HandNein("Der Stand hat sich gerade geändert."), { stand: STAND.veraltet });
+      const schon = h.schonGut ? h.schonGut(w, lage, p) : "";   // 24.12 : rien à faire n'est pas « nicht gegangen » ; la suite du Weg continue
+      if (schon) { s.stand = STAND.erledigt; s.grund = schon; s.ergebnis = { merk: null }; s.fertigAm = p.jetzt().toISOString(); melden(s); continue; }
       const u = urteilen(h, w, lage, p);
       if (u.stand !== STAND.bereit) throw Object.assign(new HandNein(u.grund), { stand: u.stand });
       await planFrisch(s.art, w, p); ab = spurJetzt();
@@ -146,7 +148,7 @@ export async function handAusfuehren(plan, { ja = false, ohne: ohne0 = [], zuges
       const wartet = !!(r.schluessel && p.wartet(r.schluessel));
       s.stand = wartet ? STAND.wartet : r.teil ? STAND.teil : STAND.erledigt;
       s.grund = wartet ? "Noch nicht gesendet. Es geht raus, sobald wieder Netz da ist." : r.hinweis || "";
-      s.ergebnis = { merk: r.merk === undefined ? null : r.merk }; s.fertigAm = p.jetzt().toISOString();
+      s.ergebnis = { merk: r.merk === undefined ? null : r.merk, ...(r.schluessel ? { schluessel: r.schluessel } : null) }; s.fertigAm = p.jetzt().toISOString();
       if (s.zurueck.moeglich && !s.ergebnis.merk) s.zurueck = { moeglich: false, satz: "Rückgängig geht hier nicht: die App hat keinen Bezug zurückgegeben." };
       try { await p.neuLesen(h.neu || []); } catch { /* l'écran relira de lui-même */ }
       for (const x of dran.slice(dran.indexOf(s) + 1)) erwartet.set(x.id, await lesenSicher(handgriff(x.art), x.aktion.werte, hilfe(x)));   // nos propres gestes ne rendent pas la suite « veraltet »
@@ -180,7 +182,7 @@ const tagDanach = (iso) => { const d = new Date(`${txt(iso)}T12:00:00Z`); d.setU
 export async function handZurueck(ergebnis, { nur = null, onSchritt = null, porten = echtePorten() } = {}) {
   const aus = ergebnis.schritte.map((s) => ({ ...s })), wahl = nur ? new Set(nur) : null;
   const reihe = aus.filter((s) => kannZurueck(s) && (!wahl || wahl.has(s.id))).reverse(), istBett = (s) => s.art === ART.belegen, dran = [...reihe.filter((s) => !istBett(s)), ...reihe.filter(istBett)];
-  let ok = 0, schlecht = 0, bett = 0, stumm = 0, halt = false;
+  let ok = 0, schlecht = 0, bett = 0, stumm = 0, offline = 0, halt = false;
   for (const s of dran) {
     const noch = istBett(s) ? schichtenZumBett(s, aus) : [];
     if (noch.length) {
@@ -191,7 +193,9 @@ export async function handZurueck(ergebnis, { nur = null, onSchritt = null, port
     }
     if (halt) continue;
     const h = handgriff(s.art); let ab = spurJetzt();
-    try { await planFrisch(s.art, s.aktion.werte, porten); ab = spurJetzt(); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf)); s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
+    try { await planFrisch(s.art, s.aktion.werte, porten); ab = spurJetzt(); await h.rueck(s.aktion.werte, s.ergebnis.merk, mitHilfe(porten, s.ruf));
+      if (s.ergebnis.schluessel && porten.wartet && porten.wartet(s.ergebnis.schluessel)) { offline += 1; s.stand = STAND.wartet; s.grund = "Das Zurücknehmen ist noch nicht gesendet. Es geht raus, sobald wieder Netz da ist."; if (onSchritt) onSchritt({ ...s }); continue; }   // 24.12 : déposé sur l'appareil, pas encore au serveur
+      s.stand = STAND.zurueck; s.grund = "Zurückgenommen."; ok += 1; try { await porten.neuLesen(h.neu || []); } catch { /* l'écran relira */ } }
     catch (e) { if (e.stand === STAND.unklar || ohneAntwort(e, ab)) { stumm += 1; halt = true; s.stand = STAND.unklar; s.grund = "Rückgängig nicht bestätigt: Der Server hat nicht geantwortet. Bitte prüfen, ob es zurückgenommen ist."; if (onSchritt) onSchritt({ ...s }); continue; }   // 24.12 : ni « zurückgenommen » ni « ging nicht »
       schlecht += 1; halt = s.art !== ART.aufgabe; s.grund = `Rückgängig ging nicht: ${fehlerText(e)}`; }
     if (onSchritt) onSchritt({ ...s });
@@ -201,7 +205,7 @@ export async function handZurueck(ergebnis, { nur = null, onSchritt = null, port
   //  l'ancien plan est déjà parti : sans un nouvel envoi, la personne retirée croit toujours travailler
   const nochmal = ok && aus.some((s) => s.art === ART.planSenden && s.stand === STAND.erledigt) && aus.some((s) => (s.art === ART.besetzen || s.art === ART.ersatz) && s.stand === STAND.zurueck) ? " Der Plan mit der Änderung ist aber schon gesendet. Bitte den Plan noch einmal senden, damit alle den richtigen Stand haben." : "";
   const erg = { ...ergebnis, id: kennung("erg"), schritte: aus, stand: ok && !rest ? "zurueck" : ok ? "teilweise" : ergebnis.stand,
-    satz: stumm ? `Rückgängig nicht bestätigt: Der Server hat nicht geantwortet. Bitte prüfen.${ok ? ` ${n1(ok, "Schritt ist", "Schritte sind")} zurückgenommen.` : ""}${bleibt}` : ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${zurueck} zurück, ${n1(rest, "bleibt", "bleiben")}.${bleibt}${nochmal}` : schlecht ? `Rückgängig ging nicht.${bleibt}` : bett ? `Noch nichts zurückgenommen.${bleibt}` : "Hier lässt sich nichts zurücknehmen." };
+    satz: stumm ? `Rückgängig nicht bestätigt: Der Server hat nicht geantwortet. Bitte prüfen.${ok ? ` ${n1(ok, "Schritt ist", "Schritte sind")} zurückgenommen.` : ""}${bleibt}` : offline ? `Das Zurücknehmen wartet auf Netz (${n1(offline, "Schritt", "Schritte")}). Es geht von selbst raus.${ok ? ` ${n1(ok, "Schritt ist", "Schritte sind")} zurückgenommen.` : ""}${bleibt}` : ok && !rest ? "Alles ist zurückgenommen." : ok ? `Nur teilweise zurückgenommen: ${zurueck} zurück, ${n1(rest, "bleibt", "bleiben")}.${bleibt}${nochmal}` : schlecht ? `Rückgängig ging nicht.${bleibt}` : bett ? `Noch nichts zurückgenommen.${bleibt}` : "Hier lässt sich nichts zurücknehmen." };
   if (ok) await spur(porten, ergebnis.simuliertAm ? "szenario_zurueckgenommen" : "planspiel_geste_zurueck", ergebnis, erg);
   return erg;
 }

@@ -282,6 +282,7 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [szAuf, setSzAuf] = useState(() => !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:620px)").matches));
+  const [vglAuf, setVglAuf] = useState(szAuf), [bfAuf, setBfAuf] = useState(szAuf);   // 24.12. : au téléphone, la référence et le formulaire du Befund attendent aussi sur leur titre
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
     stunden: "", satzAlt: "", satzNeu: "", reBetrag: "" });
   const [szErgebnis, setSzErgebnis] = useState(null);
@@ -317,13 +318,13 @@ function WirtschaftInhalt({ ctx }) {
     : ursacheArt({ belege: form.belege }).art };
   const formFehler = befundFehler(formKandidat);
 
-  const vorschlagen = (b) => setForm({
+  const vorschlagen = (b) => { setBfAuf(true); setForm({
     titel: clean(b.label).slice(0, 120),
     besitzerRolle: b.key.startsWith("doppelt") ? "verwaltung"
       : (b.key === "rechnung_fehlt" ? "lnb" : "einsatzleiter"),
     frist: "", nachweis: "", ausVergleich: b.art === "hypothese" && !b.belege.length,
     belege: b.belege || [], betrag: b.betrag == null ? null : b.betrag,
-  });
+  }); };
 
   const anlegen = async () => {
     try {
@@ -475,7 +476,8 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */}
       <section className="sec"><div className="sec-b">
-        <h3 className="wis-h3" data-anker="wirtschaft.vergleich">{tt("Vergleichbare Referenz")}</h3>
+        <details className="wis-falte" open={vglAuf} onToggle={(e) => setVglAuf(e.currentTarget.open)}>
+        <summary><h3 className="wis-h3" data-anker="wirtschaft.vergleich">{tt("Vergleichbare Referenz")}</h3></summary>
         <div className="wis-nenner" data-anker="wirtschaft.vergleich.nenner">
           {VERGLEICH_NENNER.map((n) => (
             <button key={n} type="button"
@@ -500,6 +502,7 @@ function WirtschaftInhalt({ ctx }) {
               </b></div>
             <p className="wis-formel">{tt("Formel")}: {tt(vergleich.formel)}</p>
           </div>}
+        </details>
       </div></section>
 
       {/* ---------- ⑥ SÉRIES ET BUDGET ---------- */}
@@ -634,6 +637,8 @@ function WirtschaftInhalt({ ctx }) {
       <section className="sec"><div className="sec-b">
         <h3 className="wis-h3" data-anker="wirtschaft.befunde">{tt("Befunde und Aufgaben")}</h3>
 
+        <details className="wis-falte" open={bfAuf} onToggle={(e) => setBfAuf(e.currentTarget.open)}>
+        <summary><b>{tt("Befund anlegen")}</b></summary>
         <div className="wis-form" data-anker="wirtschaft.befund.form">
           <label className="field"><span>{tt("Titel")}</span>
             <GeduldigesFeld value={form.titel} ankerName="wirtschaft.befund.titel"
@@ -669,6 +674,7 @@ function WirtschaftInhalt({ ctx }) {
             {tt("Befund anlegen")}
           </button>
         </div>
+        </details>
 
         {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
             Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
