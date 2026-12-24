@@ -58,3 +58,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224005600 | falsche_alarme_personen_1224 (Ausfall, Planungsfall, Dokument läuft ab, AU fehlt : plus d'alerte fausse côté serveur) | Z4 |
 
 **Prochain libre : 20261224005700**
+
+| 20261224005700 | server_selbstheilung_1224 (le serveur rejoue une tâche automatique ratée ou arrêtée ; clé éteinte) | Z0 |
+
+**Prochain libre : 20261224005800**
