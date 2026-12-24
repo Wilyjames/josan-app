@@ -37,5 +37,6 @@ describe("Josan, das Gespräch", () => {
     const G = { satz: "Wann fährt Max Muster morgen los?", stand: { id: "fg-f1", person: "Max Muster", zeit: { genannt: "tag", tag: "2026-12-25" }, text: "" }, zeitWort: "morgen", kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
     expect(folgeLesen("Verschieb ihn auf 6:30 Uhr", G, W).satz).toBe("Verschieb die Abfahrt von Max Muster am 25.12.2026 auf 6:30 Uhr"); expect(folgeLesen("Nimm Erika Beispiel da raus", G, W).satz).toBe("Nimm Erika Beispiel am 25.12.2026 aus dem Auto von Max Muster");
     expect(folgeLesen("Ändere den Treffpunkt auf Bahnhof Musterstadt", G, W).satz).toBe("Ändere den Treffpunkt von Max Muster am 25.12.2026 auf Bahnhof Musterstadt"); expect(folgeLesen("Ändere den Treffpunkt von Erika Beispiel auf Bahnhof Musterstadt", G, W)).toBeNull();
+    const H = { ...G, satz: "Wer sitzt bei Max Muster im Auto?", stand: { ...G.stand, zeit: { genannt: null } }, zeitWort: "", kopf: "Freitag, 25.12.2026: Max Muster fährt um 07:00 Uhr nach Hanau." }; expect(folgeLesen("Nimm Erika Beispiel da raus", H, W).satz).toBe("Nimm Erika Beispiel am 25.12.2026 aus dem Auto von Max Muster");
   });
 });

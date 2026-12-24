@@ -136,7 +136,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
   if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine) : null; if (s) return { satz: s };
-    if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort), z.woerter.personen); if (fs) return { satz: fs }; }
+    if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const tagDa = /(\d{2}\.\d{2}\.\d{4})/.exec(txt(G.kopf)), fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort) || (tagDa ? `am ${tagDa[1]}` : ""), z.woerter.personen);   // ohne genannten Tag : der Tag, den die Antwort genannt hat if (fs) return { satz: fs }; }
     if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
