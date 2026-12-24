@@ -77,6 +77,13 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 2 | La ville agit seule : elle va au lieu, s'assombrit autour, éclaire la chaîne ; ouverte ou non. « Was wäre, wenn … » ouvre la vue riche. | page : un fichier neuf + `josan.js#ziel` (avec JUMEAU-1) ; app : `post.js#zielRein` |
 | 3 | « Mach das » : le Weg proposé devient un Auftrag, carte « Ja », exécution par le chemin existant, Rückgängig ; la ville montre ensuite le résultat. | neufs + `befehlStatt` |
 | 4 | Voix : la même chose dite, dans l'assistant et dans la barre de la ville (branché sur FONCTIONS-2 et sur `fragtZurueck` de A5). « Mach weiter ». | selon FONCTIONS-2 |
+**Journal de T1**
+- 24.12., 17:45 · Lot 1 prêt : `c4/zwilling-smart-1-1224` @ 0edf03aef7f. Lot 2, la page : `c4/zwilling-smart-1-seite-1224` @ 96dbae3ba1b. Lignes dans FILE-LOTS, images dans `captures/stadt-sprechen-1224/`.
+- Vu en passant, pas à moi : dans un banc neuf, les premières questions à Josan reçoivent la ville SANS les cas (« Die Fälle sind gerade nicht gelesen ») ; « Noch einmal lesen » ne les ramène pas tout de suite, trois ou quatre sessions plus tard ils sont là. La lecture est `josan/lesung.js`. Ma réponse dit alors « mindestens » et propose « Noch einmal lesen ».
+- Ordre du Chef de 17:15 (« Josan s'appelle maintenant Willy », « attention au CSS ») : recopié dans ORDRES-CHEF-1224.md avec la mesure (695 fichiers). Les cartes de ma réponse ont été refaites courtes (cinq lignes au plus).
+- Reste à faire, dans l'ordre : « zeig mir » depuis l'assistant de l'app ouvre la ville et y rejoue la phrase ; « Was wäre, wenn … » ouvre la vue riche (`faelltAus`) ; lot 3 « Mach das » ; lot 4 la voix.
+
+
 ### T2 · ZWILLING-SMART-2
 État des lieux (24.12., 17:05, lu dans `c4/zug25-stand-1620` ; rien lancé encore). Branche `c4/zwilling-smart-2-1224`, clé `zwilling:folgen_vor_geste_1224`.
 
