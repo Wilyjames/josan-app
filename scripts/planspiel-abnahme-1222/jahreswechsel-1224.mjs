@@ -30,17 +30,23 @@ const saat = async (db) => {
   await setz("app:stammdaten", sd); await setz("state:verwaltung", v); await setz("state:antraege", an); await setz("state:buero", []); return `${FAELLE.length} Konten gesetzt`;
 };
 const bank = await bankStarten({ karte: process.env.KARTE, an: [], welt: saat });
-const s = await bank.sitzung({ drole: process.env.ROLLE || "verwaltung", breite: 1440, hoehe: 1000, planspiel: false, uhr: UHR }); await s.geh("/urlaubverw"); await s.ruhig(20000, 1200);
+const s = await bank.sitzung({ drole: process.env.ROLLE || "verwaltung", breite: +process.env.BREITE || 1440, hoehe: +process.env.HOEHE || 1000, planspiel: false, uhr: UHR }); await s.geh("/urlaubverw"); await s.ruhig(20000, 1200);
 const reihe = (m) => s.page.locator(`[data-such-key="urlaub:${m.id}"]`).first(), rest = async (m) => ((await reihe(m).count()) ? (await reihe(m).innerText()).replace(/\s+/g, " ") : "(nicht in der Liste)");
 const vorRest = []; for (const [i] of FAELLE.entries()) vorRest.push(await rest(P[i]));
 const knopf = s.page.getByTestId("verwaltung-urlaub-jahreswechsel-alle"); if (!(await knopf.count())) { console.log("KEIN KNOPF", (await s.page.locator(".shell .content").innerText()).slice(0, 1500)); await bank.zu(); process.exit(1); }
 await knopf.click(); const modal = s.page.locator(".frage-bg").last(); await modal.waitFor({ timeout: 8000 }); const vorschau = await modal.innerText(); if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD.replace(".png", "-frage.png") });
 await s.page.getByRole("button", { name: "Jahreswechsel buchen" }).last().click();
 let konten = {}; for (let i = 0; i < 80; i++) { await s.page.waitForTimeout(500); konten = (await hol("state:verwaltung", {})).urlaubKonto; if (P.slice(0, FAELLE.length).every((m) => !konten[m.id] || +konten[m.id].jahr === 2027)) break; } await s.page.waitForTimeout(1500);
-let schlecht = 0; const nachher = JSON.stringify(konten);
+let schlecht = 0;
 for (const [i, [titel, , , ueb, gen, soll]] of FAELLE.entries()) { const k = konten[P[i].id] || {}, z = await rest(P[i]), de = (x) => String(x).replace(".", ","), zahlen = z.match(/-?−?\d+(?:[.,]\d+)?/g) || [];
   const gut = +k.jahr === 2027 && +k.uebertrag === ueb && +k.genommen === gen && (soll == null || zahlen.some((x, j) => j > 2 && x.replace(",", ".").replace("−", "-") === String(soll))); if (!gut) schlecht++;
   const vor = vorschau.split("\n").find((x) => x.startsWith(P[i].name)) || "(nicht in der Vorschau)"; console.log(gut ? "RICHTIG" : "FALSCH ", `${titel} | soll Übertrag ${de(ueb)}, genommen ${de(gen)}, Rest ${soll == null ? "–" : de(soll)} | Konto ${k.jahr}: ${k.uebertrag}, ${k.genommen}, Anspruch « ${k.anspruch} »\n         vorher ${vorRest[i]}\n         Frage  ${vor}\n         Zeile  ${z}`); }
 if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD });
-await s.page.reload(); await s.ruhig(20000, 1500); const wieder = await knopf.count(), gleich = JSON.stringify((await hol("state:verwaltung", {})).urlaubKonto) === nachher; if (wieder || !gleich) schlecht++;
-console.log(`zweites Mal: Knopf ${wieder ? "noch da" : "weg"}, Konten ${gleich ? "gleich" : "GEÄNDERT"} ; http ≥ 400: ${s.http4.length}`, s.http4.slice(0, 5)); console.log(schlecht ? `${schlecht} falsch` : `alle ${FAELLE.length} richtig`); await s.zu(); await bank.zu(); process.exit(schlecht ? 1 : 0);
+const vi = FAELLE.findIndex((f) => f[0].startsWith("Zwei Tage mehr")), V = P[vi], band = s.page.getByTestId("urlaub-zu-viel"), ueb = async () => +(await hol("state:verwaltung", {})).urlaubKonto[V.id].uebertrag, warte = async (z) => { for (let i = 0; i < 40 && (await ueb()) !== z; i++) await s.page.waitForTimeout(250); await s.page.waitForTimeout(1200); return (await ueb()) === z; };
+const prüf = (w, gut, mehr = "") => { if (!gut) schlecht++; console.log(gut ? "RICHTIG" : "FALSCH ", w, gut ? "" : mehr); };
+prüf("die Frage nennt die Person und die 2 Tage", vorschau.includes(`1 Person hat 2026 mehr Urlaub genommen, als ihr zustand. ${V.name}: 2 Tage`), vorschau); prüf("der Hinweis nennt nur sie", (await band.getByTestId("urlaub-zu-viel-zeile").count()) === 1 && (await band.innerText()).includes(V.name), await band.innerText().catch(() => "fehlt"));
+await band.scrollIntoViewIfNeeded(); if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD.replace(".png", "-band.png") });
+await band.getByRole("button", { name: "Von 2027 abziehen" }).click(); prüf("« Von 2027 abziehen » : Übertrag −2, Rest 22", (await warte(-2)) && /\b22\b/.test(await rest(V)), await rest(V)); if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD.replace(".png", "-ab.png") });
+await band.getByRole("button", { name: "Rückgängig" }).click(); prüf("« Rückgängig » : Übertrag 0, Rest 24", (await warte(0)) && /\b24\b/.test(await rest(V)), await rest(V));
+const danach = JSON.stringify((await hol("state:verwaltung", {})).urlaubKonto); await s.page.reload(); await s.ruhig(20000, 1500); const wieder = await knopf.count(), gleich = JSON.stringify((await hol("state:verwaltung", {})).urlaubKonto) === danach; if (wieder || !gleich) schlecht++;
+console.log(`zweites Mal: Knopf ${wieder ? "noch da" : "weg"}, Konten ${gleich ? "gleich" : "GEÄNDERT"} ; http ≥ 400: ${s.http4.length}`, s.http4.slice(0, 5)); console.log(schlecht ? `${schlecht} falsch` : `alle ${FAELLE.length} Konten und das Abziehen richtig`); await s.zu(); await bank.zu(); process.exit(schlecht ? 1 : 0);

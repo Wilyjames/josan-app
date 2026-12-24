@@ -22,7 +22,7 @@ import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { urlaubKontoAnzeige } from "../logic.js";
 import { luAn, LU_SCHALTER } from "../../abwesenheit/luSchalter.js";
-import { zahl } from "../urlaubVoraus1223.js"; import { verwaltungRepository } from "../repository.js";   // P1 P37 : la porte existante, appelée avec son 4e argument `opts` (le passe-plat de hooks.js reste celui de Q22)
+import { zuVielGenommen, zuVielSatz } from "../urlaubZuViel1224.js"; import { zahl } from "../urlaubVoraus1223.js"; import { verwaltungRepository } from "../repository.js";   // P1 P37 : la porte existante, appelée avec son 4e argument `opts` (le passe-plat de hooks.js reste celui de Q22)
 
 /** Les Mitarbeiter dont le compte est écrit sur une année ANTÉRIEURE à `jahr`. */
 function kontenImVorjahr(mitarbeiter, urlaubKonto, jahr) {
@@ -36,8 +36,8 @@ function kontenImVorjahr(mitarbeiter, urlaubKonto, jahr) {
 function jahreswechselVorschau(liste, urlaubKonto, jahr, kontoOpts) {
   return liste.map((m) => {
     const a = urlaubKontoAnzeige(urlaubKonto[m.id], new Date(`${jahr}-01-02T12:00:00`), kontoOpts(m.id));
-    return `${m.name}: ${a.vonJahr} → ${jahr} · ${tt("Übertrag")} ${zahl(+a.konto.uebertrag || 0)}`
-      + ` · ${tt("bereits genommen")} ${zahl(+a.konto.genommen || 0)}`;
+    return `${m.name}: ${a.vonJahr === jahr - 1 ? "" : `${a.vonJahr} → ${jahr} · `}${tt("Übertrag")} ${zahl(+a.konto.uebertrag || 0)}`
+      + (+a.konto.genommen ? ` · ${tt("bereits genommen")} ${zahl(+a.konto.genommen)}` : "");
   });
 }
 
@@ -48,9 +48,11 @@ export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], no
   if (!luAn(LU_SCHALTER.JAHRESWECHSEL) || !liste.length || !vw.urlaubJahrUebernehmen) return null;
   const buchen = async () => {
     const zeilen = jahreswechselVorschau(liste, vw.urlaubKonto, jahr, kontoOpts);
+    const viel = zuVielGenommen({ mitarbeiter: liste, urlaubKonto: vw.urlaubKonto, now, kontoOpts });
     const ja = await frage({ titel: tt("Jahreswechsel für alle Urlaubskonten buchen?"),
       text: `${liste.length} ${tt("Konten")} → ${jahr}`,
       details: zeilen.slice(0, 15).join("\n") + (zeilen.length > 15 ? `\n… +${zeilen.length - 15}` : "")
+        + (viel.length ? `\n\n${zuVielSatz(viel.length, jahr - 1, tt)} ${viel.map((z) => `${z.ma.name}: ${zahl(z.tage)} ${tt(z.tage === 1 ? "Tag" : "Tage")}`).join(", ")}. ${tt("Diese Tage werden nicht von selbst abgezogen. Danach kannst du sie je Person abziehen.")}` : "")
         + "\n\n" + tt("Der Rest des Vorjahres wird vollständig als Übertrag gebucht. Er wird zuerst verbraucht und verfällt nach dem 31.03. (soweit nicht verbraucht), wenn der Mitarbeiter vorher darauf hingewiesen wurde (Hinweis im Konto). Die Tage und der alte Übertrag des Vorjahres bleiben im Konto abgelegt; jeder Wechsel steht im Verlauf."),
       okLabel: tt("Jahreswechsel buchen"), gefahr: false });
     if (!ja) return;
