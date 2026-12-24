@@ -1,8 +1,8 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 24.12., 05:21. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 24.12., 05:52. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent G3, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
+**En une phrase : l'app du Mitarbeiter est BON pour l'envoi (`c4/h98-naechste-1224` @ 9e23fe3b6a8 réunie avec 1ff9a5fe8e3, 1e532b40440 et 155aaa89cd7, clés neuves allumées) ; K2, K3, K4 et T1 sont réparés et revus ; pas FINI : restent G3, G4, D6, D7, D16, un vrai téléphone, les suites de tests, et la clé `netz:lese_bremse_1224` à voir au bureau.**
 
 ## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
@@ -56,6 +56,8 @@
 | G2 | Maison toute neuve sans plan : « Dein Plan konnte gerade nicht geladen werden » | MA-1 | FAIT, revu sur 155aaa89cd7 ; la migration 20261223561000 doit être posée ; sans elle, l'app dit comme avant |
 | OA | Compte sans fiche : quoi faire, et son mot de passe | ABNAHME-2 | FAIT, revu sur 4e27cdbde20 |
 | G3 | Avant 5 h, Heute dit « Schöne Nacht », Stunden et Team « Guten Abend » à la même minute | MA-1 | MANQUE, pas bloquant |
+| U1 | Teilzeit préparée pour janvier : les congés de 2026 tombaient de 24 à 12 jours | A6 | FAIT avec `urlaub:vertrag_am_1224`, revu à 360 sur 98ae7fae3a1 (Stunden et Frag Josan) ; le report de fin d'année est jugé au bureau |
+| G4 | Personne sans aucun Einsatz : « Vertrag 18,5 h/Woche » dès décembre pour un contrat qui commence en janvier | MA-1 | MANQUE, pas bloquant |
 | S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir
