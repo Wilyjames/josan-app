@@ -197,3 +197,14 @@ Aucune clé, aucune migration, rien posé.
 - **Tests** : 1155 fichiers qui lisent ce que j'ai changé : 9 rouges, déjà là sur la base sans mon travail. Trois rouges à moi trouvés et corrigés ; 394 fichiers rejoués après la correction, pas les 1155.
 - **Pas prouvé** : un vrai téléphone.
 - **À décider (Chef)** : de minuit à 5 h l'entête dit « Schöne Nacht » sur deux écrans et « Guten Abend » sur les autres. Pas touché.
+
+## « Zurück » du téléphone dans toute l'app, et le brouillon qui revient · c4/h98-zurueck-1224
+
+- **Où** : `c4/h98-zurueck-1224` @ 4991dd205b3, posé sur la production 3baab8ad268. Ni migration, ni `App.jsx`.
+- **Avant** : au Plan de l'Einsatzleitung, 6 feuilles sur 6 : « Zurück » quittait la page.
+- **Après, à 360** : 69 feuilles ouvertes chez 11 profils, toutes se ferment et l'écran reste. Deux (« Groß schreiben ») ont demandé une correction, prouvée au banc de tests.
+- **Une saisie commencée** : « Eingabe verwerfen? » d'abord. « Weiter ausfüllen » ou un second « Zurück » : tout reste. Aussi pour un long texte écrit dans la page, à côté de son bouton d'envoi.
+- **Une seule pièce** : `src/lib/zurueckTelefon.js`, sans clé (défaut corrigé), téléphone seulement. Une feuille qui avait déjà son « Zurück » le garde.
+- **Le brouillon** : clé `ma:entwurf_bleibt_1224`, **AUS**, Empfehlung : an. 10 formulaires sur 10 : le texte revient après un rechargement brusque. Envoyé ou fermé exprès : effacé. Le Team-Chat garde son propre brouillon, comme avant. Pas gardés : une photo, un choix dans une liste.
+- **Tests** : 12 essais nouveaux dans un vrai Chromium ; 1240 fichiers liés : 14 fichiers rouges, déjà là sur la production ; un rouge à moi, corrigé.
+- **Pas prouvé** : un vrai téléphone. iOS (Safari) n'est pas dans la machine ; seul Chromium a été joué.
