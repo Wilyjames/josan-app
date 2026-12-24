@@ -114,6 +114,8 @@ export const PAARE_C_BOX = Object.freeze([
 ]);
 // C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
 const C4_NULL_1223 = [
+  // 24.12.2026 (ordre du Chef) : l'heure du Wochenplan sur la carte, d'un geste (plan-abgleich-karte-1224.test.jsx)
+  ["<PflichtListe plan={data} drole={drole} onZu", "<PflichtListe onZu"],
   // 24.12.2026 (ordre du Chef) : la carte des LN préparés des projets ; « → Wochenplan » ouvre la semaine du LN (projekt-ln-lnw-vorbereitung-1224.test.jsx)
   ["? (k, von) => props.goto(\"plan\", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten", "? () => props.goto(\"plan\", wi) : undefined} stammdaten"],
   ["import { pflichtListeAn, pflichtTypAn, wocheIndexFuer }", "import { pflichtListeAn, pflichtTypAn }"],
@@ -134,7 +136,13 @@ const C4_NULL_1223 = [
 export const vorPerson1223 = (s) => s.split("Der Haken wird auf der Baustelle gesetzt. Wer den Nachweis geschickt hat, wird benachrichtigt.").join("Der Haken wird auf der Baustelle gesetzt und der Sakra benachrichtigt.")
   .split("Wer den Nachweis geschickt hat, wird benachrichtigt und kann ihn korrigiert neu hochladen.").join("Der Sakra wird benachrichtigt und kann den Nachweis korrigiert neu hochladen.")
   .split("Notiz an die Person (was genau korrigieren?)").join("Notiz an den Sakra (was genau korrigieren?)");
-export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(vue, C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+/** 24.12.2026 (ordre du Chef : la fiche d'un projet montre ses LN) : « Öffnen » y mène au LN dans l'onglet « Vorbereitete LN der Projekte ». */
+export const PAARE_PROJEKT_LN_1224 = [
+  [" const [pfZiel, setPfZiel] = useState(\"\");   // 24.12 : le LN demandé depuis la fiche d'un projet", ""],
+  [" setPfZiel(z && z.extra && z.extra.dossier ? z.extra.dossier : \"\"); }}", " }}"],
+  ["<LnPostfach key={\"projekte-\" + pfZiel} dossierAnfang={pfZiel} data", "<LnPostfach data"],
+];
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vorParcours("src/modules/ln/components/LnManagementView.jsx", vorPerson1223(vorZielA2(ohne(ohne(vue, PAARE_PROJEKT_LN_1224, "Projekt-LN 1224"), C4_NULL_1223, "C4 1223")))))), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 /** 23.12.2026 (C2-BAUSTELLE-GANZ) : un LN reçu, pas encore accepté, n'est pas « ohne LN ». */
 export const PAARE_BAUSTELLE_1223 = [
