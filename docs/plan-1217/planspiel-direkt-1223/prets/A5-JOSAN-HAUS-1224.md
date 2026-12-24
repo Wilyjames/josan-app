@@ -99,3 +99,19 @@ Mesure dans l'app montée (Geschäftsführung et téléphone du Mitarbeiter, env
 - « Diese Frage kenne ich nicht » n'est plus montré : une phrase simple, deux idées, et « Im Internet suchen » (jamais quand un nom de la maison est dans la phrase ; rien ne part sans appuyer).
 - « Wie spät ist es? » au milieu d'une conversation ne la coupe plus : « Und am Samstag? » suit la question d'avant.
 - « Informiere die Besatzung von … » donne la bonne carte aussi à la Geschäftsführung.
+
+## Relances courtes, retour, ordres de tous les jours (24.12., 22:10)
+Mesure dans l'app montée, 12 profils, 60 phrases dites à la suite : 14 mal comprises avant, 1 maintenant (« Und welche noch? » après une réponse d'une seule ligne ouvrait le plan ; corrigé ensuite, essayé au banc).
+- « Von wem? », « Seit wann? », « Von welcher Baustelle? », « Wer ist dafür zuständig? », « Wie hoch sind die? », « Welche hatte die meisten? », « Und welche noch? » : la réponse d'avant est relue, rien de neuf n'est montré. Ce qu'elle ne dit pas est dit ainsi.
+- « Wann muss er zum TÜV? » après « Wer fährt den Bus …? » : le Bus, plus la personne.
+- « Nimm … am Freitag aus dem Plan » : l'ordre écrit, prévient la personne si elle avait confirmé, et se défait. « Mach das rückgängig » puis « Ja » : défait pour de bon (avant : la carte revenait et le « Ja » tombait à côté).
+- « … hat gekündigt », « … verlässt uns zum … », « Exportiere den Wochenplan als PDF », « Öffne die Einstellungen », « Übersetze … auf Polnisch », « Wem gehört die Nummer …? » (Stammdaten seulement), « Schalte den Dunkelmodus ein », « Mach die Schrift größer », « Mahne die offenen Rechnungen an », « Mach einen Termin mit … ».
+- « Zeig mir die Kosten von letztem Monat », « Was kosten die Baustellen im November? », « Kosten je Baustelle » : les chiffres ; avant, l'écran du plan ou rien.
+
+## Wily apprend (part 5 de WILY-TRAINING-1224.md)
+Clé `josan:wily_lernt_1224`, migration `20261224013300_wily_lernt_1224.sql`, inverse à côté, fiche `docs/schalter/josan-wily-lernt-1224.md`.
+1. Une phrase pas comprise se compte sans nom, sans jour, sans nombre, sans compte. Rien de la santé, aucun nom des Stammdaten : l'app et le serveur vérifient tous les deux.
+2. Écran Wily, sous le catalogue, pour Geschäftsführung et Administrator : « Das hat Wily nicht verstanden ». « Das heißt … », et toute la firme en profite. Wily refuse une cible qu'il ne comprend pas lui-même.
+3. La personne reformule et ça marche : Wily demande « Meintest du das auch mit „…“? ».
+Essayé dans l'app montée : une phrase inventée apprise avec une personne est comprise aussitôt avec une autre personne.
+À poser dans cet ordre : la migration, puis le code, puis la clé.

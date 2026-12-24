@@ -154,3 +154,9 @@ Trouvé par la série, réglé : mon fichier neuf `geldAzkA5.js` portait un « l
 
 ## AZK : saisi à la main contre calculé (24.12., 20:30)
 « Zeig die AZK-Abweichungen » nomme les personnes dont le solde saisi à la main s'écarte de plus de 20 h du solde calculé ; sinon Wily dit pourquoi rien ne se compare. La même règle apparaît dans le Prüfassistent. Essais : 21 h signalé, 20 h non, sans saisie rien.
+
+## Lohn : les six phrases, la Zukunft, le mois qui ne se recalcule plus (24.12., 22:10)
+- Les six phrases « pas comprises » du profil Lohn dans SMART-JOSAN-100 : 6 avant, 0 maintenant, dans l'app montée.
+- « Nimm die Zukunft aus dem Monat » : le Lohn-Monat compte seulement jusqu'à aujourd'hui, il n'y a rien à retirer ; Wily le dit, et nomme les Schichten si le Prüfassistent en trouve une.
+- « Welche Löhne sind noch offen? » : les données sont relues, le calcul ne se refait que si l'une d'elles a changé (ou toutes les cinq minutes : une Schicht finit). Même résultat, même fonction. Freigaben toujours fraîches.
+- Défaut trouvé et corrigé : le compte AZK gardait en mémoire le premier mois lu ; « Und im November? » pouvait répondre sur décembre.
