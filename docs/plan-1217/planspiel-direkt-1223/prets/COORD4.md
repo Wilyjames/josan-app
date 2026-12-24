@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 08:22, 24.12. : écrans, clés d'affichage, Offenbach
+
+- **Agents arrêtés** (ordre du Chef de 08:14, écrit chez COORD2) : vérifié, les fenêtres ouvertes du compte 4 travaillent. K11 a été fermée à 07:37 par COORD4 ; tout est poussé, sa feuille de style est chez CSS-BUERO, Unterkunft et Fahrgemeinschaft chez S2.
+- **Trois clés d'affichage retirées** en production par COORD2 : `planung:kasten_fluss_1121` (08:00), `seite:ein_block_1224` (08:10), `css:info_unten_1223` (08:13). Le Planungsassistent complet est au-dessus du tableau (h109, 08:09) ; vu en test à 1440, pas vu en production connectée. L'ordre « informations en bas » concernait seulement la Lage. À rejouer sans ces clés : CSS-BUERO, Z2, ABNAHME-2, A5, A1.
+- **Inventaire des écrans** fait par RECETTE : `ECRANS-RECETTE.md`, 186 vues, 16 profils, 818 éléments à relire ; aucune page n'a quitté un menu. Un tableau par fenêtre. Dokumente : Z5. Kunden : RECETTE. Fuhrpark et Fahrtenbuch : Z3. Nouveau total demandé après les trois clés.
+- **Offenbach** : les quatre LN préparés existent, semaine 14.–20.12., « zu ergänzen ». Le LN-Postfach est sous « Archiv ». LOTS-RESTES prouve que l'onglet « Vorbereitete LN der Projekte » (4fb394e9b20) les montre aussi quand leur semaine est passée.
+- **Nouveau dans la file** : Lexoffice cf9c9ac91d8, Lage 1ffcc6638ed, Entscheidungen 7aa0253bf32, MA-3 8a9d5909807, serveur 1100 puis 1200, et 1500. `c4/h98-tunnel-1224` attend « bancs finis » de MA-3. Le commit 2514f7a68e5 non nommé (garde ma-optionen-1219 rouge sur h109) : Z4.
+
 ## 24.12. 08:10 · Synchronisation demandée par le Chef ; les quatre projets d'Offenbach
 
 - **Ordre du Chef, 08:08** : « Tu sais de quel projet je parle? … Offenbach, Mulbert, tout ça. Normalement, ça se voyait déjà dans le leistungNakvice. Mais tu as cassé l'écran. » Puis : « Synchronise-toi avec les deux coordinateurs d'abord. »
