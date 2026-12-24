@@ -34,6 +34,12 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfg-dialog>.psd-wurzel>.psd-blatt>.psd-blatt-inhalt{padding-bottom:0}
 .pfg-dialog .psd-blatt-inhalt>.psd-teil:last-child,.pfg-dialog .psd-blatt-inhalt>.hd-neben:last-child{padding-bottom:var(--psd-a4)}
 .pfg-selbst{list-style:none;margin:0;padding:0}
+.pfg-dialog .hd-pas-kopf{flex-wrap:nowrap}.pfg-dialog .hd-pas-kopf>strong{min-width:0;overflow-wrap:anywhere}.pfg-dialog .hd-pas-kopf>:last-child:not(strong){flex:none;white-space:nowrap}
+.pfg-dialog .hd-pas p{font-size:var(--psd-t-neben,.875rem)}
+.pfg-dialog .psd-teil>p:last-child{margin-bottom:0}
+.pfg-dialog .psd-blatt-inhalt>[data-hand],.pfg-dialog [data-hand]>[data-eingebettet],.pfg-dialog [data-eingebettet]{display:contents}
+.pfg-dialog .psd-blatt-fuss .psd-knopf:not([data-art="haupt"]){flex:none}
+@media(max-width:30rem){.pfg-dialog .psd-blatt-fuss,.pfg-dialog .psd-blatt-fuss>.psd-gesten{flex-wrap:nowrap;inline-size:100%}.pfg-dialog .psd-blatt-fuss .psd-knopf.psd-knopf[data-art="haupt"]{flex:1 1 0;min-inline-size:0;white-space:normal}}
 `;
 const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);
 
@@ -51,15 +57,17 @@ const Z_WORT = { x: ["blockiert", "geht so nicht"], f: ["blockiert", "fehlt"], w
 function Offen({ punkte, fehlt, stand }) {
   if (!punkte.length && !fehlt.length) return null;
   const gr = new Map(); for (const z of ["x", "f", "w"]) for (const q of punkte.filter((x) => x.z === z)) { const k = z === "w" && q.name ? `w|${q.name}` : `${z}|${q.titel}`; gr.set(k, [...(gr.get(k) || []), q]); }
+  // ce qu'une ligne au-dessus dit déjà ne se répète pas en une phrase dessous
+  const gesagt = punkte.map((q) => `${q.titel} ${q.text || ""}`), rest = fehlt.filter((t) => !gesagt.some((g) => g.includes(t.replace(/\.$/, ""))));
   return <Teil titel="Vor deinem Ja noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
     <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
       {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
-    {fehlt.length ? <p className="hd-grund" data-geste-fehlt="">Noch offen: {fehlt.join(" · ")}. Du kannst den Plan trotzdem senden.</p> : null}
+    {fehlt.length ? <p className="hd-grund" data-geste-fehlt="">{rest.length ? `Noch offen: ${rest.join(" · ")}. ` : ""}Du kannst den Plan trotzdem senden.</p> : null}
     {stand ? <p className="hd-neben">Nach dem Stand des Digitalen Zwillings von {stand}.</p> : null}</Teil>;
 }
 const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
 
-export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
+export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, nacht = true, recht = rechtJetzt, porten: gegeben = null, einmal = einmalNeu }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const weg = useMemo(() => wegFuerVerlauf(wahl), [wahl]);   // le journal des décisions garde le chemin et sa raison
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
@@ -92,7 +100,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
       <style>{CSS}</style>
-      <div className="psd-wurzel" data-nacht="">
+      <div className="psd-wurzel" data-nacht={nacht ? "" : undefined}>
         <Blatt titel={wahl.titel} unter="Aus dem Digitalen Zwilling" onZu={zuGeste} fuss={sperre || (da && !da.aktionen.length) ? zuKnopf : null}>
           {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
           {sperre ? <Teil titel={sperre.titel}><p className="hd-satz" role="status" data-geste-sperre={sperre.art}>{sperre.satz}</p>{sperre.art === "teilweise" ? <Gesten><Knopf onClick={rest}>Offenen Rest prüfen</Knopf></Gesten> : null}</Teil>
@@ -113,7 +121,7 @@ export function GesteBlatt({ wahl, onStand, onZu, onWeg = null, recht = rechtJet
 
 /** Le choix venait d'un autre écran de l'app : on y retourne, sauf si la personne est déjà partie ailleurs. */
 function heim(pfad, w = window) { try { if (!/^\/mein_zwilling(\/|$)/.test(w.location.pathname)) return; w.history.replaceState(w.history.state, "", pfad); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); } catch { /* la vue reste */ } }
-/** Écoute la page ; une seule liste à la fois. */
+/** Écoute la page ; une seule liste à la fois. Venue de la ville (`an`) : la feuille est de nuit, comme elle ; venue d'un écran de l'app : elle suit le clair ou le sombre de l'app. */
 export default function GesteEmpfang({ porten = null }) {
   const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
   const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(harmlos(antwort(ruf, st, satz)), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
@@ -135,13 +143,13 @@ export default function GesteEmpfang({ porten = null }) {
     return () => { marke(); window.removeEventListener("message", hoeren); };
   }, [oeffnen]);
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); if (x && x.zurueck) heim(x.zurueck); };
-  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz, zurueck: x.zurueck }; setAuf({ nein: satz }); };
+  const weg = (satz) => { const x = offen.current; if (!x || x.nein) return; melden(x.an, x.ruf, "abgelehnt", satz); offen.current = { nein: satz, zurueck: x.zurueck }; setAuf({ nein: satz, an: x.an }); };
   if (!auf) return null;
-  if (auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
-  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onWeg={weg} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
+  if (auf.nein) return <NurSatz satz={auf.nein} nacht={!!auf.an} onZu={zu} />;
+  return <GesteBlatt wahl={auf.wahl} porten={porten} nacht={!!auf.an} onZu={zu} onWeg={weg} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
 }
-function NurSatz({ satz, onZu }) {
+function NurSatz({ satz, nacht = true, onZu }) {
   const ref = useRef(null);
   useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } }, []);
-  return createPortal(<dialog ref={ref} className="pfg-dialog" aria-label="Übernahme aus dem Digitalen Zwilling" onCancel={(e) => { e.preventDefault(); onZu(); }}><style>{CSS}</style><div className="psd-wurzel" data-nacht=""><Blatt titel="Übernahme aus dem Digitalen Zwilling" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p>{satz}</p></Blatt></div></dialog>, document.body);
+  return createPortal(<dialog ref={ref} className="pfg-dialog" aria-label="Übernahme aus dem Digitalen Zwilling" onCancel={(e) => { e.preventDefault(); onZu(); }}><style>{CSS}</style><div className="psd-wurzel" data-nacht={nacht ? "" : undefined}><Blatt titel="Übernahme aus dem Digitalen Zwilling" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p>{satz}</p></Blatt></div></dialog>, document.body);
 }
