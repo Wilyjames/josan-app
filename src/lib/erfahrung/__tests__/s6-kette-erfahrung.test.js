@@ -390,7 +390,14 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // 23.12.2026 · S1-FRAGEN (clé josan:zwilling_eins_1223) : « Was wiederholt sich auf vergleichbaren Baustellen? » montre les
       // leçons déjà lues, par la même fonction PURE que la Lage (`lektionenFuerLage`). Lecteur d'affichage ; condition vérifiée juste dessous.
       "lib/assistent/wissen/fragen/leser/qualitaet.js",
+      // 24.12.2026 · Z0 (même clé) : « Heute » de Josan montre le même « Dein Tag » que la Lage. Les leçons déjà lues par la coque (le cache de
+      // la Lage), par les deux mêmes fonctions PURES. Affichage, aucune lecture de plus, aucune écriture ; condition vérifiée juste dessous.
+      "modules/assistent/components/HeuteListe.jsx",
     ]);
+    const heute = readFileSync(join(SRC, "modules", "assistent", "components", "HeuteListe.jsx"), "utf8");
+    expect([...heute.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "« Heute » n'a que les fonctions pures de la Lage et le nom de son cache")
+      .toEqual(["lektionenFuerLage", "baustellenDerWoche", "LEHREN_QK"]);
+    expect(heute).not.toMatch(/lehrenRepository/);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
     const appImporte = [...app.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
