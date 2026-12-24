@@ -2,7 +2,7 @@
 
 Chaque phrase de V5 §4.2 (questions et ordres par domaine), §7.4, §7.5, §8 et §3, tapée chez Josan dans l'app montée au banc, sous le profil de son domaine. Monde inventé, clés de la production, base `c4/josan-fragen-1224` @ 0a910d012b5. Lot de ce tableau : `c4/z0-smart-v5-1224`, tête 05c33f3baff (contient b766fbf51b9), pas en ligne. L'assistant s'appelle Wily depuis 16:21 (F/WILY-1224.md) ; les phrases ont été jouées avant, sans « Wily, … » devant. Les noms du concept sont remplacés par ceux du monde inventé. Aucun « Ja » n'a été donné : une carte est lue, puis refermée.
 
-Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 31 valeurs vérifiées justes, 1 fausse (réparée), 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
+Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle du Chef (24.12., 16:19) : une réponse n'est bonne que si elle donne la vraie valeur de la base du banc. Voir « Réponses comparées à la base du banc » : 34 valeurs vérifiées justes, 1 fausse (réparée), 1 douteuse, 17 réponses à côté ; les autres ne sont pas encore comparées une par une. Pas essayé : vraie base, vrai téléphone, les cinq autres langues.
 
 | Résultat | Phrases |
 |---|---|
@@ -66,7 +66,7 @@ Outil : `scripts/z0-smart-v5/saetze.mjs` (branche `c4/z0-smart-v5-1224`). Règle
 ## Réponses comparées à la base du banc
 La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <welt.tar> "<sql>"`), puis comparée à ce que Josan a répondu.
 
-### Juste (31)
+### Juste (34)
 | Phrase | Josan dit | La base dit |
 |---|---|---|
 | Wer arbeitet am 24.12.? / Wer ist frei? | 11 Personen eingeplant | 11 personnes dans les Schichten du 24.12. |
@@ -99,7 +99,11 @@ La base inventée du banc est lue directement (`scripts/z0-smart-v5/schau.mjs <w
 | Welche Nachweise laufen in 30, 7, 0 Tagen ab? | 2 abgelaufen, 1 in 30 Tagen | 04.12. et 19.12. passés, 02.01.2027 à venir |
 | Was fehlt Cleo Musterfeld, um planbar zu sein? | planbar, 1 Nachweis abgelaufen (Erste Hilfe) | sa pièce « Erste Hilfe » a expiré le 04.12. |
 | Wie ist die Marge von A-9001? | Erlös 1,00 € (Rechnungen gestellt) | une facture de 1 € sur ce projet |
+| Was kostet der Transporter Nr. 3 pro Monat? | für kein Fahrzeug Kosten gebucht | la liste des coûts de voiture est vide : vrai |
+| Wessen Führerschein läuft ab? | 1 in den nächsten 60 Tagen | un permis valable jusqu'au 05.01.2027 |
+| Welche Ketten laufen auf Musterstadt? | keine Kette | huit chaînes, aucune ne nomme ce chantier |
 
+Douteux, à S1 : « Welche Nachträge sind fällig? » répond « Es ist kein Nachtrag offen » alors que la base a un Nachtrag à l'état « entwurf » (40 Std.). Un brouillon n'est pas « fällig », mais il n'est pas « kein Nachtrag offen ».
 Pas tranché : « Welche LN fehlen für KW 51? » dit 7 manquants (dont 1 refusé) et 7 à contrôler ; la base a 7 « hochgeladen » (juste), 1 refusé, et 5 ou 6 jours sans LN selon qu'on compte le LN « digital ». À S1.
 Après la réparation, vu à l'écran : « Was ist offen zu Musterstadt? » → « Bei Musterstadt Gbf ist keine Abweichung offen » ; « … zu Probeheim? » → l'écart de Probeheim.
 
