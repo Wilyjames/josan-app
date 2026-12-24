@@ -3154,6 +3154,10 @@ body:has(#alarmb) #rgEin{display:none}
 /* „Andere Tage prüfen“ und „Was wäre, wenn?“ mit Geld (wie-frueher.js) */
 .att{margin-top:12px}.atz{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--haar)}.atz>span{flex:1;min-width:0;overflow-wrap:anywhere}.atz small{display:block;color:var(--txt2)}.atz .mini{flex:none}
 .gwb{margin-top:16px}.gwf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}.gwe{margin-top:12px}@media(max-width:380px){.gwf{grid-template-columns:minmax(0,1fr)}.atz{flex-wrap:wrap}}
+/* „Das habe ich gelernt“ im Haus des Gedächtnisses (gelernt-eins.js): eine ruhige Zeile, der Knopf klein daneben, die Meldung darunter */
+.geins{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px;color:var(--txt2)}
+.geins small{flex-basis:100%;color:var(--txt2)}
+.geins small:empty{display:none}
 /* ---- Korrekturen (korrektur.js): vorher, jetzt, was, wer und wann. Maße aus stil-zz0-grund.css. ---- */
 .korl{display:grid;margin:var(--a2) 0}
 .korz{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:end;gap:var(--a1) var(--a2);width:100%;min-height:44px;padding:var(--a3) 0;border:0;border-radius:0;background:none;color:var(--txt);text-align:left;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
@@ -3185,7 +3189,10 @@ html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
 html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{display:none;position:absolute;left:var(--a1);z-index:30;width:232px;box-sizing:border-box;margin:0;background:var(--p2);color:var(--txt2);text-align:left;white-space:normal;pointer-events:none}
 html.ruhe #rahmen>#motoren button>.mvz{top:calc(100% + 6px);height:38px;padding:var(--a3) var(--a3) 0;border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--licht)}
 html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a3) var(--a3);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;overflow:visible;-webkit-line-clamp:unset}
-html.ruhe #rahmen>#motoren button:hover>.mvz,html.ruhe #rahmen>#motoren button:hover>.mvt,html.ruhe #rahmen>#motoren button:focus-visible>.mvz,html.ruhe #rahmen>#motoren button:focus-visible>.mvt{display:block}
+/* Nach dem Klick steht die Ansicht offen: Das Feld schließt sich, sonst deckt es ihre Zahlen zu */
+html.ruhe #rahmen>#motoren button:not([aria-current]):is(:hover,:focus-visible)>:is(.mvz,.mvt){display:block}
+/* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
+@media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:not([aria-current]):is(:hover,:focus-visible)) #toast{translate:0 88px}}
 /* 2 · Die Namen auf der Stadt : dein Platz, der Weg des Falls und was hängt behalten ihren Namen ; die anderen Orte sind leuchtende Punkte, der Name kommt beim Zeigen und beim Fokus. Die Bahnhöfe behalten ihre Nummer. */
 html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible) .n{display:none}
 html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
@@ -3494,6 +3501,12 @@ html.ruhe #rahmen #szene:before{background:linear-gradient(#07131ecc 0,#07131e00
 /* 24.12. (gesehen von CSS-BUERO bei 768) : während des Lesens stand « 61 fehlen noch » ohne Abstand an der Uhrzeit */
 @media(max-width:950px){html.ruhe #rahmen #zband.direkt .zb2z .dz2>span+span{margin-inline-start:7px}}
 @media(max-width:740px){html.ruhe #rahmen #zband.direkt .zb2z .dz2.dzk>span+span{margin-inline-start:0}}
+@media(max-width:950px){
+/* Der Satz unter dem Suchfeld klebt nicht am Feld */
+html.ruhe #fenster .rfeld~#trefferN{margin-top:var(--a2)}
+/* « Änderungen ansehen » gehört zu « Jetzt » : in den anderen Ansichten lag die Pille auf den Zahlen (MA-TELEFON) */
+html.ruhe #rahmen:not([data-modus="0"]) #zband.direkt .dwas{display:none}
+}
 /* Mit der Stadt sprechen (T1, stadt-sprechen.js): Die Stadt handelt, Josans Antwort rückt an den Rand, damit man die Stadt sieht. Farben, Abstände und Rundungen des Hauses. */
 #fenster.josanrand{position:fixed;inset:96px 24px auto auto;margin:0;width:min(440px,calc(100vw - 48px));max-height:calc(100dvh - 120px);overflow:auto;transform-origin:100% 0}
 #fenster.josanrand::backdrop{background:transparent;animation:none}
