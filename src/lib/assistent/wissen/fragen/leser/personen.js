@@ -80,6 +80,10 @@ export const PERSONEN = {
     titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
       const { liste: l, offen } = sperren(x);
+      if (/^dokumente personal\b/.test(txt(x.f.text))) {   // Recht 6 (Chef 24.12., 18:44) : « Welche Dokumente fehlen? » der Verwaltung ; ein Gesundheits-Nachweis heißt hier nur « Pflichtnachweis », ohne Datum
+        const z = l.map((p) => ({ text: `${p.name}: ${gruendeFuer("", x.q.verwaltung, p.gruende).join(", ")}`, ziel: DOK })), grenze = [offen ? `${nachweiseOffenText()}.` : "", "Gezählt sind die Pflicht-Nachweise je Funktion. Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ");
+        return satz(l.length ? `Beim Personal fehlt bei ${zahlWort(l.length, "Person", "Personen")} ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? "Ob beim Personal ein Pflicht-Nachweis fehlt, kann ich nicht sagen." : "Beim Personal fehlt kein Pflicht-Nachweis.", z, { ziel: DOK, grenze });
+      }
       if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
       return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
         l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });

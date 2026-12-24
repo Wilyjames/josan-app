@@ -67,7 +67,7 @@ export const KOORDINATION = {
     },
   },
   "koo-f4": {
-    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"], gern: ["gfWartet"], ansichtFrei: ["teamleiter"],   // Chef 24.12., 18:44, Recht 8
+    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"], gern: ["gfWartet"], gernNur: { gfWartet: ["teamleiter"] }, ansichtFrei: ["teamleiter"],   // Chef 24.12., 18:44, Recht 8
     leser(x) {
       // RECHT 8 : der Teamleiter hat die Ansicht « Entscheidungen » nicht. Er bekommt die Zahl und die Titel, vom Server begrenzt (nie Lohn, nie Gesundheit, kein Inhalt) ; nicht gelesen : gesagt, keine Null.
       if (x.drole === "teamleiter") {
