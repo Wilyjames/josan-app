@@ -76,18 +76,23 @@ export const UNTERKUNFT = {
       }
       return satz(frei.length ? `${z.wort}: ${zahlWort(summe, "Bett ist", "Betten sind")} frei, in ${zahlWort(frei.length, "Haus", "Häusern")}.` : `${z.wort}: Kein Haus hat ein freies Bett.`,
         [...frei.map((h) => ({ text: `${h.u.name}${txt(h.u.baustelle) ? ` (${txt(h.u.baustelle)})` : ""}: ${h.frei} von ${h.kap} frei`, ziel: UK })), ...l.filter((h) => h.zu).map((h) => ({ text: `${h.u.name}: ${h.zu}`, ziel: UK }))],
-        { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
+        { ziel: UK, ...(/#einzel/.test(x.f.text) ? { grenze: "Ob ein Bett in einem Einzelzimmer steht, ist nicht eingetragen. Die App zählt Betten." } : ohne.length ? { grenze: `Ohne eingetragene Plätze: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
     },
   },
   "unt-f3": {
     titel: "Wohnort", quelle: "Unterkünfte (Belegungen)", braucht: ["unterkunft", "stammdaten"],
-    leser(x) {
+    leser(x0) {
+      const ich = /#ich\b/.test(x0.f.text) && x0.person && txt(x0.person.name), x = ich ? { ...x0, f: { ...x0.f, person: ich, zeit: x0.f.zeit.genannt === "woche" && x0.f.zeit.woche.montag > x0.heute ? { ...x0.f.zeit, genannt: "tag", tag: x0.f.zeit.woche.montag } : x0.f.zeit } } : x0;
       const tag = x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.heute, alle = haeuser(x);
       if (!x.f.person && x.f.baustelle && x.weeks.length) {   // « Wo schlafen die Leute in Probeheim? » : wer dort an dem Tag eingeplant ist, und sein Haus
         const wer = einmal(schichtenIn(x, { von: tag, bis: tag }).filter((e) => istOrt(x, e.baustelle)).map((e) => e.name));
         if (!wer.length) return satz(`Am ${datum(tag)} ist auf ${x.f.baustelle} niemand eingeplant.`, [], { ziel: UK });
         const wo = wer.map((n) => { const m = x.leute.find((p) => gleicherName(p.name, n)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, n, tag); return { n, h: d ? txt(d.unterkunft.name) : "" }; }), mit = wo.filter((w) => w.h);
         return satz(`${mit.length} von ${zahlWort(wer.length, "Person", "Personen")} auf ${x.f.baustelle} ${mit.length === 1 ? "hat" : "haben"} am ${datum(tag)} ein Bett.`, [...einmal(mit.map((w) => w.h)).map((h) => ({ text: `${h}: ${mit.filter((w) => w.h === h).map((w) => w.n).join(", ")}`, ziel: UK })), ...wo.filter((w) => !w.h).map((w) => ({ text: `${w.n}: kein Haus eingetragen`, ziel: UK }))], { ziel: UK });
+      }
+      if (!x.f.person && x.f.zeit.genannt && x.f.zeit.genannt !== "tag") {   // A5 24.12 : « Belegungsliste Januar » meint den ganzen Monat, nicht heute
+        const z = zeitraum(x.f), l = alle.filter((u) => !x.f.haus || gleicherName(u.name, x.f.haus)).flatMap((u) => liste(u.belegungen).filter((b) => b && !b.deletedAt && txt(b.name) && beruehrt(b.von, b.bis || "9999-12-31", z)).map((b) => ({ u, b }))).sort((p, q) => txt(p.u.name).localeCompare(txt(q.u.name)) || txt(p.b.von).localeCompare(txt(q.b.von))), n = einmal(l.map((e) => txt(e.b.name))).length;
+        return satz(n ? `${z.wort}: ${zahlWort(n, "Person wohnt", "Personen wohnen")} in ${x.f.haus || zahlWort(einmal(l.map((e) => txt(e.u.name))).length, "Unterkunft", "Unterkünften")}.` : `${z.wort}: Niemand ist in ${x.f.haus || "einem Haus"} eingetragen.`, l.map(({ u, b }) => ({ text: `${txt(u.name)}: ${txt(b.name)}, ${datum(b.von)} bis ${txt(b.bis) ? datum(b.bis) : "offen"}${txt(b.bett) ? `, ${/^(?:bett|zimmer)/i.test(txt(b.bett)) ? txt(b.bett) : `Bett ${txt(b.bett)}`}` : ""}`, ziel: UK })), { ziel: UK, max: 60 });
       }
       if (!x.f.person) {
         const l = alle.map((u) => ({ u, wer: liste(u.belegungen).filter((b) => maUnterkunftAm([u], txt(b.maId) || txt(b.name), tag) && beruehrt(b.von, b.bis || "9999-12-31", { von: tag, bis: tag })) })).filter((h) => h.wer.length && (!x.f.haus || gleicherName(h.u.name, x.f.haus)));

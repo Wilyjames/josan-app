@@ -10,7 +10,7 @@ import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
 import { GESCHUETZT } from "../../../../../modules/zwillingZustand/zustand.js";
 import { allEinsaetze } from "../../../../woche.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
+import { ding, satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
 
 const RENTAB = { view: "rentab" }, KOSTEN = { view: "statkosten" }, ZUORD = { view: "statzuord" }, MONAT = { view: "monat" }, LAGE = { view: "lage" };
 const klein = (s) => txt(s).toLowerCase();
@@ -144,7 +144,7 @@ export const WIRTSCHAFT = {
       if (!offen.length) return satz(`${wann}Alle Kosten sind zugeordnet.`, [], { ziel: ZUORD, grenze: OHNE_LOHN });
       const fest = offen.filter((k) => k.satzModus !== "satz"), s = runden(fest.reduce((t, k) => t + (Number(k.betrag) || 0), 0));
       return satz(`${wann}${zahlWort(offen.length, "Kostenposition ist", "Kostenpositionen sind")} noch nicht zugeordnet, zusammen ${euro(s)}.`,
-        offen.map((k) => ({ text: `${[txt(kostenPositionLabel(k)).replace(/\s*\[[^\]]+\]$/, "").replace(/ — /g, ", "), k.satzModus === "satz" ? "nach Satz" : euro(Number(k.betrag) || 0), datum(k.datum), kostenQuelleLabel(k)].filter(Boolean).join(", ")}. Vorschlag: ${txt(k.vorschlag && k.vorschlag.label).replace(" — ", ", ") || "keiner"}`, ziel: ZUORD })),
+        offen.map((k) => ({ text: `${[txt(kostenPositionLabel(k)).replace(/\s*\[[^\]]+\]$/, "").replace(/ — /g, ", "), k.satzModus === "satz" ? "nach Satz" : euro(Number(k.betrag) || 0), datum(k.datum), kostenQuelleLabel(k)].filter(Boolean).join(", ")}. Vorschlag: ${txt(k.vorschlag && k.vorschlag.label).replace(" — ", ", ") || "keiner"}`, ziel: ZUORD, ...ding(txt(k.id) && `kosten:${txt(k.id)}`, txt(kostenPositionLabel(k)).replace(/\s*\[[^\]]+\]$/, "")) })),
         { ziel: ZUORD, grenze: [OHNE_LOHN, fest.length < offen.length ? "Positionen nach Satz stehen nicht in der Summe." : ""].filter(Boolean).join(" ") });
     },
   },

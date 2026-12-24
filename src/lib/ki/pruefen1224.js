@@ -27,9 +27,11 @@ export function tagPasst(frage, satz, jetzt = null) {
   if (!s) return !(f && istAuftrag(satz) && /\b(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|heute|gestern)\b/i.test(satz)); if (!f) return (!istAuftrag(satz) && s === relativesDatum("heute", jetzt)) || !/^\d+\./.test(s) && /\b(heut\w*|jetz\w*|grad\w*|nachher|abend|nacht|früh)\b/i.test(frage); return s === f;
 }
 const mitFrage = (s) => /\?\s*$/.test(s);
+const fragtNur = (q) => mitFrage(String(q).trim());
 const gutfuer = (frage, jetzt) => (s) => zahlenPassen(frage, s, jetzt) && tagPasst(frage, s, jetzt);
 export function pruefen(frage, a, { jetzt = null } = {}) {
   if (!a) return { art: "unklar" }; const gut = gutfuer(frage, jetzt);
+  if (a.art === "fehlt" && /^(?:schreib|sag|schick|frag|erinnere)\w*\s+(?:⟦[PB]\d+⟧|allen?\b|d(?:er|ie|em|en)\s)/i.test(a.sinn) && gut(a.sinn) && !fragtNur(frage)) return { art: "nimm", satz: a.sinn };   // une nouvelle à écrire : Wily sait toujours la préparer
   if (a.art === "fehlt") return gut(a.sinn) ? { art: "fehlt", sinn: a.sinn } : { art: "unklar" };
   if (a.art === "auswahl") { const l = a.saetze.filter(gut); return l.length ? { art: "wahl", saetze: l } : { art: "unklar" }; }
   if (a.art !== "umschreibung" || !gut(a.satz)) return { art: "unklar" };

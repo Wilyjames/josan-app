@@ -7,6 +7,8 @@ const L = (x) => (Array.isArray(x) ? x : null);
 const oder = async (f) => { try { return (await f()) ?? null; } catch { return null; } };
 
 export const QUELLEN = {
+  /** Die gemeldeten Probleme der Unterkünfte (dieselbe Liste wie UkProbleme.jsx). */
+  async unterkunftProbleme() { const { ukProblemeListe, UK_PROBLEM_KEY } = await import("../../../unterkunft/problemFall.js"); const l = L(await ukProblemeListe()); return !l || leseFehlerFuer(UK_PROBLEM_KEY) ? null : l; },
   async unterkunft() {
     const { unterkunftRepository, unterkunftZuordnungRepository, unterkunftRegelnRepository, unterkunftVertragRepository, unterkunftZahlungRepository, UNTERKUNFT_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY } = await import("../../../unterkunft/repository.js");
     const liste = L(await unterkunftRepository.liste());

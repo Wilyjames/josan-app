@@ -1,0 +1,32 @@
+// ============================================================
+//  DER ZWILLING LÖST · DIE SCHRITTE DES LOHN-MONATS (Z4, 25.12.2026). PUR. Jeder Schritt, der auf den Lohn wartet, hat hier seine eigene Lösung ; Stunden, Freigabe und Klärung stehen in u-lohn.js.
+//  Ding : lohnschritt:<id> (modules/lohn/kette1223/kette.js, SCHRITTE), mit dem Grund, den die Zeile zeigt. Türen : u-lohn-schritte-tueren.js.
+//  `bestaetigen` : die App fragt bei Geld und beim Abschluss schon heute nach. Kein Knopf nennt einen Betrag oder einen Namen.
+// ============================================================
+import { ids } from "./vertrag.js"; import { lohnDing, sagt } from "./u-lohn.js";
+
+export const LOHN_SCHRITT_TUER = Object.freeze({ SATZ: "lohnSatzEintragen", SATZ_WAHL: "lohnOhneSatzWahl", ABZUG: "lohnAbzuegeEntscheiden", VOR: "lohnVorschussEntscheiden", VOR_AB: "lohnVorschussAbziehen", ABSCHLUSS: "lohnMonatSchliessen", DATEV: "lohnDatevErstellen", BEZAHLT: "lohnBezahltBestaetigen" });
+const T = LOHN_SCHRITT_TUER, bei = (schritt, re = null) => (d) => { const x = lohnDing(d); return x.art === "schritt" && x.schluessel === schritt && (!re || sagt(d, re)); };
+const LOHN = { ursache: "lohn", recht: ["lohn"], haupt: false, einzeln: true }, args = (mehr = {}) => (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge), ...mehr, ...(typeof eingabe === "string" ? { grund: eingabe } : eingabe) });
+
+export const LOESUNGEN = Object.freeze([
+  { ...LOHN, id: "lohn-satz", porte: T.SATZ, passt: bei("pruefung", /Stundensatz/u), kurz: "Stundensatz",
+    knopf: () => "Stundensatz eintragen", wirkung: () => "Der Stundensatz gilt für diese Person ab dem Ersten dieses Lohn-Monats. Ihre Schichten sind danach gerechnet.",
+    eingabe: [{ id: "person", art: "wahl", wort: "Person ohne Stundensatz", quelle: T.SATZ_WAHL }, { id: "satz", art: "zahl", wort: "Euro je Stunde" }], args: args() },
+  { ...LOHN, id: "lohn-abzug-ja", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Bestätigen", bestaetigen: "Alle offenen Abzüge für diesen Lohn-Monat bestätigen? Sie gehen vom Lohn ab.",
+    knopf: () => "Offene Abzüge bestätigen", wirkung: () => "Kraftstoff, Schäden und Material, die noch niemand entschieden hat, gehen vom Lohn der Person ab.", args: args({ wahl: "ja" }) },
+  { ...LOHN, id: "lohn-abzug-nein", porte: T.ABZUG, passt: bei("abzuege"), kurz: "Ablehnen", eingabe: { art: "text", wort: "Grund" },
+    knopf: () => "Offene Abzüge ablehnen", wirkung: () => "Nichts davon geht vom Lohn ab. Der Grund steht dabei.", args: args({ wahl: "nein" }) },
+  { ...LOHN, id: "lohn-vorschuss-ab", recht: ["lohn_abzuege"], porte: T.VOR_AB, passt: bei("vorschuss", /nicht abgezogen/u), kurz: "Abziehen", bestaetigen: "Die genehmigten Vorschüsse jetzt vom Lohn abziehen? Jede Person bekommt eine Nachricht.",
+    knopf: () => "Genehmigte Vorschüsse abziehen", wirkung: () => "Jeder genehmigte Vorschuss geht mit seinem offenen Rest vom fälligen Lohn ab. Gibt ein Lohn das nicht her, bleibt er offen und sagt warum.", args: args() },
+  { ...LOHN, id: "lohn-vorschuss-ja", porte: T.VOR, passt: bei("vorschuss", /nicht entschieden/u), kurz: "Genehmigen", bestaetigen: "Alle offenen Vorschüsse dieses Lohn-Monats genehmigen? Jede Person bekommt eine Nachricht.",
+    knopf: () => "Offene Vorschüsse genehmigen", wirkung: () => "Genehmigt genau die beantragten Beträge. Die App überweist kein Geld.", args: args({ wahl: "ja" }) },
+  { ...LOHN, id: "lohn-vorschuss-nein", porte: T.VOR, passt: bei("vorschuss", /nicht entschieden/u), kurz: "Ablehnen", eingabe: { art: "text", wort: "Grund" },
+    knopf: () => "Offene Vorschüsse ablehnen", wirkung: () => "Jede Person bekommt eine Nachricht mit deinem Grund.", args: args({ wahl: "nein" }) },
+  { ...LOHN, id: "lohn-abschluss", recht: ["abschluss"], porte: T.ABSCHLUSS, passt: bei("abschluss"), kurz: "Abschließen", bestaetigen: "Den Lohn-Monat abschließen? Danach sind Stunden, Sätze und Zuschläge gesperrt.",
+    knopf: () => "Lohn-Monat abschließen", wirkung: () => "Schließt den Monat, wenn nichts mehr offen ist. Sonst steht hier, was noch fehlt.", args: args() },
+  { ...LOHN, id: "lohn-datev", porte: T.DATEV, passt: bei("datev"), kurz: "Erstellen",
+    knopf: () => "DATEV-Datei erstellen", wirkung: () => "Die Datei mit allen freigegebenen Löhnen kommt auf dieses Gerät. Sie geht an niemanden.", args: args() },
+  { ...LOHN, id: "lohn-bezahlt", recht: null, darf: (wer) => !!wer && wer.drole === "master", porte: T.BEZAHLT, passt: bei("auszahlung"), kurz: "Bezahlt", bestaetigen: "Sind diese Löhne wirklich überwiesen? Dann steht heute als Tag der Auszahlung da.",
+    knopf: () => "Löhne als bezahlt eintragen", wirkung: () => "Die App überweist kein Geld. Sie hält fest, dass bezahlt ist, wann und von wem.", args: args() },
+].map(Object.freeze));

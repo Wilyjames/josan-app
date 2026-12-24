@@ -57,6 +57,7 @@ function schirmWort(t) {
   const m = OEFFNE.exec(t); if (!m || (/^mach/iu.test(t) && !/\sauf[.!]*$/iu.test(t))) return null;
   if (!_schirme) { _schirme = new Map(); for (const [v, l] of Object.entries(AUCH)) for (const w of l) _schirme.set(eng(w), v); for (const [v, n] of Object.entries(SCHIRM_NAME)) _schirme.set(eng(n), v); }
   const v = _schirme.get(eng(m[1])) || _schirme.get(eng(m[1].replace(MIT_MONAT, "")));   // « Zeig mir den Lohn-Monat November » : le mois dit ne change pas l'écran
+  if (v === "kosten" && /^(?:bitte\s+)?zeig/iu.test(t) && MIT_MONAT.test(m[1])) return null;   // A5 24.12 : « Zeig mir die Kosten im November » veut les chiffres (wi-f9), pas l'écran
   return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
 }
 
