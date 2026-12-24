@@ -15,7 +15,7 @@ export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
     const ziel = SPRUENGE.find((x) => x.sprung === s);
     const anker = ziel && ziel.anker && document.querySelector("[data-anker='" + ziel.anker + "']");
     const el = anker ? (anker.closest("section") || anker) : document.getElementById(sprungId(s));
-    hinMelden(el); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el && el.tagName === "DETAILS") el.open = true; hinMelden(el); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const rechte = stammRechteZeile(darf);
   return (

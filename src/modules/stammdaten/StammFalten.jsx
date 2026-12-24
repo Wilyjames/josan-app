@@ -1,8 +1,9 @@
 // ============================================================
-//  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE SECTION SE FERME D'UN TOUCHER SUR SON TITRE.
-//  D'elle-même, elle est OUVERTE (Chef, 24.12. : « tu me les remets dans tous les modules ») ; le matin, elle commençait fermée.
+//  24.12.2026 — STAMMDATEN AU TÉLÉPHONE : UNE LIGNE PAR SECTION, UN TOUCHER L'OUVRE (ordre du Chef, transmis par COORD4 :
+//  au plus huit écrans ; la page en faisait plus de deux cent cinquante). « Alle öffnen » les ouvre toutes d'un coup.
+//  Ailleurs (`nur` : Dokumente), elles sont OUVERTES d'elles-mêmes, comme le 22.12., et un toucher les ferme.
 //
-//  La liste des Mitarbeiter n'a pas de bouton. Une section fermée ne montre que son titre ; son contenu reste monté
+//  La liste des Mitarbeiter reste ouverte, en haut. Les autres sections montrent leur titre ; leur contenu reste monté
 //  (une saisie commencée, une lecture, une ancre : tout est encore là), seulement non affiché. Au-dessus de 620 px et à
 //  l'impression : rien ne change. Un geste qui mène DANS une section l'ouvre d'abord : la barre de sauts, `zumAnker`
 //  d'App.jsx (registre `faltenOeffnenFuer`), et l'événement `josan:hin` des sauts sur place (hinZu, WasFehlt, Liste einlesen).
@@ -20,7 +21,7 @@ export const hinMelden = (el) => { try { if (el) el.dispatchEvent(new CustomEven
 
 export const STAMM_FALTEN_CSS = `.sf-ort{display:none}
 @media screen and ${SCHMAL}{
-.sec[data-sf]>.sec-h>.sf-ort{display:contents}
+.sec[data-sf]>.sec-h>.sf-ort{display:contents}.sf-alle{min-height:var(--tap);margin-top:var(--sp-2)}
 .sf-offen{order:2;flex:none;margin:0 var(--sp-3) var(--sp-3) auto}
 .sec[data-sf]>.sec-h{flex-wrap:wrap}.sec[data-sf]>.sec-h>.sec-t{flex:1 1 9rem;min-width:0}
 .sec[data-sf]>.sec-h>:not(.sec-n,.sec-t,.sf-ort){order:1;position:relative;z-index:1}
@@ -60,10 +61,10 @@ export function offenVon(s, ohneTyp = 0) {
 export function useStammFalten(marke, ohneTyp = 0, nur = null) {
   const wurzelVon = () => { const m = marke.current; if (nur) return m && m.closest(nur.in); const schirm = m && m.closest(".stamm-schirm"); return schirm && schirm.parentElement; };
   const typ = useRef(ohneTyp), lies = useRef(null); typ.current = ohneTyp;
-  const zu = useRef(new WeakSet());   // 24.12., ordre du Chef (« tu me les remets ») : chaque section est ouverte d'elle-même, un toucher la ferme
+  const stand = useRef(new WeakMap()), istAuf = (s) => stand.current.get(s) ?? !!nur;   // ce que la personne a touché ; sinon fermée dans Stammdaten, ouverte ailleurs
   const [koepfe, setKoepfe] = useState([]);
   const [, neu] = useState(0);
-  const setzen = (s, auf) => { if (auf) zu.current.delete(s); else zu.current.add(s); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
+  const setzen = (s, auf) => { stand.current.set(s, auf); s.setAttribute("data-sf", auf ? "auf" : "zu"); neu((n) => n + 1); };
 
   useLayoutEffect(() => {
     const wurzel = wurzelVon();
@@ -75,7 +76,7 @@ export function useStammFalten(marke, ohneTyp = 0, nur = null) {
       for (const [s, ort] of orte) if (!da.includes(s) || !ort.isConnected) { ort.remove(); s.removeAttribute("data-sf"); orte.delete(s); anders = true; }
       for (const s of da) if (!orte.has(s)) {
         const ort = document.createElement("span"); ort.className = "sf-ort no-print";
-        s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", zu.current.has(s) ? "zu" : "auf"); orte.set(s, ort); anders = true;
+        s.querySelector(":scope>.sec-h").appendChild(ort); s.setAttribute("data-sf", istAuf(s) ? "auf" : "zu"); orte.set(s, ort); anders = true;
       }
       const l = [...orte].map(([s, ort], i) => ({ s, ort, k: `${i}-${s.id || s.getAttribute("data-anker") || ""}`, offen: offenVon(s, typ.current) }));
       setKoepfe((alt) => (!anders && alt.length === l.length && alt.every((x, i) => x.offen === l[i].offen) ? alt : l));
@@ -103,7 +104,8 @@ export function useStammFalten(marke, ohneTyp = 0, nur = null) {
     return () => { wurzel.removeEventListener(HIN, hin); ab(); };
   }, []);
 
-  return <>{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.map(({ s, ort, k, offen: fehlt }) => {
+  const alleAuf = koepfe.every(({ s }) => istAuf(s));
+  return <>{koepfe.length ? <style data-stamm-falten="">{STAMM_FALTEN_CSS}</style> : null}{koepfe.length > 1 && !nur ? <button type="button" className="btn-ghost sf-alle" data-anker="stamm.falte.alle" onClick={() => koepfe.forEach(({ s }) => setzen(s, !alleAuf))}>{tt(alleAuf ? "Alle schließen" : "Alle öffnen")}</button> : null}{koepfe.map(({ s, ort, k, offen: fehlt }) => {
     const auf = s.getAttribute("data-sf") === "auf"; const t = s.querySelector(":scope>.sec-h>.sec-t");
     return createPortal(<><button type="button" className="sf-knopf" data-anker="stamm.falte" aria-expanded={auf} aria-label={`${(t && t.textContent) || tt("Abschnitt")}${fehlt ? ` · ${fehlt}` : ""} — ${tt(auf ? "Weniger" : "Mehr anzeigen")}`} onClick={() => setzen(s, !auf)}><i aria-hidden="true" /></button>{fehlt && !auf ? <span className="wchip amber sf-offen" data-anker="stamm.falte.offen">{fehlt}</span> : null}</>, ort, k);
   })}</>;
