@@ -1,0 +1,6 @@
+// Der Weg des Lohns : vom Prüfassistenten zur Frage (neue Person Hanno, 17.11., noch ohne Antwort)
+await Z.E.zu();const s=Z.G=await Z.auf("lohn"),p=s.page;await s.geh("/lohnmonat");await p.waitForTimeout(5000);await Z.k(s,"main button",/Zeiterfassung$/);await p.waitForTimeout(4000);
+await Z.k(s,'[data-anker="ze-abwesenheit"]');{const d=p.locator("[role=dialog]:visible").last();await d.locator("textarea,input").first().fill("Hanno Scheinbar; Krank; 2026-11-17; 2026-11-17");await p.waitForTimeout(300);await d.locator("button:visible").last().click();await p.waitForTimeout(3500);}
+await s.geh("/lohnauto");await p.waitForTimeout(6000);for(let i=0;i<14;i++){const m=(await Z.t(s)).match(/PRÜFASSISTENT · ([^\n]*)/i)?.[1];if(/November/i.test(m||""))break;await p.locator("main button:visible").filter({hasText:/^‹$/}).first().click().catch(()=>{});await p.waitForTimeout(1500);}await p.waitForTimeout(5000);
+const t=await Z.t(s),i=t.search(/PRÜFASSISTENT/i);log(t.slice(i,i+1800));await p.screenshot({path:R+"/pruef.png",fullPage:true});
+const l=await p.evaluate(()=>[...document.querySelectorAll("main button, main a")].filter(b=>b.offsetParent&&/abwesend|Durchf|Öffnen|klären|Stunden erfasst/i.test(b.innerText)).map(b=>b.innerText.replace(/\s+/g," ").slice(0,140)));log("Knöpfe",l);
