@@ -12,3 +12,11 @@ Tout est lu ligne par ligne : 00 à 10, `listes/`, les trois textes de `fichiers
 8. **Lot 308c2b829d3, `lohn:krank_tag_antwort_1224`** : 04 § 5 dit de l'allumer avec son lot, FILE-LOTS dit de la laisser éteinte (elle change des montants). Je suis FILE-LOTS.
 
 **Changé chez moi** : `SANS_TOR` retiré de ma copie de `umgebung-pose.sh`. L'ancienne raison n'est plus écrite dans PROD-SHA ; le registre peut de nouveau arrêter un « vor ».
+
+## Vérifié et corrigé par moi (24.12., 08:05, ordre du Chef : corriger ce qui est faux quand c'est prouvé)
+- **1, migrations** : 17 et non une. 14 fichiers retrouvés dans d'autres branches ou dans `docs/`, souvent sous un ancien numéro (20261220700100 à 700600). **Reste pour l'ancien COORD2** : où est le texte de 20261220214400 (`concept_v2_vier_daten_basis_1220` ; est-ce 20261222130100 ?), 20261220710000 (`v2_sicht_baustelle_1220`) et 20261221140000 (`v2_erinnerungen_zurueckgezogen_l8`) ?
+- **2, `fix:adressen_server_1224`** : allumée à raison. Elle va avec 20261224000500, posée. C'est la phrase « clef éteinte » de `pose-los.sh` qui était fausse : corrigée chez moi.
+- **3, `geld-lexoffice-auto-freigabe`** : lue en production. Avec `autopilot:geld_1214` = aus, la fonction s'arrête à la première ligne ; rien ne part.
+- **4, outils** : tous les chemins remplacés, `migs-reihe.sh` copié là où 05 § 4 l'attend.
+- **5, `notifications-gelesen-purge`** : clé absente = la fonction rend « an: false » et n'efface rien.
+- **`planung:kasten_fluss_1121`** retirée à 08:00:26 en staging et 08:00:28 en production (ordre du Chef de 07:54, puis « tranche » dans ma fenêtre). Contrôle en staging à 1440 : position normale, pas de défilement intérieur, 506 sur 506 px visibles. En production : valeur relue, écran pas regardé (pas de compte test). Retour : value || '{"planung:kasten_fluss_1121":"an"}'.
