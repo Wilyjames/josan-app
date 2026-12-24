@@ -29,7 +29,7 @@ export const HAENGT_AN = {
   kommunikation: [...ANTRAG, ...ABLAGE, ...kv("anschlaege conf conf2 dispomsgs msgs wa")],
   signale: [], sakra: [],
   // la Werkstatt montre le moteur : presque tout, et l'état du Leitstand (Q)
-  zwilling: [...kv("antraege"), ...FUHRPARK, ...FAHRT, ...HAUS, ...MATERIAL, ...QM, "event_log", "netz_motor_aktionen", "netz_motor_einstellungen", "netz_motor_uhr", "netz_motor_vorgaenge", "tagesbericht_fenster", "tagesbericht_tage", "zwilling_anker", "zwilling_auftraege", "zwilling_fakten", "zwilling_katalog", "zwilling_profil_traeger", "zwilling_vertretung"],
+  zwilling: [...kv("antraege anwesen"), ...FUHRPARK, ...FAHRT, ...HAUS, ...MATERIAL, ...QM, "event_log", "netz_motor_aktionen", "netz_motor_einstellungen", "netz_motor_uhr", "netz_motor_vorgaenge", "tagesbericht_fenster", "tagesbericht_tage", "zwilling_anker", "zwilling_auftraege", "zwilling_fakten", "zwilling_katalog", "zwilling_profil_traeger", "zwilling_vertretung"],
   "profil/einsatzleiter": [...SCHICHT, ...OFFEN, ...MATERIAL, ...FUHRPARK, ...FAHRT, ...HAUS, ...kv("ist projekte")],
   "profil/chefin": [...GELD, ...ANTRAG, ...QM, "netz_signal_regler"],
   "profil/projektmanager": [...SCHICHT, ...WER, ...PROJEKT, ...kv("fuhrpark rechnreg rechnungzuordnung unterkunft unterkunft_zuordnungen verwaltung"), "netz_signal_regler"],

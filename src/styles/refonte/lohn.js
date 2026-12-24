@@ -231,6 +231,6 @@ ${PORTEES.map(bloc).join("")}${auto}${abr}${saetze}${hinweis}}
 .shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td.b:first-child{position:static;flex-flow:row wrap;justify-content:flex-start;align-items:center;gap:var(--sp-2)}
 .shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td>:is(.inp,.jw,span,div){max-width:100%}
 .shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td .inp.inp.cell{box-sizing:border-box;width:100%;min-width:0;max-width:none}
-.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td.tm-leer,.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr.lm-det:not(:has(>td:not(.tm-leer))){display:none}
+.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr>td.tm-leer,.shell .content .table-scroll.tarif-matrix>.tbl.loehne>tbody>tr.lm-det:where(:has(>td.tm-leer)):not(:has(>td[class="r fns"])){display:none}
 }
 `;

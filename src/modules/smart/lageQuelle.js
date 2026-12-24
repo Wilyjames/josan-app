@@ -18,24 +18,27 @@ const WARTET = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: 
 export const merkmal = (l) => JSON.stringify(l && [l.gelesen, l.zahlen, l.stand, l.hinweis, l.nichtGelesen, l.laedt, l.vertagt.map((e) => e.id), (l.andere || []).map((e) => e.id),
   [...l.eintraege, ...l.danach].map((e) => [e.id, e.was, e.wo, e.wann, e.bis, e.anzahl, e.schwere, e.dringend, e.warumDu, e.ziel && e.ziel.pfad, e.spaeter])]);
 
-export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeicher, liste = lageListe, erste = LAGE_ERSTE, takt = 60000 } = {}) {
+export function lageQuelle(profil, { porten = ausDerApp, speicher = geraeteSpeicher, liste = lageListe, erste = LAGE_ERSTE, takt = 60000, sammeln = 120 } = {}) {
   let S = null, m = null, B = null, b = WARTET, laeuft = false;
   const hoerer = new Set();
   const rechne = () => { try { return liste({ drole: profil, speicher: speicher(), dazu: { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } }); } catch (e) { console.error("[lage]", e); return S; } };
-  const neu = () => { const l = rechne(), x = merkmal(l); if (S && x === m) return; S = l; m = x; for (const f of [...hoerer]) f(); };
+  let wartet = null;
+  const neu = () => { clearTimeout(wartet); wartet = null; const l = rechne(), x = merkmal(l); if (S && x === m) return; S = l; m = x; for (const f of [...hoerer]) f(); };
+  /** K11 23.12 : à l'ouverture, la file, les « Später » et le calcul s'annoncent l'un après l'autre ; la liste se refait une fois pour tous, au plus `sammeln` ms plus tard. */
+  const bald = () => { if (wartet == null) wartet = setTimeout(neu, sammeln); };
   function start() {
-    laeuft = true; if (S) neu();   // la file a pu arriver entre le premier dessin et l'abonnement
-    const weg = zustandAbonnieren(neu), uhr = setInterval(neu, takt), fenster = typeof window === "undefined" ? null : window;
-    if (fenster) fenster.addEventListener(KONTO_EREIGNIS, neu);   // les « Später » du compte arrivent après la première image
+    laeuft = true; if (S) bald();   // la file a pu arriver entre le premier dessin et l'abonnement
+    const weg = zustandAbonnieren(bald), uhr = setInterval(neu, takt), fenster = typeof window === "undefined" ? null : window;
+    if (fenster) fenster.addEventListener(KONTO_EREIGNIS, bald);   // les « Später » du compte arrivent après la première image
     const vorab = Promise.resolve().then(() => erste.direkt(profil)).catch(() => null);
     vorab.then((d) => { const w = d && d.wert; if (!laeuft || !w || b.gelesen != null || Date.now() - w.gelesen >= ALT_MS) return; b = { ...w, frisch: false, rechnet: b.rechnet }; neu(); });
     Promise.resolve(porten(profil)).then((p) => {
       if (!laeuft) return;
       const p0 = p.ablage; if (p0) p = { ...p, ablage: { ...p0, holen: async () => { const d = await vorab; return d ? d.wert : p0.holen(); } } };
       // le calcul n'a encore rien : les cas gardés restent, avec leur heure
-      B = berechnetGeteilt(p); const nimm = () => { const s = B.stand(); b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; neu(); }; B.abonnieren(nimm); nimm();
+      B = berechnetGeteilt(p); const nimm = (sofort) => { const s = B.stand(); b = s.gelesen == null && b.gelesen != null ? { ...b, rechnet: s.rechnet } : s; if (sofort === false) bald(); else neu(); }; B.abonnieren(() => nimm()); nimm(false);
     }).catch((e) => { console.warn("[lage] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); b = { ...b, rechnet: false }; neu(); });
-    return () => { laeuft = false; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, neu); if (B) B.halt(); B = null; };
+    return () => { laeuft = false; clearTimeout(wartet); wartet = null; weg(); clearInterval(uhr); if (fenster) fenster.removeEventListener(KONTO_EREIGNIS, bald); if (B) B.halt(); B = null; };
   }
   let halt = null;
   return {

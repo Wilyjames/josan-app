@@ -20,7 +20,7 @@
 //  Ohne React und ohne DOM, damit eine Bank es ohne Browser lesen kann.
 // ============================================================
 import { KOMPASS_SCHWERPUNKT } from "../kompass.js";
-import { isoWeek, formatFuer } from "../dates.js";
+import { isoWeek, formatFuer } from "../dates.js"; import { nurSehenRang } from "../nurSehen.js";
 
 /** Wie viele Kacheln die Startseite zeigt (einstellbar). */
 export const START_KACHELN = 4;
@@ -47,7 +47,7 @@ export function startKacheln(kompass, max = START_KACHELN) {
     je.set(r, { regel: r, ic: a.ic || null, text: txt(a.text), schwere: a.schwere || null, zahl: n, erste: a, pos: i });
   });
   return [...je.values()]
-    .sort((x, y) => (y.zahl - x.zahl) || (x.pos - y.pos))
+    .sort((x, y) => (nurSehenRang(x.erste) - nurSehenRang(y.erste)) || (y.zahl - x.zahl) || (x.pos - y.pos))
     .slice(0, Math.max(0, max))
     .map((k) => ({ regel: k.regel, ic: k.ic, text: k.text, schwere: k.schwere, zahl: k.zahl, erste: k.erste }));
 }

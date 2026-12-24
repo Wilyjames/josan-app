@@ -17,7 +17,7 @@
 //   · le calcul du salaire cesse de compter la Schicht (voir wirkungVon()).
 //  Aucune de ces trois retombées ne doit faire échouer le constat lui-même.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { istUngelesen } from "../../lib/monatUngelesen1224.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { setDurchfuehrung } from "../../lib/woche.js";
@@ -164,7 +164,7 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, ob
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
   let geschlossen, unlesbar = false, gelesen = false;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; if (geschlossen) unlesbar = istUngelesen(monat); }
   catch { unlesbar = true; } // H3 · 06.11.2026, décision (b) du coordinateur : un magasin illisible n'est plus un mois ouvert — la règle du mois CLOS s'applique, et le refus le dit (abschluss/monatUnlesbar.js)
   if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !laufenderMonatOffline(monat, { gelesen }); if (!geschlossen && !unlesbar) return null;   // ba04-9 : mois en cours, appareil hors ligne → le constat part en file
   // dernier jour du mois clos — la borne que lit korrekturPruefen

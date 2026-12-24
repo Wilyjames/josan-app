@@ -23,7 +23,9 @@ import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
-import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl, NICHT_DU } from "./auftraege.js";
+import { lohnSatz, monatWort, useLohnStand } from "../../zwillingZustand/lohnStand1223.js";
+import { ansichtenVon } from "../../../lib/roles.js";
 import { lohnBeiDir } from "../ablaeufe/lohnSchalter.js";
 import { useLohnMonat } from "../ablaeufe/lohnSicht.js";
 import { qmInfoAn } from "../../audit/qmInfo.js";
@@ -58,6 +60,13 @@ const PORTEN = {
 // « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste
 const NEUTRAL = new Set(["abgebrochen", "stopp", "andere_person", "laeuft", "schon"]);
 const ANDERSWO = { laeuft: "Das wird gerade an einem anderen Gerät ausgeführt.", schon: "Das ist schon erledigt." };
+/** Le Lohn sur cette page. Seulement pour qui a l'écran « Lohn (automatisch) » ; pas encore contrôlé : dit à la Lohnbuchhaltung seule, avec le geste qui le contrôle. */
+function lohnZeile(profil, x) {
+  if (!ansichtenVon(profil).includes("lohnauto")) return null; const ziel = { pfad: "/lohnauto" }, eigen = profil === "lohn";
+  if (!x) return profil === "lohn" ? { was: "Ob sich der Monat abschließen lässt, ist noch nicht geprüft", unter: "Der Prüfassistent rechnet, sobald du den Lohn öffnest.", geste: "Lohn prüfen", ziel, eigen } : null;
+  const was = lohnSatz(x); if (was) return { was, unter: "Sonst verschiebt sich der Abschluss des Monats. Aus dem Prüfassistenten.", geste: "Punkte ansehen", ziel, eigen, punkte: x.punkte };
+  return profil === "lohn" ? { was: `${monatWort(x.monat)}: ${x.geschlossen ? "Der Monat ist abgeschlossen" : "Nichts verhindert den Abschluss"}`, unter: "Aus dem Prüfassistenten.", geste: "Lohn öffnen", ziel, eigen, punkte: 0 } : null;
+}
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
@@ -122,7 +131,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; ce qui n'est pas une erreur (NEUTRAL) a un ton neutre
   const tun = async (f, gut, wo) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "server" && r.code === "42501" && !r.text ? NICHT_DU : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
   const unklar = useMemo(() => (auf && auf.unklar !== undefined ? unklareVon(auf.unklar, gesteVon) : undefined), [auf]);
   const onKlaeren = (a, wie, wo) => tun(async () => {
@@ -145,7 +154,7 @@ function useAuftraege(profil, porten, gelesenAm) {
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
-  const useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
+  const lohnS = useLohnStand(), useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
   const A = useAuftraege(profil, porten, gelesenAm), [standFehlt, setStandFehlt] = useState(false);
   useEffect(() => {
     let da = true;
@@ -160,8 +169,8 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
-  const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohn = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;
-  return <><MeinZwillingNeu {...A} lohn={lohn} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
+  const lohnAn = lohnBeiDir(profil), lohnZ = useLohnMonat(profil, { an: lohnAn, bereit: !!liste }), lohnMonat = lohnAn ? { z: lohnZ, profil, Karte: LohnKarte, Blatt: LohnBlatt } : null;   // sous sa clé, le mois entier remplace la ligne « Lohn » : jamais deux fois le Lohn
+  return <><MeinZwillingNeu {...A} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnMonat ? null : lohnZeile(profil, lohnS)} lohnMonat={lohnMonat} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />{profil === "qm" && qmInfoAn() ? <QmTafel /> : null}</>;   // QM : ses cas tout en bas, fermés (GanzUnten)
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {

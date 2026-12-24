@@ -194,6 +194,10 @@ describe("SMART · F — la page du dossier, rendue", () => {
     // ne se corrige pas en traduisant la valeur.
     expect(section, "l etiquette dit encore « Schicht »").not.toMatch(/>\s*Schicht\s*</);
     expect(section).toContain("Ebene");
+    // 23.12 : qui l'a dit et d'où, en mots ; la provenance dans les papiers de l'app (« Konzept SMART ») et les lignes vides ne se montrent plus
+    expect(mots).toContain("Gemeldet von"); expect(mots).toMatch(/Quelle/); expect(mots).not.toMatch(/Konzept|Wortlaut|zustand:|nicht angegeben|—/);
+    const leer = rendu(DossierSchirm, { dossier: { ...d, ursprung: { ...d.ursprung, schicht: null, zeit: null, autor: null, quellen: [], zustaendig: null, gelesen_quelle: "zustand:kompass" } } }), s2 = leer.slice(leer.indexOf('data-anker="dossier.ursprung"'), leer.indexOf('data-anker="dossier.folgen"')).replace(/<[^>]+>/g, " ");
+    expect(s2).toMatch(/Gemeldet von\s+Josan/); expect(s2).not.toMatch(/Ebene|Quelle|Gemeldet am|zustand|—/);
 
     // TÉMOIN DE L INSTRUMENT : le détecteur voit bien une clé quand il y en a une.
     expect("x nichtErhaltenGemeldet y").toMatch(/[a-z][A-Z]/);

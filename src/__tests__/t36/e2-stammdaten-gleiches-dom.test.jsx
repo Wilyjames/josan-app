@@ -36,7 +36,8 @@ const FAELLE = [
 ];
 
 // C2-ROLLEN16 (23.12) : la phrase 💶 nomme qui a le droit — ce seul ajout, retiré avant de comparer à la base.
-const ohneWer = (html) => html.replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
+// MA-2 (23.12) : « Rechte öffnen » va droit à la ligne d'un droit — chaque ligne porte sa clé, invisible ; ces seuls attributs, retirés aussi.
+const ohneWer = (html) => html.replace(/<li data-such-key="recht\.[a-z0-9_.-]+"/g, "<li").replace(/\)\. <!-- -->Ändern können: [^<]*\.<\/div>/, ")</div>");
 
 describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => {
   let h, renderToString;
@@ -68,13 +69,11 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
   // Les écrans `faul()` (lazy) se chargent au premier rendu : on rend tous les cas jusqu'à ce que plus rien ne change
   // (tous les modules posés), sinon le HTML dépendrait de l'heure d'arrivée d'un import.
   beforeAll(async () => {
-    // 23.12 : deux tours pareils ne suffisent pas sur une machine chargée (un import plus lent qu'un tour) ; tant qu'une place attend
-    // encore son écran (« <!--$!--> », la marque de React), on continue.
     let vorher = "";
     for (let runde = 0; runde < 600; runde++) {
-      let jetzt = "", wartet = false;
-      for (const [, props] of FAELLE) { const html = await rendern(props); jetzt += sha(html); wartet ||= html.includes("<!--$!-->"); }
-      if (jetzt === vorher && !wartet) return;
+      let jetzt = "", laedt = false;
+      for (const [, props] of FAELLE) { const html = await rendern(props); jetzt += sha(html); laedt = laedt || html.includes("skel-lade"); }
+      if (jetzt === vorher && !laedt) return;   // 23.12 : tant qu'un écran faul() montre son squelette, rien n'est posé (machine chargée)
       vorher = jetzt;
       await new Promise((r) => setTimeout(r, 50));
     }
@@ -99,6 +98,7 @@ describe("T36 · E2 — Stammdaten : même DOM pour les mêmes données", () => 
         ['<div class="sec-sub">Das Stundenkonto folgt dem Vertrag', '<div class="sec-sub">Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag'],
         ["nur ein abgelaufener Nachweis mit eingeschalteter Sperre sperrt.", "nur ein abgelaufener Nachweis sperrt."],   // A3 (23.12), ordre du Chef : ohne Sperre kein Blockieren
         ["Nur bei abgelaufenem Nachweis mit eingeschalteter Sperre (Standard)", "Nur bei abgelaufenem Nachweis (Standard)"],
+        ["ohne Funktion: ", "ohne_funktion: "],   // A3 (23.12) : le nom de code ne se montre pas
       ].reduce((h, [neu, alt]) => h.replace(neu, alt), html)
         // 24.12 (A6) : Stundenlöhne au téléphone, chaque champ porte son nom ; dans ces trois tableaux seulement, l'étiquette et la classe d'une case vide.
         .replace(/<div class="table-scroll tarif-matrix">[\s\S]*?<\/table>/g, (tab) => tab.replace(/ data-lbl="[^"]*"/g, "").replace(/ tm-leer"/g, '"'));

@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { mitSeuils } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
@@ -150,7 +150,7 @@ async function monatsWache(datum, was) {
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return; }
-  if (zu) throw new Error((() => { try { return fpSchalterAn("fuhrpark:d3_16_1123") === true; } catch { return false; } })() ? `Monat ${monat} ist geschlossen — ${String(was).replace(/loeschen/g, "löschen")} nicht mehr möglich. Erst den Monatsabschluss öffnen.` : `Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);   // n°606 D3-16 · fuhrpark:d3_16_1123 (AUS = ce texte) : AN, les trémas
+  if (zu) throw zuFehler((() => { try { return fpSchalterAn("fuhrpark:d3_16_1123") === true; } catch { return false; } })() ? `Monat ${monat} ist geschlossen — ${String(was).replace(/loeschen/g, "löschen")} nicht mehr möglich. Erst den Monatsabschluss öffnen.` : `Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);   // n°606 D3-16 · fuhrpark:d3_16_1123 (AUS = ce texte) : AN, les trémas
 }
 
 
@@ -344,7 +344,7 @@ const kv = {
     });
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
     // pourtant responsable du véhicule (état, carburant, protocole).
-    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur, protokollId });
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur, protokollId }); if (neuId) rueckholungErledigt(S, fahrzeugId);
     // ============================================================
     //  05.09.2026 (S45 « Kein Schein, keine Zuordnung », colonne Verlauf) —
     //  LA ZUORDNUNG IMMÉDIATE ÉTAIT MUETTE (n°158, « kein Akt ohne Spur »).
@@ -1050,15 +1050,15 @@ const kv = {
   // laisse sa ligne (n°158). Le Fuehrerschein n'est PAS touche : c'est un
   // document, et `fuehrerscheinBestand` le NOMME deja comme verwaist
   // (invariant IDENTITY, n°333) plutot que de le detruire en silence.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur) {
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) {
     if (!mitarbeiterId) return { perioden: 0, fahrzeuge: 0 };
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const jetzt = new Date().toISOString();
     const offene = (S.zuordnungen || []).filter((z) => z && z.mitarbeiterId === mitarbeiterId && !z.bis);
     const wagen = (S.fahrzeuge || []).filter((f) => f && f.mitarbeiterId === mitarbeiterId);
-    if (!offene.length && !wagen.length) return { perioden: 0, fahrzeuge: 0 };
+    if (!offene.length && !wagen.length) return { perioden: 0, fahrzeuge: 0 }; const beiIhm = wagenBeiPerson(S, mitarbeiterId, jetzt);   // A4 23.12 : les voitures encore chez lui
     await sSet(FUHRPARK_KEY, { ...S,
-      fahrzeuge: S.fahrzeuge.map((f) => f.mitarbeiterId === mitarbeiterId ? { ...f, mitarbeiterId: null } : f),
+      fahrzeuge: S.fahrzeuge.map((f) => f.mitarbeiterId === mitarbeiterId ? { ...(beiIhm.some((w) => w.fahrzeug === f && !w.zuordnung) ? rueckholSpur(f, mitarbeiterId, mitarbeiterName, jetzt) : f), mitarbeiterId: null } : f),
       zuordnungen: (S.zuordnungen || []).map((z) => (z && z.mitarbeiterId === mitarbeiterId && !z.bis)
         ? { ...z, bis: (!z.von || jetzt >= String(z.von)) ? jetzt : z.von,
             beendetVon: (typeof akteur === "string" ? akteur : "") || "",
@@ -1071,7 +1071,7 @@ const kv = {
     await spure({ aktion: "fahrzeug_zuordnungen_beendet", ref: mitarbeiterId, akteur: akteur || null,
       vorher: String(offene.length), nachher: "0", grund: "Mitarbeiter entfernt",
       details: { mitarbeiterId, perioden: offene.length, fahrzeuge: wagen.length,
-        kennzeichen: wagen.map((f) => f.kennzeichen || f.id) } });
+        kennzeichen: wagen.map((f) => f.kennzeichen || f.id) } }); const fahrten = beiIhm.length ? await fahrtenGelesen() : null; for (const w of beiIhm) fpMelden(rueckholMeldung({ ...w, maId: mitarbeiterId, name: mitarbeiterName, fahrten }));   // A4 23.12 : le Fuhrpark apprend qu'une voiture et sa clé sont à récupérer
     return { perioden: offene.length, fahrzeuge: wagen.length };
   },
 
@@ -1370,7 +1370,7 @@ const kv = {
     // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif (hors du littéral : la branche terrain de ba-05 y ajoute `fotoIds`).
     if (zeitpunkt) Object.assign(neu, { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null }); if (josanFormularAn()) neu.formular = formularSauber(p.formular);   // HF 18.11 : champ NEUF (version du texte, confirmations, heure) — ajouté, rien n'est réécrit
     await sSet(FUHRPARK_KEY, { ...S,
-      protokolle: [...(S.protokolle || []), neu] });
+      protokolle: [...(S.protokolle || []), neu] }); rueckholungErledigt(S, p.fahrzeugId);   // A4 23.12 : la voiture est revenue (ou passée à un autre), la demande de récupération tombe
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
     // de remise/restitution déplace la responsabilité du véhicule d'une
     // personne à une autre, kilométrage et défauts à l'appui — et la
@@ -1439,7 +1439,7 @@ const kv = {
     const monat = (berlinTag(p.ts) || String(p.ts || "")).slice(0, 7); // R33 : le mois de BERLIN — `ts` est un horodatage UTC, signé le 1er entre 00 et 02 h il tombait sur le mois d'avant
     if (/^\d{4}-\d{2}$/.test(monat)) {
       let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
-      if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+      if (zu) throw zuFehler(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
     }
     // 04.09 (13 h), superviseur ABC — « plus recent » se lit dans l ORDRE DE CREATION (protokollAnlegen ajoute
     // en queue, :762), jamais a l horloge : deux PV du meme vehicule nes dans la meme milliseconde etaient chacun
@@ -1757,7 +1757,7 @@ const _fuhrparkRepositoryRoh = {
   // 03.09.2026, R12/A10 — l'organe existe ici ; son point d'appel (le retrait
   // d'un Mitarbeiter, src/legacy/App.jsx l.9527) est HORS de ce Revier et
   // reste a cabler : voir `offen`.
-  async mitarbeiterEntfernt(maId, akteur) { return kv.mitarbeiterEntfernt(maId, akteur); },
+  async mitarbeiterEntfernt(maId, akteur, name = null) { return kv.mitarbeiterEntfernt(maId, akteur, name); },
 
   async zuordnen(args) {
     // Miroir serveur = trigger sur fahrzeuge.aktueller_mitarbeiter_id —
@@ -1777,7 +1777,7 @@ const _fuhrparkRepositoryRoh = {
   // Zuordnung par période précise (Wortlaut §126) — KV modèle de lecture ; le
   // miroir tables (fahrzeug_zuordnungen von/bis) arrive avec la bascule.
   async zuordnungPeriodeSpeichern(args) {
-    const r = await kv.zuordnungPeriodeSpeichern(args);
+    const r = await kv.zuordnungPeriodeSpeichern(args); if (args && args.mitarbeiterId && !args.bis && (!args.von || new Date(args.von) <= new Date())) sGet(FUHRPARK_KEY, null).then((x) => rueckholungErledigt(norm(x), args.fahrzeugId)).catch(() => {});   // A4 23.12 : déjà chez quelqu'un d'autre
     // 42 FZ-13 : SEULE une periode OUVERTE (`bis` vide) deplace le conducteur
     // courant — une periode bornee est de l'histoire, elle ne touche pas la colonne.
     if (aktuellerMaSchreibenAn() && !(args && args.bis) && tabellenHand())
@@ -2209,5 +2209,19 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Gegenteil-Glocke", e)); }
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
-import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
+import { wagenBeiPerson, rueckholMeldung, rueckholIdsWeg, fahrtenGelesen, rueckholSpur, rueckholungBestaetigt } from "./austrittRueckholung1223.js"; import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
 import { fix403Tor } from "../../lib/fix403.js"; import "./schadenWarten.js"; /* MA-TELEFON 23.12 : le rejeu écoute dès que le Fuhrpark est chargé */   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)
+/** A4 23.12 — la demande « Fahrzeug und Schlüssel zurückholen » se retire : protocole signé ou nouveau conducteur. En tâche de fond. */
+function rueckholungErledigt(S, fahrzeugId) {
+  const ids = rueckholIdsWeg(S, fahrzeugId); if (!ids.length) return;
+  try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Rückhol-Glocke", e)); } catch (e) { console.warn("[fuhrpark] Rückhol-Glocke", e); }
+}
+/** A4 23.12 — « Fahrzeug und Schlüssel sind zurück », dit par le Fuhrpark quand la personne partie ne signe plus. Même droit que le Protokoll ; la ligne d'historique reste. */
+fuhrparkRepository.rueckholungZurueck = async ({ fahrzeugId, rolle = null, schreibRechte = null, akteur = null } = {}) => {
+  const rf = fuhrparkRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
+  const alt = norm(await sGet(FUHRPARK_KEY, null)), r = rueckholungBestaetigt(alt, fahrzeugId, { wer: typeof akteur === "string" ? akteur : "" });
+  if (!r) return { schon: true };
+  await sSet(FUHRPARK_KEY, { ...alt, zuordnungen: r.S.zuordnungen, fahrzeuge: r.S.fahrzeuge }); rueckholungErledigt(r.S, fahrzeugId);
+  await spure({ aktion: "fahrzeug_zurueck", ref: fahrzeugId, akteur: akteur || null, vorher: r.z.mitarbeiterId || null, nachher: "zurück", details: { fahrzeugId, mitarbeiterId: r.z.mitarbeiterId || null } });
+  return { schon: false };
+};

@@ -49,7 +49,7 @@ export const SCHUTZ_TEXT = Object.freeze({
   meldungTitel: "Bestätigte Schicht geändert",
   meldung: "Deine bestätigte Schicht wurde dir abgenommen / geändert. Du bist dafür nicht mehr eingeplant.",
   zeileVor: "Schicht am",
-  zeileNach: "geändert – nicht mehr für dich eingeplant", zeileWartet: "zurzeit zurückgehalten – du stehst weiter im Plan. Frag deine Disposition, zum Beispiel ob ein Nachweis abgelaufen ist.",
+  zeileNach: "geändert – nicht mehr für dich eingeplant", zeileWartet: "zurzeit zurückgehalten – du stehst weiter im Plan. Frag deine Disposition, zum Beispiel ob ein Nachweis fehlt oder abgelaufen ist.",
   // R9 (19.11) : le motif quand la case est VIDÉE (personne d'autre n'est inscrit).
   ausgetragen: "Du bist aus dieser Schicht ausgetragen worden.",
 });

@@ -10,9 +10,10 @@ import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { readFromKarte, schalterAn } from '../../../data/backendFlag.js'
 import { queryClient } from '../../../data/queryClient.js'
 import { verlaufAkteur } from '../../../lib/verlauf.js'
+import { rechteLeihgabe } from '../../../lib/rechte.js'
 import { antriebNeu } from './antrieb.js'
 import { antriebImArbeiter } from './arbeiter.js'
-import { leiheNeu, rechteLeihen } from './leihe.js'
+import { leiheNeu, rechteFuerMotor } from './leihe.js'
 import { lebtNeu } from './lebt.js'
 import { horchen } from './horchen.js'
 import { sitzungVergessen } from './buehne.js'
@@ -27,7 +28,7 @@ const wachen = () => { if (wache) return; wache = true; let wer; supabase.auth.o
 export const PORTEN = {
   // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
   antrieb: (o, profil) => antriebImArbeiter(o, {
-    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteLeihen(), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteFuerMotor(schalterAn('zwilling:rechte_geliehen_1223') ? rechteLeihgabe() : null), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
     sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
     aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
     hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil: lesesicht(profil), wer: profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),

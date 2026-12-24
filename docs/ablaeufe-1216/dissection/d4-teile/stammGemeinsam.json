@@ -7,12 +7,12 @@
     [
      1,
      69,
-     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "En-tête (aucune écriture annoncée) puis Ordnungsleiste : KwSchalter, JosanWahl Baustelle (nav.setFilter = état local de navigation), puces Status/Typ ; aucune écriture persistante, seulement le filtre de useModulNavigation. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      70,
      184,
-     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "StandardZeile/Gruppen/Spalte : rendu des entrées Ausgabe/Rückgabe par Baustelle (ordnung.js) ; e.aktion.onClick vient du module appelant (l'écriture éventuelle est chez lui). MaAnfragen : regroupe anfragen par Baustelle et KW (anfragenNachBaustelleUndKw), état replié local ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -52,7 +52,7 @@
     [
      136,
      261,
-     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -152,7 +152,7 @@
     [
      1,
      64,
-     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Coque Postfach : postfach(quellen,{heuteIso}) calcule « Zu erledigen » et « Nach Zeitraum », sources muettes nommées ; le bouton « → Öffnen » rend e.geste à onGeste de l'appelant ; aucune écriture. Zeile accepte quellenName mais Postfach ne le passe jamais (herkunft brute). · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -172,12 +172,12 @@
     [
      1,
      64,
-     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      65,
      104,
-     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -481,18 +481,18 @@
    "tranches": [
     [
      1,
+     190,
+     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
      191,
-     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     294,
+     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     192,
      295,
-     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     296,
      366,
-     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -527,7 +527,7 @@
     [
      1,
      62,
-     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten). · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Panneau central des adresses de chantier : PruefZelle géocode l'adresse (lib/geo.js adressePruefen, fetch de lecture) puis l.48 écrit lat/lon/geprueft via schreiben(…, gemessen) si le droit est là et que l'adresse mesurée est encore la même (mitKoordinaten). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      63,
@@ -537,7 +537,7 @@
     [
      93,
      123,
-     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Rendu : compte des adresses, Rückgängig, mention nur-lesen / Freigabe je Konto, bouton archives ; tableau avec champs (onBlur), colonne Bundesland sous lohn:feiertag_arbeitsort (l.112 mutiereStammdaten(mitBaustellenBundesland)), prüfen, Einsätze, Archivieren. Imports en bas (jeKontoFreigabe, feiertageLand, n3Emittenten1213). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -627,12 +627,12 @@
     [
      1,
      60,
-     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Clé verwaltung:konten_hotfix_1213 ; nieAngemeldet, istTestkonto (domaine de test et jamais connecté), appAkte = eigeneAkte (règle unique de l'app), appNichtVerknuepft, ficheAktiv ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
      137,
-     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "kontenPruefung : verwaist, doppelt (+ zweitkonto), ohneZugang, freieAkten ; aktenSuchen, kontoAnzeige ; FEHLER (refus serveur traduits : keine_berechtigung, schon_verknuepft…) et kontenFehlerText ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -807,7 +807,7 @@
     [
      1,
      47,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -887,7 +887,7 @@
     [
      116,
      198,
-     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      199,
@@ -907,7 +907,7 @@
     [
      388,
      531,
-     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      532,
@@ -927,7 +927,7 @@
     [
      754,
      821,
-     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Rendu : StammKopf, StammZwilling ; DEMO-MODUS (setDemoMode, isAdmin) ; Excel Export/Import (props onExport/onImport, garde importDarf) et « Einsatzplanung entfernen » (clearWeeks d'App, garde darfSchreiben plan) ; PARAMETER : Kraftstoff en lecture, chefTel l.796, zielStunden l.798 ; Soziale Medien l.802-806 ; PAUSENREGEL l.807-821 dans un fieldset TOUJOURS disabled : ses setStammdaten/setPausenregel ne partent jamais (code mort). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      822,
@@ -942,7 +942,7 @@
     [
      998,
      1086,
-     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1087,
@@ -952,17 +952,17 @@
     [
      1116,
      1173,
-     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1174,
      1233,
-     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,
      1341,
-     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
+     "Mitarbeiter nach Funktion einordnen : FunktionsListe, onUebernehmen l.1273 (funktionenBestaetigen) / onZuruecknehmen l.1275 puis nachKlassierung ; Dispositions-Zugänge (renvoi Mein Konto) ; ZertPflege (App) ; Stundenlöhne en lecture (fieldset disabled, LohnSaetze d'App, non lu) ; PSA & Sicherheit l.1320-1339 : set l.1323 au blur des textarea l.1335/1337 (setStammdaten.psa). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

@@ -7,7 +7,10 @@ import { heuteIso } from "../../../lib/dates.js";
 import { lnManagementListe } from "../../ln/management.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { lnBefund } from "./lnZwilling.js"; import { lnJeBaustelle, lnJeBaustelleAn } from "./lnJeBaustelle1223.js"; import "./lnJeBaustelle1223.css";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LN_DOSSIER_KEY } from "../../ln/dossierRepository.js";
+
+/** 23.12. : die LN nicht gelesen → kein Tag hat einen, und « 137 LN noch nicht da » wäre eine erfundene Mahnliste. Schon Gelesenes bleibt. */
+const lnFehlen = (f, liste) => !!f && !liste.some((e) => e && e.rec);
 
 const ueberLn = "Zwilling · Leistungsnachweise";
 const ueberPf = "Zwilling · Erwartete Leistungsnachweise";
@@ -16,7 +19,7 @@ const ueberPf = "Zwilling · Erwartete Leistungsnachweise";
 export function LnZwillingPanel({ mgmt, darf = true, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => (ein && mgmt ? { liste: mgmt.liste || [], alle: mgmt.alleWochenListe || mgmt.liste || [], heute: heute || heuteIso(), anmahnen: typeof mgmt.anmahnen === "function" ? () => mgmt.anmahnen() : null, darf } : null), [ein, mgmt, darf, heute]);
-  if (!daten) return null;
+  const lf = useLeseFehler(LN_DOSSIER_KEY); if (!daten || lnFehlen(lf, daten.alle)) return null;
   return <ZwillingBefund an rechne={lnBefund} daten={daten} ueber={ueberLn} anker="zwilling.ln" />;
 }
 
@@ -34,6 +37,6 @@ export function LnPostfachPanel({ data, lnState, an = undefined, heute = undefin
     const liste = alle.filter((e) => e && e.dd instanceof Date && e.dd.getTime() >= grenze);
     return { liste, alle, heute: h, oeffnen };
   }, [ein, data, lnState, heute, oeffnen]);
-  if (!daten) return null;
+  const lf = useLeseFehler(LN_DOSSIER_KEY); if (!daten || lnFehlen(lf, daten.alle)) return null;
   return <ZwillingBefund an rechne={rechnePf} daten={daten} ueber={ueberPf} anker="zwilling.ln-postfach" />;
 }

@@ -147,6 +147,9 @@ const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(
 export const zahlenOhneNull = (zahlen, quelle = null) => (zahlUngewiss(quelle) ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n, quelle) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
 export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);
 
+/** Dieselbe Regel für eine Überschrift mit ihrer Zahl : « OFFEN (0) » → « OFFEN (–) », « geplant · 0 bestätigt » → « geplant · – bestätigt », « 0 offen » → « – offen ». */
+export const titelOhneNull = (t, quelle = null) => (typeof t === "string" && /^0 |\(0\)|· 0(:00)? /.test(t) && nichtAllesGeladen(quelle) ? t.replace(/^0 /, "– ").replace(/\(0\)/g, "(–)").replace(/· 0(:00)? /g, "· – ") : t);
+
 /** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */
 export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(INDEX);
 export const WOCHE_NICHT_GELADEN_TEXT = "Diese Woche ist gerade nicht geladen. Sie kann schon Schichten haben und wird deshalb nicht neu angelegt. Bitte zuerst „Erneut laden“.";

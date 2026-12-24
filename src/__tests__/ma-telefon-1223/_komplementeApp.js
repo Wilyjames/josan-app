@@ -32,6 +32,11 @@ export const MA_TELEFON_APP = Object.freeze([
 ].map((p) => Object.freeze(p)));
 /** La première écriture de netz:wieder_lesen_1223 (2812d9b5db5), complétée par 23e630b22f5 : les gardes relisent aussi ce commit-là. Absente du fichier d'aujourd'hui. */
 const ZWISCHEN = [
+  // 23e630b22f5 et fb5c3124a89, complétés par 79637f60b28
+  ['import { netzWiederLesen, geraeteKopienNachlesen } from "../lib/netzWiederLesen.js"; ', ""],
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie),abUeberholt=ueberholtAnschliessen(toutTick);", ""],
+  ["const abNetz=netzWiederLesen(toutTick),abGeraet=geraeteKopienNachlesen(planifie);", ""],
+  ["abNetz();abGeraet();", ""],
   ['import { netzWiederLesen } from "../lib/netzWiederLesen.js"; ', ""],
   ["const abNetz=netzWiederLesen(toutTick);", ""],
   ["abNetz();", ""],

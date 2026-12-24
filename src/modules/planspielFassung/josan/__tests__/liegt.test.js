@@ -4,6 +4,7 @@ import { liegtForm, liegtAntwort, liegtSofort } from '../liegt.js'
 import { frageLesen } from '../frage.js'
 import { wasLiegtBei } from '../../../zwillingNeu/kern/liste.js'
 import { vergessen } from '../../../zwillingNeu/kern/faelle.js'
+import { BUERO_PROFILE } from '../../../../lib/assistent/wissen/szenario.js'
 import { werVon } from '../../../zwillingNeu/kern/konto.js'
 import { BEISPIEL_TEILE as T, BEISPIEL_JETZT } from '../../../zwillingNeu/kern/beispiel.js'
 
@@ -31,5 +32,14 @@ describe('une seule liste', () => {
     expect(erst[0].saetze[0].text).toMatch(/^Noch nicht alles gelesen\. Bisher /); expect(zahl(erst[0])).not.toBe(zahl(a)); expect(a.saetze[0].text).toMatch(/^In deiner Lage: /)
     expect(zweit.map(zahl).concat(zahl(b), zahl(liegtSofort('einsatzleiter', l)))).toEqual(Array(zweit.length + 2).fill(zahl(a)))
     expect(zahl(await liegtAntwort('einsatzleiter', { porten: async () => { throw new Error('Netz') }, liste: l }))).toBe(zahl(a)); vergessen()
+  })
+  it('der Name einer Untersuchung : nur Administrator, Geschäftsführung und Verwaltung, auf jedem Weg zur Antwort', async () => {
+    const N = 'Bahnarzt-Untersuchung', e = (mehr) => ({ id: 'x', regel: 'pflicht_vor_einsatz', was: `Nachweis fehlt: ${N}`, wo: N, wann: 'heute', person: null, art: 'meldung', anzahl: 1, meins: true, ziel: null, dokument: N, kurz: N, ...mehr })
+    const l = () => { const a = [e(), e({ id: 'y', regel: 'nachweis_laeuft_ab', was: `Abgelaufen: ${N}`, wo: 'Probe Hof', art: 'fall' }), e({ id: 'dokument:7', regel: null, was: `Abgelaufen: ${N}`, art: 'fall', wo: 'Probe Hof' }), { id: 'z', regel: 'rechnung_fehlt', was: 'Rechnung fehlt', wo: 'Probe Hof', ziel: null }]; return { eintraege: a, vorn: a, andere: [e()], danach: [], vertagt: [], nichtGelesen: [], laedt: [], gruppen: [], zahlen: { offen: 4 } } }
+    for (const p of BUERO_PROFILE) {
+      const zeig = vi.fn(), porten = async () => { throw new Error('Netz') }, alles = [liegtSofort(p, l), await liegtAntwort(p, { zeig, porten, liste: l }), ...zeig.mock.calls.map((c) => c[0])].map((f) => JSON.stringify(f)).join(' ')
+      expect([p, alles.includes(N)]).toEqual([p, ['master', 'chefin', 'verwaltung'].includes(p)]); expect(alles).toContain('Rechnung fehlt'); expect(alles).toContain('Probe Hof'); if (p === 'lohn') expect(alles).toContain('Vor dem Einsatz fehlt ein Pflicht-Nachweis')
+    }
+    expect(BUERO_PROFILE).toHaveLength(15)
   })
 })
