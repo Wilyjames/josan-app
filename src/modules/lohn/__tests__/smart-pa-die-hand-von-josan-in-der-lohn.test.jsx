@@ -91,7 +91,7 @@ describe("Prüfassistent · UNIT", () => {
 describe("Prüfassistent · SCHIRM", () => {
   const rendre = (props) => renderToStaticMarkup(createElement(PruefassistentPanel,
     { res: { rows: [], summe: { brutto: 0 } }, monat: "2026-08", sd: { mitarbeiter: [] }, ...props }));
-  it("la phrase de tête porte le signe de Josan, et la clôture n'est pas un bouton du panneau", () => {
+  it("la phrase de tête porte le signe de Wily, et la clôture n'est pas un bouton du panneau", () => {
     const h = rendre({});
     expect(h).toContain('data-anker="lohn-pruef-beifahrer"');
     expect(h).toContain("jd-marke");

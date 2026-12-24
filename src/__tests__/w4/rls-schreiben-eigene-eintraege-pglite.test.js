@@ -231,7 +231,7 @@ describe("écran MA historique", () => {
       mitarbeiter: [...sd.mitarbeiter].reverse().map((m) => (m.id === "anna-a" ? { ...m, tel: "0170", notfallName: "Mama" } : m)),
     })));
     const sd = (await lesen(db, "app:stammdaten")).value;
-    expect(sd.firma).toBe("Josan");
+    expect(sd.firma).toBe("Wily");
     expect(sd.mitarbeiter.map((m) => m.id)).toEqual(["anna-a", "bert-b"]);
     expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0170", notfallName: "Mama" });
     nein(await eigenAendern(db, "anna", "app:stammdaten", (x) => ({ ...x, mitarbeiter: x.mitarbeiter.map((m) => (m.id === "bert-b" ? { ...m, tel: "666" } : m)) })));

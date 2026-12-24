@@ -384,7 +384,7 @@ describe("U3 · la section de l'Auftrag se remplit, l'autre tombe (Wortlaut 246)
     const b2 = postfachDerGruppe(sansNom, checklisteGrappen({ weeks: sansNom })[0]);
     const e2 = checklisteEntwurf(b2, { akte: "AKTE-2026-0002" });
     expect(e2.tabellen.b2.find((z) => z.nr === "B.2.1").angabe,
-      "jamais « Josan » par défaut").toBeNull();
+      "jamais « Wily » par défaut").toBeNull();
     const manque = e2.zuErgaenzen.find((z) => z.label.includes("Fremdfirma"));
     expect(manque.pflicht, "une fiche qui tait le tiers ne sort pas").toBe(true);
   });

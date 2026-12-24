@@ -73,6 +73,6 @@ export function suchAuftrag(bedarf, offen) {
   const n = [...new Set(offen.map((z) => z.nacht))].sort();
   const personen = Math.max(1, ...n.map((d) => offen.filter((z) => z.nacht === d).length));
   return { art: "bett_suchen", ort: txt(bedarf.ort), anreise: n[0], abreise: n.length ? plusTage(n[n.length - 1], 1) : null,
-    naechte: n.length, personen, zustand: "zu_bestaetigen", text: `Bett suchen: ${n.length} ${n.length === 1 ? "Nacht" : "Nächte"} für ${personen} ${personen === 1 ? "Person" : "Personen"}. Josan bucht nicht selbst — du bestätigst die Buchung.` };
+    naechte: n.length, personen, zustand: "zu_bestaetigen", text: `Bett suchen: ${n.length} ${n.length === 1 ? "Nacht" : "Nächte"} für ${personen} ${personen === 1 ? "Person" : "Personen"}. Wily bucht nicht selbst — du bestätigst die Buchung.` };
 }
 

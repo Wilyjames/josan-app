@@ -197,10 +197,10 @@ export default function VorschlagPanel({ datum, bericht, bloecke = [], entwurf =
               : <ul className="tb-vorschlag-liste">{vZeilen.map((z) => zeile(z.key, z.text, z.g.thema_id, "vorschlag"))}</ul>}
         </div>
         <div className="tb-vorschlag-quelle">
-          <h4>{tt("Josan")}</h4>
-          {b == null ? <p className="tb-hinweis" data-anker="tagesbericht.vorschlag.nicht-gelesen">{tt("Aufträge an Josan: nicht gelesen")}</p>
-            : Number(b.erledigt) === 0 ? <p className="tb-hinweis">{tt("An diesem Tag keine erledigten Aufträge an Josan")}</p>
-              : <ul className="tb-vorschlag-liste">{zeile("josan", `${tt("Aufträge an Josan erledigt")}: ${Number(b.erledigt)}`, null, "vorschlag")}</ul>}
+          <h4>{tt("Wily")}</h4>
+          {b == null ? <p className="tb-hinweis" data-anker="tagesbericht.vorschlag.nicht-gelesen">{tt("Aufträge an Wily: nicht gelesen")}</p>
+            : Number(b.erledigt) === 0 ? <p className="tb-hinweis">{tt("An diesem Tag keine erledigten Aufträge an Wily")}</p>
+              : <ul className="tb-vorschlag-liste">{zeile("josan", `${tt("Aufträge an Wily erledigt")}: ${Number(b.erledigt)}`, null, "vorschlag")}</ul>}
         </div>
         <p className="tb-hinweis">
           {tt("Nur deine eigenen Vorgänge, nur Zahlen. Niemand sonst sieht diesen Vorschlag.")}{" "}

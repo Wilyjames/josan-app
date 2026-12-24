@@ -21,7 +21,7 @@ export function HeuteBueroAnsicht({ schichten = null, antraege = null, laedt = f
   const teile = heuteBueroTeile({ schichten, antraege, laedt });
   return (
     <p className="sx-satz" role="status" data-anker="lage.heute.buero">
-      <b>Josan</b>: {teile.map((t, i) => <span key={t.key} data-heute-buero={t.key} data-gelesen={t.zahl == null ? "nein" : "ja"}>{i ? " · " : ""}{t.zahl == null ? tt(t.text) : <><b>{t.zahl}</b> {tt(t.text)}</>}</span>)}
+      <b>Wily</b>: {teile.map((t, i) => <span key={t.key} data-heute-buero={t.key} data-gelesen={t.zahl == null ? "nein" : "ja"}>{i ? " · " : ""}{t.zahl == null ? tt(t.text) : <><b>{t.zahl}</b> {tt(t.text)}</>}</span>)}
     </p>
   );
 }

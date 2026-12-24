@@ -11,7 +11,7 @@ import { unterweisungBefund } from "../../modules/zwillingRegler/verhalten/perso
 const dateien = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name === "__tests__" ? [] : e.isDirectory() ? dateien(join(d, e.name)) : /\.jsx?$/.test(e.name) ? [join(d, e.name)] : []));
 const VERBOT = /(nachweis|unterweisung|schulung)[^."'`]{0,60}(darf(st du)? [^."'`]{0,20}nicht (arbeiten|beginnen|eingeplant)|keine Schicht:|die Person fällt aus)|(Ab dann|Danach|Ohne ihn) darf(st)? [^."'`]{0,20}nicht (arbeiten|beginnen)/i;
 
-describe("ohne Sperre kein Blockieren : les mots du Zwilling, de Smart et de Josan", () => {
+describe("ohne Sperre kein Blockieren : les mots du Zwilling, de Smart et de Wily", () => {
   it("aucun texte n'interdit de travailler pour un papier, sans nommer la Sperre", () => {
     const l = ["src/modules/zwillingNeu", "src/modules/zwillingRegler", "src/modules/zwillingZustand", "src/modules/smart", "src/modules/planenSmart", "src/modules/assistent", "src/lib/assistent", "src/lib/smart"].flatMap(dateien)
       .filter((f) => !/handbuchIndex/.test(f)).flatMap((f) => readFileSync(f, "utf8").split("\n").filter((z) => !/^\s*(\/\/|\*)/.test(z) && VERBOT.test(z) && !/Sperre/.test(z)).map((z) => `${f}: ${z.trim().slice(0, 120)}`));

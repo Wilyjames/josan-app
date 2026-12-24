@@ -611,7 +611,7 @@ export default function PlanungsPanel({
                           onClick={() => uebernehmen({ ...v, art: ZU_TUN.OFFEN }, f.name)}>→ {v.baustelle || tt("ohne Titel")} · {v.funktion}</button>
                       ))}
                     </span>
-                  ) : f.laeuft ? <span className="pa2-leer">{tt("Josan prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
+                  ) : f.laeuft ? <span className="pa2-leer">{tt("Wily prüft Fahrt, Bett und Fahrzeug …")}</span> : f.nicht && f.nicht.length ? <span className="pa2-leer">{f.nicht.map((x) => `${x.posten.baustelle || tt("ohne Titel")}: ${x.urteil.gruende[0].text}`).join(" · ")}</span> : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}{f.ungeprueft && f.vorschlaege.length ? <span className="pa2-leer">{tt("Fahrt, Bett und Fahrzeug nicht geprüft")}</span> : null}
                 </div>
               ))}
             </section>
@@ -636,7 +636,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.rechnet && entwurf.tag === wochenTag ? tt("Wily prüft Zeiten, Fahrzeug, Fahrt und Bett …") : entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>

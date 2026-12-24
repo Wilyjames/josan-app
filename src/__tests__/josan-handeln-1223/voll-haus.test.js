@@ -138,7 +138,7 @@ function hoest() {
   return { cell, tueren, lauf, welt: { ...WELT, data: { ...WELT.data, weeks } }, plan: { id: "plan-schreiben", titel: "Einplanen", stufe: "ausfuehren", schritte: [{ porte: "planSchreiben", args: { person: "Stefan Probe" }, text: "Einplanen" }] } };
 }
 const LETZTER = "Nimm den letzten Vorschlag im Plan zurück";
-it("plan-a11 : la dernière chose posée par Josan pour cette personne revient par la porte existante, une seule fois", async () => {
+it("plan-a11 : la dernière chose posée par Wily pour cette personne revient par la porte existante, une seule fois", async () => {
   letzteVergessen(); const h = hoest(); expect(grund(await karte(LETZTER, { welt: h.welt }))).toContain("Planungsassistenten"); expect((await h.lauf(h.plan)).ok).toBe(true); expect(h.cell().gemeldet).toBe("Stefan Probe");
   expect((await karte(LETZTER, { welt: h.welt, kontext: { drole: "master", person: { name: "Nora Neu" } } })).blockiert).toBe(true); const b = await karte(LETZTER, { welt: h.welt }); expect(b.blockiert, grund(b)).toBe(false); expect(zeile(b, "Person")).toBe("Stefan Probe"); expect(wort(b)).toContain("nicht mit „Rückgängig“"); expect(h.cell().gemeldet).toBe("Stefan Probe");
   const lauf = await h.lauf(b); expect(lauf.ok, bericht(lauf)).toBe(true); expect(h.cell().gemeldet).toBe(""); const noch = await h.lauf(b); expect(noch.ok).toBe(false); expect(bericht(noch)).toContain("schon zurückgenommen");

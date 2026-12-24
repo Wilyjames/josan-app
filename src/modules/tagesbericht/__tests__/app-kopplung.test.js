@@ -93,7 +93,7 @@ function sitzungSpielen({ menu, drole, ansicht = null, start = "lage", gewaehlt 
   return sitzung;
 }
 const NAVG = [
-  ["SMART", [["lage", "Lage", "i"], ["assistent", "Josan-Assistent", "i"]]],
+  ["SMART", [["lage", "Lage", "i"], ["assistent", "Wily", "i"]]],
   ["GESCHÄFTSFÜHRUNG", [["gfcockpit", "Zahlen-Cockpit", "i"], ["berichte", "Berichte", "i"]]],
   ["PLANUNG", [["plan", "Wochenplan", "i"]]],
   ["MEINE AUFGABEN", [["todos", "Meine Aufgaben", "i"]]],

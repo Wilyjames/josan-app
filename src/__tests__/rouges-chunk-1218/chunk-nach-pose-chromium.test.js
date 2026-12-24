@@ -31,7 +31,7 @@ function build(dir, h) {
   fs.writeFileSync(path.join(dir, f.geteilt.slice(1)), `export const wort = "Wochenplan ${h}";\n`);
   fs.writeFileSync(path.join(dir, f.panel.slice(1)), `import { wort } from "./geteilt-${h}.js";\nexport default function PlanungsPanel() { return wort; }\n`);
   fs.writeFileSync(path.join(dir, f.index.slice(1)), `window.__panel = "${f.panel}"; window.__bereit = true;\n`);
-  fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html><head><meta charset="utf-8"><script type="module" src="${f.index}"></script></head><body>Josan</body></html>`);
+  fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html><head><meta charset="utf-8"><script type="module" src="${f.index}"></script></head><body>Wily</body></html>`);
   fs.writeFileSync(path.join(dir, "sw.js"), `const BUILD_ASSETS = ${JSON.stringify(Object.values(f))};\n`);
   return f;
 }

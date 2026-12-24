@@ -14,7 +14,7 @@ describe("R42 — une personne, cinq nuits", () => {
     expect(r.verdikt.zustand).toBe("zu_bestaetigen");
     expect(pruefeVerdikt(r.verdikt).ok).toBe(true);
     expect(r.suchAuftrag).toMatchObject({ art: "bett_suchen", anreise: "2026-12-16", abreise: "2026-12-20", naechte: 4, personen: 1, zustand: "zu_bestaetigen" });
-    expect(r.suchAuftrag.text).toMatch(/Josan bucht nicht selbst/);
+    expect(r.suchAuftrag.text).toMatch(/Wily bucht nicht selbst/);
   });
   it("un séjour qui se termine à l'arrivée ne couvre rien", () => {
     const r = naechteDecken({ bedarf: fuenf(["P"]), buchungen: [{ id: "b0", hausId: "H", person: "P", anreise: "2026-12-10", abreise: "2026-12-15" }] });

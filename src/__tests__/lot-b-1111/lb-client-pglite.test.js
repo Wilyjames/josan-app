@@ -30,7 +30,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 const BERT = "00000000-0000-4000-8000-00000005b101";
 const urlaub = (id, wer, maId, status, mehr = {}) => ({ id, name: wer, maId, typ: "Urlaub", von: "2026-12-0" + id.slice(-1), bis: "2026-12-0" + id.slice(-1), status, ...mehr });
 const WERTE = {
-  "app:stammdaten": { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
+  "app:stammdaten": { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] },
   "state:antraege": [urlaub("u-c1", "Carl Cohn", "carl-c", "beantragt"), urlaub("u-b0", "Bert Brandt", "bert-b", "beantragt"), urlaub("u-b1", "Bert Brandt", "bert-b", "rueckfrage")],
   "state:fuelreq": { anfragen: [{ id: "an-c", maId: "carl-c", name: "Carl Cohn", status: "eingereicht" }, { id: "an-b0", maId: "bert-b", name: "Bert Brandt", status: "eingereicht", betrag: 60 }],
     transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },

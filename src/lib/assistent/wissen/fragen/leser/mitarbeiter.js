@@ -296,7 +296,7 @@ export const MITARBEITER = {
   },
   "ma-f15": {
     titel: "Krank melden", quelle: "Anträge & Belege", braucht: [],
-    leser: () => satz("So meldest du dich krank: im Bereich Team auf « Anträge & Belege », dann « Krankmeldung ».", ["1. Trag den ersten Tag ein, und den letzten, wenn du ihn schon weißt.", "2. Häng ein Foto der Bescheinigung an, wenn du sie schon hast.", "3. Schick die Krankmeldung selbst ab. Die Antwort kommt im Chat."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab. Den Grund musst du mir nicht sagen." }),
+    leser: () => satz("So meldest du dich krank: im Bereich Team auf « Anträge & Belege », dann « Krankmeldung ».", ["1. Trag den ersten Tag ein, und den letzten, wenn du ihn schon weißt.", "2. Häng ein Foto der Bescheinigung an, wenn du sie schon hast.", "3. Schick die Krankmeldung selbst ab. Die Antwort kommt im Chat."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Wily schickt nichts für dich ab. Den Grund musst du mir nicht sagen." }),
   },
   "ma-f4": {
     titel: "Zum Unterschreiben", quelle: "Meine Mappe (Zur Unterschrift)", braucht: ["plan"],
@@ -394,7 +394,7 @@ export const MITARBEITER = {
     leser(x) {
       const K = kapitelFuer("mitarbeiter"), t = glatt(x.f.text), w = worte(x.f.text);
       if (!w.length) return rueckfrage("Was möchtest du machen? Das kann ich dir zeigen:", K.map((k) => k.titel));
-      if (/tausch|abgeben|wechsel/.test(t) && /schicht|dienst/.test(t)) return satz("Tauschen geht nur mit einem Antrag: im Bereich Team auf « Anträge & Belege », dann « Schicht tauschen ».", ["1. Wähl die Schicht und den Kollegen, mit dem du tauschen willst.", "2. Der Kollege muss zustimmen.", "3. Danach entscheidet das Büro. Bis dahin bleibt es deine Schicht."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab." });
+      if (/tausch|abgeben|wechsel/.test(t) && /schicht|dienst/.test(t)) return satz("Tauschen geht nur mit einem Antrag: im Bereich Team auf « Anträge & Belege », dann « Schicht tauschen ».", ["1. Wähl die Schicht und den Kollegen, mit dem du tauschen willst.", "2. Der Kollege muss zustimmen.", "3. Danach entscheidet das Büro. Bis dahin bleibt es deine Schicht."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Wily schickt nichts für dich ab." });
       const weg = WEGE.find(([, m]) => new RegExp(m).test(t)), punkte = (k) => w.reduce((n, y) => n + (y.length > 3 && glatt(`${k.titel} ${k.modul} ${k.wozu}`).includes(y) ? 2 : 0) + (y.length > 4 && glatt(k.schritte.map((s) => s.satz).join(" ")).includes(y) ? 1 : 0), 0);
       const k = (weg && K.find((y) => y.id === weg[0])) || K.map((y) => ({ y, n: punkte(y) })).filter((y) => y.n > 1).sort((a, b) => b.n - a.n).map((y) => y.y)[0] || null, mehr = imHandbuch(w.join(" ")).slice(0, 2);
       if (k) { const ziel = { tab: k.sicht }; return satz(`So geht es: ${k.schritte[0] ? k.wozu : k.titel}`, [...k.schritte.map((s, i) => ({ text: `${i + 1}. ${s.satz}`, ziel })), ...liste(k.merke).map((m) => ({ text: `Merke: ${m}`, ziel }))], { ziel, grenze: `Aus dem Tutorial « ${k.titel} ».` }); }

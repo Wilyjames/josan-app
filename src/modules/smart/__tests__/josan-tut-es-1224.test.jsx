@@ -9,7 +9,7 @@ const JETZT = Date.parse("2026-12-24T09:00:00Z");
 const nw = (person, nr, papier, mehr = {}) => ({ id: `nachweis_laeuft_ab:dokument:person-${nr}:t-${papier}`, regel: "nachweis_laeuft_ab", text: "Nachweis läuft ab", person, objekte: [papier], baustelle: "Probeheim", tag: "2026-12-24", stand: "fehlt", schwere: "orange", ...mehr });
 const liste = (profil, faelle, dazu = {}) => wasLiegtBei({ profil, jetzt: JETZT, teile: { FILES: { [profil]: { faelle } }, ...dazu } });
 
-describe("wen Josan fragen kann", () => {
+describe("wen Wily fragen kann", () => {
   it("die Nummer steht im Fakt", () => {
     expect(personAusFakt("nachweis_laeuft_ab:dokument:person-m-7:t1")).toBe("m-7");
     expect(personAusFakt("nachweis_laeuft_ab:m-6|madokument|d-10")).toBe("m-6");
@@ -43,7 +43,7 @@ describe("in der Liste", () => {
   it("das Zusammenlegen ändert die Einträge selbst nicht", () => {
     const v = liste("chefin", drei); expect(v.eintraege.map((e) => e.fragen.length)).toEqual([1, 1, 1]);
   });
-  it("ohne Aufgabe für Josan, im Konto eines Mitarbeiters oder ohne Profil : nichts", () => {
+  it("ohne Aufgabe für Wily, im Konto eines Mitarbeiters oder ohne Profil : nichts", () => {
     expect(tatVon({ was: "x", dran: "fuhrpark" }, "fuhrpark")).toBe(null); expect(tatVon({ was: "x", dran: "fuhrpark" }, "mitarbeiter")).toBe(null); expect(tatVon({ was: "x", dran: "fuhrpark" }, "")).toBe(null);
     expect(tatVon({ was: "TÜV", dran: "fuhrpark", meins: false }, "einsatzleiter")).toMatchObject({ art: "relais", an: "fuhrpark", frage: "TÜV. Kannst du das bitte erledigen?" });
   });

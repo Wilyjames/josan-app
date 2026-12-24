@@ -47,7 +47,7 @@ export function besterPlanAntwortAus(R, { text = "", ruf = `josan-bester-plan-${
 /** Le calcul puis la réponse. Ne lève jamais : une panne se dit. */
 export async function besterPlanAntwort({ text = "", rechnen = null, jetzt = Date.now() } = {}) {
   try { const r = rechnen || (await import("./rechnen.js")).besterPlanRechnen; return besterPlanAntwortAus(await r({ jetzt }), { text, jetzt }); }
-  catch (e) { console.warn("[bester-plan] Josan", e); return besterPlanAntwortAus(null, { text }); }
+  catch (e) { console.warn("[bester-plan] Wily", e); return besterPlanAntwortAus(null, { text }); }
 }
 /** Le geste « Übernehmen » de la réponse : dépose le choix et ouvre la feuille de l'app (qui demande « Ja »). */
 export async function besterPlanGeste(geste) { return (await import("./rechnen.js")).besterPlanUebergeben(geste); }

@@ -169,7 +169,7 @@ describe("Aufgaben und Kompass", () => {
   });
 });
 
-describe("Der Josan-Assistent", () => {
+describe("Wily", () => {
   it("K11.15 Erkennung und Formulierung sind lokal: kein Netzaufruf in lib/assistent", () => {
     const dir = fileURLToPath(new URL("../../lib/assistent/", import.meta.url));
     for (const f of ["grammatik.js", "formulierung.js", "planTuer.js"]) {

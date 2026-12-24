@@ -447,7 +447,7 @@ export default function AssistentPanel({
             </div>
           )}
 
-          {mach.an ? <p className={"ps-satz" + (mach.gelesen === false ? " ps-offen" : "")} role="status" data-anker="w4-machbar">{mach.laeuft ? tt("Josan prüft Zeiten, Fahrzeug, Fahrt und Bett …") : mach.gelesen ? tt("Fahrzeug, Fahrt und Bett sind geprüft.") : tt("Fahrzeug, Fahrt und Bett sind noch nicht gelesen.")}</p> : null}
+          {mach.an ? <p className={"ps-satz" + (mach.gelesen === false ? " ps-offen" : "")} role="status" data-anker="w4-machbar">{mach.laeuft ? tt("Wily prüft Zeiten, Fahrzeug, Fahrt und Bett …") : mach.gelesen ? tt("Fahrzeug, Fahrt und Bett sind geprüft.") : tt("Fahrzeug, Fahrt und Bett sind noch nicht gelesen.")}</p> : null}
           {kandidatenDa.map((n) => {
             const auf = offen === n;
             const gruende = auf ? erklaerungVon(n, []) : null;

@@ -18,7 +18,7 @@ import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js
 const R = (code, text) => Object.freeze({ code, text });
 const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });
 export const TAUSCH_REFUS = Object.freeze({
-  zwei: R("zwei_personen", "Für einen Tausch braucht Josan genau zwei Namen."),
+  zwei: R("zwei_personen", "Für einen Tausch braucht Wily genau zwei Namen."),
   unbekannt: R("person_unbekannt", "Einer der beiden Namen ist unbekannt oder gehört mehreren Mitarbeitern."),
   ohne_tag: R("ohne_tag", "An welchem Tag? Es fehlt ein Datum oder ein Wochentag."),
   keine_woche: R("keine_woche", "Für diesen Tag gibt es keine Woche im Plan."),
@@ -26,7 +26,7 @@ export const TAUSCH_REFUS = Object.freeze({
   vertreten: R("vertreten", "In einer der Zeilen ist schon jemand anderes abgerechnet; diesen Tausch machst du selbst."),
   gleich: R("gleich", "Beide stehen in derselben Schicht mit derselben Funktion; ein Tausch ändert nichts."),
   geaendert: R("geaendert", "Der Plan hat sich seitdem geändert; es wurde nichts getauscht."),
-  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja schreibt Josan nichts in den Plan."),
+  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja schreibt Wily nichts in den Plan."),
   ohne_tuer: R("ohne_tuer", "Die Prüfung der Einplanung ist hier nicht erreichbar; es wird nichts geschrieben."),
 });
 export const istTausch = (args) => !!args && clean(args.was) === "tausche" && Array.isArray(args.personen) && zwillingEinsAn();
@@ -118,7 +118,7 @@ async function spuren(h, r, von, zurueck) {
   for (let i = 0; i < 2; i += 1) {
     const s = r.seiten[i], anderer = r.seiten[1 - i].name;
     try {
-      await h.logEreignis({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Josan", ref: r.weekTag, vorher: zurueck ? s.name : anderer, nachher: zurueck ? anderer : s.name,
+      await h.logEreignis({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Wily", ref: r.weekTag, vorher: zurueck ? s.name : anderer, nachher: zurueck ? anderer : s.name,
         details: { woche: r.weekTag, block: s.bi, tag: r.tag, baustelle: s.baustelle, funktion: s.funktion || null, maId: zurueck ? r.seiten[1 - i].maId : s.maId, ueber: "assistent", tausch: true, ...(zurueck ? { rueckgaengig: true } : {}), freigegebenVon: clean(von) } });
     } catch { ok = false; }
   }

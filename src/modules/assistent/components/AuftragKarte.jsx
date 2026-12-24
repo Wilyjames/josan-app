@@ -76,7 +76,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
       <h4 className="jab-t">{tt(befehl.titel || "Auftrag")}</h4>
       {!a ? (
         <div data-anker="assistent.befehl.fehlt">
-          <p className="ja-hinweis">{tt("Josan kann diesen Auftrag so noch nicht ausführen.")}</p>
+          <p className="ja-hinweis">{tt("Wily kann diesen Auftrag so noch nicht ausführen.")}</p>
           <ul className="jab-fehlt">{(befehl.fehlt || []).map((f) => <li key={f}>{tt(fehltWort(f))}</li>)}</ul>
         </div>
       ) : (

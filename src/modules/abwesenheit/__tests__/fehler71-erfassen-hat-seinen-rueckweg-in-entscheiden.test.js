@@ -313,10 +313,10 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
       .map((a) => ({ f, ...a })));
     // 24.12.2026 (Josan, ordre du Chef) : « Ja, rückgängig machen » sous une demande envoyée par Josan reprend SA demande par la même porte,
     // qui juge elle-même son interrupteur (`r.aus` se lit sur la carte) et l'identité ; l'appelant ne passe jamais `schalter:`.
-    expect(appelants.map((a) => a.f), "le composant du module, et la porte de Josan pour le Mitarbeiter")
+    expect(appelants.map((a) => a.f), "le composant du module, et la porte de Wily pour le Mitarbeiter")
       .toEqual(["modules/abwesenheit/components/MaAntragZurueckziehen.jsx", "modules/assistent/voll1224/maTueren.js"]);
     const josan = readFileSync(join(SRC, "modules", "assistent", "voll1224", "maTueren.js"), "utf8");
-    expect(josan.match(/schalter\s*:/g) || [], "Josan ne passe jamais `schalter:`").toHaveLength(0); expect(josan).toMatch(/r\.aus \?/);
+    expect(josan.match(/schalter\s*:/g) || [], "Wily ne passe jamais `schalter:`").toHaveLength(0); expect(josan).toMatch(/r\.aus \?/);
     const comp = readFileSync(join(SRC, "modules", "abwesenheit", "components", "MaAntragZurueckziehen.jsx"), "utf8")
       .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
     expect(comp.indexOf("schalterAn(SELBSTRUECKZUG_SCHALTER)"), "l'interrupteur est lu avant l'appel")

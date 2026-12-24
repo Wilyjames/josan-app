@@ -174,5 +174,5 @@ export function lageListeMa({ lage, personId = null, jetzt = Date.now() }) {
 export function bandMa(liste, tab) {
   const b = bandVon(liste, tab), fehlt = L(liste && liste.nichtGelesen);
   if (b.grund !== BEIFAHRER_GRUND.NICHTS || !fehlt.length) return b;
-  return { ...b, grund: null, saetze: [{ id: "ma-nicht-gelesen", regel: "", dimension: DIMENSION.KOMPASS, dimensionBekannt: true, ic: "", schwere: "info", text: "Josan konnte nicht alles lesen", ursache: null, namen: fehlt, wochentag: null, anzahl: null, aktion: null, verantwortlichLabel: null, frist: null, abschluss: null }] };
+  return { ...b, grund: null, saetze: [{ id: "ma-nicht-gelesen", regel: "", dimension: DIMENSION.KOMPASS, dimensionBekannt: true, ic: "", schwere: "info", text: "Wily konnte nicht alles lesen", ursache: null, namen: fehlt, wochentag: null, anzahl: null, aktion: null, verantwortlichLabel: null, frist: null, abschluss: null }] };
 }

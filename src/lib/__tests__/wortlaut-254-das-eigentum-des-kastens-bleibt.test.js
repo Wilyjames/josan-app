@@ -55,7 +55,7 @@ function wocheMitKasten(eigentum) {
 const hinUndZurueck = (w) => unpackWeek(packWeek(w));
 
 describe("Wortlaut 254 · UNIT — la marque du Kasten traverse pack/unpack", () => {
-  it("garde « Josan » mot pour mot", () => {
+  it("garde « Wily » mot pour mot", () => {
     const zurueck = hinUndZurueck(wocheMitKasten({ massnahme: "josan" }));
     expect(zurueck.blocks[0].eigentum).toEqual({ massnahme: "josan" });
   });
@@ -185,13 +185,13 @@ describe("Wortlaut 254 · KETTE — la marque enregistree arrive dans la Checkli
     expect(e.firma).toBe(FREMDFIRMA);
   });
 
-  it("« Josan » pose au Kasten ressort apres l enregistrement", () => {
+  it("« Wily » pose au Kasten ressort apres l enregistrement", () => {
     const e = entwurfVon(hinUndZurueck(wocheMitKasten({ massnahme: "josan" })));
     expect(e.auftrag).toBe("josan");
     expect(e.sektion).toBe("A");
   });
 
-  it("TEMOIN NEGATIF — sans marque, la Checkliste ne dit pas « Josan » par habitude", () => {
+  it("TEMOIN NEGATIF — sans marque, la Checkliste ne dit pas « Wily » par habitude", () => {
     const e = entwurfVon(hinUndZurueck(wocheMitKasten(null)));
     expect(e.auftrag).toBe("unbekannt");
     expect(e.sektion).toBeNull();

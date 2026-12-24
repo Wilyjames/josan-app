@@ -61,7 +61,7 @@ const istVon = async (wer) => Object.keys((await eigenLesen(db, wer, "state:ist"
 beforeAll(async () => {
   db = await baseAufbauen({ ohne: ROT ? [B1] : [] });
   await q("insert into public.profiles (id, email, role, drole, mitarbeiter_id) values ($1, 'bertx@test', 'mitarbeiter', null, 'bert-x')", [U.bertx]);
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [
     { id: "anna-a", name: "Anna Arndt" }, { id: "bert-b", name: "Bert Brandt" }, { id: "bert-x", name: "Bert Brandt" }, { id: "carl-c", name: "Carl Cohn" }] });
   await setzen(db, `plan:week:${W}`, WOCHE);
   await setzen(db, "plan:index", [W]);

@@ -55,7 +55,7 @@ export const VORWARN_TEXT = Object.freeze({
   [VORWARN_ART.RUECKSTAND]: "Rückgaben, Pflichten und Kontrollen in Verzug",
   [VORWARN_ART.ANOMALIE]: "Auffälliger Wert in der Reihe",
   [VORWARN_ART.WACHE]: "Deine Beobachtung ist eingetreten",
-  titel: "Josan warnt vor",
+  titel: "Wily warnt vor",
 });
 
 /** Le mot de chaque infraction de `arbzgMap`. */
@@ -85,7 +85,7 @@ function woher(art, { drole, jetzt, filter = [] }) {
   const q = QUELLE[art];
   return {
     art: `josan-vorwarnung-${art}`, wert: null, einheit: null,
-    regel: "Josan nennt nur, was die Regel der Maison schon gefunden hat; er rechnet nichts neu.",
+    regel: "Wily nennt nur, was die Regel der Maison schon gefunden hat; er rechnet nichts neu.",
     quellen: [{ name: q.name, schluessel: art, gelesen: true, zahl: null, zeit: jetzt }],
     rechnung: [], stand: HERKUNFT_STAND.GEMESSEN, grund: null,
     tabelle: q.tabelle, datum: jetzt, filter: [...filter, { feld: "profil", wert: txt(drole) || "mitarbeiter" }],

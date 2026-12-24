@@ -57,7 +57,7 @@ function Inhalt() {
           </div>
         ))}
       </div>
-      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Josan bucht nie selbst.")}</p>{trancheVergleichDazu()}{/* QUELLEN K4 (concept:v2_vergleich_tranche_1218 ; AUS : rien) */}
+      <p className="v2e-leise">{tt("Ein Preis steht hier nur, wenn die App ihn kennt (Bett: Preis pro Nacht). Für Verstärkung und Mietwagen gibt es in der App keinen Preis: „nicht gemessen“, nie geschätzt. Wily bucht nie selbst.")}</p>{trancheVergleichDazu()}{/* QUELLEN K4 (concept:v2_vergleich_tranche_1218 ; AUS : rien) */}
     </section>
   );
 }
