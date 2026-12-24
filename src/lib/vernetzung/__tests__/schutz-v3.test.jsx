@@ -98,7 +98,7 @@ const ZEILEN = [
   { id: "D2.inventar.2", art: "grenze", standard: "heute", wert: "heute", quelle: "D2", beleg: "inventar.js:12", paie: false, leser: null },
 ];
 describe("VERNETZUNG V3 · ⑤ l'écran « Schutz als Regler »", () => {
-  it("6 plafonds nommés, l'inventaire replié ; Grund obligatoire ; refus nommé ; réglage", async () => {
+  it("6 plafonds nommés, l'inventaire replié ; Grund facultatif (24.12.2026, 162aedd3a30) ; refus nommé ; réglage", async () => {
     const setzen = vi.fn(async (a) => (a.p_wert === 5 ? { fehler: true, code: "42501" } : { id: a.p_id, wert: a.p_wert }));
     const porten = { lesen: vi.fn(async () => ({ zeilen: ZEILEN, darf: true })), setzen };
     const el = createElement(SchutzRegler, { porten });
@@ -109,7 +109,7 @@ describe("VERNETZUNG V3 · ⑤ l'écran « Schutz als Regler »", () => {
     expect(t).not.toContain("inventar.js:9");
     const knoepfe = r.finde((k) => k.tag === "button" && k.props.className === "zrg-chip" && /^[0-5]$/.test(r.text(k)));
     expect(knoepfe.length).toBe(36);
-    expect(knoepfe.every((k) => k.props.disabled === true)).toBe(true);   // sans Grund : rien ne part
+    expect(knoepfe.every((k) => k.props.disabled === false)).toBe(true);   // sans Grund : permis, le journal dit « Ohne Grund »
     r.finde((k) => k.tag === "input")[0].props.onChange({ target: { value: "Banc Grund" } });
     r = zeichnen(el);
     const k3 = r.finde((k) => k.tag === "button" && k.props.className === "zrg-chip" && r.text(k) === "3")[0];
