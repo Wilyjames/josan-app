@@ -91,3 +91,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006700 | zwilling_nachpruefung_genauer_1224 (Abwesenheit demande par demande, Rechnung fehlt sans LN accepté) | Z0 |
 
 **Prochain libre : 20261224006800**
+
+| 20261224006800 | eskalation_profilname_1224 (la cloche « Aufgabe eskaliert » nomme le profil, plus son code) | JUMEAU-2 |
+
+**Prochain libre : 20261224006900**
