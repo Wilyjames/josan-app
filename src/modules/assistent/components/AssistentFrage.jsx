@@ -944,6 +944,7 @@ export default function AssistentFrage({
                   busy={laeuft}
                   onUrteil={(u) => beurteilen(x.text, u, x)} />
               ) : null}
+              {i === faden.length - 1 ? <LerntFrage paar={lernt.paar} ja={lernt.ja} nein={lernt.nein} /> : null}
               {i === faden.length - 1 && ergebnis ? (
                 <p data-anker="assistent.ergebnis" className="ja-ergebnis">
                   {ergebnis.ok
@@ -1001,7 +1002,6 @@ export default function AssistentFrage({
           ))}
         </p>
       ) : null}
-      {reiter === "gespraech" ? <LerntFrage paar={lernt.paar} ja={lernt.ja} nein={lernt.nein} /> : null}
       {reiter === "gespraech" ? <GelerntHost profil={lernProfil} drole={lernProfil} wo="wily" /> : null}
 
       <div className={"ja-eingabe" + klasse("eingabe")}><JosanHoert an={hoert} laedt={laedt} mb={ladeMb} text={text} frage={viel || !letzte ? null : letzte.id} />

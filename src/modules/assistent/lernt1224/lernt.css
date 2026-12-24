@@ -7,5 +7,5 @@
 .wl .wl-feld .inp { width: 100%; }
 .wl .wl-akt button, .wl .wl-form button { min-height: 44px; }
 .wl .wl-da summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--tx-body); }
-.ja .ja-lernt { margin-top: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); }
+.ja .ja-lernt { margin-top: var(--sp-3); scroll-margin-block: 5rem 7rem; display: flex; flex-direction: column; gap: var(--sp-2); }
 .ja .ja-lernt p { margin: 0; color: var(--tx-body); }
