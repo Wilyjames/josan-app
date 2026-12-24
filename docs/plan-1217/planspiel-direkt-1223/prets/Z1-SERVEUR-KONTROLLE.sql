@@ -25,3 +25,5 @@ select w.sig, case when p.oid is null then 'fehlt' when md5(replace(p.prosrc, E'
 select oid::regprocedure sig, proconfig from pg_proc where oid in (to_regprocedure('public.kv_zeilen_lesen(text[])'), to_regprocedure('public.kv_tabellen_lesen(text[])'));
 -- 006000 : avant « vorher », après « nachher »
 select case md5(replace(prosrc, E'\r', '')) when '7dfcd8ee76c25a6a4d0c7b730f3dfe98' then 'vorher' when '3f7f59b06f971525cbc4324a127a9386' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.verlauf_seite_brut(text,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,bigint,integer)');
+-- 006200 : avant « vorher », après « nachher »
+select case md5(replace(prosrc, E'\r', '')) when 'b40d70113234e67e8b6e89b32b00fb81' then 'vorher' when 'd2ddfded0bbdd37bc1af2baf80395acf' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.plan_wochen_lesen_1222(text[])');

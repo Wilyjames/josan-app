@@ -158,5 +158,17 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 | Domaine « plan », somme de 14 profils | 1 326 ms | 383 ms |
 
 - **Ce que dit la lecture n° 11** (différence entre le 23.12. 10:06 et le 24.12. 15:06, temps dans la base) : `kv_tabellen_lesen` 142 ms, `app_state_eigen_viele_lesen` 153 ms, `kv_zeilen_lesen` 46 ms, `app_state` par lot 45 ms, `app_state_eigen_lesen` 24 ms. Les 322 ms d'une page d'historique mesurés à l'accès comprennent l'attente et le transport : dans la base, la même page prend 16 à 60 ms pour la direction. Suite : `kv_tabellen_lesen`.
-- Essayé et écarté : `plan_wochen_lesen` en une seule passe (40 → 53 ms au banc).
 
+**Z1 · V5, le plan (24.12.)** — `c4/z1-serveur-plan-1224` @ 6db7dbb7e84. Migration 20261224006200.
+- Chaque ligne du plan était copiée quatre fois avant de devenir du texte ; elle est écrite une fois. Mon premier avis (« écarté ») venait d'un plan dix fois trop petit au banc ; refait avec des semaines de 135 Ko, comme en production.
+
+| Banc, réglages de la production | Avant | Après |
+|---|---|---|
+| 26 semaines, 3,5 Mo | 260 ms | 150 ms |
+| 6 semaines | 58 ms | 39 ms |
+| 1 semaine | 10,7 ms | 10,4 ms |
+
+**Z1 · V5, `kv_tabellen_lesen` : mesuré, rien à changer dans la fonction (24.12.)**
+- 8 clés, 2,5 Mo, au banc : 20 ms dans la fonction, 24 ms pour mettre la réponse en texte. Aucune clé seule ne dépasse 5 ms. Le reste des 142 ms de la production est l'attente et le poids de la réponse.
+- `kv_zeilen_lesen` : 23 ms pour 1,5 Mo de messages, dont 9 pour le texte et son empreinte. Le contrôle ligne par ligne est voulu ; il resterait 10 à 15 % à gagner.
+- Le vrai gain est de ne pas renvoyer ce que l'app a déjà. Je regarde ce point ensuite.
