@@ -11,7 +11,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, freigabeText, lexofficeFreigeben,
-  lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
+  lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, wiederBereitMoeglich, lexofficeWiederBereit, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
   LEXOFFICE_FRISCH_MS } from "../lexofficeStatus.js";   // M10-L 06.12 (B2 T2) : clé kraftstoff:lexoffice_status_frisch_1206
 import { lexofficeVersandAn, lexofficeVersandAnzeige, lexofficeVersandOffen, lexofficeVersandAuffrischen, lexofficeVersandBeobachten,
@@ -179,6 +179,17 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
     }
   });
+  // 24.12 (20261224013600) : abandonné pendant le contrôle → de nouveau « Wartet auf Freigabe » ; rien ne part, la Freigabe reste un second clic
+  const bereitMachen = (z) => allein(async () => {
+    try {
+      await lexofficeWiederBereit(belegId, z.teil_id || null);
+      setKarte(lexofficeKarte());
+      if (frisch) lexofficeVeraltet().catch(() => {});
+      if (toast) toast("✓ " + tt("Wieder bereit — nichts wurde gesendet"));
+    } catch (e) {
+      if (toast) toast(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")));
+    }
+  });
   const teile = zeilen.map((z, i) => {
     if (nurTeil !== undefined && (z.teil_id || null) !== nurTeil) return null;   // M3 12.12 kraftstoff:lexoffice_tab_1212 : une seule unité (hier : jamais passé)
     const a = schonDa ? lexofficeSchonDaAnzeige(z, versand ? lexofficeVersandAnzeige : lexofficeAnzeige) : versand ? lexofficeVersandAnzeige(z) : lexofficeAnzeige(z);
@@ -212,6 +223,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {abgelehnt && <>{" "}<span className="kf-chip rot" role="alert" data-anker="kraftstoff.lexoffice-streng-abgelehnt" style={GRUND}>{vor + tt(abgelehnt)}</span></>}
       {erledigbar && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-erledigt" disabled={busy}
         aria-label={vor ? vor + tt("Als erledigt markieren") : undefined} onClick={() => erledigen(z)}>✓ {tt("Als erledigt markieren")}</button></>}
+      {darfRolle && wiederBereitMoeglich(z) && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-wieder-bereit" disabled={busy}
+        aria-label={vor ? vor + tt("Wieder bereit machen") : undefined} onClick={() => bereitMachen(z)}>{tt("Wieder bereit machen")}</button></>}
     </>);
     return (<Fragment key={i}>
       {mehrere ? <>{" "}<span data-teil={i + 1} style={GRUPPE}>{kern}</span></> : kern}

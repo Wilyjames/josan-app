@@ -15,7 +15,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { KF_BEREICHE, KF_REITER_LABEL } from "./kfBereiche.js";
 import { lexofficeStatusAn, lexofficeAnzeige, lexofficeVersandAnzeige, lexofficeVersandAn, lexofficeSchonDaAn,
-  lexofficeSchonDaAnzeige, lexofficeName, fehlerKlartext, schonDaText, imBail, erneutFreigebbar, tagBerlin } from "./lexofficeStatus.js";
+  lexofficeSchonDaAnzeige, lexofficeName, fehlerKlartext, schonDaText, imBail, erneutFreigebbar, wiederBereitMoeglich, tagBerlin } from "./lexofficeStatus.js";
 import { euro } from "../../lib/format.js";
 
 export const LEXOFFICE_TAB_SCHALTER = "kraftstoff:lexoffice_tab_1212";
@@ -106,7 +106,7 @@ export function lxDetails(z, fach, jetzt = Date.now()) {
     const g = fehlerKlartext(z.letzter_fehler);
     d.push({ k: "Grund", v: g || "Unbekannt — bitte in Lexoffice prüfen", art: "grund", ...(z.letzter_fehler ? { code: String(z.letzter_fehler).slice(0, 120) } : {}) });   // code : infobulle, pour le support
     if (z.status === "fehler") d.push({ k: "Nächster Versuch", v: imBail(z, jetzt) ? "läuft gerade" : (a && /ca\. (.+)$/.exec(a.text || "") || [])[1] || "automatisch" });
-    if (z.status === "aufgegeben") d.push({ k: "Nächster Versuch", v: erneutFreigebbar(z) ? "keiner mehr — bitte erneut freigeben" : "keiner mehr — bitte in Lexoffice prüfen" });   // 24.12 : « erneut freigeben » seulement si le bouton est là
+    if (z.status === "aufgegeben") d.push({ k: "Nächster Versuch", v: erneutFreigebbar(z) ? "keiner mehr — bitte erneut freigeben" : wiederBereitMoeglich(z) ? "keiner mehr — bitte wieder bereit machen" : "keiner mehr — bitte in Lexoffice prüfen" });   // 24.12 : « erneut freigeben » seulement si le bouton est là
     if (zahl(z.versuche) != null) d.push({ k: "Versuche", v: String(zahl(z.versuche)) });
     if (z.lexoffice_voucher_id) d.push({ k: "Kennung in Lexoffice", v: String(z.lexoffice_voucher_id), art: "mono" });
   } else if (fach === "versand") {
