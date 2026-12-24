@@ -1,0 +1,5 @@
+import { bankStarten } from "/tmp/claude-0/s/376444473252/scratchpad/ganz/scripts/planspiel-abnahme-1222/bank-gross-lokal.mjs"; import { grossMachen } from "/tmp/claude-0/s/376444473252/scratchpad/ganz/scripts/zwilling-neu-1223/gross.mjs";
+const E=process.env,b=await bankStarten({karte:E.KARTE,dist:E.DIST,weltFertig:async(db)=>{await grossMachen(db,1);}});
+for(const br of (E.BREITEN||"1440").split(",").map(Number)){const s=await b.sitzung({drole:"chefin",breite:br,hoehe:900,planspiel:false}),p=s.page;for(const v of (E.V||"gfcockpit,lage").split(",")){await s.geh("/"+v);await p.waitForTimeout(3000);await s.ruhig(60000,4000);await p.waitForTimeout(6000);
+console.log("==",br,v,await p.evaluate(()=>document.documentElement.scrollHeight),"\n"+await p.evaluate(()=>[...document.querySelectorAll('.content *')].filter(e=>e.scrollHeight>e.clientHeight+30&&/auto|scroll/.test(getComputedStyle(e).overflowY)&&e.clientHeight>100).map(e=>[e.tagName+"."+String(e.className).slice(0,40),e.closest('[data-anker]')?.dataset.anker,e.clientHeight,e.scrollHeight].join(" | ")).join("\n")));}}
+await b.zu();process.exit(0);
