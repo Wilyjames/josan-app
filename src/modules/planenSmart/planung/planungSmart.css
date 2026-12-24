@@ -19,3 +19,5 @@
 .ps-hinweis-rot { background: var(--st-gefahr-fl); }
 .ps-hinweis > summary { min-height: var(--tap); padding-block: var(--sp-2); cursor: pointer; }
 .ps-hinweis-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-3); padding-block: var(--sp-1); }
+/* Au bureau, le bloc ne fait pas défiler le Planungsassistent dans son cadre : le cadre grandit. Au téléphone, le tiroir garde sa hauteur. */
+@media (min-width: 621px) { .pa2-koerper:has(> .pa2-liste > .ps-hinweise) { max-height: none; overflow-y: visible; } }

@@ -262,7 +262,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "arbeitsunfall.verbandbuchBearbeiten",
-  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2836) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
+  "text": "id=arbeitsunfall.verbandbuchBearbeiten | titre_de=Verbandbuch-Eintrag bearbeiten (bearbeitet, BG-Unfallanzeige) | ecran=Verwaltung › medizinisch (src/modules/verwaltung/components/VerwaltungBereich.jsx:3104) ; Lohn › Büro (src/modules/lohn/components/LohnBereich.jsx:2837) | bouton=Als bearbeitet markieren / BG-Unfallanzeige erstattet / Keine BG-Anzeige nötig | declencheur=clic | profil=verwaltung "
  },
  {
   "quelle": "D4",
@@ -1277,12 +1277,12 @@
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/backfill/index.ts:785 Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng."
+  "text": "supabase/functions/backfill/index.ts:846 Backfill Phase 2b fügt ma_konto_bewegungen (Aufrechnung/Lohnabzug) ein, ausser bei edge_backfill_streng."
  },
  {
   "quelle": "D5bis",
   "ablauf_oder_id": null,
-  "text": "supabase/functions/admin-accounts/index.ts:296 Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte)."
+  "text": "supabase/functions/admin-accounts/index.ts:335 Passwort von Lohn-Konten nur mit rechte.write (Schalter admin.passwort_nur_rechte)."
  },
  {
   "quelle": "D5bis",

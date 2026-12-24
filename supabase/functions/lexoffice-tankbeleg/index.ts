@@ -39,6 +39,44 @@ import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:le
 import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
 import { vorschauAn, mitVorschau, kategorienLauf } from "./kern.js";   // AUTO-GELD 14.12 HOTFIX hotfix:lexoffice_vorschau_1214
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
   const x = new TextEncoder().encode(a); const y = new TextEncoder().encode(b);
@@ -47,13 +85,76 @@ function gleich(a: string, b: string): boolean {
   return d === 0;
 }
 
+// ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
+//  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
+//  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
+//  (josan-cockpit.de, www), Staging (workers.dev), die iOS-Schale
+//  (capacitor://localhost, https://localhost) und die Entwicklung
+//  (http://localhost / 127.0.0.1, jeder Port). Ein anderer Ursprung erhält
+//  keinen Allow-Origin-Kopf (der Browser gibt die Antwort nicht heraus), seine
+//  Vorab-Anfrage (OPTIONS) ein 403. Aufrufe ohne Origin (Server, Skripte)
+//  bleiben, wie sie waren : der JWT entscheidet.
+//  Dieser Block steht wortgleich in jeder Funktion, die der Browser ruft
+//  (der Deploy lädt nur index.ts hoch) ; die Bank src/__tests__/s2/s2-edge-funktionen vergleicht sie.
+const CORS_URSPRUENGE = [
+  "https://josan-cockpit.de",
+  "https://www.josan-cockpit.de",
+  "https://josan-app-staging.josan-cockpit.workers.dev",
+  "capacitor://localhost",
+  "https://localhost",
+];
+function ursprungErlaubt(origin: string | null): boolean {
+  const o = String(origin || "");
+  return CORS_URSPRUENGE.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$/.test(o);
+}
+function corsKoepfe(origin: string | null): Record<string, string> {
+  const k: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (ursprungErlaubt(origin)) k["Access-Control-Allow-Origin"] = String(origin);
+  return k;
+}
+async function mitCors(req: Request, behandeln: (req: Request) => Promise<Response>): Promise<Response> {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return new Response(ursprungErlaubt(origin) ? "ok" : "Ursprung nicht erlaubt",
+      { status: ursprungErlaubt(origin) ? 200 : 403, headers: corsKoepfe(origin) });
+  }
+  const antwort = await behandeln(req);
+  const h = new Headers(antwort.headers);
+  for (const [k, v] of Object.entries(corsKoepfe(origin))) h.set(k, v);
+  return new Response(antwort.body, { status: antwort.status, statusText: antwort.statusText, headers: h });
+}
+// ---- /s2:cors
+// ---- g6:drossel — AUD-BACK-G6-028 (04.11.2026) : die Grenze gilt je KONTO,
+//  nicht je Instanz. Der Zähler lebt in der Base (edge_drossel_zaehlen, nur
+//  service_role) ; antwortet sie nicht, gilt wie bisher die Map der Instanz.
+async function drosselErlaubt(admin: any, uid: string, bereich: string, plafond: number,
+  lokal: Map<string, number[]>, jetzt: number, fensterMs: number): Promise<boolean> {
+  try {
+    const { data, error } = await admin.rpc("edge_drossel_zaehlen",
+      { p_uid: uid, p_bereich: bereich, p_max: plafond, p_fenster_s: Math.round(fensterMs / 1000) });
+    if (!error && typeof data === "boolean") return data;
+  } catch { /* Netz : lokale Drossel */ }
+  const spur = (lokal.get(uid) || []).filter((t) => jetzt - t < fensterMs);
+  if (spur.length >= plafond) return false;
+  spur.push(jetzt); lokal.set(uid, spur);
+  return true;
+}
+// ---- /g6:drossel
 // M3 08.12 streng : l'en-tête CORS de l'action « pruefen » (le navigateur) — jamais posé sous AUS.
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type", "Access-Control-Max-Age": "600" };
+// S2 (24.12.2026) : les origines de l'app seulement, la même liste que les autres fonctions (hier : « * »).
+const kopfPruefen = (req: Request) => ({ ...corsKoepfe(req.headers.get("origin")), "Access-Control-Max-Age": "600" });
+const PRUEFEN_KOERPER_MAX = 8 * 1024;
+// « pruefen » : 120 recherches (ou refus) par compte et par minute, le rythme que Lexware accepte au total (2 par seconde).
+const PRUEFEN_PLAFOND = 120, PRUEFEN_FENSTER_MS = 60_000;
+const zaehler = new Map<string, number[]>();
 async function strengLesen(url: string, key: string): Promise<boolean> {
   if (!url || !key) return false;
   try {
-    const sb = createClient(url, key, { auth: { persistSession: false } });
+    const sb = createClient(url, key, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
     const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
     return strengAn(rf ? rf.value : null);
   } catch { return false; }
@@ -65,10 +166,10 @@ const envLexoffice = () => ({
 });
 /** L'action « pruefen » (navigateur, jeton de l'utilisateur) — appelée seulement sous la clé streng AN. */
 async function pruefen(req: Request, body: unknown, url: string, key: string): Promise<Response> {
-  const antwort = (status: number, b: unknown) => Response.json(b, { status, headers: CORS });
+  const antwort = (status: number, b: unknown) => Response.json(b, { status, headers: kopfPruefen(req) });
   const anon = Deno.env.get("SUPABASE_ANON_KEY") || "";
   if (!anon) return antwort(500, { fehler: "env fehlt" });
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const sb = createClient(url, key, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
   try {
     const env = await schluesselAufloesen(envLexoffice(), async () => {
       const { data, error } = await sb.rpc("lexoffice_api_schluessel_lesen");
@@ -83,11 +184,12 @@ async function pruefen(req: Request, body: unknown, url: string, key: string): P
         return { id: data.user.id };
       },
       auftrag: async (token: string, belegId: string, teilId: string | null) => {
-        const ich = createClient(url, anon, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
+        const ich = createClient(url, anon, { auth: { persistSession: false }, global: { fetch: fetchMitFrist, headers: { Authorization: `Bearer ${token}` } } });
         const { data, error } = await ich.rpc("kraftstoff_lexoffice_streng_auftrag", { p_beleg_id: belegId, p_teil_id: teilId });
         if (error) throw error;
         return data;
       },
+      frei: (uid: string) => drosselErlaubt(sb, uid, "lexoffice_pruefen", PRUEFEN_PLAFOND, zaehler, Date.now(), PRUEFEN_FENSTER_MS),
       melden: async (id: number, treffer: Record<string, unknown> | null) => {
         const { data, error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
         if (error) throw error;
@@ -105,7 +207,7 @@ async function pruefen(req: Request, body: unknown, url: string, key: string): P
 Deno.serve(async (req: Request) => {
   // M3 08.12 streng : le pré-vol CORS du navigateur, sous la clé seulement (AUS : le 405 d'hier)
   if (req.method === "OPTIONS" && await strengLesen(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "")) {
-    return new Response(null, { status: 204, headers: CORS });
+    return new Response(null, { status: ursprungErlaubt(req.headers.get("origin")) ? 204 : 403, headers: kopfPruefen(req) });
   }
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -113,8 +215,7 @@ Deno.serve(async (req: Request) => {
     // M3 08.12 streng : SEULE l'action « pruefen », sous la clé AN, est servie avec le jeton d'un utilisateur ; tout le
     // reste : le 401 d'hier, à l'octet.
     if (key) {
-      let b: unknown = null;
-      try { b = await req.json(); } catch { b = null; }
+      const b: unknown = (await koerperLesen(req, PRUEFEN_KOERPER_MAX)).wert ?? null;   // trop grand ou illisible : le 401
       const u = Deno.env.get("SUPABASE_URL") || "";
       if (b && typeof b === "object" && (b as { aktion?: unknown }).aktion === "pruefen" && await strengLesen(u, key)) return pruefen(req, b, u, key);
     }
@@ -124,8 +225,10 @@ Deno.serve(async (req: Request) => {
   if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
   let menge: unknown = 10;
   let aktion: unknown = null;   // M3 08.12 schon-da : « abgleichen » (Abgleich à blanc demandé par le Büro) ; absent = le passage d'hier
-  try { const b = await req.json(); if (b && typeof b === "object") { menge = (b as { menge?: unknown }).menge ?? 10; aktion = (b as { aktion?: unknown }).aktion ?? null; } } catch { /* corps vide */ }
-  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const { zuGross, wert: b } = await koerperLesen(req, 64 * 1024);
+  if (zuGross) return Response.json({ fehler: "zu_gross" }, { status: 413 });
+  if (b && typeof b === "object") { menge = (b as { menge?: unknown }).menge ?? 10; aktion = (b as { aktion?: unknown }).aktion ?? null; }   // corps vide : les valeurs par défaut
+  const sb = createClient(url, key, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
   const envRoh = {
     LEXOFFICE_API_KEY: Deno.env.get("LEXOFFICE_API_KEY") || "",
     LEXOFFICE_MODUS: Deno.env.get("LEXOFFICE_MODUS") || "",

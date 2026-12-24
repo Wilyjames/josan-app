@@ -11626,7 +11626,7 @@
    "ereignis": {
     "art": "frist",
     "was": "échéance d'un ordre permanent de l'appareil (rythme jour/heure)",
-    "beleg": "src/modules/assistent/components/HeuteReiter.jsx:93"
+    "beleg": "src/modules/assistent/components/HeuteReiter.jsx:97"
    },
    "schritte": [
     {
@@ -20667,12 +20667,12 @@
      "geste": "kraftstoff.schaetzGlockeFuehren",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49"
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : RPC ks_schaetz_glocken_fuehren (aucun signal de fin)",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20696,7 +20696,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
    },
    "schritte": [
     {
@@ -20720,7 +20720,7 @@
    ],
    "endSignal": {
     "was": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21011,32 +21011,32 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:521"
+    "beleg": "supabase/functions/ln-mail/index.ts:583"
    },
    "schritte": [
     {
      "geste": "ln.mailVersenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:348"
+     "beleg": "supabase/functions/ln-mail/index.ts:406"
     },
     {
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:338"
+     "beleg": "supabase/functions/ln-mail/index.ts:396"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:392"
+     "beleg": "supabase/functions/ln-mail/index.ts:450"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:403"
+     "beleg": "supabase/functions/ln-mail/index.ts:461"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:187"
+    "beleg": "supabase/functions/ln-mail/index.ts:245"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
@@ -21506,25 +21506,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
-    "beleg": "supabase/functions/notify/index.ts:278"
+    "beleg": "supabase/functions/notify/index.ts:317"
    },
    "schritte": [
     {
      "geste": "notify.senden",
      "profil": "jedes",
      "ecran": null,
-     "beleg": "supabase/functions/notify/index.ts:548"
+     "beleg": "supabase/functions/notify/index.ts:589"
     },
     {
      "geste": "push.dispatch",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/push-dispatch/index.ts:403"
+     "beleg": "supabase/functions/push-dispatch/index.ts:443"
     }
    ],
    "endSignal": {
     "was": "notifications.push_ergebnis",
-    "beleg": "supabase/functions/push-dispatch/index.ts:432"
+    "beleg": "supabase/functions/push-dispatch/index.ts:472"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23040,7 +23040,7 @@
      "geste": "netz.vorschlaegeSchreiben",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/netz-vorschlaege/index.ts:100"
+     "beleg": "supabase/functions/netz-vorschlaege/index.ts:138"
     }
    ],
    "endSignal": {
@@ -24571,19 +24571,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Lohn freigeben‘ je Zeile im Lohn-Monat.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:798"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:799"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeSperrenPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
      "beleg": "src/modules/lohn/repository.js:585"
     },
     {
      "geste": "lohn.freigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:799",
      "beleg": "src/modules/lohn/repository.js:628"
     },
     {
@@ -24601,8 +24601,8 @@
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1403",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1404",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:811"
     }
    ],
    "endSignal": {
@@ -24637,13 +24637,13 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick ‚Freigabe zurücknehmen‘ mit Grund im Lohn-Monat; Sammel-Rücknahme nur unter lohn:sammelruecknahme.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:810"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:811"
    },
    "schritte": [
     {
      "geste": "lohn.freigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:810",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:811",
      "beleg": "src/modules/lohn/repository.js:668"
     },
     {
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2847"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2848"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2380",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2050"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2381",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2477",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1997"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2478",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1998"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2595",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2235"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2596",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2236"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2074"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2075"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25194,14 +25194,14 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1137"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1138"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1137",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:927"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1138",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:928"
     },
     {
      "geste": "lohn.exportSpur",
@@ -25212,7 +25212,7 @@
    ],
    "endSignal": {
     "was": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:931"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:932"
    },
    "weiter": [
     "DL.dateien.lohnExportAblegen"
@@ -25394,14 +25394,14 @@
     {
      "geste": "lohn.vorschauMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:710",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:714"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:711",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:715"
     },
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1328",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1328"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1329",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1329"
     },
     {
      "geste": "lohn.monatsabschlussSpiegeln",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2800) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2801) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25720,13 +25720,13 @@
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1225",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1226",
      "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
     },
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1226",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1227",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65"
     },
     {
@@ -28696,7 +28696,7 @@
    "titel_de": "Rückgabe prüfen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:663",
+    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:664",
     "beleg": "src/modules/material/repository.js:2971",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28793,7 +28793,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:757",
+    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:758",
     "beleg": "src/modules/material/repository.js:2960",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28831,7 +28831,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager) (chefin)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:565",
+    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:566",
     "beleg": "src/modules/material/repository.js:2923",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },

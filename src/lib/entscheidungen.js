@@ -1310,6 +1310,9 @@ function roheFile(welt) {
   return out;
 }
 
+/** « Kritisch » passe toujours avant « Offen » (COORD, 24.12.2026), partout où la liste commune sert ; à l'intérieur de chacun, l'ordre d'urgence (`rang`) reste. */
+export const kritischZuerst = (a, b) => (b.schwere === "rot") - (a.schwere === "rot");
+
 /** Toute la file, tous profils confondus, triée par urgence réelle.
  *  `welt` est INERTE : aucune de ses sections n'a de valeur par défaut, et
  *  une section absente vaut « nicht gemessen », jamais zéro. */
@@ -1323,7 +1326,7 @@ export function entscheidungen(welt) {
   return roheFile(w)
     .filter((e) => !akteSchliesst(akten, e, jetzt))
     .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
-    .sort((a, b) => (b.rang - a.rang)
+    .sort((a, b) => kritischZuerst(a, b) || (b.rang - a.rang)
       || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
       || a.id.localeCompare(b.id));
 }

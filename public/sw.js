@@ -38,9 +38,9 @@ const BUILD = "__BUILD__";
 const MAX_ASSETS = 460; // 23.12.2026 : relevée à 460, même règle (401 fichiers après la réunion avec les écrans du Zwilling, de Smart et de Josan). 17.12.2026 : relevée à 400 sur ordre de la Chefin (écrans V2) ; avant : 140. 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 const BUILD_ASSETS = [] /*__BUILD_ASSETS__*/;   // audit2 perf P3 (10.11.2026) : les fichiers /assets/ de CE build, écrits au build (scripts/lib/ma-vorrat.mjs) — le ménage ne les retire qu'en dernier. Sans liste (dev, banc) : la règle d'avant, les plus anciens d'abord.
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
-function zuVielAssets(urls, max, behalten) {
+function zuVielAssets(urls, max, behalten, vorlagen) {
   const assets = (urls || []).filter((u) => String(u).includes("/assets/")); const fest = new Set(behalten || []); const pfad = (u) => String(u).slice(String(u).indexOf("/assets/"));
-  const ueber = assets.length - max; const alt = fest.size ? assets.filter((u) => !fest.has(pfad(u))) : assets;   // audit2 perf P3 : d'abord les plus anciens qui ne sont PAS du build courant (vendor-start, stil … gardent leur nom d'un train à l'autre : ils étaient les plus anciens, donc les premiers retirés)
+  const ueber = assets.length - max; const reihe = fest.size ? assets.filter((u) => !fest.has(pfad(u))) : assets; const alt = vorlagen && vorlagen.size ? reihe.filter((u) => !vorlagen.has(u)).concat(reihe.filter((u) => vorlagen.has(u))) : reihe;   /* START-DIFFERENZ 24.12.2026 : le modèle d'un gros fichier pas encore arrivé part après les autres anciens */   // audit2 perf P3 : d'abord les plus anciens qui ne sont PAS du build courant (vendor-start, stil … gardent leur nom d'un train à l'autre : ils étaient les plus anciens, donc les premiers retirés)
   return ueber > 0 ? alt.slice(0, ueber).concat(alt.length < ueber ? assets.filter((u) => fest.has(pfad(u))).slice(0, ueber - alt.length) : []) : [];   // la borne reste une borne : s'il le faut encore, les plus anciens du build courant
 }
 
@@ -48,11 +48,84 @@ async function beschneideCache() {
   try {
     const c = await caches.open(CACHE);
     const eintraege = await c.keys();
-    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS, BUILD_ASSETS));
+    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS, BUILD_ASSETS, deltaVorlagen(eintraege.map((r) => r.url))));
     if (!weg.size) return 0;
     await Promise.all(eintraege.filter((r) => weg.has(r.url)).map((r) => c.delete(r)));
     return weg.size;
   } catch { return 0; }
+}
+
+// ---------------------------------------------------------------------------
+//  24.12.2026 · START-DIFFERENZ — APRÈS UNE MISE EN LIGNE, SEULEMENT LA DIFFÉRENCE (docs/schalter/start-differenz-1224.md).
+//
+//  Un gros fichier change de nom à chaque version (geteilt-<empreinte>.js) alors que presque tout y est pareil : ~4 Mo
+//  rechargés au premier démarrage. L'appareil a encore l'ancien. On demande donc le neuf en disant ce qu'on a déjà
+//  (« ?von=<empreintes> ») ; la porte (workers/assets-tor.js) rend la différence si elle existe (en-tête x-josan-delta),
+//  sinon le fichier entier, dans la MÊME réponse : jamais une question de plus. Le fichier refait est contrôlé par son
+//  empreinte SHA-256 ; au moindre écart, le fichier entier est demandé comme avant.
+//  Le petit fichier est écrit par scripts/lib/asset-delta.mjs, à la publication (scripts/deploy-alte-assets.mjs).
+// ---------------------------------------------------------------------------
+const DELTA_STAEMME = [] /*__DELTA_STAEMME__*/;   // les gros fichiers de ce build, sans leur empreinte (écrit au build, scripts/lib/ma-vorrat.mjs)
+/** Pur — « …/assets/geteilt-BHY4txUl.js » → { stamm: "geteilt.js", marke: "BHY4txUl" } pour un gros fichier ; null sinon. */
+function deltaTeile(url) {
+  const m = /\/assets\/([^/?#]+)-([A-Za-z0-9_-]{8})\.(js|css)$/.exec(String(url || ""));
+  return m && DELTA_STAEMME.includes(m[1] + "." + m[3]) ? { stamm: m[1] + "." + m[3], marke: m[2] } : null;
+}
+/** Pur — parmi les adresses du cache, la dernière copie des gros fichiers dont la version de ce build n'est pas encore là. */
+function deltaVorlagen(urls) {
+  const da = new Map(), neu = new Set(), bau = new Set(BUILD_ASSETS);
+  for (const u of urls || []) {
+    const t = deltaTeile(u); if (!t) continue;
+    if (bau.has(String(u).slice(String(u).indexOf("/assets/")))) neu.add(t.stamm); else da.set(t.stamm, u);
+  }
+  return new Set([...da].filter(([s]) => !neu.has(s)).map(([, u]) => u));
+}
+/** Refait le fichier neuf ; lève si la différence est illisible ou si l'empreinte ne correspond pas. */
+async function deltaBauen(alt, delta) {
+  if (delta[0] !== 74 || delta[1] !== 68 || delta[2] !== 49 || delta[3] !== 10) throw new Error("Kopf");
+  const lies = (z) => { let x = 0, f = 1, b; do { if (z.p >= delta.length) throw new Error("Ende"); b = delta[z.p++]; x += (b & 127) * f; f *= 128; } while (b > 127); return x; };
+  const k = { p: 4 }; const [lang, nText, nA, nB, nC] = [lies(k), lies(k), lies(k), lies(k), lies(k)];
+  const soll = delta.subarray(k.p, k.p + 32); let t = k.p + 32;
+  const a = { p: t + nText }, b = { p: a.p + nA }, c = { p: b.p + nB };
+  const endeA = b.p, endeB = c.p; if (c.p + nC !== delta.length) throw new Error("Laenge");
+  const neu = new Uint8Array(lang); let i = 0, von = 0;
+  while (b.p < endeB) {
+    const frei = lies(a); neu.set(delta.subarray(t, t + frei), i); t += frei; i += frei; von += frei;
+    const n = lies(b), d = lies(c); von += d & 1 ? -(d + 1) / 2 : d / 2;
+    if (von < 0 || von + n > alt.length || i + n > lang) throw new Error("Grenze");
+    if (n > 48) neu.set(alt.subarray(von, von + n), i); else for (let q = 0; q < n; q++) neu[i + q] = alt[von + q];
+    i += n; von += n;
+  }
+  while (a.p < endeA) { const frei = lies(a); neu.set(delta.subarray(t, t + frei), i); t += frei; i += frei; }
+  if (i !== lang) throw new Error("Menge");
+  const ist = new Uint8Array(await self.crypto.subtle.digest("SHA-256", neu));
+  for (let q = 0; q < 32; q++) if (ist[q] !== soll[q]) throw new Error("Abdruck");
+  return neu;
+}
+/** `fetch` d'un fichier de /assets/ : la différence quand l'appareil a une version précédente, sinon le fichier entier. */
+async function assetHolen(req, init) {
+  const url = typeof req === "string" ? req : req.url;
+  const ziel = deltaTeile(url);
+  if (!ziel) return fetch(req, init);
+  let vorlagen = [];
+  try {
+    const c = await caches.open(CACHE);
+    vorlagen = (await c.keys()).filter((r) => { const t = deltaTeile(r.url); return t && t.stamm === ziel.stamm && t.marke !== ziel.marke; }).slice(-3).reverse();
+    if (!vorlagen.length) return fetch(req, init);
+    const res = await fetch(url + "?von=" + vorlagen.map((r) => deltaTeile(r.url).marke).join("."), init);
+    const von = res && res.headers.get("x-josan-delta");
+    if (!res || !res.ok) return res;
+    const kopf = new Headers(res.headers); for (const h of ["x-josan-delta", "content-encoding", "content-length", "vary", "etag"]) kopf.delete(h);
+    if (!von) return new Response(res.body, { status: 200, headers: kopf });   // le fichier entier ; sans l'adresse « ?von= » (c'est celle de la demande qui compte pour ses imports)
+    const alt = await c.match(vorlagen.find((r) => deltaTeile(r.url).marke === von));
+    const neu = await deltaBauen(new Uint8Array(await alt.arrayBuffer()), new Uint8Array(await res.arrayBuffer()));
+    kopf.set("cache-control", "public, max-age=31536000, immutable");
+    return new Response(neu, { status: 200, headers: kopf });
+  } catch (err) {
+    if (init && init.signal && init.signal.aborted) throw err;
+    if (vorlagen.length) console.warn("[sw] Differenz nicht nutzbar, ganze Datei:", ziel.stamm, err && err.message);
+    return fetch(req, init);
+  }
 }
 
 // Le ménage coûte un parcours du cache : on ne le refait pas à chaque
@@ -126,7 +199,7 @@ async function schaleDateienDa(c, res) {
     const namen = [...new Set([...String(html).matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]))];
     for (const f of namen) {
       if (await c.match(f)) continue;
-      const r = await fetch(f);
+      const r = await assetHolen(f);
       const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
       if (!r || !r.ok || r.status === 206 || (/\.(js|mjs|css)$/i.test(f) && /text\/html/i.test(typ))) return false;
       await c.put(f, await sauber(r));
@@ -232,7 +305,7 @@ async function maVorratLaden(liste = MA_VORRAT, nav = self.navigator, { budgetMs
         const ab = typeof AbortController === "function" ? new AbortController() : null;
         const t = ab ? setTimeout(() => ab.abort(), Math.min(fristMs, rest)) : null;
         let res;
-        try { res = await fetch(u, ab ? { signal: ab.signal } : undefined); } finally { if (t) clearTimeout(t); }
+        try { res = await assetHolen(u, ab ? { signal: ab.signal } : undefined); } finally { if (t) clearTimeout(t); }
         if (res && res.ok) { await c.put(u, await sauber(res)); geholt++; }
         else fehlt.push(u + " (" + (res && res.status) + ")");
       } catch { fehlt.push(u + " (Netz)"); }
@@ -549,7 +622,7 @@ self.addEventListener("fetch", (e) => {
     }
     return res;
   };
-  const vomNetz = () => fetch(req).then(ablegen);
+  const vomNetz = () => (istGehasht && !teilAnfrage ? assetHolen(req) : fetch(req)).then(ablegen);   // START-DIFFERENZ 24.12.2026
   const ausCache = () => (istDatei ? caches.match(req) : caches.match("/index.html").then((r) => r || caches.match(req)).then((r) => r || caches.match("/"))).then((r) => {   // 03.11. : Seiten aus der EINEN frischen Kopie · AUD-D20-G5-004 : sonst die Schale « / » aus KERN
     if (r) return istDatei ? r : sauber(r);   // AUD-D20-G5-004 : eine Seite nie als umgeleitete Antwort (Navigation = ERR_FAILED)
     // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de

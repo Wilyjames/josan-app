@@ -35,3 +35,16 @@ Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `3
 - Ces ordres se comprennent en six langues (`handelnSprachen.js`). Un nom inconnu arrête l'ordre.
 - « Sag mir, wenn … » veille aussi sur une Bestätigung, un Nachweis, un TÜV et le Mindestbestand (304000).
 - Un ordre exécuté, et son retour, entrent dans ENTSCHIEDEN.
+
+## Josan in der App des Mitarbeiters und des Sakra (MA-1, 24.12.2026)
+
+Module : `src/modules/assistent/unterwegsMa.js`, appelé par `unterwegs.js` quand la personne n'a pas de profil de bureau. Rien n'est écrit : une réponse courte, et le bouton vers l'écran qui fait le travail.
+
+- « Ich komm heute nicht » : « Bist du krank? » ; oui ouvre la Krankmeldung, non dit à qui le dire. « Wir stehen im Stau », « Uns fehlt ein Kollege » : sa Schicht, « Problem auf dieser Baustelle melden ».
+- « Es hat einen Unfall gegeben » : 112 d'abord, puis où le melden. Avant : trois manuels.
+- « Meld den Müller krank » : chacun se meldet soi-même. Avant : Josan ouvrait la Krankmeldung de celui qui parle.
+- « Bin fertig », « Trag meine Stunden ein », « Ich muss tanken », « Das Auto ist kaputt », « Die Schienenzange fehlt », « Wo ist der Leistungsnachweis? » : le bon bouton.
+- Une question que Josan sait déjà lire garde son chemin. « Wer fehlt heute? » : l'absence d'un collègue ne se montre pas ici.
+- Au téléphone, une réponse courte commence sous l'entête ; avant, son début était caché.
+- 24.12.2026 (MA-1) : « Es hat einen Unfall gegeben », au bureau. Josan dit d’abord 112, puis propose de prévenir la Verwaltung (et le Fuhrpark si un véhicule est nommé) ; rien ne part avant le « Ja », ni nom ni blessure dans la tâche (`unterwegsUnfall.js`).
+- 24.12.2026 (MA-1) : ce que le Teamleiter dit du chantier (`unterwegsBaustelle.js`) : fini, il manque des gens, du matériel, du Diesel, « Sag allen Bescheid », « Wann fangen wir morgen an? ». « Meld … krank » n’ouvre plus la Krankmeldung de celui qui parle. Une réponse courte, une question, rien avant le « Ja ».

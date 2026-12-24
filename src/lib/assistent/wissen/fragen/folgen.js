@@ -30,7 +30,7 @@ export const FOLGEN = Object.freeze({
   "pro-f9": { folge: "Der Kunde weiß nicht, ob wir den Auftrag machen.", tun: "Annehmen oder mit Grund ablehnen.", dran: "chefin" },
   "lohn-f15": { wenn: (a) => /noch abzuziehen/.test(a.kopf || "") && !/Kein Vorschuss ist noch/.test(a.kopf || ""), folge: "Der Vorschuss wird sonst nicht verrechnet.", tun: "Den Abzug in Lohnabzüge eintragen.", dran: "lohn" },
   "lohn-f16": { wenn: (a) => /noch nicht freigegeben/.test(a.kopf || ""), folge: "Diese Personen fehlen in der DATEV-Datei.", tun: "Prüfen und den Lohn freigeben.", dran: "lohn" },
-  "lohn-f17": { folge: "Diese Schichten zählen mit 0 €, die Auszahlung ist zu niedrig.", tun: "Den Stundensatz eintragen.", dran: "lohn" },
+  "lohn-f17": { wenn: (a) => /mit 0 €|Stundensatz fehlt bei/.test([a.kopf, ...(a.zeilen || []).map((z) => z.text)].join(" ")), folge: "Diese Schichten zählen mit 0 €, die Auszahlung ist zu niedrig.", tun: "Den Stundensatz eintragen.", dran: "lohn" },
   "wi-f10": { wenn: (a) => /überfällig/.test(a.kopf || "") && !/^Keine/.test(a.kopf || ""), folge: "Das Geld fehlt weiter.", tun: "Beim Kunden nachfragen und mahnen.", dran: "chefin" },
   "wi-f11": { folge: "Die Arbeit ist gemacht, das Geld kommt nicht.", tun: "Rechnung stellen, sobald der Leistungsnachweis da ist.", dran: "chefin" },
   "lohn-f7": { folge: "Die Abrechnung wartet auf diese Belege.", tun: "Die Belege anfordern.", dran: "lohn" },

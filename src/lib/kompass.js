@@ -47,7 +47,7 @@ import {
   entscheidungenFuer, regelVon, ENTSCHEIDUNG_REGELN, NICHT_GEMESSEN,
 } from "./entscheidungen.js";
 import { zielMitAnker, fileGelesen } from "../modules/koordination/sichten.js";
-import { DROLE_LABEL } from "./roles.js";
+import { ansichtenVon, DROLE_LABEL } from "./roles.js"; import { istRegisterLeer } from "../modules/ln/rechnungWochen1223.js";
 import { gleicherName } from "./format.js"; import { lohnMinuten } from "./entscheidungZeilen.js"; import { nurSehen, nurSehenRang } from "./nurSehen.js";   // A2 n° 63
 
 const text = (v) => String(v == null ? "" : v).trim();
@@ -332,7 +332,7 @@ export function ohneVertagte(fakten, aufschuebe, jetzt) {
 // ------------------------------------------------------------
 function aufgabeVon(e, profil, aufschub) {
   const regel = text(e.regel);
-  const ziel = zielMitAnker(e, profil);
+  const ziel = istRegisterLeer(e) && ansichtenVon(profil).includes("ln") ? { view: "ln", anker: null } : zielMitAnker(e, profil);   // 24.12 : la cause se règle à l'import, pas dans une semaine
   const bedingung = abschlussVon(regel);   // SMART CH7
   const verantwortlich = text(e.besitzer) || text((regelVon(regel) || {}).besitzer) || null;   // A6 (23.12.) : ein Fakt des Servers bringt keinen Verantwortlichen mit ; seine Regel kennt ihn
   const frist = text(e.frist) || null;

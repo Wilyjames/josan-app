@@ -39,16 +39,20 @@ export function nachWochen(liste, heute) {
 }
 
 // 24.12.2026 — LE REGISTRE EST VIDE : sans une seule facture dans l'app, chaque Kasten « manque » pour la même raison. Elle se dit une fois.
-export const REGISTER_LEER = "register-leer", REGISTER_STAND = "register_leer";
+export const REGISTER_LEER = "register-leer", REGISTER_STAND = "register_leer", REGISTER_TITEL = "Rechnungsregister ist leer";
 export const istRegisterLeer = (f) => /(^|:)rechnung_fehlt:register-leer$/.test(s(f && f.id));
 /** Vrai seulement si le registre a été LU et ne contient rien : pas lu, illisible ou clé absente (`ungelesen`) ne disent pas « vide ». */
 const leerGelesen = (r) => !!r && !r.ungelesen && Array.isArray(r.rows) && r.rows.length === 0;
+const PLATZ = 300;   // le serveur coupe une phrase à 300 signes (zwilling_daten_filtern) : l'action d'abord, puis autant de Kästen qu'il en tient
 /** Les lignes de nachWochen, ou une seule qui nomme la cause ; elle garde ses Kästen dans `alle` (kaestenVon). */
 export function registerZuerst(zeilen, rechnreg) {
   if (!Array.isArray(zeilen) || !zeilen.length || !leerGelesen(rechnreg)) return zeilen;
   const n = zeilen.reduce((m, x) => m + (x.zaehlt || 1), 0);
-  return [{ id: REGISTER_LEER, baustelle: "", tag: "", stand: REGISTER_STAND, alle: zeilen,
-    satz: `${n === 1 ? "Ein Kasten mit angenommenem Leistungsnachweis hat" : `${n} Kästen mit angenommenem Leistungsnachweis haben`} keine Rechnungsnummer. In der App ist keine einzige Rechnung gespeichert: Zuerst die Rechnungsliste importieren.` }];
+  const reihe = [...zeilen].sort((a, b) => s(b.tag).localeCompare(s(a.tag))), orte = reihe.map((x) => `${s(x.baustelle) || "ohne Namen"}${x.woche ? ` (${x.woche})` : ""}`);   // les vrais cas restent nommés, le plus récent d'abord
+  const kopf = `Keine einzige Rechnung ist in der App. Zuerst die Rechnungsliste importieren. ${n === 1 ? "Ein Kasten" : `${n} Kästen`} mit angenommenem Leistungsnachweis ohne Rechnungsnummer: `;
+  const satz = (k) => `${kopf}${orte.slice(0, k).join("; ")}${k < orte.length ? `; und ${reihe.slice(k).reduce((m, x) => m + (x.zaehlt || 1), 0)} weitere` : ""}.`;
+  let k = orte.length; while (k > 1 && satz(k).length > PLATZ) k -= 1;
+  return [{ id: REGISTER_LEER, baustelle: "", tag: "", stand: REGISTER_STAND, alle: zeilen, satz: satz(k) }];
 }
 /** Pour qui répond sur une Baustelle (Josan) : les Kästen un à un, comme si la ligne « leer » n'existait pas. */
 export const kaestenVon = (liste) => (Array.isArray(liste) ? liste.flatMap((x) => (x && x.alle) || [x]) : liste);

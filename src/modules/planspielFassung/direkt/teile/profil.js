@@ -73,7 +73,7 @@ export const teil = {
     const dran = (p) => {
       const alle = FILES[p].faelle; if (!alle) return null
       const lohn = lohnVon(alle), je = {}, g = new Map(), top = []
-      const l = offeneVon(alle).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
+      const l = offeneVon(alle).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => EN.kritischZuerst(a.f, b.f) || b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
       for (const { f } of l) { const e = (je[f.regel] ||= { regel: f.regel, name: f.text, zahl: 0, rot: 0, ort: ortFuer(f, p) }); e.zahl += wieViel(f); if (f.schwere === 'rot') e.rot++ }
       for (const { f, rang } of l) {
         const n = g.get(f.regel) || 0; if (n >= 2) continue

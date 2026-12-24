@@ -158,7 +158,7 @@
    "nach": "DL.lohn.lohnExport",
    "art": "code",
    "schreibt": "src/modules/lohn/repository.js:628",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:845",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:846",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {
@@ -166,7 +166,7 @@
    "nach": "DL.lohn.lohnExport",
    "art": "code",
    "schreibt": "src/modules/lohn/sammelfreigabe.js:200",
-   "liest": "src/modules/lohn/components/LohnBereich.jsx:845",
+   "liest": "src/modules/lohn/components/LohnBereich.jsx:846",
    "signal": "state:lohnfreigabe → istFreiFuerExport"
   },
   {

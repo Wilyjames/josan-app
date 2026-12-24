@@ -107,6 +107,11 @@ function rechnungAntwort(x) {
 function kostenAntwort(x) {
   const { positionen, zuordnungen, einstellungen } = x.q.wirtschaftKosten, eins = allEinsaetze({ weeks: x.weeks }), z = zeitraum(x.f, "monat"), ort = x.f.baustelle;
   const orte = [...new Map(eins.filter((e) => txt(e.baustelle) && e.baustelle !== "—").map((e) => [`${e.baustelle}|${txt(e.anr)}`, { baustelle: txt(e.baustelle), anr: txt(e.anr) }])).values()];
+  if (!ort && /^(?:⇢\S+\s+)?teuerste/.test(txt(x.f.text))) {   // « Welche Baustelle ist die teuerste? » (S1) : dieselben zugeordneten Kosten, je Baustelle
+    const K = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte }).filter((k) => inZeit(k.datum, z)), je = new Map(), lose = K.filter((k) => k.status === "vorschlag").length;
+    for (const k of K) if (["automatisch", "bestaetigt", "manuell"].includes(k.status) && k.satzModus !== "satz" && txt(k.zielBaustelle)) je.set(txt(k.zielBaustelle), summe([je.get(txt(k.zielBaustelle)) || 0, Number(k.betrag) || 0]));
+    const l = [...je].sort((a, b) => b[1] - a[1]); return satz(l.length ? `${z.wort}: Am meisten kostet ${l[0][0]}, ${euro(l[0][1])}.` : `${z.wort}: Es sind keiner Baustelle Kosten zugeordnet.`, l.map(([k, n]) => ({ text: `${k}: ${euro(n)}`, ziel: KOSTEN })), { ziel: KOSTEN, max: 20, grenze: [OHNE_LOHN, lose ? `${zahlWort(lose, "Kostenposition", "Kostenpositionen")} aus dieser Zeit ${lose === 1 ? "gehört" : "gehören"} noch zu keiner Baustelle.` : ""].filter(Boolean).join(" ") });
+  }
   if (!ort) return rueckfrage(gesagt(x) ? `„${gesagt(x)}“ finde ich nicht als Baustelle. Welche meinst du?` : "Welche Baustelle meinst du?", einmal(orte.map((o) => o.baustelle)));
   const K = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(positionen, eins), decisions: zuordnungen, einstellungen, baustellen: orte }).filter((k) => inZeit(k.datum, z)), da = K.filter((k) => ["automatisch", "bestaetigt", "manuell"].includes(k.status) && istOrt(x, k.zielBaustelle));
   const fest = da.filter((k) => k.satzModus !== "satz"), je = new Map(); for (const k of fest) je.set(k.kategorie, summe([je.get(k.kategorie) || 0, Number(k.betrag) || 0]));

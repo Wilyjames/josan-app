@@ -33,7 +33,8 @@ export const personalFragen = ({ B, P, Z, ZEIT, LEUTE }) => [
   P(`(?:wie oft|wie viele tage) (?:war|ist) (.+?)${ZEIT}${JAHR} krank(?: gewesen)?`, Z("koo-f7", "krankheit"), 1),
   P(`wer (?:vertritt|ist die vertretung von|ist die vertretung für|macht die vertretung für) (.+?)(?: (?:im|während dem|in seinem|in ihrem) urlaub|${ZEIT})?`, Z("koo-f7", "vertretung"), 1),
   // Verträge
-  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)${ZEIT}(?: bald| demnächst| als nächstes)?(?: aus| ab)?${ZEIT}`, Z("koo-f7", "vertragsende"), ["verwaltung", "chefin", "master", "lohn", "einsatzleiter", "teamleiter"]),
+  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)${ZEIT}(?: bald| demnächst| als nächstes)?(?: aus| ab)?${ZEIT}`, Z("koo-f7", "vertragsende"), ["verwaltung", "lohn", "einsatzleiter", "teamleiter"]),
+  B(`(?:welche|wessen|wie viele) (?:befristeten? )?(?:${VERTRAEGE}|${VERTRAG}) (?:laufen|läuft|enden|endet)(?: bald| demnächst| als nächstes)?(?: aus| ab)?`, Z("koo-f7", "vertragsende"), ["chefin", "master"]),   // mit einem Zeitraum meint die Leitung die Kundenverträge (pro-f15, gesprochenGeld.js)
   P(`(?:bis wann|wann|wie lange) (?:läuft|endet|geht|gilt) (?:der )?${VERTRAG} (?:von|mit) (.+?)(?: noch| aus| ab)*`, Z("koo-f7", "vertragsende"), 1),
   P(`(?:bitte )?(?:verlänger|befriste|entfriste)\\S* (?:den |die )?${VERTRAG} (?:von|mit|für) (.+)`, Z("koo-f7", "vertragsende"), 1),
   P(`(?:wie viele|welche) (?:stunden|wochenstunden|monatsstunden|vertragsstunden) (?:stehen |steht |hat |sind )?(?:(?:im|laut) ${VERTRAG}(?: von)? (.+)|(.+?) (?:im|laut|nach) ${VERTRAG})`, Z("pers-f15", "〔$1$2〕 vertrag"), 1),

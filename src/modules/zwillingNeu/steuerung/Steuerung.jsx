@@ -217,7 +217,7 @@ function sichtVon(d, profil) {
   return { mein, sicht, liste, h: heuteSicht(sicht.heute, sicht.pult), v: verlauf && mein ? verlauf.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : verlauf };
 }
 
-export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, profil = null }) {
+export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, mehrAuf = null, profil = null }) {
   const { mein, sicht, liste, h, v } = useMemo(() => sichtVon(d, profil), [d, profil]);   // chaque profil : ses Bereiche, ses Abläufe (fuerWen.js) ; la direction : tout
   if (!d) return <Zn className="zn zst"><header className="zst-lage" data-wartet=""><SignalBild /><div className="zst-lage-text"><h2 role="status">{tt("Wird gelesen …")}</h2></div></header></Zn>;
   if (d.fehler) return <Zn className="zn zst"><div className="zst-nichtda"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</Zn>;
@@ -244,7 +244,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
         <p className="zst-leise">{tt("Gezählt sind die Abläufe, die er selbst beginnt.")}</p>{!darf && planspielRechteAn() ? <p className="zst-leise" data-nur-ansehen="">{tt(NUR_ANSEHEN)}</p> : null}
         <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
       </div></details>
-      {onMehr ? <Knopf art="text" data-geste="zst-mehr" onClick={onMehr}>{tt("Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
+      {onMehr ? <Knopf art="text" data-geste="zst-mehr" aria-expanded={mehrAuf == null ? undefined : mehrAuf} onClick={onMehr}>{tt(mehrAuf ? "Weitere Einstellungen schließen" : "Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
     </Zn>
   );
 }

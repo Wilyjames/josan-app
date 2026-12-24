@@ -40,7 +40,7 @@ function welt({ streng = undefined, planung = "kv", quellen = { kraftstoff: "kv"
   return w;
 }
 const ruf = async (w, body, jwt = "J-GF") => (await ladeFunktion("backfill"))(w)(anfrage(body, { jwt }));
-const schreibt = (w) => zaehle(w, (l) => (l.art === "from" && l.op !== "select") || (l.art === "rpc" && l.name !== "hat_recht_fuer"));
+const schreibt = (w) => zaehle(w, (l) => (l.art === "from" && l.op !== "select") || (l.art === "rpc" && !["hat_recht_fuer", "edge_drossel_zaehlen"].includes(l.name)));
 const konto = (w) => w.log.filter((l) => l.art === "from" && l.tabelle === "ma_konto_bewegungen");
 
 describe("S-EDGE-13 · interrupteur edge_backfill_streng", () => {
