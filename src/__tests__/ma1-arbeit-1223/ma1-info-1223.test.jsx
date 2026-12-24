@@ -19,7 +19,7 @@ describe("INFO-STANDARD", () => {
     expect(funktionSatz("100 SI")).toBe("Du bist Sicherungsposten (100 SI)"); expect(funktionSatz("150 SA")).toBe("Du bist Sakra (150 SA)"); expect(funktionSatz("Übungsrolle")).toBe("Übungsrolle"); expect(funktionSatz("")).toBe("");
   });
   it("un numéro absent se tait ; le Sakra lit qu'il manque", () => {
-    const m = { sap: "", shareId: "", anr: "9001" }; expect(nummern(m).map((x) => x[0])).toEqual(["A-Nr."]); expect(nummern(m, true).map((x) => x[0])).toEqual(["SAP-Nr.", "Share-ID", "A-Nr."]);
+    const m = { sap: "", shareId: "", anr: "9001" }; expect(nummern(m).map((x) => x[0])).toEqual(["SAP-Nr.", "Share-ID", "A-Nr."]); expect(nummern({ sap: "", shareId: "" }).map((x) => x[0])).toEqual(["SAP-Nr.", "Share-ID"]);   // 24.12. : für alle wieder da, nicht nur für den Sakra
   });
   it("la pièce qui expire nomme le jour de la PREMIÈRE Schicht, aussi quand le dossier donne des Date", () => {
     const k = maKette({ heute: "2026-12-23", dokumente: { unterschreiben: 0, aushaenge: 0, ablauf: [{ name: "Übungsschein", bis: "2027-01-01", schichtTage: [new Date(2027, 0, 5), new Date(2027, 0, 4)], sperrt: true }] } });
@@ -34,8 +34,8 @@ describe("INFO-STANDARD", () => {
 
 describe("une Schicht dont un numéro manque dit qui le saisit", () => {
   it("un, deux, aucun ; un Sicherungsposten n'a pas la phrase", () => {
-    expect(nummernSatz(nummern({ sap: "1" }, true))).toBe("Die fehlende Nummer trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach.");
-    expect(nummernSatz(nummern({}, true))).toMatch(/^Beide Nummern trägt die Einsatzleitung ein\./);
-    expect(nummernSatz(nummern({ sap: "1", shareId: "2" }, true))).toBe(null); expect(nummernSatz(nummern({}, false))).toBe(null);
+    expect(nummernSatz(nummern({ sap: "1" }))).toBe("Die fehlende Nummer trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach.");
+    expect(nummernSatz(nummern({}))).toMatch(/^Beide Nummern trägt die Einsatzleitung ein\./);
+    expect(nummernSatz(nummern({ sap: "1", shareId: "2" }))).toBe(null);
   });
 });
