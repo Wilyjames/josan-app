@@ -24,6 +24,6 @@ export function sonstigeKurz(antraege, meId, mitarbeiter = []) {
       bereich: "tausch", info: "Bis zu deiner Antwort bleibt die Schicht bei " + (a.name || "deinem Kollegen") + ".", knopf: "Antworten", klasse: "eingereicht", wort: "wartet auf dich", status: a.status }));
   const meine = antraegeVon(antraege, meId).map((a) => { const t = typInfo(a.typ), s = statusInfo(a.status);
     return { id: a.id, ic: t.ic, titel: t.label, detail: [a.betrag != null ? euro(a.betrag) : "", antragWorum(a, mitarbeiter)].filter(Boolean).join(" · "),
-      info: sonstigeSatz(a, { kollege: person(mitarbeiter, a.zielMitarbeiterId) }), bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", klasse: KLASSE[s.farbe] || "eingereicht", wort: s.label, status: s.key }; });
+      info: sonstigeSatz(a, { kollege: person(mitarbeiter, a.zielMitarbeiterId) }), bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", frage: a.status === "rueckfrage" ? a : null, klasse: KLASSE[s.farbe] || "eingereicht", wort: s.label, status: s.key }; });
   return [...anMich, ...meine];
 }
