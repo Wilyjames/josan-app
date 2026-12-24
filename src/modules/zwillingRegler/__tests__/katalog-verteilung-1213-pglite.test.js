@@ -55,7 +55,7 @@ describe("① ② le fichier et son contenu", () => {
     for (const t of ["zwilling_katalog", "zwilling_vertretung", "zwilling_anker", "zwilling_katalog_verlauf"]) expect(code).toContain(`alter table public.${t} enable row level security`);
     expect(INV).not.toMatch(/\b(delete|drop|truncate)\b/i);
   });
-  it("1539 lignes (1535 et les quatre de 20261224013200 ; 91 de la propriétaire), les rattachements, les signaux par leur règle ; rejouable", async () => {
+  it("1539 lignes (1535 et les quatre de 20261224014800 ; 91 de la propriétaire), les rattachements, les signaux par leur règle ; rejouable", async () => {
     const H = helfer(W);
     const z = async () => (await H.q("select count(*)::int n, count(*) filter (where herkunft = 'inhaberin')::int i from public.zwilling_katalog"))[0];
     expect(await z()).toEqual({ n: 1539, i: 91 });

@@ -76,8 +76,8 @@ const HF2_Q1_9 = Object.freeze([
   "unterkunft_belegung_beendet",
   "unterkunft_pruefung_kandidat",
 ]);
-// 20261224013200 : quatre lignes neuves (1535 → 1539), deux ancres ereignis (140 → 142) et deux regel (46 → 48)
-// les rattachements glocke / ereignis hors de la liste : exactement 142 (140 de 110000, 2 de 013200) ; ceux de la liste : exactement les 37
+// 20261224014800 : quatre lignes neuves (1535 → 1539), deux ancres ereignis (140 → 142) et deux regel (46 → 48)
+// les rattachements glocke / ereignis hors de la liste : exactement 142 (140 de 110000, 2 de 014800) ; ceux de la liste : exactement les 37
 const rattachements = async (H) => {
   const r = (await H.q(`select count(*) filter (where not (art = 'glocke' and element = any($1)))::int alt,
     coalesce(array_agg(element order by element) filter (where art = 'glocke' and element = any($1) and sicher and notiz = 'HF2 Q1 #9'), '{}') hf2,

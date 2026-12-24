@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen } from "../droits-fuites/_basis.js";
-const N = "20261224013200_fakt_katalogzeile_1224", lies = (p) => fs.readFileSync(p, "utf8");
+const N = "20261224014800_fakt_katalogzeile_1224", lies = (p) => fs.readFileSync(p, "utf8");
 const M = lies(`supabase/migrations/${N}.sql`), I = lies(`supabase/rollback/${N}_inverse.sql`);
 let db; const q = async (s, p) => (await db.query(s, p)).rows;
 const fakt = (id, quelle, herkunft, regel, daten = {}, inhaber = "{lnb}") => q("insert into public.zwilling_fakten (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, inhaber, daten) values ($1, $2, $3, $4, 'schicht', 'r', 't', $5, $6)", [id, quelle, herkunft, regel, inhaber, JSON.stringify(daten)]);

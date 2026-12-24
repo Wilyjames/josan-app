@@ -1,12 +1,12 @@
 -- =============================================================================
--- 20261224013200_fakt_katalogzeile_1224 · JUMEAU-2 (24.12.2026, COORD 15:39Z : « les 83 faits sans katalog_id retrouvent leur ligne du catalogue »).
+-- 20261224014800_fakt_katalogzeile_1224 · JUMEAU-2 (24.12.2026, COORD 15:39Z : « les 83 faits sans katalog_id retrouvent leur ligne du catalogue »).
 -- CONSTAT (production, comptes seuls) : 83 faits ouverts sans ligne : assistent/ln_fehlt 42, ereignis/planaenderung 13, ereignis/schicht_offen 10,
 --  ereignis/aufnahme 6, kompass/stunden_ohne_lv 5, ereignis/frist_droht 4, kompass/ln_zeitbefund_offen 3. Le bureau y lisait « Offener Punkt ohne Katalogzeile ».
 -- CAUSE : les portes qui les écrivent (zwilling_ereignis_melden, v2_ereignisse_r10_ticken, zwilling_vorwarnung_melden, le client pour les autres) ne donnent
 --  jamais katalog_id ; et quatre sortes n'avaient aucune ligne.
 -- ICI : ① quatre lignes de catalogue, avec les profils qui portent DÉJÀ ces faits (aucun destinataire de plus) ; ② leurs ancres ; ③ un déclencheur : un fait
 --  écrit sans ligne la cherche (préavis de Frist : la ligne de son fait ; règle ; événement) ; introuvable : reste vide, jamais deviné ; ④ les faits ouverts.
--- INVERSE : supabase/rollback/20261224013200_fakt_katalogzeile_1224_inverse.sql · BANC : src/__tests__/jumeau2-1224/fakt-katalogzeile-pglite.test.js
+-- INVERSE : supabase/rollback/20261224014800_fakt_katalogzeile_1224_inverse.sql · BANC : src/__tests__/jumeau2-1224/fakt-katalogzeile-pglite.test.js
 -- =============================================================================
 insert into public.zwilling_katalog (id, domaene, modul, bildschirm, eintrag, erklaerung, ausloeser, heute, art, profile, profile_vorschlag, herkunft)
 values
@@ -22,8 +22,8 @@ on conflict (id) do nothing;
 
 -- « sicher » faux pour les deux événements : zwilling_ereignis_profile garde sa propre liste
 insert into public.zwilling_anker (art, element, katalog_id, sicher, notiz)
-values ('ereignis', 'planaenderung', '2a1e000001', false, '20261224013200'), ('ereignis', 'schicht_offen', '2a1e000002', false, '20261224013200'),
-       ('regel', 'stunden_ohne_lv', '2a1e000003', true, '20261224013200'), ('regel', 'ln_zeitbefund_offen', '2a1e000004', true, '20261224013200')
+values ('ereignis', 'planaenderung', '2a1e000001', false, '20261224014800'), ('ereignis', 'schicht_offen', '2a1e000002', false, '20261224014800'),
+       ('regel', 'stunden_ohne_lv', '2a1e000003', true, '20261224014800'), ('regel', 'ln_zeitbefund_offen', '2a1e000004', true, '20261224014800')
 on conflict (art, element) do nothing;
 
 -- La ligne du catalogue d un fait, ou null.
