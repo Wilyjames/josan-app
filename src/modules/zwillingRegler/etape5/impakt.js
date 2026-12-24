@@ -80,7 +80,7 @@ export function impaktDiff({ vorher, nachher, profile = PROFILE } = {}) {
   const auf = new Map(), zu = new Map(), jeProfil = [];
   const kommt = N.alle.filter((e) => neu.has(e.id)), geht = V.alle.filter((e) => weg.has(e.id));   // seuls ces faits changent : eux seuls passent par la distribution
   for (const p of profile) {
-    let o = [], s = [];
+    let o, s;
     try { s = entscheidungenFuerOhneVeroeffentlichung(p, vorher, undefined, geht); o = entscheidungenFuerOhneVeroeffentlichung(p, nachher, undefined, kommt); } catch { continue; }
     for (const e of o) (auf.get(e.id) || auf.set(e.id, { e, p: [] }).get(e.id)).p.push(p);
     for (const e of s) (zu.get(e.id) || zu.set(e.id, { e, p: [] }).get(e.id)).p.push(p);
