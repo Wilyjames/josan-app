@@ -93,6 +93,7 @@ const LESER = {
     return null;
   },
   kraftstoff({ t, klar, p }) {
+    if (/\b(?:ruckzahlung\w*|zuruckgezahlt|aufrechnung\w*|verrechnung\w*|tankkarten?)\b/.test(t)) return null;   // A4 24.12 : ces mots ont leur propre décision (voll1224/rsKraftGeld.js)
     if (/\b(?:lohn|gehalt)\b/.test(t)) return /^(?:zieh|behalt)/.test(t) ? (p && /\b(?:ab|ein)$/.test(t) ? null : p ? `Zieh ${p} das Tankgeld vom Lohn ab` : null) : p && /\b(?:abziehen|einbehalten|verrechne\w*)\b/.test(t) ? `Zieh ${p} das Tankgeld vom Lohn ab` : null;
     if (/\blex(?:office|ware)?\b/.test(t)) return /^(?:schick|send|lad|ubertrag|buch|gib)/.test(t) ? null : "Schick die Belege an Lexoffice";
     if (p && /\b(?:verrechnen|verrechne)\b/.test(t)) return `Zieh ${p} das Tankgeld vom Lohn ab`;
