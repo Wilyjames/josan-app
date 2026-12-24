@@ -30,6 +30,10 @@ describe("la lecture", () => {
     b.R.setz({ FAELLE: F(1), gelesen: 9, frisch: true, rechnet: false }); expect(b.letztes()).toMatchObject({ gelesen: 9, alt: false }); await q.fertig; q.stop(); expect(b.R.zu).toBe(1);
   });
   it("rien lu, plus rien en route : null, pas « on lit encore »", async () => { const b = bank(), q = b.auf(); await bis(() => b.letztes()); b.R.setz({ rechnet: false }); expect(b.letztes().FAELLE).toBeNull(); await q.fertig; q.stop(); });
+  it("une décision plus récente que les cas gardés les fait refaire, par son heure ou celle de son retour", async () => {
+    const b = bank(), nach = []; b.R.nach = (ms) => nach.push(ms); b.w.entschieden = async () => ({ wahlen: [{ id: "a", titel: "x", um: "2030-01-09T09:00:00Z", zurueck: { um: "2030-01-09T09:05:00Z" } }, { id: "b", titel: "y", um: "kaputt" }] });
+    const q = b.auf(); b.R.setz({ FAELLE: F(1), DRAN: {}, gelesen: 1, frisch: true, rechnet: false }); await q.fertig; expect(Math.max(...nach)).toBe(Date.parse("2030-01-09T09:05:00Z")); q.stop();
+  });
   it("une décision prise ailleurs arrive sans recharger ; tombée, la dernière valeur reste ; le droit retiré l'emporte", async () => {
     const b = bank(), q = b.auf(); b.R.setz({ FAELLE: F(1), DRAN: {}, gelesen: 1, frisch: true, rechnet: false }); await q.fertig; expect(b.letztes().ENTSCHIEDEN).toEqual({ wahlen: [] });
     b.w.entschieden = async () => WAHL; b.klingel("event_log"); await bis(() => b.letztes().ENTSCHIEDEN.wahlen.length === 1);

@@ -13,7 +13,7 @@
 //  nulle part est pire qu'un manque).
 // ============================================================
 import { useEffect, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { zeilenFaelle } from "../../../components/zeilenWorte.js";
 import { JosanMarke } from "./JosanBand.jsx";
 import { rolltWache } from "../../../lib/smart/rolltWache.js";
 import { josanPlatzWache } from "../../../lib/smart/josanPlatz.js";
@@ -47,7 +47,7 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", 
   // ailleurs se dit dans le titre, sans se mêler au compte d'ici.
   const anderswo = z.gelesen && Number.isFinite(+z.anderswo) && +z.anderswo > 0;
   const titel = z.gelesen
-    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
+    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (z.zeilen > 0 ? " · " + zeilenFaelle(z.zeilen, z.zahl) : "") + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
     : tt("Josan hat die Warteschlange noch nicht gelesen.");
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (

@@ -495,7 +495,8 @@
   html[data-tel-premium] body:not(:has(.maapp)) .wm .wm-k1 > .wm-marke { order: 9; margin-inline-start: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="todos"] .seg2.wide { border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) .fz-akte-karte { padding: var(--tp-s2) var(--tp-s3); }
-  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="geraet.berechtigungen"] > .lnp-label { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) [data-anker="geraet.berechtigungen"] > :where(div):first-child { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) .inp:placeholder-shown { text-overflow: ellipsis; }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="speicher"] .sec-b > .chk { margin-block: 0 var(--tp-s2); }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */

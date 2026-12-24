@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect, vi } from "vitest";
-import { SERVER_JOBS, SERVER_JOBS_VON_HAND, BROWSER, DURCH, bereichVonJob } from "../register.js";
+import { SERVER_JOBS, SERVER_JOBS_VON_HAND, SERVER_JOBS_NOCH_NICHT, BROWSER, DURCH, bereichVonJob } from "../register.js";
 import { ueberwachungBild, zeitText } from "../modell.js";
 import { SERVER_JOBS_1219 } from "../server1219.js";
 
@@ -30,7 +30,7 @@ describe("registre", () => {
     expect(vonHand.filter((n) => namen.has(n))).toEqual([]);   // un job qu'une migration pose n'a rien à faire dans la liste « à la main »
     for (const [n, f] of Object.entries(SERVER_JOBS_VON_HAND)) expect(fs.existsSync(path.join(WURZEL, f)), `${n} : ${f}`).toBe(true);
     expect(new Set(SERVER_JOBS).size).toBe(SERVER_JOBS.length);
-    expect([...SERVER_JOBS, ...SERVER_JOBS_1219].sort()).toEqual([...namen, ...vonHand].sort());   // K-R8 (C3, 19.12) : + le job de 20261219691900, porté par server1219.js (clé écran) — égalité exacte inchangée
+    expect([...SERVER_JOBS, ...SERVER_JOBS_1219, ...SERVER_JOBS_NOCH_NICHT].sort()).toEqual([...namen, ...vonHand].sort());   // K-R8 (C3, 19.12) : + le job de 20261219691900, porté par server1219.js (clé écran) — égalité exacte inchangée
   });
   it("chaque producteur navigateur cite une ligne de code qui existe et dit ce qu'il fait", () => {
     for (const b of BROWSER) {

@@ -61,6 +61,18 @@ describe("state:ketten ohne medizinischen Namen", () => {
     expect((await q("select public.ketten_medizin_bereinigen(true) r"))[0].r).toMatchObject({ namen: 0, kennungen: 0, zeilen: 0, spiegel: 0 });
     expect(await zaehlen()).toMatchObject({ mit_medizinischem_namen: 0, mit_alter_kennung: 0 });
   });
+  it("die Kopie : kein Konto liest sie ; zurücksetzen gibt alles wortgleich zurück, auch neben neuen Zeilen ; dann wieder sauber", async () => {
+    expect((await q("select count(*)::int n, count(name)::int m, count(neue_id)::int k from public.ketten_medizin_kopie_1224"))[0]).toEqual({ n: 3, m: 3, k: 3 });
+    for (const p of ["master", "einsatzleiter", "verwaltung"]) for (const f of ["select * from public.ketten_medizin_kopie_1224", "select public.ketten_medizin_zuruecksetzen(true)", "select public.ketten_medizin_kopie_weg()"]) expect((await als(p, f)).code, p + f).toBe("42501");
+    const neu = { id: "erneuerung_tuev:x", kette: "erneuerung_tuev", kontext: {}, schritte: [] }, sauber = await lies("state:ketten"); await setze("state:ketten", [...sauber, neu]);
+    const nur = (await q("select public.ketten_medizin_zuruecksetzen() r"))[0].r; expect(nur).toMatchObject({ geschrieben: false, namen: 3, kennungen: 3, zeilen: 2, spiegel: 3 }); expect(await lies("state:ketten")).toEqual([...sauber, neu]);
+    await q("select public.ketten_medizin_zuruecksetzen(true)");
+    expect(await lies("state:ketten")).toEqual([...BESTAND, neu]); expect(await lies("state:koordination")).toEqual(AUFG);
+    const sp = await q("select eintrag_id, daten from public.planung_kv_eintraege where quelle = 'state:ketten'"); for (const k of BESTAND) expect(sp.find((z) => z.eintrag_id === k.id).daten).toEqual(k);
+    await setze("state:ketten", BESTAND); expect((await lies("state:ketten"))[0].kontext.name).toBe("Pflichtnachweis");   // die Wache steht wieder
+    await q("select public.ketten_medizin_bereinigen(true)"); expect(await lies("state:ketten")).toEqual(sauber);
+    expect((await q("select count(*)::int n, count(name)::int m from public.ketten_medizin_kopie_1224"))[0]).toEqual({ n: 3, m: 3 });   // der Name bleibt in der Kopie, obwohl die Wache vor dem Aufräumen lief
+  });
   it("eine alte App schreibt den Namen : der Server legt ihn nicht ab, auch nicht im Spiegel ; ihre Kennung bleibt, damit ihre Kette sich findet", async () => {
     await setze("state:ketten", [...await lies("state:ketten"), kette("erneuerung_nachweis", "dokument:person-p9:dt-g25", "Bahnarzt-Untersuchung")]);
     const k = (await lies("state:ketten")).at(-1); expect(k.kontext.name).toBe("Pflichtnachweis"); expect(k.id).toMatch(/person-p9:dt-g25$/);
@@ -74,8 +86,11 @@ describe("state:ketten ohne medizinischen Namen", () => {
     for (const n of ["Bahnarzt-Untersuchung", "G25", "Tragetest Stufe 2", "SiPo-Schein", "Führerschein", "Aufenthaltstitel", "ÄRZTLICHES Attest", "Erste Hilfe", "", "AU"]) expect((await q("select public.ketten_medizin_geheim($1) r", [n]))[0].r, n).toBe(geheim(n));
     for (const n of ["", "dokument:person-p1:dt-g25", "p2|madokument|prüfung äöüß €", "x".repeat(300)]) expect((await q("select public.ketten_kurz_hash($1) r", [n]))[0].r).toBe(kurzHash(n));
   });
-  it("die Umkehr nimmt alles weg, zweimal", async () => {
-    await db.exec(ZURUECK); await db.exec(ZURUECK);
+  it("nach der Umkehr geht das Zurück noch ; die Kopie geht nach 30 Tagen, dann nimmt die Umkehr alles weg, zweimal", async () => {
+    await setze("state:ketten", BESTAND); await q("select public.ketten_medizin_bereinigen(true)"); await db.exec(ZURUECK);
+    await q("select public.ketten_medizin_zuruecksetzen(true)"); expect(await lies("state:ketten")).toEqual(BESTAND);
+    expect((await q("select public.ketten_medizin_kopie_weg(now() + interval '29 days') n"))[0].n).toBe(0); expect((await q("select public.ketten_medizin_kopie_weg(now() + interval '31 days') n"))[0].n).toBeGreaterThan(2);
+    await db.exec(ZURUECK); await db.exec(ZURUECK); expect((await q("select to_regclass('public.ketten_medizin_kopie_1224')::text t"))[0].t).toBe(null);
     expect((await q("select count(*)::int n from pg_proc where proname ~ 'medizin' and proname ~ '^kette|ketten_kurz'"))[0].n).toBe(0); expect((await q("select count(*)::int n from pg_trigger where tgname = 'trg_12_ketten_medizin'"))[0].n).toBe(0);
   });
 });
