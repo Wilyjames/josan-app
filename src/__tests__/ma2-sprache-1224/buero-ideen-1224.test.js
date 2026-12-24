@@ -1,0 +1,23 @@
+// MA-1 (24.12.2026) — das Büro nach Ideen : Sätze aus dem Examen von Z0 und aus einer Liste, die ohne den Code geschrieben wurde. Je Familie die Frage, die gemeint war.
+import { it, expect, vi, beforeAll } from "vitest"; import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+const K = {}; vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => K, schalterAn: (k) => K[k] === "an" }));
+const { lauf, laden, KARTE } = await import("./_lauf.js"); const { bueroZiel, nurName, ohneArtikel } = await import("../../lib/assistent/bueroVerstehen1224.js");
+beforeAll(async () => { Object.assign(K, KARTE); schalterLeserSetzen(() => K); await laden(); });
+const SAETZE = {
+  Geld: [["chefin", "wer schuldet uns noch kohle", "wi-f10"], ["chefin", "wer schuldet uns noch geld und wie lang schon", "wi-f10"], ["chefin", "who still hasnt paid us and how much", "wi-f10"], ["lnb", "offene posten liste excel stand heute", "wi-f10"], ["chefin", "was kam dezember rein", "wi-f8"], ["statistiker", "was ham wir november umgesetzt", "wi-f8"], ["chefin", "wieviel ham wir dies jahr schon reingeholt", "wi-f8"], ["chefin", "welche baustelle frisst grad am meisten geld", "wi-f15"], ["chefin", "sprit is das mehr geworden", "wi-f3"]],
+  Leute: [["chefin", "Wie viele Leute haben wir gerade unter Vertrag?", "pers-f9"], ["master", "wer is nächste woche noch nirgends drin", "plan-f2"], ["verwaltung", "wer muss die nächsten 2 mon zum betriebsarzt", "pers-f1"], ["verwaltung", "sind zu viele weg an silvester", "plan-f8"], ["lohn", "wer hat unbezahlt frei genommen dies monat", "pers-f20"], ["verwaltung", "hat jeder ne warnweste und s3 schuhe bekommen oder fehlt wem was", "pers-f17"], ["einsatzleiter", "kw 32 wo fehlt noch wer", "plan-f6"]],
+  Autos: [["master", "Steht irgendwo noch ein Auto ohne TÜV rum?", "fz-f3"], ["fuhrpark", "wer hat die beule in den crafter gefahrn", "fz-f7"], ["fahrgemeinschaft", "um wieviel uhr fährt der früheste am montag", "fg-f1"]],
+  Haus: [["chefin", "wer pennt grad im haus übungsblick", "unt-f12"], ["unterkunft", "is über weihnachten irgendwer in haus übungsblick", "unt-f12"], ["unterkunft", "wer hat für kw 30 noch keine bude", "unt-f1"]],
+  Lager: [["material", "Welche Geräte müssen im Januar geprüft werden?", "koo-f7"], ["material", "bohrmaschine hilti wann muss die wieder zur prüfung", "koo-f7"]],
+  Nachweise: [["master", "ln die seit wochen auf unterschrift warten?", "ln-f9"]],
+};
+for (const [familie, l] of Object.entries(SAETZE)) it(`${familie} : ${l.length} Sätze finden ihre Frage`, () => expect(l.map(([d, q]) => [q, lauf(q, d).ziel[0].replace("wissen:frage_", "")])).toEqual(l.map(([, q, id]) => [q, id])));
+it("ein Auftrag ist hier nie eine Frage ; zwei unbekannte Wörter, ein fremder Name : hier liest niemand", () => {
+  for (const q of ["schick allen die offenen rechnungen", "trag 300 euro vorschuss ein", "bestell neue helme", "stunden von erfundener mensch", "kwalumpe fringel rechnung offen"]) expect([q, bueroZiel(q, { personen: ["Max Muster"] }, "chefin")]).toEqual([q, null]);
+  expect(bueroZiel("wer schuldet uns noch geld", null, null)).toBe(null);   // ohne Büro-Profil : nie
+});
+it("« gern », « allen », « quatsch » sind keine Personen ; der Artikel gehört nicht zum Namen", () => {
+  for (const w of ["gern", "allen", "denen", "setz", "ändern", "quatsch", "ick", "dit", "etz", "halbe stunde", "geräusch", "sicherungsaufsicht"]) expect([w, nurName(w)]).toEqual([w, ""]);
+  expect(nurName("elif rumgemacht")).toBe("elif"); expect(nurName("Karl Muster")).toBe("Karl Muster"); expect(nurName("Hartig")).toBe("Hartig");
+  expect(ohneArtikel("was kriegt der max die stunde", { personen: ["Max Muster"] })).toBe("was kriegt max die stunde"); expect(ohneArtikel("steht der kran noch", { personen: ["Max Muster"] })).toBe("steht der kran noch");
+});

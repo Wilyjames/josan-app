@@ -198,9 +198,15 @@ const WIE_GEHT = /^(?:wie (?!viel|lang|weit|hoch)|how (?:do|can|to)|comment |nas
 
 /** « Krankenschein gilt bis 30.12. », « chory do piątku », « hastayım cumaya kadar » : das Ende geht mit, der Anfang ist heute. */
 const BIS_WORT = /\b(?:bis|till|til|until|jusqu\S*|kadar|pana|do)\b/u, KRANKTAG = /\b(?:bis|till|til|until|do|pana (?:pe|la|in)|jusqu\S*(?: au)?)\s+(?:zum |einschl\S* |inkl\S* |the )?(\d{1,2})\.?\s/u;
+/** « dreißigsten », « zweiten », « 30ten » → 30. , 2. , 30. */
+const ZAHLW = ["", "ein", "zwei", "drei", "vier", "funf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwolf", "dreizehn", "vierzehn", "funfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"], ORDNUNG = new Map([["ersten", 1], ["dritten", 3], ["siebten", 7], ["achten", 8], ...ZAHLW.map((w, i) => [`${w}${i > 19 ? "sten" : "ten"}`, i]).slice(2)]);
+[["zwanzig", 20], ["dreissig", 30], ["dreisig", 30]].forEach(([z, n]) => { ORDNUNG.set(`${z}sten`, n); for (let i = 1; i < 10 && n + i < 32; i += 1) ORDNUNG.set(`${ZAHLW[i]}und${z}sten`, n + i); });
+const ordnung = (f) => f.replace(/\b(\d{1,2})(?:ten|sten|ter|te)\b/gu, "$1").replace(/[a-z]+ten\b/gu, (w) => (ORDNUNG.has(w) ? String(ORDNUNG.get(w)) : w));
+/** Nur der Tag ist gesagt : der nächste, der noch kommt. */
+const naechster = (tag, h = new Date()) => { const m = h.getMonth() + (tag >= h.getDate() ? 0 : 1); return `${tag}.${(m % 12) + 1}.`; };
 const krankBis = (roh, x) => {
-  const f = `${flach(roh)} `; if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
-  const m = KRANKTAG.exec(f); if (m && x.monate.length === 1 && Number(m[1]) >= 1 && Number(m[1]) <= 31) return `${Number(m[1])}.${x.monate[0]}.`;
+  const f = `${ordnung(flach(roh))} `; if (!BIS_WORT.test(f)) return null; const punkt = (d) => d.replace(/([^.])$/u, "$1."); if (x.daten.length) return x.daten.length === 1 ? punkt(x.daten[0]) : `${punkt(x.daten[0])}|${punkt(x.daten[1])}`;
+  const m = KRANKTAG.exec(f) || KRANKTAG.exec(`${ordnung(x.w.join(" "))} `); if (m && !x.monate.length && Number(m[1]) >= 1 && Number(m[1]) <= 31 && !/^\s*(?:uhr|tag|woche|std|stund|min)/u.test(f.slice(m.index + m[0].length))) return naechster(Number(m[1])); if (m && x.monate.length === 1 && Number(m[1]) >= 1 && Number(m[1]) <= 31) return `${Number(m[1])}.${x.monate[0]}.`;
   const tag = x.zeit.filter((t) => /^(?:am |übermorgen|morgen)/u.test(t)); return tag.length && tag.length < 3 && !x.monate.length ? tag.map((s) => s.replace(/^am /u, "")).join("|") : null;
 };
 

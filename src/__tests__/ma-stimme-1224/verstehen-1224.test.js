@@ -19,7 +19,7 @@ it("nicht sicher : Wily fragt mit zwei Knöpfen, und beide Sätze versteht die A
 });
 it("Krankenschein : das Ende steht im Satz, der Anfang ist heute", () => {
   const l = [["Krankenschein gilt bis 30.12.", "bis 30.12."], ["krankschein foto hier bis 30 dezember", "bis 30.12."], ["bin bis 30.12. krankgeschrieben", "bis 30.12."], ["bin von montag bis mittwoch krank", "von Montag bis Mittwoch"], ["jestem chory do piątku", "bis Freitag"], ["hastayım cumaya kadar", "bis Freitag"], ["je suis malade jusqu'à vendredi", "bis Freitag"], ["sunt bolnav pana vineri", "bis Freitag"], ["i'm sick until friday", "bis Freitag"]];
-  expect(l.map(([q]) => verstehen(q))).toEqual(l.map(([, b]) => `Ich bin krank ${b}`)); for (const q of ["wie lange gilt mein krankenschein", "wo gebe ich den krankenschein ab"]) expect(verstehen(q)).toBe(null);
+  expect(l.map(([q]) => verstehen(q))).toEqual(l.map(([, b]) => `Ich bin krank ${b}`)); for (const [q, b] of [["noch krank, doktor sagt bis dreißig dezember", "30.12."], ["bin krank bis einschließlich zweiten januar", "2.1."], ["krank geschrieben bis 30ten dezember", "30.12."]]) expect(verstehen(q)).toBe(`Ich bin krank bis ${b}`); expect(verstehen("krank bis zum achtundzwanzigsten")).toMatch(/^Ich bin krank bis 28\.\d+\.$/u); expect(verstehen("krank bis zum dreißigsten")).toMatch(/^Ich bin krank bis 30\./u); expect(verstehen("krank bis 14 uhr")).toBe("Ich bin krank"); for (const q of ["wie lange gilt mein krankenschein", "wo gebe ich den krankenschein ab"]) expect(verstehen(q)).toBe(null);
 });
 it("eine Tabelle für Tastatur, Mikrofon und KI", () => {
   for (const l of SPRACHEN6) { expect(wortliste(l).length).toBeGreaterThan(300); expect(Object.keys(BREIT[l]).filter((k) => !Object.hasOwn(BREIT.de, k))).toEqual([]); }
