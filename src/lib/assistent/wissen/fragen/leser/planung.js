@@ -254,7 +254,11 @@ export const PLANUNG = {
   },
 };
 export const seitWann = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : x.f.zeit.genannt === "woche" ? x.f.zeit.woche.montag : plusTage(x.heute, -1));
-export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), txt(e.ref), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name)].filter(Boolean).join(", ");
+/** Eine innere Kennung (« aufgabe:pa-td-4:erinnerung ») sagt niemandem etwas : sie bleibt weg. */
+const lesbar = (ref) => (/^[\w-]+(?::[\w-]+)+$|^[a-z]{1,4}-[a-z0-9-]*\d[a-z0-9-]*$|^[0-9a-f-]{16,}$/i.test(ref) && !/^KW ?\d|^A-\d/i.test(ref) ? "" : ref);
+/** Eine verschickte Mitteilung oder Erinnerung ist keine Änderung. */
+export const istAenderung = (e) => !/^notifications?_gesendet$|erinner/.test(txt(e.aktion));
+export const verlaufZeile = (e) => [zeitpunkt(e.ts), aktionLabel(e.aktion) || txt(e.aktion), lesbar(txt(e.ref)), txt(typeof e.akteur === "string" ? e.akteur : (e.akteur || {}).name)].filter(Boolean).join(", ");
 function naechsteWoche(x) {
   const montag = plusTage(x.f.zeit.woche.montag, 7), d = new Date(`${montag}T12:00:00`);
   return { woche: { ...x.f.zeit.woche, montag, sonntag: plusTage(montag, 6), kw: kwVon(d) }, genannt: "woche" };

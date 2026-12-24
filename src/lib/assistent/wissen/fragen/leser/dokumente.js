@@ -7,7 +7,7 @@ import { ketteFuer, MAILLON_STAND } from "../../../../audit/auditMappe.js";
 import { zeigerBeweisend, zeigerOffen } from "../../../../dokument/register.js";
 import { ABTEILUNGEN, abteilungenFuer } from "../../../../../modules/dokumentation/logic.js";
 import { satz, zahlWort, datum, txt, liste, tagVon, einmal, zeitraum, inZeit, istOrt, rueckfrage, nichtGelesen, wochenIn, wochenJeBaustelle, plusTage } from "../werkzeug.js";
-import { verlaufZeile } from "./planung.js";
+import { verlaufZeile, istAenderung } from "./planung.js";
 import { abteilungIn } from "./koordination.js";
 import { imBereichVerwaltung } from "../../verlaufVerwaltung1224.js";
 import { gleicherName } from "../../../../format.js";
@@ -99,7 +99,7 @@ export const DOKUMENTE = {
     titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
       const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, seit = g === "tag" && /\bseit\b/i.test(txt(x.f.roh)) ? { von: x.f.zeit.tag, bis: x.heute, wort: `Seit ${datum(x.f.zeit.tag)}` } : null, z = seit || (g ? zeitraum(x.f) : vw ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }), thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
-      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      const l = liste(x.q.verlauf).filter((e) => istAenderung(e) && inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
       if (vw) {
         const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;
         const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
@@ -107,7 +107,7 @@ export const DOKUMENTE = {
         return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} in deinem Bereich${zu}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
       }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
-      return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
+      return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht. Verschickte Mitteilungen zählen nicht mit." });
     },
   },
   "dok-f4": {
