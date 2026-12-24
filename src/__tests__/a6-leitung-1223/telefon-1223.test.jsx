@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { rollenUm } from "../../lib/reiterSichtbar.js";
-import { echtzeitAnfang, ECHTZEIT_SCHRITT } from "../../modules/material/echtzeitOrdnung.js";
+import { echtzeitAnfang } from "../../modules/material/echtzeitOrdnung.js";
 import { achsenWort, buchhaltungCsv, prognoseCsv } from "../../modules/unterkunft/buchhaltung.js";
 import { WochenBedarfTafel } from "../../modules/unterkunft/components/UnterkunftBuchhaltung.jsx";
 
@@ -21,9 +21,9 @@ describe("Reiterleiste", () => {
 
 describe("Echtzeit-Übersicht", () => {
   afterEach(() => vi.unstubAllGlobals());
-  it("am Telefon zuerst 10 Karten, am Schreibtisch unverändert", () => {
-    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) }); expect(echtzeitAnfang()).toBe(10);
-    vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) }); expect(echtzeitAnfang()).toBe(ECHTZEIT_SCHRITT);
+  it("am Telefon und am Schreibtisch wieder 200 Zeilen, wie vor dem 23.12.", () => {
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) }); expect(echtzeitAnfang()).toBe(200);   // Z4 24.12., Anordnung des Inhabers : wieder 200 Zeilen, sie rollen in ihrem Rahmen
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) }); expect(echtzeitAnfang()).toBe(200);
   });
 });
 

@@ -2,6 +2,13 @@
 // bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
 // mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
 export const GEWOLLT = Object.freeze({
+  // Leitwerk (24.12) : la page demande elle-même la semaine (WocheLesen, sous fix:v2_wochenplan_selbst_1221)
+  "src/modules/tagesbericht/components/TagesberichteTeam.jsx": [
+    [["import UebersichtLage, { LageAus, StammLage } from \"./DigZwLage.jsx\";   import { V2Modi } from \"../../v2/ansicht/zwilling/V2Zwilling.jsx\"; import { WocheLesen } from \"../ruhigeSignale1223.jsx\";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */"],
+      ["import UebersichtLage, { LageAus, StammLage } from \"./DigZwLage.jsx\";   import { V2Modi } from \"../../v2/ansicht/zwilling/V2Zwilling.jsx\";   /* LOT D-2 (fenêtre P) : concept:v2_ecran_modi_1218 — AUS : rien */"]],
+    [["      {reiter === \"cockpit\" ? <><WocheLesen /><V2Modi /></> : null}{reiter === \"cockpit\" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}"],
+      ["      {reiter === \"cockpit\" ? <V2Modi /> : null}{reiter === \"cockpit\" ? <UebersichtLage fehlerHeute={heuteR.fehler || null} heute={heute} heuteDaten={heuteDaten} gesehen={gesehen} gesamt={gesamt} periode={p.label} gesten={premiumGesten} /> : null}"]],
+  ],
   // MA-TELEFON (23.12, ordre du Chef 19:40) : ma:platz_1223, l'information descend
   "src/modules/ma-design/MaHeute.jsx": [
     [["  const breit = useBreit(), platz = !breit && maPlatzAn(), [standUnten, setStandUnten] = useState(null);   // ma:platz_1223 : l'information en bas"],
