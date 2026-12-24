@@ -36,6 +36,14 @@ Lot : `c4/k7-glocke-kopien-1224` @ bb951f9075d. Sans migration, App.jsx non touc
 
 Sans clé, dans le même lot : une confirmation faite sans réseau garde l'heure du clic.
 
+## 1 ter. Le Wochenplan à deux (24.12. au soir), joué avec deux navigateurs à 390 et 1440
+
+Lot : `c4/k7-feld-merge-1224` @ 7cb3e33e721, réuni avec c4/zug38-stand-2215. Sans migration. App.jsx reste à 22520 lignes.
+
+| Clé | Constat | Images |
+|---|---|---|
+| `fix:wochenplan_beides_gespeichert_1224` (éteinte) | Deux personnes changent deux champs : les deux restent, avec ou sans la clé ; clé allumée, l'écran le dit en une phrase. Les deux changent le même nom : une question au lieu de cinq, un clic vaut pour toute la semaine. Au téléphone, la question s'ouvre dans la feuille du Kasten ; clé éteinte, son bouton est couvert et ne se laisse pas toucher | `wochenplan_zu_zweit-beides`, `wochenplan_zu_zweit-gleich` |
+
 ## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
 
 | Clé | Constat |
