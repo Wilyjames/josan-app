@@ -35,7 +35,7 @@ function Zeile({ e, name, zusatz, autos, drole, schreibRechte, weiter, gespeiche
         : <span className="ke-felder">{F.map((f) => <Feld key={f.k} f={f} name={name} wert={w[f.k]} wahl={(autos || []).map((a) => [a.id, a.name])} falsch={stand.art === "fehler" && stand.feld === f.k} sperre={laeuft} meldungId={meldungId} enter={enter}
           setzen={(v) => { setW((a) => ({ ...a, [f.k]: v })); if (stand.art !== "offen" || stand.text) setStand({ art: "offen" }); }} />)}</span>}
       <span className="ke-tat">{fertig ? <button type="button" className="btn" data-anker="statistik.kosten-eintragen-zurueck" onClick={zurueck}>{tt("Rückgängig")}</button>
-        : voll ? <button type="button" className="btn primary" data-anker="statistik.kosten-eintragen-speichern" disabled={laeuft} onClick={(ev) => speichern(ev.currentTarget.closest("li"))}>{tt(laeuft ? "Speichert" : "Speichern")}</button> : null}</span>
+        : voll ? <button type="button" className="btn ok" data-anker="statistik.kosten-eintragen-speichern" disabled={laeuft} onClick={(ev) => speichern(ev.currentTarget.closest("li"))}>{tt(laeuft ? "Speichert" : "Speichern")}</button> : null}</span>
       <span className="ke-meldung" id={meldungId} role="status" data-ton={stand.art === "fehler" || (fertig && stand.text) ? "fehler" : undefined}>{stand.text ? tt(stand.text) : ""}</span>
     </li>
   );
