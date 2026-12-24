@@ -32,6 +32,7 @@ vi.mock("../../../../lib/storage.js", async (orig) => {
 
 const { innenQuellen } = await import("../innen.js");
 const { innenMotorBauen } = await import("../innenMotor.jsx");
+const { innenSperren1220 } = await import("../innenSperrenLesen1220.js");
 const { ansichtFuer } = await import("../innenAnsichten.js");
 const { wocheKw51 } = await import("../../lesen/innen/__tests__/_domaenen-hilfe.js");
 
@@ -158,5 +159,23 @@ describe("⑤ lecture pure", () => {
     const m = { objekte: [] };
     expect(sperrenModell1220("mitarbeiter", m, { an: AN })).toBe(m);
     expect(gelesen).toEqual([]);
+  });
+});
+
+describe("⑥ Fahrgemeinschaft et Unterkunft : l'absence arrive jusqu'aux Schichten", () => {
+  const S = [{ ma: "m1", datum: "2026-12-15", baustelle: "b1", abwesend: null }, { ma: "m1", datum: "2026-12-16", baustelle: "b1", abwesend: null }, { ma: null, datum: "2026-12-15", abwesend: null }];
+  const Q = () => ({ weeks: wocheKw51(), mitarbeiter: MA, schichten: S.map((x) => ({ ...x })) });
+  for (const d of ["fahrgemeinschaft", "unterkunft"]) it(`${d} : clé AN et Wochenplan ouvert → vrai ou faux, sans motif ni liste de Sperren`, async () => {
+    const r = await innenSperren1220(d, Q(), { an: AN, rechte: ["plan"] });
+    expect(r.schichten.map((s) => s.abwesend)).toEqual([true, false, null]);
+    expect(r.sperren).toBeUndefined(); expect(JSON.stringify(r)).not.toMatch(/KUR-IN|Reha|krank/);
+  });
+  it("clé AUS, Wochenplan fermé à ce profil, lecture tombée, autre domaine : les sources telles quelles", async () => {
+    const q = Q();
+    expect(await innenSperren1220("fahrgemeinschaft", q, { an: AUS, rechte: ["plan"] })).toBe(q);
+    expect(await innenSperren1220("fahrgemeinschaft", q, { an: AN, rechte: ["fahrgemeinschaft"] })).toBe(q);
+    expect(await innenSperren1220("kraftstoff", q, { an: AN, rechte: ["plan"] })).toBe(q); expect(gelesen).toEqual([]);
+    leseFehler = true; expect(await innenSperren1220("fahrgemeinschaft", q, { an: AN, rechte: ["plan"] })).toBe(q);
+    expect(geschrieben).toEqual([]);
   });
 });
