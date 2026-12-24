@@ -84,7 +84,9 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl, darf }) {
   const S = [...new Map([...von.values()].flatMap((x) => x.l).map((s) => [s.id, s])).values()];
   if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: KEINE_SCHICHT }; return { je }; }
   const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set(), abwesend = await abwesendLeser(stand);
-  for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && await abwesend(s, p); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
+  // « Einsatz freigeben » : tant que la décision est ouverte, l'app tient la personne pour présente ; la ligne montre ce qui se passe SI elle est libérée (`zeit`)
+  const frei = (s, p) => dinge.some((d) => { const x = d.zeit && von.get(d.id); return !!x && !!x.person && s.iso >= d.zeit[0] && s.iso <= d.zeit[1] && (p.maId ? txt(d.id).endsWith(`:${p.maId}`) : gleicherName(p.name, x.person)); });
+  for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && (frei(s, p) || await abwesend(s, p)); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
   // d'une personne, seules les Schichten où ELLE manque ; d'une Baustelle ou d'une Schicht, tout ce qui y manque
   for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
   // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,

@@ -3,7 +3,8 @@ import { describe, it, expect } from "vitest";
 import { ART } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
 import { begleitungVon, begleitWorte, begleitDienste, begleitAufgaben, schonSo } from "../begleitung.js";
 import { ohneAbwesenheitSchritt } from "../kette.js";
-import { wegeTun, wegeZurueck } from "../ersatzLoesen.js";
+import { voll, KARTE, materialWerkzeuge, MI, SUED } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js"; import { _readFromFuerBank } from "../../../data/backendFlag.js"; import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeugTor.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { _workerFabrik } from "../rechnen.js";
+import { freigabeWege, wegeTun, wegeZurueck } from "../ersatzLoesen.js";
 const S1 = "W|1|2", S2 = "W|1|3", s = (id, ...n) => ({ id, bau: "Süd", personen: n.map((x) => ({ name: `Person ${x}`, id: x })) });
 const bett = (maId, von = "2026-12-23", bis = "2026-12-25") => ({ art: ART.belegen, objekt: { typ: "unterkunft", id: "H1" }, werte: { unterkunftId: "H1", maId, name: `Person ${maId}`, von, bis } }), mit = (maId) => ({ art: ART.mitfahren, objekt: { typ: "fahrt", id: "f1" }, werte: { fahrtId: "f1", maId, name: `Person ${maId}` } }), raus = { art: ART.aussteigen, objekt: { typ: "fahrt", id: "f1" }, werte: { fahrtId: "f1", maId: "p3", name: "Person p3" } };
 const G = { schichten: [s(S1, "p5"), s(S2, "p5", "p6")] }, um = { g: G, teil: G, haeuser: [{ id: "H1", name: "Haus Süd" }], heute: "2026-12-21" };
@@ -38,4 +39,11 @@ describe("im selben Druck, mit einem Rückgängig", () => {
     const n = hand({ [ART.besetzen]: "Nachweis fehlt." }); await wegeTun(auf([bett("p5")]), { hand: n.f, senden }); expect(n.ruf).toEqual([ART.besetzen]);
   });
   it("die Schicht geht nicht zurück : das Bett bleibt, und es wird gesagt", async () => { const h = hand({ fest: true }), r = await wegeTun(auf([bett("p5")]), { hand: h.f, senden }); expect((await wegeZurueck(r, { hand: h.f, sagen: async () => {} })).join(" ")).toContain("Bett und Fahrt bleiben"); expect(h.ruf).not.toContain(`zurück ${ART.belegen}`); });
+});
+describe("Einsatz freigeben", () => {
+  it("die Entscheidung ist noch offen : gerechnet wird, was sie frei macht ; nur in der Zeit dieser Abwesenheit", async () => {
+    _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); const z = _workerFabrik(null), o = { standVon: () => voll(), jetzt: Date.parse("2026-12-21T08:00:00Z"), absagen: async () => ({}), darf: () => true };
+    try { const x = await freigabeWege({ maId: "p4", maName: "Person p4", von: MI, bis: MI }, o); expect(x.wege[0].schichten).toEqual([SUED]); expect(x.wege[0].namen).not.toContain("Person p4"); expect(x.wege[0].g.faelltAus.map((y) => y.name)).toEqual(["Person p4"]);
+      expect((await freigabeWege({ maId: "p4", maName: "Person p4", von: "2026-12-24", bis: "2026-12-24" }, o)).wege).toEqual([]); } finally { z(); _readFromFuerBank({}); _werkzeugeLeeren(); }
+  });
 });
