@@ -140,6 +140,9 @@ export function zeilenLesenUmhuellen(speicher, { rpc, eigen = () => false, nachL
       return aus;
     };
   }
+  // Z1 24.12 : was dieser Tab aus den Zeilen kennt ([Schlüssel, { stand, wert }]), für den Rechner im Hintergrund ; und dort hinein
+  speicher.zeilenGelesen = () => [...bekannt()];
+  speicher.zeilenNehmen = (l) => { const p = bekannt(); for (const [k, e] of l || []) if (!p.has(k)) p.set(k, e); };
   speicher._liesZeileFuerBank = () => { tuerFehlt = false; neuFehlt = false; gemerkt.clear(); return messung; };
   return { messung };
 }
