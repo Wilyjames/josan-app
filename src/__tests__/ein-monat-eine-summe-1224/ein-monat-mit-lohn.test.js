@@ -16,6 +16,7 @@ import { firmenQuellenLesen } from "../../modules/statistik/firmenQuellen.js";
 import { lohnQuellenLesen } from "../../modules/statistik/lohnPforte.js";
 import { LOHN_SERVER_QUELLEN } from "../../modules/statistik/lohnServer1224.js";
 import * as PAKET from "../../../supabase/functions/lohnkosten-rechnen/rechner.gen.js";
+import { arbeitgeberSatz } from "../../modules/statistik/arbeitgeberAnteil1224.js";
 import { anschlussRentab } from "../../modules/statistik/wirtschaftGleich1224.js";
 import { pilotUebersicht } from "../../modules/statistik/wirtschaft.js";
 import { wirtschaftLage } from "../../modules/statistik/wirtschaftLage.js";
@@ -67,13 +68,17 @@ it("① das Ledger : jede Sachquelle einmal im Oktober, auf den Cent", () => {
   expect(okt.reduce((s, p) => s + ct(p.betrag), 0), JSON.stringify(st.alleKosten.map((p) => [p.id, p.datum, p.betrag]))).toBe(sachCt);
 });
 
-it("② der Lohn : der Server rechnet auf den Cent, was der Schirm zählt", async () => {
+it("② der Lohn : was der Server ablegt (brutto) gibt, mit dem Arbeitgeberanteil der Statistik, auf den Cent den Lohn des Schirms", async () => {
   const srv = (await PAKET.rechnen({ monat: MO, werte, wochen, karte: {}, heute: HEUTE })).perioden[MO];
-  const lohnServerCt = Object.entries(srv).filter(([k]) => k !== "_ts").reduce((s, [, v]) => s + v, 0);
-  expect(lohnServerCt).toBeGreaterThan(0);
-  const anteil = ct(E.res.summe.arbeitgeber);   // Z2 : der Server legt den reinen Lohn ab, die Statistik zählt die Arbeitgeberanteile dazu (gesetzlicher Satz 2026)
-  expect(ct(E.res.summe.lohn) - anteil, "Lohn der Rentabilität ohne Arbeitgeberanteile = Summe des Servers").toBe(lohnServerCt);
-  expect(Math.abs(anteil - lohnServerCt * 0.2115), "21,15 %, je Zeile gerundet").toBeLessThanOrEqual(E.res.zeilen.length);
+  const bruttoCt = Object.entries(srv).filter(([k]) => k !== "_ts").reduce((s, [, v]) => s + v, 0);
+  expect(bruttoCt).toBeGreaterThan(0);
+  // Seit der Vereinigung mit Z2 (24.12.) zählt die Statistik die Arbeitgeberanteile zum Lohn (gesetzlicher Satz, oder der eigene aus Lohn › Konditionen).
+  const satz = arbeitgeberSatz(data.stammdaten, new Date(`${MO}-15T12:00:00`)), faktor = 1 + (satz ? satz.prozent : 0) / 100;
+  expect(Math.abs(ct(E.res.summe.lohn) - Math.round(bruttoCt * faktor)), `Lohn des Schirms ${E.res.summe.lohn} gegen Server ${bruttoCt / 100} × ${faktor}`).toBeLessThanOrEqual(E.res.zeilen.length);   // höchstens ein Cent Rundung je Zeile
+  // und über die Ablage gelesen (Profil ohne Sätze) : genau derselbe Lohn, auf den Cent
+  const ohneSaetze = { weeks: data.weeks, stammdaten: normSd({ ...D.stammdaten, loehne: {}, zuschlaege: undefined, funktionsZusaetze: undefined, vma: undefined }) };
+  const X = firmenErgebnis({ data: ohneSaetze, fin: normFin(null), fuelwk: {}, rechnreg: { rows: [] }, ist: {}, st, quellen: await firmenQuellenLesen(), periode: "monat", anker: `${MO}-15`, lohnAgregate: { [MO]: srv }, befund: lq.befund, lohnZaehlt: lq.lohnZaehlt });
+  expect(ct(X.res.summe.lohn), "Lohn aus der Ablage des Servers = Lohn des Schirms").toBe(ct(E.res.summe.lohn));
 });
 
 it("③ eine Summe an sechs Stellen : Sachkosten + Lohn", async () => {
