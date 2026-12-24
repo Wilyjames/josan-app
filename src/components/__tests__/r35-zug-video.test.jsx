@@ -27,6 +27,7 @@ vi.mock("react", async (orig) => {
 const { createElement: h } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { default: ZugVideo, WARTE_MS } = await import("../ZugVideo.jsx");
+const { unterwegs } = await import("../../lib/codeUnterwegs.js");
 
 beforeEach(() => { zustand.bereit = false; zustand.gesetzt = []; zustand.effekte = []; vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -54,6 +55,17 @@ describe("R3.5 · la vidéo du login attend, et se retire à la connexion", () =
     expect(html).toContain('preload="none"');
     expect(html).toContain('poster="/rail-bg.jpg"');
     expect(html).toContain("rail-bg.mp4");
+  });
+
+  it("②b l'app se charge encore : la vidéo attend qu'elle soit là, et ne vient plus si l'écran est parti", async () => {
+    let da; const app = unterwegs(new Promise((ok) => { da = ok; }));
+    renderToStaticMarkup(h(ZugVideo, {})); const [ab] = effekt();
+    renderToStaticMarkup(h(ZugVideo, {})); const [abWeg] = zustand.effekte.slice(1).map((f) => f());
+    await vi.advanceTimersByTimeAsync(WARTE_MS * 4);
+    expect(zustand.gesetzt).toEqual([]);
+    abWeg(); da(); await app; await vi.advanceTimersByTimeAsync(0);
+    expect(zustand.gesetzt).toEqual([true]);   // un seul : celui qui est encore à l'écran
+    ab();
   });
 
   it("③ la connexion part : vidéo retirée, aucune minuterie", () => {
