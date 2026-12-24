@@ -42,7 +42,7 @@ export const LAUF_REFUS = Object.freeze({
   ohne_auftrag: { code: "ohne_auftrag", text: "Ohne vorbereiteten Auftrag wird nichts ausgeführt." },
   ohne_schritte: { code: "ohne_schritte", text: "Ein Auftrag ohne Schritte führt nichts aus." },
   ohne_akteur: { code: "ohne_akteur", text: "Wer handelt, braucht einen Namen: ein Profil allein ist keine Person." },
-  ohne_tuer: { code: "ohne_tuer", text: "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt." },
+  ohne_tuer: { code: "ohne_tuer", text: "Das kann Wily hier noch nicht. Es ist nichts passiert. Sag es bitte mit anderen Worten." },
   nicht_versucht: { code: "nicht_versucht", text: "Nicht versucht: ein früherer Schritt ist nicht durchgegangen." },
   nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
   schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
@@ -274,7 +274,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   }
 
   if (typeof tueren.jaMessen === "function" && !laufOffen({ bericht })) Promise.resolve().then(() => tueren.jaMessen({ auftrag: a.id || null, lauf: eintrag.id, ausgang: ok ? "ausgefuehrt" : "abgebrochen" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : le « Ja » mesuré pour l'autonomie (la porte n'existe que sous la clé, vollHandelnTueren.js) ; hors du chemin, ne change rien au lauf
-  if (opt.wahl === true && gemerkt) laufGemerkt({ id: eintrag.id, person: name, rueckgaengig: getan });   // S2 24.12 : l'onglet « Aufträge » peut encore le défaire
+  if (opt.wahl === true && gemerkt) laufGemerkt({ id: eintrag.id, person: name, rueckgaengig: getan, buch: speicher });   // S2 24.12 : l'onglet « Aufträge » peut encore le défaire
   return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
 }
 
@@ -366,6 +366,6 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
     } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
-  if (da) { let i = 0; const rest = plan.map((p) => (p.art === "gegenmeldung" ? null : bericht[i++])).map((b, k) => (b && ![SCHRITT_STAND.DURCH, SCHRITT_STAND.NICHT_VERSUCHT].includes(b.stand) ? k : -1)).filter((k) => k >= 0); laufZurueck(da.id, [...da.rueckgaengig].reverse().filter((_, k) => rest.includes(k)).reverse()); }
+  if (da) { let i = 0; const rest = plan.map((p) => (p.art === "gegenmeldung" ? null : bericht[i++])).map((b, k) => (b && ![SCHRITT_STAND.DURCH, SCHRITT_STAND.NICHT_VERSUCHT].includes(b.stand) ? k : -1)).filter((k) => k >= 0); laufZurueck(da.id, [...da.rueckgaengig].reverse().filter((_, k) => rest.includes(k)).reverse(), opt.speicher); }
   return { bericht, vorschlaege, ok: !gefallenerSchritt(bericht) };
 }

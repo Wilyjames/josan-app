@@ -3027,7 +3027,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, pour
   //  la meme raison.
   // ------------------------------------------------------------
-  weeks = null, qualis = null, onVorschauAktion = null,
+  weeks = null, qualis = null, onVorschauAktion = null, goto = null,
   // 07.10.2026 · clause 407, lot N3 : la loupe et l'adresse ouvrent la
   // Personalakte d'UN homme (`{ id, t }`) ; `t` relance le même homme.
   personZiel = null }) {
@@ -3099,7 +3099,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   const suchKopf = <PersonalSuche vw={medizinSicht(vw, rolle)} mitarbeiter={ma} view={view} rolle={rolle} beimZiel={(z) => { const pid = z && z.extra && z.extra.personId; if (pid) { setSuchPerson({ id: pid, t: Date.now() }); setAkteMaId(pid); } }} />;const schirm = vw.leseOhneDaten === true ? <PersonalLeseFehler onErneut={vw.refresh} /> /* n°145 : personal:lese_reprise_1122 AN seulement (le champ n'existe pas sous AUS) */ : (() => { switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <div className="jt-tor rf-personal-root rf-personal-urlaub" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} weeks={weeks} /></div>;
-    case "kosten":       return <><VerwaltungKostenZwilling vw={vw} weeks={weeks} /><div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div></>;
+    case "kosten":       return <><VerwaltungKostenZwilling vw={vw} weeks={weeks} drole={rolle} goto={goto} /><div className="jt-tor rf-personal-root rf-personal-kosten" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div></>;
     case "psakleidung":  return <div className="jt-tor rf-personal-root rf-personal-psa" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /><PsaAusgabeErfassen mitarbeiter={ma} artikel={vw.psaArtikel} toast={toast} /></div>;   // M9 C41 (30.11) : la remise PSA à un Mitarbeiter (AUS : rien rendu, rien lu)
     case "medizinisch":  return liestGesundheit(rolle) ? <div className="jt-tor rf-personal-root rf-personal-med" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />{t01SchalterAn(ARBEITSUNFALL_SCHALTER) && <Verbandbuch toast={toast} />}</div> : <div className="hint orange" role="status" data-testid="medizinisch-ohne-recht">🔒 {tt(MEDIZIN_GESPERRT_TEXT)}</div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
