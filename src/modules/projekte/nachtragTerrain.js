@@ -58,6 +58,16 @@ export function mehrleistungFehler(f = {}) {
   return null;
 }
 
+/** P1 24.12 : le jour de la Schicht où l'on a ouvert « Mehrleistung », lu sur les boutons de jour de son Kasten (Mo … So, `data-datum`).
+ *  Avant, le formulaire proposait toujours aujourd'hui : ouvert dans la Schicht du lundi, il datait la Mehrleistung du jeudi. Rien trouvé : "". */
+export function tagDesKastens(el, d) {
+  for (let n = el; n && typeof n.querySelectorAll === "function"; n = n.parentElement) {
+    const l = n.querySelectorAll('[data-anker="kasten.tag"]');
+    if (l.length) { const t = l[d] && l[d].getAttribute("data-datum"); return /^\d{4}-\d{2}-\d{2}$/.test(t || "") ? t : ""; }
+  }
+  return "";
+}
+
 /** L'entrée « Mehrleistung gemeldet » — aucun champ d'argent, aucun lien vers un Nachtrag. */
 export function mehrleistungBauen(f, { id, von = null, jetzt = new Date() } = {}) {
   const fehler = mehrleistungFehler(f);
