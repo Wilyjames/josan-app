@@ -8,7 +8,7 @@
 //  RIEN N'EST ÉCRIT ICI. Une phrase devient une réponse courte, ou la phrase que Josan sait déjà préparer (`satz`), qui garde sa carte, son
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
-import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
+import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istAzkOrdre } from "./voll1224/geldAzkA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js";
 import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
@@ -104,7 +104,7 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
-  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istHausOrdre(q)) return null;
+  if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
@@ -226,7 +226,7 @@ function verfuegbar(q, { welt, jetzt }) {
 const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, tagVon: (p, iso) => ({ schichten: schichtenAm(z.welt, p, iso), weg: abwesendHeute(z.welt, p, iso) }), zumPlan: (weekTag) => nurSichtbar([zuPlan(weekTag)], z.kontext), kennt: (wer, welt) => { const p = personenImSatz(wer, maVon(welt)); return p.personen.length + p.mehrdeutig.length > 0; },
   anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
-  if (istLohnOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
+  if (istLohnOrdre(q) || istAzkOrdre(q) || istHausOrdre(q)) return null;   // « Zieh … 50 Euro ab: Werkzeug verloren » ist ein Auftrag der Lohnbuchhaltung, kein fehlendes Werkzeug (A5, 24.12.)
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
   for (const f of [verfuegbar, anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));

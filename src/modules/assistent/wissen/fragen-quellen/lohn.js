@@ -54,4 +54,11 @@ export const QUELLEN = {
       return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), abzugJe: je(A), uezStd: uezStd(A), saetze: Object.entries((A.rows || []).reduce((o, e) => { const r = +(e && e.L && e.L.rate) || 0; if (r > 0) o[r] = (o[r] || 0) + 1; return o; }, {})).map(([r, n]) => ({ satz: +r, n })).sort((x, y) => y.n - x.n), zuschlaege: Object.values(A.zuschlaege || {}).filter((z) => z && (+z.h || +z.eur)).map((z) => ({ name: String(z.name || ""), h: +z.h || 0, eur: Math.round((+z.eur || 0) * 100) / 100 })), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), jeOrt: jeOrt(r.rows || []), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
     return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
+  /** A5 24.12 · das Arbeitszeitkonto des Monats, die Zeilen des Monatsentscheids (Lohn-Monat) : Stunden, kein Betrag. Nur für ein Profil mit dem Lohn-Monat. */
+  async lohnAzk(ctx, f) {
+    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
+    const { mk } = lohnGeldMonate(f), { lohnKetteLesen } = await import("../../../lohn/kette1223/lesen.js"), D = await lohnKetteLesen({ monat: mk, profil: drole });
+    if (!D || D.darf === false || D.planFehlt || D.planFrueher || !Array.isArray(D.azk)) return null; const n = (v) => Math.round((+v || 0) * 100) / 100;
+    return { mk, zeilen: D.azk.filter(Boolean).map((z) => ({ maId: String(z.maId || ""), name: String(z.name || ""), soll: n(z.soll), ist: n(z.ist), defizit: n(z.defizit), vor: n(z.saldoVor), nach: n(z.neu), aufbau: n(z.aufbau), abbau: n(z.abbau), ausgezahlt: n(z.ausgezahlt), einbehalten: n(z.einbehalten) })) };
+  },
 };

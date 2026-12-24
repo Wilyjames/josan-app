@@ -38,7 +38,6 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:wer|welche[rs]? (?:mitarbeiter|person)) hat(?: zuletzt)? (?:einen neuen stundensatz|eine lohnerhöhung|mehr lohn) (?:bekommen|gekriegt|erhalten)`, Z("koo-f7", "satzgeaendert")),
     B(`(?:wie viel|was) haben wir${M}(?: insgesamt| zusammen)?(?: an| für)?(?: die| den)? (?:lohn|löhne|löhnen|gehalt|gehälter|gehältern)${M}(?: insgesamt)? (?:gezahlt|bezahlt|ausgezahlt|überwiesen|ausgegeben)${M}`, Z("lohn-f14", "$1$2$3"), LOHN),   // salve 6 (A5, 24.12.)
     B(`(?:wer|welche (?:mitarbeiter|personen|leute)|wie viele(?: leute| personen| mitarbeiter)?) (?:verdient|verdienen|bekommt|bekommen|liegt|liegen|ist|sind|arbeitet|arbeiten)${M} (?:unter|unterm|weniger als|für weniger als)(?: dem| den)? mindestlohn${M}`, Z("koo-f7", "mindestlohn")),
-    B(`(?:zahl|zahle|überweis|überweise)(?: bitte)? .+? (?:die |seine |ihre )?(?:überstunden|plusstunden|stunden vom konto)(?: aus)?`, Z("koo-f7", "ueberstundenaus")),
     person(`(?:wie viele|wieviele) (?:überstunden|plusstunden) (?:hat|hatte|macht|machte|bekommt) (.+?)${M}(?: gemacht| bekommen| angesammelt)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
     B(`(?:wie viel|was) (?:zahlen|zahlten|überweisen|überwiesen) wir${M}(?: insgesamt| zusammen| an lohn| an löhnen)* aus${M}`, Z("lohn-f14", "$1$2"), LOHN),
     B(`(?:hat|haben)(?: denn| schon)? (?:jeder|jede|alle|jeder mitarbeiter|alle mitarbeiter|alle leute)${M}(?: schon)? (?:seinen|ihren|den|sein|ihr) (?:lohn|geld|gehalt)${M}(?: schon)? (?:bekommen|erhalten|gekriegt)${M}`, Z("lohn-f16", "bezahlt$1$2$3"), LOHN),
@@ -59,6 +58,12 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     B(`(?:welche|wie viele|gibt es) (?:schichten|einsätze) (?:sind|haben|zählen|gibt es)?${M} ?(?:ohne|keinen) (?:stundensatz|stundenlohn|lohnsatz|satz)${M}`, Z("lohn-f17", "$1$2"), LOHN),
     person(`(?:welchen|was für einen|wie hoch ist der|wie viel|was ist der) (?:stundenlohn|stundensatz|lohnsatz)(?: hat| bekommt| kriegt| verdient| von| für)* (.+?)(?: gerade| jetzt| aktuell)?`, Z("lohn-f17", "satz 〔$1〕")),
     person(`(?:was|wie viel(?:e)?)(?: stunden)? (?:steht|ist|sind|hat|stehen) (?:auf dem|im|beim) (?:stundenkonto|zeitkonto|arbeitszeitkonto|azk) (?:von |für )?(.+)`, Z("lohn-f8", "〔$1〕")),
+    person(`wie (?:steht|ist|sieht)(?: es mit)?(?: das| dem)? (?:arbeitszeitkonto|azk|zeitkonto|stundenkonto)(?: von| für| bei)? (.+?)(?: aus)?`, Z("lohn-f8", "konto 〔$1〕")),   // A5 24.12 : das Konto, wie es der Lohn-Monat rechnet
+    person(`(?:wie viele|wieviele) (?:minusstunden|fehlstunden) (?:hat|hatte|macht) (.+?)${M}`, Z("lohn-f8", "minus 〔$1〕$2"), 1, LOHN),
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)) (?:hat|haben|macht|machen)${M} (?:minusstunden|fehlstunden|minus)${M}`, Z("lohn-f8", "minus$1$2"), LOHN),
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)) (?:liegt|liegen|ist|sind|bleibt|bleiben)${M} unter(?: dem| seinem| ihrem)? soll${M}`, Z("lohn-f8", "minus$1$2"), LOHN),
+    B(`(?:wer|welche (?:mitarbeiter|personen|leute)) (?:hat|haben)${M} (?:stunden|etwas|was) auf dem (?:arbeitszeitkonto|azk|zeitkonto|stundenkonto|konto)${M}`, Z("lohn-f8", "konto$1$2"), LOHN),
+    B(`(?:zeig|zeige|nenn|nenne)(?: mir)?(?: bitte)?(?: die| alle)? (?:arbeitszeitkonten|zeitkonten|stundenkonten|azk-?konten|azk-?stände)${M}`, Z("lohn-f8", "konto$1"), LOHN),
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
     // Eine Person
     person(`(?:hat|macht|bekommt) (.+?)${M}(?: viele| bezahlte)? (?:überstunden|plusstunden)(?: gemacht| bekommen)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),

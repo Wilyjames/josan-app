@@ -20,7 +20,7 @@ const FAELLE = [
   ["Welche Schichten zählen mit null Euro?", "lohn-f17", "2 Schichten zählen mit 0 €"],
   ["Welche Schichten zählen mit 0 €?", "lohn-f17", "2 Schichten zählen mit 0 €"],
   ["Wie viel VMA bekommt Max Muster?", "lohn-f19", "Max Muster, November 2026: keine Verpflegung"],
-  ["Was steht auf dem Stundenkonto von Max Muster?", "lohn-f8", "Für Max Muster stehen sie im Lohn-Monat"],
+  ["Was steht auf dem Stundenkonto von Max Muster?", "lohn-f8", "Auf dem Arbeitszeitkonto von Max Muster stehen 2 Std."],
   ["Wer verdient mehr als im letzten Monat?", "lohn-f13", "Niemand bekommt mehr als im Oktober 2026"],
   ["Wer bekommt weniger als im letzten Monat?", "lohn-f13", "1 Person bekommt weniger als im Oktober 2026"],
   ["wer kriegt zu viel", "lohn-f13", "Niemand bekommt mehr als im Oktober 2026"],
