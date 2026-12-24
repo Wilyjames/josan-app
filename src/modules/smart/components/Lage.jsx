@@ -52,7 +52,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
 import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx"; import { warumErstesAn, erstesDerDimension, DIM_FILE } from "../warumErstes.js"; import { zustandStand } from "../../zwillingZustand/zustand.js";   // N4 13.12 · ligne 208   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
-import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { reiterFuer } from "../../../lib/entscheidungen.js"; import { absageText } from "../absageHeute.js"; import { herkunftVon } from "../../../lib/smart/herkunft.js";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)
 import StundenKette from "../../zwillingRegler/components/StundenKette.jsx"; import { stundenKetteAn } from "../../zwillingRegler/stundenKette.js"; import { berlinTag } from "../../../lib/dates.js";   // Z1 étape 3 (13.12)
 import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn, regelkreisRuhig } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12) ; correctif 13.12 : « ruhig » seulement si la boucle est vraie

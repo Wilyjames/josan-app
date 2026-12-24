@@ -21,11 +21,11 @@ export const vorMa3Tafel = (z) => MA3_TAFEL.reduce((t, x) => t.replace(x, () => 
 export const MA3_ZEILEN = {
   "Lage.jsx": [
     [" import { leerSatz, zahlOderStrich, zahlenUngewiss, nichtAllesGeladen, QUELLE, LUECKE_TEXT } from \"../../../lib/planUngelesen.js\";", ""],
+    ["en.js\"; import { ", "en.js\"; import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\"; import { "],
     ["leerSatz(\"noch keine Audit-Probe\")", "\"noch keine Audit-Probe\""],
     ["leerSatz(\"Keine Frage wartet auf dich.\")", "\"Keine Frage wartet auf dich.\""],
     ["nichtAllesGeladen(QUELLE.plan) ? \"Der Wochenplan ist gerade nicht geladen.\" : ", ""],
     ["&& zahlenUngewiss() ? <p className=\"sx-leer\" data-anker=\"lage.heute-zuerst.luecke\">{tt(LUECKE_TEXT)}</p> : !a && !warnungen.length ", ""],
-    ["l\">{zahlOderStrich(offen)", "l\">{offen"],
     ["zahlenUngewiss() ? <p className=\"sx-leer\" data-anker=\"start.aufgaben.luecke\">{tt(LUECKE_TEXT)}</p> : ", ""],
     ["p\">{zahlOderStrich(offen)", "p\">{offen"],
   ],

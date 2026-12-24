@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { leerSatz } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { useSinnMelden, notationKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // P85 (T41)
 import { frage } from "../../../lib/frage.js";

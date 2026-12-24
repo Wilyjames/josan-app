@@ -9,7 +9,7 @@
 //  Composant PUR : les chiffres viennent de teamKennzahlen (logic.js) via TeamCockpit.
 // ============================================================
 /* eslint-disable react-refresh/only-export-components -- les formats et la chaleur sont exportés pour TeamCockpit et le banc */
-import { tt } from "../../../i18n.js";
+import { nichtAllesGeladen } from "../../../lib/planUngelesen.js"; import { tt } from "../../../i18n.js";
 import { tagesberichtDesignAn } from "../schalter.js";
 
 const ZAHL = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });

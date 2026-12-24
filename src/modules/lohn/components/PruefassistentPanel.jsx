@@ -9,7 +9,7 @@
 //  de Schichten et de retenues. Traduire ici évite de tordre l'un ou
 //  l'autre.
 // ============================================================
-import { nichtAllesGeladen, zahlOderStrich, leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { nichtAllesGeladen, zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { heuteIso, monthLabel } from "../../../lib/dates.js";

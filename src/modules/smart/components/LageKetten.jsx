@@ -9,9 +9,8 @@
 //  Trois états : non lu (« nicht gelesen », aucun chiffre), rien n'attend ce
 //  profil, ou la liste de ce qui l'attend avec la date depuis laquelle.
 // ============================================================
-import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
+import { tt } from "../../../i18n.js"; import { leerSatz, nichtAllesGeladen, QUELLE, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { anzeigeTag } from "../../../lib/dates.js";
-import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { SCHRITT_WORT } from "../../ketten/wortlaut.js";
 
 const ART_WORT = Object.freeze({
@@ -54,7 +53,7 @@ export default function LageKetten({ ketten, ziel = null, onGehZu = null }) {
               </li>
             ))}
           </ul>
-        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich.", QUELLE.ketten)))}</p>}
+        ) : <p className="sx-leer" data-anker="lage.ketten.leer">{tt(leerSatz("Keine Kette wartet auf dich.", QUELLE.ketten))}</p>}
       {k.gelesen && k.wartetAufAndere ? (
         <p className="sx-leer" data-anker="lage.ketten.andere">{k.wartetAufAndere} {tt(k.wartetAufAndere === 1 ? "Kette wartet auf ein anderes Profil." : "Ketten warten auf andere Profile.")}</p>
       ) : null}

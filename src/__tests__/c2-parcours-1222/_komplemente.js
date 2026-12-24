@@ -556,12 +556,6 @@ export const Z5_NEUER_MA = Object.freeze({
     Object.freeze(["const abgesagt=useMemo(()=>absagePruefer({msgs,week,statusMap:best.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}),[msgs,week,best.statusMap,data.stammdaten]);", ""]),
     Object.freeze(["entfallen,frage,tt,weiter,abgesagt});const schutzMengeP", "entfallen,frage,tt,weiter});const schutzMengeP"]),
     Object.freeze(["ziele,frage,tt,weiter,abgesagt});const schutzZusatzP", "ziele,frage,tt,weiter});const schutzZusatzP"]),
-    // lot 11 : Material, Lager & Bestand
-    Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
-    Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
-    Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),
-    Object.freeze(["zahlOderStrich(euro(invK.wert),QUELLE.material", "euro(invK.wert"]),
-    Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
     Object.freeze(["week,ziele,tt,vor,abgesagt});", "week,ziele,tt,vor});"]),
     Object.freeze(["x.st===\"bestaetigt\"&&!abgesagt({name:clean(altName),maId:altMaId},bi,d,pi))||null:null;", "x.st===\"bestaetigt\")||null:null;"]),
     Object.freeze(["<KannNichtMarke absage={abgesagt({name:nmC,maId:effektiveZelle(pd).maId},bi,d,pi)}/>", ""]),
@@ -592,7 +586,35 @@ export const K11_APP = Object.freeze([
 ]);
 
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
+/** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
+const MA3_QUELLE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
+    Object.freeze(["k} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "k} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze(["zahlOderStrich(SZ.geplant,QUELLE.plan)} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "SZ.geplant} ${tt(\"geplant\")}`} v={SZ.bestaetigt} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
+    Object.freeze(["zahlOderStrich(fmtH(SZ.nettoGeplant),QUELLE.plan)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan", "fmtH(SZ.nettoGeplant)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)} c={C.prim} onOpen={week?()=>goto(\"plan\",twi):undefined"]),
+    Object.freeze([" q={QUELLE.antraege}", ""]),
+    Object.freeze(["e} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "e} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze(["rt} onOpen={week?()=>goto(\"plan\",twi):undefined} q={QUELLE.plan}", "rt} onOpen={week?()=>goto(\"plan\",twi):undefined}"]),
+    Object.freeze([" q={QUELLE.warnungen}", ""]),
+    Object.freeze([" q={QUELLE.plan}/><Kpi l={`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`} v={S.schichten} q={QUELLE.pla", "/><Kpi l={`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`} v={S.schichte"]),
+    Object.freeze([" q={QUELLE.plan}/><Kpi l=\"Mitarbeiter\" v={S.maCount} q={QUELLE.plan", "/><Kpi l=\"Mitarbeiter\" v={S.maCount"]),
+    Object.freeze(["zahlOderStrich(pg.basisWochen,QUELLE.kraftstoff)", "pg.basisWochen"]),
+    Object.freeze(["zahlOderStrich(pg.autoSchichten,QUELLE.kraftstoff)", "pg.autoSchichten"]),
+    Object.freeze(["oderLuecke(\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\",QUELLE.kraftstoff)", "\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\""]),
+    Object.freeze(["nichtAllesGeladen(QUELLE.kraftstoff)?tt(LUECKE_TEXT):<>{tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")}</>", "tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")"]),
+    Object.freeze(["zahlOderStrich(gefiltert.length,QUELLE.material)", "gefiltert.length"]),
+    Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
+    Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
+    Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),
+    Object.freeze(["zahlOderStrich(euro(invK.wert),QUELLE.material", "euro(invK.wert"]),
+    Object.freeze(["oderLuecke(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\",QUELLE.material)", "\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\""]),
+    Object.freeze(["oderLuecke(tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\"),QUELLE.rechnungen", "tt(FIX4()?\"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\":\"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.\""]),
+    Object.freeze(["(t)=>{setAntrOeffne(null);setTab(t);}", "setTab"]),
+  ]),
+});
 export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste = PARCOURS_KOMPLEMENTE[pfad] || [] } = {}) {   // ohnePlanen : une révision d'AVANT S6-PLANEN (23.12) ; `liste` : les paires que porte une révision plus ancienne (ma-optionen)
+  quelle = (MA3_QUELLE[pfad] || []).reduce((t, [neu, alt]) => (t.split(neu).length === 2 ? t.replace(neu, () => alt) : t), quelle);
   for (const [neu, alt] of Z5_NEUER_MA[pfad] || []) {
     const n = quelle.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément Z5 trouvé ${n} fois : ${neu.slice(0, 80)}`);
