@@ -32,7 +32,7 @@ export function hinweisZeilen({ week, saetze, fahrten, punkte = [], aufschuebe =
   if (!week || !Array.isArray(week.blocks)) return [];
   const heute = String(jetzt || new Date().toISOString()), je = new Map();
   const dazu = (key, neu, d, glied) => { const z = je.get(key); if (!z) { je.set(key, { ...neu, id: key, _t: new Set(d == null ? [] : [].concat(d)), glieder: [glied] }); return; }
-    [].concat(d == null ? [] : d).forEach((x) => z._t.add(x)); if (!z.wo.split(", ").includes(neu.wo) && neu.wo) z.wo = z.wo ? `${z.wo}, ${neu.wo}` : neu.wo; if (neu.zusatz && !z.zusatz.includes(neu.zusatz)) z.zusatz = z.zusatz ? `${z.zusatz}, ${neu.zusatz}` : neu.zusatz; z.glieder.push(glied); };
+    [].concat(d == null ? [] : d).forEach((x) => z._t.add(x)); z.wo = [...new Set([...z.wo.split(", "), ...neu.wo.split(", ")])].filter(Boolean).join(", "); if (neu.zusatz && !z.zusatz.includes(neu.zusatz)) z.zusatz = z.zusatz ? `${z.zusatz}, ${neu.zusatz}` : neu.zusatz; z.glieder.push(glied); };
   const verweigert = (name, bi, d) => punkte.some((p) => p && p.art === "tuer" && klein(p.name) === klein(name) && p.bi === bi && p.d === d && (p.gruende || []).some((g) => g.code === SPERRE.DOKUMENT));
   for (const s of ohneVertagte(saetze, aufschuebe, heute).dran) {
     const m = /^wp-k-(\d+)-(\d+)$/.exec((s.aktion && s.aktion.anker) || ""); if (!m) continue;

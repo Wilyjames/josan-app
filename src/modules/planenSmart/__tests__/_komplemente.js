@@ -12,6 +12,15 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
   ["istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen(\"state:ist\")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},", ""],   // A1 SMART 24.12 : « Fordere die Ist-Zeiten an », les mêmes données que le bandeau Plan / Ist
   ["if(view===\"plan\")planHinweiseMelden(week,planSaetze,menueWelt.fahrtNachPlanaenderung);", ""],   // A1 SMART 24.12 : les phrases du plan arrivent en tête de « Zu tun »
+  ["import { warnungenBuendeln, doppelOrte } from \"../lib/cockpitWarnungen1224.js\"; ", ""],   // A1 24.12 : Tagesübersicht, une ligne par fait avec ses jours (lib/cockpitWarnungen1224.js)
+  ["${doppelOrte(d)}`,tag:d.tag,nach:doppelOrte(d),c:C.amber", "`,c:C.amber"],
+  ["tag:e.tag,nach:\"— aber\",", ""],
+  ["(${tt(DAYS[b.tag])})`,tag:b.tag,c:", "(${tt(DAYS[b.tag])})`,c:"],
+  ["tag:b.tag,nach:\") — zählt\",", ""],
+  ["tag:+d,nach:\" — \",", ""],
+  ["${tt(\"Ursache klären\")}`,tag:b.tag,c", "${tt(\"Ursache klären\")}`,c"],
+  ["tag:e.tag,nach:\" als „kann nicht“\",", ""],
+  ["const uw=warnungenBuendeln(warns.filter(w=>!seen.has(w.t)&&seen.add(w.t)),{t:tt,rot:C.red});", "const uw=warns.filter(w=>!seen.has(w.t)&&seen.add(w.t));"],
 ].map((p) => Object.freeze(p)));
 
 /** Mes commits qui touchent App.jsx, un par un. Un état intermédiaire ne porte pas encore toute la liste : il est nommé ici, et l'état FINAL reste prouvé à l'octet par les bancs qui lisent vorParcours. */
