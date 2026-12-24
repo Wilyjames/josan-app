@@ -6,10 +6,12 @@
 -- `kette:<dossier>:folge_<n>:teil_<k>`). zwilling_netz_spiegeln cherche la tâche `…:folge_<n>` ; elle n'existe pas pour
 -- ces pas, donc AUCUN fait n'est posé : le pas n'apparaît dans le « Mein digitaler Zwilling » de personne.
 -- (banc : « Material- und PSA-Bestellung », pas 2, parties Materialwirtschaft et Verwaltung : huit Abläufe en cours, six faits.)
+-- AUSSI : un pas sans profil (9 des 252) a sa tâche chez le titulaire de la fonction (`besitzerId`) ; son profil devient le
+-- titulaire du fait (banc : « Austritt », pas 7, Verwaltung : elle ne le recevait pas).
 -- ICI : pour un pas à parties sans tâche `folge_<n>`, la partie encore ouverte la plus pressée tient lieu de tâche (Frist) ;
 -- UN fait par pas (jamais un par partie) ; ses titulaires sont les profils des parties encore ouvertes. Toutes les parties
 -- faites : plus de fait, comme pour un pas simple. Un pas sans parties : rien ne change.
--- Méthode : deux remplacements contrôlés dans la définition EN VIGUEUR ; motif introuvable ou double : échec, rien n'est changé.
+-- Méthode : trois remplacements contrôlés dans la définition EN VIGUEUR ; motif introuvable ou double : échec, rien n'est changé.
 -- Rejouable. Aucune table de paie. Inverse : supabase/rollback/20261224004400_ablauf_schritt_teile_1224_inverse.sql
 -- =============================================================================
 do $mig$
@@ -39,13 +41,19 @@ declare
                    and (t.value ->> ''besitzerRolle'') = any (public.zwilling_buero_profile())) w
          where z.id = v_id and z.inhaber is distinct from w.inh;
       end if;';
-  z1 int; z2 int;
+  a3 constant text := 'coalesce(nullif(v_s ->> ''profil'', ''''), public.zwilling_hp_schritt_profil(v_s ->> ''funktion_id'', v_t))';
+  n3 constant text := 'coalesce(nullif(v_s ->> ''profil'', ''''), public.zwilling_hp_schritt_profil(v_s ->> ''funktion_id'', v_t),
+                              -- JUMEAU-2 1224 teile : pas sans profil, la tâche est au titulaire de la fonction : son profil
+                              (select k.p from unnest(public.zwilling_verteil_profile(case when (v_t ->> ''besitzerId'') ~ ''^[0-9a-fA-F-]{36}$'' then (v_t ->> ''besitzerId'')::uuid end)) k(p)
+                                where k.p = any (public.zwilling_buero_profile()) order by 1 limit 1))';
+  z1 int; z2 int; z3 int;
 begin
   if position('JUMEAU-2 1224 teile' in d) > 0 then return; end if;   -- déjà jouée
   if position('JUMEAU-2 1224 :' in d) = 0 then raise exception 'JUMEAU-2 1224 teile : poser d''abord 20261224004300' using errcode = 'P0001'; end if;
   z1 := (length(d) - length(replace(d, a1, ''))) / length(a1);
   z2 := (length(d) - length(replace(d, a2, ''))) / length(a2);
-  if z1 <> 1 or z2 <> 1 then raise exception 'JUMEAU-2 1224 teile : zwilling_netz_spiegeln — motifs trouvés % et % fois (attendu : 1 et 1)', z1, z2 using errcode = 'P0001'; end if;
-  execute replace(replace(d, a1, n1), a2, n2);
+  z3 := (length(d) - length(replace(d, a3, ''))) / length(a3);
+  if z1 <> 1 or z2 <> 1 or z3 <> 1 then raise exception 'JUMEAU-2 1224 teile : zwilling_netz_spiegeln — motifs trouvés %, % et % fois (attendu : 1, 1, 1)', z1, z2, z3 using errcode = 'P0001'; end if;
+  execute replace(replace(replace(d, a3, n3), a1, n1), a2, n2);
 end
 $mig$;

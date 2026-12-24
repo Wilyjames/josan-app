@@ -68,6 +68,17 @@ it("une partie faite : son porteur sort ; toutes faites : le fait se ferme et le
   expect((await fakt(F3)).inhaber).toEqual(["material"]);
 }, 600000);
 
+it("un pas sans profil dont la tâche est au titulaire de la fonction : le profil de ce compte reçoit le fait", async () => {
+  const S2 = [...SCHRITTE, { nr: 4, funktion_id: "ohne_abteilung", titel: "Schritt beim Inhaber der Funktion" }];
+  const k2 = { ...kette, kontext: { ...kette.kontext, folge: { ...kette.kontext.folge, schritte: S2 } } };
+  const todos = [t(1, "material", "erledigt"), t(2, "material", "erledigt", 1), t(2, "verwaltung", "erledigt", 2), t(3, "material", "erledigt"), { id: `kette:${ID}:folge_4`, titel: "x", besitzerId: von("verwaltung"), besitzerRolle: null, status: "zugewiesen", deadline: "2026-12-30" }];
+  for (const [k, v] of [["state:ketten", JSON.stringify([k2])], ["state:koordination", JSON.stringify({ todos })]])
+    await q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, v]);
+  await q("select public.zwilling_netz_spiegeln()");
+  expect((await fakt(`netz:${ID}#4`)).inhaber).toEqual(["verwaltung"]);
+  expect(await sieht("verwaltung", `netz:${ID}#4`)).toBe(true);
+}, 600000);
+
 it("le retour rend le corps de 20261224004300 au caractère près ; les faits des pas à parties se ferment", async () => {
   await lage(TEILE); expect((await fakt(F2)).offen).toBe(true);
   const mit = await def(); await her(N6).then(() => { throw new Error("l'inverse de 004300 aurait dû refuser"); }, (e) => expect(String(e.message)).toContain("20261224004400")); expect(await def()).toBe(mit);

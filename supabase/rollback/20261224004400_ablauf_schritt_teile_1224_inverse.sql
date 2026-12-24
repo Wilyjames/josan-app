@@ -27,9 +27,14 @@ declare
                    and (t.value ->> ''besitzerRolle'') = any (public.zwilling_buero_profile())) w
          where z.id = v_id and z.inhaber is distinct from w.inh;
       end if;';
+  a3 constant text := 'coalesce(nullif(v_s ->> ''profil'', ''''), public.zwilling_hp_schritt_profil(v_s ->> ''funktion_id'', v_t))';
+  n3 constant text := 'coalesce(nullif(v_s ->> ''profil'', ''''), public.zwilling_hp_schritt_profil(v_s ->> ''funktion_id'', v_t),
+                              -- JUMEAU-2 1224 teile : pas sans profil, la tâche est au titulaire de la fonction : son profil
+                              (select k.p from unnest(public.zwilling_verteil_profile(case when (v_t ->> ''besitzerId'') ~ ''^[0-9a-fA-F-]{36}$'' then (v_t ->> ''besitzerId'')::uuid end)) k(p)
+                                where k.p = any (public.zwilling_buero_profile()) order by 1 limit 1))';
 begin
   if position('JUMEAU-2 1224 teile' in d) = 0 then return; end if;
-  if position(n1 in d) = 0 or position(n2 in d) = 0 then raise exception 'JUMEAU-2 1224 teile inverse : bloc introuvable' using errcode = 'P0001'; end if;
-  execute replace(replace(d, n1, a1), n2, a2);
+  if position(n1 in d) = 0 or position(n2 in d) = 0 or position(n3 in d) = 0 then raise exception 'JUMEAU-2 1224 teile inverse : bloc introuvable' using errcode = 'P0001'; end if;
+  execute replace(replace(replace(d, n1, a1), n2, a2), n3, a3);
 end
 $mig$;
