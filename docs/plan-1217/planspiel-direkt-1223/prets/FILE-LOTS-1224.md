@@ -60,6 +60,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - **ANNONCE, pas encore un sha à poser ; À METTRE EN PRODUCTION AVANT LE 31.12.** | c4/paie-lot2-1224 (juste après c4/paie-lot1-1224) | Congés : le passage d'année 2027 compte les jours de la personne, plus du lundi au vendredi pour tous | — | `urlaub:einheit_jahreswechsel_1224`, `urlaub:rueckgabe_einheit_1224`, `urlaub:prorata_fiche_1224` = an avant le 31.12. : ouvrir une fiche en janvier déclenche déjà le passage. A6 remplace cette ligne par le sha dès que c'est vert
 - 9345b4919653e11051076e1f4907da38d3ca2d03 | c4/lohn-pruef-hoehe-1224 (bâti sur c4/z2-bureau-1224 @ 219cc10cf6a : à poser après ou à sa place) | Lohn (automatisch) : le Prüfassistent est entier, sans boîte, et le tableau du mois remonte de 2 149 à 1 347 px à 1440 (1 065 le 22.12.) ; ce qui a été ajouté est à droite de ce qui y était | — | —
 - **ORDRE DU CHEF** : 382e91921ca63ad5f121e19548469e8d34a522e0 | c4/lexoffice-senden-sichtbar-1224 (sur c2a7bf47348, h124) | Tankbelege : « An Lexoffice senden » est toujours visible en bas de la feuille ; si le serveur refuse, la raison reste écrite juste au-dessus | — | —
+- 6626b03a4158aff5f8daf8f0caa8e38873ed2f27 | c4/suche-datum-1224 (sur 26e20f8439e, h139) | Recherche : la date d'une Entscheidung se lit 22.12.2026 au lieu de 2026-12-22, et se trouve dans les deux formes | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
