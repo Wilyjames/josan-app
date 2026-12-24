@@ -10,8 +10,8 @@
 //  avant « Dateien freigeben », qui efface pour de bon. Aucun calcul touché.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
-//  Reste en haut : le Planungsassistent (c'est du travail ; ordre du Chef), en une ligne fermée, « Öffnen » le montre à sa place et
-//  chaque geste qui y mène l'ouvre seul (son tiroir, celui du téléphone) ; ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
+//  Reste en haut : le Planungsassistent, OUVERT comme avant le 23.12, au-dessus du tableau (Chef, 24.12 : « remets le planning assistant
+//  comme c'était dans l'ancienne version et en haut du planning ») : cette feuille n'y touche plus ; ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
 //  Posée par le fil d'Ariane avec css:neu_unten_1221. AUS (clé absente ou ≠ « an ») : null, l'arbre d'hier.
 //  Fiche : docs/schalter/css-info-unten-1223.md
 // ============================================================
@@ -30,12 +30,6 @@ const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.s
 const NOTIZ = '.hint:not([role="alert"],.err,:has(button))';   // une note, pas un avertissement : « … nicht in der Datei » reste sous les boutons DATEV
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}:has(>.skel-lade):not(:has(>.pa2))>.plan-toolbar{margin-bottom:7.375rem}
-${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf{margin:0;justify-content:flex-start}
-${P}>.pa2:not(:has(>.pa2-auf))>.pa2-kopf>.pa2-titel{margin-right:auto}
-${P}>.pa2>.pa2-kopf>.pa2-griff{display:inline-flex;align-items:center;gap:var(--sp-2);flex:none;width:auto}
-${P}>.pa2>.pa2-koerper:not(.pa2-auf),${P}>.pa2:has(>.pa2-auf)>.pa2-kopf>.pa2-griff,${P}>.pa2 .pa2-tiroir-kopf>b{display:none}
-${P}>.pa2>.pa2-auf>.pa2-tiroir-kopf{display:flex;justify-content:flex-end}
 ${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content:has(>${N}){display:flex;flex-direction:column}

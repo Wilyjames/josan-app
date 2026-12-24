@@ -15,7 +15,8 @@ import { lohnEinsaetzeAus, lohnMonatKonfig } from "../../lohnMonatQuelle.js";
 import { durchziehen } from "../../../../lib/inSchritten1223.js";
 import { EINZELN, gruppenVon, hm, stundenFaelle, summe, toleranzVon, ungeseheneGruppen } from "../faelle.js";
 import { gruppeAbrechnen, gruppeGesehen, SETZEN_TEXT } from "../setzen.js";
-import LohnStunden, { lohnStundenDarf, StundenGesehen } from "../../../zwillingNeu/ablaeufe/LohnStunden.jsx";
+import LohnStunden, { StundenGesehen } from "../../../zwillingNeu/ablaeufe/LohnStunden.jsx";
+import { lohnStundenDarf } from "../setzen.js";
 
 const LEUTE = ["Nora Erfunden", "Timo Erfunden", "Lena Erfunden"];
 const sd = normSd({ istToleranz: 15, mitarbeiter: LEUTE.map((name, i) => ({ id: `ma-${i}`, name, vertrag: "vollzeit" })), loehne: { "ma-0": { std: 20 }, "ma-1": { std: 20 }, "ma-2": { std: 20 } } });

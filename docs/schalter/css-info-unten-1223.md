@@ -9,7 +9,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 ## Ce que EIN change (dès 1024 ; la carte du Zwilling dès 768)
 | Écran | En haut | Descend sous le travail |
 |---|---|---|
-| Wochenplan | barre, Planungsassistent (une ligne, « Öffnen »), « Plan senden », filtre, tableau | Kosten, Frage an Josan, Planungsqualität, Matrix, Tausch, Reihenfolge, Optimierbar, Unterkunft, Plan / Ist, Zwilling |
+| Wochenplan | barre, Planungsassistent (ouvert, comme avant ; Chef, 24.12), « Plan senden », filtre, tableau | Kosten, Frage an Josan, Planungsqualität, Matrix, Tausch, Reihenfolge, Optimierbar, Unterkunft, Plan / Ist, Zwilling |
 | Rentabilität | recherche, tableau des Baustellen | notes du tableau (pas l'avis « nicht in der Datei », qui porte sur l'export), Alarme, Pilotage, Regeln, Zwilling |
 | Wirtschaft, Kosten & Erlöse, Baustellen-Postfach | l'écran | la carte du Zwilling |
 | Lohn (automatisch) | comme avant depuis le 24.12. : le Prüfassistent entier, puis le mois | rien |
