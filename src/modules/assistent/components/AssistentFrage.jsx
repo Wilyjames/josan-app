@@ -485,7 +485,7 @@ export default function AssistentFrage({
       //  recevait donc jamais de citation. Quand les manuels ont une section,
       //  elle est posée À CÔTÉ de l'ordre, qui ne change pas d'un mot
       //  (`kiFluss.js` tient la règle et son banc).
-      const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache, kontext));
+      const mitHandbuch = befehlEintrag(eintragB, kat ? null : handbuchNebenBefehl(befehl, q, e, sprache, kontext));
       if (!ersetzt) setErgebnis(null);   // revue 11.11 : la réponse tardive de l IA laisse la ligne de résultat d un geste fait entre-temps
       setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
       //  Audit 11.11 : une réponse de l'IA arrivée EN RETARD (`ersetzt`) ne vide pas ce que la personne tape déjà.
