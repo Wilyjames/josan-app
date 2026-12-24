@@ -29,6 +29,7 @@ describe("Recht 6 : die Verwaltung", () => {
   });
   it("der Verlauf einer Person : nur die Einträge, die sie nennen, im Bereich", () => {
     const q = schriftlich("Zeig mir den Verlauf von Max Muster gestern", { personen: ["Max Muster", "Beispiel Ben"] }, "verwaltung"); expect(q).toMatch(/^⇢dok-f3 /);
+    expect(schriftlich("Zeig mir den Verlauf von Max Muster in dieser Woche.", { personen: ["Max Muster", "Beispiel Ben"] }, "verwaltung")).toMatch(/^⇢dok-f3 .*Max Muster.* diese woche/);
     expect(schriftlich("Zeig mir den Verlauf von Max Muster gestern", { personen: ["Max Muster", "Beispiel Ben"] }, "fuhrpark")).not.toMatch(/dok-f3/);
     const a = fragenStellen(q, K("verwaltung"), mitVerlauf()).antwort, t = JSON.stringify(a);
     expect(a.kopf).toMatch(/1 Änderung in deinem Bereich zu Max Muster/); expect(t).toContain("Staplerschein"); expect(t).not.toMatch(/GEHEIM|Ersthelfer/);
