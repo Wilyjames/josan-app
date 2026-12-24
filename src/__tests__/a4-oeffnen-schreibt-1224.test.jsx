@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
+vi.mock("../data/backendFlag.js", async (orig) => { const echt = await orig(); return { ...echt, schalterAn: (k) => ["zwilling:ein_zustand_1213", "zwilling:alle_sinne_1213"].includes(k) || echt.schalterAn(k) }; });
 import { LUECKE_TEXT, wocheUngelesenMelden, wocheGelesen, wochenUngelesen } from "../lib/planUngelesen.js";
 import { leseFehlerMelden, leseFehlerFrei } from "../lib/leseFehler.js";
 import { NACH_LESUNG_MS } from "../lib/quellenGelesen1223.js";
