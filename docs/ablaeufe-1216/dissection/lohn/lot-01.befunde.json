@@ -1392,7 +1392,7 @@
    "id": "azk.obergrenze_untergrenze",
    "art": "gelesen_ohne_wirkung",
    "regler": "AZK Ober-/Untergrenze",
-   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:204",
+   "beleg": "src/modules/lohn/azkEinstellungenRegel.js:205",
    "anschluss_de": "Nur Merkmal am Saldo (azkMerkmale), keine Kappung und keine Glocke; anschließen als Signal azk_grenze_ueberschritten an die Lohnbuchhaltung."
   },
   {

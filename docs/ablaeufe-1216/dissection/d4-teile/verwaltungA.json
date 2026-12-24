@@ -62,21 +62,21 @@
    ]
   },
   "src/modules/verwaltung/anforderungGlocke.js": {
-   "lignes": 102,
+   "lignes": 109,
    "tranches": [
     [
      1,
-     56,
-     "anforderungErledigen : sous verwaltung:anforderung_erledigt_1121 (AUS), une pièce neuve ou redatée du type demandé retire la cloche dokument-angefordert:<maId>:<typId> via repo.zurueckziehenAlle (appelé repository.js:874 depuis dokumentSpeichern) ; ne lève jamais. Pas d'écriture propre ici : le retrait est fait par la porte des cloches."
+     63,
+     "anforderungErledigen : sous verwaltung:anforderung_erledigt_1121 (AUS), une pièce neuve ou redatée du type demandé retire la cloche dokument-angefordert:<maId>:<typId> via repo.zurueckziehenAlle (appelé repository.js:874 depuis dokumentSpeichern) ; ne lève jamais. Pas d'écriture propre ici : le retrait est fait par la porte des cloches. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     57,
-     103,
+     64,
+     110,
      "anforderungErledigen.unterlage : sous datencenter:unterlage_glocke_erledigt_1121 (AUS), retire les cloches unterlage-angefordert:md:<id> du Datencenter que la pièce règle (renouvellement de l'entrée, ou pièce neuve même MA/type) ; retrait en tâche de fond via zurueckziehenAlle l.100."
     ],
     [
-     57,
-     102,
+     111,
+     109,
      "anforderungErledigen.unterlage : sous datencenter:unterlage_glocke_erledigt_1121 (AUS), retire les cloches unterlage-angefordert:md:<id> du Datencenter que la pièce règle (renouvellement de l entrée, ou pièce neuve même MA/type) ; retrait en tâche de fond via zurueckziehenAlle l.100."
     ]
    ]
@@ -132,7 +132,7 @@
    ]
   },
   "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js": {
-   "lignes": 76,
+   "lignes": 72,
    "tranches": [
     [
      1,
@@ -146,8 +146,8 @@
     ],
     [
      55,
-     76,
-     "anfordernAusfuehren : appelle vw.dokumentAnfordern({mitarbeiterId,typId,dokumentId,akteur:'automatisch'}) l.63 une fois par (personne,type) et par session navigateur (Set gemacht) ; useDokumentAnfordernAuto (VerwaltungBereich.jsx:239) le déclenche dans un useEffect l.74 si la garde d'écriture est ouverte. Écriture réelle (repository dokumentAnfordern) absente du grep."
+     72,
+     "anfordernAusfuehren : appelle vw.dokumentAnfordern({mitarbeiterId,typId,dokumentId,akteur:'automatisch'}) l.63 une fois par (personne,type) et par session navigateur (Set gemacht) ; useDokumentAnfordernAuto (VerwaltungBereich.jsx:239) le déclenche dans un useEffect l.74 si la garde d'écriture est ouverte. Écriture réelle (repository dokumentAnfordern) absente du grep. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -387,12 +387,12 @@
    ]
   },
   "src/modules/verwaltung/components/SchulungOrtFeld.jsx": {
-   "lignes": 47,
+   "lignes": 59,
    "tranches": [
     [
      1,
-     47,
-     "Champ facultatif « Ort » d'une Schulung : setForm local, l'écriture se fait par schulungSpeichern dans VerwaltungBereich ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     59,
+     "Champ facultatif « Ort » d'une Schulung : setForm local, l'écriture se fait par schulungSpeichern dans VerwaltungBereich ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -712,7 +712,7 @@
     [
      81,
      126,
-     "Passe-plats d'écriture vers verwaltungRepository : dokumentTyp* (l.76-79, 93), dokument* (94-111), urlaubVorlage* (112-115), uebertragVerfall* (116-117), standardTypen/Dubletten (118-119), medizinischOeffnen (120), personalakteTrennen (121)."
+     "Passe-plats d'écriture vers verwaltungRepository : dokumentTyp* (l.76-79, 93), dokument* (94-111), urlaubVorlage* (112-115), uebertragVerfall* (116-117), standardTypen/Dubletten (118-119), medizinischOeffnen (120), personalakteTrennen (121). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      127,
@@ -1247,7 +1247,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:39",
      "quoi": "dokument-angefordert:<maId>:<typId> (id, die das Tor schreibt)",
      "devrait": false
     }
@@ -1258,8 +1258,8 @@
    "id": "verwaltung.dokumentAnfordernAuto",
    "titre_de": "Dokument automatisch anfordern (Autopilot verw ≥ 4)",
    "appels": [
-    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
-    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:60",
+    "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:239"
    ],
    "ecrit": [
@@ -1284,7 +1284,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+     "ou": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:60",
      "quoi": "dieselbe Glocke dokument-angefordert wie bei der menschlichen Geste",
      "devrait": false
     }
@@ -1610,7 +1610,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/anforderungGlocke.js:53",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:60",
      "quoi": "retrait de la réclamation dokument-angefordert (clé verwaltung:anforderung_erledigt_1121)",
      "devrait": false
     }
@@ -2488,7 +2488,7 @@
     {
      "art": "glocke",
      "typ": "dokument-angefordert",
-     "ou": "src/modules/verwaltung/anforderungGlocke.js:38",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:39",
      "soll": false
     },
     {
@@ -2573,7 +2573,7 @@
       "daten": "laeuftAbListe/nichtPlanbar (src/modules/verwaltung/logic.js:543, :461) et Vorschau dossiers (src/modules/verwaltung/components/VerwaltungBereich.jsx:233)",
       "schwelle": "palier franchi (warnStufe) ou motif de blocage avec typId, porteur connu, pas de demande identique déjà posée",
       "sichtbar": "cloche dokument-angefordert chez le MA, ligne de Verlauf « automatisch », bouton Anfordern reste visible",
-      "zurueck": "fehlt : aucune porte de retrait de la demande ; seule la pièce enregistrée la solde (src/modules/verwaltung/anforderungGlocke.js:50, clé AUS)"
+      "zurueck": "fehlt : aucune porte de retrait de la demande ; seule la pièce enregistrée la solde (src/modules/verwaltung/anforderungGlocke.js:57, clé AUS)"
      },
      "stufen": {
       "1": "signaler la pièce manquante/échue (radar)",
@@ -2586,7 +2586,7 @@
       "1": "src/modules/verwaltung/components/VerwaltungBereich.jsx:296",
       "2": "src/modules/verwaltung/components/VerwaltungBereich.jsx:353",
       "3": "src/modules/verwaltung/components/VerwaltungBereich.jsx:198",
-      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:74",
+      "4": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:70",
       "5": "Regler ohne Wirkung — nicht gelesen : apprentissage non disponible (STUFEN 5 « Noch nicht verfügbar », src/modules/zwillingRegler/etape7/stand.js:95)"
      },
      "teile": [
@@ -2922,7 +2922,7 @@
     {
      "art": "glocke",
      "typ": "retrait dokument-angefordert (clé)",
-     "ou": "src/modules/verwaltung/anforderungGlocke.js:53",
+     "ou": "src/modules/verwaltung/anforderungGlocke.js:60",
      "soll": false
     }
    ],
@@ -4614,7 +4614,7 @@
    "raison": "vw.dokumentAblaufMelden non vu par le grep"
   },
   {
-   "ort": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+   "ort": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:60",
    "raison": "anfordern() automatique non vu par le grep"
   }
  ],
