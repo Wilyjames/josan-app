@@ -24,8 +24,14 @@ export async function listeVorbereiten(profil, { teile = null, maxMs = LISTE_MAX
   try { await new Promise((ok) => { const sieh = () => { const s = B.stand(); if (!s.rechnet) ok(); }; uhr = setTimeout(ok, maxMs); ab = B.abonnieren(sieh); sieh(); }); } finally { clearTimeout(uhr); if (ab) ab(); B.halt(); }
   return true;
 }
+/** Die Stadt, nur für wen sie offen ist: zuerst der Katalog in Stücken (SRV2, teileVorab.js: höchstens einmal je Stunde, meist 4 KB), auch wenn schon eine Lesung liegt ; dann die Lesung selbst. */
+export async function stadtTeile(profil, { offen = async (p) => (await import("../../planspiel1215/host/fassungRecht1223.js")).fassungFuer(p, (await import("../../planspiel1215/host/schalter.js")).fassungAn), katalog = async () => (await import("../direkt/arbeiter/teileVorab.js")).teileVorab({ sb: (await import("../../../supabase.js")).supabase, konto: window.storage.kontoId() }), sparen = () => !!(globalThis.navigator && navigator.connection && navigator.connection.saveData) } = {}) {
+  if (!(await offen(profil))) return false;
+  if (!sparen()) await katalog();
+  return true;
+}
 async function stadt(profil) {
-  const { fassungFuer } = await import("../../planspiel1215/host/fassungRecht1223.js"), { fassungAn } = await import("../../planspiel1215/host/schalter.js"); if (!fassungFuer(profil, fassungAn)) return false;
+  if (!(await stadtTeile(profil))) return false;
   const { aufgehobenAm, stadtVorbereiten } = await import("./stadt.js"); return (await aufgehobenAm()) === null ? stadtVorbereiten({ profil }) : false;   // nicht gelesen: nicht geraten, beim nächsten Start
 }
 const ausDerApp = { an: vorbereitenAn, wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } }, profil: () => (verlaufAkteur() || {}).drole || null, darf: async (p) => (await import("../../planspiel1215/host/schalter.js")).PLANSPIEL_PROFILE.includes(p), liste: listeVorbereiten, stadt };
