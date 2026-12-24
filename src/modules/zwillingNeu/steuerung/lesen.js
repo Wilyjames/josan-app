@@ -56,11 +56,22 @@ export function ausListe(liste, jetzt) {
   };
 }
 
+const TAG_STAND = Object.freeze(["ausgefuehrt", "rueckgaengig", "fehler"]);
+const alleEcht = async () => { const [{ auftraegeGanz }, { AUFTRAG_PORTEN }] = await Promise.all([import("../../../lib/vernetzung/auftraegeGanz.js"), import("../../../lib/vernetzung/ausfuehren.js")]); return auftraegeGanz(AUFTRAG_PORTEN.lesen); };
+/** JUMEAU-2 24.12 (COORD, 22:06 : « Heute passiert (30) », alors que 39 étapes étaient faites) — le serveur compte tout mais ne rend que trente lignes. S'il en manque,
+ *  la liste entière est lue ; la ligne du serveur reste quand elle existe (elle porte le nom de la chose). Lecture tombée : les trente, et le nombre juste. */
+export async function heuteGanz(heute, { alle = alleEcht, jetzt = new Date() } = {}) {
+  if (!heute || !heute.zahl || !Array.isArray(heute.liste)) return heute;
+  const soll = TAG_STAND.reduce((n, k) => n + (Number(heute.zahl[k]) || 0), 0); if (heute.liste.filter((a) => a && TAG_STAND.includes(a.status)).length >= soll) return heute;
+  const { heuteVon } = await import("../../zwillingBericht/tag.js"), l = await Promise.resolve().then(alle).catch(() => null); if (!Array.isArray(l)) return heute;
+  const da = new Set(heute.liste.map((a) => a.id)), am = (a) => String(a.rueckgaengig_am || a.ausgefuehrt_am || "");
+  return { ...heute, liste: [...heute.liste, ...heuteVon(l, jetzt).filter((a) => !da.has(a.id)).sort((a, b) => am(b).localeCompare(am(a)))] };
+}
 /** @returns {Promise<object|{ fehler: true, code: string }>} */
-export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, zustaendig = zustaendigEcht, jetzt = () => new Date() } = {}) {
+export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, zustaendig = zustaendigEcht, alle = alleEcht, jetzt = () => new Date() } = {}) {
   let k; try { k = karte(); } catch { k = null; }
   const [r, wer] = await Promise.all([rpc(FUNKTION, { p_teile: [...TEILE] }), zustaendig()]);
-  if (obj(r) && r.form === 1 && r.teile) return { ...ausServer(flach(r), { karte: k, gen: gen() }), zustaendig: wer, netzHaelt: true };   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
+  if (obj(r) && r.form === 1 && r.teile) { const d = ausServer(flach(r), { karte: k, gen: gen() }); return { ...d, heute: await heuteGanz(d.heute, { alle, jetzt: jetzt() }), zustaendig: wer, netzHaelt: true }; }   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
   if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
   return { ...(await alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() })), zustaendig: wer };
 }

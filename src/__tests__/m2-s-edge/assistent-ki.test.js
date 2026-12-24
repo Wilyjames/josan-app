@@ -126,6 +126,12 @@ describe("ce qui reste vrai · porte, clés, réponse", () => {
     const A = "Eine Anweisung zum Probieren, lang genug, damit sie zählt.", sys = async (url) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", anweisung: A }); return w.rufe[0].body.messages[0].content; };
     expect(await sys("https://sbiwnyrmfroabvnbjslj.supabase.co")).toBe(A); expect(await sys("https://eine-andere-base.supabase.co")).toMatch(/Ohr von Wily/);
   });
+  it("la première réponse tarde : une deuxième demande part après 3 s, la première bonne réponse compte", async () => {
+    const src = quelle("assistent-ki"), bloc = src.slice(src.indexOf("export async function zweiter"), src.indexOf("// ---- /modell")), { transformWithOxc } = await import("vite");
+    const { zweiter } = new Function((await transformWithOxc(bloc, "z.ts", { lang: "ts" })).code.replace(/export /g, "") + "\nreturn { zweiter };")(), nie = new Promise(() => {}); let n = 0;
+    expect(await zweiter(() => { n += 1; return n === 1 ? nie : Promise.resolve("zwei"); }, 5, { aborted: false })).toBe("zwei"); expect(n).toBe(2);
+    n = 0; expect(await zweiter(() => { n += 1; return Promise.resolve("eins"); }, 50, { aborted: false })).toBe("eins"); expect(n).toBe(1);
+  });
   it("le banc des modèles : seulement sur la base de test, seulement un modèle de la liste", async () => {
     const llama = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
     expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", llama)).toBe(llama);

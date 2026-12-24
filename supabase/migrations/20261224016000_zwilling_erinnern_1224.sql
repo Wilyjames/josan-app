@@ -160,7 +160,7 @@ begin
   perform public.zwilling_erinnern_konto_1224();
   if coalesce(cardinality(p_dinge), 0) > 2000 then raise exception 'Höchstens 2000 Dinge' using errcode = '22023'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('ding', x.ding, 'am', x.am, 'von', coalesce(nullif(btrim(p.name), ''), 'Büro'), 'lauf', x.lauf, 'mal', x.mal) order by x.ding)
-    from (select distinct on (e.ding) e.ding, e.am, e.von, e.lauf, count(*) over (partition by e.ding) mal
+    from (select distinct on (e.ding) e.ding, e.am, e.von, e.lauf, dense_rank() over (partition by e.ding order by e.lauf) + dense_rank() over (partition by e.ding order by e.lauf desc) - 1 mal   -- des appuis, pas des personnes
             from public.zwilling_erinnert_1224 e where e.ursache = p_ursache and e.ding = any (p_dinge) and e.zurueck_am is null order by e.ding, e.am desc, e.id desc) x
     left join public.profiles p on p.id = x.von), '[]'::jsonb);
 end $f$;

@@ -1,7 +1,11 @@
 // Zeilen 10.1 und I.5 (C2-SPERRE, 23.12.2026) : Einweisung, Fahrt und Unterkunft werden vom Planspiel selbst gelesen, mit den Regeln der App. Alles erfunden.
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 import { messen, ergaenzt, NACHMESSEN } from '../hilfe/nachmessen.js'
 import { standBauen } from '../../../planspiel1215/host/plan1222/stunde/stand.js'
+
+// Le monde de ce banc est au 24.12.2026 : l'horloge aussi (sinon il tombe le lendemain à minuit). Les minuteries restent vraies.
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T11:00:00+01:00') }) })
+afterAll(() => { vi.useRealTimers() })
 const jetzt = new Date('2026-12-23T09:00:00Z')
 const tag = (pflicht, status = 'zu_tun') => ({ uhrzeit: '08:00 - 16:00', sid: 'T-3', z: { einweisung: { pflicht, status } } })
 const LEER = {}
@@ -9,6 +13,7 @@ const woche = (d) => ({ tag: '21.12-27.12.26', monday: '2026-12-21', blocks: [{ 
 const n = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v.length]))
 
 describe('nachmessen', () => {
+  beforeAll(() => { vi.useFakeTimers({ now: jetzt, toFake: ['Date'] }) }); afterAll(() => { vi.useRealTimers() })   // die Fahrgemeinschaft misst am heutigen Tag, nicht an `jetzt` : ohne feste Uhr rot ab dem 25.12.
   it('eine fällige Einweisung ist ein Fall mit Baustelle und Tag; eine erledigte ist eine echte Null', async () => {
     const a = await messen({ week: woche(tag(true)), jetzt }); expect(n(a)).toEqual({ einweisung_fehlt: 1 }); expect(a.einweisung_fehlt[0]).toMatchObject({ regel: 'einweisung_fehlt', baustelle: 'Testbau Nord', tag: '2026-12-24' })
     expect(n(await messen({ week: woche(tag(false)), jetzt }))).toEqual({ einweisung_fehlt: 0 })
