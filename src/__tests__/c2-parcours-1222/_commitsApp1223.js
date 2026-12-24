@@ -319,4 +319,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // réunion de h98-konto (23.12, 23:35)
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // réunion « Kann nicht » (23.12, 23:15)
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
+  "f49d7df5e6b289f060704be88cd281aed3be576c",   // ZWILLING-SMART-2 (24.12) : la Krankmeldung reçoit la ligne du Zwilling (clé zwilling:folgen_vor_geste_1224, éteinte) ; une condition, une valeur
 ]);
