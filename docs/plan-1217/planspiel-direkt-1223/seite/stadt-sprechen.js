@@ -30,6 +30,18 @@ const SPRICH = (() => {
   });
   /* „Zeig mir …“ im Assistenten der App gesagt: Die App öffnet die Stadt mit dem Ziel { fall, zeig: true }. josan.js (steht davor) wählt den Fall; hier leuchtet dazu die Kette dessen, was daran hängt. Ohne `zeig`: wie bisher. */
   addEventListener('ps-app', e => { const d = e.detail, z = d && d.art === 'josan-ziel' && d.ziel; if (!z || z.zeig !== true || typeof z.fall !== 'string') return; setTimeout(() => fall(z.fall), window.FERTIG ? 0 : 450); });
-  return { zeig, get letzt() { return LETZT; } };
+  /* „Das brennt“ steht an der Tafel, und die Person öffnet Wily: Er beginnt mit dem ersten Fall dieser Liste, nicht mit dem zuletzt gewählten (in Produktion gesehen, 24.12.: Wily sprach zuerst von wartenden Zusagen, die Tafel von einer Baustelle ohne Leute).
+     Derselbe Schnitt wie ueberblick.js#faelleT: der gewählte Bereich, die eigenen Fälle zuerst, dann UEBER.ordne. Seine Knöpfe („Zeig es mir“) meinen denselben Fall. Ist ein Fall offen, spricht er weiter von diesem. */
+  const erster = () => { const p = S.profil, l = faelle(), w = S.uebw && l.some(f => f.werc === S.uebw) ? l.filter(f => f.werc === S.uebw) : l, m = KLAR.leitung(p) ? [] : w.filter(f => f.werc === p), q = UEBER.ordne(m.length ? m : w)[0]; return q ? q.f : null; };
+  const act0 = act; act = (s, ...x) => { if (s === 'josan' && UEBER.offen()) { const f = erster(); if (f) { S.fall = f.id; S.t = f.j * DAU + .02; } } return act0(s, ...x); };
+  /* „Mach das“ im Fenster von Wily, getippt oder gesprochen: Hat seine Antwort einen Vorschlag („Ja, …“), geht dieser Auftrag in den Assistenten der App. Dort steht er im Feld, und die Karte „Ja“ fragt, bevor etwas geschrieben wird.
+     Dieselben Worte wie in der App (assistent/unterwegs.js#JA). „Nein“ schließt das Fenster. Ohne Vorschlag: wie bisher. */
+  const JA = /^(?:ja|jawohl|jep|ja bitte|ja gerne?|gerne?|ok|okay|(?:(?:ja|ok|okay) )?mach(?: das| es)?(?: bitte)?|genau|passt|ja ausführen|einverstanden)$/iu, NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|stopp)$/iu;
+  if (typeof JOSANHIER !== 'undefined') { const nimm0 = JOSANHIER.nimm; JOSANHIER.nimm = (text, ...x) => {
+    const st = JOSANHIER.stand, v = $('fenster').open && st && st.stand === 'da' && st.a && (st.a.fragen || [])[0], o = v && /^Ja\b/.test(v.text) ? v.frage : '', k = String(text || '').replace(/\s*,\s*/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '');
+    if (o && (JA.test(k) || k === o)) { JOSAN.app(o); return true; } if (o && NEIN.test(k)) { zuF(); return true; }
+    return nimm0(text, ...x);
+  }; }
+  return { zeig, erster, get letzt() { return LETZT; } };
 })();
 window.SPRICH = SPRICH;   /* für die Prüfung von außen */
