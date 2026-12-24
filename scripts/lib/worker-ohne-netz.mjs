@@ -18,12 +18,14 @@ export const LIEST = "modules/planspielFassung/direkt/arbeiter/motor.worker.js",
 const EINGANG = /motor\.worker\.js|arbeiter\/(huelle|zugang)\.js/;
 /** Gros fichiers que le moteur ne demande jamais (relevé du 23.12.) : à part, en un fichier, donc jamais chargés. Tout le reste tient en quelques morceaux, évalué module par module. */
 export const NIE = /node_modules\/(jspdf|html2canvas|exceljs|pdfjs-dist|canvg|jsqr|tesseract|dompurify)|planspiel\.gen\.js|registre\/spaet/;
+/** Ce qu'il faut pour demander avant que le moteur soit là (arbeiter/vorab.js et ses feuilles) : un petit morceau à lui. Banc : vorab-1224.test.js (tout ce que vorab.js importe est ici). */
+export const VORAB = /arbeiter\/(vorab|vorrat|vorratTor|vorratDatum|vorrat\.gen|buendel|gemeinsam|klient|leseRufe\.gen)\.js|direkt\/(kontext|lesesicht|rechte)\.js|src\/lib\/(schalterKarte|akteurKarte|rechteSpeicher|rechteModulKarte|refusVorab1218|leseAufrufe|geraetTeile1224)\.js|node_modules\/(@supabase|tslib|iceberg-js)\//;
 export const workerOhneNetz = () => {
   let liest = false;
   return {
     name: "josan-worker-ohne-netz", enforce: "pre",
     configResolved(c) { liest = rel(String((c.bundleChain || []).at(-1) || "")) === LIEST; },   // Vite : la chaîne des Workers, le nôtre à la fin
-    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [{ name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: "motor-teile", test: (id) => !EINGANG.test(id), maxSize: 4000000, priority: 1 }] } } : { ...o, codeSplitting: false }; },
+    outputOptions(o) { return liest ? { ...o, format: "es", strictExecutionOrder: true, codeSplitting: { groups: [{ name: "motor-fern", test: (id) => NIE.test(id) && !EINGANG.test(id), priority: 2 }, { name: "motor-vorab", test: (id) => VORAB.test(id) && !EINGANG.test(id), priority: 3 }, { name: "motor-teile", test: (id) => !EINGANG.test(id), maxSize: 4000000, priority: 1 }] } } : { ...o, codeSplitting: false }; },
     resolveId(id, von, opt) {
       if (!von) return null; if (liest && opt && opt.kind === "dynamic-import" && /\.jsx(\?|$)/.test(id) && /\.jsx(\?|$)/.test(von)) return path.join(SRC, SCHIRM);
       const aus = rel(von.split("?")[0]);
