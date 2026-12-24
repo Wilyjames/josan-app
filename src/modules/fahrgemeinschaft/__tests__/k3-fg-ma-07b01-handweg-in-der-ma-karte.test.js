@@ -125,7 +125,7 @@ describe("T44.9 FZ-09 — le Handweg dans la carte VIVANTE", () => {
   });
 
   it("EIN : la phrase « keiner » attend LES DEUX sources — c'est le défaut de 07-B-01", () => {
-    expect(code).toMatch(/handAn && !fgQ\.isLoading && !handQ\.isLoading && !fgMeine\.length && !fgHand\.length && <div className="mx-none">/);
+    expect(code).toMatch(/handAn && !fgQ\.isLoading && !handQ\.isLoading && !fgMeine\.length && !fgHand\.length && !fgLeseFehler\(\) && <div className="mx-none">/);
   });
 
   it("lecture seule : aucun bouton sur une Fahrt du Handweg, aucun nom d'autrui", () => {
