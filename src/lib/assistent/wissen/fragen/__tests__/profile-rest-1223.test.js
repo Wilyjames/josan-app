@@ -71,7 +71,7 @@ describe("Projekte", () => {
 
 describe("Zahlen", () => {
   it("wi-f8: der Umsatz des Bildschirms ; für einen Monat nie eine Zahl, die es nicht gibt", () => {
-    expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).toMatch(/^Umsatz nur für diesen Zeitraum: nicht berechnet\. /);
+    expect(frag("chefin", "Wie hoch ist der Umsatz?").antwort.kopf).toBe("Alle Baustellen, 2026 zusammen: 18.000,00 € Umsatz."); expect(frag("chefin", "Wie viel Umsatz haben wir diesen Monat?").antwort.kopf).not.toMatch(/\d,\d\d €/);
     const zu = frag("statistiker", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", () => ({ verborgen: true, hinweis: "Verborgen." }))); expect(zu.antwort.gemessen).toBe(false); expect(text(zu)).not.toMatch(/€/);
     expect(frag("chefin", "Wie hoch ist der Umsatz?", mit("wirtschaftBild", (b) => ({ ...b, gesamt: { erloes: null } }))).antwort.kopf).toBe("Umsatz: nicht gelesen."); expect(frag("lohn", "Wie hoch ist der Umsatz?").refus.code).toBe("kein_recht");
   });

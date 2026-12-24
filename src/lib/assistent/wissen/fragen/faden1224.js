@@ -135,7 +135,8 @@ const zeitGleich = (a, b) => (a && a.genannt ? `${a.genannt}|${a.tag || (a.spann
 function ganzerSatz(alt, c, G, z) {
   if (!alt || /^(?:und|aber)\b/iu.test(alt)) return null;
   const satz = eingesetzt(alt, c, z), r = erkennen(schriftlich(satz, z.woerter, z.drole || null), { ...z, ma: !z.drole }), neu = { person: c.person, baustelle: c.ort };
-  if (!r || r.id !== G.stand.id || r.offen || !FELDER.every((k) => (r[k] || null) === (neu[k] || G.stand[k] || null))) return null;
+  const vorher = (erkennen(schriftlich(alt, z.woerter, z.drole || null), { ...z, ma: !z.drole }) || {}).id;   // dieselbe Frage wie davor, so wie sie heute gelesen wird
+  if (!r || (r.id !== G.stand.id && r.id !== vorher) || r.offen || !FELDER.every((k) => (r[k] || null) === (neu[k] || G.stand[k] || null))) return null;
   const kern = (t) => [...new Set(cases(txt(t), z).rest)].sort().join(" "); if (kern(r.text) !== kern(G.stand.text)) return null;   // « steht leer », « als Sakra » : dit avant, dit encore
   return (c.zeit ? r.zeit.genannt : zeitGleich(r.zeit, G.stand.zeit)) ? satz : null;
 }
@@ -145,7 +146,7 @@ function weiter(c, kurz, G, z, gesagt = "") {
   if (tag) { kurz = kurz.replace(c.zeit, tag); c = { ...c, zeit: tag }; }
   if (c.person && !c.ort && !c.zeit) kurz = `und ${c.person}?`;   // le nom entier
   const glatt = (t) => flach(t).replace(/[^a-z0-9]+/g, " ").trim(), voll = G.stand && G.stand.id && !c.offen && !Object.keys(c.f || {}).some((k) => FELDER.slice(2).includes(k) && c.f[k]) ? ganzerSatz(G.satz, c, G, z) || ganzerSatz(G.stand.text && `⇢${G.stand.id} ${G.stand.text}`, c, G, z) : null;
-  if (voll) return { satz: voll };
+  if (voll) { const nackt = voll.replace(/^⇢\S+\s+/, ""); const neu = nackt !== voll ? (erkennen(schriftlich(nackt, z.woerter, z.drole || null), { ...z, ma: !z.drole }) || {}).id : "", wer = (i) => (i === "plan-f1" ? "frei-f1" : i); return { satz: neu && wer(neu) === wer(G.stand.id) ? nackt : voll }; }   // « Wer arbeitet » : zwei Leser, eine Antwort
   if (G.stand && G.stand.id) return !tag && glatt(gesagt) === glatt(kurz) ? null : { satz: kurz };
   return G.satz ? { satz: eingesetzt(G.satz, c, z) } : null;
 }

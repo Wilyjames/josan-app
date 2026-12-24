@@ -12,7 +12,7 @@ export const QUELLEN = {
     return {
       fahrzeuge: d.fahrzeuge, zuordnungen: L(d.zuordnungen), ereignisse: L(d.ereignisse), kfzKosten: L(d.kfzKosten), protokolle: L(d.protokolle), fahrzeugAnfragen: L(d.fahrzeugAnfragen),
       versicherungen: L(d.versicherungen).map((v) => ({ fahrzeugId: v && v.fahrzeugId, von: (v && v.von) || null, bis: (v && v.bis) || null, status: (v && v.status) || "" })),
-      fuehrerscheine: Object.fromEntries(Object.entries(d.fuehrerscheine || {}).map(([id, f]) => [id, { nummer: f && String(f.nummer || "").trim() ? "vorhanden" : "", gueltigBis: (f && f.gueltigBis) || null }])),
+      fuehrerscheine: Object.fromEntries(Object.entries(d.fuehrerscheine || {}).map(([id, f]) => [id, { nummer: f && String(f.nummer || "").trim() ? "vorhanden" : "", gueltigBis: (f && f.gueltigBis) || null, geprueftAm: (f && f.geprueftAm) || null }])),
     };
   },
 };

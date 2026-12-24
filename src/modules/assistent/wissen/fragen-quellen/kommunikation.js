@@ -29,5 +29,5 @@ export const QUELLEN = {
   },
   /** Les jours « kann nicht » que les personnes ont donnés elles-mêmes : la seconde source de l'écran « Abwesenheiten ». */
   async maVerfuegbar() { const v = await kv("state:verf", {}); return v && typeof v === "object" ? v : null; },
-  async bestStand() { const [conf, conf2] = await Promise.all([kv("state:conf", {}), kv("state:conf2", {})]); return conf && conf2 ? { conf, conf2 } : null; },
+  async bestStand() { const [conf, conf2, msgs] = await Promise.all([kv("state:conf", {}), kv("state:conf2", {}), kv("state:msgs", []).catch(() => null)]); return conf && conf2 ? { conf, conf2, absagen: Array.isArray(msgs) && !leseFehlerFuer("state:msgs") ? msgs.filter((m) => m && m.from === "ma" && /^(?:✋ ABSAGE · |🙋 KANN DOCH KOMMEN · )/u.test(String(m.text || ""))) : null } : null; },   // COORD2 24.12 : ein Ja, dem eine Absage folgte, ist ein Nein (geltendeAntworten), wie in Bestätigungen
 };

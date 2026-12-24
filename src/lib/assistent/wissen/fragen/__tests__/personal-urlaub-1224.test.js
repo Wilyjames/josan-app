@@ -14,7 +14,7 @@ const reich = (stand = {}) => {
 const U = (o) => ({ typ: "urlaub", createdAt: "2026-12-01T08:00:00Z", ...o });
 
 describe("Verwaltung", () => jede("verwaltung", [
-  ["Wie viel Urlaub hat Max Muster dieses Jahr schon genommen?", "pers-f5", "Max Muster hat 2026 schon 20 Tage Urlaub genommen."],
+  ["Wie viel Urlaub hat Max Muster dieses Jahr schon genommen?", "pers-f34", "Max Muster hat 2026 schon 20 Tage Urlaub genommen."],
   ["Wie viele Urlaubstage stehen Max Muster zu?", "pers-f5", "Max Muster hat 2026 Anspruch auf 24 Tage Urlaub."],
   ["Wie viele Urlaubstage hat Max Muster noch?", "pers-f5", "Max Muster hat noch 4 Tage Urlaub."],
   ["Wer hat noch Resturlaub?", "pers-f5", "1 Person hat noch Resturlaub, zusammen 4 Tage."],
@@ -31,8 +31,8 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Hat Max Muster im Januar Urlaub beantragt?", "pers-f6", "Max Muster: Kein Urlaubsantrag wartet"],
   ["Warum wurde der Urlaub von Max Muster abgelehnt?", "pers-f6", "Von Max Muster ist kein Urlaubsantrag abgelehnt."],
   ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "Kein Urlaubsantrag ist abgelehnt."],
-  ["Wie viele Krankheitstage hatte Max Muster dieses Jahr?", "koo-f7", "Wie oft eine Person krank war, sage ich nicht."],
-  ["Wie viele Krankheitstage hatten wir im November?", "pers-f19", "November 2026"],
+  ["Wie viele Krankheitstage hatte Max Muster dieses Jahr?", "pers-f32", "Max Muster, 2026: keine Krankmeldung."],
+  ["Wie viele Krankheitstage hatten wir im November?", "pers-f32", "November 2026"],
   ["Welche Verträge laufen aus?", "pers-f18", "In der Verwaltung liegt noch kein Arbeitsvertrag"],
   ["Bis wann läuft der Vertrag von Max Muster?", "pers-f18", "Von Max Muster liegt kein Arbeitsvertrag in der Verwaltung"],
   ["Verlängere den Vertrag von Max Muster", "pers-f18", "Von Max Muster liegt kein Arbeitsvertrag in der Verwaltung"],
@@ -61,7 +61,7 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Welche Personalakte ist unvollständig?", "pers-f15", "Bei 3 Personen von 3 fehlen Pflichtangaben in der Akte."],
   ["Hat Beispiel Ben einen Vertrag?", "pers-f15", "Beispiel Ben: Vollzeit."],
   ["Welche Post ist neu?", "ln-f3", "1 Scan ist noch keiner Baustelle"],
-  ["Wie viele Tage Urlaub wurden dieses Jahr genommen?", "pers-f5", "2 Personen haben 2026 zusammen 44 Tage Urlaub genommen."],
+  ["Wie viele Tage Urlaub wurden dieses Jahr genommen?", "pers-f34", "2 Personen haben 2026 zusammen 44 Tage Urlaub genommen."],
 ]));
 describe("Geschäftsführung", () => jede("chefin", [["Welche Dokumente wurden abgelehnt?", "pers-f1", "Kein Dokument ist bei der Prüfung als ungültig markiert."], ["Welche Verträge laufen aus?", "pers-f18", "In der Verwaltung liegt noch kein Arbeitsvertrag"]]));
 describe("Statistiker", () => jede("statistiker", [["Wie viele Tage Urlaub wurden genommen?", "pers-f5", "kein_recht"]]));
@@ -77,7 +77,7 @@ describe("mit mehr Angaben", () => {
     const l = f("Welche Verträge laufen aus?", "lohn"); expect(l).toContain("siehst du mit deinem Profil nicht"); expect(l).not.toContain("31.01.2027");
   });
   it("selbst eingetragene Nachweise zählen mit ; was die Verwaltung schon führt, steht einmal da ; Gesundheit nie", () => {
-    const t = text(frag("verwaltung", "Welche Nachweise laufen bald ab?")); expect(t).toContain("Anna Musterfrau: Kettensägen-Schein, bis 28.12.2026"); expect(t.match(/Max Muster/g)).toHaveLength(1); expect(t).not.toMatch(/GEHEIM|Bahnarzt/);
+    const t = text(frag("verwaltung", "Welche Nachweise laufen bald ab?")); expect(t).toContain("Anna Musterfrau: Kettensägen-Schein, gültig bis 28.12.2026"); expect(t.match(/Max Muster/g)).toHaveLength(1); expect(t).not.toMatch(/GEHEIM|Bahnarzt/);
     expect(text(frag("verwaltung", "Wer hat keinen Kettensägen-Schein?"))).not.toContain("Anna Musterfrau");
   });
   it("Personalnummer, Stunden im Vertrag, Jubiläum", () => {
@@ -105,7 +105,7 @@ describe("mit mehr Angaben", () => {
 });
 
 it("niemand sieht mehr als sein Menü : das Urlaubskonto nur mit « Urlaub », die Personalnummer nur mit « Stammdaten »", () => {
-  for (const p of BUERO_PROFILE) for (const [t, q, sicht] of [["Wie viel Urlaub hat Max Muster schon genommen?", "pers-f5", "urlaubverw"], ["Wer hat keinen Resturlaub mehr?", "pers-f5", "urlaubverw"], ["Welche Personalnummer hat Max Muster?", "pers-f15", "stamm"], ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "antr"]]) {
+  for (const p of BUERO_PROFILE) for (const [t, q, sicht] of [["Wie viel Resturlaub hat Max Muster noch?", "pers-f5", "urlaubverw"], ["Wer hat keinen Resturlaub mehr?", "pers-f5", "urlaubverw"], ["Welche Personalnummer hat Max Muster?", "pers-f15", "stamm"], ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "antr"]]) {
     const e = frag(p, t, reich()); expect(id(e), `${p} ${t}`).toBe(q); expect(darfFrage(q, { drole: p })).toBe(ansichtenVon(p).includes(sicht)); expect(!!e.refus, `${p} ${t}`).toBe(!ansichtenVon(p).includes(sicht)); if (e.refus) expect(e.refus.text).not.toMatch(/4711|20 Tage/);
   }
 });

@@ -135,8 +135,13 @@ export const FAHRT = {
     },
   },
   "fg-f9": {   // Plätze wie im Fuhrpark gerechnet (SITZE_STANDARD), der Fahrer zählt dazu
-    titel: "Passen alle in ein Auto", quelle: "Wochenplan (eingeplante Personen je Baustelle)", ansicht: "fahrgemeinschaft", braucht: ["plan"],
+    titel: "Passen alle in ein Auto", quelle: "Wochenplan (eingeplante Personen je Baustelle)", ansicht: "fahrgemeinschaft", braucht: ["plan"], gern: ["fuhrpark"], gernNur: { fuhrpark: ["chefin", "master", "fuhrpark"] },
     leser(x) {
+      const W = x.f.zeit.genannt === "woche" ? zeitraum(x.f) : null; if (W) {   // « in KW 1 » : je Tag die nötigen Fahrzeuge, der engste Tag zählt
+        const T = []; for (let d = W.von; d <= W.bis; d = plusTage(d, 1)) { const m = new Map(); for (const e of planEintraegeAm(x.weeks, d) || []) if (!niemandVorOrt(e.status) && istOrt(x, e.baustelle)) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(txt(e.maId) || txt(e.name)); } if (m.size) T.push({ d, n: [...m.values()].reduce((s, p) => s + Math.ceil(p.size / (SITZE_STANDARD.auto + 1)), 0), orte: m.size }); }
+        if (!T.length) return satz(`${W.wort}: Es ist niemand eingeplant.`, [], { ziel: FG }); const viel = Math.max(...T.map((e) => e.n)), da = x.q.fuhrpark ? liste(x.q.fuhrpark.fahrzeuge).filter(lebt).length : 0;
+        return satz(`${W.wort}: An einem Tag braucht ihr höchstens ${zahlWort(viel, "Auto", "Autos")}.${da ? ` Eingetragen sind ${zahlWort(da, "Fahrzeug", "Fahrzeuge")}.` : ""}`, T.map((e) => ({ text: `${tagWort(e.d)}: ${zahlWort(e.n, "Auto", "Autos")} für ${zahlWort(e.orte, "Baustelle", "Baustellen")}`, ziel: FG })), { ziel: FG, grenze: `Gerechnet mit ${SITZE_STANDARD.auto + 1} Plätzen im Auto, der Fahrer zählt mit.` });
+      }
       const t = tagDer(x), je = new Map(), auto = SITZE_STANDARD.auto + 1, bus = SITZE_STANDARD.bus + 1; for (const e of planEintraegeAm(x.weeks, t) || []) if (!niemandVorOrt(e.status) && istOrt(x, e.baustelle)) { const k = txt(e.baustelle) || "ohne Baustelle"; if (!je.has(k)) je.set(k, new Set()); je.get(k).add(txt(e.maId) || txt(e.name)); }
       const r = [...je].map(([k, s]) => ({ k, n: s.size })).sort((a, b) => b.n - a.n || a.k.localeCompare(b.k)); if (!r.length) return satz(`${tagWort(t)}: Es ist niemand eingeplant.`, [], { ziel: FG });
       const wie = (n) => (n <= auto ? "passt in ein Auto" : n <= bus ? "braucht einen Bus oder zwei Autos" : `braucht mindestens ${Math.ceil(n / bus)} Busse`), gross = r.filter((e) => e.n > auto);

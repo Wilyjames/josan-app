@@ -89,7 +89,7 @@ export const WIRTSCHAFT = {
     leser(x) {
       const zu = verborgen(x); if (zu) return zu;
       const { alle, meine } = karten(x);
-      if (!wasGefragt(x)) return margeListe(x, alle);
+      if (!wasGefragt(x)) { const a = margeListe(x, alle), z = x.f.zeit; return ["tag", "woche", "monat"].includes(z.genannt) && !/\bbis\b/i.test(txt(x.f.roh)) ? { ...a, kopf: `Für ${zeitraum(x.f).wort} allein rechne ich die Marge nicht. Alles bis jetzt: ${a.kopf}` } : a; }
       if (!meine.length) return satz(`Zu ${wasGefragt(x)} gibt es noch keine Kosten und keinen Erlös.`, [], { ziel: RENTAB });
       const grenze = [jahreWort(x), ...(meine.length === 1 ? luecken(meine[0]) : [])].filter(Boolean).slice(0, 3).join(" ");
       if (meine.length > 1) return satz(`${wasGefragt(x)} hat ${meine.length} Baustellen.`, meine.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze });

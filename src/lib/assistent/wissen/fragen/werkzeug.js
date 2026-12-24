@@ -51,6 +51,8 @@ export const inZeit = (iso, z) => { const t = txt(iso).slice(0, 10); return !!t 
 export const beruehrt = (von, bis, z) => { const a = txt(von).slice(0, 10), b = txt(bis || von).slice(0, 10); return !!a && a <= z.bis && b >= z.von; };
 
 /** Les semaines du plan touchées par la période, et celles qui manquent au chargement. */
+/** Der Montag einer Woche als Tag : in der App ist er ein Datum, kein Text (« Mindestens 58 Schichten, 1 Woche fehlt » bei ganzer Woche, 24.12.). */
+export const montagVon = (w) => isoDay(dayDate(w.monday, 0));
 export function wochenIn(x, z) {
   return x.weeks.filter((w) => w && w.monday && isoDay(dayDate(w.monday, 0)) <= z.bis && isoDay(dayDate(w.monday, 6)) >= z.von);
 }
