@@ -8,10 +8,13 @@
 //    ein Schritt       lohnschritt:<id aus SCHRITTE>
 //    eine Klärung      klaerung:<id>
 //    eine Person       lohnperson:<maId>
+//    eine Schicht ohne Ende   schicht:<Montag>:<Kasten>-<Tag> (Ursache « stunden », Feierabend fehlt)
 //    andere Stunden    kompass:lohn_ist_abweichung:<id der Meldung> ; …:alle = die eine Zeile, die alle nennt ; gruppe:lohn_ist_abweichung|<JJJJ-MM> = ein Monat
 // ============================================================
-export const LOHN_LOESEN_TUER = Object.freeze({ SCHRITT: "lohnNaechsterSchritt", IST: "lohnIstAnfordern", FRAGEN: "lohnKlaerungFragen", GEKLAERT: "lohnKlaerungGeklaert", FREI: "lohnFertigeFreigeben", STUNDEN: "lohnStundenEntscheiden", NACHFRAGEN: "lohnStundenNachfragen" });
+export const LOHN_LOESEN_TUER = Object.freeze({ SCHRITT: "lohnNaechsterSchritt", SCHICHT: "stundenIstAnfordern", IST: "lohnIstAnfordern", FRAGEN: "lohnKlaerungFragen", GEKLAERT: "lohnKlaerungGeklaert", FREI: "lohnFertigeFreigeben", STUNDEN: "lohnStundenEntscheiden", NACHFRAGEN: "lohnStundenNachfragen" });
 
+/** « schicht:2026-12-07:0-1 » (ohne Montag : die laufende Woche) → { montag, block, tag } ; sonst null. */
+export function schichtDing(id) { const m = /^schicht:(?:([^:]+):)?(\d+)-([0-6])$/u.exec(txt(id && typeof id === "object" ? id.id : id)); return m ? { montag: m[1] || "", block: Number(m[2]), tag: Number(m[3]) } : null; }
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim();
 const n1 = (n, ein, viele) => (n === 1 ? ein : viele(n));
 const kennung = (d) => txt(d && typeof d === "object" ? d.id : d), ids = (dinge) => L(dinge).map(kennung).filter(Boolean);
@@ -46,7 +49,13 @@ export const LOESUNGEN = Object.freeze([
   { ...LOHN, id: "lohn-klaerung-geklaert", haupt: false, einzeln: true, nurEinzeln: true, porte: LOHN_LOESEN_TUER.GEKLAERT, passt: (d) => art(d) === "klaerung", eingabe: { art: "text", wort: "Entscheidung" },
     knopf: () => "Geklärt, für den Lohn freigeben", wirkung: () => "Schreibt deine Entscheidung zur Klärung. Sie hält den Monat danach nicht mehr auf.",
     args: (dinge, { eingabe = "" } = {}) => ({ dinge: ids(dinge).slice(0, 1), entscheidung: txt(eingabe) }) },
+  { ...LOHN, id: "lohn-stunden-ist", haupt: false, einzeln: true, porte: LOHN_LOESEN_TUER.STUNDEN, passt: (d) => art(d) === "monat",
+    knopf: () => "Abweichende Ist-Stunden übernehmen", wirkung: () => "Der Lohn rechnet bei jeder Schicht, die vom Plan abweicht, mit der gemeldeten Zeit. Was einzeln zu entscheiden ist, bleibt offen und sagt warum.",
+    args: (dinge) => ({ dinge: ids(dinge), wahl: "ist" }) },
   // --- mehr oder weniger Stunden als geplant
+  { ...STUNDEN, id: "stunden-anfordern", recht: ["lohn", "plan"], haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.SCHICHT, passt: (d) => !!schichtDing(d),
+    knopf: (n) => n1(n, "Ist-Zeiten anfordern", (z) => `Ist-Zeiten für ${z} Schichten anfordern`), wirkung: () => "Jede Person dieser Schichten ohne Ist-Zeit bekommt eine Anfrage mit ihren eigenen Schichten. Antwort bis morgen, 18:00 Uhr.",
+    args: (dinge) => ({ dinge: ids(dinge) }) },
   { ...STUNDEN, id: "stunden-ist", haupt: true, einzeln: true, porte: LOHN_LOESEN_TUER.STUNDEN,
     knopf: schichten("Ist-Stunden übernehmen", (z) => `Bei ${z} Schichten die Ist-Stunden übernehmen`, "Überall die Ist-Stunden übernehmen"), wirkung: () => "Der Lohn rechnet mit den gemeldeten Zeiten. Wo der Lohn sie nicht einfach übernehmen kann, bleibt die Schicht offen und sagt warum.",
     args: (dinge) => ({ dinge: ids(dinge), wahl: "ist" }) },

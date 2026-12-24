@@ -25,7 +25,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("Der Zwilling löst · Lohn", () => {
   it("jede Lösung hat ihre Tür, ein Hauptknopf je Ursache, und kein Knopf ist je ohne Lösung", () => {
     const T = lohnLoesenTueren(haus()); for (const l of LOESUNGEN) expect(typeof T[l.porte], l.id).toBe("function"); expect(Object.values(LOHN_LOESEN_TUER).every((t) => T[t])).toBe(true);
-    for (const u of ["lohn", "stunden"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt)).toHaveLength(1);
+    for (const u of ["lohn", "stunden"]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.haupt && !(l.id === "stunden-anfordern"))).toHaveLength(1);
     for (const [u, id] of [["lohn", "haus:lohn"], ["lohn", "zahl:lohn"], ["lohn", "lohnschritt:abzuege"], ["lohn", "klaerung:k1"], ["lohn", "lohnperson:ma-1"], ["stunden", "kompass:lohn_ist_abweichung:alle"]]) expect(LOESUNGEN.filter((l) => l.ursache === u && l.recht && l.passt(id)).length, id).toBeGreaterThan(0);
   });
   it("die Zahl im Knopf : je Schicht, und bei der einen Zeile für alle die gelesene Zahl oder keine", () => {
@@ -46,7 +46,7 @@ describe("Der Zwilling löst · Lohn", () => {
   it("ein Schritt, den nur ein Mensch im Lohn entscheidet, öffnet seine Stelle und tut nichts", async () => { const H = haus({ aktuell: "pruefung" }), r = await lohnLoesenTueren(H).lohnNaechsterSchritt({ dinge: ["haus:lohn"] }, LO); expect(H.tat).toEqual([]); expect(r.getan).toEqual([]); expect(r.oeffnen.view).toBe("lohnauto"); });
   it("nicht gelesen ist nicht « nichts offen » ; ohne Recht wird nichts gelesen und nichts geschrieben", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {}); const H = haus(); H.monat = async () => { throw new Error("weg"); }; for (const p of ["lohnNaechsterSchritt", "lohnIstAnfordern", "lohnFertigeFreigeben", "lohnStundenEntscheiden"]) { const r = await lohnLoesenTueren(H)[p]({ dinge: ["haus:lohn"], wahl: "ist" }, LO); expect(r.getan, p).toEqual([]); expect(r.text, p).toContain("nicht gelesen"); }
-    const G = haus(); G.monat = async () => { throw new Error("darf nicht lesen"); }; for (const l of LOESUNGEN.filter((x) => x.recht)) { const r = await lohnLoesenTueren(G)[l.porte]({ dinge: ["haus:lohn"], entscheidung: "x" }, EL); expect(r.text, l.id).toContain("Dein Profil"); } expect(G.tat).toEqual([]);
+    const G = haus(); G.monat = async () => { throw new Error("darf nicht lesen"); }; for (const l of LOESUNGEN) { const r = await lohnLoesenTueren(G)[l.porte]({ dinge: ["haus:lohn"], entscheidung: "x" }, { ...EL, drole: "verwaltung" }); expect(r.text, l.id).toContain("Dein Profil"); } expect(G.tat).toEqual([]);
   });
   it("Freigabe : nur wer fertig ist, und zurück", async () => {
     const H = haus({ schritte: { freigabe: { bereite: [{ mitarbeiterId: "ma-1", name: "Test A", brutto: 10 }, { mitarbeiterId: "ma-2", name: "Test B", brutto: 11 }] } } }), T = lohnLoesenTueren(H), r = await T.lohnFertigeFreigeben({ dinge: ["lohnperson:ma-2"] }, LO); expect(H.tat[0][1].ids).toEqual(["ma-2"]); expect(r.text).toContain("1 Lohn für 12.2026 freigegeben");

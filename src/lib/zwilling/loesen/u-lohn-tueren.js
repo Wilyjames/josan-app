@@ -5,7 +5,7 @@
 //  Gelesen wird frisch, mit der Rechnung des Bildschirms Lohn-Monat (kette1223). Nichts Gelesenes ist « nichts offen » : dann wird nichts geändert.
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus } from "../../dates.js"; import { darfLohnKette } from "../../lohnRecht1223.js";
-import { LOHN_LOESEN_TUER as T, lohnDing } from "./u-lohn.js";
+import { LOHN_LOESEN_TUER as T, lohnDing, schichtDing } from "./u-lohn.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim();
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler", viele = (n, ein, mehr) => `${n} ${n === 1 ? ein : mehr}`, uhr = () => new Date().toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
@@ -19,6 +19,13 @@ const monatWort = (m) => `${txt(m).slice(5, 7)}.${txt(m).slice(0, 4)}`;
 export const LOHN_HAUS = Object.freeze({
   jetzt: () => Date.now(),
   async monat(drole) { const [{ lohnKetteLesen }, { lohnKette }] = await Promise.all([import("../../../modules/lohn/kette1223/lesen.js"), import("../../../modules/lohn/kette1223/kette.js")]), jetztMs = Date.now(), heute = berlinTag(new Date(jetztMs)), D = await lohnKetteLesen({ profil: drole, heute, jetztMs }); return D.darf === false ? null : { D, kette: lohnKette(D, { monat: D.monat, heute, profil: drole }) }; },
+  /** Beendete Schichten ohne Ist-Zeit, wie Wily sie anfordert (planenSmart/planung/luecken.js) ; `gilt(woche, einsatz)` wählt die Schichten. null : nicht gelesen. */
+  async istLuecken(gilt) {
+    const [{ sGetStand }, P, { weekEinsaetze }, D, { istLuecken }, { befundKarte }, { maByName }] = await Promise.all([import("../../storage.js"), import("../../../data/repositories/planung.js"), import("../../woche.js"), import("../../dates.js"), import("../../../modules/planenSmart/planung/luecken.js"), import("../../../modules/zeitbefund/leser.js"), import("../../lohn.js")]);
+    const lies = async (k, sonst) => { const r = await sGetStand(k, null); if (r.gefallen) throw new Error("Die Ist-Zeiten sind gerade nicht gelesen. Es wurde nichts geändert."); return r.wert ?? sonst; }, [ist, antraege, anwesen, durchfuehrung, sd, tags] = await Promise.all([lies("state:ist", {}), lies("state:antraege", []), lies("state:anwesen", {}), lies("state:durchfuehrung", {}), lies("app:stammdaten", { mitarbeiter: [] }), P.planungRepository.listWeeks()]);
+    const weeks = await P.wochenLesen(L(tags), { basis: false }); if (!weeks || weeks.some((w) => !w)) return null;
+    return istLuecken({ einsaetze: weeks.flatMap((w) => weekEinsaetze(w).map((e) => ({ ...e, date: D.dayDate(w.monday, e.tag) })).filter((e) => gilt({ tag: w.tag, montag: D.isoDay(D.dayDate(w.monday, 0)) }, e))), ist, befund: befundKarte({ ist, antraege, anwesen, durchfuehrung }), maIdVon: (n) => { const m = maByName(sd, n); return m ? m.id : null; }, jetztMs: Date.now() }).personen;
+  },
   async ohneKonto(maIds) { const { supabase } = await import("../../../supabase.js"), { DEMO } = await import("../../storage.js"); if (DEMO) return null; const { data, error } = await supabase.rpc("team_anforderung_ohne_konto", { p_an: maIds.slice(0, 200).map((x) => `ma:${x}`) }); return !error && Array.isArray(data) ? data.map((x) => txt(x).replace(/^ma:/u, "")) : null; },
   async anforderungen() { return (await import("../../../modules/anforderungen/anforderungen.js")).anforderungenRepository; },
   async klaerung() { return (await import("../../../modules/lohn/klaerung.js")).lohnKlaerungRepository; },
@@ -57,6 +64,15 @@ async function istAnfordern({ dinge }, wer, H, M0 = null) {
   if (!darf(wer)) return nichts(dinge, KEIN_RECHT); const M = M0 || await lesen(H, wer), fehlt = M && M.D.offen && M.D.offen.istFehlt; if (!Array.isArray(fehlt)) return nichts(dinge, UNGELESEN);
   const l = nurDiese(dinge, fehlt); return l.length ? gefragt(dinge, await anfragen(H, "ist", l), "der Ist-Zeit") : { getan: L(dinge), nicht: [], text: "Zu jeder beendeten Schicht ist die Ist-Zeit da.", zurueck: null };
 }
+
+/** Für genau diese Schichten : wer keine Ist-Zeit hat, wird gefragt. */
+async function schichtIst({ dinge }, wer, H) {
+  if (!["lohn", "plan"].some((b) => { try { return darfSchreiben(b, wer.drole, wer.schreibRechte || undefined); } catch { return false; } })) return nichts(dinge, KEIN_RECHT);
+  const p = L(dinge).map((id) => [id, schichtDing(id)]), heute = berlinTag(new Date(H.jetzt())), diese = montagVon(heute), trifft = (x, w, e) => x && x.block === Number(e.block) && x.tag === Number(e.tag) && (x.montag ? [w.montag, w.tag].includes(x.montag) : w.montag === diese);
+  const l = await H.istLuecken((w, e) => p.some(([, x]) => trifft(x, w, e))); if (!Array.isArray(l)) return nichts(dinge, "Die Ist-Zeiten sind gerade nicht gelesen. Es wurde nichts geändert.");
+  return l.length ? gefragt(dinge, await anfragen(H, "ist", l.flatMap((x) => x.schichten.map((s) => ({ maId: x.maId, name: x.name, ...s })))), "der Ist-Zeit") : { getan: L(dinge), nicht: [], text: "Hier fehlt keine Ist-Zeit einer beendeten Schicht.", zurueck: null };
+}
+const montagVon = (iso) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 // ---------- der nächste Schritt ----------
 const BEI = { abwesenheit: ["verwaltung", "die Verwaltung"], stunden: ["einsatzleiter", "die Einsatzleitung"] };
@@ -131,7 +147,7 @@ async function aufgabeZurueck({ id, dinge }, wer, H) {
 async function stundenVon(dinge, wer, H) {
   const M = await lesen(H, wer), l = M && typeof M.D.stunden === "function" ? await M.D.stunden() : null; if (!Array.isArray(l)) throw new Error(UNGELESEN);
   const { entscheidungId, objektSchluessel } = await import("../../entscheidungen.js"), fall = (f) => entscheidungId("lohn_ist_abweichung", objektSchluessel({ id: `ist_abweichung_${f.id}`, sid: f.sid || "", baustelle: f.baustelle, tag: f.tag })).toLowerCase().replace(/^lohn_ist_abweichung:/u, "");   // derselbe Schlüssel wie in der Schlange : eine Schicht, auch mit zwei Personen, ist ein Fall
-  const aus = new Map(); for (const id of L(dinge)) { const k = lohnDing(id).schluessel.toLowerCase(), m = /^monat:(.+)$/u.exec(k); for (const f of ["alle", "gesamt"].includes(k) ? l : l.filter((x) => (m ? x.monat === m[1] : fall(x) === k))) if (!aus.has(f.id)) aus.set(f.id, [id, f]); }
+  const aus = new Map(); for (const id of L(dinge)) { const k = lohnDing(id).schluessel.toLowerCase(), m = /^monat:(.+)$/u.exec(k); for (const f of (lohnDing(id).art === "monat" || ["alle", "gesamt"].includes(k)) ? l : l.filter((x) => (m ? x.monat === m[1] : fall(x) === k))) if (!aus.has(f.id)) aus.set(f.id, [id, f]); }
   const da = new Set([...aus.values()].map(([id]) => id)); return { l: [...aus.values()], weg: L(dinge).filter((id) => !da.has(id)).map((id) => [id, "Diese Abweichung ist schon entschieden."]) };
 }
 const TEXT = { ist: "Gemeldete Ist-Zeit übernommen (im Zwilling entschieden)", plan: "Geplante Stunden übernommen (im Zwilling entschieden)" };
@@ -140,7 +156,7 @@ async function stundenEntscheiden({ dinge, wahl }, wer, H) {
   for (const [id, f] of l) {
     if (f.zu === null) nicht.push([id, "Ob der Monat abgeschlossen ist, ist nicht gelesen."]); else if (f.zu) nicht.push([id, "Der Monat ist abgeschlossen. Das geht nur als Nachtrag der Geschäftsführung."]);
     else if (plan) { const m = f.vorschlag == null ? null : f.vorschlag - f.diff; if (m > 0) gut.push([id, { ...f, minuten: m }]); else nicht.push([id, "Die geplanten Stunden sind nicht gelesen."]); }
-    else if (f.einzeln) nicht.push([id, f.einzeln]); else gut.push([id, f]);
+    else if (f.einzeln && !(l.length === 1 && f.minuten > 0)) nicht.push([id, f.einzeln]); else gut.push([id, f]);   // genau eine gezeigte Schicht : das ist die Einzelentscheidung ; unter 8 Stunden verlangt die Tür selbst den Grund
   }
   if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Hier ist nichts mehr zu entscheiden.", zurueck: null };
   const posten = [], r = await H.abrechnen({ faelle: gut.map(([, f]) => f), kategorie: plan ? "sonstiges" : "schicht_vor_ort_geaendert", text: TEXT[plan ? "plan" : "ist"], geschrieben: (f, e) => { if (e && e.id) posten.push([f.id, e.id]); } }); if (r.fehler) return nichts(dinge, r.fehler);
@@ -158,7 +174,7 @@ async function stundenNachfragen({ dinge }, wer, H) {
   const r = gefragt([...new Set(l.map(([id]) => id))], await anfragen(H, "abweichung", l.map(([, f]) => ({ maId: f.person.maId, name: f.person.name, datum: f.tag, baustelle: f.baustelle }))), "ihren Zeiten"); return { ...r, nicht: [...r.nicht, ...weg] };
 }
 
-const alle = { [T.SCHRITT]: schritt, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen };
+const alle = { [T.SCHRITT]: schritt, [T.SCHICHT]: schichtIst, [T.IST]: (a, w, H) => istAnfordern(a, w, H), lohnAnfragenZurueck: anfragenZurueck, [T.FREI]: freigeben, lohnFreigabenZurueck: freigabenZurueck, [T.FRAGEN]: klaerungFragen, [T.GEKLAERT]: geklaert, lohnGeklaertZurueck: geklaertZurueck, lohnAufgabeZurueck: aufgabeZurueck, [T.STUNDEN]: stundenEntscheiden, lohnStundenZurueck: stundenZurueck, [T.NACHFRAGEN]: stundenNachfragen };
 /** Die Türen, je Name eine ; `H` nur für die Bänke. */
 export const lohnLoesenTueren = (H = LOHN_HAUS) => Object.fromEntries(Object.entries(alle).map(([k, f]) => [k, async (args, wer) => { try { return await f(args || {}, wer || {}, H); } catch (e) { return nichts((args || {}).dinge, wort(e)); } }]));
 export const TUEREN = lohnLoesenTueren();
