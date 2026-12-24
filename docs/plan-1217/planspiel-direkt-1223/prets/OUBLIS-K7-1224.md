@@ -1,0 +1,86 @@
+# Tri des oublis, K7, 24.12. (liste OUBLIS-1224.md, 76 lots)
+
+Lu contre zug25-stand-1620 puis zug28-stand-1708. « CONTENU » et « REMPLACÉ » viennent de la lecture du code et des notes, sans essai.
+
+Branche des lots à poser : `c4/k7-oublis-1224` @ c174196632c (base zug28-stand-1708 ; 3 lots, aucun code d'app, aucune migration ; l'essai touché est vert, lancé hors de la liste PGlite).
+
+- 9823b3047bf · file · CONTENU
+- 81e6daaf4a0 · c4/alarm-wahr-personen-1224 · DÉJÀ AU TRAIN 27/28 (tête 67dd62a79f2)
+- 8ee584e7568 · c4/ruhe-telefon-1224 · REMPLACÉ : contenu dans c4/seite-ruhe-1224 (2ae4eea3f7c), à traiter avec elle
+- 0a910d012b5 · c4/josan-fragen-1224 · DÉJÀ AU TRAIN 27/28 (tête f56714e3e24)
+- 0c048acf365 · c4/ma3-netz-mitte-1224 · PAS FINI : « WIP », aucune livraison déclarée ; MA-3 doit dire « fini » (tête d1c5574e29e, un conflit sur fichenIndex.json)
+- 98746be6bda · c4/z3-netz-antwortet-nicht-buero-1224 · CONTENU
+- 6713cb899c2 · c4/krank-monat-zu-1224 · CONTENU : mois fermé dans zug25 ; le reste arrive avec alarm-wahr
+- 0dea673aa29 · c4/fonctions-1-bester-plan-senden-1224 · DÉJÀ AU TRAIN 27/28 (ae320c9dcde)
+- a083637cf09 · c4/cloches-reglees-1224 · DÉJÀ AU TRAIN 27/28 (4a23bf4dd9c)
+- 6db7dbb7e84 · c4/z1-serveur-plan-1224 · CONTENU
+- 5bda66fbe35 · c4/josan-lohn-ordres-1224 · CONTENU
+- b48bafd96c4 · c4/ma-josan-unfall-1224 · CONTENU
+- e958401b71e · c4/ma-ruhe-mein-1224 · REMPLACÉ par c4/ma-ruhe-mein-b-1224 et par la ville (c4/seite-app-zug20-1224)
+- 0a144b638fa · c4/alertes-choses-1224 · CONTENU
+- 61eb4cf83fa · c4/jumeau1-ruhe-1224 · REMPLACÉ : contenu dans c4/seite-ruhe-1224
+- c9a24c8ff12 · c4/seite-ruhe-1224 · PAS FINI : page calme à bâtir depuis 2ae4eea3f7c puis à inscrire (LOTS-VILLE)
+- f7a89a1c585 · c4/ruhe-app-1224 · REMPLACÉ par la ville c4/stadt-stand-fix-1224 (ca9555ed36f) ; le commit f7a89a1c585 (ZUSATZ.ruhe) n'y est pas : LOTS-VILLE doit dire
+- 0b78fa7098a · c4/k7-s1-securite-1224 · À POSER : dans c4/k7-oublis-1224 (bancs seuls)
+- ef314edc8e5 · c4/ma-ruhe-schluessel-1224 · REMPLACÉ par 4ae10ed50b4 (même clé, dans zug25)
+- 530c362e66f · c4/z1-worte-1224 · REMPLACÉ par f122cdf4b2f
+- ff55bfa83f3 · c4/gardes-reste-1224 · CONTENU
+- 67349279a46 · c4/lohn-rueckgabe-zeichen-1224 · CONTENU
+- 506e683255f · c4/buero-listen-ganz-1224 · REMPLACÉ par eba394dc2bf et b20366f7d70
+- 21f295d5154 · c4/k7-panne-1224 · À POSER : dans c4/k7-oublis-1224 (banc seul)
+- 462d1d3f5ae · c4/panne-gespeichert-1224 · REMPLACÉ par 2c1f32a1cde et 811be327bb2
+- e8c52ece94e · file · CONTENU
+- ad9bb4ce833 · c4/paie-lot3-1224 · CONTENU
+- 3848fdbca5c · c4/paie-leitstand-lot2-1224 · CONTENU
+- 76c8901e6cc · c4/fonctions-2-telefon-offen-1224 · CONTENU (FILE-LOTS : ne pas poser, déjà en production)
+- b5b135a01bf · c4/telefon-listen-offen-1224 · CONTENU
+- ff7b273f9fa · c4/fonctions-2-stamm-1224 · CONTENU (déjà en production)
+- d8f1d351a1a · c4/h98-josan-tag-1224 · CONTENU
+- a50d3eeb1c0 · c4/stufe-rueck-steuerung-1224 · ATTEND LE CHEF : change un droit (« Rückgängig ») ; « Laisse les droits tels que c'est »
+- 4ce353dee39 · c4/lohn-ablage-monat-h176-1224 · REMPLACÉ par bf5c96ab8d1
+- fec07b705c3 · c4/ma-lohn-wege-1224 · REMPLACÉ par c4/ma-lohn-wege-b-1224
+- ea4d7edd5c6 · c4/suche-panne-1224 · CONTENU
+- 26f0db0922e · c4/s1-panne-suche-1224 · CONTENU
+- ac841f1b5c2 · c4/z5-probe-1224 · CONTENU (réunion d'essai)
+- 187186bb64e · c4/jumeau2-vorlieben-server-1224 · REMPLACÉ : retiré par son auteur ; fonctions déjà dans 20261220700500
+- 2da0253ddf4 · c4/s2-panne-1224 · PAS FINI : « WIP S2 », 15 sources sur 29 ; S2 : ne pas la poser
+- 0b1b125242b · c4/ma-recette-1223 · PAS FINI : épreuves seulement, aucun code d'app
+- b4806b14fc5 · c4/blatt-fuss-1224 · REMPLACÉ par e0b95d7121d
+- 0e4eeba537c · c4/direkt-abnahme3-1223 · PAS FINI : outils d'essai seulement
+- 43cfedead4b · c4/z2-rouges-wip-1224 · CONTENU
+- 65017ad0aad · c4/app-recette-1223 · PAS FINI : outils et relevés seulement
+- 1589e9bfa6f · c4/lohn-ablage-monat-1224 · REMPLACÉ par bf5c96ab8d1
+- 9311812ce8e · c4/z3-wip-essai-1224 · CONTENU (réunion d'essai)
+- 9f1c317b3da · c4/zug-07-1224 · CONTENU (ne pas poser zug-07)
+- 189bc16bd22 · c4/fuhrpark-platz-offen-1224 · ÉCARTÉ EXPRÈS (Z3) : ne sert que si ressourcen:platz_1223 est rallumée
+- 05436c62443 · c4/ein-block-spaeter-1224 · REMPLACÉ : le bloc unique a été refait, il ne reçoit plus « Später » ; les trois conflits confirment
+- 0090f6153ba · c4/s2-postfach-filter-1224 · CONTENU
+- 488ada20abf · c4/zurueck-telefon-h108-1224 · REMPLACÉ par 7403836952b
+- 24c65c94d01 · c4/j5-serverpanne-1224 · CONTENU
+- e2158bba1a0 · c4/h104-gesundheit-vertretung-1224 · ATTEND LE CHEF : droits (20261224003200) ; « les droits restent comme ils sont »
+- 91dc750c0a2 · c4/z0-schritte-zurueck-1224 · RETIRÉ (COORD4) : le Chef a demandé que « Deine Schritte nach Profil » parte
+- 033e6029b6a · c4/seite-eins-1224 · REMPLACÉ par la ville c4/stadt-stand-fix-1224
+- cc93cfc98b0 · c4/lage-alles-sichtbar-1224 · CONTENU
+- f3540e01d61 · c4/ecran-planungsassistent-1224 · CONTENU
+- 9a21ccce77d · c4/h98-ln-vorbereitet-1224 · CONTENU (363d8920df5, puis amélioré)
+- f0e275c6208 · c4/paie-textes-1224 · CONTENU (9d3347d18ff)
+- 09ae299856b · c4/h98-dispo-tag-1224 · CONTENU
+- 2ae079d0f8c · c4/h98-zahl-fertig-1224 · CONTENU
+- bd22cfb0bdf · c4/material-echtzeit-1224 · CONTENU
+- f5ece4c620c · c4/material-plan-telefon-1224 · REMPLACÉ : retiré par 85b7a206b38 (tableau avec en-tête)
+- be50ae2c882 · c4/zurueck-telefon-alle-1224 · REMPLACÉ par 7403836952b et ee341c9ac83
+- 836a27bec7e · c4/h98-nachtrag-stufe-bank-1224 · À POSER : dans c4/k7-oublis-1224 (7 lignes d'essai, vert)
+- 6aee033cf92 · c4/k11-css-mitte-1224 · CONTENU (83d08122181)
+- 7a2b3c005ba · c4/zurueck-postfach-filter-1224 · CONTENU (989cac77b1b)
+- e3a244494f6 · c4/lot-ja-recht-1224 · ATTEND LE CHEF : migration 20261224001700, droits (SRV2)
+- 109bd6646e1 · c4/namensgleiche-1224 · CONTENU
+- 0435e57e58a · c4/h98-erste-oeffnung-app-1224 · REMPLACÉ par c4/z1-ville-vorab-1224 (11b1b22df78), voir sous la liste
+- 192dc9a1199 · c4/josan-neu-verwaltung-1224 · CONTENU (3cbf5028f3e)
+- 020280a3279 · c4/h98-schnell-3-1224 · CONTENU (migrations 001100 à 001600 déjà dedans)
+- 6dd19e09d4d · c4/h98-listen-telefon-1224 · CONTENU
+- 76b6f2d80bf · c4/josan-neu-fahrgemeinschaft-1224 · CONTENU
+- 576d29c5e80 · c4/coord4-hot-sicherung-1224 · PAS FINI : brouillon de COORD4, à ne pas poser
+
+**Hors liste, à faire par leurs fenêtres**
+- `c4/z1-ville-vorab-1224` @ 11b1b22df78 (Z1) : pas dans le train ; deux conflits avec le découpage « START-DIFFERENZ » (`worker-ohne-netz.mjs`, `vorbereiten/anstoss.js`) : deux découpages du moteur à réunir, à mesurer au téléphone. À Z1.
+- La ville (`c4/stadt-stand-fix-1224` @ ca9555ed36f) : pas dans le train ; « à elle seule dans son train » (FILE-LOTS), à rebâtir avec la page calme.
