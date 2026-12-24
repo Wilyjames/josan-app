@@ -35,7 +35,7 @@ export const MA_APP = Object.freeze([
 // 23.12 (soir) : la même porte sert aussi la liste d'Ersatz (7f3f3c9b313, 398300ef667 : handelnErsatz.js, antwort.js trois fois) et la liste
 // « Was brennt? » montrée tout de suite (fe19296cc4b : liegt.js deux fois). Tous sont dans zwillingAntwort, que Josan n'appelle qu'après un oui de zwillingFragt.
 export const NUR_BUERO = Object.freeze({
-  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 2], ["import('../../assistent/handelnErsatz.js')", 1]],
+  "src/modules/planspielFassung/josan/kopf.js": [["import('./antwort.js')", 3], ["import('./lesung.js')", 1], ["import('./rechenwerk.js')", 1], ["import('./liegt.js')", 3], ["import('../../assistent/handelnErsatz.js')", 1]],
 });
 const ohneBuero = (rel, t) => (NUR_BUERO[rel] || []).reduce((x, [i]) => x.replaceAll(i, "null"), t);
 const leserMa = { ...leser, lire: (rel) => { const t = leser.lire(rel); return t == null ? t : ohneBuero(rel, t); } };
@@ -86,6 +86,7 @@ describe("C2-SICHT-MA-TETE · inventaire des écrans V2 de l'app Mitarbeiter", (
     expect(fragen.map((q) => !!zwillingFragt(q, { drole: "chefin" }))).toEqual(fragen.map(() => true));   // contre-épreuve : la porte s'ouvre au bureau
     for (const drole of ["mitarbeiter", "", null, undefined]) {
       expect(fragen.map((q) => zwillingFragt(q, { drole }))).toEqual(fragen.map(() => null));
+      expect(zwillingFragt("Welche Rechnungen sind überfällig?", { drole })).toBe(null);   // 24.12 : le troisième chargement (« thema ») passe par la même porte du bureau
       expect(zwillingOeffnen({ ziel: { haus: "wochenplan" } }, { drole }).ok).toBe(false);
       expect(zwillingWaermen({ drole })).toBe(undefined);
     }

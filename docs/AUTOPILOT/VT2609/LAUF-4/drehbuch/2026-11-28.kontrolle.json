@@ -25024,7 +25024,8 @@
      "zeile": "src/modules/smart/dossierRepository.js:137",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "rejouée sur la même file, la porte relit les dossiers, ne trouve plus rien à constater (geaendert faux) et rend la liste : aucune écriture, aucune ligne de Verlauf",
+     "quelle": "src/modules/smart/dossierRepository.js:131"
     },
     {
      "porte": "dossierRepository.abgleichen",
