@@ -843,7 +843,8 @@ export const CSS_BUERO_APP = Object.freeze([
   Object.freeze(["rfasst.\")}</Empty>}</SecZu>;})()}", "rfasst.\")}</Empty>}</Sec>;})()}"]),
   Object.freeze(["Zu n=\"04\" t=\"AUTO · KRAFTSTOFF\" falte={false}", " n=\"04\" t=\"AUTO · KRAFTSTOFF\""]),
   Object.freeze(["      </div>);})()}</SecZu>);\n}", "      </div>);})()}</Sec>);\n}"]),
-  Object.freeze(["Zu key={st} falte={[\"genehmigt\",\"abgelehnt\",\"storniert\"].includes(st)", " key={st"]),
+  Object.freeze(["Zu key={st} falte={false} n={st===", " key={st} n={st==="]),   // 24.12 : Anträge au téléphone, les sections de nouveau ouvertes, comme le 22.12.
+  Object.freeze([" wocheFertig={props.wocheFertig} qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss", " qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss"]),   // 24.12 (cac90e83c63) : la Projektierung attend la réponse du serveur
   Object.freeze(["      </SecZu>);})}{auVorschau&&<Date", "      </Sec>);})}{auVorschau&&<Date"]),
   Object.freeze(["Zu key={bi} anker=\"mat.baustelle\" falte={b.mat.length?false:\"0\"}", " key={bi} anker=\"mat.baustelle\""]),
   Object.freeze(["      </SecZu>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}", "      </Sec>);})}\n    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}"]),
@@ -913,6 +914,8 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
 // CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
 // [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
 export const CSS_STYLES = Object.freeze([
+  // « Meine Anträge » à la tablette (38cef096a40, 24.12) : le texte n'est plus écrasé à côté du bouton
+  Object.freeze([".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item{flex-wrap:wrap}.antr-item>.grow{flex:1 1 200px;min-width:min(100%,9rem)}", ".antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}"]),
   // C2-UEBUNG O7 (9a447e04349, 24.12) : la case du coin reste au-dessus des noms qui défilent
   [".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}.table-scroll .tbl thead th:first-child{z-index:3}", ".table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}"],
   // QM (49817e2dcfc) : la liste de choix d'une Abweichung n'a plus deux cadres ; `.jw` seul, le champ d'avant ne bouge pas
