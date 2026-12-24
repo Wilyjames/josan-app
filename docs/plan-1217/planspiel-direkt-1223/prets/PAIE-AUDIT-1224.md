@@ -137,12 +137,12 @@ Le premier chiffre est la partie : 1 heures, 2 absences et congés, 3 clôture, 
 | A6-10 | Zeiterfassung : motif sous 8 heures pas demandé | jours avec une Schicht refusée | 6cbbf414bcf | oui | — |
 | A6-11 | Krank et Schicht le même jour : les deux payés (160 € par jour à 20 €/h) | chaque cas ; Z4 y a trouvé deux défauts, corrigés | 308c2b829d3 | **non**, dans la file | `lohn:krank_tag_antwort_1224` éteinte |
 | A6-12 | « Alle … in einem abgeschlossenen Monat » faux | texte | 308c2b829d3 | **non**, dans la file | — |
-| MA2-1 | La cloche « Lohn freigegeben » perdue après une panne | la personne ; avis | branche de MA-2, pas encore sur le serveur | **non** | — |
-| MA2-2 | Homonymes : la fiche de paie de l'un comptait pour l'autre | homonymes | MA-2 | **non** | — |
-| MA2-3 | « 640,00 € → 640,00 € » quand seul le Brutto change | texte | MA-2 | **non** | — |
-| MA2-4 | « Zuletzt gelesen » à l'heure de l'appareil | texte | MA-2 | **non** | — |
-| MA2-5 | Retenue Kraftstoff d'un mois passé absente de la chaîne | personnes avec retenue ouverte | MA-2 | **non** | — |
-| MA2-6 à 12 | Sept endroits où le nom décidait à la place de la maId (échange, reprise, Prüfassistent, 7e semaine de Krank, Personal, contrats) | homonymes ; Vorschuss compté deux fois | MA-2 | **non** | — |
+| MA2-1 | La cloche « Lohn freigegeben » perdue après une panne | la personne ; avis | 01479186572 | **non** | — |
+| MA2-2 | Homonymes : la fiche de paie de l'un comptait pour l'autre | homonymes | 01479186572 | **non** | — |
+| MA2-3 | « 640,00 € → 640,00 € » quand seul le Brutto change | texte | 01479186572 | **non** | — |
+| MA2-4 | « Zuletzt gelesen » à l'heure de l'appareil | texte | 01479186572 | **non** | — |
+| MA2-5 | Retenue Kraftstoff d'un mois passé absente de la chaîne | personnes avec retenue ouverte | 01479186572 | **non** | — |
+| MA2-6 à 12 | Sept endroits où le nom décidait à la place de la maId (échange, reprise, Prüfassistent, 7e semaine de Krank, Personal, contrats) | homonymes ; Vorschuss compté deux fois | MA-2, branche c4/namensgleiche-1224 pas visible sur le serveur | **non** | — |
 | AB2-1 | Congé au prorata : le mot de la clé n'était pas compris (24 au lieu de 6 jours) | entrées et sorties en cours d'année | 989a5d140cd ; la clé dit maintenant « ein » | oui | `verwaltung:ad4_urlaub_anteilig` = ein |
 | AB2-2 à 4 | Josan : nom perdu, nom inconnu, « dein » oublié | réponses fausses, aucune fuite | 49c43e3909c, d'après son titre ; pas rejoué ici | oui | `josan:zwilling_eins_1223` |
 | S1-1 | Josan : « rien ne bloque » alors que des Stundensätze manquent | texte | 656055295ae | oui | la même |
