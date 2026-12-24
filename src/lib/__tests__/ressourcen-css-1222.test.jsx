@@ -74,12 +74,26 @@ describe("③ la feuille", () => {
 });
 
 describe("④ montage : la bande de la Zentrale", () => {
-  it("ZentraleBand.jsx : lignes complétées, aucune ajoutée ni retirée (contre la prod h86)", () => {
-    const num = execFileSync("git", ["diff", "--numstat", "a638160e5ba", "--", "src/modules/gemeinsam/ZentraleBand.jsx"], { cwd: WURZEL, encoding: "utf8" }).trim();
-    if (!num) return;   // déjà en prod
-    const [plus, moins] = num.split(/\s+/).map(Number);
-    expect(plus).toBe(moins);
-    expect(plus).toBeLessThanOrEqual(2);
+  // Le module « Mein digitaler Zwilling » (nav:zwilling_modul_1224, production du 24.12., COORD2) a complété la même
+  // bande après nous. Ses lignes sont nommées mot pour mot : toute autre ligne nouvelle reste refusée.
+  const ZWILLING_MODUL_1224 = [
+    "const KURZ = Object.freeze({ kraftstoff: \"KS\", fuhrpark: \"FP\", unterkunft: \"UK\", fahrgemeinschaft: \"FG\", planung: \"DI\", protokoll: \"PA\", material: \"MA\", lohn: \"LG\", statistik: \"CO\", koordination: \"KO\", kommunikation: \"KM\", qualitaet: \"QM\", projekt: \"PJ\", assistenz: \"AS\", leistungsnachweise: \"LN\", system: \"VS\", personal: \"PE\", zwilling: \"DZ\" });",
+    "export default function ZentraleBand({ view, nav, go, konto = null, mb = undefined, teil = null }) { hfTexteMelden(konto ? undefined : view);   // hotfix 14.12 : clé hotfix:texte_1214 (AUS : rien)",
+    "  if (mb === undefined && !konto && ZWILLING_VUEN.includes(view) && zwillingModulAn()) return <ZentraleBandZwilling view={view} nav={nav} go={go} />;",
+    "  const z0 = konto ? kontoBand(konto) : (zentraleBand(view, nav) || (mb && mb.zentrale) || null); const z = z0 && teil ? { ...z0, glieder: modulGlieder(z0.glieder, teil, go, durch) } : z0 && mb ? { ...z0, glieder: [...bandGlieder(mb), ...(z0.glieder || []).filter((g) => g.view !== view)] } : z0;   // n°1055 : sous AN, les Bereiche annoncés par l'écran deviennent les pastilles (modèle Personal)",
+    "          <button key={g.schluessel || g.view} type=\"button\" className={\"zentrale-glied\" + (g.an ? \" an\" : \"\")} aria-current={g.an ? \"page\" : undefined} ref={g.an ? zeigeAktiv : undefined} title={g.unter ? tt(g.unter) : undefined}",
+    "            data-anker={`zentrale.${z.id}.${g.schluessel || g.view}`} onClick={(ev) => { if (konto) { zumAbschnitt(ev.currentTarget, g.titel); return; } if (g.waehle) { g.waehle(); return; } if (!g.an && typeof go === \"function\") go(g.view); }}>",
+  ];
+  const EINGEFUEGT_1224 = 1;   // une seule est ajoutée (l'aiguillage vers ZentraleBandZwilling), les autres complètent
+  it("ZentraleBand.jsx : le montage complète deux lignes, n'en ajoute ni n'en retire (contre la prod h86)", () => {
+    const zeilen = execFileSync("git", ["diff", "-U0", "a638160e5ba", "--", "src/modules/gemeinsam/ZentraleBand.jsx"], { cwd: WURZEL, encoding: "utf8" }).split("\n");
+    const plus = zeilen.filter((l) => l.startsWith("+") && !l.startsWith("+++")).map((l) => l.slice(1));
+    const moins = zeilen.filter((l) => l.startsWith("-") && !l.startsWith("---"));
+    if (!plus.length && !moins.length) return;   // déjà en prod
+    const montage = plus.filter((l) => l.includes("ressourcenStil"));
+    expect(montage.length).toBeLessThanOrEqual(2);
+    expect(plus.filter((l) => !montage.includes(l))).toEqual(ZWILLING_MODUL_1224);
+    expect(plus.length - EINGEFUEGT_1224).toBe(moins.length);
   });
   for (const p of PAKETE) {
     it(`${p.view} : AUS sans <style>, AN avec une seule`, () => {
