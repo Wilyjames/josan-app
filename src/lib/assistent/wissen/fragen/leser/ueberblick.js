@@ -39,7 +39,7 @@ export const UEBERBLICK = {
       const frage = (id, L, was) => { const a = L[id].leser(y); if (a.gemessen === false) { nicht.push(was); return []; } return liste(a.zeilen); };
       const n = offen.reduce((s, p) => s + p.offen.reduce((k, o) => k + o.anzahl, 0), 0); if (n) T.push([zahlWort(n, "Posten ohne Person", "Posten ohne Person"), offen.map((p) => ({ text: `${tagWort(p.iso)}, ${p.baustelle || "ohne Baustelle"}: ${p.offen.map((o) => `${o.anzahl} × ${funktionsLabel(o.code)}`).join(", ")} ohne Person`, ziel: PLAN }))]);
       const luecken = frage("plan-f7", PLANUNG, "Angaben"); if (luecken.length) T.push([zahlWort(luecken.length, "Schicht mit fehlenden Angaben", "Schichten mit fehlenden Angaben"), luecken]);
-      const zusage = frage("plan-f4", PLANUNG, "Zusagen"); if (zusage.length) T.push([zahlWort(zusage.length, "Schicht ohne Zusage", "Schichten ohne Zusage"), zusage]);
+      const zusage = frage("plan-f4", PLANUNG, "Zusagen"); if (zusage.length) T.push([zahlWort(zusage.length, "Schicht ohne Zusage", "Schichten ohne Zusage"), zusage.map((k) => ({ ...k, text: /\(abgelehnt\)$/.test(k.text) ? k.text : `${k.text}, noch keine Zusage` }))]);
       const ruhe = frage("plan-f5", PLANUNG, "Ruhezeit"); if (ruhe.length) T.push([`${ruhe.length}-mal zu wenig Ruhezeit`, ruhe]);
       if (Array.isArray(x.q.antraege)) {
         const weg = weggeher(x, z), l = S.filter((e) => istWeg(weg, { id: e.maId, name: e.name }, e.iso)); if (l.length) T.push([zahlWort(l.length, "Schicht mit einer abwesenden Person", "Schichten mit einer abwesenden Person"), l.map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${txt(e.baustelle)}, an diesem Tag nicht da`, ziel: PLAN }))]);
