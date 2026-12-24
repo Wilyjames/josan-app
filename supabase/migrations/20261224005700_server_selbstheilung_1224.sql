@@ -62,6 +62,17 @@ create table if not exists public.server_heilung_fall (
 );
 create unique index if not exists server_heilung_fall_offen_eins on public.server_heilung_fall (name) where zustand <> 'zu';
 create index if not exists server_heilung_fall_zu_am on public.server_heilung_fall (zu_am) where zustand = 'zu';
+do $kl$   -- la classe des trois tables, dans la migration qui les crée
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('server_heilung_puls', 'betrieb', 'Z0 (24.12.) : Uhr des Wächters der Server-Aufgaben; bildet sich beim nächsten Durchlauf neu.', null, 0),
+      ('server_heilung_stand', 'betrieb', 'Z0 (24.12.) : letzter Lauf je Server-Aufgabe; bildet sich beim nächsten Durchlauf neu.', null, 0),
+      ('server_heilung_fall', 'betrieb', 'Z0 (24.12.) : ausgefallene und nachgeholte Server-Aufgaben der letzten 30 Tage.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
 alter table public.server_heilung_puls enable row level security;
 alter table public.server_heilung_stand enable row level security;
 alter table public.server_heilung_fall enable row level security;

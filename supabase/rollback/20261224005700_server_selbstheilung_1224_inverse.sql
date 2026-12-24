@@ -19,3 +19,9 @@ drop table if exists public.server_heilung_fall;
 drop table if exists public.server_heilung_stand;
 drop table if exists public.server_heilung_puls;
 drop function if exists public.server_heilung_an();
+do $kl$   -- une sauvegarde de nuit cite peut-être déjà la ligne : elle reste alors, sans effet
+begin
+  if to_regclass('public.tabellen_klassen') is not null then delete from public.tabellen_klassen where tabelle in ('server_heilung_puls', 'server_heilung_stand', 'server_heilung_fall'); end if;
+exception when foreign_key_violation then raise notice 'tabellen_klassen : eine Sicherung nennt die Zeile noch, sie bleibt';
+end
+$kl$;
