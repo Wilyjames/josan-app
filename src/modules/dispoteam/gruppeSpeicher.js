@@ -24,6 +24,9 @@ export function gruppeMelderSetzen(f) { melder = typeof f === "function" ? f : n
 /** Nach meinem Senden : die anderen laden neu (best-effort). */
 export function gruppeAnkuendigen() { try { if (melder) Promise.resolve(melder()).catch(() => {}); } catch { /* best-effort */ } }
 
+/** 24.12.2026 (Zwilling löst) : wer der Tab in der Gruppe ist, so wie DispoTeamKopf es gesetzt hat ; { ich: null } davor. */
+export const gruppeKontext = () => ({ ich: (kontext && kontext.ich) || null, dispoProfiles: (kontext && kontext.dispoProfiles) || {} });
+
 /** Neu laden (zusammengelegt : läuft eine Lesung, folgt GENAU eine weitere). */
 export async function gruppeLaden(ich = kontext && kontext.ich, dispoProfiles = kontext && kontext.dispoProfiles) {
   if (!ich || !ich.email) return null;

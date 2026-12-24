@@ -982,7 +982,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   const fuelWochen = useMemo(() => fuelWochenImZeitraum(geld, periode, anker), [geld, periode, anker]);
   // R3.4 S4 : « Sonstige 17,50 € » sans origine — un clic sur la cellule
   // déplie les positions qui la remplissent (`zeile.herkunft`, moteur).
-  const [herkunftAuf, setHerkunftAuf] = useState(null); const za = useZahlAuf({ hoert: true }), zt = { za, drole: ctx.drole, goto, spalten: 13, q: { res, geld, weeks: ctx.data && ctx.data.weeks, alleKosten: ctx.st && ctx.st.alleKosten, periode, anker, lohnUnbekannt, jePerson: siehtLohnJePerson(ctx.drole), agregatTs: ausAgregat ? agregatTs || anker : null } };   // W4 → hatRecht('sonder.verdienst_je_person')
+  const [herkunftAuf, setHerkunftAuf] = useState(null); const zq = { res, geld, weeks: ctx.data && ctx.data.weeks, alleKosten: ctx.st && ctx.st.alleKosten, periode, anker, lohnUnbekannt, jePerson: siehtLohnJePerson(ctx.drole), agregatTs: ausAgregat ? agregatTs || anker : null }, za = useZahlAuf({ hoert: true, welt: { drole: ctx.drole, periode, anker, q: zq }, setze: (p, a) => { setPeriode(p); if (a) setAnker(a); } }), zt = { za, drole: ctx.drole, goto, spalten: 13, q: zq };   // W4 → hatRecht('sonder.verdienst_je_person')
   const herkunftKnopf = (r, sp) => <SpalteOderLuecke von={r} spalte={sp}>{knopfZu(r, sp)}</SpalteOderLuecke>, knopfZu = (r, sp) => {
     const wert = eur(r[sp] || 0); if (za.an) return <Zahl za={za} k={r.baustelle} s={sp} leer={!r[sp]}>{wert}</Zahl>;
     if (!(r.herkunft || []).some((h) => h.spalte === sp)) return wert;

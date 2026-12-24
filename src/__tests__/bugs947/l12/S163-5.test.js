@@ -101,7 +101,7 @@ describe("S163-5 · la serie PDF puise a la meme source que l'ecran", () => {
   it("⑤ et c'est bien la liste du composant, pas une seconde fabrication", () => {
     // `abzugMonate` est construite une seule fois, au-dessus, a partir de
     // `abzugProMonat` — la carte que l'ecran du Verlauf lit deja.
-    expect(LB).toMatch(/const abzugMonate = useMemo\(\(\) => \[\.\.\.abzugProMonat\.keys\(\)\]/);
+    expect(LB).toMatch(/const abzugMonate = useMemo\(\(\) => \[\.\.\.abzugMitPf\.keys\(\)\]/);
     // Et aucune autre liste de mois coupes n'a ete inventee pour le PDF.
     expect((LB.match(/const abzugMonate\b/g) || []).length).toBe(1);
   });

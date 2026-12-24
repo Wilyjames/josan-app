@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { bootPlan, huelleVon, WILY_WURZELN, BUERO_TEILE, FRAGE_WURZEL, MZ_WURZELN } from "../../../../scripts/lib/chunk-plan.mjs";
+import { bootPlan, huelleVon, WILY_WURZELN, BUERO_TEILE, FRAGE_WURZEL, MZ_WURZELN, WILY_FADEN } from "../../../../scripts/lib/chunk-plan.mjs";
 
 const W = path.resolve(import.meta.dirname, "../../../..");
 /** Un petit graphe inventé : module → { s : imports statiques, d : import() }. */
@@ -43,5 +43,14 @@ describe("le paquet de la plateforme", () => {
     const t = fs.readFileSync(path.join(W, "scripts/lib/chunk-plan.mjs"), "utf8"), rang = (n) => +new RegExp(`name: "${n}", test: [^\\n]*?priority: ([\\d.]+)`).exec(t)[1];
     for (const vor of ["geteilt", "geteilt-gemein", "geteilt-frage", "geteilt-lauf", "geteilt-buero"]) expect(rang(vor), vor).toBeGreaterThan(rang("geteilt-wily"));
     for (const nach of ["geteilt-mz", "geteilt-beginn", "geteilt-spaet"]) expect(rang("geteilt-wily"), nach).toBeGreaterThan(rang(nach));
+  });
+  it("la fenêtre « Wily » et « Frag Wily » du téléphone ont leur petit morceau commun : fermé (react seulement), complet, avant geteilt-spaet", () => {
+    for (const f of WILY_FADEN) expect(fs.existsSync(path.join(W, f)), f).toBe(true);
+    const lies = (f) => fs.readFileSync(path.join(W, f), "utf8"), rein = (f) => [...lies(f).matchAll(/(?:from|import)\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    for (const f of WILY_FADEN.filter((x) => x.endsWith(".js"))) for (const i of rein(f)) expect(i === "react" || WILY_FADEN.includes(path.posix.join(path.posix.dirname(f), i)), `${f} → ${i}`).toBe(true);
+    // ce que les deux importent de wilyTeam1224 est dans la liste : une feuille oubliée retomberait dans geteilt-spaet
+    const team = (f) => rein(f).map((i) => path.posix.join(path.posix.dirname(f), i)).filter((i) => i.startsWith("/src/modules/wilyTeam1224/")), faden = new Set(team("/src/modules/wilyTeam1224/WilyFaden.jsx"));
+    const beide = team("/src/modules/wilyPlattform1224/Lade.jsx").filter((i) => faden.has(i)); expect(beide.length).toBeGreaterThan(5); for (const i of beide) expect(WILY_FADEN, i).toContain(i);
+    const t = lies("/scripts/lib/chunk-plan.mjs"), rang = (n) => +new RegExp(`name: "${n}", test: [^\\n]*?priority: ([\\d.]+)`).exec(t)[1]; expect(rang("geteilt-faden")).toBeGreaterThan(rang("geteilt-spaet"));
   });
 });

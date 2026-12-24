@@ -14,5 +14,5 @@ const sicher = (f) => Promise.resolve().then(f).then((r) => (r == null || r.fehl
 
 export async function berichtLesen({ profil = "", jetzt = Date.now(), leser = MOTOR_LESER, leitung = rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) } = {}) {
   const [V, A] = await Promise.all([leitung ? sicher(leser.netzVerlauf) : null, sicher(leser.auftraege)]);
-  return berichtVon({ netzVerlauf: V, auftraege: Array.isArray(A) ? A : null }, { jetzt, name: ablaufName });
+  return berichtVon({ netzVerlauf: V, netzRecht: !!leitung, auftraege: Array.isArray(A) ? A : null }, { jetzt, name: ablaufName });
 }

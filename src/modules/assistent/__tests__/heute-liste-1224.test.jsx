@@ -12,7 +12,7 @@ const { HilfeZahlen } = await import("../../smart/components/LageHilfe.jsx");
 const { messungSaetze } = await import("../../smart/bandMessung.js");
 const { default: HeuteReiter } = await import("../components/HeuteReiter.jsx");
 const { heuteLage } = await import("../../../lib/assistent/heute.js");
-const { standSatz } = await import("../../smart/lageStand.js");
+const { bestandVon } = await import("../../smart/lageStand.js"); const { einfachSatz } = await import("../../../components/zeilenWorte.js");
 const { auftragLegen, auftragNehmen } = await import("../auftragPost.js");
 beforeEach(() => { schalterLeserSetzen(() => KARTE); KARTE["josan:zwilling_eins_1223"] = "an"; auftragNehmen(); });
 
@@ -25,7 +25,7 @@ const male = (x) => renderToStaticMarkup(<QueryClientProvider client={new QueryC
 describe("Heute de Wily", () => {
   it("la même phrase que la Lage ; ce que Wily sait faire est le bouton de la ligne", () => {
     const h = male(<HeuteListeAnsicht liste={liste(L1)} profil="lnb" jetzt={JETZT} oeffnen={() => {}} onAuftrag={() => {}} />);
-    expect(text(h)).toContain(`Bei dir: ${standSatz(liste(L1))}`); expect(h).toMatch(/<button[^>]*>Anmahnen<\/button>/);
+    expect(text(h)).toContain(einfachSatz(bestandVon(liste(L1)))); expect(text(h)).toContain("Bei dir liegen 2 Sachen."); expect(text(male(<HeuteListeAnsicht liste={liste(L1.map((x) => ({ ...x, meins: false })))} profil="lohn" jetzt={JETZT} oeffnen={() => {}} />))).toContain("Dir selbst ist nichts zugeteilt. Du siehst 2 Sachen mit"); expect(h).toMatch(/<button[^>]*>Anmahnen<\/button>/);
     expect(male(<HeuteListeAnsicht liste={liste(L1)} profil="lnb" jetzt={JETZT} oeffnen={() => {}} />)).not.toContain(">Anmahnen<");
   });
   it("le geste donne la phrase entière, « öffnen » reste dans la feuille ; rien à faire pour Wily : la chose telle quelle", () => {

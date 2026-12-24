@@ -19,6 +19,8 @@ export function qmVergleich(roh) {
   const vorMontag = Date.parse(`${String(roh.montag).slice(0, 10)}T00:00:00Z`) - 7 * 864e5;
   return { zeilen, jetzt: summe(zeilen, "jetzt"), davor: summe(zeilen, "davor"), davorDa: Date.parse(roh.seit) <= vorMontag + 864e5 };
 }
+/** Qui a le droit de poser la question : la règle de la fonction serveur (20261224003300), sinon 42501. Un compte dont on ne connaît aucun profil la pose, la base décide. */
+export const darfQmWoche = (profile) => { const l = (Array.isArray(profile) ? profile : [profile]).filter(Boolean); return !l.length || l.some((p) => p === "qm" || p === "chefin" || p === "master"); };
 export const vergleichSumme = (V) => `${V.jetzt.verpasst === 1 ? "1 Frist" : `${V.jetzt.verpasst} Fristen`} verpasst${V.davorDa ? `, letzte Woche ${V.davor.verpasst}` : ""}`;
 /** « 3 verpasst, letzte Woche 1 · 5 erledigt, letzte Woche 8 » */
 export const vergleichText = (z, davorDa) => [["verpasst", "verpasst"], ["erledigt", "erledigt"], ["offen", "offen"]].filter(([k]) => z.jetzt[k] || z.davor[k]).map(([k, w]) => `${z.jetzt[k]} ${w}${davorDa ? `, letzte Woche ${z.davor[k]}` : ""}`).join(" · ");
