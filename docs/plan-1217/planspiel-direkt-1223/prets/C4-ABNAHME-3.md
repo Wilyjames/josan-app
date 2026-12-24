@@ -863,3 +863,9 @@ Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'
 **Pas encore rejugé** : corrections du Wochenplan, du Postfach des LN et de la Rentabilität (branches pas encore poussées).
 
 **Gestes de la Lage, Geschäftsführung à 360** : Prognose, Liste, Karte, Ursache prüfen, Optionen vergleichen et les deux cartes d'heures répondent ; « Spätere Woche » est grisé. « Fuhrpark öffnen » est muet.
+
+## 24.12.2026 · « LN fehlt » corrigé (A1, c4/h98-ln-fehlt-1224 @ c289cf04a39) : BON
+- Neuf faux cas écrits par l'app d'avant (a969fa5e268), puis la nouvelle app sur la même base : plus montrés chez la LN-Beauftragte ni chez la Geschäftsführung.
+- Après le Postfach (KW 52 puis KW 51) : 10 cas, 4 + 6, exactement les lignes « Leistungsnachweis fehlt » de l'écran Deckung. Modellingen et Übungstal (LN reçus) ont disparu. **Correction de ma première fiche** : en KW 51, 6 LN sur 13 manquaient vraiment.
+- Reste : juste après le Postfach, 14 au lieu de 10 pendant environ 40 s, puis juste.
+- Non essayé : l'automate de demande des LN.
