@@ -4,6 +4,7 @@
 
 - **AUS** : comme aujourd'hui. Rien n'est écrit, rien n'est lu ; la ville ne dit rien sur l'ouverture du plan.
 - **AN** : quand une personne ouvre « Heute » ou « Woche » sur son téléphone et que son plan est vraiment lu, l'app retient l'heure (celle du serveur), une ligne par personne et par semaine : première ouverture, dernière ouverture. Jamais quand le bureau regarde l'écran d'une personne, jamais en démo. Au plus un envoi par heure.
+- La personne le sait : sous sa semaine (écran « Woche »), une phrase dit « Das Büro sieht, wann du deinen Plan geöffnet hast. »
 - Dans la ville, la fiche de chaque personne dit alors « Plan geöffnet · Diese Woche: zuerst am …, zuletzt am … » ou « noch nicht geöffnet ». Seulement pour qui voit déjà les Zusagen (droit `ansicht.unbest`, l'écran « Bestätigungen ») ; les autres profils ne lisent rien et la ville ne leur en dit rien. La personne ne lit que ses propres lignes.
 - Une lecture tombée est nommée (« Wann der Plan geöffnet wurde »), jamais remplacée par « noch nicht geöffnet ».
 

@@ -1,6 +1,7 @@
 // JUMEAU-1 · 24.12.2026 — « la personne a ouvert son plan » côté app : l'envoi (clé, vue empruntée, une fois par heure) et la phrase de la ville. DONNÉES INVENTÉES.
 import { describe, it, expect, beforeEach } from "vitest";
-import { planGeoeffnetMelden, planGeoeffnetVergessen, planGeoeffnetAn, wocheVon, PLAN_GEOEFFNET } from "../planGeoeffnet1224.js";
+import { renderToStaticMarkup } from "react-dom/server"; import { createElement } from "react";
+import { PlanGeoeffnetHinweis, planGeoeffnetMelden, planGeoeffnetVergessen, planGeoeffnetAn, wocheVon, PLAN_GEOEFFNET } from "../planGeoeffnet1224.js";
 import { anschlussBauen } from "../../planspielFassung/direkt/anschluss/dinge.js";
 
 const W = "21.12-27.12.26", AN = () => true, AUS = () => false;
@@ -51,5 +52,14 @@ describe("la ville : la ligne « Plan geöffnet » de chaque personne", () => {
     expect(zeilen(anschlussBauen(e("da", undefined)), "MA-1")).toEqual([]);
     const weg = anschlussBauen(e("nicht", null));
     expect(zeilen(weg, "MA-1")).toEqual([]); expect(weg.luecken.filter((l) => /geöffnet/.test(l.was))).toEqual([{ haus: "mitarbeiter", was: "Wann der Plan geöffnet wurde", zu: false }]);
+  });
+});
+
+describe("la phrase pour la personne", () => {
+  it("clé éteinte : rien ; le fichier de l'écran Woche la monte sous la semaine", async () => {
+    expect(renderToStaticMarkup(createElement(PlanGeoeffnetHinweis))).toBe("");
+    const fs = await import("node:fs"), plan = fs.readFileSync("src/modules/maDesign2/plan/Plan.jsx", "utf8");
+    expect(plan).toMatch(/<PlanGeoeffnetHinweis \/>/);
+    expect(fs.readFileSync("src/modules/ma-design/planGeoeffnet1224.js", "utf8")).toMatch(/Das Büro sieht, wann du deinen Plan geöffnet hast\./);
   });
 });
