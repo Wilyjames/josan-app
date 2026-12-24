@@ -54,6 +54,8 @@ Décision de COORD4 pour le téléphone : exactement comme le 22.12., table là 
 - « Als entschieden markieren » (Unbestätigt) existe toujours. Pour le voir : profil Geschäftsführung, ouvrir d'abord Wochenplan, Koordination et Durchführung, puis Unbestätigt, avec une personne malade et déjà confirmée. Pas une perte.
 - Z5 propose de partager la suite d'essais sur probe-reihe-0945, référence 24770a4dcf7 : Z5 prend src/modules, RECETTE src/__tests__ et src/lib. Pas commencé, à cause de l'arrêt.
 
+- A5, réponse de 10:08 : Stundenlöhne en table à 390, pas commencé. Lohn (automatisch) : cause = le Prüfassistent, plus long ; lot 1589e9bfa6f (c4/lohn-ablage-monat-1224), le mois commence à 1.347 px à 1440 (22.12. : 1.119). Pas réuni avec la production, pas mesuré par RECETTE.
+
 ## J'attends
 - De S5, A5, A4/Z4, S2 : leurs sha. De COORD2 : une réunion avec h138 et le Zahlen-Cockpit.
 
