@@ -88,7 +88,7 @@ Branche c4/josan-auftraege-voll-1224 (pas encore en ligne). « Tous » = les qui
 | qm-a2 | Lege eine Maßnahme an. | Admin, Chef, TL, EL, QM |  |
 | qm-a3 | Starte die Audit-Probe für einen Auftrag. | Tous |  |
 | qm-a4 | Bereite das Nachweis-Paket vor. | Tous | sans retour, dit avant |
-| qm-a5 | Schreib eine Lektion für eine Baustelle. | Admin, Chef, TL | le Qualitätsmanagement n’a pas ce droit d’écriture (à décider par le Chef) |
+| qm-a5 | Schreib eine Lektion für eine Baustelle. | Admin, Chef, TL | le Qualitätsmanagement n’a pas ce droit : Josan dit qui le fait et propose de transmettre |
 | qm-a6 | Bereite die Meldung an den Auftraggeber vor. | Admin, Chef, TL, Stat, LN, PM, QM | devient une tâche à soi, avec le texte ; rien ne part au client |
 | koo-a1 | Weise eine Aufgabe einer Abteilung zu. | Tous |  |
 | koo-a2 | Verschieb eine Aufgabe auf einen anderen Tag. | Tous |  |
@@ -97,7 +97,7 @@ Branche c4/josan-auftraege-voll-1224 (pas encore en ligne). « Tous » = les qui
 | koo-a5 | Setz das Wochenziel. | Admin, Chef, TL |  |
 | kom-a1 | Schick einem Team eine Nachricht in seiner Sprache. | Tous |  |
 | kom-a2 | Bereite die Nachricht mit dem Plan vor. | Admin, Chef, EL | sans retour, dit avant |
-| kom-a3 | Übersetz das für eine Person. | Tous | PAS FAIT : l’app ne traduit pas de texte libre (fonction serveur à écrire) ; la carte le dit |
+| kom-a3 | Übersetz das für eine Person. | Tous | fr, en, tr, pl, ro ; la personne lit l’allemand et la traduction ; attend la mise en ligne de assistent-ki |
 | kom-a4 | Erinnere eine Person an ihre Bestätigung. | Tous |  |
 | dok-a1 | Leg einen Scan zu seiner Baustelle ab. | Admin, Chef, TL, EL, Kraft, Fuhr, Verw, Lohn, LN | seulement les scans de Leistungsnachweise |
 | dok-a2 | Erstell die Dokumentation einer Abteilung für einen Monat. | Tous | sans retour, dit avant |

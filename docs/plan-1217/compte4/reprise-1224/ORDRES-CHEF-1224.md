@@ -30,3 +30,9 @@ Donné dans la fenêtre : Zwilling = copie vivante, Smart = réflexion, Josan = 
 
 > « Quand tu ajoutes un écran, tu dois faire attention au CSS. C'est obligatoire. Ce ne sont que des écrans premium qui doivent être à la production. »
 **Pour toutes les fenêtres** : un lot qui ajoute ou change un écran est livré avec ses images (1440 et 390, clair et sombre, avant et après). CSS-BUERO regarde le bureau, MA-TELEFON le téléphone. Pas premium : refait avant d'être allumé. Les couleurs, tailles, espaces et boîtes de la maison, rien d'inventé ; entête, menu, navigation, droits : pas touchés.
+
+## 24.12., vers 15:47 (mot pour mot)
+> « Je ne suis pas satisfait. L'intégration s'il n'est pas la potentialité n'est pas utilisée à fond. Je ne suis pas vraiment satisfait. »
+> « Je ne suis pas satisfait de cette intégration du smart et du zwilling. Ça peut être plus. On peut faire plus que ça. »
+> « Quelles sont les fenêtres qui travaillent sur le feeling? Ils doivent aller avec Fabi 5.2. Cite-moi toutes les fenêtres qui travaillent sur l'intégration du smart et du feeling. Et aussi sur la programmation du feeling à fond. Ils doivent rouler avec 5.2. »
+(dictée : « feeling » = Zwilling, « Fabi 5.2 » = Fable 5.2.) → quatre fenêtres neuves en Fable 5.2 : ZWILLING-SMART-1 à 4 ; F/SMART-ZWILLING-TIEF-1224.md.

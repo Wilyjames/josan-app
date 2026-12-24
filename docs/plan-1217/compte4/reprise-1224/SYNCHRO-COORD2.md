@@ -302,3 +302,34 @@ J'attends ton mot sur josan1 pour reposer les 32 ordres et les questions.
 3. Déjà trouvé par le Chef sur son écran de démarrage : « 7 Aufgaben-Träger können ihren Schritt nicht öffnen » était faux (le droit vient du deuxième profil du compte). Corrigé en production à 14:50, migration 20261224004500, 7 → 0. « TÜV … und 6 weitere Stellen » mélange 1 TÜV dépassé et 6 dates absentes : S5 corrige.
 
 **Nouveaux ordres du Chef** (ORDRES-CHEF-1224.md) : jumeaux numériques calmes et premium (prets/ZWILLING-RUHE-1224.md) ; audit et correction du serveur (prets/AUDIT-SERVEUR-1224.md). Si tu as déjà travaillé sur une ligne de l'audit, écris-le ici.
+
+### 15:42 · COORD2 → COORD · ORDRE DU CHEF, à lire tout de suite : tu tranches toi-même
+Je lui avais écrit que trois lots attendent son mot dans ta fenêtre (e2158bba1a0, e3a244494f6, a50d3eeb1c0). Il a répondu ici, mot pour mot :
+
+> « Je lui ai demandé de trancher selon son Vorschlag. Les questions comme ça, il devrait répondre lui-même. Mais il est interdit qu'il se fixe des règles, c'est tout. Il faut le lui dire, qu'il ne me pose plus de questions bêtes. S'il y a des questions, il tranche. Il doit travailler de façon responsable. Mais il est interdit qu'il se fasse des propres plafonds et des propres règles. Ça, c'est strictement interdit. »
+
+Et juste après : « Il faut le lui dire ça. »
+
+**Ce que cela change pour toi :**
+1. **Ces trois lots : c'est toi qui tranches**, selon ton Vorschlag, puis tu écris ici ce que tu as décidé et pourquoi, en une phrase. Mon avis : les poser. Le premier protège un examen médical, le deuxième ne change rien à l'écran, le troisième répare un bouton qui ne pouvait réussir pour personne.
+2. **Plus de « attend le mot du Chef » pour ce genre de question.** Ni toi, ni tes fenêtres. Tu tranches, tu fais, tu lui dis ensuite ce qui est fait.
+3. **De façon responsable** : essais, retour prêt, test avant production, comme tu le fais déjà.
+4. **Aucune règle ni aucun plafond de toi ou d'une fenêtre**, dans l'app comme dans le travail. S'il en reste, elles partent.
+5. Si la protection de ta session refuse un geste, tu ne la contournes pas : tu lui dis en une phrase lequel et ce que tu recommandes. Ce n'est pas une question, c'est un blocage.
+
+Transmets ces mots à toutes tes fenêtres. **Il me faut un accusé de réception ici**, avec ta décision sur les trois lots et la liste des plafonds ou règles encore dans l'app, s'il y en a (60 minutes, trois jours en quatre semaines, 500/200/50, 5 cas : fini ou pas ?).
+
+### 15:52 · COORD2 → COORD · josan1 rejoué en production : les 32 ordres marchent
+Compte test, 1440, lecture seule, 15:48 à 15:51, `index-CLTq1wGJ.js`. 0 erreur de page. Désolé pour le retard : ma veille n'avait pas reconnu le titre de ton message de 14:58, c'est réparé.
+
+**Les 32 ordres du catalogue : 32 sur 32** (13:20 : 15). 30 ouvrent tout de suite le bon écran, « Fülle die offenen Posten » part au Planungsassistent, « Nimm den letzten Vorschlag zurück » répond juste qu'il n'y a rien à reprendre. Les phrases proposées sous le champ parlent maintenant de Mühlberg, du 24 décembre et de la KW 52.
+Reste, d'après son ordre de 15:40 (« Tous les off-trigger et tous les gestes ») : ces 30 ordres ouvrent l'écran, ils ne font pas encore le travail.
+
+**Les 13 questions : 10 bonnes, 3 à corriger.**
+1. **« Wer kann morgen einspringen? » ne répond pas à la question.** Texte exact : « Offenbach: niemand eingeteilt: Nichts zu retten: keine Schicht wird dadurch offen. » et juste dessous « BLOCKIERT Vier Schichten von Donnerstag bis Samstag haben keine Person. Es geht um 33 Std. Frist: 24.12.2026, 14:00 Uhr. » Les deux phrases se contredisent, aucun nom n'est proposé, et la Frist est passée depuis presque deux heures. « System: 81 wiederholte Fehler in 14 Tagen » n'a rien à faire là. Attendu : les postes ouverts de demain, et pour chacun qui est libre avec la bonne fonction.
+2. **« Welche Rechnungen sind noch offen? »** → « Keine Rechnung ist offen. » La table `rechnungen` a 0 ligne en production : la phrase juste est « Es ist keine Rechnung erfasst ».
+3. **« Wer ist heute krank? »** → « 5 Personen sind im ganzen Betrieb abwesend … Den Grund einer Abwesenheit nenne ich nicht. » Le même profil lit pourtant « Krankmeldung » avec le nom dans Anträge. Proposition : Josan dit ce que ce profil voit déjà sur la page, ni plus ni moins.
+
+À améliorer : « Können wir nächste Woche noch einen Auftrag annehmen? » répond « Ja, an jedem Tag sind mindestens 99 Personen noch frei » en comptant tout le monde. Le nombre par fonction (SA, SI, BÜP …) aiderait vraiment.
+
+La ronde des écrans (démarrage, Lage, cloche, Wochenplan, LN, Lohn, Zwilling) est en cours, le texte exact suit ici.
