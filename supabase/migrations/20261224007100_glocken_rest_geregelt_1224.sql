@@ -12,7 +12,9 @@
 --   ⑥ « Dokument läuft ab », die namenlosen Kopien (« …:sv2:verwaltung », « Ein Nachweis läuft in N Tagen ab. » ; Produktion : 681, ohne Dokument und ohne ref) : dieselbe Person hat
 --      dieselbe Sache schon mit dem Namen des Dokuments, oder der gemeinte Tag ist vorbei. Zwei Funktionen von 20261224006300 bekommen diese Regel dazu ; eine neue Kopie geht sofort.
 --   ⑤ Eine reine Auskunft (signal_namen_1223, Priorität « info ») im Büro nach 14 Tagen, ebenso « Unterschriebenes Dokument ist zurück » ; bei der Person « Schicht erfasst ». Nie bei Lohn.
--- SOFORT : schreibt jemand state:antraege oder state:sonstige_antraege, gehen die Glocken der entschiedenen Anträge im selben Augenblick ; ①, ③, ④, ⑤ hängen am Tag : jede Stunde.
+--   ⑦ Kraftstoff im Büro : über die Anfrage ist entschieden, oder der Beleg ist geprüft. Alte Glocken nennen ihren Beleg nicht : sie gehen, wenn sie älter sind als der älteste Beleg,
+--      der noch auf eine Prüfung wartet. Eine « info » zur Anfrage bleibt 14 Tage (sie erzählt die Entscheidung). Neue nimmt die App schon beim Entscheiden zurück.
+-- SOFORT : schreibt jemand state:antraege oder state:sonstige_antraege, gehen die Glocken der entschiedenen Anträge im selben Augenblick ; ①, ③, ④, ⑤, ⑦ hängen am Tag oder sind Altes : jede Stunde.
 -- Was keinen lesbaren Tag nennt, bleibt.
 -- Inverse : supabase/rollback/20261224007100_glocken_rest_geregelt_1224_inverse.sql · Bank : node scripts/alarm-wahr-1224/rest.pglite.mjs (erfundene Daten)
 -- =============================================================================
@@ -111,7 +113,8 @@ language plpgsql stable security definer set search_path = '' as $$
 declare
   v_grenze date := ((p_jetzt at time zone 'Europe/Berlin') - interval '12 hours')::date;
   v_heute text := pg_catalog.to_char(p_jetzt at time zone 'Europe/Berlin', 'YYYY-MM-DD');
-  a jsonb; s jsonb;
+  a jsonb; s jsonb; f jsonb;
+  v_offen timestamptz;
   v_ganz boolean;
 begin
   if exists (select 1 from public.notifications y where y.zurueckgezogen_am is null and y.an = 'dispo:lohn' and y.typ = 'antrag_neu' and y.quelle_id like 'antrag:%') then
@@ -142,13 +145,34 @@ begin
          and ((z.n = 1 and z.wort is not null) or (z.q is null and v_ganz and x.created_at < p_jetzt - interval '7 days'));
   end if;
   if p_nur_antrag then return; end if;
+  if exists (select 1 from public.notifications y where y.zurueckgezogen_am is null and y.typ in ('kraftstoff_anfrage', 'tankbeleg_eingereicht', 'tankbeleg_ergaenzt')) then
+    begin
+      select nullif(x.value, '')::jsonb into f from public.app_state x where x.key = 'state:fuelreq';
+      if pg_catalog.jsonb_typeof(f -> 'anfragen') is distinct from 'array' or pg_catalog.jsonb_typeof(f -> 'belege') is distinct from 'array' or pg_catalog.jsonb_array_length(f -> 'belege') = 0 then f := null; end if;
+      select min((b.v ->> 'createdAt')::timestamptz) into v_offen from pg_catalog.jsonb_array_elements(f -> 'belege') b(v) where b.v ->> 'status' = 'eingereicht' and coalesce(b.v ->> 'geloescht', '') <> 'true';
+      -- ein offener Beleg ohne lesbaren Tag : dann wird nichts nach dem Alter geschlossen
+      if exists (select 1 from pg_catalog.jsonb_array_elements(f -> 'belege') b(v) where b.v ->> 'status' = 'eingereicht' and coalesce(b.v ->> 'geloescht', '') <> 'true' and coalesce(b.v ->> 'createdAt', '') = '') then v_offen := '-infinity'; end if;
+    exception when others then f := null; end;
+    if f is not null then
+      return query
+        select x.id, x.typ, 'erledigt'::text, case when x.typ = 'kraftstoff_anfrage' then 'über die Anfrage entschieden ist' else 'der Beleg geprüft ist' end
+          from public.notifications x
+         where x.zurueckgezogen_am is null and x.an like 'dispo:%' and x.an <> 'dispo:lohn' and case
+             when x.typ = 'kraftstoff_anfrage' then x.quelle_id like 'ks-anfrage:%' and (x.prioritaet::text <> 'info' or x.created_at < p_jetzt - interval '14 days')
+               and exists (select 1 from pg_catalog.jsonb_array_elements(f -> 'anfragen') q(v) where q.v ->> 'id' = pg_catalog.split_part(x.quelle_id, ':', 2) and (coalesce(q.v ->> 'status', 'eingereicht') <> 'eingereicht' or q.v ->> 'geloescht' = 'true'))
+             when x.typ in ('tankbeleg_eingereicht', 'tankbeleg_ergaenzt') and x.quelle_id ~ '^tankbeleg-(eingereicht|ergaenzt):' then
+               exists (select 1 from pg_catalog.jsonb_array_elements(f -> 'belege') q(v) where q.v ->> 'id' = pg_catalog.split_part(x.quelle_id, ':', 2) and (coalesce(q.v ->> 'status', 'eingereicht') <> 'eingereicht' or q.v ->> 'geloescht' = 'true'))
+             when x.typ in ('tankbeleg_eingereicht', 'tankbeleg_ergaenzt') then x.created_at < coalesce(v_offen, p_jetzt) - interval '1 day'
+             else false end;
+    end if;
+  end if;
   return query
     select g.id, g.typ, g.grund, g.weil from (
       select x.id, x.typ, x.created_at, case
           when x.typ = 'abwesenheit_konflikt' and public.glocke_letzter_tag_1224(x.text, false) < v_grenze then 'vorbei'
           when x.typ = 'baustelle_geloescht' and x.an like 'ma:%' and public.glocke_letzter_tag_1224(x.quelle_id, true) < v_grenze then 'vorbei'
           when x.typ in ('abwesenheit_konflikt', 'baustelle_geloescht') and x.an like 'ma:%' then null
-          when x.created_at >= p_jetzt - interval '14 days' then null
+          when x.created_at >= p_jetzt - interval '14 days' or x.typ in ('kraftstoff_anfrage', 'tankbeleg_eingereicht', 'tankbeleg_ergaenzt') then null
           when x.typ = 'schicht_erfasst' and x.an like 'ma:%' then 'info_abgelegt'
           when x.an like 'dispo:%' and (x.typ = 'dokument_unterschrieben_zurueck' or (x.prioritaet::text = 'info' and exists (select 1 from public.signal_namen_1223() k where k.typ = x.typ and k.auskunft))) then 'info_abgelegt' end as grund,
           case when x.typ = 'abwesenheit_konflikt' then 'der Tag vorbei ist' when x.typ = 'baustelle_geloescht' and x.an like 'ma:%' then 'die Woche vorbei ist' else 'es nur eine Auskunft war' end as weil

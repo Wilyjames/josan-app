@@ -40,6 +40,12 @@ await glocke("+ Baustelle weg, ohne Woche", "baustelle_geloescht", { ...MA, prio
 await glocke("- Dokument unterschrieben, alt", "dokument_unterschrieben", { prio: "info", am: ALT }); await glocke("+ Dokument unterschrieben, neu", "dokument_unterschrieben", { prio: "info" });
 await glocke("- unterschrieben zurück, alt", "dokument_unterschrieben_zurueck", { am: ALT }); await glocke("- Schicht erfasst, alt", "schicht_erfasst", { ...MA, prio: "info", am: ALT }); await glocke("+ Nachweis der Person gelöscht, alt", "dokument_geloescht", { ...MA, am: ALT });
 await glocke("+ Tankbeleg fehlt, alt", "beleg_fehlt", { am: ALT }); await glocke("+ Unfall, alt", "arbeitsunfall", { prio: "kritisch", am: ALT });
+const KS = { an: "dispo:kraftstoff" }, FUEL = { anfragen: [{ id: "f1", status: "angenommen" }, { id: "f2", status: "eingereicht" }, { id: "f3", status: "abgelehnt" }], belege: [{ id: "b1", status: "geprueft", createdAt: ALT }, { id: "b2", status: "eingereicht", createdAt: "2026-12-10T08:00:00Z" }] };
+await buch("state:fuelreq", FUEL);
+await glocke("- Kraftstoff, Anfrage angenommen", "kraftstoff_anfrage", { ...KS, quelle: "ks-anfrage:f1" }); await glocke("+ Kraftstoff, Anfrage offen", "kraftstoff_anfrage", { ...KS, quelle: "ks-anfrage:f2", am: ALT }); await glocke("+ Kraftstoff, unbekannte Anfrage", "kraftstoff_anfrage", { ...KS, quelle: "ks-anfrage:fremd", am: ALT });
+await glocke("+ Kraftstoff, Auskunft zur Entscheidung, frisch", "kraftstoff_anfrage", { ...KS, prio: "info", quelle: "ks-anfrage:f3" });
+await glocke("- Beleg geprüft", "tankbeleg_eingereicht", { ...KS, quelle: "tankbeleg-eingereicht:b1", prio: "info" }); await glocke("+ Beleg wartet", "tankbeleg_eingereicht", { ...KS, quelle: "tankbeleg-eingereicht:b2" });
+await glocke("- Beleg ohne Namen, älter als jeder offene", "tankbeleg_eingereicht", { ...KS, prio: "info", am: ALT }); await glocke("+ Beleg ohne Namen, kann der offene sein", "tankbeleg_eingereicht", { ...KS, prio: "info", am: "2026-12-10T08:00:05Z" });
 await db.exec("set session_replication_role = origin");
 const ALLE = await offen(), BLEIBT = ALLE.filter((x) => x.startsWith("+")), GEHT = ALLE.filter((x) => x.startsWith("-"));
 
