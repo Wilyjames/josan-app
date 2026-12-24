@@ -66,7 +66,7 @@ const STAND_MAX = 60;                      // clés par requête d'empreintes (U
 const NACHHOLEN_KEY = "josan:dateien:nachholen";
 const NACHHOLEN_MAX = 200;
 // 24.12.2026 · UN STOCKAGE QUI NE RÉPOND PAS (ni oui ni non). Sans borne, la lecture attendait les 30 s de sGet puis
-// échouait, sans jamais relire le KV ; l'écriture, faite au KV, passait pour perdue. Les bornes tiennent dans ces 30 s.
+// échouait, sans jamais relire le KV ; l'écriture, faite au KV, restait « en attente » sur l'appareil et repartait sans fin. Les bornes tiennent dans ces 30 s.
 export const FRIST_SIGNIEREN_MS = 5_000;   // la signature des URL
 export const FRIST_STILLE_MS = 6_000;      // pendant l'abruf : silence le plus long toléré (un gros fichier lent mais vivant passe)
 export const FRIST_ABLEGEN_MS = 10_000;    // l'attente du dépôt ; au-delà la clé est notée et redéposée plus tard

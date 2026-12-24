@@ -1,5 +1,5 @@
 // 24.12.2026 — LE STOCKAGE NE RÉPOND PAS DU TOUT (ni erreur, ni contenu). La lecture retombe sur la base bien avant
-// les 30 s de sGet ; l'écriture, faite à la base, ne passe pas pour perdue. Données inventées, cinq sortes de fichiers.
+// les 30 s de sGet ; l'écriture, faite à la base, n'attend que 10 s. Données inventées, cinq sortes de fichiers.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { dateienAnbinden, standardHolen, FRIST_ABLEGEN_MS, FRIST_SIGNIEREN_MS, FRIST_STILLE_MS, RUHE_NACH_STUMM_MS } from "../../lib/dateienSpeicher.js";
