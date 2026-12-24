@@ -239,7 +239,7 @@ Aucune clé, aucune migration, rien posé.
 - **Pas prouvé** : un vrai téléphone.
 
 ## L'après-midi du Mitarbeiter, réseau coupé et grande écriture · c4/h98-ma-abend-1224
-- **Où** : `c4/h98-ma-abend-1224` @ b0b04f330eb, posé sur c4/h98-naechste-1224 (802bae9121a), contient c4/h98-ma-morgen-1224. Sans clé nouvelle, sans migration, App.jsx non touché.
+- **Où** : `c4/h98-ma-abend-1224` @ 3d446cada5a, posé sur c4/h98-naechste-1224 (802bae9121a), contient c4/h98-ma-morgen-1224. Sans clé nouvelle, sans migration, App.jsx non touché.
 - **Avant** : sans réseau, Fahrgemeinschaft, Problem et Notfall-Tankung disaient « envoyé », l'Ist-Zeit disait « wird geprüft ». **Après** : l'écran dit que ça attend.
 - **Preuve en base** : Feierabend, Ist-Zeit, Leistungsnachweis et Tank saisis sans réseau arrivent tous au retour du réseau.
 - **Grande écriture** : Stunden et Tank tiennent dans l'écran à 320 et 360. À 100 %, aucune règle ne change.
