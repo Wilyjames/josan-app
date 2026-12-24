@@ -90,7 +90,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
                 <dl>{befehl.entwurf.zeilen.map(([k, w], i) => <div key={`${i}:${k}`} style={kontoHandelnAn() ? SPALTEN : undefined}><dt>{tt(k)}</dt><dd>{leicht && /^(?:An|Kommt an)$/u.test(k) ? "das Büro" : w}</dd></div>)}</dl>
               ) : null}
               <ul data-anker="assistent.befehl.pruefungen">
-                {(befehl.pruefungen || []).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
+                {(befehl.pruefungen || []).filter((p) => stand === "offen" || !/erst nach deinem Ja/.test(p.text)).map((p, i) => <li key={`${i}:${p.art}`} data-pruefung={p.art} data-stand={p.stand}>{tt(p.text)}{pruefungZahl(p, tt)}</li>)}
               </ul>
             </div>
           ) : null}

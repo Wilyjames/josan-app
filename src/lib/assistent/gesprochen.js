@@ -5,6 +5,8 @@
 //   · un lieu ou un nom abrégé devient le mot entier seulement si un seul mot de la maison commence ainsi : jamais deviné ;
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
+import { hausFahrtFrage } from "./gesprochenHausFahrt1224.js";
+import { bueroZiel, ohneArtikel } from "./bueroVerstehen1224.js";
 import { normalisieren } from "./lesehilfe.js";
 import { zwillingDazu } from "./gesprochenZwilling1224.js"; import { verwaltungFrage } from "./gesprochenVerwaltung1224.js"; import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { maMehr } from "./gesprochenMa1224.js"; import { geldFragen } from "./gesprochenGeld.js"; import { ressourcenFragen } from "./gesprochenRessourcen.js"; import { zahlFragen } from "./gesprochenZahl1224.js"; import { personalFragen } from "./gesprochenPersonal.js"; import { istSieben, siebenFrage, siebenWorte } from "./gesprochenSieben1224.js"; import { nebenFrage } from "./gesprochenNeben1224.js"; import { lohnSaetze } from "./gesprochenLohn.js"; import { hausSaetze } from "./gesprochenHaus.js";
 
@@ -185,7 +187,8 @@ const ALLTAG = [
   B("was hat(?: uns)? (?:josan|w[iy]l+(?:[iy]e?|ey))(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
   B(`(?:wie hoch (?:sind|waren)|was sind|was kosten uns|wie viel (?:sind|waren|kosten)) (?:die |unsere )?(fahrt|reise)(?:kosten)?${ZEITEN}(?: insgesamt)?`, Z("wi-f9", "$1 $2")),
   B(`(?:was sind |wie sind |zeig(?: mir)? )?(?:die |unsere |alle )?(fahrt|reise)kosten${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1 $2")),   // « Fahrtkosten im November »
-  B(`(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
+  B(`wer ist${ZEITEN} (?:im|in meinem|in unserem) team${ZEITEN}`, "Wer arbeitet$1$2"),   // A5 24.12 : im Büro steht niemand selbst auf der Baustelle
+  B(`(?:(?:zeig(?:e|t)?|nenn(?:e|t)?|sag)(?: mir| uns)?(?: bitte)? |wie sind |was sind )?(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
   B(`(?:was|wie viel) haben wir${ZEITEN}(?: insgesamt| alles| zusammen)? ausgegeben${ZEITEN}`, Z("wi-f9", "$1$2"), OHNE_LAGER),   // l'argent ; au Material, « ausgegeben » est son mot pour le matériel
   B(`wie viel geld (?:haben wir|ist|wurde)${ZEITEN}(?: insgesamt| schon)? (?:ausgegeben|weggegangen|raus)(?: worden)?${ZEITEN}`, Z("wi-f9", "$1$2")),
   B(`wie hoch (?:sind|waren) (?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),
@@ -340,6 +343,7 @@ const BUERO = [
   B(`(?:was|welche ln|welche leistungsnachweise) (?:ist|sind)${WANN} (?:reingekommen|hereingekommen|eingegangen|angekommen|gekommen|neu)`, "Welche Leistungsnachweise sind eingegangen$1", ["lnb"]),
   B("(?:wen|wem) (?:muss|soll) ich(?: heute| noch)* (?:erinnern|anmahnen|nachfragen)", "Welche Leistungsnachweise fehlen", ["lnb"]),
   B(`auf (?:welche|wessen) (?:unterschrift|unterschriften) (?:warten|wartet)(?: wir| man)?${NOCH}`, "Welche Unterschrift vom Kunden fehlt"),
+  B(`(?:wer|welcher kunde) (?:muss|müssen|soll|sollen)${NOCH}(?: heute| diese woche)?(?: den| die)?(?: ln| leistungsnachweise?)? unterschreiben`, "Welche Unterschrift vom Kunden fehlt", ["lnb", "chefin", "master", "projektmanager", "einsatzleiter"]),
   B(`(?:von wem|bei wem|wem) (?:fehlt|fehlen)${WANN}${NOCH} (?:der|die|ein|noch)? ?(?:ln|leistungsnachweise?)${WANN}`, "Welche Leistungsnachweise fehlen$1$2"),
   B("welche (?:ln|leistungsnachweise) (?:kann|können|darf|dürfen) (?:ich|wir) (?:an den |zum |dem )?kunden? (?:schicken|senden|geben)", "Was fehlt den Entwürfen der Leistungsnachweise"),
   B(`(?:welcher kunde|wer) wartet${NOCH} auf (?:den|einen|seinen|die) (?:ln|leistungsnachweise?)`, "Was fehlt den Entwürfen der Leistungsnachweise"),
@@ -350,9 +354,16 @@ const KURZ = /^ (?:die |unsere |alle )?(?:fahrt|reise|gesamt)?(?:kosten|ausgaben
 /** Kraftstoff (Belege) und Projektmanager (Prozessketten) haben zu diesen Sätzen ihre eigene Liste ; die Zeile vom Zwilling kommt darunter. */
 const EIGENE_LISTE = /^⇢(?:fuel-f1|pro-f5)\b/;
 /** La phrase parlée → la phrase écrite. `woerter` : { baustellen, personen } de la maison (woerterDerWelt), ou null ; `drole` : le profil du bureau (null : un Mitarbeiter, ses phrases restent). */
+/** MA-1 24.12 : was die Regeln Satz für Satz nicht kennen, liest das Büro nach Ideen (woerterbuch1224.js#BUERO_WORTE). */
 export function schriftlich(text, woerter = null, drole = null) {
+  if (!drole) return nachSatz(text, woerter, drole); const roh = ohneArtikel(text, woerter), s = nachSatz(roh, woerter, drole);
+  if (/^⇢lohn-f14\b/.test(s) && /\b(?:(?:die|je|pro|in der)\s+stunde|stundenlohn)\b/iu.test(roh)) return s.replace("⇢lohn-f14", "⇢lohn-f17 satz");   // « was verdient Max die Stunde » : der Satz, nicht der Monat
+  return s.startsWith("⇢") ? s : bueroZiel(roh, woerter, drole, true) || s;   // die genauen Sätze von gestern zuerst : 17 Antworten waren sonst gröber
+}
+function nachSatz(text, woerter = null, drole = null) {
+  if (drole) { const hf = hausFahrtFrage(text, woerter, drole); if (hf.startsWith("⇢")) return hf; if (hf) text = hf; }   // A5 24.12 : Unterkunft und Fahrgemeinschaft, nach dem Thema des Satzes
   { const v = verwaltungFrage(text, woerter, drole); if (v) return v; }   // A6 24.12 : die kurzen Fragen der Verwaltung
-  { const n = nebenFrage(text, woerter, drole); if (n) return n.startsWith("⇢") || n === text ? n : schriftlich(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
+  { const n = nebenFrage(text, woerter, drole); if (n) return n.startsWith("⇢") || n === text ? n : nachSatz(n, woerter, drole); }   // S1 24.12 : die Sätze, die eine Antwort neben der Frage bekamen
   if (istSieben(drole)) { text = siebenWorte(text, woerter); const s7 = siebenFrage(text, woerter, drole, true); if (s7.startsWith("⇢")) return s7; }   // MA-2 : die kurzen und die vertippten Wörter der sieben Profile zuerst
   const roh = String(text == null ? "" : text), f = ` ${flach(roh).replace(/[^a-z0-9]+/g, " ").trim()} `;
   if (drole) { const k = roh.replace(/[?!.\s]*$/, "").trim(), r = FREMDE.find(([re, , nur]) => (!nur || nur.includes(drole)) && re.test(k)); if (r) return k.replace(r[0], r[1]).replace(/\s+/g, " ").trim(); }

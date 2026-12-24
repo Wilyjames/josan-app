@@ -19,7 +19,7 @@
 //
 //  CE COMPOSANT NE CALCULE RIEN ET N'ÉCRIT RIEN. Échap et le voile ferment.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { hausSetzen } from "../../../lib/zwilling/loesen/haus.js";
 import { tt } from "../../../i18n.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx"; import ZwillingStimme from "../../zwillingRegler/etape5/ZwillingStimme.jsx";   // Z1 5b (13.12) : raccordement 7, la bande dite par Josan — clé zwilling:modul_band_1213 (AUS : rien)
@@ -111,4 +111,7 @@ function Neu(p) {
   }, [offen, stand]);
   return stand === "da" ? <Lade {...p} /> : stand === "weg" ? <Tiroir {...p} /> : null;
 }
-export default function JosanTiroir(p) { return wilyPlattformAn() && typeof p.onZu === "function" ? <Neu {...p} /> : <Tiroir {...p} />; }
+/** A1 24.12 : die Knöpfe des Zwillings schreiben durch dieselben Türen wie Wily, mit dem Plan dieses Bildes. 25.12 (CONTENU) : hier oben, für beide Fenster ; im Tiroir allein war das Haus leer, sobald
+ *  die Plattform an ist, und jede Plan-Tür sagte « Der Plan ist gerade nicht gelesen ». */
+function Haus({ von }) { useEffect(() => { hausSetzen(von && von.props); }); useEffect(() => () => hausSetzen(null), []); return null; }
+export default function JosanTiroir(p) { return <><Haus von={p.children} />{wilyPlattformAn() && typeof p.onZu === "function" ? <Neu {...p} /> : <Tiroir {...p} />}</>; }

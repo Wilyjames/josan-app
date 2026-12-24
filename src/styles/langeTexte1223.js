@@ -181,7 +181,7 @@ export const LANGE_TEXTE_1223_CSS = `
 /* ⑫ MA-TELEFON 24.12, téléphone, Wochenplan, les personnes d'une Schicht : une carte par personne au lieu d'un tableau replié en deux colonnes
    (en-têtes sans leur colonne, cases vides, logement dit deux fois). Fonction et ×, nom et corbeille, « → » qui part à sa place, logement et auto. */
 @media (max-width:40rem){
- .dispo-plan.dispo-plan .k2-teamwrap.k2-teamwrap:not([data-anker="wochenplan.material"]){max-height:min(72dvh,40rem)}
+ .dispo-plan.dispo-plan .k2-teamwrap:where(:has(>.k2-team)):not(:has(>.k2-team.k2-mat)){max-height:min(72dvh,40rem)}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead:not(:has(.wchip)){display:none}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead>tr{display:flex;gap:.75rem}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>thead>tr>th{border:0;padding:0 0 .375rem}

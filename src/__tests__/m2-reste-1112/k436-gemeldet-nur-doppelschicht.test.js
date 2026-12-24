@@ -43,9 +43,11 @@ const AUTRE_SENS = "autre « gemeldet » : quantités du LN, compteur de cloches
 const ERLAUBT = {
   //  Entrée du 23.12 (S2-HANDELN) : tauschPlaetze cherche la place d'une personne ; les DEUX colonnes sont lues à égalité, jamais une indication fondée sur « gemeldet » seul.
   "src/lib/assistent/planRaus1224.js": [1, "rausPlatz : wem die Zelle gehört (gemeldet → maId, und die Person der ganzen Zelle) — Identität wie planTausch.js, keine Anzeige (S5 24.12)"],
+  "src/lib/assistent/planEntfernen.js": [1, "à qui est la place (gemeldet → maId, et la personne de la case entière) — identité comme planTausch.js, pas une indication (A5 24.12)"],
   "src/lib/assistent/planTausch.js": [1, "tauschPlaetze : à qui est la case (gemeldet → maId, et la personne de la case entière) — identité, pas une indication"],
   "src/components/UnterwegsLeiste.jsx": [2, "compteur de notifications envoyées (number)"],
   "src/legacy/App.jsx": [7, "2 × Doppelschicht (dayCount, la seule exception admise) ; 3 × « vorher » du Verlauf d'une écriture de la colonne gemeldet ; 2 × le champ de saisie « gemeldet als » lui-même"],
+  "src/lib/assistent/planOrdre1224.js": [1, "l’empreinte de la carte confirmée (bild) : les lignes NEUVES que le geste écrirait, comparées à elles-mêmes juste avant d’écrire ; aucune indication (25.12)"],
   "src/lib/assistent/planTuer.js": [1, "« vorher » du Verlauf d'une écriture de la colonne"],
   "src/lib/assistent/veille.js": [1, AUTRE_SENS],
   "src/lib/demo/zwillingKette.demodata.js": [1, "données de démonstration"],

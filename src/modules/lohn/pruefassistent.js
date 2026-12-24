@@ -73,7 +73,7 @@ export const lohnPruefRegelnMitStandard = (r) => ({ ...LOHN_PRUEF_REGELN_STANDAR
  *  ou quinze heures facturées pour une journée de douze. Il devient pur et
  *  partagé : le panneau ET la clôture lisent la même chose. */
 export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
-  statusMap = null, sd = null } = {}) {
+  statusMap = null, sd = null, azkStand = null } = {}) {
   const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
   const zeilenIds = new Set((res.rows || []).map((r) => r && r.maId).filter(Boolean)), beiAnderer = (id, r) => !!id && id !== r.maId && zeilenIds.has(id);   /* deux du même nom : ce qui porte la maId d'une autre ligne est à elle */ const zeilen = (res.rows || []).map((r) => {
     // n°321 : le nom d'une avance ou d'un ticket carburant est SAISI ; celui
@@ -154,7 +154,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && (!t.krankRest || t.krankFrage) && tageMitStunden.has(t.datum))
       .map((t) => String(t.datum)))].sort();
     return {
-      maId: r.maId, name: r.name, ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
+      maId: r.maId, name: r.name, ...(azkStand && azkStand.je.has(String(r.maId)) ? { azkSaldo: azkStand.je.get(String(r.maId)).eingetragen, azkErwartet: azkStand.je.get(String(r.maId)).gerechnet } : {}), ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
       vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragMitVolumen(ma, sd) || {}).stunden : 0) || 0,   // Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
@@ -375,7 +375,7 @@ const schichtZahl = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`; export f
     if (z.azkSaldo != null && z.azkErwartet != null
       && Math.abs(+z.azkSaldo - +z.azkErwartet) > R.azkAbweichung)
       add(z, "azk_abweichung", "mittel",
-        `AZK ${R2d(z.azkSaldo)} h statt ${R2d(z.azkErwartet)} h`,
+        `AZK von Hand eingetragen ${R2d(z.azkSaldo)} h, gerechnet ${R2d(z.azkErwartet)} h`,
         // La chaîne AZK (Vormonat · Aufbau · Abbau · NEU) ne s'affiche qu'au
         // Nachweis : c'est là qu'on voit d'où vient l'écart.
         { lohnSeg: "nachweis", name: clean(z.name) });

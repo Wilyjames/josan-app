@@ -15,9 +15,11 @@ const DROLE = { qualitaet: "qm", projektmanagement: "projektmanager" };
 const EIGEN = { fuhrpark: /^fz-|^g:(fz_|fahrzeug|termin)/, material: /^mat-|^g:(mt_|ausgabe|rueckgabe)/, unterkunft: /^unt-|^unterkunft-buchen|^g:uk_/, fahrgemeinschaft: /^fg-|^fahrgem|^g:fg_|fg-a|besatzung/, kraftstoff: /^fuel-|^g:(kf_|tank|beleg)/, qualitaet: /^qm-|^g:(abweichung|massnahme)|qm-a/, projektmanagement: /^pro-|^nachtrag|^g:nachtrag|pro-a/ };
 /** MA-3 24.12 : plus rien ne reste. Trois « wer schuldet einen Beleg » nomment la personne (fuel-f2, la même liste) ; « kriegen wir den Auftrag gestemmt » sans nom d'Auftrag dit si des Leute sont frei (plan-f29, index.js) ; les trois autres sont réparées. */
 const AUCH = { "wer schuldet mir noch nen beleg": "fuel-f2", "wer hat seinen tankbon noch nicht abgegeben": "wissen:kraftstoff_belege", "von wem krieg ich noch quittungen": "fuel-f2", "die Probe GmbH will was im märz, kriegen wir den auftrag überhaupt gestemmt": "plan-f29" };
+/** A4 (24.12.2026, 323363df47a) : diese sieben beantwortet kraftFragen1224.js aus der Quelle des Schirms, mit Betrag ; ihr eigener Test ist kraftstoff-fragen-1224. Nur sie. */
+const A4_KRAFT = new Set(["was haben wir diese woche vertankt", "wer verbraucht am meisten sprit", "was ham wir für diesel ausgegeben", "wer verbraucht den meisten sprit", "wie viel ham wir letzten monat für sprit ausgegeben", "Diesel wird ja immer teurer, was kostet uns das dieses Jahr bisher", "hat da einer zweimal am selben tag getankt oder sonst was verdächtiges"]);
 describe("chaque phrase trouve sa question ou son geste ; « x » reste à l'autre bureau", () => {
   for (const [n, J] of Object.entries({ A, B, C, D })) for (const p of Object.keys(J)) it(`${n} · ${p} · ${J[p].length}`, () => {
-    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s]); }).map(([s]) => s);
+    const falsch = J[p].filter(([s, soll]) => { const z = lauf(s, DROLE[p] || p).ziel; return soll[0] === "x" ? z.some((x) => EIGEN[p].test(x)) : !z.some((x) => soll.includes(x) || x === AUCH[s] || (x === "unterwegs" && A4_KRAFT.has(s))); }).map(([s]) => s);
     expect(falsch).toEqual([]);
   });
 });
@@ -33,9 +35,9 @@ it("la carte du geste est remplie, et ce qui manque se demande", async () => {
   expect((await karte("qm", "neue abweichung: helm fehlt, bahnhof muster")).entwurf.zeilen).toEqual([["Baustelle", "Bahnhof Muster"], ["Abweichung", "Helm fehlt"]]);
   expect(halt(await karte("fuhrpark", "gib max den caddy"))).toContain("Wily braucht den Zeitraum"); expect(halt(await karte("material", "absperrband an ben rausgeben"))).toContain("Menge");
 });
-it("vers un geste qui écrit : le lieu et les personnes dits restent, jamais un autre lieu à leur place", () => {
+it("vers un geste qui écrit : le lieu et les personnes dits restent, jamais un autre lieu à leur place", () => {   // A5 24.12 : « anna fährt morgen bei max mit » : les noms entiers, puis le geste « Mitfahrer eintragen », dans l'auto de Max
   expect([O("projektmanager", "leg gleis beispiel als baustele an"), O("projektmanager", "nachtrag für muster-projekt 10 stunden mehr"), O("projektmanager", "gleis beispiel is fertig, mach die baustelle zu"), O("fahrgemeinschaft", "anna fährt morgen bei max mit"), O("fahrgemeinschaft", "Ben is krank, such mir nen ersatzfahrer"), O("unterkunft", "such ne unterkunft für anna am bahnhof muster")]).toEqual([
-    "Lege die Baustelle Gleis Beispiel aus dem Auftrag an", "Lege einen Nachtrag an für Muster-Projekt: 10 stunden mehr", "Schließ die Baustelle Gleis Beispiel ab", "Stell die Fahrgemeinschaft für Max Muster und Anna Musterfrau morgen zusammen", "Prüfe die Fahrten von Beispiel Ben nach einem Ersatz", "Buche eine Unterkunft für Anna Musterfrau"]);
+    "Lege die Baustelle Gleis Beispiel aus dem Auftrag an", "Lege einen Nachtrag an für Muster-Projekt: 10 stunden mehr", "Schließ die Baustelle Gleis Beispiel ab", "Anna Musterfrau fährt morgen bei Max Muster mit", "Prüfe die Fahrten von Beispiel Ben nach einem Ersatz", "Buche eine Unterkunft für Anna Musterfrau"]);
 });
 it("une question n'est jamais un ordre ; un ordre déjà écrit reste mot pour mot", () => {
   for (const [d, s] of [["fuhrpark", "wer hat den caddy"], ["fuhrpark", "ist der caddy kaputt?"], ["material", "wer hat 2 warnbaken"], ["kraftstoff", "warum wurde max abgelehnt"], ["unterkunft", "wann zieht max aus"], ["fahrgemeinschaft", "fährt max mit anna"], ["qm", "welche abweichung ist neu"], ["fuhrpark", "Schick Max Muster eine Nachricht: Der Sprinter ist kaputt"], ["fuhrpark", "Weise Max Muster das Fahrzeug MU-ST 2 zu, ab Montag"]]) expect([s, O(d, s)]).toEqual([s, null]);

@@ -1,3 +1,6 @@
 /* JOSAN · le fil des questions (S1-FRAGEN, josan:zwilling_eins_1223 ; chargé seulement avec la clé). Une réponse hors de l'écran n'est ni mesurée ni peinte : un long fil ne freine plus la suivante. */
 .ja-gross .ja-faden>.ja-wechsel:not(:nth-last-child(-n+2)){content-visibility:auto;contain-intrinsic-size:auto 24rem}
 .ja-gross .ja-faden>.ja-wechsel,.maapp .ja .ja-faden>.ja-wechsel{scroll-margin-top:5rem}
+
+/* Un lien parmi les gestes (Route, Anrufen, Internet : alltag1224.js) : posé comme les boutons à côté. */
+.ja .ja-gesten > a.ja-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

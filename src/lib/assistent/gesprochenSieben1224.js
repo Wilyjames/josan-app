@@ -57,7 +57,7 @@ const REGELN = Object.freeze({
     r("fz-f15", "\\bsitzplatze?\\b|\\bsitze\\b|\\bwie viele? .*\\bpassen\\b|\\bpassen\\b.*\\b(?:rein|in den|ins)\\b"),
     r("fz-f5", "\\bteuerste\\w*\\b.*\\b(?:auto|wagen|fahrzeug|bus)\\w*|\\b(?:auto|wagen|fahrzeug)\\w* .*\\bam teuersten\\b", { rest: "teuerste" }),
     r("fz-f5", `\\b(?:kfz|fuhrpark|auto|fahrzeug|leasing) ?kosten\\b|\\bkost(?:en|et)\\b.*\\b(?:uns|monat|monatlich)\\b|\\b(?:ausgegeben|ausgeben|geben wir)\\b.*\\b${AUTO}\\b|\\b${AUTO}\\b.*\\b(?:ausgegeben|ausgeben|kosten|gekostet)\\b`),
-    r("fz-f7", "\\b(?:unfall|unfalle|schaden|panne|pannen|ereignis\\w*)\\b"),
+    r("fz-f7", "\\b(?:beulen?|dellen?|kratzer|unfall|unfalle|schaden|panne|pannen|ereignis\\w*)\\b"),
     r("fz-f7", "\\b(?:kaputt|defekt\\w*|beschadigt)\\b.*\\bgemeldet\\b"),   // MA-3 24.12 : « is am caddy noch was kaputt gemeldet » demande les Meldungen, pas l'état
     r("fz-f8", "\\b(?:werkstatt|kaputt|defekt\\w*|gesperrt|fahrbereit|repariert|reparatur)\\b|\\bist .*\\b(?:fertig|ganz|heile?)$|\\bwas steht gerade\\b|\\b(?:autos?|fahrzeuge|wagen) (?:stehen|steht)\\b", { nicht: /\bkost/ }),
     r("fz-f8", "\\b(?:durfen|darf)\\b.*\\bnicht\\b.*\\bfahren\\b|^wo (?:steht|ist) (?:das|der) \\w+", { nicht: /^wer\b/ }),
@@ -173,6 +173,7 @@ const REGELN = Object.freeze({
 /** Un ordre n'est pas une question : siebenOrdre1224.js le lit. */
 const ORDRE = /^(?:bitte )?(?:gib|gebt|nimm|hol|mach|macht|leg|lege|trag|bring|schick|schreib|sag|stell|setz|pack|bestell|kauf|fordere?|erinnere?|mahne?|zieh|lehn|zahl|behalt|ordne|buch|buche|such|suche|besorg|reservier\w*|kundige?|beende|plane?|informiere?|starte?|erstell|erfasse?|melde|bestatige?|bereite|offne|pruf|prufe|weise?|ub|zeig|zeige)\b/;
 
+export { ORDRE as FRAGE_AUFTRAG };
 const namenVon = (w) => [...((w && w.baustellen) || []), ...((w && w.personen) || []), ...((w && w.kunden) || [])];
 export const siebenWorte = (text, w) => (String(text == null ? "" : text).startsWith("⇢") ? text : ganzeNamen(woerterKlar(text, namenVon(w)), w || {}));
 /** « ⇢fz-f3 … », ou la phrase aux mots clairs, ou la phrase telle quelle (autre profil, autre sujet). */
@@ -190,10 +191,12 @@ export function siebenFrage(text, woerter, drole, nurVor = false) {
   }
   return klar;
 }
+const HAUS_DAVOR = new Set(["pension", "hotel", "wohnung", "ferienwohnung", "unterkunft", "hostel", "apartment", "haus", "gasthof", "gasthaus", "monteurzimmer"]);
 /** « ben » → « Beispiel Ben » : un prénom court est aussi un mot d'une autre langue. Seulement si une seule personne le porte, et aucun chantier. */
 function ganzeNamen(satz, w) {
   const leute = (w.personen || []).map(String), orte = new Set((w.baustellen || []).flatMap((n) => flachSatz(n).split(" "))), da = flachSatz(satz).split(" ");
-  return satz.replace(/[\p{L}]+/gu, (wort, stelle) => { const k = flachSatz(wort); if (k.length < 3 || orte.has(k) || satz[stelle - 1] === "-" || satz[stelle + wort.length] === "-") return wort;   /* S1 24.12 : « Audit-Probe » ist kein Name, auch wenn jemand Probe heißt */  const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
+  const voll = ` ${flachSatz(satz)} `, haus = new Set((w.haeuser || []).map((n) => flachSatz(n)).filter((n) => n && voll.includes(` ${n} `)).flatMap((n) => n.split(" "))); let vor = "";   // « Pension Probe » : ein Haus, nicht Herr Probe (A5, 24.12.) ; die Häuser sind vielleicht noch nicht gelesen, darum zählt auch das Wort davor
+  return satz.replace(/[\p{L}]+/gu, (wort, stelle) => { const k = flachSatz(wort), v = vor; vor = k; if (k.length < 3 || orte.has(k) || haus.has(k) || HAUS_DAVOR.has(v) || satz[stelle - 1] === "-" || satz[stelle + wort.length] === "-") return wort;   /* S1 24.12 : « Audit-Probe » ist kein Name, auch wenn jemand Probe heißt */ const l = leute.filter((n) => flachSatz(n).split(" ").includes(k)); return l.length === 1 && !flachSatz(l[0]).split(" ").every((x) => da.includes(x)) ? l[0] : wort; });
 }
 /** Le bout de phrase capté, avec ses umlauts : la réponse le cite (« „Funkgerät“ finde ich nicht »). */
 function urwort(satz, flach) { const w = [...satz.matchAll(/[\p{L}\p{N}]+/gu)], z = flach.split(" "); for (let i = 0; i + z.length <= w.length; i += 1) if (z.every((k, j) => flachSatz(w[i + j][0]) === k)) return satz.slice(w[i].index, w[i + z.length - 1].index + w[i + z.length - 1][0].length); return flach; }
