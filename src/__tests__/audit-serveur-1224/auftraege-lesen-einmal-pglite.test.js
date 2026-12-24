@@ -18,7 +18,7 @@ const def = async (f) => (await q(`select pg_get_functiondef('public.${f}'::regp
 const schalter = (o) => db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);
 
 beforeAll(async () => {
-  db = (await weltBauen({ log: () => {} })).db; await db.exec(INV);
+  db = (await weltBauen({ log: () => {} })).db; await db.exec(lies("supabase/rollback/20261224015800_plaene_behalten_zwei_1224_inverse.sql")); await db.exec(INV);
   await db.exec((await def("zwilling_auftraege_lesen(text[])")).replace("public.zwilling_auftraege_lesen(", "public.alt_auftraege_lesen(")); await db.exec(MIG); await db.exec("grant execute on function public.alt_auftraege_lesen(text[]) to authenticated");
   await schalter({ "zwilling:regler_1213": "an", "concept:vernetzung_1217": "an", "vernetzung:ausfuehrer_1217": "an" });
   await db.exec("set session_replication_role = replica");
