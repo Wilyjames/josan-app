@@ -10,7 +10,7 @@ import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, mate
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, isoWeek } from "../../lib/dates.js";
 import { DROLE_LABEL, darfMitarbeiterEinladen } from "../../lib/roles.js";
-import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, tagLesen, kwIm, abteilungIm, TAGWORT } from "./handelnBueroHilfe.js";
+import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, tagLesen, kwIm, abteilungIm, TAGWORT, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
 import { schichten, schichtZeile } from "./handelnBueroMehr.js";
 
 export const DRITTE_TUER = Object.freeze({ FAHRT: "fahrtBestaetigen", ZIEL: "wochenzielSetzen", MASSNAHME: "massnahmeAnlegen", SCHULUNG: "schulungAnlegen", UNTERWEISUNG: "unterweisungZuweisen", AUSGABE: "materialAusgeben", BERICHT: "wochenberichtSenden", EINLADUNG: "appEinladung" });
@@ -77,13 +77,15 @@ async function massnahmeLesen(o) {
 // ---- 4. une formation ----------------------------------------------------------------------
 const ZEITRAUM = new RegExp(`[,;]?\\s*(?:\\bvo[nm]\\s+${TAGWORT}\\s+bis\\s+(?:zum\\s+)?${TAGWORT}|\\b(?:am\\s+)?${TAGWORT})(?=[\\s,;.]|$)`, "iu"); const ORT = /[,;]?\s*\bort:?\s+(.+)$/iu;
 async function schulungLesen(o) {
-  const { kopf, text } = teilen(o.satz); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
+  const { kopf, text } = teilen(mitZitat(o.satz)); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
   const thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, ""); const zeilen = [["Person", p.person ? p.person.name : "fehlt"], ["Thema", thema || "fehlt"], ["Zeitraum", wann ? spanne(wann) : "fehlt"], ...(ort ? [["Ort", ort]] : [])];
+  // Z0 24.12 : « am 23.10. » dit en décembre est la formation d'octobre dernier, pas celle de l'an prochain ; la carte le dit, et l'année dite l'emporte toujours.
+  let ohneJahr = ""; if (wann && !/\d{1,2}\.\d{1,2}\.\d{2,4}/u.test(kopf + text) && (new Date(`${wann.von}T12:00:00Z`) - o.jetzt) / 864e5 > 183) { const z = (iso) => `${Number(iso.slice(0, 4)) - 1}${iso.slice(4)}`; wann.von = z(wann.von); wann.bis = z(wann.bis); zeilen[2] = ["Zeitraum", spanne(wann)]; ohneJahr = `Ohne Jahr gesagt: gelesen als ${spanne(wann)}. Für das nächste Jahr sag das Jahr dazu.`; }
   if (!p.person || !thema || !wann) return { halt: "Wily braucht die Person, das Thema und den Zeitraum. Zum Beispiel: Lege eine Schulung für Max Muster an: Erste Hilfe, von 12.01.2027 bis 13.01.2027", zeilen };
   const v = wissen(o, "r_verwaltung"); if (v && Array.isArray(v.schulungen) && v.schulungen.some((s) => s && txt(s.mitarbeiterId) === p.person.maId && klein(s.thema) === klein(thema) && txt(s.von || s.datum).slice(0, 10) === wann.von)) return { halt: "Diese Schulung steht schon in der App.", zeilen };
   const s = { mitarbeiterId: p.person.maId, thema, von: wann.von, bis: wann.bis, ort: ort || null }; const { schulungFehler } = await import("../verwaltung/logic.js"); const fehler = schulungFehler(s); if (fehler) return { halt: fehler, zeilen };
   const da = schichten(o, p.person.name, wann.von, wann.bis);
-  return { zeilen: [...zeilen, schichtZeile(da)], offen: [`An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
+  return { zeilen: [...zeilen, schichtZeile(da)], offen: [...(ohneJahr ? [ohneJahr] : []), `An diesen Tagen lässt sich ${p.person.name} nicht mehr neu einplanen.${da.length ? " Die Schichten oben bleiben im Plan stehen: bitte dort umbesetzen." : ""}`, "Kosten trägt Wily nicht ein. Das machst du bei den Schulungen."],
     schritt: { porte: DRITTE_TUER.SCHULUNG, args: { schulung: s, ruf: rufNeu() }, text: `Die Schulung für ${p.person.name} anlegen` } };
 }
 
@@ -109,7 +111,7 @@ async function ausgabeLesen(roh) {
   const voll = q.inventar.filter((a) => a && !a.deletedAt && !a.archiviert && txt(a.name)); const suche = (name) => voll.filter((a) => wortRe(name(a)).test(o.satz)).sort((a, b) => name(b).length - name(a).length);
   const ganz = suche((a) => txt(a.name)); const wie = ganz.length ? (a) => txt(a.name) : kurzName; const treffer = ganz.length ? ganz : suche(kurzName); const l = treffer.filter((a) => wie(a).length === wie(treffer[0]).length); const a = l.length === 1 ? l[0] : null;
   const vor = a ? o.satz.slice(0, wortRe(wie(a)).exec(o.satz).index) : ""; const z = /(\d{1,4}(?:,\d{1,2})?)\s*(?:x|×|stk\.?|stück|\p{L}{1,8})?\s*$/iu.exec(vor); const menge = z ? Number(z[1].replace(",", ".")) : null;
-  const da = p.person ? schichten(o, p.person.name, tag, tag) : []; const genannt = orteIm(o.welt).find((x) => klein(o.satz).includes(klein(x))) || null; const eigene = [...new Set(da.map((x) => x.ort).filter(Boolean))]; const ort = genannt || (eigene.length === 1 ? eigene[0] : null);
+  const da = p.person ? schichten(o, p.person.name, tag, tag) : []; const genannt = orteImSatz(o.satz, o.welt)[0] || null; const eigene = [...new Set(da.map((x) => x.ort).filter(Boolean))]; const ort = genannt || (eigene.length === 1 ? eigene[0] : null);
   const zeilen = [["Material", a ? txt(a.name) : "fehlt"], ["Menge", menge ? `${String(menge).replace(".", ",")} ${txt(a && a.einheit) || "Stück"}` : "fehlt"], ["Bekommt", p.person ? p.person.name : "fehlt"], ["Baustelle", ort || "fehlt"], ["Tag", anzeigeTag(tag)]];
   const weg = a ? null : artikelFehlt(o.satz, o.welt); if (weg) return { halt: weg, zeilen: p.person ? [["Bekommt", p.person.name]] : [] };
   if (wann && wann.von !== wann.bis) return { halt: `Bitte nur einen Tag nennen. ${bsp}`, zeilen };
@@ -121,7 +123,7 @@ async function ausgabeLesen(roh) {
 
 // ---- 7. un besoin de matériel : une tâche pour le Material (le plan ne change pas) ----------------
 async function bedarfLesen(o) {
-  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "")).replace(/[.,;\s]+$/u, ""); const ort = orteIm(o.welt).find((x) => klein(kopf).includes(klein(x))) || null;
+  const { kopf, text } = teilen(o.satz); const m = FRIST.exec(text) || FRIST.exec(kopf); const bis = m ? tagLesen(m[1], o.jetzt) : null; const was = txt(text.replace(FRIST, "")).replace(/[.,;\s]+$/u, ""); const ort = orteImSatz(kopf, o.welt)[0] || null;
   const zeilen = [["Auftrag", ort || "fehlt"], ["Gebraucht", was || "fehlt"], ["Bis", bis ? anzeigeTag(bis) : "fehlt"]]; if (!ort || !was || !bis) return { halt: "Wily braucht die Baustelle, das Material und einen Tag. Zum Beispiel: Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis 12.01.2027", zeilen };
   return { zeilen: [...zeilen, ["Geht an", DROLE_LABEL.material || "Material"]], offen: ["Der Bedarf geht als Aufgabe an das Material. Im Plan ändert sich nichts."], schritt: { porte: "aufgabeAnlegen", args: { an: "material", titel: `Bedarf für ${ort}: ${was}`, bis, profil: o.kontext.drole, ruf: rufNeu() }, text: "Die Aufgabe an das Material geben" } };
 }

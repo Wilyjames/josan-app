@@ -10,7 +10,7 @@ import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } f
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, nachrichten, stand } from "./handelnBueroHilfe.js";
+import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, periodeLesen, nachrichten, stand, orteImSatz } from "./handelnBueroHilfe.js";
 
 export const MEHR_TUER = Object.freeze({ DOKUMENT: "dokumentAnfordern", ABLEHNEN: "aufgabeAblehnen", TERMIN: "werkstattTermin", ABWEICHUNG: "abweichungErfassen" });
 export const MEHR_ZURUECK = Object.freeze({ dokumentAnfordern: "dokumentAnfordernZurueck", aufgabeAblehnen: "aufgabeAblehnenZurueck", werkstattTermin: "werkstattTerminWeg" });
@@ -87,7 +87,7 @@ async function protokollLesen(o) {
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------
 async function abweichungLesen(o) {
-  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteIm(o.welt).filter((x) => klein(kopf).includes(klein(x))); const ort = orte[0] || null;
+  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
   if (!ort || !text) return { halt: "Wily braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
   const titel = text.length > 90 ? `${text.slice(0, 87).replace(/\s+\S*$/u, "")} …` : text;
   return { zeilen: [["Baustelle", ort], ["Abweichung", text]], offen: ["Einmal erfasst, bleibt sie im Register und wird dort geschlossen: das lässt sich nicht zurücknehmen."],

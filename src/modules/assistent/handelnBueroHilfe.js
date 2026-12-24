@@ -41,6 +41,12 @@ export function datumZahlen(satz) {
   const zahl = kopf.replace(MIT_MONAT, (_, t, m, j) => `${t.padStart(2, "0")}.${String(MONATE.findIndex((x) => new RegExp(`^(?:${x})$`, "iu").test(m)) + 1).padStart(2, "0")}.${j || ""}`);
   return zahl.replace(/(^|[^\d.])(\d{1,2})\.(\s*(?:bis(?:\s+zum)?|und|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${t.padStart(2, "0")}.${m.padStart(2, "0")}.${j || ""}${r}`) + rest;
 }
+/** Z0 24.12 — « Weise die Aufgabe „Adresse erfassen“ der Verwaltung zu » : le titre entre guillemets vaut le texte après « : ». Une phrase qui a déjà son « : » reste telle quelle. */
+export function mitZitat(satz) {
+  const s = txt(satz); if (/:\s/u.test(s)) return s; const m = /[„“"»«‚‘]\s*([^„“”"»«‚‘’]{2,}?)\s*[“”"«»‘’]/u.exec(s); if (!m) return s;
+  const kopf = txt(`${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}`.replace(/\s+/gu, " ")).replace(/[.!]+$/u, "");
+  return `${kopf}: ${txt(m[1])}`;
+}
 /** Un jour dit, en ISO, jamais passé ; sinon `null`. */
 export function tagLesen(wort, jetzt = new Date()) {
   const z = zeitpunkt(`${txt(wort)} um 23:59`, jetzt);
@@ -62,6 +68,12 @@ export function wochenLesen(satz, welt, jetzt) {
   return l.length ? l : null;
 }
 export const orteIm = (welt) => [...new Set(((welt && welt.data && welt.data.weeks) || []).flatMap((w) => ((w && w.blocks) || []).flatMap((b) => (b && b.titles) || [])).map(txt).filter(Boolean))].sort((a, b) => b.length - a.length);
+/** Z0 24.12 — les Baustellen dites dans la phrase : le nom entier ; sinon son premier mot (« Musterstadt » pour « Musterstadt Gbf »), s'il ne désigne qu'UNE Baustelle du plan. Deux Baustellen du même premier mot : aucune n'est devinée. */
+export function orteImSatz(satz, welt) {
+  const k = klein(satz), alle = orteIm(welt), ganz = alle.filter((x) => k.includes(klein(x))); if (ganz.length) return ganz;
+  const w = new Set(k.split(/[^\p{L}\p{N}-]+/u).filter((x) => x.length >= 4)), kurz = alle.filter((x) => { const erst = klein(x).split(/\s+/u)[0]; return erst.length >= 4 && erst !== klein(x) && w.has(erst); });
+  return kurz.length === 1 ? kurz : [];
+}
 export const KEIN_NAME = /^(?:kw|woche|diese\w*|letzte\w*|heute|gestern|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|mitarbeiter\w*|person\w*|leuten?|team|kolleg\w*|baustellen?|alle\w*|fahrer\w*|ist|zeiten|kunden?)$/iu;
 /** Un nom dit après « von / bei / für » que l'app ne connaît pas. Sans ce mot, la demande partait à tout le monde. */
 export function unbekannt(satz, welt) {
