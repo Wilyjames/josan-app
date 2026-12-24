@@ -32,7 +32,10 @@
   let selbst = 0; document.addEventListener('change', e => { if (/^(namen|alle|bruecken|kette)$/.test((e.target.dataset || {}).eb || '')) selbst = e.target.checked ? 1 : 0; }, true);
   const ruhen = () => { if (RUHE.tel() || selbst || S.tour || S.zoom >= 1.38) return; const rot = String(C.rot).toLowerCase();
     document.querySelectorAll('#schilder button.s').forEach(b => { const k = b.dataset.ort || '', art = /^g\d$/.test(k) ? 'g' : k.startsWith('bed.') ? 'b' : b.classList.contains('organ') || /^(zw|org)\./.test(k) ? 'o' : ''; if (!art || b.classList.contains('h') || b.classList.contains('ich')) return;
-      const haelt = (b.style.getPropertyValue('--t') || '').trim().toLowerCase() === rot || (art === 'b' && /wartet|warten/.test(b.title)); if (!haelt) b.classList.add('ruhe-pt'); }); };
+      const haelt = (b.style.getPropertyValue('--t') || '').trim().toLowerCase() === rot || (art === 'b' && /wartet|warten/.test(b.title)); if (!haelt) b.classList.add('ruhe-pt'); });
+    /* Ist kein Weg zu sehen (Probe ohne Fall, ganze Stadt), stünden sonst alle Namen da : Es bleiben der gewählte Ort, dein Platz und höchstens fünf Orte, an denen etwas hängt (roter Punkt). Die anderen sind Punkte. */
+    if (document.querySelector('#schilder .s.neb, #schilder .wl')) return; let n = 0;
+    document.querySelectorAll('#schilder button.s:not(.h):not(.ich):not(.ruhe-pt):not(.p)').forEach(b => { if (/^g\d$/.test(b.dataset.ort || '')) return; if (b.querySelector('.zs') && n < 5) { n++; return; } b.classList.add('ruhe-pt'); }); };
   { const alt = schilder; schilder = (...a) => { const o = alt(...a); try { ruhen(); } catch (e) { console.warn('ruhe', e); } return o; }; }
   /* Die eine Leiste « Suchen oder Josan fragen » (Taste « / ») steht rechts in der Zeile der neun Fragen, die jetzt links eng stehen ; die Glocke im Kopf, wo « Geführte Tour » und die Legende standen (beide ruhen in « Mehr »).
      Die Glocke trägt « n Änderungen » : Gibt es Neues, öffnet sie « Was sich geändert hat » (dwas), sonst die Mitteilungen (glocke). */
