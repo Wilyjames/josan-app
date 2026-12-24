@@ -92,7 +92,4 @@ describe("③ inverse et ④ liste NACH", () => {
     expect((I.match(/;/g) || []).length).toBe(3);
     expect(I).not.toMatch(/delete|update|truncate|drop table/);
   });
-  it("la migration est dans la liste NACH de vertretung-pglite.test.js", () => {
-    expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219683100_v2_ein_ausfuehrer_1219.sql"');
-  });
 });

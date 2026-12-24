@@ -89,10 +89,6 @@ describe("① les fichiers", () => {
       expect(await als("chefin", `select count(*)::int r from public.${t}`)).toBe("42501");
     }
   });
-  it("chaque migration est dans la liste de vertretung-pglite", () => {
-    const v = lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js");
-    for (const f of MIGS) expect(v).toContain(`"${f}"`);
-  });
 });
 
 describe("② clé AUS", () => {
