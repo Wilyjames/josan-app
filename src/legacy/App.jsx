@@ -9990,7 +9990,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             title={loeschtBi===bi?tt("wird gelöscht …"):tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
             onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":"🗑 "+tt("Baustelle")}</button>}{/* 06-K1 : beschriftet wie „🗑 Zeile“, nicht ein „×“ neben „✕ Zuklappen“ */}
           {nurLesen&&<span className="hint" data-testid="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}<BearbeitetGerade art="baustelle" id={week.tag+"|"+bi} ich={!nurLesen}/><button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>{/* 06-K3 */}
-      {openBi===bi&&baustelleKarteAn()&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!=="laedt"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} rechnreg={rechnreg} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}<div className="k2-strip"><span className="k2-ic">⚑</span>
+      <div className="k2-strip"><span className="k2-ic">⚑</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")} ankerName="kasten-hinweis"
           value={hinweise[hk]||""} readOnly={nurLesen} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>{if(!nurLesen)setHinweise({...hinweise,[hk]:v});}}/></div>{/* W1-h 06-M2 : une écriture par saisie (blur/Entrée), et le mois clos la refuse comme l'adresse */}
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
@@ -11119,7 +11119,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           même plan en lecture seule : voir n'est pas écrire. */}
       {!!act.length&&<KastenLeistungsnachweise weeks={data.weeks} kastenKey={`${week.tag}|${bi}`}
         anrs={[...new Set(b.days.map(D=>clean(D.anr)).filter(Boolean))]}
-        von={isoDay(dayDate(week.monday,0))} bis={isoDay(dayDate(week.monday,6))}/>}
+        von={isoDay(dayDate(week.monday,0))} bis={isoDay(dayDate(week.monday,6))}/>}{openBi===bi&&baustelleKarteAn()&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!=="laedt"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} rechnreg={rechnreg} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}
     </div>);
   };
 

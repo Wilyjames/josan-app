@@ -1,4 +1,4 @@
-// DIE BAUSTELLE GANZ (A1, 23.12.2026) — la carte en tête du Kasten ouvert. Affichage seul : la règle vit dans ../baustelleKarte1223.js,
+// DIE BAUSTELLE GANZ (A1, 23.12.2026) — la carte tout en bas du Kasten ouvert, fermée sur une ligne (Chef, 23.12, 23:05). Affichage seul : la règle vit dans ../baustelleKarte1223.js,
 // la ligne dans modules/gemeinsam/info. Clé baustelle:karte_1223 (AUS : rien, avant toute lecture). N'écrit rien, n'envoie rien.
 // Projets, prix et plans de sécurité ne se lisent que pour qui y a droit aujourd'hui (mêmes portes que la pastille Projekt et KastenSipla).
 import { useMemo, useState } from "react";
@@ -9,6 +9,7 @@ import { berlinTag, berlinZeit } from "../../../lib/dates.js";
 import { weekEinsaetzeGemerkt } from "../../../lib/weekEinsaetzeCache.js";
 import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx";
 import { ordnen } from "../../gemeinsam/info/info.js";
+import GanzUnten from "../../gemeinsam/GanzUnten.jsx";
 import { lnBaustellenboxen } from "../../ln/management.js";
 import { wochenplanProjekteLesen, WOCHENPLAN_PROJEKTE_QK } from "../../projekte/wochenplanProjekte.js";
 import { projektierungDarf, projektierungModulAn } from "../../projektierung/schalter.js";
@@ -74,11 +75,12 @@ function Karte({ week, bi, data, drole, statusMap = null, statusLaedt = false, n
     return toast && toast(tt(z.art === "ln" ? "Die Leistungsnachweise sind für dein Profil nicht freigeschaltet." : "Plan senden ist für dein Profil nicht freigeschaltet."), "warn");
   };
   return (
-    <section className="card no-print" data-anker="wochenplan.baustelle-karte" data-punkte={k.punkte.length} aria-label={tt("Stand dieser Baustelle")} style={{ marginBottom: 12 }}>
+    <div className="no-print" style={{ marginTop: 12 }}><GanzUnten hier anker="wochenplan.baustelle-unten" titel="Stand dieser Baustelle" satz={k.satz}>
+    <section data-anker="wochenplan.baustelle-karte" data-punkte={k.punkte.length} aria-label={tt("Stand dieser Baustelle")}>
       <p style={{ margin: "0 0 8px", fontWeight: 620 }} data-anker="baustelle-karte.satz">{tt(k.satz)}</p>
       <InfoListe punkte={alle ? reihe : reihe.slice(0, ZUERST)} oeffnen={oeffnen} gut={k.gut} leer="" />
       {mehr > 0 ? <button type="button" className="btn ghost sm" data-anker="baustelle-karte.alle" aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (${reihe.length})`}</button> : null}
       {k.ungelesen.length ? <p className="hint" role="status" data-anker="baustelle-karte.ungelesen">{laedt ? tt("Wird noch gelesen") : tt("Nicht gelesen")}: {k.ungelesen.map((x) => tt(x)).join(", ")}</p> : null}
-    </section>
+    </section></GanzUnten></div>
   );
 }
