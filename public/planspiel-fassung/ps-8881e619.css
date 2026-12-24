@@ -3196,15 +3196,7 @@ html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a
 html.ruhe #rahmen>#motoren button:not([aria-current]):is(:hover,:focus-visible)>:is(.mvz,.mvt){display:block}
 /* CSS-BUERO, 24.12. : das Feld eines Motors (Zahl und Satz beim Zeigen) lag über der Meldung oben ; solange es offen ist, steht die Meldung darunter. */
 @media(min-width:641px){html.ruhe #toast{transition:translate .16s ease-out}html.ruhe #rahmen:has(>#motoren button:not([aria-current]):is(:hover,:focus-visible)) #toast{translate:0 88px}}
-/* 2 · Die Namen auf der Stadt : dein Platz, der Weg des Falls und was hängt behalten ihren Namen ; die anderen Orte sind leuchtende Punkte, der Name kommt beim Zeigen und beim Fokus. Die Bahnhöfe behalten ihre Nummer. */
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible) .n{display:none}
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
-html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
-html.ruhe #schilder .s.neb:hover,html.ruhe #schilder .s.neb:focus-visible{z-index:40}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible) .n{display:none}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
-html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
-html.ruhe #schilder .s.ruhe-pt:hover,html.ruhe #schilder .s.ruhe-pt:focus-visible{z-index:40}
+/* 2 · Die Namen auf der Stadt : Jedes Gebäude trägt seinen Namen, in seiner Farbe (Ordre du Chef, 24.12., 23:16). Das Aussehen : stil-zz9-zz-schilder.css. */
 /* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
 html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
 html.ruhe #legL{display:none}
@@ -3397,6 +3389,16 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 @media(max-width:740px){#fenster .kz4.drei{display:block}#fenster .kz4.drei .kz{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:6px 0}#fenster .kz4.drei .kz b{font-size:18px;line-height:24px;white-space:nowrap}}
 /* Nummer, Zeichen und Satz einer Aufzählung auf einer Linie */
 #fenster .ueb>.log{display:grid;grid-template-columns:20px 18px minmax(0,1fr);gap:0 10px;align-items:start}#fenster .ueb>.log>time{width:auto;min-width:0;line-height:20px}#fenster .ueb>.log>:is(.ico,.sym){align-self:start;margin:1px 0 0}
+/* Schilder der Gebäude, Verhalten der Karte (Ordre du Chef, 24.12.2026, 23:16 und 23:19). Das Aussehen der Häuser-Schilder schreibt stil-zz9-zz-schilder.css (CSS-BUERO). --p = Farbe des Bereichs, --t = Zustand. */
+#schilder .s.nm{font-size:12px;height:26px;padding:0 8px 0 7px;gap:5px;color:#eaf2f8;background:#07131fe6;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 45%,transparent);border-radius:8px}
+#rahmen #schilder .s.nm.neb:not(.h):not(.ich):not(:hover):not(:focus-visible){opacity:1;color:#cfdce6}
+#schilder .s.nm:hover,#schilder .s.nm:focus-visible{z-index:40;opacity:1}
+#schilder .s.nm:after{background:linear-gradient(color-mix(in srgb,var(--p) 70%,transparent),color-mix(in srgb,var(--p) 25%,transparent))}
+#schilder .s.fern:after{display:none}
+#schilder .ost{position:absolute;height:1.5px;transform-origin:0 50%;background:var(--p);opacity:.5;pointer-events:none}
+@media(max-width:950px){#schilder .s.nm{font-size:11px;height:22px;padding:0 6px;gap:4px}#schilder .s.nm .ico{color:var(--p)}#schilder .s .oz{width:5px;height:5px;border-radius:50%;background:var(--t);flex:none}}
+#boden .hlicht ellipse{fill:var(--p);fill-opacity:.13;stroke:var(--p);stroke-opacity:.42;stroke-width:2}
+#boden .hlicht path{fill:var(--p);stroke:#fff;stroke-opacity:.35;stroke-width:1.2}
 /* Der Weg für die Tastatur (tasten.js): erst zu sehen, wenn er den Fokus hat */
 #zumInhalt{position:fixed;left:var(--a2);top:var(--a2);z-index:99;width:auto;min-height:44px;padding:0 var(--a4);border-radius:var(--r2);background:var(--p3);color:var(--txt);font-size:14px;transform:translateY(-200%);transition:none}
 #zumInhalt:focus{transform:none}
@@ -3418,6 +3420,55 @@ html.ruhe #ueb-b>.split>small,html.ruhe #tafelR .uebwa.ruhe-stumm{display:none!i
 @media(max-width:830px) and (max-height:520px){#rahmen .rechts .tour{padding:0}#rahmen .rechts .tour .kurz{display:none}#rahmen:not(.voll) header>nav button{padding:0 7px}
 #rahmen #zband.direkt .zb2z .dz1 .dles,#rahmen #zband .zb1 .zchip:is(.k-probe,.k-vor)>span:not(.dz1):not(.dz2){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:700px) and (max-height:520px){#rahmen #zband.direkt .zb2z .dst{display:none}#rahmen #zband .zb1:not(.zb2z) .zchip>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* CSS-BUERO · 24.12.2026 · Die Zone « Jetzt lösen » (Auftrag des Chefs, 23:08 ; ZWILLING-LOEST-1224.md).
+   Ein Bild für jedes Fenster, das ein Problem zeigt: unter « Dran: … » ein voller Knopf, daneben ruhige Wege, je Zeile ein kleiner Knopf.
+   Danach steht am selben Platz, was getan ist, mit « Rückgängig ». Das Verhalten schreibt LOTS-VILLE, 390 px gehört MA-TELEFON.
+   .loes > .loes-haupt > .loes-ja, .loes-weg … + .loes-w (ein Satz, .nein = abgelehnt)   .loes.fertig > i, p > b + small, .loes-weg   .loes-r > .zeile + .loes-z oder .loes-s */
+.loes{display:grid;gap:var(--a2,8px);margin:var(--a3,12px) 0 var(--a4,16px)}
+.loes-haupt{display:flex;flex-wrap:wrap;gap:var(--a2,8px)}
+:is(.loes,.loes-r) :is(.loes-ja,.loes-weg,.loes-z){flex:0 0 auto;width:auto;max-width:100%;min-height:40px;margin:0;padding:0 var(--a4,16px);border:0;border-radius:var(--r1,8px);font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-align:center;white-space:normal;cursor:pointer;transition:background .16s ease-out,box-shadow .16s ease-out,color .16s ease-out}
+.loes .loes-ja{background:var(--mint,#61ebc5);color:#06151c}
+.loes .loes-ja:hover{background:#7df1d1}
+.loes .loes-ja:active{background:#4fd6b1}
+.loes .loes-weg,.loes-r .loes-z{background:none;color:var(--txt,#eef4f9);box-shadow:inset 0 0 0 1px #ffffff24}
+.loes .loes-weg:hover,.loes-r .loes-z:hover{background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff40}
+:is(.loes,.loes-r) button:focus-visible{outline:2px solid var(--mint,#61ebc5);outline-offset:2px}
+:is(.loes,.loes-r) button[aria-busy=true]{opacity:.62;cursor:progress}
+:is(#fenster,.loes) .loes-w{margin:0;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb)}
+:is(#fenster,.loes) .loes-w.nein{color:#ffb3a6}
+/* getan */
+.loes.fertig{grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:0 var(--a3,12px)}
+.loes.fertig>i{width:8px;height:8px;border-radius:50%;background:var(--mint,#61ebc5)}
+:is(#fenster,.loes) .loes.fertig p,.loes.fertig p{margin:0;min-width:0}
+.loes.fertig b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--txt,#eef4f9);font-variant-numeric:tabular-nums}
+.loes.fertig small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);overflow-wrap:anywhere}
+/* die Zeile: links wie immer (öffnet die Sache), rechts ihr eigener Knopf */
+.loes-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3,12px);padding-right:28px}
+.loes-r>.zeile{position:static;min-width:0}
+/* der Pfeil der Zeile bleibt ganz rechts, wie ohne Knopf */
+.loes-r>.zeile>.st>.ico:last-child{position:absolute;right:0;top:50%;translate:0 -50%}
+.loes-r .loes-z{min-height:36px;padding:0 var(--a3,12px)}
+.loes-r .loes-s{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2,#a9bccb);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){:is(.loes,.loes-r) button{transition:none}}
+/* CSS-BUERO · 24.12.2026 · Jedes Gebäude hat seinen Namen und seine Farbe (Auftrag des Chefs, 23:16 und 23:19).
+   --p = Farbe des Bereichs, dieselbe wie am Haus (maq/stadt.json, Feld f) ; --t = Stand, wie bisher.
+   Ein Schild: die Scheibe in der Farbe mit dem Zeichen, der Name hell in 12 px, rechts ein kleiner Punkt, wenn dort etwas wartet oder hängt.
+   Diese Datei kommt nach stil-zz9-ruhe.css: Kein Haus ist mehr ein stummer Punkt. Ist kein Platz für den Namen (.p), bleibt die Scheibe. */
+.s[data-ort="zw.tuerme"]{--p:#9feaff}.s[data-ort="prof.chefin"]{--p:#e8c468}.s[data-ort="prof.projektmanager"]{--p:#6fb7ff}.s[data-ort="prof.einsatzleiter"]{--p:#56c2e6}.s[data-ort="prof.verwaltung"]{--p:#ff9eb5}.s[data-ort="prof.qm"]{--p:#c9e265}.s[data-ort="prof.fuhrpark"]{--p:#ffb36b}.s[data-ort="prof.fahrgemeinschaft"]{--p:#8fe0a0}.s[data-ort="prof.unterkunft"]{--p:#d6a5e8}.s[data-ort="prof.material"]{--p:#e3b27a}.s[data-ort="prof.kraftstoff"]{--p:#ff8f7a}.s[data-ort="prof.master"]{--p:#9fb4c8}.s[data-ort="prof.statistiker"]{--p:#7fd0ff}.s[data-ort="prof.lohn"]{--p:#7d8590}.s[data-ort="prof.lnb"]{--p:#b79cff}.s[data-ort="ort.kanal"]{--p:#bfe3f5}.s[data-ort="prof.mitarbeiter"]{--p:#ffd27a}.s[data-ort="prof.teamleiter"]{--p:#9bd46a}.s[data-ort="prof.sakra"]{--p:#f5a66b}
+#rahmen .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){--p1s:#081521e6}
+#rahmen #schilder .s[data-ort="bs"],#rahmen #schilder .s[data-ort^="bs."]{--p:#f2a33a}
+@media(min-width:951px){
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){width:auto;height:28px;min-width:0;gap:6px;padding:0 9px 0 5px;border:0;border-radius:var(--r1);background:var(--p1s);color:var(--txt);opacity:1;font-size:12px;line-height:18px;font-weight:550;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p) 34%,transparent),0 2px 8px #020a1299}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort)>.ico{display:block;box-sizing:border-box;flex:none;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--p);color:#06121b;stroke-width:2.2}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort):not(.p)>.n{display:inline!important}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort)>:is(.zs,.oz){display:block!important;flex:none;width:6px;height:6px;border-radius:50%}
+#rahmen #schilder .s>.oz{background:var(--t)}#rahmen #schilder .s>.oz~.zs{display:none!important}
+#rahmen #schilder .s.p:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){height:26px;padding:0 4px}
+#rahmen #schilder .s:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort):is(:hover,:focus-visible){z-index:40;background:var(--p3);box-shadow:inset 0 0 0 1px var(--p),0 4px 14px #020a12cc}
+/* gewählt: ein klarer Rand im Stand ; dein Platz: ein goldener Rand */
+#rahmen #schilder .s.h:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){font-weight:600;box-shadow:inset 0 0 0 1.5px var(--t),0 0 0 4px color-mix(in srgb,var(--t) 16%,transparent),var(--hebe1)}
+#rahmen #schilder .s.ich:is([data-ort^="prof."],[data-ort="zw.tuerme"],[data-ort="ort.kanal"],[data-ort="bs"],.ort){box-shadow:inset 0 0 0 1.5px var(--gold),0 2px 8px #020a1299}
+}
 /* ---- unsere Auswahl (wahlknopf.js): ein Feld wie die anderen, darunter unsere Liste ---- */
 select[hidden]{display:none!important}
 #rahmen button.wknopf,dialog button.wknopf,.wknopf{display:grid!important;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:10px;width:100%;min-width:0;min-height:44px;height:auto;margin:0;padding:9px 13px 9px 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font:inherit;font-size:14px;font-weight:500;line-height:20px;text-align:left;cursor:pointer;transition:border-color .16s,background-color .16s}

@@ -200,7 +200,8 @@ async function zurueckLesen(o) {
 }
 
 // ---- 10. die Laufzeit einer Baustelle -------------------------------------------------------------
-const LAUFZEIT = /^(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu; export const LAUFZEIT_TUER = "baustelleLaufzeit";
+const LAUFZEIT = /^(?!.*\bprojekt)(?:bitte\s+)?(?:verlänger|verkürz)\S*\s.*\bbis\b/iu;   // « das Projekt X » hat seine eigene Tür (pj_feld)
+ export const LAUFZEIT_TUER = "baustelleLaufzeit";
 const istLaufzeit = (s, welt) => LAUFZEIT.test(s) && !leute(s, welt).personen.length && !uhr(s).bis && !/\b(?:unterkunft|vertrag|miete|haus|pension|krank\p{L}*|aufgabe|frist)\b/iu.test(s) && orte(s, welt).length === 1;
 async function laufzeitLesen(o) {
   const [ort] = orte(o.satz, o.welt), T = tage(o.satz, o.jetzt), bis = T && T.iso.length ? T.iso.at(-1) : null, zeilen = [["Baustelle", ort]]; if (!bis) return BRAUCHT_TAG(`Verlängere die Baustelle ${ort} bis 22.01.`); const alle = await o.lesen.pjProjekte(); if (!alle) return halt("Die Projekte sind nicht gelesen. Es wird nichts geändert", zeilen);
