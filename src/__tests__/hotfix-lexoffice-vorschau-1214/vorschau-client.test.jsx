@@ -67,7 +67,7 @@ describe("② AN : la feuille", () => {
   });
   it("tout ce qui partira, en champs ; lecture expliquée ; pièces ; boutons ; aucun select, aucun px", () => {
     const h = renderToStaticMarkup(<Blatt zeile={ZEILE} name="Erika Beispiel" person="Erika Beispiel" onSenden={() => {}} onAbbrechen={() => {}} />);
-    for (const t of ["Vor dem Senden prüfen", "Lieferant (Tankstelle) in Lexoffice", "Bezeichnung / Verwendungszweck", "Belegdatum", "Leistungsdatum",
+    for (const t of ["Vor dem Senden prüfen", "Name der Person in Lexoffice", "Bezeichnung / Verwendungszweck", "Belegdatum", "Leistungsdatum",
       "Bruttobetrag (€)", "MwSt-Satz", "MwSt-Betrag (€)", "Nettobetrag (€)", "Kategorie in Lexoffice", "Fahrtkosten MA", "Person / Kostenstelle",
       "Belegnummer in Lexoffice", "TB-4444444444", "2 Anhänge", "An Lexoffice senden", "Abbrechen", "Fälligkeit (optional)", "In die Bemerkung übernehmen",
       "Geht als: „Tankbeleg TB-4444444444 · Person: Erika Beispiel“", "noch nicht gelesen"]) expect(h, t).toContain(t);
@@ -125,7 +125,7 @@ describe("③ logique", () => {
   });
   it("règles du serveur ; seul ce qui change part", () => {
     expect(V.vorschauFehler(o, o)).toBeNull();
-    expect(V.vorschauFehler({ ...o, lieferant: "" }, o)).toMatch(/^Lieferant/);
+    expect(V.vorschauFehler({ ...o, lieferant: "" }, o)).toMatch(/^Name der Person/);
     expect(V.vorschauFehler({ ...o, brutto: "0" }, o)).toMatch(/^Bruttobetrag/);
     expect(V.vorschauFehler({ ...o, datum: "" }, o)).toBe("Belegdatum fehlt");
     expect(V.vorschauFehler({ ...o, datum: "2024-01-01" }, o)).toMatch(/^Belegdatum/);

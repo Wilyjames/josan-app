@@ -86,8 +86,8 @@ describe("Le dialogue — motif obligatoire, commentaire facultatif", () => {
     expect(B.ablehnungFehler({ grund: "zu teuer", kommentar: KOMMENTAR }).map((x) => x.feld)).toEqual(["grund"]);
     expect(B.ablehnungFehler({ grund: "doppelt", kommentar: "   zehn Zeich   " }).map((x) => x.feld)).toEqual([]);
     for (const kommentar of [undefined, "", "  kurz da   "]) expect(B.ablehnungFehler({ grund: "doppelt", kommentar })).toEqual([]);
-    expect([undefined, null, "  ", " ok ", "  zehn Zeich  "].map(B.kommentarSatz)).toEqual(["Ohne Kommentar", "Ohne Kommentar", "Ohne Kommentar", "Kommentar: ok", "zehn Zeich"]);
-    for (const k of ["", "x", "123456789"]) { const s = B.kommentarSatz(k); expect(s.length).toBeGreaterThanOrEqual(10); expect(B.kommentarSatz(s)).toBe(s); }   // le contrôle du serveur (10 signes) passe toujours
+    expect([undefined, null, "  ", " ok ", "  zehn Zeich  "].map(B.kommentarSatz)).toEqual(["Ohne Kommentar", "Ohne Kommentar", "Ohne Kommentar", "ok", "zehn Zeich"]);
+    for (const k of ["", "x", "123456789"]) { const s = B.kommentarSatz(k); expect(B.kommentarSatz(s)).toBe(s); }   // 20261224009800 : le serveur ne compte plus les signes
   });
   it("les fautes se lisent au dialogue quand on a tenté de confirmer", () => {
     const html = renderToStaticMarkup(<BelegAblehnenDialog beleg={{ id: "b", status: "eingereicht" }} start={{ grund: "", kommentar: "kurz", gezeigt: true }} />);
