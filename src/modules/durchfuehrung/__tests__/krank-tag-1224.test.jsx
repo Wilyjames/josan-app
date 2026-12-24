@@ -19,7 +19,8 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { durchfuehrungRepository } from "../repository.js";
 import { ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { abwesenheitsPruefer } from "../../abwesenheit/deckung.js";
-import KrankAmTag, { krankFolgetag, krankTagFolge, krankTagFrage } from "../components/KrankAmTag.jsx";
+import { readFileSync } from "node:fs";
+import KrankAmTag, { krankFolgetag, krankFrageOffen, krankTagFolge, krankTagFrage } from "../components/KrankAmTag.jsx";
 
 const TAG = "16.11-22.11.26", D = 1, NAME = "Nora Erfunden", KEY = `b0:t${D}:p0`, id = eKey(TAG, 0, D, 0);
 const woche = (status = "") => { const b = emptyBlock(); b.titles[D] = "Probe"; b.days[D] = { ...b.days[D], uhrzeit: "08:00-16:00", status, sid: "s-kt" };
@@ -83,7 +84,7 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     const kats = kategorienAusDaten({ monat: "2026-11", ma, antraege, ist: karte, befund, heute: "2026-12-01", einsaetze, sd: stamm });
     const lm = berechneLohnMonat({ einsaetze, sd: stamm, konfig: { nurBestaetigte: false }, monat: "2026-11", ist: karte, befund, kategorienJeMa: new Map([[NAME, kats]]) }), z = lm.rows[0];
     const n = nachweisMonat({ monat: "2026-11", name: NAME, sd: stamm, einsaetze, kategorien: kats, ist: karte, befund });
-    return { kats, z, n, rest: kats.filter((k) => k.krankRest), ganz: kats.filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum), anomalien: lohnAnomalien(lohnZeilenAus({ res: lm, sd: stamm }), null, "2026-12-01").map((a) => a.typ) };
+    return { kats, z, n, rest: kats.filter((k) => k.krankRest), ganz: kats.filter((k) => k.kuerzel === "Krank" && !k.krankRest).map((k) => k.datum), funde: lohnAnomalien(lohnZeilenAus({ res: lm, sd: stamm }), null, "2026-12-01"), get anomalien() { return this.funde.map((a) => a.typ); } };
   };
   it("après 2 h : 2 h de travail et le reste en Krank jusqu'au jour fait en entier, aucune Aufstockung en plus", async () => {
     await antworte({ tagAntwort: "frueher_weg" }); const m = monat({ ist: { von: "08:00", bis: "10:00" } });
@@ -98,6 +99,14 @@ describe("krank gegangen : le reste de la Schicht prévue est payé en Krank (d�
     await antworte({}); const vor = { von: "08:00", bis: "10:00" }; expect(monat({ ist: vor }).anomalien).toContain("abwesend_mit_stunden");
     await antworte({ tagAntwort: "frueher_weg" }); expect(monat({ ist: vor }).anomalien).not.toContain("abwesend_mit_stunden"); expect(monat({ ist: vor }).anomalien).not.toContain("krank_rest_offen");
     expect(monat({ ist: vor, antraege: [] }).anomalien).toContain("krank_rest_offen");
+  });
+  it("le chemin vers la question (ABNAHME-2, 24.12.) : la semaine du jour Krank, et la ligne reste dans « Nur offene » jusqu'à la réponse", async () => {
+    await antworte({}); const m = monat({ ist: { von: "08:00", bis: "10:00" } }); expect(m.funde.find((a) => a.typ === "abwesend_mit_stunden").ziel).toEqual({ view: "durchfuehrung", weekTag: TAG });
+    const urlaub = monat({ ist: { von: "08:00", bis: "10:00" }, antraege: [{ ...krank, typ: "urlaub" }] }).funde.find((a) => a.typ === "abwesend_mit_stunden"); if (urlaub) expect(urlaub.ziel).toEqual({ view: "abwesenheiten" });
+    const offen = async (ist = {}) => { const s = await sGet("state:durchfuehrung", {}), week = woche(), l = arbeitsliste(week, s, new Date(2026, 11, 1), weekEinsaetze(week)); return krankFrageOffen(krankTagFrage(l[0], { state: s, week, antrag: krank, ist, liste: l })); };
+    expect(await offen()).toBe(true); await antworte({ tagAntwort: "frueher_weg" }); expect(await offen()).toBe(true); expect(await offen({ [id]: { von: "08:00", bis: "10:00", st: "ok" } })).toBe(false);
+    await antworte({ tagAntwort: "gearbeitet" }); expect(await offen()).toBe(false); expect(krankFrageOffen(null)).toBe(false);
+    expect(readFileSync(new URL("../components/DurchfuehrungBoard.jsx", import.meta.url), "utf8")).toContain('z.status === "offen" || krankFrageOffen(krankFrageVon(z))');
   });
   it("malade avant le début : pas travaillé, le jour entier est Krank, la Schicht 0", async () => { await antworte({ status: "nicht_durchgefuehrt", grundId: "krank" }); const m = monat(); expect(m.ganz).toEqual(ALLE); expect(m.rest).toEqual([]); expect(m.z.netMin).toBe(0); });
   it("à la dernière minute : une minute reste ; au plan exact ou plus longtemps : aucun Krank, et la règle des 8 h comme pour tout le monde", async () => {

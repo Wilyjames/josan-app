@@ -32,6 +32,9 @@ export function krankTagFrage(z, { state, week, antrag, ist, zusatz = null, list
   return { antwort: hier.antwort, istGilt: hier.istGilt, unbezahlt: !bezahlt(z), beide: bezahlt(z) && (z.status === "durchgefuehrt" || hier.istGilt), urteil, rest: urteil.weg ? mitBoden(krankTagRest(alle, summeNet(ausgefallen))) : 0, folgetag };
 }
 
+/** La question attend-elle encore quelqu'un ? Sans réponse, ou « krank gegangen » sans Ist-Zeit freigegeben : le mois ne se clôt pas, la ligne reste dans « Nur offene ». */
+export const krankFrageOffen = (f) => !!f && (!f.antwort || f.urteil.wartet === true);
+
 const ANTWORT = Object.freeze({ gearbeitet: "Hat trotz Krankmeldung gearbeitet.", frueher_weg: "Ist während der Schicht krank gegangen." });
 /** Ce que la réponse fait dans la paie, dit comme la paie le juge. */
 const stunden = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, "0")} Std.`;
