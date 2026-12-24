@@ -84,3 +84,15 @@ describe("Wily im Alltag", () => {
       "Such eine Unterkunft in der Nähe", "Such ein Hotel für Max Muster", "Wo ist das Fahrzeug?", "Mach den Plan fertig", "Zieh Max Muster 50 Euro ab", "Wie viel ist offen?", "Was macht Max Muster?", "Wie viel kostet die Unterkunft?", "Wie komme ich zu meiner Baustelle?", "Erinnere Max Muster an die Bestätigung", "Wann ist Max Muster im Urlaub?", "Ist morgen jemand krank?", "Setz den Treffpunkt auf 5 Uhr"]) expect(a(q), q).toBeNull();
   });
 });
+it("Austritt, Plan als PDF, Einstellungen, Übersetzen, eine Nummer, Allgemeinwissen", () => {
+  const w = { data: { ...welt.data, stammdaten: { mitarbeiter: [{ id: "m1", name: "Dario Beispiel", tel: "49170000001" }] } } }, u = (q, drole = "chefin") => alltag(q, { welt: w, kontext: { drole, person: K.person }, jetzt: JETZT });
+  for (const q of ["Kündige Dario Beispiel", "Dario Beispiel hat gekündigt", "Dario Beispiel verlässt uns"]) expect(u(q), q).toEqual({ satz: "Entferne den Mitarbeiter Dario Beispiel" });
+  const g = u("Dario Beispiel verlässt uns zum 31.01.2027").f; expect(g.saetze[0].text).toBe("Dario Beispiel geht zum 31.01.2027."); expect(g.vorschlaege[0].frage).toBe("Weise der Verwaltung eine Aufgabe zu: Austritt von Dario Beispiel zum 31.01.2027 vorbereiten, bis 31.01.2027");
+  expect(u("Kündige den Vertrag von Pension Linde zum 31.01.2027")).toBeNull();
+  for (const q of ["Exportiere den Wochenplan als PDF", "Druck den Wochenplan", "Wochenplan drucken", "Drucke mir den Plan von dieser Woche aus"]) { const x = u(q); expect(x && x.f && x.f.saetze[0].text, q).toBe("Der Wochenplan KW 52 ist bereit."); expect(x.f.gesten[0]).toMatchObject({ id: "plan-pdf", art: "tun" }); }
+  expect(u("Druck den Wochenplan für nächste Woche").f.saetze[0].text).toBe("Der Wochenplan für KW 53 ist nicht angelegt.");
+  expect(u("Öffne die Einstellungen").f.vorschlaege.map((v) => v.text)).toContain("Dunkel");
+  expect(u("Übersetze Guten Morgen auf Polnisch")).toEqual({ satz: "Übersetze auf Polnisch: Guten Morgen" }); expect(u("Was heißt Guten Morgen auf Polnisch?")).toEqual({ satz: "Übersetze auf Polnisch: Guten Morgen" }); expect(u("Übersetze für Dario Beispiel: Treffpunkt ist um 6 Uhr auf Polnisch")).toBeNull();
+  expect(u("Wem gehört die Nummer 0170 000001?").f.saetze[0].text).toBe("Die Nummer gehört Dario Beispiel."); for (const d of ["material", "fuhrpark"]) if (!(ansichtenVon(d) || []).includes("stamm")) expect(JSON.stringify(u("Wem gehört die Nummer 0170 000001?", d)), d).not.toContain("Dario");
+  expect(u("Wie viele Einwohner hat Berlin?").f.gesten[0].href).toContain("Einwohner"); expect(u("Wer hat gestern gearbeitet?")).toBeNull();
+});

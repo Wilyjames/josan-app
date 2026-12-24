@@ -185,7 +185,7 @@ const ALLTAG = [
   B("was hat(?: uns)? (?:josan|w[iy]l+(?:[iy]e?|ey))(?: bisher| schon| uns)* (?:eingespart|gespart|gebracht|geholfen|gerettet|verhindert)", Z("wi-f7")),
   B(`(?:wie hoch (?:sind|waren)|was sind|was kosten uns|wie viel (?:sind|waren|kosten)) (?:die |unsere )?(fahrt|reise)(?:kosten)?${ZEITEN}(?: insgesamt)?`, Z("wi-f9", "$1 $2")),
   B(`(?:was sind |wie sind |zeig(?: mir)? )?(?:die |unsere |alle )?(fahrt|reise)kosten${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1 $2")),   // « Fahrtkosten im November »
-  B(`(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
+  B(`(?:(?:zeig(?:e|t)?|nenn(?:e|t)?|sag)(?: mir| uns)?(?: bitte)? |wie sind |was sind )?(?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),   // « Kosten im November » : seule, elle ne continue pas la question d'avant
   B(`(?:was|wie viel) haben wir${ZEITEN}(?: insgesamt| alles| zusammen)? ausgegeben${ZEITEN}`, Z("wi-f9", "$1$2"), OHNE_LAGER),   // l'argent ; au Material, « ausgegeben » est son mot pour le matériel
   B(`wie viel geld (?:haben wir|ist|wurde)${ZEITEN}(?: insgesamt| schon)? (?:ausgegeben|weggegangen|raus)(?: worden)?${ZEITEN}`, Z("wi-f9", "$1$2")),
   B(`wie hoch (?:sind|waren) (?:die |unsere |alle )?(?:gesamt)?(?:kosten|ausgaben)${ZEITEN}(?: insgesamt| zusammen)?`, Z("wi-f9", "$1")),

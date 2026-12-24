@@ -533,6 +533,7 @@ export default function AssistentFrage({
   const auftragNimm = useAuftragPost({ an: gross, wissen: wissenQ, text, setText, stellen });   /** JOSAN UNTERWEGS (24.12, unterwegs.js) : la phrase dite devient une réponse courte, une phrase que Josan prépare déjà, ou la réponse à SA question. */
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
     const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null; if (u.oeffne) { if (!tueren || typeof tueren.gehZu !== "function" || tueren.gehZu(u.oeffne) === false) return false; setText(""); return true; }   // « Öffne den 22.12. im Plan » : la semaine de ce jour s'ouvre tout de suite
+    if (u.zurueck) { setText(""); mitwachsen(ende.current, 8000); befehlZurueck(u.zurueck); return true; }   // « Mach das rückgängig » puis « Ja » : le retour part
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
     if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)
     if (u.relais) { const v = relaisFuer(u.relais); if (!v || !(v.an || []).length || u.relais.relaisGesendet) return false; setText(""); relaisSenden(u.relais, v); return true; }
@@ -603,7 +604,7 @@ export default function AssistentFrage({
   const zuletztZurueck = (q) => {
     const x = [...faden].reverse().find((y) => y.lauf && y.lauf.ok && y.stand === "lauf");
     if (!x) { zaehler.current += 1; const id = `a${zaehler.current}`; setErgebnis(null); setText(""); setReiter("gespraech"); setFaden((alt) => [...(viel ? alt : []), { id, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [{ text: NICHTS_ZURUECK.text, kopf: true }] }, zeit: (jetzt || new Date()).toISOString() }]); return; }
-    setErgebnis(null); setText(""); setFaden((alt) => [...alt.filter((y) => y.id !== x.id), { ...x, text: q }]); setReiter("gespraech");
+    setErgebnis(null); setText(""); setFaden((alt) => [...alt.filter((y) => y.id !== x.id), { ...x, text: q, zurueckFragt: true }]); setReiter("gespraech");
   };
   const relaisMitAnsicht = (ansicht, v) => (v && ansicht && josanRelaisAn() ? { ...v, ansicht } : v);
   const dauerNeu = ({ satz, rhythmus }) => {
@@ -716,7 +717,7 @@ export default function AssistentFrage({
     const aus = () => setSpricht((p) => (p === x.id ? null : p)), weiter = () => { aus(); if (fragtZurueck(wort) && dikatErlaubt(sp) === true && !diktat.current) diktatStarten(); }; if (vorlesen(fuersOhr(wort, "de"), { sprache: "de", onFehler: aus, onStimme: (s) => { if (s.art === "frau") setStimmFehler("stimme_frau"); }, onLaden: (mb) => setStimmeLaden((y) => y || { mb, anteil: null }), onEnde: weiter })) setTimeout(() => setSpricht(x.id), 0);   // ein Gespräch : fragt Josan, hört er danach von selbst zu (A5, 24.12)
   }, [faden, darfFragen]);
 
-  const ausfuehren = async (eintrag, g) => { if (g && g.art === "zwilling") { const r = zwillingOeffnen(g, kontext); if (!r.ok) setErgebnis(r); return; } if (g && g.art === "auftrag") { if (laeuft) return; const r = gesteVoll(g, { tueren, kontext, welt: weltJetzt() }); if (r.refus) setErgebnis({ ok: false, art: "auftrag", refus: r.refus }); else stellen(r.satz, { befehlStatt: r.befehl }); return; }   // Z1 josan:voll_handeln_1213 : un geste « auftrag » ne fait RIEN — il pose l'Auftrag dans le fil, qui attend « Ja » (n'existe que sous la clé)
+  const ausfuehren = async (eintrag, g) => { if (g && g.art === "tun") { if (typeof g.tun === "function") await g.tun(); return; } if (g && g.art === "zwilling") { const r = zwillingOeffnen(g, kontext); if (!r.ok) setErgebnis(r); return; } if (g && g.art === "auftrag") { if (laeuft) return; const r = gesteVoll(g, { tueren, kontext, welt: weltJetzt() }); if (r.refus) setErgebnis({ ok: false, art: "auftrag", refus: r.refus }); else stellen(r.satz, { befehlStatt: r.befehl }); return; }   // Z1 josan:voll_handeln_1213 : un geste « auftrag » ne fait RIEN — il pose l'Auftrag dans le fil, qui attend « Ja » (n'existe que sous la clé)
     if (laeuft) return;
     setLaeuft(true);
     try {

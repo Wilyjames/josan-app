@@ -10,7 +10,7 @@ import { feiertageJahr, feiertagKalenderNamen } from "../../lib/feiertagListe.js
 import { kwVon } from "../../lib/hotfixLesbar1215.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { treffpunktRoute, treffpunktOhneWort } from "../../lib/treffpunkt.js"; import { weekEinsaetze } from "../../lib/woche.js";
-import { txt, klein, tagLesen, sdVon, maVon, orteIm, orteImSatz, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js";
+import { txt, klein, tagLesen, sdVon, maVon, orteIm, orteImSatz, TAGWORT } from "./handelnBueroHilfe.js"; import { personenImSatz } from "./handelnEmpfaenger.js"; import { ansichtenVon } from "../../lib/roles.js";
 
 const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 const wochentag = (iso) => TAGE[new Date(`${iso}T12:00:00Z`).getUTCDay()];
@@ -191,13 +191,28 @@ const VOR = /^(?:lies|les|sag|sprich)(?: es| das| mir| mir das| mir die antwort|
 export const vorFolge = (q) => { const k = kern(q); return UNKLAR.test(k) || (/\b(?:vor|laut|sag)\b/u.test(k) && VOR.test(k)); };
 const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const VORMONAT = /(?:\b(?:von|vom|im|aus|für|des)\s+)?(?:dem\s+|den\s+|des\s+)?(?:\b(?:letzte[mns]|vorige[mns]|vergangene[mns])\s+monats?\b|\bvormonats?\b)/iu;
+const gross = (s) => `${txt(s)[0].toUpperCase()}${txt(s).slice(1)}`;
+const sieht = (kontext, ansicht) => (ansichtenVon(kontext && kontext.drole) || []).includes(ansicht);
+const nummer = (s) => txt(s).replace(/\D/gu, "").replace(/^(?:0049|49|0)/u, "");
+const DRUCKEN = /^(?:(?:druck|exportier|speicher|erstell|mach|zeig|gib|öffne)\S*(?: mir)? (?:den |einen |bitte )*(?:wochen|einsatz)?plan\b.*\b(?:pdf|aus|drucken|ausdrucken)|druck\S*(?: mir)? (?:den )?(?:wochen|einsatz)?plan\b.*|(?:wochen|einsatz)?plan(?: .*)? (?:als pdf|drucken|ausdrucken|exportieren))$/u;
+const AUSTRITT = /^(?:bitte\s+)?(?:kündig\S*|entlass\S*|feuer\S*)\s|\b(?:verlässt\s+(?:uns|die\s+firma|den\s+betrieb)|hat\s+(?:zum\s+\S+\s+)?gekündigt|hört\s+(?:zum\s+\S+\s+|am\s+\S+\s+)?(?:bei\s+uns\s+)?auf|scheidet\s.*aus|ist\s+(?:zum\s+\S+\s+|am\s+\S+\s+)?ausgeschieden|geht\s+zum\s+\d)(?![^?]*\?)/iu;
 function anders(k, q, { welt, kontext, jetzt, faden }) {
   const davor = (faden || []).at(-1), buero = !!(kontext && kontext.drole); let m;
   if (vorFolge(q) && !UNKLAR.test(k)) return davor && davor.f ? { vorlesen: true } : F("Es steht noch keine Antwort da, die ich vorlesen kann.");
   if ((m = /^(?:(?:schalt|mach|stell)\S*(?: bitte)?(?: mir)?(?: (?:den|das|die|es|auf))?(?: (?:app|anzeige|bildschirm))?(?: auf)? )?(dunkelmodus|dunkel|dark ?mode|nachtmodus|hell|hellmodus|heller modus|tagmodus)(?: (?:ein|an|aus|machen|schalten|stellen))?$/u.exec(k))) { const aus = / aus$/u.test(k), dunkel = /dunkel|dark|nacht/u.test(m[1]) !== aus; return { anzeige: dunkel ? "dunkel" : "hell" }; }
   if ((m = /^(?:mach\S* |stell\S* )?(?:die )?(?:schrift|schriftgröße|buchstaben|text)(?: (?:bitte|etwas|viel|ein bisschen))* (größer|kleiner)(?: machen| stellen)?$/u.exec(k)) || (m = /^(größere|kleinere) schrift$/u.exec(k)) || (/^ich kann (?:das|die schrift|es) (?:nicht|kaum|schlecht) lesen$/u.test(k) && (m = [k, "größer"]))) return { anzeige: m[1].startsWith("größer") ? "groesser" : "kleiner" };
   if (VORMONAT.test(q) && !/:\s/u.test(q)) { const h = berlinTag(jetzt), j = Number(h.slice(0, 4)), n = Number(h.slice(5, 7)) - 1; return { satz: txt(q.replace(VORMONAT, ` im ${MONAT[(n + 11) % 12]} ${n ? j : j - 1} `)).replace(/\s+([?.!,])/gu, "$1") }; }
+  if ((m = /^(?:bitte\s+)?übersetz\S*\s+(?:mir\s+|bitte\s+)*(?!(?:das\s+)?(?:für|an)\s)[„"]?(.+?)["“”]?\s+(?:auf|ins?)\s+(\p{L}*(?:isch|ische))[.!?]*$/iu.exec(q)) && !/:/u.test(q)) return { satz: `Übersetze auf ${gross(m[2]).replace(/e$/u, "")}: ${m[1]}` };
+  if ((m = /^was (?:heißt|bedeutet) (.+) auf (\S+isch)$/u.exec(k))) return { satz: `Übersetze auf ${gross(m[2])}: ${txt(q.replace(/^\S+\s+\S+\s+/u, "").replace(/\s+auf\s+\S+$/iu, "")).replace(/[„“”"]/gu, "")}` };
+  if (/^(?:öffne |zeig\S* |geh (?:in|zu) )?(?:mir )?(?:die |den |zu den |meine )?(?:einstellungen|app-einstellungen|optionen)(?: öffnen| zeigen)?$/u.test(k)) return frag("Das kann ich gleich für dich einstellen.", "Was möchtest du ändern?", [{ text: "Dunkel", frage: "Schalte den Dunkelmodus ein" }, { text: "Hell", frage: "Mach die Anzeige hell" }, { text: "Schrift größer", frage: "Mach die Schrift größer" }, { text: "Schrift kleiner", frage: "Mach die Schrift kleiner" }]);
   if (!buero) return null;
+  if (sieht(kontext, "plan") && DRUCKEN.test(k)) { const w0 = berlinTag(jetzt), plus = /übernächst/u.test(k) ? 14 : /nächst|kommend/u.test(k) ? 7 : /letzt|vorig/u.test(k) ? -7 : 0, kwM = /\b(?:kw|kalenderwoche) ?(\d{1,2})\b/u.exec(k), kwW = kwM ? montagDer(kwM && Number(kwM[1]) < 10 && w0.slice(5, 7) === "12" ? Number(w0.slice(0, 4)) + 1 : Number(w0.slice(0, 4)), Number(kwM[1])) : null, tag = kwW || berlinTagPlus(w0, plus), weeks = (welt && welt.data && welt.data.weeks) || [];
+    const w = weeks.find((x) => { const mo = x && x.monday ? berlinTag(new Date(x.monday)) : null; return mo && tag >= mo && tag <= berlinTagPlus(mo, 6); }); if (!w) return F(`Der Wochenplan für KW ${kwVon(tag)} ist nicht angelegt.`);
+    return F(`Der Wochenplan KW ${kwVon(tag)} ist bereit.`, { mehr: ["Ein Tipp öffnet ihn. Dort druckst du ihn oder speicherst ihn als PDF."], gesten: [{ id: "plan-pdf", art: "tun", text: "Plan als PDF", tun: async () => { const { printEinsatzplan } = await import("../../legacy/App.jsx"); printEinsatzplan(w, null, weeks); } }] }); }
+  { const g = AUSTRITT.exec(q) && !/\b(?:vertrag|unterkunft|pension|hotel|wohnung|versicherung|abo)\b/iu.test(q) ? personenImSatz(q, maVon(welt)).personen : []; if (g.length === 1) { const n = g[0].name, t = new RegExp(`(?:^|\\s)(${TAGWORT})(?=[\\s,.!]|$)`, "iu").exec(q), iso = t ? tagLesen(t[1], jetzt) : null;
+    if (!iso || iso <= berlinTag(jetzt)) return { satz: `Entferne den Mitarbeiter ${n}` };   // l'Austritt vaut le jour même : l'écran demande le mot LÖSCHEN
+    return frag(`${n} geht zum ${anzeigeTag(iso)}.`, "Was soll ich dafür vorbereiten?", [{ text: "Aufgabe an die Verwaltung", frage: `Weise der Verwaltung eine Aufgabe zu: Austritt von ${n} zum ${anzeigeTag(iso)} vorbereiten, bis ${anzeigeTag(iso)}` }, { text: "Mich erinnern", frage: `Erinnere mich am ${anzeigeTag(iso)} um 8 Uhr: Austritt von ${n} eintragen` }, { text: "Ersatz suchen", frage: `Such Ersatz für ${n} am ${anzeigeTag(berlinTagPlus(iso, 1))}` }]); } }
+  if ((m = /^(?:wem|zu wem) gehört (?:die |diese )?(?:nummer|telefonnummer|handynummer) (.+)$|^(?:wer hat|wessen ist) (?:die |diese )?(?:nummer|telefonnummer|handynummer) (.+)$/u.exec(k)) && sieht(kontext, "stamm")) { const z = nummer(m[1] || m[2]), l = z.length < 6 ? [] : maVon(welt).filter((x) => nummer(x && x.tel).endsWith(z)); return z.length < 6 ? F("Sag mir bitte die ganze Nummer.") : l.length ? F(`Die Nummer gehört ${l.map((x) => txt(x.name)).join(" und ")}.`, { chips: [{ text: "Nachricht schreiben", frage: `Schick ${txt(l[0].name)} eine Nachricht` }] }) : F("Diese Nummer steht bei keiner Person in den Stammdaten."); }
   if (/^(?:wie ?viel geld|welches geld|was) (?:bekommen|kriegen|fehlt|schulden)(?: (?:wir|uns))?(?: die)?(?: kunden)?(?: uns)?(?: noch)?(?: von den kunden)?$/u.test(k) || /^wer (?:schuldet|muss)(?: uns)? (?:geld|bezahlen|zahlen)$/u.test(k)) return { satz: "Welche Rechnungen sind offen?" };
   if ((m = /^mahn\S*\s+(?:bitte\s+)?(?:die\s+|alle\s+)?((?:offenen?\s+|überfälligen?\s+)?rechnung(?:en)?)(?:\s+(\S*\d\S*))?(?:\s+an)?[.!]*$/iu.exec(q)) || (m = /^(?:schick|schreib|send)\S*\s+.*\bmahnung(?:en)?\b.*?(rechnung(?:en)?)(?:\s+(\S*\d\S*))?[.!]*$/iu.exec(q))) return { satz: `Weise der Verwaltung eine Aufgabe zu: ${m[2] ? `Rechnung ${m[2]}` : "Überfällige Rechnungen"} beim Kunden anmahnen, bis ${anzeigeTag(berlinTagPlus(berlinTag(jetzt), 3))}` };
   const p = personenImSatz(q, maVon(welt)).personen, wo = orteImSatz(q, welt);
@@ -208,6 +223,7 @@ function anders(k, q, { welt, kontext, jetzt, faden }) {
   }
   return null;
 }
+const WELT = /^(?:wie ?viele einwohner hat .+|was ist die hauptstadt (?:von|der|des) .+|wie (?:heißt|lautet) die hauptstadt (?:von|der|des) .+|wie (?:hoch|tief|groß|lang|alt) ist (?:der|die|das) (?:mond|sonne|erde|eiffelturm|zugspitze|mount everest|rhein|main|bundeskanzler\S*|weltall)|wer (?:hat|erfand) .+ erfunden|wer ist (?:der |die )?(?:bundes\S+|papst|präsident\S*|könig\S*) ?.*|wie (?:hat|haben|spielt|spielen) .+ (?:gespielt|bundesliga)|wie steht (?:der dax|der euro|die aktie .+))$/u;
 export function alltag(roh, o = {}) {
   const q = txt(roh), z = { jetzt: new Date(), ...o }, k = kern(q); if (!k || q.length > 160) return null; const buero = !!(z.kontext && z.kontext.drole);
   if (buero && HEUTE_TUN.test(k)) return { satz: "Was muss ich heute tun?" };
@@ -215,6 +231,7 @@ export function alltag(roh, o = {}) {
   if (UNKLAR.test(k)) return davor && davor.f && davor.f.art === "antwort" ? { satz: "Warum?" } : { satz: "Was kannst du alles?" };
   if (buero && SCHIEF.test(k)) return { satz: "Welche Abweichungen sind offen?" };
   if (buero && /^wie läuft(?: es in)?(?: die| der)? (?:firma|laden|betrieb|geschäft)(?: gerade| heute)?$|^wie läuft der (?:laden|betrieb)$/u.test(k)) return { satz: "Wie ist die Lage?" };
+  if (WELT.test(k) && !personenImSatz(q, maVon(z.welt)).personen.length && !orteImSatz(q, z.welt).length) return F("Das steht nicht in der App.", { mehr: ["Im Internet findest du es mit einem Tipp."], gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(q)}`)] });   // Allgemeinwissen
   const pl = buero ? PLANEN.exec(k) : null; if (pl) return { satz: `Füll die offenen Posten ${pl[1] || pl[2]} Woche` };
   const im = /^(?:such\S*|google|schau)(?: mir)?(?: bitte)?(?: mal)? (?:im internet|im netz|bei google|online)?(?: ?(?:nach|:))? ?(.{2,})$/u.exec(k); if (im && /internet|netz|google|online/u.test(k)) { const w = txt(im[1]); return F(`Hier ist die Suche nach „${w}“.`, { gesten: [link("netz", "Im Internet suchen", `https://www.google.com/search?q=${encodeURIComponent(w)}`)] }); }
   if (/^mach\S*(?: mir)?(?: ein| einen| eine)? (?:foto|bild|selfie|video|screenshot)$/u.test(k)) return F("Die Kamera öffnest du selbst. Ein Foto als Beleg oder Nachweis hängst du in der App direkt an die Sache an.");
