@@ -1000,3 +1000,11 @@ Même banc, types posés avec leur catégorie, cinq cas de plus, données invent
 - 8 rangés, puis 0. Texte libre inchangé, liens suivis. Retour exact, aussi après l'inverse. Copie fermée aux comptes, effacée après 30 jours.
 - App montée : l'ancienne app écrit sans le nom, la nouvelle retrouve la chaîne rangée. L'ordre reste : ranger seulement après la nouvelle version.
 - Inchangé : l'ancien identifiant reste dans `event_log` et `vernetzung_ereignis`.
+
+## 24.12.2026 · KW 50, correction d'A4 : BON, tête @ 797d7dc5737 et production @ 16f4401d10e
+Geschäftsführung, deux fois « Vorherige Woche » jusqu'à la KW 50, puis retour à la Lage. Données inventées, 1440.
+- Avant : les 4 « LN fehlt » de la semaine se fermaient pour tous. Maintenant : 0 fermé, 0 ouvert à tort. Vu deux fois sur la tête, une fois sur la branche de production.
+- L'autre sens, sur la tête : un « LN fehlt » que l'app ne signale plus reste ouvert pendant qu'on feuillette, puis se ferme au retour sur la Lage. Les 4 vrais restent.
+- 684000 n'attend donc plus rien de ce côté. **Ordre** : l'app corrigée d'abord, puis la migration ; une ancienne app encore ouverte peut refermer les cas.
+- Non fait : autres profils avec cette version, 360, requête de comptage corrigée par A4 (pas rejouée).
+- Banc nouveau : `scripts/planspiel-direkt-wege-1223/ln-fehlt-erledigt.mjs`.

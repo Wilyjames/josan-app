@@ -1,0 +1,121 @@
+art	nom	definition
+colonne	app_state.key	text true 
+colonne	app_state.updated_at	timestamp with time zone false now()
+colonne	app_state.value	text false 
+colonne	app_state.version	bigint true 0
+colonne	profiles.aktiv	boolean true true
+colonne	profiles.avatar_datei_id	uuid false 
+colonne	profiles.avatar_key	text false 
+colonne	profiles.avatar_path	text false 
+colonne	profiles.created_at	timestamp with time zone false now()
+colonne	profiles.dispo_seit	timestamp with time zone false 
+colonne	profiles.drole	text false 
+colonne	profiles.droles	text[] true '{}'::text[]
+colonne	profiles.einstellungen	jsonb true '{}'::jsonb
+colonne	profiles.email	text true 
+colonne	profiles.id	uuid true 
+colonne	profiles.mitarbeiter_id	text false 
+colonne	profiles.mitarbeiter_uuid	uuid false 
+colonne	profiles.name	text false 
+colonne	profiles.role	text true 'mitarbeiter'::text
+colonne	profiles.rolle	rolle false 
+colonne	profiles.zuletzt_gesehen_am	timestamp with time zone false 
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_ablauf_id_check	CHECK ((ablauf_id ~ '^[a-z0-9_]{2,40}$'::text))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_art_check	CHECK ((art = ANY (ARRAY['anwenden'::text, 'zurueck'::text])))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_check	CHECK (((art = 'zurueck'::text) = (zurueck_auf IS NOT NULL)))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_check1	CHECK (((art = 'zurueck'::text) OR (ergebnis IS NOT NULL)))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_element_check	CHECK ((element ~ '^(ablauf:[a-z0-9_]{2,40}|schritt:[a-z0-9_]{2,40}#([1-9]|[1-3][0-9]|40)|tausch:[a-z0-9_]{2,40}#([1-9]|[1-3][0-9]|40)~([1-9]|[1-3][0-9]|40))$'::text))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_ergebnis_check	CHECK (((ergebnis IS NULL) OR (jsonb_typeof(ergebnis) = 'object'::text)))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_feld_check	CHECK ((feld = ANY (ARRAY['ordnung'::text, 'einstufung'::text])))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_grund_check	CHECK (((length(btrim(grund)) >= 3) AND (length(btrim(grund)) <= 300)))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_nachher_check	CHECK ((jsonb_typeof(nachher) = 'object'::text))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_pkey	PRIMARY KEY (version)
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_version_check	CHECK ((version >= 1))
+contrainte	netz_schritt_steuerung_versionen.netz_schritt_steuerung_versionen_vorher_check	CHECK ((jsonb_typeof(vorher) = 'object'::text))
+contrainte	profiles.profiles_avatar_datei_id_fkey	FOREIGN KEY (avatar_datei_id) REFERENCES dateien(id) ON DELETE SET NULL
+contrainte	profiles.profiles_email_key	UNIQUE (email)
+contrainte	profiles.profiles_id_fkey	FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE
+contrainte	profiles.profiles_mitarbeiter_uuid_fkey	FOREIGN KEY (mitarbeiter_uuid) REFERENCES mitarbeiter(id)
+contrainte	profiles.profiles_pkey	PRIMARY KEY (id)
+contrainte	profiles.profiles_role_check	CHECK ((role = ANY (ARRAY['disposition'::text, 'mitarbeiter'::text])))
+droits	fahrzeuge	postgres:INSERT postgres:SELECT postgres:UPDATE postgres:DELETE postgres:TRUNCATE postgres:REFERENCES postgres:TRIGGER postgres:MAINTAIN authenticated:INSERT authenticated:UPDATE authenticated:DELETE authenticated:TRUNCATE authenticated:REFERENCES authenticated:TRIGGER authenticated:MAINTAIN service_role:INSERT service_role:SELECT service_role:UPDATE service_role:DELETE service_role:TRUNCATE service_role:REFERENCES service_role:TRIGGER service_role:MAINTAIN
+droits	fahrzeuge.adac	{authenticated=r/postgres}
+droits	fahrzeuge.adac_bis	{authenticated=r/postgres}
+droits	fahrzeuge.adac_nummer	{authenticated=r/postgres}
+droits	fahrzeuge.aktueller_mitarbeiter_id	{authenticated=r/postgres}
+droits	fahrzeuge.created_at	{authenticated=r/postgres}
+droits	fahrzeuge.created_by	{authenticated=r/postgres}
+droits	fahrzeuge.id	{authenticated=r/postgres}
+droits	fahrzeuge.kennzeichen	{authenticated=r/postgres}
+droits	fahrzeuge.kv_version	{authenticated=r/postgres}
+droits	fahrzeuge.name	{authenticated=r/postgres}
+droits	fahrzeuge.source_key	{authenticated=r/postgres}
+droits	fahrzeuge.status	{authenticated=r/postgres}
+droits	fahrzeuge.tuev_bis	{authenticated=r/postgres}
+droits	fahrzeuge.typ	{authenticated=r/postgres}
+droits	fahrzeuge.updated_at	{authenticated=r/postgres}
+droits	fahrzeuge.verbrauch_l_100km	{authenticated=r/postgres}
+index	baustellen_hinweise.baustellen_hinweise_baustelle_idx	CREATE INDEX baustellen_hinweise_baustelle_idx ON public.baustellen_hinweise USING btree (baustelle_id)
+index	baustellen_hinweise.baustellen_hinweise_pkey	CREATE UNIQUE INDEX baustellen_hinweise_pkey ON public.baustellen_hinweise USING btree (id)
+index	baustellen_hinweise.baustellen_hinweise_source_key_key	CREATE UNIQUE INDEX baustellen_hinweise_source_key_key ON public.baustellen_hinweise USING btree (source_key)
+index	baustellen_hinweise.baustellen_hinweise_woche_tag_block_key	CREATE UNIQUE INDEX baustellen_hinweise_woche_tag_block_key ON public.baustellen_hinweise USING btree (woche_tag, block)
+index	bestaetigung_erinnerungen.bestaetigung_erinnerungen_pkey	CREATE UNIQUE INDEX bestaetigung_erinnerungen_pkey ON public.bestaetigung_erinnerungen USING btree (id)
+index	bestaetigung_erinnerungen.bestaetigung_erinnerungen_source_key_idx	CREATE UNIQUE INDEX bestaetigung_erinnerungen_source_key_idx ON public.bestaetigung_erinnerungen USING btree (source_key)
+index	bestaetigung_erinnerungen.bestaetigung_erinnerungen_woche_tag_namens_schluessel_erinn_key	CREATE UNIQUE INDEX bestaetigung_erinnerungen_woche_tag_namens_schluessel_erinn_key ON public.bestaetigung_erinnerungen USING btree (woche_tag, namens_schluessel, erinnert_am)
+index	bestaetigung_erinnerungen.g6_bestaetigung_erinnerungen_ma_idx	CREATE INDEX g6_bestaetigung_erinnerungen_ma_idx ON public.bestaetigung_erinnerungen USING btree (mitarbeiter_id)
+index	bestaetigung_erinnerungen.g6_bestaetigung_erinnerungen_woche_idx	CREATE INDEX g6_bestaetigung_erinnerungen_woche_idx ON public.bestaetigung_erinnerungen USING btree (woche_id)
+index	konversationen.konversationen_abteilung_idx	CREATE INDEX konversationen_abteilung_idx ON public.konversationen USING btree (abteilung_id, mitarbeiter_id)
+index	konversationen.konversationen_pkey	CREATE UNIQUE INDEX konversationen_pkey ON public.konversationen USING btree (id)
+index	konversationen.konversationen_ref_idx	CREATE INDEX konversationen_ref_idx ON public.konversationen USING btree (ref_tabelle, ref_id)
+index	konversationen.konversationen_schicht_unique	CREATE UNIQUE INDEX konversationen_schicht_unique ON public.konversationen USING btree (ref_id) WHERE (typ = 'schicht'::konversation_typ)
+index	konversationen.konversationen_source_key_unique	CREATE UNIQUE INDEX konversationen_source_key_unique ON public.konversationen USING btree (source_key) WHERE (source_key IS NOT NULL)
+index	konversationen.konversationen_tag_idx	CREATE INDEX konversationen_tag_idx ON public.konversationen USING btree (woche_tag, block_index, tag_index)
+index	konversationen.konversationen_typ_status_idx	CREATE INDEX konversationen_typ_status_idx ON public.konversationen USING btree (typ, status)
+index	lohn_stundensaetze.lohn_stundensaetze_eindeutig	CREATE UNIQUE INDEX lohn_stundensaetze_eindeutig ON public.lohn_stundensaetze USING btree (mitarbeiter_ref, art, funktion, gueltig_ab)
+index	lohn_stundensaetze.lohn_stundensaetze_gueltig_idx	CREATE INDEX lohn_stundensaetze_gueltig_idx ON public.lohn_stundensaetze USING btree (gueltig_ab DESC)
+index	lohn_stundensaetze.lohn_stundensaetze_pkey	CREATE UNIQUE INDEX lohn_stundensaetze_pkey ON public.lohn_stundensaetze USING btree (id)
+index	lohn_stundensaetze.lohn_stundensaetze_source_key_key	CREATE UNIQUE INDEX lohn_stundensaetze_source_key_key ON public.lohn_stundensaetze USING btree (source_key)
+index	lohn_stundensaetze.lohn_stundensaetze_uuid_idx	CREATE INDEX lohn_stundensaetze_uuid_idx ON public.lohn_stundensaetze USING btree (mitarbeiter_id)
+index	nachtraege.nachtraege_kv_id_key	CREATE UNIQUE INDEX nachtraege_kv_id_key ON public.nachtraege USING btree (kv_id)
+index	nachtraege.nachtraege_pkey	CREATE UNIQUE INDEX nachtraege_pkey ON public.nachtraege USING btree (id)
+index	nachtraege.nachtraege_status_idx	CREATE INDEX nachtraege_status_idx ON public.nachtraege USING btree (status)
+index	nachtraege.nachtrag_nr_je_projekt	CREATE UNIQUE INDEX nachtrag_nr_je_projekt ON public.nachtraege USING btree (projekt_id, nr)
+index	plan_bloecke.plan_bloecke_baustelle_idx	CREATE INDEX plan_bloecke_baustelle_idx ON public.plan_bloecke USING btree (baustelle_id)
+index	plan_bloecke.plan_bloecke_pkey	CREATE UNIQUE INDEX plan_bloecke_pkey ON public.plan_bloecke USING btree (id)
+index	plan_bloecke.plan_bloecke_source_key_key	CREATE UNIQUE INDEX plan_bloecke_source_key_key ON public.plan_bloecke USING btree (source_key)
+index	plan_bloecke.plan_bloecke_woche_id_block_index_key	CREATE UNIQUE INDEX plan_bloecke_woche_id_block_index_key ON public.plan_bloecke USING btree (woche_id, block_index)
+index	sakra_kanal_lesungen.sakra_kanal_lesungen_nachricht_id_leser_key_key	CREATE UNIQUE INDEX sakra_kanal_lesungen_nachricht_id_leser_key_key ON public.sakra_kanal_lesungen USING btree (nachricht_id, leser_key)
+index	sakra_kanal_lesungen.sakra_kanal_lesungen_pkey	CREATE UNIQUE INDEX sakra_kanal_lesungen_pkey ON public.sakra_kanal_lesungen USING btree (id)
+index	sakra_kanal_lesungen.sakra_kanal_lesungen_source_key_key	CREATE UNIQUE INDEX sakra_kanal_lesungen_source_key_key ON public.sakra_kanal_lesungen USING btree (source_key)
+index	schicht_bestaetigungen.schicht_bestaetigungen_ma_idx	CREATE INDEX schicht_bestaetigungen_ma_idx ON public.schicht_bestaetigungen USING btree (mitarbeiter_id)
+index	schicht_bestaetigungen.schicht_bestaetigungen_pkey	CREATE UNIQUE INDEX schicht_bestaetigungen_pkey ON public.schicht_bestaetigungen USING btree (id)
+index	schicht_bestaetigungen.schicht_bestaetigungen_schicht_idx	CREATE INDEX schicht_bestaetigungen_schicht_idx ON public.schicht_bestaetigungen USING btree (schicht_id)
+index	schicht_bestaetigungen.schicht_bestaetigungen_schicht_zeile_id_d01_idx	CREATE INDEX schicht_bestaetigungen_schicht_zeile_id_d01_idx ON public.schicht_bestaetigungen USING btree (schicht_zeile_id) WHERE (schicht_zeile_id IS NOT NULL)
+index	schicht_bestaetigungen.schicht_bestaetigungen_source_key_key	CREATE UNIQUE INDEX schicht_bestaetigungen_source_key_key ON public.schicht_bestaetigungen USING btree (source_key)
+index	schicht_bestaetigungen.schicht_bestaetigungen_status_idx	CREATE INDEX schicht_bestaetigungen_status_idx ON public.schicht_bestaetigungen USING btree (status)
+index	schicht_bestaetigungen.schicht_bestaetigungen_woche_id_fk_idx	CREATE INDEX schicht_bestaetigungen_woche_id_fk_idx ON public.schicht_bestaetigungen USING btree (woche_id)
+index	schicht_bestaetigungen.schicht_bestaetigungen_woche_tag_namens_schluessel_schicht__key	CREATE UNIQUE INDEX schicht_bestaetigungen_woche_tag_namens_schluessel_schicht__key ON public.schicht_bestaetigungen USING btree (woche_tag, namens_schluessel, schicht_key)
+index	schicht_bestaetigungen.schicht_bestaetigungen_zuweisung_id_d01_idx	CREATE INDEX schicht_bestaetigungen_zuweisung_id_d01_idx ON public.schicht_bestaetigungen USING btree (zuweisung_id) WHERE (zuweisung_id IS NOT NULL)
+index	schicht_zeilen.schicht_zeilen_abgerechnet_idx	CREATE INDEX schicht_zeilen_abgerechnet_idx ON public.schicht_zeilen USING btree (abgerechnet_mitarbeiter_id)
+index	schicht_zeilen.schicht_zeilen_abgerechnet_name_idx	CREATE INDEX schicht_zeilen_abgerechnet_name_idx ON public.schicht_zeilen USING btree (namens_schluessel(abgerechnet_name))
+index	schicht_zeilen.schicht_zeilen_gemeldet_idx	CREATE INDEX schicht_zeilen_gemeldet_idx ON public.schicht_zeilen USING btree (gemeldet_mitarbeiter_id)
+index	schicht_zeilen.schicht_zeilen_gemeldet_name_idx	CREATE INDEX schicht_zeilen_gemeldet_name_idx ON public.schicht_zeilen USING btree (namens_schluessel(gemeldet_name))
+index	schicht_zeilen.schicht_zeilen_pkey	CREATE UNIQUE INDEX schicht_zeilen_pkey ON public.schicht_zeilen USING btree (id)
+index	schicht_zeilen.schicht_zeilen_schicht_id_zeilen_index_key	CREATE UNIQUE INDEX schicht_zeilen_schicht_id_zeilen_index_key ON public.schicht_zeilen USING btree (schicht_id, zeilen_index)
+index	schicht_zeilen.schicht_zeilen_source_key_key	CREATE UNIQUE INDEX schicht_zeilen_source_key_key ON public.schicht_zeilen USING btree (source_key)
+index	schicht_zeilen.schicht_zeilen_zuweisung_id_d01_idx	CREATE INDEX schicht_zeilen_zuweisung_id_d01_idx ON public.schicht_zeilen USING btree (zuweisung_id) WHERE (zuweisung_id IS NOT NULL)
+index	schichten.schichten_baustelle_idx	CREATE INDEX schichten_baustelle_idx ON public.schichten USING btree (baustelle_id)
+index	schichten.schichten_block_idx	CREATE INDEX schichten_block_idx ON public.schichten USING btree (block_id)
+index	schichten.schichten_datum_idx	CREATE INDEX schichten_datum_idx ON public.schichten USING btree (datum)
+index	schichten.schichten_pkey	CREATE UNIQUE INDEX schichten_pkey ON public.schichten USING btree (id)
+index	schichten.schichten_sid_idx	CREATE INDEX schichten_sid_idx ON public.schichten USING btree (sid)
+index	schichten.schichten_source_key_key	CREATE UNIQUE INDEX schichten_source_key_key ON public.schichten USING btree (source_key)
+index	schichten.schichten_woche_block_tag_idx	CREATE UNIQUE INDEX schichten_woche_block_tag_idx ON public.schichten USING btree (woche_id, block_index, wochentag)
+index	wochenplan_versand.wochenplan_versand_einmal	CREATE UNIQUE INDEX wochenplan_versand_einmal ON public.wochenplan_versand USING btree (woche_tag, name_schluessel)
+index	wochenplan_versand.wochenplan_versand_ma_idx	CREATE INDEX wochenplan_versand_ma_idx ON public.wochenplan_versand USING btree (mitarbeiter_id)
+index	wochenplan_versand.wochenplan_versand_pkey	CREATE UNIQUE INDEX wochenplan_versand_pkey ON public.wochenplan_versand USING btree (id)
+index	zuweisungen.zuweisungen_fahrzeug_id_fk_idx	CREATE INDEX zuweisungen_fahrzeug_id_fk_idx ON public.zuweisungen USING btree (fahrzeug_id)
+index	zuweisungen.zuweisungen_mitarbeiter_idx	CREATE INDEX zuweisungen_mitarbeiter_idx ON public.zuweisungen USING btree (mitarbeiter_id)
+index	zuweisungen.zuweisungen_pkey	CREATE UNIQUE INDEX zuweisungen_pkey ON public.zuweisungen USING btree (id)
+index	zuweisungen.zuweisungen_schicht_id_mitarbeiter_id_key	CREATE UNIQUE INDEX zuweisungen_schicht_id_mitarbeiter_id_key ON public.zuweisungen USING btree (schicht_id, mitarbeiter_id)
+tache	zwilling-vertretung-rechte-1223	11 4-16 * * 1-6 | select public.zwilling_vertretung_rechte_erteilen();

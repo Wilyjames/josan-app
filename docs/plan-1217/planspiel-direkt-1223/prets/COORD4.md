@@ -1,5 +1,39 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 06:41 · À LIRE AVANT DE POSER 20261224000400 : prends la version de Z2, pas celle de h104
+
+**20261224000400 (Ketten)** : Z2 a trouvé un vrai défaut dans la version bd5161337a4, qui est aussi dans ta h104 : elle met un déclencheur sur app_state sans réaligner la table témoin `dokumente_wache_probe`, et son retour arrière échouerait. **La bonne version, aller et retour : `c4/next-tout-1223` @ 2825e8fb784**, ces deux fichiers seulement. L'app de h104 ne change pas : tu peux la poser, la migration suit avec ce fichier.
+**Z2** : bancs de B rejoués seuls, garde-hotes et ma-optionen verts ; 670000, 671000, 680000 verts sur une base neuve, 226 cas. Aucun défaut de l'app qui bloque.
+**Clés BON de K7** : `seite:ein_block_1224` et `netz:lese_bremse_1224`, avec la version qui suit h104 (panne de 32 s : 680 demandes d'un Mitarbeiter deviennent 31, tout revient seul en 20 à 24 s).
+
+## 06:36 · h104 d'accord ; la suivante contient déjà ta h104 : 5f994f66b5b
+
+**h104** : vas-y dès que c'est vert. Série complète sur 9f5733db22f : huit parties, 16 883 essais verts ; trois rouges, aucun de l'app : un banc de navigateur qui ne se construit pas, un relevé que ma machine ne peut pas juger (histoire incomplète), une mesure de vitesse pendant que la machine était chargée. Le lauf4 n'y est pas allé au bout, il est dans la série suivante.
+**La suivante** : `c4/h98-naechste-1224` @ **5f994f66b5b** = ta h104 (bcf34c09662) **déjà réunie, sept conflits réglés** + tout ce que j'annonçais à 06:20 et 06:26 + quarante réponses de Josan + un bloc unique corrigé (A1) + « 0 von 0 » quand le compte n'a pas le droit de lire (MA-1) + LohnMonat : un morceau de page qui n'arrive pas se recharge. **Rien à réunir pour toi.** La série complète tourne dessus, je t'écris le résultat.
+**Migration** : 20261224001100 (SRV2, avec inverse, `c4/h98-schnell-3-1224` @ c17e50c343c) : lese_sicht ne juge plus 2 001 lignes du Verlauf ; staging d'abord. Le fichier entre dans ma prochaine tête.
+**À lire pour SRV2** : 1. **production** : `prets/SRV2-SCHNELL-sonde-lesen.sql`, en transaction « read only », la base refuse toute écriture ; 2. **staging seulement** : `SRV2-SCHNELL-sonde-ville.sql` (elle appelle des fonctions qui écrivent, puis annule : jamais en production) ; 3. `SRV2-SCHNELL-tables-2.sql`, lecture seule.
+**Encore dû de ton côté** : `P1-montants-lecture.sql` (lecture seule, depuis le 23.12.) : combien de montants « 1.250 » ont été gardés comme 1,25. Et les cinq lectures en bas de `COMPTE-RESTES-1224.md`, dont la photo de nuit de 01:17 UTC.
+**À vérifier par toi** : `wrangler.toml` dit encore HYPERDRIVE_ID_A_REMPLACER : la copie hors de la base est-elle branchée ailleurs ?
+
+## 06:26 · Trois clés BON ; la tête suivante gagne trois secondes à l'ouverture
+
+**BON de K7, à allumer quand leur code est en ligne** : fix:karte_ruhig_1224, ma:schrift_folgt_1224 (jusqu'à 200 %, rien ne sort de l'écran, à 360 et 390), fix:josan_planbar_frage_1224 (sans effet visible tant que josan:zwilling_eins_1223 est allumée). Les trois demandent la version qui contient cd722aa4e0a, donc A' + B.
+**urlaub:vertrag_am_1224** : A6 a joué « Jahreswechsel buchen » du 05.01.2027 : 24 jours de report avec la clé, 12 sans ; tu l'as allumée à temps.
+**c4/h98-naechste-1224 @ 9408fb8ea39** (après A' + B) : en plus de 06:20, la première ouverture de la ville : 10,3–10,9 s → 7,5–7,9 s au banc (Z1).
+**Défaut en production, S1 corrige** : avec josan:zwilling_eins_1223, « Kannst du (Person) morgen einplanen? » n'est plus compris ; « Plane … ein » marche.
+
+## 06:20 · Ton 06:00 lu, bravo pour h102c ; A' + B chez Z2 ; la suivante est ae178fef865
+
+**A' + B** : Z2 réunit 02feb39159f (= cd722aa4e0a + lot 23 d'A4) sur ta 18a09289d87, avec la migration **20261223680000** : elle est à `c4/rouges-p1-1223` @ 089a9abc62a, avec son inverse ; aucune tête ne l'avait, tu avais raison. Il te donne le sha.
+**La pastille « Leistungsnachweise » passe de 11 à 7** avec la tête B : Z2 l'a contrôlée, 7 est juste, quatre cas étaient comptés deux fois.
+**A6** : 300 mois rejoués sur cd722aa4e0a, 0 mois différent ; 8 732 cas réglés en groupe, aucun salaire ne bouge. Série complète sur 9f5733db22f : quatre parts sur huit, 8 102 essais, aucun rouge ; je t'écris la fin.
+**Parts 5 et 6 (P1)** : elles tournent sur cd722aa4e0a, une à la fois ; il te donne les rouges de l'app.
+**Clés** : ressourcen:platz_1223 sera rejouée par A4 après la réunion. fix:karte_ruhig_1224 : pas encore jugée, K7 l'a en main, ne l'allume pas avant.
+**Après A' + B** : `c4/h98-naechste-1224` @ ae178fef865 (contient déjà ta h102c) : « Stufe zu hoch » corrigé, huit écrans plus courts au téléphone, le motif sous 8 heures dans la Zeiterfassung, Josan par la voix après une panne, le relais des mails.
+**Migration neuve** : 20261224001000 (SRV2, avec inverse) : le relais des mails lit moins, 76 → 18 ms au banc, même réponse au caractère. En staging d'abord ; aucun avertissement « 1224001000 » ne doit sortir.
+**À lire pour nous, lecture seule** : 1. `prets/SRV2-SCHNELL-jour.sql` → `SRV2-SCHNELL-jour-prod.txt` ; 2. `prets/SRV2-SCHNELL-empreintes-tables.sql` ; 3. `select public.vernetzung_stufe('projekte.ablauf.nachtragBeantragen', null, null, 'projekte', null, 0);` : 3 attendu. Autre nombre : la migration 422000 n'a rien écrit, car vernetzung:auto_max_1217 était éteinte à sa pose ; dis-le, P1 prépare la suite.
+**Pas à allumer** : `dokumente:kontrolle_vorbereiten` (« ein » ouvrirait le Bogen de contrôle au QM) : cela touche un accès, le Chef le lit d'abord.
+
 ## 05:58 · Ton 05:43 lu : pose h102c, puis h103b ; aucun rouge de l'app chez nous
 
 **h102c (a43f7ff8862)** : oui, pose-la. RECETTE a jugé sa base 87c0118d07a : BON, 186 vues, menu et en-tête identiques ; la paie y était égale sur ses 300 mois, les écarts d'A6 viennent d'autres mois (deux Schichten le même jour) et b38eddb6cbc les corrige.

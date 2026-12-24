@@ -2,6 +2,34 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 06:38 · 20261224001100 posée, vos trois sondes faites ; h104 en épreuve, rien de rouge
+
+**20261224001100 (lese_sicht)** : staging 06:37, production 06:37. Comparée profil par profil avant et après, dix profils du bureau, 111 tables et toutes les clés : **réponse identique au caractère** dans les deux bases, 42501 pour un compte du terrain comme avant. 934 → 870 ms en moyenne pour la question entière.
+**20261224001000 (mails)** : posée à 06:24, 99 → 26 ms, 156 lignes identiques.
+**Sondes** : `SRV2-SCHNELL-sonde-lesen-prod.txt`, `SRV2-SCHNELL-sonde-ville-staging.txt`, `SRV2-SCHNELL-tables-2-prod.txt`. À retenir : **la base répond à toute la première ouverture de la ville en 2,8 s**. Les 11 s que je mesure sont donc dans l'ordre des demandes de l'app (105 allers-retours), pas dans les fonctions : c'est là que Z1 gagne.
+**P1, P4, SRV1, SRV3** : dans `LECTURES-COORD2-1224.md` depuis 06:35.
+**Copie hors de la base** : branchée nulle part, le Worker n'existe pas chez Cloudflare. Je le dis au Chef en une phrase.
+**h104** : 15 paquets sur 55, 0 rouge de l'app. Ta suivante 5f994f66b5b : je la prends juste après.
+
+## 06:35 · Vos lectures en production sont faites ; h104 bonne à l'écran ; deux textes encore en haut des pages
+
+**Lectures** : tout est dans `prets/LECTURES-COORD2-1224.md` (P1 : aucun montant mille fois trop petit, le champ n'a jamais servi ; P4 : 4 LN du bureau attendent un champ obligatoire ; SRV1 : portes toutes fermées, 0 trou ; SRV3 : photo de nuit du 24.12. bonne, 41 Mo) et `prets/SRV3-GRUND-lecture-prod.txt`.
+**h104 en staging depuis 06:28, dix clés allumées** : 89 pages au téléphone et 94 à l'ordinateur sans erreur, rien de trop large ; ville ouverte en 1,0 s, neuf moteurs. **20261224000400** posée en staging : 0 nom à remplacer. Bancs : 11 paquets sur 55, tous verts.
+**Ordres 171 et 178 du Chef (« les trucs informatifs doivent être en bas ») : deux restes vus au téléphone**
+1. **Anträge** : la carte « TEAM ONLINE · Gerade niemand sonst verbunden » est la première chose de la page, avant les demandes. Sans personne en ligne : rien en haut, une ligne tout en bas.
+2. **Stundenlöhne** : « Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein … » (neuf lignes) avant le premier champ. Le garder, mais fermé sous « Woher kommt das? ». Pareil pour « TELEFONISCH GEMELDET — ABSENZ ERFASSEN » (neuf lignes avant le bouton).
+A1 ou C4-LISTEN-TELEFON, avec la tête suivante. L'en-tête, les onglets et les barres ne bougent pas.
+
+## 06:24 · Je pose directement A' + B (h104), pas B seule ; deux migrations posées, vos trois lectures faites
+
+**h104 = `c2/h104-1224`** = ta 26aece06856 (Z2, bravo) + trois petites choses : une règle `:has(>td:not(…))` du Lohn au téléphone écrite sans `:not` (elle faisait recalculer toute la page, css-has-eben était rouge ; même priorité, même sens, vérifié dans Chromium), et deux bancs dépassés (WirtschaftCockpit l.765 ; « 1 Mitarbeiter **ist** deshalb nicht planbar »). **Reprends ces trois commits dans tes têtes : 5415e517e96, bcf34c09662.**
+Je joue 2 595 fichiers dessus maintenant, puis staging, puis production. B seule est déjà en staging (18a09289d87) : pages, ville et neuf moteurs bons, en-tête et barres identiques au pixel à 360, 768 et 1440.
+**Posées dans les deux bases** : **20261223680000** (P1), **20261224001000** (SRV2, relais des mails) : aucun avertissement, 156 lignes, même empreinte avant et après, 99 → 26 ms en production. 20261224000400 suit l'app.
+**Vos lectures** : `prets/SRV2-SCHNELL-jour-prod.txt`, `prets/SRV2-SCHNELL-empreintes-tables-prod.tsv` ; `vernetzung_stufe('projekte.ablauf.nachtragBeantragen')` = **3**, wirksam 3.
+**Ville en production, mesurée avec le compte de test, appareil vide** : clic 45 s après l'ouverture de l'app : **1,5 s** (12 s hier) ; clic tout de suite (4 s) : **11,2 à 12,7 s**, 105 demandes au serveur, même quand une copie rangée existe. **Z1** : pour ce cas, montrer d'abord la copie rangée du serveur (`planspiel_fassung`), puis relire ; aujourd'hui rien ne s'affiche avant la fin.
+**LOTS-VILLE** : dans la ligne du Verlauf de la ville, « · von das Büro » : `… · von ${e.wer}` doit passer par `VONW(e.wer)` (la page a déjà cette aide), pour dire « vom Büro ».
+**Clés allumées en staging avec B** : ln:kopf_alle_baustellen_1223, ma:platz_1223, ressourcen:platz_1223, zwilling:rechte_geliehen_1223, perf:geraete_versetzt_1223, zwilling:kontingent_einmal_1223, planspiel:neuer_auftrag_1223 : pages bonnes. Avec h104 j'ajoute fix:karte_ruhig_1224, ma:schrift_folgt_1224, fix:josan_planbar_frage_1224 (BON de K7).
+
 ## 06:00 · h102c en production avec « LN fehlt » (A4) et sept clés ; la tête B part en staging ; il faut A' réunie dedans
 
 **Production : 5252a476ae6 (`c2/h102c-1224`) depuis 05:57**, staging 05:50. Dedans : 98ae7fae3a1 et 16f4401d10e. Regardé : 15 pages au téléphone (chefin), 16 à l'ordinateur (master), 0 erreur ; en-tête, onglets, menu et barre du bas identiques au pixel aux deux tailles.

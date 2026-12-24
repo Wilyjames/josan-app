@@ -146,3 +146,17 @@ Vérifié : 1 512 bancs voisins verts ; reste rouge, déjà avant : ZentraleBand
 Script de RECETTE (panne-schreiben.js), deux tours sans panne d'abord : Chefin 3 → 1, Verwaltung 1. Il reste `zwilling_vorwarnung_melden`, corps vide : l'app n'envoie aucune donnée, le serveur juge ses propres cas.
 Une lecture en panne à la fois, monde inventé : Fuhrpark, Unterkunft, Fahrgemeinschaft, Material (semaine, Stammdaten, Fuhrpark, Unterkunft) et Kraftstoff (semaine, Stammdaten) : 0 cas fermé ; aucune cloche fausse chez Fuhrpark (semaine), Fahrgemeinschaft, Material et Kraftstoff ; cloches de l'Unterkunft non comparées.
 Bancs voisins : 735 verts, 2 rouges déjà là avant (kette-v4, schutz-v3).
+
+## Clés encore éteintes de mon domaine (24.12., 06:20)
+
+Lu : carte de la production (`registre/stand-prod.json`, relevée le 24.12. à 05:30) et toutes les fiches Fuhrpark, Unterkunft, Fahrgemeinschaft, Material, Kraftstoff : 247 allumées, 2 à allumer.
+
+| Clé | État | Ce qui manque |
+|---|---|---|
+| `fix:tank_adressen_bekannt_1224` | **prête** (K7 BON) | la version suivante, puis COORD2 |
+| `ressourcen:platz_1223` | **prête dans la tête B** (K7 BON) | pas dans c4/h98-naechste-1224. Porter les neuf commits à part refait les conflits déjà résolus dans la tête B : à prendre avec elle. À rejouer une fois après la réunion, car les listes ont depuis leur boîte (lot 21) |
+| `unterkunft:nachfassen_nach_recht_1223` | déjà **allumée** | rien |
+| `unterkunft:fristen_server` | absente = elle marche (seul « aus » arrête) | rien, ne pas toucher |
+| `zwilling:material_klassement_1213` | retirée, ne commande plus rien (remplacée par `zwilling:q3_konzept_1213`) | rien |
+
+**Cloches de l'Unterkunft pendant une panne** : tous ses écrans, magasin de cloches de la production, cinq lectures tombées une à une (Unterkunft, Verwaltung, Stammdaten, semaine, Anträge). Sans panne : 3 cloches, toutes de documents qui expirent. Avec chaque panne : les 3 mêmes. Aucune fausse, aucun cas fermé. Pas couvert : une cloche propre à l'Unterkunft (Miete, Vertrag), mon monde inventé n'en produit pas pendant cette visite.

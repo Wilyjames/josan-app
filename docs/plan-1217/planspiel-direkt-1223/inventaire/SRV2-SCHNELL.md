@@ -50,9 +50,12 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 44 | `zwilling_autonomie_lesen`, 1 535 appels | 669000 | 95 → 78 ms | FAIT au banc ; à poser |
 | 45 | 666000 et 678000, deux fois la même réparation | 666000 retirée | 678000 (P1) reste | FAIT |
 | 46 | Première ouverture de la Ville : catalogue rapporté 1,19 Mo | 667000 et `teileVorab.js` | 1 190 → 4 ko quand l'appareil les a | 667000 en production ; l'écran chez Z1 |
-| 47 | App du Mitarbeiter : 452 fois « qui es-tu ? » | 670000 | voir 48 | FAIT au banc ; à poser |
-| 48 | App du Mitarbeiter : chaque semaine calculée deux fois | 671000 | avec 670000 : 418 → 130 ms | FAIT au banc ; à poser après 670000 |
+| 47 | App du Mitarbeiter : 452 fois « qui es-tu ? » | 670000 | voir 48 | posée dans les deux bases (COORD4) |
+| 48 | App du Mitarbeiter : chaque semaine calculée deux fois | 671000 | avec 670000 : 418 → 130 ms | posée dans les deux bases (COORD4) : 380 à 530 → 83 à 141 ms |
 | 49 | Relais des mails : 8 Mo de fiches ouverts à chaque passage | 20261224001000 | 76 → 18 ms | FAIT au banc ; à poser |
 | 50 | Où passe le temps AUJOURD'HUI en production | `prets/SRV2-SCHNELL-jour.sql` | | ATTEND COORD2 |
+| 51 | 30 fonctions de la production absentes d'une base neuve | 13 fichiers, `c4/h98-prod-gleich-1224` | 4 811 empreintes égales, plus rien ne manque | FAIT au banc ; rien à poser en production |
+| 52 | Colonnes, contraintes, index : pareils ? | `prets/SRV2-SCHNELL-empreintes-tables.sql` | | ATTEND COORD2 |
+| 53 | Ouverture de la Ville : `planspiel_lese_sicht_1223` juge 2 001 lignes du Verlauf pour dire « offen » | 20261224001100, `c4/h98-schnell-3-1224` | environ 100 → 65 ms (Geschäftsführung), 15 profils × 634 tables : même réponse | FAIT au banc ; à poser |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.

@@ -291,3 +291,28 @@ Production = ffbd151726d. Clés de production, les dix cartes allumées. Donnée
 
 - **R30 (ancien, ouvert)** : un Monatsabschluss pas lu fait dire « Monat abgeschlossen, Korrektur mit Grund ». Bloquer est juste, la phrase est fausse.
 - **R31 (à montrer au Chef, sans clé)** : « 109 offen · 70 dringend » devient « 38 Zeilen · 178 Fälle · 18 dringend » ; « dringend » compte les lignes, pas les cas, et la phrase ne le dit pas.
+
+## 24.12., 05:45 à 06:10 : la page unique, les gestes (87c0118d07a, Chefin, 1440)
+| Quoi | Verdict | À savoir |
+|---|---|---|
+| Simulation, « Durchspielen », « Ohne Änderung zurück », « Nur in der Probe » | **BON** | rien du plan ni du Fuhrpark n'est écrit ; voir R32 |
+| « In der App übernehmen » | **BON** | « Abbrechen » n'écrit rien ; « Ja » en double clic : une seule fois ; « Alles rückgängig » rend le plan, le véhicule et l'Aufgabe, et dit que le message envoyé reste |
+| Stopp et « Wieder starten » | **BON** | un Ja donné pendant le Stopp attend, puis s'exécute une fois ; seul l'Administrator redémarre |
+
+- **R32 (à corriger)** : après « Nur in der Probe », la vue « Jetzt » dit montrer l'état réel, mais la bande du haut garde la Probe : « 0 Std. zu retten, mehr geht nicht », alors que c'est 45 Std. « Zurücksetzen » répare.
+- **R33 (petit)** : l'étape « Plan senden » annonce 1 personne ; la question suivante en nomme 2, et 2 reçoivent le message.
+- **R34 (à corriger)** : tout étant arrêté, la fiche Autopilot de la ville écrit « 10 gestoppt », mais aussi « danach läuft es von allein ». Et « An seit nicht gelesen Uhr ».
+- **R35 (petit)** : la question du Stopp dit à Chefin « bis du ihn wieder startest » ; ce profil n'a pas le bouton.
+- **Pas vu** : ces gestes au téléphone (seul l'écran Simulation à 390, rien de trop large) et avec un autre profil que Chefin.
+
+## 24.12., 06:15 à 06:45 : `c4/h98-naechste-1224` @ ae178fef865 contre 5252a476ae6
+**BON au banc.** Clés de production de 05:58.
+
+- 186 vues, 360 et 1440 : rien de trop large. Les refus « Stufe zu hoch » disparaissent (14 → 0). Paie : 300 mois identiques au centime.
+- Menu et en-tête : six vues mesurées, aucun écart.
+- Page unique à 390, Einsatzleitung et Chefin : Probe sans écriture, Ja en double clic une seule fois, annulation juste. L'Einsatzleitung a 4 étapes sur 6, ses droits d'aujourd'hui.
+- Huit écrans raccourcis (Chefin, 360) : tout déplié, les mêmes mots qu'en production ; jusqu'à 36 % plus courts fermés (Anträge 7 403 → 4 737 px).
+- **R29 réparé** au Zahlen-Cockpit : une ombre dit que la liste continue. **R33 réparé** : « 2 Personen » aux deux endroits.
+- **R32 encore là** : après une Probe, « Jetzt » dit « 0 Std. zu retten, mehr geht nicht ».
+- **R36 (petit)** : le même cas (TÜV de XX-UE 101) dit « dran: Fuhrpark » à l'Einsatzleitung et « dran: Materialwirtschaft » à Chefin. Pas comparé à la production.
+- **Pas vu** : Stopp au téléphone, vrai staging, vrai téléphone, Edge et mails, vitesse ; les huit écrans avec un autre profil que Chefin.
