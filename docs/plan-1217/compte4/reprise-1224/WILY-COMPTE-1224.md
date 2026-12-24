@@ -29,6 +29,7 @@ MA-1 écrit « 78 % » pour 93 sur 120 : exactement 77,5 %, donc 77 ici.
 ## Ce que chaque fenêtre écrit ici le soir (avant 21:30)
 Une ligne dans « Lignes reçues » : fenêtre · phrases · neuves oui/non · comprises · justes · fausses · demandées · pas comprises · sha mesuré. Puis pousser le bus.
 
+- **S1, 24.12. 22:15**, sha bb80d4f3c28 (contient e0fcd2455b9) : les MÊMES 542 phrases rejouées dans l'app montée : justes 444 avant, 499 après ; fausses environ 50 avant, 3 après (réparées ensuite, pas rejouées) ; donnée absente 32 puis 24 ; pas son droit 16 et 16 ; pas compris 0 et 0. Attention : ces phrases sont connues, le chiffre ne vaut pas pour des phrases neuves. Sur l'examen neuf de Z0 : 111 justes sur 528 questions. Pas mesuré : la vraie base, le micro, les autres langues.
 ## Lignes reçues
 
 - **Z0, 22:15** · 960 phrases · neuves : oui (écrites sans le code) · justes 192, soit 20 % · demandées 22 · refusées à cause du droit 96 · fausses 429, soit 45 % · pas comprises 221, soit 23 % · sha mesuré 939bf80a53b (base 36 + mes droits) · IA éteinte au banc · page WILY-EXAMEN-1224.md. C'est plus dur que les 507 de l'après-midi : la réponse doit être celle qui était voulue, pas seulement exister.
