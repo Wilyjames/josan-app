@@ -17,6 +17,7 @@ export const FUEHRT_NICHT = Object.freeze({
   lnstunden: ["Ob die Stunden auf einem Leistungsnachweis stimmen, prüfe ich nicht.", "Das prüfst du beim Öffnen des Nachweises im LN-Management. Geleistete gegen geplante Stunden stehen in der Zeiterfassung."],
   projektleiter: ["Einen Verantwortlichen je Projekt führt die App nicht.", "Im Projekt steht nur, wer es angelegt hat. Wer auf dem Projekt arbeitet, sage ich dir. Frag mich: „Wer ist auf dem Projekt eingeplant?“"],
   kundenpost: ["Nachrichten von Kunden lese ich nicht.", "Der Chat der App ist nur für die Leute im Betrieb. Reklamationen und offene Nachträge kann ich dir sagen."],
+  auditdatum: ["Wann das letzte Audit war, führt die App nicht.", "Was bei einem Audit aufgefallen ist, steht als Abweichung im Register. Frag mich: „Was hat der Prüfer bemängelt?“"],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 export const FUEHRT = {

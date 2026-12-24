@@ -7,7 +7,7 @@ const MONATE = "(januar|februar|märz|april|mai|juni|juli|august|september|oktob
 const NACHWEIS = "(?:lns?|leistungsnachweise?)", FAHRT = ["fahrgemeinschaft"], TANK = ["kraftstoff"];
 const LAGER = ["material", "teamleiter", "einsatzleiter", "chefin", "master", "qm"], GERAET = "funk|gsm|weste|helm|leucht|lampe|laterne|kabel|horn|flagge|kegel|bake|gitter|schild|band|batterie|akku|megafon|warnger|atws|koffer|werkzeug|seil|kette|trommel|gerät";
 const FZ = "auto|wagen|bus|fahrzeug|transporter|sprinter|caddy|vito|kastenwagen|kleinwagen", FZE = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter)", ART = "(?: (?:der|die|das|den|dem|unser|unseren|auto|wagen|fahrzeug|bus))* ?";
-const PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
+const QM = ["qm", "chefin", "master"], PM = ["projektmanager", "chefin", "master"], LOHN = ["lohn", "chefin", "master"];
 export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   // Teamleiter
   P(`(?:kann|könnte|darf|soll) (.+?)${ZEIT} (?:arbeiten|kommen|einspringen|eingeplant werden)`, Z("plan-f17", "〔$1〕$2"), 1),
@@ -123,6 +123,14 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS }) => [
   B(`(?=.*\\b(?:betra|sipla|sicherungsplan)\\b)(?:wo|welche[rs]?|gibt es|haben wir|ist|hat|fehlt|zeig)(?: .*?)? (?:betra|sipla|sicherungsplan)(?: (?:für|von|auf|in|bei) (.+?))?${ZEIT}(?: schon| da| eingetragen| haben wir| gibt es| steht im plan)*`, Z("pro-f13", "$1$2")),
   B(`(?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*`, Z("pro-f13", "sperr")),
   B("welche[s]? projekte? (?:hat|haben|sind|ist) (?:keinen?|ohne) (?:verantwortlichen?|projektleiter|leiter|chef|bauleiter)|wer (?:leitet|ist verantwortlich für|ist der leiter von)(?: das| dem)? (?:projekt.*)", Z("koo-f7", "projektleiter")),
+  // Qualität
+  B("(?:welche|was ist die) (?:abweichung|abweichungen)(?: ist| sind)?(?: am| die)? (?:ältesten?|längsten offen|längsten)(?: offen)?|was ist die älteste abweichung", Z("qm-f14", "älteste")),
+  B(`(?:gab es|gibt es|sind|welche|wie viele|haben wir)${ZEIT}(?: neue)? ?abweichungen(?: sind| gab es| haben wir| kamen)?${ZEIT}(?: neu| neu dazu| dazu| dazugekommen| erfasst| gemeldet)*`, Z("qm-f14", "neu$1$2"), QM),
+  P("(?:für )?welche maßnahmen? (?:hat|ist|macht) (.+?)(?: verantwortlich| offen)?", Z("qm-f12", "〔$1〕"), 1),
+  B("(?:wer ist|wer sind|wen haben wir)(?: denn)? für (?:die|diese|welche|eine) maßnahmen? (?:verantwortlich|zuständig)|wer (?:muss|macht|erledigt) (?:die|welche|eine) maßnahmen?(?: erledigen| machen)?|welche maßnahmen (?:sind|haben wir)(?: noch)? offen", Z("qm-f12")),
+  B("wann (?:war|hatten wir)(?: das| unser| ein)? letzte[ns]? audit", Z("koo-f7", "auditdatum")),
+  B("was (?:hat|haben)(?: der| die| ein)? (?:prüfer|auditor|auditorin|audit|kontrolleur)(?: beim (?:letzten )?audit)?(?: alles)? (?:bemängelt|gefunden|beanstandet|kritisiert|ergeben|gesagt)|was (?:war|kam)(?: beim)?(?: letzten)? audit(?: raus| heraus| auffällig)?", Z("qm-f13")),
+  B("(?:wie oft|welcher fehler|welche fehler|was) (?:ist|passiert|passieren|kommt|kommen|wiederholt sich|wiederholen sich)(?: der| die| das)?(?: gleiche| selbe)?[rsn]?(?: fehler)?(?: immer wieder| öfter| mehrmals| passiert| wieder| vor| oft)*", "Welche Fehler wiederholen sich", QM),
   // LN-Management
   B(`(?:wie viele|welche[rs]?) ${NACHWEIS} (?:sind|ist|kamen|kam|haben wir)${ZEIT}(?: neu)?(?: gekommen| reingekommen| eingegangen| rein| angekommen| bekommen)${ZEIT}`, Z("ln-f7", "eingegangen$1$2")),
   B(`(?:wie viele|zeig(?: mir)? alle) ${NACHWEIS}(?: gibt es| haben wir| brauchen wir| sind es)?${ZEIT}(?: gibt es| haben wir| insgesamt)?`, Z("ln-f11", "$1")),
