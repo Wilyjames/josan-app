@@ -514,6 +514,10 @@ export const A2_APP = Object.freeze([
 // A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
 // cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const RESTES_APP = Object.freeze([
+  // JOSAN HANDELN 12 (24.12, ordre du Chef) : Josan dans l'app du Mitarbeiter reçoit ses données et ses portes
+  Object.freeze([",ma:{weeks:data.weeks,stamm:(data.stammdaten&&data.stammdaten.mitarbeiter)||null,name,maId:(me&&me.id)||null,nurLesen,antraege,ist,material:maMaterialJeKasten,frei:(w)=>schichtFreigegeben({tag:w.tag,monday:w.monday,name,waState}),fehlt:(d)=>!!(abs&&isAbsent(abs,name,d))}", ""]),
+  Object.freeze(["/* JOSAN HANDELN 12 : ses ordres (assistent/voll1224/ma.js) */", ""]),
+  Object.freeze([",maKern:{name,me,nurLesen,data,submit,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}", ""]),
   // MA-3, 24.12 : ce que Josan a compris va dans le formulaire (assistent/antragVorgabe.js), et le Tankbeleg ouvre l'onglet Tank
   Object.freeze([" import { vorgabeFuer } from \"../modules/assistent/antragVorgabe.js\";", ""]),
   Object.freeze(["const[von,setVon]=useState(()=>vorgabeFuer(typ).von);const[bis,setBis]=useState(()=>vorgabeFuer(typ).bis);", "const[von,setVon]=useState(\"\");const[bis,setBis]=useState(\"\");"]),

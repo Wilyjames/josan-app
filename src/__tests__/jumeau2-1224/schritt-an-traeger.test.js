@@ -41,6 +41,7 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 it("sans la migration : le fait n'a pas de titulaire, le porteur du pas ne le reçoit pas", async () => {
+  await db.exec(lies("supabase/rollback/20261224004900_netz_spiegeln_ein_gang_1224_inverse.sql"));   // l'écriture groupée se retire avant tout
   await db.exec(lies("supabase/rollback/20261224004400_ablauf_schritt_teile_1224_inverse.sql"));   // le monde porte aussi la suite (parties) : elle se retire d'abord
   await her();
   expect(await lage([todo(1, "fuhrpark", "erledigt"), todo(2, "einsatzleiter")])).toBeGreaterThanOrEqual(1);

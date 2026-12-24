@@ -43,6 +43,44 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+
 const BATCH = 100;           // avis pris par tour (un tour par minute au plus)
 const TTL_S = 6 * 3600;      // duree de vie chez le service push (= seuil d age de la prise)
 const PARALLEL = 6;          // envois simultanes pour UN avis (ses appareils)
@@ -57,7 +95,7 @@ const PARALLEL = 6;          // envois simultanes pour UN avis (ses appareils)
 //  les reprend, intactes. 100 s + un dernier envoi de 10 s < 180 s.
 export const SENDE_ZEIT_MS = 10_000;
 export const TOUR_BUDGET_MS = 100_000;
-export const FUNKTION_VERSION = "push-dispatch 2026-11-11.1";
+export const FUNKTION_VERSION = "push-dispatch 2026-12-24.1";
 
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
@@ -257,7 +295,7 @@ Deno.serve(async (req) => {
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    { auth: { persistSession: false } },
+    { auth: { persistSession: false }, global: { fetch: fetchMitFrist } },
   );
 
   const tourStart = Date.now();
@@ -284,7 +322,9 @@ Deno.serve(async (req) => {
     return json({ error: "VAPID ungültig" }, 500);
   }
 
-  const body = await req.json().catch(() => ({}));
+  const gelesen = await koerperLesen(req, 64 * 1024);
+  if (gelesen.zuGross) return json({ error: "Anfrage zu groß." }, 413);
+  const body = gelesen.wert ?? {};
   if (body && body.probe === true) {
     // Sonde : la porte, les cles et la base repondent. Rien a envoyer.
     await melden(true, "probe", null);

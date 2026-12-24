@@ -44,7 +44,7 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Welche Urlaubsanträge muss ich noch genehmigen?", "pers-f6", "Kein Urlaubsantrag wartet"],
   ["Welche Anträge muss ich entscheiden?", "pers-f6", "2 Anträge warten auf eine Entscheidung."],
   ["Wer vertritt Max Muster im Urlaub?", "koo-f7", "Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht."],
-  ["Wer hat Jubiläum?", "pers-f15", "Jubiläen: nicht gelesen."],
+  ["Wer hat Jubiläum?", "pers-f15", "Bei niemandem ist der Eintritt eingetragen."],
 ]));
 
 describe("mit mehr Angaben", () => {

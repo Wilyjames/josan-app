@@ -26,6 +26,45 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";   // M12 (03.12) OF-3 : invitations par Microsoft sous auth:einladung_ms_1203 — module chargé à la demande (fin du fichier)
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+const KOERPER_MAX = 256 * 1024;
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
@@ -165,7 +204,7 @@ export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, deta
 //  porte-t-elle master ? ») lisaient cet échec comme « non ». `aktiv` était
 //  lu par `!!aktiv` : le texte "false" ACTIVAIT le compte, un champ oublié le
 //  DÉSACTIVAIT. Le mot de passe temporaire n'avait ni type ni borne.
-export const FUNKTION_VERSION = "admin-accounts v17 (2026-11-12.1, T23)";
+export const FUNKTION_VERSION = "admin-accounts v18 (2026-12-24.1, S2-F3)";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const KONTO_ROLLEN: string[] = ["mitarbeiter", "disposition"];
 /** Rend null (tout va bien) ou { error, grund } pour un 400. */
@@ -354,7 +393,7 @@ const behandeln = async (req: Request): Promise<Response> => {
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
+    const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
 
     // 1) Authentifier l'appelant à partir de son jeton
     const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
@@ -399,7 +438,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     // L'UNE APRÈS L'AUTRE (3 allers-retours de 150–400 ms avant le premier
     // geste). Elles sont indépendantes : on les pose ensemble (body lu d'abord,
     // sa valeur décide lesquelles sont posées). Chaque réponse garde son sens.
-    const bodyRoh = await req.json().catch(() => ({}));
+    const gelesen = await koerperLesen(req, KOERPER_MAX);
+    if (gelesen.zuGross) return json({ error: "Anfrage zu groß.", grund: "zu_gross" }, 413);
+    const bodyRoh = gelesen.wert ?? {};
     // S-EDGE-08 : un corps qui n'est pas un objet (null, tableau, texte) n'est
     // pas lu champ par champ — `null.action` tombait en 500.
     const body = bodyRoh && typeof bodyRoh === "object" && !Array.isArray(bodyRoh) ? bodyRoh : {};
@@ -563,7 +604,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!eintrag) return false;
       try {
         const alsAufrufer = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_ANON_KEY")!, {
-          auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } },
+          auth: { persistSession: false }, global: { fetch: fetchMitFrist, headers: { Authorization: `Bearer ${jwt}` } },
         });
         const { error } = await alsAufrufer.rpc("verlauf_anhaengen", { p_eintraege: [eintrag] });
         if (error) { console.error("admin-accounts: Spur fehlgeschlagen", { aktion: eintrag.aktion, fehler: error.message }); return false; }

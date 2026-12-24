@@ -2,6 +2,11 @@
 import { darfVerbandbuch } from "../../../../lib/assistent/wissen/fragen/leser/qualitaet.js";
 
 export const QUELLEN = {
+  /** Das Register, wenn die App es nicht mitgebracht hat (N1, 24.12) : dieselbe Lesung wie der Bildschirm ; was ein Profil davon sieht, entscheidet der Leser (nkSichtbarFuer). */
+  async abweichungen() {
+    const [{ nichtkonformitaetenRepository, NK_KEY }, { frischGelesen }, { leseFehlerFuer }] = await Promise.all([import("../../../../lib/audit/nichtkonformitaeten.js"), import("../../../../lib/storage.js"), import("../../../../lib/leseFehler.js")]);
+    const l = await nichtkonformitaetenRepository.liste(); return Array.isArray(l) && frischGelesen(NK_KEY) && !leseFehlerFuer(NK_KEY) ? l : null;
+  },
   /** Das Verbandbuch, nur Tag und Stand jeder Meldung : kein Name, kein Ort, keine Verletzung verlässt diese Zeile. Ohne Recht oder ohne Antwort : null. */
   async unfaelle(ctx) {
     if (!darfVerbandbuch(ctx && ctx.drole)) return null;

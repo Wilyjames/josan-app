@@ -198,4 +198,8 @@ describe("die anderen Sprachen", () => {
     for (const q of ["Peux-tu me montrer qui est absent ?", "Peux-tu me dire qui est absent ?", "Can you show me who is free?", "Can you tell me who is free?", "Can you help?", "Bana yardım eder misin?", "Czy możesz mi pomóc?"]) expect(alsBefehl(q), q).toBe(null);
     for (const q of ["Peux-tu planifier Max Muster demain ?", "Can you please schedule Max Muster tomorrow?", "Czy możesz zaplanować Max Muster jutro?", "Poți să planifici Max Muster mâine?", "Max Muster yarın planlar mısın?"]) expect(weg(q).b && weg(q).b.titel, q).toMatch(/^Im Plan schreiben/);
   });
+  it("les ordres du Lohn dits poliment (A5)", () => {
+    expect(alsBefehl("Kannst du den Lohn von Max Muster freigeben?")).toBe("Gib den Lohn von Max Muster frei"); expect(alsBefehl("Könntest du bitte den Vorschuss von Max Muster genehmigen?")).toBe("Genehmige den Vorschuss von Max Muster");
+    expect(alsBefehl("Kannst du Max Muster 50 Euro abziehen?")).toBe("Zieh Max Muster 50 Euro ab");
+  });
 });

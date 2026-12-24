@@ -118,13 +118,17 @@ async function exportieren({ transaktion, fach, oeffentlichJwk, tag, praefix, gr
     const laufen = async (p) => {
       await segment(p, PLAN, JSON.stringify(plan));
       for (const t of plan.tabellen) {
-        let nach = "(0,0)", n = 0;
-        for (;;) {
-          const [s] = await q("select zeilen, n, letzter::text letzter, fertig from public.sicherung_export_scheibe($1, $2::tid, $3)", [t.tabelle, nach, scheibe]);
-          if (s.n > 0) { await segment(p, t.tabelle, s.zeilen); n += s.n; s.zeilen = null; }   // jamais JSON.parse d'une tranche
-          if (s.fertig) break;
-          if (s.letzter === nach) throw new Error(`T18: Scheibe von ${t.tabelle} kommt nicht voran — nichts bestätigt`);
-          nach = s.letzter;
+        let n = 0;
+        // G1 (24.12) : une table partagée (event_log, par mois) se lit morceau par morceau — un ctid n'est unique que dans son morceau
+        for (const stueck of t.stuecke && t.stuecke.length ? t.stuecke : [t.tabelle]) {
+          let nach = "(0,0)";
+          for (;;) {
+            const [s] = await q("select zeilen, n, letzter::text letzter, fertig from public.sicherung_export_scheibe($1, $2::tid, $3)", [stueck, nach, scheibe]);
+            if (s.n > 0) { await segment(p, t.tabelle, s.zeilen); n += s.n; s.zeilen = null; }   // jamais JSON.parse d'une tranche
+            if (s.fertig) break;
+            if (s.letzter === nach) throw new Error(`T18: Scheibe von ${t.tabelle} kommt nicht voran — nichts bestätigt`);
+            nach = s.letzter;
+          }
         }
         if (n !== Number(t.anzahl)) throw new Error(`T18: ${t.tabelle}: ${n} Zeilen gelesen, Plan ${t.anzahl} — kein gleicher Stand, nichts bestätigt`);
       }

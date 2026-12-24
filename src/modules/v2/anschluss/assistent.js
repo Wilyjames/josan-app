@@ -40,7 +40,7 @@ const jetztMin = (welt) => { const j = welt && welt.jetzt; const t = j instanceo
 
 /** Kein Urteil heißt nicht « keine Schicht » : steht jemand im Wochenplan dieser Woche, sagt der Satz es ; gezählt wird hier nichts (dieser Leser kennt woche.js nicht). */
 function ohneUrteil(stand, heute) {
-  const w = wocheWaehlen(stand, heute).week, da = liste(w && w.blocks).some((b) => liste(b && b.pers).some((p) => Object.values((p && p.perDay) || {}).some((d) => d && String(d.gemeldet || "").trim())));
+  const w = wocheWaehlen(stand, heute).week, da = liste(w && w.blocks).some((b) => liste(b && b.pers).some((p) => Object.values((p && p.perDay) || {}).some((d) => d && String(d.abgerechnet || d.gemeldet || "").trim())));
   return da ? "Für diese Woche hat der Zwilling noch kein Urteil. Die geplanten Schichten stehen im Wochenplan." : "Diese Woche ist keine Schicht geplant.";
 }
 

@@ -21,6 +21,7 @@ import { bereichAuskunft, ablaufAuskunft, faelleAblauf, fehlerGrund, seitVon } f
 import { eigeneVon, mitLohn, pultFuer, siehtLohn, heuteFuer } from "./fuerWen.js";
 import { grundOk } from "../../planspiel1215/host/pupitre/regeln.js";
 import { startWort, stoppWeiter } from "../../planspiel1215/host/pupitre/stopp.js";
+import { ruheAn, aufteilen, themaSatz } from "./ruhe1224.js";   // JUMEAU-3 24.12 : zwilling:ruhe_1224 (AUS : la page d'hier, à l'octet)
 import { wann, uhrVon, datum } from "./zeit.js"; import { planspielRechteAn, NUR_ANSEHEN } from "../../../lib/planspielRecht1223.js";
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
@@ -216,11 +217,12 @@ function sichtVon(d, profil) {
   return { mein, sicht, liste, h: heuteSicht(sicht.heute, sicht.pult), v: verlauf && mein ? verlauf.filter((x) => x.fuer.some((id) => id === "global" || liste.some((b) => b.id === id))) : verlauf };
 }
 
-export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, profil = null }) {
+export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, onUebernehmen, onAlles, onZurueck, onAuftragZurueck, onNeu, kannZurueck = () => false, meinsAuf = null, onMehr = null, mehrAuf = null, profil = null }) {
   const { mein, sicht, liste, h, v } = useMemo(() => sichtVon(d, profil), [d, profil]);   // chaque profil : ses Bereiche, ses Abläufe (fuerWen.js) ; la direction : tout
   if (!d) return <Zn className="zn zst"><header className="zst-lage" data-wartet=""><SignalBild /><div className="zst-lage-text"><h2 role="status">{tt("Wird gelesen …")}</h2></div></header></Zn>;
   if (d.fehler) return <Zn className="zn zst"><div className="zst-nichtda"><p role="alert">{tt(d.code === "42501" ? "Diese Seite ist für dein Profil nicht offen." : "Die Steuerung ist gerade nicht gelesen. Ob dein Zwilling arbeitet, ist hier nicht bekannt.")}</p>{d.code === "42501" ? null : <Knopf onClick={onNeu}>{tt("Noch einmal lesen")}</Knopf>}</div>{onMehr ? <Knopf art="text" onClick={onMehr}>{tt("Alle weiteren Einstellungen")}</Knopf> : null}</Zn>;
   const darf = d.darf === true, darfStopp = planspielRechteAn() ? d.darfStopp === true : darf;
+  const teil = ruheAn() ? aufteilen(liste) : { oben: liste, themen: [] }, zeile = (b, i) => <Bereich key={b.id} b={b} d={sicht} jetzt={jetzt} reihe={i} eng={!!mein} darf={darf} darfStopp={darfStopp} laeuft={laeuft} onUebernehmen={onUebernehmen} />;
   const lage = { liste: liste.filter((b) => b.stoppbar || !d.stopp.gelesen), h, stopp: d.stopp, netzMotor: d.netzMotor, netzHaelt: d.netzHaelt, darf: darfStopp, darfStart: darf };
   // le bloc fermé dit déjà ce qu'il contient ; un trou ne se cache pas derrière un titre, un zéro lu reste un zéro
   const fehlt = (h ? 0 : 1) + (v ? 0 : 1), unten = [h ? `${tt("Heute passiert")} (${h.liste.length})` : tt("Heute passiert"), v ? `${tt("Zuletzt umgestellt")} (${v.length})` : tt("Zuletzt umgestellt"), fehlt ? `${fehlt} ${tt("nicht gelesen")}` : ""].filter(Boolean).join(" · ");
@@ -231,7 +233,8 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
       <section className="zst-teil" data-anker="zst.bereiche">
         <div className="zst-karte zst-plan">
           <div className="zst-kopf"><h2>{tt(mein ? "Was er für dich von allein tut" : "Was er von allein tut")}</h2><Skala /></div>
-          <ul>{liste.map((b, i) => <Bereich key={b.id} b={b} d={sicht} jetzt={jetzt} reihe={i} eng={!!mein} darf={darf} darfStopp={darfStopp} laeuft={laeuft} onUebernehmen={onUebernehmen} />)}</ul>
+          <ul>{teil.oben.map(zeile)}</ul>
+          {teil.themen.map((t) => <details key={t.id} className="zst-thema" data-thema={t.id}><summary><b>{tt(t.name)}</b><small>{themaSatz(t, tt)}</small><span className="zst-tun" aria-hidden="true">{t.liste.length}</span></summary><ul>{t.liste.map((b, i) => zeile(b, teil.oben.length + i))}</ul></details>)}
         </div>
       </section>
       <details className="zst-unten" data-anker="zst.unten"><summary>{unten}</summary><div>
@@ -241,7 +244,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
         <p className="zst-leise">{tt("Gezählt sind die Abläufe, die er selbst beginnt.")}</p>{!darf && planspielRechteAn() ? <p className="zst-leise" data-nur-ansehen="">{tt(NUR_ANSEHEN)}</p> : null}
         <p className="zst-leise">{d.gelesenAm ? `${tt("Gelesen")}: ${wann(d.gelesenAm, jetzt)} ${tt("Uhr")}. ` : ""}{d.woche && d.woche.von ? `${tt("Diese Woche zählt ab")} ${datum(d.woche.von)}.` : ""}</p>
       </div></details>
-      {onMehr ? <Knopf art="text" data-geste="zst-mehr" onClick={onMehr}>{tt("Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
+      {onMehr ? <Knopf art="text" data-geste="zst-mehr" aria-expanded={mehrAuf == null ? undefined : mehrAuf} onClick={onMehr}>{tt(mehrAuf ? "Weitere Einstellungen schließen" : "Alle weiteren Einstellungen: Ziele, Fristen, Vertretung")}</Knopf> : null}
     </Zn>
   );
 }
