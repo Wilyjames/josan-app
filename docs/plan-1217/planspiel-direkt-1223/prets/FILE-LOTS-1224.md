@@ -145,3 +145,4 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 11:36 | serveur | fonction `kartenlink` du 24.12. posée en production (v7 → v8) : nom neutre vers les services de cartes |
 | 11:44 | e18f6c14060 | h168b-1224 = Fuhrpark: « Vorschlag übernehmen » steht wieder unter der Liste, wie am 22.12. @ 5d337c8940a |
 | 11:50 | b75b82c8091 | h182-1224 = Lohn: abgerechnete Stunden, zwei Grenzfälle @ 285419308ed |
+| 11:59 | 524cbe9599a | h161-1224 = Kraftstoff am Telefon: die drei langen Listen scrollen in ihrem Rahmen @ b69f9a9ba41 |
