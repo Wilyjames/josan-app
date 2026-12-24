@@ -43,7 +43,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
   // la clé d'aujourd'hui, jamais celle d'une lecture gardée : éteinte, elle s'éteint aussi sur la dernière ville
   const mitRuhe = (alt) => { const d3 = { ...alt, ruhe: true }; if (!ruheAn()) delete d3.ruhe; return d3 }
   // ZWILLING-SMART-4 24.12 (clé zwilling:ein_gedaechtnis_1224) : « n Sachen gelernt » pour la page (ZUSATZ.gelerntEins) ; le nombre d'aujourd'hui, jamais celui d'une lecture gardée ; null : pas de champ
-  const mitGelernt = (d3) => { const x = { ...d3 }; delete x.gelerntEins; let g = null; try { g = typeof gelernt === 'function' ? gelernt() : null } catch { g = null } return g && g.an === true && Number.isInteger(g.n) ? { ...x, gelerntEins: { an: true, n: g.n } } : x }
+  const mitGelernt = (d3) => { const x = { ...d3 }; delete x.gelerntEins; const g = (() => { try { return typeof gelernt === 'function' ? gelernt() : null } catch { return null } })(); return g && g.an === true && Number.isInteger(g.n) ? { ...x, gelerntEins: { an: true, n: g.n } } : x }
   const mitR = (d3) => mitGelernt(mitRuhe(rechte ? { ...d3, planspielRechte: rechte() } : d3))
   const fremd = () => { if (!wer) return false; let k; try { k = werJetzt() } catch { k = null } return k !== wer }
   let lebt = true, kannNicht = false, rahmen = null, bereit = false, da = false, H = null, A = null, liest = false, pulsT = null, geduldT = null, erstT = null, runde = 0, letzte = null, misch = null, jetzt = null, dran = null, serverWeg = false, gutAm = 0, antwortAm = 0, frage = null, wiederT = null
