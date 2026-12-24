@@ -33,7 +33,7 @@ describe("Gegenprobe", () => {
   });
   it("D3 : die Zahl der Personen ohne Satz, für Monat, Quartal und Jahr ; eine Abweisung ist keine 0", async () => {
     const s = [{ monat: "2026-10", ohne_satz: 2 }, { monat: "2026-11", ohne_satz: 3 }, { monat: "2025-11", ohne_satz: 9 }, { monat: "2026-12", ohne_satz: null }];
-    expect([ohneSatzAus(s, "monat", "2026-10-15"), ohneSatzAus(s, "quartal", new Date(2026, 11, 24)), ohneSatzAus(s, "jahr", "2026-01-01"), ohneSatzAus(s, "monat", "2026-12-01"), ohneSatzAus(null, "jahr", "2026-01-01")]).toEqual([2, 3, 3, 0, 0]);
+    expect([ohneSatzAus(s, "monat", "2026-10-15"), ohneSatzAus(s, "quartal", new Date(2026, 11, 24)), ohneSatzAus(s, "jahr", "2026-01-01"), ohneSatzAus(s, "monat", "2026-12-01"), ohneSatzAus(null, "jahr", "2026-01-01")]).toEqual([2, 3, 3, null, null]);
     await expect(lohnStandLesen(async () => ({ error: { message: "42501" } }))).rejects.toThrow("42501");
   });
 });

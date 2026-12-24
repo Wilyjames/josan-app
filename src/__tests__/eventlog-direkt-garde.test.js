@@ -125,6 +125,10 @@ export const LESER = {
   "scripts/lenteur/1214/lage-messung.mjs": "banc LOCAL (PGlite, monde r33) de mesure du chargement de la Lage ; NOMME eventlog dans un commentaire seulement (écritures de premier démarrage du monde frais), n'y écrit jamais (V2-RACCORD, #172)",
   "scripts/planspiel-fiche-1222/fiche-app.mjs": "banc LOCAL (monde inventé) : écarte par leur nom les écritures du journal observées de l'app ; n'y écrit jamais",
   "scripts/daten/kunde-infrago-fusion.mjs": "M3 (04.12) : NOMME state:eventlog* pour l'EXCLURE de la fusion (histoire, jamais réécrite) et le compter à l'inventaire (select) ; sa trace passe par verlauf_anhaengen (_daten.mjs)",
+  //  24.12 : trois bancs lus un par un. Aucun ne peut atteindre une base réelle.
+  "scripts/josan-handeln-1223/bis-zum-ende.mjs": "banc sur base PGlite inventée (planspiel-abnahme-1222/bank.mjs coupe tout hôte hors banc) : `eventlog` n'est qu'un motif de clés ÉCARTÉES de la comparaison ; ses écritures de préparation ne visent jamais le journal",
+  "scripts/z0-smart-v5/saetze.mjs": "banc sur la même base PGlite inventée : `eventlog` n'est qu'un motif qui écarte des écritures observées du compte rendu ; n'écrit rien lui-même",
+  "scripts/z1-serveur-1224/gleich17.mjs": "audit des droits sur deux copies PostgreSQL locales (hôte 127.0.0.1 écrit en dur) : `state:eventlog` n'est qu'un nom de clé dont il DEMANDE les droits ; il modifie réglages, profils et droits de ces copies, jamais app_state",
 };
 
 describe("garde : tout fichier de scripts/ qui nomme le journal est fermé ou lecteur listé", () => {

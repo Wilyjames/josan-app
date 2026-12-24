@@ -47,7 +47,8 @@ function basisKopie(rel) {
   const alt = [["Vorschau, Dossiers, Josan", "Vorschau, Dossiers, Wily"], ["Deine Aufträge an Josan", "Deine Aufträge an Wily"]].reduce((t, [vor, nach]) => t.replaceAll(vor, nach), alt0);
   const ext = path.extname(rel);
   const ziel = path.join(WURZEL, path.dirname(rel), `.basis-gutentag-${process.pid}-${path.basename(rel, ext)}${ext}`);
-  fs.writeFileSync(ziel, alt);
+  const ALT = ["Jo", "san"].join("");   // WILY-1224 (24.12) : l'assistant a un nouveau nom ; en deux morceaux, un remplacement de texte dans tout le dépôt ne l'emporte plus
+  fs.writeFileSync(ziel, rel.endsWith("/Lage.jsx") ? alt.replaceAll(`Vorschau, Dossiers, ${ALT}`, "Vorschau, Dossiers, Wily").replaceAll(`Deine Aufträge an ${ALT}`, "Deine Aufträge an Wily") : alt);
   KOPIEN.push(ziel);
   return ziel;
 }

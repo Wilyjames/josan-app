@@ -213,6 +213,11 @@ describe("Q1 · Teilannahme — par rôle, gardes serveur, reste ouvert", () => 
     for (const o of [{ betrag: 0 }, { betrag: 40.01 }, { ang: ["m-1", "m-2"] }, { ang: [] }, { ang: ["x-9"] }, { beleg: "b-1", ang: ["e-1"] }, { grund: "zu teuer" }])
       expect([JSON.stringify(o), (await rpcTeil("kraftstoff", o)).fehler]).toEqual([JSON.stringify(o), "22023"]);
   });
+  it("20261224009800 : sans commentaire, la Teilannahme passe ; un blanc ne devient pas une raison", async () => {
+    await stand(WT());
+    const r = await rpcTeil("kraftstoff", { komm: "  " }); expect([r.fehler, r.text]).toEqual([undefined, undefined]);
+    expect((await q("select kommentar from public.kraftstoff_beleg_ablehnung where id = $1", [r.ok.id]))[0].kommentar).toBe("");
+  });
   it("clé AUS : la porte refuse (55000)", async () => {
     await stand(WT());
     await readFrom("kraftstoff:beleg_teilannahme_1128", null);
