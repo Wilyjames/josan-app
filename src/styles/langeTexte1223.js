@@ -106,5 +106,26 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .aufg-filter>.aufg-tf>.inp{flex:1 1 0;width:0;min-width:0;max-width:none}
 }
 .zvr-kopf-zeile>.zvr-zu{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+/* ⑨ MA-TELEFON 24.12, téléphone : l'onglet choisi montre d'abord SON contenu. Kraftstoff gardait le même premier écran sur « Belege & Geld »,
+   « Verbrauch & Bericht » et « Einstellungen » ; les avis communs viennent après. La saisie des heures : les gestes qui se font ailleurs sont dits
+   par leur phrase, pas par des boutons morts. */
+@media (max-width:40rem){
+ .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"]){display:flex;flex-direction:column}
+ .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>*{min-width:0;max-width:100%}
+ .shell .kf-lt[data-kf-zentrale]:not([data-kf-gruppe="eingang"])>:is(.warn-gross,.kme){order:9}
+ .shell .content .kf-einst{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
+ .shell .content .kf-einst .kf-einst{padding:var(--sp-4) 0 0;margin:0;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none}
+ .shell .content .kf-einst>h3{margin:0;font-size:var(--fs-lg);line-height:1.35}
+ .shell .content .kf-einst>p{margin:0}
+ .shell .content .kf-einst-zeile>.lbl{flex:1 1 100%;margin:0}
+ .shell .content [data-anker="kraftstoff.buchhaltung"] .kfv-wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-2);align-items:end}
+ .shell .content [data-anker="kraftstoff.buchhaltung"] .kfv-wahl>label{min-width:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+ .shell .content [data-anker="kraftstoff.buchhaltung"] .kfv-wahl>label>*{width:100%;max-width:none;margin-top:var(--sp-1)}
+ .shell .content [data-anker="kraftstoff.buchhaltung"] .kfv-wahl .datum-anzeige{left:.625rem;right:1.875rem;font-size:var(--fs-sm);letter-spacing:0}
+ .shell .content [data-anker="kraftstoff.buchhaltung"] .kfv-wahl>button{grid-column:1/-1}
+ .shell .content .ze>.ze-kopf{padding:var(--sp-4);margin-bottom:var(--sp-3);border:1px solid var(--linie-weich);border-radius:1rem;background:var(--flaeche)}
+ .shell .content .ze>.ze-kopf .ze-akt>[data-woanders]:disabled,.shell .content .ze>.ze-unten>[data-anker="ze-ruecknahme"]:disabled{display:none}
+ .shell .content .ze>.ze-kopf .ze-wo{margin:var(--sp-2) 0 0;padding:0;background:none;border:0;color:var(--tx-muted);font-size:var(--fs-sm);line-height:1.5}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

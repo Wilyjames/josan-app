@@ -20,12 +20,17 @@ import LinienIcon from "./LinienIcon.jsx";
 // LN (LnManagementView, `.ln-reiter`) : quand le Bereich ouvert change, et à l'ouverture, il est ramené au milieu du cadre.
 // Seule la rangée bouge (`scrollLeft`), jamais la page ; quand tout tient (bureau), rien ne bouge. Après la peinture
 // (rAF + setTimeout), comme ZentraleBand : aucune mesure forcée pendant le commit.
-export function aktivZeigen(leiste) {
-  const offen = leiste && leiste.querySelector(".mod-bereich.an");
+export function aktivZeigen(leiste, wahl = ".mod-bereich.an") {   // MA-TELEFON 24.12 : aussi les onglets de Kraftstoff (wahl)
+  const offen = leiste && leiste.querySelector(wahl);
   if (!offen || leiste.scrollWidth <= leiste.clientWidth + 1) return;
   const l = leiste.getBoundingClientRect(), b = offen.getBoundingClientRect();
   if (b.left >= l.left && b.right <= l.right) return;
   leiste.scrollLeft += (b.left - l.left) - (l.width - b.width) / 2;
+}
+
+/** La même chose pour une rangée d'onglets d'un module (`role="tab"`, classe « on ») : l'onglet ouvert est ramené dans le cadre. */
+export function useReiterSichtbar(wahl, offen) {
+  useEffect(() => { const t = setTimeout(() => aktivZeigen(document.querySelector(wahl), "[role=tab].on"), 60); return () => clearTimeout(t); }, [wahl, offen]);
 }
 
 export default function ModulBereiche({ bereiche = [], aktiv, zahlen = {}, zahlReiter = null, da = () => true, onWahl, reiterLabel = {}, anker = "modul" }) {

@@ -388,7 +388,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
-          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {zahlOderStrich(pilot.kennzahlen.rot)} · 🟠 {zahlOderStrich(pilot.kennzahlen.orange)} · ⚪ {zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢 {zahlOderStrich(pilot.kennzahlen.gruen)}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""}</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴&nbsp;{zahlOderStrich(pilot.kennzahlen.rot)} · 🟠&nbsp;{zahlOderStrich(pilot.kennzahlen.orange)} · ⚪&nbsp;{zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢&nbsp;{zahlOderStrich(pilot.kennzahlen.gruen)}{res.summe && res.summe.ohne ? ` · ${ohneText(res.summe, tt)}` : ""}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
             <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
