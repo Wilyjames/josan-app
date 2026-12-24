@@ -168,7 +168,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   if (NG && a && a.gemessen === false && !a.recht && !a.rueckfrage) { const marke = `leser:${f.id}`; if (!NG.has(marke)) return nochEinmal([...new Set([...liste(L.braucht), ...liste(L.gern), ...(ABW_LESER.test(f.id) ? ["abweichungen"] : [])])], marke); a = panne(a, f.roh || f.text); }
   const teile = U && a ? [...new Set([...liste(L.braucht), ...liste(L.gern)].map((n) => U.teil(n)).filter(Boolean))] : [];
   if (teile.length && NG && !NG.has(`teil:${f.id}`)) return nochEinmal([...liste(L.braucht), ...liste(L.gern)].filter((n) => U.teil(n)), `teil:${f.id}`);   // ein Teil fehlt : Josan holt ihn, bevor er eine Zahl nennt, die falsch sein kann
-  if (teile.length) a = { ...a, grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
+  if (teile.length) a = { ...a, ...(NG ? { nochmal: f.roh || f.text } : {}), grenze: [`Gerade nicht gelesen: ${teile.join(", ")}. Die Zahl kann deshalb falsch sein.`, a.grenze].filter(Boolean).join(" ") };
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }
