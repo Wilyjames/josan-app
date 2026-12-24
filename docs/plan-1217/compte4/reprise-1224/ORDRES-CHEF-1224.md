@@ -136,3 +136,7 @@ Droit posé par A4 (point 9) : Statistiker → material.miete_preis_lesen, lectu
 « synchronise toi avec toutes tes fenetres tu repond a toues leur question..u leur donne le prochain schritte..ou un prochan boulot » → fait 19:45, tableau TRAVAIL-DE-CHACUN-1224.md.
 ## 24.12., vers 19:40, dit à MAQUETTE
 « je valide deja..pour ne pas perdre le temps continue la construction directement dans l app » ; « pour le telefone cote mitarbeiter..l assistant doit etre integrer dans team mitarbeiter » ; « tu dois integrer avec tout les donnes reel … tout cela doit etre brancher au nouvel ecran ».
+
+## Droits posés, suite (24.12., 19:50, COORD)
+- Point 6, Verwaltung : « Welche Dokumente fehlen? » (Nachweise du personnel), « Was wurde geändert? » et l'historique d'une personne, seulement son domaine, sans paie ni santé. Pas de migration (Z0, cfb31282786) ; train 33.
+- Point 7, Projektmanager : « Was würde ein Prüfer finden? », seulement les Baustellen de ses projets. Pas de migration (Z0, cfb31282786) ; train 33.
