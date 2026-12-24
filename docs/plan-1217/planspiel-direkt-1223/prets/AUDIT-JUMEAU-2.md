@@ -95,3 +95,22 @@ Banc : app de production construite ici, monde inventé (`welt-faelle`), clés d
 | Leitwerk › « Offener Punkt ohne Katalogzeile » | ligne sans nom | vient du serveur (`zwilling_buero_offen_lesen`) pour un fait sans `katalog_id` ; dans le banc ce sont des faits inventés sans catalogue. À vérifier en production (lecture seule, par COORD) s'il en existe | — | **attend COORD** |
 | Leitwerk › « Einzelne Ausfallpunkte » | des identifiants à la place des noms (« pa-fz-1 », un identifiant de personne) | suivi jusqu'à la lecture (`zwilling/reel.js`) : le nom est le Kennzeichen du véhicule, ou le nom de la personne ; le repli sur l'identifiant ne sert que pour un véhicule sans Kennzeichen ou une personne qui n'existe que dans le plan. Le monde du banc en contient, la production non | aucun | — |
 | Regelkreis (Zwilling-Steuerung › « Alle weiteren Einstellungen » › Gesamtziel, « Kette der Stunde », Abläufe) | lu chiffre par chiffre : 337,5 Std. beauftragt, −15 Geplant, −30 Bestätigt, 292,5 = 86,7 %, « 45 Std. verloren » : les sommes tombent. Ce qui n'est pas mesuré dit « noch nicht erfasst » ou « nicht gemessen », jamais 0. Les 53 modèles : 7 avec des pas, « 46 Abläufe ohne Schritte ». Geste joué : une carte Ablauf ouvre ses « Stellschrauben » pas par pas, avec l'effet rejoué sur 4 semaines ; « Nur ansehen. Freigeben kann der Administrator. » pour la direction | rien à dire | — | — |
+
+## 5. « nicht gelesen » : la donnée lue pour de vrai (N9 : Mein digitaler Zwilling, Lage, écran de démarrage)
+
+Mesure au banc (monde inventé complet, 15 profils, 1440, 9 secondes après l'ouverture) : « Mein digitaler Zwilling » 0 phrase ; Lage 38 lignes.
+
+| Endroit | Où vit la donnée | Pourquoi l'écran ne la lisait pas | Ce qui est branché, et la preuve | Lot | État |
+|---|---|---|---|---|---|
+| Mein Zwilling › feuille d'un pas : « Wer dran ist: nicht gelesen. » | `zwilling_fakten.inhaber` | les lectures rendent `daten`, pas `inhaber` ; le calcul de l'écran n'avait pas le dossier | le miroir écrit `daten.traeger`, la feuille le lit. Fuhrpark : « Zuständig ist Einsatzleitung. Du siehst es als Fuhrpark. » = la base | c4/jumeau2-suite-1224, migration 20261224008300 | prêt |
+| Lage › Meine Signale : « Schon getan: nicht gelesen » (Unterkunft, 7 lignes) | table `v2_signal_marken` | personne ne chargeait les marques sur cet écran ; et un dossier sans marque était dit « nicht gelesen » alors qu'il est lu et vide | les marques sont chargées par l'hôte des signaux ; lu et vide = « noch nichts » ; une lecture tombée est refaite une fois. Unterkunft : « Schon getan: noch nichts » = la base (aucune marque) | c4/jumeau2-suite-1224 @ 28eaf312e3a | prêt |
+| Même ligne : « · nicht gelesen · Übernommen: offen » | — | ce n'est pas une donnée non lue : c'est l'état du signal (son destinataire ne l'a pas encore lu), mot fixé par le concept V2 et ses essais | laissé tel quel | — | clos |
+| Lage › « Bedarfsdeckung : nicht gemessen » (11 profils) | à trouver | à trouver | — | — | **ouvert** |
+| Lage › Ziele : « Quelle: Verträge × Belegungen … gerade nicht gelesen » (Unterkunft), « Die Quelle ist gerade nicht gelesen. » (Statistiker) | à trouver | à trouver | — | — | **ouvert** |
+| Lage › « Posten im Plan: nicht gelesen » (Administrator) | à trouver | à trouver | — | — | **ouvert** |
+| Lage › « Zugänge und Server: Einladungen, Server: nicht gelesen » (Administrator) | liste des comptes (fonction `admin-accounts`) | le banc ne sert pas cette fonction (404), comme S1 l'a noté | à vérifier en production, pas au banc | — | **attend COORD** |
+| Lage › « Nicht lesbar für dein Profil — Die Deckung braucht Nachweise, die dein Profil nicht lesen darf. » (8 profils) | — | cas « pas le droit » : la phrase le dit ; elle ne dit pas quel profil le sait | à voir avec la règle (« … fragen ») | — | **ouvert** |
+| Écran de démarrage | — | pas encore mesuré | — | — | **ouvert** |
+
+Compte à ce stade : **données vraiment lues 2 · champs lus et vides 1 (« noch nichts ») · seulement la phrase changée 0.**
+

@@ -32,7 +32,7 @@ Question du Chef : « As-tu vérifié que tous les coûts réels remontent réel
 | 22 | Fahrgemeinschaft | — | — | n'a pas de coût à elle : une économie estimée | | — |
 | 23 | Factures reçues, Subunternehmer, Mietwagen, Strafen | pas d'écran à eux ; saisis en 3, 6, 8 ou 20 | | oui, par ces portes | | — |
 
-## Mesure Fuhrpark, Kraftstoff, Material (A4, 24.12.) : c4/kosten-voll-1224 @ 94224bd6604, clé `statistik:kosten_voll_1224`
+## Mesure Fuhrpark, Kraftstoff, Material (A4, 24.12.) : c4/kosten-voll-1224 @ 0cf24eb8be1, clé `statistik:kosten_voll_1224`
 Un coût connu par champ, posé par la vraie porte, relu dans la Statistik et dans la Rentabilität du mois : 34 cas mesurés, 29 justes, 5 faux.
 | Coût | Avant | Maintenant |
 |---|---|---|
