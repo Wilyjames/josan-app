@@ -6,7 +6,7 @@
 //   · la bulle montre toujours la phrase de la personne, jamais celle-ci.
 // ============================================================
 import { normalisieren } from "./lesehilfe.js";
-import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js";
+import { mehrFragen, fremdeFragen } from "./gesprochenMehr.js"; import { personalFragen } from "./gesprochenPersonal.js";
 
 const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
 const WORTE = Object.freeze({
@@ -251,7 +251,7 @@ const ALLTAG_MA = [
   B(`(?:welche adresse hat|wie (?:ist|lautet) die adresse von|wo (?:ist|liegt)) (?:meine|meiner) (?:nächste |nächsten |neue )?baustelle${ZEITEN}`, Z("ma-f20", "$1")),
   B(`(?:wer ist${ZEITEN} (?:mein|der) (?:ansprechpartner|bauleiter)(?: auf (?:der|meiner) baustelle)?|wen rufe ich auf (?:der|meiner) baustelle an)${ZEITEN}`, Z("ma-f20", "$1$2 ansprechpartner")),
 ];
-const MEHR = mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION });
+const MEHR = [...personalFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE }), ...mehrFragen({ B, P, Z, ZEIT: WANN_MEHR, LEUTE, HAUS, FUNKTION })];
 const FREMDE = fremdeFragen({ B, Z });
 const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [

@@ -1,0 +1,70 @@
+// JOSAN · Urlaub, Abwesenheiten, Personal, Verträge, geschrieben im Büro (A6, 24.12.2026). Erfundene Namen, heute ist Mittwoch, 16.12.2026.
+import { describe, it, expect } from "vitest";
+import { frag, jede, id, text } from "./hilfe-neu-1224.js";
+import { welt } from "./welt.js";
+import { darfFrage } from "../index.js";
+import { ansichtenVon } from "../../../../roles.js";
+import { BUERO_PROFILE } from "../../szenario.js";
+
+/** Die Welt der Bänke, mit Eintritt, Personalnummer, Übertrag und einem abgelehnten Urlaub. */
+const reich = (stand = {}) => {
+  const w = welt(), leute = w.data.stammdaten.mitarbeiter.map((m) => ({ ...m, ...({ m1: { eintritt: "2017-01-10", personalnr: "4711", vertrag: "vollzeit_168" }, m2: { eintritt: "2020-05-02" }, m3: { eintritt: "2016-12-28" } })[m.id] }));
+  return { ...w, data: { ...w.data, stammdaten: { ...w.data.stammdaten, mitarbeiter: leute } }, antraege: [...(w.antraege || w.fragen.antraege.wert), ...(stand.antraege || [])] };
+};
+const U = (o) => ({ typ: "urlaub", createdAt: "2026-12-01T08:00:00Z", ...o });
+
+describe("Verwaltung", () => jede("verwaltung", [
+  ["Wie viel Urlaub hat Max Muster dieses Jahr schon genommen?", "pers-f5", "Max Muster hat 2026 schon 20 Tage Urlaub genommen."],
+  ["Wie viele Urlaubstage stehen Max Muster zu?", "pers-f5", "Max Muster hat 2026 Anspruch auf 24 Tage Urlaub."],
+  ["Wie viele Urlaubstage hat Max Muster noch?", "pers-f5", "Max Muster hat noch 4 Tage Urlaub."],
+  ["Wer hat noch Resturlaub?", "pers-f5", "1 Person hat noch Resturlaub, zusammen 4 Tage."],
+  ["Wer hat keinen Resturlaub mehr?", "pers-f5", "1 Person hat keinen Resturlaub mehr."],
+  ["Wer hat noch keinen Urlaub genommen?", "pers-f5", "Alle haben dieses Jahr schon Urlaub genommen."],
+  ["Bei wem verfällt Urlaub?", "pers-f5", "1 Person hat Urlaub, der nur bis zum 31.03.2027 gilt."],
+  ["Wer hat noch Resturlaub vom letzten Jahr?", "pers-f5", "Niemand hat noch Urlaub aus dem Vorjahr."],
+  ["Wer hat über Weihnachten Urlaub?", "plan-f8", "Weihnachten (25.12.2026 und 26.12.2026)"],
+  ["Wer hat zwischen den Jahren Urlaub?", "plan-f8", "Zwischen den Jahren"],
+  ["Wer ist an Silvester nicht da?", "plan-f8", "31.12.2026"],
+  ["Wer hat im Januar Urlaub?", "plan-f8", "Januar 2027"],
+  ["Wer hat sich diese Woche krankgemeldet?", "plan-f8", "KW 51"],
+  ["Wer hat sich krank gemeldet?", "plan-f8", "16.12.2026"],
+  ["Hat Max Muster im Januar Urlaub beantragt?", "pers-f6", "Max Muster: Kein Urlaubsantrag wartet"],
+  ["Warum wurde der Urlaub von Max Muster abgelehnt?", "pers-f6", "Von Max Muster ist kein Urlaubsantrag abgelehnt."],
+  ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "Kein Urlaubsantrag ist abgelehnt."],
+  ["Wie viele Krankheitstage hatte Max Muster dieses Jahr?", "koo-f7", "Wie oft eine Person krank war, sage ich nicht."],
+  ["Wie viele Krankheitstage hatten wir im November?", "pers-f19", "November 2026"],
+  ["Welche Verträge laufen aus?", "koo-f7", "Das Ende eines befristeten Vertrags führt die App nicht."],
+  ["Bis wann läuft der Vertrag von Max Muster?", "koo-f7", "Das Ende eines befristeten Vertrags"],
+  ["Verlängere den Vertrag von Max Muster", "koo-f7", "Das Ende eines befristeten Vertrags"],
+  ["Wie viele Stunden stehen im Vertrag von Max Muster?", "pers-f15", "Max Muster: Vollzeit."],
+  ["Welche Personalnummer hat Max Muster?", "pers-f15", "Max Muster: Es ist keine Personalnummer eingetragen."],
+  ["Wer hat Jubiläum?", "pers-f15", "Jubiläen: nicht gelesen."],
+]));
+
+describe("mit mehr Angaben", () => {
+  it("Personalnummer, Stunden im Vertrag, Jubiläum", () => {
+    expect(text(frag("verwaltung", "Welche Personalnummer hat Max Muster?", reich()))).toContain("Personalnummer 4711.");
+    expect(text(frag("verwaltung", "Wie viele Stunden stehen im Vertrag von Max Muster?", reich()))).toContain("Vollzeit 168 h");
+    const j = text(frag("verwaltung", "Wer hat bald Jubiläum?", reich())); expect(j).toContain("2 Personen haben ein Jubiläum."); expect(j).toContain("Anna Musterfrau: 10 Jahre am 28.12.2026"); expect(j).toContain("Max Muster: 10 Jahre am 10.01.2027"); expect(j).not.toContain("Beispiel Ben");
+  });
+  it("Wann kommt … wieder : das Ende der laufenden Abwesenheit, die direkt folgende mitgezählt ; nie der Grund", () => {
+    const w = reich({ antraege: [U({ id: "x1", name: "Max Muster", maId: "m1", von: "2026-12-14", bis: "2026-12-17", status: "genehmigt" }), U({ id: "x2", typ: "krank", name: "Max Muster", maId: "m1", von: "2026-12-18", bis: "2026-12-18", status: "genehmigt", grund: "GEHEIMER-GRUND" })] });
+    for (const t of ["Wann kommt Max Muster wieder?", "Wie lange ist Max Muster noch krank?", "Wann ist Max Muster wieder da?"]) { const e = frag("verwaltung", t, w); expect(id(e), t).toBe("plan-f8"); expect(text(e), t).toContain("Max Muster ist ab Samstag, 19.12.2026 wieder da."); expect(text(e)).not.toMatch(/GEHEIM|krank/i); }
+    expect(text(frag("verwaltung", "Wann kommt Beispiel Ben wieder?", reich()))).toContain("Beispiel Ben ist heute nicht abwesend gemeldet.");
+  });
+  it("abgelehnt : Person und Tage, nie der Grund ; ein anderer Antrag zählt nicht", () => {
+    const w = reich({ antraege: [U({ id: "x3", name: "Max Muster", maId: "m1", von: "2027-01-04", bis: "2027-01-08", status: "abgelehnt", ablehnGrund: "GEHEIMER-GRUND" }), U({ id: "x4", typ: "krank", name: "Max Muster", maId: "m1", von: "2027-02-01", bis: "2027-02-02", status: "abgelehnt" })] });
+    const a = text(frag("verwaltung", "Warum wurde der Urlaub von Max Muster abgelehnt?", w)); expect(a).toContain("Von Max Muster ist 1 Urlaubsantrag abgelehnt."); expect(a).toContain("04.01.2027 bis 08.01.2027"); expect(a).not.toMatch(/GEHEIM|02\.2027/);
+    expect(text(frag("verwaltung", "Welche Urlaubsanträge wurden abgelehnt?", w))).toContain("1 Urlaubsantrag ist abgelehnt.");
+  });
+  it("Übertrag : nur was noch da ist", () => {
+    const w = reich(); const f = w.fragen, v = structuredClone(f.verwaltung.wert); v.urlaubKonto.m1 = { jahr: 2026, anspruch: 24, uebertrag: 3, genommen: 20 }; const w2 = { ...w, jetzt: "2026-02-10T10:00:00", fragen: new Proxy(f, { get: (t, k) => { const e = t[k]; return e && { ...e, stand: "2026-02-10T09:59:50", ...(k === "verwaltung" ? { wert: v } : {}) }; } }) };
+    expect(text(frag("verwaltung", "Wer hat noch Urlaub vom letzten Jahr?", w2))).toContain("Max Muster: 3 Tage"); const e = text(frag("verwaltung", "Bei wem verfällt Urlaub?", w2)); expect(e).toContain("31.03.2026"); expect(e).toContain("Max Muster: 3 Tage");
+  });
+});
+
+it("niemand sieht mehr als sein Menü : das Urlaubskonto nur mit « Urlaub », die Personalnummer nur mit « Stammdaten »", () => {
+  for (const p of BUERO_PROFILE) for (const [t, q, sicht] of [["Wie viel Urlaub hat Max Muster schon genommen?", "pers-f5", "urlaubverw"], ["Wer hat keinen Resturlaub mehr?", "pers-f5", "urlaubverw"], ["Welche Personalnummer hat Max Muster?", "pers-f15", "stamm"], ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "antr"]]) {
+    const e = frag(p, t, reich()); expect(id(e), `${p} ${t}`).toBe(q); expect(darfFrage(q, { drole: p })).toBe(ansichtenVon(p).includes(sicht)); expect(!!e.refus, `${p} ${t}`).toBe(!ansichtenVon(p).includes(sicht)); if (e.refus) expect(e.refus.text).not.toMatch(/4711|20 Tage/);
+  }
+});
