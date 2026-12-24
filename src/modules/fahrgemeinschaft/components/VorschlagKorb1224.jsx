@@ -12,8 +12,8 @@ export function VorschlagKorbListe({ liste = [], darf = false, zurueck = null })
     <details className="hint no-print" data-anker="fg-vorschlag-papierkorb" style={{ marginTop: 12 }}>
       <summary>{tt("Papierkorb — entfernte Vorschläge")} ({liste.length})</summary>
       {liste.map((w) => (
-        <div key={w.id + w.deletedAt} className="drow">
-          <span className="grow">{titel(w)}
+        <div key={w.id + w.deletedAt} className="drow" style={{ flexWrap: "wrap" }}>
+          <span className="grow" style={{ flex: "1 1 220px" }}>{titel(w)}
             <span className="fns drow-sub">{tt("gelöscht am")} {berlinDatum(w.deletedAt)} {tt("von")} {w.geloeschtVon || "—"}{w.geloeschtGrund ? ` · ${w.geloeschtGrund}` : ""}</span></span>
           {darf && <button className="linkbtn no-print" data-anker="fg-vorschlag-wiederherstellen" data-id={w.id} onClick={() => zurueck(w)}>↩ {tt("Wiederherstellen")}</button>}
         </div>))}
