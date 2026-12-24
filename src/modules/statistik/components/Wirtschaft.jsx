@@ -286,8 +286,8 @@ function WirtschaftInhalt({ ctx }) {
   }, [geld, forderungen, zeile, selEff, achse, res.periode, anker]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
-  const [szAuf, setSzAuf] = useState(() => !(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:620px)").matches));
-  const [vglAuf, setVglAuf] = useState(szAuf), [bfAuf, setBfAuf] = useState(szAuf);   // 24.12. : au téléphone, la référence et le formulaire du Befund attendent aussi sur leur titre
+  const [szAuf, setSzAuf] = useState(true);
+  const [vglAuf, setVglAuf] = useState(szAuf), [bfAuf, setBfAuf] = useState(szAuf);   // 24.12. : trois sections qui se ferment d'un toucher ; ouvertes d'elles-mêmes (Chef : « tu me les remets »)
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
     stunden: "", satzAlt: "", satzNeu: "", reBetrag: "" });
   const [szErgebnis, setSzErgebnis] = useState(null);
@@ -577,7 +577,7 @@ function WirtschaftInhalt({ ctx }) {
 
       {/* ---------- ⑦ LE SIMULATEUR ---------- */}
       <section className="sec"><div className="sec-b">
-        {/* 24.12. : au téléphone, le calculateur est fermé sur son titre (la page faisait onze écrans) ; au bureau il reste ouvert */}
+        {/* 24.12. : ouvert d'emblée, il se ferme d'un toucher */}
         <details className="wis-falte" open={szAuf} onToggle={(e) => setSzAuf(e.currentTarget.open)}>
         <summary><h3 className="wis-h3" data-anker="wirtschaft.simulator">{tt("Szenario")}</h3></summary>
         <p className="wis-hinweis" data-anker="wirtschaft.simulator.hinweis">
