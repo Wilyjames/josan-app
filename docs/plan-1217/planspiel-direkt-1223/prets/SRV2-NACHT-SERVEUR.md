@@ -31,3 +31,10 @@ Limites écrites par Supabase pour une fonction Edge : 2 s de processeur et 256 
 
 ## Avis
 D'abord le partage : le premier bureau ouvert le soir calcule, le serveur garde le résultat pour tous. Aucun calcul au serveur, même table et même porte que la vraie nuit. Ensuite les tranches, après une mesure sur le projet de test.
+
+## Mesuré le 24.12. au soir (ZWILLING-SMART-3), dans le conteneur, pas chez Supabase
+- **Le poids : 0,58 Mo** (0,18 Mo compressé), en un fichier, avec la méthode de `scripts/ks-waechter-buendel-1224.mjs` (magasin, client et écrans remplacés par du vide). Loin des limites de 5 et 20 Mo. Chargé en 50 à 75 ms.
+- **Le résultat est le même que celui de l'app, octet pour octet** : l'entrée et le résultat d'un jour pris dans l'app montée (monde inventé, 13 pannes, 1,14 Mo d'entrée), rejoués avec ce fichier dans Node.
+- **Une tranche de 5 pannes, tout compris (charger, lire, calculer) : environ 0,93 s de processeur, 140 Mo.** Une seule panne : 0,52 s, car le premier calcul de la semaine pèse environ 0,4 s à chaque appel. Des tranches plus petites coûtent donc plus au total.
+- Le point « le serveur ne sait pas lire le plan en tables » est levé depuis : `serverQuellen.js` a `planAusTabellen`.
+- Reste à prouver, seulement sur le projet de test : le même temps sur le processeur de Supabase (limite 2 s) et avec une vraie grande semaine (110 personnes) ; ici la semaine est petite. L'entrée complète (véhicules, lits, trajets, demandes) n'est pas encore bâtie au serveur.
