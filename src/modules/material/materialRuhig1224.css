@@ -1,0 +1,19 @@
+/* 24.12.2026 · CSS-BUERO : Material au bureau. Les Rückgaben sont des lignes, la perte est un bouton à sa taille, le tableau du Lager respire sans boutons encadrés dans chaque ligne. */
+@media screen and (min-width: 641px) {
+  .shell .content .mat-mod > .lnp-gruppe { padding: 16px 18px !important; gap: 8px !important; }
+  .shell .content .mat-mod > .lnp-gruppe > .lnp-g-kopf { min-height: 28px; }
+  .shell .content .mat-mod > .lnp-gruppe :is(h4, h5) { font-size: 15px !important; line-height: 20px; font-weight: 600 !important; }
+  .shell .content .mat-mod > .lnp-gruppe h5 { font-size: 14px !important; line-height: 21px; }
+  .shell .content .mat-mod > .lnp-gruppe :is(.lnp-hinweis, .lnp-meta, .lnp-zahl) { font-size: 12.5px !important; line-height: 18px; font-weight: 450 !important; color: var(--tx-muted); }
+  .shell .content .mat-mod > .lnp-gruppe .lnp-zahl b { font-size: 12.5px; font-weight: 600; }
+  .shell .content .mat-mod > .lnp-gruppe .lnp-liste { gap: 0; }
+  .shell .content .mat-mod > .lnp-gruppe .lnp-zeile { padding: 12px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .mat-mod > .lnp-gruppe .lnp-titel { font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content [data-anker="material-verlust-melden"] { align-self: flex-start; justify-self: start; width: auto; min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; font-weight: 600; }
+  .shell .content .mat-mod .tbl td.b { font-weight: 600; }
+  .shell .content .mat-mod .tbl td.b > .wchip { display: flex; width: fit-content; margin: 4px 0 0 !important; }
+  .shell .content .mat-mod .tbl td .wchip[data-anker$="-offen"] { padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
+  .shell .content .mat-mod .tbl td .vb-leiste { justify-content: flex-start; margin: 2px 0 0; padding: 0; }
+  .shell .content .mat-mod .tbl td .vb-leiste > button { min-height: 24px; padding: 0; border: 0; background: none; box-shadow: none; gap: 4px; font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); text-decoration: underline; text-underline-offset: 3px; }
+  .shell .content .mat-mod .tbl td .vb-leiste > button:hover { color: var(--tinte); }
+}
