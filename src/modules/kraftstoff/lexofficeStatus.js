@@ -585,6 +585,21 @@ export function strengAntwort(data, status = 200) {
   if (data.schon_da === false) return { ok: true };
   return { ok: false, text: STRENG_NICHT_MOEGLICH };
 }
+//  24.12 : la raison que le SERVEUR donne (corps de sa réponse), en mots simples — jamais une valeur, jamais la clé elle-même.
+const STRENG_GRUND = Object.freeze({
+  schluessel: "Lexoffice nimmt den API-Schlüssel nicht an (er fehlt, ist abgelaufen oder gesperrt). Ein Administrator hinterlegt ihn im Reiter Lexoffice unter Werkzeuge.",
+  lexoffice: "Lexoffice antwortet gerade nicht.", aus: "Die Prüfung ist auf dem Server ausgeschaltet.",
+  unbekannt: "Der Server kennt diesen Tankbeleg nicht. Bitte die Seite aktualisieren.",
+  jwt_fehlt: "Die Anmeldung ist abgelaufen. Bitte neu anmelden.", jwt_ungueltig: "Die Anmeldung ist abgelaufen. Bitte neu anmelden.",
+  lauf: "Auf dem Server ist ein Fehler aufgetreten.", auftrag: "Auf dem Server ist ein Fehler aufgetreten.", "env fehlt": "Auf dem Server ist ein Fehler aufgetreten.",
+});
+export const STRENG_OHNE_GRUND = "Der Server hat nicht geantwortet oder keinen Grund genannt. Bitte die Verbindung prüfen.";
+/** Le corps d'un refus → sa raison, ou undefined si le serveur n'en donne pas (rien d'inventé). Pure. */
+export function strengGrund(b) {
+  if (!b || typeof b !== "object") return undefined;
+  const k = b.fehler === "lexoffice" && b.klasse === "schluessel" ? "schluessel" : b.fehler;
+  return typeof k === "string" && Object.hasOwn(STRENG_GRUND, k) ? STRENG_GRUND[k] : undefined;
+}
 /** L'appel synchrone (une unité) ; ne JETTE jamais : tout échec est un refus. Trouvé → le cache prend « bereits ». */
 export async function lexofficeVorabPruefen(belegId, teilId = null, { betrag = null, frist = STRENG_FRIST_MS, vorab = false } = {}) {
   let r;
@@ -600,6 +615,10 @@ export async function lexofficeVorabPruefen(belegId, teilId = null, { betrag = n
     const { data, error } = res || {};
     const status = error ? Number((error.context && error.context.status) || 0) : 200;
     r = strengAntwort(error ? null : data, status);
+    if (error && !r.ok && status !== 403 && typeof error.context?.json === "function") {   // 24.12 : la raison du serveur, si son corps se lit
+      const g = strengGrund(await Promise.race([error.context.json().catch(() => null), new Promise((x) => setTimeout(x, 2000, null))]));
+      if (g) r = { ...r, grund: g };
+    }
   } catch { r = { ok: false, text: STRENG_NICHT_MOEGLICH }; }
   if (r.treffer && stand) {
     const alt = stand.karte.get(belegId);
