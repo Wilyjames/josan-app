@@ -32,4 +32,10 @@ describe("Josan, das Gespräch", () => {
     expect(folgeLesen("Und in Haus Rose?", G, W).satz).toBe("Wer wohnt in Haus Rose?"); expect(folgeLesen("Buche Max Muster dort ein Bett ab Montag", G, W).satz).toBe("Buche Max Muster in Pension Linde ein Bett ab Montag");
     expect(folgeLesen("Wie viele Betten sind dort frei?", G, W).satz).toBe("Wie viele Betten sind frei in Pension Linde?");
   });
+  it("nach der Fahrt einer Person : « Verschieb ihn auf 6:30 Uhr », « Nimm … da raus », « Ändere den Treffpunkt auf … » meinen dieses Auto an diesem Tag", () => {
+    const W = { woerter: { personen: ["Max Muster", "Erika Beispiel"] }, jetzt: um("09") };
+    const G = { satz: "Wann fährt Max Muster morgen los?", stand: { id: "fg-f1", person: "Max Muster", zeit: { genannt: "tag", tag: "2026-12-25" }, text: "" }, zeitWort: "morgen", kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
+    expect(folgeLesen("Verschieb ihn auf 6:30 Uhr", G, W).satz).toBe("Verschieb die Abfahrt von Max Muster am 25.12.2026 auf 6:30 Uhr"); expect(folgeLesen("Nimm Erika Beispiel da raus", G, W).satz).toBe("Nimm Erika Beispiel am 25.12.2026 aus dem Auto von Max Muster");
+    expect(folgeLesen("Ändere den Treffpunkt auf Bahnhof Musterstadt", G, W).satz).toBe("Ändere den Treffpunkt von Max Muster am 25.12.2026 auf Bahnhof Musterstadt"); expect(folgeLesen("Ändere den Treffpunkt von Erika Beispiel auf Bahnhof Musterstadt", G, W)).toBeNull();
+  });
 });

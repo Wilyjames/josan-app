@@ -47,6 +47,14 @@ function fuerwortImAuftrag(k, name) {
   s = s.replace(/(^|\s)(\d{1,2}\.\d{1,2})$/u, "$1$2.");   // « bis zum 15.01. » : der Punkt gehört zum Datum
   return /\b(?:adresse|anschrift)\s*$/iu.test(s) ? `${s} seiner Unterkunft` : s;
 }
+/** Nach einer Antwort über die Fahrt einer Person : « Verschieb ihn auf 6:30 Uhr », « Nimm Cleo Musterfeld da raus », « Ändere den Treffpunkt auf … » : das Auto und der Tag von eben (A5, 24.12.). */
+function fahrtImAuftrag(k, name, wann, personen) {
+  if (/:\s/.test(k)) return null; const tag = ZEIT.test(k) || !wann ? "" : ` ${wann}`, fremd = L(personen).some((p) => p !== name && k.includes(p)), selbst = k.includes(name);
+  let m = /^(?:bitte\s+)?(?:verschieb|verleg)\p{L}*\s+(?:ihn|sie|es|das auto|den wagen|die abfahrt|die fahrt)\s+((?:auf|um)\s+\d.*)$/iu.exec(k); if (m && !fremd) return `Verschieb die Abfahrt von ${name}${tag} ${m[1]}`;
+  m = /^(?:[Bb]itte\s+)?(?:[Nn]imm|[Hh]ol|[Ss]treich)\p{L}*\s+(\p{Lu}.+?)\s+(?:da|dort)(?:\s+wieder)?\s+(?:raus|heraus)$/u.exec(k); if (m && !selbst) return `Nimm ${m[1]}${tag} aus dem Auto von ${name}`;
+  m = /^((?:bitte\s+)?(?:änder|verschieb|verleg|setz|leg)\p{L}*\s+(?:den\s+|die\s+)?(?:treffpunkt|abfahrt|abfahrtszeit))(\s+(?:auf|nach|zum|zur|zu|um)\s+.+)$/iu.exec(k); if (m && !fremd && !selbst) return `${m[1]} von ${name}${tag}${m[2]}`;
+  return null;
+}
 const WARUM_ANDERS = /^(?:warum|wieso|weshalb|woher kommt)(?:\s+(?:ist|sind|war|waren|wurde|wird|hat|bekommt|kommt))?(?:\s+(?:das|es|er|sie|der lohn|die auszahlung|der betrag|der unterschied|denn|jetzt|so|viel|plötzlich|auf einmal))*\s+(?:mehr|weniger|höher|niedriger|gestiegen|gesunken|anders|geändert)(?:\s+(?:geworden|als (?:vorher|davor|im vormonat|letzten monat)))?$/iu;
 const WER_NICHT = /^(?:wer|welche|bei wem)(?:\s+(?:ist|sind|denn|noch))*\s+(?:nicht|schon|bereits)(?:\s+(?:freigegeben|frei))?$/iu;
 const GRUSS = /^(?:(?:hallo|hi|hey|moin(?: moin)?|servus|tach|grüß (?:dich|gott)|guten (?:morgen|tag|abend)|n'?abend)(?:[\s,]+(?:josan|zusammen))?|(?:hallo |hi |hey |na[,]? )?(?:josan[,]? )?(?:wie geht'?s(?: dir)?|wie geht es dir)(?:[\s,]+josan)?)$/iu;
@@ -128,6 +136,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
   if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine) : null; if (s) return { satz: s };
+    if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort), z.woerter.personen); if (fs) return { satz: fs }; }
     if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
   const an = SCHICK.exec(k) || SCHICKEN.exec(k); if (an) return schicken(an[1], G || {}, z, !G ? nichts : leer ? nochNicht() : fehlt);
