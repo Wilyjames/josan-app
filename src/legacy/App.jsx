@@ -11145,7 +11145,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast,data.weeks)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={async()=>{if(!auditFix1208An()){const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);return;}try{const {exportBaukastenExcel}=await import("../lib/excel.js");await exportBaukastenExcel(data,toast);}catch(e){toast((e&&e.message)||tt("Export fehlgeschlagen"),"err");}}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
-      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {antwortenUngelesen()?tt("Antworten nicht gelesen"):<>{bilanzP.gruen}/{bilanzP.gesamt} {tt("Leute bestätigt")} · {fmtH(bilanzP.minuten)} h</>}</div>
+      <div className="conf-pill" style={best.laedt?{visibility:"hidden"}:undefined} title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {antwortenUngelesen()?tt("Antworten nicht gelesen"):<>{bilanzP.gruen}/{bilanzP.gesamt} {tt("Leute bestätigt")} · {fmtH(bilanzP.minuten)} h</>}</div>
       {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         {/* n°131 : trois issues, trois messages. « existiert schon » était
             servi aussi quand l'année n'était pas représentable — un refus au
