@@ -42,7 +42,7 @@ function kandidatenAus(slot) {
   if (!slot || !Array.isArray(slot.kandidaten)) return null;
   const out = [];
   for (const k of slot.kandidaten) {
-    if (k.zulaessig) out.push({ person: k.ressourceId, art: k.sicher ? "sofort" : "klaeren", gruende: worte(k.gruende) });
+    if (k.zulaessig) out.push({ person: k.ressourceId, art: k.sicher && !worte(k.gruende).length ? "sofort" : "klaeren", gruende: worte(k.gruende) });
     else if (liste(k.gruende).length && k.gruende.every((c) => STILL.has(c))) out.push({ person: k.ressourceId, art: "anderswo", gruende: [] });
   }
   return out;

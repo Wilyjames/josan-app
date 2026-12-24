@@ -1070,10 +1070,10 @@ export const KFZ_KATEGORIEN = ["steuern", "leasing", "kfz", "fuhrpark"];
  *  Unfall, Wartung et l'art « reparatur » du ledger en « frei · Kfz-Reparatur ». C'est une
  *  dépense du PARC : le poste Kfz la porte, comme avant F1-4 (le Wortlaut F1-4 ne parle que
  *  de la famille, jamais de vider la colonne Kfz). */
-export const KFZ_FREI = "Kfz-Reparatur";
+export const KFZ_FREI = "Kfz-Reparatur", KFZ_BUSSGELD = "Bußgeld";   // 24.12.2026 : das Bußgeld bleibt beim Posten Kfz, unter seinem Namen
 export function defizitPosten(kategorie, kategorieFrei = null) {
   const k = clean(kategorie);
-  if (k === "frei" && clean(kategorieFrei) === KFZ_FREI) return "kfz";
+  if (k === "frei" && [KFZ_FREI, KFZ_BUSSGELD].includes(clean(kategorieFrei))) return "kfz";
   if (k === "material") return "material";
   if (k === "kraftstoff") return "kraftstoff";
   if (k === "unterkunft") return "unterkunft";
@@ -1146,7 +1146,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // BRUT. Les pourcentages n'existent JAMAIS sans lui (repository, écran et
     // `ausVerwaltung` écrivent les deux champs ensemble) ; « aufteilen » réglé au
     // niveau d'une CATÉGORIE n'a donc aucun pourcentage à appliquer.
-    if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
+    if (!(eff.status === "manuell" && eff.baustelle) && kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {   // 24.12.2026 : eine Baustelle, die das Controlling von Hand gewählt hat, geht vor der Aufteilung
       const teile = kp.aufteilung.filter((a) => clean(a && a.baustelle));
       // 02.09.2026, agents — « Une ventilation à 0 % verse la totalité au dernier
       // chantier, en silence » (étalon n°274) : `|| 100` remplaçait un total NUL
@@ -1260,7 +1260,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
 /** A6 (23.12.2026) : die Quelle in Worten, nie der Schlüssel aus dem Code (« [material_ausgabe] »). */
 export const KOSTEN_QUELLE_WORT = { material_ausgabe: "Material-Ausgabe", material_defekt: "Material-Defekt", material_miete: "Mietmaterial", material_verlust: "Material-Verlust", material_verlust_nachtraeglich: "Material-Verlust, später festgestellt", material_repariert: "Material repariert",
   kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_belegdifferenz: "Belegdifferenz Kraftstoff", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
-  fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", schulung: "Schulung" };
+  material_lohnabzug: "Material, vom Lohn einbehalten", fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", unterkunft_kaution: "Kaution einbehalten", schulung: "Schulung", finanzen_ausgabe: "Finanzen, Ausgaben" };
 export const kostenQuelleWort = (q) => { const k = clean(q); return KOSTEN_QUELLE_WORT[k] || (/^[a-z]+(?:_[a-z]+)*$/.test(k) ? k.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("-") : k); };   // S2 : une quelle inconnue se lit aussi en mots
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";

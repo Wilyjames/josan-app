@@ -852,12 +852,12 @@
    ]
   },
   "src/modules/ln/rechnungWochen1223.js": {
-   "lignes": 42,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     42,
-     "Neuf, lu en entier le 23.12 : « Rechnung fehlt » nommé par semaine ; les semaines d'avant la dernière réunies en une ligne par Baustelle, le compte reste celui des semaines (zaehlt) ; pur, aucune lecture, aucune écriture."
+     61,
+     "Neuf, lu en entier le 23.12 : « Rechnung fehlt » nommé par semaine ; les semaines d'avant la dernière réunies en une ligne par Baustelle, le compte reste celui des semaines (zaehlt) ; pur, aucune lecture, aucune écriture. · Relu 24.12 : Registre des factures lu et vide : dit une fois, en tête. Pur."
     ]
    ]
   },

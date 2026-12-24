@@ -1,0 +1,12 @@
+/* A4 24.12.2026 : « Verlust vom Lohn abziehen », sous la feuille ; des lignes calmes, aucune boîte dans la boîte */
+.mvl{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.modal .mvl p{color:var(--tx-muted);margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);line-height:1.45}
+.mvl ul{margin:0;padding:0;list-style:none}
+.mvl li{padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.mvl li:last-child{border-bottom:0}
+.mvl-zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.mvl-was{font-size:var(--fs-sm);flex:1 1 14rem;min-width:0;line-height:1.45}
+.mvl-stand{display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.45}
+.mvl-form{display:grid;gap:var(--sp-2);margin-top:var(--sp-2)}
+.mvl-tun{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.modal .modal-b .mvl-tun button{margin:0;min-height:var(--tap)}

@@ -12,5 +12,7 @@ export function werMacht(g, selbst = null) {
 }
 export function weitergeben(g, { satz, kontext, jetzt }) {
   const l = werMacht(g, kontext && kontext.drole); if (!l.length) return null; const nennt = l.map((d) => NENNT[d]), wer = nennt.length > 1 ? `${nennt.slice(0, -1).join(", ")} oder ${nennt.at(-1)}` : nennt[0]; const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), auftrag = String(satz).replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ");
-  return antwortBauen("Das gehört nicht zu deinem Bereich", { mehr: [`Das macht ${wer}. Soll ich es weitergeben?`], chips: l.map((d) => ({ text: `An ${NENNT[d]}`, frage: `Weise ${AN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}` })) });
+  return antwortBauen("Das gehört nicht zu deinem Bereich", { mehr: [`Das macht ${wer}. Soll ich es weitergeben?`], chips: l.map((d) => ({ text: `An ${NENNT[d].replace(/^der /u, "den ")}`, frage: `Weise ${AN[d]} eine Aufgabe zu: ${auftrag}, bis ${bis}` })) });
 }
+/** Un ordre du plan dit par un profil qui n'écrit pas le plan : le même « Das macht … ». */
+export const PLAN_GESTE = Object.freeze({ ansichten: ["plan"], recht: ["plan"] });

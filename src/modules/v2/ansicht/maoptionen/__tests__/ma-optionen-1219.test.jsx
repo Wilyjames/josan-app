@@ -222,12 +222,14 @@ describe("concept 10.5 · ④ gardes", () => {
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
     // 24.12 (MA-TELEFON 8036fd18588, ma:platz_1223, AUS : place de l'information en bas) : ses morceaux de MaHeute.jsx, mot pour mot, défaits les premiers.
+    // 24.12 (ordre du Chef : l'assistant s'appelle Wily, c9571579777) : ses deux mots de MaHeute.jsx, défaits avant les autres.
+    const MA_WILY = [['tt("Frag Wily")', 'tt("Frag Josan")'], ['tt("Wily denkt mit:")', 'tt("Josan denkt mit:")']];
     const MA_PLATZ = [['import { maPlatzAn } from "../../lib/maPlatz1223.js"; ', ""],
       ["  const breit = useBreit(), platz = !breit && maPlatzAn(), [standUnten, setStandUnten] = useState(null);   // ma:platz_1223 : l'information en bas\n", "  const breit = useBreit();\n"],
       [" platz={platz} unten={standUnten} /> : null;", " /> : null;"], ["bestaetigung: MA_BESTAETIGUNG, platz });", "bestaetigung: MA_BESTAETIGUNG });"],
       ["  const leiseKern = ((onAbweichung || q)", "  const leise = ((onAbweichung || q)"],
       ['</div> : null, leise = platz ? <><div ref={setStandUnten} data-anker="heute.stand-unten" />{leiseKern}</> : leiseKern;', "</div> : null;"]];
-    const maOhne = einmal((rev) => [...MA1_REIHE_PAARE, ...MA_PLATZ, ...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
+    const maOhne = einmal((rev) => [...MA_WILY, ...MA1_REIHE_PAARE, ...MA_PLATZ, ...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`)));
     // 23.12 (gardes Z2) : ALLER-RETOUR. Un lot a touché App.jsx, puis l'a rendu tel quel : App.jsx et MaHeute.jsx sont, après le second commit, ceux d'avant
     // le premier, à l'octet (prouvé ici, à chaque passage). Paires nommées une par une ; un reste d'un seul caractère → NON PROUVÉ, comme avant.
     const HIN_UND_ZURUECK = [

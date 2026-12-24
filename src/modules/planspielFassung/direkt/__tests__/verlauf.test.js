@@ -12,6 +12,11 @@ const WOCHE = '21.12-27.12.26', welt = { wochen: [{ tag: WOCHE, blocks: [{ title
 const E = (domaene, aktion, x = {}) => ({ ts: '2026-12-22T09:00:00.000Z', domaene, aktion, rolle: 'einsatzleiter', akteur: 'Max Muster', ref: null, details: {}, ...x }), eins = (...a) => verlaufForm([E(...a)], welt, mod).ereignisse[0]
 beforeEach(() => { Object.assign(T, { liste: [], ab: false, aus: false }) })
 describe('planspielFassung · direkt · verlauf', () => {
+  it('dieselbe Tankfahrt in derselben Minute : eine Zeile ; ist der Rest noch offen, bleibt das Teil', () => {
+    const teilZ = E('kraftstoff', 'tankbeleg_teil_geprueft', { ref: 'b-1', ts: '2026-12-22T09:00:01.000Z' }), ganz = E('kraftstoff', 'tankbeleg_geprueft', { ref: 'b-1' }), arten = (l) => verlaufForm(l, welt, mod).ereignisse.map((e) => e.art)
+    expect(arten([ganz, teilZ])).toEqual(['kraftstoff.tankbeleg_geprueft']); expect(arten([teilZ])).toEqual(['kraftstoff.tankbeleg_teil_geprueft'])
+    expect(arten([{ ...ganz, ref: 'b-2' }, teilZ])).toHaveLength(2); expect(arten([{ ...teilZ, ts: '2026-12-22T08:00:00.000Z' }, ganz])).toHaveLength(2)   // andere Fahrt, oder das erste Teil eine Stunde früher
+  })
   it('findet Baustelle, Tag, Woche und Schicht auf jedem der drei Wege der App', () => {
     const w = { baustelle: 'Musterstadt Gbf', tag: '2026-12-23', kw: 'KW 52', objekt: 'schicht:0-2' }
     expect(eins('bestaetigung', 'schicht_bestaetigt', { ref: { weekTag: WOCHE, schichtKey: 'b0:t2:p1' }, details: { maId: 'erika-beispiel' } })).toMatchObject({ ...w, person: 'Erika Beispiel', nach: 'einsatzleitung', gleis: 'g3', text: 'Erika Beispiel hat zugesagt: Musterstadt Gbf, Mi 23.12.' })
