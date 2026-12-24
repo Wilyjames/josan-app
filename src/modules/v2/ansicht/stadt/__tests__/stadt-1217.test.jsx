@@ -3,6 +3,7 @@
 //  mêmes ids que Lage / Wochenplan / Krise, entrées « Was wäre, wenn? » selon leurs clés ; montage sans ligne de plus ;
 //  la ville générée intouchée. Données INVENTÉES.
 // ============================================================
+import { vorModul1224 } from "../../../../../__tests__/zwilling-modul-1224/_komplemente.js";   // Chef, 24.12.2026, 00:05 : le module à trois onglets, liste fermée
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -48,7 +49,7 @@ describe("la couche de la ville", () => {
     const PLAN_1222 = [["altLaden(altAn), heuteLaden(datenLaden)]).then(([gen, alt, heute]) => {", "altLaden(altAn)]).then(([gen, alt]) => {"],
       ['useState(() => (planZielDa() ? "planspiel" : "zwilling"));', 'useState("zwilling");'],
       ['setReiter("planspiel")}>{tt("Leitwerk")}</button>', 'setReiter("planspiel")}>{tt("Planspiel")}</button>']];   // 23.12 : le nom « Leitwerk » (ordre du Chef)
-    const ohnePlan = PLAN_1222.reduce((t, [neu, alt]) => { expect(t.split(neu).length - 1, neu).toBe(1); return t.replace(neu, () => alt); }, lies(p));
+    const ohnePlan = PLAN_1222.reduce((t, [neu, alt]) => { expect(t.split(neu).length - 1, neu).toBe(1); return t.replace(neu, () => alt); }, vorModul1224(p, lies(p)));
     const jetzt = ohnePlan.split("\n"), vorher = basisP1(p).split("\n");
     expect(jetzt.length).toBe(vorher.length);
     const anders = jetzt.map((z, i) => [z, vorher[i]]).filter(([z, v]) => z !== v);
