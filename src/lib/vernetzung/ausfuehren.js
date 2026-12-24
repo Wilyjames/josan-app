@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
+import { gesteVon, gesteDeckel, rueckMoeglich } from "./gesten.js"; import { INZWISCHEN } from "../rueckweg.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
@@ -268,16 +268,18 @@ export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
   const r = await porten.nein({ p_id: auftrag && auftrag.id, p_grund: grund || null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", code: r ? r.code : "" };
 }
+/** Le refus dit pourquoi quand la porte a une phrase fixe à montrer (`sagbar`). */
+const sagt = (x) => (x && x.message && (x.sagbar === true || x.message === INZWISCHEN) ? { text: String(x.message) } : {});
 /** Rückgängig d'un ordre exécuté : le geste défait son écriture, puis le serveur note « rueckgaengig ». */
 export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   ctx = { ...ctx, mensch: true };   // défaire est toujours le geste d'une personne
   const g = gesteVon(auftrag.geste);
-  if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  if (!rueckMoeglich(g, auftrag)) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
-  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
+  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet };
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
@@ -290,7 +292,7 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
   if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "", ...(stumm(res) ? { text: "Der Server hat nicht geantwortet. Nichts wurde zurückgenommen." } : {}) };
   const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
-  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler" }; }
+  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };

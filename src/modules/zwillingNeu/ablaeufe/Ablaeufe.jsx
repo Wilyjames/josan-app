@@ -22,10 +22,10 @@ import { darfLohnKette } from "../../../lib/lohnRecht1223.js";
 import { lohnKetteAn } from "./lohnSchalter.js";
 import { useLohnMonat } from "./lohnSicht.js";
 import { lohnBlattWunsch, lohnBlattWunschWeg } from "./lohnBlattWunsch.js";
-import { ansichtenVon } from "../../../lib/roles.js";
+import { ansichtenVon } from "../../../lib/roles.js"; import { schalterAn } from "../../../lib/schalterKarte.js";
 
 const LohnZeile = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnZeile }))), LohnDetail = faul(() => import("./LohnMonat.jsx").then((m) => ({ default: m.LohnDetail })));
-const KetteJa = faul(() => import("./KetteJa.jsx"));
+const KetteJa = faul(() => import("./KetteJa.jsx")), PilotFrage = faul(() => import("./PilotFrage.jsx"));   // JUMEAU-3 24.12 : zwilling:pilot_ja_1224
 const SEITE = 20, VORN = 5;
 const uhrzeit = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Le début de l'écran sous l'en-tête. Seulement la surface qui défile vraiment : scrollIntoView décalerait aussi la coque de l'app (bande blanche en haut). */
@@ -100,7 +100,7 @@ function Schritte({ schritte, wartet = false, ohneJa = false }) {
   );
 }
 
-function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onGeste, onAbbrechen, onKatalog }) {
+function Detail({ e, ja, mein, pilot = null, zurueck, onErledigt, laeuft, darf, onZurueck, onGeste, onAbbrechen, onKatalog }) {
   const [frage, setFrage] = useState(false), [grund, setGrund] = useState("");
   return (
     <>
@@ -118,6 +118,7 @@ function Detail({ e, ja, mein, zurueck, onErledigt, laeuft, darf, onZurueck, onG
           {ja ? null : e.geste && e.geste.art !== "detail" && (darf || ["schirm", "ja"].includes(e.geste.art)) ? <GesteKnopf e={e} haupt={!mein} laeuft={laeuft} onGeste={onGeste} /> : null}
           {mein && mein.weiter ? <Knopf art="prim" data-geste="abn-erledigt-weiter" disabled={laeuft} onClick={() => onErledigt(mein, true)}>{tt(mein.weiter)}</Knopf> : null}
           {mein ? <Knopf art={mein.weiter ? null : "prim"} data-geste="abn-erledigt" disabled={laeuft} onClick={() => onErledigt(mein, false)}>{tt("Erledigt melden")}</Knopf> : null}
+          {ja || mein ? null : pilot}
           {ja}
         </section>
         <section className="abn-kasten" data-anker="abn.schritte"><h3>{tt("Alle Schritte")}</h3><Schritte schritte={e.schritte} wartet={e.wartet} ohneJa={e.wartetJa} /></section>
@@ -236,7 +237,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog je={je} onOeffnen={(id) => { setAnsicht("laufend"); setEiner(null); oeffnen(id); }} einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : lohnAuf ? <LohnDetail profil={profil} z={lohn} zurueck="Laufend" onZurueck={() => oeffnen(null)} oeffneSchirm={oeffneSchirm} darfSehen={(v) => (ansichtenVon(profil) || []).includes(v)} /> : e
-        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={ohneWeiter(meinSchritt(q, e.id, e.nr, ich))} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+        ? <Detail key={e.id} e={e} pilot={darf && !alt && schalterAn("zwilling:pilot_ja_1224") ? <PilotFrage e={e} ich={ich} heute={heute} /> : null} ja={ja ? <KetteJa kette={ja.hand} nein={ja.nein} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={ohneWeiter(meinSchritt(q, e.id, e.nr, ich))} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onGeste={geste} onAbbrechen={(x, grund) => x.kette ? (alt ? undefined : (setMeldung(null), setOffen(x.id), setJa({ ...x, nein: grund }), nachOben())) : tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), (r) => (r && r.aufgabenOffen ? "Ablauf abgebrochen. Eine Aufgabe dazu ist noch offen: bitte unter „Alle Aufgaben“ schließen." : "Ablauf abgebrochen."))} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>

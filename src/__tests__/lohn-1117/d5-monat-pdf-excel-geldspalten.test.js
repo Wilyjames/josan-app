@@ -59,10 +59,10 @@ describe("D5 · colonnes d'argent du PDF / de l'Excel du Lohn-Monat", () => {
   it("l'écran : PDF et Excel du Lohn-Monat passent leur table par tabelleMitGeldSpalten, sur les lignes MONTRÉES", () => {
     const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
     const von = src.indexOf("const lohnKopf = ["), block = src.slice(von, src.indexOf("return (", von));
-    expect(block).toContain("tabelleBlock(tabelleMitGeldSpalten({");
-    expect(block).toContain("blaetter: [tabelleMitGeldSpalten({");
-    expect(block).toContain('}, A0.rows, { kopf: geldKopf, fmt: exEuro, meta: { ausrichtung: "r" } })),');
-    expect(block).toContain('}, A0.rows, { kopf: geldKopf, meta: { format: "euro", breiten: 14 } })],');
+    expect(block).toContain("tabelleBlock(tabelleMitMotiven(tabelleMitGeldSpalten({");
+    expect(block).toContain("blaetter: [tabelleMitMotiven(tabelleMitGeldSpalten({");
+    expect(block).toContain('}, A0.rows, { kopf: geldKopf, fmt: exEuro, meta: { ausrichtung: "r" } }), A0.rows,');
+    expect(block).toContain('}, A0.rows, { kopf: geldKopf, meta: { format: "euro", breiten: 14 } }), A0.rows,');
     expect(block).toContain('geldKopf = [tt("AZK-Geld"), tt("Ausgleich"), tt("VMA")]');
   });
 });

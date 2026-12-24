@@ -6,6 +6,7 @@
 //  (Art. 9 DSGVO). Ce qui ne se retrouve pas se dit « nicht gefunden », ce qui ne se lit pas « nicht gelesen » : jamais un id, jamais deviné.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { ANFORDERUNG_TYP } from "../../anforderungen/anforderungen.js";
 import { istMedizinisch } from "../../verwaltung/logic.js";
 
 export const KLARTEXT_SCHALTER = "zwilling:auftrag_klartext_1223";
@@ -19,15 +20,31 @@ const datum = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(v)); return
 const PORTEN = {
   stamm: async () => (await import("../../../lib/storage.js")).sGet("app:stammdaten", null),
   verwaltung: async () => (await import("../../verwaltung/repository.js")).verwaltungRepository.uebersicht(),
+  koordination: async () => (await import("../../../lib/storage.js")).sGet("state:koordination", null),
+  alle: async () => (await import("../../chat/teamRechte.js")).teamServer.alleLesen(),
+  gruppen: async () => (await import("../../chat/gruppen.js")).gruppenServer.meine(),
+  anforderungen: async () => (await import("../../anforderungen/anforderungen.js")).anforderungenRepository.lesen(),
+};
+/** JUMEAU-2 (24.12.2026) : un ordre qui ne porte qu'un `id` demandait un Ja sans dire sur quoi. Selon son geste, l'écran lit le titre de la
+ *  Aufgabe, du Ziel, du Bericht, le début du message, le nom de la Gruppe ou le genre de l'Anforderung ; introuvable : la phrase d'avant. */
+const QUELLE = [["koordination", /^(pl\.koordination|km\.todo)\.|\.aufgabe[A-Z]|\.organisation[A-Z]/], ["alle", /\.alle(Mitarbeiter|Moderation)\./], ["gruppen", /\.(teamGruppe|gruppeUnterweisung)\./], ["anforderungen", /^pl\.anforderungen\./]];
+const kurz = (t) => { const x = txt(t).replace(/\s+/g, " "); return x.length > 90 ? x.slice(0, 89).trimEnd() + "…" : x; };
+const EINTRAEGE = {
+  koordination: (k) => [["todos", "Aufgabe"], ["ziele", "Ziel"], ["berichte", "Bericht"], ["entscheidungen", "Entscheidung"]].flatMap(([f, wort]) => (liste(k && k[f]) || []).filter(Boolean).map((x) => [x.id, wort, x.titel || x.text])),
+  alle: (a) => (liste(a && a.nachrichten) || []).map((n) => [n.id, "Nachricht", typeof n.text === "string" ? n.text : ""]),
+  gruppen: (g) => (liste(g && g.gruppen) || liste(g) || []).map((x) => [x.id, "Gruppe", x.name]),
+  anforderungen: (a) => (liste(a && a.anforderungen) || []).map((x) => [x.id, "Anforderung", [(ANFORDERUNG_TYP[x.typ] || {}).dispo, x.frist ? `Frist ${datum(x.frist)}` : ""].filter(Boolean).join(", ")]),
 };
 /** Ce que les ordres de cette liste citent : les Stammdaten pour une personne, la Verwaltung pour un type ou une pièce. Rien d'autre n'est lu. */
 export async function klartextLaden(auftraege, porten = PORTEN) {
   const felder = new Set((auftraege || []).flatMap((a) => Object.keys((a && a.entwurf) || {})));
   const dok = ["dok", "neuer", "typ"].some((k) => felder.has(k)), ma = felder.has("ma") || felder.has("maId") || dok;
   const lies = async (noetig, f) => { if (!noetig) return null; try { return await f(); } catch { return null; } };
-  const [sd, vw] = await Promise.all([lies(ma, porten.stamm), lies(dok, porten.verwaltung)]);
+  const braucht = (re) => (auftraege || []).some((a) => a && re.test(txt(a.geste)) && ((a.entwurf || {}).id || (a.entwurf || {}).gruppe));
+  const [sd, vw, ...rest] = await Promise.all([lies(ma, porten.stamm), lies(dok, porten.verwaltung), ...QUELLE.map(([n, re]) => lies(!!porten[n] && braucht(re), porten[n]))]);
+  const eintraege = new Map(rest.flatMap((x, i) => (x ? EINTRAEGE[QUELLE[i][0]](x) : [])).filter(([id, , t]) => txt(id) && txt(t)).map(([id, wort, t]) => [txt(id), [wort, kurz(t)]]));
   const typen = vw && liste(vw.dokumentTypen) ? [...liste(vw.dokumentTypen), ...(liste(vw.dokumentTypenPapierkorb) || [])] : null;
-  return { personen: karte(liste(sd && sd.mitarbeiter)), typen: karte(typen), dokumente: karte(liste(vw && vw.maDokumente)) };
+  return { personen: karte(liste(sd && sd.mitarbeiter)), typen: karte(typen), dokumente: karte(liste(vw && vw.maDokumente)), eintraege };
 }
 
 const finde = (m, id, wort) => (!m ? "nicht gelesen" : m.has(txt(id)) ? wort(m.get(txt(id))) : "nicht gefunden");
@@ -36,7 +53,10 @@ const typ = (id, k) => finde(k.typen, id, (t) => (istMedizinisch(t.kategorie) ? 
 /** Une pièce : son type, sa personne (si l'ordre ne la nomme pas déjà), sa date de fin. */
 const dokument = (id, k, mitPerson) => finde(k.dokumente, id, (d) => [typ(d.typId, k), mitPerson ? person(d.mitarbeiterId, k) : "", d.ablaufAm ? `gültig bis ${datum(d.ablaufAm)}` : ""].filter(Boolean).join(", "));
 
+const eintrag = (v, k) => (k.eintraege && k.eintraege.get(txt(v))) || null;
+const STATUS = { offen: "offen", in_arbeit: "in Arbeit", erledigt: "erledigt", geprueft: "geprüft", blockiert: "blockiert", verworfen: "verworfen", storniert: "storniert" };
 const FELD = {
+  id: eintrag, gruppe: eintrag, status: (v) => ["Neuer Stand", STATUS[txt(v)] || txt(v).replace(/_/g, " ")],
   ma: (v, k) => ["Person", person(v, k)], maId: (v, k) => ["Person", person(v, k)],
   felder: (v) => ["Es fehlt", txt(v)],
   typ: (v, k, e) => (e.dok ? null : ["Dokumenttyp", typ(v, k)]),   // la pièce dit déjà son type
@@ -49,6 +69,7 @@ const FELD = {
 };
 /** Clé technique sans mot pour une personne : on la tait plutôt que de montrer un id. Un texte (titel, text …) reste lisible. */
 const STUMM = /^(id|version|nachfolger|art|schluessel|key|zeiger|drole|pfad|mappe|nk|massnahme|vorlage)$|Id$/;
+const OHNE_EINTRAG = "Welcher Eintrag gemeint ist, steht nicht im Auftrag";
 /** → « Person: … · Es fehlt: … » ; un ordre qui ne porte que des ids le dit en clair. `karten` null : pas encore lu. */
 export function klartext(entwurf, karten) {
   if (!karten) return "Wird gelesen …";
@@ -58,5 +79,10 @@ export function klartext(entwurf, karten) {
     const z = Object.hasOwn(FELD, f) ? FELD[f](v, karten, e) : [f.charAt(0).toUpperCase() + f.slice(1), v === true ? "ja" : v === false ? "nein" : txt(v)];
     return z && z[1] ? `${z[0]}: ${z[1]}` : "";
   }).filter(Boolean).join(" · ");
-  return satz || (Object.keys(e).length ? "Welcher Eintrag gemeint ist, steht nicht im Auftrag" : "");
+  return satz || (Object.keys(e).length ? OHNE_EINTRAG : "");
+}
+/** Ce qu'un ordre FAIT portait : comme `klartext`, sans la phrase vide ; une Aufgabe effacée se retrouve dans ce que le retour a gardé (`ergebnis.wieder`, rueckBild1224.js). */
+export function getanKlartext(a, karten) {
+  const t = klartext(a && a.entwurf, karten); if (t && t !== OHNE_EINTRAG) return t;
+  try { const w = JSON.parse(a.ergebnis.wieder).weg; return kurz(w.titel || w.text); } catch { return ""; }
 }
