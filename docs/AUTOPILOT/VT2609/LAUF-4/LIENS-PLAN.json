@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T13:40:09.622Z",
+ "erzeugtAm": "2026-12-24T14:42:48.878Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -202065,7 +202065,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2080"
+    "src/modules/lohn/components/LohnBereich.jsx:2081"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -202098,7 +202098,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:2010"
+    "src/modules/lohn/components/LohnBereich.jsx:2011"
    ],
    "parCeQuElleAppelle": [
     "PAUSE_DEF",
@@ -202117,7 +202117,7 @@
     "schreiber": "LohnBereich.setLohnSatz"
    },
    "definiEn": [
-    "src/modules/planspiel1215/host/plan1222/hand/index.js:56"
+    "src/modules/planspiel1215/host/plan1222/hand/index.js:57"
    ],
    "parCeQuElleAppelle": [
     "h.satz",
@@ -202136,7 +202136,7 @@
    },
    "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
    "definiEn": [
-    "src/modules/lohn/components/LohnBereich.jsx:1995"
+    "src/modules/lohn/components/LohnBereich.jsx:1996"
    ],
    "parCeQuElleAppelle": [
     "lohnartFuerRegel",

@@ -35,7 +35,7 @@ function ladeRepli({ vorrat = ["/assets/A.js"] } = {}) {
   const konst = ["VORRAT_FRIST_MS", "VORRAT_BUDGET_MS", "VORRAT_VERZUG_MS", "VORRAT_PAUSE_MS", "VORRAT_REPLI_MS"]
     .map((n) => stueck(new RegExp("const " + n + " = \\d+;"), n)).join("\n");
   const f = new Function("caches", "fetch", "console", "self",
-    `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = ${JSON.stringify(vorrat)}; ${konst} ${code};`
+    `const CACHE = "josan-cockpit-v2"; const MA_VORRAT = ${JSON.stringify(vorrat)}; const assetHolen = (...a) => fetch(...a);   /* START-DIFFERENZ 24.12.2026 : hier zählt nur, was geholt wird */ ${konst} ${code};`
     + `return { vorratAnstossen, vorratRepliPlanen, VORRAT_REPLI_MS, sahSetzen: (v) => { sahGleicheHerkunft = v; } };`);
   return { ...f(caches, fetch, { warn: vi.fn() }, { navigator: { onLine: true } }), fetch, inhalt };
 }

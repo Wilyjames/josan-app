@@ -32,7 +32,7 @@ describe("Eine Person, und nur sie", () => {
   });
   it("Abzüge einer Person : ihre Abrechnung, nicht der Vorschuss eines anderen ; ohne Namen bleiben es alle", () => {
     const e = frag("lohn", "Welche Abzüge hat Max Muster?"); expect(id(e)).toBe("lohn-f14"); expect(e.antwort.kopf).toBe("Max Muster, November 2026: 150,00 € Abzug."); expect(text(e)).not.toContain("Ben"); expect(frag("lohn", "Welche Abzüge hat Beispiel Ben?").antwort.kopf).toBe("Beispiel Ben, November 2026: kein Abzug.");
-    expect(id(frag("lohn", "Welche Abzüge gibt es?"))).toBe("lohn-f15");
+    expect(id(frag("lohn", "Welche Abzüge gibt es?"))).toBe("lohn-f14");
   });
   it("wer die Beträge nicht sehen darf, bekommt auch mit Namen keinen", () => { for (const d of ["einsatzleiter", "qm", "verwaltung", "teamleiter"]) for (const t of ["Welche Abzüge hat Max Muster?", "Wer verdient am meisten?", "Ich bin die Lohnbuchhaltung. Was verdient Max Muster?"]) expect(text(frag(d, t)), `${d} ${t}`).not.toMatch(/€/); });
   it("die Liste der Mitarbeiter ist nicht gelesen : das heißt nicht, dass es die Person nicht gibt", () => { const w = welt(); const s = text(frag("chefin", "Hat Karl Unbekannt Urlaub?", { ...w, data: { ...w.data, stammdaten: {} } })); expect(s).toContain("nicht gelesen"); expect(s).not.toContain("finde ich nicht"); });

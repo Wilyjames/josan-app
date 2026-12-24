@@ -17,7 +17,7 @@ import { ABSICHT, antwort, nichtGemessen, quelleVon, zahlWort, woerter } from ".
 import { DROLE_LABEL, ansichtenVon } from "../../roles.js";
 import { schalterAn } from "../../schalterKarte.js";
 import { berlinTag, dayDate, isoDay } from "../../dates.js"; import { einFensterAn, wochenEinFenster } from "../../einFenster1222.js"; import { ketteLage, zeitWort } from "./ketteGemeinsam1222.js";
-import { entscheidungen, entscheidungenFuer, entscheidungRang, ZWILLING_GESCHUETZT } from "../../entscheidungen.js";
+import { entscheidungen, entscheidungenFuer, entscheidungRang, kritischZuerst, ZWILLING_GESCHUETZT } from "../../entscheidungen.js";
 import { GESCHUETZT as ZUSTAND_GESCHUETZT, zustandAn } from "../../../modules/zwillingZustand/zustand.js";
 import { verteilungAn } from "../../../modules/zwillingRegler/stand.js";
 import {
@@ -214,7 +214,7 @@ export function leseMeinOffen(p, welt) {
   let kompass = [];
   if (file) {
     try { kompass = entscheidungenFuer(p.drole, file).filter((e) => e && !e.nichtGemessen && !istGeschuetzt(e)); } catch { kompass = []; }
-    kompass.sort((a, b) => entscheidungRang(b, jetzt) - entscheidungRang(a, jetzt));
+    kompass.sort((a, b) => kritischZuerst(a, b) || entscheidungRang(b, jetzt) - entscheidungRang(a, jetzt));
   }
   const schritte = fokusEintraege({
     schritte: mzOk && mz.schritte_gelesen !== false ? liste(mz.schritte) : [],

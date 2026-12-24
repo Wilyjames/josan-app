@@ -10,7 +10,7 @@
 //  la session — on ne redemande pas à chaque phrase.
 // ============================================================
 import { pseudonymisieren, zuruecksetzen } from "../../lib/ki/pseudonym.js";
-import { kiAnfrage, kiAntwortLesen } from "../../lib/ki/kiVertrag.js";
+import { kiAnfrage, kiAntwortLesen, uebersetzungAnfrage, uebersetzungLesen, KI_ZIELE, KI_MAX_TEXT } from "../../lib/ki/kiVertrag.js";
 //  SMART CH13 · 12.11.2026 (PLAN-SMART-1112) — LA FRONTIÈRE DES DONNÉES.
 //  V5 §15 réponse 4 (07.10) dit « aucun modèle » ; cet appel date du 27.10.
 //  RIEN N'EST RETIRÉ avant la décision du propriétaire
@@ -62,4 +62,16 @@ export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heu
   const a = kiAntwortLesen(r.data, text);
   if (!a || a.art !== "umschreibung") return null;
   return { satz: zuruecksetzen(a.satz, karte), gesendet: text };
+}
+
+/**
+ *  24.12.2026 (ordre du Chef, kom-a3) — un message allemand dans la langue d'une personne, par la même fonction et les mêmes protections que
+ *  `kiUmschreiben` : l'interrupteur d'abord, puis les noms, e-mails, numéros et montants remplacés avant l'envoi et remis après.
+ *  @returns `{ text, gesendet }`, ou `{ grund }` ("aus" | "zu_lang" | "nicht_da" | "unsicher") : rien n'est deviné, rien ne part.
+ */
+export async function kiUebersetzen(deutsch, ziel, { woerter = null, aufruf = standardAufruf, zeitlimit = KI_ZEITLIMIT_MS } = {}) {
+  if (keinModell() || aus) return { grund: "aus" }; if (!Object.hasOwn(KI_ZIELE, ziel)) return { grund: "sprache" };
+  const { text, karte } = pseudonymisieren(deutsch, woerter); const body = uebersetzungAnfrage(text, ziel); if (!body.text || body.text.length > KI_MAX_TEXT) return { grund: "zu_lang" };
+  let r; try { r = await mitZeitlimit(aufruf(body), zeitlimit); } catch { return { grund: "nicht_da" }; } if (!r || r.error || !r.data) return { grund: "nicht_da" };
+  const t = uebersetzungLesen(r.data, text); return t ? { text: zuruecksetzen(t, karte), gesendet: text } : { grund: "unsicher" };
 }

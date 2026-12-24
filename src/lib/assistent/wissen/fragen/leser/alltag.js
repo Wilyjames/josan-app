@@ -15,7 +15,7 @@ import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
 import { mehrAls } from "./einsatz.js";
-import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
 const klein = (s) => txt(s).toLowerCase();
@@ -49,7 +49,7 @@ const FUNKTIONSWORT = [["100", /^(si|sipos?|sicherungsposten)$/], ["150", /^(sa|
 /** 5, 10, 15 … Jahre im Betrieb : im gesagten Zeitraum, sonst in den nächsten 90 Tagen. */
 function jubilaeum(x) {
   const jahr = x.heute.slice(0, 4), z = /diese[sm] jahr/.test(x.f.text) ? { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` } : x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 90), wort: "In den nächsten 90 Tagen" }, da = aktive(x), ohne = da.filter((m) => !datum(m.eintritt)).length, l = [];
-  if (ohne === da.length) return { gemessen: false, kopf: "Jubiläen: nicht gelesen.", zeilen: [], ziel: STAMM, grenze: "Bei niemandem ist der Eintritt eingetragen." };
+  if (ohne === da.length) return leerImFeld("Jubiläen kann ich nicht nennen: Bei niemandem ist der Eintritt eingetragen.", STAMM);
   for (const m of da) if (datum(m.eintritt)) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const n = +j - +txt(m.eintritt).slice(0, 4), iso = `${j}-${txt(m.eintritt).slice(5, 10)}`; if (n > 0 && n % 5 === 0 && iso >= z.von && iso <= z.bis) l.push({ iso, n, name: txt(m.name) }); }
   l.sort((a, b) => a.iso.localeCompare(b.iso) || a.name.localeCompare(b.name));
   return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} ein Jubiläum.`, l.map((e) => ({ text: `${e.name}: ${e.n} Jahre am ${datum(e.iso)}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });
@@ -133,7 +133,7 @@ export const ALLTAG = {
     leser(x) {
       const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 30), wort: "In den nächsten 30 Tagen" }, da = aktive(x), ohne = da.filter((m) => !datum(m.geburtstag)).length, l = [];
       for (const m of da) if (datum(m.geburtstag)) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const iso = `${j}-${txt(m.geburtstag).slice(5, 10)}`; if (iso >= z.von && iso <= z.bis) l.push({ iso, n: txt(m.name) }); }
-      if (ohne === da.length) return { gemessen: false, kopf: "Geburtstage: nicht gelesen.", zeilen: [], ziel: STAMM, grenze: "Bei niemandem ist ein Geburtstag eingetragen." };
+      if (ohne === da.length) return leerImFeld("Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen.", STAMM);
       l.sort((a, b) => a.iso.localeCompare(b.iso) || a.n.localeCompare(b.n));
       return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} Geburtstag.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${e.n}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Geburtstag eingetragen.` } : {}) });
     },

@@ -39,7 +39,7 @@ async function passage(envRoh, lesen) {
 
 describe("kern 2026-12-02.5 · la clé de l'app", () => {
   it("version", () => {
-    expect(FUNKTION_VERSION).toBe("lexoffice-tankbeleg 2026-12-02.5");
+    expect(FUNKTION_VERSION).toBe("lexoffice-tankbeleg 2026-12-24.1");
   });
 
   it("① env vide → la clé de l'app (RPC), mode echt, Bearer <clé de l'app>", async () => {

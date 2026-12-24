@@ -99,3 +99,11 @@ describe("Langzeitmiete, calculée par le moteur des véhicules", () => {
     expect(langzeitmieteEntlastung(m, { ...M, anzahl: 2, verfuegbarAb: "2027-01-15" }, { an, rechnen }).text).toBe("Prüfhinweis: keine Schicht wird durch 2 Mietfahrzeuge möglich; in 1 Schicht fehlt der Fahrer, nicht das Fahrzeug");
   });
 });
+
+describe("Umorganisation : l'app n'a pas de Standorte (24.12, ligne 31)", () => {
+  it("le texte dit « keine Standorte eingetragen » avec les sources lues ; sans elles, la phrase d'hier", async () => {
+    const src = (await import("node:fs")).readFileSync("src/modules/v2/ansicht/inverse/reelWelt.js", "utf8");
+    expect(src).toContain('"Umorganisation (keine Standorte eingetragen)"] } : {})');
+    expect(src).toContain('...(mittel ? [] : ["Umorganisation (Standorte nicht gelesen)"])');
+  });
+});

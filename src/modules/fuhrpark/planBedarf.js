@@ -220,10 +220,10 @@ export function bedarfGlockeSender(darf) {
 /** Les cloches qu'émettrait la règle maintenant : une par besoin OUVERT et par
  *  destinataire, id stable (semaine, MA, période) ; `soll` = les ids à garder —
  *  tout autre `fz-bedarf:` posé est retiré (besoin couvert ou Auto décoché). */
-export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
+export function bedarfGlocken(bedarf = [], datumFmt = (d) => d, heute = "") {   // 24.12.2026 : `heute` lu → un besoin entièrement passé ne sonne plus
   const lot = [], soll = [];
   for (const b of bedarf) {
-    if (b.status !== "offen") continue;
+    if (b.status !== "offen" || (heute && b.bis && b.bis < heute)) continue;
     for (const an of BEDARF_GLOCKE_EMPFAENGER) {
       const id = `${b.schluessel}:${an}`;
       soll.push(id);
