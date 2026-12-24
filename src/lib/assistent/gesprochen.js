@@ -12,7 +12,7 @@ const WORTE = Object.freeze({
   nich: "nicht", ned: "nicht", net: "nicht", nichtmehr: "nicht mehr", nix: "nichts", is: "ist", isn: "ist ein", hab: "habe", ham: "haben", hamm: "haben", hamwa: "haben wir", hamma: "haben wir", hamse: "haben sie", hamn: "haben",
   grad: "gerade", heut: "heute", morgn: "morgen", ubermorgn: "übermorgen", jetz: "jetzt", jez: "jetzt", aufm: "auf dem", aufn: "auf den", mitm: "mit dem", furn: "für den", beim: "beim", inner: "in der", vonner: "von der",
   gibts: "gibt es", isses: "ist es", wers: "wer es", wieviele: "wie viele", wieviel: "wie viel", offn: "offen", offne: "offene", fehln: "fehlen", fehlnd: "fehlend", arbeitn: "arbeiten", stundn: "stunden", schichtn: "Schichten", rechnungn: "Rechnungen", leistungsnachweisse: "Leistungsnachweise",
-  schafft: "arbeitet", malocht: "arbeitet", ackert: "arbeitet", kreuzt: "kreuzt", autos: "Autos", sprit: "Sprit", nochn: "noch ein", werd: "werde", konnt: "könnte", mussn: "müssen", mussen: "müssen", kriegn: "kriegen", zugesacht: "zugesagt", bezalt: "bezahlt", besezt: "besetzt",
+  schafft: "arbeitet", malocht: "arbeitet", ackert: "arbeitet", kreuzt: "kreuzt", autos: "Autos", sprit: "Sprit", nochn: "noch ein", werd: "werde", konnt: "könnte", mussn: "müssen", mussen: "müssen", kriegn: "kriegen", zugesacht: "zugesagt", bezalt: "bezahlt", besezt: "besetzt", wan: "wann", kan: "kann", mus: "muss", anfangn: "anfangen", anfang: "anfange", schickn: "schicken", nechste: "nächste", nechsten: "nächsten", ubrstunden: "Überstunden", wochenend: "Wochenende",
 });
 const DEUTSCH = /^ (kilometerstand|spesen|urlaub|resturlaub|stunden|plan|lohn|abrechnung|lohnabrechnung|nachweise|zeig|zeige|nenn|nenne|sag|arbeitet|kommt|darf) |(^| )(von|habe|ich|wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
 const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|cine|este)( |$)/;
@@ -195,8 +195,43 @@ const ALLTAG = [
   B("(?:wer ist|wie heißt) der (?:kunde|auftraggeber) (?:von|für|bei|vom) (?:dem )?(projekt .+)", Z("pro-f10", "〔$1〕 kunde")),
   B("(?:zu welchem projekt gehört)(?: die baustelle)? (.+)", Z("pro-f10", "〔$1〕")),
 ];
+/** Au téléphone de l'Einsatzleitung (24.12., « zwanzig neue Fragen ») : lues avant l'ALLTAG. */
+const FUNKTION = "(sis?|sipos?|sicherungsposten|sakras?|sicherungsaufsichten|sas|büps?|helfer)", WANN_MEHR = ZEITEN.replace("am \\S+", "am wochenende|dieses wochenende|nächstes wochenende|letztes wochenende|an silvester|an neujahr|an heiligabend|(?:an |über )?weihnachten|zwischen den jahren|am \\S+");
+const TELEFON = [
+  B(`wen (?:kann|könnte|soll) ich${WANN_MEHR}(?: noch)?(?: (?:nach|in|auf|zu) .+?)?${WANN_MEHR}(?: noch)? (?:schicken|einsetzen|einteilen|einplanen|nehmen|anrufen)`, "Wer ist frei$1$2"),
+  B(`(?:welche|bei welcher|in welcher|gibt es eine?|haben wir eine?|auf welcher)(?: offene)? (?:schicht|schichten|baustelle|baustellen)(?: (?:hat|haben|ist|sind|fehlt|läuft|laufen))?${WANN_MEHR}(?: noch)? (?:keinen sakra|ohne sakra|ein sakra|der sakra|kein sakra)${WANN_MEHR}`, Z("plan-f20", "$1$2")),
+  B(`wo (?:fehlt|fehlen|ist|haben wir)${WANN_MEHR}(?: noch)? (?:ein |der |kein |keinen )?sakras?${WANN_MEHR}`, Z("plan-f20", "$1$2")),
+  B(`(?:wer hat|hat (?:jemand|einer|wer)|haben welche)(?: für)?${WANN_MEHR} (?:zwei|2|mehrere|doppelte) schichten${WANN_MEHR}(?: am selben tag| an einem tag)?`, Z("plan-f21", "$1$2")),
+  B(`(?:wer|ist (?:jemand|einer|wer)|wen habe ich) (?:ist|hat|habe ich)?${WANN_MEHR} ?(?:doppelt|zweimal) (?:eingeplant|verplant|eingeteilt|drin)${WANN_MEHR}`, Z("plan-f21", "$1$2")),
+  B(`(?:wer|sind alle|ist jeder|ist jemand) ?(?:ist|sind|kam|war)?${WANN_MEHR}(?: schon| alle)? ?(?:zu spät|unpünktlich|pünktlich)(?: gekommen| da| angekommen| dran| vor ort| gewesen)?`, Z("plan-f22", "$1 zu spät")),
+  B(`(?:wer|haben sich alle|hat sich jeder|haben alle sich|wer von den leuten) ?(?:hat sich|ist)?${WANN_MEHR}(?: schon| noch)?(?: nicht)? (?:vor ort)(?: gemeldet)?`, Z("plan-f22", "$1")),
+  B(`(?:wer hat sich|haben sich alle|hat sich jeder)(?=.* (?:heute|gestern|eingecheckt))${WANN_MEHR}(?: schon| noch)?(?: nicht)? (?:eingecheckt|gemeldet)`, Z("plan-f22", "$1")),
+  B(`(?:sind|wer ist|wer ist noch nicht|ist)(?: schon| alle| meine leute| die leute)+${WANN_MEHR} (?:vor ort|angekommen|auf der baustelle)`, Z("plan-f22", "$1")),
+  B(`(?:welche[rs]?|wer (?:ist|von den)|gibt es|haben wir|ist|habe ich)(?: noch)?(?: ein| einen| als)? ?${FUNKTION}(?: ist| sind| hat| haben)?${WANN_MEHR}(?: noch)? (?:frei|verfügbar|nicht eingeplant)${WANN_MEHR}`, Z("plan-f23", "$1$2$3 frei")),
+  B(`(?=.* (?:heute|morgen|übermorgen|gestern|woche|wochenende|kw|am|an|im einsatz|eingeplant|draußen|im plan)\\b)(?:wie viele|welche[r]?|wer (?:ist|arbeitet|kommt|macht)(?: der| als)?) ?${FUNKTION}(?: (?:habe ich|haben wir|sind|arbeiten|arbeitet|ist|gibt es|kommen|brauchen))${WANN_MEHR}(?: (?:auf|in|bei) (.+?))?(?: im einsatz| eingeplant| draußen| da| im plan)?`, Z("plan-f23", "$1$2 〔$3〕")),
+  B(`(?:wer ist|wer macht)${WANN_MEHR}(?: der| den| als)? ${FUNKTION}(?: (?:auf|in|bei) (.+?))?${WANN_MEHR}`, Z("plan-f23", "$2$1$4 〔$3〕")),
+  B(`(?:wurde|ist|haben (?:wir|alle)|hast du|haben die leute)(?: schon)?(?: der| den)? plan(?: für)?(?: die)?${WANN_MEHR}(?: schon| auch)? (?:verschickt|gesendet|raus|rausgegangen|versendet|bekommen|geschickt|draußen)(?: worden)?`, Z("plan-f24", "$1")),
+  B(`(?:wer|wem) (?:hat|haben|fehlt)(?: noch)?(?: den| der| seinen| sein| keinen)? plan(?: für)?(?: die)?${WANN_MEHR}(?: noch)?(?: nicht)?(?: bekommen| erhalten| gekriegt)?`, Z("plan-f24", "$1")),
+  B(`wer (?:hat|kommt auf|arbeitet|ist)${WANN_MEHR} (?:mehr als|über) (\\d{1,3}) (?:stunden|std|h)(?: gearbeitet| geplant| im plan| in der woche| pro woche)?${WANN_MEHR}`, Z("plan-f18", "$1$3 mehr als $2 stunden")),
+  B(`(?:wo|bei wem|auf welcher baustelle|wer) (?:fehlt|fehlen)${WANN_MEHR}(?: noch)? (?:einer|jemand|eine person|ein mann|leute|personal|wer|noch wer)${WANN_MEHR}`, Z("plan-f6", "$1$2")),
+  B(`(?:ist|sind|haben wir) (.+?)${WANN_MEHR}(?: voll| komplett| ganz| vollständig)? (?:besetzt|voll|komplett)${WANN_MEHR}`, Z("plan-f6", "〔$1〕$2$3")),
+  B(`wer war${WANN_MEHR} (?:in|auf|bei) (?:der baustelle )?(.+?)${WANN_MEHR}`, "Wer arbeitet$1$3 auf $2"),
+  B(`(?:wann|um wie viel uhr) (?:fängt|beginnt|startet|geht) (?:die schicht|es|die baustelle|die arbeit)${WANN_MEHR} (?:in|auf|bei) (.+?)${WANN_MEHR}(?: an| los)?`, "Wer arbeitet$1$3 auf $2"),
+  B(`wer (?:kommt|fährt)${WANN_MEHR} mit welchem (?:auto|wagen|bus|fahrzeug)${WANN_MEHR} (?:nach|zu|auf|in) (.+?)${WANN_MEHR}`, Z("fg-f1", "〔$3〕$1$2$4")),
+];
 /** Les mêmes tournures dites par un Mitarbeiter : toujours sur lui. */
 const ALLTAG_MA = [
+  B(`(?:habe|arbeite|muss|mache|bin) ich${WANN_MEHR}(?: noch| eine| mal| wieder)* ?(?:nachtschichten|nachtschicht|nachts|in der nacht|nachtdienst)(?: arbeiten| gehabt)?${WANN_MEHR}`, Z("ma-f1", "$1$2")),
+  B(`(?:wie viele|welche) (?:nächte|nachtschichten|schichten) (?:habe|mache|arbeite|muss) ich${WANN_MEHR}(?: noch)?${WANN_MEHR}(?: arbeiten)?`, Z("ma-f1", "$1$2")),
+  B(`(?:bin|mache|arbeite) ich${WANN_MEHR}(?: der| als| ein)? (?:sakra|sipo|sicherungsposten|sicherungsaufsicht|sas|büp|helfer)${WANN_MEHR}`, Z("ma-f1", "$1$2")),
+  B(`als was (?:arbeite|bin) ich${WANN_MEHR}(?: eingeteilt| eingeplant)?`, Z("ma-f1", "$1")),
+  B(`(?:wann|um wie viel uhr) (?:muss|fange|beginne|starte|soll) ich${WANN_MEHR}(?: mit der arbeit| arbeiten)?(?: anfangen| an| beginnen| da sein| auf der baustelle sein)?`, Z("ma-f1", "$1")),
+  B(`(?:habe|bekomme|nehme|fahre) ich${WANN_MEHR}(?: wieder| noch)? (?:das gleiche|dasselbe|das selbe|mein|ein anderes|ein) (?:auto|fahrzeug|wagen)${WANN_MEHR}`, Z("ma-f18", "$1$2")),
+  B(`(?:um wie viel uhr|wann) (?:ist|fahren wir|geht es|fährt das auto)${WANN_MEHR}(?: die)?(?: abfahrt| ab| los)?`, Z("ma-f8", "$1")),
+  B("(?:wann (?:kommt|bekomme ich|kriege ich|gibt es|ist)(?: mein| das| endlich)? (?:geld|lohn|gehalt|lohnabrechnung|abrechnung|zahltag)|(?:was|wie viel) verdiene ich.*|wie hoch ist mein (?:lohn|gehalt).*)", Z("ma-f13", "wann")),
+  B(`(?:wie viele?|habe ich|welche|was ist mit meinen) ?(?:überstunden|plusstunden|minusstunden)(?: habe ich| hab ich)?${WANN_MEHR}(?: gemacht| gesammelt)?`, Z("ma-f5", "$1 Überstunden")),
+  B("wie (?:ist|steht) mein (?:stundenkonto|zeitkonto)", Z("ma-f5", "Überstunden")),
+  B("(?:kann|darf|möchte|will|wie kann|wie) (?:ich )?(?:.+ )?(?:schicht|dienst) (?:tauschen|abgeben|wechseln)", Z("ma-f10", "schicht tauschen")),
   B(`(?:wann )?habe ich${ZEITEN}(?: noch)? urlaub`, "Wie viel Urlaub habe ich noch"),
   B("(?:welches material|welche geräte|welches werkzeug|was)(?: habe ich| liegt| ist)(?: noch| gerade| alles)*(?: (?:bei mir|ausgeliehen|vom lager|auf meinen namen|an material))+|welche[s]? (?:material|geräte|werkzeug|artikel) habe ich(?: noch| gerade| alles)*|(?:was|welches material|welche geräte) muss ich(?: noch| alles)*(?: ans lager| im lager)? (?:zurückgeben|zurückbringen|abgeben)|habe ich(?: noch)? material(?: bei mir)?", Z("ma-f21")),
   B(`(?:welche|was für|welches|was an) ${PSA_WORT} (?:habe|bekomme) ich(?: schon| noch| alles)*(?: bekommen| erhalten| unterschrieben)?`, Z("ma-f23")),
@@ -314,6 +349,6 @@ export function schriftlich(text, woerter = null, drole = null) {
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
   if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
-  for (const [re, neu, nur, stelle] of drole ? [...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? f : `${f}?`; }
+  for (const [re, neu, nur, stelle] of drole ? [...TELEFON, ...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? f : `${f}?`; }
   return satz;
 }

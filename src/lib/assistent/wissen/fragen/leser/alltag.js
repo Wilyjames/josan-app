@@ -14,6 +14,7 @@ import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
+import { mehrAls } from "./einsatz.js";
 import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
@@ -76,8 +77,9 @@ export const ALLTAG = {
   "plan-f18": {
     titel: "Stunden im Plan je Person", quelle: "Wochenplan (geplante Stunden ohne Pause)", ansicht: "plan", braucht: ["plan"],
     leser(x) {
-      const roh = zeitraum(x.f, "monat"), vorbei = /gearbeitet|geleistet/i.test(x.f.text) && roh.bis >= x.heute, z = vorbei ? { ...roh, bis: plusTage(x.heute, -1), wort: `${roh.wort} bis gestern` } : roh;
+      const roh = zeitraum(x.f, mehrAls(x.f.text) != null ? "woche" : "monat"), vorbei = /gearbeitet|geleistet/i.test(x.f.text) && roh.bis >= x.heute, z = vorbei ? { ...roh, bis: plusTage(x.heute, -1), wort: `${roh.wort} bis gestern` } : roh;
       const je = new Map(); for (const e of z.bis >= z.von ? schichtenIn(x, z).filter((k) => istOrt(x, k.baustelle)) : []) { if (!je.has(e.name)) je.set(e.name, { n: 0, m: 0 }); const g = je.get(e.name); g.n += 1; g.m += e.net || 0; }
+      const grenzwert = mehrAls(x.f.text); if (grenzwert != null) { const u = [...je].filter(([, g]) => g.m > grenzwert * 60).sort((a, b) => b[1].m - a[1].m); return satz(`${z.wort}: ${u.length ? `${zahlWort(u.length, "Person hat", "Personen haben")}` : "Niemand hat"} mehr als ${grenzwert} Stunden im Plan.`, u.map(([n, g]) => ({ text: `${n}: ${stunden(g.m)} in ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 20, grenze: "Geplant, ohne Pause." }); }
       const l = [...je].sort((a, b) => (x.f.wenig ? a[1].m - b[1].m : b[1].m - a[1].m) || a[0].localeCompare(b[0])); if (!l.length) return satz(`${z.wort}: Es ist keine Schicht im Plan.`, [], { ziel: PLAN });
       const vorn = l.filter((e) => e[1].m === l[0][1].m).map((e) => e[0]);
       return satz(`${z.wort}: ${vorn.length > 3 ? `${vorn.length} Personen haben gleich viel` : vorn.join(" und ")}${vorn.length > 3 ? "" : vorn.length === 1 ? ` hat am ${x.f.wenig ? "wenigsten" : "meisten"}` : ` haben am ${x.f.wenig ? "wenigsten" : "meisten"}`}, ${stunden(l[0][1].m)}.`, l.map(([n, g]) => ({ text: `${n}: ${stunden(g.m)} in ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: PLAN })), { ziel: PLAN, max: 15, grenze: `${x.f.wenig ? "Wer gar keine Schicht hat, steht hier nicht. " : ""}Gezählt sind die Stunden im Wochenplan, ohne Pause. Die Ist-Zeiten stehen in der Zeiterfassung.` });

@@ -7,6 +7,11 @@ const txt = (v) => String(v == null ? "" : v).trim();
 const psa = (z) => ({ maId: z.mitarbeiterId, was: z.titel, tag: z.ausgegebenTag, offen: z.offen });
 
 export const QUELLEN = {
+  /** « Unterwegs / Vor Ort / Feierabend » du téléphone, par la porte de la Präsenz-Kontrolle (droit schreiben.plan ; sans lui, null). Depuis le jour dit (aujourd'hui sinon), sans nom : la référence se construit depuis le plan. */
+  async checkin(ctx, f) {
+    const { statusLesenFuer } = await import("../../../antraege/checkinStatus.js"), z = f && f.zeit, l = await statusLesenFuer(ctx.drole, (z && (z.genannt === "tag" ? z.tag : z.heute)) || null);
+    return Array.isArray(l) ? l.filter((z) => z && z.ref).map((z) => ({ ref: String(z.ref), unterwegs: txt(z.unterwegsAm), vorOrt: txt(z.vorOrtAm), feierabend: txt(z.feierabendAm) })) : null;
+  },
   /** Les remises de PSA, sans celles qui sont annulées. Clé psa:ausgabe_signatur_1130 éteinte : l'écran ne les montre pas, Josan non plus. */
   async psaAusgaben() {
     const P = await import("../../../verwaltung/psaAusgabe.js"); if (!P.psaAusgabeAn()) return { an: false, liste: [] };
