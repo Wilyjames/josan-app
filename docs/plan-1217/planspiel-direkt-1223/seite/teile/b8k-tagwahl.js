@@ -36,7 +36,7 @@ const TAGWAHL = (() => {
   const kwVon = t => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7)); return Math.ceil(((d - Date.UTC(d.getUTCFullYear(), 0, 1, 12)) / 864e5 + 1) / 7); };
   /** Ein Tag in Worten: [Datum, was war] */
   function worte(t, of) {
-    const p = plan(), i = p.nr.get(t), H = heute(), n = of.get(t), F = fest(t), w = i != null ? [satz(i), notfall(i) ? zahl(notfall(i), 'Notfall', 'Notfälle') : ''].filter(Boolean).join(', ') : t > H ? 'kommt noch' : NACHLESEN.fehlt(t) ? NACHLESEN.wort(t) : t < p.iso[0] ? 'nicht gelesen, der Verlauf beginnt am ' + de(p.iso[0]).slice(0, 6) : t === H ? 'noch nichts eingetragen' : 'nichts eingetragen';
+    const p = plan(), i = p.nr.get(t), H = heute(), n = of.get(t), F = fest(t), w = i != null ? [satz(i), notfall(i) ? zahl(notfall(i), 'Notfall', 'Notfälle') : ''].filter(Boolean).join(', ') : t > H ? 'kommt noch' : NACHLESEN.fehlt(t) ? NACHLESEN.wort(t) : t === H ? 'noch nichts eingetragen' : 'nichts eingetragen';
     return [WT[(wt(t) + 6) % 7] + ' ' + de(t).slice(0, 6), [F, w, n ? zahl(n, 'Fall', 'Fälle') + ' offen geblieben' : ''].filter(Boolean).join(' · ')];
   }
   /* wohin die beiden Pfeile führen: immer zu einem Tag, an dem etwas steht */
