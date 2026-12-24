@@ -182,3 +182,5 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 164 | Kraftstoff « Tag » illisible en sombre ; date coupée dans Anfragen ; phrase qui dépasse dans Rentabilität ; point sans icône dans Anträge | fait, même branche |
 | 165 | Wochenplan au téléphone : pastille « Kein Vertrag hinterlegt » étirée, personnes d'une Schicht sans séparation | fait, c4/ma-wochenplan-telefon-1224 @ 1b0d6870bc0 |
 | 166 | Quatre clés de K7 jugées au téléphone (deux photographiées ici, clé allumée) : quatre oui | fait, PREMIUM-PRUEFUNG-1224.md |
+| 167 | Bureau au téléphone : Anträge, Lohn-Monat, Bestätigungen, Leistungsnachweise, Lage (390 et 360), rien de coupé, boutons de 44 px | fait, c4/ma-buero-telefon-1224 @ 2c1f8c97e03, à poser |
+| 168 | « Frag Wily », Schichttausch, Statistik, corbeilles jugés | fait, PREMIUM-PRUEFUNG-1224.md |
