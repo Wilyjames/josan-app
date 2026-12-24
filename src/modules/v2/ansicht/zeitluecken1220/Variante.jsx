@@ -6,7 +6,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
-import { appStand, appStandAbonnieren, appStandZeiten } from "../../anschluss/appStand.js";
+import { appStand, appStandZeiten } from "../../anschluss/appStand.js"; import { appStandLesend } from "../../anschluss/wocheSelbst1221.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { tagVon } from "../../kern/zeit.js";
 import { varianteModell, varianteMerken } from "./variante.js";
@@ -29,7 +29,7 @@ export function VarianteAnsicht({ m }) {
 }
 
 export function VarianteHost() {
-  const stand = useSyncExternalStore(appStandAbonnieren, appStand, appStand);
+  const stand = useSyncExternalStore(appStandLesend, appStand, appStand);
   const L = useLeser();
   const [jetzt] = useState(minuteJetzt);
   const m = varianteModell({ stand, L, zeiten: appStandZeiten(), heute: tagVon(jetzt) });
