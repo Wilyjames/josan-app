@@ -45,7 +45,7 @@ const KARTEN_PROJEKTE = { univers: { [U]: "an" }, alle: { [U]: "an", [NB]: "an" 
 
 const setzen = (m) => { if (m === null) schalterLeserSetzen(() => { throw new Error("x"); }); else schalterLeserSetzen(() => m); };
 // WILY-1224 (ordre du Chef, 24.12.) : l'assistant porte un nouveau nom ; l'empreinte se prend sur le nom d'avant, le reste au même octet.
-const nameVorher = (t) => t.replaceAll("Wily fragen", "Wily fragen").replace(/(Einplanung|Meldung) über Wily/g, "$1 über Wily").replace(/Wily: (Person|Einplanung|Meldung)/g, "Wily: $1").replaceAll("Wily", "Wily");
+const nameVorher = (t) => t.replaceAll("Wily fragen", "Josan-Assistent fragen").replace(/(Einplanung|Meldung) über Wily/g, "$1 über den Josan-Assistenten").replace(/Wily: (Person|Einplanung|Meldung)/g, "Josan-Assistent: $1").replaceAll("Wily", "Josan");
 async function rendern(F, m, start) {
   setzen(m);
   const A = await ansichtFuer(F.domaene);

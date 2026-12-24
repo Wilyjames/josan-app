@@ -18,9 +18,20 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { anzeigeTag } from "../../../lib/dates.js";
+import { anzeigeTag, berlinTag } from "../../../lib/dates.js";
+import { leseFehlerFuer } from "../../../lib/leseFehler.js";
+import { selbstLesen } from "../../../lib/assistent/selbstLesen1224.js";
+import { koordinationRepository } from "../../koordination/repository.js";
+import { lnRepository } from "../../ln/repository.js";
+import { lnDeckungAus, vorschlaegeAus } from "../../kennzahlenSchirm/quellen1221.jsx";
 import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
 import { kennzahlZeile, parcoursKennzahlen, qmZeitraum } from "../parcours.js";
+
+/** Nur, was gelesen ist, und nur der Zeitraum der Karte : der Tag der Schicht, der Tag der Entscheidung. */
+export function kennzahlenMehr({ ln = null, vorschlaege = null, zeitraum = null } = {}) {
+  const drin = (t) => { const d = String(t || "").slice(0, 10); return !zeitraum || (d >= (zeitraum.von || "") && d <= (zeitraum.bis || "9999")); };
+  return { ...(Array.isArray(ln) ? { lnDeckung: ln.filter((x) => drin(x.festgestelltAm)) } : {}), ...(Array.isArray(vorschlaege) ? { vorschlaege: vorschlaege.filter((x) => !x.zeit || drin(berlinTag(x.zeit))) } : {}) };
+}
 
 /** Les mesures du moteur. `bericht` : la sortie de `auditKennzahlen`. */
 export function KennzahlenListe({ bericht, art = "amp" }) {
@@ -56,8 +67,12 @@ export default function AuditKennzahlenKarte({ jetzt = null }) {
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
   const zeitraum = useMemo(() => qmZeitraum(jetzt ? String(jetzt).slice(0, 10) : null), [jetzt]);
   const nks = frage.isError ? null : (Array.isArray(frage.data) ? frage.data : null);
-  const bericht = useMemo(() => parcoursKennzahlen({ nks, zeitraum, jetzt, ziel: { art: "qm", id: "qm-uebersicht", bezeichnung: "QM-Übersicht" } }),
-    [nks, zeitraum, jetzt]);
+  // N6 24.12 : Leistungsnachweise und vertagte oder abgelehnte Vorschläge stehen in der App ; die Karte holt sie selbst, zweimal wenn nötig.
+  const qLn = useQuery({ queryKey: ["ln", "qm-kennzahlen"], staleTime: 60000, queryFn: () => selbstLesen(async () => { const x = await lnRepository.list(); return leseFehlerFuer("state:ln") ? null : lnDeckungAus(x); }) });
+  const qKo = useQuery({ queryKey: ["koordination", "qm-kennzahlen"], staleTime: 60000, queryFn: () => selbstLesen(async () => vorschlaegeAus(await koordinationRepository.uebersicht({ drole: "qm", akteur: null }))) });
+  const mehr = useMemo(() => kennzahlenMehr({ ln: qLn.data && qLn.data.wert, vorschlaege: qKo.data && qKo.data.wert, zeitraum }), [qLn.data, qKo.data, zeitraum]);
+  const bericht = useMemo(() => parcoursKennzahlen({ nks, zeitraum, jetzt, mehr, ziel: { art: "qm", id: "qm-uebersicht", bezeichnung: "QM-Übersicht" } }),
+    [nks, zeitraum, jetzt, mehr]);
   return (
     <section className="qmu-rest" data-anker="qm.kennzahlen">
       <b className="qmu-rest-t">

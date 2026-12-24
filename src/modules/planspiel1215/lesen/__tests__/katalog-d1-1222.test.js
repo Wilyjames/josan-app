@@ -29,7 +29,7 @@ describe("fix:planspiel_katalog_d1_1222", () => {
     for (const [datei, h] of [["ablaeufeKatalog1217.gestern-1222.json", "ebaaa352d4b5cdc3564216fc29df748f472ca642e1b6b0c72d2afd46e5af2474"], ["pupitre.gestern-1222.json", "4b2692b557f45767749553a4a152465f1a747956da1cb168765aecd1e26b1c80"]]) {
       const alt = execFileSync("git", ["show", `17b8c7e6cc5:src/modules/planspiel1215/lesen/${datei}`], { encoding: "utf8", maxBuffer: 1 << 26 });
       expect(createHash("sha256").update(alt).digest("hex"), datei).toBe(h);
-      expect(lies(`../${datei}`) === alt.replace(/"(?:[^"\\]|\\.)*"/g, (m) => (m.includes("Wily") ? wily(m, "x.json") : m)), datei).toBe(true);
+      expect(lies(`../${datei}`) === alt.replace(/"(?:[^"\\]|\\.)*"/g, (m) => (m.includes("Josan") ? wily(m, "x.json") : m)), datei).toBe(true);
     }
     expect(Q.K1217_GESTERN.zahl).toBe(700);
   });

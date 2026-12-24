@@ -20,7 +20,7 @@ import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZe
 import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";
 import { planenSmartAn } from "../../planenSmart/schalter.js"; import { PruefVorschau, PruefFrage, PruefGeste, PruefOrte, PruefOffen } from "../../planenSmart/pruefung/PruefSmart.jsx"; import { gedaechtnisOrte, vergangeneMonate, abschlussOffen } from "../../planenSmart/pruefung/pruefung.js";   // S6-PLANEN (V5 §7.5), clé josan:zwilling_eins_1223 ; AUS : rien de rendu
-import { SATZ_UNGELESEN } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
+import { satzOhneRecht, satzSatz } from "../satzUngelesen.js"; import { useLohnStandMelden } from "../../zwillingZustand/lohnStand1223.js"; import { useLohnPruefMelden } from "../../zwillingZustand/lohnPruefung.js";   // Z1 13.12 · ligne 155 (ordre de la propriétaire) : type d'anomalie + rôles vers la file, rien d'individuel ; clé zwilling:lohn_pruefung_1213
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import "../pruefRuhig1224.css"; import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
@@ -139,7 +139,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat) || monat}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : nichtVoll ? "grau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
-          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : nichtVoll ? tt("nicht gelesen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? satzOhneRecht() ? tt("nur Lohnbüro") : "⚠ " + tt("nicht geladen") : nichtVoll ? tt("nicht gelesen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -237,7 +237,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             })}
           </div>}
 
-        {satzWeg && blocker.ohneSatz > 0 && <div className="hint" data-testid="lohn-pruef-satz-ungelesen">{tt(SATZ_UNGELESEN)}</div>}{(luecke || (satzWeg && blocker.ohneSatz > 0)) && !punkte.length ? null : !anomalien.length && !nullEuro.length
+        {satzWeg && blocker.ohneSatz > 0 && <div className="hint" data-testid="lohn-pruef-satz-ungelesen">{tt(satzSatz())}</div>}{(luecke || (satzWeg && blocker.ohneSatz > 0)) && !punkte.length ? null : !anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>{nichtVoll ? "" : "✓"}
             <span>{tt(leerSatz(offenPunkte.length ? "Keine Auffälligkeiten im Lohn." : "Keine Auffälligkeiten — der Monat kann abgeschlossen werden.", QUELLE.lohn))}</span></div>
           : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -336,7 +336,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         <div className="pa-gedaechtnis" data-anker="lohn-pruef-gedaechtnis" style={{ marginTop: 12 }}>
           <div className="lbl">{tt("Kommt wieder")} <span className="pa-erfahrung">· {tt("Erfahrung")}</span></div>
           {!gedaechtnis.gemessen
-            ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt("nicht gemessen")}</div>
+            ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt(satzOhneRecht() ? "nur Lohnbüro" : Array.isArray(vormonate) ? "nicht gelesen" : "wird gelesen")}</div>
             : gedaechtnis.wiederholt.length
               ? <div className="kf-liste">
                 {gedaechtnis.wiederholt.map((w) => (

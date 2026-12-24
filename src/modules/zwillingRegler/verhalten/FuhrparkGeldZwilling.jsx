@@ -37,9 +37,9 @@ export default function FuhrparkGeldPanel({ view, fp, data, mitarbeiter, heute =
 }
 
 function Kosten({ fp, data, mitarbeiter, heute }) {
-  const plan = usePlan(fp, data, mitarbeiter);
+  const plan = usePlan(fp, data, mitarbeiter), lt = useLeitstand({ enabled: true });
   const daten = useMemo(() => (plan && fp && Array.isArray(fp.kfzKosten)
-    ? { fahrzeuge: fp.fahrzeuge || [], kfzKosten: fp.kfzKosten, ereignisse: fp.ereignisse || [], plan, heute: heute || heuteIso() } : null), [plan, fp, heute]);
+    ? { fahrzeuge: fp.fahrzeuge || [], kfzKosten: fp.kfzKosten, ereignisse: fp.ereignisse || [], anfragen: lt.gelesen ? lt.anfragen : null, plan, heute: heute || heuteIso() } : null), [plan, fp, lt, heute]);
   return <ZwillingBefund an rechne={fzKostenBefund} daten={daten} ueber="Zwilling · Kosten je Fahrzeug" anker="zwilling.fz-kosten" bereit={!!daten} />;
 }
 

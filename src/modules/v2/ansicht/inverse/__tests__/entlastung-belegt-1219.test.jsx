@@ -243,9 +243,9 @@ describe("⑤ sources", () => {
         "+  if (mitPraeferenz) ctx.rang = praeferenzRang(mandatRoh.praeferenz, zustand, rang); if (Array.isArray(mandatRoh.praeferenzenSaisie) && mandatRoh.praeferenzenSaisie.length) ctx.rang = saisieRang(mandatRoh.praeferenzenSaisie, zustand, ctx.rang || rang) || ctx.rang;   // 7.3 (concept:v2_praeferenzen_1220) : départage seulement ; absent → rien ne change",
         "+  if (typeof mandatRoh.vorzug === \"function\") ctx.rang = vorzugRang(mandatRoh.vorzug, ctx.rang || rang);   // JUMEAU-3 24.12 : un départage de plus (ziel/vorzugRang.js) ; absent : rien",
         // WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily, deux phrases
-        "-        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Wily bucht nie selbst.` });",
+        "-        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Josan bucht nie selbst.` });",
         "+        text: `Bett für die Nacht prüfen und bestätigen lassen (${r.id}). Suche mit den vorhandenen Links (suchLinks, suchFiche); Wily bucht nie selbst.` });",
-        "-      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Wily bucht nie selbst.` });",
+        "-      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Josan bucht nie selbst.` });",
         "+      text: `Kein Bett in den erfassten Unterkünften für die Nacht ${s.slot.nacht}. Suche mit suchLinks/suchFiche; Wily bucht nie selbst.` });",
       ],
     };
