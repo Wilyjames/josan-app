@@ -145,8 +145,8 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | Lot | Ce que la personne vit | État |
 |---|---|---|
 | 1a | Le calcul : chaque panne d'un jour jouée, plan B gardé, revérifié à la minute de la panne (`zwillingNacht/probe.js`). Même calcul que la ville, prouvé : chaque plan est `optionen[0]` de `rechnen`, mot pour mot | fait, 4b6813eacf, 17 essais verts, rien à l'écran encore |
-| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la Lage, sous « Bei dir », calculée hors du fil de l'écran ; l'appareil garde la phrase et une empreinte, sans nom | fait, a4211e685a, 27 essais verts, vu dans l'app montée ; images en cours |
-| 2 | Une absence est accordée : le plan B, rejoué avec l'état de la minute, s'affiche tout de suite en bas ; « Übernehmen » ouvre la feuille existante (Ja, Rückgängig). Aucun message avant « Ja ». Véhicule en panne et maison qui part : pas encore accrochés | code poussé, 39 essais verts, écran pas encore vu |
+| 1b | La ligne : « Für morgen liegen 3 Ersatzpläne bereit. » dans la Lage, sous « Bei dir », calculée hors du fil de l'écran ; l'appareil garde la phrase et une empreinte, sans nom | fait, e641669864a, vu dans l'app montée ; images `prets/bilder-ZWILLING-SMART-3/` |
+| 2 | Une absence est accordée : le plan B, rejoué avec l'état de la minute, s'affiche tout de suite en bas ; « Übernehmen » ouvre la feuille existante (Ja, Rückgängig). Aucun message avant « Ja ». Véhicule en panne et maison qui part : pas encore accrochés | fait, e641669864a, 39 essais verts ; la carte et la feuille de l'app vues dans l'app montée ; reste à jouer jusqu'au « Ja » avec une absence enregistrée |
 | 3 | La semaine entière (jusqu'à dimanche, et lundi quand on est dimanche) ; le prévu gardé pour être comparé au réel (T6) | à faire |
 | 4 | La vraie nuit sur le serveur, mesurée au banc ; le plan prêt pour tous les appareils qui en ont le droit | à faire, migration à réserver |
 
