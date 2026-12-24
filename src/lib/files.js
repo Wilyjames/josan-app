@@ -38,7 +38,7 @@ export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP
 // qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
 // simplement absent (jamais une empreinte de repli déguisée).
 export async function saveFile(id,f,{einmal=false,nurIn=null,streng=false}={}){
-  if(einmal)return dateiAblegen(id,f,{nurIn,streng}); if(!streng)return saveFile(id,f,{streng:true}).catch(async(e)=>{if(kannWarten(e)&&await dateiNachNetzausfallWarten(id,f))return id;throw e;});   /* MA-TELEFON 23.12 : réseau annoncé mais mort → la pièce attend dans la file, pour TOUS les écrans (LN, chat, Material …) ; `streng` : l'appelant s'en charge et le dit (anhangOderOhneNetz) */  // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
+  if(einmal)return dateiAblegen(id,f,{nurIn,streng}); if(!streng)return saveFile(id,f,{streng:true}).catch(async(e)=>{if(istNetzAusfall(e)&&await dateiNachNetzausfallWarten(id,f))return id;throw e;});   /* MA-TELEFON 23.12 : réseau annoncé mais mort → la pièce attend dans la file, pour TOUS les écrans (LN, chat, Material …) ; `streng` : l'appelant s'en charge et le dit (anhangOderOhneNetz) */  // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
@@ -325,7 +325,7 @@ export async function dateiNamen(ids,einzeln=getFile){
 //  la file (n°416 inchangé).
 //  Banc : src/lib/__tests__/k1-offline-krank-foto-funkloch.test.js
 // ============================================================
-import { istNetzAusfall, istServerPanne } from "./netzAusfall.js"; const kannWarten = (e) => istNetzAusfall(e) || istServerPanne(e);   // MA-3 24.12 (J5) : un serveur en panne (503) n'a rien jugé : la pièce attend, comme sans réseau. Un refus (droit, mois clos) se dit toujours
+import { istNetzAusfall } from "./netzAusfall.js";
 export const KRANK_AU_OHNE_NETZ_TEXT = "Krankmeldung gespeichert — sie wird gesendet, sobald Netz da ist. Das AU-Foto konnte ohne Netz nicht hochgeladen werden: bitte die AU nachreichen.";
 export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (kein Netz)";
 /** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
@@ -333,7 +333,7 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
  *  autre échec lève, comme `saveFile`. */
 export async function anhangOderOhneNetz(id,f,{einmal=false,nurIn=null}={}){   // ma-audit-fix-1208 CONFORT 3 : `einmal` (dépôt sans doublon, dateiAblegen) rend l'id sous laquelle le contenu est au magasin ; sans lui, rien ne change
   try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true,nurIn,streng:true})};await saveFile(id,f,{streng:true});return{gespeichert:true};}
-  catch(e){if(kannWarten(e)&&await dateiNachNetzausfallWarten(id,f))return{gespeichert:true,wartet:true,id};if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}   // MA-TELEFON 23.12 : réseau annoncé mais mort (tunnel) → la pièce attend dans la file, comme hors ligne ; avant, elle était abandonnée et « bitte nachreichen »
+  catch(e){if(istNetzAusfall(e))return await dateiNachNetzausfallWarten(id,f)?{gespeichert:true,wartet:true,id}:{gespeichert:false,ohneNetz:true};throw e;}   // MA-TELEFON 23.12 : réseau annoncé mais mort (tunnel) → la pièce attend dans la file, comme hors ligne ; avant, elle était abandonnée et « bitte nachreichen »
 }
 // ============================================================
 //  11.11.2026 · P002-5 (parcours 002) — « LN entfernen » LAISSAIT UN NACHWEIS À MOITIÉ EFFACÉ.

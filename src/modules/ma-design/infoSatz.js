@@ -60,6 +60,9 @@ export function sonstigeSatz(a, { kollege = "", jetzt = new Date() } = {}) {
   }
 }
 
+/** J8 · 24.12.2026 : solange die Zeile auf dem Telefon liegt (WartetAufNetz), hat sie niemand. « liegt beim Büro » wäre falsch. */
+export const NOCH_AUF_TELEFON = "Noch auf deinem Telefon. Geht raus, sobald du Netz hast.";
+
 /** Eine Tankanfrage. */
 export function tankSatz(a, jetzt = new Date()) {
   if (!a || a.zurueckgezogen) return "";
