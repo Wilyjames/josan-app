@@ -717,7 +717,7 @@
    ]
   },
   "src/modules/stammdaten/austrittLohnGlocke.js": {
-   "lignes": 83,
+   "lignes": 84,
    "tranches": [
     [
      1,
@@ -726,8 +726,8 @@
     ],
     [
      66,
-     83,
-     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà)."
+     84,
+     "austrittLohnMelden : sous AN, lit abschlussRepository.istGeschlossen(mois) puis l.81 notificationsRepository.sende(n) — cloche vers la paie (point d'entrée paie, non disséqué au-delà). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1516,7 +1516,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "quoi": "austritt_lohn_schluss (kritisch si mois clos)",
      "devrait": false
     }
@@ -1528,8 +1528,8 @@
    "appels": [
     "src/modules/stammdaten/StammdatenSchirm.jsx:509",
     "src/modules/stammdaten/austrittLohnGlocke.js:67",
-    "src/modules/stammdaten/austrittLohnGlocke.js:80",
-    "src/modules/stammdaten/austrittLohnGlocke.js:81"
+    "src/modules/stammdaten/austrittLohnGlocke.js:81",
+    "src/modules/stammdaten/austrittLohnGlocke.js:82"
    ],
    "ecrit": [
     {
@@ -2547,7 +2547,7 @@
     {
      "art": "glocke",
      "typ": "austritt_lohn_schluss",
-     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+     "ou": "src/modules/stammdaten/austrittLohnGlocke.js:82",
      "soll": false
     },
     {
@@ -2557,7 +2557,7 @@
      "soll": true
     }
    ],
-   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:81) — la paie est prévenue",
+   "endSignal": "notificationsRepository.sende austritt_lohn_schluss (src/modules/stammdaten/austrittLohnGlocke.js:82) — la paie est prévenue",
    "regler": {
     "wo": [
      "src/lib/autopilot/autopilot.js:51 (autopilotStufe('verw') — existe, non lu ici)",
@@ -3616,7 +3616,7 @@
    "raison": "localStorage.setItem (s.setItem) non attrapé par le grep : écriture technique locale (préférence de navigation)."
   },
   {
-   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:81",
+   "ort": "src/modules/stammdaten/austrittLohnGlocke.js:82",
    "raison": "schick(n) → notificationsRepository.sende (import dynamique) non attrapé par le grep."
   },
   {

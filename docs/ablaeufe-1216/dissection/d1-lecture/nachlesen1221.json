@@ -602,7 +602,7 @@
     [
      1,
      41,
-     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur."
+     "Neuf, lu en entier le 24.12 : les phrases de l'INFO-STANDARD du Plan (réponse attendue, Ist en contrôle, fonction en clair, numéros) ; pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -683,6 +683,21 @@
      1,
      24,
      "Neuf, lu en entier le 24.12 : usePasswortNeu, une règle pour deux écrans (10 caractères, deux fois pareil, double clic = un appel, l'erreur garde la saisie). N'écrit rien elle-même. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/abwesendNachMaId1224.js": {
+   "lignes": 31,
+   "tranches": [
+    [
+     1,
+     17,
+     "En-tête et clé abwesenheit:nach_maid_1224 (AUS par défaut, lecture d'hier à l'identique ; erreur = AUS) : l'absence appartient au numéro de la personne, pas à son nom ; même règle au serveur (20261224003500). maIdAusName : AN, un nom porté par plusieurs fiches ne donne aucun numéro ; sinon maByName, comme hier."
+    ],
+    [
+     18,
+     31,
+     "absenzenFuer({ antraege, abs, sd, name, id, iso }) : AUS rend abs tel quel ; AN garde les Anträge du jour (von/bis en ISO), deux numéros connus décident, sinon le nom de la case ou le nom actuel de la fiche, puis buildAbsences. Pur : n'écrit rien, ne lit rien au serveur."
     ]
    ]
   }

@@ -19,7 +19,7 @@
   "src/modules/dateien/lohnexport.js:425": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/dokumentation/buecher/lohn.js:179": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/dokumentation/buecher/lohn.js:30": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
-  "src/modules/fuhrpark/lohnEntscheidung.js:39": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
+  "src/modules/fuhrpark/lohnEntscheidung.js:40": "B2 relu : ligne de droit du domaine (roles.js, darfLohn/lohnRolleFehler, authorize, revoke/grant ou torWache) — juste",
   "src/modules/lohn/abrechnungGlocke.js:37": "B2 relu : la ligne porte l'écriture du geste (sSet de la clé, RPC, trigger ou fonction SQL), sous un autre nom que le geste — juste",
   "src/modules/lohn/abwesenheitHinweise.js:72": "B2 relu : la ligne porte l'événement, le signal ou la reconnaissance décrits — juste",
   "src/modules/lohn/abzugFolgeMonat.js:41": "B2 relu : la ligne porte la garde ou le plafond décrits — juste",

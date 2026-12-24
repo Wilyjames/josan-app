@@ -36,7 +36,7 @@
     [
      1,
      60,
-     "Schalter lohn:austritt_abwesenheit_1223 (AUS): im letzten Monat zählen Urlaub, Krank und Feiertag einer ausgetretenen Person bis zum Austrittstag wie mit Fiche. Rein, liefert die Personalliste des Monats; schreibt nichts."
+     "Schalter lohn:austritt_abwesenheit_1223 (AUS): im letzten Monat zählen Urlaub, Krank und Feiertag einer ausgetretenen Person bis zum Austrittstag wie mit Fiche. Rein, liefert die Personalliste des Monats; schreibt nichts. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -311,7 +311,7 @@
     [
      1,
      94,
-     "Schichten mit anderen Ist-Zeiten als der Plan, nach Gruppen; vorgeschlagene Minuten = heute schon bezahlte; Fälle, die den Lohn ändern würden, tragen einzeln. Rein."
+     "Schichten mit anderen Ist-Zeiten als der Plan, nach Gruppen; vorgeschlagene Minuten = heute schon bezahlte; Fälle, die den Lohn ändern würden, tragen einzeln. Rein. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -321,7 +321,7 @@
     [
      1,
      56,
-     "Rechnet gewählte Schichten eine nach der anderen ab, durch das heutige Tor (abrechnungSetzen, bei geschlossenem Monat abrechnungNachtragen): Ist vorher neu gelesen, eine Ablehnung hält die anderen nicht auf, eine Glocke je Empfänger. Keine neuen Rechte."
+     "Rechnet gewählte Schichten eine nach der anderen ab, durch das heutige Tor (abrechnungSetzen, bei geschlossenem Monat abrechnungNachtragen): Ist vorher neu gelesen, eine Ablehnung hält die anderen nicht auf, eine Glocke je Empfänger. Keine neuen Rechte. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
