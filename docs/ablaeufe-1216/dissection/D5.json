@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94252
+  "lignes": 94278
  },
  "gestes": [
   {
@@ -6426,11 +6426,11 @@
    "id": "bestaetigung.erinnerungsPlan",
    "titel": "Wann erinnern? und 'Vor Montag melden' anzeigen",
    "schreibt": "nichts",
-   "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
+   "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "Bestätigung/WhatsApp-Schirm (Host)",
-   "recht": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+   "recht": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -6438,7 +6438,7 @@
    "notiz": "D5bis, D5.bestaetigung.erinnerungUndRisiko",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35"
+    "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36"
    ]
   },
   {
@@ -9677,13 +9677,13 @@
      "geste": "bestaetigung.erinnerungsPlan",
      "profil": "jedes",
      "profil_text": "Bestätigung/WhatsApp-Schirm (Host)",
-     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:40",
+     "ecran": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:47",
      "nr": 1,
      "titel_de": "Wann erinnern? und 'Vor Montag melden' anzeigen",
-     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+     "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
      "schreibt": "nichts",
      "auch": [],
-     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29",
+     "rechtZeile": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30",
      "stufen": {
       "1": "Erinnerungszeitpunkt je Person und Risiko anzeigen, nichts senden",
       "2": "Regler ohne Wirkung: kein Vorschlag mit Geste; identisch zu Stufe 1",
@@ -9692,7 +9692,7 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:35",
+      "1": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:36",
       "2": null,
       "3": null,
       "4": null,
@@ -9701,7 +9701,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:29"
+      "beleg": "src/modules/zwillingRegler/verhalten/WaErinnerung.jsx:30"
      },
      "schutz": null
     }
