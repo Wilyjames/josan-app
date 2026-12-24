@@ -251,3 +251,187 @@ Sans migration, sans clé nouvelle ; tout est derrière `josan:zwilling_eins_122
 | Wie viel sparen wir mit den Fahrgemeinschaften? | KW 52 (21.12.2026 bis 27.12.2026): Die Kilometer sind bei keiner Fahrgemeinschaft eingetragen. |
 | Kim yarın araba kullanıyor? | Freitag, 25.12.2026 6 Fahrzeuge sind vergeben 2 ohne Fahrer |
 | Welche Fahrt ist nach Planänderung falsch? | Ab heute: Keine Fahrt ist wegen einer Planänderung zu prüfen. |
+
+## 10 à 16 · LN-Management, Projektmanager, Qualität, Statistik, Verwaltung, Geschäftsführung, Administrator
+
+Une seule branche pour tout ce qui reste : `c4/josan-neu-elf-1224` @ 3cbf5028f3e, réunie avec la production h151. Elle contient les profils 3 à 16, et 0f450ec64e5 (« Kannst du … »). Elle remplace f2616ac9197. Sans migration, sans clé nouvelle ; tout est derrière `josan:zwilling_eins_1223`.
+
+- Joué sur cette tête : Josan, Smart et Planspiel, 9919 verts en UTC et à Berlin. 13 fichiers rouges : 11 bancs cherchent un navigateur absent ici ; `ablaeufe-v2-1216` et `signale` sont rouges de la même façon sur h151.
+- Dans l'app montée : les listes des quatorze profils (3 à 16) reposées. Les 87 questions de référence de la Geschäftsführung donnent les mêmes réponses qu'avant ce lot.
+- Pas joué : le reste des tests de l'app, les vrais noms de la production.
+- Les montants ci-dessous sont ceux du monde inventé.
+
+### LN-Management
+
+| Frage | Antwort |
+|---|---|
+| welche ln fehlen noch von letzter woche | 51 KW 51 (14.12.2026 bis 20.12.2026), Leistungsnachweise 14 sind offen 7 davon fehlen (1 abgelehnt) 7 zu prüfen Zusammen betrifft das 5 Baustellen. |
+| Von wem fehlt der LN? | KW 52 (21.12.2026 bis 27.12.2026), Leistungsnachweise 16 sind offen 4 davon fehlen (1 abgelehnt) 3 zu prüfen 9 kommen noch Zusammen betrifft das 6 Baustellen. |
+| Wie viele LN sind diese Woche gekommen? | 52 KW 52 (21.12.2026 bis 27.12.2026) 11 Leistungsnachweise sind eingegangen |
+| Welcher LN ist unterschrieben? | Im geladenen Plan 521 sind schon angenommen Kein unterschriebener Leistungsnachweis wartet auf die Prüfung. |
+| Was muss ich heut noch schicken? | KW 52 (21.12.2026 bis 27.12.2026): Kein Entwurf ist gesperrt, aber bei 5 fehlt noch etwas (6 offen). |
+| Welcher LN wurde abgelehnt? | Im geladenen Plan: 2 Leistungsnachweise sind abgelehnt und noch nicht ersetzt. |
+| Hat Enno Sandmark seinen LN abgegeben? | sandmark Im geladenen Plan 118 Leistungsnachweise Enno Sandmark hat alles abgegeben. |
+| Welche Baustelle hat keinen LN? | KW 52 (21.12.2026 bis 27.12.2026), Leistungsnachweise 16 sind offen 4 davon fehlen (1 abgelehnt) 3 zu prüfen 9 kommen noch Zusammen betrifft das 6 Baustellen. |
+| Was hat der Kunde noch nicht unterschrieben? | Im geladenen Plan: Bei keinem Leistungsnachweis ist eine fehlende Unterschrift des Kunden vermerkt. |
+| Welcher LN hat falsche Stunden? | Ob die Stunden auf einem Leistungsnachweis stimmen, prüfe ich nicht. |
+| Wem muss ich hinterherlaufen? | Im geladenen Plan 11 Leistungsnachweise fehlen von 2 Personen |
+| Wie lange warten wir schon auf den Kunden? | Im geladenen Plan: Bei keinem Leistungsnachweis ist eine fehlende Unterschrift des Kunden vermerkt. |
+| Ist der LN für Musterstadt Gbf da? | gbf Musterstadt Gbf, KW 52 (21.12.2026 bis 27.12.2026) 3 von 5 Tagen angenommen |
+| Welcher Scan ist unklar? | Alle Scans sind einer Baustelle zugeordnet. |
+| wie viele LN im dezember | 2026 Dezember 2026 105 Tage brauchen einen Leistungsnachweis 57 davon sind angenommen |
+| Kann ich die Rechnung schreiben? | Im geladenen Plan: 133 Wochen von Baustellen sind bereit für die Rechnung, alle Leistungsnachweise sind angenommen. |
+| Welcher LN hat keine A-Nummer? | Im geladenen Plan: Jeder Tag, der einen Leistungsnachweis braucht, hat eine A-Nummer. |
+| Quels LN manquent ? | KW 52 (21.12.2026 bis 27.12.2026), Leistungsnachweise 16 sind offen 4 davon fehlen (1 abgelehnt) 3 zu prüfen 9 kommen noch Zusammen betrifft das 6 Baustellen. |
+| Wann wurde der letzte LN verschickt? | Es ist kein Leistungsnachweis verschickt. |
+| Wer liefert die LN immer zu spät? | Im geladenen Plan: Am längsten dauert es bei Enno Sandmark, im Schnitt 1 Tag nach der Schicht. |
+
+### Projektmanager
+
+| Frage | Antwort |
+|---|---|
+| wie läufts bei den projekten | 3 Projekte laufen. 3 über dem Soll |
+| Welches Projekt ist im Verzug? | 3 Projekte sind auffällig: bei 3 sind mehr Stunden geleistet als geplant. |
+| Wann endet das Projekt in Musterstadt? | Projekt Übung Eins endet am 22.02.2027, in 60 Tagen. |
+| Welche Angebote haben wir verloren? | Angebote für neue Aufträge führt die App nicht. Auch kein Nachtrag wartet auf den Kunden. |
+| Wer ist auf dem Projekt eingeplant? | KW 52 (21.12.2026 bis 27.12.2026): Auf 3 von 3 Projekten sind Leute eingeplant. |
+| Haben wir genug Leute für Januar? | 2027 Januar 2027: Alle geplanten Posten sind besetzt. |
+| Welche Unterlagen fehlen für Beispielhausen Bf? | bf „Fehlende Dokumente“ gehört nicht zu deinem Bereich. Sehen können es: Geschäftsführung oder Qualitätsmanagement. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Geschäftsführung, Qualitätsmanagement, Administrator Ja,  |
+| Welcher Auftrag bringt am meisten? | Marge: für dein Profil verborgen. |
+| Wie viele Schichten braucht das Projekt noch? | 3 von 3 Projekten liegen über dem Soll |
+| Wann beginnt der nächste Auftrag? | Kein Projekt beginnt ab heute. |
+| Welche Nachträge sind offen? | Es ist kein Nachtrag offen. |
+| Was hat der Kunde zuletzt geschrieben? | Nachrichten von Kunden lese ich nicht. |
+| Wo ist die Betra für Testdorf BÜ? | bu Ab heute bis 21.01.2027: Für Testdorf BÜ ist keine Betra im Wochenplan eingetragen. |
+| Welche Projekte haben keinen Verantwortlichen? | Einen Verantwortlichen je Projekt führt die App nicht. |
+| Wie viele Stunden sind noch übrig? | 3 von 3 Projekten liegen über dem Soll |
+| Welcher Kunde hat sich beschwert? | Für dich sichtbar: Es ist keine Reklamation offen. |
+| Was muss diese Woche fertig werden? | 52 KW 52 (21.12.2026 bis 27.12.2026): Kein Projekt endet. |
+| Quel chantier commence bientôt ? | Kein Projekt beginnt ab heute. |
+| Welches Projekt ist neu? | In den letzten 30 Tagen: Kein Projekt ist neu angelegt. |
+| Sind für Musterstadt Gbf alle Sperrpausen da? | Sperrpausen: nicht gelesen. |
+
+### Qualitätsmanagement
+
+| Frage | Antwort |
+|---|---|
+| was is noch offen im qm | 1 Abweichung ist offen |
+| Welche Abweichung ist am ältesten? | 1 Abweichung ist offen Der Tag der Erfassung fehlt. |
+| Wer ist für die Maßnahme verantwortlich? | Keine Maßnahme ist offen. |
+| Welche Nachweise laufen im Januar ab? | 2027 2 Nachweise sind schon abgelaufen 1 läuft Januar 2027 ab |
+| Wann war das letzte Audit? | Wann das letzte Audit war, führt die App nicht. |
+| Wer hat keine Unterweisung? | KW 52 (21.12.2026 bis 27.12.2026): Keine Unterweisung fehlt, soweit eingetragen. |
+| Welche Baustelle hat die meisten Abweichungen? | 1 Abweichung ist offen |
+| Wie viele Unfälle hatten wir dieses Jahr? | „Arbeitsunfälle“ gehört nicht zu deinem Bereich. Sehen können es: Geschäftsführung oder Lohnbuchhaltung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Verwaltung, Geschäftsführung, Administrator Ja, fragen |
+| Sind wir bereit für das Audit? | Letzte vier Wochen: Ein Prüfer würde bei 6 von 6 Baustellen Lücken finden. |
+| Welche Maßnahme ist überfällig? | Keine Maßnahme ist überfällig. |
+| Wer darf nicht arbeiten? | 1 Person ist nicht oder nur teilweise planbar. |
+| Welche Reklamation ist noch offen? | Es ist keine Reklamation offen. |
+| Was hat der Prüfer bemängelt? | Im Register steht keine Abweichung aus einem Audit. |
+| Welche Unterweisung fehlt in Testdorf BÜ? | bu KW 52 (21.12.2026 bis 27.12.2026) für Testdorf BÜ: Keine Unterweisung fehlt, soweit eingetragen. |
+| Wer hat Erste Hilfe? | Erste Hilfe (Übung) 1 ist abgelaufen Niemand hat einen gültigen Eintrag. |
+| Welche Dokumente sind ungeprüft? | Alle Dokumente der Mitarbeiter sind geprüft. |
+| Wie oft ist der gleiche Fehler passiert? | Letzte 90 Tage 5 Punkte wiederholen sich |
+| Quels certificats expirent bientôt ? | 2 Nachweise sind schon abgelaufen 1 läuft in den nächsten 30 Tagen ab |
+| Welche Sipo-Scheine sind abgelaufen? | 2 Nachweise sind schon abgelaufen 1 läuft in den nächsten 30 Tagen ab |
+| Gab es diese Woche neue Abweichungen? | 52 KW 52 (21.12.2026 bis 27.12.2026): Keine neue Abweichung ist erfasst. |
+
+### Statistik
+
+| Frage | Antwort |
+|---|---|
+| was ham wir im november verdient | 2026 Umsatz: für dein Profil verborgen. |
+| Wie viele Stunden haben wir im Dezember gearbeitet? | 2026 Dezember 2026 2.062,5 Std. sind geplant 165 Std. mehr als im November 2026 |
+| Welcher Monat war der beste? | Alle 3 fertigen Monate mit Kosten haben gleich viel, je 3,00 €. |
+| Welche Baustelle macht Verlust? | Marge: für dein Profil verborgen. |
+| Was kostet uns eine Stunde? | Was eine Stunde kostet, sage ich nicht. |
+| Wie viele Mitarbeiter hatten wir im November? | 2026 November 2026 253 Schichten von 15 Personen |
+| Wie hoch ist die Krankenquote? | „Krankheitstage“ gehört nicht zu deinem Bereich. Sehen können es: Verwaltung oder Einsatzleitung. Das darf ich für dich nicht. Soll ich fragen? Zuständig: Lohnbuchhaltung, Verwaltung, Einsatzleitung, Teamleiter, Geschäftsführung,  |
+| Welcher Kunde zahlt am besten? | Umsatz je Kunde: für dein Profil verborgen. |
+| Wo sparen wir am meisten? | Dezember 2026 kostet 19,00 € mehr als November 2026 22,00 € gegen 3,00 € |
+| Wie viel Prozent der Schichten sind besetzt? | KW 52 (21.12.2026 bis 27.12.2026) 98,3 Prozent sind besetzt 58 von 59 Posten |
+| Was kosten uns die Unterkünfte? | Unterkunft & Miete: November 2026 3,00 €, gleich viel wie im Oktober 2026. |
+| Was sind die größten Kosten? | Dezember 2026 16,00 € von 22,00 € Am meisten kostet Material. |
+| Ist der Dezember besser als der November? | 2026 Dezember 2026 kostet 19,00 € mehr als November 2026 22,00 € gegen 3,00 € |
+| Wie viele Schichten hatten wir letzte Woche? | 51 KW 51 (14.12.2026 bis 20.12.2026): Mindestens 60 Schichten von 15 Personen. |
+| Wie viel Umsatz macht ein Mitarbeiter? | Umsatz je Mitarbeiter rechnet die App nicht. |
+| Welche Rechnungen kommen noch rein? | 3 Rechnungen sind noch nicht bezahlt 1 davon überfällig |
+| Wie entwickelt sich der Kraftstoff? | Kraftstoff (tatsächlich ausgezahlt): Für einen Vergleich fehlt ein zweiter fertiger Monat. |
+| Quel est le chiffre d'affaires de décembre ? | 2026 Umsatz: für dein Profil verborgen. |
+| Wie viele Ausfälle hatten wir? | Dezember 2026 0 Schichten sind ausgefallen 2 storniert |
+| Welche Baustelle braucht die meisten Leute? | KW 52 (21.12.2026 bis 27.12.2026): Die meisten Leute haben Beispielhausen Bf und Musterstadt Gbf und Probeheim Strecke, je 3 Personen. |
+
+### Verwaltung
+
+| Frage | Antwort |
+|---|---|
+| bei wem läuft was ab | 2 Nachweise sind schon abgelaufen 1 läuft in den nächsten 30 Tagen ab |
+| Wer hat noch keinen Vertrag unterschrieben? | Bei 24 Personen ist keine Vertragsart eingetragen. |
+| Wer fängt im Januar an? | 2027 Neue Mitarbeiter: nicht gelesen. |
+| Wessen Probezeit endet? | Das Ende einer Probezeit führt die App nicht. |
+| Wer hat am meisten Urlaub übrig? | Wenn niemand etwas tut: Der Resturlaub lässt sich nicht ausrechnen. |
+| Wer hat heute Geburtstag? | Donnerstag, 24.12.2026 1 Person hat Geburtstag |
+| Welche Post ist noch offen? | Alle Scans sind einer Baustelle zugeordnet. |
+| Wer braucht neue Schuhe? | Keine Bestellung für Kleidung und Schutzausrüstung ist offen. |
+| Wann hat Alba Testmann Urlaub? | testmann Alba Testmann 1 Abwesenheit ab heute Die nächste 24.12.2026. |
+| Wer hat keinen Ausweis hochgeladen? | Diesen Nachweis finde ich nicht. Welchen meinst du? |
+| Wie viele Leute sind im Urlaub? | Donnerstag, 24.12.2026 3 Personen sind im ganzen Betrieb abwesend 1 Antrag wartet noch auf Entscheidung |
+| Welcher Vertrag läuft aus? | Das Ende eines befristeten Vertrags führt die App nicht. |
+| Wer hat seine Krankmeldung nicht abgegeben? | Es fehlen 2 Bescheinigungen vom Arzt. |
+| Welche Schulung ist als nächstes? | Keine Schulung läuft oder ist geplant. |
+| Wer spricht Polnisch? | Welche Sprachen jemand spricht, führt die App nicht. |
+| Wie ist die Adresse von Enno Sandmark? | sandmark Die private Adresse einer Person nenne ich hier nicht. |
+| Wer ist ausgetreten? | Seit Januar 2025: Es ist kein Austritt eingetragen. |
+| Wer hat keine Telefonnummer? | Bei 22 Personen ist keine Telefonnummer eingetragen. |
+| Kto ma urlop w tym tygodniu? | 52 KW 52 (21.12.2026 bis 27.12.2026) 3 Personen sind im ganzen Betrieb abwesend 1 Antrag wartet noch auf Entscheidung |
+| Wie viele Neue haben wir dieses Jahr? | Neue Mitarbeiter: nicht gelesen. |
+
+### Geschäftsführung
+
+| Frage | Antwort |
+|---|---|
+| wie läufts heute | In deiner Lage 2 Sachen 1 von dir 1 bei anderen im Betrieb |
+| Was brennt gerade? | In deiner Lage 2 Sachen 1 von dir 1 bei anderen im Betrieb |
+| Müssen wir uns Sorgen machen? | In deiner Lage 2 Sachen 1 von dir 1 bei anderen im Betrieb |
+| Wie viel Geld kommt diesen Monat rein? | 2026 Umsatz nur für diesen Zeitraum: nicht berechnet. Alle Baustellen, 2026 zusammen: 3,00 € Umsatz. |
+| Wer ist mein bester Mitarbeiter? | Menschen bewerte ich nicht. |
+| Wer arbeitet an Heiligabend? | Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 11 frei. |
+| Welcher Kunde schuldet uns Geld? | 3 Rechnungen sind noch nicht bezahlt 1 davon überfällig |
+| Was hat sich seit gestern geändert? | Mittwoch, 23.12.2026: Im Verlauf steht keine Änderung. |
+| Wo verlieren wir Geld? | Im Moment ist bei keiner Baustelle ein Minus bekannt. |
+| Wie viele Leute brauchen wir im Januar? | 2027 Januar 2027: Alle geplanten Posten sind besetzt. |
+| Was muss ich heute entscheiden? | Bisher 2 Entscheidungen warten in deiner Liste |
+| Wer hat sich beschwert? | Es ist keine Reklamation offen. |
+| Sind nächste Woche alle Schichten besetzt? | 53 KW 53 (28.12.2026 bis 03.01.2027): Alle geplanten Posten sind besetzt. |
+| Wie viele Aufträge haben wir? | Vom 13.07.2026 bis 10.01.2027 6 Aufträge stehen im Wochenplan |
+| Was kostet uns der Dezember? | 2026 Dezember 2026 22,00 € Kosten |
+| Wer hat gekündigt? | Seit Januar 2025: Es ist kein Austritt eingetragen. |
+| Welche Risiken gibt es? | Offene Fälle 14 im ganzen Betrieb 7 davon blockiert Zuerst: XX-UE 101: der TÜV ist abgelaufen. DAS KOMMT ZUERST 3 XX-UE 101: der TÜV ist abgelaufen BLOCKIERT Der TÜV galt bis 18.12.2026. Das Fahrzeug ist diese Woche trotzdem an si |
+| Combien de personnes travaillent aujourd'hui ? | Am Donnerstag, 24. Dezember sind 11 Personen eingeplant und 11 frei. |
+| Wer war diese Woche krank? | 52 KW 52 (21.12.2026 bis 27.12.2026) 3 Personen sind im ganzen Betrieb abwesend 1 Antrag wartet noch auf Entscheidung |
+| Können wir noch einen Auftrag annehmen? | Welchen Auftrag meinst du? Nenne die A-Nummer oder die Baustelle. |
+
+### Administrator
+
+| Frage | Antwort |
+|---|---|
+| geht alles | Dem System geht es gut. |
+| Welche Funktion ist kaputt? | Dem System geht es gut. |
+| Wer hat sich heute angemeldet? | Anmeldungen: nicht gelesen. |
+| Wer hat welche Rechte? | Es gibt 15 Rollen, jede mit eigenen Rechten. |
+| Welche Daten sind doppelt? | 1 Stelle ist doppelt oder widersprüchlich |
+| Wann war die letzte Sicherung? | Wann die letzte Sicherung war, lese ich nicht. |
+| Wie viele Nutzer haben wir? | Konten: nicht gelesen. |
+| Wer ist gerade online? | Anmeldungen: nicht gelesen. |
+| Was wurde heute geändert? | Donnerstag, 24.12.2026 15 Änderungen von p-rolle-master@bank.test |
+| Wer hat den Plan geändert? | Seit 23.12.2026 steht im Verlauf keine Änderung am Plan. |
+| Welche Benutzer haben kein Konto? | Konten: nicht gelesen. |
+| Welche Schalter sind an? | Welche Schalter an sind, sage ich hier nicht. |
+| Gibt es Fehler im System? | Dem System geht es gut. |
+| Wer ist gesperrt? | 1 Person ist nicht oder nur teilweise planbar. |
+| Welche Version haben wir? | Welche Version auf einem Gerät läuft, führt die App nicht. |
+| Wer hat das Passwort vergessen? | Wer sein Passwort vergessen hat, sieht die App nicht. |
+| Wie viele Mails sind nicht rausgegangen? | Eine Liste der E-Mails, die nicht rausgegangen sind, führt die App nicht. |
+| Qui a changé les droits ? | 51 Im Verlauf steht keine Änderung an den Rechten. |
+| Wer darf den Lohn sehen? | Lohn 5 Profile dürfen das im Menü öffnen |
+| Welches Gerät hat eine alte Version? | Welche Version auf einem Gerät läuft, führt die App nicht. |
