@@ -9,6 +9,10 @@ import { TITEL_1223 as TITEL } from '../../planspiel1215/host/plan1222/heute/tit
 
 /** « id de l'Ablauf|titre » : le même mot veut dire autre chose ailleurs. */
 const HIER = Object.freeze({
+  // JUMEAU-2 24.12 : quatre noms du catalogue étaient portés par deux ou trois Abläufe (clé : identifiant|nom après klarName)
+  'fahrgemeinschaft.ablauf.start|Übung starten': 'Übung starten (Fahrgemeinschaften)', 'fuhrpark.ablauf.start|Übung starten': 'Übung starten (Fuhrpark)', 'unterkunft.ablauf.demo|Übung starten': 'Übung starten (Unterkunft)',
+  'material.ablauf.uebergabe_nachsorge.chefin|Übergabe nachbearbeiten (Lager)': 'Übergabe nachbearbeiten (Lager, Geschäftsführung)',
+  'D1.maTeamB1.dispoFaden|Mit der Disposition schreiben': 'Mit der Disposition schreiben (Reiter Team)', 'D4.audit.qmNachfassen|Offene Anfrage nachfassen (QM)': 'Überfällige Tankanfrage nachfassen (QM, Audit)',
   'D5.notify.glockeZustellen|Senden': 'Glocke senden', 'D5.notify.glockeZustellen|Dispatch': 'Meldung auf das Handy schicken', 'D5.dispo.wiedervorlageZurMinute|Zustellen': 'Erinnerung auf das Handy schicken',
   'D5.fahrgemeinschaft.neuZusammensetzen|Befund': 'Prüfen, wen die Änderung trifft', 'D5.zwilling.fuehrerscheinD2|Vorschlag': 'Kontrolle des Führerscheins vorschlagen', 'D5.zwilling.machbarkeitPruefen|Machbarkeit': 'Personal, Fahrzeuge und Betten für den Auftrag prüfen',
   'D5.geld.tankbelegZuordnungArchiv|Vormerken': 'Zuordnung vormerken', 'D5.geld.tankbelegZuordnungArchiv|Erledigt': 'Zuordnung als erledigt festhalten', 'D5.netz.motorTick|Schließen': 'Fertigen Ablauf schließen', 'D5.netz.motorTick|Weitergeben': 'Schritt an die nächste Funktion weitergeben',
