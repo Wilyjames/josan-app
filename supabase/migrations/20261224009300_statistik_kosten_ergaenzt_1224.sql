@@ -6,7 +6,7 @@
 --    et n'écrivait rien (même faute que L21, 20261111429600).
 --  ③ fuhrpark_abzuege_bestaetigt() : ce que le Lohn a retenu pour un Bußgeld ou une Selbstbeteiligung, pour compter le coût NET. La décision vit
 --    dans une clé de paie ; la porte rend l'Ereignis, le montant et le jour, jamais la personne, à qui lit déjà les coûts de Lohn.
--- REJOUABLE. RETOUR : supabase/rollback/20261224009300_lohn_statistik_ergaenzt_1224_inverse.sql
+-- REJOUABLE. RETOUR : supabase/rollback/20261224009300_statistik_kosten_ergaenzt_1224_inverse.sql
 -- =============================================================================
 
 create or replace function public.lohnkosten_server_fremd(p_monat text, p_gerechnet timestamptz)

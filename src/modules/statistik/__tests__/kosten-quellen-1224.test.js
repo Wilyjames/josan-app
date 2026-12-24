@@ -13,7 +13,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { LESER_FUER_TEST } from "../../dokumentation/repository.js";
 import { firmenErgebnis, kostenPostenAus } from "../firmenkosten.js";
-import { positionenDerPeriode, rentabilitaetCsv, rentabilitaetJeBaustelle } from "../logic.js"; import { kostenAusMaterial } from "../sammler.js";
+import { rentabilitaetCsv, rentabilitaetJeBaustelle } from "../logic.js"; import { kostenAusMaterial } from "../sammler.js";
 import { kostenAusFuhrpark, statistikDatenLaden } from "../hooks.js";
 import { firmenQuellenLesen } from "../firmenQuellen.js";
 import { lohnQuellenLesen } from "../lohnPforte.js";
