@@ -280,3 +280,11 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Sans le droit médical, une pièce médicale se dit « Pflichtnachweis ».
 - Plansperre je Funktion remesurée : QM = direction. c4/h98-plan-medizin-1224 @ 083db383495 est réuni par COORD4.
 - Tests : 4 nouveaux ; 16 rouges, les mêmes sur la base. Suite entière, Safari, vrai téléphone, vraie base : pas faits.
+
+## 24.12 · c4/h98-kette-medizin-1224 @ 5bb8d0208fc (base c4/h98-naechste-1224 @ 27ec79023e6) — à relire par ABNAHME-3
+- App : une chaîne ouverte sur une pièce médicale écrit « Pflichtnachweis », sans échéance, avec un identifiant neutre (« …:pflicht-<16 signes> »). La personne reste. Une chaîne ouverte avant se lit « Pflichtnachweis » et se retrouve : pas de doublon.
+- Serveur, écrit seulement : 20261224000400_ketten_medizin_1224 + inverse. Une garde à l'écriture (state:ketten et planung_kv_eintraege) ; `ketten_medizin_bereinigen()` compte, `ketten_medizin_bereinigen(true)` nettoie l'existant (chaînes, tâches, cloches, miroir).
+- Ordre pour COORD2 : ① compter avec docs/plan-1217/compte4/kette-medizin-1224-zaehlen.sql (lecture seule, sans nom) ; ② livrer l'app ; ③ poser la migration ; ④ nettoyer seulement si le compte n'est pas 0 (le nom remplacé ne revient pas ; le dossier de la personne n'est pas touché).
+- Pas un filtre de lecture comme 672000 : l'app relit et réécrit la ligne entière, un nom masqué à la lecture serait réécrit comme vrai.
+- Limites : le Verlauf garde les anciens identifiants (pas les noms) ; l'identifiant est une empreinte courte, pas un secret.
+- Tests : 14 nouveaux verts ; 4985 verts autour ; 3 rouges déjà rouges sur la base. Banc (clés de production) : chefin ouvre la chaîne d'une pièce médicale, le serveur ne renvoie que l'identifiant neutre. Pas fait : suite entière, Safari, vrai téléphone, vraie base.
