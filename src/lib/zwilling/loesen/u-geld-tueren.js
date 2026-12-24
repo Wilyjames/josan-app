@@ -4,7 +4,7 @@
 //  tür(args, wer) → { getan: [id], nicht: [[id, Grund]], text, zurueck: { porte, args } | null } ; wer = { drole, name, schreibRechte }
 // ============================================================
 import { darfSchreiben } from "../../roles.js"; import { berlinTag, berlinTagPlus, anzeigeTag, isoWeek, isoDay, dayDate } from "../../dates.js";
-import { GELD_TUER, dingTeile } from "./u-geld.js"; import { nichts, uhr, viele } from "./vertrag.js";
+import { GELD_TUER, dingTeile, ohneHaus } from "./u-geld.js"; import { nichts, uhr, viele } from "./vertrag.js";
 
 const L = (l) => (Array.isArray(l) ? l.filter(Boolean) : []), txt = (v) => String(v == null ? "" : v).trim(), klein = (v) => txt(v).toLowerCase();
 const wort = (e) => txt((e && e.message) || e) || "Unbekannter Fehler";
@@ -53,11 +53,11 @@ async function offeneWochen(R, heute) {
 const kws = (t) => { const m = /KW ([\d/, ]+)/u.exec(txt(t)); return m ? new Set(m[1].split(",").map((x) => parseInt(x, 10)).filter(Boolean)) : null; };
 /** Was die Stadt zeigt (Baustelle mit Nummer oder Namen, Projekt, Meldung « Rechnung fehlt ») → ding : { orte, kw?, key? } oder { grund }. Eine Meldung meint GENAU ihre Wochen. */
 async function orteVon(dinge, H) {
-  const l = L(dinge).map((id) => [id, dingTeile(id)]), aus = new Map(), art = (...a) => l.some(([, t]) => a.includes(t.art)), fakt = l.filter(([, t]) => t.art === "kompass").map(([id]) => id);
+  const l = L(dinge).map((id) => [id, dingTeile(id)]), aus = new Map(), art = (...a) => l.some(([, t]) => a.includes(t.art)), fakt = l.filter(([, t]) => t.art === "kompass").map(([id]) => ohneHaus(id));
   const [B, P, F] = await Promise.all([art("ergebnis", "bau", "baustelle") ? H.baustellen() : [], art("projekt", "rechnungfehlt") ? H.projekte() : [], fakt.length ? H.fakten(fakt) : []]);
   for (const [id, { art: a, schluessel: k }] of l) {
     if (a === "projekt" || a === "rechnungfehlt") { const p = L(P).find((x) => txt(x.id) === k); aus.set(id, p ? { orte: L(p.baustellen).map((b) => klein(typeof b === "object" ? b.name || b.baustelle : b)) } : { grund: "Dieses Projekt gibt es nicht mehr." }); continue; }
-    if (a === "kompass") { const f = L(F).find((x) => x.id === id), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
+    if (a === "kompass") { const f = L(F).find((x) => x.id === ohneHaus(id)), d = (f && f.daten) || {}, kasten = k.replace(/^[a-z_]+:/u, ""); aus.set(id, /^rechnung_ueberfaellig:/u.test(k) ? { grund: NUR_ZAHLUNG } : !f || !txt(d.baustelle) ? { grund: "Diese Meldung ist nicht mehr offen." } : { orte: [klein(d.baustelle)], ...(/\|\d+$/u.test(kasten) ? { key: klein(kasten) } : { kw: kws(d.ursache) }) }); continue; }
     const b = L(B).find((x) => txt(x.id) === k); aus.set(id, { orte: [klein(b ? b.name : k)] });
   }
   return aus;
@@ -123,20 +123,22 @@ async function offeneKosten(H) {
 async function baustellenWahl(_, wer, H) { const K = await offeneKosten(H); return { wahl: K ? K.orte.map((o) => [o, o]) : [] }; }
 const kostenId = (id) => dingTeile(id).schluessel, felder = (l) => ({ daten: Object.fromEntries(l.map((x) => [String(x.id), x.datum || null])), kategorien: Object.fromEntries(l.map((x) => [String(x.id), x.kategorie || null])) });
 /** Welche der gezeigten Kosten noch offen sind ; die anderen mit ihrem Grund. */
-function teilen(dinge, K, braucht = null) { const gut = [], nicht = []; for (const id of L(dinge)) { if (dingTeile(id).art === "kosten-gruppe") { const l = [...K.je.values()].filter((x) => K.ziel.get(String(x.id)) === kostenId(id)); if (l.length) gut.push(...l.map((x) => [id, x])); else nicht.push([id, "Schon entschieden."]); continue; } const x = K.je.get(kostenId(id)); if (!x) nicht.push([id, "Diese Kosten gibt es nicht mehr."]); else if (x.status !== "vorschlag") nicht.push([id, "Schon entschieden."]); else { const g = braucht && braucht(x); if (g) nicht.push([id, g]); else gut.push([id, x]); } } return { gut, nicht }; }
+function teilen(dinge, K, braucht = null, auch = null) {
+  const gut = [], nicht = [];
+  for (const [id, eins] of L(dinge).flatMap((id) => { const l = L(auch && auch[id]); return l.length ? l.map((x) => [id, x]) : [[id, id]]; })) { if (dingTeile(id).art === "kosten-gruppe") { const l = [...K.je.values()].filter((x) => K.ziel.get(String(x.id)) === kostenId(id)); if (l.length) gut.push(...l.map((x) => [id, x])); else nicht.push([id, "Schon entschieden."]); continue; } const x = K.je.get(kostenId(eins)); if (!x) nicht.push([id, "Diese Kosten gibt es nicht mehr."]); else if (x.status !== "vorschlag") nicht.push([id, "Schon entschieden."]); else { const g = braucht && braucht(x); if (g) nicht.push([id, g]); else gut.push([id, x]); } } return { gut, nicht }; }
 const zurueckKosten = (l) => (l.length ? { porte: "geldKostenZurueck", args: { dinge: l.map(([, x]) => `kosten:${x.id}`), ...felder(l.map(([, x]) => x)) } } : null);
 
-async function kostenEntscheiden({ dinge, status }, wer, H) {
+async function kostenEntscheiden({ dinge, status, auch }, wer, H) {
   if (!darf("kosten", wer)) return nichts(dinge, KEIN_RECHT); const K = await offeneKosten(H); if (!K) return nichts(dinge, UNGELESEN);
-  const ja = status === "bestaetigt", { gut, nicht } = teilen(dinge, K, ja ? (x) => (x.vorschlag && x.vorschlag.offen ? "Keine Baustelle gefunden. Bitte selbst wählen." : "") : null); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts zu tun", zurueck: null };
+  const ja = status === "bestaetigt", { gut, nicht } = teilen(dinge, K, ja ? (x) => (x.vorschlag && x.vorschlag.offen ? "Keine Baustelle gefunden. Bitte selbst wählen." : "") : null, auch); if (!gut.length) return { getan: [], nicht, text: (nicht[0] || [])[1] || "Nichts zu tun", zurueck: null };
   let r; try { r = await (await H.statistik()).zuordnungenEntscheiden({ kostenIds: gut.map(([, x]) => String(x.id)), status, akteur: wer.name, drole: wer.drole, grund: ja ? "" : "Im Zwilling: auf alle Baustellen verteilt", ...felder(gut.map(([, x]) => x)) }); } catch (e) { return nichts(dinge, wort(e)); }
   const neu = new Set(L(r.entschieden).map((x) => String(x.kostenId))), zu = new Map(L(r.gesperrt).map((x) => [String(x.kostenId || x.id), txt(x.grund)])), getan = gut.filter(([, x]) => neu.has(String(x.id)));
   for (const [id, x] of gut) if (!neu.has(String(x.id))) nicht.push([id, zu.get(String(x.id)) || "Schon entschieden."]);
   return { getan: [...new Set(getan.map(([id]) => id))], nicht, text: getan.length ? `${viele(getan.length, "Kostenposten", "Kostenposten")} ${ja ? "zugeordnet" : "auf alle Baustellen verteilt"}, ${uhr()}` : (nicht[0] || [])[1], zurueck: zurueckKosten(getan) };
 }
-async function kostenBaustelle({ dinge, baustelle }, wer, H) {
+async function kostenBaustelle({ dinge, baustelle, auch }, wer, H) {
   if (!darf("kosten", wer)) return nichts(dinge, KEIN_RECHT); const K = await offeneKosten(H); if (!K) return nichts(dinge, UNGELESEN); const ort = K.orte.find((o) => klein(o) === klein(baustelle)); if (!ort) return nichts(dinge, txt(baustelle) ? `„${txt(baustelle)}“ steht nicht im Plan.` : "Bitte eine Baustelle wählen.");
-  const { gut, nicht } = teilen(dinge, K), repo = await H.statistik(), nach = new Map(gut.map(([id, x]) => [String(x.id), [id, x]])), r = await einzeln([...nach.keys()], async (k) => { const x = nach.get(k)[1]; await repo.zuordnungSetzen({ kostenId: String(x.id), status: "manuell", baustelle: ort, akteur: wer.name, drole: wer.drole, datum: x.datum || null, kategorie: x.kategorie || null }); return ""; });
+  const { gut, nicht } = teilen(dinge, K, null, auch), repo = await H.statistik(), nach = new Map(gut.map(([id, x]) => [String(x.id), [id, x]])), r = await einzeln([...nach.keys()], async (k) => { const x = nach.get(k)[1]; await repo.zuordnungSetzen({ kostenId: String(x.id), status: "manuell", baustelle: ort, akteur: wer.name, drole: wer.drole, datum: x.datum || null, kategorie: x.kategorie || null }); return ""; });
   const offen = r.nicht.map(([k, g]) => [nach.get(k)[0], g]);
   return { getan: [...new Set(r.getan.map((k) => nach.get(k)[0]))], nicht: [...nicht, ...offen], text: r.getan.length ? `${viele(r.getan.length, "Kostenposten", "Kostenposten")} bei ${ort}, ${uhr()}` : ([...nicht, ...offen][0] || [])[1] || "Nichts geändert", zurueck: zurueckKosten(r.getan.map((k) => nach.get(k))) };
 }
