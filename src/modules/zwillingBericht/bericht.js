@@ -41,7 +41,7 @@ export function berichtVon(q = {}, { jetzt, name = (t) => t } = {}) {
     allein: von((s) => s.art === "getan" && !s.nachJa), nachJa: von((s) => s.art === "getan" && s.nachJa),
     angekuendigt: r.spuren.filter((s) => s.art === "wartet" && !s.vorbei).map((s) => zeile(s, name, tag)),
     zurueck: von((s) => s.art === "korrigiert"), fehler: von((s) => s.art === "fehler" || s.art === "steckt"),
-    lohn: r.lohn > 0, gekuerzt: r.gekuerzt, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
+    lohn: r.lohn > 0, gekuerzt: r.gekuerzt, netzRecht: q.netzRecht === true, nichtGelesen: r.nichtGelesen.map((x) => x.name) };
 }
 
 /** La phrase de la Lage. Rien lu : null (la ligne ne se montre pas). */
@@ -70,7 +70,7 @@ export function berichtSicht(b) {
   const fuss = [];
   // MA-TELEFON, 24.12. : « Verlauf des Netzes (liest nur die Leitung) » ne se comprenait pas → ce qui manque, et qui peut le lire
   const nurLeitung = b.nichtGelesen.filter((x) => /^Verlauf des Netzes/.test(x)), rest = b.nichtGelesen.filter((x) => !nurLeitung.includes(x));
-  if (nurLeitung.length) fuss.push("Die Schritte in den Abläufen fehlen hier: Dafür braucht man den Vollzugriff.");
+  if (nurLeitung.length) fuss.push(`Die Schritte in den Abläufen fehlen hier: ${b.netzRecht ? "Sie waren gerade nicht lesbar." : "Dafür braucht man den Vollzugriff."}`);
   if (rest.length) fuss.push(`Nicht gelesen: ${rest.join(", ")}.`);
   if (b.gekuerzt) fuss.push("Die ältesten Aufträge sind nicht gelesen.");
   if (b.lohn) fuss.push("Schritte der Lohnabrechnung sind hier nicht aufgeführt.");

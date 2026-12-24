@@ -73,7 +73,7 @@ describe("T5 · les lectures : les portes de la ville, par profil", () => {
   });
   it("sans la Leitung : le Verlauf du Netz n'est pas demandé, et c'est dit", async () => {
     rufe.length = 0; const x = await berichtLesen({ profil: "dispo", jetzt: JETZT, leser, leitung: false });
-    expect(rufe).toEqual(["auftraege"]); expect(x.nichtGelesen).toEqual(["Verlauf des Netzes (liest nur die Leitung)"]); expect(x.allein.every((z) => z.von === "auftrag")).toBe(true);
+    expect(rufe).toEqual(["auftraege"]); expect(x.nichtGelesen).toEqual(["Verlauf des Netzes (liest nur die Leitung)"]); expect(berichtSicht(x).fuss).toContain("Vollzugriff"); const weg = await berichtLesen({ jetzt: JETZT, leitung: true, leser: { ...leser, netzVerlauf: async () => null } }); expect(berichtSicht(weg).fuss).toContain("Sie waren gerade nicht lesbar."); expect(x.allein.every((z) => z.von === "auftrag")).toBe(true);
   });
   it("une porte qui tombe ou qui refuse : nicht gelesen, pas d'erreur", async () => {
     const x = await berichtLesen({ jetzt: JETZT, leitung: true, leser: { netzVerlauf: async () => { throw new Error("x"); }, auftraege: async () => ({ fehler: true, code: "FREIGABE" }) } });
