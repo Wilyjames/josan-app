@@ -5,7 +5,7 @@ const ganz = (F) => (quelle, ...rest) => F(`(?:${quelle})`, ...rest);
 const klein = (t) => String(t || "").toLowerCase().replace(/[()]/g, "").trim();
 const imGlossar = (wort) => { const w = klein(wort); return !!w && Object.keys(GLOSSAR_MA).some((k) => klein(k) === w || klein(k).split(" ").includes(w)); };
 /** Der gefangene Name ist eine Baustelle des Plans : sonst antwortet, wer bisher geantwortet hat. */
-const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => klein(o) === w); };
+const istOrt = (wort, { orte = [] } = {}) => { const w = klein(wort); return !!w && orte.some((o) => { const n = klein(o); return n === w || n.startsWith(`${w} `) || n.split(/\s+/).includes(w); }); };   // « Musterstadt » meint « Musterstadt Gbf », wie überall bei Wily
 const ABT = "(?:verwaltung|einsatzleitung|einsatzleiter|dispo|disposition|lohnbuchhaltung|lohn|lohnbüro|büro|geschäftsführung|chefin|chef|fuhrpark|materialwirtschaft|material|lager|qualitätsmanagement|qm|teamleitung|teamleiter|unterkunft|kraftstoff|fahrgemeinschaft|statistik|statistiker|projektmanager|projektmanagement|administration|ln-management)";
 export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Dossier
