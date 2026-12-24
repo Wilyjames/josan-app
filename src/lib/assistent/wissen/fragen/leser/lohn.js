@@ -148,7 +148,7 @@ export const LOHN = {
     titel: "Überstunden im Plan", quelle: "Wochenplan (geplante Stunden ohne Pause)", braucht: ["plan"],
     leser(x) {
       const z = zeitraum(x.f, "monat"), grenze = `Gerechnet aus dem Plan: Stunden über ${UEZ_REFERENZ_STANDARD} je Schicht, ohne Pause. Die abgerechneten Überstunden stehen im Lohn-Monat.`;
-      if (x.f.person) return satz(`Überstunden einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
+      if (x.f.person) return satz(`Überstunden und Stundenkonto einer Person zeige ich hier nicht. Für ${x.f.person} stehen sie im Lohn-Monat.`, [], { ziel: MONAT, grenze: "Ich rechne nur ein ganzes Team, also eine Baustelle." });
       const l = schichtenIn(x, z).filter((e) => istOrt(x, e.baustelle)), je = new Map(), ohne = l.filter((e) => !(e.net > 0)).length;
       if (!l.length) return satz(`${x.f.baustelle ? `${x.f.baustelle}, ` : ""}${z.wort}: Im geladenen Plan steht keine Schicht.`, [], { ziel: MONAT });
       for (const e of l) { const a = je.get(e.baustelle) || { min: 0, n: 0, wer: new Set() }, m = Math.max(0, (e.net || 0) - UEZ_REFERENZ_STANDARD * 60); a.min += m; a.n += m ? 1 : 0; a.wer.add(e.name); je.set(e.baustelle, a); }

@@ -14,10 +14,11 @@ import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
-import { erkennen, naechste } from "./erkennen.js";
+import { erkennen, naechste, nameFinden, teile } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
 import { txt, liste, zeitpunkt, sehenKann } from "./werkzeug.js";
 import { wasJetzt } from "./folgen.js";
+import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT } from "./personFrage.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
@@ -82,9 +83,18 @@ const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus,
 /** « Ich bin krank » est un ordre dès que josan.antrag_arten est allumé (il ouvre le formulaire) : la question lui laisse la place, sauf « Wie … ? » et « Wo … ? ». */
 const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !/\?|^\s*(wie|wo|comment|how|nasıl|jak|cum)\b/i.test(String(t));
 
+const FUERWORT = /\b(?:hat|ist|verdient|bekommt|arbeitet|wohnt|schläft|fährt|kommt|war|braucht|von|mit) (?:er|sie|ihm|ihr)(?=\s|[?!.,]|$)|\b[Mm]ein(?:e|en|em)? [Kk]olleg/;   // « Sie » avec majuscule n'est personne d'ici
+/** Pas de lecture, pas de chiffre : seulement la phrase qui dit de qui Josan ne parle pas. */
+const personAntwort = (kopf) => ({ erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_person", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_person", titel: "Person", quelle: "Stammdaten", gemessen: true, rueckfrage: true, kopf, zeilen: [] } });
+
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
-  const f = erkennen(text, { woerter: woerterVon(welt), jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
+  const woerter = woerterVon(welt), f = erkennen(text, { woerter, jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
+  const statt = ma ? fremdeFrage(text, kontext && kontext.person && kontext.person.name, (f && f.person) || (nameFinden(teile(text), woerter.personen, { teil: false }) || {}).wert, woerter) : ((n) => n && (woerter.personen.length ? nichtGefunden(n) : LISTE_FEHLT(n)))(unbekannteFrage(text, woerter, f && MIT_PERSON.has(f.id) ? f.person : null));
+  if (statt) return personAntwort(statt);
+  if (!ma && f && !f.person && !f.offen && !f.unbekannt && FUERWORT.test(text)) {   // « und was verdient er? » : celui de la question d'avant, jamais tout le monde
+    const alt = vorher || welt.fragenVorher; if (alt && alt.person) f.person = alt.person; else if (!alt || !["fahrzeug", "artikel", "kunde", "baustelle", "haus"].some((k) => alt[k])) return personAntwort("Wen meinst du? Schreib bitte den Namen.");
+  }
   if (!f || !LESER[f.id]) return null;
   if (f.id === "ma-f15" && krankAuftrag(text)) return null;
   const L = LESER[f.id];
@@ -98,6 +108,15 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
 /** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */
 const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g, "„$1“") : v);
 const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
+
+/** Les lecteurs qui filtrent sur la personne dite (le banc person-1224 les relit dans la source) : même quand ils n'ont trouvé personne à filtrer. */
+export const MIT_PERSON = new Set("dok-f3 fg-f1 fg-f2 fz-f4 fz-f6 fz-f7 kom-f2 kom-f3 koo-f3 koo-f5 fuel-f1 fuel-f2 fuel-f3 fuel-f5 fuel-f6 fuel-f7 lohn-f3 lohn-f5 lohn-f7 lohn-f8 lohn-f11 lohn-f12 lohn-f13 lohn-f14 lohn-f15 lohn-f16 lohn-f17 lohn-f18 mat-f4 mat-f5 pers-f1 pers-f3 pers-f5 pers-f6 pers-f8 pers-f11 pers-f12 pers-f15 plan-f1 plan-f3 plan-f4 plan-f5 plan-f8 plan-f9 plan-f11 plan-f12 plan-f13 plan-f14 plan-f15 plan-f16 plan-f17 qm-f2 unt-f1 unt-f3 unt-f4 unt-f5 unt-f6".split(" "));
+/** Une personne est dite : la réponse la nomme, ou dit qu'elle vaut pour tous. */
+function zurPerson(a, wer, nachPerson) {
+  const namen = wer.toLowerCase().split(/[\s,]+/).filter((w) => w.length >= 3), kopf = String(a.kopf || "");
+  if (namen.some((w) => kopf.toLowerCase().includes(w))) return a;
+  return { ...a, kopf: nachPerson ? `${wer}: ${kopf}` : `Nur für ${wer} kann ich das nicht sagen. Für alle: ${kopf}` };
+}
 
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
@@ -119,8 +138,9 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   if (f.unbekannt && !L.nenntSelbst) return huelle({ gemessen: true, rueckfrage: true, kopf: `„${f.unbekannt}“ finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.`, zeilen: [] });   // jamais la réponse de tout le monde à la place d'une personne
   const sd = (welt.data && welt.data.stammdaten) || {};
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
-  let a;
-  try { a = L.leser(x); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
+  let a, nachPerson = false; const wer = x.drole && f.person;
+  if (wer) x.f = new Proxy(f, { get: (o, k) => { if (k === "person") nachPerson = true; return o[k]; } });
+  try { a = L.leser(x); if (wer && a && a.gemessen !== false && !a.rueckfrage) a = zurPerson(a, wer, nachPerson || MIT_PERSON.has(f.id)); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
   const jetztKarten = wasJetzt(f.id, a, x.drole);
   return huelle({ ...deutsch(a), ...(jetztKarten.length ? { jetzt: jetztKarten } : {}) }, stand || jetzt.toISOString());
 }

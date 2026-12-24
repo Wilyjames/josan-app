@@ -59,7 +59,7 @@ describe("Beträge", () => {
   it("die Teile geben zusammen genau den Unterschied", () => { const g = welt().fragen.lohnGeld.wert, a = g.davor.zeilen[0], n = g.jetzt.zeilen[0], K = ["grund", "zuschlagSum", "katBetrag", "mindest", "azkAuszahlung", "ausgleich", "vma", "rundung"]; expect(K.reduce((s, k) => s + n[k] - a[k], 0) - (n.abzuege - a.abzuege)).toBe(n.auszahlung - a.auszahlung); });
   it("laufender Monat, erster Monat, Monat davor nicht gelesen, Name doppelt: nie ein halber Vergleich", () => {
     const F = "Warum hat Max Muster weniger bekommen?";
-    expect(frag(F, mit("lohnGeld", (g) => ({ ...g, mk: "2026-12", vor: "2026-11" }))).antwort.kopf).toBe("Dezember 2026 läuft noch. Der Vergleich mit November 2026 geht erst am Monatsende.");
+    expect(frag(F, mit("lohnGeld", (g) => ({ ...g, mk: "2026-12", vor: "2026-11" }))).antwort.kopf).toBe("Max Muster: Dezember 2026 läuft noch. Der Vergleich mit November 2026 geht erst am Monatsende.");
     expect(frag("Warum hat Beispiel Ben mehr bekommen?").antwort.kopf).toBe("Beispiel Ben hat erst ab November 2026 eine Abrechnung: 1.200,00 €.");
     const e = frag(F, mit("lohnGeld", (g) => ({ ...g, davor: null }))); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toContain("€");
     expect(frag(F, mit("lohnGeld", (g) => ({ ...g, jetzt: { ...g.jetzt, zeilen: [g.jetzt.zeilen[0], g.jetzt.zeilen[0]] } }))).antwort.kopf).toContain("steht mehrmals");

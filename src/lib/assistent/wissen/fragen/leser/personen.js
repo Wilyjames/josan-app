@@ -37,7 +37,7 @@ export const PERSONEN = {
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
         const v0 = x.q.verwaltung, je = new Map(liste(v0.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => [t.id, t])), da = new Set(aktive(x).map((m) => txt(m.id)));
         const l = liste(v0.maDokumente).filter((d) => lebt(d) && je.has(d.typId) && da.has(txt(d.mitarbeiterId)) && ["ungeprueft", "unklar"].includes(dokumentPruefung(d)) && istPerson(x, "", d.mitarbeiterId)).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));
-        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
+        return satz(l.length ? `${zahlWort(l.length, "Dokument ist", "Dokumente sind")} noch nicht geprüft.` : x.f.person ? "Alle Dokumente sind geprüft." : "Alle Dokumente der Mitarbeiter sind geprüft.", l.map((d) => ({ text: `${nameVon(x, d.mitarbeiterId)}: ${txt(je.get(d.typId).name)}${datum(d.createdAt) ? `, vom ${datum(d.createdAt)}` : ""}`, ziel: DOK })), { ziel: DOK, grenze: `Ohne Gesundheits-Nachweise.${l.length ? " Abgelaufene Dokumente, die niemand geprüft hat, zählen mit." : ""}` });
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
@@ -109,7 +109,7 @@ export const PERSONEN = {
   "pers-f6": {
     titel: "Offene Anträge", quelle: "Anträge (Abwesenheit, Schicht-Tausch und andere)", braucht: ["antraege", "sonstige"], gern: ["plan"],
     leser(x) {
-      const nurUrlaub = /^nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
+      const nurUrlaub = /nur Urlaub/i.test(x.f.text), ziel = { view: "antr" }, alle = nurUrlaub ? [] : antraegeFuer(x.q.sonstige, x.drole).filter((a) => lebt(a) && antragWartetAufEntscheidung(a.status) && istPerson(x, a.name || a.maName, a.maId || a.mitarbeiterId));
       // Une avance est de la paie : comptée à part, sans nom (la règle du Planspiel : direkt/profile/zaehlen.js, « Lohn » à part).
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && (!nurUrlaub || a.typ === "urlaub") && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));

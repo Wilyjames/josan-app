@@ -14,7 +14,7 @@ const WORTE = Object.freeze({
   gibts: "gibt es", isses: "ist es", wers: "wer es", wieviele: "wie viele", wieviel: "wie viel", offn: "offen", offne: "offene", fehln: "fehlen", fehlnd: "fehlend", arbeitn: "arbeiten", stundn: "stunden", schichtn: "Schichten", rechnungn: "Rechnungen", leistungsnachweisse: "Leistungsnachweise",
   schafft: "arbeitet", malocht: "arbeitet", ackert: "arbeitet", kreuzt: "kreuzt", autos: "Autos", sprit: "Sprit", nochn: "noch ein", werd: "werde", konnt: "könnte", mussn: "müssen", mussen: "müssen", kriegn: "kriegen", zugesacht: "zugesagt", bezalt: "bezahlt", besezt: "besetzt",
 });
-const DEUTSCH = /(^| )(wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
+const DEUTSCH = /^ (urlaub|resturlaub|stunden|plan|lohn|abrechnung|lohnabrechnung|nachweise|zeig|zeige|nenn|nenne|sag|arbeitet|kommt|darf) |(^| )(von|wer|wen|wem|was|wo|wie|wieviele?|welche[rsmn]?|wann|warum|wieso|hat|haben|ham|hamwa|hab|fehlt|fehln|gibt|gibts|gab|gabs|kann|muss|sind|nich|nicht|noch|kein|keine[nr]?|der|die|das|ist|und)( |$)/;
 const FREMD = /(^| )(who|which|how|the|are|does|qui|quoi|est|les|kim|kto|jest|cine|este)( |$)/;
 const ORT_VOR = new Set(["in", "auf", "bei", "nach", "aus", "von", "zu", "richtung"]);
 
@@ -45,7 +45,7 @@ const ZEITEN = "((?: (?:heute|morgen|übermorgen|gestern|gerade|jetzt|diese woch
 const Z = (id, rest = "") => `⇢${id} ${rest}`;
 /** Seulement si le nom capté ($n) est quelqu'un d'ici : « Ist der Bus 6 frei? » n'est pas une question sur une personne. */
 const P = (quelle, neu, stelle) => [...B(quelle, neu), stelle];
-const istLeute = (name, leute) => { const w = flach(name).split(/[^a-z0-9]+/).filter((k) => k.length >= 3); return w.length > 0 && leute.some((l) => { const t = flach(l).split(/[^a-z0-9]+/); return w.every((k) => t.includes(k) || (k.endsWith("s") && t.includes(k.slice(0, -1)))); }); };
+const istLeute = (name, leute) => { const w = flach(name).split(/[^a-z0-9]+/).filter((k) => k.length >= 3 && !["herr", "herrn", "frau"].includes(k)); return w.length > 0 && leute.some((l) => { const t = flach(l).split(/[^a-z0-9]+/); return w.every((k) => t.includes(k) || (k.endsWith("s") && t.includes(k.slice(0, -1)))); }); };
 /** L'ALLTAG de tous les profils (24.12.) : chaque ligne perdait le jour, le lieu ou la personne, ou n'avait pas de réponse. Lues avant les autres. */
 const ALLTAG = [
   // Eine Person
@@ -60,6 +60,31 @@ const ALLTAG = [
   P("(?:welchen vertrag hat|was für einen vertrag hat|wie ist der vertrag von) (.+)", Z("pers-f15", "〔$1〕 vertrag"), 1),
   P("(?:wann hat (.+?) geburtstag|wann ist der geburtstag von (.+))", Z("pers-f15", "〔$1$2〕 geburtstag"), 1),
   P("wer wohnt(?: zusammen)? mit (.+?)(?: zusammen)?", Z("unt-f3", "〔$1〕"), 1),
+  // Eine Person, und nur sie : ces phrases tombaient dans la réponse de toute la maison (relecture C4-ABNAHME-2).
+  P("(?:welche|wie viele|hat|gibt es)(?: offene)? ?(?:abzüge|abzug) (?:hat|gibt es bei|bei|von|für) (.+)", Z("lohn-f14", "abzug 〔$1〕"), 1),
+  P("hat (.+?)(?: noch)? (?:einen abzug|abzüge)", Z("lohn-f14", "abzug 〔$1〕"), 1),
+  P(`(?:zeig|zeige|sag|nenn)(?: mir)?(?: mal)? (?:den lohn|die abrechnung|die lohnabrechnung) von (.+?)${ZEITEN}`, "Wie hoch ist der Lohn von $1$2", 1),
+  P(`(?:lohn|abrechnung|lohnabrechnung)(?: von)? (.+?)${ZEITEN}`, "Wie hoch ist der Lohn von $1$2", 1),
+  P("hat (.+?)(?: schon| noch)?(?: einen| den)? stundennachweis(?: bekommen| erhalten)?", "Hat $1 einen Stundennachweis", 1),
+  P("(?:hat|wurde) (.+?) (?:eine reklamation|stunden)(?: offen| reklamiert)", "Welche Stunden-Reklamation ist offen von $1", 1),
+  P(`(?:hat (.+?)${ZEITEN} urlaub|urlaub(?: von)? (.+)|ist der urlaub von (.+?) genehmigt|wie lange ist (.+?)(?: noch)? (?:weg|abwesend|im urlaub|krank))`, Z("plan-f8", "〔$1$3$4$5〕$2"), 1),
+  P("(?:welche nachweise (?:fehlen|hat|braucht)|was fehlt|sind die nachweise von|nachweise(?: von)?|welche (?:dokumente|scheine|papiere) (?:hat|fehlen)|ist) (.+?)(?: noch)?(?: planbar| einplanbar| gültig)", Z("pers-f3", "〔$1〕"), 1),
+  P("(?:welche nachweise fehlen(?: bei)?|nachweise(?: von)?|welche (?:nachweise|dokumente|scheine|papiere) (?:hat|fehlen|braucht)|warum ist) (.+?)(?: noch)?(?: nicht planbar)?", Z("pers-f3", "〔$1〕"), 1),
+  P("hat (.+?)(?: noch)? einen(?: gültigen)? führerschein", Z("fz-f4", "〔$1〕"), 1),
+  P("(?:wann läuft|läuft) der führerschein von (.+?) ab", Z("fz-f4", "〔$1〕"), 1),
+  P("hat (.+?)(?: noch)? (?:einen |eine |den |die )?(?:gültigen |gültige )?(?!führer|krank|tank|gut|liefer|beleg)(erste[- ]hilfe.*|[a-zäöüß0-9-]+?-?(?:schein|lehrgang|zertifikat))", Z("pers-f12", "$2 von 〔$1〕"), 1),
+  P(`stunden(?: von)? (.+?)${ZEITEN}`, Z("plan-f12", "〔$1〕$2"), 1),
+  P("(?:wie (?:ist|steht) )?(?:das )?stundenkonto(?: von)? (.+)", Z("lohn-f8", "〔$1〕"), 1),
+  P("(?:wann läuft|läuft|bis wann gilt|wie lange gilt) (?:der |die |das )(?!führer|krank|tank)(\\S+-?(?:schein|lehrgang|zertifikat)) von (.+?)(?: ab)?", Z("pers-f12", "$1 von 〔$2〕"), 2),
+  P(`hat (.+?)${ZEITEN} (?:genug|zu wenig) (?:ruhe|ruhezeit)${ZEITEN}`, "Hat $1 zu wenig Ruhezeit$2$3", 1),
+  P(`hat (.+?)(?: (?:schon|die|seine|ihre))* ?(?:schicht |schichten )?(?:bestätigt|zugesagt|geantwortet)`, Z("plan-f4", "〔$1〕"), 1),
+  P(`hat (.+?)(?: (?:die|seine|ihre) (?:schicht|schichten))?${ZEITEN} (abgesagt|abgelehnt)`, Z("plan-f4", "〔$1〕$2 abgesagt"), 1),
+  P(`(?:plan(?: von)?|was macht) (.+?)${ZEITEN}`, Z("plan-f17", "〔$1〕$2"), 1),
+  P("(?:hat (.+?) ein (?:bett|zimmer)|wann zieht (.+?) (?:aus|ein))", Z("unt-f3", "〔$1$2〕"), 1),
+  P("was muss (.+?)(?: noch)? (?:zurückgeben|zurückbringen|abgeben)", Z("mat-f4", "〔$1〕"), 1),
+  P("welche(?: offenen)? anträge hat (.+?)(?: offen| gestellt)?", Z("pers-f6", "〔$1〕"), 1),
+  P("hat (.+?)(?: einen| ihren| seinen)? urlaubsantrag(?: gestellt| offen)?", Z("pers-f6", "nur Urlaub 〔$1〕"), 1),
+  B(`wer (?:verdient|bekommt|kostet)${ZEITEN} am (?:meisten|wenigsten)(?: lohn| geld)?${ZEITEN}`, Z("lohn-f14", "$1$2 rangliste")),
   // Planung
   B(`wer hat${ZEITEN} (?:am meisten|die meisten)(?: stunden| schichten)?(?: gearbeitet| geleistet| geplant)?${ZEITEN}`, Z("plan-f18", "$1$2 gearbeitet")),
   B(`wer arbeitet${ZEITEN} am meisten${ZEITEN}`, Z("plan-f18", "$1$2")),
@@ -158,7 +183,7 @@ const BUERO = [
   B("(?:was|wie viel) hat (.+?)((?: (?:diesen monat|letzten monat|im \\S+))?) (?:verdient|bekommen)", "Wie hoch ist der Lohn von $1$2", GELD),
   B("wer hat(?: noch)? (?:keinen stundensatz|keinen satz)", "Wem fehlt der Stundensatz", GELD),
   B("wie (?:hoch|viel) (?:ist|sind|macht) (?:die |der )?(?:lohnsumme|löhne|lohn insgesamt|gesamte lohn)(.*)", "Wie hoch ist die Lohnsumme$1", GELD),
-  B("(?:welche|gibt es|wie viele)(?: noch)?(?: offene)? (?:abzüge|abzug)(?: .+)?", "Welcher Vorschuss ist offen", GELD),
+  B("(?:welche|gibt es|wie viele)(?: noch)?(?: offene)? (?:abzüge|abzug)(?: (?:gibt es|sind|haben wir|offen|noch|diesen monat|letzten monat|im \\S+))*", "Welcher Vorschuss ist offen", GELD),
   B("(?:welche|gibt es)(?: neue| offene)? (?:reklamationen|stunden-reklamationen|beschwerden)(?: sind| gibt es)?(?: noch)?(?: offen| neu)?", "Welche Stunden-Reklamation ist offen", ["lohn"]),
   B("(?:welche|wessen) stunden (?:sind|wurden|werden) reklamiert", "Welche Stunden-Reklamation ist offen"),
   // Kunden und Angebote
@@ -238,6 +263,7 @@ export function schriftlich(text, woerter = null, drole = null) {
     return alles;
   });
   satz = satz.replace(/\bwie viel (?=(?:stunden|leute|schichten|personen|autos|fahrzeuge|rechnungen|baustellen|mitarbeiter|kollegen)\b)/i, "wie viele ");
+  if (drole) satz = satz.replace(/^\s*ich bin [^.!?]{2,60}[.!]\s+(?=\S)/i, "").replace(/^\s*und (?=(?:was|wie viel|wie hoch|wann|wo|warum|welche[rsn]?) \S+ \S)/i, "");   // qui le dit ne change aucun droit : le profil vient de la connexion
   const ende = /[?!.\s]*$/.exec(satz)[0], kern = satz.slice(0, satz.length - ende.length);
   for (const [re, neu, nur, stelle] of drole ? [...ALLTAG, ...WENDUNGEN, ...BUERO] : [...ALLTAG_MA, ...WENDUNGEN]) if ((!nur || nur.includes(drole)) && re.test(kern) && (!stelle || istLeute(re.exec(kern).slice(1).find((g, i) => i >= stelle - 1 && g) || "", leute))) { const f = kern.replace(re, neu).replace(/\s+/g, " ").trim(); return f.startsWith("⇢") ? f : `${f}?`; }
   return satz;

@@ -63,7 +63,7 @@ export const PLANUNG = {
       // « 4 offen » und « 1 abgelehnt » stehen im Schirm Bestätigungen getrennt : ein Nein ist keine fehlende Antwort.
       const B = x.q.bestStand, je = new Map(), nein = (e) => { if (!B) return false; if (!je.has(e.week)) je.set(e.week, wochenStatus(e.week, B.conf, B.conf2)); return (je.get(e.week).get(e.id) || {}).st === "abgelehnt"; };
       const wartet = erstKommend(x, alle.filter((e) => e.unbestaetigt).sort(nachTag)), abgesagt = erstKommend(x, schichtenIn(x, z, { alle: true }).filter((e) => istOrt(x, e.baustelle) && istPerson(x, e.name, e.maId) && nein(e)).sort(nachTag)), weg = new Set(abgesagt.map((e) => e.id)), offen = wartet.filter((e) => !weg.has(e.id));   // un non d'hier reste un non : l'écran le compte aussi
-      if (/abgesagt|abgelehnt/i.test(x.f.text)) return satz(abgesagt.length ? `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgesagt.` : B ? `${z.wort}${ortWort(x)}: Niemand hat eine Schicht abgesagt.` : "Absagen: nicht gelesen.", abgesagt.map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}`, ziel })), { ziel });
+      if (/abgesagt|abgelehnt/i.test(x.f.text)) return satz(abgesagt.length ? `${z.wort}${ortWort(x)}: ${zahlWort(abgesagt.length, "Schicht ist", "Schichten sind")} abgesagt.` : B ? `${z.wort}${ortWort(x)}: ${x.f.person ? `${x.f.person} hat keine` : "Niemand hat eine"} Schicht abgesagt.` : "Absagen: nicht gelesen.", abgesagt.map((e) => ({ text: `${e.name}: ${tagWort(e.iso)}, ${[uhr(e), e.baustelle].filter(Boolean).join(", ")}`, ziel })), { ziel });
       const dazu = abgesagt.length ? `, dazu ${abgesagt.length} abgelehnt` : "";
       if (!offen.length && !abgesagt.length) return satz(`${z.wort}${ortWort(x)}: alle ${alle.length} geplanten Schichten sind bestätigt.`, [], { ziel });
       const wer = einmal(offen.map((e) => e.name));
@@ -78,7 +78,7 @@ export const PLANUNG = {
       const [vj, vm, vt] = z.von.split("-").map(Number), [bj, bm, bt] = z.bis.split("-").map(Number);
       const l = ruheVerstoesse({ weeks: wochenUm(x, z.von, z.bis) }, new Date(vj, vm - 1, vt), new Date(bj, bm - 1, bt, 23, 59, 59)).filter((r) => istPerson(x, r.name, r.zuE && r.zuE.maId) && istOrt(x, r.zuE && r.zuE.baustelle));
       const wann = (e) => `${datum(isoDay(dayDate(e.monday, e.tag)))} ${uhr(e)}`;
-      if (!l.length) return satz(`${z.wort}: Niemand hat weniger als 11 Stunden Ruhe zwischen zwei Schichten.`, [], { ziel: PLAN, grenze: "Schichten ohne Uhrzeit kann ich nicht prüfen." });
+      if (!l.length) return satz(`${z.wort}: ${x.f.person ? `${x.f.person} hat nie` : "Niemand hat"} weniger als 11 Stunden Ruhe zwischen zwei Schichten.`, [], { ziel: PLAN, grenze: "Schichten ohne Uhrzeit kann ich nicht prüfen." });
       const wer = einmal(l.map((r) => r.name));
       return satz(`${z.wort}: ${zahlWort(wer.length, "Person hat", "Personen haben")} zu wenig Ruhe.`,
         l.map((r) => ({ text: `${r.name}: ${r.ueberschneidung ? "zwei Schichten überschneiden sich" : `nur ${zahl(r.gap, Number.isInteger(r.gap) ? 0 : 1)} Stunden Ruhe`}, ${wann(r.vonE)}, dann ${wann(r.zuE)}`, ziel: PLAN })), { ziel: PLAN });
