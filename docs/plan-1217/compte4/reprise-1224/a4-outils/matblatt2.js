@@ -1,0 +1,15 @@
+const mess=async(p,n)=>{ const d=p.locator("[role=dialog]").filter({visible:true}).last(); if(!await d.count()){log("  ",n,"kein Blatt"); return;} const o=[]; for(const [w,h] of G){ await p.setViewportSize({width:w,height:h}); await warte(250); await d.evaluate(e=>{const b=e.querySelector(".modal-b,.mx-blatt-b")||e; b.scrollTop=0; for(const x of e.querySelectorAll("*")) if(x.scrollTop) x.scrollTop=0;});
+  o.push(w+"x"+h+" "+await d.evaluate(e=>{const b=[...e.querySelectorAll(".btn-prim,.mx-btn")].filter(x=>x.offsetParent).pop(); if(!b) return "—"; const r=b.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,Math.min(r.y+r.height/2,innerHeight-1)); return b.innerText.replace(/\s+/g," ").slice(0,28)+" "+Math.round(r.bottom)+"/"+innerHeight+(r.bottom<=innerHeight+1&&t&&(b===t||b.contains(t))?" ok":" WEG");})); } log("  ",n,o.join(" · ")); await p.setViewportSize({width:G[0][0],height:G[0][1]}); await warte(200); await bild(p,TAG+"-"+n.replace(/\W+/g,"_")+"-"+G[0][0]); };
+const zu=async(p)=>{ for(let i=0;i<4&&await p.locator("[role=dialog]").filter({visible:true}).count();i++){ await p.locator("[role=dialog] .m-x").filter({visible:true}).last().click().catch(()=>p.keyboard.press("Escape")); await warte(400);} };
+
+const css=(await import("node:fs")).readFileSync("/tmp/claude-0/s/783197278975/scratchpad/css-fuss.css","utf8");
+const nahe=async(p,text)=>{ const b=p.locator("[role=dialog] button").filter({visible:true}).filter({hasText:text}); const n=await b.count(); if(!n){log("  kein Knopf",String(text)); return;} await b.first().click(); await warte(700); };
+const buero=async()=>{ const s=await neu("m","material",G[0][0]<=414?390:1440),p=s.page; await s.geh("/material"); await warte(2000); if(CSS) await p.addStyleTag({content:css}); await an(p,"^zentrale.material.verfolgung"); await warte(2000);
+ await an(p,"^material-verlust-melden"); await warte(800); await mess(p,"Buero Verlust"); await zu(p);
+ await an(p,"^material-transferieren"); await warte(800); await mess(p,"Buero Transfer"); await zu(p);
+ await an(p,"Zurücknehmen / Details"); await warte(800); await nahe(p,/Materialausgabe starten/); await mess(p,"Buero Ausgabe"); await zu(p);
+ await an(p,"Zurücknehmen / Details"); await warte(800); await nahe(p,/zurücknehmen|Rückgabe|Zurücknehmen/); await mess(p,"Buero Rueckgabe"); await zu(p); await s.zu(); delete S.m; };
+const ma=async()=>{ if(G[0][0]>414) return; const s=await neu("n","mitarbeiter",390),p=s.page; await s.geh("/ma/material"); await warte(2500); if(CSS) await p.addStyleTag({content:css});
+ await an(p,"^ma-material-verlust-melden"); await warte(800); await mess(p,"MA Verlust"); await zu(p);
+ await p.locator(".mx-row").filter({hasText:"Absperrgitter"}).first().click(); await warte(1200); log("  MA Blatt:",(await kn(p,"[role=dialog]")).slice(0,500)); await mess(p,"MA Artikel"); await nahe(p,/zurück|Zurück/); await mess(p,"MA Rueckgabe"); await zu(p); await s.zu(); delete S.n; };
+await Promise.all([buero(),ma()].map(x=>x.catch(e=>log("FEHLER",e.message.slice(0,300)))));
