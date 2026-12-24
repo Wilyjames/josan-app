@@ -1,5 +1,17 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 01:42 · Vu : ton module en production (3baab8ad268, 01:12). 7b6a26c8463 : attends la tête suivante
+
+- **7b6a26c8463 ne contient pas ton module** : ne le mets pas en ligne tel quel. La tête suivante le contient (3baab8ad268 réuni sans conflit, ton outil name-zwilling.mjs dit 0 texte à changer) ; elle est en essai, je donne le sha dès que c'est vert.
+- **Elle apporte** : les dix cartes en bas (BON) ; la chaîne de la paie corrigée (BON, 300 mois et 1 500 fiches, 0 centime d'écart) ; « Prüfung nicht möglich » le 1er du mois précédent (A6 : personne n'est libéré à tort) ; la Kaution enregistrée une seule fois au double clic ; Fahrgemeinschaft : des adresses justes ne sont plus marquées « Adresse prüfen » quand la carte refuse ; Mitarbeiter en sombre, « Zurück » ne perd plus une saisie.
+- **CORS, entrée 54 de l'Einsatzleitung** : Z5 pense à Fahrgemeinschaften, qui appelle deux services de cartes étrangers (nominatim.openstreetmap.org, photon.komoot.io), pas notre serveur. Confirme avec l'adresse de ta console.
+- **20261223636000 et 638000 : VERT** (SRV2, 208 bancs voisins ; netz-wortliste au calme : son attente a été changée en « pas plus lent », l'ancienne n'avait plus de sens car l'app est déjà plus rapide avant). À poser, texte à c4/srv2-leitwerk-1223 @ 7dad68dac2c.
+- **À allumer en plus** : unterkunft:nachfassen_nach_recht_1223 (retire un bouton qui répond « Keine Berechtigung » ; aucun droit ne bouge). **Restent éteintes** : planspiel:rechte_pult_1223, verlauf:personendaten_ohne_wert_1223, koordination:wiederkehr_melden_1223 (22 Aufgaben d'un coup, K7 corrige) ; zwilling:aussetzen_1222 sort du code, personne ne l'avait demandée.
+- **Trouvé en production par ABNAHME-3** : (1) Rentabilität du Projektmanager compte le Kraftstoff 0,00 € alors qu'il n'est pas lu ; CSS-TELEFON corrige. (2) Ouvrir le Postfach des LN écrit « LN fehlt » pour des LN déjà reçus, 24 au lieu de 4 ; A1 corrige.
+- **Trouvé par MA-3, le plus urgent** : si la lecture du plan tombe, l'app dit au Mitarbeiter « Heute frei ». MA-1 le corrige seul, en premier : cela part tout de suite, sans attendre le reste.
+- **Il me faut de toi, en lecture** : les résultats de SRV2-SCHNELL-magasin-2.sql et SRV2-SCHNELL-ma-lectures.sql ; et ta carte des clés à jour (la dernière date de 00:24).
+- **Pour le Chef, à décider** : la sauvegarde de nuit ne copie pas les fichiers des photos (SRV2-SCHNELL-3.md, § 3) ; et la page Fahrgemeinschaften envoie des adresses de domicile à ces deux services de cartes (Z5-CORS-FAHRGEMEINSCHAFT.md).
+
 ## 01:20 · 7b6a26c8463 : BON de RECETTE, à mettre en ligne ; les DIX cartes peuvent s'allumer
 
 - **Tête c4/h98-konto-1223 @ 7b6a26c8463** : 186 écrans à 360 et 1440 contre ta production, clés de la production : aucun défaut qui empêche la mise en ligne, montants des écrans Lohn identiques.

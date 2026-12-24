@@ -84,3 +84,19 @@ O1 et O4 : dans c4/h98-essai-1224. **O5, O6, O7 : `c4/a1-o567-1224` @ 78c33127d4
 Tests : 283 fichiers, 3 589 cas, 0 rouge.
 
 **O1 à 390 px :** la carte se lit, rien ne dépasse. **Un défaut reste :** le grand bouton dit « Nachtrag erfassen » au lieu de « Projekt öffnen ». La page prend le premier geste du projet, car elle ne connaît pas ce cas. À corriger dans la page (`seite/klar.js`, branche c4/seite-1223), pas dans mon code : ajouter `neuer-auftrag` à la liste `SORTE`, et `'neuer-auftrag': ['Projekt öffnen', 'Projekt öffnen']` à `HAND`. La clé `planspiel:neuer_auftrag_1223` reste éteinte jusque-là.
+
+## 24.12., 01:55 · « LN fehlt » pour des LN déjà reçus (ABNAHME-3, défaut 2) : `c4/h98-ln-fehlt-1224` @ c289cf04a39
+
+Base 9ed1a0987f6, aucune clé, aucune migration.
+
+- **Avant :** ouvrir Leistungsnachweise, Postfach écrivait aussi les LN en préparation, attendus ou reçus à contrôler ; et les vrais étaient déjà dans la file. 4 devenait 24.
+- **Après, vu au banc avec la LN-Beauftragte :** 10 = 4 en KW 52 et 6 en KW 51, exactement les lignes « Leistungsnachweis fehlt » de l'écran Deckung. Les 10 lignes « Prüfung erwartet » ne comptent plus.
+- **À savoir :** avant d'ouvrir le Postfach, la Lage dit 4, la semaine ouverte seulement. Après, 10, toutes les semaines chargées. Les dix manquent vraiment.
+- **Demande automatique :** aucune ne part d'un de ces faux cas. Ils ne portent pas la Baustelle, et la demande en a besoin (lu dans le code, pas joué). Garde ajoutée : si ce navigateur voit lui-même que le LN est là, rien ne part, même si la file dit encore « fehlt » à cause d'un autre compte (par test).
+- **Les faux déjà écrits :** la nouvelle app ne les montre plus, tout de suite (par test). Dans la base, un faux se ferme quand chaque compte qui l'a écrit rouvre le Postfach ; un compte qui ne revient pas le laisse ouvert. Ce qui compte directement dans la base peut donc encore les compter. Les fermer d'un coup demande une petite migration : pas écrite, décision de COORD4 et COORD2.
+
+Tests : 571 fichiers, 1 rouge (`band-handeln-1213`, compte des migrations de paie, 81 au lieu de 80 ; je n'ajoute aucune migration).
+
+## Page de la ville, bouton de « Neuer Auftrag » : `c4/seite-klar-1224` @ 8e71a27816c
+
+Sur c4/seite-1223 @ 37d5e71a460, deux lignes de `seite/klar.js`. Vu à 390 px : « Nachtrag erfassen » devient « Projekt öffnen », et le clic ouvre Projekte. La page est à rebâtir. La clé `planspiel:neuer_auftrag_1223` reste éteinte jusqu'à la pose de cette page.

@@ -844,3 +844,22 @@ Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type
 
 **Rien de faux trouvé** pour Lohn, QM, Verwaltung, Einsatzleitung, Material, Unterkunft, Kraftstoff, Fuhrpark, Fahrgemeinschaft, Statistiker, Teamleiter. Limite : l'outil compare les phrases « fehlt / 0 / keine » à celles de la Geschäftsführung ; un chiffre faux sans ces mots lui échappe.
 Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'appareil avait déjà lu une fois, le tout premier démarrage n'est pas essayé.
+
+**Défaut 3 : Wochenplan (/plan), 58 Konflikte au lieu de 8** (KW 52, mêmes données).
+- Projektmanager, LN-Beauftragte, Material, Unterkunft, Kraftstoff, Fuhrpark, Statistiker : 58, et « 23 × Pflichtnachweis » en rouge. Geschäftsführung, Einsatzleitung, Teamleiter, QM, Lohn : 8, aucun Pflichtnachweis.
+- Chaque ligne en trop dit « Pflichtnachweis (Prüfung nicht möglich) » : ces profils n'ont pas le droit de poser la question à `planbar_medizinisch`, l'app ne la pose pas, et le Plan compte « pas de réponse » comme un conflit. Même famille que M4.
+- N'apparaît que si les types Bahnarzt et Psycho existent dans le catalogue (dans mon monde, la Geschäftsführung les sème en ouvrant l'app).
+
+**Défaut 4 : Lage › Kennzahlen, bouton « Fuhrpark öffnen » muet** (360 et 1440, Geschäftsführung). `RueckkehrBlock.jsx`, ligne TOR : « /fuhrpark » n'existe pas, la page est « /fzliste ».
+
+**Défaut 5 : QM, Dokumente, « Plansperre — je Funktion »** : Helfer 4, BAE 4, SAS 5 types exigés ; Geschäftsführung et Verwaltung : 2, 2, 3. Bahnarzt et Psycho y sont comptés malgré l'ordre du 10.11. : l'app masque le nom (`typenMaskiert`) et l'exemption se lit au nom. Le nombre de personnes gesperrt est le même.
+
+**Défaut 6 : base neuve.** `20261223658000` (production 3baab8ad268) cherche deux fonctions créées par 661000 et 661100 : une base vide, et nos bancs, s'arrêtent là.
+
+**Phrase à revoir : Abweichungen.** Verwaltung, Material, LN, Kraftstoff, Statistiker, Projektmanager lisent « Alle 0 » et « Das Register wurde gelesen: … steht nichts offen », alors qu'il en existe une. C'est voulu qu'ils ne voient que les leurs ; la phrase devrait dire « von dir gemeldet ».
+
+**Chiffres comparés au même libellé, premier passage** (pages du menu, douze profils ; Fahrgemeinschaft et Lohn pas finis) : rien d'autre de faux. « 0 bereit, 22 zu bestätigen » contre « 7 bereit, 15 » dans Mein digitaler Zwilling : prudent, cause pas cherchée.
+**En cours** : Statistik, Zahlen-Cockpit, Kosten, Kraftstoff, Fuhrpark, sur l'app 3baab8ad268.
+**Pas encore rejugé** : corrections du Wochenplan, du Postfach des LN et de la Rentabilität (branches pas encore poussées).
+
+**Gestes de la Lage, Geschäftsführung à 360** : Prognose, Liste, Karte, Ursache prüfen, Optionen vergleichen et les deux cartes d'heures répondent ; « Spätere Woche » est grisé. « Fuhrpark öffnen » est muet.
