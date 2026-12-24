@@ -485,7 +485,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  prend maintenant le premier de la file — départ proche, impact sécurité
   //  ou financier, retard. Le nombre n'est pas l'urgence.
   // ============================================================
-  const digest = digestSicht(akteur, welt, dg); useWiederkehrMelden(ko, digest);   /* anciens lots (23.12) : koordination:wiederkehr_melden_1223 (AUS : aucun appel) */
+  const digest = digestSicht(akteur, welt, dg); useWiederkehrMelden(ko, digest, welt, akteur);   /* anciens lots (23.12) : koordination:wiederkehr_melden_1223 (AUS : aucun appel) */
   // ============================================================
   //  01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS DE LA GESCHÄFTSFÜHRUNG.
   //

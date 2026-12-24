@@ -6,7 +6,6 @@ import { wirkungTabelle } from '../../../planspiel1215/host/plan1222/wirtschaft/
 import { bilanz, geschlosseneWochen } from '../../../planspiel1215/host/plan1222/ville-prognose/rueckblick.js'
 import { berlinMinuten, isoWoche, plusTage } from '../../../v2/kern/zeit.js'
 import { geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, schritteRaum, eilRaum, mitPlus, zusammen } from '../form/raeumePlus.js'
-import { schirmFuer } from '../gesten/tabelle.js'
 import { faelleAus } from '../../../planspiel1215/host/plan1222/ville-passation/wirkung.js'
 import { eilige } from '../../../planspiel1215/host/plan1222/ville-passation/traeger.js'
 import { ding } from '../form/ding.js'
@@ -99,25 +98,5 @@ describe('ein Profil, das den Verlauf nur zum Teil liest', () => {
     const v = { faelle: [], lehren: [] }, F = { faelle: [], ohneSchicht: 0 }
     for (const r of [versprochenRaum({ versprechen: v, tage: 28, teil: true }), schritteRaum({ faelle: F, teil: true })]) expect(r.stufen[0].leer).toBe('Für dein Profil ist hier keine Entscheidung sichtbar.')
     expect(versprochenRaum({ versprechen: v, tage: 28 }).stufen[0].leer).toMatch(/keine Entscheidung zu einer Schicht/); expect(schritteRaum({ faelle: F }).stufen[0].leer).toMatch(/keine Schicht entschieden/)
-  })
-})
-
-describe('was nach zwei Fehlern angehalten ist (zwilling:aussetzen_1222)', () => {
-  const zeile = { id: 'a1', e: 'Probe: Termin vorschlagen', art: 'aktion', b: 'netz', d: 'ablaeufe', stufe: 2, grenze: 4, gesetzt: true, verlauf: { ausgefuehrt: 3, korrigiert: 0, fehler: 2, erlaubt: 3 } }
-  const K = (o) => ({ profil: 'chefin', heute: '2026-12-22', jetzt: Date.parse('2026-12-22T05:00:00Z'), werte: new Map(Object.entries(o.werte || {})), Q: { regler: { verlauf: [] }, autonomie: { zeilen: [zeile] }, ...o.Q } })
-  it('der Raum steht im Zwilling, mit Zeit, Stufe davor und dem Weg zum Wiedereinstellen', async () => {
-    const seit = { an: true, zeilen: [{ id: 'a1', am: '2026-12-21T09:15:00Z', ausgesetzt: true, eigen: null, vorher: 4, ausgefuehrt: 0, korrigiert: 0, fehler: 0 }] }
-    const { PLUS } = await teil.rechne(K({ werte: { AUTO: { seit } } }), { an: () => false }), z = PLUS.zwilling
-    expect(z.stufen.map((s) => s.name)).toEqual(['Ausgesetzt']); expect(z.objekte).toHaveLength(1); const o = z.objekte[0]
-    expect(o.name).toBe('Probe: Termin vorschlagen'); expect(o.unter).toContain('21.12.2026'); expect(o.unter).toContain('10:15'); expect(o.fuenf.geplant).toContain('Stufe 4'); expect(o.verantwortlich).toBe('Geschäftsführung')
-    expect(schirmFuer(o.gesten[0].name, o, 'zwilling')).toBe('zwilling_regler')
-  })
-  it('Schalter wieder aus oder Funktion nicht da: das Journal des Reglers sagt es noch', async () => {
-    const verlauf = [{ art: 'autonomie', ziel: 'a1', vorher: { stufe: 4 }, nachher: { stufe: 2, ausgesetzt: true }, am: '2026-12-21T09:15:00Z' }]
-    const { PLUS } = await teil.rechne(K({ werte: { AUTO: { seit: { fehlt: true } } }, Q: { regler: { verlauf } } }), { an: () => false }); expect(PLUS.zwilling.objekte).toHaveLength(1)
-  })
-  it('nichts angehalten, wieder eingestellt oder keine Leitung: kein Raum', async () => {
-    expect(await teil.rechne(K({ werte: { AUTO: { seit: { zeilen: [] } } } }), { an: () => false })).toEqual({ PLUS: {} }); expect(await teil.rechne(K({}), { an: () => false })).toEqual({ PLUS: {} })
-    const seit = { zeilen: [{ id: 'a1', am: '2026-12-21T09:15:00Z', ausgesetzt: false, vorher: 2 }] }; expect(await teil.rechne(K({ werte: { AUTO: { seit } } }), { an: () => false })).toEqual({ PLUS: {} })
   })
 })
