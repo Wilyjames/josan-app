@@ -11,4 +11,10 @@ describe("listes longues", () => {
     for (const teil of [`.kf-liste:not(${LANG})`, `:is(.table-scroll,.tbl-wrap):not(${LANG_TABELLE})`, `.fin-bst-liste:not(${LANG})`]) expect(r).toContain(teil);
   });
   it("ni l'en-tête, ni le menu, ni la barre ; arrivé au bout, la page reprend", () => { expect(LISTEN_BOX_1224_CSS).not.toMatch(/\.side|\.mainbar|\.mobbar|\.tabbar|!important/); expect(LISTEN_BOX_1224_CSS).not.toMatch(/overscroll-behavior:contain/); });
+  it("24.12., ordre du Chef : au bureau, « Eingegangen je Baustelle » et « Erlös je Schicht » sont entiers ; leur boîte ne vaut qu'au téléphone", () => {
+    // l'ombre « il y a encore des lignes » peut la nommer partout ; la hauteur, seulement au téléphone
+    const i = LISTEN_BOX_1224_CSS.indexOf(`.co-finanzen .fin-bst-liste${LANG}`); expect(i).toBeGreaterThan(0); expect(LISTEN_BOX_1224_CSS.indexOf(`.fin-bst-liste${LANG}`, i + 30)).toBe(-1);
+    expect(LISTEN_BOX_1224_CSS.slice(0, i).match(/@media [^{]+\{/g).pop()).toBe("@media screen and (max-width:620px){");
+    expect(LISTEN_BOX_1224_CSS).toContain("@media screen and (min-width:621px){.shell .content .ganz-buero{max-height:none}}");
+  });
 });
