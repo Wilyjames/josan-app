@@ -10,6 +10,7 @@
 export const LEITSTAND = "src/modules/zwillingRegler/leitstand/Leitstand.jsx";
 
 export const LEITSTAND_ERGAENZUNGEN = Object.freeze([
+  { lot: "REGLER-1224", zeile: 261, neu: '${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}', alt: "" },   // 07df0378a08 (24.12.2026) : « erreichbar » dit de combien de semaines il vient
   { lot: "K11-KETTE", zeile: 339, neu: ", zuerst: teil === \"oben\" });", alt: " });" },   // laden.js : la Kette entière dès que ses sources sont lues
   { lot: "S5-LAGE", zeile: 339, neu: " const zuerst = useZuerst(heute, drole, !!daten || teil !== \"oben\");", alt: "" },   // zuerst1223.js : ce qui est lu, d'abord
   { lot: "S5-LAGE", zeile: 350, neu: " import { useZuerst } from \"./zuerst1223.js\";", alt: "" },

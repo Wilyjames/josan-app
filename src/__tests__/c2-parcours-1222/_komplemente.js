@@ -106,6 +106,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<ZeitbefundZumLn weeks={data && data.weeks} ist={props.ist} lnState={props.lnState} wi={wi} setWi={props.setWi} setSeg={setSeg} zumLn={(k) => { setSeg(\"offen\"); if (k) zuSchirm(\"ln\", \"tag:\" + k, { extra: { seg: \"offen\" }, aktuelleView: \"ln\" }); }} />", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
+    Object.freeze(['${s.wochen >= 2 && s.wochen < 4 ? ` (${tt("aus")} ${s.wochen} ${tt("Wochen")})` : ""}', ""]),   // Regler (07df0378a08, 24.12.2026) : « erreichbar » dit de combien de semaines il vient, à deux ou trois semaines
     // A3 (23.12) : la source tombée se dit, la phrase d'avant sinon
     Object.freeze([' import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";', ""]),
     Object.freeze(['tt(leerSatz("Noch keine Schicht ist zu Ende.", QUELLE.plan))', 'tt("Noch keine Schicht ist zu Ende.")']),
@@ -130,6 +131,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/premium/LeitstandPremium.jsx": Object.freeze([
+    ['${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}', ""],   // Regler (07df0378a08, 24.12.2026) : « erreichbar » dit de combien de semaines il vient
     [" import GliedHerkunft from \"../leitstand/GliedHerkunft.jsx\"; import { parcoursAn } from \"../../../lib/parcours1222.js\";   // V2 §4.2 [T11] concept:v2_parcours_1222 (AUS : rien)", ""],
     ["{parcoursAn() ? <GliedHerkunft offen={offen} setOffen={setOffen} zeitraum={zeitraum} setZeitraum={setZeitraum} glieder={kette.glieder} zeitraumName={(k) => (ZEITRAEUME.find((x) => x.key === k) || freiZeitraum(k, heute) || { label: \"anderer Zeitraum\" }).label} /> : null}", ""],
   ].map((p) => Object.freeze(p))),
@@ -853,7 +855,8 @@ export const SPERRE_1223 = Object.freeze({
     Object.freeze(["vw.dokumentTypen,vw.maFunktionen,qualis]", "vw.dokumentTypen,qualis]"]),
     Object.freeze(["{(()=>{const nm=nmw?nachweisMarke(exp,tuer(personDerZelle(data.stammdaten,pd).ma,dd,pd.funktion,nmw,clean(pd.zweitfunktion),nachtEnde(bi,d)).gruende):null;return nm?<span className={\"wchip \"+nm.klasse} data-anker={nm.gesperrt?\"plan-nachweis-gesperrt\":\"plan-nachweis-erinnerung\"} title={nm.titel}>{tt(nm.wort)}</span>:null;})()/* 23.12 (ordre du Chef) : rouge seulement si une Sperre activée ferme CETTE fonction ce jour-là */}", "{exp.length>0&&<span className=\"wchip red\" title={exp.join(\", \")}>⚠ {tt(\"Zert. abgelaufen\")}</span>}"]),
   ]),
-  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""]),
+    Object.freeze([", fotos: Array.isArray(bw.wochen) ? bw.wochen.length : null, verlaufLaedt: !!z && !vq.isSuccess && !vq.isError }", " }"])]),   // N6 (0a905987ee5, 24.12.2026) : la Bilanz distingue lu et vide, en route, tombé
   "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
 });
 
