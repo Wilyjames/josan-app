@@ -52,9 +52,10 @@ const nochPapier = ({ datev, abrechnungen, auszahlungen, freigaben }, m) => {
   return (!!d && !d.some((x) => x.monat === m)) || (!!a && a.filter((x) => x && x.monat === m).length < Math.max(1, frei)) || (!!liste(auszahlungen) && unbezahlt([...auszahlungen, { monat: "", person: "" }], freigaben, m));
 };
 /** Le mois dont il s'agit aujourd'hui : le mois d'avant tant qu'il n'est pas clos, ou que sa DATEV-Datei ou ses Abrechnungen manquent ; sinon le mois en cours. Clôtures non lues : le mois d'avant. */
-export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null, auszahlungen = null, freigaben = null } = {}) {
+export function monatDran(abschluss, heute, { exporte = null, abrechnungen = null, auszahlungen = null, freigaben = null, wiederOffen = false } = {}) {
   const jetzt = txt(heute).slice(0, 7), vor = vorigerMonat(jetzt);
   if (geschlossen(abschluss, vor) && frischZu(abschluss, vor, heute) && nochPapier({ datev: liste(exporte) && exporte.filter(istDatev), abrechnungen, auszahlungen, freigaben }, vor)) return vor;
+  if (wiederOffen && geschlossen(abschluss, vor) && frischZu(abschluss, vor, heute) && neuPruefen({ abschluss, exporte }, vor, datevIm({ exporte }, vor).map((x) => x.ts))) return vor;   // lohn:wieder_offen_zeigen_1224 : refermé, l'export date d'avant
   return geschlossen(abschluss, vor) && !fehltNoch((liste(exporte) || []).filter(istDatev), vor) && !fehltNoch(abrechnungen, vor) && !unbezahlt(auszahlungen, freigaben, vor) ? jetzt : vor;
 }
 

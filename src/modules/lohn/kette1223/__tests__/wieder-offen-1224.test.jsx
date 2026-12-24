@@ -2,7 +2,7 @@
 //  que la nouvelle clôture. Aucun montant ne change. Personnes et montants inventés.
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { lohnKette } from "../kette.js";
+import { lohnKette, monatDran } from "../kette.js";
 import { ohneBetraege } from "../ohneBetraege.js";
 import { auszahlungenLesen } from "../../auszahlung1224.js";
 import { LohnZeile } from "../../../zwillingNeu/ablaeufe/LohnMonat.jsx";
@@ -46,5 +46,11 @@ describe("Lohn-Kette, Monat wieder geöffnet", () => {
   it("sans « Beträge je Person », le même avis ; la porte du serveur rend l'heure de la confirmation", async () => {
     const D = ohneBetraege(welt({ jePerson: false })); for (const id of ["datev", "auszahlung"]) expect(lohnKette(D, { monat: M, heute: "2026-12-20" }).schritte.find((v) => v.id === id).grund, id).toEqual([VOR]);
     expect((await auszahlungenLesen(async () => ({ data: [{ monat: M, person: "m1", bezahlt_am: "2026-12-11", von: "A", ts: T.zahlung, zurueck_ts: null }] })))[0].ts).toBe(T.zahlung);
+  });
+  it("lohn:wieder_offen_zeigen_1224 : refermé avec un vieil export, le mois reste montré tant que la clôture est récente ; clé éteinte, comme hier", () => {
+    const W = welt(), dran = (heute, x, wiederOffen) => monatDran(ZU, heute, { exporte: W.exporte, abrechnungen: W.abrechnungen, auszahlungen: W.auszahlungen, freigaben: W.freigaben, wiederOffen, ...x });
+    expect(dran("2026-12-20", {}, false)).toBe("2026-12"); expect(dran("2026-12-20", {}, true)).toBe(M);
+    expect(dran("2026-12-20", { exporte: [datev(T.danach)] }, true)).toBe("2026-12"); expect(dran("2026-12-28", {}, true)).toBe("2026-12"); expect(dran("2026-12-20", { exporte: null }, true)).toBe("2026-12");
+    expect(monatDran({ [M]: { status: "geschlossen", geschlossenAm: T.zu } }, "2026-12-20", { exporte: W.exporte, abrechnungen: W.abrechnungen, auszahlungen: W.auszahlungen, freigaben: W.freigaben, wiederOffen: true })).toBe("2026-12");
   });
 });
