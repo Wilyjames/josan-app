@@ -807,7 +807,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geaendert: "PSA-Bestellung geändert",
   psa_bestellung_geliefert: "PSA-Bestellung geliefert",
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
-  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert",   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
+  psa_bestand_ausgabe: "PSA-Ausgabe aus dem Bestand gebucht", psa_bestand_ausgabe_storniert: "PSA-Ausgabe aus dem Bestand storniert", ausgangsdokument_archivierung_zurueckgenommen: "Archivierung eines Dokuments zurückgenommen", ausgangsdokument_fassung_zurueckgenommen: "Neue Fassung eines Dokuments zurückgenommen", ausgangsdokument_unterschrift_zurueckgenommen: "„Unterschrieben“ eines Dokuments zurückgenommen", dokument_anforderung_zurueckgenommen: "Anforderung eines Dokuments zurückgenommen", dokument_pruefung_zurueckgenommen: "Prüfung eines Dokuments zurückgenommen", erloes_schicht_wiederhergestellt: "Rechnungsnummern der Schichten wiederhergestellt", klaerung_wieder_offen: "Klärung wieder offen", klaerung_zurueckgenommen: "Klärung zurückgenommen", ln_anfrage_wieder_offen: "LN-Anforderung wieder offen", ln_anfrage_zurueckgenommen: "LN-Anforderung zurückgenommen", ln_kw_oeffnung_zurueckgenommen: "Öffnung der Woche zurückgenommen", ln_phase_wiederhergestellt: "Phase des Leistungsnachweises wiederhergestellt", ln_prioritaet_zurueckgesetzt: "Priorität im Postfach zurückgesetzt", ln_zeitraum_wiederhergestellt: "Zeitraum des Leistungsnachweises wiederhergestellt", nichtkonformitaet_bewertung_zurueckgenommen: "Bewertung einer Nichtkonformität zurückgenommen", nichtkonformitaet_erfassung_zurueckgenommen: "Erfassung einer Nichtkonformität zurückgenommen", nichtkonformitaet_korrektur_wieder_offen: "Korrektur einer Nichtkonformität wieder offen", psa_rueckbuchung_zurueckgenommen: "Rückbuchung in den PSA-Bestand zurückgenommen", qm_nachfassen_zurueckgenommen: "Nachfassen des QM zurückgenommen",   /* A1 24.12 : die Rückwege (rueckweg1224.js) */   // M9 (01.12) : verwaltung/psaAusgabeBestand.js l.183 (hier : repli brut, k1676 ②)
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
   rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
@@ -1266,7 +1266,7 @@ export const AKTION_LABEL = {
   empfang_zurueckgezogen: "Zusage zur Fahrgemeinschaft zurückgezogen",
   // 11.09.2026 · VT2609 : le refus d'un passager (« Kann nicht mitfahren ») a sa porte et son mot.
   mitfahrt_abgesagt: "Mitfahrt abgesagt — Fahrgemeinschaft zu überarbeiten",
-  fahrt_wiederhergestellt: "Fahrt wiederhergestellt",
+  fahrt_wiederhergestellt: "Fahrt wiederhergestellt", vorschlag_wiederhergestellt: "Vorschlag wiederhergestellt",
   fahrzeug_protokoll_widerrufen: "Fahrzeug-Protokoll widerrufen",
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",

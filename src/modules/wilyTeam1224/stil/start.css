@@ -1,0 +1,47 @@
+/* « FRAG WILY » · L'ACCUEIL — nuit en haut, une seule feuille claire en bas (exemples, puis le champ). Mesuré par MA-TELEFON : à 390 × 780 il reste 417 px
+   entre l'en-tête et le champ ; tout tient sans défiler. S'il manque de la place, .mx-msgs défile, rien ne se coupe. Clavier ouvert : les exemples seuls. */
+#wily-faden[data-wtm="start"]{background:var(--wtm-nacht)}
+#wily-faden .wtm-nacht{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#071120e0 0%,#07112080 16%,#07112057 34%,#071120c7 52%,#071120 64%),var(--wtm-stadt) 50% -1rem/max(100%,35rem) auto no-repeat var(--wtm-nacht)}
+#wily-faden .wtm-nacht i{position:absolute;inset:0;background:radial-gradient(ellipse 60% 20% at 50% 24%,#071120a6 0%,#07112059 52%,transparent 86%)}
+#wily-faden[data-wtm="start"] .wtm-kopf{background:none}
+#wily-faden[data-wtm="start"] .wtm-kopf::after{content:none}
+#wily-faden[data-wtm="start"] .wtm-kopf-kugel{display:none}
+#wily-faden[data-wtm="start"] .wtm-kopf-t{align-items:center;text-align:center}
+#wily-faden[data-wtm="start"] .wtm-kopf-t small{justify-content:center}
+#wily-faden>.wtm-start{position:relative;z-index:2;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:0;margin:0;padding:0;overflow:hidden auto;overscroll-behavior:contain;background:none}
+
+#wily-faden .wtm-mitte{position:relative;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.125rem 1.5rem .875rem;text-align:center}
+#wily-faden .wtm-kugel{position:relative;flex:none;width:4.5rem;height:4.5rem;margin-bottom:.625rem}
+#wily-faden .wtm-kugel::before{content:"";position:absolute;inset:-78%;border-radius:50%;background:radial-gradient(circle,#f3d88e52 0%,#e4bd6224 32%,transparent 63%)}
+#wily-faden .wtm-kugel::after{content:"";position:absolute;left:50%;top:50%;width:52rem;height:9.5rem;transform:translate(-50%,-50%);background:url("../../wilyPlattform1224/bilder/faeden.svg") center/100% 100% no-repeat;opacity:.9;mix-blend-mode:screen;pointer-events:none}
+#wily-faden .wtm-kugel img{position:relative;z-index:1;display:block;width:100%;height:100%;filter:drop-shadow(0 .75rem 1.25rem #000000a6)}
+#wily-faden .wtm-gruss{position:relative;margin:0;font-size:calc(var(--fs-md)*2.143);font-weight:600;line-height:1.1;letter-spacing:-.046em;color:var(--wtm-nacht-text)}
+#wily-faden .wtm-gruss em{padding-right:.05em;font:inherit;letter-spacing:inherit;background:var(--wtm-champagner);-webkit-background-clip:text;background-clip:text;color:transparent}
+#wily-faden .wtm-wer{position:relative;max-width:19rem;margin:.375rem 0 0;font-size:calc(var(--fs-md)*1.05);line-height:1.4;color:var(--wtm-nacht-leise);text-wrap:balance}
+
+#wily-faden .wtm-blatt{position:relative;flex:none;margin:0;padding:.9rem 1.25rem 0;border-radius:1.875rem 1.875rem 0 0;background:var(--wtm-blatt);box-shadow:0 -1.1rem 2.75rem -1.1rem #02080f8c}
+#wily-faden .wtm-blatt::before{content:"";position:absolute;left:0;right:0;top:0;height:1.875rem;border-top:.094rem solid #d9be7c;border-radius:1.875rem 1.875rem 0 0;-webkit-mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);mask:linear-gradient(90deg,transparent 3%,#000 26%,#000 74%,transparent 97%);pointer-events:none}
+#wily-faden .wtm-blatt h3{margin:0;font-size:var(--wtm-13);font-weight:600;line-height:1.3;letter-spacing:-.005em;color:var(--wtm-blass)}
+#wily-faden .wtm-bsp{position:relative;display:flex;align-items:center;gap:.875rem;width:100%;min-height:3.25rem;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--wtm-16);font-weight:550;line-height:1.25;letter-spacing:-.012em;color:var(--wtm-tinte);text-align:left;cursor:pointer}
+#wily-faden .wtm-bsp+.wtm-bsp::before{content:"";position:absolute;top:0;left:2.25rem;right:0;height:1px;background:var(--wtm-haar)}
+#wily-faden .wtm-bsp>span{flex:1 1 0;min-width:0}
+#wily-faden .wtm-bsp>svg{flex:none;display:block;width:1.375rem;height:1.375rem;color:var(--wtm-gold)}
+#wily-faden .wtm-bsp>.wtm-pfeil{width:1.0625rem;height:1.0625rem;color:var(--wtm-blass);opacity:.8}
+#wily-faden .wtm-bsp:active{color:var(--wtm-gold)}
+
+/* un téléphone plus haut : la sphère prend la place, comme sur l'image */
+@media (min-height:51rem){
+#wily-faden .wtm-kugel{width:7rem;height:7rem;margin-bottom:.875rem}
+#wily-faden .wtm-gruss{font-size:calc(var(--fs-md)*2.36)}
+#wily-faden .wtm-wer{margin-top:.5rem}
+}
+html[data-tastatur] #wily-faden .wtm-mitte{display:none}
+html[data-tastatur] #wily-faden .wtm-blatt{margin-top:auto}
+@media (prefers-reduced-motion:no-preference){
+#wily-faden .wtm-kugel img{animation:wtm-treiben 6.6s ease-in-out infinite}
+#wily-faden .wtm-mitte,#wily-faden .wtm-blatt{animation:wtm-herein .42s cubic-bezier(.2,.7,.2,1) both}
+#wily-faden .wtm-blatt{animation-name:wtm-herauf}
+}
+@keyframes wtm-treiben{50%{transform:translateY(-.3rem)}}
+@keyframes wtm-herein{from{opacity:0;transform:translateY(.4rem)}}
+@keyframes wtm-herauf{from{transform:translateY(1.25rem)}}

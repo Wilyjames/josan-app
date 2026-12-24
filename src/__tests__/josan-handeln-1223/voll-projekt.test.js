@@ -133,6 +133,15 @@ it("Scan : on choisit parmi les reçus sans Baustelle ; rangé après le oui ; l
   const c = await karte("Ordne den Scan blatt-zwei der Baustelle Kassel zu"); gut(c); const l2 = await ja(c); lief(l2); const id2 = l2.bericht[0].ergebnis.id; await new Promise((r) => { setTimeout(r, 5); }); await dokumentAblage.zuordnen(id2, { baustelle: "KWx|0", von: "Eva Probe" }); expect((await zurueck(l2)).ok).toBe(false); expect((await dokumentAblage.liste()).find((d) => d.id === id2).baustelle).toBe("KWx|0");
 });
 
+it("Scan : la même Baustelle deux fois dans la semaine : Wily les montre, le numéro choisit", async () => {
+  const w = WELT.data.weeks[0], ZWEIMAL = { ...WELT, data: { ...WELT.data, weeks: [{ ...w, blocks: [...w.blocks, block("Hanau", "Muster Bau GmbH", "A-1", MA[1])] }] } }; await dokumentAblage.papierLnAnlegen({ datei: { name: "blatt-drei.pdf", type: "application/pdf", data: `data:application/pdf;base64,${btoa("drei")}` }, von: "Eva Probe" });
+  const s = "Ordne den Scan blatt-drei.pdf der Baustelle Hanau zu", a = await karte(s, { welt: ZWEIMAL }); expect(grund(a)).toContain("Welche Nummer?"); expect(Object.keys(zeilenVon(a))).toEqual(expect.arrayContaining(["Nummer 1", "Nummer 2"]));
+  const b = await karte(`${s}, Nummer 2`, { welt: ZWEIMAL }); gut(b); expect(b.auftrag.schritte[0].args.baustelle).toBe("KWx|2"); expect(zeilenVon(b).Einsatz).toContain("A-1");
+  expect(grund(await karte(`${s}, Nummer 7`, { welt: ZWEIMAL }))).toContain("Welche Nummer?");
+  const nah = block("Fulda", "Muster Bau GmbH", "A-1", MA[1]), NAH = { ...WELT, data: { ...WELT.data, weeks: [{ ...w, blocks: [nah, ...w.blocks] }] } };   // la même A-Nummer sous deux noms : une seule Akte, mais la phrase nomme Hanau
+  const c = await karte(s, { welt: NAH }); gut(c); expect(c.auftrag.schritte[0].args.baustelle).toBe("KWx|1");
+});
+
 it("Dokumentation : Abteilung et mois, une pièce numérotée ; deux fois la même : une seule ; pas de retour, et c'est dit avant", async () => {
   const b = await karte("Erstell die Dokumentation Fuhrpark für November 2026"); gut(b); expect(b.entwurf.zeilen).toEqual([["Abteilung", "Fuhrpark"], ["Monat", "November 2026"]]); expect(wort(b)).toContain("Zurücknehmen geht danach nicht"); expect(MEM["state:dokumentationen"]).toBeUndefined();
   const lauf = await ja(b); lief(lauf); expect(lauf.bericht[0].ergebnis.nummer).toMatch(/^DOK-/u); expect(lauf.bericht[0].ergebnis.hinweis).toContain("Fassung 1"); const zwei = await ja(b); lief(zwei); expect(zwei.bericht[0].ergebnis.hinweis).toContain("keine zweite"); expect((await zurueck(lauf)).bericht[0].stand).toBe("nicht_versucht");
