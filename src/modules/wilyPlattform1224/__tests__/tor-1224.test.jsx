@@ -5,16 +5,19 @@
 //   ③ AUS = hier : `<WilyTor Feld={AssistentFrage} …>` rend le HTML de `<AssistentFrage …>` seul, à l'octet ; aucun `.wpl` ;
 //   ④ AN : `.wpl[data-wpl="start"]`, les huit onglets avec leurs ancres, départ `gespraech` avec `startText` ; dans le cadre,
 //      l'écran de Wily sans sa tête, sans sa barre, sans l'interrupteur KI ; sur `start` et `smart`, seulement le champ et son pied ;
-//      l'ordre : Kopf · Wily · Inhalt — sur `smart` : Kopf · Inhalt · Wily ;
+//      l'ordre : Kopf · Wily · Inhalt — sur `smart` et `auftraege` : Kopf · Inhalt · Wily, et une seule liste des ordres ;
 //   ⑤ l'état du cadre (zustand.js) : `stellen()` envoie la question et passe sur l'Unterhaltung, `onReiter` suit, « Stadt » n'est
 //      pas un état, la même réponse ne redessine rien ;
 //   ⑥ le contrat `ctx` : les 16 clés du plan, ni plus ni moins, avec leurs sortes ;
-//   ⑦ le montage : une seule ligne d'App.jsx porte `WilyTor`, les trois autres montages d'AssistentFrage ne changent pas.
+//   ⑦ le montage : une seule ligne d'App.jsx porte `WilyTor`, les trois autres montages d'AssistentFrage ne changent pas ;
+//   ⑧ le retour : on quitte un onglet, la plateforme se démonte, on revient, l'onglet est encore là ; une nouvelle ouverture de l'app
+//      commence sur « Start » ;
+//   ⑨ l'heure de `ctx` avance avec l'horloge : « Start » reste ouvert des heures.
 //  Monde : s8-welt (inventé). Rendu par renderToStaticMarkup, sans navigateur. Le cadre vu dans la vraie app : le banc commun
 //  (scripts/planspiel-abnahme-1222/bank.mjs), hors de ce fichier.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
-import { createElement as h } from "react";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import React, { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import fs from "node:fs";
 import AssistentFrage from "../../assistent/components/AssistentFrage.jsx";
@@ -33,6 +36,26 @@ const TUEREN = { gehZu: () => true };
 const WELT = () => s8Welt({ jetzt: JETZT });
 const basis = (extra = {}) => ({ gross: true, sprache: "de", kontext: KONTEXT, welt: WELT, fileWelt: () => null, aufschuebe: [], meldungen: [], speicher: null, jetzt: JETZT, tueren: TUEREN, ...extra });
 const cadre = (extra) => r(h(Plattform, { Feld: AssistentFrage, ...basis(extra) }));
+/** Le cadre monté à la main : son état, ses effets, son démontage (renderToStaticMarkup ne joue pas les effets ; le dépôt n'a pas de DOM).
+ *  Même méthode que projekte/__tests__/rev-projekte-1111-flach.js, avec la mémoire des hooks en plus. */
+function montage(Comp, extra = {}) {
+  const I = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, props = { Feld: AssistentFrage, ...basis(extra) }, zellen = []; let i = 0, baum = null;
+  const gleich = (a, b) => !!a && !!b && a.length === b.length && a.every((x, k) => Object.is(x, b[k]));
+  const H = {
+    useReducer: (f, a, init) => { const n = i++; zellen[n] ||= { wert: init ? init(a) : a }; return [zellen[n].wert, (e) => { zellen[n].wert = f(zellen[n].wert, e); lauf(); }]; },
+    useCallback: (f, d) => { const n = i++; if (!zellen[n] || !gleich(zellen[n].d, d)) zellen[n] = { d, wert: f }; return zellen[n].wert; },
+    useState: (a) => { const n = i++; zellen[n] ||= { wert: typeof a === "function" ? a() : a }; return [zellen[n].wert, (x) => { zellen[n].wert = typeof x === "function" ? x(zellen[n].wert) : x; lauf(); }]; },
+    useRef: (a) => { const n = i++; zellen[n] ||= { ref: { current: a } }; return zellen[n].ref; },
+    useEffect: (f, d) => { const n = i++, alt = zellen[n]; if (!alt || !gleich(alt.d, d)) zellen[n] = { d, neu: f, weg: alt ? alt.weg : null }; },
+  };
+  function lauf() {
+    const davor = I.H; i = 0; I.H = H; try { baum = Comp(props); } finally { I.H = davor; }
+    for (const z of zellen) if (z.neu) { if (z.weg) z.weg(); const f = z.neu; z.neu = null; z.weg = f() || null; }
+  }
+  lauf();
+  const stueck = (key) => baum.props.children.find((x) => x.key === key).props;
+  return { reiter: () => baum.props["data-wpl"], folge: () => baum.props.children.map((x) => x.key), kopf: () => stueck("kopf"), wily: () => stueck("wily"), inhalt: () => stueck("inhalt"), zu: () => zellen.forEach((z) => z.weg && z.weg()) };
+}
 const wily = (extra) => r(h(AssistentFrage, basis(extra)));
 
 afterEach(() => { schalterLeserSetzen(null); wilyPlattformSetzen(null); });
@@ -124,6 +147,18 @@ describe("④ AN : le cadre autour de l'écran de Wily", () => {
     const abFaden = (s) => s.slice(s.indexOf('<div class="ja-faden"'));
     expect(abFaden(innen("gespraech"))).toBe(abFaden(wily()));   // sous la barre, le fil et le champ sont ceux d'hier
   });
+  it("« Smart » et « Aufträge » : la pièce de la plateforme, puis le champ de Wily ; jamais deux listes des ordres", () => {
+    const m = montage(Plattform);
+    expect(m.folge()).toEqual(["kopf", "wily", "inhalt"]);
+    m.kopf().setReiter("smart"); expect(m.folge()).toEqual(["kopf", "inhalt", "wily"]); expect(m.wily().reiter).toBe("smart");
+    m.kopf().setReiter("auftraege"); expect(m.folge()).toEqual(["kopf", "inhalt", "wily"]); expect(m.inhalt().reiter).toBe("auftraege");
+    const html = wily({ ohneKopf: true, ohneReiter: true, ohneKi: true, reiter: m.wily().reiter, onReiter: () => {} });
+    expect(html).not.toContain('data-anker="assistent.auftraege"'); expect(html).toContain('data-anker="assistent.eingabe"');
+    expect(wily({ ohneKopf: true, ohneReiter: true, reiter: "auftraege", onReiter: () => {} })).toContain('data-anker="assistent.auftraege"');   // sous son nom, sa liste d'hier serait là
+    m.inhalt().stellen("Nimm Enno und schreib es ihm.", { entwurfId: "a7" });   // « Ansehen » d'un brouillon
+    expect(m.reiter()).toBe("gespraech"); expect(m.wily()).toMatchObject({ reiter: "gespraech", startFrage: { text: "Nimm Enno und schreib es ihm.", entwurfId: "a7" } });
+    m.kopf().setReiter("start"); m.zu();
+  });
   it("sans briefing (ohneBriefing) : le fil commence vide", () => {
     expect(wily()).toContain('data-anker="assistent.briefing"');
     expect(wily({ ohneBriefing: true })).not.toContain('data-anker="assistent.briefing"');
@@ -141,6 +176,7 @@ describe("⑤ l'état du cadre", () => {
     expect(z1).toEqual({ reiter: "gespraech", frage: { text: "Wer fehlt morgen?", t: 1 }, antwort: null });
     const z2 = schritt(schritt(z1, { art: "reiter", id: "smart" }), { art: "frage", satz: "Wer fehlt morgen?" });
     expect(z2.reiter).toBe("gespraech"); expect(z2.frage).toEqual({ text: "Wer fehlt morgen?", t: 2 });
+    expect(schritt(z2, { art: "frage", satz: "Nimm Enno und schreib es ihm.", entwurfId: "a7" }).frage).toEqual({ text: "Nimm Enno und schreib es ihm.", t: 3, entwurfId: "a7" });   // un brouillon qui attend revient avec son « Ja »
     for (const leer of ["", "   ", null, undefined]) expect(schritt(z2, { art: "frage", satz: leer })).toBe(z2);
   });
   it("l'onglet suit (clic dans la barre, ou AssistentFrage par onReiter) ; « Stadt » et un id inconnu ne sont pas des états", () => {
@@ -191,5 +227,32 @@ describe("⑦ le montage dans la coque", () => {
     expect(APP.filter((z) => z.includes("<WilyTor")).length).toBe(1);
     expect(APP.filter((z) => z.includes('from "../modules/wilyPlattform1224/index.js"')).length).toBe(1);
     expect(APP.filter((z) => /<AssistentFrage(Spaet)? /.test(z)).length).toBe(3);   // le tiroir, le Wochenplan, « Heute » du Mitarbeiter
+  });
+});
+
+describe("⑧ on part, on revient", () => {
+  const frisch = async () => { vi.resetModules(); return (await import("../Plattform.jsx")).default; };   // une ouverture de l'app : les modules se chargent, aucun onglet quitté
+  it("un onglet quitté est encore là quand la plateforme se remonte ; une question de l'hôte passe avant", async () => {
+    const Rahmen = await frisch(), a = montage(Rahmen);
+    expect(a.reiter()).toBe("start");
+    a.kopf().setReiter("smart"); a.zu();                      // « Übernehmen » ouvre la feuille de l'app : l'écran de Wily se démonte
+    const b = montage(Rahmen); expect(b.reiter()).toBe("smart");
+    b.wily().onReiter("heute"); b.zu();                       // AssistentFrage a changé d'onglet lui-même
+    const c = montage(Rahmen); expect(c.reiter()).toBe("heute"); c.zu();
+    expect(montage(Rahmen, { startText: "Was fehlt heute?" }).reiter()).toBe("gespraech");
+  });
+  it("une nouvelle ouverture de l'app commence sur « Start »", async () => {
+    const a = montage(await frisch()); a.kopf().setReiter("smart"); a.zu();
+    expect(montage(await frisch()).reiter()).toBe("start");
+  });
+});
+
+describe("⑨ l'heure avance", () => {
+  afterEach(() => { vi.useRealTimers(); });
+  it("une minute passe : le salut et l'heure de `ctx` suivent, l'onglet reste ; la plateforme partie, l'horloge s'arrête", () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 24, 10, 59, 30) }); const m = montage(Plattform, { jetzt: undefined }), vor = m.kopf().gruss;
+    m.kopf().setReiter("smart"); vi.advanceTimersByTime(60000);
+    expect([vor, m.kopf().gruss, m.reiter()]).toEqual(["Guten Morgen", "Guten Tag", "smart"]); expect(m.inhalt().jetzt).toEqual(new Date(2026, 11, 24, 11, 0, 30));
+    m.zu(); expect(vi.getTimerCount()).toBe(0);
   });
 });

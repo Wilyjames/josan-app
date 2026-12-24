@@ -6,6 +6,7 @@
 //  Chaque nombre ouvre la pièce qui montre ce qu'il compte. Pas lu : `stand: "ungelesen"` et « Nicht gelesen: … ». Rien à dire : pas de carte.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import { wannWort } from "./quellen.js";
 
 const L = (x) => (Array.isArray(x) ? x : []), s = (x) => String(x ?? "").trim();
 const karte = (id, ueber, x) => ({ id, ueber: tt(ueber), zahl: null, wort: "", zeile: "", stand: "gelesen", ...x });
@@ -38,11 +39,18 @@ export function entscheidungKarte(E) {
   return karte("entscheidungen", ENTSCHEIDEN, { zahl: n, wort: tt("offen"), zeile: satz ? `${satz.charAt(0).toUpperCase()}${satz.slice(1)}.` : tt("Dir selbst ist nichts zugeteilt.") });
 }
 
+/** Jusqu'à quand dire non : `fristen`, un instant par pas annoncé (smartFrist.js). Une seule fin devant nous : elle est dite, avec son jour si ce n'est pas aujourd'hui.
+ *  Plusieurs, ou pas lue : « Einspruch ist noch möglich ». Toutes passées depuis la lecture : « Frist vorbei » (le mot de la ville, ville-autopilot/modell.js), jamais une heure passée. */
+export function einspruchSatz(fristen, jetzt) {
+  const l = L(fristen), vorn = l.filter((t) => t === null || t > jetzt), worte = [...new Set(vorn.map((t) => (t === null ? "" : wannWort(t, jetzt))))];
+  if (l.length && !vorn.length) return tt("Frist vorbei.");
+  return worte.length === 1 && worte[0] ? `${tt("Einspruch bis")} ${worte[0]}.` : tt("Einspruch ist noch möglich.");
+}
 /** Le compte rendu du jour (`berichtSicht(…)`) : ce qui est fait sans « Ja » ; sinon ce qui est annoncé, ou ce qui n'a pas réussi ; rien des trois : pas de carte. */
-export function berichtKarte(b) {
+export function berichtKarte(b, { fristen = null, jetzt = Date.now() } = {}) {
   if (!b) return null;
-  const z = b.zahl, an = z.angekuendigt, zeilen = (k) => (L(b.gruppen).find((g) => g.k === k) || { zeilen: [] }).zeilen, bis = [...new Set(zeilen("angekuendigt").map((x) => s(x.bis)))];
-  const einspruch = bis.length === 1 && bis[0] ? `${tt("Einspruch bis")} ${bis[0]}.` : tt("Einspruch ist noch möglich."), letzte = (k) => { const x = zeilen(k)[0] || {}; return [s(x.um), tt(s(x.name))].filter(Boolean).join(" · "); }, schritte = (n) => tt(n === 1 ? "Schritt" : "Schritte");
+  const z = b.zahl, an = z.angekuendigt, zeilen = (k) => (L(b.gruppen).find((g) => g.k === k) || { zeilen: [] }).zeilen;
+  const einspruch = einspruchSatz(fristen, jetzt), letzte = (k) => { const x = zeilen(k)[0] || {}; return [s(x.um), tt(s(x.name))].filter(Boolean).join(" · "); }, schritte = (n) => tt(n === 1 ? "Schritt" : "Schritte");
   if (z.allein) return karte("bericht", BERICHT, { zahl: z.allein, wort: schritte(z.allein),
     zeile: an ? `${an} ${tt(an === 1 ? "ist angekündigt" : "sind angekündigt")}, ${einspruch}` : z.fehler ? `${z.fehler} ${tt(z.fehler === 1 ? "ist" : "sind")} ${tt("nicht gelungen.")}` : letzte("allein") });
   if (an) return karte("bericht", "Angekündigt", { zahl: an, wort: schritte(an), zeile: einspruch });

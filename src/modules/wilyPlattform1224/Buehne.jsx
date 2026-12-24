@@ -1,7 +1,8 @@
 // ============================================================
 //  24.12.2026 · DIE PLATTFORM « SMART + WILY » — LA SCÈNE DE NUIT (onglet « Start ») : la ville, les fils d'or, la sphère, le salut.
 //   · « Stand hh:mm Uhr » : l'heure de la dernière lecture réelle ; pas lue → rien (sa place est gardée) ;
-//   · « Zwilling öffnen » et « Planspiel » ouvrent la ville ; sans le droit de simuler, « Planspiel » n'existe pas ;
+//   · « Zwilling öffnen » et « Planspiel » ouvrent la ville ; sans le droit de simuler, « Planspiel » n'existe pas ; droit pas encore lu (null) : sa place
+//     est gardée, muette ;
 //   · au téléphone : deux étiquettes au plus, dans une rangée à elles au-dessus de la sphère (`.wpl-orte`) ; ailleurs, chacune à sa place ;
 //   · les épingles (quatre au plus) : une maison, le nombre de choses qui y attendent la personne ; un clic l'ouvre dans la ville.
 //     La maison où cela presse le plus est en or. Rien de lu : aucune épingle.
@@ -33,7 +34,8 @@ export default function Buehne({ tt, gruss, name = "", stand = null, orte = [], 
         <p className="wpl-buehne-ueber"><span>{tt("Mein digitaler Zwilling")}</span>{stand ? <small>{tt("Stand")} {stand} {tt("Uhr")}</small> : <small data-leer="" aria-hidden="true" />}</p>
         <div className="wpl-buehne-tueren">
           <button type="button" className="wpl-glas" data-anker="wily.stadt" onClick={() => stadtOeffnen()}><Zeichen name="fokus" /><span>{tt("Zwilling öffnen")}</span></button>
-          {darfPlanspiel ? <button type="button" className="wpl-glas" data-anker="wily.planspiel" onClick={() => planspielOeffnen()}><Zeichen name="box" /><span>{tt("Planspiel")}</span></button> : null}
+          {darfPlanspiel ? <button type="button" className="wpl-glas" data-anker="wily.planspiel" onClick={() => planspielOeffnen()}><Zeichen name="box" /><span>{tt("Planspiel")}</span></button>
+            : darfPlanspiel === null ? <span className="wpl-glas" data-leer="" aria-hidden="true"><Zeichen name="box" /><span>{tt("Planspiel")}</span></span> : null}
         </div>
       </div>
       <div className="wpl-buehne-mitte">

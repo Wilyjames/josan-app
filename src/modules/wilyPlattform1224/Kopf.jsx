@@ -7,10 +7,12 @@
 //  Quatre marques sur l'écran de l'hôte, retirées en partant (stil/unten.css) : `data-wpl-auf` (la plateforme est là), `data-wpl-fragt` (Start,
 //  Unterhaltung : le catalogue et le dictionnaire, posés par l'hôte dessous, se montrent), `data-wpl-schmal` (Unterhaltung : une colonne), `data-wpl-eben`
 //  (l'Unterhaltung et les listes : un fond uni).
+//  Sur l'Unterhaltung, la dernière entrée qui s'allonge après un clic reste au-dessus du champ (karteFolgt.js).
 // ============================================================
 import { useKopfDaten } from "./daten/index.js";
 import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import { GESPRAECH, START } from "./reiter.js";
+import { karteFolgt } from "./karteFolgt.js";
 import Leiste from "./Leiste.jsx";
 import Buehne from "./Buehne.jsx";
 import "./schrift/newsreader.css";
@@ -33,7 +35,7 @@ export default function Kopf(ctx) {
       <Leiste reiter={reiter} setReiter={setReiter} tt={tt} zahlen={zahlen} drole={kontext && kontext.drole} marke={reiter === START || reiter === GESPRAECH ? fragt : undefined} />
       {reiter === START ? <Buehne tt={tt} gruss={gruss} name={name} {...buehne} /> : null}
       {SATZ[reiter] ? <h2 className="wpl-satz">{tt(SATZ[reiter])}</h2> : null}
-      {reiter === GESPRAECH ? <span hidden ref={schmal} /> : null}
+      {reiter === GESPRAECH ? <><span hidden ref={schmal} /><span hidden ref={karteFolgt} /></> : null}
       {reiter !== START && reiter !== "smart" ? <span hidden ref={eben} /> : null}
     </header>
   );
