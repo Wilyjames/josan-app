@@ -31,5 +31,5 @@ export function NichtGelesen({ von }) {
 /** D4 (24.12.2026) : ein Profil ohne Lohnsätze. Oben steht der Lohn aus der hinterlegten Summe, die Tabellen darunter rechnen ohne Sätze und zeigen 0,00 €. Das wird gesagt. */
 export const LOHN_AUS_ABLAGE = "Dieses Profil sieht keine Lohnsätze. Die Tabellen zeigen deshalb keinen Lohn je Einsatz. Oben steht der Lohn aus der hinterlegten Summe";
 export function LohnAusAblage({ an = false, lohn = null, anker }) {
-  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? `: ${euro(lohn)}` : ""}. {tt(OHNE_SATZ_UNBEKANNT)}</div> : null;
+  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? <>: <span style={{ whiteSpace: "nowrap" }}>{euro(lohn)}</span></> : null}. {tt(OHNE_SATZ_UNBEKANNT)}</div> : null;
 }
