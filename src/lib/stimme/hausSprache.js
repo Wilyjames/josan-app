@@ -157,6 +157,7 @@ function fragewort(l, e, z) {
   const w = l.slice(); if (z.length && e.length && l[0] === z[0].word && TUT.test(l[0]) && /^(der|er|wer|mehr)$/.test(e[0].word) && z[0].start - e[0].start > 0.05) w.unshift("wer");
   if (/^(der|er|mehr)$/.test(w[0]) && TUT.test(w[1] || "")) w[0] = "wer";
   if (/^(die|der|vier)$/.test(w[0]) && /^(hoch|viele?|lange|oft|weit)$/.test(w[1] || "")) w[0] = "wie";
+  if (/^viele?$/.test(w[0]) && w.length > 3 && !/^grüße$/.test(w[1])) w.unshift("wie");   // « viel kraftstoff wurde … getankt »
   return w;
 }
 /** erst, zweit : [{ word, conf, start, end }] : das freie Hören und das Hören mit der Liste ; kennt(wort) : steht es in der Liste ? name(stücke, ganz) : ist (oder enthält) das ein Name ?

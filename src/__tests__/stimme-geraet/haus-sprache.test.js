@@ -58,6 +58,7 @@ describe("zwei Hörer, ein Satz", () => {
   it("das Fragewort am Anfang", () => {
     expect(zusammen(satz("der ist heute krank"), satz("der ist heute krank"), l).worte[0]).toBe("wer");
     expect(zusammen(satz("die hoch ist das"), satz("die hoch ist das"), l).worte[0]).toBe("wie");
+    expect(zusammen(satz("viel kraftstoff wurde heute getankt"), satz("viel kraftstoff wurde heute getankt"), l).worte.slice(0, 2)).toEqual(["wie", "viel"]);
   });
   it("nichts gehört : nichts erfunden", () => { expect(zusammen([], satz("wer ist krank"), l).worte).toEqual([]); expect(zusammen(satz("ja"), [], l).worte).toEqual(["ja"]); });
   it("das Komma der Nachricht", () => {

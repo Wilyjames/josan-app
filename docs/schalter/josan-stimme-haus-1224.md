@@ -14,7 +14,18 @@
 
 Les noms sont seulement ceux que l'écran de cette personne montre déjà ; un Mitarbeiter n'en a aucun. Rien ne sort de l'appareil. Si la réécoute échoue ou tarde, la première phrase part. Rien ne s'exécute sans le « Ja ». Avec `josan:stimme_zweit_1224`, le gros écouteur du bureau ne sert plus que pour les phrases longues d'un sujet étranger.
 
-MESURE
+Le micro passe par le fil audio du navigateur (`public/stimme/mikro-1.js`) : un écran qui se fige un instant ne perd plus de son. Ce qui est dit pendant la toute première préparation est gardé.
+
+Mesuré le 24.12. DANS L'APP (60 phrases dites au micro de la page, voix de synthèse, 40 propres et 20 avec bruit de chantier). « Bien compris » : Wily donne la même réponse ou la même carte que pour la phrase écrite juste.
+
+| | sans la clé | avec la clé |
+|---|---|---|
+| ordres et questions bien compris | 41 sur 60 (3 des 19 autres perdus par le banc, au tout premier essai) | 56 sur 60 à la lettre ; 58 par le sens (« 5:30 Uhr » pour « halb sechs ») |
+| la question part après la fin de la voix | 1,5 s | 2,1 s |
+
+50 phrases NEUVES, non vues pendant le réglage, voix de synthèse plus difficiles, texte seul, 100 écoutes : 23 → 52. Avec 123 personnes et 36 lieux au lieu de 13 et 6 : 71 textes exacts sur 80, pareil. Texte libre (24 phrases de voix humaines et 10 messages dits deux fois) : mots faux inchangés, noms des messages rendus.
+
+Téléphone ralenti (largeur 390, moteur au QUART d'un cœur, écran figé 0,3 s toutes les 0,9 s) : 10 ordres sur 10, 2,1 à 5,0 s après la fin de la voix. Pas prouvé : une vraie voix, un vrai micro, un vrai téléphone.
 
 Fichiers : `src/lib/stimme/hausSprache.js`, `src/lib/stimme/geraet.js` (`vokabeln`, `saetze`), `src/modules/assistent/stimmeGeraet.js`, `src/modules/assistent/namenDavor.js`.
 
