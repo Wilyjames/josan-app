@@ -1,6 +1,6 @@
 # A5 : 40 phrases du Lohn dites à Josan (24.12., données inventées)
 
-App montée, profils Lohn et Chefin, à 1440. « Avant » : zug15 (c797566a09b). « Après » : c4/josan-lohn-ordres-1224.
+App montée, profils Lohn et Chefin, à 1440. « Avant » : zug15 (c797566a09b). « Après » : c4/josan-lohn-zug23-1224.
 
 | Profil Lohn | Avant | Après |
 |---|---|---|
@@ -62,7 +62,22 @@ En plus : « Wurde der Lohn von … freigegeben? », « Sind alle Löhne im Nove
 | Fordere die fehlenden Ist-Zeiten für Dezember an | à côté : « Dezember » pris pour un nom | les semaines du mois (S2) |
 | Zeig mir den Nachweis von Max Muster für November | à côté | dit s'il est déposé |
 
-Menés jusqu'au « ja » dans l'app montée : Lohn freigeben, Freigabe zurück, Vorschuss genehmigen. Chaque ordre qui se retire a son « zurück » ; un fichier DATEV déjà créé ne se retire pas.
+Menés jusqu’au « ja » dans l’app montée : Lohn freigeben (un, tous), Freigabe zurück, Vorschuss genehmigen, Vorschuss ablehnen. Chaque ordre qui se retire a son « zurück » ; un fichier DATEV déjà créé ne se retire pas.
+
+## Deuxième salve : 24 phrases, dites autrement
+
+| | Avant (premier lot seul) | Après |
+|---|---|---|
+| juste | 12 | 24 |
+| à côté ou pas compris | 12 | 0 |
+
+Réglées : « Was kostet uns der Dezember an Lohn? », « Wie viel Lohn zahlen wir für Musterstadt? », « Wer fehlt noch in der DATEV-Datei? », « Wer hat keine DATEV-Nummer? », « Warum bekommt Max Muster null Euro? », « Hat Max Muster zu wenig Lohn bekommen? », « Wie viel Nachtzuschlag bekommt Max Muster? » (il donne tous les Zuschläge ensemble), « Wann bekommen die Leute ihr Geld? », « Lohn Max freigeben », « Mach den November zu », « Welche Ist-Zeiten muss ich noch prüfen? », et l'ordre « Lehne den Vorschuss … ab ». Et « Kannst du den Lohn von Max Muster freigeben? ».
+
+**Un faux « rien » trouvé et enlevé** : à « Gibt es offene Ist-Zeiten? », Josan disait « nichts offen » alors que 15 manquaient et 10 n'étaient pas décidées. Il lisait une source qui ne porte que les corrections. Il lit maintenant la Zeiterfassung.
+
+Deux ordres neufs : **Vorschuss ablehnen** (avec raison ; la personne la reçoit) et **Lohnabrechnung an alle** (ceux dont l'Abrechnung du mois est déposée).
+
+Lohn par Baustelle : Grundlohn et Zuschläge. Vérifié : le total des Baustellen est celui du Lohn-Monat, sans l'Aufstockung, qui n'appartient à aucune Baustelle.
 
 ## À savoir
 - Montants : seulement pour qui les voit déjà (`darfLohnGeld`). Aucun droit élargi. Rien ne part vers Lexoffice ; la DATEV-Datei reste sur l'appareil et dans la même Ablage que celle du bouton.
