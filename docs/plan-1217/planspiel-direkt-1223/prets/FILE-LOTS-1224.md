@@ -30,6 +30,7 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - 08acdc77901c048095039ccd1890d1c43f7f06b5 | c4/lot-buero-leer-1224 (contient d67aba7cb77, donc après lui ou à sa place) | Bureau : quand le serveur refuse une lecture, Fuhrpark, Unterkunft, Projekte, Finanzen, Lohn, QM, Anträge, Kraftstoff, Material et Bestätigungen disent « nicht gelesen » avec « Erneut laden », au lieu de « 0 » ou « alles in Ordnung » | — | —
 - 168c4e86904076ac9a0714c80b56ac17f3c2f64e | c4/josan-band-zurueck-1224 | « Josan denkt mit … Lage öffnen » est de nouveau visible au bas de chaque page (il avait disparu avec le bloc unique, et son bouton était caché derrière un clic) | — | aucune clé neuve ; `seite:ein_block_1224` allumée ou éteinte, la bande est là
 - 0f450ec64e5c69f508a1ecd21b8437f5a835ad16 | c4/josan-kannst-du-1224 | Josan : « Kannst du (Person) morgen einplanen? », « Könntest du … », « Bitte … » préparent de nouveau l'ordre au lieu de répondre « nicht sicher verstanden » | — | aucune clé neuve (`josan:zwilling_eins_1223`, déjà allumée)
+- **ORDRE DU CHEF** : 5bcff9c0115f56bc2553692819b1183ba4f9fd1e | c4/gfcockpit-sichtbar-1224 | Zahlen-Cockpit : la Kette der Stunde, Festgestellt / Prognose, les Einsätze, les Kennzahlen, la Bilanz et les exceptions sont de nouveau ouverts, à leur place ; au téléphone aussi le Mitarbeiter-Dashboard | — | —
 
 ## En cours de pose
 - 21aa09a3b16 | c4/h98-ma-abend-1224 | Mitarbeiter : clavier ouvert dans le chat, grande écriture, Unfallmeldung refusée | — | —
