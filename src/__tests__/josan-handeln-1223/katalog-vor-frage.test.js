@@ -47,3 +47,9 @@ it("garde : quels ordres du catalogue n'ouvrent encore qu'un écran (chacun nomm
   const kontext = { drole: "master", person: { name: "Eva Test" } }; const nurSchirm = SMART_KATALOG.filter((e) => e.art === "auftrag" && e.ansicht && e.id !== "dok-a3" && e.ansicht !== "ma").map((e) => { const x = befehlFuer(e.satz, kontext); const b = x && x.b; return !b || (!b.buero && !b.gruppe && b.auftrag && b.auftrag.schritte[0].porte === "gehZu") ? e.id : null; }).filter(Boolean);
   expect(nurSchirm).toEqual([]);
 });
+it("« Öffne … » : l'écran par son nom du menu, tout de suite ; un mot de plus n'est plus seulement un écran", () => {
+  const kontext = { drole: "master" }; const wohin = (s) => { const k = katalogOrdre(s), a = k && schirmAuf(katalogSchirm(k), { kontext, kat: k }); return a && a.ziel && a.ziel.view; };
+  for (const [v, n] of Object.entries(SCHIRM_NAME)) if (ansichtenVon("master").includes(v)) expect([n, wohin(`Öffne ${n}`)]).toEqual([n, v]);
+  expect([["Öffne den Lohn-Monat", "lohnmonat"], ["Geh zum Wochenplan", "plan"], ["Mach bitte den Plan auf.", "plan"], ["Bring mich zu den Aufgaben", "todos"], ["Öffne die Fahrzeuge", "fzliste"]].filter(([s, v]) => wohin(s) !== v)).toEqual([]);
+  for (const s of ["Öffne den November wieder", "Mach den Plan fertig", "Öffne den Leistungsnachweis von Hanau", "Geh"]) expect([s, katalogOrdre(s)]).toEqual([s, null]); const k = katalogOrdre("Öffne den Lohn-Monat"); expect(schirmAuf(katalogSchirm(k), { kontext, kat: k }).f.saetze).toHaveLength(1); expect(schirmAuf(katalogSchirm(k), { kontext: { drole: "fuhrpark" }, kat: k }).ziel).toBe(null);
+});
