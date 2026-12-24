@@ -62,6 +62,15 @@ export function istSensibel(key, pfad) {
   return segmente(pfad).some((s) => FELD_SENSIBEL.test(s));
 }
 
+// MA-1 24.12 : ce que le SERVEUR écrit lui-même sur une Anfrage neuve (kraftstoff_anfrage_server_zeit, 20261111422300). La réponse perdue en
+// route, le téléphone ne le connaît pas : ce n'est la valeur de personne. Pris pour un désaccord, l'envoi restait garé pour toujours.
+const SERVER_STEMPEL = /^(demo:)?state:fuelreq$/, STEMPEL_FELD = /^(eingegangenAm|createdAtGeraet)$/;
+const vomServer = (key, u) => u.meins === undefined && u.server !== undefined && SERVER_STEMPEL.test(String(key || "")) && STEMPEL_FELD.test(feldVon(u.pfad));
+
+/** Garée avant cette règle, et seulement pour cela : elle repart, et la réunion rejuge tout. */
+export const nurServerStempel = (g) => !!g && g.ursache === "sensibel" && !g.weitere && Array.isArray(g.felder) && g.felder.length > 0
+  && g.felder.every((f) => f && f.meins === null && f.server !== null && /^anfragen\[[^\]]*\]\./.test(String(f.pfad || "")) && STEMPEL_FELD.test(f.feld));
+
 const KURZ = 160;
 const kurz = (x) => {
   if (x === undefined) return null;
@@ -83,7 +92,7 @@ export function sensibleKonflikte(key, konflikte) {
     if (!k) continue;
     const basis = String(k.pfad || "").startsWith("(ganz") ? "" : String(k.pfad || "");
     for (const u of unterschiede(k.meins, k.server, basis)) {
-      if (!istSensibel(key, u.pfad)) continue;
+      if (!istSensibel(key, u.pfad) || vomServer(key, u)) continue;
       alle.push({ pfad: u.pfad, feld: feldVon(u.pfad), meins: kurz(u.meins), server: kurz(u.server) });
     }
   }

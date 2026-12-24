@@ -56,7 +56,7 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js";
 // K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
 // `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
-import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js"; import { medizinStand, nurBeantwortet } from "../../verwaltung/medizinUrteil.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
+import { personenLage } from "../../abwesenheit/trittAn1224.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js"; import { medizinStand, nurBeantwortet } from "../../verwaltung/medizinUrteil.js";   // AUD-D19-G1-014 : le même bâtisseur que la coque
 import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -180,7 +180,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
   const ub = useUnbestaetigt(week, { waState });
   const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen }); usePlanUngelesen(); const geldGefallen = useQuelleGefallen(GF_GELD_QUELLEN), gfGefallen = geldGefallen || gfPlanFehlt(data && data.weeks, periode, anker); const schnell = gfCockpitSchnellAn(); const jahrSchluessel = [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, ...stTeile(st), fkQ.data, lkQ.data, periode, ankerTag(anker)]; const jahrRechnen = () => jahrPlatz(jahrSchluessel, () => firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) })); const jahrBereit = !!(schnell && data && data.weeks && data.weeks.length) && !(ohneJahr || st.laedt || fkQ.isLoading || lkQ.isLoading || ezQ.isLoading); const jahrDa = useInSchritten(jahrBereit, jahrPlatz, jahrSchluessel, () => firmenErgebnisSchritte({ data, fin, fuelwk, rechnreg, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, periode: "jahr", anker: new Date(), befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), ...(anker ? { periode, anker } : {}) })); const jahrVorab = useMemo(() => { if (!schnell || !(data && data.weeks && data.weeks.length)) return null; if (ohneJahr || st.laedt || fkQ.isLoading || lkQ.isLoading || ezQ.isLoading || !jahrDa) return { warten: true }; try { return { jahr: jahrRechnen() }; } catch (e) { return { fehler: e }; } }, [schnell, data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, st.laedt, fkQ.isLoading, lkQ.isLoading, ezQ.isLoading, ohneJahr, jahrDa]);   /* fix:gf_cockpit_schnell_1220 (LENTEUR ACCUEIL 20.12) : l'année (firmenErgebnis) écrite une fois, calculée AN dans son propre useMemo ; AUS : jahrVorab = null */   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »   // T28 (13.11) : gfGefallen, AUS → false
 
-  const medT = medizinStand(); return useMemo(() => { void medT;   // M2 23.12.2026 : la réponse du serveur médical refait le calcul
+  const medT = medizinStand(), leute = personenLage(); return useMemo(() => { void medT;   // M2 23.12.2026 : la réponse du serveur médical refait le calcul
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
     // 03.09.2026 · K-1677 — le mot qui qualifie la somme voyage avec elle.
     let fuelModus = {};
@@ -358,7 +358,7 @@ import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js"; /
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, medT, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, periode, anker, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, medT, leute, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis, gfGefallen, jahrVorab]);
 }

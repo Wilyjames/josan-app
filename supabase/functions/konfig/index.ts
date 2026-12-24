@@ -9,6 +9,45 @@
 // body : { action:"lesen" } | { action:"setzen", domain:"planung", wert:"tables"|"kv" }
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// ---- f3:grenzen — AUDIT-SERVEUR S2/F3 (24.12.2026). Dieser Block steht wortgleich in jeder Funktion
+//  (Bank : src/__tests__/ma2-edge-1224/edge-grenzen-1224.test.js).
+//  fetchMitFrist : kein Ruf der Funktion an Base, Auth oder Ablage wartet ohne Ende (30 s, Antwort eingeschlossen).
+//  Ein LESEN (GET, HEAD), das am Netz oder an 502/503/504 scheitert, wird EINMAL wiederholt ; ein Schreiben nie :
+//  es kann angekommen sein. koerperLesen : ein zu grosser Koerper wird beim Lesen abgebrochen, nie ganz geladen.
+const FRIST_MS = 30_000, WIEDERHOLEN_NACH_MS = 250;
+async function fetchMitFrist(ziel: any, init: any = {}): Promise<Response> {
+  const art = String(init?.method || ziel?.method || "GET").toUpperCase();
+  const einmal = () => {
+    const uhr = AbortSignal.timeout(FRIST_MS);
+    return fetch(ziel, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, uhr]) : uhr });
+  };
+  if (art !== "GET" && art !== "HEAD") return einmal();
+  let r: Response | null = null;
+  try { r = await einmal(); } catch (e) { if (init?.signal?.aborted) throw e; }
+  if (r && ![502, 503, 504].includes(r.status)) return r;
+  try { await r?.body?.cancel(); } catch { /* leer */ }
+  await new Promise((weiter) => setTimeout(weiter, WIEDERHOLEN_NACH_MS));
+  return einmal();
+}
+async function koerperLesen(req: Request, max: number): Promise<{ zuGross: boolean; wert: any }> {
+  if (Number(req.headers.get("content-length") || 0) > max) return { zuGross: true, wert: undefined };
+  try {
+    const leser = req.body?.getReader();
+    const teile: Uint8Array[] = [];
+    let n = 0;
+    while (leser) {
+      const { done, value } = await leser.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { leser.cancel().catch(() => {}); return { zuGross: true, wert: undefined }; }
+      teile.push(value);
+    }
+    return { zuGross: false, wert: JSON.parse(await new Blob(teile as BlobPart[]).text()) };
+  } catch { return { zuGross: false, wert: undefined }; }
+}
+// ---- /f3:grenzen
+const KOERPER_MAX = 256 * 1024;
+
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
 //  eines angemeldeten Nutzers rufen und die Antwort lesen. Jetzt : Produktion
@@ -69,7 +108,7 @@ const GESPERRT = ["notifications:kv", "verlauf:kv", "tagesbericht:datenschutz", 
   "netz:testmodus_1201", "planung:arbzg_streng", "planung:woche_archivieren", "plan:treffpunkt_nur_uk_kraft", "josan.arbzg_tor",
   "ui:responsive_gesamt", "netz:qe_saisie_1202", "gf:profil_v2", "auth:ma_sitzung_id", "zeit:zf_mineurs",
   "rechte:gesundheit_lesen_katalog_1122", "kvs:lohnsaetze"];
-const FUNKTION_VERSION = "konfig 2026-11-12.1";   // S-EDGE-14, S-EDGE-16, T23
+const FUNKTION_VERSION = "konfig 2026-12-24.1";   // S-EDGE-14, S-EDGE-16, T23
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
@@ -104,7 +143,7 @@ const behandeln = async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "POST erwartet" }, 405);
   try {
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-      { auth: { persistSession: false } });
+      { auth: { persistSession: false }, global: { fetch: fetchMitFrist } });
 
     const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
     if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
@@ -122,7 +161,9 @@ const behandeln = async (req: Request): Promise<Response> => {
     if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
-    const body = await req.json().catch(() => ({}));
+    const gelesen = await koerperLesen(req, KOERPER_MAX);
+    if (gelesen.zuGross) return json({ error: "Anfrage zu groß.", grund: "zu_gross" }, 413);
+    const body = gelesen.wert ?? {};
     const { data: row } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
     const karte: Record<string, string> = (row?.value as Record<string, string>) || {};
 

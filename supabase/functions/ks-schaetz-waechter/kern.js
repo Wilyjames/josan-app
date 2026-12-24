@@ -15,7 +15,7 @@
 //  Pas d'horloge, pas de HMAC ici : étape 6 (pg_cron + HMAC, migration réservée 20261113431430), pas commencée.
 // ============================================================
 export const SCHALTER = "kraftstoff:alarm_server";
-export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-11-13.1 (8 sources ; planung=tables non branché)";
+export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-12-24.1 (8 sources ; planung=tables non branché)";
 
 /** La carte telle que l'app la voit : un objet, sinon {} (illisible = AUS). */
 export function karteNorm(k) {
