@@ -16500,7 +16500,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // elle ne produit aucun fichier — et elle reste collée à l'ouverture de la
     // fonction parce que le banc S34 lit ce bloc à partir de cette ligne.
     if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");
-    const esc=(x)=>'"'+String(x??"").replace(/^(?=[=+@\t\r])/,"'").replace(/"/g,'""')+'"';
+    const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
     // AUDIT 06.08 (JOSAN-P1-018) — la Steuerklasse MANQUAIT ici. Le n°102 exige
     // qu'elle sorte dans l'export DATEV ET dans le CSV mensuel ; la correction
     // n'avait été portée que dans src/modules/lohn/logic.js. Ce menu-ci garde

@@ -1,6 +1,6 @@
 // K7 · S3 (24.12) — un fichier piégé ne s'ouvre pas comme une page ; un nom ne devient pas une formule.
 import { describe, it, expect, vi, afterEach } from "vitest";
-import fs from "node:fs";
+import { csvDeutsch } from "../../lib/export/brand.js";
 import { dateiAusgeben } from "../../lib/dateiAusgabe.js";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -17,10 +17,7 @@ describe("liens et fichiers", () => {
     expect(typ).toBe("application/pdf");
   });
   it("l'export mensuel neutralise une cellule qui commence par = + @", () => {
-    const src = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    const esc = new Function("return " + src.match(/const esc=(\(x\)=>'"'\+String\(x\?\?""\)\.replace\(\/\^\(\?=\[=\+@\\t\\r\]\)\/,"'"\)[^;]*);/)[1])();
-    expect(esc("=HYPERLINK(1)")).toBe("\"'=HYPERLINK(1)\"");
-    expect(esc(-4)).toBe('"-4"');
-    expect(esc("Anna")).toBe('"Anna"');
+    const z = csvDeutsch('Nom;Netto\n"=HYPERLINK(1)";-4.5\n"@x";"Anna"\n');
+    expect(z).toBe('Nom;Netto\r\n"\'=HYPERLINK(1)";-4,5\r\n"\'@x";"Anna"\r\n');
   });
 });

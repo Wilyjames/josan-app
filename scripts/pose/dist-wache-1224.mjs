@@ -49,10 +49,11 @@ export function distPruefen(wurzel, namen = []) {
   return { befunde: aus, gelesen };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const wurzel = process.argv[2] || "dist";
+export function distWacheLancer(wurzel) {
   const namen = process.env.NAMEN_TABELLE ? JSON.parse(fs.readFileSync(process.env.NAMEN_TABELLE, "utf8")).map((e) => e.von) : [];
   const { befunde, gelesen } = distPruefen(wurzel, namen);
   if (befunde.length || !gelesen) { console.error(`✗ Garde du paquet : ${gelesen} fichiers lus\n  ` + (befunde.join("\n  ") || "aucun fichier à lire")); process.exit(1); }
   console.log(`✓ Garde du paquet : ${gelesen} fichiers lus, rien à redire`);
 }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) distWacheLancer(process.argv[2] || "dist");
