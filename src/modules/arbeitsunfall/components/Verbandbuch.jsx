@@ -21,8 +21,7 @@ export default function Verbandbuch({ toast = null }) {
       (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler(klartextBreit((e && e.message) || "Verbandbuch nicht lesbar")); });
     return () => { lebt = false; };
   }, [takt]);
-  const befund = useMemo(() => (bearbeitungAn && !fehler && !verboten ? unfallBefund(liste, berlinTag(new Date())) : null), [liste, fehler, verboten, bearbeitungAn]); useBefundMelden("verbandbuch", befund);   // 24.12. : die Bande oben sagt dasselbe
-  if (verboten) return null;
+  const befund = useMemo(() => (bearbeitungAn && !fehler && !verboten ? unfallBefund(liste, berlinTag(new Date())) : null), [liste, fehler, verboten, bearbeitungAn]); useBefundMelden("verbandbuch", befund); if (verboten) return null;   // 24.12. : die Bande oben sagt dasselbe
   const zeilen = verbandbuchZeilen(liste || []); const lage = bearbeitungAn && !fehler && unfallLageAn() ? unfallLage(liste, berlinTag(new Date())) : null; const hin = ({ id }) => { const e = [...document.querySelectorAll("[data-unfall]")].find((x) => x.getAttribute("data-unfall") === id); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
   return (
     <section className="sec" data-anker="verbandbuch">
