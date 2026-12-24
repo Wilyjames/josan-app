@@ -1,0 +1,53 @@
+# Reprise — CSS-BUERO (compte 4), 24.12.2026
+
+**Mission** : tous les écrans du bureau (768, 1024, 1440, 1906), clair et sombre. Ordre du Chef du 24.12. : remettre dans tous les modules ce qui a été plié, descendu ou enfermé dans une boîte à défiler. L'en-tête, le menu et la barre du bas ne changent pas. Au téléphone, les longues listes gardent leur boîte.
+
+## La branche à reprendre
+**`c4/bureau-tete-c-1224` @ 155e0d809b7bdf49807f0eb1658553630ca9341a**, sur `coord2/buero-c-1224` @ c597a0bc2b8.
+Contient : mes écrans remis (953a83997fc, 27031d035f8), Z2 (219cc10cf6a, 3121e648d96, e0b382da779), Prüfassistent d'A5 (9345b491965), Leitwerk de Z1 (af59a75ea23), Lage de S5 (2b33a491eca), Fahrten (11a2a822e80). Aucune migration, aucune clé.
+`c4/bureau-tete-1224` est l'étape d'avant (sur h129) : remplacée.
+
+## Fini
+- Au bureau, les listes que `listenBox1224.js` enfermait sont entières. « Zurücksetzen » et « Nachfassen » passent avant l'information.
+- K11, feuille plus rapide : `c4/k11-css-mitte-prod-1224` @ 83d08122181, dans FILE-LOTS, 0 différence de style sur 32 états. Pas dans la tête.
+- Le saut de la Lage à 178 000 px : « Fristketten », toutes les Fristen ouvertes depuis h123.
+
+Hauteurs en grand volume inventé, 22.12. → étape du sha ci-dessus :
+
+| | 1440 | 360 |
+|---|---|---|
+| Finanzen | 12 401 → 12 545 | 18 641 → 3 354 |
+| Rentabilität | 4 386 → 4 762 | 12 325 → 6 406 |
+| Lohn-Monat | 2 288 → 2 362 | 4 251 → 3 049 |
+| Lohn (automatisch) | 3 807 → 4 298 | 10 849 → 6 262 |
+| Kosten | 1 971 → 2 004 | 3 635 → 3 379 |
+| WhatsApp | 2 100 → 2 130 | 3 539 → 3 828 |
+| Kosten-Zuordnung | 3 625 → 3 775 | 488 403 → 4 193 |
+| Lage | 39 458 → 31 774 | 66 980 → 32 688 |
+
+Zwilling-Steuerung : mesurée par Z2, pas par moi (7 217 → 8 565 à 360, 3 902 → 5 005 à 1440).
+
+## À moitié fait
+- **155e0d809b7 n'a pas encore passé les essais.** L'étape d'avant (54fcf3e17c8) : 16 692 verts, 5 rouges.
+  - `css-has-eben` et `css-seitenweit` : trois règles trop larges (`kommRahmen.css`, deux dans `lohnAutoZiele.css`), récrites dans 155e0d809b7. À rejouer ; l'égalité des styles n'est pas encore mesurée.
+  - `lernen-1219`, deux essais : un fichier `.tmp` d'un autre banc avait disparu pendant la lecture. Sans doute le hasard de l'ordre ; pas rejoués seuls.
+  - `ma-optionen-1219` : rouge aussi sur la base.
+- « Fahrten je Fahrzeug » fait 35 080 px à 360 avec 150 véhicules : 11a2a822e80 a enlevé la boîte aussi au téléphone, c'est écrit dans ce lot (Z3).
+- Pas faits : 768, 1024 et 1906 après ces changements, les autres profils que chefin sur la tête, le sombre, les lignes « parties » du relevé.
+
+## Prochain pas exact
+1. Sur 155e0d809b7, jouer `src/styles src/__tests__/c2-tempo-1223 src/__tests__/css-seitenweit-1223 src/__tests__/c2-vitesse-1221 src/__tests__/c2-parcours-1222 src/modules/{statistik,audit,lohn,smart,ketten,v2,fuhrpark,dispoteam,kraftstoff}`.
+2. Regarder Team et Lohn (automatisch) à 1440 : les trois règles récrites.
+3. Mettre la ligne dans `prets/FILE-LOTS-1224.md` (elle n'y est pas), à la place de 4fe5c742190 et de 953a83997fc, puis le sha à COORD2, COORD4 et RECETTE.
+
+## Pièges
+- Deux listes gardent leur boîte au bureau. Le Kompass du Zahlen-Cockpit : tranché par COORD4 jusqu'au groupement par Z0. Les Fristketten de la Lage : mon choix, pas tranché ; entière, la liste fait 146 000 px.
+- La Kette du Zahlen-Cockpit reste sur sa ligne : choix de COORD2.
+- `zielEcht.jsx` : version de Z1, tranché par COORD4.
+- Après chaque changement de feuille : `node scripts/c2-vitesse/css-kritisch.mjs --erneuern`. En conflit sur ce fichier `.gen.json` : prendre un côté, puis régénérer.
+- `src/legacy/App.jsx` garde son nombre de lignes ; chaque ligne changée se nomme dans `c2-parcours-1222/_komplemente.js`.
+- `css:info_unten_1223` est éteinte en production par ordre du Chef.
+- Pas d'animation liée au défilement (`animation-timeline`) : elle bloquait un banc Chromium.
+
+## J'attends
+- S5 et Z0 : le Zahlen-Cockpit. COORD2 : la pose.
