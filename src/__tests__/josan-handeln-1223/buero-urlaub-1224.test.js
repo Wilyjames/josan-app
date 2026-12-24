@@ -128,3 +128,22 @@ it("andere Sätze bleiben, wie sie waren ; Schalter aus : nichts", () => {
   for (const s of ["Trag die Urlaubstage von Max Muster ein", "Lösche die Urlaubsliste", "Wer ist krank?", "Ist Max Muster krank?", "Wie lange ist Max Muster krank?", "Melde mich krank", "Beantrage meinen Urlaub vom 04.01. bis 05.01."]) expect(String(w(s)), s).not.toMatch(/^(urlaub_|krank_)/);
   delete KARTE["josan:zwilling_eins_1223"]; expect(bueroBefehl("Genehmige den Urlaub von Max Muster", { welt: WELT, kontext: V })).toBeNull();
 });
+it("in der Verwaltung : « Trag … von heute bis Freitag krank ein » nennt Person und beide Tage, fragt keine andere Abteilung und schreibt nach dem Ja (ABNAHME-2, 24.12.)", async () => {
+  for (const [i, s] of ["Trag Max Muster von heute bis Freitag krank ein", "Melde Max Muster krank von heute bis Freitag", "Melde Max Muster von heute bis Freitag krank"].entries()) {
+    if (i) { await sSet("state:antraege", ANTRAEGE()); }
+    const b = await sag(s); expect(b.blockiert, s).toBe(false); const z = Object.fromEntries(b.entwurf.zeilen);
+    expect(z, s).toMatchObject({ Person: "Max Muster", Zeitraum: "24.12.2026 bis 25.12.2026" }); expect(b.auftrag.schritte.map((x) => x.porte), s).toEqual(["abwesenheitEintragen"]); expect(texte(b), s).not.toMatch(/abteilungFragen|Soll die Verwaltung/);
+    const n = MEM["state:antraege"].length; expect((await ja(b)).ok, s).toBe(true); expect(MEM["state:antraege"], s).toHaveLength(n + 1); expect(MEM["state:antraege"].at(-1), s).toMatchObject({ typ: "krank", maId: "m1", von: "2026-12-24", bis: "2026-12-25" });
+  }
+});
+it("beim ersten Mal nicht gelesen : Josan liest selbst noch einmal ; zweimal nichts sagt es und ändert nichts", async () => {
+  let mal = 0; const o = (l) => ({ ...optionen(V), lesen: { ...optionen(V).lesen, antraege: l } }), sagMit = async (l) => { const s = "Genehmige den Urlaub von Max Muster"; return bueroLesen(bueroBefehl(alsBefehl(s) || s, o(l)), o(l)); };
+  const b = await sagMit(async () => { mal += 1; if (mal === 1) throw new Error("weg"); return ANTRAEGE(); }); expect(mal).toBe(2); expect(b.blockiert).toBe(false);
+  expect(halt(await sagMit(async () => { throw new Error("weg"); }))).toContain("Der Server hat zweimal nicht geantwortet"); expect(antrag("u1").status).toBe("eingereicht");
+});
+it("ein Name ist kein Tag und kein Monat : Morgental, Anna Freitag, Mai", async () => {
+  const { zeitraumLesen, ohneNamen, zeitImSatz } = await import("../../modules/assistent/voll1224/personalHilfe.js"), leute = [{ id: "a", name: "Sverre Morgental" }, { id: "b", name: "Anna Freitag" }, { id: "c", name: "Kim Mai" }], w = { data: { stammdaten: { mitarbeiter: leute } } };
+  expect(zeitraumLesen("Trag Sverre Morgental von heute bis Freitag krank ein", JETZT)).toEqual({ von: "2026-12-24", bis: "2026-12-25" }); expect(zeitraumLesen("Trag Sverre Morgental krank ein", JETZT)).toBeNull();
+  expect(zeitImSatz("Trag Anna Freitag von heute bis Sonntag krank ein", w, JETZT)).toEqual({ von: "2026-12-24", bis: "2026-12-27" }); expect(zeitImSatz("Trag Anna Freitag ab Freitag krank ein", w, JETZT)).toMatchObject({ von: "2026-12-25" });
+  expect(zeitImSatz("Trag Kim Mai Urlaub ein", w, JETZT)).toBeNull(); expect(ohneNamen("Trag Anna Freitag ab Freitag krank ein", [leute[1]])).toBe("Trag ab Freitag krank ein");
+});

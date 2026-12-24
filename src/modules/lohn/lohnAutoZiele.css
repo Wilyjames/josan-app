@@ -38,3 +38,10 @@
 @media screen and (min-width: 621px) and (max-width: 1439px) {
   .lohn-tbl :is(tr.lm-row, thead tr) > :last-child { position: sticky; right: 0; z-index: 1; background: var(--flaeche); box-shadow: -1px 0 0 var(--linie); }
 }
+/* 24.12.2026 : Kopf des Mitarbeiter-Verlaufs. Die Auswahl der Person nahm die ganze Breite, die Knöpfe fielen in eine
+   zweite Zeile und klebten am Rand der Karte. Am Rechner steht alles in einer Zeile. */
+@media (min-width: 900px) {
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt { padding-block: 10px; align-items: center; justify-content: flex-end; }
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt > .jw.inp { flex: 0 1 260px; width: 260px; }
+  .rf-lohn-auto .sec-h > .sec-act.kf-lt-akt > .hint { margin: 0; }
+}
