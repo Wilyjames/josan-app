@@ -10,6 +10,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
   ["if(hausStufeSeau(st)===\"unklar\")unklarFaelle.push({maId:m.id,name:m.name,start:startVon(m.name),addr:b.addr,baustelle:clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`});", ""],   // l.11655
   ["{planenSmartAn()?<UnklarGruppen faelle={unklarFaelle} onAdressen={nurLesen?null:()=>setAdrOffen(true)}/>:null}", ""],   // l.11717
   ["{planenSmartAn()?<IstLuecken einsaetze={E} montag={week.monday} befund={befund} ist={frischGelesen(\"state:ist\")?ist:null} nurLesen={nurLesen} maIdVon={(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}}/>:null}", ""],   // l.11829
+  ["istDaten:{einsaetze:E,montag:week.monday,befund,ist:frischGelesen(\"state:ist\")?ist:null,nurLesen,maIdVon:(n)=>{const m=personDerZelle(data.stammdaten,{gemeldet:n}).ma;return m?m.id:null;}},", ""],   // A1 SMART 24.12 : « Fordere die Ist-Zeiten an », les mêmes données que le bandeau Plan / Ist
 ].map((p) => Object.freeze(p)));
 
 /** Mes commits qui touchent App.jsx, un par un. Un état intermédiaire ne porte pas encore toute la liste : il est nommé ici, et l'état FINAL reste prouvé à l'octet par les bancs qui lisent vorParcours. */
