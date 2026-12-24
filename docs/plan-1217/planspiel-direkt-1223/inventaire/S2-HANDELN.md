@@ -60,3 +60,5 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | Panneaux et fenêtres du Leitwerk courts au téléphone | `c4/s2-tafeln-1223`, `test-58-kurz` |
 | La page unique essayée dans l'app : trois profils, trois largeurs, clair et sombre | `c4/s2-seite-app-1223` @ 587e22c7b08, `seite-ganz-live.mjs`, `test-58-kurz`, `test-48-vier-funde` |
 | La page unique sur l'app avec la production, sous le nom « Digitaler Zwilling » | `c4/seite-eins-1224` @ 76f942813e7, `test-52-name` |
+| Après un « Ja » sans réponse du serveur : jamais « durchgeführt », jamais deux fois | `c4/h98-josan-ja-1224` @ e4e2aac4610, `20261223308000`, `nach-dem-ja.test.js`, `ruf-pglite.test.js`, `hand/stumm-1224`, `vernetzung/stumm-1224`, `ja-panne.mjs` |
+| « Neuer Auftrag » rangé par son jour d'arrivée | `c4/h98-neuer-auftrag-1224` @ c747f50c46d, `lage.test.js` |

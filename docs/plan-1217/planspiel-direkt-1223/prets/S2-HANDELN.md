@@ -1,3 +1,37 @@
+# S2-HANDELN, lot 24 : après le « Ja », jamais « erledigt » avant le serveur (24.12.2026)
+
+**À prendre : `c4/h98-josan-ja-1224` @ `e4e2aac46103fa2376cce468d296906d2f690658`** (base c4/h98-suite-1224 @ abad7f0c93c). Une migration avec son retour : `20261223308000_josan_ruf_1223`, essayée sur PGlite, pas posée. Sans elle, l'app marche avec les fonctions d'avant. Aucune clé neuve, aucune allumée, aucun droit changé.
+
+**Ce qui mentait**
+- Une Aufgabe tombée en 503 se disait « durchgeführt » : elle attendait seulement dans le téléphone.
+- Une réponse perdue se disait « nicht durchgeführt », « nicht gesendet », « nichts gespeichert », alors que c'était peut-être fait. Redire la phrase posait un deuxième Dauerauftrag ou une deuxième Erinnerung.
+- La prise de l'ordre (« un seul appareil ») pouvait se perdre : l'ordre ne partait plus jamais, et Josan disait « schon beantwortet, vielleicht auf einem anderen Gerät ».
+- « Diesen Weg nehmen » prenait un 502, 503 ou 504 pour un refus, et disait « Rückgängig ging nicht » sans le savoir.
+- Un ordre du Zwilling fait, dont le résultat n'arrivait pas au serveur, se disait « Nicht ausgeführt. Bitte noch einmal versuchen. »
+
+**Ce que l'écran dit maintenant**
+
+| Ce qui s'est passé | Ce que la personne lit |
+|---|---|
+| Le serveur a dit oui | durchgeführt |
+| Le serveur a dit non | nicht durchgeführt, avec la raison |
+| Le serveur n'a pas répondu | nicht bestätigt : vielleicht gespeichert, bitte prüfen |
+| L'écriture attend sur l'appareil | wartet auf Netz : geht von selbst raus |
+| Quelque chose a changé pendant la question | rien ne part, la carte neuve attend un nouveau Ja |
+
+- Daueraufträge, Erinnerungen, relais et demandes portent un numéro que le serveur reconnaît : sans réponse, l'app redemande une fois avec le même numéro. Le serveur n'en garde qu'un.
+- Un ordre du Zwilling sans réponse va dans la liste « unklar » de Mein Zwilling, qui existait déjà.
+
+**Joué** : panne, réponse perdue, deux appareils ou deux personnes, fait changé. Dans l'app montée (`scripts/josan-handeln-1223/ja-panne.mjs`), 40 contrôles à 360 et 40 à 1440, tous verts. « Diesen Weg nehmen » : chaque geste du banc, trois sortes de panne. Bancs serveur de Josan : 22 fichiers, 358 épreuves vertes. 1 156 fichiers voisins : 24 rouges, dont 7 de ce lot, réparés et rejoués ; les 17 autres sont rouges aussi sur la base, avec les mêmes noms. Registre des liens refait.
+
+**Pas fait** : « Diesen Weg nehmen » et les ordres du Zwilling sont prouvés par les bancs, pas dans l'app montée. La paie n'est pas touchée (A5). Vrai téléphone pas essayé.
+
+**Aussi livré**
+- `c4/h98-neuer-auftrag-1224` @ `c747f50c46d` : un « Neuer Auftrag » se range par son jour d'arrivée (« neu seit heute »), plus jamais sous « Später ».
+- `c4/seite-eins-1224` @ `ba963bcfc7c` : la page unique rebâtie avec les deux corrections de LOTS-VILLE (source c4/seite-1223 @ c5c1ebc40b7). Essai dans l'app montée : 166 sur 166.
+
+---
+
 # S2-HANDELN, lot 23 : LA page unique, sur l'app avec la production (24.12.2026)
 
 **À prendre : `c4/seite-eins-1224` @ `76f942813e795000ae10399451aea58fe4547254`** (remplace 587e22c7b08 du lot 22). C'est c4/h98-essai-1224 @ b57a84fab94 (production ffbd151726d comprise) + 021448cf4da (le Fuhrpark toujours nommé) + la page bâtie avec ce moteur. Source : `c4/s2-seite-eins-1223` @ `3dda4480cecdb252cd5d6e938b2b969783fbb588` (c4/seite-1223 @ 886997220fb + ce lot). Aucune migration de ce lot, aucune clé allumée.
