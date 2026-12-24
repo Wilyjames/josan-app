@@ -1,0 +1,13 @@
+const fs = await import("node:fs"), W = "/home/user/ln/supabase/", N = "20261224004000_ln_kw_fehlt_abgelehnter_tag_1224";
+const hin = fs.readFileSync(W + `migrations/${N}.sql`, "utf8"), her = fs.readFileSync(W + `rollback/${N}_inverse.sql`, "utf8");
+const m = plus(MONTAG, -7), T = tag(m), bi = 4, d = (n) => plus(m, n);
+await db0.query("delete from public.app_state where key='state:ln'");
+const fn = async () => (await db0.query("select prosrc s, proacl::text a, prosecdef x, proconfig::text c from pg_proc where proname='n3_ln_kw_fehlt_alle_kaesten'")).rows[0];
+const lauf = async (ln) => { const r = await db0.query("select f.bi, f.baustelle, f.tage from public.n3_ln_kw_fehlt_alle_kaesten($1::date, '[]'::jsonb, '[]'::jsonb, $2::jsonb) f where f.bi = $3", [m, JSON.stringify(Object.fromEntries(Object.entries(ln).map(([k, v]) => [`${T}|${bi}|${k}`, v]))), bi]); return r.rows[0] ? r.rows[0].tage : 0; };
+const nein = { st: "abgelehnt", ts: d(1) + "T08:00:00.000Z", pruefTs: d(1) + "T09:00:00.000Z" }, box = { st: "geprueft", bestaetigt: true, tage: [0, 2], abgelehnteTage: [1] }, z = { von: d(0), bis: d(2) }, neu = d(3) + "T08:00:00.000Z", alt = d(0) + "T08:00:00.000Z";
+const FAELLE = [["kein LN", {}, 3, 3], ["Karte ohne Notiz", { box: { st: "geprueft" }, 1: nein }, 0, 0], ["Karte, ein Tag abgelehnt", { box, 1: nein }, 0, 1], ["neuer LN des Tages", { box, 1: { st: "hochgeladen", ts: neu } }, 0, 0],
+  ["neuer LN deckt den Zeitraum", { box, 1: nein, 2: { st: "hochgeladen", ts: neu, zeitraum: z } }, 0, 0], ["älterer LN deckt ihn", { box, 1: nein, 2: { st: "hochgeladen", ts: alt, zeitraum: z } }, 0, 1], ["Tag ohne eigene Zeile", { box }, 0, 1], ["Karte abgelehnt", { box: { ...box, st: "abgelehnt" } }, 3, 3]];
+const v0 = await fn(); const alle = async (i, n) => { for (const [w, l, a, b] of FAELLE) { const r = await lauf(l); console.log(r === [a, b][i] ? "ok " : "ROT", n, "·", w, r); } };
+await alle(0, "vorher"); await db0.exec(hin); await alle(1, "nachher"); const v1 = await fn();
+await db0.exec(hin); console.log("zweimal hin gleich", JSON.stringify(await fn()) === JSON.stringify(v1)); await db0.exec(her); console.log("zurück = vorher", JSON.stringify(await fn()) === JSON.stringify(v0)); await db0.exec(her); await db0.exec(hin); console.log("wieder hin", JSON.stringify(await fn()) === JSON.stringify(v1), "Rechte gleich", v0.a === v1.a && v0.x === v1.x && v0.c === v1.c);
+await bank.zu(); process.exit(0);
