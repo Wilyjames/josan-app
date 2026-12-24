@@ -12,6 +12,8 @@ export async function kv(k, leer) { const { schluesselLesen } = await import("..
 
 export const QUELLEN = {
   async verwaltung() { const { verwaltungRepository } = await import("../../../verwaltung/repository.js"); const d = O(await verwaltungRepository.uebersicht()); return d && Array.isArray(d.maDokumente) && Array.isArray(d.dokumentTypen) ? d : null; },
+  /** Le Verzeichnis que « Büro-Personal » lit déjà (Stammdaten) ; seulement nom, compte et profil. */
+  async bueroProfile() { return O(await kv("state:dispoprofiles", {})); },
   async antraege() { return L(await kv("state:antraege", [])); },
   async buero() { return L(await kv("state:buero", [])); },
   async sonstige() { const { sonstigeAntraegeRepository } = await import("../../../antraege/repository.js"); const s = await sonstigeAntraegeRepository.uebersicht(); return s ? L(s.antraege) : null; },

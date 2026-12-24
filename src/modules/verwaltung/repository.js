@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js"; import { akteNoetig } from "./akteNoetig.js";   /* H7 (42, PERF) · 04-13 : la Personalakte seulement si le compte peut la lire — fiche docs/schalter/perf-akte-nur-mit-recht.md, AUS par défaut */   // H3 (06.11.2026) : migrations du montage, lecture sûre
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js"; import { akteNoetig } from "./akteNoetig.js";   /* H7 (42, PERF) · 04-13 : la Personalakte seulement si le compte peut la lire — fiche docs/schalter/perf-akte-nur-mit-recht.md, AUS par défaut */   // H3 (06.11.2026) : migrations du montage, lecture sûre
 import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; import { ablaufSperrtFrage, ERNEUERN_MA, NICHT_PLANBAR, NUR_ERINNERUNG } from "./ablaufSperrt1223.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js"; import { kontoFolgtPerson, einheitBeiErsterBuchung } from "./urlaubEinheit.js"; import { urlaubRegelTageAn } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : le decompte d un compte suit SON unite, pas la cle seule — cle allumee sans conversion = ce compte reste lun-ven, et le cas « ne rien faire », defavorable a la personne, devient impossible par construction (M5, gsb5 point 4). Import pose sur une ligne EXISTANTE : ce fichier est cite par numero de ligne (4122) */
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
@@ -308,7 +308,7 @@ async function monatsWache(datum) {
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { zu = false; }
-  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — erst den Monat wieder öffnen`);
+  if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — erst den Monat wieder öffnen`);
 }
 
 /** Une catégorie que le catalogue ne connaît pas ne condamne pas sa fiche :
@@ -1171,7 +1171,7 @@ const kv = {
     try {
       const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
       if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
-        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
       } await austrittZweig(kaskade, "fuhrpark", fahrzeuge);
     } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fuhrpark", err); }
@@ -2412,7 +2412,7 @@ const kv = {
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }
       catch { zu = false; } // magasin illisible : on ne transforme pas ça en refus
-      if (zu) throw new Error("Monat ist abgeschlossen — erst den Monat wieder öffnen");
+      if (zu) throw zuFehler("Monat ist abgeschlossen — erst den Monat wieder öffnen");
     }
     const neu = { ...alt, status: "offen", grund: null,
       entschiedenVon: null, entschiedenAm: null,
@@ -2659,7 +2659,7 @@ const kv = {
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
-      if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
+      if (!schonDa.has(id)) {                  // diese Stufe hat noch nicht gesprochen
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",

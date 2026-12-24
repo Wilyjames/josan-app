@@ -58,7 +58,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   });
   it("oben steht dieselbe Zahl wie in der Lage; « Alle zeigen » kommt erst nach achtzig Karten und nennt ihre Zahl", () => {
     const l = { ...LISTE, karten: [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }], eintraege: [...LISTE.vorn, ...LISTE.vorn, ...LISTE.vorn], laedt: [] }, h = bild({ liste: l });
-    expect(h).toContain(`<b>${l.zeilen.length}</b> Zeilen · <b>${l.faelleOffen}</b> Fälle`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain("Alle zeigen");
+    expect(h).toContain(`<b>${l.zeilen.length}</b> Zeilen · <b>${l.faelleOffen}</b> Fälle`); expect(h).toContain('data-eintrag="mehr"'); expect(h).not.toContain('data-geste="zn-alle"');   // « Alle zeigen » d'un sujet déplie ses cas : un autre bouton
     const viele = Array.from({ length: 95 }, (_, i) => ({ ...LISTE.vorn[0], id: `k${i}` })), v = bild({ liste: { ...LISTE, karten: viele, eintraege: viele, vorn: viele.slice(0, 5), andere: [], laedt: [] } });
     expect(zahl(v, /data-eintrag="k/g)).toBe(80); expect(v).toContain("Alle zeigen (95)");
   });
@@ -115,9 +115,9 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(mal(false, "chefin")).toBe(gestern); expect(mal(true, "mitarbeiter")).toBe(gestern); expect(mal(true, null)).toBe(gestern);
     expect(mal(false, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
   });
-  it("in der Lage: die kleine Karte, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
+  it("in der Lage: der Block von früher (Signale, Vertretung), darunter die kleine Karte auf einer geschlossenen Zeile, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
     const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
-    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(Alt).not.toHaveBeenCalled();
+    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(h.indexOf("<i>alt</i>")).toBeGreaterThan(-1); expect(h.indexOf("<i>alt</i>")).toBeLessThan(h.indexOf("mein-zwilling-karte")); expect(h).toMatch(/<details[^>]*lage\.zwilling-karte/); expect(h).not.toMatch(/<details[^>]* open/); expect(Alt.mock.calls[0][0]).toMatchObject({ eingebettet: true });
     const g = (status, anzahl, meins = true) => ({ status, anzahl, meins }), k = (p) => renderToStaticMarkup(<MeinZwillingKarte getan={GETAN} vorschlaege={{ mindestens: false, gruppen: [g("wartet_ja", 1), g("vorschlag", 30), g("vorschlag", 9, false)] }} {...p} />);
     expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge sind noch offen"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
   });
@@ -128,6 +128,13 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
   it("Stil: keine px außer 1px, keine Farbe im Klartext", () => {
     const css = fs.readFileSync(new URL("../mein.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+  it("ordre que ce profil ne décide pas : la phrase du serveur à la place des boutons ; clé éteinte : comme hier", () => {
+    const E = "Das entscheidet: Fuhrpark, Einsatzleitung, Geschäftsführung.", g = (p) => bild({ vorschlaege: { mindestens: false, gruppen: [{ id: "g", geste: "g", thema: "Thema", status: "vorschlag", sammel: "nein", meins: true, anzahl: 2, ids: ["1", "2"], bis: null, auftraege: null, ...p }] } });
+    expect(g({ darf: false, meins: false, entscheidet: E })).toContain(E); expect(g({ darf: false, meins: false, entscheidet: E })).not.toContain("Alle verwerfen"); expect(g({ darf: false, meins: false, entscheidet: E })).toContain("Ansehen");
+    expect(g({ darf: true })).toBe(g({})); expect(g({})).toContain("Alle verwerfen"); expect(g({ darf: "teils" })).toContain("Alle verwerfen");
+    const u = (a) => bild({ onKlaeren: nichts, unklar: unklareVon({ anzahl: 1, zeilen: [{ id: "u", geste: "x", status: "fehler", entwurf: {}, ...a }] }) });
+    expect(u({ darf_entscheiden: false, entscheidet: E })).toContain(E); expect(u({ darf_entscheiden: false, entscheidet: E })).not.toContain("Noch einmal ausführen"); expect(u({ darf_entscheiden: true, entscheidet: E })).toBe(u({}));
   });
   it("ordre du Chef, 19:40 : la liste d'abord, une ligne par chose ; tout le reste fermé dessous, avec son nombre ; « nicht gelesen » se voit sans ouvrir", () => {
     const h = bild({ liste: { ...LISTE, nichtGelesen: ["Fuhrpark"], laedt: [] }, unklar: null, getan: null, weiteres: () => null }), vor = h.slice(0, h.indexOf("zn-fach"));

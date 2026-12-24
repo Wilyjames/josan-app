@@ -26,6 +26,12 @@ describe("S1-FRAGEN · Unterkunft", () => {
     const e = frag("Was kostet Gleis Beispiel mit Unterkunft gegen Fahrt?");
     expect(e.antwort.kopf).toBe("Gleis Beispiel: Tägliche Fahrt 540,00 €, mit Unterkunft 358,00 €."); expect(e.antwort.grenze).toContain("nicht mitgezählt: Max Muster");
   });
+  it("unt-f7: das nächste Ende aus dem Vertrag, das Fehlende genannt ; Verträge nicht gelesen : kein Datum", () => {
+    const e = frag("Welche Unterkunft endet bald?"); expect(e.frageStand.id).toBe("unt-f7"); expect(e.antwort.kopf).toBe("Als Nächstes endet Haus Muster, am 22.12.2026.");
+    expect(text(e)).toContain("Haus Muster (Bahnhof Muster): bis 22.12.2026, noch 6 Tage"); expect(e.antwort.grenze).toBe("Bei 1 Unterkunft ist kein Enddatum eingetragen."); expect(text(e)).not.toContain("Haus Alt");
+    const w = welt(), f = w.fragen.unterkunft, leer = { ...w, fragen: { unterkunft: { ...f, wert: { ...f.wert, vertraege: null } } } };
+    expect(text(frag("Welche Unterkunft endet bald?", leer))).toContain("nicht gelesen");
+  });
   it("unt-f5 und unt-f6: vorbereitete Entscheidung, letzter Aufenthalt", () => {
     const e = frag("Welche Entscheidungen hat die Prüfung vorbereitet?"); expect(e.antwort.kopf).toBe("Die Prüfung hat 1 Entscheidung vorbereitet."); expect(text(e)).toContain("16.12.2026 bis 18.12.2026"); expect(text(e)).not.toContain("Anna");
     expect(text(frag("Was war beim letzten Aufenthalt zu beachten?"))).toContain("Schlüssel bis 18 Uhr abholen");

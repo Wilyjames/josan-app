@@ -35,7 +35,7 @@ const objektNamen = (e) => { const l = (Array.isArray(e.objekte) ? e.objekte : [
 /** Les cas de cet écran, l'un sous l'autre, chacun avec ses gestes : la bande et EinBlock.jsx dessinent les mêmes lignes. */
 export function BandFaelle({ s, faelle, view, drole, welt, go, reste = null, faden = null, gesten = null, mitObjekt = false }) {
   const [alle, setAlle] = useState(false), lohn = s.schutz === "lohn", sicht = alle ? faelle : faelle.slice(0, MAX);
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   return (
     <>
       <ZpListe label={tt("Was hier ansteht · nach Wirkung")}>

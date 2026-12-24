@@ -12,6 +12,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
 import path from "node:path";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = process.cwd();
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
@@ -29,9 +30,11 @@ beforeAll(async () => {
 import K from ${JSON.stringify(path.join(WURZEL, "src/modules/verwaltung/components/KundenStammdaten.jsx"))};
 window.__start = (stamm) => createRoot(document.getElementById("w")).render(createElement(K, { stammdaten: stamm, setStammdaten: () => {}, darfSchreiben: true, toast: () => {} }));`);
     const { rolldown } = await import("rolldown");
-    writeFileSync(path.join(dir, "b.js"), (await (await rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
-      define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") },
-      moduleTypes: { ".js": "jsx", ".css": "empty" }, plugins: [{ name: "ohne-worker", resolveId: (q) => (/\?worker/.test(q) ? { id: "\0ohne-worker" } : null), load: (id) => (id === "\0ohne-worker" ? "export default null" : null) }] })).generate({ format: "esm", codeSplitting: false })).output[0].code);   // un seul morceau, en module : le bundle contient un `await` de premier niveau (24.12)
+    writeFileSync(path.join(dir, "b.js"), await einSkript((zusatz) => rolldown({ input: eintrag, cwd: WURZEL, platform: "browser", logLevel: "silent",
+      transform: { define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production") } },
+      moduleTypes: { ".js": "jsx" }, plugins: [{ name: "vite-reste-leer",   // 23.12 : ce que seul Vite sait charger (feuilles .css, « ?worker » de pdf.js) rend un module vide, comme dans _chromium.js
+        resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null),
+        load: (id) => (/\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null) }, ...zusatz] })));   // LOT 3d : un seul morceau (mod-gemeinsam-1111/_chromium.js einSkript)
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

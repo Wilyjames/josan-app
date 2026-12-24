@@ -300,7 +300,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .cfh-titel>b{white-space:normal;overflow:visible;overflow-wrap:break-word}
 .maapp.maapp .chat-fil-head>.linkbtn{flex:none;overflow:visible}
 .maapp.maapp .chat-team-pill>.csk-ini{font-size:var(--mx-fs-xs) !important}   /* la taille est en ligne dans le JSX (9) */
-.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel)}
+.maapp.maapp .contact-actions>.ca-btn{min-height:var(--mx-ziel);min-width:var(--mx-ziel)}
 /* au bureau, le bouton d'envoi était un trait de 14 de large */
 .maapp.maapp .chat-send-row>.sendbtn{flex:none;min-width:calc(var(--mx-ziel) * 1.25);justify-content:center}
 @media (min-width:641px){.maapp.maapp .chat-send-row>.sendbtn:not(:disabled){background:var(--mx-gold);color:var(--mx-nacht)}}
@@ -346,7 +346,6 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp .mx-rows>.mx-row[data-k="kontakte"]>.mx-avs{order:1;flex:1 0 100%;padding-inline-start:3rem}
 }
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
-/* une carte de Schicht : la Baustelle entière */
 @media (max-width: 40rem) {
   html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
 }
@@ -378,3 +377,5 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp .mx-hero .mx-meta .mx-hm.mx-hm { padding-block: calc((var(--mx-ziel) - 1.45em) / 2); text-align: start; }
 /* 23.12 : après le retrait, la liste gardait « Eingereicht » (« noch nicht bestätigt », « AU nachreichen ») à côté de « zurückgezogen » jusqu'à la prochaine lecture ; un seul état se lit */
 .antr-item:has([data-anker="ma-antrag-zurueckgezogen"]) :is([data-anker="ma-antrag-status"],[data-anker="ma-antrag-info"],[data-testid="ma-au-nachreichen"]),.mx-rows:has([data-anker="ma-antrag-zurueckgezogen"]) .mx-steps2{display:none}
+/* MA-TELEFON 24.12 : chat Disposition, clavier ouvert — sa hauteur minimale poussait la ligne où l'on écrit sous la barre du bas */
+@media (max-width:1023px) and (max-height:31rem){.maapp.maapp .mx-team-dispo:has(>.mx-comp){flex:1 1 0;min-height:0}}

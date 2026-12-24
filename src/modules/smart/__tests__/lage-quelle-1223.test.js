@@ -23,4 +23,13 @@ describe("lageQuelle", () => {
   it("le moteur ne vient pas : la liste de l'app reste, et dit ce qui manque", async () => {
     const b = bank({ kaputt: true }), weg = b.q.abonnieren(() => {}); await warten(); expect(b.q.stand().eintraege.map((e) => e.id)).toEqual(["a"]); expect(b.q.stand().nichtGelesen).toEqual(["Fälle"]); expect(b.rufe.at(-1).BERECHNET.rechnet).toBe(false); weg();
   });
+  it("K11 : trois annonces à la suite pendant l'ouverture, un seul calcul de plus ; rien ne part après l'arrêt", async () => {
+    let auf = null; const p = { wer: "k|lnb2", laden: async () => ({ teile: [] }), ruhe: () => () => {}, lauf: () => ({ start: async () => {}, geaendert() {}, halt() {} }) }, liste = vi.fn(() => L(["a"]));
+    const fenster = globalThis.window; globalThis.window = { addEventListener: (n, f) => { auf = f; }, removeEventListener() {} };
+    try {
+      const q = lageQuelle("lnb", { porten: async () => p, speicher: () => null, takt: 1e6, liste, sammeln: 20 }); q.stand(); const weg = q.abonnieren(() => {}); await warten();
+      const vor = liste.mock.calls.length; auf(); auf(); auf(); expect(liste.mock.calls.length).toBe(vor); await new Promise((r) => setTimeout(r, 40)); expect(liste.mock.calls.length).toBe(vor + 1);
+      auf(); weg(); const zu = liste.mock.calls.length; await new Promise((r) => setTimeout(r, 40)); expect(liste.mock.calls.length).toBe(zu);
+    } finally { globalThis.window = fenster; }
+  });
 });

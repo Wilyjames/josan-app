@@ -10,6 +10,7 @@
 //   ④ AN : les lignes .zuordnung gardent la Probe de lesbar quand lesbar est AN ;
 //   ⑤ source : steuerung.js garde son nombre de lignes, fragments retirés = la ligne d'avant à l'octet ; rien d'inventé ; fiche.
 // ============================================================
+import { ohneRechteSteuerung } from "../../../../../__tests__/planspiel-rechte-1223/_komplemente.js";   // RECHTE-1223 : liste fermée
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -97,7 +98,7 @@ describe("fix:planspiel_netzverlauf_ehrlich_1219", () => {
 
   it("⑤ source : steuerung.js complétée (lignes gardées, octet d'avant sans les fragments), rien d'inventé, fiche", () => {
     const datei = "src/modules/planspiel1215/host/einstellen/steuerung.js";
-    const jetzt = ohneGrund1224(fs.readFileSync(path.join(WURZEL, datei), "utf8"));
+    const jetzt = ohneGrund1224(ohneRechteSteuerung(fs.readFileSync(path.join(WURZEL, datei), "utf8")));
     const vorher = execFileSync("git", ["show", `${BASIS}:${datei}`], { cwd: WURZEL, encoding: "utf8" });
     expect(jetzt.split("\n").length).toBe(vorher.split("\n").length);
     const FR = [' import { ehrlichProbe } from "./netzEhrlich1219.js";', ' const eh = ehrlichProbe(zeile, quellenFuer(porten, "netz"), wert); if (eh) return eh;',

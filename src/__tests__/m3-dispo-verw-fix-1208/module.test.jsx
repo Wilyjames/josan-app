@@ -5,6 +5,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+vi.setConfig({ testTimeout: 60000 });   // 23.12 : le premier import des écrans dure 15 à 25 s seul (mesuré) ; à côté de la suite, 20 s ne suffisaient plus. Le délai, pas la mesure
 
 const quelle = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const ruhe = () => new Promise((r) => setTimeout(r, 20));

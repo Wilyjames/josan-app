@@ -16,7 +16,7 @@
 //  PAIE : aucun taux, aucun montant, aucune Zeiterfassung ne passe ici.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { LnSec } from "./LnSec.jsx";
 import { mgmtBilanz } from "../management.js";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
@@ -79,9 +79,10 @@ function FehlZeile({ tage, karte, titel, stand }) {
 export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
   anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
-  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
+  klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null, projekte = null,
   andereWochen = null, planUnvolln = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
+  const lnGefallen = !!useLeseFehler("state:ln");   // 23.12. : « Nichts zu prüfen » nur, wenn die LN gelesen sind
   const f = file || LEER;
   // les fichiers déjà dans la file (cartes, envois de MA, retours signés) : l'Eingang du Postfach ne les remontre pas
   // revue M3 (03.12) ④ : l'objet `file` est recalculé à chaque rendu de la vue ; l'ensemble, lui, ne change que si son CONTENU
@@ -115,9 +116,9 @@ export default function LnStrukturSicht({
             <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
             {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={entscheidungFehlt(e) ? tt("Entscheidung fehlt") : null} />)}
           </div>))}
-        {f.anzahl === 0 && (vollstaendig
+        {f.anzahl === 0 && (vollstaendig && !lnGefallen
           ? <div className="okrow" data-anker="ln.struktur.nichts">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>
-          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
+          : <div className="fns" role="status" data-anker="ln.struktur.postfach-unbekannt">{lnGefallen ? tt(LUECKE_TEXT) : postfachFehler ? `${tt("Postfach nicht lesbar")}: ${postfachFehler}` : tt("Postfach wird gelesen …")}</div>)}
         {f.andereWochen > 0 &&
           <div className="fns" data-anker="ln.struktur.andere-wochen">+{f.andereWochen} {tt(f.andereWochen === 1 ? "Einreichung von Mitarbeitern in einer anderen Woche" : "Einreichungen von Mitarbeitern in anderen Wochen")}
             {typeof onSeg === "function" && <> <button type="button" className="linkbtn" onClick={() => onSeg("ar")}>→ {tt("Ausgabe · Rückgabe")}</button></>}</div>}
@@ -137,6 +138,15 @@ export default function LnStrukturSicht({
             zusatz={`${tt(e.lnStatus === "akzeptiert" ? "angenommen" : "abgelehnt")}${erledigtWerWann(e.rec) ? ` · ${erledigtWerWann(e.rec)}` : ""}${e.lnStatus === "abgelehnt" ? ` · → ${tt("neuer LN unter Fehlend")}` : ""}`} />)}
         </ErledigtHuelle>}
     </>);
+  }
+
+  // 24.12.2026 (ordre du Chef) : l'endroit réservé aux LN préparés des projets Büro, à un clic ; avant, sous Archiv › Postfach › Projekte (qui reste)
+  if (seg === "projekte") {
+    return (
+      <LnSec n="📥" t="Vorbereitete Leistungsnachweise der Projekte" anker="ln.struktur.projekte"
+        sub="Je Büro-Projekt: zuerst die vorbereiteten Leistungsnachweise, darunter, zugeklappt, alle anderen nach Kalenderwoche.">
+        {typeof projekte === "function" ? projekte() : null}
+      </LnSec>);
   }
 
   if (seg === "fehlend") {

@@ -53,7 +53,7 @@ export default function BestaetigungRisikoPanel({ bild, week }) {
   const sicht = alle ? liste : liste.slice(0, MAX);
   const personen = wahl === "hoch" || wahl === "mittel" ? bild.sortiert.filter((z) => bild.risikoVon(z).stufe === wahl) : [];
   const zahl = (k, menge, ton, wort) => (
-    <li className="zvh-zahl" data-ton={menge ? ton : "ok"}><button type="button" className="zvh-k" data-anker={`zwilling.vor-montag-${k}`} aria-pressed={wahl === k} disabled={!menge} title={!menge ? tt("Hier ist nichts zu zeigen.") : undefined} onClick={() => setWahl(wahl === k ? "" : k)}><b>{menge}</b></button><span>{tt(wort)}</span></li>);
+    <li className="zvh-zahl" data-ton={menge ? ton : "ok"}><button type="button" className="zvh-k" data-anker={`zwilling.vor-montag-${k}`} aria-label={`${menge} ${tt(wort)}`} aria-pressed={wahl === k} disabled={!menge} title={!menge ? tt("Hier ist nichts zu zeigen.") : undefined} onClick={() => setWahl(wahl === k ? "" : k)}><b>{menge}</b></button><span>{tt(wort)}</span></li>);
   const titel = n ? `${n} ${tt(n === 1 ? "Schicht hält voraussichtlich nicht" : "Schichten halten voraussichtlich nicht")}` : tt("Keine Schicht mit erkennbarem Risiko");
   const wie = `${tt("Gereiht nach Absage, abgelaufener Frist, Beginn in weniger als 3 Tagen und der Antwortgewohnheit der letzten 8 Wochen.")}${bild.vorbei ? ` ${bild.vorbei} ${tt(bild.vorbei === 1 ? "Schicht ist schon vorbei oder läuft und zählt hier nicht." : "Schichten sind schon vorbei oder laufen und zählen hier nicht.")}` : ""}`;
   const tafel = (imBlock) => (

@@ -116,6 +116,8 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
       expect((await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s.replace(/\n[^\n]*-- Z5 1223 : Stopp(?=\n)/, ""), n).toBe(koerper(src, n));   // Z5 1223 (23.12) : une ligne ajoutée, le Stopp (20261223206000), rien d'autre
     }
     // 003200 : corps de 001300 + UNE ligne de garde, rien d'autre ; même signature, mêmes droits
+    await db.exec("begin");   // 661000 (h97b, qui a le droit) ajoute sa garde par-dessus, jugée par son propre banc : ici elle est ôtée par ses inverses, puis tout est défait
+    for (const r of ["661200_planspiel_stopp_saetze", "661100_planspiel_freigabe", "661000_planspiel_rechte"]) await db.exec(lies("rollback", `20261223${r}_1223_inverse.sql`));
     for (const n of ["netz_motor_einstellungen_setzen", "netz_motor_stufe_setzen"]) {
       const jetzt = ohne39(n, (await eins(`select prosrc s from pg_proc where proname = $1`, [n])).s.replace("\n  v_recht_1223 boolean := public.planspiel_tief_ok();   -- RECHTE-1223\n", "\n")).split("\n");   /* 24.12 : 20261223661000 ajoute cette seule ligne (droit planspiel.tief) */   // M9 (01.12) netz-steuerung-6 : les gardes de 003900 jugées par netz-steuerung-6-1201-pglite (hier : le corps entier)
       const alt = koerper(N13, n).split("\n");
@@ -127,8 +129,10 @@ describe("NETZ · lot E · Steuerung (20261201003100)", () => {
       const acl = (await eins(`select proacl::text a from pg_proc where proname = $1`, [n])).a;
       expect(acl, n).toMatch(/authenticated=X/); expect(acl, n).not.toMatch(/anon=X/);
     }
+    await db.exec("rollback");
     expect([...TOR.replace(/--[^\n]*/g, "").matchAll(/create or replace function public\.(\w+)\(/g)].map((m) => m[1])).toEqual(["netz_motor_stufe_setzen", "netz_motor_einstellungen_setzen"]);
     const namen = new Set(["netz_motor_empfaenger_basis" /* 24.12 : 20261223141000, le corps d'hier de netz_motor_empfaenger gardé sous ce nom */, ...[...MOTOR.matchAll(/create or replace function public\.(netz_motor_\w+)\(/g)].map((m) => m[1])]);
+    namen.add("netz_motor_empfaenger_basis");   // 20261223141000 : le corps d'avant garde ce nom, une fonction de plus, nommée
     expect((await eins("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname like 'netz\\_motor\\_%'")).n).toBe(namen.size);
   });
 

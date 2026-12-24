@@ -7,7 +7,7 @@
 //  stockage : l'index des dossiers lui est remis (`eintraege`), le calcul est
 //  `tafel()` (wochenplanBindung.js).
 // ============================================================
-import { zahlOderStrich, oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { zahlOderStrich, oderLuecke, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
@@ -30,8 +30,8 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
   const ohneSipla = alle ? t.ohneSipla : t.ohneSipla.slice(0, OHNE_SIPLA_ZEIGEN);
   const kachel = (anker, wert, wort, farbe, unter) => (
     <div className="kpi" data-null={wert ? undefined : "ja"} data-anker={`projektierung-tafel-${anker}`}><div className="ka" style={{ background: farbe }} />
-      <div className="kpi-row"><div className="kv">{zahlOderStrich(wert)}</div></div><div className="kl">{tt(wort)}{unter ? ` · ${unter}` : ""}</div></div>);
-  const schichtenWort = (n) => `${zahlOderStrich(n)} ${tt(n === 1 ? "Schicht" : "Schichten")}`;
+      <div className="kpi-row"><div className="kv">{zahlOderStrich(wert, QUELLE.projektierung)}</div></div><div className="kl">{tt(wort)}{unter ? ` · ${unter}` : ""}</div></div>);
+  const schichtenWort = (n) => `${zahlOderStrich(n, QUELLE.projektierung)} ${tt(n === 1 ? "Schicht" : "Schichten")}`;
 
   return (
     <section className="sec" data-anker="projektierung-tafel">
@@ -50,7 +50,7 @@ export function WochenplanTafel({ data, eintraege, geltungen, heute, onOeffnen, 
         </div>
         {t.hinweise.map((h) => <div key={h.code} className="hint">{tt(wochenplanText(h.code))}</div>)}
 
-        {!t.zeilen.length && <div className="hint" data-anker="projektierung-tafel-leer">{tt(oderLuecke("Keine kommende Schicht im Wochenplan nennt einen Sicherungsplan, und kein Dossier wartet."))}</div>}
+        {!t.zeilen.length && <div className="hint" data-anker="projektierung-tafel-leer">{tt(oderLuecke("Keine kommende Schicht im Wochenplan nennt einen Sicherungsplan, und kein Dossier wartet.", QUELLE.projektierung))}</div>}
         {t.zeilen.length > 0 && <div className="table-scroll" data-anker="projektierung-tafel-liste"><table className="tbl tbl-karten"><thead><tr>
           <th>{tt("Dringlichkeit")}</th><th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Baustelle")}</th><th>{tt("Nächste Schicht")}</th><th className="r">{tt("Schichten")}</th>
           <th>{tt("Zustand")}</th><th>{tt("Zu tun")}</th><th /></tr></thead>

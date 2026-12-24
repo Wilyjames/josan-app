@@ -105,7 +105,7 @@ describe("HOTFIX-FLOTTE · les écrans (lecture seule)", () => {
       mitarbeiter: MA, regeln: { bedarfAbStufe: "fern" } }));
     expect(html).toContain('data-kw="2026-W46"');
     expect(html).toContain('data-kw="2026-W47"');
-    expect(html).toContain("<td>BS Süd</td><td>2</td><td>8</td><td>2</td>");
+    expect(html.replace(/<td[^>]*>/g, "<td>")).toContain("<td>BS Süd</td><td>2</td><td>8</td><td>2</td>");   // 23.12 : die Zellen tragen ihr Wort fürs Telefon
     expect(html).toContain('data-anker="unterkunft.wochenbedarf.umkreis"');
     expect(html).not.toMatch(/NaN|undefined/);
   });

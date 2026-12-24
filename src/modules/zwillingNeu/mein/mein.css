@@ -45,6 +45,28 @@
 .zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
 .zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
 @container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
+/* PREMIUM (ordre du Chef, 23.12.2026) : une ligne fine, de l'air, un seul niveau de surface, un seul bouton plein. Cinq tailles : titre, sous-titre, texte, détail, grand nombre. */
+.zn[data-schirm=mein]{--zn-karte:var(--zn-flaeche);--zn-schatten:none;gap:1.5rem;padding:1.5rem}
+.zn[data-schirm=mein] .zn-abschnitt{gap:.75rem}
+
+.zn[data-schirm=mein] .zn-hinweis:not(.zn-antwort){padding:0;border:0;border-radius:0}
+.zn[data-schirm=mein] .zn-knopf{border-radius:.75rem}
+.zn[data-schirm=mein] .zn-knopf:not([data-art=haupt]){background:none}
+.zn-lage{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.zn-lage-satz{margin:0;font-size:var(--fs-md);line-height:1.4;color:var(--zn-tinte);overflow-wrap:anywhere}
+.zn-stufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;overflow:hidden;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-linie)}
+.zn-stufe{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;min-width:0;padding:.375rem .625rem;border:0;background:var(--zn-flaeche);color:var(--zn-leise);font:inherit;font-size:var(--fs-sm);line-height:1.35;text-align:left;cursor:pointer}
+.zn-stufe b{font-size:var(--fs-lg);font-weight:600;line-height:1.2;color:var(--zn-tinte)}
+.zn-stufe[data-stufe=jetzt] b{color:var(--zn-rot)}
+.zn-stufe:hover,.zn-stufe[aria-pressed=true]{background:var(--zn-kasten);color:var(--zn-tinte)}
+.zn .zn-stufe:focus-visible{outline-offset:-.1875rem}
+.zn-gruppe-zeit{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.zn-gruppe-zeit h4{margin:.5rem 0 0;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte)}
+.zn-gruppe-zeit h4 small{margin-left:.375rem;font-size:var(--fs-sm);font-weight:500;color:var(--zn-leise)}
+.zn-suche{display:flex;flex-direction:column;gap:.25rem;min-width:0;font-size:var(--fs-sm);color:var(--zn-leise)}
+.zn-suche input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-md)}
+@media(max-width:40rem){.zn[data-schirm=mein]{padding:1rem}.zn-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-stufe:last-child:nth-child(odd){grid-column:1/-1}}
+@container zn (max-width:34rem){.zn-reihe[data-lohn]{grid-template-columns:minmax(0,1fr)}.zn-reihe[data-lohn]>.zn-knopf{justify-self:start}}
 /* la place d'une ligne qui arrive : sa hauteur, sans texte (« wird geladen » est dit dessous) */
 .zn-platz{border-style:dashed;opacity:.45}
 .zn-zeile.zn-unklar{display:block;padding:0 .625rem}
@@ -92,6 +114,8 @@
 .zn-rolle .zn-hinweis:not(.zn-antwort){padding:.875rem 1rem;border:0;font-size:var(--fs-md);text-align:center}
 .zn-rolle .zn-platz{opacity:1}.zn-rolle .zn-platz::before{content:"";position:absolute;inset:1.125rem 9rem 1.125rem 1.125rem;border-radius:.5rem;background:var(--zn-kasten)}
 .zn-rolle>.zn-knopf{width:calc(100% - 2rem);margin:.625rem 1rem .75rem}
+/* nach Dringlichkeit gewählt : Zahlen, Suche und Titel stehen auf derselben Linie wie die Zeilen */
+.zn-rolle>.zn-lage{margin:.875rem 1rem .75rem}.zn-rolle>.zn-suche{margin:0 1rem}.zn-rolle .zn-gruppe-zeit{gap:.125rem}.zn-rolle .zn-gruppe-zeit h4{margin:.875rem 1rem 0}
 /* was darunter liegt : ein Bild, der Name, sein Stand ; das Wartende in Gold */
 .zn-symbol{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:.5625rem;background:var(--zn-goldhell);color:var(--zn-gold)}
 .zn-fach{border-radius:.875rem;box-shadow:var(--zn-schatten);overflow:hidden}

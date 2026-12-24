@@ -10,7 +10,7 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
+import { QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import "../postfachBreite.css";   /* HOTFIX 17.11 : toute la largeur, pas de boîte de 560 px (retour au style prévu) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -18,7 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js"; import { POSTFACH_ZIEL, postfachZielNehmen } from "../postfachZiel.js"; import { postfachGesehen } from "../../notifications/erledigtSieben1223.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { LnPostfachPanel } from "../../zwillingRegler/verhalten/LnZwilling.jsx";   /* Z1 F5b (13.12) : LN erwartet, Zeitpunkt zum Nachfassen, clé zwilling:modul_verhalten_1213 (AUS : rien) */
-import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat, postfachBetraegeSichtbar } from "../postfachGeld.js"; import { fixGros2An } from "../../../lib/fixGros2.js"; import { oderLuecke } from "../../../lib/planUngelesen.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 fix-gros2 (08.12)   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js"; import { dateiFuerAnsicht } from "../../../lib/dateiGemerkt.js";
@@ -92,14 +92,15 @@ const DARF_TANK = ["master", "chefin", "teamleiter", "kraftstoff", "lnb"];
 // seulement les trois profils universels, comme chaque liste ci-dessus.
 const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 
-/** `falte` (24.12.) : une section qui informe est fermée sur son titre et son nombre au téléphone (la page faisait treize écrans) ; au bureau, rien ne change. */
-function Sec({ ic, t, sub, chip, falte = false, children }) {
+/** 24.12., ordre du Chef (« remets les écrans ») : chaque section est ouverte au téléphone comme au bureau. */
+function Sec({ ic, t, sub, chip, children }) {
   return (
-    <SecFalte falte={falte} kopf={<><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
-      {chip != null && <span className="sec-act">{chip}</span>}</>}>
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
+        {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
-    </SecFalte>);
+    </section>);
 }
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
@@ -546,7 +547,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   ].filter(Boolean);
 
   return (
-    <Sec ic="➕" t="DOKUMENT HINZUFÜGEN" falte
+    <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
       sub={hinzufuegenSatz(modi.map(([v]) => v), tt)}>{/* 023-F4 (train) et REV 13 (ba-06) : la phrase ne promet que ce qui est offert — hinzufuegenSatz */}
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
@@ -1138,7 +1139,7 @@ export default function BaustellenPostfach(props) {
       text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
         + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
-      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
+      details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit dem Häkchen „RE“ (Rechnung) an allen Einsatztagen. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
       eingabe: { label: tt("Grund"), pflicht: true },
     });
@@ -1240,7 +1241,7 @@ export default function BaustellenPostfach(props) {
     : null;
 
   if (!baustellen.length)
-    return <div className="empty">{refusZeile}{tt("Keine Baustelle vorhanden.")}</div>;
+    return <div className="empty">{refusZeile}{tt(oderLuecke("Keine Baustelle vorhanden.", QUELLE.plan))}</div>;
 
   const zeitraum = kasten
     ? (kasten.von && kasten.bis
@@ -1462,7 +1463,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
-        <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE" falte
+        <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE"
           chip={<span className="wchip blue">{eurG(kraftstoff.betrag)}</span>}
           sub="Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.">
           <div className="kpis">
@@ -1496,7 +1497,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Material ---------- */}
-        <Sec ic="📦" t="MATERIAL" falte chip={<span className="wchip slate">{material.length}</span>}
+        <Sec ic="📦" t="MATERIAL" chip={<span className="wchip slate">{material.length}</span>}
           sub="Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.">
           {material.length
             ? <div className="table-scroll tbl-karten"><table className="tbl">
@@ -1513,7 +1514,7 @@ export default function BaustellenPostfach(props) {
             se suivent à l'écran : l'œil comme la sonde prenaient l'une pour
             l'autre. Un pictogramme propre lève l'ambiguïté. */}
         {matVorOrt.length > 0 && (
-          <Sec ic="🧰" t="MATERIAL AKTUELL VOR ORT (QR)" falte
+          <Sec ic="🧰" t="MATERIAL AKTUELL VOR ORT (QR)"
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
             sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage — dringend zurückholen.">
             <div className="table-scroll tbl-karten"><table className="tbl">
@@ -1527,7 +1528,7 @@ export default function BaustellenPostfach(props) {
         )}
 
         {/* ---------- Fotos ---------- */}
-        <Sec ic="📷" t="FOTOS" falte chip={<span className="wchip slate">{kFotos.length}</span>}
+        <Sec ic="📷" t="FOTOS" chip={<span className="wchip slate">{kFotos.length}</span>}
           sub="Baustellen-Fotos — Zustand, Sicherung, Lieferungen. Zum Öffnen anklicken.">
           {kFotos.length
             ? <div className="kf-lt-akt pf-fotos">
@@ -1598,7 +1599,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Ereignisse ---------- */}
-        <Sec ic="⟲" t="EREIGNISSE" falte chip={<span className="wchip slate">{ereignisse.length}</span>}
+        <Sec ic="⟲" t="EREIGNISSE" chip={<span className="wchip slate">{ereignisse.length}</span>}
           sub="Status der Einsatztage und Stellungnahmen — chronologisch.">
           {ereignisse.length
             ? <div className="ln-verlauf">{ereignisse.map((e, i) => (
@@ -1611,7 +1612,7 @@ export default function BaustellenPostfach(props) {
         </Sec>
 
         {/* ---------- Kommunikation ---------- */}
-        <Sec ic="💬" t="KOMMUNIKATION" falte sub="Aushänge (Schwarzes Brett) und Kontakte des Teams für diese Baustelle.">
+        <Sec ic="💬" t="KOMMUNIKATION" sub="Aushänge (Schwarzes Brett) und Kontakte des Teams für diese Baustelle.">
           {anschlaege.length
             ? anschlaege.map((a) => (
                 <div key={a.id} className="drow">
@@ -1619,7 +1620,7 @@ export default function BaustellenPostfach(props) {
                   <span className="grow fns">{a.text || ""}</span>
                   <span className="fns">{a.von || ""}{a.ts ? " · " + dateLabel(new Date(a.ts)) : ""}</span>
                 </div>))
-            : <div className="fns">{tt("Keine aktuellen Aushänge.")}</div>}
+            : <div className="fns">{tt(oderLuecke("Keine aktuellen Aushänge.", ANSCHLAEGE_KEY))}</div>}
           {/* Bloc 8 — les messages du canal Sakra RATTACHÉS à ce chantier.
               `berichteFuerBaustelle` existait, était testée, et n'était
               appelée par personne (inventaire 08.08) : le dossier réunissait
@@ -1659,7 +1660,7 @@ export default function BaustellenPostfach(props) {
               </div>))}
           </Sec>}
         {kUnterkuenfte.length > 0 &&
-          <Sec ic="🏠" t="UNTERKUNFT" falte chip={<span className="wchip slate">{kUnterkuenfte.length}</span>}
+          <Sec ic="🏠" t="UNTERKUNFT" chip={<span className="wchip slate">{kUnterkuenfte.length}</span>}
             sub="Die Logements dieser Baustelle — Belegung heute und Monatskosten.">
             {kUnterkuenfte.map((u) => (
               <div key={u.id} className="drow klickbar" title={tt("Unterkunft öffnen")}
@@ -1670,7 +1671,7 @@ export default function BaustellenPostfach(props) {
               </div>))}
           </Sec>}
         {kFahrten.length > 0 &&
-          <Sec ic="🚗" t="FAHRGEMEINSCHAFTEN" falte chip={<span className="wchip slate">{kFahrten.length}</span>}
+          <Sec ic="🚗" t="FAHRGEMEINSCHAFTEN" chip={<span className="wchip slate">{kFahrten.length}</span>}
             sub="Wer fährt wann zu dieser Baustelle — Fahrer, Mitfahrer, Abfahrt.">
             {kFahrten.map((f) => (
               <div key={f.id} className="drow">

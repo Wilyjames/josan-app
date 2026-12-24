@@ -1183,7 +1183,7 @@
  ],
  "lohn_einstiege": [
   {
-   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:24",
    "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
    "marke": "Lohn — D-LOHN"
   },
@@ -1403,10 +1403,10 @@
   },
   {
    "id": "ln.anmahnen",
-   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "beleg": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21",
    "schreibt": "LN-Mahnung (mgmt.anmahnen des Hosts)",
    "profil": "LN-Management (darf vom Host)",
-   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+   "rechtZeile": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21"
   },
   {
    "id": "regler.selbststaendigkeitSetzen",
