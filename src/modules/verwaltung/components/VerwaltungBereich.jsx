@@ -605,8 +605,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
         <span className="sec-t">{tt("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten.")}</div>
-        <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
-          <table className="tbl tbl-karten vw-tbl"><thead><tr>
+        <div className="table-scroll" style={{ marginTop: 8 }}>
+          <table className="tbl"><thead><tr>
             <th>{tt("Mitarbeiter")}</th>
             {vw.dokumentTypen.map((t) => <th key={t.id} title={t.name}>{istMedizinisch(t.kategorie) ? "🔒 " : ""}{t.name}</th>)}
           </tr></thead><tbody>
@@ -631,10 +631,10 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
                 title={tt("Unterlagenkasten öffnen")}>
                 {/* 04.09 (22 h 40), Proprietaire : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
-                <td className="b" data-lbl={tt("Mitarbeiter")}><span className="ma-dok-name"><span>👤 {ma.name}</span>
+                <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
                     && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}<div className="kf-item-g" data-testid="uebersicht-vorhanden">{vw.dokumentTypen.filter((t) => jeTyp.has(t.id)).length} {tt("von")} {vw.dokumentTypen.length} {tt("Dokumenten vorhanden")}</div></td>
-                {vw.dokumentTypen.map((t) => <td key={t.id} data-lbl={(istMedizinisch(t.kategorie) ? "🔒 " : "") + t.name}>{zelle(jeTyp.get(t.id))}</td>)}
+                {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns"><LeereListeStattZahl quelle="app:stammdaten" leer>{tt("Keine Mitarbeiter.")}</LeereListeStattZahl></td></tr>}
           </tbody></table>
